@@ -1,11 +1,15 @@
 package com.intermarche.moninter.ui.account.management.accountdashboard
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,9 +19,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Card
 import androidx.compose.material.Divider
 import androidx.compose.material.Text
@@ -26,6 +31,7 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -36,6 +42,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstraintLayout
+import androidx.constraintlayout.compose.Dimension
 import androidx.lifecycle.LiveData
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.LoyaltyStatus
@@ -50,6 +57,10 @@ import com.intermarche.moninter.ui.shared.composable.Loader
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.intermarcheFont
 import com.intermarche.moninter.ui.shared.composable.opensansFont
+import kotlin.math.min
+
+const val HeaderScrollOffsetTrigger = 200
+const val HeaderCollapseWeight = 4f
 
 @Suppress("LongMethod")
 @Composable
@@ -82,112 +93,201 @@ fun AccountDashboardCompose(
                     AccountDashboardEntry.SMARTCONSO
                 )
             )
-        Column(
+        val scrollState = rememberLazyListState()
+        ConstraintLayout(
             modifier = Modifier
                 .fillMaxSize()
                 .background(ItmColors.blueGrey)
         ) {
-            if (FeatureFlippingConfig.isCarteDeFideliteEnabled()) {
-                AccountDashboardHeader(headerStateObserver, actionListener)
-            }
-            Column(
+            val (headerSmallRef, listRef) = createRefs()
+            Card(
+                elevation = 16.dp,
                 modifier = Modifier
-                    .weight(1f, true)
-                    .verticalScroll(rememberScrollState())
-                    .padding(start = 24.dp, end = 24.dp, top = 24.dp, bottom = 0.dp)
+                    .constrainAs(headerSmallRef) {
+                        top.linkTo(parent.top)
+                    }
+                    .height(80.dp)
+                    .background(white)
             ) {
-                DashboardEntryCompose(entryState = ordersStateObserver.value) {
-                    actionListener(it)
-                }
-                Spacer(modifier = Modifier.height(24.dp))
-                DashboardEntryCompose(entryState = loyaltyStateObserver.value) {
-                    actionListener(it)
-                }
-                Spacer(modifier = Modifier.height(24.dp))
-                DashboardEntryCompose(entryState = consoMieuxStateObserver.value) {
-                    actionListener(it)
-                }
-                Spacer(modifier = Modifier.height(32.dp))
-                AccountClickableEntryText(
-                    textRes = R.string.account_dashboard_entry_infos_title,
-                    action = {
-                        actionListener(AccountDashboardActions.GoToAccountInformation)
+                AccountDashboardCollapsedHeader(headerStateObserver, actionListener)
+            }
+            LazyColumn(
+                state = scrollState,
+                modifier = Modifier
+                    .constrainAs(listRef) {
+                        top.linkTo(headerSmallRef.bottom)
+                        start.linkTo(parent.start)
+                        end.linkTo(parent.end)
+                        bottom.linkTo(parent.bottom)
+                        height = Dimension.fillToConstraints
+                        width = Dimension.fillToConstraints
                     }
-                )
-                Spacer(modifier = Modifier.height(24.dp))
-                AccountClickableEntryText(
-                    textRes = R.string.account_dashboard_entry_sav_title,
-                    action = {
-                        actionListener(AccountDashboardActions.GoToSAV)
+            ) {
+                item {
+                    Spacer(modifier = Modifier.height(80.dp))
+                    DashboardEntryCompose(entryState = ordersStateObserver.value) {
+                        actionListener(it)
                     }
-                )
-                Spacer(modifier = Modifier.height(24.dp))
-                AccountClickableEntryText(
-                    textRes = R.string.account_dashboard_entry_legal_notice,
-                    action = {
-                        actionListener(AccountDashboardActions.GoToLegalNotice)
+                    Spacer(modifier = Modifier.height(24.dp))
+                    DashboardEntryCompose(entryState = loyaltyStateObserver.value) {
+                        actionListener(it)
                     }
+                    Spacer(modifier = Modifier.height(24.dp))
+                    DashboardEntryCompose(entryState = consoMieuxStateObserver.value) {
+                        actionListener(it)
+                    }
+                    Spacer(modifier = Modifier.height(32.dp))
+                    AccountClickableEntryText(
+                        textRes = R.string.account_dashboard_entry_infos_title,
+                        action = {
+                            actionListener(AccountDashboardActions.GoToAccountInformation)
+                        }
+                    )
+                    Spacer(modifier = Modifier.height(24.dp))
+                    AccountClickableEntryText(
+                        textRes = R.string.account_dashboard_entry_sav_title,
+                        action = {
+                            actionListener(AccountDashboardActions.GoToSAV)
+                        }
+                    )
+                    Spacer(modifier = Modifier.height(24.dp))
+                    AccountClickableEntryText(
+                        textRes = R.string.account_dashboard_entry_legal_notice,
+                        action = {
+                            actionListener(AccountDashboardActions.GoToLegalNotice)
+                        }
+                    )
+                    Spacer(modifier = Modifier.height(72.dp))
+                    Image(
+                        painterResource(id = R.drawable.fruits),
+                        contentScale = ContentScale.FillWidth,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .wrapContentHeight(),
+                        contentDescription = null
+                    )
+                }
+            }
+            if (FeatureFlippingConfig.isCarteDeFideliteEnabled()) {
+                AccountDashboardHeader(
+                    headerStateObserver, actionListener, scrollState
                 )
             }
-            Image(
-                painterResource(id = R.drawable.fruits),
-                contentScale = ContentScale.FillWidth,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .wrapContentHeight(),
-                contentDescription = null
-            )
         }
     }
 }
 
 @Composable
-fun AccountDashboardHeader(
+fun AccountDashboardCollapsedHeader(
     headerStateObserver: State<DashBoardHeaderAccountDisplay>,
     actionListener: (AccountDashboardActions) -> Unit
 ) {
-    Card(
-        elevation = 8.dp,
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .background(white)
+            .height(74.dp)
+            .padding(horizontal = 12.dp, vertical = 6.dp)
     ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
+        Text(
+            text = headerStateObserver.value.displayName,
+            fontFamily = intermarcheFont,
+            fontWeight = FontWeight.Bold,
+            fontSize = 24.sp,
             modifier = Modifier
-                .padding(6.dp)
-                .fillMaxWidth()
+                .weight(HeaderCollapseWeight)
+        )
+        Box(
+            modifier = Modifier
+                .clickable {
+                    actionListener.invoke(
+                        AccountDashboardActions.GoToCard
+                    )
+                }
+                .weight(1f)
+                .padding(4.dp)
         ) {
-            Text(
-                text = stringResource(
-                    R.string.home_hello_title,
-                    headerStateObserver.value.displayName
-                ),
-                fontFamily = intermarcheFont,
-                fontWeight = FontWeight.Bold,
-                fontSize = 18.sp,
-                modifier = Modifier.padding(top = 16.dp)
+            Image(
+                painter = painterResource(id = R.drawable.img_kiwi_itm),
+                contentDescription = "",
+                modifier = Modifier
+                    .size(width = 80.dp, height = 70.dp)
+                    .padding(bottom = 8.dp, top = 12.dp)
             )
-            if (headerStateObserver.value.loyaltyStatus is LoyaltyStatus.Card) {
-                Box(
-                    modifier = Modifier.clickable {
-                        actionListener.invoke(
-                            AccountDashboardActions.GoToCard
+            Image(
+                painter = painterResource(id = R.drawable.ic_eye_black),
+                contentDescription = "",
+                modifier = Modifier.align(Alignment.BottomEnd)
+            )
+        }
+    }
+}
+
+@Suppress("LongMethod")
+@Composable
+fun AccountDashboardHeader(
+    headerStateObserver: State<DashBoardHeaderAccountDisplay>,
+    actionListener: (AccountDashboardActions) -> Unit,
+    scrollState: LazyListState
+) {
+    val alphaModifier =
+        min(
+            1f,
+            1f - (
+                scrollState.firstVisibleItemScrollOffset /
+                    HeaderScrollOffsetTrigger.toFloat()
+                )
+        )
+    AnimatedVisibility(
+        visible = scrollState.firstVisibleItemScrollOffset < HeaderScrollOffsetTrigger,
+        enter = fadeIn(),
+        exit = fadeOut(),
+    ) {
+        Card(
+            elevation = 8.dp,
+            modifier = Modifier
+                .fillMaxWidth()
+                .graphicsLayer {
+                    alpha = alphaModifier
+                }
+                .background(white)
+                .height(140.dp)
+        ) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .padding(6.dp)
+                    .fillMaxWidth()
+            ) {
+                Text(
+                    text = stringResource(
+                        R.string.home_hello_title,
+                        headerStateObserver.value.displayName
+                    ),
+                    fontFamily = intermarcheFont,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 18.sp,
+                    modifier = Modifier.padding(top = 16.dp)
+                )
+                if (headerStateObserver.value.loyaltyStatus is LoyaltyStatus.Card) {
+                    Box(
+                        modifier = Modifier.clickable {
+                            actionListener.invoke(AccountDashboardActions.GoToCard)
+                        }
+                    ) {
+                        Image(
+                            painter = painterResource(id = R.drawable.img_kiwi_itm),
+                            contentDescription = "",
+                            modifier = Modifier
+                                .size(width = 80.dp, height = 70.dp)
+                                .padding(bottom = 8.dp, top = 12.dp)
+                        )
+                        Image(
+                            painter = painterResource(id = R.drawable.ic_eye_black),
+                            contentDescription = "",
+                            modifier = Modifier.align(Alignment.BottomEnd)
                         )
                     }
-                ) {
-                    Image(
-                        painter = painterResource(id = R.drawable.img_kiwi_itm),
-                        contentDescription = "",
-                        modifier = Modifier
-                            .size(width = 80.dp, height = 70.dp)
-                            .padding(bottom = 8.dp, top = 12.dp)
-                    )
-                    Image(
-                        painter = painterResource(id = R.drawable.ic_eye_black),
-                        contentDescription = "",
-                        modifier = Modifier.align(Alignment.BottomEnd)
-                    )
                 }
             }
         }
@@ -202,11 +302,12 @@ fun DashboardEntryCompose(
 ) {
     Card(
         elevation = 2.dp,
-        backgroundColor = ItmColors.white,
+        backgroundColor = white,
         shape = RoundedCornerShape(16.dp),
         modifier = Modifier
             .fillMaxWidth()
             .height(88.dp)
+            .padding(horizontal = 24.dp)
             .clickable { action(entryState.accountDashboardEntry.action) }
     ) {
         ConstraintLayout {
@@ -323,6 +424,7 @@ fun AccountClickableEntryText(textRes: Int, action: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .padding(horizontal = 24.dp)
             .clickable { action() }
     ) {
         Spacer(modifier = Modifier.height(8.dp))

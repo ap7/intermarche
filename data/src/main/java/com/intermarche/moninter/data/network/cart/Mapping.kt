@@ -107,7 +107,7 @@ private fun ShippingTypeJson.toDomain() = ShippingType(
     type = shippingTypeToEnum(id),
     name = name,
     price = price,
-    totalDeliveryTime = if (FeatureFlippingConfig.isDeliveryTimeEnabled()) totalDeliveryTime else null
+    totalDeliveryTime = null
 )
 
 fun shippingTypeToEnum(id: String): ShippingTypeEnum? {

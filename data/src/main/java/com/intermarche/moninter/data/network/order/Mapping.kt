@@ -123,10 +123,11 @@ internal fun String?.toStatus(): Status = when (this) {
     else -> throw IllegalArgumentException("status not known $this")
 }
 
+@Suppress("ComplexCondition")
 fun ShippingDetailsJson.toDomain(createdDate: ZonedDateTime, days: String): ShippingDetails? {
-    return if (selectedShippingTypeId != null && selectedShippingTypePrice != null && (leadTimeToShip != null || totalDeliveryTime != null) && selectedShippingTypeName != null) {
+    return if (selectedShippingTypeId != null && selectedShippingTypePrice != null && leadTimeToShip != null && selectedShippingTypeName != null) {
         formatDeliveryDatePackages(
-            if (FeatureFlippingConfig.isDeliveryTimeEnabled()) totalDeliveryTime else leadTimeToShip,
+            leadTimeToShip,
             true,
             createdDate.toCalendar(),
             days

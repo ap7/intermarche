@@ -76,7 +76,7 @@ fun OrderJson.toOrder(): Order {
         itemsNumber,
         Package(
             leadTimeToShip = leadTimeToShip,
-            totalDeliveryTime = if (FeatureFlippingConfig.isDeliveryTimeEnabled()) totalDeliveryTime else null,
+            totalDeliveryTime = null,
             allowedShippingTypes = emptyList(),
             items = emptyList(),
             pickedShippingType = ShippingType(

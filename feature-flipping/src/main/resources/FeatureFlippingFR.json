@@ -115,12 +115,6 @@
       "isEnabled": false
     },
     {
-      "id": "delivery_time",
-      "name": "MKP total delivery time",
-      "description": "",
-      "isEnabled": true
-    },
-    {
       "id": "didomi",
       "name": "Didomi",
       "description": "",

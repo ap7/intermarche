@@ -42,23 +42,13 @@ fun OrderPlacedV2Created.getUrlForParcel(): String {
 
 fun OrderPlacedV2Created.toDatePrevision(): ZonedDateTime? {
     val dateCreation = this.createdDate
-    return if (FeatureFlippingConfig.isDeliveryTimeEnabled()) {
         val nbDaysBeforeDelivery = this.shippingDetails?.totalDeliveryTime
         nbDaysBeforeDelivery?.let { dateCreation.plusDays(it.toLong()) }
-    } else {
-        val leadTimeToShipDate = this.shippingDetails?.leadTimeToShip
-        leadTimeToShipDate?.let { dateCreation.plusDays(it.toLong()) }
-    }
+    return dateCreation
 }
 
 fun OrderPlacedV2Created.isDataAvailableToShowDateIndicative(): Boolean {
-    return if (FeatureFlippingConfig.isDeliveryTimeEnabled()) {
-        this.shippingDetails?.totalDeliveryTime != 0
-    } else {
-        this.shippingDetails?.leadTimeToShip?.let {
-            it != 0
-        } ?: false
-    }
+    return this.shippingDetails?.totalDeliveryTime != 0
 }
 
 fun OrderPlacedV2Created.toProductList(): List<ProductDisplayForRecyclerViewMkp> =

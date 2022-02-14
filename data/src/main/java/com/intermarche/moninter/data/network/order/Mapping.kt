@@ -23,16 +23,15 @@ import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.domain.order.OrderPlacedV2MinimInfo
 import com.intermarche.moninter.domain.order.ShippingDetails
 import com.intermarche.moninter.domain.store.delivery.formatDeliveryDatePackages
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.capitalize
 import com.intermarche.moninter.utils.toCalendar
 import com.intermarche.moninter.utils.toZonedDateTime
-import java.util.Currency
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
+import java.util.Currency
 
 private var timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 

@@ -30,7 +30,6 @@ import com.intermarche.moninter.domain.checkout.OrderResponse.Order
 import com.intermarche.moninter.domain.checkout.OrderResponse.OrderStatus
 import com.intermarche.moninter.domain.checkout.SmsInfos
 import com.intermarche.moninter.domain.order.OrderPlaced
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 
 fun OrderResponseJson.toOrderResponse(countries: List<Country>): OrderResponse {
     return OrderResponse(

@@ -26,7 +26,6 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.Vendeur
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import org.threeten.bp.ZonedDateTime
 
 fun OrderPlacedV2Created.getUrlForParcel(): String {
@@ -42,8 +41,8 @@ fun OrderPlacedV2Created.getUrlForParcel(): String {
 
 fun OrderPlacedV2Created.toDatePrevision(): ZonedDateTime? {
     val dateCreation = this.createdDate
-        val nbDaysBeforeDelivery = this.shippingDetails?.totalDeliveryTime
-        nbDaysBeforeDelivery?.let { dateCreation.plusDays(it.toLong()) }
+    val nbDaysBeforeDelivery = this.shippingDetails?.totalDeliveryTime
+    nbDaysBeforeDelivery?.let { dateCreation.plusDays(it.toLong()) }
     return dateCreation
 }
 

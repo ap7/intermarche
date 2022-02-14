@@ -27,16 +27,17 @@ import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.capitalize
 import com.intermarche.moninter.utils.toCalendar
 import com.intermarche.moninter.utils.toZonedDateTime
+import java.util.Currency
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
-import java.util.Currency
 
 private var timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
 fun OrdersPlacedResponse.toOrders(): List<OrderPlaced> = orders.map { it.toOrderPlaced() }
 
+@SuppressWarnings("TooManyFunctions")
 fun OrderPlacedJson.toOrderPlaced() = OrderPlaced(
     orderNumber = orderNumber,
     storeName = storeName,
@@ -124,7 +125,9 @@ internal fun String?.toStatus(): Status = when (this) {
 
 @Suppress("ComplexCondition")
 fun ShippingDetailsJson.toDomain(createdDate: ZonedDateTime, days: String): ShippingDetails? {
-    return if (selectedShippingTypeId != null && selectedShippingTypePrice != null && leadTimeToShip != null && selectedShippingTypeName != null) {
+    return if (selectedShippingTypeId != null && selectedShippingTypePrice != null &&
+        leadTimeToShip != null && selectedShippingTypeName != null
+    ) {
         formatDeliveryDatePackages(
             leadTimeToShip,
             true,

@@ -41,7 +41,6 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimationAction
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.SHOP
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.URL_JACKPOT
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 
 const val VALORIZATION_STATUS_SUCCESS = "SUCCESS"
 

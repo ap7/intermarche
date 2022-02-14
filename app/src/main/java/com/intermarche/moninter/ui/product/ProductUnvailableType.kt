@@ -29,7 +29,7 @@ val Product.productInfoUnavailableType: ProductInfoUnavailableType?
         } else {
             val isInPdvCatalog = isAvailableInStore ?: false
             if (isInPdvCatalog) {
-                if (stock > 0) null else PRODUCT_STOCK_ZERO
+                if (stock > 0) PRODUCT_NOT_SOLD_IN_PDV else PRODUCT_STOCK_ZERO
             } else {
                 PRODUCT_NOT_SOLD_IN_PDV
             }

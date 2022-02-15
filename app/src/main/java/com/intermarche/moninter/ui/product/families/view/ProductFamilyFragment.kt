@@ -17,6 +17,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.criteo.ButterFlyViewModelContainer
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFactory
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
@@ -25,8 +26,8 @@ import com.intermarche.moninter.ui.shared.views.product.BannerConfig
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_BANNER_POSITION
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_REPEAT_AFTER
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.ui.shared.views.product.DyptiqueListener
 import com.intermarche.moninter.ui.shared.views.product.DyptiqueViewModel
+import com.intermarche.moninter.ui.shared.views.product.RetailFormatRedirectionListener
 import com.intermarche.moninter.ui.utils.clickhandler.handleShopRedirection
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.getXanderUserAgent
@@ -133,12 +134,15 @@ class ProductFamilyFragment :
                                 dyptique = retailAdFormat,
                                 shoppingCart = viewModel.shoppingCart,
                                 androidResources = AndroidResources(requireContext()),
-                                isUserConnected = viewModel.userSession.isSignedIn(),
-                                dyptiqueListener = object : DyptiqueListener {
-
+                                onlinePreferences = viewModel.onlinePreferences,
+                                retailFormatRedirectionListener = object :
+                                    RetailFormatRedirectionListener {
                                     override fun onRedirectionClicked(shopId: String) {
                                         activity?.handleShopRedirection(shopId)
                                     }
+                                },
+                                productListener = object :
+                                    FavouriteProductsViewModel.ProductRegularListener {
 
                                     override fun onShoppingCartClick(
                                         model: CellProductModel,

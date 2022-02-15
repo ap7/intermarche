@@ -820,7 +820,7 @@ class DomainModule {
             productSearchRepository,
             storesManager,
             shopRepository,
-            uniqueIdGenerator
+            uniqueIdGenerator,
         )
     }
 

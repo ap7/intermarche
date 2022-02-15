@@ -431,6 +431,7 @@ class AppModule(private val application: Application) {
         )
     }
 
+    @Suppress("LongParameterList")
     @Provides
     fun provideSearchViewModelFactory(
         networkInfoStream: NetworkInfoStream,
@@ -445,7 +446,8 @@ class AppModule(private val application: Application) {
         homeGalleriesInteractor: GetHomeGalleriesInteractor,
         remoteParamsUseCase: RemoteParamsUseCase,
         luckyCartUseCase: LuckyCartUseCase,
-        retailMediaUseCase: RetailMediaUseCase
+        retailMediaUseCase: RetailMediaUseCase,
+        onlinePreferences: OnlinePreferences
     ): SearchViewModelFactory {
         return SearchViewModelFactory(
             networkInfoStream,
@@ -460,7 +462,8 @@ class AppModule(private val application: Application) {
             getHomeGalleriesInteractor = homeGalleriesInteractor,
             remoteParamsUseCase = remoteParamsUseCase,
             luckyCartUseCase = luckyCartUseCase,
-            retailMediaUseCase = retailMediaUseCase
+            retailMediaUseCase = retailMediaUseCase,
+            onlinePreferences = onlinePreferences
         )
     }
 
@@ -639,7 +642,8 @@ class AppModule(private val application: Application) {
         storesManager: UserStoresManager,
         userSession: UserSession,
         tagContext: TagContext,
-        retailMediaUseCase: RetailMediaUseCase
+        retailMediaUseCase: RetailMediaUseCase,
+        onlinePreferences: OnlinePreferences
     ): ProductFamiliesViewModel {
         return ProductFamiliesViewModel(
             productCategoryRepository,
@@ -647,7 +651,8 @@ class AppModule(private val application: Application) {
             storesManager,
             userSession = userSession,
             tagContext = tagContext,
-            retailMediaUseCase = retailMediaUseCase
+            retailMediaUseCase = retailMediaUseCase,
+            onlinePreferences = onlinePreferences
         )
     }
 
@@ -1456,6 +1461,7 @@ class AppModule(private val application: Application) {
         )
     }
 
+    @Suppress("LongParameterList")
     @Provides
     fun provideHomeViewModel(
         shoppingCart: ShoppingCart,
@@ -1486,7 +1492,8 @@ class AppModule(private val application: Application) {
         incidentsUseCase: IncidentsUseCase,
         productSearchRepository: ProductSearchRepository,
         tagManager: TagManager,
-        getUniversesUseCase: GetUniversesUseCase
+        getUniversesUseCase: GetUniversesUseCase,
+        retailMediaUseCase: RetailMediaUseCase
     ): HomeViewModel {
         return HomeViewModel(
             shoppingCart = shoppingCart,
@@ -1517,7 +1524,8 @@ class AppModule(private val application: Application) {
             incidentsUseCase = incidentsUseCase,
             productSearchRepository = productSearchRepository,
             tagManager = tagManager,
-            getUniversesUseCase = getUniversesUseCase
+            getUniversesUseCase = getUniversesUseCase,
+            retailMediaUseCase = retailMediaUseCase
         )
     }
 

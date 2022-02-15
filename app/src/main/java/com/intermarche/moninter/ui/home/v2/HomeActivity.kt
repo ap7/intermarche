@@ -43,7 +43,11 @@ import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel.Listener
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
+import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
+import com.intermarche.moninter.ui.favourite.ListItemViewModel
+import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.goToScanActivity
 import com.intermarche.moninter.ui.home.HomeViewModel
@@ -83,6 +87,7 @@ import kotlinx.android.synthetic.main.home_activity.*
 import kotlinx.coroutines.flow.collect
 import timber.log.Timber
 
+@Suppress("TooManyFunctions")
 class HomeActivity :
     NavigableShoppingCartToolbarActivity(
         R.layout.home_activity,
@@ -93,7 +98,8 @@ class HomeActivity :
     Listener,
     HomeGalleryViewModel.Listener,
     StoFormatsListener,
-    QuantityPickerDialog.OnDialogInteractionListener {
+    QuantityPickerDialog.OnDialogInteractionListener,
+    ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback {
 
     override fun onQuantityItemPicked(
         product: Product,
@@ -176,21 +182,20 @@ class HomeActivity :
         lifecycle.addObserver(viewModel.homeGalleries)
         bindings.lifecycleOwner = this
         viewModel.goToUrl.observe(
-            this,
-            androidx.lifecycle.Observer { pair ->
-                pair?.let {
-                    it.second?.let {
-                        trackRemoteRowClick(it)
-                    }
-                    redirect(it.first)
+            this
+        ) { pair ->
+            pair?.let {
+                it.second?.let {
+                    trackRemoteRowClick(it)
                 }
+                redirect(it.first)
             }
-        )
-        viewModel.homeGalleries.onHomeGalleryLoaded.observe(this, {
+        }
+        viewModel.homeGalleries.onHomeGalleryLoaded.observe(this) {
             it?.homeGallery?.shops?.let { list ->
                 tagManager.sendGalleriesECom(this@HomeActivity, homeShop = list, from = HOME)
             }
-        })
+        }
         viewModel.goToProspectus.observe(
             this,
             Observer {
@@ -216,8 +221,11 @@ class HomeActivity :
                 openRedirectCriteo(optionValue, stoFormatOptionType)
             }
         )
+        viewModel.onAddToShoppingList.observe(this) { product ->
+            addToShoppingCartList(product)
+        }
 
-        viewModel.onAddToShoppingCart.observe(this, {
+        viewModel.onAddToShoppingCart.observe(this) {
             val model = it.first
             val stoFormat = it.second
             val isInCart = it.third
@@ -248,13 +256,12 @@ class HomeActivity :
                     stoFormat = stoFormat
                 )
             }
-        })
+        }
         viewModel.onShowProductDetails.observe(
             this,
             Observer {
                 val productItemViewModel = it.first
                 val stoFormat = it.second
-                tagManager.sendOpenProductCriteo(productItemViewModel.cellModel.product, stoFormat)
                 goTo(
                     ProductDetailsActivity.createIntent(
                         this@HomeActivity,
@@ -266,9 +273,9 @@ class HomeActivity :
             }
         )
 
-        viewModel.goToShop.observe(this, {
+        viewModel.goToShop.observe(this) {
             startActivity(ShopActivity.createIntent(this, it))
-        })
+        }
 
         viewModel.alertUserToConnect.observe(
             this,
@@ -670,5 +677,9 @@ class HomeActivity :
         }
         loadHeaderRemoteImage()
         swipeRefresh.isRefreshing = false
+    }
+
+    override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
+        displayConfirmationSnackBar(this, shoppingListItem)
     }
 }

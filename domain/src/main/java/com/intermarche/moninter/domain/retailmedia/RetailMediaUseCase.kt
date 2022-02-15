@@ -9,9 +9,16 @@ import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.empty
+import com.intermarche.moninter.utils.safeGet
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.rx2.await
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 
 class RetailMediaUseCase(
@@ -19,10 +26,55 @@ class RetailMediaUseCase(
     private val productSearchRepository: ProductSearchRepository,
     private val storesManager: UserStoresManager,
     private val shopRepository: ShopRepository,
-    private val uniqueIdGenerator: UniqueIdGenerator
+    private val uniqueIdGenerator: UniqueIdGenerator,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) {
     companion object {
         const val MIN_PRODUCT_AVAILABLE_IN_SHOP = 3
+    }
+
+    suspend fun fetchAdsQuadriptiqueHome(
+        retailMediaRequest: RetailMediaRequest,
+        storeId: String
+    ): Quadriptique? {
+        return withContext(backgroundDispatcher) {
+            val result = repository.fetchAds(retailMediaRequest).await()
+            result.safeGet()
+                ?.takeIf {
+                    it.retailMediaPlacement.template == TEMPLATE_RETAIL_MEDIA.QUADRIPTIQUE &&
+                        !it.brandImageUrl.isNullOrBlank()
+                }
+                ?.let { retailMediaAd ->
+                    Timber.e(retailMediaAd.toString())
+                    val shouldShowRedirectionJob = async {
+                        shouldShowShopRedirection(
+                            storeId,
+                            shopId = retailMediaAd.retailMediaPlacement.callToAction?.shopId
+                        ).await()
+                    }
+
+                    val listProduct =
+                        retailMediaAd.retailMediaPlacement.productsRetailMedia.map { productRetailMedia ->
+                            async(backgroundDispatcher) {
+                                productSearchRepository.getProductsDetails(
+                                    storeId,
+                                    productRetailMedia.productIds.map { it.toString() }
+                                ).onErrorReturnItem(emptyList()).await()
+                                    .firstOrNull { it.product.isAvailable }?.product
+                            }
+                        }.awaitAll().filterNotNull()
+
+                    val shouldShowRedirection = shouldShowRedirectionJob.await()
+                    listProduct.distinct().toList().takeIf { it.isNotEmpty() }?.let {
+                        Quadriptique(
+                            retailMediaAd,
+                            it,
+                            retailMediaAd.retailMediaPlacement.callToAction?.shopId,
+                            shouldShowRedirection
+                        )
+                    }
+                }
+        }
     }
 
     fun fetchAds(retailMediaRequest: List<RetailMediaRequest>): Observable<Optional<RetailMediaAdFormat>> {
@@ -49,17 +101,16 @@ class RetailMediaUseCase(
                                     shouldShowShopRedirection(
                                         store.id,
                                         shopId = retailMediaAd.retailMediaPlacement.callToAction?.shopId
-                                    ),
-                                    { product: Product, shouldShowShopRedirection ->
-                                        Optional(
-                                            Dyptique(
-                                                retailMediaAd,
-                                                product,
-                                                shouldShowShopRedirection
-                                            )
+                                    )
+                                ) { product: Product, shouldShowShopRedirection ->
+                                    Optional(
+                                        Dyptique(
+                                            retailMediaAd,
+                                            product,
+                                            shouldShowShopRedirection
                                         )
-                                    }
-                                )
+                                    )
+                                }
                         }.toObservable()
                     TEMPLATE_RETAIL_MEDIA.DISPLAY -> {
                         return@flatMap Observable.just(
@@ -74,6 +125,7 @@ class RetailMediaUseCase(
                             )
                         )
                     }
+                    else -> Observable.just(empty())
                 }
             }
     }

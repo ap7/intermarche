@@ -49,6 +49,7 @@ import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ResetAppDataUseCase
 import com.intermarche.moninter.domain.cart.CheckCartBeforeAuthUseCase
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
@@ -77,6 +78,7 @@ import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity.Companion.REQUEST_SHOW_SAV
 import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
@@ -173,7 +175,6 @@ abstract class BaseActivity(
 
     companion object {
         private const val SPLASH_DELAY: Long = 2
-        private const val REQUEST_SIGN_OUT = 3
         const val USABILLA_FRAME_TAG = "usabilla_frame_tag"
         var shouldShowDidomi: Boolean = false
         private val INTER_MARCHE_MESSENGER = Uri.parse("https://m.me/366230539391")
@@ -1145,4 +1146,15 @@ class MandatoryUpdateDialog : DialogFragment() {
 
 fun Activity.goToScanActivity(ecommerce: Boolean = true) {
     goTo(SearchBarCodeScannerActivity.createIntent(this, ecommerce))
+}
+
+fun BaseActivity.addToShoppingCartList(product: Product) {
+    tagManager.sendAddToSHoppingListInteractionEvent(
+        this,
+        product.idProduit
+    )
+    ChooseBetweenShoppingListsDialogFragment.newInstance(
+        product = product,
+        fragmentManager = supportFragmentManager
+    )
 }

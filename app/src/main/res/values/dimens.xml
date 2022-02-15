@@ -111,6 +111,7 @@
     <dimen name="stripes_consomieux">20dp</dimen>
     <dimen name="score_image_width">70dp</dimen>
     <dimen name="score_image_height">40dp</dimen>
+    <dimen name="dot_quadriptique_size">8dp</dimen>
 
 
 </resources>

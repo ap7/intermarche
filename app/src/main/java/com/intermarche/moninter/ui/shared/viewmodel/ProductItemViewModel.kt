@@ -50,6 +50,8 @@ open class ProductItemViewModel(
     val priceVisibility: ObservableBoolean = ObservableBoolean(false),
     val showSimilarProducts: Boolean = true,
     val isProductReplace: Boolean = false,
+    val isInQuadriptique: Boolean = false,
+    val invisibleFrancoScore: Boolean = false
 ) : AutobindedViewModel, BaseObservable() {
 
     // ================================================
@@ -61,9 +63,17 @@ open class ProductItemViewModel(
     var isProductInCart = ObservableBoolean(cellModel.quantity != 0)
     var quantityLabel: ObservableString = ObservableString(cellModel.quantityLabel)
     val regularPictoQuality: ObservableField<String?> =
-        ObservableField(cellModel.product.pictograms.firstOrNull { pictogram -> pictogram.idCategory == Product.Pictogram.CategoryType.QUALITY.id }?.imageUrl)
+        ObservableField(
+            cellModel.product.pictograms.firstOrNull { pictogram ->
+                pictogram.idCategory == Product.Pictogram.CategoryType.QUALITY.id
+            }?.imageUrl
+        )
     val regularPictoQualityLocalProducer: ObservableField<String?> =
-        ObservableField(cellModel.product.pictograms.firstOrNull { pictogram -> pictogram.idCategory == Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER.id }?.imageUrl)
+        ObservableField(
+            cellModel.product.pictograms.firstOrNull { pictogram ->
+                pictogram.idCategory == Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER.id
+            }?.imageUrl
+        )
     val numberOfRegularPictoGrams: ObservableInt =
         ObservableInt(
             cellModel.product.pictograms.filter {
@@ -95,9 +105,12 @@ open class ProductItemViewModel(
     val volume: String? = cellModel.product.toVolumeLabel()
     val hasVolume: Boolean? = !cellModel.product.toVolumeLabel().isNullOrEmpty()
     val conditioning: CharSequence = cellModel.product.conditioning ?: ""
-    val urlPicto1 = if (cellModel.pictogramsToQuickView.size > 0) cellModel.pictogramsToQuickView[0].imageUrl else ""
-    val urlPicto2 = if (cellModel.pictogramsToQuickView.size > 1) cellModel.pictogramsToQuickView[1].imageUrl else ""
-    val urlPicto3 = if (cellModel.pictogramsToQuickView.size > 2) cellModel.pictogramsToQuickView[2].imageUrl else ""
+    val urlPicto1 =
+        if (cellModel.pictogramsToQuickView.size > 0) cellModel.pictogramsToQuickView[0].imageUrl else ""
+    val urlPicto2 =
+        if (cellModel.pictogramsToQuickView.size > 1) cellModel.pictogramsToQuickView[1].imageUrl else ""
+    val urlPicto3 =
+        if (cellModel.pictogramsToQuickView.size > 2) cellModel.pictogramsToQuickView[2].imageUrl else ""
     val deliveryVisibility = cellModel.marketPlaceDelivery != null
     val mkpDelivery = cellModel.marketPlaceDelivery
     val mkpSellerVisibility = cellModel.marketPlaceSeller != null
@@ -110,7 +123,8 @@ open class ProductItemViewModel(
     val productScoreInnit = cellModel.product.getScoreInnit()
     val isCategoryVisible = cellModel.product.category?.isNotBlank() ?: false
     val isSimilarProductsAvailable =
-        !readOnly && !isAvailable && FeatureFlippingConfig.isPocEmerchEnabled() && showSimilarProducts && !mentionProspectusVisibility
+        !readOnly && !isAvailable && FeatureFlippingConfig.isPocEmerchEnabled() &&
+            showSimilarProducts && !mentionProspectusVisibility
     val isSimilarProductsLabelVisible = FeatureFlippingConfig.isSimilarProductsButtonLabelEnabled()
     val readOnlyQuantityVisible = readOnly
 
@@ -118,7 +132,10 @@ open class ProductItemViewModel(
         if (isProductReplace) R.drawable.ic_substitution else R.drawable.ic_cart_add
     val textColorRes = R.color.grey900
     var isAddToShoppingListVisible =
-        ObservableBoolean(!cellModel.product.isMarketPlace && isUserConnected && !isProductReplace && cellModel.product.idProduit.isNotBlank())
+        ObservableBoolean(
+            !cellModel.product.isMarketPlace && isUserConnected &&
+                !isProductReplace && cellModel.product.idProduit.isNotBlank()
+        )
 
     init {
         countDownTimerFlashSale = cellModel.product.benefits.firstOrNull()?.let {
@@ -150,7 +167,10 @@ open class ProductItemViewModel(
     }
 
     fun updateShoppingListAvailability(ecommerce: Boolean) {
-        isAddToShoppingListVisible.set(ecommerce && !cellModel.product.isMarketPlace && isUserConnected && !isProductReplace && cellModel.product.idProduit.isNotBlank())
+        isAddToShoppingListVisible.set(
+            ecommerce && !cellModel.product.isMarketPlace &&
+                isUserConnected && !isProductReplace && cellModel.product.idProduit.isNotBlank()
+        )
     }
 
     fun onCheckedChanged(checked: Boolean) {

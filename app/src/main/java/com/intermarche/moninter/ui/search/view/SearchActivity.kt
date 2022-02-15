@@ -37,12 +37,13 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.criteo.ButterflyViewModel
 import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
-import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
@@ -67,10 +68,10 @@ import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig
 import com.intermarche.moninter.ui.shared.views.product.ButterFlyModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.ui.shared.views.product.DyptiqueListener
 import com.intermarche.moninter.ui.shared.views.product.DyptiqueViewModel
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
+import com.intermarche.moninter.ui.shared.views.product.RetailFormatRedirectionListener
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersComponent
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
@@ -349,14 +350,7 @@ class SearchActivity :
             }
 
             override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
-                tagManager.sendAddToSHoppingListInteractionEvent(
-                    this@SearchActivity,
-                    product.idProduit
-                )
-                ChooseBetweenShoppingListsDialogFragment.newInstance(
-                    product = product,
-                    fragmentManager = supportFragmentManager
-                )
+                addToShoppingCartList(product = product)
             }
 
             override fun onRecommendationClick(product: Product) {
@@ -545,12 +539,9 @@ class SearchActivity :
                             dyptique = retailFormat,
                             shoppingCart = viewModel.shoppingCart,
                             androidResources = AndroidResources(this),
-                            isUserConnected = viewModel.userSession.isSignedIn(),
-                            dyptiqueListener = object : DyptiqueListener {
-                                override fun onRedirectionClicked(shopId: String) {
-                                    handleShopRedirection(shopId)
-                                }
-
+                            onlinePreferences = viewModel.onlinePreferences,
+                            productListener = object :
+                                FavouriteProductsViewModel.ProductRegularListener {
                                 override fun onShoppingCartClick(
                                     model: CellProductModel,
                                     stoFormat: StoFormat?
@@ -585,6 +576,12 @@ class SearchActivity :
                                         productCellLayout,
                                         null
                                     )
+                                }
+                            },
+                            retailFormatRedirectionListener = object :
+                                RetailFormatRedirectionListener {
+                                override fun onRedirectionClicked(shopId: String) {
+                                    handleShopRedirection(shopId)
                                 }
                             },
                             tagManager = tagManager
@@ -926,11 +923,7 @@ class SearchActivity :
     }
 
     override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
-        tagManager.sendAddToSHoppingListInteractionEvent(this, product.idProduit)
-        ChooseBetweenShoppingListsDialogFragment.newInstance(
-            product = product,
-            fragmentManager = supportFragmentManager
-        )
+        addToShoppingCartList(product)
     }
 
     override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {

@@ -59,7 +59,7 @@
             <View
                 android:id="@+id/score_border"
                 resolveScoreBorderColor="@{model.productScoreInnit}"
-                visible="@{model.productScoreInnit!=null}"
+                visible="@{model.productScoreInnit!=null &amp;&amp; !model.isInQuadriptique}"
                 android:layout_width="4dp"
                 android:layout_height="match_parent" />
 
@@ -418,6 +418,7 @@
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/score_container"
                     visible="@{model.productScoreInnit!=null}"
+                    whenNotVisible='@{model.isInQuadriptique?"invisible":"gone"}'
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_4dp"
@@ -546,7 +547,9 @@
                     app:layout_constraintStart_toEndOf="@+id/check_deleteFromList"
                     app:layout_constraintTop_toBottomOf="@+id/search_result_product_category"
                     imageUrl="@{model.francoScoreImageUrl}"
-                    visible="@{model.francoScoreVisibility}" />
+                    visible="@{model.francoScoreVisibility}"
+                    whenNotVisible='@{model.invisibleFrancoScore?"invisible":"gone"}' />
+
             </androidx.constraintlayout.widget.ConstraintLayout>
 
         </LinearLayout>

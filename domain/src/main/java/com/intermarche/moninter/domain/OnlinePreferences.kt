@@ -17,7 +17,7 @@ interface OnlinePreferences {
 
     fun saveAccount(account: Account)
     fun getAccount(): Account?
-    fun observeAccount(): Observable<Optional<Account>>
+    fun observeAccount(distinctUntilChange: Boolean = true): Observable<Optional<Account>>
     fun removeAccount()
     fun containsAccount(): Boolean
 

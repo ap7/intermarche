@@ -84,7 +84,8 @@ class RetailMediaRepositoryTest {
                         clickTrackers = listOf(
                             "https://ad.doubleclick.net/ddm/clk/519154606;326969326;s?monintermarche://intermarche.com/boutique/3919",
                             "https://fra1-ib.adnxs.com/click?mpmZmZmZuT-amZmZmZm5PwAAAAAAAOA_mpmZmZmZuT-amZmZmZm5Pwvd0-3zoLEmFRCYP45oEWOU_O9hAAAAAOeMbQEQIQAAECEAAAIAAAAwVyUU6fclAAAAAABVU0QAVVNEAAEAAQAYKwAAAAABAQQCAAAAALYAmSUhtwAAAAA./bcr=AAAAAAAA8D8=/cnd=%210xVnawiy69YYELCulaEBGOnvlwEgBCgAMZqZmZmZmbk_OglGUkExOjUzMTBAuy1JAAAAAAAA8D9RAAAAAAAAAABZAAAAAAAAAABhAAAAAAAAAABpAAAAAAAAAABxAAAAAAAAAAB4AIkBAAAAAAAA8D8./cca=ODQ2NCNGUkExOjUzMTA=/bn=93124/"
-                        )
+                        ),
+                        title = null
                     )
                 }
             }
@@ -146,7 +147,8 @@ class RetailMediaRepositoryTest {
 
                         ),
                         bannerImageUrl = "https://crcdn01.adnxs-simple.com/creative/p/8464/2022/1/19/31070177/141fc119-b851-4d4d-9c17-b9fef5db5b0c.jpg",
-                        brandImageUrl = null
+                        brandImageUrl = null,
+                        title = "NATIVE_ITM_DIPTYQUE"
                     )
                 }
             }
@@ -203,7 +205,8 @@ class RetailMediaRepositoryTest {
                         ),
                         clickTrackers = null,
                         bannerImageUrl = "https://crcdn01.adnxs-simple.com/creative/p/8464/2022/1/19/31070177/141fc119-b851-4d4d-9c17-b9fef5db5b0c.jpg",
-                        brandImageUrl = null
+                        brandImageUrl = null,
+                        title = "ITM - APPMOBILE - DIPTYQUE NATIVE"
                     )
                 }
             }

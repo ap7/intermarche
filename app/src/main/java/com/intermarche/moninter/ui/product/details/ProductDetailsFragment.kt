@@ -29,8 +29,8 @@ import com.intermarche.moninter.system.SMART_CONSO_RECAP_PATH
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
+import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
-import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.product.EcoscoreExplanationDialogFragment
 import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
@@ -423,7 +423,7 @@ open class ProductDetailsFragment : BaseFragment() {
         viewModel.onAddToShoppingListClick.observe(
             viewLifecycleOwner,
             Observer { params ->
-                activity?.let { context ->
+                (activity as? BaseActivity)?.let { context ->
                     params?.let {
                         tagManager.sendAddToCartECom(
                             it.product,
@@ -434,14 +434,7 @@ open class ProductDetailsFragment : BaseFragment() {
                             isInDetails = true,
                             productNutrition = it.productNutrition
                         )
-                        tagManager.sendAddToSHoppingListInteractionEvent(
-                            context,
-                            it.product.idProduit
-                        )
-                        ChooseBetweenShoppingListsDialogFragment.newInstance(
-                            product = it.product,
-                            fragmentManager = context.supportFragmentManager
-                        )
+                        context.addToShoppingCartList(it.product)
                     }
                 }
             }

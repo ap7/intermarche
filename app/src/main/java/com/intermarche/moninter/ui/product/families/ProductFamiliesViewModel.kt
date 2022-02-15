@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.product.families
 
 import androidx.lifecycle.MediatorLiveData
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -18,14 +19,15 @@ import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
-
+@Suppress("LongParameterList")
 class ProductFamiliesViewModel(
     private val repository: ProductCategoryRepository,
     override val shoppingCart: ShoppingCart,
     private val storesManager: UserStoresManager,
     userSession: UserSession,
     tagContext: TagContext,
-    private val retailMediaUseCase: RetailMediaUseCase
+    private val retailMediaUseCase: RetailMediaUseCase,
+    val onlinePreferences: OnlinePreferences
 ) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
 
     val currentCategoryProductsCount = MediatorLiveData<Pair<Int, Int>>()

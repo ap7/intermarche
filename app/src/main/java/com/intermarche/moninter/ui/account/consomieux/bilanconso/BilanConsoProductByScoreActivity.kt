@@ -13,7 +13,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.consomieux.BilanConsoDateSelected
-import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
+import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
@@ -108,14 +108,7 @@ class BilanConsoProductByScoreActivity :
                     )
                 }
                 CellProductActions.SHOPPING_LIST -> {
-                    tagManager.sendAddToSHoppingListInteractionEvent(
-                        this@BilanConsoProductByScoreActivity,
-                        cellProductModel.product.idProduit
-                    )
-                    ChooseBetweenShoppingListsDialogFragment.newInstance(
-                        product = cellProductModel.product,
-                        fragmentManager = supportFragmentManager
-                    )
+                    addToShoppingCartList(cellProductModel.product)
                 }
                 CellProductActions.ALTERNATIVES -> {
                     if (FeatureFlippingConfig.isListeDesAlternatifsConsomieuxEnabled()) {

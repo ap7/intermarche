@@ -263,7 +263,16 @@ class ProductListAdapter(
     }
 
     override fun getItemViewType(position: Int): Int {
-        return getItem(position = position).viewType.ordinal
+        return when (getItem(position)) {
+            is CellProductModel -> ViewType.PRODUCT.ordinal
+            is ButterFlyModel -> ViewType.BUTTERFLY.ordinal
+            is LuckyCartBannerModel -> ViewType.LUCKY_CART.ordinal
+            is AlcoholBannerModel -> ViewType.ALCOHOL_BANNER.ordinal
+            is DyptiqueViewModel -> ViewType.DYPTIQUE.ordinal
+            is DisplayViewModel -> ViewType.DISPLAY.ordinal
+
+            else -> -1
+        }
     }
 
     private fun getItem(position: Int): ItemListModels {

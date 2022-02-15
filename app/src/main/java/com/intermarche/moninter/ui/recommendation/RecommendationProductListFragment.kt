@@ -9,12 +9,12 @@ import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
 import com.intermarche.moninter.databinding.FragmentRecommendationProductListBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.recommendation.RecommendationScope
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
-import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
+import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
@@ -167,25 +167,9 @@ class RecommendationProductListFragment : BaseFragment() {
         viewModel.onAddToShoppingListClick.observe(
             viewLifecycleOwner,
             Observer { params ->
-                activity?.let { context ->
+                (activity as? BaseActivity)?.let { context ->
                     params?.let {
-                        tagManager.sendAddToCartECom(
-                            it.product,
-                            context,
-                            1,
-                            0,
-                            form = SHOPPING_LIST,
-                            isInDetails = true,
-                            productNutrition = it.productNutrition
-                        )
-                        tagManager.sendAddToSHoppingListInteractionEvent(
-                            context,
-                            it.product.idProduit
-                        )
-                        ChooseBetweenShoppingListsDialogFragment.newInstance(
-                            product = it.product,
-                            fragmentManager = context.supportFragmentManager
-                        )
+                        context.addToShoppingCartList(it.product)
                     }
                 }
             }

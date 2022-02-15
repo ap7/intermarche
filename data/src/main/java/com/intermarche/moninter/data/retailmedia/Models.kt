@@ -138,12 +138,12 @@ fun ProductRetailMediaJson.toDomain(): ProductRetailMedia? {
 
 fun RetailMediaPlacementJson.toDomain(): RetailMediaPlacement? {
     if (template == null || content == null) return null
-    val productRetailMediaList = this.content?.productsRetailMedia?.mapNotNull { it.toDomain() }
+    val productRetailMediaList = this.content.productsRetailMedia?.mapNotNull { it.toDomain() }
     if (productRetailMediaList.isNullOrEmpty() && template == TEMPLATE_RETAIL_MEDIA.DIPTIQUE) return null
     return RetailMediaPlacement(
         template = template,
         productsRetailMedia = productRetailMediaList ?: emptyList(),
-        borderColor = content?.borderColor,
-        callToAction = this.content?.callToAction?.toDomain()
+        borderColor = content.borderColor,
+        callToAction = this.content.callToAction?.toDomain(),
     )
 }

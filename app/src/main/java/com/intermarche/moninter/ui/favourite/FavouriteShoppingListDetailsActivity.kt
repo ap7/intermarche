@@ -17,6 +17,7 @@ import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
+import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavouriteProductsListener
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ListDetailsListener
@@ -261,11 +262,7 @@ class FavouriteShoppingListDetailsActivity :
     }
 
     override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
-        tagManager.sendAddToSHoppingListInteractionEvent(this, product.idProduit)
-        ChooseBetweenShoppingListsDialogFragment.newInstance(
-            product = product,
-            fragmentManager = supportFragmentManager
-        )
+        addToShoppingCartList(product)
     }
 
     override fun onRecommendationClick(product: Product) {

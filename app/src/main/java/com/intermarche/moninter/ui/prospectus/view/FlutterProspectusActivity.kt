@@ -18,7 +18,7 @@ import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
-import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
+import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
@@ -202,10 +202,7 @@ class FlutterProspectusActivity :
                     ADD_TO_SHOPPING_LIST -> {
                         call.argument<String>(ARGUMENT_EAN13)?.let {
                             viewModel.getProductByEan(it)?.let {
-                                ChooseBetweenShoppingListsDialogFragment.newInstance(
-                                    product = it,
-                                    fragmentManager = supportFragmentManager
-                                )
+                                addToShoppingCartList(it)
                             }
                         }
                     }

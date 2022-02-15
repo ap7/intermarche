@@ -100,9 +100,11 @@ class IntermarcheOnlinePreferences(
         }
     }
 
-    override fun observeAccount(): Observable<Optional<Account>> = accountObservable
-        .startWith(Observable.just(Optional(getAccount())))
-        .distinctUntilChanged()
+    override fun observeAccount(distinctUntilChange: Boolean): Observable<Optional<Account>> {
+        val observable = accountObservable
+            .startWith(Observable.just(Optional(getAccount())))
+        return if (distinctUntilChange) observable.distinctUntilChanged() else observable
+    }
 
     private fun signOut() {
         removeAccount()

@@ -17,12 +17,20 @@ data class Dyptique(
     val shouldShowShopRedirection: Boolean
 ) : RetailMediaAdFormat(retailMediaAd)
 
+data class Quadriptique(
+    override val retailMediaAd: RetailMediaAd,
+    val products: List<Product>,
+    val shopId: String?,
+    val shouldShowShopRedirection: Boolean
+) : RetailMediaAdFormat(retailMediaAd)
+
 data class RetailMediaAd(
     val brandImageUrl: String?,
     val bannerImageUrl: String?,
     val impressionTrackers: List<String>?,
     val clickTrackers: List<String>?,
-    val retailMediaPlacement: RetailMediaPlacement
+    val retailMediaPlacement: RetailMediaPlacement,
+    val title: String? = null
 )
 
 data class RetailMediaPlacement(
@@ -53,5 +61,8 @@ enum class TEMPLATE_RETAIL_MEDIA {
     DIPTIQUE,
 
     @SerializedName("NATIVE_ITM_TUILE_DISPLAY")
-    DISPLAY
+    DISPLAY,
+
+    @SerializedName("NATIVE_ITM_QUADRIPTYQUE")
+    QUADRIPTIQUE
 }

@@ -9,7 +9,7 @@ import com.intermarche.moninter.databinding.QuickShoppingActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
-import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
+import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.favourite.FavouriteShoppingListDetailsActivity
 import com.intermarche.moninter.ui.favourite.ShoppingListEditTextDialogFragment
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -114,14 +114,7 @@ class QuickShoppingActivity :
                     )
                 }
                 CellProductActions.SHOPPING_LIST -> {
-                    tagManager.sendAddToSHoppingListInteractionEvent(
-                        this@QuickShoppingActivity,
-                        cellProductModel.product.idProduit
-                    )
-                    ChooseBetweenShoppingListsDialogFragment.newInstance(
-                        product = cellProductModel.product,
-                        fragmentManager = supportFragmentManager
-                    )
+                    addToShoppingCartList(cellProductModel.product)
                 }
                 CellProductActions.ADD_CART -> {
                     addToShoppingCart(

@@ -12,6 +12,7 @@ import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.viewModelScope
 import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.models.StoFormat
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
@@ -59,6 +60,8 @@ import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
 import com.intermarche.moninter.domain.remoteconfig.TEMPLATE_HOME_ROW
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
+import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
+import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.store.Store
@@ -102,11 +105,15 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.SearchType
 import com.intermarche.moninter.ui.shared.logic.observeSearchType
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig.QUADRIPTIQUE_HOME_POSITION
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
+import com.intermarche.moninter.ui.shared.views.product.RetailFormatRedirectionListener
 import com.intermarche.moninter.ui.toState
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.empty
+import com.intermarche.moninter.utils.safeGet
 import io.reactivex.Completable
 import io.reactivex.Maybe
 import io.reactivex.Observable
@@ -123,12 +130,17 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.rx2.asFlow
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
 private const val DaysInWeek = 7L
 
+@Suppress("LongParameterList", "LargeClass", "TooManyFunctions")
 class HomeViewModel(
     shoppingCart: ShoppingCart,
     private val userProfile: UserProfile,
@@ -159,8 +171,11 @@ class HomeViewModel(
     val incidentsUseCase: IncidentsUseCase,
     val productSearchRepository: ProductSearchRepository,
     val tagManager: TagManager,
+    val retailMediaUseCase: RetailMediaUseCase
 ) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase),
-    LifecycleObserver {
+    LifecycleObserver,
+    ProductRegularListener,
+    RetailFormatRedirectionListener {
 
     val viewModelItems: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
     val disposables = CompositeDisposable()
@@ -171,6 +186,7 @@ class HomeViewModel(
         MutableLiveData()
     val onShowProductDetails: MutableLiveData<Pair<ProductItemViewModel, StoFormat?>> =
         MutableLiveData()
+    val onAddToShoppingList: MutableLiveData<Product> = MutableLiveData()
     val goToADOption: MutableLiveData<Pair<String, StoFormatOptionType>> = MutableLiveData()
     val goToUrl: MutableLiveData<Pair<Uri, String?>> = MutableLiveData()
     val goToShop: MutableLiveData<String> = MutableLiveData()
@@ -192,6 +208,7 @@ class HomeViewModel(
         )
     }
 
+    var quadriptiqueViewModel: QuadriptiqueViewModel? = null
     val searchTextMode: ObservableBoolean = ObservableBoolean(false)
     val scanOnly: ObservableBoolean = ObservableBoolean(false)
     val searchAvailable: ObservableBoolean = ObservableBoolean(false)
@@ -346,7 +363,8 @@ class HomeViewModel(
     }
 
     sealed class SingleEvent {
-        data class TagStickersBalance(val sitckersBalance: List<LoyaltyState.StickersBalance>) : SingleEvent()
+        data class TagStickersBalance(val sitckersBalance: List<LoyaltyState.StickersBalance>) :
+            SingleEvent()
     }
 
     private val _singleEvent = MutableSharedFlow<SingleEvent>()
@@ -462,11 +480,10 @@ class HomeViewModel(
     val loyaltyLastOrderZip = Observable.zip(
         lastOrderMaybe,
         loyaltyMaybe,
-        remoteParamsUseCase.getRemoteNumberVisitToBonus().toObservable(),
-        { uiPendingOrder: Optional<UiLastOrder>, loyaltyState: LoyaltyState?, nbToBonus: Int ->
-            Triple(uiPendingOrder, loyaltyState, nbToBonus)
-        }
-    ).doOnNext {
+        remoteParamsUseCase.getRemoteNumberVisitToBonus().toObservable()
+    ) { uiPendingOrder: Optional<UiLastOrder>, loyaltyState: LoyaltyState?, nbToBonus: Int ->
+        Triple(uiPendingOrder, loyaltyState, nbToBonus)
+    }.doOnNext {
         val lastOrder = it.first
         val loyaltyState = it.second
         loyaltyHomeViewModel.numberVisitToBonus = it.third
@@ -569,7 +586,11 @@ class HomeViewModel(
                     TEMPLATE_HOME_ROW.CARD.value -> {
                         HomeRemoteCardViewModel(it, remoteAssetsRepo, { uri ->
                             if (it.removeOnClick) {
-                                viewModelItems.removeAll { viewModel -> viewModel is HomeRemoteCardViewModel && viewModel.remoteRowModel.id == it.id }
+                                viewModelItems.removeAll { viewModel ->
+                                    viewModel is
+                                    HomeRemoteCardViewModel &&
+                                        viewModel.remoteRowModel.id == it.id
+                                }
                                 hideHomeRemoteItem(id = it.id)
                             }
                             goToUrl.value = Pair(uri, it.eventName)
@@ -633,6 +654,7 @@ class HomeViewModel(
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
+    @Suppress("ComplexMethod", "LongMethod")
     fun onCreate() {
         disposables += observeStore().flatMap {
             if (it is StorePresent) observeTgt(it.store.id) else Observable.error(
@@ -656,14 +678,59 @@ class HomeViewModel(
                 homeGalleries
             )
             val ordinateItems = mutableListOf<AutobindedViewModel>()
+
             HomeCustomisation.items.forEach { item ->
                 localViewItems.firstOrNull { it.keyCustomisation == item }?.let {
                     ordinateItems.add(it)
                 }
             }
-            ordinateItems.add(4, flagshipViewModel)
             if (!viewModelItems.isEmpty()) viewModelItems.clear()
             viewModelItems.addAll(ordinateItems)
+            if (FeatureFlippingConfig.isQuadriptiqueHelenaEnabled()) {
+                viewModelScope.launch {
+                    storesManager.observeStoreStatusSafe()
+                        .distinctUntilChanged()
+                        .asFlow()
+                        .flowOn(Dispatchers.IO)
+                        .conflate()
+                        .collect {
+                            val storeStatus = it.safeGet()
+                            if (storeStatus != null && storeStatus.store.eCommerceIsAvailable()) {
+                                val quadriptique = retailMediaUseCase.fetchAdsQuadriptiqueHome(
+                                    RetailMediaRequest(
+                                        placementID =
+                                        if (BuildConfig.DEBUG) BannerConfig.HOME_PLACEMENT_ID_DEBUG
+                                        else BannerConfig.HOME_PLACEMENT_ID_RELEASE
+                                    ),
+                                    storeStatus.store.id
+                                )
+                                quadriptique?.let {
+                                    quadriptiqueViewModel = QuadriptiqueViewModel(
+                                        quadriptique = quadriptique,
+                                        shoppingCart,
+                                        productListener = this@HomeViewModel,
+                                        onlinePreferences = onlinePreferences,
+                                        androidResources = androidResources,
+                                        tagManager = tagManager,
+                                        retailFormatRedirectionListener = this@HomeViewModel
+                                    )
+                                    viewModelItems.removeAll { viewModel -> viewModel is QuadriptiqueViewModel }
+                                    if (viewModelItems.size >= QUADRIPTIQUE_HOME_POSITION + 1) {
+                                        viewModelItems.add(
+                                            QUADRIPTIQUE_HOME_POSITION,
+                                            quadriptiqueViewModel
+                                        )
+                                    } else {
+                                        viewModelItems.add(quadriptiqueViewModel)
+                                    }
+                                }
+                            } else {
+                                viewModelItems.removeAll { viewModel -> viewModel is QuadriptiqueViewModel }
+                            }
+                        }
+                }
+            }
+
             homeGalleries.loadGalleries()
             homeUniversesViewModel.setHomeUniverse(onSuccessHomeGalleries = {
                 homeGalleries.onSuccess(it)
@@ -766,6 +833,35 @@ class HomeViewModel(
         disposables.clear()
         remoteEditoDisposables.clear()
         luckyCartCompositeDisposable.clear()
+        quadriptiqueViewModel?.dispose()
+    }
+
+    override fun onRedirectionClicked(shopId: String) {
+        goToShop.value = shopId
+    }
+
+    override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
+        onAddToShoppingCart.value = Triple(model, stoFormat, false)
+    }
+
+    override fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?) {
+        onAddToShoppingCart.value = Triple(model, stoFormat, true)
+    }
+
+    override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
+        onAddToShoppingList.value = product
+    }
+
+    override fun onRecommendationClick(product: Product) {
+        // nothing to do
+    }
+
+    override fun onShowDetails(
+        productItemViewModel: ProductItemViewModel,
+        productCellLayout: ViewGroup,
+        stoFormat: StoFormat?
+    ) {
+        onShowProductDetails.value = Pair(productItemViewModel, stoFormat)
     }
 }
 

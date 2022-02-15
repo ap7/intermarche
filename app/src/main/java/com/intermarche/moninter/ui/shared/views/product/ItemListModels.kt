@@ -7,16 +7,16 @@ import com.intermarche.moninter.ui.criteo.StoButtonContentModel
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 
-sealed class ItemListModels(val viewType: ProductListAdapter.ViewType)
-object AlcoholBannerModel : ItemListModels(viewType = ProductListAdapter.ViewType.ALCOHOL_BANNER)
-object LuckyCartBannerModel : ItemListModels(viewType = ProductListAdapter.ViewType.LUCKY_CART)
+interface ItemListModels
+object AlcoholBannerModel : ItemListModels
+object LuckyCartBannerModel : ItemListModels
 data class DisplayViewModel(val displayFormat: DisplayFormat) :
-    ItemListModels(ProductListAdapter.ViewType.DISPLAY)
+    ItemListModels
 
 data class ButterFlyModel(
     val stoButterfly: StoButterfly,
     val buttonsButterfly: List<StoButtonContentModel>
-) : ItemListModels(ProductListAdapter.ViewType.BUTTERFLY)
+) : ItemListModels
 
 data class CellProductModel(
     val product: Product,
@@ -34,7 +34,7 @@ data class CellProductModel(
     val marketPlaceSeller: String?,
     val offerId: String? = null,
     val marketPlaceDelivery: String?
-) : ItemListModels(ProductListAdapter.ViewType.PRODUCT) {
+) : ItemListModels {
 
     override fun equals(other: Any?): Boolean {
         if (other == null || other !is CellProductModel) return false

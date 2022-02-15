@@ -214,7 +214,8 @@ class HomeViewModelTest {
             incidentsUseCase = incidentsUseCase,
             tagManager = mock(),
             getUniversesUseCase = mock(),
-            productSearchRepository = mock()
+            productSearchRepository = mock(),
+            retailMediaUseCase = mock()
         )
     }
 

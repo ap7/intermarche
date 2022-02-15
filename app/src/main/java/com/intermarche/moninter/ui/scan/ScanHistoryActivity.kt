@@ -8,7 +8,7 @@ import com.intermarche.moninter.databinding.GenericActivityComposeBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
-import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
+import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
@@ -89,14 +89,7 @@ class ScanHistoryActivity :
                     )
                 }
                 CellProductActions.SHOPPING_LIST -> {
-                    tagManager.sendAddToSHoppingListInteractionEvent(
-                        this@ScanHistoryActivity,
-                        cellProductModel.product.idProduit
-                    )
-                    ChooseBetweenShoppingListsDialogFragment.newInstance(
-                        product = cellProductModel.product,
-                        fragmentManager = supportFragmentManager
-                    )
+                    addToShoppingCartList(cellProductModel.product)
                 }
                 CellProductActions.ADD_CART -> {
                     addToShoppingCart(

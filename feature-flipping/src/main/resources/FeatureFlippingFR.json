@@ -359,6 +359,11 @@
       "name": "dmp",
       "description": "",
       "isEnabled": true
+    },
+    {
+      "id": "quadriptique_helena",
+      "name": "Quadriptique Helena",
+      "isEnabled": true
     }
   ]
 }

@@ -10,7 +10,7 @@ interface ShopRepository : BaseProductListRepository {
     fun getShop(
         storeId: String,
         shopId: String,
-        imageUrl: String?,
+        imageUrl: String? = null,
         forceLoad: Boolean = false
     ): Single<Shop>
 

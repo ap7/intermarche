@@ -52,7 +52,8 @@ class ProductFamiliesViewModelTest {
             storesManager,
             userSession = mock(),
             tagContext = mock(),
-            mock()
+            mock(),
+            onlinePreferences = mock()
         )
     }
 

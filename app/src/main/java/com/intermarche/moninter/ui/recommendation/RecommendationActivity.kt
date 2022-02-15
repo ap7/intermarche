@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.recommendation.RecommendationScope.PRODUC
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
+import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.cart.view.ProductReplacementLegacyFragment
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
@@ -101,11 +102,7 @@ class RecommendationActivity :
         toolbar?.setNavigationOnClickListener { finish() }
 
         viewModel.addToShoppingListLiveData.observe(this) {
-            tagManager.sendAddToSHoppingListInteractionEvent(this, productUnavailable.idProduit)
-            ChooseBetweenShoppingListsDialogFragment.newInstance(
-                product = productUnavailable,
-                fragmentManager = supportFragmentManager
-            )
+            addToShoppingCartList(productUnavailable)
         }
     }
 

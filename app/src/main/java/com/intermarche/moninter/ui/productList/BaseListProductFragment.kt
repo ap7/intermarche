@@ -19,10 +19,11 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
+import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
-import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
@@ -257,13 +258,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
     }
 
     override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
-        requireActivity().let {
-            tagManager.sendAddToSHoppingListInteractionEvent(it, product.idProduit)
-        }
-        ChooseBetweenShoppingListsDialogFragment.newInstance(
-            product = product,
-            fragmentManager = childFragmentManager
-        )
+        (activity as? BaseActivity)?.addToShoppingCartList(product = product)
     }
 
     override fun onNextPageRequested() {

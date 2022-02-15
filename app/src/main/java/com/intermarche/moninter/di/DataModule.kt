@@ -335,7 +335,7 @@ class DataModule {
             File(pathName),
             BuildConfig.VERSION_CODE,
             3,
-            1 * 1024 * 1024 // 1Mo maximum (for all persisted data)
+            (1 * 1024 * 1024).toLong() // 1Mo maximum (for all persisted data)
         )
     }
 
@@ -713,7 +713,7 @@ class DataModule {
                 File(pathName),
                 BuildConfig.VERSION_CODE,
                 3,
-                8 * 1024 * 1024 // 1Mo maximum (for all persisted data)
+                (8 * 1024 * 1024).toLong() // 1Mo maximum (for all persisted data)
             ),
             defaultTtl = TTL.expiringTomorrow()
 

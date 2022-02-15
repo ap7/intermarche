@@ -7,6 +7,7 @@ import com.intermarche.moninter.core.product.addPage
 import com.intermarche.moninter.domain.BuildConfig
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
@@ -43,6 +44,7 @@ import kotlin.math.max
 import kotlin.properties.Delegates
 import timber.log.Timber
 
+@Suppress("LongParameterList")
 class SearchViewModelFactory(
     private val networkInfoStream: NetworkInfoStream,
     private val productSearchRepository: ProductSearchRepository,
@@ -56,7 +58,8 @@ class SearchViewModelFactory(
     private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
     private val remoteParamsUseCase: RemoteParamsUseCase,
     private val luckyCartUseCase: LuckyCartUseCase,
-    private val retailMediaUseCase: RetailMediaUseCase
+    private val retailMediaUseCase: RetailMediaUseCase,
+    private val onlinePreferences: OnlinePreferences
 ) {
     fun supply(): SearchViewModel {
         return SearchViewModel(
@@ -73,11 +76,13 @@ class SearchViewModelFactory(
             modeFilter = SEARCH,
             remoteParamsUseCase = remoteParamsUseCase,
             luckyCartUseCase = luckyCartUseCase,
-            retailMediaUseCase = retailMediaUseCase
+            retailMediaUseCase = retailMediaUseCase,
+            onlinePreferences = onlinePreferences
         )
     }
 }
 
+@Suppress("LongParameterList")
 class SearchViewModel(
     private val networkInfoStream: NetworkInfoStream,
     private val productSearchRepository: ProductSearchRepository,
@@ -92,7 +97,8 @@ class SearchViewModel(
     override val remoteParamsUseCase: RemoteParamsUseCase,
     modeFilter: Mode,
     luckyCartUseCase: LuckyCartUseCase,
-    private val retailMediaUseCase: RetailMediaUseCase
+    private val retailMediaUseCase: RetailMediaUseCase,
+    val onlinePreferences: OnlinePreferences
 ) : BaseViewModelProductList<Any?>(
     productListRepository = productSearchRepository,
     shoppingCart = shoppingCart,

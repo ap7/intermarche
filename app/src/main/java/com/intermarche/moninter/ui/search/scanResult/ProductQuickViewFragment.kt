@@ -27,7 +27,7 @@ import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModel
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
-import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
+import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.handleSearchType
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROSPECTUS
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -291,7 +291,7 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
         viewModel.onAddToShoppingListClick.observe(
             viewLifecycleOwner,
             Observer { params ->
-                activity?.let { context ->
+                (activity as? BaseActivity)?.let { context ->
                     params?.let {
                         tagManager.sendAddToCartECom(
                             it.product,
@@ -302,14 +302,7 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                             isInDetails = true,
                             productNutrition = it.productNutrition
                         )
-                        tagManager.sendAddToSHoppingListInteractionEvent(
-                            context,
-                            it.product.idProduit
-                        )
-                        ChooseBetweenShoppingListsDialogFragment.newInstance(
-                            product = it.product,
-                            fragmentManager = context.supportFragmentManager
-                        )
+                        context.addToShoppingCartList(it.product)
                     }
                 }
             }

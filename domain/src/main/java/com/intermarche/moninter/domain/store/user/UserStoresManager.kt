@@ -45,6 +45,23 @@ class UserStoresManager(
                     }
             }
 
+    fun observeStoreStatusSafe(
+        forceLoad: Boolean = false,
+        updateStoreInfo: Boolean = false
+    ): Observable<Optional<StorePresent>> {
+        return Observables.combineLatest(onlinePreferences.observeAccount(), onNewLocalStorage)
+            .flatMapSingle { (optAccount, _) ->
+                getStoreStatus(optAccount.value, forceLoad, updateStoreInfo)
+                    .map {
+                        if (it is StorePresent) Optional(it) else empty()
+                    }
+                    .onErrorReturn {
+                        Timber.e(it.toString())
+                        empty()
+                    }
+            }
+    }
+
     fun getStoreOrError(forceLoad: Boolean = false): Single<Store> =
         getStoreStatus(onlinePreferences.getAccount(), forceLoad).flatMap { status ->
             when (status) {

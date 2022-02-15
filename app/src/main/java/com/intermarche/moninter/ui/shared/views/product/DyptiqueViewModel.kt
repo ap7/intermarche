@@ -10,21 +10,20 @@ import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.domain.cart.CartType
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.retailmedia.Dyptique
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
+import com.intermarche.moninter.ui.shared.retailmedia.RetailFormatViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.utils.Color
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.toColor
 import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.countryLocale
-import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
@@ -45,47 +44,42 @@ fun setBorderColorDyptique(view: View, borderColor: Color?) {
     }
 }
 
-interface DyptiqueListener : FavouriteProductsViewModel.ProductRegularListener {
+interface RetailFormatRedirectionListener {
     fun onRedirectionClicked(shopId: String)
 }
 
+@Suppress("LongParameterList")
 class DyptiqueViewModel(
     private val dyptique: Dyptique,
     shoppingCart: ShoppingCart,
     androidResources: AndroidResources,
-    isUserConnected: Boolean,
-    val tagManager: TagManager,
-    var dyptiqueListener: DyptiqueListener?,
+    tagManager: TagManager,
+    productListener: FavouriteProductsViewModel.ProductRegularListener?,
+    retailFormatRedirectionListener: RetailFormatRedirectionListener?,
+    onlinePreferences: OnlinePreferences,
     override val layout: Int = R.layout.dyptique_layout,
     override val variable: Int = BR.model
-) : ItemListModels(ProductListAdapter.ViewType.DYPTIQUE), AutobindedViewModel {
-
-    private val compositeDisposable = CompositeDisposable()
+) : AutobindedViewModel,
+    ItemListModels,
+    RetailFormatViewModel(
+        retailMediaAdFormat = dyptique,
+        tagManager = tagManager,
+        retailFormatRedirectionListener = retailFormatRedirectionListener,
+        onlinePreferences = onlinePreferences,
+        shoppingCart = shoppingCart,
+        productListener = productListener
+    ) {
 
     val borderColor: ObservableField<Color?> =
         ObservableField(dyptique.retailMediaAd.retailMediaPlacement.borderColor?.toColor())
-    val bannerBackground = dyptique.retailMediaAd.bannerImageUrl
-    val brandImageUrl = dyptique.retailMediaAd.brandImageUrl
+
     val productItemViewModel: ObservableField<ProductItemViewModel> = ObservableField()
     val redirectionVisiblty =
-        dyptique.shouldShowShopRedirection && dyptique.retailMediaAd.retailMediaPlacement.callToAction != null
-
-    val redirectionText = dyptique.retailMediaAd.retailMediaPlacement.callToAction?.text
-    val redirectionTextColor =
-        dyptique.retailMediaAd.retailMediaPlacement.callToAction?.textColor.toColor(android.graphics.Color.BLACK)
-    val redirectionBackground =
-        dyptique.retailMediaAd.retailMediaPlacement.callToAction?.backgroundColor.toColor(android.graphics.Color.WHITE)
-
-    fun onRedirectionClicked() {
-        dyptique.retailMediaAd.retailMediaPlacement.callToAction?.shopId?.let {
-            tagManager.sendRetailMediaUrlTags(dyptique.retailMediaAd.clickTrackers)
-            dyptiqueListener?.onRedirectionClicked(it)
-        }
-    }
+        dyptique.shouldShowShopRedirection &&
+            dyptique.retailMediaAd.retailMediaPlacement.callToAction != null
 
     init {
-        compositeDisposable += shoppingCart.observeItems(CartType.ALL)
-            .observeOn(ItmSchedulers.mainThread())
+        compositeDisposable += mapWithSoppingCartAndAccount()
             .map {
                 ProductItemViewModel(
                     dyptique.product.toCellModel(
@@ -94,27 +88,27 @@ class DyptiqueViewModel(
                         resources = androidResources
                     ),
                     resources = androidResources,
-                    isUserConnected = isUserConnected,
+                    isUserConnected = it.second,
                     listener = object : FavouriteProductsViewModel.ProductRegularListener {
                         override fun onShoppingCartClick(
                             model: CellProductModel,
                             stoFormat: StoFormat?
                         ) {
-                            dyptiqueListener?.onShoppingCartClick(model, stoFormat = null)
+                            productListener?.onShoppingCartClick(model, stoFormat = null)
                         }
 
                         override fun onShoppingCartQuantityClick(
                             model: CellProductModel,
                             stoFormat: StoFormat?
                         ) {
-                            dyptiqueListener?.onShoppingCartQuantityClick(model, stoFormat = null)
+                            productListener?.onShoppingCartQuantityClick(model, stoFormat = null)
                         }
 
                         override fun onAddToFavouriteListClick(
                             product: Product,
                             stoFormat: StoFormat?
                         ) {
-                            dyptiqueListener?.onAddToFavouriteListClick(
+                            productListener?.onAddToFavouriteListClick(
                                 product = product,
                                 stoFormat = null
                             )
@@ -128,7 +122,7 @@ class DyptiqueViewModel(
                             productCellLayout: ViewGroup,
                             stoFormat: StoFormat?
                         ) {
-                            dyptiqueListener?.onShowDetails(
+                            productListener?.onShowDetails(
                                 productItemViewModel,
                                 productCellLayout,
                                 stoFormat = null
@@ -141,10 +135,5 @@ class DyptiqueViewModel(
             }, {
                 Timber.e(it.toString())
             })
-    }
-
-    fun dispose() {
-        dyptiqueListener = null
-        compositeDisposable.clear()
     }
 }

@@ -37,6 +37,7 @@ import com.intermarche.moninter.ui.shared.views.DisplayRetailMediaCompose
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DISPLAY_BANNER_POSITION
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DISPLAY_BANNER_SEARCH_POSITION
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DYPTIQUE_BANNER_POSITION
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DYPTIQUE_BANNER_SEARCH_POSITION
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.databinding.GenericAutobindedViewHolder
 import com.intermarche.moninter.ui.utils.databinding.wording
@@ -301,7 +302,13 @@ class ProductListAdapter(
                 DisplayViewModel(it)
         }
         dyptiqueViewModel?.let {
-            dynamicPositionItems[DYPTIQUE_BANNER_POSITION - 1] = it
+            dynamicPositionItems[
+                (
+                    if (isSearch) DYPTIQUE_BANNER_SEARCH_POSITION
+                    else DYPTIQUE_BANNER_POSITION
+                    ) - 1
+            ] =
+                it
         }
 
         luckyCartBanner?.let {

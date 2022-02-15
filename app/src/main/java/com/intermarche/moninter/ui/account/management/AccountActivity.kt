@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import androidx.activity.viewModels
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
@@ -18,8 +19,10 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.consent.ConsentManagementCenter
 import com.intermarche.moninter.ui.notification.NotificationCenterActivity
 import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.utils.databinding.wording
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -35,7 +38,7 @@ import timber.log.Timber
 @Suppress("TooManyFunctions")
 class AccountActivity :
     NavigableActivity(R.layout.account_activity, Type.ACCOUNT, true),
-    AccountNotConnectedFragment.Callbacks {
+    SignInDialog.Callbacks {
 
     // ================================================
     // Companion Object
@@ -176,9 +179,18 @@ class AccountActivity :
         return super.onOptionsItemSelected(item)
     }
 
-    override fun onSigninSuccess() {
-        toggleFragment()
+    override fun onSignInSuccess() {
+        tagManager.sendSignInSuccess()
+        tagContext.getDataLayer()
     }
+
+    override fun onSignInFailure() {
+        displaySnackbar(
+            R.string.signin_email_error_dialog_unknown_msg,
+            Snackbar.LENGTH_LONG
+        )
+    }
+
     /* *********************************************
      * Internal
      * *********************************************/

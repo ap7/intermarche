@@ -1,5 +1,7 @@
 package com.intermarche.moninter.domain.datalayer
 
+import org.threeten.bp.LocalDate
+
 data class DataLayer(
     val storeCity: String? = null,
     val storeEcommerceStatus: Int? = null,
@@ -25,5 +27,9 @@ data class DataLayer(
     val userEmail: String? = null,
     val rucId: String? = null,
     val userIdRcuSha256: String? = null,
-    val userIdSha256: String? = null
+    val userIdSha256: String? = null,
+    val userLastOrderDate: String? = null,
+    val userOrdersCountInMonth: Int? = null,
+    val userFirstname: String? = null,
+    val userBirthdate: LocalDate? = null,
 )

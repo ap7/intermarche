@@ -6,11 +6,9 @@ import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
-import com.batch.android.Batch
 import com.dynatrace.android.agent.Dynatrace
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.domain.account.SignOutInfos
 import com.intermarche.moninter.domain.account.SignOutUseCase
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
@@ -70,10 +68,7 @@ open class SignOutViewModel(
         luckyCartUseCase.clear()
         tagManager.resetUsabillaCustomVariables()
         tagManager.removeStickersBalances(signOutInfos.stickersBalances)
-        Batch.User.editor()
-            .setIdentifier(null)
-            .removeAttribute(BatchTagSender.BATCH_RC_ID)
-            .save()
+        tagContext.resetBatchAttributesOnSignOut()
         tagContext.getDataLayer()
     }
 }

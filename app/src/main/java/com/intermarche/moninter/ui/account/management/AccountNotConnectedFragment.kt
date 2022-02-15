@@ -6,19 +6,16 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
-import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
-import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.launchSignInFragment
 
-class AccountNotConnectedFragment : BaseFragment(), SignInDialog.Callbacks {
+class AccountNotConnectedFragment : BaseFragment() {
 
     // ================================================
     // Companion object
@@ -27,15 +24,6 @@ class AccountNotConnectedFragment : BaseFragment(), SignInDialog.Callbacks {
     companion object {
         fun newInstance() = AccountNotConnectedFragment()
     }
-
-    /* *********************************************
-     * Interactions with activity
-     * *********************************************/
-    interface Callbacks {
-        fun onSigninSuccess()
-    }
-
-    var callbacks: Callbacks? = null
 
     // ================================================
     // Fields
@@ -60,12 +48,6 @@ class AccountNotConnectedFragment : BaseFragment(), SignInDialog.Callbacks {
     override fun onAttach(context: Context) {
         super.onAttach(context)
         injector.appComponent().inject(this)
-        callbacks = context as Callbacks
-    }
-
-    override fun onDetach() {
-        super.onDetach()
-        callbacks = null
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
@@ -107,22 +89,5 @@ class AccountNotConnectedFragment : BaseFragment(), SignInDialog.Callbacks {
                 )
             }
         }
-    }
-
-    // ================================================
-    // SignInFragment Callbacks
-    // ================================================
-
-    override fun onSignInSuccess() {
-        callbacks?.onSigninSuccess()
-        tagManager.sendSignInSuccess()
-        tagContext.getDataLayer()
-    }
-
-    override fun onSignInFailure() {
-        activity?.displaySnackbar(
-            R.string.signin_email_error_dialog_unknown_msg,
-            Snackbar.LENGTH_LONG
-        )
     }
 }

@@ -17,12 +17,13 @@ class ImpDataLayerRepository(
     override fun getDataLayer(): Single<DataLayer> {
         return userStoresManager.getStoreOrError()
             .flatMap { store ->
+                val account = onlinePreferences.getAccount()
                 dataLayerApi.getDataLayerUser(
                     pdvId = store.id,
                     userId = onlinePreferences.getAuthProfile()?.accountId
                 )
                     .map {
-                        it.toDomain(store, onlinePreferences.getAccount())
+                        it.toDomain(store, account)
                     }
                     .onErrorReturn {
                         return@onErrorReturn DataLayer(
@@ -31,14 +32,18 @@ class ImpDataLayerRepository(
                             storeItmRegion = store.geoIdentity?.region,
                             storePostalcode = store.address.postCode,
                             storeVocation = store.modelLabel,
-                            storeOrderServices = store.eCommerceServices.map { it.accessMode.value }
-                                .joinToString("::"),
+                            storeOrderServices = store.eCommerceServices
+                                .joinToString("::") {
+                                    it.accessMode.value
+                                },
                             storeEcommerceStatus = if (store.eCommerceIsAvailable()) 1 else 0,
                             storeCity = store.address.townLabel,
-                            userLogin = if (onlinePreferences.getAccount() != null) "1" else "0",
+                            userLogin = if (account != null) "1" else "0",
                             userId = onlinePreferences.getAuthProfile()?.accountId,
-                            userCardHolder = if (onlinePreferences.getAccount()?.loyaltyCard != null) 1 else 0,
-                            userEmail = onlinePreferences.getAccount()?.email
+                            userCardHolder = if (account?.loyaltyCard != null) 1 else 0,
+                            userEmail = account?.email,
+                            userBirthdate = account?.birthDate,
+                            userFirstname = account?.firstName
                         )
                     }
             }

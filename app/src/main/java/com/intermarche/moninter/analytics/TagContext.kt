@@ -72,7 +72,9 @@ import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.countryLocale
+import com.intermarche.moninter.utils.toDate
 import java.security.MessageDigest
 import kotlin.math.roundToInt
 import org.threeten.bp.format.DateTimeFormatter
@@ -134,12 +136,35 @@ class TagContext(
             .subscribe({
                 dataLayer = it
                 updateProperties(it)
-                it.rucId?.let { rcuId ->
-                    batchTagSender.sendRcuId(rcuId)
-                }
+                updateBatchUserProperties(it)
             }, {
                 Timber.e("getDataLayer $it")
             })
+    }
+
+    private fun updateBatchUserProperties(dataLayer: DataLayer) {
+        dataLayer.rucId?.let { rcuId ->
+            batchTagSender.sendRcuId(rcuId)
+        }
+        dataLayer.storeIdITM?.let {
+            batchTagSender.sendUserChosenStoreId(it)
+        }
+        dataLayer.userFirstname?.let {
+            batchTagSender.sendUserFirstname(it)
+        }
+        dataLayer.userBirthdate?.let {
+            batchTagSender.sendUsersBirthdate(it.toDate())
+        }
+        dataLayer.userLastOrderDate?.let {
+            batchTagSender.sendUserLastOrderDate(DateFormatter.formatStringToDate(it).toDate())
+        }
+        dataLayer.userOrdersCountInMonth?.let {
+            batchTagSender.sendUserOrdersInMonth(it)
+        }
+    }
+
+    fun resetBatchAttributesOnSignOut() {
+        batchTagSender.resetOnSignOut()
     }
 
     fun updateFaqEntry(faqTitle: String) {

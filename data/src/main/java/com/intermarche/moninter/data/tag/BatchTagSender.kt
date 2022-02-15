@@ -10,12 +10,18 @@ import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
+@Suppress("TooManyFunctions")
 class BatchTagSender(val isNotificationEnabled: Boolean) {
     companion object {
         const val BATCH_PUSH_OPTIN = "is_optin_push"
         const val BATCH_ECOM_ATTRIBUTE_NAME = "magasin_ecommerce"
         const val BATCH_SMART_CONSO_IN = "consentement_smartconso"
         const val BATCH_RC_ID = "rc_id"
+        const val BATCH_USER_LAST_ORDER_DATE = "date_derniere_commande"
+        const val BATCH_ORDERS_IN_MONTH = "nb_commandes_mois"
+        const val BATCH_CHOSEN_STORE_ID = "id_magasin_choisi"
+        const val BATCH_USER_FIRSTNAME = "prenom"
+        const val BATCH_USER_BIRTHDATE = "date_anniversaire"
         fun saveAttribute(
             attributeId: String,
             value: Any
@@ -69,8 +75,37 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
         Batch.User.editor().setIdentifier(rcuId).save()
     }
 
+    fun sendUserLastOrderDate(date: Date) {
+        saveAttribute(BATCH_USER_LAST_ORDER_DATE, date)
+    }
+
+    fun sendUserOrdersInMonth(number: Int) {
+        saveAttribute(BATCH_ORDERS_IN_MONTH, number)
+    }
+
+    fun sendUserChosenStoreId(storeId: String) {
+        saveAttribute(BATCH_CHOSEN_STORE_ID, storeId)
+    }
+
+    fun sendUserFirstname(firstname: String) {
+        saveAttribute(BATCH_USER_FIRSTNAME, firstname)
+    }
+
+    fun sendUsersBirthdate(date: Date) {
+        saveAttribute(BATCH_USER_BIRTHDATE, date)
+    }
+
     fun resetOnSignOut() {
-        Batch.User.editor().removeAttribute(BATCH_RC_ID)
+        val attributesList = listOf(
+            BATCH_RC_ID,
+            BATCH_USER_LAST_ORDER_DATE,
+            BATCH_ORDERS_IN_MONTH,
+            BATCH_USER_FIRSTNAME,
+            BATCH_USER_BIRTHDATE
+        )
+        attributesList.forEach {
+            removeAttribute(it)
+        }
         Batch.User.editor().setIdentifier(null).save()
     }
 

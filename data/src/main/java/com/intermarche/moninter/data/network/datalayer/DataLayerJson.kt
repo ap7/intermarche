@@ -48,6 +48,10 @@ data class DataLayerJson(
     @SerializedName("user_id_rcu_sha256")
     val userIdRcuSha256: String?,
     @SerializedName("user_id_sha256")
-    val userIdSha256: String?
+    val userIdSha256: String?,
+    @SerializedName("user_last_order_date")
+    val userLastOrderDate: String?,
+    @SerializedName("order_rank")
+    val userOrdersCountInMonth: Int?
 
 )

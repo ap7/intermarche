@@ -13,6 +13,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.Discount
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.product.Data as ProductData
@@ -166,6 +167,32 @@ class ProductExtensionsTest {
         val expected = "35,29 €/Kilo"
         // when
         val priceLabel = product.toPricePerUnitLabel(Locale.FRANCE)
+        // then
+        Truth.assertThat(priceLabel).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_format_price_label_with_unit_label_take_similar_offer() {
+        // given
+        val offer = SimilarOffer(
+            bestOffer = false,
+            stock = 13,
+            amount = 1.3,
+            price = 1.4,
+            benefits = emptyList(),
+            seller = null,
+            offerId = "12"
+        )
+        val product = defaultProduct.copy(
+            pricePerUnit = 35.29,
+            priceUnitLabel = "€/Kilo",
+            marketPlace = productData.domain.marketPlace.copy(
+                offers = listOf(offer)
+            )
+        )
+        val expected = "1,40 €/Kilo"
+        // when
+        val priceLabel = product.toPricePerUnitLabel(Locale.FRANCE, offer)
         // then
         Truth.assertThat(priceLabel).isEqualTo(expected)
     }

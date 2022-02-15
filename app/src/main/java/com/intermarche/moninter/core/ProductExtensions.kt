@@ -8,6 +8,7 @@ import android.text.style.StyleSpan
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency as defaultCurrency
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.computeInitialPrice
 import com.intermarche.moninter.domain.product.discount
 import com.intermarche.moninter.domain.product.price
@@ -111,11 +112,11 @@ fun decoratePriceMkp(
     }
 }
 
-fun Product.toPricePerUnitLabel(locale: Locale): String? {
-    return pricePerUnit?.let { price ->
-        priceUnitLabel?.let { label ->
-            "${PriceFormatter.format(locale = locale, price = price, currency = null)} $label"
-        }
+fun Product.toPricePerUnitLabel(locale: Locale, similarOffer: SimilarOffer? = null): String? {
+    val label = priceUnitLabel ?: return null
+    val pricePerUnit = similarOffer?.price ?: pricePerUnit
+    return pricePerUnit?.let {
+        "${PriceFormatter.format(locale = locale, price = it, currency = null)} $label"
     }
 }
 

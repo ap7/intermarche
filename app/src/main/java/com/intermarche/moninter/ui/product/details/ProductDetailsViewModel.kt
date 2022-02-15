@@ -341,7 +341,8 @@ open class ProductDetailsViewModel(
 
     val originPrice: ObservableField<Spannable?> = ObservableField(getOriginPriceSpannable())
 
-    val pricePerUnit = product.toPricePerUnitLabel(countryLocale)
+    val pricePerUnit: ObservableField<String?> =
+        ObservableField(product.toPricePerUnitLabel(countryLocale))
 
     private var benefits = emptyList<Benefit>()
     var hasBenefit: ObservableBoolean = ObservableBoolean(false)
@@ -1203,6 +1204,7 @@ open class ProductDetailsViewModel(
     }
 
     private fun onSimilarOfferClicked(similarOffer: SimilarOffer) {
+        pricePerUnit.set(product.toPricePerUnitLabel(countryLocale, similarOffer))
         product.pricePerUnit = similarOffer.price
         price.set(
             decoratePriceMkp(

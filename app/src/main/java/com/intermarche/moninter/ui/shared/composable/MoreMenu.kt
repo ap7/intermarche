@@ -22,7 +22,8 @@ import com.intermarche.moninter.R
 @Composable
 fun MoreMenu(
     actions: List<Pair<String, () -> Unit>>,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    contentDescription: String? = null
 ) {
     var showMenu by remember { mutableStateOf(false) }
     Column(
@@ -30,7 +31,7 @@ fun MoreMenu(
     ) {
         Icon(
             painter = painterResource(id = R.drawable.ic_more),
-            contentDescription = null,
+            contentDescription = contentDescription,
             tint = ItmColors.grey900,
             modifier = Modifier
                 .clickable {

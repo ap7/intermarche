@@ -393,6 +393,10 @@
     <string name="home_next_timeslot_error_title">Recolha de compras online</string>
     <string name="home_next_timeslot_error_message">Temporariamente indisponível</string>
 
+    <!-- home content description -->
+    <string name="home_store_image_content_desc">imagine minha loja</string>
+    <string name="home_store_menu_content_desc">cardápio minha loja</string>
+
     <string name="home_loyalty_title">Apenas %d visitas</string>
 
     <string name="home_loyalty_desc">para usufruir de 10\%</string>

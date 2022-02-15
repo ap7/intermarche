@@ -102,7 +102,7 @@ private fun NextTimeSlotRow(
     ) {
         Icon(
             painter = painterResource(id = iconRes),
-            contentDescription = null,
+            contentDescription = stringResource(id = R.string.home_store_image_content_desc),
             tint = ItmColors.grey900,
             modifier = Modifier
                 .padding(horizontal = 16.dp)
@@ -137,7 +137,11 @@ private fun StoreStateRow(
             actions.add(stringResource(R.string.home_store_menu_time_slots) to onClickTimeSlots)
         }
 
-        MoreMenu(actions, modifier = Modifier.align(Alignment.Top))
+        MoreMenu(
+            actions,
+            modifier = Modifier.align(Alignment.Top),
+            contentDescription = stringResource(id = R.string.home_store_menu_content_desc)
+        )
     }
 }
 
@@ -211,9 +215,17 @@ private fun StoreNextExceptionalDate(store: Store) {
 
         Text(
             if (it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING) {
-                annotatedStringResource(id = R.string.store_detail_exceptional_opening, dateLabel, slotLabel)
+                annotatedStringResource(
+                    id = R.string.store_detail_exceptional_opening,
+                    dateLabel,
+                    slotLabel
+                )
             } else {
-                annotatedStringResource(R.string.store_detail_exceptional_closing, dateLabel, slotLabel)
+                annotatedStringResource(
+                    R.string.store_detail_exceptional_closing,
+                    dateLabel,
+                    slotLabel
+                )
             },
 
             color = if (it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING)

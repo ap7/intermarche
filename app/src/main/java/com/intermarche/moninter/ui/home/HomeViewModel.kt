@@ -283,7 +283,8 @@ class HomeViewModel(
             .switchMap { (storeStatus, force) ->
                 when (storeStatus) {
                     is StorePresent -> prospectusProviderUseCase.getHomeProspectuses(
-                        storeStatus.toStoreOrException().id,
+                        storeStatus.toStoreOrException().storeCode
+                            ?: storeStatus.toStoreOrException().id,
                         force
                     )
                         .subscribeOn(ItmSchedulers.io())

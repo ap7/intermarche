@@ -137,6 +137,7 @@ private val store = Store(
     "storeId",
     "",
     "",
+    "",
     null,
     storeAddress,
     emptyList(),

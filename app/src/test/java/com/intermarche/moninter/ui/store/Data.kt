@@ -17,6 +17,7 @@ class Data {
 
         val store = Store(
             id = "storeId",
+            storeCode = "storeCode",
             tradeNameLabel = "tradeNameLabel",
             modelLabel = "modelLabel",
             contact = Store.Contact("tel", "mail", "fax", "mobile"),

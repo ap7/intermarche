@@ -23,6 +23,7 @@ class SharedPrefUserLocalStoreRepositoryTest {
 
     val store = Store(
         id = "storeId",
+        storeCode = "storeCode",
         tradeNameLabel = "tradeNameLabel",
         modelLabel = "modelLabel",
         contact = null,

@@ -104,6 +104,7 @@ class Data {
         )
         val storeJson = StoreJson(
             pos = "50302",
+            storeCode = "07655",
             tradeNameLabel = "INTERMARCHE",
             modelLabel = "CONTACT",
             addresses = listOf(chateauPonsac),
@@ -127,6 +128,7 @@ class Data {
 
         val multipleSlotsPerDayStoreJson = StoreJson(
             pos = "50302",
+            storeCode = "07655",
             tradeNameLabel = "INTERMARCHE",
             modelLabel = "CONTACT",
             addresses = listOf(chateauPonsac),
@@ -147,6 +149,7 @@ class Data {
 
         val sameDayMultipleSlotEntriesStoreJson = StoreJson(
             pos = "50302",
+            storeCode = "07655",
             tradeNameLabel = "INTERMARCHE",
             modelLabel = "CONTACT",
             addresses = listOf(chateauPonsac),
@@ -462,6 +465,7 @@ class Data {
     class Domain {
         val store = Store(
             id = "50302",
+            storeCode = "07655",
             tradeNameLabel = "Intermarche",
             modelLabel = "Contact",
             address = Store.Address(

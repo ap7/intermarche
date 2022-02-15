@@ -46,6 +46,7 @@ class StoreOpeningViewModelTest {
         val openings = emptyList<OpeningDay>()
         val store = Store(
             "storeId",
+            "storeCode",
             "",
             "",
             null,
@@ -75,6 +76,7 @@ class StoreOpeningViewModelTest {
         val storeAddress = Store.Address("", "", LatLon(1.0, 1.0), "", "", "")
         val store = Store(
             "storeId",
+            "storeCode",
             "",
             "",
             null,
@@ -119,6 +121,7 @@ class StoreOpeningViewModelTest {
         val storeAddress = Store.Address("", "", LatLon(1.0, 1.0), "", "", "")
         val store = Store(
             "storeId",
+            "",
             "",
             "",
             null,

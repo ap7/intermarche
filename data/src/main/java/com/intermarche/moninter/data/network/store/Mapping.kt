@@ -35,6 +35,7 @@ internal fun StoreJson.toStore(): Store {
     val exceptionalDates = this.calendar?.toExceptionalDates().orEmpty()
     return Store(
         id = pos,
+        storeCode = storeCode,
         tradeNameLabel = tradeNameLabel.firstWord().lowercase().capitalize(),
         modelLabel = modelLabel?.firstWord()?.lowercase()?.capitalize() ?: "",
         address = this.extractAddress(),

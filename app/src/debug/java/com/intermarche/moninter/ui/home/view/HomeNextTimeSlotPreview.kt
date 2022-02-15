@@ -21,6 +21,7 @@ import org.threeten.bp.ZonedDateTime
 val storeFixtureMin by lazy {
     Store(
         id = "09562",
+        storeCode = "07655",
         tradeNameLabel = "INTERMARCHE",
         modelLabel = "EXPRESS",
         contact = null,

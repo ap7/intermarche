@@ -97,6 +97,7 @@ class GetHomeGalleriesInteractorTest {
 
     private val eCommerceStore = Store(
         id = "storeId",
+        storeCode = "storeCode",
         tradeNameLabel = "tradeNameLabel",
         modelLabel = "modelLabel",
         contact = Contact("tel", "mail", "fax", "mobile"),

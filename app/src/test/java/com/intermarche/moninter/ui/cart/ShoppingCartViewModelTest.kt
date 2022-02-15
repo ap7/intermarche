@@ -134,6 +134,7 @@ class ShoppingCartViewModelTest {
 
     private val store = Store(
         id = "storeId",
+        storeCode = "storeCode",
         address = Address(
             address = "",
             additionalAddress = null,

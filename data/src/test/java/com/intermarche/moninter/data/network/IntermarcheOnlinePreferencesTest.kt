@@ -130,6 +130,7 @@ class IntermarcheOnlinePreferencesTest {
 
     private fun mockedStore(id: String) = Store(
         id = id,
+        storeCode = "storeCode",
         address = Address(
             address = "",
             additionalAddress = null,

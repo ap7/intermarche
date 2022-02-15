@@ -399,6 +399,7 @@ private val mockAddress =
 
 private val storeDrive24Fuel = Store(
     id = "storeDrive24Fuel",
+    storeCode = "storeDrive24Fuel",
     tradeNameLabel = "storeDrive24Fuel",
     modelLabel = "storeDrive24Fuel",
     contact = null,
@@ -416,6 +417,7 @@ private val storeDrive24Fuel = Store(
 
 private val storeDrive24 = Store(
     id = "storeDrive24",
+    storeCode = "storeDrive24",
     tradeNameLabel = "storeDrive24",
     modelLabel = "storeDrive24",
     contact = null,
@@ -431,6 +433,7 @@ private val storeDrive24 = Store(
 
 private val storeDelivery = Store(
     id = "storeDelivery",
+    storeCode = "storeCode",
     tradeNameLabel = "storeDelivery",
     modelLabel = "storeDelivery",
     contact = null,
@@ -446,6 +449,7 @@ private val storeDelivery = Store(
 
 private val storeFuel = Store(
     id = "storeFuel",
+    storeCode = "storeFuel",
     tradeNameLabel = "storeFuel",
     modelLabel = "storeFuel",
     contact = null,
@@ -462,6 +466,7 @@ private val storeFuel = Store(
 private val storeAddress = Store.Address("", "", LatLon(1.0, 1.0), "", "", "")
 private val store = Store(
     "storeId",
+    "storeCode",
     "",
     "",
     null,

@@ -10,6 +10,7 @@ import org.threeten.bp.ZonedDateTime
 @Parcelize
 data class Store(
     val id: String,
+    val storeCode: String?,
     val tradeNameLabel: String,
     val modelLabel: String,
     val contact: Contact?,

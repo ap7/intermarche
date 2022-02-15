@@ -84,6 +84,7 @@ class StoreDetailViewModelTest {
     lateinit var shoppingCart: ShoppingCart
     val store = Store(
         id = "id",
+        storeCode = "storeCode",
         tradeNameLabel = "tradeName",
         modelLabel = "model",
         contact = Contact("tel", "mail", "fax", "mobile"),

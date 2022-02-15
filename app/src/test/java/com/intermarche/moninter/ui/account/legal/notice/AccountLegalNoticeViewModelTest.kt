@@ -32,6 +32,7 @@ class AccountLegalNoticeViewModelTest {
     private lateinit var viewModel: AccountLegalNoticeViewModel
     private val store = Store(
         id = "storeId",
+        storeCode = "07655",
         tradeNameLabel = "tradeNameLabel",
         modelLabel = "modelLabel",
         contact = null,

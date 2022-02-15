@@ -37,6 +37,7 @@ object Data {
 
     val store = Store(
         "storeId",
+        "storeCode",
         "tradeNameLabel",
         "modelLabel",
         Contact("tel", "mail", "fax", "mobile"),

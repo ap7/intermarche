@@ -458,6 +458,7 @@ private val category = 12
 
 private val store = Store(
     id = "50302",
+    storeCode = "07655",
     tradeNameLabel = "Intermarche",
     modelLabel = "Contact",
     address = Store.Address(

@@ -89,7 +89,6 @@
     <dimen name="loyality_card_height">60dp</dimen>
     <dimen name="min_width_loyality_card">55dp</dimen>
     <dimen name="animation_margin_horizontal">6dp</dimen>
-    <dimen name="height_criteo_butterfly">120dp</dimen>
     <dimen name="width_criteo_butterfly">200dp</dimen>
     <dimen name="delivery_service_provider_image_height">26dp</dimen>
     <dimen name="flash_sale_text_size_cell">9sp</dimen>
@@ -111,6 +110,7 @@
     <dimen name="stripes_consomieux">20dp</dimen>
     <dimen name="score_image_width">70dp</dimen>
     <dimen name="score_image_height">40dp</dimen>
+    <dimen name="dyptique_banner_height">120dp</dimen>
     <dimen name="dot_quadriptique_size">8dp</dimen>
 
 

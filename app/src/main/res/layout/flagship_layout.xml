@@ -22,7 +22,7 @@
         <androidx.cardview.widget.CardView
             visible="@{!model.banner.empty}"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/height_criteo_butterfly"
+            android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_4dp"
             android:layout_marginEnd="@dimen/value_4dp"
             android:elevation="0dp"

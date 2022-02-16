@@ -6,6 +6,7 @@ import com.google.gson.annotations.SerializedName
 class AccountJson(
     @SerializedName("email") val email: String?,
     @SerializedName("mdp") val password: String?,
+    @SerializedName("ancienMdp") val oldPassword: String?,
     @SerializedName("civilite") val gender: Int?,
     @SerializedName("prenom") val firstName: String?,
     @SerializedName("nom") val lastName: String?,

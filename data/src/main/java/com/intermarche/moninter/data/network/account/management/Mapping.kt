@@ -85,6 +85,7 @@ internal fun AccountJson.toAccount(
 internal fun AccountRequest.toJson() = AccountJson(
     email = email,
     password = password,
+    oldPassword = oldPassword,
     gender = gender?.value,
     firstName = firstName,
     lastName = lastName,

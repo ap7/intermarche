@@ -38,7 +38,7 @@
     <string name="understood">J’ai compris</string>
 
     <string name="error_ws">Une erreur est survenue</string>
-
+    <string name="dialog_error_support_code">Code erreur : %s</string>
     <string name="account_deletion_warning">Attention\u00a0!</string>
     <string name="account_deletion_1">Vous êtes sur le point de supprimer votre compte\u00a0!</string>
     <string name="account_deletion_2">Vous ne pourrez plus profiter des offres, services et avantages réservés aux titulaires d\'un compte.</string>
@@ -747,43 +747,53 @@
     <string name="payment_reduction_discount_code">Code de réduction</string>
 
     <!-- Order and Validate errors -->
-    <string name="payment_error_generic_technical_title">Une erreur s’est produite</string>
-    <string name="payment_error_generic_technical_message">Veuillez réessayer. Si le problème persiste, merci de revenir plus tard pour finaliser votre commande.</string>
+    <string name="payment_error_cta_return_cart">Revenir au panier</string>
+    <string name="payment_error_cta_return_home">Revenir à l’accueil</string>
+    <string name="payment_error_cta_check">Vérifier</string>
+    <string name="payment_error_cta_choose_timeslot">Choisir un autre créneau</string>
+    <string name="payment_error_default_title">Une erreur s’est produite.</string>
+    <string name="payment_error_default_message">Veuillez réessayer. Si le problème persiste, nous vous invitons à revenir plus tard pour finaliser votre commande.</string>
+    <string name="payment_error_default_cart_title">@string/payment_error_default_title</string>
+    <string name="payment_error_default_cart_message">@string/payment_error_default_message</string>
+    <string name="payment_error_cart_amount_title">Le montant de votre panier est inférieur au minimum autorisé.</string>
+    <string name="payment_error_cart_amount_message">Le minimum pour un panier Intermarché est de 1 € après application des avantages.</string>
+    <string name="payment_error_cart_big_title">Votre panier dépasse le nombre de produits autorisé (%s).</string>
+    <string name="payment_error_cart_big_message">Veuillez retirer des produits pour passer votre commande.</string>
+    <string name="payment_error_cart_changed_title">Votre panier est susceptible d’avoir changé.</string>
+    <string name="payment_error_cart_changed_message">Vérifiez les articles de votre panier avant de passer votre commande.</string>
     <string name="payment_error_empty_cart_title">Votre panier est vide.</string>
-    <string name="payment_error_empty_cart_message">Merci de vérifier si votre commande a déjà été enregistrée. Si c’est le cas, vous avez reçu un e-mail de confirmation. Dans le cas contraire, cela signifie que nous rencontrons un problème technique : vous devrez refaire vos courses (veuillez nous excuser).</string>
-    <string name="payment_error_loyalty_balance_exceeded_message">Le montant que vous avez saisi est supérieur à votre solde fidélité disponible.</string>
-    <string name="payment_error_invalid_order_amount_message">Le montant minimum d’un parnier Intermarché est de 1 € après application des avantages.</string>
-    <string name="payment_error_max_items_number_exceeded_message">Votre panier dépasse le nombre maximum de produits autorisé : %s.\nVeuillez retirer des produits pour passer votre commande.</string>
-    <string name="payment_error_basket_not_sync_message">Les articles présents dans votre panier sont succeptibles d’avoir changé.\nVérifiez votre panier avant de passer votre commande.</string>
-    <string name="payment_error_order_already_created_title">@string/payment_error_generic_technical_title</string>
-    <string name="payment_error_order_already_created_message">Si votre commande a bien été enregistrée, vous allez recevoir l’e-mail de confirmation. Dans le cas contraire, merci de revenir plus tard pour finaliser votre commande.</string>
-    <string name="payment_error_refused_payment_title">@string/payment_error_generic_technical_title</string>
-    <string name="payment_error_refused_payment_message">Vérifiez les informations de votre carte. Si le problème persiste, nous vous invitons à utiliser une autre carte.</string>
-    <string name="payment_error_refused_payment_card_title">@string/payment_error_refused_payment_title</string>
-    <string name="payment_error_refused_payment_card_message">@string/payment_error_refused_payment_message</string>
-    <string name="payment_error_invalid_payment_card_title">@string/payment_error_refused_payment_title</string>
-    <string name="payment_error_invalid_payment_card_message">@string/payment_error_refused_payment_message</string>
-    <string name="payment_error_payment_session_expired">La session de paiement a expiré. Veuillez réessayer.</string>
+    <string name="payment_error_empty_cart_message">Vérifiez si votre commande a déjà été enregistrée. Si c’est le cas, vous devez recevoir un e-mail de confirmation. Dans le cas contraire, merci de nous contacter.</string>
+    <string name="payment_error_loyalty_balance_title">Le montant saisi est supérieur à votre solde fidélité.</string>
+    <string name="payment_error_loyalty_balance_message">Veuillez saisir un autre montant.</string>
+    <string name="payment_error_max_amount_title">Votre panier dépasse le maximim autorisé (%s).</string>
+    <string name="payment_error_max_amount_message">Veuillez retirer des produits de votre panier pour passer commande.</string>
+    <string name="payment_error_min_amount_title">Le montant minimum pour une commande est de %s.</string>
+    <string name="payment_error_min_amount_message">Veuillez ajouter des produits à votre panier pour passer commande.</string>
+    <string name="payment_error_unknown_status_title">@string/payment_error_default_message</string>
+    <string name="payment_error_unknown_status_message">Vérifiez si votre commande a bien été enregistrée. Si c’est le cas, vous devez recevoir un e-mail de confirmation. Dans le cas contraire, nous vous invitons à revenir plus tard pour finaliser votre commande.</string>
+    <string name="payment_error_restriction_title">Votre panier dépasse le volume maximum autorisé de %s.</string>
+    <string name="payment_error_restriction_message">Veuillez retirer des produits de votre panier pour passer commande.</string>
+    <string name="payment_error_session_expired_title">@string/payment_error_payment_refused_title</string>
+    <string name="payment_error_session_expired_message">Veuillez réessayer. Si le problème persiste, nous vous invitons à revenir plus tard pour finaliser votre commande.</string>
+    <string name="payment_error_timeslot_full_title">Ce créneau est complet et désormais indisponible.</string>
+    <string name="payment_error_timeslot_full_message">Veuillez en sélectionner un autre.</string>
+    <string name="payment_error_payment_refused_title">Le paiement a échoué.</string>
+    <string name="payment_error_payment_refused_message">Veuillez réessayer. Si le problème persiste, nous vous invitons à revenir plus tard pour finaliser votre commande.</string>
+    <string name="payment_error_payment_refused_check_card_title">@string/payment_error_payment_refused_title</string>
+    <string name="payment_error_payment_refused_check_card_message">Vérifiez les informations de votre carte. Si le problème persiste, nous vous invitons à utiliser une autre carte.</string>
+    <string name="payment_error_refused_payment_title">@string/payment_error_payment_refused_check_card_title</string>
+    <string name="payment_error_refused_payment_message">@string/payment_error_payment_refused_check_card_message</string>
+    <string name="payment_error_refused_payment_card_title">@string/payment_error_payment_refused_check_card_title</string>
+    <string name="payment_error_refused_payment_card_message">@string/payment_error_payment_refused_check_card_message</string>
+    <string name="payment_error_invalid_payment_card_title">@string/payment_error_payment_refused_check_card_title</string>
+    <string name="payment_error_invalid_payment_card_message">@string/payment_error_payment_refused_check_card_message</string>
+
     <string name="payment_total_error_must_be_positive">Le montant à payer doit être supérieur à 1 €</string>
-    <string name="payment_error_dialog_title_ko_security">Paiement refusé</string>
-    <string name="payment_error_dialog_desc_ko_security">Nous avons rencontré un problème avec votre transaction bancaire. Nous ne pouvons honorer votre commande. Merci de contacter votre établissement bancaire pour plus d\’informations.</string>
-    <string name="payment_error_dialog_title_ko">Échec de la transaction</string>
-    <string name="payment_error_dialog_desc_ko">Nous avons rencontré un problème lors de votre demande de paiement en ligne. Merci de sélectionner une autre modalité de paiement (à la réception, à la borne ou à la livraison) ou de faire une nouvelle tentative ultérieurement.</string>
-    <string name="payment_error_dialog_title_timeout">Échec de la transaction</string>
-    <string name="payment_error_dialog_desc_timeout">Nous avons rencontré un problème lors de votre demande de paiement en ligne. Merci de sélectionner une autre modalité de paiement (à la réception, à la borne ou à la livraison) ou de faire une nouvelle tentative ultérieurement.</string>
-    <string name="payment_error_dialog_title_error">Problème technique</string>
-    <string name="payment_error_dialog_desc_error">Nous avons rencontré un problème lors de votre demande de paiement en ligne. Si votre commande a été validée, vous recevrez un email de confirmation d\'ici 10 minutes. Sinon, reprenez votre panier et finalisez votre commande.</string>
 
-    <string name="payment_slot_error_dialog_title">Créneau complet ou indisponible</string>
-    <string name="payment_slot_error_dialog_msg">Le créneau que vous avez sélectionné n\'est plus disponible. Veuillez en sélectionner un autre.</string>
-    <string name="payment_slot_error_dialog_positive">Choisir un autre créneau</string>
-    <string name="payment_slot_error_dialog_negative">@string/cancel</string>
-
-    <string name="payment_max_volume_dialog_error_msg">Votre panier dépasse le volume maximum autorisé de %s. Vous devez retirer certains produits de votre panier pour passer commande.</string>
     <string name="payment_max_volume_error_empty_state">Votre panier dépasse le volume maximum autorisé de %s L. Pour bénéficier de ce mode de livraison, vous devez retirer certains produits de votre panier ou choisir un autre mode de livraison (suivant possibilité du point de vente).</string>
+
     <string name="payment_max_volume_cta">Voir mon panier</string>
-    <string name="payment_max_amount_dialog_error_msg">Le montant de votre panier dépasse le maximum autorisé de %s, merci de retirer certains produits de votre panier pour passer commande.</string>
-    <string name="payment_min_amount_dialog_error_msg">Le montant de votre panier n\'atteint pas le minimum autorisé de %s, merci de compléter votre commande</string>
+
     <string name="payment_online_error_fallback_title">Le paiement en ligne a échoué</string>
     <string name="payment_online_error_fallback_msg">Pour vous simplifier les choses, nous vous recommandons de régler directement en magasin en choisissant le paiement à la réception.</string>
     <string name="payment_online_error_fallback_cta">Choisir le paiement à la réception</string>

@@ -54,7 +54,8 @@ object GlobalNetworkErrorMapper {
                 errorBody,
                 t,
                 formatErrorCode(t.code(), errorCode, traceId),
-                errorCode
+                errorCode,
+                traceId
             )
             HTTP_UNAUTHORIZED, HTTP_FORBIDDEN -> UnauthorizedException(
                 errorBody,

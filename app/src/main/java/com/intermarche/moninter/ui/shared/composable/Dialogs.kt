@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Surface
+import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -19,12 +20,29 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.shared.entities.ErrorUI
+import com.intermarche.moninter.ui.shared.entities.IntentUI
+
+@Composable
+fun ItmDialog(error: ErrorUI, intentConsumer: (IntentUI) -> Unit) {
+    ItmDialog(
+        onDismissRequest = {},
+        title = error.title,
+        message = error.message,
+        supportErrorCode = error.formatSupportErrorCode(),
+        primaryActionLabel = error.primaryLabel,
+        primaryAction = { intentConsumer(error.primaryAction) }
+    )
+}
 
 @Composable
 fun ItmDialog(
@@ -32,6 +50,7 @@ fun ItmDialog(
     title: Any? = null,
     message: Any,
     @DrawableRes iconRes: Int? = null,
+    supportErrorCode: String? = null,
     primaryActionLabel: Any = R.string.ok,
     primaryAction: (() -> Unit) = onDismissRequest,
     secondaryActionLabel: Any? = null,
@@ -47,7 +66,24 @@ fun ItmDialog(
         secondaryActionLabel = secondaryActionLabel,
         secondaryAction = secondaryAction
     ) {
-        BodyText(label = message, modifier = Modifier.padding(horizontal = 24.dp))
+        Column(modifier = Modifier.padding(horizontal = 24.dp)) {
+            BodyText(
+                label = message,
+                modifier = Modifier
+                    .padding(bottom = 16.dp)
+            )
+
+            supportErrorCode?.let {
+                Text(
+                    stringResource(R.string.dialog_error_support_code, it),
+                    fontFamily = opensansFont,
+                    fontWeight = FontWeight.Normal,
+                    fontSize = 10.sp,
+                    color = ItmColors.grey400,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        }
     }
 }
 
@@ -57,8 +93,8 @@ fun ItmDialogCustomContent(
     onDismissRequest: () -> Unit,
     title: Any? = null,
     @DrawableRes iconRes: Int? = null,
-    primaryActionLabel: Any = R.string.ok,
-    primaryAction: (() -> Unit) = onDismissRequest,
+    primaryActionLabel: Any? = R.string.ok,
+    primaryAction: (() -> Unit)? = onDismissRequest,
     secondaryActionLabel: Any? = null,
     secondaryAction: (() -> Unit)? = null,
     content: @Composable () -> Unit
@@ -80,7 +116,6 @@ fun ItmDialogCustomContent(
             shape = MaterialTheme.shapes.medium
         ) {
             Column(
-                verticalArrangement = Arrangement.spacedBy(16.dp),
                 modifier = Modifier
                     .width(300.dp)
                     .padding(top = 24.dp, bottom = 8.dp)
@@ -92,23 +127,32 @@ fun ItmDialogCustomContent(
                         modifier = Modifier
                             .align(Alignment.CenterHorizontally)
                             .padding(horizontal = 24.dp)
+                            .padding(bottom = 16.dp)
                     )
                 }
                 title?.let {
-                    H3(label = title, modifier = Modifier.padding(horizontal = 24.dp))
+                    H3(
+                        label = title,
+                        modifier = Modifier
+                            .padding(horizontal = 24.dp)
+                            .padding(bottom = 16.dp)
+                    )
                 }
 
                 content()
 
                 Row(
                     horizontalArrangement = Arrangement.End,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp)
-
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp)
                 ) {
                     if (secondaryActionLabel != null && secondaryAction != null) {
                         SecondaryButton(label = secondaryActionLabel, onClick = secondaryAction)
                     }
-                    SecondaryButton(label = primaryActionLabel, onClick = primaryAction)
+                    if (primaryActionLabel != null && primaryAction != null) {
+                        SecondaryButton(label = primaryActionLabel, onClick = primaryAction)
+                    }
                 }
             }
         }
@@ -127,7 +171,9 @@ fun PresentDialogs() {
                 onDismissRequest = { dialog1Visible.value = false },
                 title = "Alert dialog information",
                 message = "Utilisée pour informer l'utilisateur " +
-                    "(erreur impactante sur son parcours, ...)"
+                    "(erreur impactante sur son parcours, ...)",
+                supportErrorCode = "E123-25e2f0d2d1c5ca8a",
+
             )
         }
 
@@ -137,6 +183,7 @@ fun PresentDialogs() {
                 title = "Alert dialog deux boutons",
                 iconRes = R.drawable.img_delete,
                 message = "Utilisée pour vider le panier sur la vue panier, ...",
+                supportErrorCode = "E123-25e2f0d2d1c5ca8a",
                 primaryActionLabel = "Primaire",
                 secondaryActionLabel = "Secondaire",
                 secondaryAction = { dialog2Visible.value = false }

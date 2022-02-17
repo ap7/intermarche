@@ -12,7 +12,6 @@ import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.ServiceUnavailableException
 import com.intermarche.moninter.domain.UnauthorizedException
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
-import com.intermarche.moninter.domain.order.OrderErrorNeedReturnToCart
 import com.intermarche.moninter.ui.account.loyalty.toMessageRes
 
 /**
@@ -58,17 +57,6 @@ fun generateMessage(
     specificMessageRes: Int?,
     showServiceMessage: Boolean
 ): String {
-    if (error is OrderErrorNeedReturnToCart) {
-        (error.cause as? NetworkBaseException)?.let {
-            return generateMessage(
-                it,
-                resources = resources,
-                writeOperation = true,
-                specificMessageRes = null,
-                showServiceMessage = true
-            )
-        }
-    }
     return if (error is ApiException && showServiceMessage) {
         error.errorBody?.let { body ->
             try {

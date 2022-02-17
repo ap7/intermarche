@@ -1,63 +1,48 @@
 package com.intermarche.moninter.ui.checkout.payment
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.MutableState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
-import androidx.compose.ui.window.SecureFlagPolicy
+import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.composable.BodyText
 import com.intermarche.moninter.ui.shared.composable.DP_16
 import com.intermarche.moninter.ui.shared.composable.H4
 import com.intermarche.moninter.ui.shared.composable.ItmColors
+import com.intermarche.moninter.ui.shared.composable.ItmDialogCustomContent
 import com.intermarche.moninter.ui.shared.composable.PrimaryButton
 import com.intermarche.moninter.ui.shared.composable.SecondaryButton
+import com.intermarche.moninter.ui.shared.composable.opensansFont
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun PaymentFallbackDialog(
-    dialogState: MutableState<Boolean>,
     primaryAction: () -> Unit,
-    secondaryAction: () -> Unit
+    secondaryAction: () -> Unit,
+    dismiss: () -> Unit,
+    supportErrorCode: String? = null
 ) {
-
-    val dismiss = { dialogState.value = false }
-
-    if (dialogState.value) {
-        Dialog(
-            onDismissRequest = dismiss,
-            properties = DialogProperties(
-                dismissOnBackPress = true,
-                dismissOnClickOutside = true,
-                securePolicy = SecureFlagPolicy.Inherit,
-                usePlatformDefaultWidth = true
-            )
-        ) {
+    ItmDialogCustomContent(
+        onDismissRequest = dismiss,
+        iconRes = R.drawable.img_warning_connect,
+        content = {
             Column(
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(color = ItmColors.white, shape = RoundedCornerShape(4.dp))
-                    .padding(vertical = 24.dp, horizontal = 24.dp)
+                    .padding(horizontal = 24.dp)
             ) {
-                Image(
-                    painter = painterResource(id = R.drawable.img_warning_connect),
-                    contentDescription = ""
-                )
                 H4(
                     R.string.payment_online_error_fallback_title,
                     textAlign = TextAlign.Center,
@@ -88,7 +73,18 @@ fun PaymentFallbackDialog(
                         .fillMaxWidth()
                         .padding(top = 8.dp)
                 )
+                supportErrorCode?.let {
+                    Text(
+                        stringResource(id = R.string.dialog_error_support_code, it),
+                        fontFamily = opensansFont,
+                        fontWeight = FontWeight.Normal,
+                        fontSize = 10.sp,
+                        color = ItmColors.grey400,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
             }
         }
-    }
+    )
 }

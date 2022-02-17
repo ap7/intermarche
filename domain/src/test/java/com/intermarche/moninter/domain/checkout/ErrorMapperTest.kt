@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.checkout
 
+import com.intermarche.moninter.domain.checkout.ErrorMapper.Companion.getErrorTextValues
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -15,7 +16,7 @@ class ErrorMapperTest {
         val message = "Cannot make online payment {{cause=REFUSED_PAYMENT_CARD}}, try another payment method"
 
         // When
-        val res = errorMapper.getErrorTextValues(message)
+        val res = getErrorTextValues(message)
 
         // Then
         assertEquals(mapOf("cause" to "REFUSED_PAYMENT_CARD"), res)
@@ -27,7 +28,7 @@ class ErrorMapperTest {
         val message = "The maximum volume {{maxVolume=60}}L is exceeded {{orderVolume=62,000}}L"
 
         // When
-        val res = errorMapper.getErrorTextValues(message)
+        val res = getErrorTextValues(message)
 
         // Then
         assertEquals(
@@ -45,7 +46,7 @@ class ErrorMapperTest {
         val message = "Cannot make online payment"
 
         // When
-        val res = errorMapper.getErrorTextValues(message)
+        val res = getErrorTextValues(message)
 
         // Then
         assertEquals(emptyMap<String, String>(), res)

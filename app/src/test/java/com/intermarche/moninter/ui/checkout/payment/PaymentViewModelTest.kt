@@ -5,11 +5,10 @@ import android.os.Build
 import android.widget.CompoundButton
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.apptentive.android.sdk.debug.Assert.assertFalse
+import com.apptentive.android.sdk.debug.Assert.assertNotNull
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.data.network.checkout.OnlinePaymentNotRecommendedException
-import com.intermarche.moninter.data.network.checkout.OnlinePaymentNotSupportedException
-import com.intermarche.moninter.data.network.checkout.RefusedPaymentCardException
+import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
@@ -17,8 +16,12 @@ import com.intermarche.moninter.domain.checkout.PaymentMethodUseCase
 import com.intermarche.moninter.domain.checkout.PaymentUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
+import com.intermarche.moninter.domain.checkout.ValidationBadRequestException
+import com.intermarche.moninter.domain.checkout.ValidationOnlinePaymentNotRecommendedException
 import com.intermarche.moninter.domain.incidents.IncidentsType.PEL
 import com.intermarche.moninter.domain.incidents.IncidentsUseCase
+import com.intermarche.moninter.domain.order.OrderBadRequestException
+import com.intermarche.moninter.domain.order.OrderOnlinePaymentNotRecommendedException
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.DELIVERY
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -27,12 +30,16 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.shipping.Data.billingAddress
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import io.reactivex.Single
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.runBlockingTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -51,6 +58,10 @@ class PaymentViewModelTest {
     @Rule
     @JvmField
     var instantTaskExecutorRule = InstantTaskExecutorRule()
+
+    @ExperimentalCoroutinesApi
+    @get:Rule
+    var coroutinesTestRule = CoroutinesTestRule()
 
     @Mock
     private lateinit var userProfile: UserProfile
@@ -207,29 +218,39 @@ class PaymentViewModelTest {
     }
 
     @Test
-    fun should_propose_par_when_drive_and_error_online_not_recommended_on_order() {
-        // Given
-        given(paymentMethodUseCase.isPaymentFallbackAvailable).willReturn(true)
-        given(paymentUseCase.placeOrderOnline(any())).willReturn(
-            Single.error(
-                OnlinePaymentNotRecommendedException(Exception())
+    fun should_propose_par_when_drive_and_error_online_not_recommended_on_order() =
+        runBlockingTest {
+            // Given
+            given(paymentMethodUseCase.isPaymentFallbackAvailable).willReturn(true)
+            given(paymentUseCase.placeOrderOnline(any())).willReturn(
+                Single.error(
+                    OrderOnlinePaymentNotRecommendedException(
+                        OrderBadRequestException(
+                            BadRequestException(
+                                errorBody = "",
+                                throwable = Exception(),
+                                message = "",
+                                code = "ONLINE_PAYMENT_NOT_SUPPORTED",
+                                traceId = "abcd123"
+                            )
+                        )
+                    )
+                )
             )
-        )
-        // given a valid online payment page.
-        given(validator.validateForm()).willReturn(true)
-        viewModel.termsOfService.isTosChecked.value = true
-        viewModel.paymentMethodViewModel.selectedPaymentType = ONLINE
+            // given a valid online payment page.
+            given(validator.validateForm()).willReturn(true)
+            viewModel.termsOfService.isTosChecked.value = true
+            viewModel.paymentMethodViewModel.selectedPaymentType = ONLINE
 
-        // When
-        viewModel.order()
+            // When
+            viewModel.order()
 
-        // Then
-        assertTrue(viewModel.onlineErrorWarning.value == true)
-        assertEquals(
-            PaymentViewModel.SingleEvent.ShowRetryPaymentDialog,
-            viewModel.singleEvent.getEventValue()
-        )
-    }
+            // Then
+            assertTrue(viewModel.state.value.isOnlineErrorWarningVisible)
+            val error = viewModel.state.value.errorPaymentFallback
+            assertNotNull(error)
+            assertEquals("abcd123", error?.traceId)
+        }
 
     @Test
     fun should_not_propose_par_when_not_drive_and_error_online_not_recommended_on_order() {
@@ -237,8 +258,16 @@ class PaymentViewModelTest {
         given(paymentMethodUseCase.isPaymentFallbackAvailable).willReturn(false)
         given(paymentUseCase.placeOrderOnline(any())).willReturn(
             Single.error(
-                OnlinePaymentNotRecommendedException(
-                    OnlinePaymentNotSupportedException(Exception())
+                OrderOnlinePaymentNotRecommendedException(
+                    OrderBadRequestException(
+                        BadRequestException(
+                            errorBody = "",
+                            throwable = Exception(),
+                            message = "",
+                            code = "ONLINE_PAYMENT_NOT_SUPPORTED",
+                            traceId = "abcd123"
+                        )
+                    )
                 )
             )
         )
@@ -252,10 +281,13 @@ class PaymentViewModelTest {
         viewModel.order()
 
         // Then
-        assertTrue(viewModel.onlineErrorWarning.value == false)
-        assertTrue(
-            viewModel.singleEvent.getEventValue() is PaymentViewModel.SingleEvent.ShowErrorDialog
-        )
+        assertFalse(viewModel.state.value.isOnlineErrorWarningVisible)
+        val errorPaymentFallback = viewModel.state.value.errorPaymentFallback
+        assertNull(errorPaymentFallback)
+
+        val error = viewModel.state.value.error
+        assertNotNull(error)
+        assertEquals("abcd123", error?.traceId)
     }
 
     @Test
@@ -264,14 +296,24 @@ class PaymentViewModelTest {
         given(paymentMethodUseCase.isPaymentFallbackAvailable).willReturn(true)
 
         // When
-        viewModel.handlePaymentError(OnlinePaymentNotRecommendedException(Exception()))
-
-        // Then
-        assertTrue(viewModel.onlineErrorWarning.value == true)
-        assertEquals(
-            PaymentViewModel.SingleEvent.ShowRetryPaymentDialog,
-            viewModel.singleEvent.getEventValue()
+        viewModel.handlePaymentError(
+            ValidationOnlinePaymentNotRecommendedException(
+                ValidationBadRequestException(
+                    BadRequestException(
+                        errorBody = "",
+                        throwable = Exception(),
+                        message = "",
+                        code = "REFUSED_PAYMENT_CARD",
+                        traceId = "abcd123"
+                    )
+                )
+            )
         )
+        // Then
+        assertTrue(viewModel.state.value.isOnlineErrorWarningVisible)
+        val error = viewModel.state.value.errorPaymentFallback
+        assertNotNull(error)
+        assertEquals("abcd123", error?.traceId)
     }
 
     @Test
@@ -281,13 +323,26 @@ class PaymentViewModelTest {
 
         // When
         viewModel.handlePaymentError(
-            OnlinePaymentNotRecommendedException(RefusedPaymentCardException(Exception()))
+            ValidationOnlinePaymentNotRecommendedException(
+                ValidationBadRequestException(
+                    BadRequestException(
+                        errorBody = "",
+                        throwable = Exception(),
+                        message = "",
+                        code = "REFUSED_PAYMENT_CARD",
+                        traceId = "abcd123"
+                    )
+                )
+            )
         )
 
         // Then
-        assertTrue(viewModel.onlineErrorWarning.value == false)
-        assertTrue(
-            viewModel.singleEvent.getEventValue() is PaymentViewModel.SingleEvent.ShowErrorDialog
-        )
+        assertFalse(viewModel.state.value.isOnlineErrorWarningVisible)
+        val errorPaymentFallback = viewModel.state.value.errorPaymentFallback
+        assertNull(errorPaymentFallback)
+
+        val error = viewModel.state.value.error
+        assertNotNull(error)
+        assertEquals("abcd123", error?.traceId)
     }
 }

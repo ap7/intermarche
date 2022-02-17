@@ -1,29 +1,17 @@
 package com.intermarche.moninter.data.network.checkout
 
 import android.content.SharedPreferences
-import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.BadRequestException
-import com.intermarche.moninter.domain.order.BasketNotSyncException
-import com.intermarche.moninter.domain.order.BillingAddressNotFoundException
-import com.intermarche.moninter.domain.order.EmptyCartException
-import com.intermarche.moninter.domain.order.InvalidOrderAmountException
-import com.intermarche.moninter.domain.order.LoyaltyBalanceExceededException
 import com.intermarche.moninter.domain.order.MaxAmountExceededException
-import com.intermarche.moninter.domain.order.MaxItemsNumberException
+import com.intermarche.moninter.domain.order.MaxItemsNumberExceededException
 import com.intermarche.moninter.domain.order.MaxVolumeExceededException
 import com.intermarche.moninter.domain.order.MinAmountNotReachedException
-import com.intermarche.moninter.domain.order.MissingRequestParameterException
-import com.intermarche.moninter.domain.order.OrderException
-import com.intermarche.moninter.domain.order.UnavailableDeliverySlotException
-import com.intermarche.moninter.domain.order.UnavailableTimeSlotException
-import com.intermarche.moninter.domain.order.UnknownCustomerException
-import com.intermarche.moninter.domain.order.UnknownOrderRankException
-import com.intermarche.moninter.domain.order.UnknownSalePointException
-import com.intermarche.moninter.domain.order.UnsupportedPaymentProviderException
-import com.intermarche.moninter.domain.order.UnsupportedPaymentTypeException
-import com.intermarche.moninter.domain.order.UnsynchronizedCustomerException
+import com.intermarche.moninter.domain.order.OrderBadRequestException
+import com.intermarche.moninter.domain.order.OrderErrorCode
+import com.intermarche.moninter.domain.order.OrderOnlinePaymentNotRecommendedException
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
-import org.junit.Assert
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -45,100 +33,216 @@ class OrderErrorMapperTest {
     }
 
     @Test
-    fun test_correct_bad_request_error() {
-        testBadRequest("UNAVAILABLE_SLOT")
-        testBadRequest("FULL_SLOT")
-        testBadRequest("SLOT_NOT_FOUND")
-        testBadRequest("LOYALTY_BALANCE_EXCEEDED")
-        testBadRequest("MAX_VOLUME_EXCEEDED", getMaxVolumeErrorMsg())
-        testBadRequest("MISSING_REQUEST_PARAMETER")
-        testBadRequest("EMPTY_CART")
-        testBadRequest("UNAVAILABLE_DELIVERY_SLOT")
-        testBadRequest("UNKNOWN_CUSTOMER")
-        testBadRequest("UNSYNCHRONIZED_CUSTOMER")
-        testBadRequest("UNKNOWN_SALE_POINT")
-        testBadRequest("UNKNOWN_ORDER_RANK")
-        testBadRequest("BILLING_ADDRESS_NOT_FOUND")
-        testBadRequest("MAX_AMOUNT_EXCEEDED", getMaxAmountErrorMsg())
-        testBadRequest("MIN_AMOUNT_NOT_REACHED", getMinAmountErrorMsg())
-        testBadRequest("UNSUPPORTED_PAYMENT_TYPE")
-        testBadRequest("UNSUPPORTED_PAYMENT_PROVIDER")
-        testBadRequest("INVALID_ORDER_AMOUNT")
-        testBadRequest("MAX_ITEMS_NUMBER_EXCEEDED")
-        testBadRequest("BASKET_NOT_SYNC")
-        testBadRequest("ONLINE_PAYMENT_NOT_RECOMMENDED")
-    }
-
-    @Test
-    fun shouldGetAllErrorValues() {
-        val values = orderErrorRepository.getErrorTextValues(getMaxVolumeErrorMsg())
-
-        Assert.assertEquals("60", values["maxVolume"])
-        Assert.assertEquals("62,000", values["orderVolume"])
-    }
-
-    @Test
-    fun should_put_L_for_MaxVolumeExceded() {
-        // GIVIN
-        val badRequestException = BadRequestException(
-            errorBody = "{\n" +
-                "  \"errors\": [{\n" +
-                "    \"code\": \"MAX_VOLUME_EXCEEDED\",\n" +
-                "    \"message\": \"The maximum volume {{maxVolume=60}}L is exceeded {{orderVolume=60}}L\"\n" +
-                "  }]\n" +
-                "}",
-            throwable = Throwable()
+    fun should_parse_order_bad_request() {
+        // Given
+        val cause = BadRequestException(
+            errorBody = """{
+                "errors": [
+                    {
+                        "code": "UNSUPPORTED_PAYMENT_PROVIDER",
+                        "message": "The marketplace cart is not supported by Paybox payment"
+                    }
+                ]
+            }""",
+            throwable = Exception(),
+            code = "UNSUPPORTED_PAYMENT_PROVIDER",
+            traceId = "abcd123"
         )
-        // WHEN
-        val maxVolumeExceededException =
-            orderErrorRepository.getErrorFromException(badRequestException)
-        // THEN
-        Truth.assertThat(maxVolumeExceededException is MaxVolumeExceededException && maxVolumeExceededException.formatMaxVolume() == "60 L")
-            .isTrue()
+
+        // When
+        val throwable = orderErrorRepository.getBadRequestException(
+            errorCode = "UNSUPPORTED_PAYMENT_PROVIDER",
+            errorMessage = "The marketplace cart is not supported by Paybox payment",
+            throwable = cause
+        )
+
+        // Then
+        assertTrue(throwable is OrderBadRequestException)
+        if (throwable is OrderBadRequestException) {
+            assertEquals(OrderErrorCode.UNSUPPORTED_PAYMENT_PROVIDER, throwable.errorCode)
+            assertEquals("abcd123", throwable.traceId)
+        }
     }
 
-    private fun getMaxVolumeErrorMsg() =
-        "The maximum volume {{maxVolume=60}}L is exceeded {{orderVolume=62,000}}L"
+    @Test
+    fun should_parse_cause_of_online_payment_not_recommended() {
+        // Given
+        val source = BadRequestException(
+            errorBody = """{
+                "errors": [
+                {
+                    "code": "ONLINE_PAYMENT_NOT_RECOMMENDED",
+                    "message": "{{cause=UNSUPPORTED_PAYMENT_PROVIDER}}"
+                }
+                ]
+            }""",
+            throwable = Exception(),
+            code = "ONLINE_PAYMENT_NOT_RECOMMENDED",
+            traceId = "abcd123"
+        )
 
-    private fun getMaxAmountErrorMsg() =
-        "The maximum order amount {{maxAmount=100}}€ is exceeded {{orderAmount=30}}€"
+        // When
+        val throwable = orderErrorRepository.getBadRequestException(
+            errorCode = "ONLINE_PAYMENT_NOT_RECOMMENDED",
+            errorMessage = "{{cause=UNSUPPORTED_PAYMENT_PROVIDER}}",
+            throwable = source
+        )
 
-    private fun getMinAmountErrorMsg() =
-        "The order amount {{requestedAmount=30}}€ is less than the minimum amount"
-
-    private fun testBadRequest(errorCode: String?, errorMessage: String? = null) {
-        val throwable =
-            orderErrorRepository.getBadRequestException(errorCode, errorMessage, Exception())
-        return when (errorCode) {
-            "UNAVAILABLE_SLOT", "FULL_SLOT", "SLOT_NOT_FOUND" -> Assert.assertTrue(
-                throwable is UnavailableTimeSlotException
-            )
-            "UNAVAILABLE_DELIVERY_SLOT" -> Assert.assertTrue(
-                throwable is UnavailableDeliverySlotException
-            )
-            "LOYALTY_BALANCE_EXCEEDED" -> Assert.assertTrue(throwable is LoyaltyBalanceExceededException)
-            "MAX_VOLUME_EXCEEDED" -> Assert.assertTrue(throwable is MaxVolumeExceededException)
-            "MISSING_REQUEST_PARAMETER" -> Assert.assertTrue(throwable is MissingRequestParameterException)
-            "EMPTY_CART" -> Assert.assertTrue(throwable is EmptyCartException)
-            "UNKNOWN_CUSTOMER" -> Assert.assertTrue(throwable is UnknownCustomerException)
-            "UNSYNCHRONIZED_CUSTOMER" -> Assert.assertTrue(throwable is UnsynchronizedCustomerException)
-            "UNKNOWN_SALE_POINT" -> Assert.assertTrue(throwable is UnknownSalePointException)
-            "UNKNOWN_ORDER_RANK" -> Assert.assertTrue(throwable is UnknownOrderRankException)
-            "BILLING_ADDRESS_NOT_FOUND" -> Assert.assertTrue(throwable is BillingAddressNotFoundException)
-            "MAX_AMOUNT_EXCEEDED" -> Assert.assertTrue(throwable is MaxAmountExceededException && throwable.maxAmount == 100.0)
-            "MIN_AMOUNT_NOT_REACHED" -> Assert.assertTrue(throwable is MinAmountNotReachedException && throwable.minAmount == 30.0)
-            "UNSUPPORTED_PAYMENT_TYPE" -> Assert.assertTrue(throwable is UnsupportedPaymentTypeException)
-            "UNSUPPORTED_PAYMENT_PROVIDER" -> Assert.assertTrue(throwable is UnsupportedPaymentProviderException)
-            "INVALID_ORDER_AMOUNT" -> Assert.assertTrue(throwable is InvalidOrderAmountException)
-            "MAX_ITEMS_NUMBER_EXCEEDED" -> Assert.assertTrue(throwable is MaxItemsNumberException)
-            "BASKET_NOT_SYNC" -> Assert.assertTrue(throwable is BasketNotSyncException)
-            "ONLINE_PAYMENT_NOT_RECOMMENDED" -> Assert.assertTrue(
-                throwable is OnlinePaymentNotRecommendedException
-            )
-
-            else -> {
-                Assert.assertTrue(throwable is OrderException)
+        // Then
+        assertTrue(throwable is OrderOnlinePaymentNotRecommendedException)
+        if (throwable is OrderOnlinePaymentNotRecommendedException) {
+            assertEquals(OrderErrorCode.ONLINE_PAYMENT_NOT_RECOMMENDED, throwable.errorCode)
+            assertEquals("abcd123", throwable.traceId)
+            val cause = throwable.cause
+            assertTrue(cause is OrderBadRequestException)
+            if (cause is OrderBadRequestException) {
+                assertEquals(OrderErrorCode.UNSUPPORTED_PAYMENT_PROVIDER, cause.errorCode)
+                assertEquals("abcd123", cause.traceId)
             }
+        }
+    }
+
+    @Test
+    fun should_parse_max_volume_in_message() {
+        // Given
+        val errorCode = "MAX_VOLUME_EXCEEDED"
+        val message = "The maximum volume {{maxVolume=60}}L is exceeded {{orderVolume=65}}"
+
+        val cause = BadRequestException(
+            errorBody = """{
+                "errors": [
+                    {
+                        "code": "$errorCode",
+                        "message": "$message"
+                    }
+                ]
+            }""",
+            throwable = Exception(),
+            code = errorCode,
+            traceId = "abcd123"
+        )
+
+        // When
+        val throwable = orderErrorRepository.getBadRequestException(
+            errorCode = errorCode,
+            errorMessage = message,
+            throwable = cause
+        )
+
+        // Then
+        assertTrue(throwable is MaxVolumeExceededException)
+        if (throwable is MaxVolumeExceededException) {
+            assertEquals(OrderErrorCode.MAX_VOLUME_EXCEEDED, throwable.errorCode)
+            assertEquals("abcd123", throwable.traceId)
+            assertEquals("60 L", throwable.formatMaxVolume())
+        }
+    }
+
+    @Test
+    fun should_parse_max_amount_in_message() {
+        // Given
+        val errorCode = "MAX_AMOUNT_EXCEEDED"
+        val message = "The maximum order amount {{maxAmount=200}}€ is exceeded {{orderAmount=300}}€"
+
+        val cause = BadRequestException(
+            errorBody = """{
+                "errors": [
+                    {
+                        "code": "$errorCode",
+                        "message": "$message"
+                    }
+                ]
+            }""",
+            throwable = Exception(),
+            code = errorCode,
+            traceId = "abcd123"
+        )
+
+        // When
+        val throwable = orderErrorRepository.getBadRequestException(
+            errorCode = errorCode,
+            errorMessage = message,
+            throwable = cause
+        )
+
+        // Then
+        assertTrue(throwable is MaxAmountExceededException)
+        if (throwable is MaxAmountExceededException) {
+            assertEquals(OrderErrorCode.MAX_AMOUNT_EXCEEDED, throwable.errorCode)
+            assertEquals("abcd123", throwable.traceId)
+            assertEquals(200.0, throwable.maxAmount, 0.01)
+        }
+    }
+
+    @Test
+    fun should_parse_min_amount_in_message() {
+        // Given
+        val errorCode = "MIN_AMOUNT_NOT_REACHED"
+        val message = "The order amount {{requestedAmount=10}}€ is less than the minimum amount {{minAmount=1}}€"
+
+        val cause = BadRequestException(
+            errorBody = """{
+                "errors": [
+                    {
+                        "code": "$errorCode",
+                        "message": "$message"
+                    }
+                ]
+            }""",
+            throwable = Exception(),
+            code = errorCode,
+            traceId = "abcd123"
+        )
+
+        // When
+        val throwable = orderErrorRepository.getBadRequestException(
+            errorCode = errorCode,
+            errorMessage = message,
+            throwable = cause
+        )
+
+        // Then
+        assertTrue(throwable is MinAmountNotReachedException)
+        if (throwable is MinAmountNotReachedException) {
+            assertEquals(OrderErrorCode.MIN_AMOUNT_NOT_REACHED, throwable.errorCode)
+            assertEquals("abcd123", throwable.traceId)
+            assertEquals(1.0, throwable.minAmount, 0.01)
+        }
+    }
+
+    @Test
+    fun should_parse_max_items_in_message() {
+        // Given
+        val errorCode = "MAX_ITEMS_NUMBER_EXCEEDED"
+        val message = "The maximum allowed items by order {{maxItemsNumber=2000}} is exceeded {{orderItemsNumber=3000}}"
+
+        val cause = BadRequestException(
+            errorBody = """{
+                "errors": [
+                    {
+                        "code": "$errorCode",
+                        "message": "$message"
+                    }
+                ]
+            }""",
+            throwable = Exception(),
+            code = errorCode,
+            traceId = "abcd123"
+        )
+
+        // When
+        val throwable = orderErrorRepository.getBadRequestException(
+            errorCode = errorCode,
+            errorMessage = message,
+            throwable = cause
+        )
+
+        // Then
+        assertTrue(throwable is MaxItemsNumberExceededException)
+        if (throwable is MaxItemsNumberExceededException) {
+            assertEquals(OrderErrorCode.MAX_ITEMS_NUMBER_EXCEEDED, throwable.errorCode)
+            assertEquals("abcd123", throwable.traceId)
+            assertEquals(2000, throwable.maxItems)
         }
     }
 }

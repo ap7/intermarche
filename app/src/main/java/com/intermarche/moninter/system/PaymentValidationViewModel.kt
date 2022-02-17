@@ -7,7 +7,6 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.network.checkout.PaylineTransactionRefusedException
 import com.intermarche.moninter.domain.UnavailableServiceException
 import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -70,9 +69,6 @@ class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrder
                 when (it) {
                     is UnavailableServiceException ->
                         singleEvent.pushEvent(BackToHomeTagTimeout)
-                    is PaylineTransactionRefusedException ->
-                        singleEvent.pushEvent(BackToCart(R.string.error_validation_payment_refused))
-
                     else -> singleEvent.pushEvent(FinishError(it))
                 }
                 isLoading.set(false)

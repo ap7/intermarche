@@ -28,7 +28,12 @@ open class BusinessException : NetworkBaseException {
     constructor() : super()
 }
 
-abstract class ApiException(val errorBody: String?, throwable: Throwable, message: String = "") :
+abstract class ApiException(
+    val errorBody: String?,
+    throwable: Throwable,
+    message: String = "",
+    val traceId: String? = ""
+) :
     NetworkBaseException(message, throwable)
 
 class ServiceNotFoundException(errorBody: String?, throwable: Throwable, message: String = "") :
@@ -46,8 +51,9 @@ class BadRequestException(
     errorBody: String?,
     throwable: Throwable,
     message: String = "",
-    val code: String? = ""
-) : ApiException(errorBody, throwable, message)
+    val code: String? = "",
+    traceId: String? = ""
+) : ApiException(errorBody, throwable, message, traceId)
 
 class UnauthorizedException(errorBody: String?, throwable: Throwable, message: String = "") :
     ApiException(errorBody, throwable, message)

@@ -51,37 +51,29 @@ class ProspectusProductsUseCase(
     // Init
     fun getProspectusAndInitFilters(prospectusId: Int): Single<Prospectus> {
         this.prospectusId = prospectusId
-        val storeId = userLocalStoreRepository.getLocalStore()?.id ?: run {
-            return Single.error(StoreNotSelectedException())
-        }
-
-        return prospectusRepository.getProspectus(prospectusId, false, storeId)
-            .zipWith(
-                prospectusRepository.getProspectusProductsAndFilters(
-                    prospectusId = prospectusId,
-                    storeId = storeId,
-                    universes = emptyList(),
-                    brands = emptyList(),
-                    forceLoad = false
-                ).onErrorReturn { ProspectusProducts(emptyList(), emptyList()) },
-                { prospectus, products ->
+        return getStoreIdProspectus().flatMap { storeId ->
+            prospectusRepository.getProspectus(prospectusId, false, storeId)
+                .zipWith(
+                    prospectusRepository.getProspectusProductsAndFilters(
+                        prospectusId = prospectusId,
+                        storeId = storeId,
+                        universes = emptyList(),
+                        brands = emptyList(),
+                        forceLoad = false
+                    ).onErrorReturn { ProspectusProducts(emptyList(), emptyList()) }
+                ) { prospectus, products ->
                     prospectus.prospectusProducts = products
                     prospectus.hasFilter = products.filters.isNotEmpty()
                     filters = products.filters
                     stateSubject.onNext(RequestState.Success(products))
                     prospectus
                 }
-            ).doOnError {
-                stateSubject.onNext(RequestState.Error(it))
-            }
+        }.doOnError {
+            stateSubject.onNext(RequestState.Error(it))
+        }
     }
 
     override fun updateFilters(): Completable {
-        val storeId = userLocalStoreRepository.getLocalStore()?.id ?: run {
-            stateSubject.onNext(RequestState.Error(StoreNotSelectedException()))
-            return Completable.complete()
-        }
-
         val brands = getCurrentSelectedFilters()
             .filter { it.type == Query.Filter.Type.BRAND }
             .map { it.name }.toList()
@@ -90,13 +82,15 @@ class ProspectusProductsUseCase(
             .filter { it.type == Query.Filter.Type.UNIVERSE }
             .map { it.id.toInt() }.toList()
 
-        return prospectusRepository.getProspectusProductsAndFilters(
-            prospectusId = prospectusId,
-            storeId = storeId,
-            universes = universes,
-            brands = brands,
-            forceLoad = true
-        )
+        return getStoreIdProspectus().flatMap {
+            prospectusRepository.getProspectusProductsAndFilters(
+                prospectusId = prospectusId,
+                storeId = it,
+                universes = universes,
+                brands = brands,
+                forceLoad = true
+            )
+        }
             .map { products ->
                 filters = updateFiltersWithResponse(products.filters)
                 products.copy(filters = filters)
@@ -108,5 +102,15 @@ class ProspectusProductsUseCase(
             }
             .doOnError { stateSubject.onNext(RequestState.Error(it)) }
             .toCompletable()
+    }
+
+    fun getStoreIdProspectus(): Single<String> {
+        return Single.fromCallable {
+            val localStore = userLocalStoreRepository.getLocalStore()
+            localStore?.storeCode
+                ?: localStore?.id ?: run {
+                throw StoreNotSelectedException()
+            }
+        }
     }
 }

@@ -33,7 +33,12 @@ class ProspectusProductsUseCaseTest {
     fun setup() {
         ItmSchedulers.initForTests()
         given(userLocalStoreRepository.getLocalStore())
-            .willReturn(com.intermarche.moninter.domain.store.Data.store.copy(id = storeId))
+            .willReturn(
+                com.intermarche.moninter.domain.store.Data.store.copy(
+                    id = storeId,
+                    storeCode = null
+                )
+            )
 
         useCase = ProspectusProductsUseCase(
             userLocalStoreRepository,
@@ -139,5 +144,40 @@ class ProspectusProductsUseCaseTest {
                 )
             )
         )
+    }
+
+    @Test
+    fun `should get store id`() {
+        // Given
+        given(userLocalStoreRepository.getLocalStore())
+            .willReturn(
+                com.intermarche.moninter.domain.store.Data.store.copy(
+                    id = storeId,
+                    storeCode = null
+                )
+            )
+
+        // Then
+        useCase.getStoreIdProspectus().test().assertValue {
+            it == storeId
+        }
+    }
+
+    @Test
+    fun `should get store code`() {
+        // Given
+        val fakeStoreCode = "fake store code"
+        given(userLocalStoreRepository.getLocalStore())
+            .willReturn(
+                com.intermarche.moninter.domain.store.Data.store.copy(
+                    id = "",
+                    storeCode = fakeStoreCode
+                )
+            )
+
+        // Then
+        useCase.getStoreIdProspectus().test().assertValue {
+            it == fakeStoreCode
+        }
     }
 }

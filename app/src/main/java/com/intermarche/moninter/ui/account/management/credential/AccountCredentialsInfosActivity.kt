@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account.management.credential
 
 import android.content.Context
 import android.os.Bundle
+import android.view.MenuItem
 import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
@@ -39,5 +40,10 @@ class AccountCredentialsInfosActivity :
                 }
             }
         }
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == android.R.id.home) onBackPressed()
+        return super.onOptionsItemSelected(item)
     }
 }

@@ -9,8 +9,8 @@ import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.PaylineNotConfiguredException
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.account.management.AccountCredentialsActivity
 import com.intermarche.moninter.ui.account.management.address.AccountAddressesActivity
+import com.intermarche.moninter.ui.account.management.credential.AccountCredentialsInfosActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.profile.AccountProfileActivity
 import com.intermarche.moninter.ui.openCustomTab
@@ -58,7 +58,7 @@ class AccountInfoActivity : NavigableActivity(R.layout.account_info_activity, Ty
                 AccountAddressesActivity.createIntent(this)
             )
             AccountInfoEntries.CREDENTIALS -> goTo(
-                AccountCredentialsActivity.createIntent(this)
+                AccountCredentialsInfosActivity.createIntent(this)
             )
             AccountInfoEntries.CONSENT -> goTo(
                 NotificationsActivity.createIntent(this)

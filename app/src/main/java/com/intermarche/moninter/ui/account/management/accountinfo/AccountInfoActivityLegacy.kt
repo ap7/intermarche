@@ -8,8 +8,8 @@ import android.view.View
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.account.management.AccountCredentialsActivity
 import com.intermarche.moninter.ui.account.management.address.AccountAddressesActivity
+import com.intermarche.moninter.ui.account.management.credential.AccountCredentialsInfosActivity
 import com.intermarche.moninter.ui.account.management.profile.AccountProfileActivity
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
@@ -51,7 +51,7 @@ class AccountInfoActivityLegacy :
 
         findViewById<View>(R.id.account_info_item_credentials).setOnClickListener {
             goTo(
-                AccountCredentialsActivity.createIntent(this)
+                AccountCredentialsInfosActivity.createIntent(this)
             )
         }
     }

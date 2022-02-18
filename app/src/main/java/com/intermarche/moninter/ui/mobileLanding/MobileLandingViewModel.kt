@@ -28,7 +28,7 @@ import com.intermarche.moninter.ui.utils.toColor
 
 class MobileLandingViewModelFactory(private val mobileLandingUseCase: MobileLandingUseCase) :
     ViewModelProvider.Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return MobileLandingViewModel(mobileLandingUseCase) as T
     }
 }

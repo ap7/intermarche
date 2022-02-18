@@ -20,6 +20,8 @@ import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
+import com.intermarche.moninter.domain.account.AccountIdentityRepository
+import com.intermarche.moninter.domain.account.AccountIdentityUseCases
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.AccountWalletUseCase
 import com.intermarche.moninter.domain.account.EmailActivationRepository
@@ -145,7 +147,7 @@ import dagger.Provides
 import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 
-@Suppress("LargeClass")
+@Suppress("LargeClass", "TooManyFunctions")
 @Module
 class DomainModule {
 
@@ -195,6 +197,19 @@ class DomainModule {
         userProfile: UserProfile
     ): UpdateProfileInteractor {
         return UpdateProfileInteractor(accountService, userProfile)
+    }
+
+    @Provides
+    fun provideAccountIdentityUseCases(
+        userProfile: UserProfile,
+        identityRepository: AccountIdentityRepository,
+        accountService: AccountService
+    ): AccountIdentityUseCases {
+        return AccountIdentityUseCases(
+            accountService = accountService,
+            userProfile = userProfile,
+            identityRepository = identityRepository
+        )
     }
 
     @Provides

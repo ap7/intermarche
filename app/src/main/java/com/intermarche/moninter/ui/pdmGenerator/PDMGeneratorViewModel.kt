@@ -257,7 +257,7 @@ class PDMGeneratorViewModel(private val tagManager: TagManager) : ViewModel(), L
 }
 
 class PDMGeneratorViewModelFactory(private val tagManager: TagManager) : ViewModelProvider.Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return PDMGeneratorViewModel(tagManager) as T
     }
 }

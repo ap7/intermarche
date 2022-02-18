@@ -25,7 +25,7 @@ class MemoInputViewModelFactory(
     private val autoCompleteUseCase: AutoCompleteUseCase,
     private val storesManager: UserStoresManager
 ) : ViewModelProvider.Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return MemoInputViewModel(autoCompleteUseCase, storesManager) as T
     }
 }

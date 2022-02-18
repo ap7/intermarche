@@ -254,7 +254,7 @@ class BarCodeViewModeSearchFactory(
     val remoteParamsUseCase: RemoteParamsUseCase,
     val scanHistoryUseCase: ScanHistoryUseCase
 ) : Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return BarCodeViewModeSearch(
             barcodeEmitter = barcodeEmitter,
             getProductDetailsInteractor = getProductDetailsInteractor,

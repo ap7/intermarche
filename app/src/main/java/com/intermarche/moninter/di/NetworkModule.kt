@@ -15,6 +15,7 @@ import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.ItmInterceptor.TokenProvider
 import com.intermarche.moninter.data.network.RxJava2ErrorHandlingCallAdapterFactory
 import com.intermarche.moninter.data.network.account.AccountApi
+import com.intermarche.moninter.data.network.account.AccountIdentityApi
 import com.intermarche.moninter.data.network.account.management.CouponApi
 import com.intermarche.moninter.data.network.account.sav.SavApi
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao
@@ -257,6 +258,20 @@ class NetworkModule {
             baseUrl = urlEnvConfig.accountApiBaseUrl,
             gsonConverterFactory = gsonConverterFactory
         ).create(AccountApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideAccountIdentityApi(
+        okHttpClient: OkHttpClient,
+        gsonConverterFactory: GsonConverterFactory,
+        urlEnvConfig: UrlEnvConfig
+    ): AccountIdentityApi {
+        return buildRetrofit(
+            okHttpClient = okHttpClient,
+            baseUrl = urlEnvConfig.accountApiBaseUrl,
+            gsonConverterFactory = gsonConverterFactory
+        ).create(AccountIdentityApi::class.java)
     }
 
     @Provides

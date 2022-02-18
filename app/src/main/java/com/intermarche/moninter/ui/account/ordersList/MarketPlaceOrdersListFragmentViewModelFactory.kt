@@ -9,7 +9,7 @@ class MarketPlaceOrdersListFragmentViewModelFactory(
     private val orderPlacedPageUseCase: OrderPlacedPageUseCase,
     private val remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase
 ) : Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return MarketPlaceOrdersListFragmentViewModel(
             orderPlacedPageUseCase,
             remoteOrderStatusConfigUseCase

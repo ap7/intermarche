@@ -48,6 +48,22 @@
             android:parentActivityName=".ui.account.management.AccountActivity"
             android:theme="@style/AppTheme.NavigableActivity"
             android:screenOrientation="sensorPortrait" />
+        <activity
+            android:name=".ui.account.management.credential.AccountCredentialsInfosActivity"
+            android:exported="false"
+            android:label="@string/account_info_credentials_title"
+            android:parentActivityName=".ui.account.management.AccountActivity"
+            android:theme="@style/AppTheme.NavigableActivity"
+            android:screenOrientation="sensorPortrait" />
+
+        <activity
+            android:name=".ui.account.management.credential.AccountChangeMailActivity"
+            android:exported="false"
+            android:label="@string/account_info_change_mail_title"
+            android:parentActivityName=".ui.account.management.credential.AccountCredentialsInfosActivity"
+            android:theme="@style/AppTheme.NavigableActivity"
+            android:screenOrientation="sensorPortrait" />
+
 
         <activity
             android:name=".ui.account.management.accountinfo.AccountInfoActivity"
@@ -130,9 +146,9 @@
             android:theme="@style/AppTheme.NavigableActivity"
             android:screenOrientation="sensorPortrait" />
         <activity
-            android:name=".ui.account.management.AccountCredentialsActivity"
-            android:label="@string/account_credentials_title"
-            android:parentActivityName=".ui.account.management.accountinfo.AccountInfoActivityLegacy"
+            android:name=".ui.account.management.credential.AccountChangePasswordActivity"
+            android:label="@string/account_info_change_password_title"
+            android:parentActivityName=".ui.account.management.credential.AccountCredentialsInfosActivity"
             android:theme="@style/AppTheme.NavigableActivity"
             android:windowSoftInputMode="adjustResize"
             android:screenOrientation="sensorPortrait" />

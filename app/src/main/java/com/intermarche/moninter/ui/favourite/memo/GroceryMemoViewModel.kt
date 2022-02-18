@@ -28,7 +28,7 @@ class GroceryMemoViewModelViewModelFactory(
     private val userProfile: UserProfile,
     private val userMemoCrudUseCase: UserMemoCrudUseCase
 ) : Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return GroceryMemoViewModel(
             userProfile = userProfile,
             userMemoCrudUseCase = userMemoCrudUseCase

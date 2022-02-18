@@ -45,7 +45,7 @@ class ProductUniversesViewModelFactory(
     private val storesManager: UserStoresManager,
     private val localPreferences: LocalPreferences,
 ) : ViewModelProvider.Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return ProductUniversesViewModel(
             getUniverses,
             getDynamicUiUseCase,

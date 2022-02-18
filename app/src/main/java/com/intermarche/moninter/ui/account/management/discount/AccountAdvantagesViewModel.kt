@@ -32,7 +32,7 @@ class AccountAdvantagesViewModelFactory(
     private val remoteParamsUseCase: RemoteParamsUseCase,
     private val stickersUseCase: StickersUseCase
 ) : ViewModelProvider.Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return AccountAdvantagesViewModel(
             useCase, remoteParamsUseCase, stickersUseCase
         ) as T

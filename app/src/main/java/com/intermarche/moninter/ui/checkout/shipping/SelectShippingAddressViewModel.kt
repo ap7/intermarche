@@ -28,7 +28,7 @@ class SelectShippingAddressViewModelFactory(
     private val userAddressesRepository: UserAddressesRepository,
     private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor
 ) : Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return SelectShippingAddressViewModel(
             userAddressesRepository,
             upsertShippingAddressInteractor

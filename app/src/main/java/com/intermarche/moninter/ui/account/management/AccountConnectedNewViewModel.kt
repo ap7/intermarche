@@ -197,7 +197,7 @@ class AccountConnectedNewViewModelFactory(
     val tagManager: TagManager,
     val tagContext: TagContext
 ) : ViewModelProvider.Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return AccountConnectedNewViewModel(
             itmOrdersUseCase = itmOrdersUseCase,
             advantagesUseCase = advantagesUseCase,

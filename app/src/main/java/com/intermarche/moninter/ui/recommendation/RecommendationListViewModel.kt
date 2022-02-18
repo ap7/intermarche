@@ -46,7 +46,7 @@ class RecommendationListViewModelFactoryBuilder(
 ) {
     fun build(isReplaceScope: Boolean = false): Factory {
         return object : Factory {
-            override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+            override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 return RecommendationListViewModel(
                     recommendationUseCase,
                     shoppingCart,

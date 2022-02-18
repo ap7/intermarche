@@ -130,7 +130,7 @@ class ShareStickersViewModelFactoryBuilder(
 ) {
     fun build(operation: StickersOperation?): Factory {
         return object : Factory {
-            override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+            override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 return operation?.let { ShareStickersViewModel(it, stickersUseCase) } as T
             }
         }

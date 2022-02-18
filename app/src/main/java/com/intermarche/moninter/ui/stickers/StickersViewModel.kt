@@ -51,7 +51,7 @@ class StickersViewModel(
     }
 
     val childrenViewModelFactory = object : ViewModelProvider.Factory {
-        override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+        override fun <T : ViewModel> create(modelClass: Class<T>): T {
             return when (modelClass) {
                 StickersManualViewModel::class.java ->
                     StickersManualViewModel(
@@ -152,7 +152,7 @@ class StickersViewModelFactoryBuilder(
 ) {
     fun build(operationCode: String?): Factory {
         return object : Factory {
-            override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+            override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 return StickersViewModel(
                     isHighlightShownUseCase,
                     stickersUseCase,

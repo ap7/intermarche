@@ -9,8 +9,10 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosFragment
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionFragment
-import com.intermarche.moninter.ui.account.management.AccountCredentialsActivity
 import com.intermarche.moninter.ui.account.management.address.AccountAddressesActivity
+import com.intermarche.moninter.ui.account.management.credential.AccountChangeMailActivity
+import com.intermarche.moninter.ui.account.management.credential.AccountChangePasswordActivity
+import com.intermarche.moninter.ui.account.management.credential.AccountCredentialsInfosActivity
 import com.intermarche.moninter.ui.account.management.profile.AccountProfileActivity
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsBaseActivity
 import com.intermarche.moninter.ui.account.signup.SignUpTypeActivity
@@ -38,7 +40,9 @@ interface SignUpComponent {
 
     fun inject(activity: AccountProfileActivity)
     fun inject(activity: AccountAddressesActivity)
-    fun inject(activity: AccountCredentialsActivity)
+    fun inject(activity: AccountChangePasswordActivity)
+    fun inject(activity: AccountCredentialsInfosActivity)
+    fun inject(activity: AccountChangeMailActivity)
     fun inject(activity: AccountCompletionActivity)
     fun inject(fragment: AccountCompletionFragment)
     fun inject(activity: CheckoutSignUpTypeActivity)

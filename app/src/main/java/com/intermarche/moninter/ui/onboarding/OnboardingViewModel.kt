@@ -7,7 +7,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.tools.databinding.ObservableString
 
 class OnboardingViewModelFactory : ViewModelProvider.Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return OnboardingViewModel() as T
     }
 }

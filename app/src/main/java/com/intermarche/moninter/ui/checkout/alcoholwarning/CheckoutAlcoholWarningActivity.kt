@@ -94,7 +94,7 @@ class CheckoutAlcoholWarningViewModel(totalCommandUseCase: TotalCommandUseCase) 
 
 class CheckoutAlcoholWarningViewModelFactory(private val totalCommandUseCase: TotalCommandUseCase) :
     ViewModelProvider.Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return CheckoutAlcoholWarningViewModel(totalCommandUseCase) as T
     }
 }

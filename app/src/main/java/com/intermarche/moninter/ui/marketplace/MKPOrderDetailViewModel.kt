@@ -52,7 +52,7 @@ class MKPOrderDetailViewModelFactoryBuilder(
 ) {
     fun build(order: OrderPlacedV2Created, tagContext: TagContext): Factory {
         return object : Factory {
-            override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+            override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 return MKPOrderDetailViewModel(
                     shoppingCart,
                     userSession,

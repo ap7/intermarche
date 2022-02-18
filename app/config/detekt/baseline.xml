@@ -1240,12 +1240,12 @@
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.management.AccountAddressesViewModelTest.kt:95</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.management.AccountConnectedFragment.kt:238</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.management.AccountConnectedFragment.kt:272</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.management.AccountCredentialsActivity.kt:311</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.management.AccountCredentialsActivity.kt:58</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.management.AccountCredentialsActivity.kt:60</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.management.AccountCredentialsActivity.kt:61</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.management.AccountCredentialsActivity.kt:62</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.management.AccountCredentialsActivity.kt:64</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.management.credential.AccountChangePasswordActivity.kt:311</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.management.credential.AccountChangePasswordActivity.kt:58</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.management.credential.AccountChangePasswordActivity.kt:60</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.management.credential.AccountChangePasswordActivity.kt:61</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.management.credential.AccountChangePasswordActivity.kt:62</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.management.credential.AccountChangePasswordActivity.kt:64</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.management.AccountInfoActivity.kt:64</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.management.AccountOrdersViewModel.kt:142</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.management.AccountOrdersViewModel.kt:153</ID>

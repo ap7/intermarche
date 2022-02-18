@@ -273,7 +273,7 @@ class OrderRecapViewModelFactory(
     val userProfile: UserProfile,
     val recommendationUseCase: RecommendationUseCase
 ) : Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return OrderRecapViewModel(
             invalidateCacheAfterOrderUseCase,
             luckyCartUseCase,

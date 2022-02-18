@@ -54,7 +54,9 @@ import com.intermarche.moninter.data.local.sqlite.toRoomMigration
 import com.intermarche.moninter.data.local.store.user.SharedPrefUserLocalStoreRepository
 import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.account.AccountApi
+import com.intermarche.moninter.data.network.account.AccountIdentityApi
 import com.intermarche.moninter.data.network.account.activation.EmailActivationRepositoryImp
+import com.intermarche.moninter.data.network.account.management.AccountIdentityRepositoryImpl
 import com.intermarche.moninter.data.network.account.newsletter.LocalNewsletterOptionsStorage
 import com.intermarche.moninter.data.network.account.restPasword.ResetPasswordRepositoryImp
 import com.intermarche.moninter.data.network.account.sav.NetworkSavRepository
@@ -140,6 +142,7 @@ import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.ResetAppDataManager
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.account.AccountIdentityRepository
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.EmailActivationRepository
 import com.intermarche.moninter.domain.account.ResetPasswordRepository
@@ -932,6 +935,11 @@ class DataModule {
     @Provides
     fun provideEmailActivationRepository(accountApi: AccountApi): EmailActivationRepository {
         return EmailActivationRepositoryImp(accountApi)
+    }
+
+    @Provides
+    fun provideAccountIdentityRepository(accountIdentityApi: AccountIdentityApi): AccountIdentityRepository {
+        return AccountIdentityRepositoryImpl(accountIdentityApi)
     }
 
     /* ****************************************

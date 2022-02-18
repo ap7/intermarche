@@ -86,7 +86,7 @@ class MissingTokenException() : Exception()
 class PaymentValidationViewModelFactory(
     private val getOrderValidationUseCase: GetOrderValidationUseCase
 ) : Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return PaymentValidationViewModel(getOrderValidationUseCase) as T
     }
 }

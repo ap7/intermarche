@@ -40,6 +40,6 @@ class AccountConnectedViewModelFactory(
     private val userProfile: UserProfile,
     private val tagManager: TagManager
 ) : ViewModelProvider.Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>) =
+    override fun <T : ViewModel> create(modelClass: Class<T>) =
         AccountConnectedViewModel(userProfile, tagManager) as T
 }

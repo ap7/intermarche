@@ -269,7 +269,7 @@ class FiltersViewModelFactory(
     private val filtrableProductListUseCase: FiltrableProductListUseCase,
     private val mode: Mode
 ) : ViewModelProvider.Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return FiltersViewModel(filtrableProductListUseCase, mode) as T
     }
 }

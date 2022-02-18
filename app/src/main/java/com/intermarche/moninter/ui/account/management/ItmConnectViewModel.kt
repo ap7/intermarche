@@ -112,7 +112,7 @@ class ItmConnectViewModelFactory(
     private val authorizationService: AuthorizationService,
     private val crashlyticsExceptionReporter: ExceptionReporter
 ) : Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return ItmConnectViewModel(
             manageAuthUseCase,
             authStateManager,

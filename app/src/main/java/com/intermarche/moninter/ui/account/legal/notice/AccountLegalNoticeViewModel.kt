@@ -49,7 +49,7 @@ class AccountLegalNoticeViewModelFactory(
     private val mapper: LegalNoticeMapper
 ) :
     ViewModelProvider.Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return AccountLegalNoticeViewModel(userStoresManager, mapper) as T
     }
 }

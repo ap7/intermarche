@@ -383,7 +383,7 @@ class DeliveryMethodsMainViewModelFactory(
     private val tagManager: TagManager,
     private val tagContext: TagContext
 ) : ViewModelProvider.Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T = DeliveryMethodsMainViewModel(
+    override fun <T : ViewModel> create(modelClass: Class<T>): T = DeliveryMethodsMainViewModel(
         chooseDeliveryUseCase,
         removeItemsForDeliveryUseCase,
         totalCommandUseCase,

@@ -24,7 +24,7 @@ class BilanConsoSavingsViewModelFactory(
     private val userProfile: UserProfile,
     private val storesManager: UserStoresManager
 ) : ViewModelProvider.Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return BilanConsoSavingsViewModel(savingsUseCase, userProfile, storesManager) as T
     }
 }

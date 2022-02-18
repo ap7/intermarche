@@ -1228,7 +1228,11 @@
     <string name="account_profile_modification_alert_dialog_title">Altere as suas informações pessoais</string>
     <string name="account_profile_modification_alert_dialog_message">Se desejar alterar o seu primeiro ou ultimo nome, deve contactar o nosso serviço de apoio ao Cliente pelo telefone <a href="tel:0805101115">NNNNNNNNN</a>.</string> <!--TODO-->
 
-    <string name="account_info_title">As minhas informações</string>
+  <string name="account_info_credentials_title">Meus identificadores</string>
+  <string name="account_info_change_mail_title">Alterar meu e-mail</string>
+  <string name="account_info_change_password_title">Nova Senha</string>
+
+  <string name="account_info_title">As minhas informações</string>
     <string name="account_info_description">Mudou de casa ou de e-mail\u00a0? Certifique-se de que está sempre tudo atualizado.</string>
     <string name="account_info_item_profile">O meu perfil</string>
     <string name="account_info_item_address">As minhas moradas</string>
@@ -1240,6 +1244,10 @@
     <string name="account_info_screen_title">Minhas informações</string>
 
     <string name="account_info_addresses_title">As minhas moradas</string>
+    <string name="account_creadential_infos_email_title">E-MAIL</string>
+    <string name="account_creadential_infos_password_title">SENHA</string>
+    <string name="account_creadential_infos_email_cta_label">MUDANÇA</string>
+    <string name="account_creadential_infos_password_cta_label">PARA MODIFICAR</string>
 
     <string name="account_address_edit_building">Edifício, residência, imóvel</string>
     <string name="account_address_edit_city">Cidade</string>
@@ -1319,7 +1327,6 @@
     <string name="account_contact_form_detail_upload_file_restrictions">lista de ficheiros aceites:\n.pdf, .png, .jpg e .txt\nTamanho máximo do anexo: 2 MB</string>
     <string name="account_contact_form_detail_delete_file_image_desc">botão eliminar o ficheiro carregado</string>
 
-    <string name="account_credentials_title">Alterar as minhas informações de acesso</string>
     <string name="account_credentials_modify_email">Alterar o meu e-mail</string>
     <string name="account_credentials_modify_email_desc">O seu novo e-mail apenas será considerado após ter sido verificado através da ligação enviada para a caixa de entrada associada ao endereço.</string>
     <string name="account_credentials_send_link">Enviar ligação</string>

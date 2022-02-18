@@ -7,7 +7,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 
 class AccountConsoMieuxViewModelFactory(val userProfile: UserProfile) : ViewModelProvider.Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return AccountConsoMieuxViewModel(userProfile) as T
     }
 }

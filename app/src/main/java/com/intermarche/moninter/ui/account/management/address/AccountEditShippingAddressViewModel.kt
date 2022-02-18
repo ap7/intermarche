@@ -51,7 +51,7 @@ class AccountEditShippingAddressViewModelPlacesFactory(
     val placeSearch: PlaceSearch,
     val locationSource: LocationSource
 ) : ViewModelProvider.Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return AccountEditShippingAddressViewModel(
             editShippingAddressAssets.countries,
             editShippingAddressAssets.upsertShippingAddressInteractor,

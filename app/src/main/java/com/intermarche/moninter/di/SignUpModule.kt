@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
+import com.intermarche.moninter.domain.account.AccountIdentityUseCases
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.UpdateProfileInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
@@ -17,8 +18,10 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel
 import com.intermarche.moninter.ui.account.management.AccountCompletionViewModel
-import com.intermarche.moninter.ui.account.management.AccountCredentialsViewModelFactory
 import com.intermarche.moninter.ui.account.management.address.AccountAddressesViewModelFactory
+import com.intermarche.moninter.ui.account.management.credential.AccountChangeMailViewModelFactory
+import com.intermarche.moninter.ui.account.management.credential.AccountChangePasswordViewModelFactory
+import com.intermarche.moninter.ui.account.management.credential.AccountCredentialInfosViewModelFactory
 import com.intermarche.moninter.ui.account.management.profile.AccountProfileViewModelFactory
 import com.intermarche.moninter.ui.account.signup.FullFormModel
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel
@@ -36,7 +39,8 @@ class SignUpModule {
         countries: List<Country>,
         genders: List<Gender>
     ): SignUpViewModel {
-        val form = FullFormModel(defaultCountry = defaultCountry, countries = countries, genders = genders)
+        val form =
+            FullFormModel(defaultCountry = defaultCountry, countries = countries, genders = genders)
         return SignUpViewModel(accountService, storesManager, form, true)
     }
 
@@ -55,7 +59,8 @@ class SignUpModule {
         loyaltyRepository: LoyaltyRepository,
         localPreferences: LocalPreferences
     ): LoyaltyFlowViewModel {
-        val form = FullFormModel(defaultCountry = defaultCountry, countries = countries, genders = genders)
+        val form =
+            FullFormModel(defaultCountry = defaultCountry, countries = countries, genders = genders)
         return LoyaltyFlowViewModel(
             accountService,
             verifyLoyaltyCardUseCase,
@@ -89,11 +94,11 @@ class SignUpModule {
 
     @SignUpScope
     @Provides
-    fun provideAccountCredentialsViewModelFactory(
-        accountService: AccountService,
-        userProfile: UserProfile
-    ): AccountCredentialsViewModelFactory =
-        AccountCredentialsViewModelFactory(accountService, userProfile)
+    fun provideAccountChangePasswordViewModelFactory(
+        userProfile: UserProfile,
+        accountIdentityUseCases: AccountIdentityUseCases
+    ): AccountChangePasswordViewModelFactory =
+        AccountChangePasswordViewModelFactory(userProfile, accountIdentityUseCases)
 
     @SignUpScope
     @Provides
@@ -103,7 +108,17 @@ class SignUpModule {
         countries: List<Country>,
         genders: List<Gender>
     ): AccountCompletionViewModel {
-        val form = FullFormModel(defaultCountry = defaultCountry, countries = countries, genders = genders)
+        val form =
+            FullFormModel(defaultCountry = defaultCountry, countries = countries, genders = genders)
         return AccountCompletionViewModel(accountService, userProfile, form)
     }
+
+    @Provides
+    fun provideAccountCredentialInfosViewModelFactory(userProfile: UserProfile):
+        AccountCredentialInfosViewModelFactory = AccountCredentialInfosViewModelFactory(userProfile)
+
+    @Provides
+    fun provideAccountChangeMailViewModelFactory(accountIdentityUseCases: AccountIdentityUseCases):
+        AccountChangeMailViewModelFactory =
+        AccountChangeMailViewModelFactory(accountIdentityUseCases)
 }

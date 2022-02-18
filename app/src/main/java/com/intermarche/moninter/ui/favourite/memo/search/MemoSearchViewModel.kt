@@ -18,7 +18,7 @@ class MemoSearchViewModelFactory(
     private val userSession: UserSession,
     private val tagContext: TagContext
 ) : ViewModelProvider.Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return MemoSearchViewModel(shoppingCart, userSession, tagContext) as T
     }
 }

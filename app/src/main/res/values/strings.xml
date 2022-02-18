@@ -1208,7 +1208,6 @@
     </plurals>
 
 
-
     <string name="substitution_all_title">Produits remplaçables (%d)</string>
     <string name="substitution_cancel_action">@string/cancel</string>
     <string name="substitution_not_substitutable">Le produit ne peut pas être remplacé</string>
@@ -1295,6 +1294,10 @@
     <string name="account_profile_modification_alert_dialog_title">Modification de vos informations personnelles</string>
     <string name="account_profile_modification_alert_dialog_message">Si vous souhaitez modifier vos nom ou prénom, vous devez contacter notre service client au <a href="tel:0805101115">0\u00a0805\u00a0101\u00a0115</a>.</string>
 
+    <string name="account_info_credentials_title">Mes identifiants</string>
+    <string name="account_info_change_mail_title">Changer mon e-mail</string>
+    <string name="account_info_change_password_title">Nouveau mot de passe</string>
+
     <string name="account_info_title">Mes infos</string>
     <string name="account_info_description">Un déménagement, un changement d\'email\u00a0? Assurez-vous que tout est toujours bien à jour.</string>
     <string name="account_info_item_profile">Mon profil</string>
@@ -1307,6 +1310,11 @@
     <string name="account_legal_notice_screen_title">Mentions légales</string>
 
     <string name="account_info_addresses_title">Mes adresses</string>
+    <string name="account_creadential_infos_email_title">E-MAIL</string>
+    <string name="account_creadential_infos_password_title">MOT DE PASSE</string>
+    <string name="account_creadential_infos_email_cta_label">CHANGER</string>
+    <string name="account_creadential_infos_password_cta_label">MODIFIER</string>
+
 
     <string name="account_address_edit_building">Bât, résidence, immeuble</string>
     <string name="account_address_edit_city">Ville</string>
@@ -1401,7 +1409,7 @@
     <string name="account_contact_form_detail_upload_file_restrictions">liste des fichiers acceptés :\n.pdf, .png, .jpg et .txt\nTaille max de la pièce jointe : 2 Mo</string>
     <string name="account_contact_form_detail_delete_file_image_desc">bouton supprimer le fichier chargé</string>
 
-    <string name="account_credentials_title">Changer mes identifiants</string>
+
     <string name="account_credentials_modify_email">Modifier mon email</string>
     <string name="account_credentials_modify_email_desc">Votre nouvel email ne sera pris en compte qu\'après vérification, à partir du lien envoyé sur la boîte email associée à votre adresse.</string>
     <string name="account_credentials_send_link">Envoyer le lien</string>

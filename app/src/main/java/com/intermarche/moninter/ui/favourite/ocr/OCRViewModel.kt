@@ -22,7 +22,7 @@ class OCRViewModelFactory(
     private val userProfile: UserProfile,
     private val userMemoCrudUseCase: UserMemoCrudUseCase
 ) : ViewModelProvider.Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return OCRViewModel(userProfile, userMemoCrudUseCase) as T
     }
 }

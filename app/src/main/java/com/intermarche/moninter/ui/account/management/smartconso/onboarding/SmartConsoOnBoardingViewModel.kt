@@ -59,7 +59,7 @@ class SmartConsoOnBoardingViewModelFactory(
     val onlinePreferences: OnlinePreferences,
     val smartConsoPreferencesQuestionnaireRepository: SmartConsoPreferencesQuestionnaireRepository
 ) : ViewModelProvider.Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return SmartConsoOnBoardingViewModel(
             onlinePreferences,
             smartConsoPreferencesQuestionnaireRepository

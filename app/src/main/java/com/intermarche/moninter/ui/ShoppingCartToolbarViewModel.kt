@@ -23,7 +23,7 @@ class ShoppingCartToolbarViewModelFactory(
     private val shoppingCart: ShoppingCart,
     private val storesManager: UserStoresManager
 ) : Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return ShoppingCartToolbarViewModel(shoppingCart, storesManager) as T
     }
 }

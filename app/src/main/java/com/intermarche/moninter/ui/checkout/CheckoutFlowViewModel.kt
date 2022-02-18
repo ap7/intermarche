@@ -26,7 +26,7 @@ class CheckoutFlowViewModelFactory(
     private val shoppingCart: ShoppingCart,
     private val userProfile: UserProfile
 ) : ViewModelProvider.Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return CheckoutFlowViewModel(shoppingCart, userProfile) as T
     }
 }

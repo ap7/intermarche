@@ -861,7 +861,7 @@ class PaymentViewModelFactory(
     private val shoppingCart: ShoppingCart,
     private val incidentsUseCase: IncidentsUseCase
 ) : ViewModelProvider.Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>) = PaymentViewModel(
+    override fun <T : ViewModel> create(modelClass: Class<T>) = PaymentViewModel(
         userProfile,
         itmReductionsUseCase,
         paymentMethodUseCase,

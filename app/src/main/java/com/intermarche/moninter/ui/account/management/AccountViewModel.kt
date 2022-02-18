@@ -72,7 +72,7 @@ class AccountViewModelFactory(
     private val tagManager: TagManager,
     private val tagContext: TagContext
 ) : ViewModelProvider.Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return AccountViewModel(
             userSession,
             userProfile,

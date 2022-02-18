@@ -33,7 +33,7 @@ class PasswordResetRequestViewModelFactoryBuilder(
 ) {
     fun build(email: String): Factory {
         return object : Factory {
-            override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+            override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 return PasswordResetRequestViewModel(
                     email,
                     resetPasswordUseCase,
@@ -45,7 +45,7 @@ class PasswordResetRequestViewModelFactoryBuilder(
 
     fun buildNewPasswordView(token: String): Factory {
         return object : Factory {
-            override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+            override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 return NewPasswordViewModel(token, resetPasswordUseCase) as T
             }
         }

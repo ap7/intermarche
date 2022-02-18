@@ -19,7 +19,7 @@ class BilanConsoReportsViewModelFactory(
     private val reportsUseCase: ReportsUseCase,
     private val storesManager: UserStoresManager
 ) : ViewModelProvider.Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return BilanConsoReportsViewModel(reportsUseCase, storesManager) as T
     }
 }

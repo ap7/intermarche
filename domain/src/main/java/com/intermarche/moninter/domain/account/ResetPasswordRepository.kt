@@ -10,4 +10,4 @@ interface ResetPasswordRepository {
 
 class ResetPasswordActivationError(val email: String) : Throwable()
 
-class TokenNewPasswordNotValidError() : Throwable()
+class TokenNewPasswordNotValidError : Throwable()

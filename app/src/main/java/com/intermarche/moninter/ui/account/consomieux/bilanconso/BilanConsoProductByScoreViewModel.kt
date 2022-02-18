@@ -28,7 +28,7 @@ class BilanConsoProductByScoreViewModelFactory(
     private val tagContext: TagContext,
     private val remoteParamsUseCase: RemoteParamsUseCase
 ) : ViewModelProvider.Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return BilanConsoProductByScoreViewModel(
             useCase,
             shoppingCart,

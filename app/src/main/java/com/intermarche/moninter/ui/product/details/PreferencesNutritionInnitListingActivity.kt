@@ -39,7 +39,7 @@ class PreferencesNutritionInnitListingViewModelFactory(
     private val scoreLevelsRepository: ScoreLevelsRepository
 ) :
     ViewModelProvider.Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return PreferencesNutritionInnitListingViewModel(scoreLevelsRepository = scoreLevelsRepository) as T
     }
 }

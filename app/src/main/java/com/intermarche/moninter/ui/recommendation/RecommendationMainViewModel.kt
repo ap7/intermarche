@@ -28,7 +28,7 @@ class RecommendationMainViewModelFactoryBuilder(
 
     fun build(product: Product?, isReplaceScope: Boolean): ViewModelProvider.Factory {
         return object : ViewModelProvider.Factory {
-            override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+            override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 return RecommendationMainViewModel(
                     product,
                     shoppingCart,

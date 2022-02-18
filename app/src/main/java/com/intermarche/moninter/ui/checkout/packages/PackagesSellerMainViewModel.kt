@@ -120,7 +120,7 @@ class PackagesSellerMainViewModelFactory(
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
     private val totalCommandUseCase: TotalCommandUseCase
 ) : Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return PackagesSellerMainViewModel(chooseDeliveryUseCase, totalCommandUseCase) as T
     }
 }

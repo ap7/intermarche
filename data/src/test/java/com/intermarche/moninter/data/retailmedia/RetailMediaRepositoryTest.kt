@@ -117,11 +117,11 @@ class RetailMediaRepositoryTest {
                             productsRetailMedia = listOf(
                                 ProductRetailMedia(
                                     productIds = listOf(
-                                        5449000283870,
-                                        5449000138514,
-                                        5000112611878,
-                                        5449000137517,
-                                        5449000242136
+                                        "5449000283870",
+                                        "5449000138514",
+                                        "5000112611878",
+                                        "5449000137517",
+                                        "5449000242136"
                                     ),
                                     callToAction = null
                                 )
@@ -179,11 +179,11 @@ class RetailMediaRepositoryTest {
                             productsRetailMedia = listOf(
                                 ProductRetailMedia(
                                     productIds = listOf(
-                                        5449000283870,
-                                        5449000138514,
-                                        5000112611878,
-                                        5449000137517,
-                                        5449000242136
+                                        "5449000283870",
+                                        "5449000138514",
+                                        "5000112611878",
+                                        "5449000137517",
+                                        "5449000242136"
                                     ),
                                     callToAction = null
                                 )

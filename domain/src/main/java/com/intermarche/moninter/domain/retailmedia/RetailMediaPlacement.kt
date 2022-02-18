@@ -42,7 +42,7 @@ data class RetailMediaPlacement(
 )
 
 data class ProductRetailMedia(
-    val productIds: List<Long>,
+    val productIds: List<String>,
     val callToAction: CallToActionRetailMedia?,
 )
 

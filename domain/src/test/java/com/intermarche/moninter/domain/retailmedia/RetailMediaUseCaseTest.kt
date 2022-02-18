@@ -256,7 +256,12 @@ class RetailMediaUseCaseTest {
                     )
                 )
             )
-            given(productSearchRepository.getProductsDetails("1", listOf("1", "2", "3")))
+            given(
+                productSearchRepository.getProductsDetails(
+                    "1",
+                    listOf("1", "2", "3", "5", "6", "7")
+                )
+            )
                 .willReturn(
                     Single.just(
                         listOf(
@@ -268,14 +273,7 @@ class RetailMediaUseCaseTest {
                             ),
                             data.productDetails.copy(
                                 product = data.product.copy(stock = 1, idProduit = "3")
-                            )
-                        )
-                    )
-                )
-            given(productSearchRepository.getProductsDetails("1", listOf("5", "6", "7")))
-                .willReturn(
-                    Single.just(
-                        listOf(
+                            ),
                             data.productDetails.copy(
                                 product = data.product.copy(stock = 0, idProduit = "5")
                             ),

@@ -705,10 +705,10 @@ class SearchViewModelTest {
             ),
             productsRetailMedia = listOf(
                 ProductRetailMedia(
-                    productIds = listOf(1, 2, 3), callToAction = null
+                    productIds = listOf("1", "2", "3"), callToAction = null
                 ),
                 ProductRetailMedia(
-                    productIds = listOf(5, 6, 7), callToAction = null
+                    productIds = listOf("5", "6", "7"), callToAction = null
                 ),
             )
         )
@@ -803,10 +803,10 @@ class SearchViewModelTest {
             ),
             productsRetailMedia = listOf(
                 ProductRetailMedia(
-                    productIds = listOf(1, 2, 3), callToAction = null
+                    productIds = listOf("1", "2", "3"), callToAction = null
                 ),
                 ProductRetailMedia(
-                    productIds = listOf(5, 6, 7), callToAction = null
+                    productIds = listOf("5", "6", "7"), callToAction = null
                 ),
             )
         )

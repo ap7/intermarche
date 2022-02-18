@@ -55,6 +55,7 @@ class QuadriptiqueViewModel(
     var productViewModels: ObservableArrayList<ProductItemViewModel> = ObservableArrayList()
 
     val title = quadriptique.retailMediaAd.title
+    val redirectionVisibility = quadriptique.shouldShowShopRedirection
 
     init {
         compositeDisposable += mapWithSoppingCartAndAccount()
@@ -139,7 +140,7 @@ fun bindProductsQuadriptique(
     if (viewPager.adapter == null) {
 
         viewPager.offscreenPageLimit = 1
-        val offsetPx = viewPager.context.dpToPx(16F).toInt()
+        val offsetPx = viewPager.context.dpToPx(8F).toInt()
         val recyclerView = viewPager.getChildAt(0) as RecyclerView
         recyclerView.apply {
             this.setPadding(offsetPx, 0, offsetPx, 0)

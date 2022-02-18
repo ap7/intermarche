@@ -29,8 +29,8 @@ class ModelsRetailMediaKtTest {
                     textHoverColor = "#f6f3f5"
                 ),
                 productsRetailMedia = listOf(
-                    ProductRetailMediaJson(productIds = listOf(1, 2, 3), callToAction = null),
-                    ProductRetailMediaJson(productIds = listOf(5, 6, 7), callToAction = null),
+                    ProductRetailMediaJson(productIds = listOf("1", "2", "3"), callToAction = null),
+                    ProductRetailMediaJson(productIds = listOf("5", "6", "7"), callToAction = null),
                 )
             )
         )
@@ -166,10 +166,10 @@ class Data {
             ),
             productsRetailMedia = listOf(
                 ProductRetailMedia(
-                    productIds = listOf(1, 2, 3), callToAction = null
+                    productIds = listOf("1", "2", "3"), callToAction = null
                 ),
                 ProductRetailMedia(
-                    productIds = listOf(5, 6, 7), callToAction = null
+                    productIds = listOf("5", "6", "7"), callToAction = null
                 ),
             )
         )

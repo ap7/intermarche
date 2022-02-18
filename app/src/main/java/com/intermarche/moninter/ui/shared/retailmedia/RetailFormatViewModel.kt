@@ -27,12 +27,10 @@ abstract class RetailFormatViewModel(
     val redirectionText = retailMediaAdFormat.retailMediaAd.retailMediaPlacement.callToAction?.text
     val redirectionTextColor =
         retailMediaAdFormat.retailMediaAd.retailMediaPlacement.callToAction?.textColor.toColor(
-            android.graphics.Color.BLACK
-        )
-    val redirectionBackground =
-        retailMediaAdFormat.retailMediaAd.retailMediaPlacement.callToAction?.backgroundColor.toColor(
             android.graphics.Color.WHITE
         )
+    val redirectionBackground =
+        retailMediaAdFormat.retailMediaAd.retailMediaPlacement.callToAction?.backgroundColor.toColor()
 
     fun onRedirectionClicked() {
         retailMediaAdFormat.retailMediaAd.retailMediaPlacement.callToAction?.shopId?.let {

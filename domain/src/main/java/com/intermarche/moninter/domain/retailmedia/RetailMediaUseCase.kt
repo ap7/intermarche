@@ -16,7 +16,6 @@ import io.reactivex.Single
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.rx2.await
 import kotlinx.coroutines.withContext
 import timber.log.Timber
@@ -53,16 +52,9 @@ class RetailMediaUseCase(
                         ).await()
                     }
 
-                    val listProduct =
-                        retailMediaAd.retailMediaPlacement.productsRetailMedia.map { productRetailMedia ->
-                            async(backgroundDispatcher) {
-                                productSearchRepository.getProductsDetails(
-                                    storeId,
-                                    productRetailMedia.productIds.map { it.toString() }
-                                ).onErrorReturnItem(emptyList()).await()
-                                    .firstOrNull { it.product.isAvailable }?.product
-                            }
-                        }.awaitAll().filterNotNull()
+                    val listProduct = async(backgroundDispatcher) {
+                        fetchProductListFromAds(retailMediaAd.retailMediaPlacement, storeId).await()
+                    }.await()
 
                     val shouldShowRedirection = shouldShowRedirectionJob.await()
                     listProduct.distinct().toList().takeIf { it.isNotEmpty() }?.let {
@@ -75,6 +67,37 @@ class RetailMediaUseCase(
                     }
                 }
         }
+    }
+
+    private fun fetchProductListFromAds(
+        retailMediaPlacement: RetailMediaPlacement,
+        storeId: String
+    ): Single<List<Product>> {
+        return Single.fromCallable {
+            retailMediaPlacement.productsRetailMedia.map { it.productIds }
+                .distinct().flatten()
+        }.flatMap {
+            productSearchRepository.getProductsDetails(
+                storeId,
+                it
+            )
+        }.flatMapObservable {
+            Observable.fromIterable(it)
+        }.map {
+            it.product
+        }.filter {
+            it.isAvailable
+        }.toList().flatMap { listProduct ->
+            val productQuadriptique = mutableListOf<Product>()
+            val listsOfIds =
+                retailMediaPlacement.productsRetailMedia.map { it.productIds }
+            for (list in listsOfIds) {
+                listProduct.firstOrNull { it.idProduit in list }?.let {
+                    productQuadriptique.add(it)
+                }
+            }
+            return@flatMap Single.just(productQuadriptique.toList())
+        }.onErrorReturnItem(emptyList())
     }
 
     fun fetchAds(retailMediaRequest: List<RetailMediaRequest>): Observable<Optional<RetailMediaAdFormat>> {
@@ -93,7 +116,7 @@ class RetailMediaUseCase(
                             productSearchRepository.getProductsDetails(
                                 store.id,
                                 retailMediaAd.retailMediaPlacement.productsRetailMedia.map { it.productIds }
-                                    .flatten().map { it.toString() }
+                                    .flatten()
                             )
                                 .map { list ->
                                     list.first { it.product.isAvailable }.product

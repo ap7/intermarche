@@ -99,7 +99,7 @@ data class RetailMediaContentPlacementJson(
 
 data class ProductRetailMediaJson(
 
-    @SerializedName("productIds") val productIds: List<Long>?,
+    @SerializedName("productIds") val productIds: List<String>?,
     @SerializedName("callToAction") val callToAction: CallToActionRetailMediaJson?,
 )
 
@@ -127,11 +127,14 @@ fun CallToActionRetailMediaJson.toDomain(): CallToActionRetailMedia? {
 }
 
 fun ProductRetailMediaJson.toDomain(): ProductRetailMedia? {
-    return productIds?.let {
+    return productIds?.filter { it.isNotBlank() }?.let {
         if (it.isEmpty()) {
             null
         } else {
-            ProductRetailMedia(productIds = it, callToAction?.toDomain())
+            ProductRetailMedia(
+                productIds = it,
+                callToAction?.toDomain()
+            )
         }
     }
 }

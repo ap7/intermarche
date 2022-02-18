@@ -52,7 +52,6 @@
             android:name=".ui.account.management.credential.AccountCredentialsInfosActivity"
             android:exported="false"
             android:label="@string/account_info_credentials_title"
-            android:parentActivityName=".ui.account.management.AccountActivity"
             android:theme="@style/AppTheme.NavigableActivity"
             android:screenOrientation="sensorPortrait" />
 

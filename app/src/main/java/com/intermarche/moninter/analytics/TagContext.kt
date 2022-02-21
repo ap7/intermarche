@@ -73,6 +73,7 @@ import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.DateFormatter
+import com.intermarche.moninter.utils.ZONE_ID_UTC
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.toDate
 import java.security.MessageDigest
@@ -153,10 +154,13 @@ class TagContext(
             batchTagSender.sendUserFirstname(it)
         }
         dataLayer.userBirthdate?.let {
-            batchTagSender.sendUsersBirthdate(it.toDate())
+            batchTagSender.sendUsersBirthdate(it.toDate(ZONE_ID_UTC))
         }
         dataLayer.userLastOrderDate?.let {
-            batchTagSender.sendUserLastOrderDate(DateFormatter.formatStringToDate(it).toDate())
+            batchTagSender.sendUserLastOrderDate(
+                DateFormatter.formatStringToDate(it)
+                    .toDate(ZONE_ID_UTC)
+            )
         }
         dataLayer.userOrdersCountInMonth?.let {
             batchTagSender.sendUserOrdersInMonth(it)

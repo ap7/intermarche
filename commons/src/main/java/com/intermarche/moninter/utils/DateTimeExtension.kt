@@ -26,11 +26,12 @@ fun LocalDate.toEpochMilli(): Long {
     return this.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
 }
 
-fun LocalDate.toDate(): Date = this.atStartOfDay(ZONE_ID_PARIS).toDate()
+fun LocalDate.toDate(zoneId: ZoneId = ZONE_ID_PARIS): Date = this.atStartOfDay(zoneId).toDate()
 
 fun ZonedDateTime.toDate(): Date = Date(this.toEpochMilli())
 
 val ZONE_ID_PARIS: ZoneId = ZoneId.of("Europe/Paris")
+val ZONE_ID_UTC: ZoneId = ZoneId.of("UTC")
 val defaultZone: ZoneId
     get() = ZoneId.systemDefault()
 

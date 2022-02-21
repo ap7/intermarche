@@ -10,8 +10,7 @@
             "id": "page 1",
             "title": "Bienvenue chez Intermarché",
             "image": "https://cdn.intermarche.com/faq/onBoardingMagasin.png",
-            "description": "Courses en magasin, Drive, Livraison à domicile... Découvrez le magasin
-            le plus proche de chez vous qui correspond à votre façon de faire les courses.",
+            "description": "Courses en magasin, Drive, Livraison à domicile... Découvrez le magasin le plus proche de chez vous qui correspond à votre façon de faire les courses.",
             "isDelayedDisplay": false,
             "ga_key_ios": "screen_onboarding_welcome",
             "ga_key_android": "onboarding_bienvenue",
@@ -29,8 +28,7 @@
             "image": "https://cdn.intermarche.com/faq/onBoardingprospectus.png",
             "ga_key_ios": "screen_onboarding_prospectus",
             "ga_key_android": "onboarding_prospectus",
-            "description": "Consultez les prospectus de votre magasin pour profiter des offres et
-            promotions du moment lors de vos courses en ligne ou en magasin.",
+            "description": "Consultez les prospectus de votre magasin pour profiter des offres et promotions du moment lors de vos courses en ligne ou en magasin.",
             "isDelayedDisplay": false,
             "rank": 2,
             "cta": {
@@ -46,8 +44,7 @@
             "ga_key_ios": "screen_onboarding_loyalty",
             "ga_key_android": "onboarding_fid",
             "image": "https://cdn.intermarche.com/faq/onBoardingfid.png",
-            "description": "Profitez d’offres personnalisées et cumulez des avantages en euros à
-            chaque achat. Vous verrez on y prend goût très vite.",
+            "description": "Profitez d’offres personnalisées et cumulez  des avantages en euros à chaque achat. Vous verrez on y prend goût très vite.",
             "isDelayedDisplay": false,
             "rank": 3,
             "cta": {
@@ -63,8 +60,7 @@
             "ga_key_android": "onboarding_smart_conso",
             "title": "Vos courses simplifiées",
             "image": "https://cdn.intermarche.com/faq/onBoardinglist.png",
-            "description": "Choisissez les produits qui correspondent le plus à vos attentes, en
-            fonction de vos besoins, valeurs et habitudes alimentaires.",
+            "description": "Choisissez les produits qui correspondent le plus à vos attentes, en fonction de vos besoins, valeurs et habitudes alimentaires.",
             "isDelayedDisplay": false,
             "rank": 4,
             "cta": {
@@ -82,15 +78,7 @@
     <entry>
         <key>orderStatus</key>
         <value>
-            {"mkp":[{"status":"CREATION_IN_PROGRESS","label":"Enregistrée","color":"F48A3A"},{"status":"ABORTED","label":"Refusée","color":"E2001A"},{"status":"PENDING","label":"Enregistrée","color":"F48A3A"},{"status":"VALIDATED","label":"Confirmée","color":"3498DB"},{"status":"PREPARATION_IN_PROGRESS","label":"En
-            préparation","color":"F48A3A"},{"status":"PREPARED","label":"En
-            préparation","color":"F48A3A"},{"status":"DELIVERY_IN_PROGRESS","label":"En
-            chemin","color":"F48A3A"},{"status":"DELIVERED","label":"Livrée","color":"F48A3A"},{"status":"REFUSED","label":"Refusée","color":"E2001A"},{"status":"CLOSED","label":"Terminée","color":"26845F"},{"status":"REFUNDED","label":"Remboursée","color":"26845F"},{"status":"INCIDENT_OPEN","label":"Incident
-            ouvert","color":"F48A3A"},{"status":"CANCELED","label":"Annulée","color":"999999"}],"itm":[{"status":"ATTENTE_VALIDATION","label":"Enregistrée","color":"F1C40F"},{"status":"VALIDEE","label":"Confirmée","color":"F1C40F"},{"status":"EN_PREPARATION","label":"En
-            préparation","color":"F48A3A"},{"status":"PREPAREE","label":"Préparée","color":"8CBD32"},{"status":"EN_LIVRAISON","label":"En
-            livraison","color":"F48A3A"},{"status":"LIVREE","label":"Livrée","color":"26845F"},{"status":"REFUSEE","label":"Refusée","color":"E2001A"},{"status":"ANNULEE","label":"Annulée","color":"999999"},{"status":"CONTACT_MAGASIN","label":"Contactez
-            votre magasin","color":"EF1033"}]}
-        </value>
+            {"mkp":[{"status":"CREATION_IN_PROGRESS","label":"Enregistrée","color":"F48A3A"},{"status":"ABORTED","label":"Refusée","color":"E2001A"},{"status":"PENDING","label":"Enregistrée","color":"F48A3A"},{"status":"VALIDATED","label":"Confirmée","color":"3498DB"},{"status":"PREPARATION_IN_PROGRESS","label":"En préparation","color":"F48A3A"},{"status":"PREPARED","label":"En préparation","color":"F48A3A"},{"status":"DELIVERY_IN_PROGRESS","label":"En chemin","color":"F48A3A"},{"status":"DELIVERED","label":"Livrée","color":"F48A3A"},{"status":"REFUSED","label":"Refusée","color":"E2001A"},{"status":"CLOSED","label":"Terminée","color":"26845F"},{"status":"REFUNDED","label":"Remboursée","color":"26845F"},{"status":"INCIDENT_OPEN","label":"Incident ouvert","color":"F48A3A"},{"status":"CANCELED","label":"Annulée","color":"999999"}],"itm":[{"status":"ATTENTE_VALIDATION","label":"Enregistrée","color":"F1C40F"},{"status":"VALIDEE","label":"Confirmée","color":"F1C40F"},{"status":"EN_PREPARATION","label":"En préparation","color":"F48A3A"},{"status":"PREPAREE","label":"Préparée","color":"8CBD32"},{"status":"EN_LIVRAISON","label":"En livraison","color":"F48A3A"},{"status":"LIVREE","label":"Livrée","color":"26845F"},{"status":"REFUSEE","label":"Refusée","color":"E2001A"},{"status":"ANNULEE","label":"Annulée","color":"999999"},{"status":"CONTACT_MAGASIN","label":"Contactez votre magasin","color":"EF1033"}]}        </value>
     </entry>
     <entry>
         <key>DynamicUI</key>
@@ -175,8 +163,7 @@
             },
             {
             "type": "headerTitle",
-            "value": "Découvrez ConsoMieux,\nle service qui vous aide à Mieux Choisir sur l’appli
-            Intermarché.",
+            "value": "Découvrez ConsoMieux,\nle service qui vous aide à Mieux Choisir sur l’appli Intermarché.",
             "rank": 0
             },
             {
@@ -186,11 +173,7 @@
             },
             {
             "type": "paragraph",
-            "value": "• Un score sur 100 calculé par Innit, spécialiste indépendant de la nutrition.
-            Ce score prend en compte la composition nutritionnelle du produit, la présence
-            d’additifs et la certification bio.\n\n• Des recommandations de produits mieux scorés et
-            moins chers.\n\n• Des explications à la fois sur les labels, ainsi que sur les additifs
-            présents et leur rôle.",
+            "value": "• Un score sur 100 calculé par Innit, spécialiste indépendant de la nutrition. Ce score prend en compte la composition nutritionnelle du produit, la présence d’additifs et la certification bio.\n\n• Des recommandations de produits mieux scorés et moins chers.\n\n• Des explications à la fois sur les labels, ainsi que sur les additifs présents et leur rôle.",
             "rank": 2
             },
             {
@@ -200,24 +183,17 @@
             },
             {
             "type": "paragraph",
-            "value": "Pour vous guider directement vers les produits qui vous correspondent le plus,
-            nous vous proposons de personnaliser votre expérience de courses !\nPour ça, il suffit
-            de répondre à quelques questions sur vos préférences alimentaires dans l’espace
-            ConsoMieux de votre application.",
+            "value": "Pour vous guider directement vers les produits qui vous correspondent le plus, nous vous proposons de personnaliser votre expérience de courses !\nPour ça, il suffit de répondre à quelques questions sur vos préférences alimentaires dans l’espace ConsoMieux de votre application.",
             "rank": 4
             },
             {
             "type": "paragraph",
-            "value": "Vous profiterez alors d’une expérience adaptée à vos préférences avec :\n\n•
-            Un score personnalisé selon vos besoins et habitudes alimentaires,\n\n• De nouvelles
-            informations pour mieux choisir.\n\n• Des recommandations de produits qui s’ajustent
-            aussi à vos valeurs.",
+            "value": "Vous profiterez alors d’une expérience adaptée à vos préférences avec :\n\n• Un score personnalisé selon vos besoins et habitudes alimentaires,\n\n• De nouvelles informations pour mieux choisir.\n\n• Des recommandations de produits qui s’ajustent aussi à vos valeurs.",
             "rank": 5
             },
             {
             "type": "paragraph",
-            "value": "Profitez de ConsoMieux dès maintenant en faisant vos courses. Et ça marche
-            même en magasin en scannant les produits qui vous intéressent.",
+            "value": "Profitez de ConsoMieux dès maintenant en faisant vos courses. Et ça marche même en magasin en scannant les produits qui vous intéressent.",
             "rank": 6
             },
             {
@@ -356,9 +332,7 @@
             },
             {
             "type": "paragraph",
-            "value": "Avec votre carte de fidélité, vous cumulez automatiquement des vignettes
-            digitales lors de vos achats en ligne ou en magasin. Elles s’ajoutent directement à
-            votre solde de vignettes digitales ici, dans votre espace « Mon Compte ».",
+            "value": "Avec votre carte de fidélité, vous cumulez automatiquement des vignettes digitales lors de vos achats en ligne ou en magasin. Elles s’ajoutent directement à votre solde de vignettes digitales ici, dans votre espace « Mon Compte ».",
             "prefix": "1 - ",
             "rank": 4
             },
@@ -370,9 +344,7 @@
             },
             {
             "type": "paragraph",
-            "value": "Pour utiliser vos vignettes digitales, rendez-vous simplement dans votre
-            magasin avec votre carte de fidélité et choisissez l’un de nos produits de l'opération.
-            Le solde de vos vignettes digitales se met automatiquement à jour.",
+            "value": "Pour utiliser vos vignettes digitales, rendez-vous simplement dans votre magasin avec votre carte de fidélité et choisissez l’un de nos produits de l'opération. Le solde de vos vignettes digitales se met automatiquement à jour.",
             "prefix": "2 - ",
             "rank": 6
             },
@@ -384,9 +356,7 @@
             },
             {
             "type": "paragraph",
-            "value": "Vous changez de magasin et il ne propose pas encore de vignettes digitales ?
-            Pas d’inquiétude, vous pouvez toujours collecter des vignettes papier à coller sur votre
-            collecteur à imprimer ou à récupérer dans votre magasin.",
+            "value": "Vous changez de magasin et il ne propose pas encore de vignettes digitales ? Pas d’inquiétude, vous pouvez toujours collecter des vignettes papier à coller sur votre collecteur à imprimer ou à récupérer dans votre magasin.",
             "prefix": "3 - ",
             "rank": 8
             },
@@ -398,25 +368,18 @@
             },
             {
             "type": "paragraph",
-            "value": "Bon à savoir ! Les vignettes digitales et papier ne sont pas cumulables pour
-            une même opération. Vous aurez donc deux collecteurs, un digital et un papier.",
+            "value": "Bon à savoir ! Les vignettes digitales et papier ne sont pas cumulables pour une même opération. Vous aurez donc deux collecteurs, un digital et un papier.",
             "prefix": "4 - ",
             "rank": 10
             },
             {
             "type": "header",
-            "value": "Consultez notre liste de magasins proposant déjà de collecter des vignettes
-            digitales :",
+            "value": "Consultez notre liste de magasins proposant déjà de collecter des vignettes digitales :",
             "rank": 11
             },
             {
             "type": "paragraph",
-            "value": "Intermarché Super Buzet-sur-Tarn, Intermarché Super Garidech, Intermarché
-            Super Joué-lès-Tours, Intermarché Super Lavaur, Intermarché Express Lille, Intermarché
-            Express Lille Plaza, Intermarché Super Lisle-sur-Tarn, Intermarché Super
-            Mareil-sur-Mauldre, Intermarché Super Notre-Dame-D'Oé, Intermarché Super Orgeval,
-            Intermarché Super Rabastens, Intermarché Super Tours, Intermarché Express Tours rue
-            Charles Gille, Intermarché Super Veigne, Intermarché Contact Verfeil",
+            "value": "Intermarché Super Buzet-sur-Tarn, Intermarché Super Garidech, Intermarché Super Joué-lès-Tours, Intermarché Super Lavaur, Intermarché Express Lille, Intermarché Express Lille Plaza, Intermarché Super Lisle-sur-Tarn, Intermarché Super Mareil-sur-Mauldre, Intermarché Super Notre-Dame-D'Oé, Intermarché Super Orgeval, Intermarché Super Rabastens, Intermarché Super Tours, Intermarché Express Tours rue Charles Gille, Intermarché Super Veigne, Intermarché Contact Verfeil",
             "rank": 12
             }
             ],
@@ -428,8 +391,7 @@
             },
             {
             "type": "header",
-            "value": "Votre magasin ne propose pas encore de vignettes digitales, mais c’est pour
-            très bientôt.",
+            "value": "Votre magasin ne propose pas encore de vignettes digitales, mais c’est pour très bientôt.",
             "rank": 1
             },
             {
@@ -440,8 +402,7 @@
             },
             {
             "type": "paragraph",
-            "value": "Il est tout à fait normal que votre compteur de vignettes digitales reste à
-            zéro jusqu’à ce que votre magasin mette en place le système.",
+            "value": "Il est tout à fait normal que votre compteur de vignettes digitales reste à zéro jusqu’à ce que votre magasin mette en place le système.",
             "prefix": "1 - ",
             "rank": 3
             },
@@ -453,8 +414,7 @@
             },
             {
             "type": "paragraph",
-            "value": "Bien entendu, nous vous permettons de continuer à collecter des vignettes
-            papier à coller sur votre collecteur à imprimer ou à récupérer dans votre magasin.",
+            "value": "Bien entendu, nous vous permettons de continuer à collecter des vignettes papier à coller sur votre collecteur à imprimer ou à récupérer dans votre magasin.",
             "prefix": "2 - ",
             "rank": 5
             },
@@ -466,34 +426,24 @@
             },
             {
             "type": "paragraph",
-            "value": "Il se peut que vous ayez déjà des vignettes digitales, vous ne pouvez les
-            utiliser que dans le magasin dans lequel vous les avez collectées.",
+            "value": "Il se peut que vous ayez déjà des vignettes digitales, vous ne pouvez les utiliser que dans le magasin dans lequel vous les avez collectées.",
             "prefix": "3 - ",
             "rank": 7
             },
             {
             "type": "paragraph",
-            "value": "Pour utiliser vos vignettes papier, rendez-vous simplement en magasin muni de
-            votre carte de fidélité et de votre collecteur pour choisir l’un de vos produits à
-            collectionner.",
+            "value": "Pour utiliser vos vignettes papier, rendez-vous simplement en magasin muni de votre carte de fidélité et de votre collecteur pour choisir l’un de vos produits à collectionner.",
             "prefix": "4 - ",
             "rank": 8
             },
             {
             "type": "header",
-            "value": "Consultez notre liste de magasins proposant déjà de collecter des vignettes
-            digitales :",
+            "value": "Consultez notre liste de magasins proposant déjà de collecter des vignettes digitales :",
             "rank": 9
             },
             {
             "type": "paragraph",
-            "value": "Intermarché Super Buzet-sur-Tarn, Intermarché Super Garidech, Intermarché
-            Super Joué-lès-Tours, Intermarché Super Lavaur, Intermarché Express Lille, Intermarché
-            Express Lille Plaza, Intermarché Super Lisle-sur-Tarn, Intermarché Super
-            Mareil-sur-Mauldre, Intermarché Super Notre-Dame-D'Oé, Intermarché Super Orgeval,
-            Intermarché Super Rabastens, Intermarché Super Tours, Intermarché Express Tours rue
-            Charles Gille, Intermarché Super Veigne, Intermarché Contact Verfeil, Intermarché
-            Express Tours rue Charles Gille, Intermarché Super Veigne, Intermarché Contact Verfeil",
+            "value": "Intermarché Super Buzet-sur-Tarn, Intermarché Super Garidech, Intermarché Super Joué-lès-Tours, Intermarché Super Lavaur, Intermarché Express Lille, Intermarché Express Lille Plaza, Intermarché Super Lisle-sur-Tarn, Intermarché Super Mareil-sur-Mauldre, Intermarché Super Notre-Dame-D'Oé, Intermarché Super Orgeval, Intermarché Super Rabastens, Intermarché Super Tours, Intermarché Express Tours rue Charles Gille, Intermarché Super Veigne, Intermarché Contact Verfeil, Intermarché Express Tours rue Charles Gille, Intermarché Super Veigne, Intermarché Contact Verfeil",
             "rank": 10
             }
             ]
@@ -516,19 +466,14 @@
             "display": "100% pur jus",
             "order": 23,
             "picto": "pur_jus",
-            "description": "C’est une mention règlementée qui garantit le 100% fruits ou légumes,
-            sans ajout de colorant, conservateur, eau, sucres, sel. L’ajout de vitamines est
-            autorisé. Ils se classent en fonction de leur mode de traitement thermique de
-            conservation : les « frais », les « réfrigérés », les « pasteurisés »."
+            "description": "C’est une mention règlementée qui garantit le 100% fruits ou légumes, sans ajout de colorant, conservateur, eau, sucres, sel. L’ajout de vitamines est autorisé. Ils se classent en fonction de leur mode de traitement thermique de conservation : les « frais », les « réfrigérés », les « pasteurisés »."
             },
             {
             "key": 116,
             "display": "100% végétal",
             "order": 27,
             "picto": "vegetal",
-            "description": "Cette mention, non réglementé, indique que ce produit est exclusivement
-            constitué d'ingrédients végétaux ou d'origine végétale (ingrédients, additifs, etc.). Il
-            convient ainsi aux végans, végétariens et végétaliens."
+            "description": "Cette mention, non réglementé, indique que ce produit est exclusivement constitué d'ingrédients végétaux ou d'origine végétale (ingrédients, additifs, etc.). Il convient ainsi aux végans, végétariens et végétaliens."
             },
             {
             "key": 45,
@@ -661,40 +606,28 @@
             "display": "AOC - Appellation d'Origine Controlée",
             "order": 62,
             "picto": "aoc",
-            "description": "L’AOC protège des produits français, tels que la « châtaigne d'Ardèche »
-            ou le « camembert de Normandie ». Chaque étape de production de ces produits a
-            obligatoirement été réalisée dans une aire géographique unique, selon un savoir-faire
-            reconnu qui lui donne ses caractéristiques."
+            "description": "L’AOC protège des produits français, tels que la « châtaigne d'Ardèche » ou le « camembert de Normandie ». Chaque étape de production de ces produits a obligatoirement été réalisée dans une aire géographique unique, selon un savoir-faire reconnu qui lui donne ses caractéristiques."
             },
             {
             "key": 99,
             "display": "AOP - Appellation d'Origine Protégée",
             "order": 61,
             "picto": "aop",
-            "description": "L’AOP protège des produits européens : le « gorgonzola » italien, la «
-            feta » grecque ou encore la « châtaigne d'Ardèche ». Chaque étape de production de ces
-            produits a obligatoirement été réalisée dans une aire géographique unique, selon un
-            savoir-faire reconnu qui lui donne ses caractéristiques."
+            "description": "L’AOP protège des produits européens : le « gorgonzola » italien, la « feta » grecque ou encore la « châtaigne d'Ardèche ». Chaque étape de production de ces produits a obligatoirement été réalisée dans une aire géographique unique, selon un savoir-faire reconnu qui lui donne ses caractéristiques."
             },
             {
             "key": 121,
             "display": "ASC - Aquaculture responsable",
             "order": 78,
             "picto": "asc",
-            "description": "Cette démarche concerne une dizaine d'espèces de poissons, de crustacés
-            et de coquillages d’élevage, comme le saumon, la truite ou les crevettes. Il garantit
-            que ces espèces ont été élevées dans le respect de l’environnement et des écosystèmes,
-            sans préjudices pour les populations locales."
+            "description": "Cette démarche concerne une dizaine d'espèces de poissons, de crustacés et de coquillages d’élevage, comme le saumon, la truite ou les crevettes. Il garantit que ces espèces ont été élevées dans le respect de l’environnement et des écosystèmes, sans préjudices pour les populations locales."
             },
             {
             "key": 69,
             "display": "Agriculture Biologique",
             "order": 69,
             "picto": "BIO",
-            "description": "Les labels AB (en France) et Bio (Europe) certifient des aliments dont
-            la production vise à mieux respecter l'environnement, le bien-être animal et la
-            biodiversité (sans OGM, ni traitement de synthèse). Un produit qui contient 95 %
-            d’ingrédients bio peut porter la mention AB."
+            "description": "Les labels AB (en France) et Bio (Europe) certifient des aliments dont la production vise à mieux respecter l'environnement, le bien-être animal et la biodiversité (sans OGM, ni traitement de synthèse). Un produit qui contient 95 % d’ingrédients bio peut porter la mention AB."
             },
             {
             "key": 144,
@@ -708,10 +641,7 @@
             "display": "Ecocert equitable",
             "order": 79,
             "picto": "ecocert_equitable",
-            "description": "Cette démarche associe la responsabilité sociétale des entreprises et le
-            commerce équitable. Par ailleurs, elle contribue à la mise en place de pratiques
-            agricoles respectueuses de l'environnement, visant la transition avec l'Agriculture
-            Biologique. "
+            "description": "Cette démarche associe la responsabilité sociétale des entreprises et le commerce équitable. Par ailleurs, elle contribue à la mise en place de pratiques agricoles respectueuses de l'environnement, visant la transition avec l'Agriculture Biologique. "
             },
             {
             "key": 102,
@@ -774,46 +704,35 @@
             "display": "Allégé en matière grasse ",
             "order": 11,
             "picto": "faible",
-            "description": "Ce produit est « allégé », ou « à teneur réduite » en matières grasses
-            car sa teneur est certifiée inférieure d’au moins 30% par rapport à un produit similaire
-            (moyenne du marché). La modification de sa composition ne doit pas changer sa nature
-            fondamentale : du beurre, même allégé, reste du beurre."
+            "description": "Ce produit est « allégé », ou « à teneur réduite » en matières grasses car sa teneur est certifiée inférieure d’au moins 30% par rapport à un produit similaire (moyenne du marché). La modification de sa composition ne doit pas changer sa nature fondamentale : du beurre, même allégé, reste du beurre."
             },
             {
             "key": 130,
             "display": "Allégé en sel",
             "order": 5,
             "picto": "faible",
-            "description": "Ce produit est « allégé », ou « à teneur réduite » en sel (ou en sodium)
-            car sa teneur est certifiée inférieure d’au moins 25% par rapport à un produit similaire
-            (moyenne du marché)."
+            "description": "Ce produit est « allégé », ou « à teneur réduite » en sel (ou en sodium) car sa teneur est certifiée inférieure d’au moins 25% par rapport à un produit similaire (moyenne du marché)."
             },
             {
             "key": 138,
             "display": "Allégé en sucre",
             "order": 7,
             "picto": "faible",
-            "description": "Ce produit est « allégé » ou « à teneur réduite » en sucres car sa
-            teneur en sucres est inférieure d’au moins 30% par rapport à un produit similaire
-            (moyenne du marché). Cela ne signifie pas nécessairement que ce produit est peu sucré."
+            "description": "Ce produit est « allégé » ou « à teneur réduite » en sucres car sa teneur en sucres est inférieure d’au moins 30% par rapport à un produit similaire (moyenne du marché). Cela ne signifie pas nécessairement que ce produit est peu sucré."
             },
             {
             "key": 97,
             "display": "Fermier",
             "order": 21,
             "picto": "fermier",
-            "description": "Cette mention, soumise à la règlementation, concerne les conditions
-            d’élevage des volailles (surface, alimentation,etc.) et les fromages qui doivent être
-            fabriqués avec le lait de l’exploitation, sur place."
+            "description": "Cette mention, soumise à la règlementation, concerne les conditions d’élevage des volailles (surface, alimentation,etc.) et les fromages qui doivent être fabriqués avec le lait de l’exploitation, sur place."
             },
             {
             "key": 98,
             "display": "Fermier",
             "order": 22,
             "picto": "fermier",
-            "description": "Cette mention, soumise à la règlementation, concerne les conditions
-            d’élevage des volailles (surface, alimentation,etc.) et les fromages qui doivent être
-            fabriqués avec le lait de l’exploitation, sur place."
+            "description": "Cette mention, soumise à la règlementation, concerne les conditions d’élevage des volailles (surface, alimentation,etc.) et les fromages qui doivent être fabriqués avec le lait de l’exploitation, sur place."
             },
             {
             "key": 26,
@@ -890,19 +809,14 @@
             "display": "FSC - Forest Stewardship Council",
             "order": 94,
             "picto": "fsc",
-            "description": "Cette démarche implique, selon le type de certification, que les arbres
-            utilisés pour la fabrication de ce produit proviennent de forêts gérées de manière
-            responsable (maintien de leur diversité biologique, de leur capacité de régénération, …)
-            et/ou que le produit contient des fibres de bois recyclées."
+            "description": "Cette démarche implique, selon le type de certification, que les arbres utilisés pour la fabrication de ce produit proviennent de forêts gérées de manière responsable (maintien de leur diversité biologique, de leur capacité de régénération, …) et/ou que le produit contient des fibres de bois recyclées."
             },
             {
             "key": 66,
             "display": "Halal",
             "order": 3,
             "picto": "halal",
-            "description": "Cette mention, conforme aux règles alimentaires de la religion
-            musulmane, garantit que la viande provient d’abattoirs agréés et conformes à des
-            pratiques d'abattage et des règles vétérinaires spécifiques."
+            "description": "Cette mention, conforme aux règles alimentaires de la religion musulmane, garantit que la viande provient d’abattoirs agréés et conformes à des pratiques d'abattage et des règles vétérinaires spécifiques."
             },
             {
             "key": 118,
@@ -916,20 +830,14 @@
             "display": "IGP - Indication Géographique Protégée",
             "order": 63,
             "picto": "igp",
-            "description": "Ce logo officiel, lié à la qualité et à l’origine des produits, garantit
-            qu’au moins une étape dans la production ou la transformation du produit a eu lieu dans
-            une zone géographique spécifique en Europe. Pour le vin, c’est toute la production qui
-            doit avoir eu lieu au même endroit."
+            "description": "Ce logo officiel, lié à la qualité et à l’origine des produits, garantit qu’au moins une étape dans la production ou la transformation du produit a eu lieu dans une zone géographique spécifique en Europe. Pour le vin, c’est toute la production qui doit avoir eu lieu au même endroit."
             },
             {
             "key": 67,
             "display": "Kascher",
             "order": 4,
             "picto": "kascher",
-            "description": "Cette mention, conforme aux règles alimentaires de la religion juive,
-            garantit notamment que les produits ne contiennent ni porc, ni fruits de mer, que la
-            viande provient d’animaux abattus selon une procédure spécifique, et qu'elle n'a pas été
-            mélangée avec des produits laitiers."
+            "description": "Cette mention, conforme aux règles alimentaires de la religion juive, garantit notamment que les produits ne contiennent ni porc, ni fruits de mer, que la viande provient d’animaux abattus selon une procédure spécifique, et qu'elle n'a pas été mélangée avec des produits laitiers."
             },
             {
             "key": 127,
@@ -978,19 +886,14 @@
             "display": "Fairtrade Max Havelaar",
             "order": 74,
             "picto": "max_havelaar",
-            "description": "Cette démarche contribue à une meilleure rémunération des producteurs et
-            des travailleurs, à des conditions de travail décentes, au respect de l'environnement
-            (interdiction des OGM, limitation des pesticides, respect de la biodiversité...) et à
-            l'autonomie des coopératives de producteurs."
+            "description": "Cette démarche contribue à une meilleure rémunération des producteurs et des travailleurs, à des conditions de travail décentes, au respect de l'environnement (interdiction des OGM, limitation des pesticides, respect de la biodiversité...) et à l'autonomie des coopératives de producteurs."
             },
             {
             "key": 111,
             "display": "NF environnement",
             "order": 84,
             "picto": "nf_environnement",
-            "description": "Cette éco-certification française certifie que ce produit (ou service) a
-            un impact limité sur l'environnement, et ceci tout au long de son cycle de vie : de sa
-            fabrication jusqu'à son élimination."
+            "description": "Cette éco-certification française certifie que ce produit (ou service) a un impact limité sur l'environnement, et ceci tout au long de son cycle de vie : de sa fabrication jusqu'à son élimination."
             },
             {
             "key": 124,
@@ -1004,70 +907,49 @@
             "display": "Origine France garantie",
             "order": 28,
             "picto": "origine_france_garantie",
-            "description": "Cette certification a pour but de promouvoir le « produire en France »,
-            de valoriser des savoir-faire industriels, artisanaux et les entreprises qui fabriquent
-            en France. Elle assure la traçabilité du produit, son origine française et garantit que
-            plus de 50% de son prix de revient unitaire est français."
+            "description": "Cette certification a pour but de promouvoir le « produire en France », de valoriser des savoir-faire industriels, artisanaux et les entreprises qui fabriquent en France. Elle assure la traçabilité du produit, son origine française et garantit que plus de 50% de son prix de revient unitaire est français."
             },
             {
             "key": 137,
             "display": "Pavillon France",
             "order": 38,
             "picto": "pavillon_france",
-            "description": "Cette marque valorise des produits issus de la pêche maritime française
-            intégrant des critères de pêche sélective et d'économie d'énergie. De plus, le cahier
-            des charges comporte des critères sur la traçabilité, la qualité et l'origine des
-            produits."
+            "description": "Cette marque valorise des produits issus de la pêche maritime française intégrant des critères de pêche sélective et d'économie d'énergie. De plus, le cahier des charges comporte des critères sur la traçabilité, la qualité et l'origine des produits."
             },
             {
             "key": 119,
             "display": "Pêche durable - France filière pêche",
             "order": 77,
             "picto": "peche_durable_france_filiere_peche",
-            "description": "Cet écolabel français garantit que la pêche n’impacte pas de manière
-            significative l’écosystème marin (espèces ciblées, non ciblées et leurs habitats) ni
-            l’environnement (carbone, déchets, etc.). Il assure de plus de bonnes conditions de
-            travail pour les pêcheurs et est un gage de fraîcheur."
+            "description": "Cet écolabel français garantit que la pêche n’impacte pas de manière significative l’écosystème marin (espèces ciblées, non ciblées et leurs habitats) ni l’environnement (carbone, déchets, etc.). Il assure de plus de bonnes conditions de travail pour les pêcheurs et est un gage de fraîcheur."
             },
             {
             "key": 110,
             "display": "Pêche durable MSC - Marine Stewardship Council",
             "order": 76,
             "picto": "peche_durable_msc",
-            "description": "Cette certification internationale concerne uniquement les espèces de
-            poissons sauvages : elle garantit qu'ils ont été pêchés d'une manière responsable, en
-            laissant suffisamment de poissons dans l'océan, en respectant l'environnement marin et
-            en permettant aux pêcheurs de continuer à exercer leur métier."
+            "description": "Cette certification internationale concerne uniquement les espèces de poissons sauvages : elle garantit qu'ils ont été pêchés d'une manière responsable, en laissant suffisamment de poissons dans l'océan, en respectant l'environnement marin et en permettant aux pêcheurs de continuer à exercer leur métier."
             },
             {
             "key": 120,
             "display": "PEFC - Programme for the Endorsment of Forest Certification Schemes",
             "order": 95,
             "picto": "pefc",
-            "description": "Cette démarche signifie que les arbres utilisés pour la fabrication de
-            ce produit proviennent de forêts gérées de manière durable (traçabilité du bois, respect
-            et maintien de la biodiversité, des sols, des capacités de régénération, etc.) et/ou que
-            le produit contient des fibres de bois recyclées."
+            "description": "Cette démarche signifie que les arbres utilisés pour la fabrication de ce produit proviennent de forêts gérées de manière durable (traçabilité du bois, respect et maintien de la biodiversité, des sols, des capacités de régénération, etc.) et/ou que le produit contient des fibres de bois recyclées."
             },
             {
             "key": 149,
             "display": "Œufs de poules élevées en plein air",
             "order": 24,
             "picto": "plein_air",
-            "description": "Les poules élevées « en plein air » ont un accès libre à l’extérieur,
-            pour gratter le sol par exemple. Dans les poulaillers, elles sont au maximum 9 par m2.
-            D’autres exigences de bien-être et de qualité comme l’alimentation sont prises en
-            compte. Leurs œufs sont identifiables par le chiffre 0 ou 1."
+            "description": "Les poules élevées « en plein air » ont un accès libre à l’extérieur, pour gratter le sol par exemple. Dans les poulaillers, elles sont au maximum 9 par m2. D’autres exigences de bien-être et de qualité comme l’alimentation sont prises en compte. Leurs œufs sont identifiables par le chiffre 0 ou 1."
             },
             {
             "key": 123,
             "display": "Lait pâturé",
             "order": 26,
             "picto": "plein_air",
-            "description": "Ce lait, ou le lait de ce produit, provient de vaches laitières qui
-            bénéficient de conditions d'accès facilitées au pâturage afin de leur fournir une
-            alimentation en herbe. Le nombre de jours de pâturage peut varier selon les régions, le
-            type d'exploitation et les conditions climatiques."
+            "description": "Ce lait, ou le lait de ce produit, provient de vaches laitières qui bénéficient de conditions d'accès facilitées au pâturage afin de leur fournir une alimentation en herbe. Le nombre de jours de pâturage peut varier selon les régions, le type d'exploitation et les conditions climatiques."
             },
             {
             "key": 125,
@@ -1088,10 +970,7 @@
             "display": "Rainforest alliance certified",
             "order": 82,
             "picto": "rainforest",
-            "description": "Ce référentiel, utilisé sur les produits à matières premières tropicales
-            (comme le café ou le cacao), garantit un mode de production respectueux de la
-            biodiversité et des ressources naturelles, et notamment de la forêt. Il permet également
-            le respect des conditions de travail des producteurs."
+            "description": "Ce référentiel, utilisé sur les produits à matières premières tropicales (comme le café ou le cacao), garantit un mode de production respectueux de la biodiversité et des ressources naturelles, et notamment de la forêt. Il permet également le respect des conditions de travail des producteurs."
             },
             {
             "key": 19,
@@ -1112,122 +991,91 @@
             "display": "RSPO - Roundtable on Sustainable Palm Oil",
             "order": 75,
             "picto": "rspo",
-            "description": "Cette démarche contribue à la production d'une huile de palme plus
-            durable, répondant à des exigences concernant la traçabilité de la filière, la
-            protection des écosystèmes et la conservation de la biodiversité ainsi que les
-            conditions de travail."
+            "description": "Cette démarche contribue à la production d'une huile de palme plus durable, répondant à des exigences concernant la traçabilité de la filière, la protection des écosystèmes et la conservation de la biodiversité ainsi que les conditions de travail."
             },
             {
             "key": -29,
             "display": "Sans conservateur",
             "order": 87,
             "picto": "sans",
-            "description": "Parmi les additifs, les conservateurs sont utilisés pour limiter la
-            prolifération bactérienne et garantir la durée de vie des produits. Dans la liste des
-            ingrédients de ce produit, aucun conservateur de synthèse ou naturel n’a été détecté."
+            "description": "Parmi les additifs, les conservateurs sont utilisés pour limiter la prolifération bactérienne et garantir la durée de vie des produits. Dans la liste des ingrédients de ce produit, aucun conservateur de synthèse ou naturel n’a été détecté."
             },
             {
             "key": 114,
             "display": "Élevé sans antibiotiques",
             "order": 25,
             "picto": "sans",
-            "description": "Dans les élevages, les antibiotiques sont employés pour soigner des
-            maladies. Aujourd’hui, des méthodes alternatives se développent pour réduire leur usage.
-            La mention « élevé sans antibiotique» garantit que l’éleveur n’en a utilisé aucun pour
-            ses animaux, sur une période significative."
+            "description": "Dans les élevages, les antibiotiques sont employés pour soigner des maladies. Aujourd’hui, des méthodes alternatives se développent pour réduire leur usage. La mention « élevé sans antibiotique» garantit que l’éleveur n’en a utilisé aucun pour ses animaux, sur une période significative."
             },
             {
             "key": 115,
             "display": "Sans nitrites",
             "order": 86,
             "picto": "sans",
-            "description": "Les nitrites (ou sels nitrités) sont des conservateurs, dont le rôle est
-            de limiter le développement des bactéries. Leur usage dans les produits est très
-            règlementé en Europe (en charcuterie la dose maximale est de 150 mg par kg). La mention
-            « Sans » garantit leur absence dans ce produit."
+            "description": "Les nitrites (ou sels nitrités) sont des conservateurs, dont le rôle est de limiter le développement des bactéries. Leur usage dans les produits est très règlementé en Europe (en charcuterie la dose maximale est de 150 mg par kg). La mention « Sans » garantit leur absence dans ce produit."
             },
             {
             "key": 145,
             "display": "Cultivé sans pesticide",
             "order": 73,
             "picto": "sans",
-            "description": "Les fruits et légumes « cultivés sans pesticide » sont issus
-            d’exploitations où les producteurs n’utilisent pas de traitements comportants des
-            pesticides de synthèse, tout au long de la production (semis, culture, post-récolte...).
-            Les seuls traitements autorisés sont ceux utilisables en production Bio."
+            "description": "Les fruits et légumes « cultivés sans pesticide » sont issus d’exploitations où les producteurs n’utilisent pas de traitements comportants des pesticides de synthèse, tout au long de la production (semis, culture, post-récolte...). Les seuls traitements autorisés sont ceux utilisables en production Bio."
             },
             {
             "key": -30,
             "display": "Sans édulcorant",
             "order": 88,
             "picto": "sans",
-            "description": "Les édulcorants sont des additifs qui apportent une saveur sucrée aux
-            aliments, sans la charge calorique ni l’index glycémique. Dans la liste des ingrédients
-            de ce produit, aucun édulcorant n’a été détecté."
+            "description": "Les édulcorants sont des additifs qui apportent une saveur sucrée aux aliments, sans la charge calorique ni l’index glycémique. Dans la liste des ingrédients de ce produit, aucun édulcorant n’a été détecté."
             },
             {
             "key": -84,
             "display": "Sans exhausteur de goût",
             "order": 89,
             "picto": "sans",
-            "description": "Parmi les additifs, les exhausteurs de goût sont des substances qui
-            développent le goût des produits. Dans la liste des ingrédients de ce produit, aucun
-            exhausteur de goût n’a été détecté."
+            "description": "Parmi les additifs, les exhausteurs de goût sont des substances qui développent le goût des produits. Dans la liste des ingrédients de ce produit, aucun exhausteur de goût n’a été détecté."
             },
             {
             "key": -92,
             "display": "Aucun arôme artificiel détecté dans la liste d'ingrédients",
             "order": 90,
             "picto": "sans",
-            "description": "Les arômes sont utilisés pour renforcer le goût des aliments. Qui dit
-            \"Sans arôme artificiel\" dit qu'aucun arôme artificiel n'a été ajouté dans la recette"
+            "description": "Les arômes sont utilisés pour renforcer le goût des aliments. Qui dit \"Sans arôme artificiel\" dit qu'aucun arôme artificiel n'a été ajouté dans la recette"
             },
             {
             "key": -28,
             "display": "Sans colorant",
             "order": 91,
             "picto": "sans",
-            "description": "Parmi les additifs, les colorants sont utilisés pour renforcer la
-            couleur des aliments. Dans la liste des ingrédients de ce produit, aucun additif ayant
-            une fonction colorante n’a été détecté. En revanche, ce produit peut contenir des
-            ingrédients ayant une fonction colorante (ex jus de betterave)."
+            "description": "Parmi les additifs, les colorants sont utilisés pour renforcer la couleur des aliments. Dans la liste des ingrédients de ce produit, aucun additif ayant une fonction colorante n’a été détecté. En revanche, ce produit peut contenir des ingrédients ayant une fonction colorante (ex jus de betterave)."
             },
             {
             "key": 94,
             "display": "Sans huile de palme",
             "order": 81,
             "picto": "sans_huile_de_palme",
-            "description": "La très forte demande en huile de palme menace les forêts et leur
-            biodiversité. Cette mention, non réglementée, indique que le producteur n’a pas utilisé
-            d’huile de palme dans la formulation de ce produit."
+            "description": "La très forte demande en huile de palme menace les forêts et leur biodiversité. Cette mention, non réglementée, indique que le producteur n’a pas utilisé d’huile de palme dans la formulation de ce produit."
             },
             {
             "key": 109,
             "display": "Sans OGM et nourri sans OGM",
             "order": 80,
             "picto": "sans_ogm",
-            "description": "Un produit « Sans OGM » (Organisme Génétiquement Modifié) signifie que
-            chacun de ses ingrédients d’origine végétale ne contient pas plus de 0,1% d’OGM.\nUn
-            produit « (Issu d’animaux) Nourri sans OGM » veut dire que les aliments donnés aux
-            animaux d’élevage ne contiennent pas plus de 0,9% d’OGM."
+            "description": "Un produit « Sans OGM » (Organisme Génétiquement Modifié) signifie que chacun de ses ingrédients d’origine végétale ne contient pas plus de 0,1% d’OGM.\nUn produit « (Issu d’animaux) Nourri sans OGM » veut dire que les aliments donnés aux animaux d’élevage ne contiennent pas plus de 0,9% d’OGM."
             },
             {
             "key": 73,
             "display": "Sans sucres ajoutés",
             "order": 10,
             "picto": "sans_sucres_ajoutes",
-            "description": "Cette mention garantit qu'aucun sucre, que ce soit du saccharose (sucre
-            de canne ou de betterave), du sirop de glucose ou de fructose, ni aucun autre ingrédient
-            sucré (sirop, jus, miel, etc.) n’a été ajouté à la recette. Les seuls sucres présents
-            proviennent de ses ingrédients naturellement sucrés."
+            "description": "Cette mention garantit qu'aucun sucre, que ce soit du saccharose (sucre de canne ou de betterave), du sirop de glucose ou de fructose, ni aucun autre ingrédient sucré (sirop, jus, miel, etc.) n’a été ajouté à la recette. Les seuls sucres présents proviennent de ses ingrédients naturellement sucrés."
             },
             {
             "key": 95,
             "display": "Sans sucres",
             "order": 8,
             "picto": "sans_sucres_ajoutes",
-            "description": "Cette mention signifie que dans le tableau des valeurs nutritionnelles
-            de ce produit, le taux de sucre indiqué ne dépasse pas 0,5g/100g."
+            "description": "Cette mention signifie que dans le tableau des valeurs nutritionnelles de ce produit, le taux de sucre indiqué ne dépasse pas 0,5g/100g."
             },
             {
             "key": 132,
@@ -1241,29 +1089,21 @@
             "display": "Végane - V-Label",
             "order": 1,
             "picto": "vegane",
-            "description": "Détenue par une association européenne, cette certification garantit
-            qu’aucune étape de la production ou transformation de ce produit ne fait intervenir
-            d'ingrédient d’origine animale (sous une forme brute ou transformée), ou d’OGM."
+            "description": "Détenue par une association européenne, cette certification garantit qu’aucune étape de la production ou transformation de ce produit ne fait intervenir d'ingrédient d’origine animale (sous une forme brute ou transformée), ou d’OGM."
             },
             {
             "key": 140,
             "display": "Végétarien - V-Label",
             "order": 2,
             "picto": "vegetarien",
-            "description": "Détenue par une association européenne, cette certification garantit
-            qu’aucune étape de la production ou transformation de ce produit ne fait intervenir de
-            chair animale (viande, poisson), ni d'OGM. En revanche, le produit peut contenir
-            d’autres ingrédients d’origine animale comme les œufs ou le lait."
+            "description": "Détenue par une association européenne, cette certification garantit qu’aucune étape de la production ou transformation de ce produit ne fait intervenir de chair animale (viande, poisson), ni d'OGM. En revanche, le produit peut contenir d’autres ingrédients d’origine animale comme les œufs ou le lait."
             },
             {
             "key": 117,
             "display": "Vergers écoresponsables",
             "order": 83,
             "picto": "vergers_eco_responsables",
-            "description": "Cette mention garantit des fruits uniquement récoltés à la main, à
-            pleine maturité, 100% tracés et issus de vergers favorisant la biodiversité agricole au
-            sein de l'exploitation, via notamment l’installation de ruches, de nichoirs, de bandes
-            enherbées et fleuries, la protection des sols et de l'eau, etc."
+            "description": "Cette mention garantit des fruits uniquement récoltés à la main, à pleine maturité, 100% tracés et issus de vergers favorisant la biodiversité agricole au sein de l'exploitation, via notamment l’installation de ruches, de nichoirs, de bandes enherbées et fleuries, la protection des sols et de l'eau, etc."
             },
             {
             "key": 131,
@@ -1291,10 +1131,7 @@
             "display": "ZRP - Zéro Résidu de Pesticides",
             "order": 72,
             "picto": "zero_residu_de_pesticides",
-            "description": "La mention ZRP* garantit l’absence, dans ce produit, de résidus de
-            pesticides de synthèse (*dans la limite de quantification ou de détection), au moment où
-            vous l'achetez. Pour garantir ce résultat et afin de limiter l'usage des pesticides, des
-            pratiques culturales alternatives sont privilégiées."
+            "description": "La mention ZRP* garantit l’absence, dans ce produit, de résidus de pesticides de synthèse (*dans la limite de quantification ou de détection), au moment où vous l'achetez. Pour garantir ce résultat et afin de limiter l'usage des pesticides, des pratiques culturales alternatives sont privilégiées."
             }
             ]
             }
@@ -1309,19 +1146,14 @@
             "display": "100% pur jus",
             "order": 23,
             "picto": "pur_jus",
-            "description": "C’est une mention règlementée qui garantit le 100% fruits ou légumes,
-            sans ajout de colorant, conservateur, eau, sucres, sel. L’ajout de vitamines est
-            autorisé. Ils se classent en fonction de leur mode de traitement thermique de
-            conservation : les « frais », les « réfrigérés », les « pasteurisés »."
+            "description": "C’est une mention règlementée qui garantit le 100% fruits ou légumes, sans ajout de colorant, conservateur, eau, sucres, sel. L’ajout de vitamines est autorisé. Ils se classent en fonction de leur mode de traitement thermique de conservation : les « frais », les « réfrigérés », les « pasteurisés »."
             },
             {
             "key": 116,
             "display": "100% végétal",
             "order": 27,
             "picto": "vegetal",
-            "description": "Cette mention, non réglementé, indique que ce produit est exclusivement
-            constitué d'ingrédients végétaux ou d'origine végétale (ingrédients, additifs, etc.). Il
-            convient ainsi aux végans, végétariens et végétaliens."
+            "description": "Cette mention, non réglementé, indique que ce produit est exclusivement constitué d'ingrédients végétaux ou d'origine végétale (ingrédients, additifs, etc.). Il convient ainsi aux végans, végétariens et végétaliens."
             },
             {
             "key": 45,
@@ -1454,40 +1286,28 @@
             "display": "AOC - Appellation d'Origine Controlée",
             "order": 62,
             "picto": "aoc",
-            "description": "L’AOC protège des produits français, tels que la « châtaigne d'Ardèche »
-            ou le « camembert de Normandie ». Chaque étape de production de ces produits a
-            obligatoirement été réalisée dans une aire géographique unique, selon un savoir-faire
-            reconnu qui lui donne ses caractéristiques."
+            "description": "L’AOC protège des produits français, tels que la « châtaigne d'Ardèche » ou le « camembert de Normandie ». Chaque étape de production de ces produits a obligatoirement été réalisée dans une aire géographique unique, selon un savoir-faire reconnu qui lui donne ses caractéristiques."
             },
             {
             "key": 99,
             "display": "AOP - Appellation d'Origine Protégée",
             "order": 61,
             "picto": "aop",
-            "description": "L’AOP protège des produits européens : le « gorgonzola » italien, la «
-            feta » grecque ou encore la « châtaigne d'Ardèche ». Chaque étape de production de ces
-            produits a obligatoirement été réalisée dans une aire géographique unique, selon un
-            savoir-faire reconnu qui lui donne ses caractéristiques."
+            "description": "L’AOP protège des produits européens : le « gorgonzola » italien, la « feta » grecque ou encore la « châtaigne d'Ardèche ». Chaque étape de production de ces produits a obligatoirement été réalisée dans une aire géographique unique, selon un savoir-faire reconnu qui lui donne ses caractéristiques."
             },
             {
             "key": 121,
             "display": "ASC - Aquaculture responsable",
             "order": 78,
             "picto": "asc",
-            "description": "Cette démarche concerne une dizaine d'espèces de poissons, de crustacés
-            et de coquillages d’élevage, comme le saumon, la truite ou les crevettes. Il garantit
-            que ces espèces ont été élevées dans le respect de l’environnement et des écosystèmes,
-            sans préjudices pour les populations locales."
+            "description": "Cette démarche concerne une dizaine d'espèces de poissons, de crustacés et de coquillages d’élevage, comme le saumon, la truite ou les crevettes. Il garantit que ces espèces ont été élevées dans le respect de l’environnement et des écosystèmes, sans préjudices pour les populations locales."
             },
             {
             "key": 69,
             "display": "Agriculture Biologique",
             "order": 69,
             "picto": "BIO",
-            "description": "Les labels AB (en France) et Bio (Europe) certifient des aliments dont
-            la production vise à mieux respecter l'environnement, le bien-être animal et la
-            biodiversité (sans OGM, ni traitement de synthèse). Un produit qui contient 95 %
-            d’ingrédients bio peut porter la mention AB."
+            "description": "Les labels AB (en France) et Bio (Europe) certifient des aliments dont la production vise à mieux respecter l'environnement, le bien-être animal et la biodiversité (sans OGM, ni traitement de synthèse). Un produit qui contient 95 % d’ingrédients bio peut porter la mention AB."
             },
             {
             "key": 144,
@@ -1501,10 +1321,7 @@
             "display": "Ecocert equitable",
             "order": 79,
             "picto": "ecocert_equitable",
-            "description": "Cette démarche associe la responsabilité sociétale des entreprises et le
-            commerce équitable. Par ailleurs, elle contribue à la mise en place de pratiques
-            agricoles respectueuses de l'environnement, visant la transition avec l'Agriculture
-            Biologique. "
+            "description": "Cette démarche associe la responsabilité sociétale des entreprises et le commerce équitable. Par ailleurs, elle contribue à la mise en place de pratiques agricoles respectueuses de l'environnement, visant la transition avec l'Agriculture Biologique. "
             },
             {
             "key": 102,
@@ -1567,46 +1384,35 @@
             "display": "Allégé en matière grasse ",
             "order": 11,
             "picto": "faible",
-            "description": "Ce produit est « allégé », ou « à teneur réduite » en matières grasses
-            car sa teneur est certifiée inférieure d’au moins 30% par rapport à un produit similaire
-            (moyenne du marché). La modification de sa composition ne doit pas changer sa nature
-            fondamentale : du beurre, même allégé, reste du beurre."
+            "description": "Ce produit est « allégé », ou « à teneur réduite » en matières grasses car sa teneur est certifiée inférieure d’au moins 30% par rapport à un produit similaire (moyenne du marché). La modification de sa composition ne doit pas changer sa nature fondamentale : du beurre, même allégé, reste du beurre."
             },
             {
             "key": 130,
             "display": "Allégé en sel",
             "order": 5,
             "picto": "faible",
-            "description": "Ce produit est « allégé », ou « à teneur réduite » en sel (ou en sodium)
-            car sa teneur est certifiée inférieure d’au moins 25% par rapport à un produit similaire
-            (moyenne du marché)."
+            "description": "Ce produit est « allégé », ou « à teneur réduite » en sel (ou en sodium) car sa teneur est certifiée inférieure d’au moins 25% par rapport à un produit similaire (moyenne du marché)."
             },
             {
             "key": 138,
             "display": "Allégé en sucre",
             "order": 7,
             "picto": "faible",
-            "description": "Ce produit est « allégé » ou « à teneur réduite » en sucres car sa
-            teneur en sucres est inférieure d’au moins 30% par rapport à un produit similaire
-            (moyenne du marché). Cela ne signifie pas nécessairement que ce produit est peu sucré."
+            "description": "Ce produit est « allégé » ou « à teneur réduite » en sucres car sa teneur en sucres est inférieure d’au moins 30% par rapport à un produit similaire (moyenne du marché). Cela ne signifie pas nécessairement que ce produit est peu sucré."
             },
             {
             "key": 97,
             "display": "Fermier",
             "order": 21,
             "picto": "fermier",
-            "description": "Cette mention, soumise à la règlementation, concerne les conditions
-            d’élevage des volailles (surface, alimentation,etc.) et les fromages qui doivent être
-            fabriqués avec le lait de l’exploitation, sur place."
+            "description": "Cette mention, soumise à la règlementation, concerne les conditions d’élevage des volailles (surface, alimentation,etc.) et les fromages qui doivent être fabriqués avec le lait de l’exploitation, sur place."
             },
             {
             "key": 98,
             "display": "Fermier",
             "order": 22,
             "picto": "fermier",
-            "description": "Cette mention, soumise à la règlementation, concerne les conditions
-            d’élevage des volailles (surface, alimentation,etc.) et les fromages qui doivent être
-            fabriqués avec le lait de l’exploitation, sur place."
+            "description": "Cette mention, soumise à la règlementation, concerne les conditions d’élevage des volailles (surface, alimentation,etc.) et les fromages qui doivent être fabriqués avec le lait de l’exploitation, sur place."
             },
             {
             "key": 26,
@@ -1683,19 +1489,14 @@
             "display": "FSC - Forest Stewardship Council",
             "order": 94,
             "picto": "fsc",
-            "description": "Cette démarche implique, selon le type de certification, que les arbres
-            utilisés pour la fabrication de ce produit proviennent de forêts gérées de manière
-            responsable (maintien de leur diversité biologique, de leur capacité de régénération, …)
-            et/ou que le produit contient des fibres de bois recyclées."
+            "description": "Cette démarche implique, selon le type de certification, que les arbres utilisés pour la fabrication de ce produit proviennent de forêts gérées de manière responsable (maintien de leur diversité biologique, de leur capacité de régénération, …) et/ou que le produit contient des fibres de bois recyclées."
             },
             {
             "key": 66,
             "display": "Halal",
             "order": 3,
             "picto": "halal",
-            "description": "Cette mention, conforme aux règles alimentaires de la religion
-            musulmane, garantit que la viande provient d’abattoirs agréés et conformes à des
-            pratiques d'abattage et des règles vétérinaires spécifiques."
+            "description": "Cette mention, conforme aux règles alimentaires de la religion musulmane, garantit que la viande provient d’abattoirs agréés et conformes à des pratiques d'abattage et des règles vétérinaires spécifiques."
             },
             {
             "key": 118,
@@ -1709,20 +1510,14 @@
             "display": "IGP - Indication Géographique Protégée",
             "order": 63,
             "picto": "igp",
-            "description": "Ce logo officiel, lié à la qualité et à l’origine des produits, garantit
-            qu’au moins une étape dans la production ou la transformation du produit a eu lieu dans
-            une zone géographique spécifique en Europe. Pour le vin, c’est toute la production qui
-            doit avoir eu lieu au même endroit."
+            "description": "Ce logo officiel, lié à la qualité et à l’origine des produits, garantit qu’au moins une étape dans la production ou la transformation du produit a eu lieu dans une zone géographique spécifique en Europe. Pour le vin, c’est toute la production qui doit avoir eu lieu au même endroit."
             },
             {
             "key": 67,
             "display": "Kascher",
             "order": 4,
             "picto": "kascher",
-            "description": "Cette mention, conforme aux règles alimentaires de la religion juive,
-            garantit notamment que les produits ne contiennent ni porc, ni fruits de mer, que la
-            viande provient d’animaux abattus selon une procédure spécifique, et qu'elle n'a pas été
-            mélangée avec des produits laitiers."
+            "description": "Cette mention, conforme aux règles alimentaires de la religion juive, garantit notamment que les produits ne contiennent ni porc, ni fruits de mer, que la viande provient d’animaux abattus selon une procédure spécifique, et qu'elle n'a pas été mélangée avec des produits laitiers."
             },
             {
             "key": 127,
@@ -1771,19 +1566,14 @@
             "display": "Fairtrade Max Havelaar",
             "order": 74,
             "picto": "max_havelaar",
-            "description": "Cette démarche contribue à une meilleure rémunération des producteurs et
-            des travailleurs, à des conditions de travail décentes, au respect de l'environnement
-            (interdiction des OGM, limitation des pesticides, respect de la biodiversité...) et à
-            l'autonomie des coopératives de producteurs."
+            "description": "Cette démarche contribue à une meilleure rémunération des producteurs et des travailleurs, à des conditions de travail décentes, au respect de l'environnement (interdiction des OGM, limitation des pesticides, respect de la biodiversité...) et à l'autonomie des coopératives de producteurs."
             },
             {
             "key": 111,
             "display": "NF environnement",
             "order": 84,
             "picto": "nf_environnement",
-            "description": "Cette éco-certification française certifie que ce produit (ou service) a
-            un impact limité sur l'environnement, et ceci tout au long de son cycle de vie : de sa
-            fabrication jusqu'à son élimination."
+            "description": "Cette éco-certification française certifie que ce produit (ou service) a un impact limité sur l'environnement, et ceci tout au long de son cycle de vie : de sa fabrication jusqu'à son élimination."
             },
             {
             "key": 124,
@@ -1797,70 +1587,49 @@
             "display": "Origine France garantie",
             "order": 28,
             "picto": "origine_france_garantie",
-            "description": "Cette certification a pour but de promouvoir le « produire en France »,
-            de valoriser des savoir-faire industriels, artisanaux et les entreprises qui fabriquent
-            en France. Elle assure la traçabilité du produit, son origine française et garantit que
-            plus de 50% de son prix de revient unitaire est français."
+            "description": "Cette certification a pour but de promouvoir le « produire en France », de valoriser des savoir-faire industriels, artisanaux et les entreprises qui fabriquent en France. Elle assure la traçabilité du produit, son origine française et garantit que plus de 50% de son prix de revient unitaire est français."
             },
             {
             "key": 137,
             "display": "Pavillon France",
             "order": 38,
             "picto": "pavillon_france",
-            "description": "Cette marque valorise des produits issus de la pêche maritime française
-            intégrant des critères de pêche sélective et d'économie d'énergie. De plus, le cahier
-            des charges comporte des critères sur la traçabilité, la qualité et l'origine des
-            produits."
+            "description": "Cette marque valorise des produits issus de la pêche maritime française intégrant des critères de pêche sélective et d'économie d'énergie. De plus, le cahier des charges comporte des critères sur la traçabilité, la qualité et l'origine des produits."
             },
             {
             "key": 119,
             "display": "Pêche durable - France filière pêche",
             "order": 77,
             "picto": "peche_durable_france_filiere_peche",
-            "description": "Cet écolabel français garantit que la pêche n’impacte pas de manière
-            significative l’écosystème marin (espèces ciblées, non ciblées et leurs habitats) ni
-            l’environnement (carbone, déchets, etc.). Il assure de plus de bonnes conditions de
-            travail pour les pêcheurs et est un gage de fraîcheur."
+            "description": "Cet écolabel français garantit que la pêche n’impacte pas de manière significative l’écosystème marin (espèces ciblées, non ciblées et leurs habitats) ni l’environnement (carbone, déchets, etc.). Il assure de plus de bonnes conditions de travail pour les pêcheurs et est un gage de fraîcheur."
             },
             {
             "key": 110,
             "display": "Pêche durable MSC - Marine Stewardship Council",
             "order": 76,
             "picto": "peche_durable_msc",
-            "description": "Cette certification internationale concerne uniquement les espèces de
-            poissons sauvages : elle garantit qu'ils ont été pêchés d'une manière responsable, en
-            laissant suffisamment de poissons dans l'océan, en respectant l'environnement marin et
-            en permettant aux pêcheurs de continuer à exercer leur métier."
+            "description": "Cette certification internationale concerne uniquement les espèces de poissons sauvages : elle garantit qu'ils ont été pêchés d'une manière responsable, en laissant suffisamment de poissons dans l'océan, en respectant l'environnement marin et en permettant aux pêcheurs de continuer à exercer leur métier."
             },
             {
             "key": 120,
             "display": "PEFC - Programme for the Endorsment of Forest Certification Schemes",
             "order": 95,
             "picto": "pefc",
-            "description": "Cette démarche signifie que les arbres utilisés pour la fabrication de
-            ce produit proviennent de forêts gérées de manière durable (traçabilité du bois, respect
-            et maintien de la biodiversité, des sols, des capacités de régénération, etc.) et/ou que
-            le produit contient des fibres de bois recyclées."
+            "description": "Cette démarche signifie que les arbres utilisés pour la fabrication de ce produit proviennent de forêts gérées de manière durable (traçabilité du bois, respect et maintien de la biodiversité, des sols, des capacités de régénération, etc.) et/ou que le produit contient des fibres de bois recyclées."
             },
             {
             "key": 149,
             "display": "Œufs de poules élevées en plein air",
             "order": 24,
             "picto": "plein_air",
-            "description": "Les poules élevées « en plein air » ont un accès libre à l’extérieur,
-            pour gratter le sol par exemple. Dans les poulaillers, elles sont au maximum 9 par m2.
-            D’autres exigences de bien-être et de qualité comme l’alimentation sont prises en
-            compte. Leurs œufs sont identifiables par le chiffre 0 ou 1."
+            "description": "Les poules élevées « en plein air » ont un accès libre à l’extérieur, pour gratter le sol par exemple. Dans les poulaillers, elles sont au maximum 9 par m2. D’autres exigences de bien-être et de qualité comme l’alimentation sont prises en compte. Leurs œufs sont identifiables par le chiffre 0 ou 1."
             },
             {
             "key": 123,
             "display": "Lait pâturé",
             "order": 26,
             "picto": "plein_air",
-            "description": "Ce lait, ou le lait de ce produit, provient de vaches laitières qui
-            bénéficient de conditions d'accès facilitées au pâturage afin de leur fournir une
-            alimentation en herbe. Le nombre de jours de pâturage peut varier selon les régions, le
-            type d'exploitation et les conditions climatiques."
+            "description": "Ce lait, ou le lait de ce produit, provient de vaches laitières qui bénéficient de conditions d'accès facilitées au pâturage afin de leur fournir une alimentation en herbe. Le nombre de jours de pâturage peut varier selon les régions, le type d'exploitation et les conditions climatiques."
             },
             {
             "key": 125,
@@ -1881,10 +1650,7 @@
             "display": "Rainforest alliance certified",
             "order": 82,
             "picto": "rainforest",
-            "description": "Ce référentiel, utilisé sur les produits à matières premières tropicales
-            (comme le café ou le cacao), garantit un mode de production respectueux de la
-            biodiversité et des ressources naturelles, et notamment de la forêt. Il permet également
-            le respect des conditions de travail des producteurs."
+            "description": "Ce référentiel, utilisé sur les produits à matières premières tropicales (comme le café ou le cacao), garantit un mode de production respectueux de la biodiversité et des ressources naturelles, et notamment de la forêt. Il permet également le respect des conditions de travail des producteurs."
             },
             {
             "key": 19,
@@ -1905,122 +1671,91 @@
             "display": "RSPO - Roundtable on Sustainable Palm Oil",
             "order": 75,
             "picto": "rspo",
-            "description": "Cette démarche contribue à la production d'une huile de palme plus
-            durable, répondant à des exigences concernant la traçabilité de la filière, la
-            protection des écosystèmes et la conservation de la biodiversité ainsi que les
-            conditions de travail."
+            "description": "Cette démarche contribue à la production d'une huile de palme plus durable, répondant à des exigences concernant la traçabilité de la filière, la protection des écosystèmes et la conservation de la biodiversité ainsi que les conditions de travail."
             },
             {
             "key": -29,
             "display": "Sans conservateur",
             "order": 87,
             "picto": "sans",
-            "description": "Parmi les additifs, les conservateurs sont utilisés pour limiter la
-            prolifération bactérienne et garantir la durée de vie des produits. Dans la liste des
-            ingrédients de ce produit, aucun conservateur de synthèse ou naturel n’a été détecté."
+            "description": "Parmi les additifs, les conservateurs sont utilisés pour limiter la prolifération bactérienne et garantir la durée de vie des produits. Dans la liste des ingrédients de ce produit, aucun conservateur de synthèse ou naturel n’a été détecté."
             },
             {
             "key": 114,
             "display": "Élevé sans antibiotiques",
             "order": 25,
             "picto": "sans",
-            "description": "Dans les élevages, les antibiotiques sont employés pour soigner des
-            maladies. Aujourd’hui, des méthodes alternatives se développent pour réduire leur usage.
-            La mention « élevé sans antibiotique» garantit que l’éleveur n’en a utilisé aucun pour
-            ses animaux, sur une période significative."
+            "description": "Dans les élevages, les antibiotiques sont employés pour soigner des maladies. Aujourd’hui, des méthodes alternatives se développent pour réduire leur usage. La mention « élevé sans antibiotique» garantit que l’éleveur n’en a utilisé aucun pour ses animaux, sur une période significative."
             },
             {
             "key": 115,
             "display": "Sans nitrites",
             "order": 86,
             "picto": "sans",
-            "description": "Les nitrites (ou sels nitrités) sont des conservateurs, dont le rôle est
-            de limiter le développement des bactéries. Leur usage dans les produits est très
-            règlementé en Europe (en charcuterie la dose maximale est de 150 mg par kg). La mention
-            « Sans » garantit leur absence dans ce produit."
+            "description": "Les nitrites (ou sels nitrités) sont des conservateurs, dont le rôle est de limiter le développement des bactéries. Leur usage dans les produits est très règlementé en Europe (en charcuterie la dose maximale est de 150 mg par kg). La mention « Sans » garantit leur absence dans ce produit."
             },
             {
             "key": 145,
             "display": "Cultivé sans pesticide",
             "order": 73,
             "picto": "sans",
-            "description": "Les fruits et légumes « cultivés sans pesticide » sont issus
-            d’exploitations où les producteurs n’utilisent pas de traitements comportants des
-            pesticides de synthèse, tout au long de la production (semis, culture, post-récolte...).
-            Les seuls traitements autorisés sont ceux utilisables en production Bio."
+            "description": "Les fruits et légumes « cultivés sans pesticide » sont issus d’exploitations où les producteurs n’utilisent pas de traitements comportants des pesticides de synthèse, tout au long de la production (semis, culture, post-récolte...). Les seuls traitements autorisés sont ceux utilisables en production Bio."
             },
             {
             "key": -30,
             "display": "Sans édulcorant",
             "order": 88,
             "picto": "sans",
-            "description": "Les édulcorants sont des additifs qui apportent une saveur sucrée aux
-            aliments, sans la charge calorique ni l’index glycémique. Dans la liste des ingrédients
-            de ce produit, aucun édulcorant n’a été détecté."
+            "description": "Les édulcorants sont des additifs qui apportent une saveur sucrée aux aliments, sans la charge calorique ni l’index glycémique. Dans la liste des ingrédients de ce produit, aucun édulcorant n’a été détecté."
             },
             {
             "key": -84,
             "display": "Sans exhausteur de goût",
             "order": 89,
             "picto": "sans",
-            "description": "Parmi les additifs, les exhausteurs de goût sont des substances qui
-            développent le goût des produits. Dans la liste des ingrédients de ce produit, aucun
-            exhausteur de goût n’a été détecté."
+            "description": "Parmi les additifs, les exhausteurs de goût sont des substances qui développent le goût des produits. Dans la liste des ingrédients de ce produit, aucun exhausteur de goût n’a été détecté."
             },
             {
             "key": -92,
             "display": "Aucun arôme artificiel détecté dans la liste d'ingrédients",
             "order": 90,
             "picto": "sans",
-            "description": "Les arômes sont utilisés pour renforcer le goût des aliments. Qui dit
-            \"Sans arôme artificiel\" dit qu'aucun arôme artificiel n'a été ajouté dans la recette"
+            "description": "Les arômes sont utilisés pour renforcer le goût des aliments. Qui dit \"Sans arôme artificiel\" dit qu'aucun arôme artificiel n'a été ajouté dans la recette"
             },
             {
             "key": -28,
             "display": "Sans colorant",
             "order": 91,
             "picto": "sans",
-            "description": "Parmi les additifs, les colorants sont utilisés pour renforcer la
-            couleur des aliments. Dans la liste des ingrédients de ce produit, aucun additif ayant
-            une fonction colorante n’a été détecté. En revanche, ce produit peut contenir des
-            ingrédients ayant une fonction colorante (ex jus de betterave)."
+            "description": "Parmi les additifs, les colorants sont utilisés pour renforcer la couleur des aliments. Dans la liste des ingrédients de ce produit, aucun additif ayant une fonction colorante n’a été détecté. En revanche, ce produit peut contenir des ingrédients ayant une fonction colorante (ex jus de betterave)."
             },
             {
             "key": 94,
             "display": "Sans huile de palme",
             "order": 81,
             "picto": "sans_huile_de_palme",
-            "description": "La très forte demande en huile de palme menace les forêts et leur
-            biodiversité. Cette mention, non réglementée, indique que le producteur n’a pas utilisé
-            d’huile de palme dans la formulation de ce produit."
+            "description": "La très forte demande en huile de palme menace les forêts et leur biodiversité. Cette mention, non réglementée, indique que le producteur n’a pas utilisé d’huile de palme dans la formulation de ce produit."
             },
             {
             "key": 109,
             "display": "Sans OGM et nourri sans OGM",
             "order": 80,
             "picto": "sans_ogm",
-            "description": "Un produit « Sans OGM » (Organisme Génétiquement Modifié) signifie que
-            chacun de ses ingrédients d’origine végétale ne contient pas plus de 0,1% d’OGM.\nUn
-            produit « (Issu d’animaux) Nourri sans OGM » veut dire que les aliments donnés aux
-            animaux d’élevage ne contiennent pas plus de 0,9% d’OGM."
+            "description": "Un produit « Sans OGM » (Organisme Génétiquement Modifié) signifie que chacun de ses ingrédients d’origine végétale ne contient pas plus de 0,1% d’OGM.\nUn produit « (Issu d’animaux) Nourri sans OGM » veut dire que les aliments donnés aux animaux d’élevage ne contiennent pas plus de 0,9% d’OGM."
             },
             {
             "key": 73,
             "display": "Sans sucres ajoutés",
             "order": 10,
             "picto": "sans_sucres_ajoutes",
-            "description": "Cette mention garantit qu'aucun sucre, que ce soit du saccharose (sucre
-            de canne ou de betterave), du sirop de glucose ou de fructose, ni aucun autre ingrédient
-            sucré (sirop, jus, miel, etc.) n’a été ajouté à la recette. Les seuls sucres présents
-            proviennent de ses ingrédients naturellement sucrés."
+            "description": "Cette mention garantit qu'aucun sucre, que ce soit du saccharose (sucre de canne ou de betterave), du sirop de glucose ou de fructose, ni aucun autre ingrédient sucré (sirop, jus, miel, etc.) n’a été ajouté à la recette. Les seuls sucres présents proviennent de ses ingrédients naturellement sucrés."
             },
             {
             "key": 95,
             "display": "Sans sucres",
             "order": 8,
             "picto": "sans_sucres_ajoutes",
-            "description": "Cette mention signifie que dans le tableau des valeurs nutritionnelles
-            de ce produit, le taux de sucre indiqué ne dépasse pas 0,5g/100g."
+            "description": "Cette mention signifie que dans le tableau des valeurs nutritionnelles de ce produit, le taux de sucre indiqué ne dépasse pas 0,5g/100g."
             },
             {
             "key": 132,
@@ -2034,29 +1769,21 @@
             "display": "Végane - V-Label",
             "order": 1,
             "picto": "vegane",
-            "description": "Détenue par une association européenne, cette certification garantit
-            qu’aucune étape de la production ou transformation de ce produit ne fait intervenir
-            d'ingrédient d’origine animale (sous une forme brute ou transformée), ou d’OGM."
+            "description": "Détenue par une association européenne, cette certification garantit qu’aucune étape de la production ou transformation de ce produit ne fait intervenir d'ingrédient d’origine animale (sous une forme brute ou transformée), ou d’OGM."
             },
             {
             "key": 140,
             "display": "Végétarien - V-Label",
             "order": 2,
             "picto": "vegetarien",
-            "description": "Détenue par une association européenne, cette certification garantit
-            qu’aucune étape de la production ou transformation de ce produit ne fait intervenir de
-            chair animale (viande, poisson), ni d'OGM. En revanche, le produit peut contenir
-            d’autres ingrédients d’origine animale comme les œufs ou le lait."
+            "description": "Détenue par une association européenne, cette certification garantit qu’aucune étape de la production ou transformation de ce produit ne fait intervenir de chair animale (viande, poisson), ni d'OGM. En revanche, le produit peut contenir d’autres ingrédients d’origine animale comme les œufs ou le lait."
             },
             {
             "key": 117,
             "display": "Vergers écoresponsables",
             "order": 83,
             "picto": "vergers_eco_responsables",
-            "description": "Cette mention garantit des fruits uniquement récoltés à la main, à
-            pleine maturité, 100% tracés et issus de vergers favorisant la biodiversité agricole au
-            sein de l'exploitation, via notamment l’installation de ruches, de nichoirs, de bandes
-            enherbées et fleuries, la protection des sols et de l'eau, etc."
+            "description": "Cette mention garantit des fruits uniquement récoltés à la main, à pleine maturité, 100% tracés et issus de vergers favorisant la biodiversité agricole au sein de l'exploitation, via notamment l’installation de ruches, de nichoirs, de bandes enherbées et fleuries, la protection des sols et de l'eau, etc."
             },
             {
             "key": 131,
@@ -2084,10 +1811,7 @@
             "display": "ZRP - Zéro Résidu de Pesticides",
             "order": 72,
             "picto": "zero_residu_de_pesticides",
-            "description": "La mention ZRP* garantit l’absence, dans ce produit, de résidus de
-            pesticides de synthèse (*dans la limite de quantification ou de détection), au moment où
-            vous l'achetez. Pour garantir ce résultat et afin de limiter l'usage des pesticides, des
-            pratiques culturales alternatives sont privilégiées."
+            "description": "La mention ZRP* garantit l’absence, dans ce produit, de résidus de pesticides de synthèse (*dans la limite de quantification ou de détection), au moment où vous l'achetez. Pour garantir ce résultat et afin de limiter l'usage des pesticides, des pratiques culturales alternatives sont privilégiées."
             }
             ]
             }
@@ -2138,13 +1862,7 @@
             "values": [
             {
             "type": "text",
-            "value": "Innit est un spécialiste indépendant de la nutrition. Son ambition ?
-            Simplifier votre recherche, la comparaison et la lecture des informations que vous
-            pouvez trouver sur les produits alimentaires pour vous aider à mieux choisir. En
-            s’appuyant sur des recommandations scientifiques et un comité composé d’experts
-            indépendants, Innit a développé un score qui permet d'évaluer les produits alimentaires
-            sur trois sujets : la composition nutritionnelle communiquée par le fabricant, la
-            présence et la nature des additifs, la certification bio."
+            "value": "Innit est un spécialiste indépendant de la nutrition. Son ambition ? Simplifier votre recherche, la comparaison et la lecture des informations que vous pouvez trouver sur les produits alimentaires pour vous aider à mieux choisir. En s’appuyant sur des recommandations scientifiques et un comité composé d’experts indépendants, Innit a développé un score qui permet d'évaluer les produits alimentaires sur trois sujets : la composition nutritionnelle communiquée par le fabricant, la présence et la nature des additifs, la certification bio."
             },
             {
             "type": "text",
@@ -2166,8 +1884,7 @@
             "values": [
             {
             "type": "text",
-            "value": "Si vous avez des questions, des remarques, n'hésitez pas à contacter Innit par
-            mail, à l'adresse suivante :"
+            "value": "Si vous avez des questions, des remarques, n'hésitez pas à contacter Innit par mail, à l'adresse suivante :"
             },
             {
             "type": "text",
@@ -2185,9 +1902,7 @@
             "values": [
             {
             "type": "text",
-            "value": "Ce score est une évaluation de la qualité nutritionnelle des produits
-            alimentaires. Intermarché, avec Innit, spécialiste indépendant de la nutrition, propose
-            ce nouveau service pour vous aider à choisir vos produits pour mieux manger."
+            "value": "Ce score est une évaluation de la qualité nutritionnelle des produits alimentaires. Intermarché, avec Innit, spécialiste indépendant de la nutrition, propose ce nouveau service pour vous aider à choisir vos produits pour mieux manger."
             }
             ]
             },
@@ -2197,10 +1912,7 @@
             "values": [
             {
             "type": "text",
-            "value": "La note, calculée sur 100, prend en compte les valeurs nutritionnelles du
-            produit (sur 60 points) mais aussi la présence d’additifs (30 points) et la
-            certification bio (10 points). Vous l’aurez compris, plus la note est haute, plus le
-            produit est recommandé."
+            "value": "La note, calculée sur 100, prend en compte les valeurs nutritionnelles du produit (sur 60 points) mais aussi la présence d’additifs (30 points) et la certification bio (10 points). Vous l’aurez compris, plus la note est haute, plus le produit est recommandé."
             }
             ]
             },
@@ -2210,46 +1922,33 @@
             "values": [
             {
             "type": "text",
-            "value": "Grâce aux codes couleur du score, vous pouvez, en un clin d’œil, identifier
-            les produits alimentaires les mieux notés."
+            "value": "Grâce aux codes couleur du score, vous pouvez, en un clin d’œil, identifier les produits alimentaires les mieux notés."
             },
             {
             "type": "image",
             "value": "faq_echelleScoreInnitv2.png",
-            "accessibility": "Echelle des scores Innit : de 80 à 100 c'est très bon, de 60 à 80
-            c'est bon, de 40 à 60 c'est okay, de 20 à 40 c'est médiocre, de 0 à 20 c'est mauvais.",
+            "accessibility": "Echelle des scores Innit : de 80 à 100 c'est très bon, de 60 à 80 c'est bon, de 40 à 60 c'est okay, de 20 à 40 c'est médiocre, de 0 à 20 c'est mauvais.",
             "height": 227
             }
             ]
             },
             {
             "type": "question",
-            "label": "Pourquoi le critère bio est-il inclus dans l’évaluation de ce nouveau
-            score ?",
+            "label": "Pourquoi le critère bio est-il inclus dans l’évaluation de ce nouveau score ?",
             "values": [
             {
             "type": "text",
-            "value": "Innit a fait le choix de valoriser les produits certifiés BIO (labels français
-            et/ou européens) à hauteur de 10% du score global. Le Comité scientifique d'Innit
-            intègre la dimension BIO dans le calcul du score standard pour encourager une
-            alimentation plus vertueuse pour la santé et l'environnement, conformément aux
-            recommandations de santé publique. L’application Yuka a fait le même choix. Néanmoins
-            nous considérons, comme le Comité scientifique d'Innit, que le Bio est et doit demeurer
-            un choix personnel de chaque consommateur, c’est pourquoi il ne compte que pour 10% du
-            score."
+            "value": "Innit a fait le choix de valoriser les produits certifiés BIO (labels français et/ou européens) à hauteur de 10% du score global. Le Comité scientifique d'Innit intègre la dimension BIO dans le calcul du score standard pour encourager une alimentation plus vertueuse pour la santé et l'environnement, conformément aux recommandations de santé publique. L’application Yuka a fait le même choix. Néanmoins nous considérons, comme le Comité scientifique d'Innit, que le Bio est et doit demeurer un choix personnel de chaque consommateur, c’est pourquoi il ne compte que pour 10% du score."
             }
             ]
             },
             {
             "type": "question",
-            "label": "D’où viennent les données utilisées par Innit pour calculer le score d’un
-            produit ?",
+            "label": "D’où viennent les données utilisées par Innit pour calculer le score d’un produit ?",
             "values": [
             {
             "type": "text",
-            "value": "Innit utilise les informations mises à disposition par le fabricant du
-            produit. Ces informations sont, pour la grande majorité, des informations publiques et
-            obligatoires, présentes sur les étiquettes et les emballages des produits alimentaires."
+            "value": "Innit utilise les informations mises à disposition par le fabricant du produit. Ces informations sont, pour la grande majorité, des informations publiques et obligatoires, présentes sur les étiquettes et les emballages des produits alimentaires."
             }
             ]
             },
@@ -2259,13 +1958,11 @@
             "values": [
             {
             "type": "text",
-            "value": "Malgré les multiples contrôles et les systèmes de vérification fréquents mis
-            en place par Innit, il est possible qu’une erreur non repérée puisse fausser le score."
+            "value": "Malgré les multiples contrôles et les systèmes de vérification fréquents mis en place par Innit, il est possible qu’une erreur non repérée puisse fausser le score."
             },
             {
             "type": "text",
-            "value": "Si vous détectez une erreur sur le score d'un produit : n'hésitez pas à
-            contacter Innit par mail à l'adresse suivante :"
+            "value": "Si vous détectez une erreur sur le score d'un produit : n'hésitez pas à contacter Innit par mail à l'adresse suivante :"
             },
             {
             "type": "text",
@@ -2277,14 +1974,11 @@
             },
             {
             "type": "text",
-            "value": "Innit s’engage à vérifier et à corriger ces potentielles erreurs dans les plus
-            brefs délais pour que vous bénéficiiez d'un service optimal."
+            "value": "Innit s’engage à vérifier et à corriger ces potentielles erreurs dans les plus brefs délais pour que vous bénéficiiez d'un service optimal."
             },
             {
             "type": "text",
-            "value": "Si l'erreur détectée concerne une information erronée sur un produit, les
-            équipes Innit remontent l'information au fabricant afin que la correction puisse être
-            effectuée."
+            "value": "Si l'erreur détectée concerne une information erronée sur un produit, les équipes Innit remontent l'information au fabricant afin que la correction puisse être effectuée."
             }
             ]
             },
@@ -2294,16 +1988,7 @@
             "values": [
             {
             "type": "text",
-            "value": "Le score calculé par Innit s’applique uniquement aux produits alimentaires, et
-            non sur l’ensemble des produits de votre panier. Certains produits alimentaires peuvent
-            toutefois ne pas avoir de score. Il s’agit : \n- Des produits en vrac ou à la coupe
-            (comme les fruits et légumes) qui n’ont pas de code-barres \n- Des produits de nutrition
-            infantile, qui répondent à des objectifs nutritionnels bien spécifiques \n- Des aliments
-            pour animaux \n- Des alcools \n- Des substituts et compléments alimentaires \n- Des
-            produits conditionnés bruts tels que le sel, le sucre, le café, les épices… \n- Tout
-            autre produit pour lequel il manquerait des informations indispensables au calcul du
-            score, par exemple des informations non disponibles ou non fournies encore par le
-            fabricant"
+            "value": "Le score calculé par Innit s’applique uniquement aux produits alimentaires, et non sur l’ensemble des produits de votre panier. Certains produits alimentaires peuvent toutefois ne pas avoir de score. Il s’agit : \n- Des produits en vrac ou à la coupe (comme les fruits et légumes) qui n’ont pas de code-barres \n- Des produits de nutrition infantile, qui répondent à des objectifs nutritionnels bien spécifiques \n- Des aliments pour animaux \n- Des alcools \n- Des substituts et compléments alimentaires \n- Des produits conditionnés bruts tels que le sel, le sucre, le café, les épices… \n- Tout autre produit pour lequel il manquerait des informations indispensables au calcul du score, par exemple des informations non disponibles ou non fournies encore par le fabricant"
             }
             ]
             },
@@ -2313,22 +1998,7 @@
             "values": [
             {
             "type": "text",
-            "value": "30% du score standard Innit prend en compte le nombre et la nature des
-            additifs présents dans le produit : plus un produit possède d’additifs, plus son score
-            sera dégradé. Pour le calculer, Innit tient également compte de l'impact potentiel de
-            l’additif sur la santé. Cet impact est analysé par le Comité Scientifique d’Innit et
-            suit les recommandations des autorités de sécurité sanitaire françaises et européennes,
-            du Centre international de recherche sur le cancer et des associations de consommateurs.
-            Innit classe ainsi les additifs détectés dans les produits alimentaires en quatre
-            catégories et les affiche sur les produits : \n- Acceptable : signalée par une pastille
-            de couleur verte \n- Tolérable : signalée par une pastille de couleur jaune \n-
-            Vigilance pour certaines personnes / Peu recommandable : signalée par une pastille de
-            couleur orange \n- A éviter : signalée par une pastille de couleur rouge \n\nA
-            l’exception des additifs « acceptables », les 3 autres catégories d’additifs baissent le
-            score Innit du produit concerné. \n\nSi vous avez besoin de plus d’informations sur les
-            additifs, vous trouverez des explications directement dans votre Fiche produit dans la
-            rubrique Additifs « En savoir plus ». Pour toute questions supplémentaires n'hésitez pas
-            à envoyer un mail à :"
+            "value": "30% du score standard Innit prend en compte le nombre et la nature des additifs présents dans le produit : plus un produit possède d’additifs, plus son score sera dégradé. Pour le calculer, Innit tient également compte de l'impact potentiel de l’additif sur la santé. Cet impact est analysé par le Comité Scientifique d’Innit et suit les recommandations des autorités de sécurité sanitaire françaises et européennes, du Centre international de recherche sur le cancer et des associations de consommateurs. Innit classe ainsi les additifs détectés dans les produits alimentaires en quatre catégories et les affiche sur les produits : \n- Acceptable : signalée par une pastille de couleur verte \n- Tolérable : signalée par une pastille de couleur jaune \n- Vigilance pour certaines personnes / Peu recommandable : signalée par une pastille de couleur orange \n- A éviter : signalée par une pastille de couleur rouge \n\nA l’exception des additifs « acceptables », les 3 autres catégories d’additifs baissent le score Innit du produit concerné. \n\nSi vous avez besoin de plus d’informations sur les additifs, vous trouverez des explications directement dans votre Fiche produit dans la rubrique Additifs « En savoir plus ». Pour toute questions supplémentaires n'hésitez pas à envoyer un mail à :"
             },
             {
             "type": "text",
@@ -2342,16 +2012,11 @@
             },
             {
             "type": "question",
-            "label": "Quelles différences entre le score standard calculé par Innit et le
-            Nutriscore ?",
+            "label": "Quelles différences entre le score standard calculé par Innit et le Nutriscore ?",
             "values": [
             {
             "type": "text",
-            "value": "Le Nutri-score, qui informe sur la qualité nutritionnelle des produits
-            alimente le score Innit. Toutefois le score calcuclé par Innit est plus complet car il
-            prend en compte, en plus des caractéristiques nutritionnelles, les additifs et les
-            labels Bio. Plus la note est haute, meilleur est le produit sur l'ensemble des critères
-            considérés."
+            "value": "Le Nutri-score, qui informe sur la qualité nutritionnelle des produits alimente le score Innit. Toutefois le score calcuclé par Innit est plus complet car il prend en compte, en plus des caractéristiques nutritionnelles, les additifs et les labels Bio. Plus la note est haute, meilleur est le produit sur l'ensemble des critères considérés."
             }
             ]
             },
@@ -2361,12 +2026,7 @@
             "values": [
             {
             "type": "text",
-            "value": "En répondant à quelques questions dans l’espace dédié de votre compte sur
-            l’application, Innit peut adapter les scores visibles sur vos produits selon votre
-            profil (âge, sexe), vos besoins nutritionnels et vos préférences alimentaires
-            (végétarien, pauvre en sucres…). Ces réponses sont modifiables à tout moment, selon vos
-            envies. Ainsi, grâce aux codes couleurs correspondants vous pouvez identifier en un clin
-            d’œil les produits qui correspondent le mieux à vos préférences."
+            "value": "En répondant à quelques questions dans l’espace dédié de votre compte sur l’application, Innit peut adapter les scores visibles sur vos produits selon votre profil (âge, sexe), vos besoins nutritionnels et vos préférences alimentaires (végétarien, pauvre en sucres…). Ces réponses sont modifiables à tout moment, selon vos envies. Ainsi, grâce aux codes couleurs correspondants vous pouvez identifier en un clin d’œil les produits qui correspondent le mieux à vos préférences."
             }
             ]
             },
@@ -2376,62 +2036,37 @@
             "values": [
             {
             "type": "text",
-            "value": "Le score personnalisé par Innit, spécialiste indépendant de la nutrition, est
-            d’abord basé sur un score standard calculé sur 100 : les qualités nutritionnelles à
-            partir du Nutri-Score (60 points), la présence et les caractéristiques des additifs
-            contenus dans le produit (30 points), la certification Bio (10 points). Si le
-            consommateur désactive le Bio dans le questionnaire, le score de base est ramené à 65%
-            sur la nutrition et 35% sur les additifs. Ce score se personnalise ensuite en fonction
-            de votre profil et des préférences que vous aurez renseignés : les produits
-            correspondant à vos préférences obtiennent alors des bonus. A l'inverse, ceux qui s'en
-            éloignent obtiennent des malus."
+            "value": "Le score personnalisé par Innit, spécialiste indépendant de la nutrition, est d’abord basé sur un score standard calculé sur 100 : les qualités nutritionnelles à partir du Nutri-Score (60 points), la présence et les caractéristiques des additifs contenus dans le produit (30 points), la certification Bio (10 points). Si le consommateur désactive le Bio dans le questionnaire, le score de base est ramené à 65% sur la nutrition et 35% sur les additifs. Ce score se personnalise ensuite en fonction de votre profil et des préférences que vous aurez renseignés : les produits correspondant à vos préférences obtiennent alors des bonus. A l'inverse, ceux qui s'en éloignent obtiennent des malus."
             }
             ]
             },
             {
             "type": "question",
-            "label": "Je fais mes courses pour toute ma famille. Le score personnalisé peut-il tenir
-            compte de différents profils ?",
+            "label": "Je fais mes courses pour toute ma famille. Le score personnalisé peut-il tenir compte de différents profils ?",
             "values": [
             {
             "type": "text",
-            "value": "Le score personnalisé, calculé par Innit, est aujourd’hui conçu pour une seule
-            personne, à partir des informations que vous avez renseignées dans le questionnaire de
-            préférences. Toutefois, si vous souhaitez que soient prises en compte les préférences de
-            plusieurs personnes de votre famille, vous pouvez aussi les renseigner dans le
-            questionnaire."
+            "value": "Le score personnalisé, calculé par Innit, est aujourd’hui conçu pour une seule personne, à partir des informations que vous avez renseignées dans le questionnaire de préférences. Toutefois, si vous souhaitez que soient prises en compte les préférences de plusieurs personnes de votre famille, vous pouvez aussi les renseigner dans le questionnaire."
             }
             ]
             },
             {
             "type": "question",
-            "label": "Le score personnalisé sur un produit peut-il être excellent pour moi et moyen
-            pour un autre client ?",
+            "label": "Le score personnalisé sur un produit peut-il être excellent pour moi et moyen pour un autre client ?",
             "values": [
             {
             "type": "text",
-            "value": "Oui en effet le score personnalisé est calculé et adapté à chaque individu par
-            Innit. Un produit peut donc correspondre à vos préférences et être composé d'un aliment
-            qui ne convient pas aux préférences et aux convictions d'un autre client : le score
-            personnalisé de ce produit sera donc différent."
+            "value": "Oui en effet le score personnalisé est calculé et adapté à chaque individu par Innit. Un produit peut donc correspondre à vos préférences et être composé d'un aliment qui ne convient pas aux préférences et aux convictions d'un autre client : le score personnalisé de ce produit sera donc différent."
             }
             ]
             },
             {
             "type": "question",
-            "label": "Le score personnalisé sur un même produit a changé, comment est-ce
-            possible ?",
+            "label": "Le score personnalisé sur un même produit a changé, comment est-ce possible ?",
             "values": [
             {
             "type": "text",
-            "value": "Le calcul du score est lié aux données du produit. Ces données sont vérifiées
-            et mises à jour régulièrement par les équipes d’Innit pour que vous puissiez bénéficier
-            d'un score et donc d’un service optimal. Le score personnalisé affiché sur un produit
-            peut donc changer si : \n- le fabricant a modifié la recette, la composition de son
-            produit \n- les réglementations françaises et européennes formulent de nouvelles
-            recommandations autour du Nutriscore \n- le comité scientifique d’Innit met en place les
-            nouvelles réglementations ou émets de nouvelles préconisations \n- vous avez modifié vos
-            préférences dans le questionnaire"
+            "value": "Le calcul du score est lié aux données du produit. Ces données sont vérifiées et mises à jour régulièrement par les équipes d’Innit pour que vous puissiez bénéficier d'un score et donc d’un service optimal. Le score personnalisé affiché sur un produit peut donc changer si : \n- le fabricant a modifié la recette, la composition de son produit \n- les réglementations françaises et européennes formulent de nouvelles recommandations autour du Nutriscore \n- le comité scientifique d’Innit met en place les nouvelles réglementations ou émets de nouvelles préconisations \n- vous avez modifié vos préférences dans le questionnaire"
             }
             ]
             },
@@ -2441,11 +2076,7 @@
             "values": [
             {
             "type": "text",
-            "value": "Pour vous aider à choisir en fonction de votre profil, de vos préférences
-            alimentaires (allergies, régimes spéciaux, habitudes, etc) et de vos attentions. En
-            répondant à nos questions, vous bénéficierez d'un score personnalisé sur les produits.
-            Ce score, calculé par Innit, spécialiste indépendant de la nutrition, vous permet
-            d'identifier, en un clin d’œil, les produits qui correspondent le mieux à vos attentes."
+            "value": "Pour vous aider à choisir en fonction de votre profil, de vos préférences alimentaires (allergies, régimes spéciaux, habitudes, etc) et de vos attentions. En répondant à nos questions, vous bénéficierez d'un score personnalisé sur les produits. Ce score, calculé par Innit, spécialiste indépendant de la nutrition, vous permet d'identifier, en un clin d’œil, les produits qui correspondent le mieux à vos attentes."
             }
             ]
             },
@@ -2455,11 +2086,7 @@
             "values": [
             {
             "type": "text",
-            "value": "Vos besoins nutritionnels ne sont pas les mêmes selon si vous êtes un homme ou
-            une femme, ou selon votre âge. En renseignant ces informations, vous permettez à Innit
-            de calculer un score au plus près de vos besoins. Innit est un spécialiste indépendant
-            de la nutrition qui s’appuie sur un comité scientifique. Si vous souhaitez en savoir
-            plus sur Innit n’hésitez pas à consulter leur site internet :"
+            "value": "Vos besoins nutritionnels ne sont pas les mêmes selon si vous êtes un homme ou une femme, ou selon votre âge. En renseignant ces informations, vous permettez à Innit de calculer un score au plus près de vos besoins. Innit est un spécialiste indépendant de la nutrition qui s’appuie sur un comité scientifique. Si vous souhaitez en savoir plus sur Innit n’hésitez pas à consulter leur site internet :"
             },
             {
             "type": "text",
@@ -2473,18 +2100,11 @@
             },
             {
             "type": "question",
-            "label": "Je souhaite éviter un aliment qui ne fait pas partie des propositions des
-            trois questions « Dans cette liste, vous souhaitez éviter ». Pourquoi cette liste
-            a-t-elle été privilégiée ? ",
+            "label": "Je souhaite éviter un aliment qui ne fait pas partie des propositions des trois questions « Dans cette liste, vous souhaitez éviter ». Pourquoi cette liste a-t-elle été privilégiée ? ",
             "values": [
             {
             "type": "text",
-            "value": "La liste proposée, constituée par Innit, présente les 14 allergènes
-            alimentaires qui doivent obligatoirement être mentionnés sur un produit alimentaire. Les
-            œufs, le poisson, les crustacés, les mollusques, le gluten, le lait et le lactose, les
-            arachides, le soja, les fruits à coque, le céleri, la moutarde, les graines de sésame,
-            le lupin, les sulfites et les anhydrides sulfureux. Si toutefois elle ne vous semble pas
-            complète, n'hésitez pas à adresser vos suggestions en écrivant à"
+            "value": "La liste proposée, constituée par Innit, présente les 14 allergènes alimentaires qui doivent obligatoirement être mentionnés sur un produit alimentaire. Les œufs, le poisson, les crustacés, les mollusques, le gluten, le lait et le lactose, les arachides, le soja, les fruits à coque, le céleri, la moutarde, les graines de sésame, le lupin, les sulfites et les anhydrides sulfureux. Si toutefois elle ne vous semble pas complète, n'hésitez pas à adresser vos suggestions en écrivant à"
             },
             {
             "type": "text",
@@ -2502,24 +2122,17 @@
             "values": [
             {
             "type": "text",
-            "value": "Une main rouge apparait sur les produits qui contiennent des éléments que vous
-            souhaitez éviter ou qui ne correspondraient pas à vos habitudes alimentaires. Cette main
-            permet d’identifier en un clin d’œil les produits qui ne correspondraient pas aux
-            informations que vous avez renseignées dans le questionnaire de préférences. Par
-            exemple, si vous avez indiqué être végétarien dans le questionnaire de préférences, la
-            main rouge vous aidera à identifier les produits contenant de la viande."
+            "value": "Une main rouge apparait sur les produits qui contiennent des éléments que vous souhaitez éviter ou qui ne correspondraient pas à vos habitudes alimentaires. Cette main permet d’identifier en un clin d’œil les produits qui ne correspondraient pas aux informations que vous avez renseignées dans le questionnaire de préférences. Par exemple, si vous avez indiqué être végétarien dans le questionnaire de préférences, la main rouge vous aidera à identifier les produits contenant de la viande."
             }
             ]
             },
             {
             "type": "question",
-            "label": "Je cherche des réponses qui ne font pas partie des propositions du
-            questionnaire de préférences. A qui puis-je m’adresser ?",
+            "label": "Je cherche des réponses qui ne font pas partie des propositions du questionnaire de préférences. A qui puis-je m’adresser ?",
             "values": [
             {
             "type": "text",
-            "value": "Nous sommes preneurs de toutes vos suggestions ! N’hésitez pas en nous
-            écrivant directement à :"
+            "value": "Nous sommes preneurs de toutes vos suggestions ! N’hésitez pas en nous écrivant directement à :"
             },
             {
             "type": "text",
@@ -2533,13 +2146,11 @@
             },
             {
             "type": "question",
-            "label": "Les labels et les ingrédients importants pour moi ne font pas partie des
-            propositions. A qui puis-je m’adresser ?",
+            "label": "Les labels et les ingrédients importants pour moi ne font pas partie des propositions. A qui puis-je m’adresser ?",
             "values": [
             {
             "type": "text",
-            "value": "Les labels proposés sont les plus attendus par nos clients selon différentes
-            études. Toutefois, n'hésitez pas à faire part de vos suggestions en écrivant à"
+            "value": "Les labels proposés sont les plus attendus par nos clients selon différentes études. Toutefois, n'hésitez pas à faire part de vos suggestions en écrivant à"
             },
             {
             "type": "text",
@@ -2553,16 +2164,11 @@
             },
             {
             "type": "question",
-            "label": "Qui peut voir mes réponses aux questions ? Comment sont-elles stockées et
-            utilisées ? ",
+            "label": "Qui peut voir mes réponses aux questions ? Comment sont-elles stockées et utilisées ? ",
             "values": [
             {
             "type": "text",
-            "value": "Vos réponses permettent à Innit, spécialiste indépendant de la nutrition, de
-            vous proposer un score personnalisé, par produit, ainsi que des conseils autour de
-            produits qui pourraient vous convenir. Conformément à la réglementation en vigueur, nous
-            protégeons les informations que vous nous confiez et ne les communiquons pas à des
-            tiers."
+            "value": "Vos réponses permettent à Innit, spécialiste indépendant de la nutrition, de vous proposer un score personnalisé, par produit, ainsi que des conseils autour de produits qui pourraient vous convenir. Conformément à la réglementation en vigueur, nous protégeons les informations que vous nous confiez et ne les communiquons pas à des tiers."
             }
             ]
             },
@@ -2572,98 +2178,67 @@
             "values": [
             {
             "type": "text",
-            "value": "Vous pouvez modifier ou compléter ce questionnaire à tout moment depuis
-            l’espace dédié de votre compte sur l’application."
+            "value": "Vous pouvez modifier ou compléter ce questionnaire à tout moment depuis l’espace dédié de votre compte sur l’application."
             }
             ]
             },
             {
             "type": "question",
-            "label": "15 questions c’est beaucoup pour un questionnaire. Pourquoi autant de
-            questions ?",
+            "label": "15 questions c’est beaucoup pour un questionnaire. Pourquoi autant de questions ?",
             "values": [
             {
             "type": "text",
-            "value": "Chaque question nous aide à mieux comprendre vos envies, vos préférences et
-            vos valeurs. Ainsi, nous pouvons vous proposer des produits qui correspondent le plus à
-            vos attentes."
+            "value": "Chaque question nous aide à mieux comprendre vos envies, vos préférences et vos valeurs. Ainsi, nous pouvons vous proposer des produits qui correspondent le plus à vos attentes."
             }
             ]
             },
             {
             "type": "question",
-            "label": "Sur quels critères sont choisis les produits dans l’espace « Ces produits
-            peuvent vous intéresser » ?",
+            "label": "Sur quels critères sont choisis les produits dans l’espace « Ces produits peuvent vous intéresser » ?",
             "values": [
             {
             "type": "text",
-            "value": "Dans l’espace « Ces produits peuvent vous intéresser » nous vous faisons
-            découvrir des produits, disponibles dans votre point de vente, qui correspondent à la
-            fois aux préférences que vous avez renseignées dans le questionnaire et qui ont un score
-            meilleur ou équivalent à celui du produit que vous consultez. Et parce que nous
-            souhaitons vous aider à respecter votre budget, nous vous proposons dès que nous le
-            pouvons des produits moins chers à score équivalent."
+            "value": "Dans l’espace « Ces produits peuvent vous intéresser » nous vous faisons découvrir des produits, disponibles dans votre point de vente, qui correspondent à la fois aux préférences que vous avez renseignées dans le questionnaire et qui ont un score meilleur ou équivalent à celui du produit que vous consultez. Et parce que nous souhaitons vous aider à respecter votre budget, nous vous proposons dès que nous le pouvons des produits moins chers à score équivalent."
             }
             ]
             },
             {
             "type": "question",
-            "label": "Les produits proposés dans l’espace « Ces produits peuvent vous intéresser »
-            sont-ils d’un prix similaire au produit recherché ?",
+            "label": "Les produits proposés dans l’espace « Ces produits peuvent vous intéresser » sont-ils d’un prix similaire au produit recherché ?",
             "values": [
             {
             "type": "text",
-            "value": "Nous souhaitons vous proposer des produits qui vous correspondent tout en vous
-            aidant à respecter votre budget, c’est pourquoi nous vous proposons dès que nous le
-            pouvons des produits moins chers à score équivalent."
+            "value": "Nous souhaitons vous proposer des produits qui vous correspondent tout en vous aidant à respecter votre budget, c’est pourquoi nous vous proposons dès que nous le pouvons des produits moins chers à score équivalent."
             }
             ]
             },
             {
             "type": "question",
-            "label": "A quoi correspond l’espace « Les plus de ce produit pour vous » que je vois
-            s’afficher dans la fiche produit ?",
+            "label": "A quoi correspond l’espace « Les plus de ce produit pour vous » que je vois s’afficher dans la fiche produit ?",
             "values": [
             {
             "type": "text",
-            "value": "Grâce à l’espace « Les plus de ce produit pour vous », vous identifiez, en un
-            clin d’œil, les mentions (labels, certifications…) de votre produit. Vous voyez
-            uniquement les mentions du produit qui correspondent aux préférences, aux attentions et
-            aux causes que vous avez renseignées dans le questionnaire. Si vous souhaitez plus
-            d’informations sur les mentions, il vous suffit de cliquer sur les petites images des
-            mentions ou de descendre un peu plus bas dans la fiche produit."
+            "value": "Grâce à l’espace « Les plus de ce produit pour vous », vous identifiez, en un clin d’œil, les mentions (labels, certifications…) de votre produit. Vous voyez uniquement les mentions du produit qui correspondent aux préférences, aux attentions et aux causes que vous avez renseignées dans le questionnaire. Si vous souhaitez plus d’informations sur les mentions, il vous suffit de cliquer sur les petites images des mentions ou de descendre un peu plus bas dans la fiche produit."
             }
             ]
             },
             {
             "type": "question",
-            "label": "Pourquoi les logos affichés sous mon produit ne correspondent pas à ceux que
-            je vois s’afficher dans l’espace « Les plus de ce produit pour vous » ?",
+            "label": "Pourquoi les logos affichés sous mon produit ne correspondent pas à ceux que je vois s’afficher dans l’espace « Les plus de ce produit pour vous » ?",
             "values": [
             {
             "type": "text",
-            "value": "Les logos que vous voyez s’afficher sous votre produit correspondent aux
-            labels réglementaires associés au produit. Ceux que vous voyez dans le bloc « Les plus
-            de ce produit pour vous » correspondent aux attentions, aux causes que vous avez
-            renseigné dans le questionnaire. Cette espace va ainsi vous permettre d’identifier en un
-            clin d’œil, si le produit contient les mentions (labels, certifications…) répondant à
-            vos préférences."
+            "value": "Les logos que vous voyez s’afficher sous votre produit correspondent aux labels réglementaires associés au produit. Ceux que vous voyez dans le bloc « Les plus de ce produit pour vous » correspondent aux attentions, aux causes que vous avez renseigné dans le questionnaire. Cette espace va ainsi vous permettre d’identifier en un clin d’œil, si le produit contient les mentions (labels, certifications…) répondant à vos préférences."
             }
             ]
             },
             {
             "type": "question",
-            "label": "Le score Innit proposé par Carrefour est-il le même que celui
-            d’Intermarché ?",
+            "label": "Le score Innit proposé par Carrefour est-il le même que celui d’Intermarché ?",
             "values": [
             {
             "type": "text",
-            "value": "Nous avons fait le choix, comme Carrefour, de vous proposer ce score. Innit,
-            spécialiste indépendant de la nutrition, s’est appuyé sur des recommandations
-            scientifiques et un comité composé d’experts indépendants pour développer un score
-            permettant d'évaluer les produits alimentaires sur trois sujets : la composition
-            nutritionnelle communiquée par le fabricant, la présence et la nature des additifs, la
-            certification bio."
+            "value": "Nous avons fait le choix, comme Carrefour, de vous proposer ce score. Innit, spécialiste indépendant de la nutrition, s’est appuyé sur des recommandations scientifiques et un comité composé d’experts indépendants pour développer un score permettant d'évaluer les produits alimentaires sur trois sujets : la composition nutritionnelle communiquée par le fabricant, la présence et la nature des additifs, la certification bio."
             }
             ]
             }
@@ -2680,13 +2255,7 @@
             "values": [
             {
             "type": "text",
-            "value": "Les offres partenaires, ce sont des produits proposés par des vendeurs tiers
-            sur le site et l’application Intermarché. Vous pouvez les reconnaître dans les rayons
-            grâce à la mention « Vendu et expédié par ». Les vendeurs partenaires fixent eux-mêmes
-            le prix de leurs produits ainsi que les modalités et frais de livraison. Le profil et
-            les produits proposés par les vendeurs tiers sont rigoureusement sélectionnés par nos
-            soins.\n\nPour plus d’informations sur les offres partenaires, consultez les conditions
-            générales d’utilisation et de vente."
+            "value": "Les offres partenaires, ce sont des produits proposés par des vendeurs tiers sur le site et l’application Intermarché. Vous pouvez les reconnaître dans les rayons grâce à la mention « Vendu et expédié par ». Les vendeurs partenaires fixent eux-mêmes le prix de leurs produits ainsi que les modalités et frais de livraison. Le profil et les produits proposés par les vendeurs tiers sont rigoureusement sélectionnés par nos soins.\n\nPour plus d’informations sur les offres partenaires, consultez les conditions générales d’utilisation et de vente."
             }
             ]
             },
@@ -2696,11 +2265,7 @@
             "values": [
             {
             "type": "text",
-            "value": "Les offres de nos vendeurs partenaires, ce sont plus de 350 000 références qui
-            viennent enrichir près de 18 000 produits proposés en moyenne dans les magasins
-            Intermarché. Grâce à cette offre élargie, vous pouvez trouver absolument tout ce dont
-            vous avez besoin au même endroit (épicerie et boissons, animalerie, jardinerie,
-            électroménager, jeux et jouets, high-tech, etc.) et satisfaire toutes vos envies."
+            "value": "Les offres de nos vendeurs partenaires, ce sont plus de 350 000 références qui viennent enrichir près de 18 000 produits proposés en moyenne dans les magasins Intermarché. Grâce à cette offre élargie, vous pouvez trouver absolument tout ce dont vous avez besoin au même endroit (épicerie et boissons, animalerie, jardinerie, électroménager, jeux et jouets, high-tech, etc.) et satisfaire toutes vos envies."
             }
             ]
             },
@@ -2710,10 +2275,7 @@
             "values": [
             {
             "type": "text",
-            "value": "Nous choisissons nos vendeurs partenaires pour la richesse de leur offre, leur
-            qualité de service et leur sérieux. Paiement sécurisé, livraison rapide, disponibilité
-            du service après-vente, vous pouvez acheter auprès de nos vendeurs partenaires en toute
-            confiance."
+            "value": "Nous choisissons nos vendeurs partenaires pour la richesse de leur offre, leur qualité de service et leur sérieux. Paiement sécurisé, livraison rapide, disponibilité du service après-vente, vous pouvez acheter auprès de nos vendeurs partenaires en toute confiance."
             }
             ]
             },
@@ -2723,9 +2285,7 @@
             "values": [
             {
             "type": "text",
-            "value": "Si vous êtes un professionnel et que vous souhaitez devenir vendeur partenaire
-            sur le site et l’application Intermarché, nous vous invitons à contacter notre équipe
-            par e-mail :"
+            "value": "Si vous êtes un professionnel et que vous souhaitez devenir vendeur partenaire sur le site et l’application Intermarché, nous vous invitons à contacter notre équipe par e-mail :"
             },
             {
             "type": "text",
@@ -2743,11 +2303,7 @@
             "values": [
             {
             "type": "text",
-            "value": "Chaque vendeur partenaire est libre de fixer le prix qu’il estime juste pour
-            ses produits. Ceci peut expliquer des écarts de prix constatés pour un même produit
-            proposé par plusieurs vendeurs partenaires. Pour trouver les meilleurs prix, utilisez la
-            barre de recherche sur le site et l’application Intermarché et n’hésitez pas à comparer
-            les offres similaires mises en avant sur les fiches produits."
+            "value": "Chaque vendeur partenaire est libre de fixer le prix qu’il estime juste pour ses produits. Ceci peut expliquer des écarts de prix constatés pour un même produit proposé par plusieurs vendeurs partenaires. Pour trouver les meilleurs prix, utilisez la barre de recherche sur le site et l’application Intermarché et n’hésitez pas à comparer les offres similaires mises en avant sur les fiches produits."
             }
             ]
             },
@@ -2757,8 +2313,7 @@
             "values": [
             {
             "type": "text",
-            "value": "Quand votre commande est prête, vous recevez un e-mail, vous indiquant que
-            vous pouvez venir la récupérer en magasin (selon horaires d’ouverture)."
+            "value": "Quand votre commande est prête, vous recevez un e-mail, vous indiquant que vous pouvez venir la récupérer en magasin (selon horaires d’ouverture)."
             }
             ]
             },
@@ -2768,8 +2323,7 @@
             "values": [
             {
             "type": "text",
-            "value": "Complétez le formulaire de contact pour nous joindre. Nous vous répondrons
-            rapidement."
+            "value": "Complétez le formulaire de contact pour nous joindre. Nous vous répondrons rapidement."
             }
             ]
             },
@@ -2779,9 +2333,7 @@
             "values": [
             {
             "type": "text",
-            "value": "Pour pouvoir commander les produits proposés par nos vendeurs partenaires,
-            vous devez avoir un compte Intermarché. Si vous n’en avez pas encore, rendez-vous dans
-            Mon comptepuis Créer mon compte et laissez-vous guider."
+            "value": "Pour pouvoir commander les produits proposés par nos vendeurs partenaires, vous devez avoir un compte Intermarché. Si vous n’en avez pas encore, rendez-vous dans Mon comptepuis Créer mon compte et laissez-vous guider."
             }
             ]
             },
@@ -2791,20 +2343,17 @@
             "values": [
             {
             "type": "text",
-            "value": "Le compte est le même que celui utilisé pour vos courses Intermarché. Pour
-            gérer votre compte, rendez-vous dans Mon compte."
+            "value": "Le compte est le même que celui utilisé pour vos courses Intermarché. Pour gérer votre compte, rendez-vous dans Mon compte."
             }
             ]
             },
             {
             "type": "question",
-            "label": "Que faire si j’ai une question ou une réclamation à propos de mon compte en
-            ligne ?",
+            "label": "Que faire si j’ai une question ou une réclamation à propos de mon compte en ligne ?",
             "values": [
             {
             "type": "text",
-            "value": "Si vous ne trouvez pas la réponse à votre question dans notre FAQ ou si vous
-            avez une réclamation, complétez le formulaire de contact pour nous joindre."
+            "value": "Si vous ne trouvez pas la réponse à votre question dans notre FAQ ou si vous avez une réclamation, complétez le formulaire de contact pour nous joindre."
             }
             ]
             },
@@ -2814,13 +2363,7 @@
             "values": [
             {
             "type": "text",
-            "value": "Cela se passe de la même façon que pour vos courses Intermarché :\n1.
-            Parcourez les rayons et ajoutez les produits proposés par les vendeurs partenaires à
-            votre panier. Vous pouvez les reconnaître grâce à la mention « Vendu et expédié par ».
-            Libre à vous d’ajouter également des produits Intermarché. \n2. Après avoir validé votre
-            panier et choisi les modes de livraison, il ne vous reste plus qu’à payer l’ensemble de
-            votre commande en une seule fois. Et c’est tout !\n3. Vous recevez enfin un e-mail pour
-            vous informer de la livraison à venir de votre commande."
+            "value": "Cela se passe de la même façon que pour vos courses Intermarché :\n1.   Parcourez les rayons et ajoutez les produits proposés par les vendeurs partenaires à votre panier. Vous pouvez les reconnaître grâce à la mention « Vendu et expédié par ». Libre à vous d’ajouter également des produits Intermarché. \n2.   Après avoir validé votre panier et choisi les modes de livraison, il ne vous reste plus qu’à payer l’ensemble de votre commande en une seule fois. Et c’est tout !\n3.   Vous recevez enfin un e-mail pour vous informer de la livraison à venir de votre commande."
             }
             ]
             },
@@ -2830,9 +2373,7 @@
             "values": [
             {
             "type": "text",
-            "value": "Vous pouvez suivre votre colis depuis votre compte Intermarché dans Mes
-            commandes. Vous pouvez également consulter vos e-mails : dès la remise du colis au
-            transporteur, vous recevez un e-mail avec un lien de suivi du colis."
+            "value": "Vous pouvez suivre votre colis depuis votre compte Intermarché dans Mes commandes. Vous pouvez également consulter vos e-mails : dès la remise du colis au transporteur, vous recevez un e-mail avec un lien de suivi du colis."
             }
             ]
             },
@@ -2842,11 +2383,7 @@
             "values": [
             {
             "type": "text",
-            "value": "Après validation et paiement de votre commande, vous ne pouvez plus la
-            modifier.\n\nPour retourner des produits et obtenir un remboursement, consultez les
-            conditions du vendeur partenaire : rendez-vous sur votre commande ou directement sur la
-            fiche du produit puis cliquez sur le nom du vendeur. Les conditions de retour et de
-            remboursement sont décrites dans Politique de retour."
+            "value": "Après validation et paiement de votre commande, vous ne pouvez plus la modifier.\n\nPour retourner des produits et obtenir un remboursement, consultez les conditions du vendeur partenaire : rendez-vous sur votre commande ou directement sur la fiche du produit puis cliquez sur le nom du vendeur. Les conditions de retour et de remboursement sont décrites dans Politique de retour."
             }
             ]
             },
@@ -2856,10 +2393,7 @@
             "values": [
             {
             "type": "text",
-            "value": "Vous pouvez annuler votre commande tant qu'elle n'a pas été acceptée par le
-            vendeur partenaire. Pour cela, rendez-vous dans Mon compte puis dans Mes commandes. Si
-            le statut de votre commande est « En attente d’acceptation », vous pouvez toujours
-            annuler la commande via le formulaire de contact."
+            "value": "Vous pouvez annuler votre commande tant qu'elle n'a pas été acceptée par le vendeur partenaire. Pour cela, rendez-vous dans Mon compte puis dans Mes commandes. Si le statut de votre commande est « En attente d’acceptation », vous pouvez toujours annuler la commande via le formulaire de contact."
             }
             ]
             },
@@ -2869,10 +2403,7 @@
             "values": [
             {
             "type": "text",
-            "value": "Il peut arriver qu’un vendeur partenaire n'ait plus les produits commandés en
-            stock. Celui-ci vous enverra alors un e-mail d’annulation de la commande. Bien entendu,
-            vous ne serez pas débité. N’hésitez pas ensuite à revenir sur la fiche du produit : il
-            est fort possible qu’un autre vendeur partenaire le propose également."
+            "value": "Il peut arriver qu’un vendeur partenaire n'ait plus les produits commandés en stock. Celui-ci vous enverra alors un e-mail d’annulation de la commande. Bien entendu, vous ne serez pas débité. N’hésitez pas ensuite à revenir sur la fiche du produit : il est fort possible qu’un autre vendeur partenaire le propose également."
             }
             ]
             },
@@ -2882,9 +2413,7 @@
             "values": [
             {
             "type": "text",
-            "value": "Si vous rencontrez une difficulté (erreur de livraison, produit défectueux,
-            etc.) et que vous ne trouvez pas la réponse dans notre FAQ, complétez le formulaire de
-            contact pour nous joindre."
+            "value": "Si vous rencontrez une difficulté (erreur de livraison, produit défectueux, etc.) et que vous ne trouvez pas la réponse dans notre FAQ, complétez le formulaire de contact pour nous joindre."
             }
             ]
             },
@@ -2894,8 +2423,7 @@
             "values": [
             {
             "type": "text",
-            "value": "Pour obtenir la facture de votre commande, complétez le formulaire de contact
-            pour nous joindre."
+            "value": "Pour obtenir la facture de votre commande, complétez le formulaire de contact pour nous joindre."
             }
             ]
             },
@@ -2905,12 +2433,7 @@
             "values": [
             {
             "type": "text",
-            "value": "Pour payer une commande effectuée auprès d’un vendeur partenaire, nous nous
-            plaçons en tant que tiers de confiance. Cela signifie que vous réglez directement votre
-            commande auprès d’Intermarché, en toute sécurité.\n\nPour effectuer un paiement en
-            ligne, vous devez simplement valider votre panier et suivre les étapes de paiement. Le
-            paiement en ligne s’appuie sur un dispositif d’authentification sécurisé qui vise à
-            prévenir la fraude et à garantir votre protection."
+            "value": "Pour payer une commande effectuée auprès d’un vendeur partenaire, nous nous plaçons en tant que tiers de confiance. Cela signifie que vous réglez directement votre commande auprès d’Intermarché, en toute sécurité.\n\nPour effectuer un paiement en ligne, vous devez simplement valider votre panier et suivre les étapes de paiement. Le paiement en ligne s’appuie sur un dispositif d’authentification sécurisé qui vise à prévenir la fraude et à garantir votre protection."
             }
             ]
             },
@@ -2920,25 +2443,17 @@
             "values": [
             {
             "type": "text",
-            "value": "Plusieurs moyens de paiement sont disponibles : CB, Visa, et Mastercard. La
-            carte utilisée doit provenir d'une banque domiciliée en France."
+            "value": "Plusieurs moyens de paiement sont disponibles : CB, Visa, et Mastercard. La carte utilisée doit provenir d'une banque domiciliée en France."
             }
             ]
             },
             {
             "type": "question",
-            "label": "J’ai été débité(e) plusieurs fois sur mon compte bancaire, de quoi s’agit-il
-            ?",
+            "label": "J’ai été débité(e) plusieurs fois sur mon compte bancaire, de quoi s’agit-il ?",
             "values": [
             {
             "type": "text",
-            "value": "Si votre commande contient des produits proposés par différents vendeurs
-            partenaires, plusieurs débits sont effectués : un par vendeur, au moment où celui-ci
-            accepte votre commande. \n\nUn exemple : si vous avez une commande d’un montant total de
-            100 € effectuée auprès d’Intermarché (50 €) et de 2 vendeurs partenaires, le vendeur A
-            (30 €) et le vendeur B (20 €), vous paierez 100 € en une seule fois et vous serez
-            ensuite débité à 3 reprises, respectivement pour 50 € (Intermarché), 30 € (vendeur A) et
-            20 € (vendeur B), lorsque chacun de ces vendeurs validera votre commande."
+            "value": "Si votre commande contient des produits proposés par différents vendeurs partenaires, plusieurs débits sont effectués : un par vendeur, au moment où celui-ci accepte votre commande. \n\nUn exemple : si vous avez une commande d’un montant total de 100 € effectuée auprès d’Intermarché (50 €) et de 2 vendeurs partenaires, le vendeur A (30 €) et le vendeur B (20 €), vous paierez 100 € en une seule fois et vous serez ensuite débité à 3 reprises, respectivement pour 50 € (Intermarché), 30 € (vendeur A) et 20 € (vendeur B), lorsque chacun de ces vendeurs validera votre commande."
             }
             ]
             },
@@ -2948,16 +2463,7 @@
             "values": [
             {
             "type": "text",
-            "value": "Chaque vendeur partenaire est libre de proposer un ou plusieurs modes de
-            livraison. Les délais et les frais de livraison sont eux aussi définis par chaque
-            vendeur. Ils peuvent varier d’un vendeur à l’autre.\n\nLes modes de livraison suivants
-            peuvent vous être proposés :\n-livraison à domicile standard (sous 5 jours),\n-livraison
-            à domicile express (sous 2 jours),\n-retrait dans votre magasin Intermarché (selon liste
-            de magasins participants).\n\nPour les produits volumineux (mobilier, gros
-            électroménager, etc.), les modes de livraison suivants peuvent également vous être
-            proposés :\n-livraison au pied du domicile,\n-livraison dans la pièce de votre
-            choix.\nPour ces modes de livraison, le vendeur ou le transporteur vous contacteront
-            directement afin de fixer un créneau de livraison."
+            "value": "Chaque vendeur partenaire est libre de proposer un ou plusieurs modes de livraison. Les délais et les frais de livraison sont eux aussi définis par chaque vendeur. Ils peuvent varier d’un vendeur à l’autre.\n\nLes modes de livraison suivants peuvent vous être proposés :\n-livraison à domicile standard (sous 5 jours),\n-livraison à domicile express (sous 2 jours),\n-retrait dans votre magasin Intermarché (selon liste de magasins participants).\n\nPour les produits volumineux (mobilier, gros électroménager, etc.), les modes de livraison suivants peuvent également vous être proposés :\n-livraison au pied du domicile,\n-livraison dans la pièce de votre choix.\nPour ces modes de livraison, le vendeur ou le transporteur vous contacteront directement afin de fixer un créneau de livraison."
             }
             ]
             },
@@ -2967,14 +2473,7 @@
             "values": [
             {
             "type": "text",
-            "value": "Une fois votre commande enregistrée, il n’est plus possible de modifier votre
-            adresse de livraison. Le magasin où vous effectuez habituellement vos courses
-            Intermarché est sélectionné par défaut comme point de retrait.\n\nSi vous souhaitez
-            changer de magasin, rendez-vous dans la rubrique Magasin, cliquez surles 3 points
-            (pictogramme) puis sur Changer de magasin. Attention, si vous avez un panier Intermarché
-            en cours, le changement de magasin pourrait modifier votre panier.\n\nSi vous avez passé
-            commande en vous trompant d’adresse, complétez le formulaire de contact pour nous
-            joindre."
+            "value": "Une fois votre commande enregistrée, il n’est plus possible de modifier votre adresse de livraison. Le magasin où vous effectuez habituellement vos courses Intermarché est sélectionné par défaut comme point de retrait.\n\nSi vous souhaitez changer de magasin, rendez-vous dans la rubrique Magasin, cliquez surles 3 points (pictogramme) puis sur Changer de magasin. Attention, si vous avez un panier Intermarché en cours, le changement de magasin pourrait modifier votre panier.\n\nSi vous avez passé commande en vous trompant d’adresse, complétez le formulaire de contact pour nous joindre."
             }
             ]
             },
@@ -2984,39 +2483,24 @@
             "values": [
             {
             "type": "text",
-            "value": "Avant la livraison, vous recevez un e-mail pour vous prévenir de la livraison
-            prochaine de votre commande. Si vous êtes absent(e) au moment de la livraison, le
-            livreur laisse un avis de passage. Puis votre commande est déposée dans le point de
-            retrait le plus proche de chez vous. Notez toutefois que certains transporteurs peuvent
-            vous proposer de replanifier la livraison après la 1re tentative."
+            "value": "Avant la livraison, vous recevez un e-mail pour vous prévenir de la livraison prochaine de votre commande. Si vous êtes absent(e) au moment de la livraison, le livreur laisse un avis de passage. Puis votre commande est déposée dans le point de retrait le plus proche de chez vous. Notez toutefois que certains transporteurs peuvent vous proposer de replanifier la livraison après la 1re tentative."
             }
             ]
             },
             {
             "type": "question",
-            "label": "Un produit ne me convient pas, comment faire pour le retourner et me faire
-            rembourser ?",
+            "label": "Un produit ne me convient pas, comment faire pour le retourner et me faire rembourser ?",
             "values": [
             {
             "type": "text",
-            "value": "Si un produit ne vous convient pas, vous disposez d’un délai de 14 jours après
-            la réception pour changer d'avis.\n\nPour retourner un produit et obtenir un
-            remboursement, contactez-nous directement via le formulaire de contact. Nous nous
-            chargerons de contacter directement le vendeur partenaire. Nous partagerons ensuite un
-            lien pour générer une étiquette de retour (prépayée ou non, selon les conditions de
-            retours du vendeur). Il ne vous restera alors plus qu’à retourner le produit au vendeur
-            partenaire afin d’être remboursé.\n\nPour consulter les conditions de retour et de
-            remboursement d’un vendeur partenaire, rendez-vous sur votre commande ou directement sur
-            la fiche du produit puis cliquez sur le nom du vendeur.\nLes conditions de retour et de
-            remboursement sont décrites dans Politique de retour."
+            "value": "Si un produit ne vous convient pas, vous disposez d’un délai de 14 jours après la réception pour changer d'avis.\n\nPour retourner un produit et obtenir un remboursement, contactez-nous directement via le formulaire de contact. Nous nous chargerons de contacter directement le vendeur partenaire. Nous partagerons ensuite un lien pour générer une étiquette de retour (prépayée ou non, selon les conditions de retours du vendeur). Il ne vous restera alors plus qu’à retourner le produit au vendeur partenaire afin d’être remboursé.\n\nPour consulter les conditions de retour et de remboursement d’un vendeur partenaire, rendez-vous sur votre commande ou directement sur la fiche du produit puis cliquez sur le nom du vendeur.\nLes conditions de retour et de remboursement sont décrites dans Politique de retour."
             }
             ]
             }
             ]
             }
             ]
-            }
-        </value>
+            }</value>
     </entry>
     <entry>
         <key>
@@ -3034,22 +2518,19 @@
             "id": 0,
             "value": "Faisons votre connaissance",
             "color": "#16641d",
-            "description": "Vos réponses nous sont indispensables pour mieux comprendre vos
-            besoins."
+            "description": "Vos réponses nous sont indispensables pour mieux comprendre vos besoins."
             },
             {
             "id": 1,
             "value": "Dans votre assiette",
             "color": "#16641d",
-            "description": "Parlez-nous de vos préférences lorsque vous faites vos courses et
-            préparez vos repas."
+            "description": "Parlez-nous de vos préférences lorsque vous faites vos courses et préparez vos repas."
             },
             {
             "id": 2,
             "value": "Vos valeurs",
             "color": "#16641d",
-            "description": "Dites-nous ce qui est important pour vous lorsque vous choisissez des
-            produits."
+            "description": "Dites-nous ce qui est important pour vous lorsque vous choisissez des produits."
             }
             ],
             "responseTypes": [
@@ -3118,8 +2599,7 @@
             {
             "questionId": 3,
             "questionLabel": "Dans vos habitudes alimentaires, vous êtes plutôt :",
-            "description": "Selon les réponses que vous sélectionnez, certains produits seront
-            désormais indiqués comme « à éviter ».",
+            "description": "Selon les réponses que vous sélectionnez, certains produits seront désormais indiqués comme « à éviter ».",
             "responseTypeId": 0,
             "suggestions": [
             {
@@ -3189,8 +2669,7 @@
             },
             {
             "questionId": 6,
-            "questionLabel": "Vous favorisez plutôt des produits dont les ingrédients contiennent
-            :",
+            "questionLabel": "Vous favorisez plutôt des produits dont les ingrédients contiennent :",
             "responseTypeId": 1,
             "suggestions": [
             {
@@ -3226,8 +2705,7 @@
             "questionId": 7,
             "questionLabel": "Parmi ces aliments, vous souhaitez éviter :",
             "responseTypeId": 1,
-            "description": "Selon les réponses que vous sélectionnez, certains produits seront
-            désormais indiqués comme « à éviter ».",
+            "description": "Selon les réponses que vous sélectionnez, certains produits seront désormais indiqués comme « à éviter ».",
             "suggestions": [
             {
             "suggestionId": 17,
@@ -3257,8 +2735,7 @@
             {
             "questionId": 8,
             "questionLabel": "Dans cette liste, vous souhaitez éviter :",
-            "description": "Selon les réponses que vous sélectionnez, certains produits seront
-            désormais indiqués comme « à éviter ».",
+            "description": "Selon les réponses que vous sélectionnez, certains produits seront désormais indiqués comme « à éviter ».",
             "responseTypeId": 1,
             "suggestions": [
             {
@@ -3293,8 +2770,7 @@
             {
             "questionId": 9,
             "questionLabel": "Dans cette liste, vous souhaitez éviter :",
-            "description": "Selon les réponses que vous sélectionnez, certains produits seront
-            désormais indiqués comme « à éviter ».",
+            "description": "Selon les réponses que vous sélectionnez, certains produits seront désormais indiqués comme « à éviter ».",
             "responseTypeId": 1,
             "suggestions": [
             {
@@ -3329,9 +2805,7 @@
             {
             "questionId": 10,
             "questionLabel": "Vous souhaitez que soient mis en avant :",
-            "description": "Nous vous rappelons que votre réponse sera utilisée aux seules fins de
-            personnalisation de la notation des produits alimentaires. Elle ne sera pas utilisée
-            pour d’autres finalités, ni transmise à des tiers.",
+            "description": "Nous vous rappelons que votre réponse sera utilisée aux seules fins de personnalisation de la notation des produits alimentaires. Elle ne sera pas utilisée pour d’autres finalités, ni transmise à des tiers.",
             "responseTypeId": 1,
             "suggestions": [
             {
@@ -3383,8 +2857,7 @@
             },
             {
             "questionId": 12,
-            "questionLabel": "Vous cherchez plutôt des produits sans additifs, sans conservateurs,
-            sans colorants, et sans substances controversées (OGM, pesticides, antibiotiques) :",
+            "questionLabel": "Vous cherchez plutôt des produits sans additifs, sans conservateurs, sans colorants, et sans substances controversées (OGM, pesticides, antibiotiques) :",
             "responseTypeId": 0,
             "suggestions": [
             {
@@ -3435,8 +2908,7 @@
             },
             {
             "questionId": 14,
-            "questionLabel": "Quand vous choisissez un produit, vous faites particulièrement
-            attention à :",
+            "questionLabel": "Quand vous choisissez un produit, vous faites particulièrement attention à :",
             "responseTypeId": 0,
             "suggestions": [
             {
@@ -3470,8 +2942,7 @@
             {
             "maintenance": {
             "title": "L’APPLICATION EST EN MAINTENANCE",
-            "message": "Nos équipes travaillent à vous fournir la meilleure expérience de courses.
-            Revenez nous voir un peu plus tard !",
+            "message": "Nos équipes travaillent à vous fournir la meilleure expérience de courses. Revenez nous voir un peu plus tard !",
             "buttons": [
             {
             "type": "RETRY",
@@ -3481,8 +2952,7 @@
             },
             "deprecated": {
             "title": "DU NOUVEAU SUR VOTRE APPLI !",
-            "message": "Une nouvelle version de votre application vous attend. Mettez-la à jour pour
-            en profiter. Bonnes courses sur l'application Intermarché.",
+            "message": "Une nouvelle version de votre application vous attend. Mettez-la à jour pour en profiter. Bonnes courses sur l'application Intermarché.",
             "buttons": [
             {
             "type": "CANCEL",
@@ -3497,8 +2967,7 @@
             },
             "blocked": {
             "title": "VOTRE APPLICATION INTERMARCHE ÉVOLUE !",
-            "message": "Une nouvelle version est à présent disponible. Téléchargez-la pour continuer
-            à découvrir de nouvelles fonctionnalités et faire vos courses.",
+            "message": "Une nouvelle version est à présent disponible. Téléchargez-la pour continuer à découvrir de nouvelles fonctionnalités et faire vos courses.",
             "buttons": [
             {
             "type": "LINK",
@@ -3605,15 +3074,13 @@
             "key": "weak",
             "color": "#F45E21",
             "labelHeader": "Médiocre",
-            "labelDescription": "La teneur en ce nutriment se rapproche des limites recommandées
-            sans les dépasser."
+            "labelDescription": "La teneur en ce nutriment se rapproche des limites recommandées sans les dépasser."
             },
             {
             "key": "ok",
             "color": "#FFBD24",
             "labelHeader": "Moyen",
-            "labelDescription": "La teneur en ce nutriment se situe dans une tranche moyenne entre
-            les seuils maximaux et minimaux recommandés."
+            "labelDescription": "La teneur en ce nutriment se situe dans une tranche moyenne entre les seuils maximaux et minimaux recommandés."
             },
             {
             "key": "insignificant",

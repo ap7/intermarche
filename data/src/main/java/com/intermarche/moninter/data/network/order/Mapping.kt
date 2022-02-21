@@ -48,7 +48,10 @@ fun OrderPlacedJson.toOrderPlaced() = OrderPlaced(
     itemCount = itemCount,
     pickupTimeSlot = pickupTimeSlot.toTimeSlot(),
     deliveryDateTime = deliveryDateTime,
-    paymentOption = PaymentOption(paymentMethod.toPaymentMethod(), paymentType.toPaymentType()),
+    paymentOption = PaymentOption(
+        paymentMethod?.toPaymentMethodOrNull(),
+        paymentType.toPaymentType()
+    ),
     totalPayable = totalPayable - totalBri - totalBonsAchat - totalCodeReduction,
     isCancelable = isCancelable,
     items = items.map { it.toItem() },
@@ -95,11 +98,17 @@ internal fun TimeSlotJson.toTimeSlot(): TimeSlot {
     )
 }
 
-internal fun String?.toPaymentMethod(): PaymentOption.Method = when (this) {
+internal fun String.toPaymentMethodOrNull(): PaymentOption.Method? = when (this) {
     "CB" -> PaymentOption.Method.CARD
     "CHEQUE" -> PaymentOption.Method.CHECK
     "AUCUN" -> PaymentOption.Method.NONE
-    else -> throw IllegalArgumentException("payment method not known $this")
+    "BON_SOGEC" -> PaymentOption.Method.BON_SOGEC
+    "BON_ACHAT" -> PaymentOption.Method.BON_ACHAT
+    "FID" -> PaymentOption.Method.FID
+    "BRI" -> PaymentOption.Method.BRI
+    "CD_REDUCTION" -> PaymentOption.Method.CD_REDUCTION
+    "E_VIREMENT" -> PaymentOption.Method.E_VIREMENT
+    else -> null
 }
 
 internal fun String?.toPaymentType(): PaymentOption.Type = when (this) {

@@ -17,7 +17,7 @@ data class OrdersPlacedResponse(@SerializedName("commandes") val orders: List<Or
         @SerializedName("nbProduits") val itemCount: Int,
         @SerializedName("creneauSouhaite") val pickupTimeSlot: TimeSlotJson,
         @SerializedName("dateLivraison") val deliveryDateTime: ZonedDateTime?,
-        @SerializedName("moyenDePaiement") val paymentMethod: String,
+        @SerializedName("moyenDePaiement") val paymentMethod: String?,
         @SerializedName("typeDePaiement") val paymentType: String,
         @SerializedName("totalCommande") val totalPayable: Double,
         @SerializedName("estModifiableOuAnnulable") val isCancelable: Boolean,

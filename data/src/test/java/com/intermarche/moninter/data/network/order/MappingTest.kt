@@ -118,34 +118,36 @@ class MappingTest {
     }
 
     @Test
-    fun should_map_card_payment_method() {
-        Truth.assertThat("CB".toPaymentMethod()).isEqualTo(OrderPlaced.PaymentOption.Method.CARD)
-    }
-
-    @Test
-    fun should_map_cheque_payment_method() {
-        Truth.assertThat("CHEQUE".toPaymentMethod())
+    fun should_map_payment_methods() {
+        Truth.assertThat("CB".toPaymentMethodOrNull()).isEqualTo(OrderPlaced.PaymentOption.Method.CARD)
+        Truth.assertThat("CHEQUE".toPaymentMethodOrNull())
             .isEqualTo(OrderPlaced.PaymentOption.Method.CHECK)
+        Truth.assertThat("AUCUN".toPaymentMethodOrNull()).isEqualTo(OrderPlaced.PaymentOption.Method.NONE)
+        Truth.assertThat("BON_SOGEC".toPaymentMethodOrNull())
+            .isEqualTo(OrderPlaced.PaymentOption.Method.BON_SOGEC)
+        Truth.assertThat("BON_ACHAT".toPaymentMethodOrNull())
+            .isEqualTo(OrderPlaced.PaymentOption.Method.BON_ACHAT)
+        Truth.assertThat("FID".toPaymentMethodOrNull()).isEqualTo(OrderPlaced.PaymentOption.Method.FID)
+        Truth.assertThat("BRI".toPaymentMethodOrNull()).isEqualTo(OrderPlaced.PaymentOption.Method.BRI)
+        Truth.assertThat("CD_REDUCTION".toPaymentMethodOrNull())
+            .isEqualTo(OrderPlaced.PaymentOption.Method.CD_REDUCTION)
+        Truth.assertThat("E_VIREMENT".toPaymentMethodOrNull())
+            .isEqualTo(OrderPlaced.PaymentOption.Method.E_VIREMENT)
     }
 
     @Test
-    fun should_map_none_payment_method() {
-        Truth.assertThat("AUCUN".toPaymentMethod()).isEqualTo(OrderPlaced.PaymentOption.Method.NONE)
+    fun should_mapToNull_when_exotic_payment_method() {
+        Truth.assertThat("YUXI".toPaymentMethodOrNull()).isNull()
     }
 
-    @Test(expected = IllegalArgumentException::class)
-    fun should_throw_exception_when_exotic_payment_method() {
-        "YUXI".toPaymentMethod()
+    @Test
+    fun should_mapToNull_when_empty_payment_method() {
+        Truth.assertThat("".toPaymentMethodOrNull()).isNull()
     }
 
-    @Test(expected = IllegalArgumentException::class)
-    fun should_throw_exception_when_empty_payment_method() {
-        "".toPaymentMethod()
-    }
-
-    @Test(expected = IllegalArgumentException::class)
+    @Test
     fun should_throw_exception_when_null_payment_method() {
-        null.toPaymentMethod()
+        Truth.assertThat(null?.toPaymentMethodOrNull()).isNull()
     }
 
     @Test

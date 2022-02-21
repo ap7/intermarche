@@ -58,10 +58,12 @@ data class OrderPlaced(
     }
 
     @Parcelize
-    data class PaymentOption(val method: PaymentOption.Method, val type: PaymentOption.Type) :
+    data class PaymentOption(val method: Method?, val type: Type) :
         Parcelable {
         enum class Type { TERMINAL, ONLINE, PICKUP, DELIVERY }
-        enum class Method { CARD, CHECK, NONE }
+        enum class Method {
+            CARD, CHECK, NONE, BON_SOGEC, BON_ACHAT, FID, BRI, CD_REDUCTION, E_VIREMENT
+        }
     }
 
     @Parcelize

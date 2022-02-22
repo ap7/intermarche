@@ -2,12 +2,8 @@ package com.intermarche.moninter.ui.shared.composable
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Button
 import androidx.compose.material.Icon
@@ -31,7 +27,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.toUpperCase
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
@@ -276,62 +271,5 @@ fun Chips(
                 .padding(8.dp)
                 .semantics { contentDescription = contentDesc }
         )
-    }
-}
-
-@Preview
-@Composable
-fun DesignSystem() {
-    MonInterTheme {
-        Column(
-            modifier = Modifier
-                .padding(16.dp)
-        ) {
-            Text("Couleurs", style = MaterialTheme.typography.h2)
-            PresentColors()
-            Spacer(Modifier.height(16.dp))
-
-            Spacer(Modifier.height(16.dp))
-            Text("Textes", style = MaterialTheme.typography.h2)
-            Spacer(Modifier.height(16.dp))
-
-            BodyText("BodyText, opensans, 13sp")
-            H5("H5, opensans, 11, bold, caps")
-            Legend("Legend, opensans, 11, color.text_light")
-
-            Spacer(Modifier.height(16.dp))
-            Text("Boutons", style = MaterialTheme.typography.h2)
-            Spacer(Modifier.height(16.dp))
-
-            PrimaryButton(onClick = {}, label = "Primary")
-            Spacer(Modifier.height(16.dp))
-            SecondaryButton(onClick = {}, label = "Secondary disabled", enabled = false)
-            Spacer(Modifier.height(16.dp))
-            SecondaryButton(onClick = {}, label = "Secondary", enabled = true)
-            Spacer(Modifier.height(16.dp))
-
-            Spacer(Modifier.height(16.dp))
-            Text("Composants", style = MaterialTheme.typography.h2)
-            Spacer(Modifier.height(16.dp))
-
-            Row {
-                Chips("Chips Selected", onClick = {}, state = Query.FilterState.SELECTED)
-                Spacer(Modifier.width(8.dp))
-                Chips("Chips Enabled", onClick = {}, state = Query.FilterState.ENABLED)
-                Spacer(Modifier.width(8.dp))
-                Chips("Chips Disabled", onClick = {}, state = Query.FilterState.DISABLED)
-            }
-            Spacer(Modifier.height(16.dp))
-            TopAppBarBack(onBack = {}, title = "TopAppBarBack")
-            Spacer(Modifier.height(16.dp))
-
-            ToggleSection(label = "ToggleSection", expanded = false, onExpand = {}) {
-                if (it) {
-                    BodyText("Expanded")
-                } else {
-                    BodyText("Wraped")
-                }
-            }
-        }
     }
 }

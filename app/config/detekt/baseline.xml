@@ -152,7 +152,7 @@
     <ID>EmptyFunctionBlock:ViewPagerExtensions.kt$&lt;no name provided&gt;${}</ID>
     <ID>EmptyKtFile:LocalFeatureFlipping.kt$.LocalFeatureFlipping.kt</ID>
     <ID>EqualsWithHashCodeExist:NotificationItemViewModel.kt$NotificationItemViewModel : AutobindedViewModel</ID>
-    <ID>FinalNewline:com.intermarche.moninter.ui.shared.views.produc.filter.FiltersComposePreview.kt:1</ID>
+    <ID>FinalNewline:com.intermarche.moninter.ui.shared.views.product.filter.FiltersComposePreview.kt:1</ID>
     <ID>ForbiddenComment:01_AccountCreation.kt$01_AccountCreation$// TODO: Doesn't work consistently yet.</ID>
     <ID>ForbiddenComment:11_AccountUpdate.kt$11_AccountUpdate$// TODO: hangup sometimes.</ID>
     <ID>ForbiddenComment:CellProductComposePreview.kt$// TODO: FrancoScore</ID>
@@ -1791,14 +1791,14 @@
     <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.form.FormPasswordLayout.kt:42</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.form.FormPasswordLayout.kt:44</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.form.FormPasswordLayout.kt:87</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.produc.filter.FiltersComposePreview.kt:185</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.produc.filter.FiltersComposePreview.kt:36</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.produc.filter.FiltersComposePreview.kt:38</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.produc.filter.FiltersComposePreview.kt:63</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.produc.filter.FiltersComposePreview.kt:64</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.produc.filter.FiltersComposePreview.kt:65</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.produc.filter.FiltersComposePreview.kt:66</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.produc.filter.FiltersComposePreview.kt:67</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.filter.FiltersComposePreview.kt:185</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.filter.FiltersComposePreview.kt:36</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.filter.FiltersComposePreview.kt:38</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.filter.FiltersComposePreview.kt:63</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.filter.FiltersComposePreview.kt:64</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.filter.FiltersComposePreview.kt:65</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.filter.FiltersComposePreview.kt:66</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.filter.FiltersComposePreview.kt:67</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.DyptiqueViewModel.kt:48</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.DyptiqueViewModel.kt:52</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.DyptiqueViewModel.kt:54</ID>
@@ -1989,7 +1989,7 @@
     <ID>NestedBlockDepth:TagManager.kt$TagManager$private fun getScreenTAG(name: String): ScreenTAG?</ID>
     <ID>NestedBlockDepth:TimeSlotItemView.kt$TimeSlotItemView$override fun bindItem(item: UiTimeSlotItem)</ID>
     <ID>NestedBlockDepth:UriToIntentMapper.kt$UriToIntentMapper$private fun manageNavigationToRayon(uri: Uri, emitter: SingleEmitter&lt;Intent&gt;)</ID>
-    <ID>NewLineAtEndOfFile:FiltersComposePreview.kt$com.intermarche.moninter.ui.shared.views.produc.filter.FiltersComposePreview.kt</ID>
+    <ID>NewLineAtEndOfFile:FiltersComposePreview.kt$com.intermarche.moninter.ui.shared.views.product.filter.FiltersComposePreview.kt</ID>
     <ID>NewLineAtEndOfFile:ProductListViewModelTest.kt$com.intermarche.moninter.ui.product.families.ProductListViewModelTest.kt</ID>
     <ID>NewLineAtEndOfFile:RecommendationListViewModel.kt$com.intermarche.moninter.ui.recommendation.RecommendationListViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:SellerPackagesViewModel.kt$com.intermarche.moninter.ui.checkout.packages.SellerPackagesViewModel.kt</ID>

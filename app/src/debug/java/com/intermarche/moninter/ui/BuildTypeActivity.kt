@@ -11,18 +11,7 @@ import android.widget.FrameLayout
 import android.widget.Switch
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.core.view.iterator
 import androidx.drawerlayout.widget.DrawerLayout
 import com.batch.android.Batch.Debug.startDebugActivity
@@ -45,18 +34,7 @@ import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.ui.grahiccharter.GraphicCharterViewModel
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorActivity
-import com.intermarche.moninter.ui.product.productcell.PresentAlternativeHistoryCellProduct
-import com.intermarche.moninter.ui.product.productcell.PresentCartCellProduct
-import com.intermarche.moninter.ui.product.productcell.PresentCumbersomeCellProduct
-import com.intermarche.moninter.ui.shared.composable.DesignSystem
-import com.intermarche.moninter.ui.shared.composable.ItmColors
-import com.intermarche.moninter.ui.shared.composable.MonInterTheme
-import com.intermarche.moninter.ui.shared.composable.PresentDialogs
-import com.intermarche.moninter.ui.shared.composable.PresentEmptyStates
-import com.intermarche.moninter.ui.shared.composable.PresentMoreMenu
-import com.intermarche.moninter.ui.shared.composable.PreviewNewFeatureCompose
-import com.intermarche.moninter.ui.shared.composable.SecondaryButton
-import com.intermarche.moninter.ui.shared.composable.TopAppBarBack
+import com.intermarche.moninter.ui.shared.composable.MainDesignSystemView
 import com.intermarche.moninter.ui.tagdebug.TagDebugActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hideKeyboard
@@ -315,90 +293,15 @@ abstract class BuildTypeActivity : AppCompatActivity() {
     private fun showDesignSystem(parentView: ViewGroup): View {
         val view = ComposeView(this)
 
-        view.setContent { MainDesignSystemView(view = view) }
+        view.setContent {
+            MainDesignSystemView(
+                view = view,
+                onClickOldGraphicCharter = { showGraphicCharterView(view.parent as ViewGroup) }
+            )
+        }
 
         parentView.addView(view)
         return view
-    }
-
-    @Composable
-    private fun MainDesignSystemView(view: ComposeView) {
-        MonInterTheme {
-            Column(
-                modifier = Modifier
-                    .background(ItmColors.white)
-                    .verticalScroll(rememberScrollState())
-            ) {
-                TopAppBarBack(
-                    { (view.parent as ViewGroup).removeView(view) },
-                    stringResource(R.string.debug_designsystem_title)
-                )
-
-                SecondaryButton(
-                    R.string.debug_graphical_charter_title,
-                    onClick = { showGraphicCharterView(view.parent as ViewGroup) },
-                    modifier = Modifier.padding(16.dp)
-                )
-
-                DesignSystem()
-
-                Spacer(Modifier.height(16.dp))
-                SecondaryDesignSystemView(
-                    title = "Empty states",
-                    view = view
-                ) { PresentEmptyStates() }
-                SecondaryDesignSystemView(
-                    title = "Dialogs",
-                    view = view
-                ) { PresentDialogs() }
-
-                SecondaryDesignSystemView(
-                    title = "New feature",
-                    view = view
-                ) { PreviewNewFeatureCompose() }
-                SecondaryDesignSystemView(title = "More menu", view = view) {
-                    PresentMoreMenu()
-                }
-                SecondaryDesignSystemView(title = "Tuiles Produit “Panier“", view = view) {
-                    PresentCartCellProduct()
-                }
-                SecondaryDesignSystemView(title = "Tuiles Produit “Alternative History“", view = view) {
-                    PresentAlternativeHistoryCellProduct()
-                }
-                SecondaryDesignSystemView(title = "Tuiles Produit “Encombrants“", view = view) {
-                    PresentCumbersomeCellProduct()
-                }
-            }
-        }
-    }
-
-    @Composable
-    private fun SecondaryDesignSystemView(
-        title: String,
-        view: ComposeView,
-        content: @Composable () -> Unit
-    ) {
-        SecondaryButton(
-            label = title,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-            onClick = {
-                view.setContent {
-                    MonInterTheme {
-                        Column(
-                            modifier = Modifier
-                                .background(ItmColors.white)
-                                .verticalScroll(rememberScrollState())
-                        ) {
-                            TopAppBarBack(
-                                { view.setContent { MainDesignSystemView(view) } },
-                                title
-                            )
-                            content()
-                        }
-                    }
-                }
-            }
-        )
     }
 
     private fun showGraphicCharterView(parentView: ViewGroup): View {

@@ -19,12 +19,23 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.setSpan
+import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.plusAssign
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
-class CashbackViewModel(private val reductionsUseCase: UseItmReductionsUseCase) :
+@OptIn(FlowPreview::class)
+class CashbackViewModel(
+    private val reductionsUseCase: UseItmReductionsUseCase,
+    private val viewModelScope: CoroutineScope
+) :
     AutobindedViewModel {
 
     companion object {
@@ -101,6 +112,9 @@ class CashbackViewModel(private val reductionsUseCase: UseItmReductionsUseCase) 
      */
     val error = ObservableInt()
 
+    private val changeUsedAmount = MutableSharedFlow<String>()
+    private val debounceDelay = 300L
+
     fun onActiveChanged(isChecked: Boolean) {
         if (isChecked) {
             updateHintDisposable?.dispose()
@@ -116,9 +130,9 @@ class CashbackViewModel(private val reductionsUseCase: UseItmReductionsUseCase) 
         }
     }
 
-    fun onUsedAmountChanged(amount: CharSequence?) {
+    fun onUsedAmountChanged(amount: CharSequence?) = viewModelScope.launch {
         if (amount != null && isCashbackActive.get()) {
-            updateAmount(amount.toString())
+            changeUsedAmount.emit(amount.toString())
         }
     }
 
@@ -127,12 +141,6 @@ class CashbackViewModel(private val reductionsUseCase: UseItmReductionsUseCase) 
     /* ****************************************
      * Internal
      * ****************************************/
-
-    private fun onLoading() {
-        error.set(0)
-        isLoading.set(true)
-        isCashbackPossible.set(false)
-    }
 
     private fun onError(throwable: Throwable) {
         error.set(throwable.toCommonErrorStringRes())
@@ -154,7 +162,7 @@ class CashbackViewModel(private val reductionsUseCase: UseItmReductionsUseCase) 
         }
 
     private fun updateAmount(amount: String?) {
-        val (value, errMessage) = validateAmount(amount, true)
+        val (value, errMessage) = validateAmount(amount?.replace(",", "."), true)
         amountError.set(errMessage)
         try {
             reductionsUseCase.setLoyaltyCashback(value)
@@ -171,6 +179,9 @@ class CashbackViewModel(private val reductionsUseCase: UseItmReductionsUseCase) 
     private var updateHintDisposable: Disposable? = null
 
     init {
+        viewModelScope.launch {
+            changeUsedAmount.debounce(debounceDelay).collect { updateAmount(it) }
+        }
         reset()
     }
 
@@ -199,7 +210,13 @@ class CashbackViewModel(private val reductionsUseCase: UseItmReductionsUseCase) 
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({
                 if (usedAmount.get() == "" || (usedAmount.get()?.toDouble() ?: 0.0) > it) {
-                    usedAmount.set(Math.min(maxCashbackAmount.get(), it).round().toString())
+                    usedAmount.set(
+                        String.format(
+                            countryLocale,
+                            "%.2f",
+                            Math.min(maxCashbackAmount.get(), it).round()
+                        )
+                    )
                 }
             }, { Timber.e(it) })
 

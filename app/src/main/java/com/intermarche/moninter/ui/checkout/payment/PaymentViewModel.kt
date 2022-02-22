@@ -7,6 +7,7 @@ import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.UnavailableServiceException
@@ -171,7 +172,7 @@ class PaymentViewModel(
 
     val hasItmDeliveries = paymentMethodUseCase.hasItmDeliveries
 
-    val cashback = if (hasItmDeliveries) CashbackViewModel(itmReductionsUseCase) else null
+    val cashback = if (hasItmDeliveries) CashbackViewModel(itmReductionsUseCase, viewModelScope) else null
     val isCashbackVisible = hasItmDeliveries && cashback?.isShown == true
 
     val discount =

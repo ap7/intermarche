@@ -46,7 +46,6 @@ import androidx.constraintlayout.compose.Dimension
 import androidx.lifecycle.LiveData
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.LoyaltyStatus
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.AccountDashboardActions
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.AccountDashboardEntry
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.DashBoardEntryState
@@ -55,11 +54,13 @@ import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.ItmColors.white
 import com.intermarche.moninter.ui.shared.composable.Loader
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
+import com.intermarche.moninter.ui.shared.composable.PrimaryButton
 import com.intermarche.moninter.ui.shared.composable.intermarcheFont
 import com.intermarche.moninter.ui.shared.composable.opensansFont
 import kotlin.math.min
 
 const val HeaderScrollOffsetTrigger = 200
+const val HeaderHeightNoFidOffset = 40
 const val HeaderCollapseWeight = 4f
 
 @Suppress("LongMethod")
@@ -111,6 +112,8 @@ fun AccountDashboardCompose(
             ) {
                 AccountDashboardCollapsedHeader(headerStateObserver, actionListener)
             }
+            val heightOffset = if (headerStateObserver.value.loyaltyStatus !is LoyaltyStatus.Card)
+                HeaderHeightNoFidOffset else 0
             LazyColumn(
                 state = scrollState,
                 modifier = Modifier
@@ -124,7 +127,7 @@ fun AccountDashboardCompose(
                     }
             ) {
                 item {
-                    Spacer(modifier = Modifier.height(80.dp))
+                    Spacer(modifier = Modifier.height(80.dp + heightOffset.dp))
                     DashboardEntryCompose(entryState = ordersStateObserver.value) {
                         actionListener(it)
                     }
@@ -168,11 +171,9 @@ fun AccountDashboardCompose(
                     )
                 }
             }
-            if (FeatureFlippingConfig.isCarteDeFideliteEnabled()) {
-                AccountDashboardHeader(
-                    headerStateObserver, actionListener, scrollState
-                )
-            }
+            AccountDashboardHeader(
+                headerStateObserver, actionListener, scrollState, heightOffset
+            )
         }
     }
 }
@@ -214,11 +215,13 @@ fun AccountDashboardCollapsedHeader(
                     .size(width = 80.dp, height = 70.dp)
                     .padding(bottom = 8.dp, top = 12.dp)
             )
-            Image(
-                painter = painterResource(id = R.drawable.ic_eye_black),
-                contentDescription = "",
-                modifier = Modifier.align(Alignment.BottomEnd)
-            )
+            if (headerStateObserver.value.loyaltyStatus is LoyaltyStatus.Card) {
+                Image(
+                    painter = painterResource(id = R.drawable.ic_eye_black),
+                    contentDescription = "",
+                    modifier = Modifier.align(Alignment.BottomEnd)
+                )
+            }
         }
     }
 }
@@ -228,7 +231,8 @@ fun AccountDashboardCollapsedHeader(
 fun AccountDashboardHeader(
     headerStateObserver: State<DashBoardHeaderAccountDisplay>,
     actionListener: (AccountDashboardActions) -> Unit,
-    scrollState: LazyListState
+    scrollState: LazyListState,
+    heightOffset: Int
 ) {
     val alphaModifier =
         min(
@@ -251,7 +255,7 @@ fun AccountDashboardHeader(
                     alpha = alphaModifier
                 }
                 .background(white)
-                .height(140.dp)
+                .height(140.dp + heightOffset.dp)
         ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -286,6 +290,41 @@ fun AccountDashboardHeader(
                             painter = painterResource(id = R.drawable.ic_eye_black),
                             contentDescription = "",
                             modifier = Modifier.align(Alignment.BottomEnd)
+                        )
+                    }
+                } else {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 8.dp)
+                    ) {
+                        Box(
+                            contentAlignment = Alignment.BottomCenter,
+                            modifier = Modifier.padding(top = 8.dp)
+                        ) {
+                            Image(
+                                painter = painterResource(id = R.drawable.img_kiwi_itm),
+                                contentDescription = "",
+                                modifier = Modifier
+                                    .size(width = 108.dp, height = 70.dp)
+                                    .padding(bottom = 8.dp)
+                            )
+                            PrimaryButton(
+                                R.string.loyalty_create_card,
+                                { actionListener.invoke(AccountDashboardActions.GoToCreateCard) }
+                            )
+                        }
+                        Text(
+                            stringResource(id = R.string.loyalty_setup_linking_cta),
+                            fontFamily = opensansFont,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 14.sp,
+                            modifier = Modifier
+                                .padding(top = 8.dp)
+                                .clickable {
+                                    actionListener.invoke(AccountDashboardActions.GoToLinkCard)
+                                }
                         )
                     }
                 }

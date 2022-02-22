@@ -180,6 +180,8 @@ class AccountConnectedNewViewModel(
         object GoToOrders : AccountDashboardActions()
         object GoToLoyalty : AccountDashboardActions()
         object GoToCard : AccountDashboardActions()
+        object GoToCreateCard : AccountDashboardActions()
+        object GoToLinkCard : AccountDashboardActions()
         object GoToConso : AccountDashboardActions()
         object GoToAccountInformation : AccountDashboardActions()
         object GoToSAV : AccountDashboardActions()

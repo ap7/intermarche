@@ -26,24 +26,25 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseFragment
-import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxActivity
 import com.intermarche.moninter.ui.account.legal.notice.AccountLegalNoticeActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.AccountDashboardActions
 import com.intermarche.moninter.ui.account.management.accountdashboard.AccountDashboardCompose
 import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivity
+import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import javax.inject.Inject
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.browser.BrowserSelector
 import timber.log.Timber
+import javax.inject.Inject
 
 class AccountConnectedFragmentNew : BaseFragment() {
 
@@ -78,9 +79,8 @@ class AccountConnectedFragmentNew : BaseFragment() {
                 )
             )
             AccountDashboardActions.GoToLoyalty -> goTo(
-                LoyaltyActivity.createIntent(
-                    requireActivity(),
-                    NavigableActivity.Type.ACCOUNT
+                AccountAdvantagesActivity.createIntent(
+                    requireActivity()
                 )
             )
             AccountDashboardActions.GoToConso -> goTo(
@@ -108,6 +108,12 @@ class AccountConnectedFragmentNew : BaseFragment() {
                     requireActivity()
                 )
             )
+            AccountDashboardActions.GoToCreateCard -> {
+                goTo(LoyaltyStoreActivity.createIntent(requireActivity()))
+            }
+            AccountDashboardActions.GoToLinkCard -> {
+                goTo(LoyaltyLinkingActivity.createIntent(requireActivity()))
+            }
         }
     }
 

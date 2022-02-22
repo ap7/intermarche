@@ -115,13 +115,14 @@ class CashbackViewModel(
     private val changeUsedAmount = MutableSharedFlow<String>()
     private val debounceDelay = 300L
 
-    fun onActiveChanged(isChecked: Boolean) {
+    fun onActiveChanged(isChecked: Boolean) = viewModelScope.launch {
         if (isChecked) {
             updateHintDisposable?.dispose()
             updateHintDisposable = null
 
             updateAmount(usedAmount.get())
         } else {
+            changeUsedAmount.emit("0")
             reductionsUseCase.setLoyaltyCashback(0.0)
 
             if (updateHintDisposable == null) {

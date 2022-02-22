@@ -14,6 +14,8 @@ import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.times
 import io.reactivex.Observable
 import io.reactivex.Single
+import kotlinx.coroutines.test.TestCoroutineScope
+import kotlinx.coroutines.test.runBlockingTest
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
@@ -32,12 +34,15 @@ class CashbackViewModelTest {
     @Mock
     lateinit var sharedPref: SharedPreferences
 
+    lateinit var coroutineScope: TestCoroutineScope
+
     lateinit var viewModel: CashbackViewModel
 
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
         FeatureFlippingLocal.init(sharedPref)
+        coroutineScope = TestCoroutineScope()
     }
 
     private fun givenLoyalty(
@@ -64,7 +69,7 @@ class CashbackViewModelTest {
         givenLoyalty(isLoyaltyUsableOnCurrentStore = false)
 
         // When
-        viewModel = CashbackViewModel(reductionsUseCase)
+        viewModel = CashbackViewModel(reductionsUseCase, coroutineScope)
 
         // Then
         assertThat(viewModel.isCashbackPossible.get()).isFalse()
@@ -80,7 +85,7 @@ class CashbackViewModelTest {
         givenLoyalty(hasLoyalty = false)
 
         // When
-        viewModel = CashbackViewModel(reductionsUseCase)
+        viewModel = CashbackViewModel(reductionsUseCase, coroutineScope)
 
         // Then
         assertThat(viewModel.isShown).isFalse()
@@ -93,7 +98,7 @@ class CashbackViewModelTest {
         givenLoyalty()
 
         // When
-        viewModel = CashbackViewModel(reductionsUseCase)
+        viewModel = CashbackViewModel(reductionsUseCase, coroutineScope)
 
         // Then
         assertThat(viewModel.isShown).isTrue()
@@ -110,7 +115,7 @@ class CashbackViewModelTest {
         givenLoyalty(balance = 0.0)
 
         // When
-        viewModel = CashbackViewModel(reductionsUseCase)
+        viewModel = CashbackViewModel(reductionsUseCase, coroutineScope)
 
         // Then
         assertThat(viewModel.isShown).isTrue()
@@ -128,13 +133,15 @@ class CashbackViewModelTest {
 
         val userInput = "12.33"
 
-        viewModel = CashbackViewModel(reductionsUseCase)
+        viewModel = CashbackViewModel(reductionsUseCase, coroutineScope)
 
         // When
 
         viewModel.isCashbackActive.set(true)
         viewModel.usedAmount.set(userInput)
         viewModel.onUsedAmountChanged(userInput)
+
+        coroutineScope.advanceTimeBy(1000)
 
         // Then
         assertThat(viewModel.isShown).isTrue()
@@ -148,13 +155,13 @@ class CashbackViewModelTest {
     }
 
     @Test
-    fun should_set_null_amount_and_error_when_user_input_amount_is_incorrect() {
+    fun should_set_null_amount_and_error_when_user_input_amount_is_incorrect() = runBlockingTest {
         // Given
         givenLoyalty()
 
         val userInput = "brol"
 
-        viewModel = CashbackViewModel(reductionsUseCase)
+        viewModel = CashbackViewModel(reductionsUseCase, coroutineScope)
 
         // When
 
@@ -162,6 +169,7 @@ class CashbackViewModelTest {
         viewModel.usedAmount.set(userInput)
         viewModel.onUsedAmountChanged(userInput)
 
+        coroutineScope.advanceTimeBy(1000)
         // Then
         assertThat(viewModel.isShown).isTrue()
         assertThat(viewModel.amountError.get()).isEqualTo(R.string.cashback_error_not_a_valid_amount)
@@ -175,13 +183,15 @@ class CashbackViewModelTest {
 
         val userInput = "20.0"
 
-        viewModel = CashbackViewModel(reductionsUseCase)
+        viewModel = CashbackViewModel(reductionsUseCase, coroutineScope)
 
         // When
 
         viewModel.isCashbackActive.set(true)
         viewModel.usedAmount.set(userInput)
         viewModel.onUsedAmountChanged(userInput)
+
+        coroutineScope.advanceTimeBy(1000)
 
         // Then
         assertThat(viewModel.isShown).isTrue()
@@ -196,7 +206,7 @@ class CashbackViewModelTest {
 
         val userInput = "brol"
 
-        viewModel = CashbackViewModel(reductionsUseCase)
+        viewModel = CashbackViewModel(reductionsUseCase, coroutineScope)
 
         // When
 
@@ -216,7 +226,7 @@ class CashbackViewModelTest {
 
         val userInput = "8.0"
 
-        viewModel = CashbackViewModel(reductionsUseCase)
+        viewModel = CashbackViewModel(reductionsUseCase, coroutineScope)
 
         // When
         viewModel.isCashbackActive.set(true)
@@ -225,6 +235,8 @@ class CashbackViewModelTest {
         viewModel.onUsedAmountChanged(userInput)
         viewModel.isCashbackActive.set(false)
         viewModel.onActiveChanged(false)
+
+        coroutineScope.advanceTimeBy(1000)
 
         // Then
         assertThat(viewModel.isShown).isTrue()
@@ -241,7 +253,7 @@ class CashbackViewModelTest {
     fun should_have_initial_value_set_to_balance_when_initialMaxValue_is_set_and_it_is_superior_to_balance() {
         // Given
         givenLoyalty(balance = 9.0, usableReductionAmount = 10.0)
-        viewModel = CashbackViewModel(reductionsUseCase)
+        viewModel = CashbackViewModel(reductionsUseCase, coroutineScope)
 
         // When
         viewModel.isCashbackActive.set(true)
@@ -258,7 +270,7 @@ class CashbackViewModelTest {
     fun should_show_minimum_warning_when_minimum_is_reached() {
         // Given
         givenLoyalty(balance = 15.0, usableReductionAmount = 12.0)
-        viewModel = CashbackViewModel(reductionsUseCase)
+        viewModel = CashbackViewModel(reductionsUseCase, coroutineScope)
 
         val userInput = "12.33"
 
@@ -268,6 +280,8 @@ class CashbackViewModelTest {
         viewModel.isCashbackActive.set(true)
         viewModel.usedAmount.set(userInput)
         viewModel.onUsedAmountChanged(userInput)
+
+        coroutineScope.advanceTimeBy(1000)
 
         // Then
         assertThat(viewModel.isShown).isTrue()

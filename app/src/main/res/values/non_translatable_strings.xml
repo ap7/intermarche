@@ -3,4 +3,9 @@
     <string name="upper_dash">-</string>
     <string name="percent">%s%%</string>
     <string name="empty"> </string>
+
+    <!-- content description for automation-->
+    <string name="home_store_image_content_desc">image mon magasin</string>
+    <string name="home_store_menu_content_desc">menu mon magasin</string>
+    <string name="home_store_name_content_desc">storeName</string>
 </resources>

@@ -403,10 +403,6 @@
     <string name="home_store_free_delivery_depend_timeslot"><![CDATA[<font color="#E2001A"><b>Livraison offerte</b></font> dès %s d’achats et selon les créneaux disponibles]]></string>
     <string name="home_store_free_delivery_extra_costs_depend_timeslot"><![CDATA[<font color="#E2001A"><b>Livraison offerte</b></font> dès %s d’achats, hors surcoûts éventuels et selon les créneaux disponibles]]></string>
 
-    <!-- home content description -->
-    <string name="home_store_image_content_desc">image mon magasin</string>
-    <string name="home_store_menu_content_desc">menu mon magasin</string>
-
     <string name="home_shops_error">Nous sommes désolés, nous n\'avons pas pu afficher l\'information.</string>
     <string name="home_shops_error_retry">@string/retry</string>
     <string name="home_next_timeslot">Prochain créneau</string>

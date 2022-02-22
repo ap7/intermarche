@@ -18,6 +18,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -40,6 +42,7 @@ import com.intermarche.moninter.ui.shared.composable.H4
 import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.MoreMenu
 import com.intermarche.moninter.ui.shared.composable.annotatedStringResource
+import com.intermarche.moninter.ui.shared.composable.getContentDescriptionForAutomation
 import com.intermarche.moninter.ui.shared.composable.opensansFont
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.TimeFormatter
@@ -95,6 +98,7 @@ fun NextTimeSlotView(
 @Composable
 private fun NextTimeSlotRow(
     @DrawableRes iconRes: Int,
+    contentDescription: String? = null,
     rightContent: @Composable RowScope.() -> Unit
 ) {
     Row(
@@ -102,7 +106,7 @@ private fun NextTimeSlotRow(
     ) {
         Icon(
             painter = painterResource(id = iconRes),
-            contentDescription = stringResource(id = R.string.home_store_image_content_desc),
+            contentDescription = contentDescription,
             tint = ItmColors.grey900,
             modifier = Modifier
                 .padding(horizontal = 16.dp)
@@ -118,13 +122,26 @@ private fun StoreStateRow(
     onClickChangeStore: () -> Unit,
     onClickTimeSlots: () -> Unit
 ) {
-    NextTimeSlotRow(iconRes = R.drawable.ic_store) {
+    NextTimeSlotRow(
+        iconRes = R.drawable.ic_store,
+        contentDescription = getContentDescriptionForAutomation(
+            id = R.string.home_store_image_content_desc
+        )
+    ) {
         Column(
             modifier = Modifier
                 .weight(1f)
         ) {
             store?.let {
-                H4(store.fullStoreName, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                val storeNameContentDesc = getContentDescriptionForAutomation(
+                    id = R.string.home_store_name_content_desc
+                )
+                H4(
+                    store.fullStoreName, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.semantics {
+                        contentDescription = storeNameContentDesc ?: store.fullStoreName
+                    }
+                )
                 BodyText(storeOpenUntilText(store = store))
                 StoreNextExceptionalDate(store = store)
             }
@@ -140,7 +157,9 @@ private fun StoreStateRow(
         MoreMenu(
             actions,
             modifier = Modifier.align(Alignment.Top),
-            contentDescription = stringResource(id = R.string.home_store_menu_content_desc)
+            contentDescription = getContentDescriptionForAutomation(
+                id = R.string.home_store_menu_content_desc
+            )
         )
     }
 }

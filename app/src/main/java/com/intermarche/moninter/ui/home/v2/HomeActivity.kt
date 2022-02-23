@@ -127,7 +127,6 @@ class HomeActivity :
         private const val Home_SCREEN_NAME_TAG_ECOM = "home_magasin_ecommerce"
         private const val REQUEST_CODE_LOCATOR = 3
         private const val SHOW_POP_UP_LOGOUT_EXTRA = "show_pop_up_extra"
-        const val SHOW_CHECK_ORDER_STATUS_POPUP = "SHOW_CHECK_ORDER_STATUS_POPUP"
         var redirectionNeeded: String? = null
         fun createIntent(source: Context, showLogoutPopup: Boolean = false) =
             source.intentFor<HomeActivity>().apply {
@@ -398,8 +397,6 @@ class HomeActivity :
             if (it.getBooleanExtra(SHOW_POP_UP_LOGOUT_EXTRA, false)) {
                 showLogoutPopup()
                 intent.removeExtra(SHOW_POP_UP_LOGOUT_EXTRA)
-            } else if (it.action == SHOW_CHECK_ORDER_STATUS_POPUP) {
-                showCheckOrderPopup()
             }
         }
     }
@@ -409,16 +406,6 @@ class HomeActivity :
         val message = Batch.Messaging.popPendingMessage()
         message?.let {
             Batch.Messaging.show(this, it)
-        }
-    }
-
-    private fun showCheckOrderPopup() {
-        showAlertDialog {
-            setTitle(R.string.home_check_order_popup_title)
-            setMessage(R.string.home_check_order_popup_message)
-            setPositiveButton(R.string.ok) { dialogInterface, _ ->
-                dialogInterface.dismiss()
-            }
         }
     }
 

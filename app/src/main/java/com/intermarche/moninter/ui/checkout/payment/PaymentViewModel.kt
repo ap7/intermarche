@@ -389,7 +389,7 @@ class PaymentViewModel(
             is UnavailableServiceException -> showError(
                 ErrorUI(
                     title = R.string.payment_error_default_title,
-                    message = R.string.payment_error_default_title,
+                    message = R.string.payment_error_default_message,
                     primaryLabel = R.string.retry,
                     primaryAction = PaymentIntentUI.DismissError(),
                     supportCode = "E120",
@@ -433,7 +433,7 @@ class PaymentViewModel(
                     title = R.string.payment_error_payment_refused_title,
                     message = R.string.payment_error_payment_refused_message,
                     primaryLabel = R.string.retry,
-                    primaryAction = PaymentIntentUI.DismissError(),
+                    primaryAction = PaymentIntentUI.DismissError(SingleEvent.BackToCart),
                     supportCode = "E148",
                     traceId = throwable.traceId
                 )

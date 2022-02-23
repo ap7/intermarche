@@ -17,7 +17,6 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.payment.PaymentValidationViewModel.SingleEvent
-import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -86,19 +85,6 @@ class PELWebViewActivity :
                         )
                     )
                     finish()
-                }
-                is SingleEvent.BackToHomeTagTimeout -> {
-                    tagManager.tagEvent(
-                        this, getString(R.string.interaction_mkp_payment_state),
-                        getString(
-                            R.string.interaction_timeout
-                        )
-                    )
-                    goTo(
-                        HomeActivity.createIntent(this).apply {
-                            action = HomeActivity.SHOW_CHECK_ORDER_STATUS_POPUP
-                        }
-                    )
                 }
             }
         }

@@ -765,12 +765,12 @@
     <string name="payment_error_max_amount_message">Veuillez retirer des produits de votre panier pour passer commande.</string>
     <string name="payment_error_min_amount_title">Le montant minimum pour une commande est de %s.</string>
     <string name="payment_error_min_amount_message">Veuillez ajouter des produits à votre panier pour passer commande.</string>
-    <string name="payment_error_unknown_status_title">@string/payment_error_default_message</string>
+    <string name="payment_error_unknown_status_title">@string/payment_error_default_title</string>
     <string name="payment_error_unknown_status_message">Vérifiez si votre commande a bien été enregistrée. Si c’est le cas, vous devez recevoir un e-mail de confirmation. Dans le cas contraire, nous vous invitons à revenir plus tard pour finaliser votre commande.</string>
     <string name="payment_error_restriction_title">Votre panier dépasse le volume maximum autorisé de %s.</string>
     <string name="payment_error_restriction_message">Veuillez retirer des produits de votre panier pour passer commande.</string>
     <string name="payment_error_session_expired_title">@string/payment_error_payment_refused_title</string>
-    <string name="payment_error_session_expired_message">Veuillez réessayer. Si le problème persiste, nous vous invitons à revenir plus tard pour finaliser votre commande.</string>
+    <string name="payment_error_session_expired_message">Vous avez mis un peu trop de temps pour régler. Veuillez réessayer.</string>
     <string name="payment_error_timeslot_full_title">Ce créneau est complet et désormais indisponible.</string>
     <string name="payment_error_timeslot_full_message">Veuillez en sélectionner un autre.</string>
     <string name="payment_error_payment_refused_title">Le paiement a échoué.</string>

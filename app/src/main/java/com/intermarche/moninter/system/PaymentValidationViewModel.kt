@@ -7,13 +7,11 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.UnavailableServiceException
 import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.CART_PATH
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.ui.checkout.payment.PaymentValidationViewModel.SingleEvent.BackToCart
-import com.intermarche.moninter.ui.checkout.payment.PaymentValidationViewModel.SingleEvent.BackToHomeTagTimeout
 import com.intermarche.moninter.ui.checkout.payment.PaymentValidationViewModel.SingleEvent.FinishError
 import com.intermarche.moninter.ui.checkout.payment.PaymentValidationViewModel.SingleEvent.FinishSuccess
 import io.reactivex.disposables.CompositeDisposable
@@ -32,7 +30,6 @@ class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrder
         object FinishSuccess : SingleEvent()
         data class FinishError(val throwable: Throwable) : SingleEvent()
         data class BackToCart(@StringRes val reason: Int) : SingleEvent()
-        object BackToHomeTagTimeout : SingleEvent()
     }
 
     val singleEvent = LiveEvent<SingleEvent>()
@@ -66,11 +63,7 @@ class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrder
                 singleEvent.pushEvent(FinishSuccess)
                 isLoading.set(false)
             }, {
-                when (it) {
-                    is UnavailableServiceException ->
-                        singleEvent.pushEvent(BackToHomeTagTimeout)
-                    else -> singleEvent.pushEvent(FinishError(it))
-                }
+                singleEvent.pushEvent(FinishError(it))
                 isLoading.set(false)
             })
     }

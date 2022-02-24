@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.management.accountdashboard
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -38,6 +39,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -51,10 +53,11 @@ import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewMod
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.DashBoardEntryState
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.DashBoardHeaderAccountDisplay
 import com.intermarche.moninter.ui.shared.composable.ItmColors
+import com.intermarche.moninter.ui.shared.composable.ItmColors.grey900
+import com.intermarche.moninter.ui.shared.composable.ItmColors.red500
 import com.intermarche.moninter.ui.shared.composable.ItmColors.white
 import com.intermarche.moninter.ui.shared.composable.Loader
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
-import com.intermarche.moninter.ui.shared.composable.PrimaryButton
 import com.intermarche.moninter.ui.shared.composable.intermarcheFont
 import com.intermarche.moninter.ui.shared.composable.opensansFont
 import kotlin.math.min
@@ -310,22 +313,49 @@ fun AccountDashboardHeader(
                                     .size(width = 108.dp, height = 70.dp)
                                     .padding(bottom = 8.dp)
                             )
-                            PrimaryButton(
-                                R.string.loyalty_create_card,
-                                { actionListener.invoke(AccountDashboardActions.GoToCreateCard) }
-                            )
+                            Card(
+                                shape = RoundedCornerShape(16.dp),
+                                modifier = Modifier
+                                    .width(180.dp)
+                                    .clickable {
+                                        actionListener.invoke(
+                                            AccountDashboardActions.GoToCreateCard
+                                        )
+                                    }
+                            ) {
+                                Text(
+                                    stringResource(id = R.string.loyalty_create_card),
+                                    fontFamily = opensansFont,
+                                    color = white,
+                                    fontWeight = FontWeight.Bold,
+                                    textAlign = TextAlign.Center,
+                                    fontSize = 12.sp,
+                                    modifier = Modifier
+                                        .background(red500)
+                                        .padding(8.dp)
+                                )
+                            }
                         }
-                        Text(
-                            stringResource(id = R.string.loyalty_setup_linking_cta),
-                            fontFamily = opensansFont,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 14.sp,
+                        Card(
+                            shape = RoundedCornerShape(16.dp),
+                            border = BorderStroke(1.dp, grey900),
                             modifier = Modifier
+                                .width(180.dp)
                                 .padding(top = 8.dp)
                                 .clickable {
                                     actionListener.invoke(AccountDashboardActions.GoToLinkCard)
                                 }
-                        )
+                        ) {
+                            Text(
+                                stringResource(id = R.string.loyalty_setup_linking_cta),
+                                fontFamily = opensansFont,
+                                fontWeight = FontWeight.Bold,
+                                textAlign = TextAlign.Center,
+                                fontSize = 12.sp,
+                                modifier = Modifier
+                                    .padding(8.dp)
+                            )
+                        }
                     }
                 }
             }

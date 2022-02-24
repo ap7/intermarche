@@ -1,7 +1,9 @@
 package com.intermarche.moninter.ui.account.management
 
 import androidx.compose.ui.graphics.Color
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
@@ -13,7 +15,6 @@ import com.intermarche.moninter.domain.account.SignOutUseCase
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.order.ItmOrdersUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.home.toLabel
 import com.intermarche.moninter.ui.shared.composable.InnitColors
 import com.intermarche.moninter.ui.shared.composable.ItmColors
@@ -53,9 +54,6 @@ class AccountConnectedNewViewModel(
 
     init {
         observerLastOrders()
-        if (FeatureFlippingConfig.isCarteDeFideliteEnabled()) {
-            observeAdvantages()
-        }
     }
 
     private fun observerLastOrders() {
@@ -92,7 +90,8 @@ class AccountConnectedNewViewModel(
             })
     }
 
-    private fun observeAdvantages() {
+    @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
+    fun observeAdvantages() {
         compositeDisposable += Single.zip(
             advantagesUseCase.getUserDisplayName(),
             advantagesUseCase.getLoyaltyStatus()

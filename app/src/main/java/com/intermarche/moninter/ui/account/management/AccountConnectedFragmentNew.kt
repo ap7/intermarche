@@ -122,6 +122,7 @@ class AccountConnectedFragmentNew : BaseFragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
+        lifecycle.addObserver(viewModel)
         return ComposeView(requireContext()).apply {
             setContent {
                 AccountDashboardCompose(

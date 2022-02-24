@@ -43,12 +43,6 @@
       "isEnabled": false
     },
     {
-      "id": "carte_de_fidelite",
-      "name": "Carte de fidélité",
-      "description": "",
-      "isEnabled": false
-    },
-    {
       "id": "chatbot",
       "name": "Chatbot",
       "description": "",

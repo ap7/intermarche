@@ -186,7 +186,9 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                             viewModel.operationalCardStoreId = it.infos?.storeId
                         }
 
-                        if (viewModel.isAccountMinimal() && !flowAccountCreation) {
+                        if ((viewModel.isAccountMinimal() || flowAccountCreation) &&
+                            (viewModel.flowType is LINKING)
+                        ) {
                             goTo(LoyaltyFormActivity.createIntent(this))
                         } else {
                             if (viewModel.flowType is LS_CARD_FLOW) goTo(

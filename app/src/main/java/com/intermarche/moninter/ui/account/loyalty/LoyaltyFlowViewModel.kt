@@ -145,11 +145,12 @@ class LoyaltyFlowViewModel(
                 }
                 is LINKING -> {
                     isCreatingLoyaltyCard = false
+                    attachCard = true
                 }
                 is LS_CARD_FLOW -> {
                     isCreatingLoyaltyCard = false
                     if (localFlowType.withAccountCreation) {
-                        attachLSCard = true
+                        attachCard = true
                         activeCard = true
                     }
                 }

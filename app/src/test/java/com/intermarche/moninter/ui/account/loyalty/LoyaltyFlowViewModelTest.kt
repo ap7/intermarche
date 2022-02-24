@@ -265,8 +265,12 @@ class LoyaltyFlowViewModelTest {
         verify(mockedAccountService).updateAccount(
             eq("accountId"),
             argThat {
-                it.firstName == null && it.lastName == null && it.birthDate == null && it.phone == null &&
-                    it.loyaltyCardNumber == "cardNumber" && it.isCreatingLoyaltyCard == false && it.listOfTos == emptyList<TosData>() && it.activeCard == null && it.attachLSCard == null
+                it.firstName == null && it.lastName == null &&
+                    it.birthDate == null && it.phone == null &&
+                    it.loyaltyCardNumber == "cardNumber" &&
+                    it.isCreatingLoyaltyCard == false &&
+                    it.listOfTos == emptyList<TosData>() &&
+                    it.activeCard == null && it.attachCard == true
             }
         )
     }

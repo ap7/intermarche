@@ -11,7 +11,7 @@ import org.threeten.bp.LocalDate
 data class AccountRequest(
     val isPro: Boolean,
     val email: String?,
-    val attachLSCard: Boolean?,
+    val attachCard: Boolean?,
     val password: String?,
     val oldPassword: String?,
     val gender: Gender?,
@@ -98,7 +98,7 @@ class AccountRequestBuilder private constructor() {
                 loyaltyStoreId = accountCreationBuilder.loyaltyStoreId,
                 loyaltyCardStatus = accountCreationBuilder.loyaltyCardStatus,
                 isCreatingLoyaltyCard = accountCreationBuilder.isCreatingLoyaltyCard,
-                attachLSCard = accountCreationBuilder.attachLSCard,
+                attachCard = accountCreationBuilder.attachCard,
                 listOfTos = accountCreationBuilder.codeCgu?.let { code ->
                     accountCreationBuilder.versionCgu?.let { version ->
                         listOf(TosData(code = code, version = version))
@@ -132,7 +132,7 @@ class AccountRequestBuilder private constructor() {
     var city: String? = null
     var country: Country? = null
     var floor: Floor? = null
-    var attachLSCard: Boolean? = null
+    var attachCard: Boolean? = null
     var codeCgu: String? = null
     var versionCgu: String? = null
     private var optins: Optins? = null

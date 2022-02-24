@@ -181,10 +181,6 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
                 REQUEST_SIGN_IN
             )
         }
-
-        viewModel.actionShowCreationLoyaltyFlow.observe(this) {
-            goTo(LoyaltyFormActivity.createIntent(this))
-        }
         viewModel.actionSendLoyaltyScreenTag.observe(this) {
             screenName = viewModel.emptyState.value?.let {
                 return@let when (it.titleRes) {

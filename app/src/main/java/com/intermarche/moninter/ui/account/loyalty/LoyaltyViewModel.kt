@@ -116,7 +116,6 @@ class LoyaltyViewModel(
     // (showLoadedVouchers: Boolean, isPressOnZone: Boolean)
     val actionGotoVouchers = LiveEvent<Pair<Boolean, Boolean>>()
     val actionShowAuthenticateOrSigintUp = EmptyLiveEvent()
-    val actionShowCreationLoyaltyFlow = EmptyLiveEvent()
     val actionSendLoyaltyScreenTag = EmptyLiveEvent()
     val isLoading = ObservableBoolean(false)
     val hasData = ObservableBoolean(false)

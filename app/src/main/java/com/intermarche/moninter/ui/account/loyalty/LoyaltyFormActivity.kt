@@ -9,6 +9,7 @@ import android.widget.Button
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.widget.AppCompatCheckBox
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.account.Account
@@ -75,6 +76,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
     private val optinSmsPartner by bindView<BooleanRadioGroup>(R.id.full_form_optin_sms_partner)
     private val optinDecline by bindView<AppCompatCheckBox>(R.id.optin_decline_checkbox)
     private val optinTitlePartners by bindView<TextView>(R.id.optin_message_partners)
+    private val nif by bindView<FormTextInputLayout>(R.id.full_form_textinput_nif)
 
     private val tosAgeTextView by bindView<TextView>(R.id.full_form_part_terms_of_service)
 
@@ -112,6 +114,21 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
             }
             firstNameInput.editText?.isEnabled = false
             lastNameInput.editText?.isEnabled = false
+        }
+
+        nif.apply {
+            if (BuildConfig.FLAVOR == "pt") {
+                isEnabled = true
+                validator = { value, required ->
+                    Field.NineNumbersField.validate(value, required)
+                }
+                wording = viewModel.form.nif
+                textChangeListener = viewModel.form::nif::set
+                show()
+            } else {
+                isEnabled = false
+                go()
+            }
         }
 
         viewModel.form.birthDate?.let { birthDate.date = it }

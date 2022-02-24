@@ -41,10 +41,10 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import javax.inject.Inject
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.browser.BrowserSelector
 import timber.log.Timber
-import javax.inject.Inject
 
 class AccountConnectedFragmentNew : BaseFragment() {
 

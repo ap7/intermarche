@@ -50,9 +50,9 @@ import com.intermarche.moninter.ui.shared.composable.opensansFont
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
+import java.util.Currency
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
-import java.util.Currency
 
 @Composable
 fun QuickShoppingScreen(

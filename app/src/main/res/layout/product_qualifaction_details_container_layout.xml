@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:tools="http://schemas.android.com/tools" xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
@@ -9,7 +9,7 @@
             type="com.intermarche.moninter.ui.product.details.ProductQualificationDetailsViewModel" />
     </data>
 
-    <merge xmlns:tools="http://schemas.android.com/tools">
+    <merge>
 
         <Button
             style="@style/AppTheme.Button.Borderless.Toggler"
@@ -80,13 +80,16 @@
                     tools:text="@string/description_label"
                     android:layout_height="wrap_content" />
 
-                <Button style="@style/SecondaryButton"
-                    android:layout_width="match_parent"
+                <com.intermarche.moninter.ui.widget.GATagButtonView
+                    style="@style/SecondaryButton"
+                    app:eventName="@string/interaction_local_producer"
+                    app:eventLabel="@{model.productId}"
+                    visible="@{model.buttonLocalProductVisibility}"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_8dp"
-                    android:text="@string/local_producer_see_all"
-                    visible="@{model.buttonLocalProductVisibility}"
-                    android:onClick="@{()->model.seeAllLocalProductButton()}" />
+                    android:layout_width="match_parent"
+                    android:onClick="@{()->model.seeAllLocalProductButton()}"
+                    android:text="@string/local_producer_see_all" />
             </LinearLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
 

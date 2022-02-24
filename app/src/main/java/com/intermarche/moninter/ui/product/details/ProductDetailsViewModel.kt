@@ -740,7 +740,8 @@ open class ProductDetailsViewModel(
                     },
                     onLocalProducerButtonIsClicked = {
                         onSeeAllProductClicked.pushEvent(Unit)
-                    }
+                    },
+                    tagProductId = product.idProduit
                 )
             )
             return true
@@ -809,7 +810,8 @@ open class ProductDetailsViewModel(
                             if (product.isLocalProducerProduct()) {
                                 onSeeAllProductClicked.pushEvent(Unit)
                             } else null
-                        }
+                        },
+                        tagProductId = product.idProduit
                     )
                 )
             } else {

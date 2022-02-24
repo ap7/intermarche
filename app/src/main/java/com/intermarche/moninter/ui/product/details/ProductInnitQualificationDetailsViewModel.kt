@@ -17,7 +17,12 @@ import androidx.recyclerview.widget.RecyclerView.State
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.app.MonInterApplication
+import com.intermarche.moninter.R.string.local_producer_description
+import com.intermarche.moninter.R.string.local_producer_see_all
+import com.intermarche.moninter.R.string.local_producer_title
+import com.intermarche.moninter.R.string.no_alimentary_section_title
+import com.intermarche.moninter.R.string.product_qualification_details_header
+import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.product.QualityLabel
 import com.intermarche.moninter.domain.product.SORT_TYPE_LABELS.ORDER
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
@@ -32,6 +37,7 @@ abstract class ProductQualificationDetailsViewModel(
     internal val onExpendView: (Boolean) -> Unit,
     internal val onLabelClicked: (Int, Int) -> Unit,
     val onLocalProducerButtonIsClicked: (() -> Unit)?,
+    val productId: String
 ) {
     abstract val sectionTextRes: Int
     abstract val sectionIconRes: Int
@@ -131,8 +137,8 @@ class ProductNoAlimentaryLabelViewModel(
     val items: Array<QualityLabel>,
     onExpendView: (Boolean) -> Unit,
     onLabelClicked: (Int, Int) -> Unit,
-) : ProductQualificationDetailsViewModel(onExpendView, onLabelClicked, null) {
-    override val sectionTextRes: Int = R.string.no_alimentary_section_title
+) : ProductQualificationDetailsViewModel(onExpendView, onLabelClicked, null, "") {
+    override val sectionTextRes: Int = no_alimentary_section_title
     override val sectionIconRes: Int = R.drawable.ic_no_alimentary_label_section
     override val data: List<QualityLabel> = items.toList()
 
@@ -146,21 +152,23 @@ class ProductLocalProducerLabelViewModel(
     onExpendView: (Boolean) -> Unit,
     onLabelClicked: (Int, Int) -> Unit,
     onLocalProducerButtonIsClicked: () -> Unit,
+    tagProductId: String,
 ) : ProductQualificationDetailsViewModel(
     onExpendView,
     onLabelClicked,
-    onLocalProducerButtonIsClicked
+    onLocalProducerButtonIsClicked,
+    tagProductId
 ) {
-    override val sectionTextRes: Int = R.string.product_qualification_details_header
+    override val sectionTextRes: Int = product_qualification_details_header
     override val sectionIconRes: Int = R.drawable.ic_labels
     override val data: List<QualityLabel> = listOf(
         QualityLabel(
             1,
-            display = MonInterApplication.getStringI18N(R.string.local_producer_title),
+            display = getStringI18N(local_producer_title),
             picto = imageUrl,
             order = 0,
-            description = MonInterApplication.getStringI18N(R.string.local_producer_description),
-            seeAllLocalProduct = MonInterApplication.getStringI18N(R.string.local_producer_see_all),
+            description = getStringI18N(local_producer_description),
+            seeAllLocalProduct = getStringI18N(local_producer_see_all),
             listenerSeeAllLocalProduct = onLocalProducerButtonIsClicked
         )
     )
@@ -170,6 +178,7 @@ class ProductLocalProducerLabelViewModel(
     }
 }
 
+@Suppress("LongParameterList", "MaxLineLength")
 class ProductInnitQualificationDetailsViewModel(
     keys: IntArray,
     scoreLevelsRepository: ScoreLevelsRepository,
@@ -177,12 +186,14 @@ class ProductInnitQualificationDetailsViewModel(
     onLabelClicked: (Int, Int) -> Unit,
     localProductImageUrl: String?,
     onLocalProducerButtonIsClicked: (() -> Unit)?,
+    tagProductId: String
 ) : ProductQualificationDetailsViewModel(
     onExpendView,
     onLabelClicked,
-    onLocalProducerButtonIsClicked
+    onLocalProducerButtonIsClicked,
+    tagProductId
 ) {
-    override val sectionTextRes: Int = R.string.product_qualification_details_header
+    override val sectionTextRes: Int = product_qualification_details_header
     override val sectionIconRes: Int = R.drawable.ic_labels
 
     override val data: MutableList<QualityLabel> = mutableListOf()
@@ -203,11 +214,11 @@ class ProductInnitQualificationDetailsViewModel(
                     data.add(
                         QualityLabel(
                             1,
-                            display = MonInterApplication.getStringI18N(R.string.local_producer_title),
+                            display = getStringI18N(local_producer_title),
                             picto = localProductImageUrl,
                             order = data.size - 1,
-                            description = MonInterApplication.getStringI18N(R.string.local_producer_description),
-                            seeAllLocalProduct = MonInterApplication.getStringI18N(R.string.local_producer_see_all),
+                            description = getStringI18N(local_producer_description),
+                            seeAllLocalProduct = getStringI18N(local_producer_see_all),
                             listenerSeeAllLocalProduct = onLocalProducerButtonIsClicked
                         )
                     )

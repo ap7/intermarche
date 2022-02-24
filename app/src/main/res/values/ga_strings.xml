@@ -141,4 +141,6 @@
     <string name="interaction_details_conso_axe_question">interaction_details_conso_axe_question</string>
     <string name="interaction_shopping_minute_sections">interaction_shopping_minute_sections</string>
 
+    <string name="interaction_local_producer">interaction_local_producer</string>
+
 </resources>

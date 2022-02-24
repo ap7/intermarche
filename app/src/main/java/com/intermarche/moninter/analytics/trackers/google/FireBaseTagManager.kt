@@ -157,7 +157,9 @@ class FireBaseTagManager(
     }
 
     init {
+        fireBaseAnalytics.setAnalyticsCollectionEnabled(false)
         DidomiFeatureFlipping.googleAnalyticsEnableListener = {
+            fireBaseAnalytics.setAnalyticsCollectionEnabled(it)
             if (it) {
                 if (queueTag.isNotEmpty()) {
                     queueTag.forEachIndexed { index, eventTrace ->

@@ -139,5 +139,6 @@
     <string name="interaction_details_conso_piechart">interaction_details_conso_piechart</string>
     <string name="interaction_details_conso_date">interaction_details_conso_date</string>
     <string name="interaction_details_conso_axe_question">interaction_details_conso_axe_question</string>
+    <string name="interaction_shopping_minute_sections">interaction_shopping_minute_sections</string>
 
 </resources>

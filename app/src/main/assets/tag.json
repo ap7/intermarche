@@ -12090,6 +12090,30 @@
           }
         ]
       }
+    },
+    {
+      "technicalName": "interaction_shopping_minute_sections",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "menu"
+          },
+          {
+            "key": "event_action",
+            "value": "course minute"
+          },
+          {
+            "key": "event_label",
+            "value": "%functionality_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
     }
   ],
   "ecom": [

@@ -18,7 +18,9 @@ import androidx.compose.material.Tab
 import androidx.compose.material.TabRowDefaults
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
@@ -35,6 +37,7 @@ import com.google.accompanist.pager.HorizontalPager
 import com.google.accompanist.pager.pagerTabIndicatorOffset
 import com.google.accompanist.pager.rememberPagerState
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
 import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
@@ -47,14 +50,16 @@ import com.intermarche.moninter.ui.shared.composable.opensansFont
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
-import java.util.Currency
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
+import java.util.Currency
 
 @Composable
 fun QuickShoppingScreen(
     viewmodel: QuickShoppingViewModel,
     quickShoppingActions: (QuickShoppingActions) -> Unit,
-    listener: (CellProductActions, CellProductModel) -> Unit
+    listener: (CellProductActions, CellProductModel) -> Unit,
+    listenerTracking: (String) -> Unit
 ) {
     val lastOrder = viewmodel.lastOrderDataHolder
     val favoriteProducts = viewmodel.favoritesDataHolder
@@ -66,11 +71,12 @@ fun QuickShoppingScreen(
         shoppingListItems = shoppingListItems,
         isUserConnected = viewmodel.isUserSignedIn(),
         quickShoppingActions = quickShoppingActions,
-        listener = listener
+        listener = listener,
+        listenerTracking = listenerTracking
     )
 }
 
-@OptIn(ExperimentalPagerApi::class)
+@OptIn(ExperimentalPagerApi::class, kotlinx.coroutines.InternalCoroutinesApi::class)
 @Composable
 fun QuickShoppingMainScreen(
     lastOrderData: QuickShoppingLastOrderUiState,
@@ -78,7 +84,8 @@ fun QuickShoppingMainScreen(
     shoppingListItems: QuickShoppingListsUiState,
     isUserConnected: Boolean,
     quickShoppingActions: (QuickShoppingActions) -> Unit,
-    listener: (CellProductActions, CellProductModel) -> Unit
+    listener: (CellProductActions, CellProductModel) -> Unit,
+    listenerTracking: (String) -> Unit
 ) {
     val pages = arrayListOf(
         stringResource(id = R.string.quick_shopping_tab_last_order),
@@ -90,6 +97,13 @@ fun QuickShoppingMainScreen(
         Column {
             val scope = rememberCoroutineScope()
             val pagerState = rememberPagerState()
+
+            LaunchedEffect(pagerState) {
+                snapshotFlow { pagerState.currentPage }.collect { page ->
+                    listenerTracking.invoke(pages[page].toSlugify())
+                }
+            }
+
             ScrollableTabRow(
                 selectedTabIndex = pagerState.currentPage,
                 backgroundColor = ItmColors.white,

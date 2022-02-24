@@ -52,7 +52,7 @@ class QuickShoppingActivity :
 
     private fun onStartRequest() {
         bindings.composeQuickShopping.setContent {
-            QuickShoppingScreen(viewModel, listenerQuickShopping, listenerCellActions)
+            QuickShoppingScreen(viewModel, listenerQuickShopping, listenerCellActions, listenerTracking)
         }
         viewModel.getLastOrderProducts()
     }
@@ -138,6 +138,16 @@ class QuickShoppingActivity :
                 }
             }
         }
+
+    private val listenerTracking: (
+        tracking: String
+    ) -> Unit = {
+        tagManager.tagEvent(
+            this,
+            getString(R.string.interaction_shopping_minute_sections),
+            it
+        )
+    }
 
     private fun showAddDialog(
         title: Int,

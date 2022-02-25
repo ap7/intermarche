@@ -6,7 +6,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.ui.productList.BaseViewModelProductList
 import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
-import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_BANNER_POSITION
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_BANNER_SHOP
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_REPEAT_AFTER
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelShopFactory
@@ -37,7 +37,7 @@ class ShopCategoryFragment :
 
     private lateinit var parentShopId: String
     private lateinit var parentCategoryId: String
-    override val luckyCartPosition: Int = LUCKY_CART_BANNER_POSITION
+    override val luckyCartPosition: Int = LUCKY_CART_BANNER_SHOP
     override val luckyCartRepeatAfter: Int = LUCKY_CART_REPEAT_AFTER
     override fun injectViewModel() {
         injector.appComponent().inject(this)

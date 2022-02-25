@@ -13,6 +13,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.ui.productList.BaseViewModelProductList
+import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelFactory
 import com.intermarche.moninter.utils.injector
@@ -46,6 +47,8 @@ class MemoSearchFragment :
         injector.appComponent().inject(this)
     }
 
+    override val recommendationScreenTag: RecommendationScreenTag = RecommendationScreenTag.MEMO
+
     override fun getIdLuckyCart(): String {
         return ""
     }
@@ -61,9 +64,11 @@ class MemoSearchFragment :
     }
 
     override fun sendAddToCart(product: Product) {
+        // Nothing to do
     }
 }
 
+@Suppress("LongParameterList")
 class MemoSearchListViewModelFactory(
     private val productSearchRepository: ProductSearchRepository,
     val shoppingCart: ShoppingCart,

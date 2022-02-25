@@ -57,6 +57,7 @@ import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationProductListFragment
+import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
@@ -445,7 +446,12 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
 
     internal fun replaceProduct(shoppingCartItem: Item) {
         goTo(
-            RecommendationActivity.createIntent(this, shoppingCartItem.product, true),
+            RecommendationActivity.createIntent(
+                this,
+                shoppingCartItem.product,
+                true,
+                RecommendationScreenTag.CART
+            ),
             REPLACE_REQUEST_CODE
         )
     }
@@ -528,7 +534,11 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
             supportFragmentManager.beginTransaction()
                 .replace(
                     R.id.recommendation_container,
-                    RecommendationProductListFragment.newInstance(recommendations, CART),
+                    RecommendationProductListFragment.newInstance(
+                        recommendations,
+                        CART,
+                        RecommendationScreenTag.STEP1.screenName
+                    ),
                     RECOMMENDATION_FRAGMENT_TAG
                 )
                 .commit()

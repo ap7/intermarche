@@ -56,6 +56,7 @@ import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
+import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.search.DyptiqueNoNeedForUpdate
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel.Listener
@@ -327,6 +328,7 @@ class SearchActivity :
                     isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
                         listOf(model.product)
                     ),
+                    from = AUTO_COMPLETE,
                     searchProductData = SearchProductData(
                         autocompleteViewModel.getCurrentKeyword(),
                         autocompleteViewModel.getProductPosition(model.product)
@@ -354,7 +356,13 @@ class SearchActivity :
             }
 
             override fun onRecommendationClick(product: Product) {
-                goTo(RecommendationActivity.createIntent(this@SearchActivity, product))
+                goTo(
+                    RecommendationActivity.createIntent(
+                        this@SearchActivity,
+                        product,
+                        screenName = RecommendationScreenTag.AUTOCOMPLET
+                    )
+                )
             }
 
             override fun onShowDetails(
@@ -847,7 +855,13 @@ class SearchActivity :
     }
 
     override fun onRecommendationClick(product: Product) {
-        goTo(RecommendationActivity.createIntent(this@SearchActivity, product))
+        goTo(
+            RecommendationActivity.createIntent(
+                this@SearchActivity,
+                product,
+                screenName = RecommendationScreenTag.SEARCH
+            )
+        )
     }
 
     override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
@@ -865,6 +879,7 @@ class SearchActivity :
             isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
                 listOf(model.product)
             ),
+            from = AUTO_COMPLETE,
             searchProductData = SearchProductData(
                 autocompleteViewModel.getCurrentKeyword(),
                 autocompleteViewModel.getProductPosition(model.product)

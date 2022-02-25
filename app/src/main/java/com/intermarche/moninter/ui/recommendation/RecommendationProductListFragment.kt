@@ -9,6 +9,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.FragmentRecommendationProductListBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.recommendation.RecommendationScope
@@ -29,23 +30,39 @@ class RecommendationProductListFragment : BaseFragment() {
         private const val PRODUCTS_KEY = "products_key"
         private const val SCOPE_KEY = "scope"
         private const val IS_REPLACE_SCOPE = "isReplaceScope"
+        private const val SCREEN_NAME_KEY = "screen_name_key"
 
         @JvmStatic
-        fun newInstance(productId: String, scope: RecommendationScope, isReplaceScope: Boolean) =
+        fun newInstance(
+            productId: String,
+            scope: RecommendationScope,
+            isReplaceScope: Boolean,
+            screenName: String
+        ) =
             RecommendationProductListFragment().apply {
                 arguments = Bundle().apply {
                     putString(PRODUCT_ID_KEY, productId)
                     putSerializable(SCOPE_KEY, scope)
                     putSerializable(IS_REPLACE_SCOPE, isReplaceScope)
+                    if (screenName.isNotBlank()) {
+                        putString(SCREEN_NAME_KEY, screenName)
+                    }
                 }
             }
 
-        fun newInstance(productList: List<Product>, scope: RecommendationScope) =
+        fun newInstance(
+            productList: List<Product>,
+            scope: RecommendationScope,
+            screenName: String
+        ) =
             RecommendationProductListFragment().apply {
                 arguments = Bundle().apply {
                     putParcelableArrayList(PRODUCTS_KEY, productList.toJavaArrayList())
                     putSerializable(SCOPE_KEY, scope)
                     putSerializable(IS_REPLACE_SCOPE, false)
+                    if (screenName.isNotBlank()) {
+                        putString(SCREEN_NAME_KEY, screenName)
+                    }
                 }
             }
     }
@@ -82,6 +99,12 @@ class RecommendationProductListFragment : BaseFragment() {
         }
     }
 
+    override fun setupScreenName(): String {
+        return arguments?.getString(SCREEN_NAME_KEY) ?: kotlin.run {
+            super.setupScreenName()
+        }
+    }
+
     override fun onAttach(context: Context) {
         super.onAttach(context)
         injector.appComponent().inject(this)
@@ -102,6 +125,7 @@ class RecommendationProductListFragment : BaseFragment() {
         return binding.root
     }
 
+    @Suppress("ComplexMethod", "LongMethod")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.model = viewModel
@@ -131,7 +155,10 @@ class RecommendationProductListFragment : BaseFragment() {
                     },
                     isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
                         listOf(addToCartParams.product)
-                    )
+                    ),
+                    from = if (scope == RecommendationScope.CART)
+                        TagManager.ADD_TO_CART_FROM.RECOMMENDATION_STEP_1 else
+                        TagManager.ADD_TO_CART_FROM.RECOMMENDATION_UNAVAILABLE
                 )
                 tagManager.sendAddToCartFromProductDetails(addToCartParams.product)
             }
@@ -175,4 +202,16 @@ class RecommendationProductListFragment : BaseFragment() {
             }
         )
     }
+}
+
+enum class RecommendationScreenTag(val screenName: String) {
+    STEP1("screen_recommendation_step_1"),
+    CART("screen_recommendation_cart"),
+    SHOP("screen_recommendation_shop"),
+    SHOPPING_LIST("screen_recommendation_shopping_list"),
+    RAYON("screen_recommendation_rayon"),
+    SEARCH("screen_recommendation_search"),
+    MEMO("screen_recommendation_memo"),
+    SCAN("screen_recommendation_scan"),
+    AUTOCOMPLET("screen_recommendation_search_autocomplet")
 }

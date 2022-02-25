@@ -21,6 +21,7 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFactory
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
+import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_BANNER_POSITION
@@ -38,6 +39,7 @@ import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 import kotlin.properties.Delegates
 
+@Suppress("TooManyFunctions")
 class ProductFamilyFragment :
     BaseListProductFragment<ProductListViewModelFamilyFactory>(R.layout.product_families_fragment) {
 
@@ -244,4 +246,6 @@ class ProductFamilyFragment :
             universeName = universeName
         )
     }
+
+    override val recommendationScreenTag: RecommendationScreenTag? = RecommendationScreenTag.RAYON
 }

@@ -33,6 +33,7 @@ import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROSPECTUS
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsFragment
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
+import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
@@ -66,7 +67,10 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
     companion object {
         const val PRODUCT_DETAILS_KEY = "product_details"
         const val FROM_SCAN_KEY = "from scan"
-        fun newInstance(productDetails: ProductDetails, isFromScan: Boolean): ProductQuickViewFragment {
+        fun newInstance(
+            productDetails: ProductDetails,
+            isFromScan: Boolean
+        ): ProductQuickViewFragment {
             return ProductQuickViewFragment().apply {
                 val bundle = Bundle()
                 bundle.putParcelable(PRODUCT_DETAILS_KEY, productDetails)
@@ -311,11 +315,16 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
             if (it) showFeedbackDialog()
         })
 
-        viewModel.onRecommendationClicked.observe(viewLifecycleOwner, { product ->
+        viewModel.onRecommendationClicked.observe(viewLifecycleOwner) { product ->
             activity?.let {
-                startActivity(RecommendationActivity.createIntent(it, product))
+                startActivity(
+                    RecommendationActivity.createIntent(
+                        it, product,
+                        screenName = RecommendationScreenTag.SCAN
+                    )
+                )
             }
-        })
+        }
 
         binding.quickView.productCell.background = null
     }

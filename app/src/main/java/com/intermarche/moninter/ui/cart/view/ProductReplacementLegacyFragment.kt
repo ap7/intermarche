@@ -5,6 +5,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFactory
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
+import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
@@ -48,4 +49,6 @@ class ProductReplacementLegacyFragment : BaseListProductFragment<ProductListView
 
     override fun sendAddToCart(product: Product) {
     }
+
+    override val recommendationScreenTag: RecommendationScreenTag? = null
 }

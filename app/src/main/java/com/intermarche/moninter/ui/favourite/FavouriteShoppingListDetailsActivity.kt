@@ -26,6 +26,7 @@ import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
+import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
@@ -266,7 +267,13 @@ class FavouriteShoppingListDetailsActivity :
     }
 
     override fun onRecommendationClick(product: Product) {
-        goTo(RecommendationActivity.createIntent(this, product))
+        goTo(
+            RecommendationActivity.createIntent(
+                this,
+                product,
+                screenName = RecommendationScreenTag.SHOPPING_LIST
+            )
+        )
     }
 
     override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {

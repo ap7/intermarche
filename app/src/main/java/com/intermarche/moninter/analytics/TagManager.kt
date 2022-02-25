@@ -1127,6 +1127,8 @@ class TagManager(
                     POP_DISCOUNT -> "ecom_add_to_cart_from_promo_popin"
                     SHOPPING_LIST -> "ecom_add_to_cart_from_shopping_list"
                     AUTO_COMPLETE -> "ecom_add_to_cart_completion"
+                    ADD_TO_CART_FROM.RECOMMENDATION_UNAVAILABLE -> "ecom_add_to_cart_recommandation_unavailable"
+                    ADD_TO_CART_FROM.RECOMMENDATION_STEP_1 -> "ecom_add_to_cart_recommandation_step_1"
                 },
                 singleElement = true
             )
@@ -1556,7 +1558,12 @@ class TagManager(
     }
 
     enum class ADD_TO_CART_FROM {
-        CLASSIC, HISTORIC, POP_DISCOUNT, SHOPPING_LIST, AUTO_COMPLETE
+        CLASSIC,
+        HISTORIC, POP_DISCOUNT,
+        SHOPPING_LIST,
+        AUTO_COMPLETE,
+        RECOMMENDATION_UNAVAILABLE,
+        RECOMMENDATION_STEP_1
     }
 }
 

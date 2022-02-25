@@ -25,6 +25,7 @@ import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
+import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter
@@ -44,9 +45,10 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
+@Suppress("TooManyFunctions")
 abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
     @LayoutRes val layoutId: Int,
-    val isReplace: Boolean = false
+    val isReplace: Boolean = false,
 ) : BaseFragment(), ProductListViewManager.Callbacks {
 
     abstract var viewModelFactory: T
@@ -64,6 +66,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
 
     abstract val luckyCartPosition: Int
     abstract val luckyCartRepeatAfter: Int
+    abstract val recommendationScreenTag: RecommendationScreenTag?
 
     abstract fun injectViewModel()
     override fun onAttach(context: Context) {
@@ -253,7 +256,13 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
 
     override fun onRecommendationClick(product: Product) {
         activity?.let {
-            goTo(RecommendationActivity.createIntent(it, product))
+            goTo(
+                RecommendationActivity.createIntent(
+                    it,
+                    product,
+                    screenName = recommendationScreenTag
+                )
+            )
         }
     }
 

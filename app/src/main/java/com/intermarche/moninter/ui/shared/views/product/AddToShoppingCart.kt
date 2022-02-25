@@ -5,7 +5,6 @@ import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.AUTO_COMPLETE
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.CLASSIC
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.POP_DISCOUNT
 import com.intermarche.moninter.analytics.TagManager.SearchProductData
@@ -27,7 +26,8 @@ fun Fragment.addToShoppingCart(
     tagManager: TagManager,
     isLimitationExceeded: Boolean = false,
     isInDetails: Boolean = false,
-    productNutrition: ProductNutrition? = null
+    productNutrition: ProductNutrition? = null,
+    from: TagManager.ADD_TO_CART_FROM = CLASSIC
 ): AlertDialog? {
     return activity?.addToShoppingCart(
         product,
@@ -35,7 +35,8 @@ fun Fragment.addToShoppingCart(
         tagManager,
         isLimitationExceeded,
         isInDetails,
-        productNutrition
+        productNutrition,
+        from
     )
 }
 
@@ -46,6 +47,7 @@ fun Context.addToShoppingCart(
     isLimitationExceeded: Boolean = false,
     isInDetails: Boolean = false,
     productNutrition: ProductNutrition? = null,
+    from: TagManager.ADD_TO_CART_FROM = CLASSIC,
     searchProductData: SearchProductData? = null
 ): AlertDialog? {
     return if (isLimitationExceeded) {
@@ -68,7 +70,7 @@ fun Context.addToShoppingCart(
                     this@addToShoppingCart,
                     1,
                     0,
-                    form = searchProductData?.let { AUTO_COMPLETE } ?: CLASSIC,
+                    form = from,
                     isInDetails = isInDetails,
                     productNutrition = productNutrition,
                     searchProductData = searchProductData

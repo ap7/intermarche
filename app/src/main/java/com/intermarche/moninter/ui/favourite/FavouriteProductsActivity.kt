@@ -22,6 +22,7 @@ import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FAVOURITE
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
+import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
@@ -144,6 +145,7 @@ class FavouriteProductsActivity :
     /* *********************************************
      * ViewModel Listeners
      * *********************************************/
+    @Suppress("TooManyFunctions")
     val listener = object : FavouriteProductsViewModel.FavouriteProductsListener {
 
         override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
@@ -151,7 +153,12 @@ class FavouriteProductsActivity :
         }
 
         override fun onRecommendationClick(product: Product) {
-            goTo(RecommendationActivity.createIntent(this@FavouriteProductsActivity, product))
+            goTo(
+                RecommendationActivity.createIntent(
+                    this@FavouriteProductsActivity, product,
+                    screenName = RecommendationScreenTag.SHOPPING_LIST
+                )
+            )
         }
 
         override fun onDeleteProductsError() {

@@ -18,6 +18,7 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.UiConflictCartItem
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
+import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.utils.SwipeDismissCallbacks
@@ -200,7 +201,8 @@ class CheckoutConflictActivity :
             RecommendationActivity.createIntent(
                 this,
                 shoppingCartItem.product,
-                isReplaceScope = true
+                isReplaceScope = true,
+                RecommendationScreenTag.CART
             ),
             REPLACE_REQUEST_CODE
         )

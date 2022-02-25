@@ -39,14 +39,19 @@ class RecommendationActivity :
     companion object {
         private const val PRODUCT_KEY = "product"
         private const val IS_REPLACE_SCOPE_KEY = "is_replace_scope_key"
+        private const val SCREEN_TAG_NAME_KEY = "screen_tag_name_key"
         fun createIntent(
             source: Activity,
             product: Product,
-            isReplaceScope: Boolean = false
+            isReplaceScope: Boolean = false,
+            screenName: RecommendationScreenTag?
         ): Intent {
             return source.intentFor<RecommendationActivity>().apply {
                 putExtra(PRODUCT_KEY, product)
                 putExtra(IS_REPLACE_SCOPE_KEY, isReplaceScope)
+                screenName?.let {
+                    putExtra(SCREEN_TAG_NAME_KEY, screenName)
+                }
             }
         }
     }
@@ -78,6 +83,10 @@ class RecommendationActivity :
         bindings.model = viewModel
         bindings.lifecycleOwner = this
         isReplaceScope = intent.getBooleanExtra(IS_REPLACE_SCOPE_KEY, false)
+        val screenName = (
+            intent.getSerializableExtra(SCREEN_TAG_NAME_KEY) as? RecommendationScreenTag
+            )?.screenName
+            ?: ""
         supportFragmentManager.beginTransaction()
             .replace(
                 R.id.list_recommendation_fragment,
@@ -88,13 +97,17 @@ class RecommendationActivity :
                         ) else RecommendationProductListFragment.newInstance(
                         viewModel.productId
                             ?: "",
-                        PRODUCT_CART, isReplaceScope
+                        PRODUCT_CART,
+                        isReplaceScope,
+                        screenName
                     )
                 } else {
                     RecommendationProductListFragment.newInstance(
                         viewModel.productId
                             ?: "",
-                        PRODUCT, isReplaceScope
+                        PRODUCT,
+                        isReplaceScope,
+                        screenName
                     )
                 }
             )

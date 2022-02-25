@@ -15,17 +15,26 @@ abstract class BaseFragment : Fragment() {
 
     @Inject
     lateinit var tagContext: TagContext
+    lateinit var screenName: String
+    open fun setupScreenName(): String {
+        return this.javaClass.simpleName
+    }
 
     @Inject
     lateinit var highlightUtils: HighlightUtils
     override fun onResume() {
         super.onResume()
+        if (!::screenName.isInitialized) {
+            screenName = setupScreenName()
+        }
         sendScreenTag()
     }
 
     open fun sendScreenTag() {
-        tagManager.tagScreenView(requireContext(), this.javaClass.simpleName)
-        Timber.e("called tagScreenView ${this.javaClass.simpleName}")
+        if (::screenName.isInitialized) {
+            tagManager.tagScreenView(requireContext(), screenName)
+            Timber.e("called tagScreenView ${this.javaClass.simpleName}")
+        }
     }
 
     fun openFormInFragment(formID: String, containerID: Int, screenShot: Bitmap? = null) {

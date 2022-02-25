@@ -5,6 +5,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.ui.productList.BaseViewModelProductList
+import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_BANNER_POSITION
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_REPEAT_AFTER
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
@@ -88,4 +89,6 @@ class ShopCategoryFragment :
         activityViewModel?.filtersFabState?.removeSource(viewModel.filtersFabState)
         activityViewModel?.currentCategoryProductsCount?.removeSource(viewModel.totalProductsCount)
     }
+
+    override val recommendationScreenTag: RecommendationScreenTag = RecommendationScreenTag.SHOP
 }

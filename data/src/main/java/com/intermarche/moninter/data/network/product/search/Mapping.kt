@@ -71,6 +71,7 @@ internal fun ProductsSearchResponseJson.toProductList(
         filters.map { it.toFilter() },
         metadata.resultsPerPage,
         isPresentAlcoholProduct,
+        redirectionShopId,
         luckyCartSearchCategoryId = metadata.categories?.filter {
             it.categoryId != null && it.productCount != null
         }

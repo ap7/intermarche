@@ -10,6 +10,7 @@ data class ProductList(
     val filters: List<Query.Filter>,
     val itemsByPage: Int = 0,
     val containsAlcohol: Boolean,
+    val redirectionShopId: String? = null,
     val luckyCartSearchCategoryId: String? = null
 ) : Iterable<Product> by products {
     val size = products.size

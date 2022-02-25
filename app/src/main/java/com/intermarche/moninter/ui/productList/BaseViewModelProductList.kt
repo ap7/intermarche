@@ -165,7 +165,8 @@ open class BaseViewModelProductList<T>(
                                         totalProductCount = productList.totalCount,
                                         lastPageIndex = productList.lastPageIndex,
                                         containsAlcohol = productList.containsAlcohol,
-                                        totPageCount = productList.totalPageCount
+                                        totPageCount = productList.totalPageCount,
+                                        redirectionShopId = productList.redirectionShopId
                                     )
                                 }
                         }

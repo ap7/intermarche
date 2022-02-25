@@ -472,26 +472,31 @@ class SearchActivity :
                     snackbars.forEach { it.dismiss() }
                     when {
                         state.success -> state.asSuccess().data.let { productList ->
-                            tagContext.updateSearchResult(
-                                totalPageNumber = productList.totPageCount,
-                                totalResult = productList.totalProductCount
-                            )
-                            tagManager.trackScreenCriteo(StoSearchPage)
-                            val selectedFilters =
-                                viewModel.getCurrentSelectedFilters()
-                            tagFilters(selectedFilters)
-                            searchViewManager.setData(
-                                totalItemCount = productList.totalProductCount,
-                                selectedFilters = selectedFilters,
-                                items = productList.products,
-                                recalculatedTotalItemCount = productList.recalculatedTotalItemCount,
+                            productList.redirectionShopId?.let {
+                                goTo(ShopActivity.createIntent(this, shopId = it))
+                                finish()
+                            } ?: kotlin.run {
+                                tagContext.updateSearchResult(
+                                    totalPageNumber = productList.totPageCount,
+                                    totalResult = productList.totalProductCount
+                                )
+                                tagManager.trackScreenCriteo(StoSearchPage)
+                                val selectedFilters =
+                                    viewModel.getCurrentSelectedFilters()
+                                tagFilters(selectedFilters)
+                                searchViewManager.setData(
+                                    totalItemCount = productList.totalProductCount,
+                                    selectedFilters = selectedFilters,
+                                    items = productList.products,
+                                    recalculatedTotalItemCount = productList.recalculatedTotalItemCount,
 //                                                                     When we add it to search, uncomment this line
 //                                                                     containsAlcoholBanner = productList.containsAlcohol ?: false)
-                                containsAlcoholBanner = false
-                            )
-                            tagManager.sendFinishDisplayProductsBySearch()
-                            tagManager.tagScreenView(this, screenName)
-                            manageRetailMedia(selectedFilters)
+                                    containsAlcoholBanner = false
+                                )
+                                tagManager.sendFinishDisplayProductsBySearch()
+                                tagManager.tagScreenView(this, screenName)
+                                manageRetailMedia(selectedFilters)
+                            }
                         }
                         state.error -> {
                             tagContext.updateSearchResult(0, 0)
@@ -750,9 +755,9 @@ class SearchActivity :
         }
     }
 
-    /* *********************************************
-     * Results mode
-     * *********************************************/
+/* *********************************************
+ * Results mode
+ * *********************************************/
 
     private fun setResultsMode(
         currentTerms: String,
@@ -775,9 +780,9 @@ class SearchActivity :
         )
     }
 
-    /* ***************** */
-    /*  Quantity Picker  */
-    /* ***************** */
+/* ***************** */
+/*  Quantity Picker  */
+/* ***************** */
 
     override fun onQuantityItemPicked(
         product: Product,
@@ -841,8 +846,8 @@ class SearchActivity :
     }
 
     /* ***************** */
-    /*    View Manager   */
-    /* ***************** */
+/*    View Manager   */
+/* ***************** */
     override fun onFlashSaleFinished(productId: String) {
         viewModel.removeFlashSaleFromShoppingCart(productId)
     }

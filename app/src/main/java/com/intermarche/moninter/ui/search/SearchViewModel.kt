@@ -98,7 +98,7 @@ class SearchViewModel(
     modeFilter: Mode,
     luckyCartUseCase: LuckyCartUseCase,
     private val retailMediaUseCase: RetailMediaUseCase,
-    val onlinePreferences: OnlinePreferences
+    val onlinePreferences: OnlinePreferences,
 ) : BaseViewModelProductList<Any?>(
     productListRepository = productSearchRepository,
     shoppingCart = shoppingCart,
@@ -116,7 +116,6 @@ class SearchViewModel(
     private val luckyCartDisposable: CompositeDisposable = CompositeDisposable()
     private val _luckyCartAd: MutableLiveData<LuckyCartAd?> = MutableLiveData()
     val luckyCartAd: LiveData<LuckyCartAd?> = _luckyCartAd
-
     private var lucyCartCategorySearchId by Delegates.observable("") { _, _, newValue ->
         if (FeatureFlippingConfig.isLuckyCartSearchEnabled()) {
             if (newValue.isNotBlank()) {

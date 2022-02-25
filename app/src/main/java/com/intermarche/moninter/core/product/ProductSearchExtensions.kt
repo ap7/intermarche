@@ -21,7 +21,8 @@ data class ProductListResult(
     val lastPageIndex: Int,
     val totPageCount: Int,
     val recalculatedTotalItemCount: Int = totalProductCount,
-    val containsAlcohol: Boolean
+    val containsAlcohol: Boolean,
+    val redirectionShopId: String? = null
 )
 
 fun ProductList.addPage(

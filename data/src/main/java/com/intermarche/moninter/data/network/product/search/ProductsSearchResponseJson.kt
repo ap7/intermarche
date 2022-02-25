@@ -11,6 +11,7 @@ data class ProductsSearchResponseJson(
     @SerializedName("produits", alternate = ["results"]) val products: List<ProductJson>,
     @SerializedName("filtres") val filters: List<ProductSearchFilterJson>,
     @SerializedName("isPresentAlcoholProduct") val isPresentAlcoholProduct: Boolean = false,
+    @SerializedName("redirectionShopId") val redirectionShopId: String?
 ) : Parcelable {
     @Parcelize
     data class MetadataJson(

@@ -61,7 +61,8 @@ class TagManagerTest {
             contentSquareTagManager = mock(),
             onlinePreferences = onlinePreferences,
             userProfile = userProfile,
-            retailMediaUseCase = mock()
+            retailMediaUseCase = mock(),
+            pixieTagManager = mock()
         )
     }
 

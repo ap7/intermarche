@@ -84,7 +84,7 @@ class UiCartV2Test {
             2.0,
             "3 produits",
             mock(),
-            UiSubstitution.UiSubstitutionV2(userAcceptsGlobalSubstitution = true)
+            UiSubstitution(userAcceptsGlobalSubstitution = true)
         )
 
         val shoppingCart = mock<ShoppingCart>()
@@ -152,7 +152,7 @@ class UiCartV2Test {
             2.0,
             "3 produits",
             mock(),
-            UiSubstitution.UiSubstitutionV2(true)
+            UiSubstitution(true)
         )
 
         // when

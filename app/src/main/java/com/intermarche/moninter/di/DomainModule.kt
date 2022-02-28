@@ -54,6 +54,7 @@ import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.cart.SubstitutionUseCase
 import com.intermarche.moninter.domain.checkout.DeliveriesRepository
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.InvalidateCacheAfterOrderUseCase
@@ -874,4 +875,11 @@ class DomainModule {
         ordersPlacedRepository: OrdersPlacedRepository,
         userLocalStoreRepository: UserLocalStoreRepository
     ) = ItmOrdersUseCase(userProfile, ordersPlacedRepository, userLocalStoreRepository)
+
+    @Provides
+    @Singleton
+    fun provideSubstitutionUseCase(
+        shoppingCartRepository: ShoppingCartRepository,
+        syncer: ShoppingCartSyncer
+    ) = SubstitutionUseCase(shoppingCartRepository, syncer)
 }

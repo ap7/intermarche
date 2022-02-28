@@ -42,7 +42,6 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.utils.FourUple
 import com.intermarche.moninter.utils.Optional
-import com.intermarche.moninter.utils.SixUple
 import com.intermarche.moninter.utils.isNullOrEmpty
 import com.intermarche.moninter.utils.safeGet
 import io.reactivex.Completable
@@ -117,76 +116,6 @@ class ShoppingCartViewModel(
 
     fun updateCartItmSubstition(accepts: Boolean) {
         shoppingCart.updateCartSubstitution(accepts)
-    }
-
-    private fun mapToCartUi(
-        items: Collection<Item>,
-        universes: List<ProductCategory>,
-        eCommerceStatus: Boolean,
-        preOrderStatus: Optional<PreOrderStatus>,
-        carType: CartType,
-        isAlcoholPresent: Boolean
-    ):
-        SixUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?, Boolean> {
-        uiCartBenefits = getBenefitsFromStatus(preOrderStatus)
-        val animationsList: MutableList<ShopAnimation> = mutableListOf()
-        val preOrderStatusAnimations = preOrderStatus.value?.animations
-        val jackpotAnimations = preOrderStatus.value?.animations?.filter {
-            it.isJackpotGame
-        }
-        val regularAnimations = preOrderStatus.value?.animations?.filter { !it.isJackpotGame }
-        if (!jackpotAnimations.isNullOrEmpty()) {
-            jackpotAnimations?.forEach { shopAnimation ->
-                val consentChecked =
-                    onlinePreferences.isAnimationConsentAccepted(animationId = shopAnimation.id)
-                shopAnimation.consentChecked = consentChecked
-                animationsList.add(shopAnimation)
-            }
-            regularAnimations?.map {
-                animationsList.add(it)
-            }
-        } else {
-            preOrderStatusAnimations?.map {
-                animationsList.add(it)
-            }
-        }
-
-        val animations = ShoppingCartAnimationsViewModel(
-            animationsList,
-            object : ShoppingCartAnimationsListener {
-                override fun onJackpotChecked(checked: Boolean, animation: ShopAnimation) {
-                    Timber.e("onJackpotChecked viewModel $checked")
-                    onlinePreferences.saveConsentAnimation(
-                        animationId = animation.id,
-                        accepted = checked
-                    )
-                    listener?.onJackpotChecked(checked, animation)
-                }
-
-                override fun onGotoShop(shopId: String) {
-                    listener?.onGotoShop(shopId)
-                }
-
-                override fun onGotoUrl(url: String) {
-                    listener?.onGotoUrl(url)
-                }
-            }
-        )
-
-        return SixUple(
-            items.toUiCart(
-                locale,
-                currency,
-                androidResources,
-                totalPrice = if (carType == ITM) shoppingCart.totalPriceItm else shoppingCart.totalPriceMkp,
-                isUserSignedIn = isUserSignedIn
-            ),
-            universes,
-            eCommerceStatus,
-            uiCartBenefits,
-            animations,
-            isAlcoholPresent
-        )
     }
 
     fun observeShoppingCart(): Observable<Triple<Boolean, Boolean, Map<String, FourUple<UiCartV2, List<ProductCategory>, UiCartBenefits?, ShoppingCartAnimationsViewModel?>>>> {

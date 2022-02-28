@@ -1134,10 +1134,8 @@
     <string name="shopping_cart_footer_validate_action">@string/validate</string>
     <string name="shopping_cart_list_header_available">%1$s (%2$d)</string>
     <string name="shopping_cart_list_header_unavailable">Produits indisponibles (%d)</string>
-    <string name="shopping_cart_list_accepts_substitution_legacy">J\'autorise le remplacement (%d)</string>
-    <string name="shopping_cart_list_accepts_substitution">Vous bénéficiez par défaut de notre service de remplacement de produits. </string>
-    <string name="shopping_cart_list_refuses_substitution_legacy">Je n\'autorise pas le remplacement</string>
-    <string name="shopping_cart_list_refuses_substitution">Vous avez désactivé le service de remplacement de produits.</string>
+    <string name="shopping_cart_list_accepts_substitution">Vous bénéficiez par défaut de notre service de remplacement de produits.</string>
+    <string name="shopping_cart_list_refuses_substitution">Vous avez désactivé le service de remplacement de produits.\nVous conservez toutefois la possibilité d’autoriser le remplacement au cas par cas.</string>
     <string name="shopping_cart_list_not_availble_substitution">Aucun produit n\'est remplaçable</string>
     <string name="shopping_cart_list_update_substitution">@string/modify</string>
     <string name="shopping_cart_list_unavailable_message">Ce produit n\'est plus disponible</string>

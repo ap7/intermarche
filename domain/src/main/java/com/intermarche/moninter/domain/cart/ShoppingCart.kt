@@ -368,19 +368,6 @@ class ShoppingCart(
         }
     }
 
-    fun updateSubstitutionStatus(
-        productsIdToSubstitutionStatus: List<Pair<String, Boolean>>,
-        onSuccess: (() -> Unit)?
-    ) {
-        productsIdToSubstitutionStatus.forEachIndexed { index, pair ->
-            shoppingCartRepository.get(pair.first, null)?.let { item ->
-                shoppingCartRepository.updateSubstitution(item.product, pair.second, onSuccess = {
-                    if (index == (productsIdToSubstitutionStatus.size - 1)) onSuccess?.invoke()
-                })
-            }
-        }
-    }
-
     @SuppressLint("CheckResult")
     fun syncCart(observer: CompletableObserver? = null) {
         if (syncer.valorizationNeeded.value == true || observer != null) {

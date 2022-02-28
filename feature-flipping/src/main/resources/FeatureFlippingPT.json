@@ -325,12 +325,6 @@
       "isEnabled": false
     },
     {
-      "id": "tech_substitution_v2",
-      "name": "Substitution v2",
-      "description": "",
-      "isEnabled": false
-    },
-    {
       "id": "too_good_to_go",
       "name": "Too good to go",
       "description": "",

@@ -25,7 +25,7 @@
         android:layout_marginTop="@dimen/value_16dp"
         android:layout_marginBottom="@dimen/value_16dp"
         android:fontFamily="@font/opensans_bold"
-        android:paddingHorizontal="@dimen/value_16dp"
+        android:paddingStart="@dimen/value_16dp"
         android:textSize="@dimen/value_11sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/shopping_cart_list_substitution_update_button"

@@ -64,6 +64,7 @@ import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.cart.SubstitutionUseCase
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
@@ -985,12 +986,14 @@ class AppModule(private val application: Application) {
     fun provideSubstitutionViewModelFactory(
         resources: AndroidResources,
         shoppingCart: ShoppingCart,
-        productCategoryRepository: ProductCategoryRepository
+        productCategoryRepository: ProductCategoryRepository,
+        substitutionUseCase: SubstitutionUseCase
     ): SubstitutionViewModelFactory {
         return SubstitutionViewModelFactory(
             resources = resources,
             shoppingCart = shoppingCart,
-            productCategoryRepository = productCategoryRepository
+            productCategoryRepository = productCategoryRepository,
+            substitutionUseCase = substitutionUseCase
         )
     }
 

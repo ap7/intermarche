@@ -131,8 +131,8 @@ abstract class BaseFilledCartView(
 
             return when {
                 oldItem is Header && newItem is Header -> oldItem.id == newItem.id
-                oldItem is UiSubstitution.UiSubstitutionV2 && newItem is UiSubstitution.UiSubstitutionV2 -> newItem.userAcceptsGlobalSubstitution == oldItem.userAcceptsGlobalSubstitution
-                oldItem is UiSubstitution.UiSubstitutionLegacy && newItem is UiSubstitution.UiSubstitutionLegacy -> true
+                oldItem is UiSubstitution && newItem is UiSubstitution ->
+                    newItem.userAcceptsGlobalSubstitution == oldItem.userAcceptsGlobalSubstitution
                 oldItem is UiCartItem && newItem is UiCartItem -> oldItem.id == newItem.id
                 oldItem is UiCartBenefits && newItem is UiCartBenefits -> true
                 oldItem is DatabindingMixedDelegateItem && newItem is DatabindingMixedDelegateItem -> true

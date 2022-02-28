@@ -10,6 +10,7 @@ import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import androidx.recyclerview.widget.DividerItemDecoration
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
@@ -19,19 +20,19 @@ import com.intermarche.moninter.core.decoratePrice
 import com.intermarche.moninter.core.decoratePriceBeforeDiscount
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
+import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.SubstitutionUseCase
 import com.intermarche.moninter.domain.cart.isSubstituteAll
 import com.intermarche.moninter.domain.cart.substitutables
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
-import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
@@ -51,13 +52,20 @@ import io.reactivex.rxkotlin.Observables
 import io.reactivex.rxkotlin.plusAssign
 import java.util.Currency
 import java.util.Locale
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 
 class SubstitutionViewModel(
     private val resources: AndroidResources,
     private val shoppingCart: ShoppingCart,
     private val productCategoryRepository: ProductCategoryRepository,
-    private val locale: Locale = countryLocale
+    private val substitutionUseCase: SubstitutionUseCase,
+    private val locale: Locale = countryLocale,
+    @BackgroundDispatcher
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel(), LifecycleObserver {
 
     private val compositeDisposable = CompositeDisposable()
@@ -69,6 +77,8 @@ class SubstitutionViewModel(
     val emptyStateViewModel = ObservableField<EmptyStateViewModel>()
 
     private val isSubstituteAll = ObservableBoolean()
+
+    val isLoading = ObservableBoolean(false)
 
     private val _onSustitutionSyncEnd: MutableLiveData<Boolean> = MutableLiveData()
     val onSustitutionSyncEnd: LiveData<Boolean> = _onSustitutionSyncEnd
@@ -138,7 +148,7 @@ class SubstitutionViewModel(
                                 )
                             )
                         )
-                        addAll(it.toProductViewModel(headerViewModel.isAuthorisedToReplacedOn))
+                        addAll(it.toProductViewModel())
                     }
                 }
             }.apply {
@@ -152,7 +162,7 @@ class SubstitutionViewModel(
                                 )
                             )
                         )
-                        addAll(productsWithoutUniverses.toProductViewModel(headerViewModel.isAuthorisedToReplacedOn))
+                        addAll(productsWithoutUniverses.toProductViewModel())
                     }
                 }
             }
@@ -160,47 +170,26 @@ class SubstitutionViewModel(
         }
     }
 
-    fun saveSubstitutionStatus(tagProductsSubstitution: ((Pair<Int, Int>) -> Unit)) {
-        val lastStatusOfCartSubstitution = shoppingCart.isCartSubtitutionAccepted().safeGet()
-            ?: true
-        val newStatusOfCartSubstitution = headerViewModel.isAuthorisedToReplacedOn.get()
+    fun saveSubstitutionStatus(tagProductsSubstitution: (Pair<Int, Int>) -> Unit) {
+        isLoading.set(true)
+        compositeDisposable.clear()
 
-        if (lastStatusOfCartSubstitution == newStatusOfCartSubstitution) {
+        viewModelScope.launch(backgroundDispatcher) {
+            val substitutionStates =
+                viewModels.filterIsInstance<SubstitutableProductViewModel>()
+                    .filter { it.isSubstitutable }
+                    .map { it.cartItem.product to it.isChecked.get() }.toMap()
 
-            if (lastStatusOfCartSubstitution) {
-                syncProductsSubstition(tagProductsSubstitution)
-            } else {
-                _onSustitutionSyncEnd.value = true
-            }
-        } else {
-            if (newStatusOfCartSubstitution) {
-                shoppingCart.updateCartSubstitution(newStatusOfCartSubstitution, false)
-                syncProductsSubstition(tagProductsSubstitution)
-            } else {
-                shoppingCart.updateCartSubstitution(newStatusOfCartSubstitution, true)
-                _onSustitutionSyncEnd.value = true
-            }
-        }
-    }
+            substitutionUseCase.updateSubstitutionStatuses(
+                headerViewModel.isAuthorisedToReplacedOn.get(),
+                substitutionStates
+            )
 
-    private fun syncProductsSubstition(tagProductsSubstitution: ((Pair<Int, Int>) -> Unit)) {
-        val substitutableProductViewModels =
-            viewModels.filterIsInstance<SubstitutableProductViewModel>()
-                .filter { it.isSubstitutable }
-        if (substitutableProductViewModels.isEmpty()) {
-            _onSustitutionSyncEnd.value = true
-        } else {
-            val productsSubstitutionStatus = substitutableProductViewModels.map {
-                Pair(it.cartItem.product.getIdProduct(), it.isChecked.get())
-            }
-            shoppingCart.updateSubstitutionStatus(productsSubstitutionStatus) {
+            withContext(Dispatchers.Main) {
                 tagProductsSubstitution.invoke(
-                    Pair(
-                        substitutableProductViewModels.count { it.isChecked.get() },
-                        substitutableProductViewModels.size
-                    )
+                    substitutionStates.count { (_, substitutable) -> substitutable }
+                        to substitutionStates.size
                 )
-                shoppingCart.syncCart()
                 _onSustitutionSyncEnd.value = true
             }
         }
@@ -220,21 +209,16 @@ class SubstitutionViewModel(
         )
     }
 
-    private fun List<Item>.toProductViewModel(susbtitionCart: ObservableBoolean): List<SubstitutableProductViewModel> {
+    private fun List<Item>.toProductViewModel(): List<SubstitutableProductViewModel> {
         return this.map {
             SubstitutableProductViewModel(
                 cartItem = it,
                 locale = locale,
                 currency = currency,
                 resources = resources,
-                isSustitutionEnabled = susbtitionCart,
                 onCheckChange = {
                     val countChecked = viewModels.filterIsInstance<SubstitutableProductViewModel>()
                         .count { it.isSubstitutable && it.isChecked.get() }
-                    val isAllChecked = viewModels.filterIsInstance<SubstitutableProductViewModel>()
-                        .filter { it.isSubstitutable }
-                        .all { it.isSubstitutable && it.isChecked.get() }
-                    headerViewModel.isSubstituteAll.set(isAllChecked)
                     headerViewModel.updateProductNumber(countChecked)
                 }
             )
@@ -285,19 +269,16 @@ class SubstitutionViewModel(
 
 class SubstitutionHeaderViewModel(
     val isSubstituteAll: ObservableBoolean,
-    private val initialAcceptedSubstationCount: Int,
+    initialAcceptedSubstationCount: Int,
     val hasSubstitutableProduct: Boolean,
     private val resources: AndroidResources,
     private val onSubstituteAllClicked: (Boolean) -> Unit,
-    override val layout: Int = R.layout.substitution_header_item,
-    private val isCartSubstitutionEnabled: Boolean,
-    override val variable: Int = BR.model
+    isCartSubstitutionEnabled: Boolean,
 ) : AutobindedViewModel {
+    override val layout: Int = R.layout.substitution_header_item
+    override val variable: Int = BR.model
 
-    val isAuthorisedToReplacedOn =
-        ObservableBoolean(if (!FeatureFlippingConfig.isSubstitutionV2Enabled()) true else isCartSubstitutionEnabled)
-    val isAuthorisedToReplacedVisible = FeatureFlippingConfig.isSubstitutionV2Enabled()
-
+    val isAuthorisedToReplacedOn = ObservableBoolean(isCartSubstitutionEnabled)
     init {
         isAuthorisedToReplacedOn.addOnPropertyChangedCallback(object :
                 Observable.OnPropertyChangedCallback() {
@@ -341,7 +322,6 @@ class SubstitutionHeaderViewModel(
 class SubstitutableProductViewModel(
     val cartItem: Item,
     val onCheckChange: () -> Unit,
-    val isSustitutionEnabled: ObservableBoolean = ObservableBoolean(true),
     locale: Locale,
     currency: Currency,
     resources: AndroidResources,
@@ -387,7 +367,7 @@ class SubstitutableProductViewModel(
     }
 
     fun onProductClick() {
-        if (!isSubstitutable || !isSustitutionEnabled.get()) return
+        if (!isSubstitutable) return
         isChecked.set(!isChecked.get())
         onCheckClick()
     }
@@ -400,11 +380,13 @@ class SubstitutableProductViewModel(
 class SubstitutionViewModelFactory(
     private val resources: AndroidResources,
     private val shoppingCart: ShoppingCart,
-    private val productCategoryRepository: ProductCategoryRepository
+    private val productCategoryRepository: ProductCategoryRepository,
+    private val substitutionUseCase: SubstitutionUseCase
 ) {
     fun supply() = SubstitutionViewModel(
         resources = resources,
         shoppingCart = shoppingCart,
-        productCategoryRepository = productCategoryRepository
+        productCategoryRepository = productCategoryRepository,
+        substitutionUseCase = substitutionUseCase
     )
 }

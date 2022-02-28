@@ -8,6 +8,7 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.SubstitutionUseCase
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -15,18 +16,19 @@ import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.utils.Optional
-import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
-import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import io.reactivex.Observable
 import java.util.Locale
+import kotlinx.coroutines.test.TestCoroutineDispatcher
+import kotlinx.coroutines.test.runBlockingTest
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
+import org.mockito.Mockito.anyBoolean
 import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
@@ -53,8 +55,13 @@ class SubstitutionViewModelTest {
     private val context = RuntimeEnvironment.application
 
     @Mock
+    private lateinit var substitutionUseCase: SubstitutionUseCase
+
+    @Mock
     lateinit var shoppingCart: ShoppingCart
     private val product = Data().domain.product
+
+    private val testDispatcher = TestCoroutineDispatcher()
 
     @Before
     fun before() {
@@ -107,7 +114,9 @@ class SubstitutionViewModelTest {
             resources = resources,
             shoppingCart = shoppingCart,
             productCategoryRepository = productCategoryRepository,
-            locale = locale
+            locale = locale,
+            substitutionUseCase = substitutionUseCase,
+            backgroundDispatcher = testDispatcher
         )
         viewModel.observeShoppingCart()
 
@@ -167,7 +176,9 @@ class SubstitutionViewModelTest {
 
             shoppingCart = shoppingCart,
             productCategoryRepository = productCategoryRepository,
-            locale = locale
+            locale = locale,
+            substitutionUseCase = substitutionUseCase,
+            backgroundDispatcher = testDispatcher
         )
         viewModel.observeShoppingCart()
 
@@ -199,10 +210,11 @@ class SubstitutionViewModelTest {
         // when
         val viewModel = SubstitutionViewModel(
             resources = resources,
-
             shoppingCart = shoppingCart,
             productCategoryRepository = productCategoryRepository,
-            locale = locale
+            locale = locale,
+            substitutionUseCase = substitutionUseCase,
+            backgroundDispatcher = testDispatcher
         )
         viewModel.observeShoppingCart()
 
@@ -250,7 +262,9 @@ class SubstitutionViewModelTest {
             resources = resources,
             shoppingCart = shoppingCart,
             productCategoryRepository = productCategoryRepository,
-            locale = locale
+            locale = locale,
+            substitutionUseCase = substitutionUseCase,
+            backgroundDispatcher = testDispatcher
         )
         viewModel.observeShoppingCart()
 
@@ -294,7 +308,9 @@ class SubstitutionViewModelTest {
 
             shoppingCart = shoppingCart,
             productCategoryRepository = productCategoryRepository,
-            locale = locale
+            locale = locale,
+            substitutionUseCase = substitutionUseCase,
+            backgroundDispatcher = testDispatcher
         )
         viewModel.observeShoppingCart()
 
@@ -338,7 +354,9 @@ class SubstitutionViewModelTest {
 
             shoppingCart = shoppingCart,
             productCategoryRepository = productCategoryRepository,
-            locale = locale
+            locale = locale,
+            substitutionUseCase = substitutionUseCase,
+            backgroundDispatcher = testDispatcher
         )
         viewModel.observeShoppingCart()
         // then
@@ -388,7 +406,9 @@ class SubstitutionViewModelTest {
 
             shoppingCart = shoppingCart,
             productCategoryRepository = productCategoryRepository,
-            locale = locale
+            locale = locale,
+            substitutionUseCase = substitutionUseCase,
+            backgroundDispatcher = testDispatcher
         )
         viewModel.observeShoppingCart()
 
@@ -438,7 +458,9 @@ class SubstitutionViewModelTest {
 
             shoppingCart = shoppingCart,
             productCategoryRepository = productCategoryRepository,
-            locale = locale
+            locale = locale,
+            substitutionUseCase = substitutionUseCase,
+            backgroundDispatcher = testDispatcher
         )
         viewModel.observeShoppingCart()
 
@@ -515,7 +537,9 @@ class SubstitutionViewModelTest {
             resources = resources,
             shoppingCart = shoppingCart,
             productCategoryRepository = productCategoryRepository,
-            locale = locale
+            locale = locale,
+            substitutionUseCase = substitutionUseCase,
+            backgroundDispatcher = testDispatcher
         )
         viewModel.observeShoppingCart()
 
@@ -576,7 +600,9 @@ class SubstitutionViewModelTest {
 
             shoppingCart = shoppingCart,
             productCategoryRepository = productCategoryRepository,
-            locale = locale
+            locale = locale,
+            substitutionUseCase = substitutionUseCase,
+            backgroundDispatcher = testDispatcher
         )
         viewModel.observeShoppingCart()
 
@@ -606,7 +632,9 @@ class SubstitutionViewModelTest {
 
             shoppingCart = shoppingCart,
             productCategoryRepository = productCategoryRepository,
-            locale = locale
+            locale = locale,
+            substitutionUseCase = substitutionUseCase,
+            backgroundDispatcher = testDispatcher
         )
         viewModel.observeShoppingCart()
 
@@ -635,7 +663,9 @@ class SubstitutionViewModelTest {
 
             shoppingCart = shoppingCart,
             productCategoryRepository = productCategoryRepository,
-            locale = locale
+            locale = locale,
+            substitutionUseCase = substitutionUseCase,
+            backgroundDispatcher = testDispatcher
         )
         viewModel.observeShoppingCart()
 
@@ -668,7 +698,9 @@ class SubstitutionViewModelTest {
 
             shoppingCart = shoppingCart,
             productCategoryRepository = productCategoryRepository,
-            locale = locale
+            locale = locale,
+            substitutionUseCase = substitutionUseCase,
+            backgroundDispatcher = testDispatcher
         )
         viewModel.observeShoppingCart()
 
@@ -722,7 +754,9 @@ class SubstitutionViewModelTest {
 
             shoppingCart = shoppingCart,
             productCategoryRepository = productCategoryRepository,
-            locale = locale
+            locale = locale,
+            substitutionUseCase = substitutionUseCase,
+            backgroundDispatcher = testDispatcher
         )
         viewModel.observeShoppingCart()
 
@@ -778,7 +812,9 @@ class SubstitutionViewModelTest {
 
             shoppingCart = shoppingCart,
             productCategoryRepository = productCategoryRepository,
-            locale = locale
+            locale = locale,
+            substitutionUseCase = substitutionUseCase,
+            backgroundDispatcher = testDispatcher
         )
         viewModel.observeShoppingCart()
 
@@ -795,7 +831,7 @@ class SubstitutionViewModelTest {
     }
 
     @Test
-    fun should_saving_substitution_update_all_substitutable_states() {
+    fun should_saving_substitution_update_all_substitutable_states() = runBlockingTest {
         // given
         val product1 = product.copy(itemId = "1", isSubstitutable = true)
         val product2 = product.copy(itemId = "2", isSubstitutable = true)
@@ -834,74 +870,26 @@ class SubstitutionViewModelTest {
 
             shoppingCart = shoppingCart,
             productCategoryRepository = productCategoryRepository,
-            locale = locale
+            locale = locale,
+            substitutionUseCase = substitutionUseCase,
+            backgroundDispatcher = testDispatcher
         )
         viewModel.observeShoppingCart()
 
         (viewModel.viewModels[4] as SubstitutableProductViewModel).onProductClick()
         (viewModel.viewModels[3] as SubstitutableProductViewModel).onProductClick()
 
-        val expected = listOf(product1.itemId!! to true, product2.itemId!! to false, product3.itemId!! to false, product4.itemId!! to true)
+        val expected = mapOf(
+            product1 to true,
+            product2 to false,
+            product3 to false,
+            product4 to true
+        )
 
         // when
         viewModel.saveSubstitutionStatus {}
         // then
-        verify(shoppingCart).updateSubstitutionStatus(eq(expected), any())
-    }
-
-    @Test
-    fun should_saving_substitution_send_only_cart_substituion_not_product_when_change_cart_substitution_off() {
-        // given
-        val product1 = product.copy(idProduit = "1", isSubstitutable = true)
-        val product2 = product.copy(idProduit = "2", isSubstitutable = true)
-        val product3 = product.copy(idProduit = "3", isSubstitutable = true)
-        val product4 = product.copy(idProduit = "4", isSubstitutable = true)
-
-        val item1 = Item(
-            product = product1,
-            quantityIncrementCount = 1,
-            acceptsSubstitution = true,
-            isSynced = true
-        )
-        val item2 = Item(
-            product = product2,
-            quantityIncrementCount = 1,
-            acceptsSubstitution = true,
-            isSynced = true
-        )
-        val item3 = Item(
-            product = product3,
-            quantityIncrementCount = 1,
-            acceptsSubstitution = true,
-            isSynced = true
-        )
-        val item4 = Item(
-            product = product4,
-            quantityIncrementCount = 1,
-            acceptsSubstitution = true,
-            isSynced = true
-        )
-
-        givenCart((listOf(item1, item2, item3, item4)))
-
-        val viewModel = SubstitutionViewModel(
-            resources = resources,
-            shoppingCart = shoppingCart,
-            productCategoryRepository = productCategoryRepository,
-            locale = locale
-        )
-        viewModel.observeShoppingCart()
-
-        (viewModel.viewModels[4] as SubstitutableProductViewModel).onProductClick()
-        (viewModel.viewModels[3] as SubstitutableProductViewModel).onProductClick()
-        viewModel.headerViewModel.isAuthorisedToReplacedOn.set(false)
-
-        // when
-        viewModel.saveSubstitutionStatus {}
-        // then
-
-        verify(shoppingCart, once()).updateCartSubstitution(false)
-        verify(shoppingCart, never()).updateSubstitutionStatus(any(), any())
+        verify(substitutionUseCase, once()).updateSubstitutionStatuses(anyBoolean(), eq(expected))
     }
 
     /* *********************************************

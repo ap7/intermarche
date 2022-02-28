@@ -173,7 +173,7 @@ class FilledCartView(
 
                     // Substitution
                     if (data.sellerId == ITM_SELLER_ID) {
-                        (data.uiShoppingCart.uiSubstitution as? UiSubstitution.UiSubstitutionV2)
+                        (data.uiShoppingCart.uiSubstitution)
                             ?.let {
                                 result.add(it)
                             }
@@ -241,13 +241,13 @@ class FilledCartView(
 class SubstitutionView(
     override val view: View,
     private val onUpdateRequested: () -> Unit
-) : ViewHolderDelegate<UiSubstitution.UiSubstitutionV2> {
+) : ViewHolderDelegate<UiSubstitution> {
 
     private val labelView = view.findViewById<TextView>(R.id.shopping_cart_list_substitution_label)
     private val updateButton =
         view.findViewById<Button>(R.id.shopping_cart_list_substitution_update_button)
 
-    override fun bindItem(item: UiSubstitution.UiSubstitutionV2) {
+    override fun bindItem(item: UiSubstitution) {
         if (item.userAcceptsGlobalSubstitution) {
             labelView.wording =
                 view.context.getString(R.string.shopping_cart_list_accepts_substitution)

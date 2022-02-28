@@ -12,7 +12,6 @@ import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Collector
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.domain.cart.substitutables
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.getBenefit
 import com.intermarche.moninter.domain.product.isAvailable
@@ -161,56 +160,13 @@ fun BenefitItemView.collectorImageVisibility() = this.collectorPictoUrl?.let {
     }
 } ?: false
 
-sealed class UiSubstitution {
-    data class UiSubstitutionV2(val userAcceptsGlobalSubstitution: Boolean) : MixedDelegate.Item,
-        UiSubstitution() {
-        override val viewType = R.id.type_shopping_cart_substitution
-    }
-
-    data class UiSubstitutionLegacy(
-        val hasASubstitutableItem: Boolean,
-        val numberOfChosenItems: Int,
-        val containsAvailableItems: Boolean = false
-    ) : MixedDelegate.Item, UiSubstitution() {
-        val isAvailable = numberOfChosenItems > 0
-        override val viewType = R.id.type_shopping_cart_substitution_legacy
-    }
+data class UiSubstitution(val userAcceptsGlobalSubstitution: Boolean) : MixedDelegate.Item {
+    override val viewType = R.id.type_shopping_cart_substitution
 }
 
 /* ***************** */
 /*      Mapping      */
 /* ***************** */
-
-fun Collection<Item>.toUiCart(
-    locale: Locale,
-    currency: Currency,
-    resources: AndroidResources,
-    totalPrice: Double,
-    isUserSignedIn: Boolean
-): UiCart {
-    val hasASubstitutableItem = this.substitutables.count() > 0
-    val numberOfChosenItems = this.substitutables.count { it.acceptsSubstitution }
-    val containsAvailableItems = this.any { it.product.isAvailable }
-    val uiSubstitution = if (isUserSignedIn) UiSubstitution.UiSubstitutionLegacy(
-        hasASubstitutableItem,
-        numberOfChosenItems,
-        containsAvailableItems
-    ) else null
-    val sizeUnavailableItems = this.filter {
-        !it.product.isAvailable
-    }.size
-    val countItem = if ((size - sizeUnavailableItems) < 0) 0 else size - sizeUnavailableItems
-    return UiCart(
-        price = PriceFormatter.format(locale, currency, totalPrice),
-        itemCount = resources.getPluralString(
-            R.plurals.shopping_cart_item_count,
-            countItem,
-            countItem
-        ),
-        items = map { it.toUiCartItem(locale, currency, resources) },
-        uiSubstitution = uiSubstitution
-    )
-}
 
 fun Collection<Item>.toUiCartV2(
     sellerName: String,
@@ -223,7 +179,7 @@ fun Collection<Item>.toUiCartV2(
     cartAcceptsSubstationOptional: Optional<Boolean>
 ): UiCartV2 {
     val uiSubstitution =
-        if (isUserSignedIn && cartAcceptsSubstationOptional.isPresent) UiSubstitution.UiSubstitutionV2(
+        if (isUserSignedIn && cartAcceptsSubstationOptional.isPresent) UiSubstitution(
             cartAcceptsSubstationOptional.get()
         ) else null
     val sizeUnavailableItems = this.filter {

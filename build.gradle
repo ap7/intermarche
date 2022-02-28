@@ -181,6 +181,8 @@ allprojects {
             url 'https://storage.googleapis.com/download.flutter.io'
         }
 
+        maven { url "https://acdn.adnxs.com/mobile/pixiesdk/android/maven/" }
+
         def nexusUsernameLocal = getLocalVariable('NEXUS_CREDENTIALS_USR')
         def nexusPasswordLocal = getLocalVariable('NEXUS_CREDENTIALS_PSW')
         def nexusUsernameEnv = getEnvVariable('NEXUS_CREDENTIALS_USR')
@@ -197,7 +199,6 @@ allprojects {
                     password = nexusPasswordLocal
                 }
             }
-            maven { url "https://acdn.adnxs.com/mobile/pixiesdk/android/maven/" }
         } else if (nexusUsernameEnv != null && nexusPasswordEnv != null) {
             maven {
                 url "http://nexus.red.mousquetaires.com/repository/red-public/"

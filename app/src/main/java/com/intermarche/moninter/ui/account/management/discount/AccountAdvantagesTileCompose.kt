@@ -50,6 +50,14 @@ fun AdvantagesGridTiles(type: AdvantageTileTypeUI, listenerFidelity: (FidelityAc
                 }
             )
         }
+        is AdvantageTileTypeUI.CustomOffers -> {
+            AccountAdvantageTile(
+                customOffersTile(type),
+                Modifier.clickable {
+                    listenerFidelity.invoke(FidelityActions.CustomOffersLink)
+                }
+            )
+        }
     }
 }
 
@@ -127,6 +135,33 @@ private fun voucherTile(
             ),
             "",
             R.drawable.ic_tile_vouchers
+        )
+    }
+}
+
+@Composable
+private fun customOffersTile(
+    type: AdvantageTileTypeUI.CustomOffers
+): AccountTileData {
+    return type.data?.let {
+        AccountTileData(
+            quantityStringResource(
+                R.plurals.advantages_tiles_custom_offers,
+                it.nbOffers,
+                it.nbOffers
+            ),
+            "",
+            R.drawable.ic_tile_custom_offers
+        )
+    } ?: run {
+        AccountTileData(
+            quantityStringResource(
+                R.plurals.advantages_tiles_custom_offers,
+                0,
+                0
+            ),
+            "",
+            R.drawable.ic_tile_custom_offers
         )
     }
 }

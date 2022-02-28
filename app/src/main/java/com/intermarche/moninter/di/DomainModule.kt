@@ -850,12 +850,14 @@ class DomainModule {
     fun provideAccountAdvantagesUseCase(
         loyaltyRepository: LoyaltyRepository,
         couponsInteractor: GetUserCouponsInteractor,
+        userVouchers: GetUserVouchersInteractor,
         userProfile: UserProfile,
         accountService: AccountService,
         now: Now
     ) = AccountAdvantagesUseCase(
         loyaltyRepository,
         couponsInteractor,
+        userVouchers,
         userProfile,
         accountService,
         now

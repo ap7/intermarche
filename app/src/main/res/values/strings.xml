@@ -563,6 +563,10 @@
         <item quantity="one">Dont %1$s bon à utiliser avant le %2$s</item>
         <item quantity="other">Dont %1$s bons à utiliser avant le %2$s</item>
     </plurals>
+    <plurals name="advantages_tiles_custom_offers">
+        <item quantity="one">%d offre personnalisée</item>
+        <item quantity="other">%d offres personnalisées</item>
+    </plurals>
 
 
     <string name="loyalty_state_waiting_association_title">Association de votre carte en cours</string>

@@ -74,6 +74,11 @@ class AccountAdvantagesViewModel(
         if (FeatureFlippingConfig.isCardBaEnabled()) {
             listTiles.add(AdvantageTileTypeUI.Vouchers(tilesDataHolder.vouchers))
         }
+        if (FeatureFlippingConfig.isCardMesOffresPersonnaliseesEnabled() &&
+            loyaltyStatus.value is LoyaltyStatus.Card
+        ) {
+            listTiles.add(AdvantageTileTypeUI.CustomOffers(tilesDataHolder.customOffers))
+        }
         listAdvantagesTiles.value = listTiles.toList()
     }
 
@@ -84,15 +89,38 @@ class AccountAdvantagesViewModel(
             .subscribe({ status ->
                 loyaltyStatus.value = status
                 if (status is LoyaltyStatus.Card) {
-                    getLoyaltyInfos(status.account)
-                    if (FeatureFlippingConfig.isCardVignettesEnabled()) {
-                        getStickers()
-                    }
+                    getLoyaltyRelatedInfos(status)
                 }
             }, {
                 loyaltyStatus.value = LoyaltyStatus.None
                 Timber.e("Error while fetching loyalty status")
             })
+    }
+
+    private fun getLoyaltyRelatedInfos(status: LoyaltyStatus.Card) {
+        getLoyaltyInfos(status.account)
+        if (FeatureFlippingConfig.isCardVignettesEnabled()) {
+            getStickers()
+        }
+        if (FeatureFlippingConfig.isCardMesOffresPersonnaliseesEnabled()) {
+            getCustomOffers()
+        }
+    }
+
+    private fun getCustomOffers() {
+        compositeDisposable += useCase
+            .getUserVoucherNumber()
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe(
+                {
+                    tilesDataHolder.customOffers = CustomOffersInfosUIData(it)
+                    updateTiles()
+                },
+                {
+                    Timber.e("Error while fetching custom offers")
+                }
+            )
     }
 
     private fun getLoyaltyInfos(account: Account) {
@@ -218,7 +246,7 @@ class AccountAdvantagesViewModel(
                 tilesDataHolder.stickers = it
                 updateTiles()
             }, {
-                Timber.e("Error while fetching loyalty infos")
+                Timber.e("Error while fetching stickers")
             })
     }
 
@@ -305,12 +333,16 @@ data class VouchersTileUIData(
     val endDateVoucherQuantity: Int = 0
 )
 
+data class CustomOffersInfosUIData(val nbOffers: Int)
+
 sealed class AdvantageTileTypeUI {
     class Stickers(var data: StickersInfosUIData? = null) : AdvantageTileTypeUI()
     class Vouchers(var data: VouchersTileUIData? = null) : AdvantageTileTypeUI()
+    class CustomOffers(var data: CustomOffersInfosUIData? = null) : AdvantageTileTypeUI()
 }
 
 data class AdvantageTiles(
     var stickers: StickersInfosUIData? = null,
-    var vouchers: VouchersTileUIData? = null
+    var vouchers: VouchersTileUIData? = null,
+    var customOffers: CustomOffersInfosUIData? = null
 )

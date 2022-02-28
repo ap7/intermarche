@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.toLoyaltyIdentifiers
+import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Maybe
@@ -16,6 +17,7 @@ import org.threeten.bp.ZonedDateTime
 class AccountAdvantagesUseCase(
     private val loyaltyRepository: LoyaltyRepository,
     private val couponsInteractor: GetUserCouponsInteractor,
+    private val userVouchers: GetUserVouchersInteractor,
     private val userProfile: UserProfile,
     private val accountService: AccountService,
     private val now: Now
@@ -91,6 +93,10 @@ class AccountAdvantagesUseCase(
         return Single.fromCallable {
             userProfile.getAccount()?.fullName ?: ""
         }
+    }
+
+    fun getUserVoucherNumber(): Single<Int> {
+        return userVouchers.getUserVouchers(true).map { it.available.size }
     }
 }
 

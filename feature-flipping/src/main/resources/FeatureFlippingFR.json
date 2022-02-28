@@ -357,6 +357,11 @@
       "id": "card_ba",
       "name": "Card BA",
       "isEnabled": true
+    },
+    {
+      "id": "card_mes_offres_personnalisees",
+      "name": "Card Mes offres personnalisées",
+      "isEnabled": true
     }
   ]
 }

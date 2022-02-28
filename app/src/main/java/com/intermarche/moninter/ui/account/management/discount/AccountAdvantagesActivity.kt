@@ -12,6 +12,7 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
+import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.splash.view.SplashFidHelperActivity
 import com.intermarche.moninter.ui.stickers.StickersActivity
@@ -97,6 +98,12 @@ sealed class FidelityActions {
     object VouchersLink : FidelityActions() {
         override fun action(activity: Activity) {
             activity.goTo(AccountDiscountsActivityLegacy.createIntent(activity))
+        }
+    }
+
+    object CustomOffersLink : FidelityActions() {
+        override fun action(activity: Activity) {
+            activity.goTo(DownloadableVouchersActivity.createIntent(activity, false))
         }
     }
 }

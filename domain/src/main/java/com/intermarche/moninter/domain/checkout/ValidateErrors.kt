@@ -1,6 +1,10 @@
 package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.BadRequestException
+import com.intermarche.moninter.domain.BusinessException
+import com.intermarche.moninter.domain.ServiceNotFoundException
+import com.intermarche.moninter.domain.UnauthorizedException
+import com.intermarche.moninter.domain.UnavailableServiceException
 import java.lang.IllegalArgumentException
 
 enum class ValidationErrorCode {
@@ -51,6 +55,15 @@ enum class ValidationErrorCode {
             }
         }
     }
+}
+
+fun validateExceptionToSupportCode(throwable: Throwable?): String = when (throwable) {
+    is ValidationBadRequestException -> throwable.errorCode.toSupportCode()
+    is UnauthorizedException -> "E152"
+    is ServiceNotFoundException -> "E153"
+    is BusinessException -> "E154"
+    is UnavailableServiceException -> "E148"
+    else -> "E000"
 }
 
 class ValidationBadRequestException(throwable: BadRequestException) : Exception(throwable) {

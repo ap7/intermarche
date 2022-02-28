@@ -10,6 +10,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
+import com.intermarche.moninter.domain.ApiException
 import com.intermarche.moninter.domain.UnavailableServiceException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.BillingAddress
@@ -37,6 +38,7 @@ import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
 import com.intermarche.moninter.domain.checkout.ValidationBadRequestException
 import com.intermarche.moninter.domain.checkout.ValidationErrorCode
 import com.intermarche.moninter.domain.checkout.ValidationOnlinePaymentNotRecommendedException
+import com.intermarche.moninter.domain.checkout.validateExceptionToSupportCode
 import com.intermarche.moninter.domain.incidents.IncidentsType.PEL
 import com.intermarche.moninter.domain.incidents.IncidentsUseCase
 import com.intermarche.moninter.domain.incidents.StatusIncidents.LIVE
@@ -50,6 +52,7 @@ import com.intermarche.moninter.domain.order.OrderOnlinePaymentNotRecommendedExc
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.StockChangedProductsCheckout
 import com.intermarche.moninter.domain.order.UnavailableProductException
+import com.intermarche.moninter.domain.order.orderExceptionToSupportCode
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.domain.store.Store.AccessMode
@@ -386,25 +389,14 @@ class PaymentViewModel(
                 getCheckoutStockChangedUseCase.execute(throwable.productsId)
             )
 
-            is UnavailableServiceException -> showError(
-                ErrorUI(
-                    title = R.string.payment_error_default_title,
-                    message = R.string.payment_error_default_message,
-                    primaryLabel = R.string.retry,
-                    primaryAction = PaymentIntentUI.DismissError(),
-                    supportCode = "E120",
-                    traceId = throwable.traceId
-                )
-            )
-
             else -> showError(
                 ErrorUI(
                     title = R.string.payment_error_default_cart_title,
                     message = R.string.payment_error_default_cart_message,
                     primaryLabel = R.string.retry,
-                    primaryAction = PaymentIntentUI.DismissError(goTo = SingleEvent.BackToCart),
-                    supportCode = "000",
-                    traceId = ""
+                    primaryAction = PaymentIntentUI.DismissError(),
+                    supportCode = orderExceptionToSupportCode(throwable),
+                    traceId = (throwable as? ApiException)?.traceId
                 )
             )
         }
@@ -428,16 +420,6 @@ class PaymentViewModel(
                     traceId = throwable.traceId
                 )
             )
-            is UnavailableServiceException -> showError(
-                ErrorUI(
-                    title = R.string.payment_error_payment_refused_title,
-                    message = R.string.payment_error_payment_refused_message,
-                    primaryLabel = R.string.retry,
-                    primaryAction = PaymentIntentUI.DismissError(SingleEvent.BackToCart),
-                    supportCode = "E148",
-                    traceId = throwable.traceId
-                )
-            )
 
             else -> showError(
                 ErrorUI(
@@ -445,8 +427,8 @@ class PaymentViewModel(
                     message = R.string.payment_error_payment_refused_message,
                     primaryLabel = R.string.retry,
                     primaryAction = PaymentIntentUI.DismissError(),
-                    supportCode = null,
-                    traceId = null
+                    supportCode = validateExceptionToSupportCode(throwable),
+                    traceId = (throwable as? ApiException)?.traceId
                 )
             )
         }

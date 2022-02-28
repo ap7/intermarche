@@ -2,6 +2,10 @@ package com.intermarche.moninter.domain.order
 
 import com.intermarche.moninter.domain.ApiException
 import com.intermarche.moninter.domain.BadRequestException
+import com.intermarche.moninter.domain.BusinessException
+import com.intermarche.moninter.domain.ServiceNotFoundException
+import com.intermarche.moninter.domain.UnauthorizedException
+import com.intermarche.moninter.domain.UnavailableServiceException
 import com.intermarche.moninter.domain.checkout.ErrorMapper.Companion.getErrorTextValues
 
 enum class OrderErrorCode {
@@ -78,6 +82,15 @@ enum class OrderErrorCode {
             }
         }
     }
+}
+
+fun orderExceptionToSupportCode(throwable: Throwable?): String = when (throwable) {
+    is OrderBadRequestException -> throwable.errorCode.toSupportCode()
+    is UnauthorizedException -> "E131" // "E130" for 401
+    is ServiceNotFoundException -> "E132"
+    is BusinessException -> "E133"
+    is UnavailableServiceException -> "E120"
+    else -> "E000"
 }
 
 class UnavailableProductException(throwable: Throwable) : Exception(VALUE, throwable) {

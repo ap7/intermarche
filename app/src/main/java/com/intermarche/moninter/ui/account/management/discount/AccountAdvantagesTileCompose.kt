@@ -3,11 +3,13 @@ package com.intermarche.moninter.ui.account.management.discount
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
 import androidx.compose.material.Text
@@ -40,6 +42,14 @@ fun AdvantagesGridTiles(type: AdvantageTileTypeUI, listenerFidelity: (FidelityAc
                 }
             )
         }
+        is AdvantageTileTypeUI.Vouchers -> {
+            AccountAdvantageTile(
+                voucherTile(type),
+                Modifier.clickable {
+                    listenerFidelity.invoke(FidelityActions.VouchersLink)
+                }
+            )
+        }
     }
 }
 
@@ -53,7 +63,7 @@ private fun stickerTile(
         } else {
             R.plurals.advantages_tile_sticker_operation
         }
-        val subTitle = if (it.endDateClosestSticker.isNotEmpty()) {
+        val subTitle = if (it.endDateClosestSticker.isNotBlank()) {
             val subTitleId = if (it.stickerStatus == StickersOperation.Status.BURN_ONLY) {
                 R.string.advantages_generic_use_before_subtitle
             } else {
@@ -85,40 +95,80 @@ private fun stickerTile(
 }
 
 @Composable
+private fun voucherTile(
+    type: AdvantageTileTypeUI.Vouchers
+): AccountTileData {
+    return type.data?.let {
+        val subTitle = if (it.endDateClosestVoucher.isNotBlank()) {
+            quantityStringResource(
+                R.plurals.advantages_tiles_voucher_use_before,
+                it.endDateVoucherQuantity,
+                it.endDateVoucherQuantity,
+                it.endDateClosestVoucher
+            )
+        } else {
+            ""
+        }
+        AccountTileData(
+            quantityStringResource(
+                R.plurals.advantages_tile_voucher_number,
+                it.nbVouchers,
+                it.nbVouchers
+            ),
+            subTitle,
+            R.drawable.ic_tile_vouchers
+        )
+    } ?: run {
+        AccountTileData(
+            quantityStringResource(
+                R.plurals.advantages_tile_voucher_number,
+                0,
+                0
+            ),
+            "",
+            R.drawable.ic_tile_vouchers
+        )
+    }
+}
+
+@Composable
 fun AccountAdvantageTile(tile: AccountTileData, modifier: Modifier) {
-    Box(modifier = Modifier.padding(12.dp)) {
+    Box(
+        modifier = Modifier
+            .padding(12.dp)
+            .height(150.dp)
+    ) {
         Card(
-            modifier = modifier,
+            modifier = modifier.fillMaxSize(),
             shape = RoundedCornerShape(8.dp)
         ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.SpaceEvenly,
                 modifier = Modifier
                     .background(white)
-                    .width(150.dp)
+                    .fillMaxSize()
                     .padding(12.dp)
             ) {
                 Image(
                     painter = painterResource(id = tile.icon),
                     contentDescription = "",
-                    modifier = Modifier.size(64.dp)
+                    modifier = Modifier.size(40.dp)
                 )
                 Text(
                     text = tile.title.uppercase(),
                     fontFamily = intermarcheFont,
                     fontWeight = FontWeight.Bold,
                     fontSize = 13.sp,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(top = 8.dp)
+                    textAlign = TextAlign.Center
                 )
-                if (tile.subtitle.isNotEmpty()) {
+                if (tile.subtitle.isNotBlank()) {
                     Text(
                         text = tile.subtitle,
                         fontFamily = opensansFont,
                         fontWeight = FontWeight.Normal,
                         fontSize = 10.sp,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(top = 8.dp)
+                        textAlign = TextAlign.Center
                     )
                 }
             }

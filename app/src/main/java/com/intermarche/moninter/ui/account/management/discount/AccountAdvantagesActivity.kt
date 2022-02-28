@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.management.discount
 
+import android.app.Activity
 import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
@@ -48,19 +49,7 @@ class AccountAdvantagesActivity :
     }
 
     private val listenerFidelity: (FidelityActions) -> Unit = {
-        when (it) {
-            FidelityActions.CardCreate -> goTo(LoyaltyStoreActivity.createIntent(this))
-            FidelityActions.CardLink -> goTo(LoyaltyLinkingActivity.createIntent(this))
-            FidelityActions.CardRedirect -> {
-                goTo(
-                    FullScreenLoyaltyCardActivity.createIntent(this),
-                    SplashFidHelperActivity.LOYALTY_CLOSED
-                )
-            }
-            FidelityActions.StickersLink -> {
-                goTo(StickersActivity.createIntent(this))
-            }
-        }
+        it.action(this)
     }
 
     override fun onDestroy() {
@@ -75,8 +64,39 @@ class AccountAdvantagesActivity :
 }
 
 sealed class FidelityActions {
-    object CardRedirect : FidelityActions()
-    object CardCreate : FidelityActions()
-    object CardLink : FidelityActions()
-    object StickersLink : FidelityActions()
+
+    abstract fun action(activity: Activity)
+
+    object CardRedirect : FidelityActions() {
+        override fun action(activity: Activity) {
+            activity.goTo(
+                FullScreenLoyaltyCardActivity.createIntent(activity),
+                SplashFidHelperActivity.LOYALTY_CLOSED
+            )
+        }
+    }
+
+    object CardCreate : FidelityActions() {
+        override fun action(activity: Activity) {
+            activity.goTo(LoyaltyStoreActivity.createIntent(activity))
+        }
+    }
+
+    object CardLink : FidelityActions() {
+        override fun action(activity: Activity) {
+            activity.goTo(LoyaltyLinkingActivity.createIntent(activity))
+        }
+    }
+
+    object StickersLink : FidelityActions() {
+        override fun action(activity: Activity) {
+            activity.goTo(StickersActivity.createIntent(activity))
+        }
+    }
+
+    object VouchersLink : FidelityActions() {
+        override fun action(activity: Activity) {
+            activity.goTo(AccountDiscountsActivityLegacy.createIntent(activity))
+        }
+    }
 }

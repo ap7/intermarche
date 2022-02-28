@@ -352,6 +352,11 @@
       "id": "quadriptique_helena",
       "name": "Quadriptique Helena",
       "isEnabled": true
+    },
+    {
+      "id": "card_ba",
+      "name": "Card BA",
+      "isEnabled": true
     }
   ]
 }

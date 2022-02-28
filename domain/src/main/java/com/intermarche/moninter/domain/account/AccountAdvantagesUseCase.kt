@@ -54,13 +54,30 @@ class AccountAdvantagesUseCase(
         )
     }
 
-    fun getVouchersInfosForStore(): Maybe<StoreCoupons> {
-        return couponsInteractor.getAllCoupons().flatMapMaybe { listStoreCoupons ->
-            Maybe.fromCallable {
-                listStoreCoupons.firstOrNull {
-                    it.storeId == userProfile.getAccount()?.storeId ?: ""
+    fun getAllVouchersInfos(): Single<VouchersAdvantagesData> {
+        return couponsInteractor.getAllCoupons().map { listStoreCoupons ->
+            val matchingVoucher = listStoreCoupons.firstOrNull {
+                it.storeId == userProfile.getAccount()?.storeId ?: ""
+            }
+            val nbVouchers = matchingVoucher?.coupons?.size ?: 0
+            var closestUsageDate: ZonedDateTime? = null
+            var vouchersUsableCount = 0
+            matchingVoucher?.coupons?.forEach { coupon ->
+                closestUsageDate?.let {
+                    if (coupon.endDate.isEqual(it)) vouchersUsableCount++
+                }
+                if (closestUsageDate == null || coupon.endDate.isBefore(closestUsageDate)
+                ) {
+                    vouchersUsableCount = 1
+                    closestUsageDate = coupon.endDate
                 }
             }
+            VouchersAdvantagesData(
+                nbVouchers,
+                matchingVoucher,
+                closestUsageDate,
+                vouchersUsableCount
+            )
         }
     }
 
@@ -84,3 +101,10 @@ sealed class LoyaltyStatus {
     object Activating : LoyaltyStatus()
     object SignedOut : LoyaltyStatus()
 }
+
+data class VouchersAdvantagesData(
+    val nbVouchers: Int,
+    val storeCoupons: StoreCoupons?,
+    val dateEndUsage: ZonedDateTime?,
+    val nbVouchersUsage: Int
+)

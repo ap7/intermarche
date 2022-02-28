@@ -555,6 +555,14 @@
     </plurals>
     <string name="advantages_generic_earn_before_subtitle">À cumuler avant le %s</string>
     <string name="advantages_generic_use_before_subtitle">À utiliser avant le %s</string>
+    <plurals name="advantages_tile_voucher_number">
+        <item quantity="one">%d bon d\'achat à dépenser</item>
+        <item quantity="other">%d bons d\'achat à dépenser</item>
+    </plurals>
+    <plurals name="advantages_tiles_voucher_use_before">
+        <item quantity="one">Dont %1$s bon à utiliser avant le %2$s</item>
+        <item quantity="other">Dont %1$s bons à utiliser avant le %2$s</item>
+    </plurals>
 
 
     <string name="loyalty_state_waiting_association_title">Association de votre carte en cours</string>

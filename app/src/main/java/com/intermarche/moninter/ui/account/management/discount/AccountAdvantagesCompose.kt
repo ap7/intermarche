@@ -88,14 +88,26 @@ fun AccountAdvantagesCompose(
                         .background(white)
                 )
             }
-            item(span = { GridItemSpan(VerticalGridMaxRow) }) {
-                visitsInfos?.let {
-                    CreateMonthDiscount(it)
+            if (status is LoyaltyStatus.Card) {
+                item(span = { GridItemSpan(VerticalGridMaxRow) }) {
+                    visitsInfos?.let {
+                        CreateMonthDiscount(it)
+                    }
                 }
             }
+
             listTiles?.let {
                 items(listTiles.size) {
                     AdvantagesGridTiles(listTiles[it], listenerFidelity)
+                }
+            }
+            if (status == LoyaltyStatus.None) {
+                item(span = { GridItemSpan(VerticalGridMaxRow) }) {
+                    Spacer(
+                        modifier = Modifier
+                            .height(300.dp)
+                            .fillMaxWidth()
+                    )
                 }
             }
         }

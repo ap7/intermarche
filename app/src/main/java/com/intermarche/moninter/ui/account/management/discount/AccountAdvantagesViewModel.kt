@@ -21,6 +21,7 @@ import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import org.threeten.bp.LocalDate
+import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
 const val MaxVisitNumber = 3
@@ -56,15 +57,22 @@ class AccountAdvantagesViewModel(
     val voucherInfosData = MutableLiveData(VoucherInfosUIData())
 
     val listAdvantagesTiles = MutableLiveData(listOf<AdvantageTileTypeUI>())
+    private val tilesDataHolder = AdvantageTiles()
 
     fun prepareAccountAdvantagesInfos() {
         getLoyaltyStatus()
         getVouchers()
+    }
 
+    private fun updateTiles() {
         val listTiles = arrayListOf<AdvantageTileTypeUI>()
-        if (FeatureFlippingConfig.isCardVignettesEnabled()) {
-            listTiles.add(AdvantageTileTypeUI.Stickers(StickersInfosUIData()))
-            getStickers()
+        if (FeatureFlippingConfig.isCardVignettesEnabled() &&
+            loyaltyStatus.value is LoyaltyStatus.Card
+        ) {
+            listTiles.add(AdvantageTileTypeUI.Stickers(tilesDataHolder.stickers))
+        }
+        if (FeatureFlippingConfig.isCardBaEnabled()) {
+            listTiles.add(AdvantageTileTypeUI.Vouchers(tilesDataHolder.vouchers))
         }
         listAdvantagesTiles.value = listTiles.toList()
     }
@@ -77,6 +85,9 @@ class AccountAdvantagesViewModel(
                 loyaltyStatus.value = status
                 if (status is LoyaltyStatus.Card) {
                     getLoyaltyInfos(status.account)
+                    if (FeatureFlippingConfig.isCardVignettesEnabled()) {
+                        getStickers()
+                    }
                 }
             }, {
                 loyaltyStatus.value = LoyaltyStatus.None
@@ -157,24 +168,42 @@ class AccountAdvantagesViewModel(
 
     private fun getVouchers() {
         compositeDisposable += useCase
-            .getVouchersInfosForStore()
-            .map {
-                formatVoucherInfo(it)
+            .getAllVouchersInfos()
+            .map { voucherDataHolder ->
+                val voucherStore = formatVoucherInfo(voucherDataHolder.storeCoupons)
+                val voucherTileStore = formatVoucherTileInfo(
+                    voucherDataHolder.nbVouchers,
+                    voucherDataHolder.dateEndUsage,
+                    voucherDataHolder.nbVouchersUsage
+                )
+                Pair(voucherStore, voucherTileStore)
             }
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
-            .subscribe({
-                voucherInfosData.value = it
+            .subscribe({ (storeVoucher, vouchersInfos) ->
+                voucherInfosData.value = storeVoucher
+                tilesDataHolder.vouchers = vouchersInfos
+                updateTiles()
             }, {
-                Timber.e("Error while fetching loyalty infos")
+                Timber.e("Error while fetching vouchers infos")
             })
     }
 
-    private fun formatVoucherInfo(voucher: StoreCoupons): VoucherInfosUIData {
+    private fun formatVoucherInfo(voucher: StoreCoupons?): VoucherInfosUIData {
+        if (voucher == null) return VoucherInfosUIData()
         return VoucherInfosUIData(
             voucher.coupons.sumOf { it.amount }.formatPrice(),
             voucher.vocation + " " + voucher.cityName
         )
+    }
+
+    private fun formatVoucherTileInfo(
+        nbVouchers: Int,
+        usageDate: ZonedDateTime?,
+        nbVouchersUsage: Int
+    ): VouchersTileUIData {
+        val date = if (usageDate == null) "" else DateFormatter.format(usageDate)
+        return VouchersTileUIData(nbVouchers, date, nbVouchersUsage)
     }
 
     private fun getStickers() {
@@ -186,7 +215,8 @@ class AccountAdvantagesViewModel(
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({
-                listAdvantagesTiles.value = listOf(AdvantageTileTypeUI.Stickers(it))
+                tilesDataHolder.stickers = it
+                updateTiles()
             }, {
                 Timber.e("Error while fetching loyalty infos")
             })
@@ -269,6 +299,18 @@ data class StickersInfosUIData(
     val stickerStatus: StickersOperation.Status = StickersOperation.Status.EARN
 )
 
+data class VouchersTileUIData(
+    val nbVouchers: Int = 0,
+    val endDateClosestVoucher: String = "",
+    val endDateVoucherQuantity: Int = 0
+)
+
 sealed class AdvantageTileTypeUI {
     class Stickers(var data: StickersInfosUIData? = null) : AdvantageTileTypeUI()
+    class Vouchers(var data: VouchersTileUIData? = null) : AdvantageTileTypeUI()
 }
+
+data class AdvantageTiles(
+    var stickers: StickersInfosUIData? = null,
+    var vouchers: VouchersTileUIData? = null
+)

@@ -93,7 +93,7 @@ ext {
     apptentive_version = '5.3.2'
     batch_version = "1.15.2"
     contentsquare_version = '4.7.0'
-    coroutine_version="1.5.2"
+    coroutine_version = "1.5.2"
     crashlytics_version = "2.9.4"
     dagger_version = "2.37"
     data_dome_version = '1.5.2'
@@ -122,7 +122,7 @@ ext {
     materialprogressbar_version = "1.4.1"
     okhttp_version = "4.9.2"
     philology_version = "2.1.0"
-    play_services_ads_identifier_version = "17.0.1"
+    play_services_ads_identifier_version = "18.0.1"
     play_services_ads_version = "20.2.0"
     // v20.2.0 Requires to add Ad Manager App ID in the manifest as com.google.android.gms.ads.APPLICATION_ID
     play_services_location_version = "18.0.0"
@@ -197,6 +197,7 @@ allprojects {
                     password = nexusPasswordLocal
                 }
             }
+            maven { url "https://acdn.adnxs.com/mobile/pixiesdk/android/maven/" }
         } else if (nexusUsernameEnv != null && nexusPasswordEnv != null) {
             maven {
                 url "http://nexus.red.mousquetaires.com/repository/red-public/"

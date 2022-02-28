@@ -30,6 +30,7 @@ import com.google.android.libraries.places.api.Places
 import com.google.android.libraries.places.api.net.PlacesClient
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.PixieTagManager
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.Purposes.CONTENT_PERSONALIZED
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
@@ -352,6 +353,9 @@ class MonInterApplication : BuildTypeApplication() {
         @Inject
         lateinit var smartConsoRefreshStrategy: SmartConsoRefreshStrategy
 
+        @Inject
+        lateinit var pixieTagManager: PixieTagManager
+
         var adjustInitialized = false
         private val startAppWorkers = mutableListOf<StartAppWorker>()
 
@@ -369,6 +373,7 @@ class MonInterApplication : BuildTypeApplication() {
             }
             registerActivityLifecycleCallbacks(AppLifecycleTracker(tagManager))
             initDynatrace()
+            pixieTagManager.initialisation()
             tagManager.initDataLayer()
             if (FeatureFlippingConfig.isUsabillaIdEnabled()) {
                 Usabilla.initialize(

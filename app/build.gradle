@@ -25,6 +25,8 @@ ext.data_dome_dev_api_key = "5C5E695AF217BF61A9E2A7627D2BC3"
 ext.data_dome_prod_api_key = "0571CF21385A163DDC74F0BEFBBAA0"
 ext.usabilla_dev_app_id = "1ec01ea2-3bea-468d-a14c-d1a73c9388ae"
 ext.usabilla_live_app_id = "1ec01ea2-3bea-468d-a14c-d1a73c9388ae"
+ext.pixi_id_debug = "f96c649d-d6ec-4afc-b8ff-41f65dfd309a"
+ext.pixi_id_release = "37dbe41a-7007-4f45-b60f-8bfa4f2ef5fa"
 /* ======== */
 
 def buildNumber = project.properties['build_number'] ?: "XX"
@@ -353,6 +355,9 @@ dependencies {
 
     implementation "com.google.mlkit:text-recognition:$mlkit_version"
 
+    implementation 'com.xandr.pixie:pixie-sdk:[1,2)'
+    implementation "com.google.android.gms:play-services-ads-identifier:$play_services_ads_identifier_version"
+
 
     testImplementation(project(':commons-test'))
     testImplementation "androidx.test:core-ktx:$androidx_test_version"
@@ -414,7 +419,7 @@ private setupDefaultFRBuildConfig(variant) {
 
     variant.buildConfigField "String", "USABILLA_APP_ID", "\"${ext.usabilla_dev_app_id}\""
 
-    variant.buildConfigField "String","PRIVATE_TAX_REDIRECTION","\"https://www.culture.gouv.fr/Thematiques/Propriete-litteraire-et-artistique/Commission-pour-la-remuneration-de-la-copie-privee/Notice-explicative-relative-a-la-remuneration-pour-copie-privee-a-destination-des-acquereurs-de-supports-d-enregistrement-article-L.-311-4-1-du-co\""
+    variant.buildConfigField "String", "PRIVATE_TAX_REDIRECTION", "\"https://www.culture.gouv.fr/Thematiques/Propriete-litteraire-et-artistique/Commission-pour-la-remuneration-de-la-copie-privee/Notice-explicative-relative-a-la-remuneration-pour-copie-privee-a-destination-des-acquereurs-de-supports-d-enregistrement-article-L.-311-4-1-du-co\""
 
 
     // store locator
@@ -467,7 +472,7 @@ private setupDefaultPTBuildConfig(variant) {
 
     variant.buildConfigField "String", "USABILLA_APP_ID", "\"${ext.usabilla_dev_app_id}\""
 
-    variant.buildConfigField "String","PRIVATE_TAX_REDIRECTION", "\"blank\""
+    variant.buildConfigField "String", "PRIVATE_TAX_REDIRECTION", "\"blank\""
 
     // store locator
     variant.buildConfigField "String", "DEFAULT_LATITUDE", "\"40.0\""
@@ -507,11 +512,14 @@ private setupDebugFRBuildConfig(variant) {
     variant.buildConfigField "String", "QUEUE_EVENT_ALIAS", "\"mobiledev\""
 
     variant.buildConfigField "String", "USABILLA_APP_ID", "\"${ext.usabilla_dev_app_id}\""
+
+    variant.buildConfigField "String", "PIXIE_ID", "\"${ext.pixi_id_debug}\""
+
 }
 
 private setupDebugPTBuildConfig(variant) {
     variant.buildConfigField "String", "CDN_URL", "\"https://int-cdn.dev.intermarche.pt/\""
-    
+
     if (variant.buildType.name == "ct") {
         variant.buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("PREPROD")}\""
     } else {
@@ -540,6 +548,7 @@ private setupDebugPTBuildConfig(variant) {
     variant.buildConfigField "String", "QUEUE_EVENT_ALIAS", "\"mobiledev\""
 
     variant.buildConfigField "String", "USABILLA_APP_ID", "\"${ext.usabilla_dev_app_id}\""
+    variant.buildConfigField "String", "PIXIE_ID", "\"${ext.pixi_id_debug}\""
 }
 
 private setupReleaseFRBuildConfig(variant) {
@@ -563,6 +572,7 @@ private setupReleaseFRBuildConfig(variant) {
     variant.buildConfigField "String", "QUEUE_EVENT_ALIAS", "\"mobileprod\""
 
     variant.buildConfigField "String", "USABILLA_APP_ID", "\"${ext.usabilla_live_app_id}\""
+    variant.buildConfigField "String", "PIXIE_ID", "\"${ext.pixi_id_release}\""
 }
 
 private setupReleasePTBuildConfig(variant) {
@@ -588,6 +598,9 @@ private setupReleasePTBuildConfig(variant) {
     variant.buildConfigField "String", "QUEUE_EVENT_ALIAS", "\"mobileprod\""
 
     variant.buildConfigField "String", "USABILLA_APP_ID", "\"${ext.usabilla_live_app_id}\""
+
+    variant.buildConfigField "String", "PIXIE_ID", "\"${ext.pixi_id_release}\""
+
 }
 
 private String generateVersion() {

@@ -9,6 +9,7 @@ import com.google.android.gms.location.LocationServices
 import com.google.android.gms.vision.barcode.Barcode
 import com.google.gson.Gson
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.PixieTagManager
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.AndroidNetworkInfoSource
@@ -1857,4 +1858,13 @@ class AppModule(private val application: Application) {
         tagManager = tagManager,
         tagContext = tagContext
     )
+
+    @Provides
+    @Singleton
+    fun providePixieTagManager(
+        context: Context,
+        onlinePreferences: OnlinePreferences,
+    ): PixieTagManager {
+        return PixieTagManager(context = context, onlinePreferences = onlinePreferences)
+    }
 }

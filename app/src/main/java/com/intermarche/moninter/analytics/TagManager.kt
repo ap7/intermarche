@@ -67,9 +67,11 @@ import com.intermarche.moninter.ui.shared.views.product.getProductIdStoTracker
 import com.intermarche.moninter.utils.toJavaArrayList
 import com.usabilla.sdk.ubform.Usabilla
 import io.reactivex.Observable
+import kotlinx.coroutines.DelicateCoroutinesApi
 import org.json.JSONObject
 import timber.log.Timber
 
+@Suppress("LargeClass", "TooManyFunctions", "LongParameterList")
 class TagManager(
     private val tagLooper: TagLooper,
     private val batchTagManager: BatchTagManager,
@@ -82,7 +84,8 @@ class TagManager(
     private val onlinePreferences: OnlinePreferences,
     private val userProfile: UserProfile,
     val tagContext: TagContext,
-    private val retailMediaUseCase: RetailMediaUseCase
+    private val retailMediaUseCase: RetailMediaUseCase,
+    private val pixieTagManager: PixieTagManager
 ) : UpdateUserPropertiesListener {
 
     init {
@@ -314,6 +317,7 @@ class TagManager(
         }
     }
 
+    @DelicateCoroutinesApi
     fun sendOrderConfirmation(
         orderId: String,
         totalPrice: Double,
@@ -335,6 +339,7 @@ class TagManager(
         if (items.isNotEmpty()) {
             sendOrderFloodlight(orderId, totalPrice = itmOrderValue, items)
         }
+        pixieTagManager.sendPurchase(totalPrice, items)
     }
 
     @SuppressLint("CheckResult")

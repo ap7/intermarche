@@ -29,21 +29,12 @@ class UniqueIdGeneratorImp(private val context: Context) : UniqueIdGenerator() {
     }
 
     override fun observeAdvertisingInfo(): Single<String> {
-        val storedId = adIdClientSharedPref.getString(AD_CLIENT_ID, null)
-        return if (storedId != null) {
-            Single.just(storedId)
-        } else {
-            Single.create<String> {
-                try {
-                    val adInfo = AdvertisingIdClient.getAdvertisingIdInfo(context)
-                    it.onSuccess(adInfo.id)
-                } catch (e: Exception) {
-                    it.onError(e)
-                }
-            }.map {
-                adIdClientSharedPref.edit().putString(AD_CLIENT_ID, it).apply()
-                it
-            }
+        return Single.fromCallable {
+            adIdClientSharedPref.getString(AD_CLIENT_ID, null)
+                ?: AdvertisingIdClient.getAdvertisingIdInfo(context).id
+        }.map {
+            adIdClientSharedPref.edit().putString(AD_CLIENT_ID, it).apply()
+            it
         }.map {
             deviceIdentifier = it
             Timber.e("deviceIdentifier :$deviceIdentifier")

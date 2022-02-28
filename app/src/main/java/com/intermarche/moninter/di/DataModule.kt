@@ -10,6 +10,7 @@ import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.PixieTagManager
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagLooper
 import com.intermarche.moninter.analytics.TagManager
@@ -1020,6 +1021,7 @@ class DataModule {
     @Singleton
     fun provideContentSquareTagManager() = ContentSquareTagManager()
 
+    @Suppress("LongParameterList")
     @Singleton
     @Provides
     fun provideTagManager(
@@ -1033,7 +1035,8 @@ class DataModule {
         criteoSdkManager: CriteoSdkManager,
         onlinePreferences: OnlinePreferences,
         userProfile: UserProfile,
-        retailMediaUseCase: RetailMediaUseCase
+        retailMediaUseCase: RetailMediaUseCase,
+        pixieTagManager: PixieTagManager
     ): TagManager {
         return TagManager(
             tagLooper = tagLooper,
@@ -1047,7 +1050,8 @@ class DataModule {
             onlinePreferences = onlinePreferences,
             userProfile = userProfile,
             tagContext = tagContext,
-            retailMediaUseCase = retailMediaUseCase
+            retailMediaUseCase = retailMediaUseCase,
+            pixieTagManager = pixieTagManager
         )
     }
 

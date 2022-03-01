@@ -28,8 +28,15 @@ class AccountDiscountsActivityLegacy :
     lateinit var viewModel: AccountDiscountsViewModel
 
     companion object {
-        fun createIntent(context: Context): Intent =
-            context.intentFor<AccountDiscountsActivityLegacy>()
+        const val KEY_PARAMETER = "key_fragment_type"
+
+        fun createIntent(
+            context: Context,
+            argument: DiscountLegacyFragmentDisplay = DiscountLegacyFragmentDisplay.MainDiscount
+        ): Intent =
+            context.intentFor<AccountDiscountsActivityLegacy>().apply {
+                putExtra(KEY_PARAMETER, argument)
+            }
     }
 
     /* *********************************************
@@ -43,8 +50,31 @@ class AccountDiscountsActivityLegacy :
 
         viewModel = getViewModel { viewModelFactory.supply() }
 
-        if (savedInstanceState == null) {
+        val typeFragment =
+            intent.getSerializableExtra(KEY_PARAMETER) as DiscountLegacyFragmentDisplay
+        if (savedInstanceState == null &&
+            typeFragment == DiscountLegacyFragmentDisplay.MainDiscount
+        ) {
             showMainFragment()
+        } else {
+            when (typeFragment) {
+                DiscountLegacyFragmentDisplay.MainDiscount -> {
+                    showMainFragment()
+                }
+                DiscountLegacyFragmentDisplay.Coupons -> {
+                    supportFragmentManager.beginTransaction()
+                        .replace(R.id.fragment_placeholder, AccountCouponsFragment.newInstance())
+                        .commit()
+                }
+                DiscountLegacyFragmentDisplay.Codes -> {
+                    supportFragmentManager.beginTransaction()
+                        .replace(
+                            R.id.fragment_placeholder,
+                            AccountDiscountCodesFragment.newInstance()
+                        )
+                        .commit()
+                }
+            }
         }
 
         bindTitleToFragment(R.id.fragment_placeholder)
@@ -124,4 +154,10 @@ class AccountDiscountsActivityLegacy :
             view = findViewById(R.id.coordinator)
         )
     }
+}
+
+enum class DiscountLegacyFragmentDisplay {
+    MainDiscount,
+    Coupons,
+    Codes
 }

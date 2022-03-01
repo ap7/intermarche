@@ -97,7 +97,12 @@ sealed class FidelityActions {
 
     object VouchersLink : FidelityActions() {
         override fun action(activity: Activity) {
-            activity.goTo(AccountDiscountsActivityLegacy.createIntent(activity))
+            activity.goTo(
+                AccountDiscountsActivityLegacy.createIntent(
+                    activity,
+                    DiscountLegacyFragmentDisplay.Coupons
+                )
+            )
         }
     }
 

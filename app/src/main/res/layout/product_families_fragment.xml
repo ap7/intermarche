@@ -25,6 +25,7 @@
 
     <!-- List -->
     <com.intermarche.moninter.ui.widget.EmptyRecyclerView
+        android:nestedScrollingEnabled="false"
         android:id="@+id/product_list_recyclerview"
         android:layout_width="match_parent"
         android:layout_height="match_parent"

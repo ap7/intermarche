@@ -134,14 +134,16 @@ class SearchViewManager(
         selectedFilters: List<Query.Filter>,
         items: List<CellProductModel>,
         recalculatedTotalItemCount: Int,
-        containsAlcoholBanner: Boolean
+        containsAlcoholBanner: Boolean,
+        shouldResetRecyclerViewPosition: Boolean = false
     ) {
         productListViewManager.setData(
             totalItemCount = totalItemCount,
             selectedFilters = selectedFilters,
             items = items,
             recalculatedTotalItemCount = recalculatedTotalItemCount,
-            containsAlcoholBanner = containsAlcoholBanner
+            containsAlcoholBanner = containsAlcoholBanner,
+            shouldResetRecyclerViewPosition
         )
     }
 
@@ -156,7 +158,7 @@ class SearchViewManager(
         shoppingCartView.update(shoppingCartInfo)
 
     fun setNotEcommerce() {
-//        productListViewManager.setNotECommerce()
+        // productListViewManager.setNotECommerce()
         noStoreView.show()
         isSearchMode = false
         searchView.go()

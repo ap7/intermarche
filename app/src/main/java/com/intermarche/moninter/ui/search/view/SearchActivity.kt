@@ -484,14 +484,18 @@ class SearchActivity :
                                 val selectedFilters =
                                     viewModel.getCurrentSelectedFilters()
                                 tagFilters(selectedFilters)
+                                val shouldResetRecyclerViewPosition =
+                                    viewModel.shouldResetRecyclerPosition
+                                viewModel.shouldResetRecyclerPosition = false
                                 searchViewManager.setData(
                                     totalItemCount = productList.totalProductCount,
                                     selectedFilters = selectedFilters,
                                     items = productList.products,
                                     recalculatedTotalItemCount = productList.recalculatedTotalItemCount,
-//                                                                     When we add it to search, uncomment this line
-//                                                                     containsAlcoholBanner = productList.containsAlcohol ?: false)
-                                    containsAlcoholBanner = false
+                                    // When we add it to search, uncomment this line
+                                    // containsAlcoholBanner = productList.containsAlcohol ?: false)
+                                    containsAlcoholBanner = false,
+                                    shouldResetRecyclerViewPosition = shouldResetRecyclerViewPosition
                                 )
                                 tagManager.sendFinishDisplayProductsBySearch()
                                 tagManager.tagScreenView(this, screenName)

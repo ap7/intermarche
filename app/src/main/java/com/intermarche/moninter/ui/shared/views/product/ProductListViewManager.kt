@@ -121,7 +121,8 @@ class ProductListViewManager(
         selectedFilters: List<Query.Filter>,
         items: List<CellProductModel>,
         recalculatedTotalItemCount: Int = totalItemCount,
-        containsAlcoholBanner: Boolean
+        containsAlcoholBanner: Boolean,
+        shouldResetRecyclerPosition: Boolean = false
     ) {
         progressBar.hide()
         val filteredItems = items.toMutableList()
@@ -134,12 +135,10 @@ class ProductListViewManager(
             }
         val attachCriteo = selectedFilters.isEmpty()
         productsAdapter.updateData(filteredItems, attachCriteo, containsAlcoholBanner)
-        if (shouldResetRecyclerPosition.get()) {
+        if (shouldResetRecyclerPosition) {
             recyclerView.scrollToPosition(0)
-            shouldResetRecyclerPosition.set(false)
         }
         pagingAdapter.maxItems = recalculatedTotalItemCount
-
         if (items.isEmpty()) {
             headerViewManager?.hide()
             emptyView.show(true)

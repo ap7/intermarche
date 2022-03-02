@@ -80,6 +80,7 @@ open class BaseViewModelProductList<T>(
     protected var lastProductList = ProductList.EMPTY_PRODUCT_LIST
     private val retry = PublishRelay.create<Unit>()
     private val compositeDisposable by lazy { CompositeDisposable() }
+    var shouldResetRecyclerPosition = false
 
     companion object {
         const val PROMOTIONS_ID = "1332"
@@ -235,6 +236,7 @@ open class BaseViewModelProductList<T>(
     }
 
     override fun setSort(sort: Sort) {
+        shouldResetRecyclerPosition = true
         currentSort = sort
         withSearchCache.set(false)
         val currentQueryParams = queryParams.value
@@ -245,6 +247,7 @@ open class BaseViewModelProductList<T>(
     }
 
     override fun updateFilters(): Completable {
+        shouldResetRecyclerPosition = true
         withSearchCache.set(false)
 
         val currentQueryParams = queryParams.value
@@ -256,6 +259,7 @@ open class BaseViewModelProductList<T>(
     }
 
     override fun clearFilterAndSort(): Completable {
+        shouldResetRecyclerPosition = true
         withSearchCache.set(false)
 
         val currentQueryParams = queryParams.value

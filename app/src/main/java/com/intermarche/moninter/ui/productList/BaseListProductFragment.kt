@@ -130,11 +130,11 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
                 }
             }
         )
-        viewModel.alertUserToConnect.observe(viewLifecycleOwner, {
+        viewModel.alertUserToConnect.observe(viewLifecycleOwner) {
             if (it == true) {
                 activity?.displaySnackbar(string.alert_to_connect_add_to_cart)
             }
-        })
+        }
     }
 
     private fun setupBanner() {
@@ -193,11 +193,14 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
     private fun onSuccess(productListResult: ProductListResult) {
         val selectedFilters = viewModel.getCurrentSelectedFilters()
         tagManager.sendFilterTypesUsage(selectedFilters.toSet())
+        val shouldResetRecyclerViewPosition = viewModel.shouldResetRecyclerPosition
+        viewModel.shouldResetRecyclerPosition = false
         productListViewManager.setData(
             totalItemCount = productListResult.totalProductCount,
             selectedFilters = selectedFilters,
             items = productListResult.products,
-            containsAlcoholBanner = productListResult.containsAlcohol
+            containsAlcoholBanner = productListResult.containsAlcohol,
+            shouldResetRecyclerPosition = shouldResetRecyclerViewPosition
         )
         manageRetailMedia(selectedFilters)
     }

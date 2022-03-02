@@ -182,7 +182,7 @@ class FlutterProspectusActivity :
             prospectusChannel.setMethodCallHandler { call, result ->
                 when (call.method) {
                     CLICK_PRODUCT_METHOD -> {
-                        call.argument<Int>(ARGUMENT_ID)?.let {
+                        call.argument<Number>(ARGUMENT_ID)?.let {
                             viewModel.getProductById(it.toLong())?.let {
                                 goTo(
                                     ProductDetailsActivity.createIntent(
@@ -195,8 +195,8 @@ class FlutterProspectusActivity :
                         }
                     }
                     CLICK_ZOOM_METHOD -> {
-                        call.argument<Long>(ARGUMENT_ZOOMID)?.let {
-                            showQuickView(it)
+                        call.argument<Number>(ARGUMENT_ZOOMID)?.let {
+                            showQuickView(it.toLong())
                         }
                     }
                     ADD_TO_SHOPPING_LIST -> {

@@ -302,6 +302,7 @@ fun AccountDashboardHeader(
                             .fillMaxWidth()
                             .padding(top = 8.dp)
                     ) {
+                        val isNotPro = headerStateObserver.value.loyaltyStatus !is LoyaltyStatus.Pro
                         Box(
                             contentAlignment = Alignment.BottomCenter,
                             modifier = Modifier.padding(top = 8.dp)
@@ -313,48 +314,53 @@ fun AccountDashboardHeader(
                                     .size(width = 108.dp, height = 70.dp)
                                     .padding(bottom = 8.dp)
                             )
+
+                            if (isNotPro) {
+                                Card(
+                                    shape = RoundedCornerShape(16.dp),
+                                    modifier = Modifier
+                                        .width(180.dp)
+                                        .clickable {
+                                            actionListener.invoke(
+                                                AccountDashboardActions.GoToCreateCard
+                                            )
+                                        }
+                                ) {
+                                    Text(
+                                        stringResource(id = R.string.loyalty_create_card),
+                                        fontFamily = opensansFont,
+                                        color = white,
+                                        fontWeight = FontWeight.Bold,
+                                        textAlign = TextAlign.Center,
+                                        fontSize = 12.sp,
+                                        modifier = Modifier
+                                            .background(red500)
+                                            .padding(8.dp)
+                                    )
+                                }
+                            }
+                        }
+                        if (isNotPro) {
                             Card(
                                 shape = RoundedCornerShape(16.dp),
+                                border = BorderStroke(1.dp, grey900),
                                 modifier = Modifier
                                     .width(180.dp)
+                                    .padding(top = 8.dp)
                                     .clickable {
-                                        actionListener.invoke(
-                                            AccountDashboardActions.GoToCreateCard
-                                        )
+                                        actionListener.invoke(AccountDashboardActions.GoToLinkCard)
                                     }
                             ) {
                                 Text(
-                                    stringResource(id = R.string.loyalty_create_card),
+                                    stringResource(id = R.string.loyalty_setup_linking_cta),
                                     fontFamily = opensansFont,
-                                    color = white,
                                     fontWeight = FontWeight.Bold,
                                     textAlign = TextAlign.Center,
                                     fontSize = 12.sp,
                                     modifier = Modifier
-                                        .background(red500)
                                         .padding(8.dp)
                                 )
                             }
-                        }
-                        Card(
-                            shape = RoundedCornerShape(16.dp),
-                            border = BorderStroke(1.dp, grey900),
-                            modifier = Modifier
-                                .width(180.dp)
-                                .padding(top = 8.dp)
-                                .clickable {
-                                    actionListener.invoke(AccountDashboardActions.GoToLinkCard)
-                                }
-                        ) {
-                            Text(
-                                stringResource(id = R.string.loyalty_setup_linking_cta),
-                                fontFamily = opensansFont,
-                                fontWeight = FontWeight.Bold,
-                                textAlign = TextAlign.Center,
-                                fontSize = 12.sp,
-                                modifier = Modifier
-                                    .padding(8.dp)
-                            )
                         }
                     }
                 }

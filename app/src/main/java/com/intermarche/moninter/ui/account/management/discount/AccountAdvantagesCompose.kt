@@ -7,7 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,16 +23,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.ui.shared.composable.ItmColors.blueGrey
+import com.intermarche.moninter.ui.shared.composable.ItmColors.green50
 import com.intermarche.moninter.ui.shared.composable.ItmColors.white
 import com.intermarche.moninter.ui.shared.composable.PrimaryButton
+import com.intermarche.moninter.ui.shared.composable.intermarcheFont
 import com.intermarche.moninter.ui.shared.composable.opensansFont
 
 @Composable
@@ -69,7 +73,6 @@ fun AccountAdvantagesCompose(
     Box(modifier = Modifier.fillMaxSize()) {
         LazyVerticalGrid(
             GridCells.Fixed(VerticalGridMaxRow),
-            contentPadding = PaddingValues(6.dp),
             modifier = Modifier
                 .fillMaxSize()
                 .background(blueGrey)
@@ -100,18 +103,101 @@ fun AccountAdvantagesCompose(
                 items(listTiles.size) {
                     AdvantagesGridTiles(listTiles[it], listenerFidelity)
                 }
+                // In case of odd number in grid view, we add an empty item to achieve even number
+                if (listTiles.size % 2 != 0) {
+                    item {
+                        Spacer(
+                            modifier = Modifier
+                                .size(155.dp)
+                                .fillMaxWidth()
+                        )
+                    }
+                }
             }
-            if (status == LoyaltyStatus.None) {
+            if (status is LoyaltyStatus.Card) {
                 item(span = { GridItemSpan(VerticalGridMaxRow) }) {
-                    Spacer(
+                    Column(
                         modifier = Modifier
-                            .height(300.dp)
                             .fillMaxWidth()
-                    )
+                            .background(green50)
+                    ) {
+                        Spacer(
+                            modifier = Modifier
+                                .height(24.dp)
+                                .fillMaxWidth()
+                                .background(blueGrey)
+                        )
+                        Image(
+                            painter = painterResource(id = R.drawable.fruits),
+                            contentDescription = null,
+                            contentScale = ContentScale.FillWidth,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .background(blueGrey)
+                        )
+                        Text(
+                            stringResource(
+                                id = R.string.advantages_explanation_title
+                            ),
+                            fontFamily = intermarcheFont,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 18.sp,
+                            modifier = Modifier.padding(16.dp)
+                        )
+                        listOf(
+                            R.string.advantages_explanation_text1,
+                            R.string.advantages_explanation_text2,
+                            R.string.advantages_explanation_text3,
+                            R.string.advantages_explanation_text4,
+                            R.string.advantages_explanation_text5
+                        ).forEach {
+                            AdvantagesExplanationText(it)
+                        }
+                        Text(
+                            stringResource(
+                                id = R.string.advantages_explanation_cta
+                            ),
+                            fontFamily = opensansFont,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 12.sp,
+                            textAlign = TextAlign.End,
+                            modifier = Modifier
+                                .padding(horizontal = 40.dp, vertical = 18.dp)
+                                .fillMaxWidth()
+                                .clickable {
+                                    listenerFidelity.invoke(
+                                        FidelityActions.SeeFidelityAdvantagesLink
+                                    )
+                                }
+                        )
+                    }
                 }
             }
         }
         CreateCardIncentive(this, status, listenerFidelity)
+    }
+}
+
+@Composable
+private fun AdvantagesExplanationText(stringId: Int) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Image(
+            painter = painterResource(id = R.drawable.ic_advantages_check),
+            contentDescription = null,
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+        )
+        Text(
+            stringResource(
+                id = stringId
+            ),
+            fontFamily = opensansFont,
+            fontWeight = FontWeight.Normal,
+            fontSize = 12.sp,
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+        )
     }
 }
 

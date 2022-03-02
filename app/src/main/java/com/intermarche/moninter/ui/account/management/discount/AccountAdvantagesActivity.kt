@@ -3,15 +3,20 @@ package com.intermarche.moninter.ui.account.management.discount
 import android.app.Activity
 import android.content.Context
 import android.os.Bundle
+import android.view.Menu
 import android.view.MenuItem
 import androidx.activity.viewModels
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.GenericActivityNocartComposeBinding
+import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.splash.view.SplashFidHelperActivity
@@ -46,6 +51,11 @@ class AccountAdvantagesActivity :
                 AccountAdvantagesActivityCompose(listenerFidelity, viewModel)
             }
         }
+        viewModel.updateOptionsMenu.observe(this) { invalidateOptionsMenu() }
+    }
+
+    override fun onResume() {
+        super.onResume()
         viewModel.prepareAccountAdvantagesInfos()
     }
 
@@ -58,9 +68,41 @@ class AccountAdvantagesActivity :
         super.onDestroy()
     }
 
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        if (viewModel.loyaltyStatus.value is LoyaltyStatus.Card) {
+            menuInflater.inflate(R.menu.advantages_connected_menu, menu)
+        }
+        return true
+    }
+
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == android.R.id.home) onBackPressed()
-        return super.onOptionsItemSelected(item)
+        return when (item.itemId) {
+            android.R.id.home -> {
+                onBackPressed()
+                true
+            }
+            R.id.loyalty_delete_menu_item_delete -> {
+                startActivityForResult(
+                    LoyaltyDeleteActivity.createIntent(this),
+                    LoyaltyActivity.DELETE_REQUEST_CODE
+                )
+                true
+            }
+            R.id.loyalty_menu_conditions -> {
+                goTo(LoyaltyTosActivity.createIntent(this, true))
+                true
+            }
+            R.id.loyalty_activate_new_card -> {
+                tagManager.tagEvent(
+                    this,
+                    getString(R.string.interaction_sscard_activate),
+                    eventLabel = null
+                )
+                startActivity(LoyaltyLinkingActivity.createIntent(this))
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
     }
 }
 

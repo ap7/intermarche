@@ -41,7 +41,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         private const val LOYALTY_PENDING_SCREEN_NAME = "screen_loyalty_pending"
         private const val LOYALTY_DETAILS_SCREEN_NAME = "screen_loyalty_detail"
         private const val LOYALTY_EMPTY_SCREEN_NAME = "screen_loyalty_empty"
-        private const val DELETE_REQUEST_CODE = 1
+        const val DELETE_REQUEST_CODE = 1
         private const val REQUEST_SIGN_IN = 2
         fun createIntent(source: Context, customContext: Type? = null) =
             source.intentFor<LoyaltyActivity>().apply {

@@ -50,6 +50,8 @@ class AccountAdvantagesViewModel(
 
     private val compositeDisposable = CompositeDisposable()
 
+    val updateOptionsMenu = MutableLiveData<Boolean>()
+
     val loyaltyStatus = MutableLiveData<LoyaltyStatus>()
 
     val loyaltyInfosData = MutableLiveData(LoyaltyInfosUIData())
@@ -88,6 +90,7 @@ class AccountAdvantagesViewModel(
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({ status ->
                 loyaltyStatus.value = status
+                updateOptionsMenu.value = true
                 if (status is LoyaltyStatus.Card) {
                     getLoyaltyRelatedInfos(status)
                 }

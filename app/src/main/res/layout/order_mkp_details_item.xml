@@ -249,6 +249,17 @@
                     app:layout_constraintEnd_toEndOf="@id/guideline_right"
                     app:layout_constraintStart_toEndOf="@id/order_detail_seller_ic"
                     app:layout_constraintTop_toBottomOf="@+id/order_detail_cart_delivery_fee" />
+                <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/AppTheme.Button.Borderless"
+                    app:layout_constraintTop_toTopOf="@+id/order_detail_seller"
+                    app:layout_constraintBottom_toBottomOf="@+id/order_detail_seller_name"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    android:onClick="@{()->viewModel.openSellerContact()}"
+                    app:visible="@{viewModel.canContactSeller}"
+                    android:layout_marginEnd="@dimen/value_16dp"
+                    android:text="@string/order_mkp_detail_contact_seller"/>
 
                 <!-- relaunch order -->
                 <TextView

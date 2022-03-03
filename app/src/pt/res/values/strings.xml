@@ -2538,5 +2538,13 @@
     <string name="quick_shopping_list_empty_message">Simplifique a organização das compras com listas de compras! Altere, crie ou elimine uma lista num clique e adicione novos produtos a uma lista a partir das nossas secções.</string>
     <string name="quick_shopping_list_empty_create">Criar uma lista</string>
 
+  <string name="order_mkp_contact_seller_message_me">T_Moi</string>
+  <string name="order_mkp_detail_contact_seller">T_Contacter</string>
+  <string name="order_mkp_contact_seller_discussion_date_prefix">T_Dernier message le:</string>
+  <string name="order_mkp_contact_seller_subject_prefix">T_Objet :</string>
+  <string name="order_mkp_contact_seller_new_message">T_Nouveau message</string>
+  <string name="mkp_contact_seller_title">T_Contacter vendeur</string>
+
+
 </resources>
 

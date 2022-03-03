@@ -2652,6 +2652,12 @@
     <string name="account_legal_notice_cgu_fid_title">Conditions Générales d’utilisation Fidélité</string>
 
     <string name="description_label">Label certifiant qu\'un produit est issu de l\'agriculture biologique telle que pratiquée sur le territoire européen. Ce nouveau label a été sélectionné par les européens à l\'issue d\'un vote public. Il s\'applique à tous les produits biologiques de l\'Union Européenne depuis juillet 2010.</string>
+    <string name="order_mkp_contact_seller_message_me">Moi</string>
+    <string name="order_mkp_detail_contact_seller">Contacter</string>
+    <string name="order_mkp_contact_seller_discussion_date_prefix">Dernier message le:</string>
+    <string name="order_mkp_contact_seller_subject_prefix">Objet :</string>
+    <string name="order_mkp_contact_seller_new_message">Nouveau message</string>
+    <string name="mkp_contact_seller_title">Contacter vendeur</string>
 
 </resources>
 

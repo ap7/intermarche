@@ -20,9 +20,11 @@ import com.intermarche.moninter.ui.marketplace.TypeEventMKPOrderDetail.AskToDisp
 import com.intermarche.moninter.ui.marketplace.TypeEventMKPOrderDetail.AskToMakeTheSameOrderAgain
 import com.intermarche.moninter.ui.marketplace.TypeEventMKPOrderDetail.CancelMkpOrderFail
 import com.intermarche.moninter.ui.marketplace.TypeEventMKPOrderDetail.CancelMkpOrderSuccess
+import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.reactivex.CompletableObserver
 import io.reactivex.disposables.Disposable
@@ -74,6 +76,14 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
                     duration = Snackbar.LENGTH_LONG
                 )
                 CancelMkpOrderSuccess -> addResultAndFinish(bundleOf(EXTRA_ORDER_CANCELED_RESULT to true))
+                is TypeEventMKPOrderDetail.NavigateToSellerContact ->
+                    goTo(
+                        MkpSellerContactActivity.createIntent(
+                            source = this,
+                            orderId = it.orderId,
+                            sellerId = it.sellerId
+                        )
+                    )
             }
         }
     }

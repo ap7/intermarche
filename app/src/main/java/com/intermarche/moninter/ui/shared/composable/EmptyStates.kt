@@ -121,7 +121,7 @@ fun ErrorState(
     onClickPrimaryAction: (() -> Unit),
     throwable: Throwable? = null,
 ) {
-    EmptyState(
+    EmptyStateFromModel(
         EmptyStateModel(
             title = titleRef,
             desc = descRef,

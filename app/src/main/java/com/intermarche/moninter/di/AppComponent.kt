@@ -1,6 +1,7 @@
 package com.intermarche.moninter.di
 
 import com.intermarche.moninter.app.MonInterApplication
+import com.intermarche.moninter.di.marketplace.MkpSellerContactModule
 import com.intermarche.moninter.system.LinkDispatcherActivity
 import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
@@ -96,6 +97,10 @@ import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationActivity
 import com.intermarche.moninter.ui.marketplace.MKPOrderDetailActivity
+import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactActivity
+import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactDiscussionDetailFragment
+import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactDiscussionsListFragment
+import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactSendMessageFragment
 import com.intermarche.moninter.ui.mobileLanding.MobileLandingActivity
 import com.intermarche.moninter.ui.notification.NotificationCenterActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
@@ -157,9 +162,8 @@ import javax.inject.Singleton
 @Singleton
 @Component(
     modules = [
-        AppModule::class,
-        DataModule::class, NetworkModule::class,
-        BarcodeScannerModule::class, DomainModule::class
+        AppModule::class, DataModule::class, NetworkModule::class,
+        BarcodeScannerModule::class, DomainModule::class, MkpSellerContactModule::class
     ]
 )
 @Suppress("TooManyFunctions")
@@ -210,6 +214,10 @@ interface AppComponent {
     fun inject(activity: SelectShippingAddressActivity)
     fun inject(activity: OrderDetailActivity)
     fun inject(activity: MKPOrderDetailActivity)
+    fun inject(activity: MkpSellerContactActivity)
+    fun inject(fragment: MkpSellerContactDiscussionsListFragment)
+    fun inject(fragment: MkpSellerContactDiscussionDetailFragment)
+    fun inject(fragment: MkpSellerContactSendMessageFragment)
     fun inject(activity: AccountEditShippingAddressActivity)
     fun inject(activity: AccountEditBillingAddressActivity)
     fun inject(activity: SmartConsoPrefencesRecapActivity)

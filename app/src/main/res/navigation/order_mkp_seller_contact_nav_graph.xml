@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/order_mkp_seller_contact_nav_graph"
+    app:startDestination="@id/mkp_seller_contact_list_discussion_fragment">
+
+    <fragment
+        android:id="@+id/mkp_seller_contact_list_discussion_fragment"
+        android:name="com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactDiscussionsListFragment">
+        <argument
+            android:name="orderId"
+            app:argType="string" />
+        <argument
+            android:name="sellerId"
+            app:argType="string" />
+        <action
+            android:id="@+id/from_list_discussions_to_detail"
+            app:destination="@id/mkp_seller_contact_discussion_detail"
+            app:launchSingleTop="true" />
+        <action
+            android:id="@+id/from_list_discussions_to_send_message"
+            app:destination="@id/mkp_seller_contact_send_message_fragment"
+            app:launchSingleTop="true" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/mkp_seller_contact_send_message_fragment"
+        android:name="com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactSendMessageFragment">
+        <argument
+            android:name="orderId"
+            app:argType="string" />
+        <argument
+            android:name="sellerId"
+            app:argType="string" />
+        <argument
+            android:name="threadId"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+        <action
+            android:id="@+id/from_send_message_to_discussion_detail"
+            app:destination="@id/mkp_seller_contact_discussion_detail"
+            app:launchSingleTop="true"
+            app:popUpTo="@+id/mkp_seller_contact_send_message_fragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/mkp_seller_contact_discussion_detail"
+        android:name="com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactDiscussionDetailFragment">
+        <argument
+            android:name="orderId"
+            app:argType="string" />
+        <argument
+            android:name="sellerId"
+            app:argType="string" />
+        <argument
+            android:name="threadId"
+            app:argType="string" />
+        <action
+            android:id="@+id/from_discussion_detail_to_send_message"
+            app:destination="@id/mkp_seller_contact_send_message_fragment"
+            app:launchSingleTop="true" />
+
+    </fragment>
+
+
+</navigation>

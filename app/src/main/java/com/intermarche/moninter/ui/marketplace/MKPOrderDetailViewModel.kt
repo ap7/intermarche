@@ -147,10 +147,19 @@ class MKPOrderDetailViewModel(
     val canCancelOrder =
         order.status == PENDING && FeatureFlippingConfig.isMkpCancelEnabled()
 
+    val canContactSeller = FeatureFlippingConfig.isContactMkpSellerEnabled()
+
     val isCancelOrderInProgress = ObservableBoolean(false)
 
     private val _onEvent: MutableLiveData<TypeEventMKPOrderDetail> = MutableLiveData()
     val onEvent: LiveData<TypeEventMKPOrderDetail> = _onEvent
+
+    fun openSellerContact() {
+        _onEvent.value = TypeEventMKPOrderDetail.NavigateToSellerContact(
+            order.id,
+            order.seller.id
+        )
+    }
 
     fun openWebForParcelUrl() {
         _onEvent.value =
@@ -234,6 +243,8 @@ sealed class TypeEventMKPOrderDetail {
     object AskToCancelMkpOrder : TypeEventMKPOrderDetail()
     object CancelMkpOrderFail : TypeEventMKPOrderDetail()
     object CancelMkpOrderSuccess : TypeEventMKPOrderDetail()
+    data class NavigateToSellerContact(val orderId: String, val sellerId: String) :
+        TypeEventMKPOrderDetail()
 }
 
 data class ProductDisplayForRecyclerViewMkp(

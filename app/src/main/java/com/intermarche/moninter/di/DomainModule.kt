@@ -88,6 +88,8 @@ import com.intermarche.moninter.domain.onboarding.OnboardingRepository
 import com.intermarche.moninter.domain.order.ItmOrdersUseCase
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.PagedOrderPlacedRepository
+import com.intermarche.moninter.domain.order.marketplace.MkpSellerContactRepository
+import com.intermarche.moninter.domain.order.marketplace.MkpSellerContactUseCases
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -884,4 +886,13 @@ class DomainModule {
         shoppingCartRepository: ShoppingCartRepository,
         syncer: ShoppingCartSyncer
     ) = SubstitutionUseCase(shoppingCartRepository, syncer)
+
+    @Provides
+    fun provideMkpSellerContactUserCases(
+        repository: MkpSellerContactRepository,
+        userProfile: UserProfile
+    ): MkpSellerContactUseCases = MkpSellerContactUseCases(
+        repository = repository,
+        userProfile = userProfile
+    )
 }

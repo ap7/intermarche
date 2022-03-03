@@ -33,6 +33,7 @@ import com.intermarche.moninter.data.network.gasstation.GasStationApi
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
 import com.intermarche.moninter.data.network.loyalty.voucher.VoucherApi
 import com.intermarche.moninter.data.network.order.OrdersPlacedApi
+import com.intermarche.moninter.data.network.order.marketplace.MkpSellerContactApi
 import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.remoteconfig.RemoteConfigApi
@@ -411,6 +412,20 @@ class NetworkModule {
             baseUrl = urlEnvConfig.ordersPlacedApiBaseUrl,
             gsonConverterFactory = gsonConverterFactory
         ).create(OrdersPlacedApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideMkpSellerContactApi(
+        okHttpClient: OkHttpClient,
+        gsonConverterFactory: GsonConverterFactory,
+        urlEnvConfig: UrlEnvConfig
+    ): MkpSellerContactApi {
+        return buildRetrofit(
+            okHttpClient = okHttpClient,
+            baseUrl = urlEnvConfig.dataLayerUrl,
+            gsonConverterFactory = gsonConverterFactory
+        ).create(MkpSellerContactApi::class.java)
     }
 
     @Provides

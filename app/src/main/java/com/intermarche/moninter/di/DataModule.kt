@@ -96,6 +96,8 @@ import com.intermarche.moninter.data.network.notification.NotificationRepository
 import com.intermarche.moninter.data.network.order.NetworkOrdersPlacedRepository
 import com.intermarche.moninter.data.network.order.OrdersPlacedApi
 import com.intermarche.moninter.data.network.order.PagedOrderPlacedRepositoryImpl
+import com.intermarche.moninter.data.network.order.marketplace.MkpSellerContactApi
+import com.intermarche.moninter.data.network.order.marketplace.MkpSellerContactRepositoryImpl
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.category.NetworkProductCategoryRepository
 import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
@@ -177,6 +179,7 @@ import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.domain.onboarding.OnboardingRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.PagedOrderPlacedRepository
+import com.intermarche.moninter.domain.order.marketplace.MkpSellerContactRepository
 import com.intermarche.moninter.domain.payment.PaymentRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
@@ -1369,6 +1372,16 @@ class DataModule {
             xanderApi = xanderApi,
             gson = gson,
             okHttpClient = okHttpClient
+        )
+    }
+
+    @Provides
+    @Singleton
+    fun provideMkpSellerContactRepository(
+        mkpSellerContactApi: MkpSellerContactApi
+    ): MkpSellerContactRepository {
+        return MkpSellerContactRepositoryImpl(
+            mkpSellerContactApi
         )
     }
 }

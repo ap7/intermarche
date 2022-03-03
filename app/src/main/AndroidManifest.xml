@@ -13,7 +13,9 @@
         android:theme="@style/AppTheme"
         tools:replace="android:label,android:allowBackup">
 
-        <meta-data android:name="firebase_analytics_collection_enabled" android:value="false" />
+        <meta-data
+            android:name="firebase_analytics_collection_enabled"
+            android:value="false" />
 
         <activity
             android:name=".ui.notification.NotificationCenterActivity"
@@ -303,7 +305,14 @@
             android:screenOrientation="sensorLandscape"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
         <activity android:name=".ui.order.OrderDetailActivity" />
-        <activity android:name=".ui.marketplace.MKPOrderDetailActivity" />
+        <activity
+            android:name=".ui.marketplace.MKPOrderDetailActivity"
+            android:screenOrientation="sensorPortrait" />
+        <activity
+            android:name=".ui.marketplace.contact.MkpSellerContactActivity"
+            android:screenOrientation="sensorPortrait"
+            android:label="@string/mkp_contact_seller_title"
+            />
         <activity
             android:name=".ui.product.families.view.ProductFamiliesActivity"
             android:parentActivityName=".ui.product.shelves.view.ProductShelvesActivity"

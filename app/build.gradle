@@ -5,6 +5,7 @@ apply plugin: 'kotlin-kapt'
 apply plugin: 'com.google.gms.google-services'
 apply plugin: 'com.google.firebase.crashlytics'
 apply plugin: 'com.google.firebase.appdistribution'
+apply plugin: 'androidx.navigation.safeargs.kotlin'
 
 
 ext.versionMajor = 7
@@ -348,8 +349,11 @@ dependencies {
     implementation "androidx.constraintlayout:constraintlayout-compose:$constraintlayout_compose_version"
     implementation "androidx.compose.runtime:runtime-livedata:$compose_livedata_version"
     implementation "com.google.android.material:compose-theme-adapter:$compose_theme_version"
+    implementation "androidx.navigation:navigation-fragment-ktx:$androidx_nav_version"
+    implementation "androidx.navigation:navigation-ui-ktx:$androidx_nav_version"
     implementation "com.google.accompanist:accompanist-pager:$accompanist_version"
     implementation "com.google.accompanist:accompanist-pager-indicators:$accompanist_version"
+    implementation "com.google.accompanist:accompanist-swiperefresh:$accompanist_version"
 
     implementation "com.google.android.gms:play-services-safetynet:$safetynet_version"
 

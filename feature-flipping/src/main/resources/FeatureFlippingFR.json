@@ -319,6 +319,12 @@
       "isEnabled": false
     },
     {
+      "id": "tech_contact_mkp_seller",
+      "name": "mkp contact vendeur",
+      "description": "mkp contact vendeur",
+      "isEnabled": false
+    },
+    {
       "id": "too_good_to_go",
       "name": "Too good to go",
       "description": "",

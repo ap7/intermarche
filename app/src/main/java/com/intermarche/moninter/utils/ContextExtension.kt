@@ -45,6 +45,9 @@ import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.embedding.engine.FlutterEngineCache
+import io.flutter.embedding.engine.dart.DartExecutor
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
@@ -379,4 +382,24 @@ fun Context.getXanderUserAgent(): String? {
         Timber.e("Unable to find a userAgent - Exception: " + e.message)
         null
     }
+}
+
+fun Context.cacheFlutterEngine() {
+    // Flutter
+    val flutterEngine = FlutterEngine(this) // Instantiate a FlutterEngine.
+    flutterEngine.dartExecutor.executeDartEntrypoint(
+        DartExecutor.DartEntrypoint.createDefault()
+    ) // Start executing Dart code to pre-warm the FlutterEngine.
+    FlutterEngineCache.getInstance().put(
+        MonInterApplication.PROSPECTUS_ENGINE,
+        flutterEngine
+    ) // Cache the FlutterEngine to be used by FlutterActivity.
+}
+
+fun Context.getFlutterEngine(): FlutterEngine? {
+    val flutterEngineCache = FlutterEngineCache.getInstance()
+    if (!flutterEngineCache.contains(MonInterApplication.PROSPECTUS_ENGINE)) {
+        cacheFlutterEngine()
+    }
+    return flutterEngineCache.get(MonInterApplication.PROSPECTUS_ENGINE)
 }

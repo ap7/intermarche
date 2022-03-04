@@ -48,6 +48,7 @@ import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
 import com.intermarche.moninter.tools.wording.PhilologyRepositoryImp
 import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.utils.cacheFlutterEngine
 import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
 import com.jcminarro.philology.Philology
@@ -59,9 +60,6 @@ import com.usabilla.sdk.ubform.UsabillaReadyCallback
 import io.didomi.sdk.Didomi
 import io.didomi.sdk.events.ConsentChangedEvent
 import io.didomi.sdk.events.EventListener
-import io.flutter.embedding.engine.FlutterEngine
-import io.flutter.embedding.engine.FlutterEngineCache
-import io.flutter.embedding.engine.dart.DartExecutor
 import io.github.inflationx.viewpump.ViewPump
 import java.util.Locale
 import javax.inject.Inject
@@ -125,8 +123,6 @@ class MonInterApplication : BuildTypeApplication() {
 
     private val tokenReceiver = ITMTokenReceiver()
 
-    lateinit var flutterEngine: FlutterEngine
-
     override fun onCreate() {
         super.onCreate()
         MonInterApplication.resources = resources
@@ -160,16 +156,7 @@ class MonInterApplication : BuildTypeApplication() {
             IntentFilter(Batch.ACTION_REGISTRATION_IDENTIFIER_OBTAINED),
             Batch.getBroadcastPermissionName(this), null
         )
-
-        // Flutter
-        flutterEngine = FlutterEngine(this) // Instantiate a FlutterEngine.
-        flutterEngine.dartExecutor.executeDartEntrypoint(
-            DartExecutor.DartEntrypoint.createDefault()
-        ) // Start executing Dart code to pre-warm the FlutterEngine.
-        FlutterEngineCache.getInstance().put(
-            PROSPECTUS_ENGINE,
-            flutterEngine
-        ) // Cache the FlutterEngine to be used by FlutterActivity.
+        cacheFlutterEngine()
     }
 
     fun initApp() {

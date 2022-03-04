@@ -1355,7 +1355,6 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    @Singleton
     fun provideProspectusViewModelFactory(
         getProductDetailsInteractor: GetProductDetailsInteractor,
         shoppingCart: ShoppingCart,

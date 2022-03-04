@@ -35,6 +35,7 @@ import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.getFlutterEngine
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -78,7 +79,7 @@ class FlutterProspectusActivity :
         viewModel = getViewModel { viewModelFactory.supply(prospectusName, prospectusId) }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         bindings.model = viewModel
-        viewModel.onProspectus.observe(this, { prospectus ->
+        viewModel.onProspectus.observe(this) { prospectus ->
             val flutterFragment = supportFragmentManager
                 .findFragmentByTag(TAG_FLUTTER_FRAGMENT) as FlutterFragment?
             if (flutterFragment == null) {
@@ -119,7 +120,7 @@ class FlutterProspectusActivity :
                 prospectusJsonElement.asJsonObject.addProperty("title", viewModel.title)
                 prospectusChannel.invokeMethod(SET_DATA_METHOD, gson.toJson(prospectusJsonElement))
             }
-        })
+        }
         viewModel.onCartChanged.observe(
             this,
             Observer { listJson ->
@@ -136,7 +137,7 @@ class FlutterProspectusActivity :
             }
         )
 
-        viewModel.prospectusProductsListUpdate.observe(this, {
+        viewModel.prospectusProductsListUpdate.observe(this) {
             val products = mutableListOf<ProspectusProduct>()
             val gson = Gson()
             it.products.forEach { product ->
@@ -154,7 +155,7 @@ class FlutterProspectusActivity :
             }
             val prospectusJsonElement = gson.toJson(it.copy(products.toList()))
             prospectusChannel.invokeMethod(UP_DATE_LIST, prospectusJsonElement)
-        })
+        }
 
         configureFlutterEngine()
     }
@@ -167,9 +168,7 @@ class FlutterProspectusActivity :
     override fun onSupportNavigateUp() = handleBack().let { true }
 
     private fun configureFlutterEngine() {
-        val flutterEngine =
-            FlutterEngineCache.getInstance().get(MonInterApplication.PROSPECTUS_ENGINE)
-        flutterEngine?.let {
+        getFlutterEngine()?.let { flutterEngine ->
             prospectusChannel =
                 MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_PROSPECTUS)
             cartChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_CART)
@@ -261,6 +260,11 @@ class FlutterProspectusActivity :
                 }
             }
         }
+    }
+
+    override fun onDestroy() {
+        FlutterEngineCache.getInstance().remove(MonInterApplication.PROSPECTUS_ENGINE)
+        super.onDestroy()
     }
 
     companion object {

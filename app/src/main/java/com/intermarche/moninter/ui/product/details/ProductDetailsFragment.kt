@@ -88,7 +88,7 @@ open class ProductDetailsFragment : BaseFragment() {
         unsafeTab?.let { tab ->
             val selectedTab = viewModel.getTabFromIndex(tab.position)
             selectedTab?.let {
-                scrollToTopOfView(it.viewAnchor)
+                scrollToTopOfView(binding.root.findViewById(it.viewId))
             }
         }
     }
@@ -117,7 +117,7 @@ open class ProductDetailsFragment : BaseFragment() {
         }
         var indexTab = -1
         viewModel.liveDataNavigationTabs.value?.forEachIndexed { index, navigationTabs ->
-            navigationTabs.viewAnchor?.let {
+            binding.root.findViewById<View>(navigationTabs.viewId)?.let {
                 if (scrollY > getCorrectChildPosition(it)) {
                     indexTab = index
                 }
@@ -584,12 +584,5 @@ open class ProductDetailsFragment : BaseFragment() {
                 scrollToView(binding.root.findViewById<View>(R.id.description_label_innit), true)
             }, DELAY_TIME_SCROLL)
         }
-    }
-
-    fun dispose() {
-        lastTabList.forEach {
-            it.viewAnchor = null
-        }
-        lastTabList = emptyList()
     }
 }

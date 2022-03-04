@@ -207,7 +207,9 @@ class ProductDetailsActivity :
             FROM_SEARCH -> tagManager.sendProductDetailsFromSearch()
             FROM_PRODUCT_FAMILY -> {
                 viewModel.storeId.subscribe({
-                    tagManager.sendProductDetailsFromProductsListOfStore(it)
+                    tagManager.sendProductDetailsFromProductsListOfStore(
+                        it
+                    )
                 }, {
                     Timber.e(it.toString())
                 })
@@ -310,9 +312,8 @@ class ProductDetailsActivity :
      */
     enum class NavigationTabs(
         private val titleId: Int,
-        private val viewId: Int,
+        val viewId: Int,
         var titleTab: String = "",
-        var viewAnchor: View? = null,
         var shouldBeDisplayed: Boolean = false
     ) {
         SELLER(string.about_seller_title, R.id.about_seller_title),
@@ -324,14 +325,8 @@ class ProductDetailsActivity :
         OFFERS(string.similar_offer_title_one, R.id.similar_offer_title);
 
         fun fetchValues(view: View) {
-            titleTab = if (titleTab.isBlank()) view.context.getString(titleId) else titleTab
-            viewAnchor = view.findViewById(viewId)
+            titleTab = titleTab.ifBlank { view.context.getString(titleId) }
         }
-    }
-
-    override fun onStop() {
-        (supportFragmentManager.findFragmentByTag(PRODUCT_DETAILS_FRAGMENT_TAG) as? ProductDetailsFragment)?.dispose()
-        super.onStop()
     }
     //endregion
 }

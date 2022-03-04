@@ -31,7 +31,6 @@ import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.handleSearchType
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROSPECTUS
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
-import com.intermarche.moninter.ui.product.details.ProductDetailsFragment
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
@@ -360,12 +359,5 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
 
     fun collapseBottomSheet() {
         behavior?.state = STATE_COLLAPSED
-    }
-
-    override fun onDestroyView() {
-        childFragmentManager.findFragmentByTag(ScanProductDetailsFragment.TAG)?.let {
-            (it as? ProductDetailsFragment)?.dispose()
-        }
-        super.onDestroyView()
     }
 }

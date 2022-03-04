@@ -5,7 +5,6 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
 import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
 import com.intermarche.moninter.ui.search.SearchViewModelTest.Companion.expectedDisplay
-import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.mock
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -28,11 +27,14 @@ class DisplayRetailMediaDefaultClickHandlerKtTest {
         )
         val tagManager = mock<TagManager>()
         val context = mock<Context>()
+        val fromCalled = mock<TagManager.RetailMediaFromCalled>()
         testFormat.handleDisplayRetailMediaClick(
             context = context,
             tagManager = tagManager,
-            shopId = "12"
+            shopId = "12",
+            fromCalled = fromCalled
         )
-        BDDMockito.verify(tagManager).sendRetailMediaUrlTags(eq(listOf("url1", "url2")))
+        BDDMockito.verify(tagManager)
+            .sendRetailMediaClick(context, testFormat.retailMediaAd, fromCalled)
     }
 }

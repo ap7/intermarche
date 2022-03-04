@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.shared.retailmedia
 
+import android.view.View
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.CartType
@@ -7,19 +8,21 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.retailmedia.RetailMediaAdFormat
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
-import com.intermarche.moninter.ui.shared.views.product.RetailFormatRedirectionListener
+import com.intermarche.moninter.ui.shared.views.product.RetailFormatInteractionListener
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.toColor
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 
+@Suppress("LongParameterList")
 abstract class RetailFormatViewModel(
     val retailMediaAdFormat: RetailMediaAdFormat,
     val shoppingCart: ShoppingCart,
     val onlinePreferences: OnlinePreferences,
-    var retailFormatRedirectionListener: RetailFormatRedirectionListener?,
+    var retailFormatInteractionListener: RetailFormatInteractionListener?,
     val tagManager: TagManager,
     var productListener: FavouriteProductsViewModel.ProductRegularListener?,
+    val fromCalled: TagManager.RetailMediaFromCalled
 ) : AutobindedViewModel {
     val compositeDisposable = CompositeDisposable()
     val bannerBackground = retailMediaAdFormat.retailMediaAd.bannerImageUrl
@@ -32,10 +35,14 @@ abstract class RetailFormatViewModel(
     val redirectionBackground =
         retailMediaAdFormat.retailMediaAd.retailMediaPlacement.callToAction?.backgroundColor.toColor()
 
-    fun onRedirectionClicked() {
+    fun onRedirectionClicked(view: View) {
         retailMediaAdFormat.retailMediaAd.retailMediaPlacement.callToAction?.shopId?.let {
-            tagManager.sendRetailMediaUrlTags(retailMediaAdFormat.retailMediaAd.clickTrackers)
-            retailFormatRedirectionListener?.onRedirectionClicked(it)
+            tagManager.sendRetailMediaClick(
+                view.context,
+                retailMediaAdFormat.retailMediaAd,
+                from = fromCalled
+            )
+            retailFormatInteractionListener?.onRedirectionClicked(it)
         }
     }
 
@@ -49,7 +56,7 @@ abstract class RetailFormatViewModel(
     }
 
     fun dispose() {
-        retailFormatRedirectionListener = null
+        retailFormatInteractionListener = null
         productListener = null
         compositeDisposable.clear()
     }

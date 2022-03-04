@@ -49,6 +49,8 @@ import com.intermarche.moninter.domain.product.search.Query.Filter.Type.BRAND
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CATEGORY
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CRITERIA
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.PROMO
+import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
+import com.intermarche.moninter.domain.retailmedia.RetailMediaPlacement
 import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
@@ -359,8 +361,39 @@ class TagManager(
             })
     }
 
+    fun sendRetailMediaImpression(
+        context: Context,
+        retailMediaAd: RetailMediaAd,
+        from: RetailMediaFromCalled
+    ) {
+        sendRetailMediaUrlTags(retailMediaAd.impressionTrackers)
+        sendRetailMediaPrintEcom(
+            context = context,
+            retailMediaPlacement = retailMediaAd.retailMediaPlacement,
+            from = from
+        )
+    }
+
+    fun sendRetailMediaClick(
+        context: Context,
+        retailMediaAd: RetailMediaAd,
+        from: RetailMediaFromCalled
+    ) {
+        sendRetailMediaUrlTags(retailMediaAd.clickTrackers)
+        sendRetailMediaClickEcom(
+            context = context,
+            retailMediaPlacement = retailMediaAd.retailMediaPlacement,
+            from = from
+        )
+        sendRetailMediaClickInteraction(
+            context = context,
+            retailMediaPlacement = retailMediaAd.retailMediaPlacement,
+            from = from
+        )
+    }
+
     @SuppressLint("CheckResult")
-    fun sendRetailMediaUrlTags(urls: List<String>?) {
+    private fun sendRetailMediaUrlTags(urls: List<String>?) {
         if (urls.isNullOrEmpty()) return
         retailMediaUseCase.sendUrlsTag(urls)
             .subscribeOn(ItmSchedulers.io())
@@ -1208,6 +1241,48 @@ class TagManager(
         )
     }
 
+    private fun sendRetailMediaClickInteraction(
+        context: Context,
+        retailMediaPlacement: RetailMediaPlacement,
+        from: RetailMediaFromCalled
+    ) {
+        retailMediaPlacement.callToAction?.shopId?.let {
+            tagEvent(context, "interaction_helena_shop", it, from.value)
+        }
+    }
+
+    private fun sendRetailMediaPrintEcom(
+        context: Context,
+        retailMediaPlacement: RetailMediaPlacement,
+        from: RetailMediaFromCalled
+    ) {
+        val bundle = retailMediaPlacement.toBundle(from)
+        bundle?.let {
+            tagEComEvent(
+                context = context,
+                extraBundle = arrayListOf(bundle),
+                eventLabel = retailMediaPlacement.toItemName(from),
+                appellant = "ecom_autopromo_print"
+            )
+        }
+    }
+
+    private fun sendRetailMediaClickEcom(
+        context: Context,
+        retailMediaPlacement: RetailMediaPlacement,
+        from: RetailMediaFromCalled
+    ) {
+        val bundle = retailMediaPlacement.toBundle(from)
+        bundle?.let {
+            tagEComEvent(
+                context = context,
+                extraBundle = arrayListOf(bundle),
+                eventLabel = retailMediaPlacement.toItemName(from),
+                appellant = "ecom_autopromo_selected"
+            )
+        }
+    }
+
     fun sendProductClickECom(context: Context, product: Product, quantity: Int) {
         updatePageProperties(context)
         tagEComEvent(
@@ -1560,6 +1635,10 @@ class TagManager(
 
     enum class GALLERIES_FROM_CALLED {
         HOME, RAYON
+    }
+
+    enum class RetailMediaFromCalled(val value: String) {
+        HOME("homepage"), RAYON("rayon"), SEARCH("recherche")
     }
 
     enum class ADD_TO_CART_FROM {

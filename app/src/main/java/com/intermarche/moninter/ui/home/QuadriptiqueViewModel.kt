@@ -18,13 +18,14 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.retailmedia.Quadriptique
+import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.RetailFormatViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.ui.shared.views.product.RetailFormatRedirectionListener
+import com.intermarche.moninter.ui.shared.views.product.RetailFormatInteractionListener
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModelAdapter
@@ -36,7 +37,7 @@ import io.reactivex.rxkotlin.plusAssign
 class QuadriptiqueViewModel(
     val quadriptique: Quadriptique,
     shoppingCart: ShoppingCart,
-    retailFormatRedirectionListener: RetailFormatRedirectionListener?,
+    retailFormatInteractionListener: QuadriptiqueListener?,
     onlinePreferences: OnlinePreferences,
     androidResources: AndroidResources,
     tagManager: TagManager,
@@ -45,11 +46,12 @@ class QuadriptiqueViewModel(
     override val variable: Int = BR.model,
 ) : AutobindedViewModel, RetailFormatViewModel(
     retailMediaAdFormat = quadriptique,
-    retailFormatRedirectionListener = retailFormatRedirectionListener,
+    retailFormatInteractionListener = retailFormatInteractionListener,
     onlinePreferences = onlinePreferences,
     shoppingCart = shoppingCart,
     productListener = productListener,
-    tagManager = tagManager
+    tagManager = tagManager,
+    fromCalled = TagManager.RetailMediaFromCalled.HOME
 ) {
 
     var productViewModels: ObservableArrayList<ProductItemViewModel> = ObservableArrayList()
@@ -125,10 +127,14 @@ class QuadriptiqueViewModel(
             .subscribe({
                 productViewModels.clear()
                 productViewModels.addAll(it)
-                tagManager.sendRetailMediaUrlTags(retailMediaAdFormat.retailMediaAd.impressionTrackers)
+                retailFormatInteractionListener?.onQuadriptiqueShowed(retailMediaAdFormat.retailMediaAd)
             }, {
             })
     }
+}
+
+interface QuadriptiqueListener : RetailFormatInteractionListener {
+    fun onQuadriptiqueShowed(retailMediaAd: RetailMediaAd)
 }
 
 @BindingAdapter("bindProductsQuadriptique", requireAll = false)

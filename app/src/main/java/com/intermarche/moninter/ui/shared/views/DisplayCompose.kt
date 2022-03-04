@@ -21,7 +21,8 @@ import com.intermarche.moninter.ui.utils.clickhandler.handleDisplayRetailMediaCl
 @Composable
 fun DisplayRetailMediaCompose(
     displayFormat: DisplayFormat?,
-    tagManager: TagManager
+    tagManager: TagManager,
+    fromCalled: TagManager.RetailMediaFromCalled
 ) {
     if (displayFormat != null) {
         MonInterTheme {
@@ -36,7 +37,8 @@ fun DisplayRetailMediaCompose(
                             displayFormat.handleDisplayRetailMediaClick(
                                 context,
                                 tagManager,
-                                shopId
+                                shopId,
+                                fromCalled = fromCalled
                             )
                         }
                 ) {
@@ -51,7 +53,8 @@ fun DisplayRetailMediaCompose(
                                 displayFormat.handleDisplayRetailMediaClick(
                                     context,
                                     tagManager,
-                                    shopId
+                                    shopId,
+                                    fromCalled = fromCalled
                                 )
                             },
                             modifier = Modifier

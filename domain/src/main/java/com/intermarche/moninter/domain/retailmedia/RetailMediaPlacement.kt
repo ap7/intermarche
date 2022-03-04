@@ -56,13 +56,13 @@ data class CallToActionRetailMedia(
     val shopId: String
 )
 
-enum class TEMPLATE_RETAIL_MEDIA {
+enum class TEMPLATE_RETAIL_MEDIA(val trackingValue: String) {
     @SerializedName("NATIVE_ITM_DIPTYQUE")
-    DIPTIQUE,
+    DIPTIQUE("dyptique"),
 
     @SerializedName("NATIVE_ITM_TUILE_DISPLAY")
-    DISPLAY,
+    DISPLAY("display"),
 
     @SerializedName("NATIVE_ITM_QUADRIPTYQUE")
-    QUADRIPTIQUE
+    QUADRIPTIQUE("quadryptique")
 }

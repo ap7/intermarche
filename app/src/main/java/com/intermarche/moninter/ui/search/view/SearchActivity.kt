@@ -17,6 +17,7 @@ import com.criteo.storetailsdk.view.models.StoFormat
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagError
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.AUTO_COMPLETE
 import com.intermarche.moninter.analytics.TagManager.SearchProductData
 import com.intermarche.moninter.core.product.ProductListResult
@@ -72,7 +73,7 @@ import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.DyptiqueViewModel
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
-import com.intermarche.moninter.ui.shared.views.product.RetailFormatRedirectionListener
+import com.intermarche.moninter.ui.shared.views.product.RetailFormatInteractionListener
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersComponent
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
@@ -151,6 +152,8 @@ class SearchActivity :
 
     var dyptiqueViewModel: DyptiqueViewModel? = null
     var displayRetailFormat: DisplayFormat? = null
+    val retailMediaFromCalled: TagManager.RetailMediaFromCalled =
+        TagManager.RetailMediaFromCalled.SEARCH
 
     @Inject
     lateinit var autocompleteViewModelFactory: ProductSearchAutocompleteViewModelFactory
@@ -595,22 +598,31 @@ class SearchActivity :
                                     )
                                 }
                             },
-                            retailFormatRedirectionListener = object :
-                                RetailFormatRedirectionListener {
+                            retailFormatInteractionListener = object :
+                                RetailFormatInteractionListener {
                                 override fun onRedirectionClicked(shopId: String) {
                                     handleShopRedirection(shopId)
                                 }
                             },
-                            tagManager = tagManager
+                            tagManager = tagManager,
+                            fromCalled = retailMediaFromCalled
                         ).also {
                             searchViewManager.productListViewManager.setDyptique(it)
-                            tagManager.sendRetailMediaUrlTags(retailFormat.retailMediaAd.impressionTrackers)
+                            tagManager.sendRetailMediaImpression(
+                                this,
+                                it.retailMediaAdFormat.retailMediaAd,
+                                from = retailMediaFromCalled
+                            )
                         }
                     }
                     is DisplayFormat -> {
                         if (displayRetailFormat?.retailMediaAd != retailFormat.retailMediaAd) {
                             searchViewManager.productListViewManager.setDisplay(retailFormat)
-                            tagManager.sendRetailMediaUrlTags(retailFormat.retailMediaAd.impressionTrackers)
+                            tagManager.sendRetailMediaImpression(
+                                this,
+                                retailFormat.retailMediaAd,
+                                from = retailMediaFromCalled
+                            )
                         }
                         displayRetailFormat = retailFormat
                     }

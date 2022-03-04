@@ -13043,6 +13043,30 @@
       }
     },
     {
+      "technicalName": "interaction_helena_shop",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "recherche produit"
+          },
+          {
+            "key": "event_action",
+            "value": "animation commerciale"
+          },
+          {
+            "key": "event_label",
+            "value": "%page_boutique_id%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
       "technicalName": "interaction_local_producer",
       "value": {
         "type": "generic",

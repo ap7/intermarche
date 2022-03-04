@@ -7,8 +7,13 @@ import com.intermarche.moninter.domain.retailmedia.RetailMediaAdFormat
 fun RetailMediaAdFormat.handleDisplayRetailMediaClick(
     context: Context,
     tagManager: TagManager,
-    shopId: String
+    shopId: String,
+    fromCalled: TagManager.RetailMediaFromCalled
 ) {
-    tagManager.sendRetailMediaUrlTags(this.retailMediaAd.clickTrackers)
+    tagManager.sendRetailMediaClick(
+        context = context,
+        retailMediaAd = this.retailMediaAd,
+        from = fromCalled
+    )
     context.handleShopRedirection(shopId)
 }

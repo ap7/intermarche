@@ -3,6 +3,7 @@ package com.intermarche.moninter.analytics
 import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Bundle
+import androidx.core.os.bundleOf
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.intermarche.moninter.analytics.TagContext.Companion.GALLERY_FROM_HOME
 import com.intermarche.moninter.analytics.TagContext.Companion.GALLERY_FROM_RAYON
@@ -63,6 +64,7 @@ import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.product.round
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.retailmedia.RetailMediaPlacement
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
@@ -787,4 +789,17 @@ fun HomeShop.toBundle(from: GALLERIES_FROM_CALLED): Bundle {
     )
     bundle.putString(FirebaseAnalytics.Param.CREATIVE_NAME, this.description?.toSlugify())
     return bundle
+}
+
+fun RetailMediaPlacement.toItemName(fromCalled: TagManager.RetailMediaFromCalled): String =
+    "${fromCalled.value}::${this.template.trackingValue}"
+
+fun RetailMediaPlacement.toBundle(fromCalled: TagManager.RetailMediaFromCalled): Bundle? {
+    val autoPromoName = this.toItemName(fromCalled)
+    val shopId = this.callToAction?.shopId ?: return null
+    return bundleOf(
+        FirebaseAnalytics.Param.ITEM_ID to "boutique::$shopId",
+        FirebaseAnalytics.Param.ITEM_NAME to autoPromoName,
+        FirebaseAnalytics.Param.CREATIVE_NAME to autoPromoName
+    )
 }

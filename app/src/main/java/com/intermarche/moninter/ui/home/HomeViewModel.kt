@@ -60,6 +60,7 @@ import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
 import com.intermarche.moninter.domain.remoteconfig.TEMPLATE_HOME_ROW
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
+import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
 import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
@@ -81,6 +82,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.replayWhen
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel
@@ -108,7 +110,6 @@ import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.QUADRIPTIQUE_HOME_POSITION
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.ui.shared.views.product.RetailFormatRedirectionListener
 import com.intermarche.moninter.ui.toState
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.Optional
@@ -175,7 +176,7 @@ class HomeViewModel(
 ) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase),
     LifecycleObserver,
     ProductRegularListener,
-    RetailFormatRedirectionListener {
+    QuadriptiqueListener {
 
     val viewModelItems: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
     val disposables = CompositeDisposable()
@@ -191,6 +192,7 @@ class HomeViewModel(
     val goToUrl: MutableLiveData<Pair<Uri, String?>> = MutableLiveData()
     val goToShop: MutableLiveData<String> = MutableLiveData()
     val luckyCartAd: MutableLiveData<LuckyCartAd?> = MutableLiveData()
+    val sendQuadriptiqueImpression: LiveEvent<RetailMediaAd> = LiveEvent()
     private val luckyCartCompositeDisposable = CompositeDisposable()
 
     private val prospectusesRetry = PublishSubject.create<Unit>()
@@ -712,7 +714,7 @@ class HomeViewModel(
                                         onlinePreferences = onlinePreferences,
                                         androidResources = androidResources,
                                         tagManager = tagManager,
-                                        retailFormatRedirectionListener = this@HomeViewModel
+                                        retailFormatInteractionListener = this@HomeViewModel
                                     )
                                     viewModelItems.removeAll { viewModel -> viewModel is QuadriptiqueViewModel }
                                     if (viewModelItems.size >= QUADRIPTIQUE_HOME_POSITION + 1) {
@@ -834,6 +836,10 @@ class HomeViewModel(
         remoteEditoDisposables.clear()
         luckyCartCompositeDisposable.clear()
         quadriptiqueViewModel?.dispose()
+    }
+
+    override fun onQuadriptiqueShowed(retailMediaAd: RetailMediaAd) {
+        sendQuadriptiqueImpression.pushEvent(retailMediaAd)
     }
 
     override fun onRedirectionClicked(shopId: String) {

@@ -251,7 +251,9 @@ class ProductListAdapter(
                             parent,
                             false
                         ),
-                        tagManager
+                        tagManager,
+                        fromCalled = if (isSearch) TagManager.RetailMediaFromCalled.SEARCH
+                        else TagManager.RetailMediaFromCalled.RAYON
                     )
                 } ?: ErrorViewHolder(
                     inflater.inflate(
@@ -543,13 +545,15 @@ class ProductListAdapter(
     inner class ErrorViewHolder(val view: View) : ViewHolder(view)
     class DisplayViewHolder(
         val view: View,
-        val tagManager: TagManager
+        val tagManager: TagManager,
+        val fromCalled: TagManager.RetailMediaFromCalled
     ) : ViewHolder(view) {
         fun bind(displayFormat: DisplayFormat?) {
             (view as? ComposeView)?.setContent {
                 DisplayRetailMediaCompose(
                     displayFormat = displayFormat,
-                    tagManager = tagManager
+                    tagManager = tagManager,
+                    fromCalled = fromCalled
                 )
             }
         }

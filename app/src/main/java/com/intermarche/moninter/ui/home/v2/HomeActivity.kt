@@ -20,6 +20,7 @@ import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
 import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.data.tag.BatchTagSender.Companion.BATCH_ECOM_ATTRIBUTE_NAME
@@ -378,6 +379,13 @@ class HomeActivity :
                     goTo(StoreLocatorActivity.createIntent(this), REQUEST_CODE_LOCATOR)
                 },
                 onClickTimeSlots = { goTo(TimeSlotsActivity.createIntent(this)) }
+            )
+        }
+        viewModel.sendQuadriptiqueImpression.observe(this) {
+            tagManager.sendRetailMediaImpression(
+                this,
+                it,
+                TagManager.RetailMediaFromCalled.HOME
             )
         }
 

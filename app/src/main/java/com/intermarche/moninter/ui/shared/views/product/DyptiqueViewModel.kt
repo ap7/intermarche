@@ -44,7 +44,7 @@ fun setBorderColorDyptique(view: View, borderColor: Color?) {
     }
 }
 
-interface RetailFormatRedirectionListener {
+interface RetailFormatInteractionListener {
     fun onRedirectionClicked(shopId: String)
 }
 
@@ -55,19 +55,21 @@ class DyptiqueViewModel(
     androidResources: AndroidResources,
     tagManager: TagManager,
     productListener: FavouriteProductsViewModel.ProductRegularListener?,
-    retailFormatRedirectionListener: RetailFormatRedirectionListener?,
+    retailFormatInteractionListener: RetailFormatInteractionListener?,
     onlinePreferences: OnlinePreferences,
     override val layout: Int = R.layout.dyptique_layout,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
+    fromCalled: TagManager.RetailMediaFromCalled
 ) : AutobindedViewModel,
     ItemListModels,
     RetailFormatViewModel(
         retailMediaAdFormat = dyptique,
         tagManager = tagManager,
-        retailFormatRedirectionListener = retailFormatRedirectionListener,
+        retailFormatInteractionListener = retailFormatInteractionListener,
         onlinePreferences = onlinePreferences,
         shoppingCart = shoppingCart,
-        productListener = productListener
+        productListener = productListener,
+        fromCalled = fromCalled
     ) {
 
     val borderColor: ObservableField<Color?> =

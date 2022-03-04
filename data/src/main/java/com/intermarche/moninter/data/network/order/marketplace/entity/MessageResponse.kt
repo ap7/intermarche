@@ -37,7 +37,7 @@ data class Origin(
     val type: Type
 ) {
     enum class Type {
-        STORE, CUSTOMER
+        SHOP, CUSTOMER
     }
 }
 
@@ -72,7 +72,7 @@ fun TopicJson.toTopic(): Topic {
 
 fun MessagesJson.toMessage() = Message(
     origin = when (origin.type) {
-        Origin.Type.STORE -> Message.Origin.STORE
+        Origin.Type.SHOP -> Message.Origin.SHOP
         Origin.Type.CUSTOMER -> Message.Origin.CUSTOMER
     },
     displayLabel = origin.displayLabel,

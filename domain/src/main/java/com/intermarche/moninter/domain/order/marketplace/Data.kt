@@ -18,7 +18,7 @@ data class Message(
     val creationDate: LocalDateTime
 ) {
     enum class Origin {
-        STORE, CUSTOMER
+        SHOP, CUSTOMER
     }
 }
 

@@ -30,7 +30,7 @@ class MkpSellerContactUiMapperImpl @Inject constructor(private val context: Cont
 
         val senderLabel =
             when (message.origin) {
-                Message.Origin.STORE -> message.displayLabel
+                Message.Origin.SHOP -> message.displayLabel
                 Message.Origin.CUSTOMER -> context.getString(
                     R.string.order_mkp_contact_seller_message_me
                 )

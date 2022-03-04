@@ -93,7 +93,7 @@ ext {
     androidx_version = "1.0.0"
     appauth_version = "0.8.0"
     apptentive_version = '5.3.2'
-    batch_version = "1.15.2"
+    batch_version = "1.18.2"
     contentsquare_version = '4.7.0'
     coroutine_version = "1.5.2"
     crashlytics_version = "2.9.4"
@@ -109,7 +109,6 @@ ext {
     firebase_crashlytics = "18.2.0"
     firebase_messaging_version = "22.0.0"
     firebase_storage_version = "20.0.0"
-    firebase_iid_version = "21.1.0"
     glide_version = "4.12.0"
     google_places_version = "2.4.0"
     google_tag_manager_version = '17.0.0'
@@ -124,6 +123,7 @@ ext {
     materialprogressbar_version = "1.4.1"
     okhttp_version = "4.9.2"
     philology_version = "2.1.0"
+    play_core_version = "1.10.3"
     play_services_ads_identifier_version = "18.0.1"
     play_services_ads_version = "20.2.0"
     // v20.2.0 Requires to add Ad Manager App ID in the manifest as com.google.android.gms.ads.APPLICATION_ID

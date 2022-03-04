@@ -101,6 +101,7 @@ import kotlinx.android.parcel.Parcelize
 import kotlinx.android.synthetic.main.search_activity.*
 import timber.log.Timber
 
+@Suppress("LargeClass")
 class SearchActivity :
     NavigableActivity(
         R.layout.search_activity, Type.SHELVES,

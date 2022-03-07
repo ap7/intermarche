@@ -11,6 +11,7 @@ import android.view.ViewGroup
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
+import androidx.lifecycle.Lifecycle.Event.ON_PAUSE
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
@@ -551,23 +552,24 @@ open class ProductDetailsViewModel(
      * ****************************************/
 
     private val compositeDisposable = CompositeDisposable()
+    private val shortTimeDisposable = CompositeDisposable()
 
     @OnLifecycleEvent(ON_RESUME)
     fun onResume() {
-        compositeDisposable += observeEcommerceAvailable(storesManager)
+        shortTimeDisposable += observeEcommerceAvailable(storesManager)
             .subscribe({ isEcommerce ->
                 // We refresh the visibility of the shopping list icon with the new status of the PDV
                 isAddToListVisible.set(isEcommerce && isAddToListVisible.get())
             }, {
                 Timber.e(it)
             })
-        compositeDisposable += observeSearchTextAvailability(storesManager)
+        shortTimeDisposable += observeSearchTextAvailability(storesManager)
             .subscribe({
                 searchTextVisibility.set(it)
             }, {
                 Timber.e(it)
             })
-        compositeDisposable += observeShoppingCartForToolbar(storesManager, shoppingCart)
+        shortTimeDisposable += observeShoppingCartForToolbar(storesManager, shoppingCart)
             .subscribeOn(ItmSchedulers.computation())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({ shoppingCartInfo.set(it) }, {
@@ -584,6 +586,11 @@ open class ProductDetailsViewModel(
         // We need to refresh the tabs when the activity resumes,
         // otherwise we will have invalid views refs stored in the enum class
         prepareTabsForNavigation()
+    }
+
+    @OnLifecycleEvent(ON_PAUSE)
+    fun onPause() {
+        shortTimeDisposable.clear()
     }
 
     private fun bindBenefits(listBenefits: List<Benefit>) {
@@ -958,7 +965,11 @@ open class ProductDetailsViewModel(
         )
         product.marketPlace = productDetails.product.marketPlace
         productDetails.product.marketPlace?.offers?.filter {
-            !it.bestOffer
+            product.itemId?.let { itemId ->
+                itemId != it.itemId
+            } ?: kotlin.run {
+                !it.bestOffer
+            }
         }?.let {
             similarOffers.addAll(it)
         }

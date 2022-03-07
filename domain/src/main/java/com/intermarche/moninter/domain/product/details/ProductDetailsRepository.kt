@@ -14,7 +14,8 @@ interface ProductDetailsRepository {
         isMarketPlace: Boolean = false,
         scoreLevels: List<ScoreLevel> = emptyList(),
         considerStock: Boolean = false,
-        tracking: Tracking? = null
+        tracking: Tracking? = null,
+        itemId: String? = null
     ): Single<Optional<ProductDetails>>
 
     fun getAdditiveDetails(ids: String): Single<List<AdditiveDetail>>

@@ -65,7 +65,8 @@ interface ProductSearchApi {
         @Path("storeId") storeId: String,
         @Path("productId") productId: String,
         @Query("extensions") extension: List<String>,
-        @Query("catalog") catalog: String?
+        @Query("catalog") catalog: String?,
+        @Query("itemId") itemId: String? = null
     ): Single<ProductDetailsJson>
 
     @GET("produits/v2/pdvs/{pdvId}/galeries/{type}?scope=BOUTIQUES")

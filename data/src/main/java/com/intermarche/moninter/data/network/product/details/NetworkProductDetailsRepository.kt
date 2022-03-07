@@ -30,7 +30,8 @@ class NetworkProductDetailsRepository(
         isMarketPlace: Boolean,
         scoreLevels: List<ScoreLevel>,
         considerStock: Boolean,
-        tracking: Tracking?
+        tracking: Tracking?,
+        itemId: String?
     ): Single<Optional<ProductDetails>> {
         return if (considerStock) {
             productSearchApi.scan(
@@ -48,7 +49,8 @@ class NetworkProductDetailsRepository(
         } else {
             itmInterceptor.trackingHeader = tracking
             productSearchApi.productDetails(
-                storeId, productId,
+                storeId,
+                productId,
                 listOf(
                     CATEGORISATION.toString(),
                     INFORMATIONS.toString(),
@@ -58,7 +60,8 @@ class NetworkProductDetailsRepository(
                     ORIGINE.toString(),
                     FEATURES.toString()
                 ),
-                if (isMarketPlace) Catalogue.MKP.value else null
+                if (isMarketPlace) Catalogue.MKP.value else null,
+                itemId
             )
         }
             .map { Optional(it.toDomain(scoreLevels)) }

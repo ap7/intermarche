@@ -19,7 +19,8 @@ class GetProductDetailsInteractor(
         return getProductById(
             productId = product.idProduit,
             isMarketPlace = product.marketPlace != null,
-            tracking = product.tracking
+            tracking = product.tracking,
+            itemId = product.itemId
         )
             .map {
                 it.get()
@@ -30,7 +31,8 @@ class GetProductDetailsInteractor(
         productId: String,
         isMarketPlace: Boolean = false,
         fromScan: Boolean = false,
-        tracking: Tracking? = null
+        tracking: Tracking? = null,
+        itemId: String? = null
     ): Single<Optional<ProductDetails>> {
         return scoreLevelsRepository.getScoreLevels()
             .onErrorReturn {
@@ -45,7 +47,8 @@ class GetProductDetailsInteractor(
                             isMarketPlace = isMarketPlace,
                             scoreLevels = scoreLevels,
                             considerStock = fromScan,
-                            tracking = tracking
+                            tracking = tracking,
+                            itemId = itemId
                         )
                     }
             }

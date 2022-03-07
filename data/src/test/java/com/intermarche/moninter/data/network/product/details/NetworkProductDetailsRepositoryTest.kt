@@ -63,6 +63,7 @@ class NetworkProductDetailsRepositoryTest {
                         FEATURES.toString()
                     )
                 ),
+                ArgumentMatchers.isNull(),
                 ArgumentMatchers.isNull()
             )
         )
@@ -146,6 +147,7 @@ class NetworkProductDetailsRepositoryTest {
                         FEATURES.toString()
                     )
                 ),
+                ArgumentMatchers.isNull(),
                 ArgumentMatchers.isNull()
             )
         ).willReturn(Single.just(detailsJson))
@@ -194,6 +196,7 @@ class NetworkProductDetailsRepositoryTest {
                         FEATURES.toString()
                     )
                 ),
+                ArgumentMatchers.isNull(),
                 ArgumentMatchers.isNull()
             )
         )
@@ -242,6 +245,7 @@ class NetworkProductDetailsRepositoryTest {
                         FEATURES.toString()
                     )
                 ),
+                ArgumentMatchers.isNull(),
                 ArgumentMatchers.isNull()
             )
         )
@@ -292,6 +296,7 @@ class NetworkProductDetailsRepositoryTest {
                         FEATURES.toString()
                     )
                 ),
+                ArgumentMatchers.isNull(),
                 ArgumentMatchers.isNull()
             )
         )
@@ -347,6 +352,7 @@ class NetworkProductDetailsRepositoryTest {
                         FEATURES.toString()
                     )
                 ),
+                ArgumentMatchers.isNull(),
                 ArgumentMatchers.isNull()
             )
         )
@@ -364,7 +370,7 @@ class NetworkProductDetailsRepositoryTest {
     @Test
     fun should_transfer_error_response_when_error_on_WS() {
         // Given
-        given(api.productDetails(any(), any(), any(), any())).willReturn(
+        given(api.productDetails(any(), any(), any(), any(), any())).willReturn(
             Single.error(
                 RuntimeException("Test error.")
             )

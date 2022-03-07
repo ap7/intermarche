@@ -44,7 +44,7 @@ abstract class BilanConsoBaseViewModel(
     var savingsTotal: BilanConsoSavings? = null
     var hasCard = ObservableBoolean(false)
 
-    val dateSelected = MutableLiveData(BilanConsoDateSelected.CURRENT_MONTH)
+    val dateSelected = MutableLiveData(BilanConsoDateSelected.LAST_THREE_MONTHS)
     var lastDateRequested: BilanConsoDateSelected? = null
 
     @OnLifecycleEvent(Lifecycle.Event.ON_START)

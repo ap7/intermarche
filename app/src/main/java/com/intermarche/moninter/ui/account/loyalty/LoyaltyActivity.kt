@@ -18,10 +18,12 @@ import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
+import com.intermarche.moninter.ui.BottomNavBarHelper
 import com.intermarche.moninter.ui.CUSTOM_CONTEXT
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationActivity.Companion.USER_SINGIN_SUCCESS_CODE
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
+import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.stickers.StickersActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
@@ -43,12 +45,18 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         private const val LOYALTY_EMPTY_SCREEN_NAME = "screen_loyalty_empty"
         const val DELETE_REQUEST_CODE = 1
         private const val REQUEST_SIGN_IN = 2
-        fun createIntent(source: Context, customContext: Type? = null) =
-            source.intentFor<LoyaltyActivity>().apply {
-                customContext?.let {
-                    putExtra(CUSTOM_CONTEXT, it)
+        fun createIntent(source: Context, customContext: Type? = null): Intent {
+            val intentLoyalty = if (BottomNavBarHelper.isRubricageCompteEnabled) {
+                source.intentFor<AccountAdvantagesActivity>()
+            } else {
+                source.intentFor<LoyaltyActivity>().apply {
+                    customContext?.let {
+                        putExtra(CUSTOM_CONTEXT, it)
+                    }
                 }
             }
+            return intentLoyalty
+        }
     }
 
     // ================================================
@@ -138,7 +146,13 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         }
 
         viewModel.actionGoToStickersActivity.observe(this) {
-            goTo(StickersActivity.createIntent(this, filterOperationCode = it, navTabType = type))
+            goTo(
+                StickersActivity.createIntent(
+                    this,
+                    filterOperationCode = it,
+                    navTabType = type
+                )
+            )
         }
         viewModel.actionShowAdvantages.observe(this) {
             showAdvantages()

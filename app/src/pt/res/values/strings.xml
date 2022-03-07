@@ -840,8 +840,7 @@
     <string name="signin_prompt_password">Palavra-passe</string>
 
     <string name="signup_create_account_cta">Criar uma conta</string>
-    <string name="signup_terms_of_service">Ao criar a minha conta, confirmo ter mais de 18 anos e aceito <a
-        href="https://www.intermarche.com/informations-legales/mentions-legales">as condições gerais de utilização</a> do serviço.</string>
+    <string name="signup_terms_of_service">Ao criar a minha conta, confirmo ter mais de 18 anos e aceito <a href="https://www.intermarche.com/informations-legales/mentions-legales">as condições gerais de utilização</a> do serviço.</string>
 
     <string name="signup_account_creation_header">Crie a sua conta em menos de 2 minutos\u00a0! Em primeiro lugar, escolha as suas informações de acesso.</string>
     <string name="signup_action_later">Mais tarde</string>
@@ -1224,11 +1223,11 @@
     <string name="account_profile_modification_alert_dialog_title">Altere as suas informações pessoais</string>
     <string name="account_profile_modification_alert_dialog_message">Se desejar alterar o seu primeiro ou ultimo nome, deve contactar o nosso serviço de apoio ao Cliente pelo telefone <a href="tel:0805101115">NNNNNNNNN</a>.</string> <!--TODO-->
 
-  <string name="account_info_credentials_title">Meus identificadores</string>
-  <string name="account_info_change_mail_title">Alterar meu e-mail</string>
-  <string name="account_info_change_password_title">Nova Senha</string>
+    <string name="account_info_credentials_title">Meus identificadores</string>
+    <string name="account_info_change_mail_title">Alterar meu e-mail</string>
+    <string name="account_info_change_password_title">Nova Senha</string>
 
-  <string name="account_info_title">As minhas informações</string>
+    <string name="account_info_title">As minhas informações</string>
     <string name="account_info_description">Mudou de casa ou de e-mail\u00a0? Certifique-se de que está sempre tudo atualizado.</string>
     <string name="account_info_item_profile">O meu perfil</string>
     <string name="account_info_item_address">As minhas moradas</string>
@@ -2141,7 +2140,7 @@
     <string name="faq_choose_title">Escolha um tema</string>
     <string name="faq_placeholder_title">Bem-vindo às nossas FAQ</string>
     <string name="faq_placeholder_message">Veja aqui os futuros temas que poderão dar resposta a todas as suas perguntas sobre a aplicação Intermarché.</string>
-    <string name="faq_feedback">Vous n’êtes pas satisfait de la question ?</string> <!-- TODO -->
+    <string name="faq_feedback">T_Réponse utile ?</string>
 
     <string name="payment_validation_error_retry">Ocorreu um erro, tente novamente</string>
     <string name="payment_validation_error_drop">Ocorreu um erro</string>
@@ -2538,12 +2537,12 @@
     <string name="quick_shopping_list_empty_message">Simplifique a organização das compras com listas de compras! Altere, crie ou elimine uma lista num clique e adicione novos produtos a uma lista a partir das nossas secções.</string>
     <string name="quick_shopping_list_empty_create">Criar uma lista</string>
 
-  <string name="order_mkp_contact_seller_message_me">T_Moi</string>
-  <string name="order_mkp_detail_contact_seller">T_Contacter</string>
-  <string name="order_mkp_contact_seller_discussion_date_prefix">T_Dernier message le:</string>
-  <string name="order_mkp_contact_seller_subject_prefix">T_Objet :</string>
-  <string name="order_mkp_contact_seller_new_message">T_Nouveau message</string>
-  <string name="mkp_contact_seller_title">T_Contacter vendeur</string>
+    <string name="order_mkp_contact_seller_message_me">T_Moi</string>
+    <string name="order_mkp_detail_contact_seller">T_Contacter</string>
+    <string name="order_mkp_contact_seller_discussion_date_prefix">T_Dernier message le:</string>
+    <string name="order_mkp_contact_seller_subject_prefix">T_Objet :</string>
+    <string name="order_mkp_contact_seller_new_message">T_Nouveau message</string>
+    <string name="mkp_contact_seller_title">T_Contacter vendeur</string>
 
 
 </resources>

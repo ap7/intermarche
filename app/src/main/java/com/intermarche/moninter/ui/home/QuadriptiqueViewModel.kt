@@ -32,6 +32,7 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModelAdapter
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.dpToPx
 import io.reactivex.rxkotlin.plusAssign
+import timber.log.Timber
 
 @Suppress("LongParameterList")
 class QuadriptiqueViewModel(
@@ -61,6 +62,7 @@ class QuadriptiqueViewModel(
 
     init {
         compositeDisposable += mapWithSoppingCartAndAccount()
+            .observeOn(ItmSchedulers.mainThread())
             .map { pair ->
                 quadriptique.products.map {
                     ProductItemViewModel(
@@ -123,12 +125,12 @@ class QuadriptiqueViewModel(
                     )
                 }
             }
-            .observeOn(ItmSchedulers.mainThread())
             .subscribe({
                 productViewModels.clear()
                 productViewModels.addAll(it)
                 retailFormatInteractionListener?.onQuadriptiqueShowed(retailMediaAdFormat.retailMediaAd)
             }, {
+                Timber.e(it)
             })
     }
 }

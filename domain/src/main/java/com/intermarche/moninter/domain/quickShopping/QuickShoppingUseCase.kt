@@ -62,18 +62,19 @@ class QuickShoppingUseCase(
         listProducts: List<Product>,
         shoppingCart: ShoppingCart
     ): Single<List<Product>> {
-        val filteredList = listProducts.filter {
-            it.isAvailable
-        }.filter { product ->
-            // If product has a max amount reachable, we check against it
-            shoppingCart[product.getIdProduct()]?.let { item ->
-                item.quantityIncrementCount + 1 <= minOf(
-                    product.maxQuantityIncrementCount,
-                    product.stock
-                )
-            } ?: true
+        return Single.fromCallable {
+            return@fromCallable listProducts.filter {
+                it.isAvailable
+            }.filter { product ->
+                // If product has a max amount reachable, we check against it
+                shoppingCart[product.getIdProduct()]?.let { item ->
+                    item.quantityIncrementCount + 1 <= minOf(
+                        product.maxQuantityIncrementCount,
+                        product.stock
+                    )
+                } ?: true
+            }
         }
-        return Single.just(filteredList)
     }
 
     fun getFavoriteProducts(): Single<List<Product>> {

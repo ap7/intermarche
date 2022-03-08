@@ -64,7 +64,6 @@ class QuickShoppingActivity :
         offerId: String?
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
-        viewModel.updateCellList()
     }
 
     private val listenerQuickShopping: (actions: QuickShoppingActions) -> Unit = { action ->
@@ -93,6 +92,7 @@ class QuickShoppingActivity :
             QuickShoppingActions.GoShopping -> {
                 goTo(ProductUniversesActivity.createIntent(this))
             }
+            QuickShoppingActions.RetryLastOrder -> viewModel.getLastOrderProducts()
         }
     }
 
@@ -122,7 +122,6 @@ class QuickShoppingActivity :
                         tagManager = tagManager,
                         action = { quantity ->
                             viewModel.updateItemQuantity(cellProductModel.product, quantity)
-                            viewModel.updateCellList()
                         }
                     )
                 }
@@ -154,7 +153,7 @@ class QuickShoppingActivity :
         message: String,
         positiveText: Int,
         negativeAction: Boolean = true,
-        positiveAction: () -> Unit = { addAllProductsToCart() }
+        positiveAction: () -> Unit = { viewModel.addAllProductsToCart() }
     ) {
         dialog = showAlertDialog {
             setTitle(title)
@@ -167,13 +166,6 @@ class QuickShoppingActivity :
                 positiveAction.invoke()
             }
         }
-    }
-
-    private fun addAllProductsToCart() {
-        viewModel.lastOrderAvailableProducts.forEach {
-            viewModel.updateItemQuantity(it, 1)
-        }
-        viewModel.updateCellList()
     }
 
     private fun computeDialogWordings() {

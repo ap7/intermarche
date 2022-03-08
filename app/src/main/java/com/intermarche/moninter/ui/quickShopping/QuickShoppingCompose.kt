@@ -133,10 +133,7 @@ fun QuickShoppingMainScreen(
                 when (page) {
                     0 -> {
                         CreateLastOrderView(
-                            listProducts = lastOrderData.listCellProducts,
-                            availableProducts = lastOrderData.filteredAvailableProductsQuantity,
-                            availableProductsPrice = lastOrderData.filteredAvailableProductsPrice,
-                            loading = lastOrderData.loading,
+                            lastOrderData = lastOrderData,
                             isUserConnected = isUserConnected,
                             quickShoppingActions = quickShoppingActions,
                             listener = listener
@@ -163,15 +160,26 @@ fun QuickShoppingMainScreen(
 
 @Composable
 fun CreateLastOrderView(
-    listProducts: List<CellProductModel>?,
-    availableProducts: Int?,
-    availableProductsPrice: Double?,
-    loading: Boolean,
+    lastOrderData: QuickShoppingLastOrderUiState,
     isUserConnected: Boolean,
     quickShoppingActions: (QuickShoppingActions) -> Unit,
     listener: (CellProductActions, CellProductModel) -> Unit
 ) {
-    listProducts?.let {
+    val listProducts = lastOrderData.listCellProducts
+    val availableProducts = lastOrderData.filteredAvailableProductsQuantity
+    val availableProductsPrice = lastOrderData.filteredAvailableProductsPrice
+    val loading = lastOrderData.loading
+    val error = lastOrderData.error
+
+    if (error != null) {
+        EmptyState(
+            title = R.string.error_operation_failed_title,
+            desc = R.string.error_unexpected,
+            imageRef = R.drawable.img_warning_connect,
+            primaryActionLabel = R.string.retry,
+            primaryAction = { quickShoppingActions.invoke(QuickShoppingActions.RetryLastOrder) }
+        )
+    } else if (listProducts != null) {
         ConstraintLayout(modifier = Modifier.fillMaxSize()) {
             val bottomBar = createRef()
             Card(

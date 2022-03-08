@@ -6,6 +6,7 @@ import com.intermarche.moninter.data.retailmedia.RetailMediaConst.CAT_2_KEY
 import com.intermarche.moninter.data.retailmedia.RetailMediaConst.CAT_3_KEY
 import com.intermarche.moninter.data.retailmedia.RetailMediaConst.CAT_4_KEY
 import com.intermarche.moninter.data.retailmedia.RetailMediaConst.SEARCH_KEY
+import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.retailmedia.CallToActionRetailMedia
 import com.intermarche.moninter.domain.retailmedia.ProductRetailMedia
 import com.intermarche.moninter.domain.retailmedia.RetailMediaPlacement
@@ -35,7 +36,7 @@ data class KeywordJson(
 fun RetailMediaRequest.prepareRequest(): XanderAdsRequestJson {
     val requests = mutableListOf<KeywordJson>()
     searchKeyword?.let {
-        requests.add(KeywordJson(SEARCH_KEY, listOf(it)))
+        requests.add(KeywordJson(SEARCH_KEY, listOf(it.toSlugify())))
     }
     firstCategoryId?.let {
         requests.add(KeywordJson(CAT_1_KEY, listOf(it)))

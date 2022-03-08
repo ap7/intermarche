@@ -1,13 +1,12 @@
 package com.intermarche.moninter.ui.scan
 
-import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.getIdProduct
@@ -59,6 +58,10 @@ class ScanHistoryViewModel(
     val loading = MutableLiveData(true)
     var listProductDetails: ArrayList<ProductDetails>? = null
 
+    init {
+        observeCartUpdates()
+    }
+
     fun getAllProductDetailsFromLastScanned() {
         scanHistoryUseCase
             .getScannedProductsDetails()?.apply {
@@ -70,23 +73,12 @@ class ScanHistoryViewModel(
                     .subscribe({ listProducts ->
                         listProductDetails = arrayListOf()
                         listProductDetails?.addAll(listProducts)
-                        updateCellList()
+                        listCellProductsScanned.value = mapProductsToCellModel()
                     }, {
                         Timber.d("Error while fetching scanned products")
                         listCellProductsScanned.value = arrayListOf()
                     })
             }
-    }
-
-    @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
-    fun updateCellList() {
-        listCellProductsScanned.value = listProductDetails?.map { detail ->
-            detail.product.toCellModel(
-                shoppingCart[detail.product.getIdProduct()],
-                countryLocale,
-                resources
-            )
-        } ?: arrayListOf()
     }
 
     fun isUserSignedIn() = userSession.isSignedIn()
@@ -109,5 +101,28 @@ class ScanHistoryViewModel(
     override fun onCleared() {
         super.onCleared()
         compositeDisposable.clear()
+    }
+
+    private fun observeCartUpdates() {
+        compositeDisposable += shoppingCart.observeChanges(CartType.ALL)
+            .distinctUntilChanged()
+            .map {
+                mapProductsToCellModel()
+            }.observeOn(ItmSchedulers.mainThread())
+            .subscribe({
+                listCellProductsScanned.value = it
+            }, {
+                Timber.e(it.toString())
+            })
+    }
+
+    private fun mapProductsToCellModel(): List<CellProductModel> {
+        return listProductDetails?.map { detail ->
+            detail.product.toCellModel(
+                shoppingCart[detail.product.getIdProduct()],
+                countryLocale,
+                resources
+            )
+        } ?: arrayListOf()
     }
 }

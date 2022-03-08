@@ -37,7 +37,6 @@ class ScanHistoryActivity :
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
         onStartRequest()
-        lifecycle.addObserver(viewModel)
     }
 
     private fun onStartRequest() {
@@ -54,7 +53,6 @@ class ScanHistoryActivity :
         offerId: String?
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
-        viewModel.updateCellList()
     }
 
     private val listenerDeleteAll: () -> Unit = {
@@ -97,7 +95,6 @@ class ScanHistoryActivity :
                         tagManager = tagManager,
                         action = { quantity ->
                             viewModel.updateItemQuantity(cellProductModel.product, quantity)
-                            viewModel.updateCellList()
                         }
                     )
                 }

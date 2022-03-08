@@ -4,6 +4,7 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.net.Uri
 import android.os.Build
+import com.google.common.truth.Truth
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
@@ -446,5 +447,25 @@ internal class UriToIntentMapperTest {
     fun should_be_true_when_url() {
         val uri = Uri.parse("https://www.google.com")
         assert(uri.checkIsUrl())
+    }
+
+    @Test
+    fun `ensure uri contain mkp`() {
+        // Given
+        val mkpProductLink = "${BuildConfig.APP_SCHEME}://intermarche.com/produits/mkp/" +
+            "debd5db9-4233-48de-b3dd-22720a572648"
+
+        // Then
+        Truth.assertThat(intentMapper.isMarketPlaceContainMkp(Uri.parse(mkpProductLink))).isTrue()
+    }
+
+    @Test
+    fun `ensure uri is not contain mkp`() {
+        // Given
+        val pdvProductLink = "${BuildConfig.APP_SCHEME}://intermarche.com/produits/pdv/" +
+            "debd5db9-4233-48de-b3dd-22720a572648"
+
+        // Then
+        Truth.assertThat(intentMapper.isMarketPlaceContainMkp(Uri.parse(pdvProductLink))).isFalse()
     }
 }

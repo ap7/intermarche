@@ -594,7 +594,10 @@ class UriToIntentMapper(
             if (idProduct.contains("/")) {
                 Timber.e("wrong IdProduct")
             } else {
-                getProductDetailsInteractor.getProductById(idProduct)
+                getProductDetailsInteractor.getProductById(
+                    idProduct,
+                    isMarketPlace = isMarketPlaceContainMkp(uri)
+                )
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe(
@@ -616,6 +619,10 @@ class UriToIntentMapper(
                     )
             }
         }
+    }
+
+    fun isMarketPlaceContainMkp(uri: Uri): Boolean {
+        return uri.pathSegments.takeLast(2).firstOrNull() == "mkp"
     }
 
     private fun getHomeShops(storeStatus: StoreStatus): Single<HomeShops> {

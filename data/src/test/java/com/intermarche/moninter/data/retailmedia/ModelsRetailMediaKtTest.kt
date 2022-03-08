@@ -131,6 +131,30 @@ class ModelsRetailMediaKtTest {
                 )
             )
     }
+
+    @Test
+    fun should_drop_blank_title() {
+        val test = retailMediaPlacementJsonDyp.copy(
+            content = retailMediaPlacementJsonDyp.content?.copy(title = "")
+        ).toDomain()
+        Truth.assertThat(test?.title).isNull()
+    }
+
+    @Test
+    fun should_drop_empty_title() {
+        val test = retailMediaPlacementJsonDyp.copy(
+            content = retailMediaPlacementJsonDyp.content?.copy(title = " ")
+        ).toDomain()
+        Truth.assertThat(test?.title).isNull()
+    }
+
+    @Test
+    fun should_map_title() {
+        val test = retailMediaPlacementJsonDyp.copy(
+            content = retailMediaPlacementJsonDyp.content?.copy(title = "quadriptique")
+        ).toDomain()
+        Truth.assertThat(test?.title).isEqualTo("quadriptique")
+    }
 }
 
 class Data {
@@ -147,7 +171,8 @@ class Data {
                 shopId = "3010",
                 textHoverColor = "#f6f3f5"
             ),
-            productsRetailMedia = emptyList()
+            productsRetailMedia = emptyList(),
+            title = null
         )
     }
 
@@ -171,7 +196,8 @@ class Data {
                 ProductRetailMedia(
                     productIds = listOf("5", "6", "7"), callToAction = null
                 ),
-            )
+            ),
+            title = null
         )
     }
 }

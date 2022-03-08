@@ -52,7 +52,6 @@ class RetailMediaRepositoryImp(
                                     if (clickTrackerLinks.isEmpty())
                                         null else
                                         clickTrackerLinks.toList(),
-                                    title = ads.title
                                 )
                             }
                     }

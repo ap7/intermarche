@@ -95,7 +95,8 @@ data class RetailMediaPlacementJson(
 data class RetailMediaContentPlacementJson(
     @SerializedName("borderColor") val borderColor: String?,
     @SerializedName("callToAction") val callToAction: CallToActionRetailMediaJson?,
-    @SerializedName("products") val productsRetailMedia: List<ProductRetailMediaJson>?
+    @SerializedName("products") val productsRetailMedia: List<ProductRetailMediaJson>?,
+    @SerializedName("title") val title: String? = null
 )
 
 data class ProductRetailMediaJson(
@@ -149,5 +150,6 @@ fun RetailMediaPlacementJson.toDomain(): RetailMediaPlacement? {
         productsRetailMedia = productRetailMediaList ?: emptyList(),
         borderColor = content.borderColor,
         callToAction = this.content.callToAction?.toDomain(),
+        title = if (content.title.isNullOrBlank()) null else content.title
     )
 }

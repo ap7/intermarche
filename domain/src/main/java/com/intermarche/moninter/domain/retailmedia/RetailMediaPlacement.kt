@@ -29,16 +29,15 @@ data class RetailMediaAd(
     val bannerImageUrl: String?,
     val impressionTrackers: List<String>?,
     val clickTrackers: List<String>?,
-    val retailMediaPlacement: RetailMediaPlacement,
-    val title: String? = null
+    val retailMediaPlacement: RetailMediaPlacement
 )
 
 data class RetailMediaPlacement(
     val template: TEMPLATE_RETAIL_MEDIA,
     val borderColor: String?,
     val callToAction: CallToActionRetailMedia?,
-    val productsRetailMedia: List<ProductRetailMedia>
-
+    val productsRetailMedia: List<ProductRetailMedia>,
+    val title: String? = null
 )
 
 data class ProductRetailMedia(

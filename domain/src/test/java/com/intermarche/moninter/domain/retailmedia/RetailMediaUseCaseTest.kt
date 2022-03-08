@@ -126,7 +126,6 @@ class RetailMediaUseCaseTest {
                             bannerImageUrl = "banner",
                             clickTrackers = emptyList(),
                             retailMediaPlacement = Data().excetQuadriptique,
-                            title = "quadriptique",
                             impressionTrackers = emptyList()
                         )
                     )
@@ -153,7 +152,6 @@ class RetailMediaUseCaseTest {
                             bannerImageUrl = "banner",
                             clickTrackers = emptyList(),
                             retailMediaPlacement = Data().excetQuadriptique,
-                            title = "quadriptique",
                             impressionTrackers = emptyList()
                         )
                     )
@@ -181,7 +179,6 @@ class RetailMediaUseCaseTest {
                             clickTrackers = emptyList(),
                             retailMediaPlacement = Data().excetQuadriptique
                                 .copy(template = TEMPLATE_RETAIL_MEDIA.DIPTIQUE),
-                            title = "quadriptique",
                             impressionTrackers = emptyList()
                         )
                     )
@@ -212,7 +209,6 @@ class RetailMediaUseCaseTest {
                                     template = TEMPLATE_RETAIL_MEDIA.QUADRIPTIQUE,
                                     callToAction = null
                                 ),
-                            title = "quadriptique",
                             impressionTrackers = emptyList()
                         )
                     )
@@ -250,7 +246,6 @@ class RetailMediaUseCaseTest {
                                     template = TEMPLATE_RETAIL_MEDIA.QUADRIPTIQUE,
                                     callToAction = null
                                 ),
-                            title = "quadriptique",
                             impressionTrackers = emptyList()
                         )
                     )
@@ -315,7 +310,6 @@ class RetailMediaUseCaseTest {
                                     template = TEMPLATE_RETAIL_MEDIA.QUADRIPTIQUE,
                                     callToAction = null
                                 ),
-                            title = "quadriptique",
                             impressionTrackers = emptyList()
                         )
                     )

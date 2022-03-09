@@ -1845,6 +1845,7 @@ class AppModule(private val application: Application) {
     fun provideAccountConnectedNewViewModelFactory(
         itmOrdersUseCase: ItmOrdersUseCase,
         advantagesUseCase: AccountAdvantagesUseCase,
+        savingsUseCase: SavingsUseCase,
         appAuthConfiguration: AppAuthConfiguration,
         luckyCartUseCase: LuckyCartUseCase,
         signOutUseCase: SignOutUseCase,
@@ -1853,6 +1854,7 @@ class AppModule(private val application: Application) {
     ) = AccountConnectedNewViewModelFactory(
         itmOrdersUseCase = itmOrdersUseCase,
         advantagesUseCase = advantagesUseCase,
+        savingsUseCase = savingsUseCase,
         signOutUseCase = signOutUseCase,
         appAuthConfiguration = appAuthConfiguration,
         luckyCartUseCase = luckyCartUseCase,

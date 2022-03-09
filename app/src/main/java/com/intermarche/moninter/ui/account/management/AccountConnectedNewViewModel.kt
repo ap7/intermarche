@@ -9,16 +9,20 @@ import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
 import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.domain.account.SignOutUseCase
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
+import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.order.ItmOrdersUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.home.toLabel
 import com.intermarche.moninter.ui.shared.composable.InnitColors
 import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.utils.defaultZone
+import com.intermarche.moninter.utils.formatPrice
+import com.intermarche.moninter.utils.formatPriceFromDecimals
 import com.intermarche.moninter.utils.now
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
@@ -30,6 +34,7 @@ import timber.log.Timber
 class AccountConnectedNewViewModel(
     private val itmOrdersUseCase: ItmOrdersUseCase,
     private val advantagesUseCase: AccountAdvantagesUseCase,
+    private val savingsUseCase: SavingsUseCase,
     appAuthConfiguration: AppAuthConfiguration,
     luckyCartUseCase: LuckyCartUseCase,
     signOutUseCase: SignOutUseCase,
@@ -54,6 +59,7 @@ class AccountConnectedNewViewModel(
 
     init {
         observerLastOrders()
+        observeSavedAmount()
     }
 
     private fun observerLastOrders() {
@@ -104,8 +110,68 @@ class AccountConnectedNewViewModel(
                 _accountHeaderState.postValue(
                     DashBoardHeaderAccountDisplay(name, card)
                 )
+                if (card is LoyaltyStatus.Card) {
+                    observeLoyaltyAmount(card.account)
+                }
             }, {
                 Timber.e("Error while fetching loyalty status")
+            })
+    }
+
+    private fun observeLoyaltyAmount(account: Account) {
+        disposable += advantagesUseCase.getLoyaltyInfos(account)
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .doOnSubscribe {
+                _loyaltyState.postValue(
+                    DashBoardEntryState.LOADING(
+                        accountDashboardEntry = AccountDashboardEntry.LOYALTY
+                    )
+                )
+            }
+            .subscribe({
+                _loyaltyState.postValue(
+                    DashBoardEntryState.SUCCESS(
+                        accountDashboardEntry = AccountDashboardEntry.LOYALTY,
+                        value = it.infos?.balance.formatPriceFromDecimals(),
+                        lastUpdate = now().toLabel(defaultZone)
+                    )
+                )
+            }, {
+                _loyaltyState.postValue(
+                    DashBoardEntryState.ERROR(
+                        accountDashboardEntry = AccountDashboardEntry.LOYALTY
+                    )
+                )
+            })
+    }
+
+    private fun observeSavedAmount() {
+        disposable += savingsUseCase.getSavingsForYear()
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .doOnSubscribe {
+                _consoMieuxState.postValue(
+                    DashBoardEntryState.LOADING(
+                        accountDashboardEntry = AccountDashboardEntry.SMARTCONSO
+                    )
+                )
+            }
+            .subscribe({
+                it.totalSavedAmount
+                _consoMieuxState.postValue(
+                    DashBoardEntryState.SUCCESS(
+                        accountDashboardEntry = AccountDashboardEntry.SMARTCONSO,
+                        value = it.totalSavedAmount.formatPrice(),
+                        lastUpdate = now().toLabel(defaultZone)
+                    )
+                )
+            }, {
+                _consoMieuxState.postValue(
+                    DashBoardEntryState.ERROR(
+                        accountDashboardEntry = AccountDashboardEntry.SMARTCONSO
+                    )
+                )
             })
     }
 
@@ -192,6 +258,7 @@ class AccountConnectedNewViewModel(
 class AccountConnectedNewViewModelFactory(
     val itmOrdersUseCase: ItmOrdersUseCase,
     val advantagesUseCase: AccountAdvantagesUseCase,
+    val savingsUseCase: SavingsUseCase,
     val appAuthConfiguration: AppAuthConfiguration,
     val luckyCartUseCase: LuckyCartUseCase,
     val signOutUseCase: SignOutUseCase,
@@ -202,6 +269,7 @@ class AccountConnectedNewViewModelFactory(
         return AccountConnectedNewViewModel(
             itmOrdersUseCase = itmOrdersUseCase,
             advantagesUseCase = advantagesUseCase,
+            savingsUseCase = savingsUseCase,
             signOutUseCase = signOutUseCase,
             appAuthConfiguration = appAuthConfiguration,
             luckyCartUseCase = luckyCartUseCase,

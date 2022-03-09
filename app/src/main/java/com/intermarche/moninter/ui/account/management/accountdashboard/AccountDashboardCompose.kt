@@ -463,7 +463,7 @@ fun DashboardEntryCompose(
                         top.linkTo(parent.top)
                         bottom.linkTo(parent.bottom)
                     }
-                    .width(64.dp)
+                    .width(80.dp)
                     .fillMaxHeight()
             ) {
                 when (entryState) {
@@ -539,7 +539,7 @@ fun PreviewDashboardEntryCompose() {
         DashboardEntryCompose(
             entryState = DashBoardEntryState.SUCCESS(
                 accountDashboardEntry = AccountDashboardEntry.LOYALTY,
-                value = "16 €",
+                value = "16,00 €",
                 lastUpdate = "10/02"
             )
         ) {}

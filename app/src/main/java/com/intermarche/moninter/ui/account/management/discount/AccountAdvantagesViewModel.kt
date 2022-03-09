@@ -68,6 +68,11 @@ class AccountAdvantagesViewModel(
 
     private fun updateTiles() {
         val listTiles = arrayListOf<AdvantageTileTypeUI>()
+        if (FeatureFlippingConfig.isCardMesOffresPersonnaliseesEnabled() &&
+            loyaltyStatus.value is LoyaltyStatus.Card
+        ) {
+            listTiles.add(AdvantageTileTypeUI.CustomOffers(tilesDataHolder.customOffers))
+        }
         if (FeatureFlippingConfig.isCardVignettesEnabled() &&
             loyaltyStatus.value is LoyaltyStatus.Card
         ) {
@@ -75,11 +80,6 @@ class AccountAdvantagesViewModel(
         }
         if (FeatureFlippingConfig.isCardBaEnabled()) {
             listTiles.add(AdvantageTileTypeUI.Vouchers(tilesDataHolder.vouchers))
-        }
-        if (FeatureFlippingConfig.isCardMesOffresPersonnaliseesEnabled() &&
-            loyaltyStatus.value is LoyaltyStatus.Card
-        ) {
-            listTiles.add(AdvantageTileTypeUI.CustomOffers(tilesDataHolder.customOffers))
         }
         listAdvantagesTiles.value = listTiles.toList()
     }

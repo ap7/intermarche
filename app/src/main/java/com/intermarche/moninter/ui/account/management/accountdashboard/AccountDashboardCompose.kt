@@ -317,7 +317,7 @@ fun AccountDashboardHeader(
 
                             if (isNotPro) {
                                 Card(
-                                    shape = RoundedCornerShape(16.dp),
+                                    shape = RoundedCornerShape(8.dp),
                                     modifier = Modifier
                                         .width(180.dp)
                                         .clickable {
@@ -342,7 +342,7 @@ fun AccountDashboardHeader(
                         }
                         if (isNotPro) {
                             Card(
-                                shape = RoundedCornerShape(16.dp),
+                                shape = RoundedCornerShape(8.dp),
                                 border = BorderStroke(1.dp, grey900),
                                 modifier = Modifier
                                     .width(180.dp)

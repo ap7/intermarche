@@ -522,6 +522,44 @@
     <string name="loyalty_visits_description_success">usufrui de +%d%% de desconto em cartão todos os dias na fruta, legumes e produtos biológicos das nossas marcas</string>
     <string name="loyalty_visits_title">Este mês, faltam %1$d visitas</string>
     <string name="loyalty_rotate_phone_description"><![CDATA[<font face="Open Sans"><b>Dica:</b> Para ver o seu cartão de fidelidade, rode o telemóvel ou clique na imagem.</font>]]></string>
+    <string name="loyalty_updated_date">T_Mis à jour le %s</string>
+    <string name="loyalty_date_temp_amount">T_A utiliser avant le %s</string>
+    <string name="loyalty_voucher_title">T_Mes bons d\'achat</string>
+    <string name="loyalty_create_card">T_Créer ma carte de fidélité</string>
+    <string name="advantages_tile_vouchers_title_empty">T_0pérations vignettes</string>
+    <string name="advantages_tile_sticker_none">T_Mes opérations vignettes</string>
+    <plurals name="advantages_tile_sticker_operation">
+        <item quantity="one">T_%d opération vignettes</item>
+        <item quantity="other">T_%d opérations vignettes</item>
+    </plurals>
+    <plurals name="advantages_tile_sticker_number">
+        <item quantity="one">T_%d vignette</item>
+        <item quantity="other">T_%d vignettes</item>
+    </plurals>
+    <string name="advantages_generic_earn_before_subtitle">T_À cumuler avant le %s</string>
+    <string name="advantages_generic_use_before_subtitle">T_À utiliser avant le %s</string>
+    <string name="advantages_tile_voucher_none">T_Mes bons d\'achat</string>
+    <plurals name="advantages_tile_voucher_number">
+        <item quantity="one">T_%d bon d\'achat à dépenser</item>
+        <item quantity="other">T_%d bons d\'achat à dépenser</item>
+    </plurals>
+    <plurals name="advantages_tiles_voucher_use_before">
+        <item quantity="one">T_Dont %1$s bon à utiliser avant le %2$s</item>
+        <item quantity="other">T_Dont %1$s bons à utiliser avant le %2$s</item>
+    </plurals>
+    <string name="advantages_tiles_custom_offers_none">T_Mes offres personnalisées</string>
+    <plurals name="advantages_tiles_custom_offers">
+        <item quantity="one">T_%d offre personnalisée</item>
+        <item quantity="other">T_%d offres personnalisées</item>
+    </plurals>
+    <string name="advantages_explanation_title">T_Tous savoir sur mes avantages fidélité</string>
+    <string name="advantages_explanation_text1">T_Des euros à cumuler sur votre cagnotte</string>
+    <string name="advantages_explanation_text2">T_Des remises exclusives en magasin ou en ligne</string>
+    <string name="advantages_explanation_text3">T_5 à 10 % en avantage carte tous les jours sur les fruits et légumes</string>
+    <string name="advantages_explanation_text4">T_Et encore plus d\'avantages avec les communautés et l\'avantage petits budgets</string>
+    <string name="advantages_explanation_text5">T_Des offres personnalisées rien que pour vous</string>
+    <string name="advantages_explanation_cta">T_Voir mes avantages carte</string>
+    <string name="advantages_current_store">T_Dans le magasin sélectionné</string>
 
     <string name="loyalty_state_waiting_association_title">A associação do seu cartão está em curso</string>
     <string name="loyalty_state_waiting_association_message">Estamos a associar o seu cartão de fidelidade à conta Intermarché. Esta operação pode levar alguns minutos.</string>

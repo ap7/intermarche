@@ -65,12 +65,20 @@ fun AdvantagesGridTiles(type: AdvantageTileTypeUI, listenerFidelity: (FidelityAc
 private fun stickerTile(
     type: AdvantageTileTypeUI.Stickers
 ): AccountTileData {
-    return type.data?.let {
-        val titleId = if (it.stickerStatus == StickersOperation.Status.BURN_ONLY) {
+    val nbVouchers = type.data?.nbStickers ?: 0
+    val title = if (nbVouchers > 0) {
+        val stickerTypeTitle = if (type.data?.stickerStatus == StickersOperation.Status.BURN_ONLY) {
             R.plurals.advantages_tile_sticker_number
         } else {
             R.plurals.advantages_tile_sticker_operation
         }
+        quantityStringResource(
+            stickerTypeTitle,
+            nbVouchers,
+            nbVouchers
+        )
+    } else stringResource(id = R.string.advantages_tile_sticker_none)
+    return type.data?.let {
         val subTitle = if (it.endDateClosestSticker.isNotBlank()) {
             val subTitleId = if (it.stickerStatus == StickersOperation.Status.BURN_ONLY) {
                 R.string.advantages_generic_use_before_subtitle
@@ -85,17 +93,13 @@ private fun stickerTile(
             ""
         }
         AccountTileData(
-            quantityStringResource(
-                titleId,
-                it.nbStickers,
-                it.nbStickers
-            ),
+            title,
             subTitle,
             R.drawable.ic_tile_stickers
         )
     } ?: run {
         AccountTileData(
-            stringResource(id = R.string.advantages_tile_vouchers_title_empty),
+            title,
             "",
             R.drawable.ic_tile_stickers
         )
@@ -106,6 +110,12 @@ private fun stickerTile(
 private fun voucherTile(
     type: AdvantageTileTypeUI.Vouchers
 ): AccountTileData {
+    val nbVouchers = type.data?.nbVouchers ?: 0
+    val title = if (nbVouchers > 0) quantityStringResource(
+        R.plurals.advantages_tile_voucher_number,
+        nbVouchers,
+        nbVouchers
+    ) else stringResource(id = R.string.advantages_tile_voucher_none)
     return type.data?.let {
         val subTitle = if (it.endDateClosestVoucher.isNotBlank()) {
             quantityStringResource(
@@ -118,21 +128,13 @@ private fun voucherTile(
             ""
         }
         AccountTileData(
-            quantityStringResource(
-                R.plurals.advantages_tile_voucher_number,
-                it.nbVouchers,
-                it.nbVouchers
-            ),
+            title,
             subTitle,
             R.drawable.ic_tile_vouchers
         )
     } ?: run {
         AccountTileData(
-            quantityStringResource(
-                R.plurals.advantages_tile_voucher_number,
-                0,
-                0
-            ),
+            title,
             "",
             R.drawable.ic_tile_vouchers
         )
@@ -143,23 +145,21 @@ private fun voucherTile(
 private fun customOffersTile(
     type: AdvantageTileTypeUI.CustomOffers
 ): AccountTileData {
+    val nbVouchers = type.data?.nbOffers ?: 0
+    val title = if (nbVouchers > 0) quantityStringResource(
+        R.plurals.advantages_tiles_custom_offers,
+        nbVouchers,
+        nbVouchers
+    ) else stringResource(id = R.string.advantages_tiles_custom_offers_none)
     return type.data?.let {
         AccountTileData(
-            quantityStringResource(
-                R.plurals.advantages_tiles_custom_offers,
-                it.nbOffers,
-                it.nbOffers
-            ),
+            title,
             "",
             R.drawable.ic_tile_custom_offers
         )
     } ?: run {
         AccountTileData(
-            quantityStringResource(
-                R.plurals.advantages_tiles_custom_offers,
-                0,
-                0
-            ),
+            title,
             "",
             R.drawable.ic_tile_custom_offers
         )
@@ -175,7 +175,7 @@ fun AccountAdvantageTile(tile: AccountTileData, modifier: Modifier) {
     ) {
         Card(
             modifier = modifier.fillMaxSize(),
-            shape = RoundedCornerShape(8.dp)
+            shape = RoundedCornerShape(16.dp)
         ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,

@@ -48,7 +48,7 @@ fun VoucherAmount(vouchers: VoucherInfosUIData?) {
                 }
                 vouchers?.store?.let {
                     Text(
-                        it,
+                        stringResource(id = R.string.advantages_current_store),
                         fontFamily = opensansFont,
                         fontWeight = FontWeight.Normal,
                         fontSize = 12.sp,

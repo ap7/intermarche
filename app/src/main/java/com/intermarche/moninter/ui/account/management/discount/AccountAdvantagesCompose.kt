@@ -142,7 +142,10 @@ fun AccountAdvantagesCompose(
                             fontFamily = intermarcheFont,
                             fontWeight = FontWeight.Bold,
                             fontSize = 18.sp,
-                            modifier = Modifier.padding(16.dp)
+                            modifier = Modifier.padding(
+                                start = 16.dp, end = 16.dp,
+                                top = 16.dp, bottom = 8.dp
+                            )
                         )
                         listOf(
                             R.string.advantages_explanation_text1,
@@ -187,7 +190,12 @@ private fun AdvantagesExplanationText(stringId: Int) {
         Image(
             painter = painterResource(id = R.drawable.ic_advantages_check),
             contentDescription = null,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+            modifier = Modifier.padding(
+                start = 12.dp,
+                top = 4.dp,
+                bottom = 4.dp,
+                end = 4.dp
+            )
         )
         Text(
             stringResource(
@@ -196,7 +204,12 @@ private fun AdvantagesExplanationText(stringId: Int) {
             fontFamily = opensansFont,
             fontWeight = FontWeight.Normal,
             fontSize = 12.sp,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+            modifier = Modifier.padding(
+                start = 4.dp,
+                top = 4.dp,
+                bottom = 4.dp,
+                end = 8.dp
+            )
         )
     }
 }

@@ -11,7 +11,6 @@ import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Maybe
 import io.reactivex.Single
-import io.reactivex.SingleSource
 import org.threeten.bp.ZonedDateTime
 
 class AccountAdvantagesUseCase(

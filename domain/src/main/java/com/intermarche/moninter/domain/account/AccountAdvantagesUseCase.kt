@@ -45,7 +45,7 @@ class AccountAdvantagesUseCase(
                 account.loyaltyCard == null -> LoyaltyStatus.None
                 else -> LoyaltyStatus.Card(account)
             }
-        }.switchIfEmpty(SingleSource { LoyaltyStatus.SignedOut })
+        }.switchIfEmpty(Single.just(LoyaltyStatus.SignedOut))
     }
 
     fun getLoyaltyInfos(account: Account): Single<LoyaltyState> {

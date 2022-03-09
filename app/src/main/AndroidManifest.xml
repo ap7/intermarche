@@ -461,6 +461,7 @@
         <activity
             android:name=".ui.account.management.discount.AccountAdvantagesActivity"
             android:label="@string/account_discounts_title"
+            android:parentActivityName=".ui.account.management.AccountActivity"
             android:screenOrientation="sensorPortrait" />
 
         <activity

@@ -19,6 +19,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
+import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.splash.view.SplashFidHelperActivity
@@ -58,6 +59,7 @@ class AccountAdvantagesActivity :
             }
         }
         viewModel.updateOptionsMenu.observe(this) { invalidateOptionsMenu() }
+        viewModel.signedOutRedirection.observe(this) { goToAccount() }
     }
 
     override fun onResume() {
@@ -88,7 +90,11 @@ class AccountAdvantagesActivity :
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
             android.R.id.home -> {
-                onBackPressed()
+                if (isTaskRoot) {
+                    goToAccount()
+                } else {
+                    super.onBackPressed()
+                }
                 true
             }
             R.id.loyalty_delete_menu_item_delete -> {
@@ -112,6 +118,11 @@ class AccountAdvantagesActivity :
             }
             else -> super.onOptionsItemSelected(item)
         }
+    }
+
+    private fun goToAccount() {
+        goTo(AccountActivity.createIntent(this))
+        finish()
     }
 }
 

@@ -51,6 +51,7 @@ class AccountAdvantagesViewModel(
     private val compositeDisposable = CompositeDisposable()
 
     val updateOptionsMenu = MutableLiveData<Boolean>()
+    val signedOutRedirection = MutableLiveData<Boolean>()
 
     val loyaltyStatus = MutableLiveData<LoyaltyStatus>()
 
@@ -94,6 +95,7 @@ class AccountAdvantagesViewModel(
                 if (status is LoyaltyStatus.Card) {
                     getLoyaltyRelatedInfos(status)
                 }
+                if (status == LoyaltyStatus.SignedOut) signedOutRedirection.value = true
             }, {
                 loyaltyStatus.value = LoyaltyStatus.None
                 Timber.e("Error while fetching loyalty status")

@@ -2664,6 +2664,7 @@
     <string name="order_mkp_contact_seller_subject_prefix">Objet :</string>
     <string name="order_mkp_contact_seller_new_message">Nouveau message</string>
     <string name="mkp_contact_seller_title">Contacter vendeur</string>
+    <string name="see_all_products_fab_cta">Voir tous les produits</string>
 
 </resources>
 

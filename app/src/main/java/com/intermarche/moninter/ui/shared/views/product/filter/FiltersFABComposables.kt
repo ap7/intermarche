@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.shared.views.product.filter
 
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -58,6 +59,36 @@ fun FABFiltersComponent(state: LiveData<RefineFABState>, onClick: () -> Unit) {
 @OptIn(ExperimentalAnimationApi::class)
 @Composable
 fun FABFilters(filtersCount: Int, expanded: Boolean, onClick: () -> Unit) {
+    FabMiddleScreenButton(
+        onClick = onClick,
+        expanded = expanded,
+        label = if (filtersCount == 0) stringResource(id = R.string.productsfilters_fab_button_text_zero)
+        else stringResource(
+            id = R.string.productsfilters_fab_button_text,
+            filtersCount
+        ),
+        icon = R.drawable.ic_filter_products
+    )
+}
+
+sealed class RefineFABState {
+    data class RefineAvailable(val count: Int, val expanded: Boolean) : RefineFABState()
+    object NoRefine : RefineFABState()
+}
+
+@Preview
+@Composable
+private fun DisplayFab() {
+    FABFilters(filtersCount = 12, expanded = true) {}
+}
+
+@Composable
+fun FabMiddleScreenButton(
+    onClick: () -> Unit,
+    expanded: Boolean = true,
+    label: String,
+    @DrawableRes icon: Int?
+) {
     val collapsedWidth = 40.dp
     MonInterTheme {
         BoxWithConstraints(
@@ -96,20 +127,18 @@ fun FABFilters(filtersCount: Int, expanded: Boolean, onClick: () -> Unit) {
                         .height(collapsedWidth)
                         .padding(start = 12.dp, end = 12.dp)
                 ) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_filter_products),
-                        null,
-                        modifier = Modifier
-                            .width(16.dp)
-                            .height(16.dp)
-                    )
+                    if (icon != null) {
+                        Icon(
+                            painter = painterResource(icon),
+                            null,
+                            modifier = Modifier
+                                .width(16.dp)
+                                .height(16.dp)
+                        )
+                    }
                     AnimatedVisibility(expanded) {
                         Text(
-                            if (filtersCount == 0) stringResource(id = R.string.productsfilters_fab_button_text_zero)
-                            else stringResource(
-                                id = R.string.productsfilters_fab_button_text,
-                                filtersCount
-                            ),
+                            label,
                             fontFamily = opensansFont,
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 13.sp,
@@ -120,15 +149,4 @@ fun FABFilters(filtersCount: Int, expanded: Boolean, onClick: () -> Unit) {
             }
         }
     }
-}
-
-sealed class RefineFABState {
-    data class RefineAvailable(val count: Int, val expanded: Boolean) : RefineFABState()
-    object NoRefine : RefineFABState()
-}
-
-@Preview
-@Composable
-private fun DisplayFab() {
-    FABFilters(filtersCount = 12, expanded = true) {}
 }

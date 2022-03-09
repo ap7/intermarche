@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.search.view
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
@@ -9,6 +10,7 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.appcompat.widget.SearchView
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.LocalContext
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
@@ -18,6 +20,7 @@ import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
+import com.intermarche.moninter.ui.shared.views.product.filter.FabMiddleScreenButton
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
@@ -27,6 +30,7 @@ import com.intermarche.moninter.utils.inflateStub
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 
+@SuppressLint("ClickableViewAccessibility")
 class SearchViewManager(
     rootView: View,
     callbacks: ProductListViewManager.Callbacks,
@@ -48,6 +52,7 @@ class SearchViewManager(
     private val headerView by rootView.bindView<View>(R.id.product_list_header)
     private val progressBar by rootView.bindView<ProgressBar>(R.id.search_progressbar)
     private val fabFilter by rootView.bindView<ComposeView>(R.id.fab_filter)
+    private val fabAllResult by rootView.bindView<ComposeView>(R.id.fab_all_result)
 
     var isSearchMode = true
     var searchTerms = ""
@@ -75,6 +80,10 @@ class SearchViewManager(
 
     init {
         searchButton.setOnClickListener { setSearchMode() }
+        completionLayout.setOnTouchListener { _, _ ->
+            searchView.clearFocus()
+            false
+        }
     }
 
     fun shouldRunSearch(currentTerms: String, forceReload: Boolean) =
@@ -115,6 +124,7 @@ class SearchViewManager(
         shoppingCartView.show()
         searchButton.show()
         fabFilter.show()
+        fabAllResult.go(true)
     }
 
     fun clearContent() {
@@ -157,6 +167,27 @@ class SearchViewManager(
     fun updateCartView(shoppingCartInfo: ToolbarShoppingCartSummary.Model) =
         shoppingCartView.update(shoppingCartInfo)
 
+    fun onQueryTextChanged(query: String) {
+        if (query.isBlank()) {
+            fabAllResult.go()
+        } else {
+            if (!fabAllResult.hasComposition) {
+                fabAllResult.setContent {
+                    FabMiddleScreenButton(
+                        onClick = {
+                            if (!searchView.query.isNullOrBlank()) {
+                                setQuery(searchView.query.toString())
+                            }
+                        },
+                        label = LocalContext.current.getString(R.string.see_all_products_fab_cta),
+                        icon = null
+                    )
+                }
+            }
+            fabAllResult.show()
+        }
+    }
+
     fun setNotEcommerce() {
         // productListViewManager.setNotECommerce()
         noStoreView.show()
@@ -166,6 +197,7 @@ class SearchViewManager(
         searchTermsView.go()
         shoppingCartView.go()
         completionLayout.hide(false)
+        fabFilter.go(true)
     }
 
     fun onError(message: String) = productListViewManager.onError(message)

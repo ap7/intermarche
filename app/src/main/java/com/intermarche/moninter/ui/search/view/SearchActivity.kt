@@ -282,6 +282,7 @@ class SearchActivity :
                     scan_divider.show(false)
                     search_last_layout.show(true)
                 }
+                searchViewManager.onQueryTextChanged(text)
                 return true
             }
         })

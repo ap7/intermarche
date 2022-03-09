@@ -62,7 +62,8 @@ class TagManagerTest {
             onlinePreferences = onlinePreferences,
             userProfile = userProfile,
             retailMediaUseCase = mock(),
-            pixieTagManager = mock()
+            pixieTagManager = mock(),
+            context = mock()
         )
     }
 

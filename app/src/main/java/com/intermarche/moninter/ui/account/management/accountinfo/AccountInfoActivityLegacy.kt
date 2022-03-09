@@ -62,9 +62,9 @@ class AccountInfoActivityLegacy :
             Activity.RESULT_OK == resultCode
         ) {
             displaySnackbar(
-                R.string.account_profile_update_success,
-                Snackbar.LENGTH_LONG,
-                contentView
+                message = R.string.account_profile_update_success,
+                duration = Snackbar.LENGTH_LONG,
+                view = contentView
             )
         }
     }

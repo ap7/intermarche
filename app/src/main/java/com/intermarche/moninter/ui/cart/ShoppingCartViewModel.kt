@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.cart
 
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.CommonConflictFoundException
@@ -14,6 +15,7 @@ import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
+import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
 import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -42,6 +44,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.utils.FourUple
 import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.isNullOrEmpty
 import com.intermarche.moninter.utils.safeGet
 import io.reactivex.Completable
@@ -52,42 +55,48 @@ import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.Observables
 import java.util.Locale
 import kotlin.collections.set
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
+@Suppress("LongParameterList", "TooManyFunctions")
 class ShoppingCartViewModel(
     override val shoppingCart: ShoppingCart,
     private val userProfile: UserProfile,
     userSession: UserSession,
     userStoresManager: UserStoresManager,
-    locale: Locale,
     getDeliveriesUseCase: GetDeliveriesUseCase,
     private val productCategoryRepository: ProductCategoryRepository,
     private val onlinePreferences: OnlinePreferences,
     private val androidResources: AndroidResources,
     tagContext: TagContext,
     private val recommendationUseCase: RecommendationUseCase,
-    private val localPreferences: LocalPreferences
+    private val localPreferences: LocalPreferences,
+    private val freeShippingConditionUseCase: FreeShippingConditionUseCase
 ) : BaseShoppingCartViewModel(
     shoppingCart = shoppingCart,
     userStoresManager = userStoresManager,
     deliveriesUseCase = getDeliveriesUseCase,
-    locale = locale,
+    locale = countryLocale,
     userSession = userSession,
     tagContext = tagContext
 ) {
 
-    data class State(
-        val exceededItems: List<Product> = emptyList(),
-        val totalProductsCount: Int = 0,
-        val totalPrice: Double = 0.0,
-        val savings: Double? = null
-    )
+    private val _state = MutableStateFlow(CartUiState())
+    val state: StateFlow<CartUiState> = _state
 
-    private val _state = MutableStateFlow(State())
-    val state: StateFlow<State> = _state
+    sealed class SingleEvent {
+        object ToastOnlinePaymentOnly : SingleEvent()
+        object ToastSubstitutionEnabled : SingleEvent()
+        data class ToastAlmostFreeShipping(val remainingAmount: Double) : SingleEvent()
+    }
+
+    private val _singleEvent = MutableSharedFlow<SingleEvent>()
+    val singleEvent: SharedFlow<SingleEvent> = _singleEvent
 
     var listener: Listener? = null
     var clearLiveData = MutableLiveData<List<Item>>()
@@ -101,16 +110,30 @@ class ShoppingCartViewModel(
     fun syncCart(): Completable = userStoresManager.getStoreOrError().flatMapCompletable {
         if (it.eCommerceIsAvailable()) {
             shoppingCart.syncForCheckout()
-                .doOnComplete {
-                    _state.value = _state.value.copy(
-                        exceededItems = shoppingCart.popExceededQuantities(),
-                        totalProductsCount = shoppingCart.getTotalItemsCount(),
-                        totalPrice = shoppingCart.getTotalCartsPrice(),
-                        savings = shoppingCart.lastGlobalCartValorisation?.totalDiscount
-                    )
-                }
+                .doOnComplete { updateStateOnSync() }
         } else {
             Completable.error(NotECommerceStoreException)
+        }
+    }
+
+    private fun updateStateOnSync() = viewModelScope.launch {
+        _state.value = _state.value.copy(
+            exceededItems = shoppingCart.popExceededQuantities(),
+            totalProductsCount = shoppingCart.getTotalItemsCount(),
+            totalPrice = shoppingCart.getTotalCartsPrice(),
+            savings = shoppingCart.lastGlobalCartValorisation?.totalDiscount
+        )
+
+        if (shoppingCart.countUniqueMkp > 0) {
+            _singleEvent.emit(SingleEvent.ToastOnlinePaymentOnly)
+        }
+        if (shoppingCart.isCartSubtitutionAccepted().safeGet() == true &&
+            shouldShowAlertUserSubstitution()
+        ) {
+            _singleEvent.emit(SingleEvent.ToastSubstitutionEnabled)
+        }
+        freeShippingConditionUseCase.getAmountRemainingForFreeShipping()?.let {
+            _singleEvent.emit(SingleEvent.ToastAlmostFreeShipping(it))
         }
     }
 

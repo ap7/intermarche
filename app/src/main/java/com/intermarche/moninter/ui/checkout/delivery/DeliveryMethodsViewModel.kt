@@ -15,6 +15,7 @@ import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.UnauthorizedException
 import com.intermarche.moninter.domain.bagmanagement.OwnBagsChoiceUseCase
+import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
@@ -46,12 +47,14 @@ import timber.log.Timber
  * It manage lifecycle of the DeliveryMethodsViewModel, which is destroyed and re-created after
  * a retryStepOne
  */
+@Suppress("LongParameterList")
 class DeliveryMethodsMainViewModel(
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
     private val removeItemsForDeliveryUseCase: RemoveItemsForDeliveryUseCase,
     private val totalCommandUseCase: TotalCommandUseCase,
     private val getDeliveriesUseCase: GetDeliveriesUseCase,
     private val ownBagsUseCase: OwnBagsChoiceUseCase,
+    private val freeShippingConditionUseCase: FreeShippingConditionUseCase,
     private val tagManager: TagManager,
     private val tagContext: TagContext
 ) : ViewModel(), LifecycleObserver {
@@ -275,6 +278,10 @@ class DeliveryMethodsMainViewModel(
         }
     }
 
+    suspend fun isShippingOffered(): Boolean {
+        return freeShippingConditionUseCase.isShippingOffered()
+    }
+
     fun getOwnBagsItemViewModel(accessMode: Store.AccessMode): OwnBagsItemViewModel {
         return OwnBagsItemViewModel(accessMode, ownBagsUseCase)
     }
@@ -374,12 +381,14 @@ class DeliveryMethodsViewModel(
     }
 }
 
+@Suppress("LongParameterList")
 class DeliveryMethodsMainViewModelFactory(
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
     private val removeItemsForDeliveryUseCase: RemoveItemsForDeliveryUseCase,
     private val totalCommandUseCase: TotalCommandUseCase,
     private val getDeliveriesUseCase: GetDeliveriesUseCase,
     private val ownBagsUseCase: OwnBagsChoiceUseCase,
+    private val freeShippingConditionUseCase: FreeShippingConditionUseCase,
     private val tagManager: TagManager,
     private val tagContext: TagContext
 ) : ViewModelProvider.Factory {
@@ -389,6 +398,7 @@ class DeliveryMethodsMainViewModelFactory(
         totalCommandUseCase,
         getDeliveriesUseCase,
         ownBagsUseCase,
+        freeShippingConditionUseCase,
         tagManager,
         tagContext
     ) as T

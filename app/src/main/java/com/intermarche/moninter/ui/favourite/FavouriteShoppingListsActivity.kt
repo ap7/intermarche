@@ -134,7 +134,8 @@ class FavouriteShoppingListsActivity :
         }
         displaySnackbar(
             view = shopping_list_layout,
-            messageResId = if (popupContext == CREATE_LIST) R.string.add_shopping_list_snackbar_success else R.string.rename_shopping_list_snackbar_success,
+            message = if (popupContext == CREATE_LIST) R.string.add_shopping_list_snackbar_success
+            else R.string.rename_shopping_list_snackbar_success,
             duration = Snackbar.LENGTH_LONG
         )
         favouriteListsViewModel.reloadLists()
@@ -173,7 +174,7 @@ class FavouriteShoppingListsActivity :
         displaySnackbar(
             view = shopping_list_layout,
             message = it.toCommonErrorString(resources),
-            actionResId = R.string.retry,
+            actionLabel = R.string.retry,
             snackbarType = ERROR,
             duration = Snackbar.LENGTH_LONG
         ) { favouriteListsViewModel.deleteShoppingList(listIdToDelete) }
@@ -190,7 +191,7 @@ class FavouriteShoppingListsActivity :
     override fun onSuccessfulListDelete() {
         displaySnackbar(
             view = shopping_list_layout,
-            messageResId = R.string.delete_shopping_list_snackbar_success,
+            message = R.string.delete_shopping_list_snackbar_success,
             duration = Snackbar.LENGTH_LONG
         )
     }

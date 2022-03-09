@@ -209,7 +209,8 @@ class SmartConsoPrefencesRecapActivity :
                         isWriteOperation = true,
                         showServiceMessage = true
                     ),
-                    actionResId = R.string.retry, action = {
+                    actionLabel = R.string.retry,
+                    action = {
                         optinSwitchCompat.isChecked = currentCheck
                         updateOptin(currentCheck)
                     }

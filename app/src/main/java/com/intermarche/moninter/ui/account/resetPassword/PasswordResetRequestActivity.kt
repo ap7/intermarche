@@ -62,9 +62,9 @@ class PasswordResetRequestActivity :
                     )
                 )
                 is EmailNewActivationRequestEvent -> displaySnackbar(
-                    getString(it.messageRes),
+                    message = it.messageRes,
                     duration = Snackbar.LENGTH_LONG,
-                    actionResId = R.string.email_not_activited_error_action,
+                    actionLabel = R.string.email_not_activited_error_action,
                     action = { _ ->
                         viewModel.requestEmailActivationNewToken(it.email)
                     }

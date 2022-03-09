@@ -94,7 +94,7 @@ class GraphicCharterViewModel(resources: Resources) {
     fun showSnackBarWithRetry(view: View) {
         (view.context as? Activity)?.displaySnackbar(
             message = "Un message d'erreur avec retry",
-            actionResId = R.string.retry
+            actionLabel = R.string.retry
         ) {}
     }
 }

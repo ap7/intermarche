@@ -140,7 +140,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
 
     private fun showCancellationFailedSnackBar() {
         displaySnackbar(
-            messageResId = R.string.order_details_cancellation_failed,
+            message = R.string.order_details_cancellation_failed,
             duration = Snackbar.LENGTH_LONG
         )
     }

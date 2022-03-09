@@ -6,19 +6,22 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import androidx.compose.ui.platform.ComposeView
+import androidx.lifecycle.lifecycleScope
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.CART
+import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ui.cart.SNACK_BAR_INFO_CART
+import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.exceededitems.ShoppingCartScreen
 import com.intermarche.moninter.ui.cart.view.ShoppingCartView.SellerCartViewData
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_CART
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
+import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
@@ -27,6 +30,7 @@ import com.intermarche.moninter.utils.intentFor
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.shopping_cart_activity_v2.shopping_cart_v2_footer
 import kotlinx.android.synthetic.main.shopping_cart_activity_v2.shopping_cart_v2_snackbar_container
+import kotlinx.coroutines.flow.collect
 import timber.log.Timber
 
 class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_activity_v2) {
@@ -50,32 +54,40 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
         super.onCreate(savedInstanceState)
         swipeRefresh = findViewById(R.id.swipe_refresh_cart)
         swipeRefresh.setOnRefreshListener(::refreshData)
-        viewModel.snackBarInfoStat.observe(this, {
-            when (it) {
-                SNACK_BAR_INFO_CART.ONLINE_PAYMENT_ONLY -> displaySnackbar(
-                    messageResId = R.string.shopping_cart_payment_online_message,
-                    actionResId = R.string.ok,
-                    duration = Snackbar.LENGTH_INDEFINITE,
-                    snackbarType = SnackbarType.NORMAL,
-                    view = getSnackBarContainer()
-                ) {
-                }
-                SNACK_BAR_INFO_CART.SUBSTITUION_DEFAULT_ENABLED -> {
-                    displaySnackbar(
-                        messageResId = R.string.shopping_cart_substion_enable_message,
-                        actionResId = R.string.modify,
-                        duration = 3000,
-                        snackbarType = SnackbarType.ERROR,
-                        view = getSnackBarContainer()
-                    ) {
-                        viewModel.updateCartItmSubstition(false)
-                    }
-                    viewModel.updateAlertUserSubstitutionTimesCount()
-                }
-                null -> {
+
+        lifecycleScope.launchWhenStarted {
+            viewModel.singleEvent.collect {
+                when (it) {
+                    ShoppingCartViewModel.SingleEvent.ToastOnlinePaymentOnly ->
+                        displaySnackbar(
+                            message = R.string.shopping_cart_payment_online_message,
+                            actionLabel = R.string.ok,
+                            duration = Snackbar.LENGTH_INDEFINITE,
+                            snackbarType = SnackbarType.NORMAL,
+                            view = getSnackBarContainer()
+                        ) {}
+                    ShoppingCartViewModel.SingleEvent.ToastSubstitutionEnabled ->
+                        displaySnackbar(
+                            message = R.string.shopping_cart_substion_enable_message,
+                            actionLabel = R.string.modify,
+                            duration = 3000,
+                            snackbarType = SnackbarType.ERROR,
+                            view = getSnackBarContainer()
+                        ) {
+                            viewModel.updateCartItmSubstition(false)
+                        }
+                    is ShoppingCartViewModel.SingleEvent.ToastAlmostFreeShipping ->
+                        displaySnackbar(
+                            message = getStringI18N(
+                                R.string.shopping_cart_freeshipping_message,
+                                PriceFormatter.itmPriceFormat(price = it.remainingAmount)
+                            ),
+                            duration = Snackbar.LENGTH_LONG,
+                            view = getSnackBarContainer()
+                        )
                 }
             }
-        })
+        }
 
         findViewById<ComposeView>(R.id.compose_container).setContent {
             ShoppingCartScreen(viewModel)

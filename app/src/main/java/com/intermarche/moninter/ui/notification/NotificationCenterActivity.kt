@@ -108,7 +108,7 @@ class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_c
             this,
             Observer {
                 if (it) {
-                    displaySnackbar(messageResId = R.string.notification_enabled_success_message)
+                    displaySnackbar(message = R.string.notification_enabled_success_message)
                 }
             }
         )

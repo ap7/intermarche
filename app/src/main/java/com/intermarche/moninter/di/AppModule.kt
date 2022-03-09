@@ -62,6 +62,7 @@ import com.intermarche.moninter.domain.bilanconso.AlternativesProductUseCase
 import com.intermarche.moninter.domain.bilanconso.ProductsByScoreUseCase
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
+import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -469,6 +470,7 @@ class AppModule(private val application: Application) {
         )
     }
 
+    @Suppress("LongParameterList")
     @Provides
     @Singleton
     fun provideShoppingCartViewModel(
@@ -476,28 +478,28 @@ class AppModule(private val application: Application) {
         userProfile: UserProfile,
         userSession: UserSession,
         getDeliveriesUseCase: GetDeliveriesUseCase,
-        locale: Locale,
         storesManager: UserStoresManager,
         productCategoryRepository: ProductCategoryRepository,
         androidResources: AndroidResources,
         onlinePreferences: OnlinePreferences,
         tagContext: TagContext,
         recommendationUseCase: RecommendationUseCase,
-        localPreferences: LocalPreferences
+        localPreferences: LocalPreferences,
+        freeShippingConditionUseCase: FreeShippingConditionUseCase
     ): ShoppingCartViewModel {
         return ShoppingCartViewModel(
             shoppingCart = shoppingCart,
             userProfile = userProfile,
             userSession = userSession,
             userStoresManager = storesManager,
-            locale = locale,
             getDeliveriesUseCase = getDeliveriesUseCase,
             productCategoryRepository = productCategoryRepository,
             androidResources = androidResources,
             onlinePreferences = onlinePreferences,
             tagContext = tagContext,
             recommendationUseCase = recommendationUseCase,
-            localPreferences = localPreferences
+            localPreferences = localPreferences,
+            freeShippingConditionUseCase = freeShippingConditionUseCase
         )
     }
 

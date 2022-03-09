@@ -284,6 +284,7 @@
     <string name="delivery_shipping_fragment_title">@string/delivery_access_mode_shipping</string>
     <string name="delivery_shipping_slots_from_price">À partir de +%1$s</string>
     <string name="delivery_shipping_slots_left">Créneaux restants : %1$d</string>
+    <string name="delivery_shipping_offered_message">La livraison est offerte !</string>
 
     <string name="delivery_method_error_authorized_payment">Le mode de livraison choisi ne permet pas de vous livrer l\'intégralité de votre panier. Les produits de nos partenaires bénéficient d\'un paiement en ligne uniquement. Nous vous invitons à choisir un autre mode de retrait.</string>
 
@@ -1185,6 +1186,7 @@
     <string name="shopping_cart_payment_online_message">Paiement en ligne uniquement</string>
     <string name="shopping_cart_substion_enable_message">L’ensemble des produits éligibles au service de remplacement sont sélectionnés par défaut.</string>
 
+    <string name="shopping_cart_freeshipping_message">Plus que %s d’achats pour profiter de la livraison offerte.</string>
     <string name="dialog_products_limitation_title">Pas si vite !</string>
     <string name="dialog_products_limitation_description">En ajoutant cet article, vous dépassez le nombre maximum autorisé de produits (244). Veuillez retirer un article de votre panier pour l\'ajouter.</string>
     <string name="dialog_products_limitation_description_with_products_to_delete_number">Votre panier dépasse le nombre maximum autorisé de produits (244). Vous devez retirer %d produits de votre panier pour passer commande.</string>

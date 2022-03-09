@@ -72,7 +72,7 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
                 AskToMakeTheSameOrderAgain -> showRelaunchOrderDialog()
                 AskToCancelMkpOrder -> showCancelOrderConfirmationDialog()
                 CancelMkpOrderFail -> displaySnackbar(
-                    messageResId = R.string.order_details_cancellation_failed,
+                    message = R.string.order_details_cancellation_failed,
                     duration = Snackbar.LENGTH_LONG
                 )
                 CancelMkpOrderSuccess -> addResultAndFinish(bundleOf(EXTRA_ORDER_CANCELED_RESULT to true))

@@ -47,7 +47,6 @@ import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.then
 import io.reactivex.Observable
 import io.reactivex.Single
-import java.util.Locale
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -68,7 +67,6 @@ class ShoppingCartViewModelTest {
     private lateinit var shoppingCart: ShoppingCart
     private lateinit var viewModel: ShoppingCartViewModel
     private lateinit var userProfile: UserProfile
-    private val locale = Locale.FRANCE
 
     @Mock
     private lateinit var sharedPreferencesStorage: PreferencesStorage
@@ -201,14 +199,14 @@ class ShoppingCartViewModelTest {
             userProfile = userProfile,
             userSession = userSession,
             userStoresManager = storesManager,
-            locale = locale,
             getDeliveriesUseCase = getDeliveriesUseCase,
             productCategoryRepository = universeRepository,
             androidResources = resources,
             onlinePreferences = mock(),
             tagContext = mock(),
             recommendationUseCase = mock(),
-            localPreferences = localPreferences
+            localPreferences = localPreferences,
+            freeShippingConditionUseCase = mock()
         )
     }
 
@@ -245,14 +243,14 @@ class ShoppingCartViewModelTest {
             userProfile = mock(),
             userSession = userSession,
             userStoresManager = storesManager,
-            locale = mock(),
             getDeliveriesUseCase = getDeliveriesUseCase,
             productCategoryRepository = universeRepository,
             androidResources = resources,
             onlinePreferences = mock(),
             tagContext = mock(),
             localPreferences = localPreferences,
-            recommendationUseCase = mock()
+            recommendationUseCase = mock(),
+            freeShippingConditionUseCase = mock()
         )
         // then
         then(appLifecycleSyncer).should(never())
@@ -299,14 +297,14 @@ class ShoppingCartViewModelTest {
             userProfile = userProfile,
             userSession = userSession,
             userStoresManager = storesManager,
-            locale = locale,
             getDeliveriesUseCase = getDeliveriesUseCase,
             productCategoryRepository = universeRepository,
             androidResources = resources,
             onlinePreferences = mock(),
             tagContext = mock(),
             recommendationUseCase = mock(),
-            localPreferences = localPreferences
+            localPreferences = localPreferences,
+            freeShippingConditionUseCase = mock()
         )
         // when
         viewModel.observeAccount().test()

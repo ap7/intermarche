@@ -13,6 +13,7 @@ import android.content.res.Configuration
 import android.net.ConnectivityManager
 import android.net.Uri
 import android.provider.CalendarContract
+import android.text.Spannable
 import android.util.DisplayMetrics
 import android.view.LayoutInflater
 import android.view.View
@@ -22,6 +23,7 @@ import android.webkit.WebSettings
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.view.accessibility.AccessibilityEventCompat.setAction
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.Lifecycle.State.RESUMED
@@ -45,6 +47,8 @@ import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
+import com.intermarche.moninter.utils.android.buildCharSequence
+import com.intermarche.moninter.utils.android.toSpannable
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.FlutterEngineCache
 import io.flutter.embedding.engine.dart.DartExecutor
@@ -158,75 +162,43 @@ val Activity.rootView
     get() = findViewById<ViewGroup>(android.R.id.content) as ViewGroup
 
 fun Activity.displaySnackbar(
-    messageResId: Int,
-    actionResId: Int,
+    message: Any,
+    actionLabel: Any? = null,
     duration: Int = Snackbar.LENGTH_SHORT,
     snackbarType: SnackbarType = SnackbarType.NORMAL,
     view: View = rootView,
-    action: (Snackbar) -> Unit
+    action: ((Snackbar) -> Unit)? = null
 ): Snackbar {
-    return displaySnackbar(
-        getString(messageResId),
-        actionResId,
-        duration,
-        snackbarType,
-        view,
-        action
-    )
-}
-
-fun Activity.displaySnackbar(
-    message: String,
-    duration: Int = Snackbar.LENGTH_SHORT,
-    snackbarType: SnackbarType = SnackbarType.NORMAL,
-    view: View = rootView
-): Snackbar {
-    return Snackbar.make(view, message.withFont(this, FontProvider.FontType.OPENSANS), duration)
+    val messageWithFont = buildCharSequence(message).let {
+        val spannable = it.toSpannable()
+        spannable.setSpan(
+            FontProvider.FontType.OPENSANS,
+            0,
+            it.length,
+            Spannable.SPAN_INCLUSIVE_INCLUSIVE
+        )
+        spannable
+    }
+    return Snackbar.make(view, messageWithFont, duration)
         .apply {
+            if (actionLabel != null && action != null) {
+                setAction(buildCharSequence(actionLabel)) { action(this) }
+            }
             setActionTextColor(getColorCompat(snackbarType.actionColorResId))
+            setBackgroundTint(getColorCompat(snackbarType.backgroundColorRes))
+            setTextColor(getColorCompat(snackbarType.textColorRes))
             show()
         }
 }
 
-fun Activity.displaySnackbar(
-    message: String,
-    actionResId: Int,
-    duration: Int = Snackbar.LENGTH_SHORT,
-    snackbarType: SnackbarType = SnackbarType.NORMAL,
-    view: View = rootView,
-    action: (Snackbar) -> Unit
-): Snackbar {
-    return Snackbar.make(view, message.withFont(this, FontProvider.FontType.OPENSANS), duration)
-        .apply {
-            setAction(actionResId) { action(this) }
-            setActionTextColor(getColorCompat(snackbarType.actionColorResId))
-            show()
-        }
-}
-
-fun Activity.displaySnackbar(
-    messageResId: Int,
-    duration: Int = Snackbar.LENGTH_SHORT,
-    view: View = rootView
-): Snackbar {
-    return makeSnackbar(messageResId, duration, view).apply { show() }
-}
-
-fun Activity.makeSnackbar(
-    messageResId: Int,
-    duration: Int = Snackbar.LENGTH_SHORT,
-    view: View = rootView
-): Snackbar {
-    return Snackbar.make(
-        view,
-        getString(messageResId).withFont(this, FontProvider.FontType.OPENSANS),
-        duration
-    )
-}
-
-enum class SnackbarType(val actionColorResId: Int) {
-    NORMAL(R.color.white),
-    ERROR(R.color.red500)
+enum class SnackbarType(
+    val actionColorResId: Int,
+    val backgroundColorRes: Int,
+    val textColorRes: Int
+) {
+    NORMAL(R.color.white, R.color.grey800, R.color.white),
+    ERROR(R.color.red500, R.color.grey800, R.color.white),
+    POSITIVE(R.color.green500, R.color.green50, R.color.green500)
 }
 
 fun Context.toast(message: String, duration: Int = Toast.LENGTH_LONG) =

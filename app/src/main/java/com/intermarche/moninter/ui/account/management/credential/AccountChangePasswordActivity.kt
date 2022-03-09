@@ -179,7 +179,7 @@ class AccountChangePasswordActivity :
                 viewModel.updatePassword().onSuccess {
                     clearPasswordInputs()
                     displaySnackbar(
-                        messageResId = R.string.account_credentials_password_success,
+                        message = R.string.account_credentials_password_success,
                         duration = Snackbar.LENGTH_LONG
                     )
                 }.onFailure { throwable ->

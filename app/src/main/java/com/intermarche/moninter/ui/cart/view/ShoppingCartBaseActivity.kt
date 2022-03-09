@@ -161,7 +161,11 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
     private fun checkPaymentError(intent: Intent?) {
         intent?.getIntExtra(EXTRA_PAYMENT_ERROR, ERROR_RES_UNAVAILABLE)?.let {
             if (it != ERROR_RES_UNAVAILABLE) {
-                displaySnackbar(it, Snackbar.LENGTH_LONG, getSnackBarContainer())
+                displaySnackbar(
+                    message = it,
+                    duration = Snackbar.LENGTH_LONG,
+                    view = getSnackBarContainer()
+                )
             }
         }
     }
@@ -211,7 +215,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
                     ?.let { newProduct -> shoppingCartView.scrollToProduct(newProduct.idProduit) }
 
                 displaySnackbar(
-                    messageResId = R.string.product_replace_success,
+                    message = R.string.product_replace_success,
                     duration = Snackbar.LENGTH_LONG,
                     view = getSnackBarContainer()
                 )
@@ -348,8 +352,8 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
     internal fun showAccountCompletionFailedSnackBar() {
         displaySnackbar(
             view = getSnackBarContainer(),
-            messageResId = R.string.shopping_cart_account_completion_failed,
-            actionResId = R.string.retry,
+            message = R.string.shopping_cart_account_completion_failed,
+            actionLabel = R.string.retry,
             duration = Snackbar.LENGTH_LONG
         ) { startAccountCompletionFlow() }
     }
@@ -357,7 +361,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
     internal fun showCumbersomeSnackbar() {
         displaySnackbar(
             view = getSnackBarContainer(),
-            messageResId = R.string.shopping_cart_cumbersome_products_deleted,
+            message = R.string.shopping_cart_cumbersome_products_deleted,
             duration = Snackbar.LENGTH_LONG
         )
     }
@@ -421,8 +425,8 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
         viewModel.updateItemQuantity(product, 0, oldQuantity, offerId = offerId)
         displaySnackbar(
             view = getSnackBarContainer(),
-            messageResId = R.string.shopping_cart_cancel_deletion_message,
-            actionResId = R.string.shopping_cart_cancel_deletion_action,
+            message = R.string.shopping_cart_cancel_deletion_message,
+            actionLabel = R.string.shopping_cart_cancel_deletion_action,
             duration = Snackbar.LENGTH_LONG
         ) {
             viewModel.updateItemQuantity(product, oldQuantity, offerId = offerId)
@@ -614,8 +618,10 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
             shoppingCartView.stopLoading()
             displaySnackbar(
                 view = getSnackBarContainer(),
-                messageResId = if (undoRemove.size > 1) R.string.shopping_cart_cancel_deletion_message_list else R.string.shopping_cart_cancel_deletion_message,
-                actionResId = R.string.shopping_cart_cancel_deletion_action,
+                message = if (undoRemove.size > 1)
+                    R.string.shopping_cart_cancel_deletion_message_list
+                else R.string.shopping_cart_cancel_deletion_message,
+                actionLabel = R.string.shopping_cart_cancel_deletion_action,
                 duration = Snackbar.LENGTH_LONG
             ) {
                 viewModel.addListOfProductToCart(undoRemove)

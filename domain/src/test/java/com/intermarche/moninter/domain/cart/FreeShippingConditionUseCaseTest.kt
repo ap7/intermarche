@@ -1,0 +1,228 @@
+package com.intermarche.moninter.domain.cart
+
+import com.intermarche.moninter.domain.store.Data
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.StoreRepository
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.utils.eq
+import io.reactivex.Observable
+import kotlinx.coroutines.test.runBlockingTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.BDDMockito.given
+import org.mockito.Mock
+import org.mockito.junit.MockitoJUnitRunner
+
+@RunWith(MockitoJUnitRunner::class)
+class FreeShippingConditionUseCaseTest {
+
+    @Mock
+    lateinit var shoppingCart: ShoppingCart
+    @Mock
+    lateinit var storeRepository: StoreRepository
+    @Mock
+    lateinit var storesManager: UserStoresManager
+
+    lateinit var useCase: FreeShippingConditionUseCase
+
+    @Before
+    fun setup() {
+        useCase = FreeShippingConditionUseCase(shoppingCart, storeRepository, storesManager)
+    }
+
+    @Test
+    fun should_return_amount_when_remaining_below_30() = runBlockingTest {
+        // Given
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(Data.store)
+            )
+        )
+        given(storeRepository.getNextTimeSlot(eq(Data.store.id), eq(false))).willReturn(
+            Result.success(
+                listOf(
+                    Data.timeSlot.copy(
+                        accessMode = Store.AccessMode.SHIPPING,
+                        freeDeliveryThresholdAmount = 50.0
+                    )
+                )
+            )
+        )
+        given(shoppingCart.totalPriceItm).willReturn(32.0)
+
+        // When
+        val res = useCase.getAmountRemainingForFreeShipping()
+
+        // Then
+        assertEquals(18.0, res ?: 0.0, 0.01)
+    }
+
+    @Test
+    fun should_not_return_amount_when_remaining_above_30() = runBlockingTest {
+        // Given
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(Data.store)
+            )
+        )
+        given(storeRepository.getNextTimeSlot(eq(Data.store.id), eq(false))).willReturn(
+            Result.success(
+                listOf(
+                    Data.timeSlot.copy(
+                        accessMode = Store.AccessMode.SHIPPING,
+                        freeDeliveryThresholdAmount = 50.0
+                    )
+                )
+            )
+        )
+        given(shoppingCart.totalPriceItm).willReturn(12.0)
+
+        // When
+        val res = useCase.getAmountRemainingForFreeShipping()
+
+        // Then
+        assertNull(res)
+    }
+
+    @Test
+    fun should_not_return_amount_when_above_threshold() = runBlockingTest {
+        // Given
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(Data.store)
+            )
+        )
+        given(storeRepository.getNextTimeSlot(eq(Data.store.id), eq(false))).willReturn(
+            Result.success(
+                listOf(
+                    Data.timeSlot.copy(
+                        accessMode = Store.AccessMode.SHIPPING,
+                        freeDeliveryThresholdAmount = 50.0
+                    )
+                )
+            )
+        )
+        given(shoppingCart.totalPriceItm).willReturn(62.0)
+
+        // When
+        val res = useCase.getAmountRemainingForFreeShipping()
+
+        // Then
+        assertNull(res)
+    }
+
+    @Test
+    fun should_not_return_amount_when_no_threshold() = runBlockingTest {
+        // Given
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(Data.store)
+            )
+        )
+        given(storeRepository.getNextTimeSlot(eq(Data.store.id), eq(false))).willReturn(
+            Result.success(
+                listOf(
+                    Data.timeSlot.copy(
+                        accessMode = Store.AccessMode.SHIPPING,
+                        freeDeliveryThresholdAmount = null
+                    )
+                )
+            )
+        )
+
+        // When
+        val res = useCase.getAmountRemainingForFreeShipping()
+
+        // Then
+        assertNull(res)
+    }
+
+    @Test
+    fun should_show_offered_when_first_delivery_and_threshold() = runBlockingTest {
+        // Given
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(Data.store)
+            )
+        )
+        given(storeRepository.getNextTimeSlot(eq(Data.store.id), eq(false))).willReturn(
+            Result.success(
+                listOf(
+                    Data.timeSlot.copy(
+                        accessMode = Store.AccessMode.SHIPPING,
+                        freeDeliveryThresholdAmount = 50.0,
+                        firstOrderFreeDelivery = true
+                    )
+                )
+            )
+        )
+        given(shoppingCart.totalPriceItm).willReturn(62.0)
+
+        // When
+        val res = useCase.isShippingOffered()
+
+        // Then
+        assertTrue(res)
+    }
+
+    @Test
+    fun should_not_show_offered_when_first_delivery_but_below_threshold() = runBlockingTest {
+        // Given
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(Data.store)
+            )
+        )
+        given(storeRepository.getNextTimeSlot(eq(Data.store.id), eq(false))).willReturn(
+            Result.success(
+                listOf(
+                    Data.timeSlot.copy(
+                        accessMode = Store.AccessMode.SHIPPING,
+                        freeDeliveryThresholdAmount = 50.0,
+                        firstOrderFreeDelivery = true
+                    )
+                )
+            )
+        )
+        given(shoppingCart.totalPriceItm).willReturn(32.0)
+
+        // When
+        val res = useCase.isShippingOffered()
+
+        // Then
+        assertFalse(res)
+    }
+
+    @Test
+    fun should_not_show_offered_when_not_first_delivery() = runBlockingTest {
+        // Given
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(Data.store)
+            )
+        )
+        given(storeRepository.getNextTimeSlot(eq(Data.store.id), eq(false))).willReturn(
+            Result.success(
+                listOf(
+                    Data.timeSlot.copy(
+                        accessMode = Store.AccessMode.SHIPPING,
+                        freeDeliveryThresholdAmount = 50.0,
+                        firstOrderFreeDelivery = false
+                    )
+                )
+            )
+        )
+
+        // When
+        val res = useCase.isShippingOffered()
+
+        // Then
+        assertFalse(res)
+    }
+}

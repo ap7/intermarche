@@ -52,7 +52,7 @@ class ProductUniversesActivity :
         viewModel.onFaildToRefresh.observe(
             this,
             Observer {
-                displaySnackbar(messageResId = R.string.refresh_data_failed)
+                displaySnackbar(message = R.string.refresh_data_failed)
             }
         )
         viewModel.onProductCategoryClick.observe(

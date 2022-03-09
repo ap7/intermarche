@@ -5,6 +5,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.DeliveryCos
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.DeliveryType
+import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
@@ -305,5 +306,19 @@ object Data {
             cost = 0.0,
             totalCost = 0.0
         )
+    )
+
+    val timeSlot = NextTimeSlot(
+        timeSlot = DeliveryMethod.TimeSlot(
+            start = ZonedDateTime.now(),
+            end = ZonedDateTime.now().plusHours(2),
+            id = 1223,
+            fees = 1.0,
+            type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+            status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
+            freeShipping = false, rayonTimeSlots = emptyList(),
+            minFees = null
+        ),
+        accessMode = Store.AccessMode.DRIVE
     )
 }

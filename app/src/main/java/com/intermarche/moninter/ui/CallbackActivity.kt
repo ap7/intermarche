@@ -5,8 +5,8 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.makeSnackbar
 
 class CallbackActivity : AppCompatActivity() {
 
@@ -20,14 +20,16 @@ class CallbackActivity : AppCompatActivity() {
 
         setContentView(R.layout.callback_activity)
 
-        makeSnackbar(R.string.feedback_callback_message, Snackbar.LENGTH_LONG).apply {
+        displaySnackbar(
+            message = R.string.feedback_callback_message,
+            duration = Snackbar.LENGTH_LONG
+        ).apply {
             addCallback(object : Snackbar.Callback() {
                 override fun onDismissed(snackbar: Snackbar, event: Int) {
                     super.onDismissed(snackbar, event)
                     finish()
                 }
             })
-            show()
         }
     }
 }

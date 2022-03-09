@@ -12,6 +12,7 @@ import android.text.style.StrikethroughSpan
 import android.text.style.TextAppearanceSpan
 import androidx.annotation.StyleRes
 import com.intermarche.moninter.R
+import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.capitalize
@@ -64,5 +65,14 @@ fun String.isEmailValid(): Either<Boolean, Int> {
             R.string.signup_error_invalid_email
         )
         else -> Either.OK
+    }
+}
+
+fun buildCharSequence(label: Any): CharSequence {
+    return when (label) {
+        is Int -> getStringI18N(label)
+        is String -> label
+        is CharSequence -> label
+        else -> label.toString()
     }
 }

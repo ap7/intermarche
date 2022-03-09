@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.ui.cart.CartUiState
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.product.productcell.CellProductExceededQuantities
 import com.intermarche.moninter.ui.product.productcell.previewProduct1
@@ -53,7 +54,7 @@ fun ShoppingCartScreen(
 
 @Composable
 fun ExceededItemsScreen(
-    state: ShoppingCartViewModel.State,
+    state: CartUiState,
     dismiss: () -> Unit
 ) {
     if (state.exceededItems.isNotEmpty()) {
@@ -202,7 +203,7 @@ fun CartFooter(
 @Composable
 private fun PreviewExceededItemsScreen() {
     ExceededItemsScreen(
-        state = ShoppingCartViewModel.State(
+        state = CartUiState(
             exceededItems = listOf(
                 previewProduct1.copy(isAvailableInStore = false),
                 previewProduct2.copy(isAvailableInStore = false)

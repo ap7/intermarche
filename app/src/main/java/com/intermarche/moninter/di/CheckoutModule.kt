@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.bagmanagement.OwnBagsChoiceUseCase
+import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
@@ -92,6 +93,7 @@ class CheckoutModule {
         removeItemsForDeliveryUseCase: RemoveItemsForDeliveryUseCase,
         totalCommandUseCase: TotalCommandUseCase,
         getDeliveriesUseCase: GetDeliveriesUseCase,
+        freeShippingConditionUseCase: FreeShippingConditionUseCase,
         tagManager: TagManager,
         ownBagsUseCase: OwnBagsChoiceUseCase,
         tagContext: TagContext
@@ -100,6 +102,7 @@ class CheckoutModule {
         removeItemsForDeliveryUseCase = removeItemsForDeliveryUseCase,
         totalCommandUseCase = totalCommandUseCase,
         getDeliveriesUseCase = getDeliveriesUseCase,
+        freeShippingConditionUseCase = freeShippingConditionUseCase,
         ownBagsUseCase = ownBagsUseCase,
         tagManager = tagManager,
         tagContext = tagContext

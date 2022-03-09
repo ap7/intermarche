@@ -105,7 +105,7 @@ class NotificationsActivity :
 
     override fun onUpdateSuccess() {
         displaySnackbar(
-            messageResId = R.string.preferences_notifications_saved,
+            message = R.string.preferences_notifications_saved,
             duration = Snackbar.LENGTH_SHORT,
             view = notifications
         )
@@ -128,7 +128,7 @@ class NotificationsActivity :
 
     override fun onSmsOptinValidated() {
         displaySnackbar(
-            messageResId = R.string.preferences_notifications_saved,
+            message = R.string.preferences_notifications_saved,
             duration = Snackbar.LENGTH_SHORT,
             view = notifications
         )

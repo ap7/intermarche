@@ -85,9 +85,9 @@ class AccountInfoActivity : NavigableActivity(R.layout.account_info_activity, Ty
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             when (result.resultCode) {
                 RESULT_OK -> displaySnackbar(
-                    R.string.account_profile_update_success,
-                    Snackbar.LENGTH_LONG,
-                    contentView
+                    message = R.string.account_profile_update_success,
+                    duration = Snackbar.LENGTH_LONG,
+                    view = contentView
                 )
             }
         }

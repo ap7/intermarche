@@ -76,16 +76,15 @@ class MarketPlaceOrdersListFragment : BaseFragment() {
 
     private fun showSyncCartInformationMessage() {
         activity?.displaySnackbar(
-            getString(R.string.order_relaunch_poduct_successfully_added),
-            Snackbar.LENGTH_LONG, SnackbarType.ERROR
-        )?.apply {
-            setAction(getString(R.string.order_details_see_cart)) {
-                dismiss()
-                if (isAdded) {
-                    goTo(ShoppingCartActivity.createIntent(requireActivity()))
-                }
+            message = getString(R.string.order_relaunch_poduct_successfully_added),
+            duration = Snackbar.LENGTH_LONG,
+            snackbarType = SnackbarType.ERROR,
+            actionLabel = R.string.order_details_see_cart
+        ) {
+            it.dismiss()
+            if (isAdded) {
+                goTo(ShoppingCartActivity.createIntent(requireActivity()))
             }
-            show()
         }
     }
 

@@ -243,7 +243,6 @@ class StoreLocatorActivity :
                     clearFocus()
                     tagManager.sendStoreSelector()
                     tagManager.tagEvent(
-                        context = this@StoreLocatorActivity,
                         appellant = getString(R.string.interaction_store_locator_search),
                         eventLabel = query.fullText
                     )
@@ -340,7 +339,6 @@ class StoreLocatorActivity :
                     // Interaction tag
                     storeListLayoutManager.storeAdapter.data?.map { it.store }?.firstOrNull()?.let {
                         tagManager.tagEvent(
-                            context = this,
                             appellant = getString(R.string.interaction_store_locator_geolocate),
                             eventLabel = "${it.id}::${it.distance}"
                         )

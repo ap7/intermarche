@@ -193,7 +193,7 @@ class HomeActivity :
         }
         viewModel.homeGalleries.onHomeGalleryLoaded.observe(this) {
             it?.homeGallery?.shops?.let { list ->
-                tagManager.sendGalleriesECom(this@HomeActivity, homeShop = list, from = HOME)
+                tagManager.sendGalleriesECom(homeShop = list, from = HOME)
             }
         }
         viewModel.goToProspectus.observe(
@@ -366,9 +366,8 @@ class HomeActivity :
                     val storeItm = tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]
                     val storeCity = tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]
                     tagManager.tagEvent(
-                        context = this,
-                        eventLabel = "$storeItm::$storeCity",
-                        appellant = getString(R.string.interaction_home_show_shop_details)
+                        appellant = getString(R.string.interaction_home_show_shop_details),
+                        eventLabel = "$storeItm::$storeCity"
                     )
                     viewModel.state.value.store?.let {
                         goTo(StoreDetailActivity.createIntent(this, it, DRIVE))
@@ -383,7 +382,6 @@ class HomeActivity :
         }
         viewModel.sendQuadriptiqueImpression.observe(this) {
             tagManager.sendRetailMediaImpression(
-                this,
                 it,
                 TagManager.RetailMediaFromCalled.HOME
             )
@@ -556,7 +554,6 @@ class HomeActivity :
 
     private fun trackRemoteRowClick(eventName: String) {
         tagManager.tagEvent(
-            this,
             appellant = eventName,
             eventLabel = getString(R.string.interaction_score_innit_perso_score_home)
         )
@@ -577,7 +574,7 @@ class HomeActivity :
                     // homeStoreLayout.hideNextTimeSlot()
                 }
                 BatchTagSender.saveAttribute(BATCH_ECOM_ATTRIBUTE_NAME, isStoreEcom)
-                tagManager.tagScreenView(this, screenName, contentSquareScreenName)
+                tagManager.tagScreenView(screenName, contentSquareScreenName)
                 viewModel.loadLuckyCartBanner()
             }
             else -> {
@@ -640,7 +637,7 @@ class HomeActivity :
     }
 
     override fun onShopSelected(homeShop: HomeShop) {
-        tagManager.sendGallerieClickECom(this, homeShop, HOME)
+        tagManager.sendGallerieClickECom(homeShop, HOME)
         goTo(
             ShopActivity.createIntent(
                 this@HomeActivity,

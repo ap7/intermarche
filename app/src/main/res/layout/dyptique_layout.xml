@@ -51,7 +51,7 @@
             <Button
                 android:id="@+id/button_redirection"
                 style="@style/AppTheme.Button"
-                onClickDebounced="@{model::onRedirectionClicked}"
+                onClickDebounced="@{()->model.onRedirectionClicked()}"
                 visible="@{model.redirectionVisiblty}"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

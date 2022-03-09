@@ -13,7 +13,6 @@ import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import java.lang.Exception
 import javax.inject.Inject
 import timber.log.Timber
 
@@ -65,7 +64,7 @@ abstract class CheckoutFlowActivity(
     override fun onResume() {
         super.onResume()
         if (sendEcomCheckoutProgress) {
-            tagManager.sendCheckoutStepECom(this, viewModel.getItmItems())
+            tagManager.sendCheckoutStepECom(viewModel.getItmItems())
         }
 
         mustShowPopupInactivity = viewModel.didUserSpendAnHourInTunnel()

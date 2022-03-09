@@ -59,7 +59,6 @@ class ShareStickersActivity : BaseActivity(R.layout.stickers_share_activity) {
             this,
             EventObserver { (stringRes, arg) ->
                 tagManager.tagEvent(
-                    this,
                     getString(R.string.interaction_stickers_share_done),
                     getString(R.string.event_label_succes)
                 )
@@ -85,7 +84,6 @@ class ShareStickersActivity : BaseActivity(R.layout.stickers_share_activity) {
             EventObserver { (stringRes, arg) ->
                 if (stringRes == R.string.stickers_share_error_quantity_exceeded) {
                     tagManager.tagEvent(
-                        this,
                         getString(R.string.interaction_stickers_share_done),
                         getString(R.string.event_label_fail)
                     )

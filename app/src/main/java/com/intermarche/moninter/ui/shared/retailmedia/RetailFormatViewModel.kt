@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.shared.retailmedia
 
-import android.view.View
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.CartType
@@ -35,10 +34,9 @@ abstract class RetailFormatViewModel(
     val redirectionBackground =
         retailMediaAdFormat.retailMediaAd.retailMediaPlacement.callToAction?.backgroundColor.toColor()
 
-    fun onRedirectionClicked(view: View) {
+    fun onRedirectionClicked() {
         retailMediaAdFormat.retailMediaAd.retailMediaPlacement.callToAction?.shopId?.let {
             tagManager.sendRetailMediaClick(
-                view.context,
                 retailMediaAdFormat.retailMediaAd,
                 from = fromCalled
             )

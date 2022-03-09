@@ -107,7 +107,6 @@ class StickersActivity : NavigableActivity(
         if (viewModel.isShowManualOnStart) {
             showManual()
             tagManager.tagEvent(
-                this,
                 getString(R.string.interaction_stickers_open_manual_at_first_launch)
             )
         }
@@ -186,7 +185,6 @@ class StickersActivity : NavigableActivity(
         when (item.itemId) {
             R.id.manual -> {
                 tagManager.tagEvent(
-                    this,
                     getString(R.string.interaction_stickers_open_manual),
                     getString(R.string.event_label_access)
                 )
@@ -203,7 +201,6 @@ class StickersActivity : NavigableActivity(
 
     private fun showManual() {
         tagManager.tagEvent(
-            this,
             getString(R.string.interaction_stickers_show_manual)
         )
         StickersManualFragment().show(supportFragmentManager, TAG_FRAGMENT_MANUAL)
@@ -211,7 +208,6 @@ class StickersActivity : NavigableActivity(
 
     private fun showOnboarding() {
         tagManager.tagEvent(
-            this,
             getString(R.string.interaction_stickers_show_onboarding)
         )
         showOnboardingCountDown()

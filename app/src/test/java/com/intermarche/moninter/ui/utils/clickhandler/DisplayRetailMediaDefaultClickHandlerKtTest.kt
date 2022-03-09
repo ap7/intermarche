@@ -35,6 +35,6 @@ class DisplayRetailMediaDefaultClickHandlerKtTest {
             fromCalled = fromCalled
         )
         BDDMockito.verify(tagManager)
-            .sendRetailMediaClick(context, testFormat.retailMediaAd, fromCalled)
+            .sendRetailMediaClick(testFormat.retailMediaAd, fromCalled)
     }
 }

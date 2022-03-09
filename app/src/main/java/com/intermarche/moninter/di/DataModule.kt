@@ -1039,7 +1039,8 @@ class DataModule {
         onlinePreferences: OnlinePreferences,
         userProfile: UserProfile,
         retailMediaUseCase: RetailMediaUseCase,
-        pixieTagManager: PixieTagManager
+        pixieTagManager: PixieTagManager,
+        context: Context
     ): TagManager {
         return TagManager(
             tagLooper = tagLooper,
@@ -1054,7 +1055,8 @@ class DataModule {
             userProfile = userProfile,
             tagContext = tagContext,
             retailMediaUseCase = retailMediaUseCase,
-            pixieTagManager = pixieTagManager
+            pixieTagManager = pixieTagManager,
+            context = context
         )
     }
 

@@ -128,7 +128,6 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
         super.onResume()
         context?.let { context ->
             tagManager.tagEvent(
-                context,
                 context.getString(R.string.interaction_checkout_shipping_tab),
                 deliveryMethod.toTitle(context)
             )

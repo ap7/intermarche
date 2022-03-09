@@ -52,7 +52,6 @@ class ProductShelvesActivity :
                 shelf = uiCategory.name
             )
             tagManager.tagEvent(
-                this,
                 appellant = getString(R.string.interaction_show_rayon_details),
                 eventLabel = uiCategory.name
             )

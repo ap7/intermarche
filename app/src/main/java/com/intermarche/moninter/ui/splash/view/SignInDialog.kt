@@ -66,9 +66,8 @@ class SignInDialog : DialogFragment() {
                 if (resultCode == Activity.RESULT_OK) {
                     requireActivity().let {
                         tagManager.tagEvent(
-                            it.applicationContext,
-                            eventLabel = getString(R.string.event_label_succes),
-                            appellant = getString(R.string.interaction_signin_sign_in)
+                            appellant = getString(R.string.interaction_signin_sign_in),
+                            eventLabel = getString(R.string.event_label_succes)
                         )
                     }
                     callbacks?.onSignInSuccess()
@@ -76,9 +75,8 @@ class SignInDialog : DialogFragment() {
                 } else if (resultCode == ItmConnectActivity.FAIL_RESULT_CODE) {
                     requireActivity().let {
                         tagManager.tagEvent(
-                            it.applicationContext,
-                            eventLabel = getString(R.string.event_label_fail),
-                            appellant = getString(R.string.interaction_signin_sign_in)
+                            appellant = getString(R.string.interaction_signin_sign_in),
+                            eventLabel = getString(R.string.event_label_fail)
                         )
                     }
                     callbacks?.onSignInFailure()

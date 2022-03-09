@@ -22,7 +22,6 @@ class AccountConnectedViewModel(
     fun onClickStickers(view: View) {
         view.context.let {
             tagManager.tagEvent(
-                context = it,
                 appellant = it.getString(R.string.interaction_stickers_enter_rubric),
                 eventLabel = it.getString(R.string.event_label_access)
             )

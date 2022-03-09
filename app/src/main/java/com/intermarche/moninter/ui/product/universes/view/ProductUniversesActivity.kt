@@ -62,7 +62,6 @@ class ProductUniversesActivity :
                     tagContext.updatePageCategory(it)
                     tagManager.trackScreenCriteo(StoCategoryPage, univers = it.name)
                     tagManager.tagEvent(
-                        this,
                         appellant = getString(R.string.interaction_show_rayon),
                         eventLabel = it.name
                     )

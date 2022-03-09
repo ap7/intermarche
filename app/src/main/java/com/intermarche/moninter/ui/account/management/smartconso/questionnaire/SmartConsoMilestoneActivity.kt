@@ -51,12 +51,11 @@ class SmartConsoMilestoneActivity : BaseActivity(R.layout.smartconso_milestone) 
             factory.supply(type, questionnaire)
         }
         bindings.model = viewModel
-        tagManager.tagScreenView(this, viewModel.getScreenTrackingValue())
+        tagManager.tagScreenView(viewModel.getScreenTrackingValue())
         observeViewModels()
 
         if (viewModel.isFinished) {
             tagManager.tagEvent(
-                this,
                 getString(R.string.interaction_my_score_complete),
                 questionnaire.smartConsoPreferencesQuestions.size.toString()
             )

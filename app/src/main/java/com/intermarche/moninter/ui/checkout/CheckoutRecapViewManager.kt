@@ -69,7 +69,6 @@ open class CheckoutRecapViewManager(
         smsPhoneNotificationSwitch.setOnCheckedChangeListener { _, isChecked ->
             val context = view.context
             tagManager.tagEvent(
-                context,
                 appellant = context.getString(R.string.interaction_checkout_inform_sms),
                 eventLabel = null
             )

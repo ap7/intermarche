@@ -37,7 +37,7 @@ class GaCheckbox @JvmOverloads constructor(
         setOnClickListener {
             gaEventNameCheckbox?.let {
                 if (this.isFullyVisible()) {
-                    tagManager.tagEvent(context, appellant = it, eventLabel = isChecked.toOpt())
+                    tagManager.tagEvent(appellant = it, eventLabel = isChecked.toOpt())
                 }
             }
         }

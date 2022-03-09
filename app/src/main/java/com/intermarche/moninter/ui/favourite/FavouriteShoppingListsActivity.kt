@@ -127,7 +127,6 @@ class FavouriteShoppingListsActivity :
     override fun onSuccessfulListOperation(popupContext: PopupContext) {
         if (popupContext == CREATE_LIST) {
             tagManager.tagEvent(
-                context = this,
                 appellant = getString(R.string.interaction_create_shopping_list),
                 eventLabel = getString(R.string.event_label_succes)
             )

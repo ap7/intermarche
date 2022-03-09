@@ -67,7 +67,6 @@ class DeliveryServicesProvidersActivity :
 
     private fun goToNextActivity(type: DeliveryServicesProvidersViewModel.NextActivityType) {
         tagManager.tagEvent(
-            this,
             appellant = getString(R.string.interaction_choose_partner_click),
             eventLabel = deliveryServicesProvidersViewModel.chosenPartnerLabel
         )

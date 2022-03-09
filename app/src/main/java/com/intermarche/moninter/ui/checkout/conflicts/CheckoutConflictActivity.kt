@@ -194,7 +194,6 @@ class CheckoutConflictActivity :
 
     private fun replaceProduct(shoppingCartItem: Item) {
         tagManager.tagEvent(
-            context = this,
             appellant = getString(R.string.interaction_cart_replace_product),
             eventLabel = shoppingCartItem.product.idProduit
         )
@@ -220,7 +219,6 @@ class CheckoutConflictActivity :
         viewModel.unavailableProductsList.value?.filterIsInstance<UiConflictCartItem>()
             ?.map { it.cartItem.product.idProduit }?.map {
                 tagManager.tagEvent(
-                    this,
                     appellant = getString(R.string.interaction_cart_continue_without_replace),
                     eventLabel = it
                 )

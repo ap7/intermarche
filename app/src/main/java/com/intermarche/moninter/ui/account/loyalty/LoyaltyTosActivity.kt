@@ -153,7 +153,6 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
                     }
                 }
                 tagManager.tagEvent(
-                    this,
                     getString(R.string.interaction_loyalty_cgu_validate),
                     eventLabel
                 )
@@ -234,7 +233,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     }
 
     private fun showConflictLoyatyDialog() {
-        tagManager.tagScreenView(this, getString(R.string.screen_sscard_has_card_choice))
+        tagManager.tagScreenView(getString(R.string.screen_sscard_has_card_choice))
         showAlertDialog {
             setTitle(R.string.card_conflit_title_alert)
             setMessage(if (isCardOperational) R.string.card_conflit_msg_opreational_alert else R.string.card_conflit_msg_ls_alert)
@@ -249,7 +248,6 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
                         .andThen(viewModel.activateLsCard(true))
                         .subscribe({
                             tagManager.tagEvent(
-                                this@LoyaltyTosActivity,
                                 getString(R.string.interaction_loyalty_new_card),
                                 if (isCardOperational) getString(R.string.op_card) else getString(R.string.ls_card),
                                 eventPageName = getString(R.string.screen_sscard_has_card_choice)
@@ -262,7 +260,6 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
             }
             setNegativeButton(R.string.card_conflit_keep_card) { dialogInterface, _ ->
                 tagManager.tagEvent(
-                    this@LoyaltyTosActivity,
                     getString(R.string.interaction_loyalty_new_card),
                     if (isCardOperational) getString(R.string.op_card) else getString(R.string.ls_card)
                 )

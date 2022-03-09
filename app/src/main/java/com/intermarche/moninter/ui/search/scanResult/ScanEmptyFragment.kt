@@ -44,7 +44,7 @@ class ScanEmptyFragment : BottomSheetDialogFragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
         context?.let {
-            tagManager.tagScreenView(it, this.javaClass.simpleName)
+            tagManager.tagScreenView(this.javaClass.simpleName)
         }
         arguments?.getString(BAR_CODE_EXTRA, "")?.let {
             viewModel = getViewModel {

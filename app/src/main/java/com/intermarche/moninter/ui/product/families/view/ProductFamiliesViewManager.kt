@@ -56,7 +56,6 @@ class ProductFamiliesViewManager(
                         val family = familiesAdapter.families[position]
                         tagContext.updatePageSubSubCategory(family.name)
                         tagManager.tagScreenView(
-                            context = view.context,
                             appellant = SCREEN_NAME_FAMILIES
                         )
                         tagManager.trackScreenCriteo(

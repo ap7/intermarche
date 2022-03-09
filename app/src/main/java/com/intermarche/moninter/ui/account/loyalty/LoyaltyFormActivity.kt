@@ -272,9 +272,8 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
         if (formValidator.validateForm()) {
             tagManager.sendAdjustFidCreationEvent()
             tagManager.tagEvent(
-                this,
-                eventLabel = getString(R.string.event_label_succes),
-                appellant = getString(R.string.interaction_loyalty_create_validate)
+                appellant = getString(R.string.interaction_loyalty_create_validate),
+                eventLabel = getString(R.string.event_label_succes)
             )
             goTo(LoyaltyTosActivity.createIntent(this))
         }

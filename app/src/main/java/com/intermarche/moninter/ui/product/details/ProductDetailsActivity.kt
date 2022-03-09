@@ -242,7 +242,7 @@ class ProductDetailsActivity :
         )
         if (sendTag) {
             tagManager.sendProductDetailECom(
-                this, product,
+                product,
                 viewModel.currentQuantity.get().toString().toIntOrNull()
                     ?: 0,
                 productNutrition = productDetails?.nutrition
@@ -291,7 +291,6 @@ class ProductDetailsActivity :
         )
         tagManager.sendAddToCartECom(
             product,
-            this,
             newQuantity,
             oldQuantity,
             isInDetails = true,

@@ -86,14 +86,13 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
             this,
             Observer {
                 tagContext.updateConsumptionTypeKey(getString(viewModel.currentTab.readableNameID).toSlugify())
-                tagManager.tagScreenView(this, it)
+                tagManager.tagScreenView(it)
             }
         )
         viewModel.trackingInteraction.observe(
             this,
             Observer {
                 tagManager.tagEvent(
-                    this,
                     getString(it.first),
                     if (it.second.isNotEmpty()) it.second else null
                 )
@@ -104,7 +103,6 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
             Observer {
                 if (viewModel.hasDateChanged()) {
                     tagManager.tagEvent(
-                        this,
                         getString(R.string.interaction_details_conso_date),
                         getString(it.wording).toSlugify()
                     )

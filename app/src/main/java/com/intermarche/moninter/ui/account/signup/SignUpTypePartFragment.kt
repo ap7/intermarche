@@ -37,9 +37,8 @@ class SignUpTypePartFragment : FullFormFragment() {
     override fun onAccountCreated() {
         if (isAdded) {
             tagManager.tagEvent(
-                requireActivity(),
-                eventLabel = getString(R.string.event_label_succes),
-                appellant = getString(R.string.interaction_account_creation_identity_create)
+                appellant = getString(R.string.interaction_account_creation_identity_create),
+                eventLabel = getString(R.string.event_label_succes)
             )
         }
         requireActivity().goTo(
@@ -55,9 +54,8 @@ class SignUpTypePartFragment : FullFormFragment() {
     override fun onError(error: Throwable) {
         if (isAdded) {
             tagManager.tagEvent(
-                requireActivity(),
-                eventLabel = getString(R.string.event_label_fail),
-                appellant = getString(R.string.interaction_account_creation_identity_create)
+                appellant = getString(R.string.interaction_account_creation_identity_create),
+                eventLabel = getString(R.string.event_label_fail)
             )
         }
         super.onError(error)

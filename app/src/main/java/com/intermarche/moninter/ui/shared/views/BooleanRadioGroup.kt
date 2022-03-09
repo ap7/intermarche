@@ -151,7 +151,7 @@ class BooleanRadioGroup @JvmOverloads constructor(
             gaName?.let { name ->
                 if (this.isFullyVisible()) {
                     value?.let {
-                        tagManager.tagEvent(context, appellant = name, eventLabel = it.toFr())
+                        tagManager.tagEvent(appellant = name, eventLabel = it.toFr())
                     }
                 }
             }

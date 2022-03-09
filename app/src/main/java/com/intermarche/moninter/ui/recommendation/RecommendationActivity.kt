@@ -176,7 +176,6 @@ class RecommendationActivity :
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view)
         this.window.applyDefaultTransitions()
         tagManager.sendProductClickECom(
-            this,
             product,
             viewModel.getShoppingCartItem(
                 product.getIdProduct(product.marketPlace?.offerId),

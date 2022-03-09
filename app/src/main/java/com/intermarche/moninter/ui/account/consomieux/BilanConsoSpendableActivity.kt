@@ -61,13 +61,13 @@ class BilanConsoSpendableActivity :
         viewModel.trackingScreen.observe(
             this,
             Observer {
-                tagManager.tagScreenView(this, it)
+                tagManager.tagScreenView(it)
             }
         )
         viewModel.trackingInteraction.observe(
             this,
             Observer {
-                tagManager.tagEvent(this, getString(it.first), it.second)
+                tagManager.tagEvent(getString(it.first), it.second)
             }
         )
     }

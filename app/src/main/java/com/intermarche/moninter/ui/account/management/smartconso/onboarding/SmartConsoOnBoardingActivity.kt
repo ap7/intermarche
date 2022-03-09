@@ -99,7 +99,7 @@ class SmartConsoOnBoardingActivity :
         pager?.currentItem?.let {
             adapter?.getItem(it)?.screenName?.let { screenName ->
                 Timber.e("tag screen tuto $screenName")
-                tagManager.tagScreenView(this@SmartConsoOnBoardingActivity, screenName)
+                tagManager.tagScreenView(screenName)
             }
         }
     }

@@ -58,7 +58,7 @@ class GalleriesActivity : NavigableShoppingCartToolbarActivity(
         bindings.genericComposeView.setContent {
             MonInterTheme {
                 ShopListScreen(viewModel, onItemShopClicked = { shopItemClicked: HomeShop ->
-                    tagManager.sendGallerieClickECom(this@GalleriesActivity, shopItemClicked, RAYON)
+                    tagManager.sendGallerieClickECom(shopItemClicked, RAYON)
                     goTo(
                         ShopActivity.createIntent(
                             this@GalleriesActivity,
@@ -85,7 +85,7 @@ class GalleriesActivity : NavigableShoppingCartToolbarActivity(
 
     val listener = object : GalleriesViewModel.Listener {
         override fun onLoadFinished(shops: List<HomeShop>) {
-            tagManager.sendGalleriesECom(this@GalleriesActivity, shops, RAYON)
+            tagManager.sendGalleriesECom(shops, RAYON)
         }
     }
 

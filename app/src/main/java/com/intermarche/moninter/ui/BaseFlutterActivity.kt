@@ -78,7 +78,7 @@ abstract class BaseFlutterActivity : FlutterFragmentActivity() {
 
     private fun sendScreenView() {
         if (::screenName.isInitialized) {
-            tagManager.tagScreenView(this, screenName)
+            tagManager.tagScreenView(screenName)
         }
     }
 

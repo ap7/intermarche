@@ -113,7 +113,6 @@ class ScoreInnitExplanationDialogFragment : DialogFragment() {
         }
         activity?.let {
             tagManager.tagScreenView(
-                context = it.baseContext,
                 appellant = if (nutritionMode) screenNameNutritionGA else screenNameGA,
                 contentSquareScreenName = if (nutritionMode) {
                     screenNameNutritionContentSquare

@@ -87,7 +87,8 @@ class TagManager(
     private val userProfile: UserProfile,
     val tagContext: TagContext,
     private val retailMediaUseCase: RetailMediaUseCase,
-    private val pixieTagManager: PixieTagManager
+    private val pixieTagManager: PixieTagManager,
+    private val context: Context
 ) : UpdateUserPropertiesListener {
 
     init {
@@ -362,31 +363,26 @@ class TagManager(
     }
 
     fun sendRetailMediaImpression(
-        context: Context,
         retailMediaAd: RetailMediaAd,
         from: RetailMediaFromCalled
     ) {
         sendRetailMediaUrlTags(retailMediaAd.impressionTrackers)
         sendRetailMediaPrintEcom(
-            context = context,
             retailMediaPlacement = retailMediaAd.retailMediaPlacement,
             from = from
         )
     }
 
     fun sendRetailMediaClick(
-        context: Context,
         retailMediaAd: RetailMediaAd,
         from: RetailMediaFromCalled
     ) {
         sendRetailMediaUrlTags(retailMediaAd.clickTrackers)
         sendRetailMediaClickEcom(
-            context = context,
             retailMediaPlacement = retailMediaAd.retailMediaPlacement,
             from = from
         )
         sendRetailMediaClickInteraction(
-            context = context,
             retailMediaPlacement = retailMediaAd.retailMediaPlacement,
             from = from
         )
@@ -914,13 +910,12 @@ class TagManager(
 
     @SuppressLint("CheckResult")
     fun tagScreenView(
-        context: Context,
         appellant: String,
         contentSquareScreenName: String? = null
     ) {
         tagContext.updateEventScreen(appellant)
         if (!isPdmParsed) {
-            initPDMData(context)
+            initPDMData()
                 .subscribe({
                     sendScreenNameTag(appellant, contentSquareScreenName)
                 }, {
@@ -933,13 +928,12 @@ class TagManager(
 
     @SuppressLint("CheckResult")
     fun tagEvent(
-        context: Context,
         appellant: String,
         eventLabel: String? = null,
         eventPageName: String? = null
     ) {
         if (!isPdmParsed) {
-            initPDMData(context)
+            initPDMData()
                 .subscribe({
                     sendEventTag(appellant, eventLabel, eventPageName)
                 }, {
@@ -952,14 +946,13 @@ class TagManager(
 
     @SuppressLint("CheckResult")
     private fun tagEComEvent(
-        context: Context,
         appellant: String,
         extraBundle: ArrayList<Bundle>?,
         eventLabel: String? = null,
         singleElement: Boolean = false
     ) {
         if (!isPdmParsed) {
-            initPDMData(context)
+            initPDMData()
                 .subscribe({
                     sendEComTag(
                         appellant,
@@ -981,7 +974,7 @@ class TagManager(
         }
     }
 
-    private fun initPDMData(context: Context): Observable<Unit> {
+    private fun initPDMData(): Observable<Unit> {
         return Observable.fromCallable {
             readFileFromAssets(context, PDM_FILE_NAME)
         }.subscribeOn(ItmSchedulers.io())
@@ -1136,7 +1129,6 @@ class TagManager(
 
     fun sendAddToCartECom(
         product: Product,
-        context: Context,
         newQuantity: Int,
         oldQuantity: Int,
         form: ADD_TO_CART_FROM = CLASSIC,
@@ -1156,9 +1148,8 @@ class TagManager(
                     keyword = searchProductData?.searchKeyword
                 )
             )
-            updatePageProperties(context)
+            updatePageProperties()
             tagEComEvent(
-                context, extraBundle = bundleArray,
                 appellant = when (form) {
                     CLASSIC -> "ecom_add_to_cart"
                     HISTORIC -> "ecom_add_to_cart_from_order"
@@ -1168,11 +1159,13 @@ class TagManager(
                     ADD_TO_CART_FROM.RECOMMENDATION_UNAVAILABLE -> "ecom_add_to_cart_recommandation_unavailable"
                     ADD_TO_CART_FROM.RECOMMENDATION_STEP_1 -> "ecom_add_to_cart_recommandation_step_1"
                 },
+                extraBundle = bundleArray,
                 singleElement = true
             )
         } else {
             sendRemoveFromCartECom(
-                product, context, quantityToRemove = oldQuantity - newQuantity,
+                product,
+                quantityToRemove = oldQuantity - newQuantity,
                 appellant = if (form == AUTO_COMPLETE) {
                     "ecom_add_to_cart_completion"
                 } else {
@@ -1186,7 +1179,6 @@ class TagManager(
 
     fun sendRemoveFromCartECom(
         product: Product,
-        context: Context,
         quantityToRemove: Int,
         appellant: String = "ecom_remove_from_cart"
     ) {
@@ -1199,94 +1191,85 @@ class TagManager(
                 productNutrition = null
             )
         )
-        updatePageProperties(context)
+        updatePageProperties()
         tagEComEvent(
-            context,
-            extraBundle = bundleArray,
             appellant = appellant,
+            extraBundle = bundleArray,
             singleElement = true
         )
     }
 
-    fun sendClearCartECOM(context: Context, items: List<Item>) {
+    fun sendClearCartECOM(items: List<Item>) {
         items.forEach {
-            updatePageProperties(context)
+            updatePageProperties()
             sendRemoveFromCartECom(
                 product = it.product,
-                context = context,
                 quantityToRemove = it.quantityIncrementCount,
                 appellant = "ecom_clear_cart"
             )
         }
     }
 
-    fun sendGalleriesECom(context: Context, homeShop: List<HomeShop>, from: GALLERIES_FROM_CALLED) {
+    fun sendGalleriesECom(homeShop: List<HomeShop>, from: GALLERIES_FROM_CALLED) {
         homeShop.map {
             tagEComEvent(
-                context,
+                appellant = "ecom_autopromo_print",
                 extraBundle = arrayListOf(it.toBundle(from)),
-                eventLabel = it.title.toSlugify(),
-                appellant = "ecom_autopromo_print"
+                eventLabel = it.title.toSlugify()
             )
         }
     }
 
-    fun sendGallerieClickECom(context: Context, homeShop: HomeShop, from: GALLERIES_FROM_CALLED) {
-        updatePageProperties(context)
+    fun sendGallerieClickECom(homeShop: HomeShop, from: GALLERIES_FROM_CALLED) {
+        updatePageProperties()
         tagEComEvent(
-            context,
+            appellant = "ecom_autopromo_selected",
             extraBundle = arrayListOf(homeShop.toBundle(from)),
-            eventLabel = homeShop.title,
-            appellant = "ecom_autopromo_selected"
+            eventLabel = homeShop.title
         )
     }
 
     private fun sendRetailMediaClickInteraction(
-        context: Context,
         retailMediaPlacement: RetailMediaPlacement,
         from: RetailMediaFromCalled
     ) {
         retailMediaPlacement.callToAction?.shopId?.let {
-            tagEvent(context, "interaction_helena_shop", it, from.value)
+            tagEvent("interaction_helena_shop", it, from.value)
         }
     }
 
     private fun sendRetailMediaPrintEcom(
-        context: Context,
         retailMediaPlacement: RetailMediaPlacement,
         from: RetailMediaFromCalled
     ) {
         val bundle = retailMediaPlacement.toBundle(from)
         bundle?.let {
             tagEComEvent(
-                context = context,
+                appellant = "ecom_autopromo_print",
                 extraBundle = arrayListOf(bundle),
-                eventLabel = retailMediaPlacement.toItemName(from),
-                appellant = "ecom_autopromo_print"
+                eventLabel = retailMediaPlacement.toItemName(from)
             )
         }
     }
 
     private fun sendRetailMediaClickEcom(
-        context: Context,
         retailMediaPlacement: RetailMediaPlacement,
         from: RetailMediaFromCalled
     ) {
         val bundle = retailMediaPlacement.toBundle(from)
         bundle?.let {
             tagEComEvent(
-                context = context,
+                appellant = "ecom_autopromo_selected",
                 extraBundle = arrayListOf(bundle),
-                eventLabel = retailMediaPlacement.toItemName(from),
-                appellant = "ecom_autopromo_selected"
+                eventLabel = retailMediaPlacement.toItemName(from)
             )
         }
     }
 
-    fun sendProductClickECom(context: Context, product: Product, quantity: Int) {
-        updatePageProperties(context)
+    fun sendProductClickECom(product: Product, quantity: Int) {
+        updatePageProperties()
         tagEComEvent(
-            context,
+            appellant = "ecom_product_selected",
             extraBundle = arrayListOf(
                 product.toBundle(
                     quantity,
@@ -1295,19 +1278,16 @@ class TagManager(
                     productNutrition = null
                 )
             ),
-            appellant = "ecom_product_selected",
             singleElement = true
         )
     }
 
     fun sendProductDetailECom(
-        context: Context,
         product: Product,
         quantity: Int,
         productNutrition: ProductNutrition?
     ) {
         tagEComEvent(
-            context,
             appellant = "ecom_product_detail",
             extraBundle = arrayListOf(
                 product.toBundle(
@@ -1322,12 +1302,10 @@ class TagManager(
     }
 
     fun sendProductScanECom(
-        context: Context,
         product: Product,
         productNutrition: ProductNutrition?
     ) {
         tagEComEvent(
-            context,
             appellant = "ecom_scan_product",
             extraBundle = arrayListOf(
                 product.toBundle(
@@ -1341,11 +1319,10 @@ class TagManager(
         )
     }
 
-    fun sendAddToSHoppingListInteractionEvent(context: Context, productId: String) {
+    fun sendAddToSHoppingListInteractionEvent(productId: String) {
         tagEvent(
-            context,
-            eventLabel = productId,
-            appellant = context.getString(R.string.produt_add_to_list)
+            appellant = context.getString(R.string.produt_add_to_list),
+            eventLabel = productId
         )
     }
 
@@ -1353,9 +1330,9 @@ class TagManager(
         batchTagManager.setBatchDoNotDisturbMode(isActivated)
     }
 
-    fun sendDisplayCartECom(context: Context, items: List<Item>) {
+    fun sendDisplayCartECom(items: List<Item>) {
         tagEComEvent(
-            context, appellant = "ecom_cart_display",
+            appellant = "ecom_cart_display",
             extraBundle = items.map {
                 it.product.toBundle(
                     quantity = it.product.getQuantity(it.quantityIncrementCount),
@@ -1367,9 +1344,9 @@ class TagManager(
         )
     }
 
-    fun sendCheckoutStepECom(context: Context, items: List<Item>) {
+    fun sendCheckoutStepECom(items: List<Item>) {
         tagEComEvent(
-            context, appellant = "ecom_checkout_step",
+            appellant = "ecom_checkout_step",
             extraBundle = items.map {
                 it.product.toBundle(
                     quantity = it.quantityIncrementCount,
@@ -1557,7 +1534,7 @@ class TagManager(
         Usabilla.customVariables.clear()
     }
 
-    private fun updatePageProperties(context: Context) {
+    private fun updatePageProperties() {
         if (context is Activity) {
             val screenTAG = screenList.firstOrNull {
                 it.technicalName == context.javaClass.simpleName

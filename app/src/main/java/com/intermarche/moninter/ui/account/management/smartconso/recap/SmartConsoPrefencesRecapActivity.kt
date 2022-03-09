@@ -92,7 +92,7 @@ class SmartConsoPrefencesRecapActivity :
             this,
             Observer { screenName ->
                 screenName?.let {
-                    tagManager.tagScreenView(this, it)
+                    tagManager.tagScreenView(it)
                 }
             }
         )
@@ -130,14 +130,12 @@ class SmartConsoPrefencesRecapActivity :
             if (optinSwitchCompat.isChecked) {
                 updateOptin(true)
                 tagManager.tagEvent(
-                    this@SmartConsoPrefencesRecapActivity,
                     getString(R.string.interaction_my_score_optin),
                     eventLabel = getString(R.string.event_label_accept)
                 )
             } else {
                 showAlertDialog {
                     tagManager.tagScreenView(
-                        this@SmartConsoPrefencesRecapActivity,
                         appellant = getString(R.string.screen_optout_ses)
                     )
                     this.setIcon(R.drawable.img_warning)
@@ -146,7 +144,6 @@ class SmartConsoPrefencesRecapActivity :
                     this.setCancelable(false)
                     this.setPositiveButton(R.string.smart_conso_optin_uncheck_dialog_button_text) { dialogInterface, _ ->
                         tagManager.tagEvent(
-                            this@SmartConsoPrefencesRecapActivity,
                             getString(R.string.interaction_my_score_optout),
                             eventLabel = getString(R.string.event_label_disable)
                         )
@@ -156,7 +153,6 @@ class SmartConsoPrefencesRecapActivity :
                     }
                     this.setNegativeButton(R.string.cancel) { dialogInterface, _ ->
                         tagManager.tagEvent(
-                            this@SmartConsoPrefencesRecapActivity,
                             getString(R.string.interaction_my_score_optout),
                             eventLabel = getString(R.string.event_label_cancel)
                         )
@@ -234,13 +230,11 @@ class SmartConsoPrefencesRecapActivity :
                         viewModel.questionnaireState.get()?.let { questionnaire ->
                             if (questionnaire == QUESTIONNAIRE_STATE.START_QUESTIONNAIRE) {
                                 tagManager.tagEvent(
-                                    this@SmartConsoPrefencesRecapActivity,
                                     getString(R.string.interaction_ajouter_preferences),
                                     getString(R.string.event_label_innit)
                                 )
                             } else {
                                 tagManager.tagEvent(
-                                    this@SmartConsoPrefencesRecapActivity,
                                     getString(R.string.interaction_modification_preferences),
                                     getString(R.string.event_label_innit)
                                 )
@@ -255,7 +249,6 @@ class SmartConsoPrefencesRecapActivity :
                     }
                     is FAQ -> {
                         tagManager.tagEvent(
-                            this@SmartConsoPrefencesRecapActivity,
                             getString(R.string.interaction_sav),
                             getString(R.string.event_label_sav)
                         )
@@ -305,11 +298,9 @@ class SmartConsoPrefencesRecapActivity :
                     this.setCancelable(false)
                     this.setPositiveButton(R.string.smart_conso_preferences_delet_dialog_button_text) { dialogInterface, _ ->
                         tagManager.tagScreenView(
-                            this@SmartConsoPrefencesRecapActivity,
                             appellant = getString(R.string.screen_reset_ses)
                         )
                         tagManager.tagEvent(
-                            this@SmartConsoPrefencesRecapActivity,
                             getString(R.string.interaction_my_score_reset),
                             getString(R.string.event_label_reset)
                         )
@@ -319,7 +310,6 @@ class SmartConsoPrefencesRecapActivity :
                     }
                     this.setNegativeButton(R.string.cancel) { dialogInterface, _ ->
                         tagManager.tagEvent(
-                            this@SmartConsoPrefencesRecapActivity,
                             getString(R.string.interaction_my_score_reset),
                             getString(R.string.cancel)
                         )

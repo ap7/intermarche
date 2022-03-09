@@ -140,7 +140,6 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
                                 product = prod,
                                 newQuantity = item.quantity,
                                 oldQuantity = 0,
-                                context = this@MKPOrderDetailActivity,
                                 form = TagManager.ADD_TO_CART_FROM.HISTORIC
                             )
                             if (index == (viewModel.order.items.size - 1)) {

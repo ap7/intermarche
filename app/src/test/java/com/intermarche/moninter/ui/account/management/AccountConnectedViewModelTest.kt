@@ -111,7 +111,6 @@ class AccountConnectedViewModelTest {
 
         // Then
         verify(tagManager).tagEvent(
-            eq(RuntimeEnvironment.application),
             eq("interaction_stickers_enter_rubric"),
             eq("acceder"),
             any()

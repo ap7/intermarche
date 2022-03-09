@@ -169,7 +169,6 @@ open class ProductDetailsFragment : BaseFragment() {
                 activity?.let { context ->
                     it?.let {
                         tagManager.tagEvent(
-                            context = context,
                             appellant = getString(R.string.interaction_seller_other_offre_product),
                             eventLabel = it
                         )
@@ -427,7 +426,6 @@ open class ProductDetailsFragment : BaseFragment() {
                     params?.let {
                         tagManager.sendAddToCartECom(
                             it.product,
-                            context,
                             1,
                             0,
                             form = SHOPPING_LIST,
@@ -455,7 +453,6 @@ open class ProductDetailsFragment : BaseFragment() {
             Observer {
                 activity?.let { context ->
                     tagManager.tagEvent(
-                        context,
                         appellant = getString(R.string.interaction_affichage_popin),
                         eventLabel = getString(R.string.event_label_innit)
                     )

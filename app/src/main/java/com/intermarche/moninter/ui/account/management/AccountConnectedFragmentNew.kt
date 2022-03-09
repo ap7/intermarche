@@ -220,9 +220,8 @@ class AccountConnectedFragmentNew : BaseFragment() {
             setPositiveButton(R.string.confirm) { dialog, _ ->
                 requireActivity().let {
                     tagManager.tagEvent(
-                        it.applicationContext,
-                        eventLabel = getString(R.string.event_label_succes),
-                        appellant = getString(R.string.interaction_signin_logout)
+                        appellant = getString(R.string.interaction_signin_logout),
+                        eventLabel = getString(R.string.event_label_succes)
                     )
                 }
                 activityViewModel.doSignOut()

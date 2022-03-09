@@ -189,7 +189,6 @@ class DeliveryMethodsActivity :
                 OwnBagsDialogFragment.newInstance().show(supportFragmentManager, "alert")
             is DeliveryMethodsRedirections.ClosedShelf -> {
                 tagManager.tagEvent(
-                    this,
                     getString(R.string.interaction_shelfs_closed),
                     getString(string.interaction_shelfs_closed_event_label)
                 )

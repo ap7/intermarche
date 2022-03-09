@@ -259,7 +259,7 @@ class SearchActivity :
                 tagContext.updateSearchKeyword(text)
                 tagContext.updateListName(text)
                 if (::eventTechnicalName.isInitialized) {
-                    tagManager.tagEvent(this@SearchActivity, eventTechnicalName, eventLabel = text)
+                    tagManager.tagEvent(eventTechnicalName, eventLabel = text)
                 }
                 initEventTechnicalName()
                 autocompleteViewModel.saveLastQuery(text)
@@ -375,7 +375,6 @@ class SearchActivity :
                 stoFormat: StoFormat?
             ) {
                 tagManager.tagEvent(
-                    this@SearchActivity,
                     getString(R.string.interaction_search_product_product_item),
                     productItemViewModel.cellModel.product.idProduit
                 )
@@ -503,14 +502,14 @@ class SearchActivity :
                                     shouldResetRecyclerViewPosition = shouldResetRecyclerViewPosition
                                 )
                                 tagManager.sendFinishDisplayProductsBySearch()
-                                tagManager.tagScreenView(this, screenName)
+                                tagManager.tagScreenView(screenName)
                                 manageRetailMedia(selectedFilters)
                             }
                         }
                         state.error -> {
                             tagContext.updateSearchResult(0, 0)
                             tagManager.trackScreenCriteo(StoSearchPage)
-                            tagManager.tagScreenView(this, screenName)
+                            tagManager.tagScreenView(screenName)
                             handleError(state.asError())
                         }
                         state.loading -> searchViewManager.onLoading()
@@ -534,7 +533,7 @@ class SearchActivity :
 
         tagContext.updatePageSort(viewModel.currentSort)
         tagContext.updatePageFilter(viewModel.getCurrentSelectedFilters())
-        tagManager.tagScreenView(this, screenName)
+        tagManager.tagScreenView(screenName)
     }
 
     private fun handleError(error: State.Error<ProductListResult>) {
@@ -611,7 +610,6 @@ class SearchActivity :
                         ).also {
                             searchViewManager.productListViewManager.setDyptique(it)
                             tagManager.sendRetailMediaImpression(
-                                this,
                                 it.retailMediaAdFormat.retailMediaAd,
                                 from = retailMediaFromCalled
                             )
@@ -621,7 +619,6 @@ class SearchActivity :
                         if (displayRetailFormat?.retailMediaAd != retailFormat.retailMediaAd) {
                             searchViewManager.productListViewManager.setDisplay(retailFormat)
                             tagManager.sendRetailMediaImpression(
-                                this,
                                 retailFormat.retailMediaAd,
                                 from = retailMediaFromCalled
                             )
@@ -763,7 +760,6 @@ class SearchActivity :
             else -> null
         }?.let {
             tagManager.tagEvent(
-                this,
                 getString(R.string.interaction_search_product_shelf_item),
                 path.last().name
             )
@@ -818,7 +814,6 @@ class SearchActivity :
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity, product.isMarketPlace)
         tagManager.sendAddToCartECom(
             product,
-            this,
             newQuantity,
             oldQuantity,
             AUTO_COMPLETE,
@@ -945,7 +940,6 @@ class SearchActivity :
             viewModel.getShoppingCartItem(productItemViewModel.cellModel.product.getIdProduct())
                 ?.quantityIncrementCount ?: 0
         tagManager.sendProductClickECom(
-            this,
             productItemViewModel.cellModel.product,
             quantity
         )

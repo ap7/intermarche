@@ -56,7 +56,6 @@ class AccountDeletionActivity : BaseActivity(R.layout.account_deletion_activity)
                     state.loading -> button.startAnimation()
                     state.success -> {
                         tagManager.tagEvent(
-                            context = this,
                             appellant = getString(R.string.interaction_delete_account),
                             eventLabel = getString(R.string.event_label_succes)
                         )
@@ -66,7 +65,6 @@ class AccountDeletionActivity : BaseActivity(R.layout.account_deletion_activity)
                     }
                     state.error -> {
                         tagManager.tagEvent(
-                            context = this,
                             appellant = getString(R.string.interaction_delete_account),
                             eventLabel = getString(R.string.event_label_fail)
                         )

@@ -49,7 +49,6 @@ class AccountContactFormThemesActivity :
         viewModel = getViewModel {
             factory.supply(underThemesList = underThemesListExtra, onSavContactFormThemeClick = {
                 tagManager.tagEvent(
-                    this,
                     getString(R.string.interaction_help_select_theme),
                     it.name
                 )

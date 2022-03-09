@@ -36,7 +36,7 @@ abstract class BaseProductFamiliesActivity(val layoutId: Int, type: Type) :
         offerId: String?
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
-        tagManager.sendAddToCartECom(product, this, newQuantity, oldQuantity)
+        tagManager.sendAddToCartECom(product, newQuantity, oldQuantity)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity, product.isMarketPlace)
     }
 

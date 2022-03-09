@@ -149,7 +149,7 @@ class EmailActivationActivity :
 
     override fun sendScreenTag() {
         stateName?.let {
-            tagManager.tagScreenView(this, it)
+            tagManager.tagScreenView(it)
         }
     }
 

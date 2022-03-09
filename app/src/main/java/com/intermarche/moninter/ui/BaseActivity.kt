@@ -572,7 +572,7 @@ abstract class BaseActivity(
     }
 
     open fun sendScreenTag() {
-        tagManager.tagScreenView(this, screenName, contentSquareScreenName)
+        tagManager.tagScreenView(screenName, contentSquareScreenName)
         Timber.e("called tagScreenView ${this.javaClass.simpleName}")
     }
 
@@ -1150,7 +1150,6 @@ fun Activity.goToScanActivity(ecommerce: Boolean = true) {
 
 fun BaseActivity.addToShoppingCartList(product: Product) {
     tagManager.sendAddToSHoppingListInteractionEvent(
-        this,
         product.idProduit
     )
     ChooseBetweenShoppingListsDialogFragment.newInstance(

@@ -198,7 +198,6 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                             ) else goTo(LoyaltyTosActivity.createIntent(this))
                         }
                         tagManager.tagEvent(
-                            this,
                             if (viewModel.flowType is LS_CARD_FLOW) getString(R.string.interaction_ss_card_activate_card) else getString(
                                 R.string.interaction_loyalty_link_validate
                             ),
@@ -207,7 +206,6 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                     },
                     { error ->
                         tagManager.tagEvent(
-                            this,
                             if (viewModel.flowType is LS_CARD_FLOW) getString(R.string.interaction_ss_card_activate_card) else getString(
                                 R.string.interaction_loyalty_link_validate
                             ),

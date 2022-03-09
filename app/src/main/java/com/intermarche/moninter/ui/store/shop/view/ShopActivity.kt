@@ -273,7 +273,7 @@ class ShopActivity :
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity, product.isMarketPlace)
-        tagManager.sendAddToCartECom(product, this, 1, 0)
+        tagManager.sendAddToCartECom(product, 1, 0)
     }
 
     override fun showQuantityPicker(product: Product, offerId: String?, stoFormat: StoFormat?) {
@@ -299,7 +299,6 @@ class ShopActivity :
         tagManager.sendOpenProductCriteo(productItemViewModel.cellModel.product, null)
         tagManager.sendProductClickECom(
             product = productItemViewModel.cellModel.product,
-            context = this,
             quantity = viewModel.getShoppingCartItem(productItemViewModel.cellModel.product.getIdProduct())?.quantityIncrementCount
                 ?: 0
         )

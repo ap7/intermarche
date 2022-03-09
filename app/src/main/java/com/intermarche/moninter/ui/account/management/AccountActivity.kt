@@ -83,7 +83,6 @@ class AccountActivity :
             messenger?.show(true)
             messenger?.setOnClickListener {
                 tagManager.tagEvent(
-                    this,
                     getString(R.string.interaction_start_chatbot),
                     eventLabel = null
                 )
@@ -104,12 +103,10 @@ class AccountActivity :
         super.onResume()
         if (tagManager.isUserInChatBot()) {
             tagManager.tagEvent(
-                this,
                 getString(R.string.interaction_finish_chatbot),
                 eventLabel = null
             )
             tagManager.tagEvent(
-                this,
                 getString(R.string.interaction_chatbot_duration),
                 eventLabel = tagManager.getDurationChatBot().toString()
             )

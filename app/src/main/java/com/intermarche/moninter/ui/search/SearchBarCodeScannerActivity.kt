@@ -120,9 +120,8 @@ class SearchBarCodeScannerActivity :
                     notifyDetection()
                 }
                 tagManager.tagEvent(
-                    this,
-                    eventLabel = barCode,
-                    appellant = getString(R.string.interaction_search_scan_product)
+                    appellant = getString(R.string.interaction_search_scan_product),
+                    eventLabel = barCode
                 )
                 lastEanScanned = barCode
                 barCodeviewModel.getProductByEan(barCode)

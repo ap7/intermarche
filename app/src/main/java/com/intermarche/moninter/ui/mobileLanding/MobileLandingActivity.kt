@@ -74,7 +74,6 @@ class MobileLandingActivity : BaseActivity(R.layout.account_mobile_landing_activ
     private fun trackCtaIfEligible(it: String?) {
         if (it?.contains(SMART_CONSO_RECAP_PATH) == true) {
             tagManager.tagEvent(
-                applicationContext,
                 appellant = getString(R.string.interaction_score_innit_perso_score),
                 eventLabel = getString(R.string.interaction_score_innit_perso_score_mobile)
             )

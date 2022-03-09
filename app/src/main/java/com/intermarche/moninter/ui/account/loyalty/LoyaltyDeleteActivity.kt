@@ -57,9 +57,8 @@ class LoyaltyDeleteActivity : BaseActivity(R.layout.loyalty_delete_activity) {
                     state.loading -> button.startAnimation()
                     state.success -> {
                         tagManager.tagEvent(
-                            this,
-                            eventLabel = getString(R.string.event_label_succes),
-                            appellant = getString(R.string.interaction_loyalty_unlink_validate)
+                            appellant = getString(R.string.interaction_loyalty_unlink_validate),
+                            eventLabel = getString(R.string.event_label_succes)
                         )
                         button.revertAnimation()
                         setResult(Activity.RESULT_OK)
@@ -67,9 +66,8 @@ class LoyaltyDeleteActivity : BaseActivity(R.layout.loyalty_delete_activity) {
                     }
                     state.error -> {
                         tagManager.tagEvent(
-                            this,
-                            eventLabel = getString(R.string.event_label_fail),
-                            appellant = getString(R.string.interaction_loyalty_unlink_validate)
+                            appellant = getString(R.string.interaction_loyalty_unlink_validate),
+                            eventLabel = getString(R.string.event_label_fail)
                         )
                         button.revertAnimation()
                         displaySnackbar(

@@ -32,7 +32,7 @@ abstract class BaseFragment : Fragment() {
 
     open fun sendScreenTag() {
         if (::screenName.isInitialized) {
-            tagManager.tagScreenView(requireContext(), screenName)
+            tagManager.tagScreenView(screenName)
             Timber.e("called tagScreenView ${this.javaClass.simpleName}")
         }
     }

@@ -81,7 +81,7 @@
             visible="@{model.redirectionVisibility}"
             android:text="@{model.redirectionText}"
             android:textColor="@{model.redirectionTextColor}"
-            onClickDebounced="@{model::onRedirectionClicked}"
+            onClickDebounced="@{()->model.onRedirectionClicked()}"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"

@@ -196,13 +196,11 @@ open class GaClickListener() : View.OnClickListener {
                         context.injector.appComponent().inject(this)
                     }
                     tagManager.tagEvent(
-                        context = v.context,
                         appellant = eventName,
                         eventLabel = eventLabel
                     )
                 } else {
                     tagManager.tagEvent(
-                        context = v.context,
                         appellant = eventName,
                         eventLabel = eventLabel
                     )

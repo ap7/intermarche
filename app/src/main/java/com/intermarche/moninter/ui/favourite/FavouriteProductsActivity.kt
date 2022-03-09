@@ -122,7 +122,7 @@ class FavouriteProductsActivity :
         offerId: String?
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
-        tagManager.sendAddToCartECom(product, this, newQuantity, oldQuantity)
+        tagManager.sendAddToCartECom(product, newQuantity, oldQuantity)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity, product.isMarketPlace)
     }
 

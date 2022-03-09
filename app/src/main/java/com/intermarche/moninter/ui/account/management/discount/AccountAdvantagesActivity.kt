@@ -104,7 +104,6 @@ class AccountAdvantagesActivity :
             }
             R.id.loyalty_activate_new_card -> {
                 tagManager.tagEvent(
-                    this,
                     getString(R.string.interaction_sscard_activate),
                     eventLabel = null
                 )

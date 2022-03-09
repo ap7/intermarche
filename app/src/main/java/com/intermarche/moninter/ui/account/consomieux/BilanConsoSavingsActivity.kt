@@ -62,13 +62,13 @@ class BilanConsoSavingsActivity : NavigableActivity(R.layout.bilan_savings_activ
         viewModel.trackingScreen.observe(
             this,
             Observer {
-                tagManager.tagScreenView(this, it)
+                tagManager.tagScreenView(it)
             }
         )
         viewModel.trackingInteraction.observe(
             this,
             Observer {
-                tagManager.tagEvent(this, getString(it.first), it.second)
+                tagManager.tagEvent(getString(it.first), it.second)
             }
         )
         viewModel.shouldAlertUserAboutSavings.observe(
@@ -90,7 +90,6 @@ class BilanConsoSavingsActivity : NavigableActivity(R.layout.bilan_savings_activ
             this,
             Observer {
                 tagManager.tagEvent(
-                    this,
                     getString(R.string.interaction_details_conso_date),
                     getString(it.wording).toSlugify()
                 )

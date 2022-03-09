@@ -211,7 +211,6 @@ class ProductFamilyFragment :
                     productListViewManager.setDyptique(it)
                     activity?.let { context ->
                         tagManager.sendRetailMediaImpression(
-                            context,
                             retailAdFormat.retailMediaAd,
                             from = retailMediaFromCalled
                         )
@@ -222,7 +221,6 @@ class ProductFamilyFragment :
                 productListViewManager.setDisplay(retailAdFormat)
                 activity?.let {
                     tagManager.sendRetailMediaImpression(
-                        it,
                         retailAdFormat.retailMediaAd,
                         from = retailMediaFromCalled
 

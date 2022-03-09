@@ -67,7 +67,6 @@ fun Context.addToShoppingCart(
                 action(1)
                 tagManager.sendAddToCartECom(
                     product,
-                    this@addToShoppingCart,
                     1,
                     0,
                     form = from,
@@ -102,7 +101,6 @@ private fun Context.showBundleDiscountDialog(
         addToShoppingCart(discount.bundleSize)
         tagManager.sendAddToCartECom(
             product,
-            this@showBundleDiscountDialog,
             discount.bundleSize,
             0,
             form = POP_DISCOUNT,
@@ -115,7 +113,6 @@ private fun Context.showBundleDiscountDialog(
         addToShoppingCart(1)
         tagManager.sendAddToCartECom(
             product,
-            this@showBundleDiscountDialog,
             1,
             0,
             form = POP_DISCOUNT,

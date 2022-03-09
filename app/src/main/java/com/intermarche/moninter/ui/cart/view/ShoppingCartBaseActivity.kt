@@ -128,7 +128,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
         viewModel.clearLiveData.observe(
             this,
             Observer {
-                tagManager.sendClearCartECOM(this, it)
+                tagManager.sendClearCartECOM(it)
             }
         )
         initToolbar()
@@ -310,7 +310,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
     }
 
     internal fun showClearCartConfirmDialog(sellerId: String, sellerName: String) {
-        tagManager.tagScreenView(this, CLEAR_CART_DIALOG_SCREEN_TAG)
+        tagManager.tagScreenView(CLEAR_CART_DIALOG_SCREEN_TAG)
         dialog?.dismiss()
         dialog = showAlertDialog {
             setIcon(R.drawable.img_delete)
@@ -389,7 +389,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
         offerId: String?
     ) {
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity, product.isMarketPlace)
-        tagManager.sendAddToCartECom(product, this, newQuantity, oldQuantity)
+        tagManager.sendAddToCartECom(product, newQuantity, oldQuantity)
         if (newQuantity == 0) {
             cancellableRemoveFromShoppingCart(product, oldQuantity, offerId)
         } else {
@@ -430,7 +430,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
             duration = Snackbar.LENGTH_LONG
         ) {
             viewModel.updateItemQuantity(product, oldQuantity, offerId = offerId)
-            tagManager.sendRemoveFromCartECom(product, this, oldQuantity)
+            tagManager.sendRemoveFromCartECom(product, oldQuantity)
         }
     }
 
@@ -644,7 +644,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
                 val message: String = when (throwable) {
                     is MinimumOrderAmountNotReachedException -> {
                         tagManager.sendErrorLaunchCheckout(ERROR_CHECKOUT_MIN_CART, throwable)
-                        tagManager.tagScreenView(this, MINIMUM_CART_DIALOG_SCREEN_TAG)
+                        tagManager.tagScreenView(MINIMUM_CART_DIALOG_SCREEN_TAG)
                         getString(
                             R.string.shopping_cart_validation_warning_dialog_msg,
                             PriceFormatter.format(price = throwable.minDeliveryAmount)
@@ -742,9 +742,8 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
     override fun onJackpotChecked(checked: Boolean, animation: ShopAnimation) {
         Timber.e("onJackpotChecked Activity")
         tagManager.tagEvent(
-            this,
-            eventLabel = animation.title,
-            appellant = getString(R.string.interaction_check_jackpot)
+            appellant = getString(R.string.interaction_check_jackpot),
+            eventLabel = animation.title
         )
     }
 

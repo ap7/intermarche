@@ -64,7 +64,6 @@ class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Ty
         form.setOnClickListener {
             onlinePreferences.getAuthProfile()?.accountId?.let { rcId ->
                 tagManager.tagEvent(
-                    this,
                     getString(R.string.interaction_open_help_contact),
                     eventLabel = rcId
                 )

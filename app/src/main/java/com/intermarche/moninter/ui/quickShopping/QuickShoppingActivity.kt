@@ -142,7 +142,6 @@ class QuickShoppingActivity :
         tracking: String
     ) -> Unit = {
         tagManager.tagEvent(
-            this,
             getString(R.string.interaction_shopping_minute_sections),
             it
         )

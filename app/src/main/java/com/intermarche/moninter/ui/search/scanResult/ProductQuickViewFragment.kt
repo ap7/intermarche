@@ -105,9 +105,8 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
             )
             this.lifecycle.addObserver(shoppingCartToolbarViewModel)
             context?.let {
-                tagManager.tagScreenView(it, this.javaClass.simpleName)
+                tagManager.tagScreenView(this.javaClass.simpleName)
                 tagManager.sendProductScanECom(
-                    it,
                     productDetails.product,
                     productNutrition = productDetails.nutrition
                 )
@@ -255,7 +254,7 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
         )
         viewModel.onTrackingProductReady.observe(viewLifecycleOwner, { value ->
             activity?.let { context ->
-                tagManager.tagScreenView(context, value)
+                tagManager.tagScreenView(value)
             }
         })
         viewModel.onShowDetails.observe(
@@ -298,7 +297,6 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                     params?.let {
                         tagManager.sendAddToCartECom(
                             it.product,
-                            context,
                             1,
                             0,
                             form = SHOPPING_LIST,

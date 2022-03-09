@@ -197,7 +197,6 @@ class PaymentActivity :
                     tagManager.sendPlaceOrder()
                 }
                 is SingleEvent.TagOrderFailedTimeout -> tagManager.tagEvent(
-                    this,
                     getStringI18N(R.string.interaction_mkp_payment_state),
                     getStringI18N(R.string.interaction_timeout)
                 )
@@ -215,7 +214,6 @@ class PaymentActivity :
                         ?.map { order ->
                             val isSuccess = order.status == SENT_BO
                             tagManager.tagEvent(
-                                this,
                                 getStringI18N(R.string.interaction_mkp_payment_state),
                                 "${
                                 getStringI18N(
@@ -272,17 +270,14 @@ class PaymentActivity :
 
     private fun tagGaPayementEvent() {
         tagManager.tagEvent(
-            this,
             appellant = getString(R.string.interaction_checkout_loyalty_used),
             eventLabel = paymentViewModel.cashbackAmount.toString()
         )
         tagManager.tagEvent(
-            this,
             appellant = getString(R.string.interaction_checkout_voucher_used),
             eventLabel = paymentViewModel.vouchersAmount.toString()
         )
         tagManager.tagEvent(
-            this,
             appellant = getString(R.string.interaction_checkout_discount_code_used),
             eventLabel = paymentViewModel.discountAmount.toString()
         )

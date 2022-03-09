@@ -134,9 +134,8 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         }
         if (viewModel.shouldShowFullScreenCardOnCreate(isLandscape)) {
             tagManager.tagEvent(
-                this,
-                eventLabel = getString(R.string.interaction_loyalty_show_card_paysage),
-                appellant = getString(R.string.interaction_loyalty_show_card)
+                appellant = getString(R.string.interaction_loyalty_show_card),
+                eventLabel = getString(R.string.interaction_loyalty_show_card_paysage)
             )
             showFullScreen()
         }
@@ -169,7 +168,6 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         }
         viewModel.actionGoToCreateLoyalty.observe(this) {
             tagManager.tagEvent(
-                this,
                 getString(R.string.interaction_loyalty_has_card_association),
                 null
             )
@@ -202,7 +200,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
                     else -> LOYALTY_EMPTY_SCREEN_NAME
                 }
             } ?: LOYALTY_DETAILS_SCREEN_NAME
-            tagManager.tagScreenView(this, screenName)
+            tagManager.tagScreenView(screenName)
         }
     }
 
@@ -293,7 +291,6 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
             }
             R.id.loyalty_activate_new_card -> {
                 tagManager.tagEvent(
-                    this,
                     getString(R.string.interaction_sscard_activate),
                     eventLabel = null
                 )
@@ -331,7 +328,6 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
 
     fun onCreateLoyalty(flowAccountCreation: Boolean, credentialsBundle: Bundle?) {
         tagManager.tagEvent(
-            this,
             getString(R.string.interaction_loyalty_has_card_association),
             null
         )

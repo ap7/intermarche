@@ -107,7 +107,6 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
             .doFinally { viewManager.endLoading() }
             .subscribe({
                 tagManager.tagEvent(
-                    this,
                     appellant = getString(R.string.interaction_cancel_order),
                     eventLabel = orderNumber
                 )
@@ -222,7 +221,6 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
                     product = product,
                     newQuantity = quantity,
                     oldQuantity = 0,
-                    context = this,
                     form = HISTORIC
                 )
             }

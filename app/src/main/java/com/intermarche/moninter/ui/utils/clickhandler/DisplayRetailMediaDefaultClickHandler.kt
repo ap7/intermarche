@@ -11,7 +11,6 @@ fun RetailMediaAdFormat.handleDisplayRetailMediaClick(
     fromCalled: TagManager.RetailMediaFromCalled
 ) {
     tagManager.sendRetailMediaClick(
-        context = context,
         retailMediaAd = this.retailMediaAd,
         from = fromCalled
     )

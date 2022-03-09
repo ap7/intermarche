@@ -23,35 +23,23 @@ class MkpSellerContactRepositoryImpl(
         }.mapCatching { it.toListDiscussion() }
     }
 
-    override suspend fun sendNewMessage(
+    override suspend fun sendMessage(
         customerId: String,
         orderId: String,
         sellerId: String,
         subject: String,
-        message: String
+        message: String,
+        threadId: String?,
+        isReply: Boolean
     ): Result<String> = withContext(backgroundDispatcher) {
         val messageRequest = MessageRequestJson(
             sellerId = sellerId,
             topic = TopicJson(value = subject),
-            body = message
-        )
-        executeSafeApiCall {
-            mkpSellerContactApi.sendMkpSellerMessage(customerId, orderId, messageRequest)
-        }.mapCatching { it.threadId }
-    }
-
-    override suspend fun sendReplayMessage(
-        customerId: String,
-        orderId: String,
-        sellerId: String,
-        threadId: String,
-        message: String
-    ): Result<String> = withContext(backgroundDispatcher) {
-        val messageRequest = MessageRequestJson(
-            threadId = threadId,
-            type = MessageRequestJson.Type.REPLY_THREAD,
-            sellerId = sellerId,
-            body = message
+            body = message,
+            type = if (isReply)
+                MessageRequestJson.Type.REPLY_THREAD
+            else MessageRequestJson.Type.NEW_THREAD,
+            threadId = threadId
         )
         executeSafeApiCall {
             mkpSellerContactApi.sendMkpSellerMessage(customerId, orderId, messageRequest)

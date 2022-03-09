@@ -35,7 +35,6 @@ class MkpSellerContactActivity : BaseActivity(R.layout.mkp_seller_contact_activi
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         navHostFragment.navController
             .setGraph(R.navigation.order_mkp_seller_contact_nav_graph, intent.extras)
-
         toolbar?.setNavigationOnClickListener {
             onBackPressed()
         }

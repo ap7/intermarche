@@ -2664,6 +2664,14 @@
     <string name="order_mkp_contact_seller_subject_prefix">Objet :</string>
     <string name="order_mkp_contact_seller_new_message">Nouveau message</string>
     <string name="mkp_contact_seller_title">Contacter vendeur</string>
+    <string name="order_mkp_contact_seller_default_subject">Commande N°%s</string>
+    <string name="order_mkp_contact_seller_mail_length">%1d/%2d</string>
+    <string name="order_mkp_contact_seller_network_error_dialog_title">Votre message n’a pas été envoyé</string>
+    <string name="order_mkp_contact_seller_network_error_dialog_message">Veuillez réessayer.</string>
+    <string name="order_mkp_contact_seller_back_pressed_error_dialog_title">Voulez-vous vraiment quitter la messagerie ?</string>
+    <string name="order_mkp_contact_seller_back_pressed_error_dialog_message">Vous allez perdre votre message.</string>
+    <string name="order_mkp_contact_seller_back_pressed_error_dialog_message_positive_button">Quitter</string>
+    <string name="order_mkp_contact_seller_back_pressed_error_dialog_message_negative_button">Continuer mon message</string>
     <string name="see_all_products_fab_cta">Voir tous les produits</string>
 
 </resources>

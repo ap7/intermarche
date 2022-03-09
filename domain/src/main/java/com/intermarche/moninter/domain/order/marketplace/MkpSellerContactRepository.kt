@@ -7,19 +7,13 @@ interface MkpSellerContactRepository {
         orderId: String
     ): Result<List<Discussion>>
 
-    suspend fun sendNewMessage(
+    suspend fun sendMessage(
         customerId: String,
         orderId: String,
         sellerId: String,
         subject: String,
-        message: String
-    ): Result<String>
-
-    suspend fun sendReplayMessage(
-        customerId: String,
-        orderId: String,
-        sellerId: String,
-        threadId: String,
-        message: String
+        message: String,
+        threadId: String? = null,
+        isReply: Boolean = false
     ): Result<String>
 }

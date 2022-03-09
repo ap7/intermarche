@@ -20,7 +20,7 @@ class MkpSellerContactUseCases(
         message: String
     ): Result<String> {
         return userProfile.getAuthProfile()?.accountId?.let {
-            repository.sendNewMessage(
+            repository.sendMessage(
                 customerId = it,
                 orderId = orderId,
                 sellerId = sellerId,
@@ -30,19 +30,22 @@ class MkpSellerContactUseCases(
         } ?: Result.failure(NoAccountFound())
     }
 
-    suspend fun sendReplayMessage(
+    suspend fun sendReplyMessage(
         orderId: String,
         sellerId: String,
         threadId: String,
-        message: String
+        message: String,
+        subject: String
     ): Result<String> {
         return userProfile.getAuthProfile()?.accountId?.let {
-            repository.sendReplayMessage(
+            repository.sendMessage(
                 customerId = it,
                 orderId = orderId,
                 sellerId = sellerId,
                 threadId = threadId,
-                message = message
+                message = message,
+                subject = subject,
+                isReply = true
             )
         } ?: Result.failure(NoAccountFound())
     }

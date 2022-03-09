@@ -2581,7 +2581,13 @@
     <string name="order_mkp_contact_seller_subject_prefix">T_Objet :</string>
     <string name="order_mkp_contact_seller_new_message">T_Nouveau message</string>
     <string name="mkp_contact_seller_title">T_Contacter vendeur</string>
-
+    <string name="order_mkp_contact_seller_default_subject">T_Commande N°%s</string>
+    <string name="order_mkp_contact_seller_network_error_dialog_title">T_Votre message n’a pas été envoyé</string>
+    <string name="order_mkp_contact_seller_network_error_dialog_message">T_Veuillez réessayer.</string>
+    <string name="order_mkp_contact_seller_back_pressed_error_dialog_title">T_Voulez-vous vraiment quitter la messagerie ?</string>
+    <string name="order_mkp_contact_seller_back_pressed_error_dialog_message">T_Vous allez perdre votre message.</string>
+    <string name="order_mkp_contact_seller_back_pressed_error_dialog_message_positive_button">T_Quitter</string>
+    <string name="order_mkp_contact_seller_back_pressed_error_dialog_message_negative_button">T_Continuer mon message</string>
 
 </resources>
 

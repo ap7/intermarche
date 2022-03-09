@@ -311,6 +311,7 @@
         <activity
             android:name=".ui.marketplace.contact.MkpSellerContactActivity"
             android:screenOrientation="sensorPortrait"
+            android:windowSoftInputMode="adjustResize"
             android:label="@string/mkp_contact_seller_title" />
         <activity
             android:name=".ui.product.families.view.ProductFamiliesActivity"

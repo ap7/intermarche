@@ -97,10 +97,10 @@ import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationActivity
 import com.intermarche.moninter.ui.marketplace.MKPOrderDetailActivity
+import com.intermarche.moninter.ui.marketplace.contact.MKPSellerContactFormFragment
 import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactActivity
 import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactDiscussionDetailFragment
 import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactDiscussionsListFragment
-import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactSendMessageFragment
 import com.intermarche.moninter.ui.mobileLanding.MobileLandingActivity
 import com.intermarche.moninter.ui.notification.NotificationCenterActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
@@ -217,7 +217,7 @@ interface AppComponent {
     fun inject(activity: MkpSellerContactActivity)
     fun inject(fragment: MkpSellerContactDiscussionsListFragment)
     fun inject(fragment: MkpSellerContactDiscussionDetailFragment)
-    fun inject(fragment: MkpSellerContactSendMessageFragment)
+    fun inject(activity: MKPSellerContactFormFragment)
     fun inject(activity: AccountEditShippingAddressActivity)
     fun inject(activity: AccountEditBillingAddressActivity)
     fun inject(activity: SmartConsoPrefencesRecapActivity)

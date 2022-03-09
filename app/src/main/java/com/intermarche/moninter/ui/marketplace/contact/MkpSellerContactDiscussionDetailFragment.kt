@@ -61,7 +61,8 @@ class MkpSellerContactDiscussionDetailFragment : BaseFragment() {
                                         fromDiscussionDetailToSendMessage(
                                             orderId = args.orderId,
                                             sellerId = args.sellerId,
-                                            threadId = threadId
+                                            threadId = threadId,
+                                            subject = discussion.subject
                                         )
                                     )
                                 }

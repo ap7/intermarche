@@ -19,14 +19,14 @@
             app:launchSingleTop="true" />
         <action
             android:id="@+id/from_list_discussions_to_send_message"
-            app:destination="@id/mkp_seller_contact_send_message_fragment"
+            app:destination="@id/mkp_seller_contact_form_fragment"
             app:launchSingleTop="true" />
 
     </fragment>
 
     <fragment
-        android:id="@+id/mkp_seller_contact_send_message_fragment"
-        android:name="com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactSendMessageFragment">
+        android:id="@+id/mkp_seller_contact_form_fragment"
+        android:name="com.intermarche.moninter.ui.marketplace.contact.MKPSellerContactFormFragment">
         <argument
             android:name="orderId"
             app:argType="string" />
@@ -38,11 +38,16 @@
             app:argType="string"
             app:nullable="true"
             android:defaultValue="@null" />
+        <argument
+            android:name="subject"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null"/>
         <action
             android:id="@+id/from_send_message_to_discussion_detail"
             app:destination="@id/mkp_seller_contact_discussion_detail"
             app:launchSingleTop="true"
-            app:popUpTo="@+id/mkp_seller_contact_send_message_fragment"
+            app:popUpTo="@+id/mkp_seller_contact_form_fragment"
             app:popUpToInclusive="true" />
     </fragment>
 
@@ -60,7 +65,7 @@
             app:argType="string" />
         <action
             android:id="@+id/from_discussion_detail_to_send_message"
-            app:destination="@id/mkp_seller_contact_send_message_fragment"
+            app:destination="@id/mkp_seller_contact_form_fragment"
             app:launchSingleTop="true" />
 
     </fragment>

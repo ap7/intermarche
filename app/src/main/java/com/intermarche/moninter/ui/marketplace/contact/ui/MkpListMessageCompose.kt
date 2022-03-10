@@ -24,6 +24,7 @@ import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.PrimaryButton
 import com.intermarche.moninter.ui.shared.composable.TextContentMB
 import com.intermarche.moninter.ui.shared.composable.TextContentMR
+import com.intermarche.moninter.utils.android.toHtmlSpanned
 
 @Composable
 fun MkpDiscussionSubjectItemCompose(subject: String) {
@@ -37,7 +38,7 @@ fun MkpDiscussionSubjectItemCompose(subject: String) {
             color = ItmColors.grey900
         )
         TextContentMR(
-            label = subject,
+            label = subject.toHtmlSpanned(),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(start = 8.dp),
@@ -73,7 +74,7 @@ fun MkpDiscussionMessageItemCompose(message: UiMessage) {
             )
         }
         TextContentMR(
-            message.message,
+            message.message.toHtmlSpanned(),
             Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp),
             color = ItmColors.grey900
         )
@@ -108,6 +109,7 @@ fun MkpMessageContentCompose(
     ) {
         Column(Modifier.fillMaxSize()) {
             MkpDiscussionSubjectItemCompose(discussion.subject)
+            Divider(color = ItmColors.grey200)
             LazyColumn(
                 modifier = Modifier.weight(1f),
                 reverseLayout = true,
@@ -118,10 +120,10 @@ fun MkpMessageContentCompose(
                     key = { it.id },
                 ) { message ->
                     MkpDiscussionMessageItemCompose(message)
-                    Divider(color = ItmColors.grey100)
+                    Divider(color = ItmColors.grey200)
                 }
             }
-            Divider(color = ItmColors.grey100)
+            Divider(color = ItmColors.grey200)
             PrimaryButton(
                 label = stringResource(R.string.order_mkp_contact_seller_new_message),
                 onClick = { onNewMessage(discussion.id) },

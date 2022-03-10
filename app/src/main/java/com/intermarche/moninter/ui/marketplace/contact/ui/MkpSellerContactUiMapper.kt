@@ -6,6 +6,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.order.marketplace.Discussion
 import com.intermarche.moninter.domain.order.marketplace.Message
 import com.intermarche.moninter.domain.store.delivery.formatToSimpleDate
+import com.intermarche.moninter.utils.DateFormatter
 import javax.inject.Inject
 
 interface MkpSellerContactUiMapper {
@@ -21,7 +22,7 @@ class MkpSellerContactUiMapperImpl @Inject constructor(private val context: Cont
             UiDiscussion(
                 id = id,
                 subject = topic.value,
-                lastModificationDate = lastUpdateDate.toLocalDate().formatToSimpleDate(),
+                lastModificationDate = DateFormatter.format(lastUpdateDate.toLocalDate()),
                 messages = messages.map { mapMessage(it) }
             )
         }

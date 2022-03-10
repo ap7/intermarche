@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.marketplace.contact
 
 import android.app.Dialog
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -20,9 +21,9 @@ import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
-class MKPSellerContactFormFragment : BaseFragment() {
+class MkpSellerContactFormFragment : BaseFragment() {
 
-    private val args by navArgs<MKPSellerContactFormFragmentArgs>()
+    private val args by navArgs<MkpSellerContactFormFragmentArgs>()
     var errorDialog: Dialog? = null
 
     companion object {
@@ -61,12 +62,12 @@ class MKPSellerContactFormFragment : BaseFragment() {
             )
             is ContactFormAction.ShowCreatedDiscussionDetail -> {
                 val directions =
-                    MKPSellerContactFormFragmentDirections.fromSendMessageToDiscussionDetail(
+                    MkpSellerContactFormFragmentDirections.fromSendMessageToDiscussionDetail(
                         orderId = args.orderId,
                         threadId = it.threadId,
                         sellerId = args.sellerId
                     )
-                activityViewModel.fetchCommandDiscussion()
+                activityViewModel.load()
                 findNavController().navigate(directions)
             }
         }
@@ -140,9 +141,9 @@ class MKPSellerContactFormFragment : BaseFragment() {
         }
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner) {
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        requireActivity().onBackPressedDispatcher.addCallback(this) {
             requireActivity().hideKeyboard(view)
             if (shouldShowBackErrorDialog()) {
                 showBackPressErrorDialog()

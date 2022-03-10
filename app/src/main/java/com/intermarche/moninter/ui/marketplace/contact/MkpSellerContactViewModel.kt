@@ -35,7 +35,24 @@ class MkpSellerContactViewModel(
         fetchCommandDiscussion()
     }
 
-    fun fetchCommandDiscussion() {
+    fun refresh() {
+        val currentState = _uiState.value
+        if (currentState is State.Success) {
+            _uiState.update {
+                currentState.copy(data = currentState.data.copy(isRefreshing = true))
+            }
+            fetchCommandDiscussion()
+        } else {
+            load()
+        }
+    }
+
+    fun load() {
+        _uiState.update { loading() }
+        fetchCommandDiscussion()
+    }
+
+    private fun fetchCommandDiscussion() {
         viewModelScope.launch(backgroundDispatcher) {
             useCases.fetchUserDiscussionForOrder(orderId = orderId).onFailure { error ->
                 _uiState.update { error.toState() }

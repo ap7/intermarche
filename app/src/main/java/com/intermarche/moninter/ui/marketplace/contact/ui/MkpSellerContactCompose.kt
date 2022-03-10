@@ -57,7 +57,7 @@ fun MkpSellerContactCompose(
 fun SellerContactContent(
     data: UiMkpSellerScreen,
     actionEventListener: (MkpSellerContactActionEvent) -> Unit,
-    retry: () -> Unit
+    onRefresh: () -> Unit
 ) {
     when {
         data.discussions.isEmpty() -> {
@@ -74,15 +74,15 @@ fun SellerContactContent(
         }
         else -> {
             DiscussionsListContent(
-                data,
-                { discussionId ->
+                uiData = data,
+                discussionClickListener = { discussionId ->
                     actionEventListener(
                         MkpSellerContactActionEvent.GoToMessageList(
                             threadId = discussionId
                         )
                     )
                 },
-                retry
+                onRefresh = onRefresh
             )
         }
     }
@@ -109,7 +109,7 @@ fun DiscussionsListContent(
                     discussion = discussion,
                     discussionClickListener = discussionClickListener
                 )
-                Divider(color = ItmColors.grey100)
+                Divider(color = ItmColors.grey200)
             }
         }
     }

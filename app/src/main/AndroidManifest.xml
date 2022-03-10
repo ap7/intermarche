@@ -58,6 +58,7 @@
             android:exported="false"
             android:label="@string/account_info_credentials_title"
             android:theme="@style/AppTheme.NavigableActivity"
+            android:windowSoftInputMode="adjustResize"
             android:screenOrientation="sensorPortrait" />
 
         <activity
@@ -154,8 +155,9 @@
             android:label="@string/account_info_change_password_title"
             android:parentActivityName=".ui.account.management.credential.AccountCredentialsInfosActivity"
             android:theme="@style/AppTheme.NavigableActivity"
-            android:windowSoftInputMode="adjustResize"
+            android:windowSoftInputMode="adjustPan"
             android:screenOrientation="sensorPortrait" />
+
         <activity
             android:name=".ui.account.management.AccountCredentialsSuccessActivity"
             android:label="@string/account_credentials_success_title"

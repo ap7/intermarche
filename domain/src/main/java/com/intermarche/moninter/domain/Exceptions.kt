@@ -99,4 +99,4 @@ class DataFormatException : Exception {
     constructor(message: String) : super(message)
 }
 
-class ConsentDeniedException() : Exception()
+class ConsentDeniedException : Exception()

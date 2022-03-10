@@ -39,13 +39,14 @@ class MkpSellerContactDiscussionsListFragment : BaseFragment() {
         injector.appComponent().inject(this)
         return ComposeView(requireContext()).apply {
             setContent {
-                val retryListener = { viewModel.fetchCommandDiscussion() }
                 MonInterTheme {
                     MkpSellerContactCompose(
                         uiStateFlow = viewModel.uiState,
-                        retry = retryListener
+                        retry = { viewModel.load() }
                     ) {
-                        SellerContactContent(it, ::handleActionEvent, retryListener)
+                        SellerContactContent(data = it, actionEventListener = ::handleActionEvent) {
+                            viewModel.refresh()
+                        }
                     }
                 }
             }

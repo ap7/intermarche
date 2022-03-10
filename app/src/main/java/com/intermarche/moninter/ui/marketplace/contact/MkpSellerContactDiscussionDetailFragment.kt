@@ -15,6 +15,7 @@ import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactDiscussio
 import com.intermarche.moninter.ui.marketplace.contact.ui.MkpMessageContentCompose
 import com.intermarche.moninter.ui.marketplace.contact.ui.MkpSellerContactCompose
 import com.intermarche.moninter.ui.shared.composable.ErrorState
+import com.intermarche.moninter.ui.shared.composable.Loader
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
@@ -36,11 +37,11 @@ class MkpSellerContactDiscussionDetailFragment : BaseFragment() {
         injector.appComponent().inject(this)
         return ComposeView(requireContext()).apply {
             setContent {
-                val retryListener = { viewModel.fetchCommandDiscussion() }
+                val retryListener = { viewModel.load() }
                 val errorStateContent: @Composable () -> Unit = {
                     ErrorState(
                         titleRef = R.string.error_unexpected,
-                        onClickPrimaryAction = retryListener
+                        onClickPrimaryAction = { viewModel.load() }
                     )
                 }
                 MonInterTheme {
@@ -55,7 +56,7 @@ class MkpSellerContactDiscussionDetailFragment : BaseFragment() {
                             MkpMessageContentCompose(
                                 discussion,
                                 uiData.isRefreshing,
-                                onRefresh = retryListener,
+                                onRefresh = { viewModel.refresh() },
                                 onNewMessage = { threadId ->
                                     findNavController().navigate(
                                         fromDiscussionDetailToSendMessage(
@@ -67,7 +68,13 @@ class MkpSellerContactDiscussionDetailFragment : BaseFragment() {
                                     )
                                 }
                             )
-                        } ?: errorStateContent()
+                        } ?: run {
+                            if (uiData.isRefreshing) {
+                                Loader()
+                            } else {
+                                errorStateContent()
+                            }
+                        }
                     }
                 }
             }

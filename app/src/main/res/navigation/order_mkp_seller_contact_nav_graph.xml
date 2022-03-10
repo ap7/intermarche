@@ -26,7 +26,7 @@
 
     <fragment
         android:id="@+id/mkp_seller_contact_form_fragment"
-        android:name="com.intermarche.moninter.ui.marketplace.contact.MKPSellerContactFormFragment">
+        android:name="com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactFormFragment">
         <argument
             android:name="orderId"
             app:argType="string" />

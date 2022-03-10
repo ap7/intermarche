@@ -47,7 +47,7 @@ class ShopProductListViewModelTest {
     private val locale: Locale = Locale.FRANCE
     private val shoppingCart: ShoppingCart = mock()
     private val shopRepository: ShopRepository = mock()
-    private lateinit var viewModel: BaseViewModelProductList<Any?>
+    private lateinit var viewModel: BaseViewModelProductList
     private lateinit var resources: AndroidResources
     private lateinit var adsFactory: LuckyCartUseCase
     private lateinit var storesManager: UserStoresManager
@@ -72,7 +72,9 @@ class ShopProductListViewModelTest {
             luckyCartUseCase = adsFactory,
             storesManager = storesManager,
             tagContext = mock(),
-            modeFilter = CATEGORY
+            modeFilter = CATEGORY,
+            localPreferences = mock(),
+            tagManager = mock()
         )
     }
 

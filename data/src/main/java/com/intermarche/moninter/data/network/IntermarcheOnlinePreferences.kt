@@ -15,10 +15,13 @@ import com.intermarche.moninter.utils.some
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 
 class IntermarcheOnlinePreferences(
     private val preferencesStorage: PreferencesStorage,
-    private val gson: Gson
+    private val gson: Gson,
+    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : OnlinePreferences {
 
     companion object {

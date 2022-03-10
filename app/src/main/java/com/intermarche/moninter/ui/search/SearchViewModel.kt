@@ -3,8 +3,10 @@ package com.intermarche.moninter.ui.search
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.core.product.addPage
 import com.intermarche.moninter.domain.BuildConfig
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -59,7 +61,9 @@ class SearchViewModelFactory(
     private val remoteParamsUseCase: RemoteParamsUseCase,
     private val luckyCartUseCase: LuckyCartUseCase,
     private val retailMediaUseCase: RetailMediaUseCase,
-    private val onlinePreferences: OnlinePreferences
+    private val localPreferences: LocalPreferences,
+    private val onlinePreferences: OnlinePreferences,
+    private val tagManager: TagManager
 ) {
     fun supply(): SearchViewModel {
         return SearchViewModel(
@@ -77,7 +81,9 @@ class SearchViewModelFactory(
             remoteParamsUseCase = remoteParamsUseCase,
             luckyCartUseCase = luckyCartUseCase,
             retailMediaUseCase = retailMediaUseCase,
-            onlinePreferences = onlinePreferences
+            localPreferences = localPreferences,
+            onlinePreferences = onlinePreferences,
+            tagManager = tagManager
         )
     }
 }
@@ -98,8 +104,10 @@ class SearchViewModel(
     modeFilter: Mode,
     luckyCartUseCase: LuckyCartUseCase,
     private val retailMediaUseCase: RetailMediaUseCase,
+    localPreferences: LocalPreferences,
     val onlinePreferences: OnlinePreferences,
-) : BaseViewModelProductList<Any?>(
+    val tagManager: TagManager
+) : BaseViewModelProductList(
     productListRepository = productSearchRepository,
     shoppingCart = shoppingCart,
     storesManager = storesManager,
@@ -110,7 +118,9 @@ class SearchViewModel(
     exceptionReporter = exceptionReporter,
     locale = locale,
     modeFilter = modeFilter,
-    remoteParamsUseCase = remoteParamsUseCase
+    remoteParamsUseCase = remoteParamsUseCase,
+    localPreferences = localPreferences,
+    tagManager = tagManager
 ) {
 
     private val luckyCartDisposable: CompositeDisposable = CompositeDisposable()
@@ -172,7 +182,7 @@ class SearchViewModel(
                 page = 1,
                 searchText = query,
                 filters = filters,
-                totalPages = max(lastProductList.totalPageCount, 1)
+                totalPages = max(lastProductList.totalPageCount, 1),
             )
         )
         currentSearchKeyWord = query

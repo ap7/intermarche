@@ -1,6 +1,8 @@
 package com.intermarche.moninter.ui.store.shop
 
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -13,10 +15,11 @@ import com.intermarche.moninter.ui.productList.BaseViewModelProductList
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.CATEGORY
 import java.util.Locale
 
-abstract class ProductListViewModelFactory() {
-    abstract fun supply(): BaseViewModelProductList<Any?>
+interface ProductListViewModelFactory {
+    fun supply(): BaseViewModelProductList
 }
 
+@Suppress("LongParameterList")
 class ProductListViewModelShopFactory(
     private val shopRepository: ShopRepository,
     val shoppingCart: ShoppingCart,
@@ -28,8 +31,10 @@ class ProductListViewModelShopFactory(
     private val storesManager: UserStoresManager,
     private val luckyCartUseCase: LuckyCartUseCase,
     val remoteParamsUseCase: RemoteParamsUseCase,
-) : ProductListViewModelFactory() {
-    override fun supply(): BaseViewModelProductList<Any?> {
+    val localPreferences: LocalPreferences,
+    val tagManager: TagManager
+) : ProductListViewModelFactory {
+    override fun supply(): BaseViewModelProductList {
         return BaseViewModelProductList(
             shopRepository,
             shoppingCart,
@@ -41,7 +46,9 @@ class ProductListViewModelShopFactory(
             storesManager,
             luckyCartUseCase = luckyCartUseCase,
             modeFilter = CATEGORY,
-            remoteParamsUseCase = remoteParamsUseCase
+            remoteParamsUseCase = remoteParamsUseCase,
+            localPreferences = localPreferences,
+            tagManager = tagManager
         )
     }
 }

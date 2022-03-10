@@ -1,11 +1,15 @@
 package com.intermarche.moninter.ui.productList
 
 import androidx.annotation.VisibleForTesting
+import androidx.annotation.WorkerThread
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.addPage
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE
 import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES
@@ -42,9 +46,13 @@ import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.rxkotlin.subscribeBy
 import io.reactivex.subjects.BehaviorSubject
 import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 
-open class BaseViewModelProductList<T>(
+@Suppress("LongParameterList", "TooManyFunctions")
+open class BaseViewModelProductList(
     productListRepository: BaseProductListRepository,
     override val shoppingCart: ShoppingCart,
     private val locale: Locale,
@@ -56,6 +64,8 @@ open class BaseViewModelProductList<T>(
     val luckyCartUseCase: LuckyCartUseCase,
     private val modeFilter: Mode,
     override val remoteParamsUseCase: RemoteParamsUseCase? = null,
+    open val localPreferences: LocalPreferences,
+    private val tagManager: TagManager
 ) : QuantityUpdateViewModel(
     shoppingCart,
     userSession,
@@ -114,12 +124,20 @@ open class BaseViewModelProductList<T>(
     protected val queryParams: BehaviorRelay<QueryParams> =
         BehaviorRelay.createDefault<QueryParams>(InValidQueryParams()).also { queryRelay ->
             compositeDisposable += queryRelay.filter { it.isValid }
-                .map { it.toQuery() }
-                .switchMap { query ->
+                .flatMap { queryParams ->
+                    Observable.fromCallable {
+                        getOnlyItmProductOptin()
+                    }.map {
+                        Pair(queryParams.toQuery(it), it)
+                    }
+                }
+                .switchMap { pair ->
+                    val query = pair.first
+                    val itmOnly = pair.second
                     storesManager.getStoreOrError().flatMap {
                         productListRepository.getProductByQuery(
                             it.id,
-                            query,
+                            query = query,
                             withCache = withSearchCache.get()
                         )
                     }
@@ -142,10 +160,12 @@ open class BaseViewModelProductList<T>(
                                     }
                                     // Clear selected filters which becomes unavailables with the current selection.
                                     val selectedFiltersCount =
-                                        filters.count { it.state == Query.FilterState.SELECTED }
-                                    val refineState = if (products.isEmpty() ||
-                                        productList.totalCount == 1 && selectedFiltersCount == 0
-                                    )
+                                        filters.count { it.state == Query.FilterState.SELECTED } +
+                                            if (itmOnly) 1 else 0
+                                    val showFilter = if (selectedFiltersCount > 0) true else {
+                                        productList.size > 2
+                                    }
+                                    val refineState = if (!showFilter)
                                         RefineFABState.NoRefine
                                     else
                                         RefineFABState.RefineAvailable(
@@ -188,7 +208,10 @@ open class BaseViewModelProductList<T>(
         isShop = true
         var currentQueryParams = queryParams.value
         if (currentQueryParams is InValidQueryParams) {
-            currentQueryParams = QueryParamsShop(shopId = shopId, categoryId = categoryId)
+            currentQueryParams = QueryParamsShop(
+                shopId = shopId,
+                categoryId = categoryId,
+            )
         } else {
             if (currentQueryParams is QueryParamsShop) {
                 if (shopId == currentQueryParams.shopId &&
@@ -205,7 +228,9 @@ open class BaseViewModelProductList<T>(
         isShop = false
         var currentQueryParams = queryParams.value
         if (currentQueryParams is InValidQueryParams) {
-            currentQueryParams = QueryParamsProducts(categoryId = categoryId)
+            currentQueryParams = QueryParamsProducts(
+                categoryId = categoryId,
+            )
             queryParams.accept(currentQueryParams)
         } else {
             if (currentQueryParams is QueryParamsProducts &&
@@ -223,7 +248,10 @@ open class BaseViewModelProductList<T>(
         isShop = false
         var currentQueryParams = queryParams.value
         if (currentQueryParams is InValidQueryParams) {
-            currentQueryParams = QueryParamsSearch(searchText = query)
+            currentQueryParams =
+                QueryParamsSearch(
+                    searchText = query,
+                )
             queryParams.accept(currentQueryParams)
         } else {
             if (currentQueryParams is QueryParamsSearch && query != currentQueryParams.searchText) {
@@ -242,7 +270,6 @@ open class BaseViewModelProductList<T>(
         val currentQueryParams = queryParams.value
         currentQueryParams.sort = sort as Sort
         currentQueryParams.page = 1
-
         queryParams.accept(currentQueryParams)
     }
 
@@ -253,7 +280,6 @@ open class BaseViewModelProductList<T>(
         val currentQueryParams = queryParams.value
         currentQueryParams.page = 1
         currentQueryParams.filters = getCurrentSelectedFilters()
-
         queryParams.accept(currentQueryParams)
         return Completable.complete()
     }
@@ -266,9 +292,21 @@ open class BaseViewModelProductList<T>(
         currentQueryParams.page = 1
         currentQueryParams.filters = emptyList()
         currentQueryParams.sort = currentSort
-
         queryParams.accept(currentQueryParams)
         return Completable.complete()
+    }
+
+    override fun toggleOnlyItmProductsOptin(onlyItmProducts: Boolean) {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                saveOnlyItmProductOptin(optin = onlyItmProducts)
+                tagManager.sendOptinItmProductOnly(onlyItmProducts)
+            }
+            val currentQueryParams = queryParams.value
+            currentQueryParams.filters = emptyList()
+            currentQueryParams.page = 1
+            queryParams.accept(currentQueryParams)
+        }
     }
 
     override fun retry(): Completable {
@@ -307,6 +345,11 @@ open class BaseViewModelProductList<T>(
         return luckyCartUseCase.getLuckyCartAd(pair.first, pair.second)
     }
 
+    @WorkerThread
+    fun getOnlyItmProductOptin() = localPreferences.getOnlyItmProductOptin()
+
+    @WorkerThread
+    fun saveOnlyItmProductOptin(optin: Boolean) = localPreferences.saveOnlyItmProductOptin(optin)
     fun getFiltersViewModelFactory() = FiltersViewModelFactory(this, modeFilter)
 
     override fun onCleared() {

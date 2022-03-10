@@ -9,8 +9,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -23,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -42,7 +41,7 @@ import com.intermarche.moninter.ui.shared.composable.SecondaryButton
 import com.intermarche.moninter.ui.shared.composable.ToggleSection
 import com.intermarche.moninter.ui.shared.composable.TopAppBarBack
 import com.intermarche.moninter.ui.shared.composable.intermarcheFont
-import com.intermarche.moninter.ui.shared.composable.quantityStringResource
+import com.intermarche.moninter.ui.shared.composable.quantityStringResourceWithZero
 import com.intermarche.moninter.ui.shared.composable.toColor
 
 @Composable
@@ -85,9 +84,10 @@ fun FiltersView(
                             enabled = state.hasSelectedFilter
                         )
                         PrimaryButton(
-                            label = quantityStringResource(
+                            label = quantityStringResourceWithZero(
                                 R.plurals.productsfilters_footer_ok,
                                 if (state is FiltersViewModel.State.Ready) state.productCount else 2,
+                                zeroId = R.string.productsfilters_footer_ok_zero,
                                 if (state is FiltersViewModel.State.Ready) state.productCount.toString() else ""
                             ),
                             onClick = { actions(FiltersViewModel.Action.ShowProducts) },
@@ -109,12 +109,21 @@ fun FiltersView(
                 LazyColumn {
                     items(state.filters) { item ->
                         when (item) {
-                            is ChipsGroupModel -> {
-                                FilterGroup(item, actions)
-                            }
-                            is FilterSwitchViewModel -> {
-                                SwitchFilter(filterBaseModel = item, actions = actions)
-                            }
+                            is ChipsGroupModel -> FilterGroup(item, actions)
+                            is FilterSwitchViewModel -> SwitchFilter(
+                                checked = item.filter.state == Query.FilterState.SELECTED,
+                                label = item.label,
+                                color = item.filter.state.toColor(true),
+                                actions = { FiltersViewModel.Action.ToggleFilter(item = item) },
+                                enabled = item.filter.state != Query.FilterState.DISABLED &&
+                                    state !is FiltersViewModel.State.Loading
+                            )
+                            is OptinFilterViewModel -> SwitchFilter(
+                                checked = item.checked,
+                                enabled = state !is FiltersViewModel.State.Loading,
+                                actions = item.onCheckAction,
+                                label = item.label
+                            )
                         }
                         Divider(color = ItmColors.grey300)
                     }
@@ -137,15 +146,21 @@ fun FiltersView(
 
 @Composable
 fun SwitchFilter(
-    filterBaseModel: FilterSwitchViewModel,
-    actions: (FiltersViewModel.Action) -> Unit
+    checked: Boolean,
+    label: String,
+    color: Color = ItmColors.grey900,
+    enabled: Boolean = true,
+    actions: (Boolean) -> Unit
 ) {
     Row(
         Modifier
             .fillMaxWidth()
-            .clickable(onClick = {
-                actions(FiltersViewModel.Action.ToggleFilter(item = filterBaseModel))
-            }, enabled = filterBaseModel.filter.state != Query.FilterState.DISABLED)
+            .clickable(
+                onClick = {
+                    actions(!checked)
+                },
+                enabled = enabled
+            )
             .padding(
                 all = 24.dp
             ),
@@ -153,20 +168,19 @@ fun SwitchFilter(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = filterBaseModel.label,
-            color = filterBaseModel.filter.state.toColor(true),
+            text = label,
+            color = color,
             fontFamily = intermarcheFont,
             fontWeight = FontWeight.Bold,
             fontSize = 13.sp,
             modifier = Modifier
-                .wrapContentWidth()
-                .wrapContentHeight()
+                .weight(1.0F)
         )
         Switch(
-            checked = filterBaseModel.state == Query.FilterState.SELECTED,
-            enabled = filterBaseModel.state != Query.FilterState.DISABLED,
+            checked = checked,
+            enabled = enabled,
             onCheckedChange = {
-                actions(FiltersViewModel.Action.ToggleFilter(item = filterBaseModel))
+                actions(it)
             }
         )
     }

@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.network.product.search
 
-import com.intermarche.moninter.data.network.cart.catalog
 import com.intermarche.moninter.data.network.product.toProducts
+import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CATEGORY
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CRITERIA
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.PROMO
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.UNIVERSE
+import com.intermarche.moninter.utils.BuildConfig
 
 internal fun Query.toJson(isList: Boolean = false) = ProductSearchRequestJson(
     keyword = if (isList) null else text,
@@ -19,8 +20,16 @@ internal fun Query.toJson(isList: Boolean = false) = ProductSearchRequestJson(
     page = pageIndex,
     pageSize = pageSize,
     category = if (isList) null else categoryId,
-    catalog = if (isList) null else catalog
+    catalog = mapCatalog(isList)
 )
+
+fun Query.mapCatalog(isList: Boolean = false): List<String>? {
+    return if (isList) null
+    else {
+        if (BuildConfig.FLAVOR == "pt") listOf(CatalogType.PDV.name)
+        else catalogType.map { it.name }
+    }
+}
 
 internal fun Query.SortOrder.toJson(): String = when (this) {
     Query.SortOrder.ASCENDING -> "CROISSANT"

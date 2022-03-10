@@ -1,6 +1,8 @@
 package com.intermarche.moninter.ui.product.families
 
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -16,6 +18,7 @@ import com.intermarche.moninter.ui.shared.views.product.filter.Mode.CATEGORY
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelFactory
 import java.util.Locale
 
+@Suppress("LongParameterList")
 class ProductListViewModel(
     val productSearchRepository: ProductSearchRepository,
     override val shoppingCart: ShoppingCart,
@@ -27,8 +30,10 @@ class ProductListViewModel(
     tagContext: TagContext,
     luckyCartUseCase: LuckyCartUseCase,
     modeFilter: Mode,
-    remoteParamsUseCase: RemoteParamsUseCase
-) : BaseViewModelProductList<Any?>(
+    remoteParamsUseCase: RemoteParamsUseCase,
+    localPreferences: LocalPreferences,
+    tagManager: TagManager
+) : BaseViewModelProductList(
     productSearchRepository,
     shoppingCart,
     locale,
@@ -39,7 +44,9 @@ class ProductListViewModel(
     storesManager,
     luckyCartUseCase,
     modeFilter,
-    remoteParamsUseCase = remoteParamsUseCase
+    remoteParamsUseCase = remoteParamsUseCase,
+    localPreferences,
+    tagManager = tagManager
 ) {
 
     override fun onProductListUpdated(productList: ProductList): ProductList {
@@ -48,6 +55,7 @@ class ProductListViewModel(
     }
 }
 
+@Suppress("LongParameterList")
 class ProductListViewModelFamilyFactory(
     private val productSearchRepository: ProductSearchRepository,
     val shoppingCart: ShoppingCart,
@@ -58,9 +66,11 @@ class ProductListViewModelFamilyFactory(
     private val tagContext: TagContext,
     private val storesManager: UserStoresManager,
     val luckyCartUseCase: LuckyCartUseCase,
-    private val remoteParamsUseCase: RemoteParamsUseCase
-) : ProductListViewModelFactory() {
-    override fun supply(): BaseViewModelProductList<Any?> {
+    private val remoteParamsUseCase: RemoteParamsUseCase,
+    private val localPreferences: LocalPreferences,
+    private val tagManager: TagManager
+) : ProductListViewModelFactory {
+    override fun supply(): BaseViewModelProductList {
         return ProductListViewModel(
             productSearchRepository,
             shoppingCart,
@@ -72,7 +82,9 @@ class ProductListViewModelFamilyFactory(
             storesManager = storesManager,
             luckyCartUseCase = luckyCartUseCase,
             modeFilter = CATEGORY,
-            remoteParamsUseCase = remoteParamsUseCase
+            remoteParamsUseCase = remoteParamsUseCase,
+            localPreferences = localPreferences,
+            tagManager = tagManager
         )
     }
 }

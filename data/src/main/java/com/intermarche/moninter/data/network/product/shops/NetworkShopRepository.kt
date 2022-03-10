@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.product.shops
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.product.search.toJson
+import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
@@ -45,7 +46,8 @@ class NetworkShopRepository(
         storeId: String,
         shopId: String,
         imageUrl: String?,
-        forceLoad: Boolean
+        forceLoad: Boolean,
+        catalogType: List<CatalogType>
     ): Single<Shop> {
         val cacheKey = "$storeId:$shopId"
 
@@ -58,7 +60,7 @@ class NetworkShopRepository(
             productApi.shop(
                 storeId = storeId,
                 shopId = shopId,
-                body = Query().toJson()
+                body = Query(catalogType = catalogType).toJson()
             )
                 .map { it.toShop(imageUrl, scoreLevels = scoreLevels) }
                 .doOnSuccess { shopCache.put(cacheKey, it) }

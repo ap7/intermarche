@@ -75,4 +75,6 @@ interface FiltrableProductListUseCase {
         selectedFilters.clear()
         return clearFilterAndSort()
     }
+
+    fun toggleOnlyItmProductsOptin(onlyItmProducts: Boolean)
 }

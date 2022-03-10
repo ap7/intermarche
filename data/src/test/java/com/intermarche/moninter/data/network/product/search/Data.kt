@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.network.product.search
 
-import com.intermarche.moninter.data.network.cart.Catalogue
 import com.intermarche.moninter.data.network.product.Data as productData
+import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
 
@@ -22,13 +22,13 @@ class Data {
         val queryMkpON = ProductSearchRequestJson(
             "text", 1, 2, 3, "PRIXKG", "DECROISSANT", listOf(filter),
             listOf(
-                Catalogue.PDV.value, Catalogue.MKP.value
+                CatalogType.PDV.name, CatalogType.MKP.name
             )
         )
         val queryMkpOFF = ProductSearchRequestJson(
             "text", 1, 2, 3, "PRIXKG", "DECROISSANT", listOf(filter),
             listOf(
-                Catalogue.PDV.value
+                CatalogType.PDV.name
             )
         )
 

@@ -331,9 +331,10 @@ class DomainModule {
     @Provides
     fun provideGetShopUseCase(
         shopRepository: ShopRepository,
-        storesManager: UserStoresManager
+        storesManager: UserStoresManager,
+        localPreferences: LocalPreferences
     ): GetShopUseCase {
-        return GetShopUseCase(shopRepository, storesManager)
+        return GetShopUseCase(shopRepository, storesManager, localPreferences)
     }
 
     @Provides

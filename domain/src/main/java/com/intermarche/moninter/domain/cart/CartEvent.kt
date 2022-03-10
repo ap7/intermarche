@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.cart
 
+import com.intermarche.moninter.domain.BuildConfig
 import org.threeten.bp.ZonedDateTime
 
 data class CartEvent(
@@ -28,3 +29,9 @@ enum class CartEventType {
 enum class CatalogType {
     PDV, MKP
 }
+
+val defaultCatalogType =
+    if (BuildConfig.FLAVOR == "pt") listOf(CatalogType.PDV) else listOf(
+        CatalogType.PDV,
+        CatalogType.MKP
+    )

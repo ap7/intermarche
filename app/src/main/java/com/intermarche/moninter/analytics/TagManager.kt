@@ -1552,6 +1552,10 @@ class TagManager(
         }
     }
 
+    fun sendOptinItmProductOnly(optin: Boolean) {
+        sendEventTag(if (optin) "optin_filtre_produit_itm" else "optout_filtre_produit_itm", null)
+    }
+
     fun resetAppData() {
         batchTagManager.resetAppData()
     }

@@ -1,6 +1,8 @@
 package com.intermarche.moninter.domain.product.search
 
 import android.os.Parcelable
+import com.intermarche.moninter.domain.cart.CatalogType
+import com.intermarche.moninter.domain.cart.defaultCatalogType
 import kotlinx.parcelize.Parcelize
 
 const val DEFAULT_PAGE_SIZE = 20
@@ -14,7 +16,8 @@ data class Query(
     val sortCriteria: SortCriteria = SortCriteria.RELEVANCE,
     val sortOrder: SortOrder = SortOrder.DESCENDING,
     val filters: List<Filter> = listOf(),
-    val totalPages: Int = 1
+    val totalPages: Int = 1,
+    val catalogType: List<CatalogType> = defaultCatalogType
 ) {
 
     enum class SortCriteria(val value: String) {

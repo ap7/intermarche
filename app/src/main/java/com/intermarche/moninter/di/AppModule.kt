@@ -452,7 +452,9 @@ class AppModule(private val application: Application) {
         remoteParamsUseCase: RemoteParamsUseCase,
         luckyCartUseCase: LuckyCartUseCase,
         retailMediaUseCase: RetailMediaUseCase,
-        onlinePreferences: OnlinePreferences
+        localPreferences: LocalPreferences,
+        onlinePreferences: OnlinePreferences,
+        tagManager: TagManager
     ): SearchViewModelFactory {
         return SearchViewModelFactory(
             networkInfoStream,
@@ -468,7 +470,9 @@ class AppModule(private val application: Application) {
             remoteParamsUseCase = remoteParamsUseCase,
             luckyCartUseCase = luckyCartUseCase,
             retailMediaUseCase = retailMediaUseCase,
-            onlinePreferences = onlinePreferences
+            localPreferences = localPreferences,
+            onlinePreferences = onlinePreferences,
+            tagManager = tagManager
         )
     }
 
@@ -671,6 +675,7 @@ class AppModule(private val application: Application) {
         return StoFormatViewModelFactory(shoppingCart, storesManager, productSearchRepository)
     }
 
+    @Suppress("LongParameterList")
     @Provides
     fun provideProductListViewModelFamilyFactory(
         productSearchRepository: ProductSearchRepository,
@@ -682,7 +687,9 @@ class AppModule(private val application: Application) {
         userSession: UserSession,
         tagContext: TagContext,
         luckyCartUseCase: LuckyCartUseCase,
-        remoteParamsUseCase: RemoteParamsUseCase
+        remoteParamsUseCase: RemoteParamsUseCase,
+        localPreferences: LocalPreferences,
+        tagManager: TagManager
     ): ProductListViewModelFamilyFactory {
         return ProductListViewModelFamilyFactory(
             productSearchRepository = productSearchRepository,
@@ -694,7 +701,9 @@ class AppModule(private val application: Application) {
             userSession = userSession,
             tagContext = tagContext,
             luckyCartUseCase = luckyCartUseCase,
-            remoteParamsUseCase = remoteParamsUseCase
+            remoteParamsUseCase = remoteParamsUseCase,
+            localPreferences = localPreferences,
+            tagManager = tagManager
         )
     }
 
@@ -1021,6 +1030,7 @@ class AppModule(private val application: Application) {
         )
     }
 
+    @Suppress("LongParameterList")
     @Provides
     @Singleton
     fun provideProductListViewModelShopFactory(
@@ -1033,7 +1043,9 @@ class AppModule(private val application: Application) {
         tagContext: TagContext,
         storesManager: UserStoresManager,
         luckyCartUseCase: LuckyCartUseCase,
-        remoteParamsUseCase: RemoteParamsUseCase
+        remoteParamsUseCase: RemoteParamsUseCase,
+        localPreferences: LocalPreferences,
+        tagManager: TagManager
     ): ProductListViewModelShopFactory {
         return ProductListViewModelShopFactory(
             shopRepository,
@@ -1045,10 +1057,13 @@ class AppModule(private val application: Application) {
             tagContext = tagContext,
             luckyCartUseCase = luckyCartUseCase,
             storesManager = storesManager,
-            remoteParamsUseCase = remoteParamsUseCase
+            remoteParamsUseCase = remoteParamsUseCase,
+            localPreferences = localPreferences,
+            tagManager = tagManager
         )
     }
 
+    @Suppress("LongParameterList")
     @Provides
     @Singleton
     fun provideMemoSearchListViewModelFactory(
@@ -1060,7 +1075,9 @@ class AppModule(private val application: Application) {
         userSession: UserSession,
         tagContext: TagContext,
         storesManager: UserStoresManager,
-        luckyCartUseCase: LuckyCartUseCase
+        luckyCartUseCase: LuckyCartUseCase,
+        localPreferences: LocalPreferences,
+        tagManager: TagManager
     ): MemoSearchListViewModelFactory {
         return MemoSearchListViewModelFactory(
             productSearchRepository,
@@ -1071,7 +1088,9 @@ class AppModule(private val application: Application) {
             userSession,
             tagContext,
             storesManager,
-            luckyCartUseCase = luckyCartUseCase
+            luckyCartUseCase = luckyCartUseCase,
+            localPreferences = localPreferences,
+            tagManager = tagManager
         )
     }
 

@@ -1,7 +1,6 @@
 package com.intermarche.moninter.data.network.product.details
 
 import com.intermarche.moninter.data.network.ItmInterceptor
-import com.intermarche.moninter.data.network.cart.Catalogue
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.CATEGORISATION
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.FEATURES
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.INFORMATIONS
@@ -11,6 +10,7 @@ import com.intermarche.moninter.data.network.product.details.NetworkProductDetai
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.PRIX
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.product.toAdditiveDetailResponse
+import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.product.AdditiveDetail
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.Tracking
@@ -60,7 +60,7 @@ class NetworkProductDetailsRepository(
                     ORIGINE.toString(),
                     FEATURES.toString()
                 ),
-                if (isMarketPlace) Catalogue.MKP.value else null,
+                if (isMarketPlace) CatalogType.MKP.name else null,
                 itemId
             )
         }

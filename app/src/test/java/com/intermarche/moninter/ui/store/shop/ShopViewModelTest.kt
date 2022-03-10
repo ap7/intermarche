@@ -16,6 +16,8 @@ import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Single
 import java.util.Locale
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.runBlockingTest
 import org.junit.Before
 import org.junit.Test
 import org.mockito.ArgumentMatchers
@@ -46,16 +48,20 @@ class ShopViewModelTest {
         viewModel = ShopViewModel(useCase, shoppingCart, mock(), storesManager, mock(), mock())
     }
 
+    @ExperimentalCoroutinesApi
     @Test
     fun should_observe_shop() {
         // Given
-        given(useCase.execute(any(), any())).willReturn(Single.create(mock()))
-        // When
-        val observer = viewModel.observeShop("shopId", "imageUrl").test()
-        // Then
-        observer.assertNoErrors()
-            .assertNotComplete()
-            .assertValueCount(1)
+        runBlockingTest {
+            given(localPreferences.getOnlyItmProductOptin()).willReturn(false)
+            given(useCase.execute(any(), any())).willReturn(Single.create(mock()))
+            // When
+            val observer = viewModel.observeShop("shopId", "imageUrl").test()
+            // Then
+            observer.assertNoErrors()
+                .assertNotComplete()
+                .assertValueCount(1)
+        }
     }
 
     @Test

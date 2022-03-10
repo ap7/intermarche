@@ -8,8 +8,13 @@ import com.intermarche.moninter.domain.feedback.FeedbackType
 import com.intermarche.moninter.domain.gasstation.GasPrice
 import com.intermarche.moninter.domain.home.HomeCustomisation
 import com.intermarche.moninter.domain.home.KeyHomeItems
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 
-class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesStorage) :
+class IntermarcheLocalPreferences(
+    private val preferencesStorage: PreferencesStorage,
+    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+) :
     LocalPreferences {
 
     companion object {
@@ -33,6 +38,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         private const val REDO_ORDER_NEW_FEATURE_KEY = "REDO_ORDER_NEW_FEATURE_KEY"
         private const val SCAN_INNIT_FEEDBACK_DATE = "scan_innit_feedback_date"
         private const val SCAN_INNIT_FEEDBACK_NUMBER = "scan_innit_feedback_number"
+        private const val ONLY_ITM_PRODUCT_KEY = "only_itm_product_key"
     }
 
     override fun shouldShowOnboarding(): Boolean {
@@ -303,5 +309,13 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
 
     override fun clearInnitFeedbackScanNumber() {
         preferencesStorage.remove(SCAN_INNIT_FEEDBACK_NUMBER)
+    }
+
+    override fun getOnlyItmProductOptin(): Boolean {
+        return preferencesStorage.getBoolean(ONLY_ITM_PRODUCT_KEY, false)
+    }
+
+    override fun saveOnlyItmProductOptin(optin: Boolean) {
+        preferencesStorage.save(ONLY_ITM_PRODUCT_KEY, optin)
     }
 }

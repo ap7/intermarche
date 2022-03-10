@@ -146,7 +146,9 @@ class SearchViewModelTest {
             remoteParamsUseCase = mock(),
             luckyCartUseCase = luckyCartUseCase,
             retailMediaUseCase = retailMediaUseCase,
-            onlinePreferences = mock()
+            onlinePreferences = mock(),
+            localPreferences = mock(),
+            tagManager = mock()
         )
         FeatureFlippingLocal.init(mockPreferences)
     }

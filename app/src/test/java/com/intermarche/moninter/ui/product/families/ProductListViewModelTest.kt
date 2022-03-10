@@ -78,7 +78,9 @@ class ProductListViewModelTest {
             tagContext = mock(),
             luckyCartUseCase = adsFactory,
             modeFilter = CATEGORY,
-            remoteParamsUseCase = remoteParamsUseCase
+            remoteParamsUseCase = remoteParamsUseCase,
+            localPreferences = mock(),
+            tagManager = mock()
         )
     }
 

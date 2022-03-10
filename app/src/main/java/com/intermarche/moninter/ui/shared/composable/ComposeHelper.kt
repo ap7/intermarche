@@ -18,7 +18,25 @@ val DP_16 = 16.dp
 val DP_24 = 24.dp
 
 @Composable
-fun quantityStringResource(@PluralsRes id: Int, quantity: Int, vararg formatArgs: Any): String {
+fun quantityStringResourceWithZero(
+    @PluralsRes id: Int,
+    quantity: Int,
+    @StringRes zeroId: Int,
+    vararg formatArgs: Any
+): String {
+    return if (quantity == 0) {
+        LocalContext.current.resources.getString(zeroId)
+    } else {
+        quantityStringResource(id = id, quantity, formatArgs)
+    }
+}
+
+@Composable
+fun quantityStringResource(
+    @PluralsRes id: Int,
+    quantity: Int,
+    vararg formatArgs: Any
+): String {
     return LocalContext.current.resources.getQuantityString(id, quantity, *formatArgs)
 }
 

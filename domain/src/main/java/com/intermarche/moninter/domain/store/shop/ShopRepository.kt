@@ -1,5 +1,7 @@
 package com.intermarche.moninter.domain.store.shop
 
+import com.intermarche.moninter.domain.cart.CatalogType
+import com.intermarche.moninter.domain.cart.defaultCatalogType
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
 import io.reactivex.Single
@@ -11,7 +13,8 @@ interface ShopRepository : BaseProductListRepository {
         storeId: String,
         shopId: String,
         imageUrl: String? = null,
-        forceLoad: Boolean = false
+        forceLoad: Boolean = false,
+        catalogType: List<CatalogType> = defaultCatalogType
     ): Single<Shop>
 
     fun getShopGallery(

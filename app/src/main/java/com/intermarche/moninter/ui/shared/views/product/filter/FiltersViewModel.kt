@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.utils.RequestState
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.event.LiveEvent
+import com.intermarche.moninter.ui.productList.BaseViewModelProductList
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -250,6 +251,17 @@ class FiltersViewModel(
         if (originFranceFilter != null) {
             mutableListFilterGroupViewModel.add(originFranceFilter)
         }
+        if (parentViewModel is BaseViewModelProductList) {
+            mutableListFilterGroupViewModel.add(
+                OptinFilterViewModel(
+                    label = getStringI18N(R.string.productsfilters_itm_only),
+                    checked = parentViewModel.getOnlyItmProductOptin(),
+                    onCheckAction = {
+                        parentViewModel.toggleOnlyItmProductsOptin(it)
+                    }
+                )
+            )
+        }
         return mutableListFilterGroupViewModel.toList()
     }
 
@@ -294,6 +306,12 @@ data class FilterSwitchViewModel(
     override val label: String,
     override val state: Query.FilterState = filter.state
 ) : BaseFilterSortListItem, FilterType(label = label, state = state, filter = filter)
+
+data class OptinFilterViewModel(
+    val label: String,
+    val checked: Boolean,
+    val onCheckAction: (checked: Boolean) -> Unit
+) : BaseFilterSortListItem
 
 open class ChipsModel(open val label: String, open val state: Query.FilterState)
 

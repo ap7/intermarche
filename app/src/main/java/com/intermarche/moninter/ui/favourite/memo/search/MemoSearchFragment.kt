@@ -3,6 +3,8 @@ package com.intermarche.moninter.ui.favourite.memo.search
 import android.os.Bundle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -79,9 +81,11 @@ class MemoSearchListViewModelFactory(
     private val tagContext: TagContext,
     private val storesManager: UserStoresManager,
     private val luckyCartUseCase: LuckyCartUseCase,
-) : ProductListViewModelFactory() {
-    override fun supply(): BaseViewModelProductList<Any?> {
-        return BaseViewModelProductList<Any?>(
+    val localPreferences: LocalPreferences,
+    val tagManager: TagManager
+) : ProductListViewModelFactory {
+    override fun supply(): BaseViewModelProductList {
+        return BaseViewModelProductList(
             productSearchRepository,
             shoppingCart,
             locale,
@@ -91,7 +95,9 @@ class MemoSearchListViewModelFactory(
             tagContext,
             storesManager,
             luckyCartUseCase = luckyCartUseCase,
-            modeFilter = Mode.SEARCH
+            modeFilter = Mode.SEARCH,
+            localPreferences = localPreferences,
+            tagManager = tagManager
         )
     }
 }

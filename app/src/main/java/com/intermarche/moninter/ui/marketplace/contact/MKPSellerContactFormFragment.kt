@@ -26,7 +26,7 @@ class MKPSellerContactFormFragment : BaseFragment() {
     var errorDialog: Dialog? = null
 
     companion object {
-        const val SUBJECT_MAX_LENGTH = 200
+        const val SUBJECT_MAX_LENGTH = 100
         const val MESSAGE_MIN_LENGTH = 3
         const val MESSAGE_MAX_LENGTH = 2000
     }

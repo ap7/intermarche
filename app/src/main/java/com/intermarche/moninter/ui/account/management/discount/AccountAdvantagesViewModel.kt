@@ -79,6 +79,11 @@ class AccountAdvantagesViewModel(
         ) {
             listTiles.add(AdvantageTileTypeUI.Stickers(tilesDataHolder.stickers))
         }
+        if (FeatureFlippingConfig.isCardAvantagesPetitsBudgetsEnabled() &&
+            loyaltyStatus.value != LoyaltyStatus.Pro
+        ) {
+            listTiles.add(AdvantageTileTypeUI.CommunityBudget)
+        }
         if (FeatureFlippingConfig.isCardBaEnabled()) {
             listTiles.add(AdvantageTileTypeUI.Vouchers(tilesDataHolder.vouchers))
         }
@@ -96,6 +101,7 @@ class AccountAdvantagesViewModel(
                     getLoyaltyRelatedInfos(status)
                 }
                 if (status == LoyaltyStatus.SignedOut) signedOutRedirection.value = true
+                updateTiles()
             }, {
                 loyaltyStatus.value = LoyaltyStatus.None
                 Timber.e("Error while fetching loyalty status")
@@ -342,6 +348,7 @@ data class CustomOffersInfosUIData(val nbOffers: Int)
 
 sealed class AdvantageTileTypeUI {
     class Stickers(var data: StickersInfosUIData? = null) : AdvantageTileTypeUI()
+    object CommunityBudget : AdvantageTileTypeUI()
     class Vouchers(var data: VouchersTileUIData? = null) : AdvantageTileTypeUI()
     class CustomOffers(var data: CustomOffersInfosUIData? = null) : AdvantageTileTypeUI()
 }

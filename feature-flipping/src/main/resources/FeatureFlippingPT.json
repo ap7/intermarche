@@ -367,6 +367,12 @@
     {
       "id": "card_mes_offres_personnalisees",
       "name": "Card Mes offres personnalisées",
-      "isEnabled": true    }
+      "isEnabled": true
+    },
+    {
+      "id": "card_avantages_petits_budgets",
+      "name": "Avantages petits budgets",
+      "isEnabled": true
+    }
   ]
 }

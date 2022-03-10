@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account.management.discount
 
 import android.app.Activity
 import android.content.Context
+import android.net.Uri
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -177,6 +178,12 @@ sealed class FidelityActions {
     object SeeFidelityAdvantagesLink : FidelityActions() {
         override fun action(activity: Activity) {
             Timber.d("Custom tabs for fidelity explanations opening")
+        }
+    }
+
+    object SeeCommunityLowBudgetLink : FidelityActions() {
+        override fun action(activity: Activity) {
+            activity.openCustomTab(Uri.parse(activity.getString(R.string.loyalty_low_budget_url)))
         }
     }
 }

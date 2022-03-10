@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.account
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
 import com.intermarche.moninter.domain.coupon.StoreCoupons
+import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.toLoyaltyIdentifiers
@@ -13,9 +14,11 @@ import io.reactivex.Maybe
 import io.reactivex.Single
 import org.threeten.bp.ZonedDateTime
 
+@Suppress("LongParameterList")
 class AccountAdvantagesUseCase(
     private val loyaltyRepository: LoyaltyRepository,
     private val couponsInteractor: GetUserCouponsInteractor,
+    private val discountCodeInteractor: GetUserDiscountCodesInteractor,
     private val userVouchers: GetUserVouchersInteractor,
     private val userProfile: UserProfile,
     private val accountService: AccountService,
@@ -96,6 +99,29 @@ class AccountAdvantagesUseCase(
 
     fun getUserVoucherNumber(): Single<Int> {
         return userVouchers.getUserVouchers(true).map { it.available.size }
+    }
+
+    fun getDiscountCodes(): Single<VouchersAdvantagesData> {
+        return discountCodeInteractor.execute().map { listBenefits ->
+            val nbCodes = listBenefits.size
+            var closestUsageDate: ZonedDateTime? = null
+            var codesUsableCount = 0
+            listBenefits.forEach { code ->
+                closestUsageDate?.let {
+                    if (code.endDate?.isEqual(it) == true) codesUsableCount++
+                }
+                if (closestUsageDate == null || code.endDate?.isBefore(closestUsageDate) == true) {
+                    codesUsableCount = 1
+                    closestUsageDate = code.endDate
+                }
+            }
+            VouchersAdvantagesData(
+                nbCodes,
+                null,
+                closestUsageDate,
+                codesUsableCount
+            )
+        }
     }
 }
 

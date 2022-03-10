@@ -373,6 +373,11 @@
       "id": "card_avantages_petits_budgets",
       "name": "Avantages petits budgets",
       "isEnabled": true
+    },
+    {
+      "id": "card_code_de_reduction",
+      "name": "Code de réduction",
+      "isEnabled": true
     }
   ]
 }

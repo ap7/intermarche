@@ -65,6 +65,7 @@ class AccountAdvantagesViewModel(
     fun prepareAccountAdvantagesInfos() {
         getLoyaltyStatus()
         getVouchers()
+        getDiscountCodes()
     }
 
     private fun updateTiles() {
@@ -86,6 +87,9 @@ class AccountAdvantagesViewModel(
         }
         if (FeatureFlippingConfig.isCardBaEnabled()) {
             listTiles.add(AdvantageTileTypeUI.Vouchers(tilesDataHolder.vouchers))
+        }
+        if (FeatureFlippingConfig.isCardCodeDeReductionEnabled()) {
+            listTiles.add(AdvantageTileTypeUI.DiscountCode(tilesDataHolder.discountCode))
         }
         listAdvantagesTiles.value = listTiles.toList()
     }
@@ -245,6 +249,26 @@ class AccountAdvantagesViewModel(
         return VouchersTileUIData(nbVouchers, date, nbVouchersUsage)
     }
 
+    private fun getDiscountCodes() {
+        compositeDisposable += useCase
+            .getDiscountCodes()
+            .map { voucherDataHolder ->
+                formatVoucherTileInfo(
+                    voucherDataHolder.nbVouchers,
+                    voucherDataHolder.dateEndUsage,
+                    voucherDataHolder.nbVouchersUsage
+                )
+            }
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({ vouchersInfos ->
+                tilesDataHolder.discountCode = vouchersInfos
+                updateTiles()
+            }, {
+                Timber.e("Error while fetching discount codes infos")
+            })
+    }
+
     private fun getStickers() {
         compositeDisposable += stickersUseCase
             .getOperations()
@@ -350,11 +374,13 @@ sealed class AdvantageTileTypeUI {
     class Stickers(var data: StickersInfosUIData? = null) : AdvantageTileTypeUI()
     object CommunityBudget : AdvantageTileTypeUI()
     class Vouchers(var data: VouchersTileUIData? = null) : AdvantageTileTypeUI()
+    class DiscountCode(var data: VouchersTileUIData? = null) : AdvantageTileTypeUI()
     class CustomOffers(var data: CustomOffersInfosUIData? = null) : AdvantageTileTypeUI()
 }
 
 data class AdvantageTiles(
     var stickers: StickersInfosUIData? = null,
     var vouchers: VouchersTileUIData? = null,
+    var discountCode: VouchersTileUIData? = null,
     var customOffers: CustomOffersInfosUIData? = null
 )

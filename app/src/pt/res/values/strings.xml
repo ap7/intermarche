@@ -547,6 +547,11 @@
         <item quantity="one">T_Dont %1$s bon à utiliser avant le %2$s</item>
         <item quantity="other">T_Dont %1$s bons à utiliser avant le %2$s</item>
     </plurals>
+    <string name="advantages_tile_discount_none">T_Mes codes de réduction</string>
+    <plurals name="advantages_tile_discount_number">
+        <item quantity="one">T_%d code de réduction à dépenser</item>
+        <item quantity="other">T_%d codes de réduction à dépenser</item>
+    </plurals>
     <string name="advantages_tiles_custom_offers_none">T_Mes offres personnalisées</string>
     <plurals name="advantages_tiles_custom_offers">
         <item quantity="one">T_%d offre personnalisée</item>

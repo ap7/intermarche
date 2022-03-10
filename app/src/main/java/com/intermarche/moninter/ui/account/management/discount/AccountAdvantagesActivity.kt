@@ -169,6 +169,17 @@ sealed class FidelityActions {
         }
     }
 
+    object DiscountLink : FidelityActions() {
+        override fun action(activity: Activity) {
+            activity.goTo(
+                AccountDiscountsActivityLegacy.createIntent(
+                    activity,
+                    DiscountLegacyFragmentDisplay.Codes
+                )
+            )
+        }
+    }
+
     object CustomOffersLink : FidelityActions() {
         override fun action(activity: Activity) {
             activity.goTo(DownloadableVouchersActivity.createIntent(activity, false))

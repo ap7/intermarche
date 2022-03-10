@@ -66,6 +66,13 @@ fun AdvantagesGridTiles(type: AdvantageTileTypeUI, listenerFidelity: (FidelityAc
                 }
             )
         }
+        is AdvantageTileTypeUI.DiscountCode ->
+            AccountAdvantageTile(
+                discountTile(type),
+                Modifier.clickable {
+                    listenerFidelity.invoke(FidelityActions.DiscountLink)
+                }
+            )
     }
 }
 
@@ -145,6 +152,41 @@ private fun voucherTile(
             title,
             "",
             R.drawable.ic_tile_vouchers
+        )
+    }
+}
+
+@Composable
+private fun discountTile(
+    type: AdvantageTileTypeUI.DiscountCode
+): AccountTileData {
+    val nbVouchers = type.data?.nbVouchers ?: 0
+    val title = if (nbVouchers > 0) quantityStringResource(
+        R.plurals.advantages_tile_discount_number,
+        nbVouchers,
+        nbVouchers
+    ) else stringResource(id = R.string.advantages_tile_discount_none)
+    return type.data?.let {
+        val subTitle = if (it.endDateClosestVoucher.isNotBlank()) {
+            quantityStringResource(
+                R.plurals.advantages_tiles_voucher_use_before,
+                it.endDateVoucherQuantity,
+                it.endDateVoucherQuantity,
+                it.endDateClosestVoucher
+            )
+        } else {
+            ""
+        }
+        AccountTileData(
+            title,
+            subTitle,
+            R.drawable.ic_tile_discount
+        )
+    } ?: run {
+        AccountTileData(
+            title,
+            "",
+            R.drawable.ic_tile_discount
         )
     }
 }

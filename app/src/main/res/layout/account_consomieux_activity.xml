@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
@@ -24,7 +25,7 @@
 
         </com.google.android.material.appbar.AppBarLayout>
 
-        <androidx.core.widget.NestedScrollView xmlns:tools="http://schemas.android.com/tools"
+        <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
@@ -174,5 +175,24 @@
                 </LinearLayout>
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
+
+        <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+            android:id="@+id/fab_usabilla_button"
+            android:layout_width="wrap_content"
+            app:backgroundTint="@color/red"
+            android:text="@string/usabilla_button_title"
+            android:visibility="gone"
+            android:textColor="@color/white"
+            android:textAllCaps="false"
+            android:fontFamily="@font/opensans_bold"
+            android:layout_gravity="end|bottom"
+            android:layout_margin="@dimen/value_8dp"
+            android:gravity="center"
+            android:paddingStart="@dimen/value_16dp"
+            android:paddingEnd="@dimen/value_16dp"
+            app:strokeColor="@color/white"
+            app:strokeWidth="@dimen/value_1dp"
+            android:layout_height="wrap_content"
+            tools:visibility="visible" />
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

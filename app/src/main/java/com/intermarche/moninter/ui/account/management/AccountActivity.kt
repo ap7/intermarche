@@ -4,6 +4,8 @@ import android.content.Context
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
+import android.widget.TextView
 import androidx.activity.viewModels
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.BuildConfig
@@ -12,7 +14,6 @@ import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.USABILLA_FORM_ID_SES_SURVEY
 import com.intermarche.moninter.ui.BottomNavBarHelper
 import com.intermarche.moninter.ui.NavigableActivity
@@ -32,7 +33,6 @@ import com.usabilla.sdk.ubform.sdk.entity.FeedbackResult
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
-import kotlinx.android.synthetic.main.account_activity.*
 import timber.log.Timber
 
 @Suppress("TooManyFunctions")
@@ -75,28 +75,22 @@ class AccountActivity :
     private val consentManager: ConsentManagementCenter by lazy {
         ConsentManagementCenter(hostActivity = this)
     }
+    private lateinit var toolbarNotification: View
+    private lateinit var toolbarNotificationCount: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        if (FeatureFlippingConfig.isChatbotEnabled()) {
-            messenger?.show(true)
-            messenger?.setOnClickListener {
-                tagManager.tagEvent(
-                    getString(R.string.interaction_start_chatbot),
-                    eventLabel = null
-                )
-                tagManager.setStartTimeChatBot()
-                openMessenger()
-            }
-        }
         openOrdersActivityAfterSignIn = intent.getBooleanExtra(EXTRA_OPEN_ORDER_AFTER_SIGNIN, false)
-        loadUsabilla(USABILLA_FORM_ID_SES_SURVEY, getString(R.string.usabilla_button_title))
+        usabillaButton = findViewById(R.id.fab_usabilla_button)
+        toolbarNotification = findViewById(R.id.toolbar_notification)
+        toolbarNotificationCount = findViewById(R.id.toolbar_notification_count)
+        loadUsabilla(USABILLA_FORM_ID_SES_SURVEY)
     }
 
     override fun onUsabillaFormClosed(feedbackResult: FeedbackResult?) {
         super.onUsabillaFormClosed(feedbackResult)
-        loadUsabilla(USABILLA_FORM_ID_SES_SURVEY, getString(R.string.usabilla_button_title))
+        loadUsabilla(USABILLA_FORM_ID_SES_SURVEY)
     }
 
     override fun onResume() {
@@ -133,12 +127,12 @@ class AccountActivity :
         val unreadNotificationCount = notificationRepository.getAvailableNotifications()
             .count { it.isUnread }
         if (unreadNotificationCount == 0) {
-            toolbar_notification_count.go()
+            toolbarNotificationCount.go()
         } else {
-            toolbar_notification_count.show()
-            toolbar_notification_count.wording = unreadNotificationCount.toString()
+            toolbarNotificationCount.show()
+            toolbarNotificationCount.wording = unreadNotificationCount.toString()
         }
-        toolbar_notification.setOnClickListener {
+        toolbarNotification.setOnClickListener {
             goTo(NotificationCenterActivity.createIntent(this))
         }
     }

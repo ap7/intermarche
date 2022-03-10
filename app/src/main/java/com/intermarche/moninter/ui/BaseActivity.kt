@@ -27,19 +27,18 @@ import android.view.View
 import android.view.ViewGroup.LayoutParams
 import android.view.inputmethod.InputMethodManager
 import android.widget.FrameLayout
-import android.widget.TextView
 import androidx.annotation.DrawableRes
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.app.BaseContextWrappingDelegate
 import androidx.appcompat.widget.AppCompatImageButton
 import androidx.appcompat.widget.Toolbar
-import androidx.core.content.ContextCompat
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle.State.RESUMED
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.google.android.gms.safetynet.SafetyNet
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
@@ -85,19 +84,15 @@ import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.welcome.WelcomeActivity
 import com.intermarche.moninter.ui.widget.NetworkBaseActivity
-import com.intermarche.moninter.ui.widget.VerticalLayout
 import com.intermarche.moninter.utils.HighlightUtils
 import com.intermarche.moninter.utils.RxErrorHandlerManager
 import com.intermarche.moninter.utils.checkIsUrl
 import com.intermarche.moninter.utils.children
-import com.intermarche.moninter.utils.dpToPx
 import com.intermarche.moninter.utils.getStringResourceId
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.launchSignInFragment
-import com.intermarche.moninter.utils.show
-import com.intermarche.moninter.utils.spToPx
 import com.usabilla.sdk.ubform.UbConstants
 import com.usabilla.sdk.ubform.Usabilla
 import com.usabilla.sdk.ubform.UsabillaFormCallback
@@ -588,7 +583,7 @@ abstract class BaseActivity(
     }
 
     lateinit var rootView: FrameLayout
-    var usabillaButton: TextView? = null
+    var usabillaButton: ExtendedFloatingActionButton? = null
     var containerUsabillaID: Int = R.id.usabilla_frame
     var usabillaFragmentManager = supportFragmentManager
     var onUsabillaFragmentDismissed: (() -> Unit)? = {}
@@ -606,29 +601,11 @@ abstract class BaseActivity(
         }
 
         layoutInflater.inflate(layoutResID, rootView)
-
-        usabillaButton = TextView(this).apply {
-            layoutParams =
-                FrameLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)
-            setBackgroundResource(R.drawable.bg_floating_button)
-            val paddingWidth = dpToPx(15F).toInt()
-            val paddingHeight = dpToPx(10F).toInt()
-            setPadding(paddingWidth, paddingHeight, paddingWidth, paddingHeight)
-            textSize = spToPx(6F)
-            setTextColor(ContextCompat.getColor(this@BaseActivity, R.color.white))
-            go()
-        }
-
         usabillaFrame = FrameLayout(this).apply {
             layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
             id = R.id.usabilla_frame
         }
 
-        rootView.addView(
-            VerticalLayout(this, 100F, 20F).apply {
-                addView(usabillaButton)
-            }
-        )
         rootView.addView(usabillaFrame)
 
         if (FeatureFlippingConfig.isUsabillaIdEnabled() && (application as MonInterApplication).isUsabillaInitialized) {
@@ -658,7 +635,7 @@ abstract class BaseActivity(
         containerUsabillaID = R.id.usabilla_frame
     }
 
-    fun loadUsabilla(formId: String, buttonTitle: String) {
+    fun loadUsabilla(formId: String) {
 
         if (FeatureFlippingConfig.isUsabillaIdEnabled() && (application as MonInterApplication).isUsabillaInitialized) {
             tagManager.tagUsabillaAcccount()
@@ -668,17 +645,17 @@ abstract class BaseActivity(
                     override fun formLoadSuccess(formClient: FormClient) {
                         Timber.i("Usabilla formLoadSuccess")
                         if (!isFinishing) {
-                            usabillaButton?.text = buttonTitle
-                            usabillaButton?.show(true)
                             usabillaFragment = formClient.fragment
-
-                            usabillaButton?.setOnClickListener {
-                                if (!isFinishing) {
-                                    usabillaFragmentManager.beginTransaction().replace(
-                                        containerUsabillaID,
-                                        formClient.fragment,
-                                        USABILLA_FRAME_TAG
-                                    ).commit()
+                            usabillaButton?.apply {
+                                show()
+                                setOnClickListener {
+                                    if (!isFinishing) {
+                                        usabillaFragmentManager.beginTransaction().replace(
+                                            containerUsabillaID,
+                                            formClient.fragment,
+                                            USABILLA_FRAME_TAG
+                                        ).commit()
+                                    }
                                 }
                             }
                         }

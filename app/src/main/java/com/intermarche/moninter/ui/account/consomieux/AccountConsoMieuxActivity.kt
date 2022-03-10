@@ -81,11 +81,9 @@ class AccountConsoMieuxActivity :
     }
 
     private fun loadUsabillaConsomieux() {
+        usabillaButton = bindings.fabUsabillaButton
         if (FeatureFlippingConfig.isIntercalaireConsomieuxEnabled()) {
-            loadUsabilla(
-                USABILLA_FORM_ID_BILANCONSO,
-                getString(R.string.usabilla_button_consomieux_title)
-            )
+            loadUsabilla(USABILLA_FORM_ID_BILANCONSO)
         }
     }
 

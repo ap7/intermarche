@@ -2189,7 +2189,6 @@
     <string name="payment_validation_error_retry">Ocorreu um erro, tente novamente</string>
     <string name="payment_validation_error_drop">Ocorreu um erro</string>
     <string name="usabilla_button_title">Qual a sua opinião?</string>
-    <string name="usabilla_button_consomieux_title">O que acha?</string>
     <string name="usabilla_scan_innit_title">A sua opinião sobre o serviço ConsoMieux</string>
     <string name="usabilla_scan_innit_message">Dedique alguns segundos a partilhar a sua opinião sobre o ConsoMieux, o serviço que lhe permite escolher melhor os seus produtos.</string>
     <string name="usabilla_scan_innit_later">Mais tarde</string>

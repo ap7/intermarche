@@ -59,6 +59,11 @@ class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Ty
         account_help_call_img.setOnClickListener { makeCall() }
         phone.setOnClickListener { makeCall() }
         messenger.setOnClickListener {
+            tagManager.tagEvent(
+                getString(R.string.interaction_start_chatbot),
+                eventLabel = null
+            )
+            tagManager.setStartTimeChatBot()
             openMessenger()
         }
         form.setOnClickListener {

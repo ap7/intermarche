@@ -54,15 +54,22 @@
         android:layout_height="match_parent"
         app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/messenger"
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fab_usabilla_button"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end"
-        android:layout_margin="@dimen/value_16dp"
-        android:src="@drawable/ic_bulle"
-        android:visibility="gone"
         app:backgroundTint="@color/red"
-        app:maxImageSize="36dp"
+        android:text="@string/usabilla_button_title"
+        android:visibility="gone"
+        android:textColor="@color/white"
+        android:textAllCaps="false"
+        android:fontFamily="@font/opensans_bold"
+        android:layout_gravity="end|bottom"
+        android:layout_margin="@dimen/value_8dp"
+        android:gravity="center"
+        android:paddingStart="@dimen/value_16dp"
+        android:paddingEnd="@dimen/value_16dp"
+        app:strokeColor="@color/white"
+        app:strokeWidth="@dimen/value_1dp"
+        android:layout_height="wrap_content"
         tools:visibility="visible" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

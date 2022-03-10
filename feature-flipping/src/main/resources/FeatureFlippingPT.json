@@ -43,12 +43,6 @@
       "isEnabled": false
     },
     {
-      "id": "chatbot",
-      "name": "Chatbot",
-      "description": "",
-      "isEnabled": true
-    },
-    {
       "id": "consomieux_account",
       "name": "Conso Mieux v2",
       "description": "",

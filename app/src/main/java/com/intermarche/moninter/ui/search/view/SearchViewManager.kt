@@ -38,7 +38,7 @@ class SearchViewManager(
     private val firstSubmit: Boolean = true,
     isUserConnected: Boolean,
     tagContext: TagContext,
-    tagManager: TagManager,
+    private val tagManager: TagManager,
     luckyCartClickListener: ProductListAdapter.LuckyCartClickListener?
 ) {
 
@@ -175,7 +175,12 @@ class SearchViewManager(
                 fabAllResult.setContent {
                     FabMiddleScreenButton(
                         onClick = {
-                            if (!searchView.query.isNullOrBlank()) {
+                            val currentQuery = searchView.query.toString()
+                            if (currentQuery.isNotBlank()) {
+                                tagManager.tagEvent(
+                                    appellant = TagContext.INTERACTION_BUTTON_SEE_ALL_RESULT_SEARCH,
+                                    eventLabel = query
+                                )
                                 setQuery(searchView.query.toString())
                             }
                         },

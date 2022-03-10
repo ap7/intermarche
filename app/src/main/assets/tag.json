@@ -13734,6 +13734,78 @@
       }
     },
     {
+      "technicalName": "interaction_more_menu_mon_compte",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "more menu"
+          },
+          {
+            "key": "event_action",
+            "value": "mon compte"
+          },
+          {
+            "key": "event_label",
+            "value": "%more_menu_category%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_sous_rubrique_mon_compte",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "compte"
+          },
+          {
+            "key": "event_action",
+            "value": "sous_menu"
+          },
+          {
+            "key": "event_label",
+            "value": "%heading_name%::%under_heading_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_rubrique_mon_compte",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "compte"
+          },
+          {
+            "key": "event_action",
+            "value": "menu"
+          },
+          {
+            "key": "event_label",
+            "value": "%heading_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
       "technicalName": "interaction_shopping_minute_sections",
       "value": {
         "type": "generic",
@@ -13821,6 +13893,102 @@
           {
             "key": "event_label",
             "value": "%page_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_checkout_next",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "checkout"
+          },
+          {
+            "key": "event_action",
+            "value": "validation step"
+          },
+          {
+            "key": "event_label",
+            "value": "%page_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "optin_filtre_produit_itm",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "recherche produit"
+          },
+          {
+            "key": "event_action",
+            "value": "optin filtre produit ITM"
+          },
+          {
+            "key": "event_label",
+            "value": "%page_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "optout_filtre_produit_itm",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "recherche produit"
+          },
+          {
+            "key": "event_action",
+            "value": "optout filtre produit ITM"
+          },
+          {
+            "key": "event_label",
+            "value": "%page_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_button_see_all_result_search",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "recherche produit"
+          },
+          {
+            "key": "event_action",
+            "value": "clic voir tous les produits"
+          },
+          {
+            "key": "event_label",
+            "value": "%search_keyword%"
           },
           {
             "key": "event_screen",

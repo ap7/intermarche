@@ -587,6 +587,8 @@ class TagContext(
         const val PRODUCT_SCORE_INNIT_BAD_LEVEL_NUTRITION_DIMENSION = "dimension121"
         const val PRODUCT_SEARCH_KEYWORD = "dimension122"
         const val PRODUCT_SEARCH_POSITION = "dimension123"
+        const val INTERACTION_BUTTON_SEE_ALL_RESULT_SEARCH =
+            "interaction_button_see_all_result_search"
     }
 }
 

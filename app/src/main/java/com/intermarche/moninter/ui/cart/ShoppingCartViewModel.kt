@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.cart
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.CommonConflictFoundException
@@ -40,6 +41,7 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.utils.FourUple
@@ -59,6 +61,7 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
@@ -121,7 +124,9 @@ class ShoppingCartViewModel(
             exceededItems = shoppingCart.popExceededQuantities(),
             totalProductsCount = shoppingCart.getTotalItemsCount(),
             totalPrice = shoppingCart.getTotalCartsPrice(),
-            savings = shoppingCart.lastGlobalCartValorisation?.totalDiscount
+            savings = shoppingCart.lastGlobalCartValorisation?.totalDiscount,
+            cartsCount = shoppingCart.getSellerCount(),
+            showNewLayout = FeatureFlippingConfig.isOptimCtaPanierEnabled()
         )
 
         if (shoppingCart.countUniqueMkp > 0) {
@@ -306,6 +311,8 @@ class ShoppingCartViewModel(
         onDeleted: (List<Pair<Product, Int>>) -> Unit,
         onDeletedFail: () -> Unit
     ) {
+        _state.update { it.copy(loading = true) }
+
         val unAvailable = shoppingCart.getItems(ITM).filter { !it.product.isAvailable }
         val undoRemove = unAvailable
             .map {
@@ -315,6 +322,7 @@ class ShoppingCartViewModel(
             items = unAvailable,
             observer = object : CompletableObserver {
                 override fun onComplete() {
+                    _state.update { it.copy(loading = false) }
                     onDeleted(undoRemove)
                 }
 
@@ -323,6 +331,7 @@ class ShoppingCartViewModel(
 
                 override fun onError(e: Throwable) {
                     Timber.e(e)
+                    _state.update { it.copy(loading = false) }
                     onDeletedFail()
                 }
             }
@@ -419,6 +428,8 @@ class ShoppingCartViewModel(
                 deliveries = it
                 it
             }
+            .doOnSubscribe { startLoading() }
+            .doFinally { stopLoading() }
     }
 
     fun getCartRecommendation(): Single<List<Product>> {
@@ -434,6 +445,22 @@ class ShoppingCartViewModel(
 
     fun saveStartCheckoutTime() {
         userProfile.saveTimeStartTunnel(System.currentTimeMillis())
+    }
+
+    fun startLoading() {
+        _state.update { it.copy(loading = true) }
+    }
+    fun stopLoading() {
+        _state.update { it.copy(loading = false) }
+    }
+    fun setRecommendationFooterAction(recommendationScreen: Boolean) {
+        _state.update {
+            it.copy(
+                footerActionLabel = if (recommendationScreen)
+                    R.string.cart_recommendation_cta
+                else R.string.next
+            )
+        }
     }
 
     interface Listener : ShoppingCartAnimationsListener

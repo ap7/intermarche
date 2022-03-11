@@ -25,8 +25,10 @@ import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
 import com.intermarche.moninter.domain.checkout.OrderResponse.OrderStatus.SENT_BO
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
+import com.intermarche.moninter.ui.cart.view.CheckoutFooter
 import com.intermarche.moninter.ui.cart.view.ShoppingCartStockChangedDialogFragment
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
@@ -146,6 +148,16 @@ class PaymentActivity :
             }
         }
 
+        findViewById<ComposeView>(R.id.footer)?.setContent {
+            MonInterTheme {
+                CheckoutFooter(
+                    cartFooterViewModel = paymentViewModel.footerViewModel,
+                    actionLabelNew = R.string.payment_cta_new,
+                    showNewLayout = FeatureFlippingConfig.isOptimCtaPanierEnabled()
+                )
+            }
+        }
+
         paymentViewModel.sendPaymentViewTagBundle?.let {
             tagManager.sendPaymentView(it.first, it.second, it.third)
         }
@@ -193,6 +205,7 @@ class PaymentActivity :
                         .show(supportFragmentManager, this::class.java.simpleName)
 
                 is SingleEvent.TagPlaceOrder -> {
+                    tagManager.sendCheckoutNext(PaymentActivity::class.java.simpleName)
                     tagGaPayementEvent()
                     tagManager.sendPlaceOrder()
                 }

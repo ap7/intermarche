@@ -8,7 +8,6 @@ import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.widget.CartFooterView
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.toJavaArrayList
 import java.util.Locale
@@ -26,7 +25,6 @@ import org.robolectric.annotation.Config
 class CheckoutConflictViewModelTest {
 
     @Mock lateinit var shoppingCart: ShoppingCart
-    @Mock lateinit var footerCartView: CartFooterView
     private lateinit var resources: AndroidResources
     private val locale = Locale.FRANCE
 
@@ -35,7 +33,7 @@ class CheckoutConflictViewModelTest {
             Deliveries(itmDeliveryMethods = DeliveryMethods(conflict = checkoutConflicts))
         return CheckoutConflictViewModel(
             shoppingCart, resources, locale, deliveries,
-            footerCartView, mock(),
+            mock(),
             tagContext = mock(),
             conflict = checkoutConflicts
         )

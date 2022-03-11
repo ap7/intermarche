@@ -5,10 +5,13 @@ import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ActivityRecapDeliveryDetailsBinding
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.event.EventObserver
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.ui.cart.view.CheckoutFooter
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity.Companion.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE
+import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -45,6 +48,16 @@ class RecapDeliveryDetailsActivity :
         bindings.lifecycleOwner = this
 
         setupActions()
+
+        bindings.recapDeliveryFooter.setContent {
+            MonInterTheme {
+                CheckoutFooter(
+                    cartFooterViewModel = recapDeliveryViewModel.cartFooterViewModel,
+                    actionLabelNew = R.string.common_continue,
+                    showNewLayout = FeatureFlippingConfig.isOptimCtaPanierEnabled()
+                )
+            }
+        }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -66,6 +79,7 @@ class RecapDeliveryDetailsActivity :
     }
 
     fun onNext() {
+        tagManager.sendCheckoutNext(this::class.java.simpleName)
         goTo(RecapAddressActivity.createIntent(this), 1)
     }
 }

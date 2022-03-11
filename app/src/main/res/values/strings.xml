@@ -766,7 +766,9 @@
         Ne remplissez pas le chèque à l\'avance.<br/>]]></string>
 
     <string name="payment_fees">Frais</string>
-    <string name="payment_cta">Payer</string>
+    <string name="payment_cta_legacy">Payer</string>
+    <string name="payment_cta_new">Valider et payer</string>
+
 
     <string name="payment_fidelity_cashback">Solde fidélité utilisé</string>
     <string name="payment_reduction">Mes réductions</string>
@@ -1224,6 +1226,11 @@
     <string name="shopping_cart_error_field_required">Ce champ est obligatoire</string>
     <string name="shopping_cart_number_product">nombre des produits</string>
 
+
+    <plurals name="shopping_cart_validate_cta">
+        <item quantity="one">Valider mon panier (%s)</item>
+        <item quantity="other">Valider mes paniers (%s)</item>
+    </plurals>
     <plurals name="exceededitems_products_count">
         <item quantity="one">1 produit retiré</item>
         <item quantity="other">%d produits retirés</item>

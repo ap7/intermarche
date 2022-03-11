@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.cart.CartUiState
 import com.intermarche.moninter.ui.cart.ConflictItemType
 import com.intermarche.moninter.ui.cart.ConflictItemType.INVALID_ADVANTAGE
 import com.intermarche.moninter.ui.cart.ConflictItemType.NO_STOCK
@@ -24,12 +25,14 @@ import com.intermarche.moninter.ui.cart.UiConflictCartHeaderItem
 import com.intermarche.moninter.ui.cart.UiConflictCartItem
 import com.intermarche.moninter.ui.cart.toUiConflictCartItem
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
-import com.intermarche.moninter.ui.widget.CartFooterView
 import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.Locale
 import kotlin.collections.ArrayList
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 import timber.log.Timber
 
 class CheckoutConflictViewModel(
@@ -37,7 +40,6 @@ class CheckoutConflictViewModel(
     private val androidResources: AndroidResources,
     private val locale: Locale = countryLocale,
     private val deliveries: Deliveries?,
-    private val footerCartView: CartFooterView,
     userSession: UserSession,
     tagContext: TagContext,
     private val conflict: CheckoutConflicts
@@ -46,6 +48,16 @@ class CheckoutConflictViewModel(
     val compositeDisposable: CompositeDisposable = CompositeDisposable()
 
     var unavailableProductsList = MutableLiveData<ArrayList<UiConflictCartHeaderItem>>()
+
+    data class State(
+        val totalProductsCount: Int = 0,
+        val totalPrice: Double = 0.0,
+        val savings: Double? = null,
+        val cartsCount: Int = 0
+    )
+
+    private val _state = MutableStateFlow(CartUiState())
+    val state: StateFlow<CartUiState> = _state
 
     init {
         unavailableProductsList.value = ArrayList()
@@ -85,8 +97,14 @@ class CheckoutConflictViewModel(
             val totalPrice = shoppingCart.getTotalCartsPrice()
             val totalItemsCount = shoppingCart.getTotalItemsCount()
 
-            footerCartView.setTotalProducts(totalItemsCount)
-            footerCartView.setTotalPrice(totalPrice)
+            _state.update {
+                it.copy(
+                    totalProductsCount = totalItemsCount,
+                    totalPrice = totalPrice,
+                    savings = shoppingCart.lastGlobalCartValorisation?.totalDiscount,
+                    cartsCount = shoppingCart.getSellerCount()
+                )
+            }
         }
     }
 
@@ -171,14 +189,12 @@ class CheckoutConflictViewModelFactory(
 
     fun supply(
         deliveries: Deliveries?,
-        footerCartView: CartFooterView,
         tagContext: TagContext,
         conflicts: CheckoutConflicts
     ) = CheckoutConflictViewModel(
         shoppingCart = shoppingCart,
         androidResources = resources,
         locale = locale,
-        footerCartView = footerCartView,
         deliveries = deliveries,
         conflict = conflicts,
         userSession = userSession,

@@ -143,6 +143,9 @@
 
     <string name="interaction_local_producer">interaction_local_producer</string>
 
+    <string name="screen_checkout_timeslot">commandes_creneau</string>
+
+
     <!-- credentials modification -->
     <string name="interaction_change_password">interaction_change_password</string>
     <string name="interaction_change_email">interaction_change_email</string>

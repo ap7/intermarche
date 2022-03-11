@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.snackbar.Snackbar
@@ -20,6 +21,7 @@ import com.intermarche.moninter.ui.cart.view.ShoppingCartView.SellerCartViewData
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_CART
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
+import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.SnackbarType
@@ -28,7 +30,6 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.rxkotlin.plusAssign
-import kotlinx.android.synthetic.main.shopping_cart_activity_v2.shopping_cart_v2_footer
 import kotlinx.android.synthetic.main.shopping_cart_activity_v2.shopping_cart_v2_snackbar_container
 import kotlinx.coroutines.flow.collect
 import timber.log.Timber
@@ -89,8 +90,24 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
             }
         }
 
-        findViewById<ComposeView>(R.id.compose_container).setContent {
-            ShoppingCartScreen(viewModel)
+        findViewById<ComposeView>(R.id.shopping_cart_v2_footer).setContent {
+            MonInterTheme {
+                val state = viewModel.state.collectAsState()
+                ShoppingCartScreen(
+                    state = state.value,
+                    footerAction = {
+                        if (!viewModel.state.value.loading) {
+                            tagManager.sendCheckoutNext(this::class.java.simpleName)
+                            if (recommendationsSet) {
+                                nextStepAfterRecommendation()
+                            } else {
+                                validateUserStatus()
+                            }
+                        }
+                    },
+                    onExceededItemsViewed = viewModel::onExceededItemsViewed
+                )
+            }
         }
     }
 
@@ -126,16 +143,7 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
                 ),
                 EmptyCartView(viewModel.isUserSignedIn, rootView) { manageEmptyCartButtonClick() },
                 NoEcommerceCartView(rootView) { goTo(StoreLocatorActivity.createIntent(this)) },
-                shopping_cart_v2_footer.apply {
-                    setLifecycleOwner(this@ShoppingCartActivity)
-                    setNextText(R.string.op_cart_footer_validate) {
-                        if (recommendationsSet) {
-                            nextStepAfterRecommendation()
-                        } else {
-                            validateUserStatus()
-                        }
-                    }
-                },
+                findViewById(R.id.shopping_cart_v2_footer),
                 onStateChange = {
                     invalidateOptionsMenu()
                 }

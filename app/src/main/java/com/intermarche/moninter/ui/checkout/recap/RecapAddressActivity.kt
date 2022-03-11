@@ -8,10 +8,12 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ActivityRecapAddressBinding
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.event.EventObserver
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
+import com.intermarche.moninter.ui.cart.view.CheckoutFooter
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity.Companion.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
@@ -19,6 +21,7 @@ import com.intermarche.moninter.ui.checkout.recap.RecapAddressRedirections.Finis
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity.Companion.EXTRA_CURRENT_CHOSEN_ADDRESS
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity.Companion.EXTRA_REQUEST_UPDATE
+import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -64,6 +67,16 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
         setupActions()
 
         formValidator.setFormRootView(findViewById(R.id.recap_address_content))
+
+        bindings.recapAddressFooter.setContent {
+            MonInterTheme {
+                CheckoutFooter(
+                    cartFooterViewModel = recapAddressViewModel.cartFooterViewModel,
+                    actionLabelNew = R.string.common_continue,
+                    showNewLayout = FeatureFlippingConfig.isOptimCtaPanierEnabled()
+                )
+            }
+        }
     }
 
     private fun setupActions() {
@@ -101,8 +114,8 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
 
     private fun onNext() {
         if (formValidator.validateForm()) {
-            // Todo: go to next screen
-            goTo(PaymentActivity.Companion.createIntent(this), PAYMENT_REQUEST_CODE)
+            tagManager.sendCheckoutNext(this::class.java.simpleName)
+            goTo(PaymentActivity.createIntent(this), PAYMENT_REQUEST_CODE)
         }
     }
 

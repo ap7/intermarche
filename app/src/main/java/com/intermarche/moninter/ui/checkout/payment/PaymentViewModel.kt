@@ -234,7 +234,7 @@ class PaymentViewModel(
         price = totalCommandUseCase.totalPayable.toLiveData(),
         count = MutableLiveData(totalCommandUseCase.count),
         savings = MutableLiveData(totalCommandUseCase.savings),
-        nextTextId = MutableLiveData(R.string.payment_cta),
+        nextTextId = MutableLiveData(R.string.payment_cta_legacy),
         isValid = MutableLiveData(true),
         isLoading = isLoading,
         clickAction = ::order

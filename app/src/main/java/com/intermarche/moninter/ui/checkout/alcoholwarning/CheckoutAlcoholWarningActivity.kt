@@ -8,11 +8,15 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.CheckoutWarningActivityBinding
 import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.cart.view.CheckoutFooter
+import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.widget.CartFooterViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -58,6 +62,16 @@ class CheckoutAlcoholWarningActivity : BaseActivity(R.layout.checkout_warning_ac
         toolbar?.setNavigationOnClickListener { onBackPressed() }
 
         actViewModel.actionNextActivity.observe(this) { if (it) goToNextStep() }
+
+        bindings.footer.setContent {
+            MonInterTheme {
+                CheckoutFooter(
+                    cartFooterViewModel = actViewModel.footerViewModel,
+                    actionLabelNew = R.string.checkout_warning_footer_next_action,
+                    showNewLayout = FeatureFlippingConfig.isOptimCtaPanierEnabled()
+                )
+            }
+        }
     }
 
     private fun goToNextStep() {
@@ -68,13 +82,15 @@ class CheckoutAlcoholWarningActivity : BaseActivity(R.layout.checkout_warning_ac
             finish()
             return
         }
-
         goTo(nextStep, requestCode = requestCode)
         finish() // Remove this activity from the back stack.
     }
 }
 
-class CheckoutAlcoholWarningViewModel(totalCommandUseCase: TotalCommandUseCase) : ViewModel() {
+class CheckoutAlcoholWarningViewModel(
+    totalCommandUseCase: TotalCommandUseCase,
+    private val tagManager: TagManager
+) : ViewModel() {
     val actionNextActivity = MutableLiveData<Boolean>()
 
     var footerViewModel = CartFooterViewModel(
@@ -87,14 +103,18 @@ class CheckoutAlcoholWarningViewModel(totalCommandUseCase: TotalCommandUseCase) 
         clickAction = ::onClickOk
     )
 
-    fun onClickOk() {
+    private fun onClickOk() {
+        tagManager.sendCheckoutNext(this::class.java.simpleName)
         actionNextActivity.value = true
     }
 }
 
-class CheckoutAlcoholWarningViewModelFactory(private val totalCommandUseCase: TotalCommandUseCase) :
+class CheckoutAlcoholWarningViewModelFactory(
+    private val totalCommandUseCase: TotalCommandUseCase,
+    private val tagManager: TagManager
+) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return CheckoutAlcoholWarningViewModel(totalCommandUseCase) as T
+        return CheckoutAlcoholWarningViewModel(totalCommandUseCase, tagManager) as T
     }
 }

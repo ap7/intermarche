@@ -9,6 +9,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.toLiveData
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.TagManager.PDMData.INTERACTION_CHOOSE_PARTNER_CLICK
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
@@ -24,7 +26,8 @@ import io.reactivex.BackpressureStrategy
 
 class DeliveryServicesProvidersViewModel(
     val chooseDeliveryUseCase: ChooseDeliveryUseCase,
-    totalCommandUseCase: TotalCommandUseCase
+    totalCommandUseCase: TotalCommandUseCase,
+    private val tagManager: TagManager
 ) : ViewModel() {
     private val selectedDeliveryProviderId: MutableLiveData<String> = MutableLiveData()
     val items = MediatorLiveData<List<AutobindedViewModel>>()
@@ -96,6 +99,12 @@ class DeliveryServicesProvidersViewModel(
 
     val nextActivityToDisplay = MutableLiveData<NextActivityType>()
     private fun goToNextActivity() {
+        tagManager.tagEvent(
+            appellant = INTERACTION_CHOOSE_PARTNER_CLICK,
+            eventLabel = chosenPartnerLabel
+        )
+        tagManager.sendCheckoutNext(DeliveryServicesProvidersActivity::class.java.simpleName)
+
         val next: NextActivityType
         if (chooseDeliveryUseCase.hasMkpDeliveries) {
             next = NextActivityType.MKP_PACKAGES_SELLER
@@ -109,9 +118,13 @@ class DeliveryServicesProvidersViewModel(
 
 class DeliveryServicesProvidersViewModelFactory(
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
-    private val totalCommandUseCase: TotalCommandUseCase
+    private val totalCommandUseCase: TotalCommandUseCase,
+    private val tagManager: TagManager
+
 ) {
-    fun supply() = DeliveryServicesProvidersViewModel(chooseDeliveryUseCase, totalCommandUseCase)
+    fun supply() = DeliveryServicesProvidersViewModel(
+        chooseDeliveryUseCase, totalCommandUseCase, tagManager
+    )
 }
 
 class DeliveryServicesProviderItemViewModel(

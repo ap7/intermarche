@@ -97,12 +97,11 @@
 
         </androidx.core.widget.NestedScrollView>
 
-        <include
-            android:id="@+id/include"
-            layout="@layout/cart_footer_view"
+        <androidx.compose.ui.platform.ComposeView
+            android:id="@+id/cart_footer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:viewModel="@{model.cartFooterViewModel}" />
+            />
     </LinearLayout>
 </layout>

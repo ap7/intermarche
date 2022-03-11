@@ -10,11 +10,14 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.MKP_PACKAGE_CHOICE
 import com.intermarche.moninter.databinding.ActivityPackagesBinding
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.ui.cart.view.CheckoutFooter
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity.Companion.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE
 import com.intermarche.moninter.ui.checkout.recap.RecapAddressActivity
 import com.intermarche.moninter.ui.checkout.recap.RecapDeliveryDetailsActivity
+import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
@@ -61,6 +64,16 @@ class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) 
                 }
             }
         )
+
+        binding.cartFooter.setContent {
+            MonInterTheme {
+                CheckoutFooter(
+                    cartFooterViewModel = mainViewModel.cartFooterViewModel,
+                    actionLabelNew = R.string.common_continue,
+                    showNewLayout = FeatureFlippingConfig.isOptimCtaPanierEnabled()
+                )
+            }
+        }
     }
 
     override fun onResume() {

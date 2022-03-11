@@ -1351,6 +1351,27 @@ class TagManager(
         )
     }
 
+    fun sendCheckoutNext(screenTechnicalName: String? = null) {
+        val technicalName = screenTechnicalName
+        val doSend = {
+            val pageName = screenList.firstOrNull {
+                it.technicalName == technicalName
+            }?.name
+
+            tagEvent(
+                INTERACTION_CHECKOUT_NEXT,
+                pageName,
+                pageName
+            )
+        }
+
+        if (!isPdmParsed) {
+            initPDMData().subscribe({ doSend() })
+        } else {
+            doSend()
+        }
+    }
+
     fun sendOrderPurchaseTag(orderPurchaseTag: OrderPurchaseTag, isMkpOrder: Boolean = false) {
         val orderBundle = orderPurchaseTag.toBundlePurchase()
         val purchaseTagName = "purchase"
@@ -1546,6 +1567,8 @@ class TagManager(
         const val SCREEN_QUESTIONNAIRE_100 = "mon_score_innit_fin_parcours"
         const val SCREEN_RECAP_SMART_CONSO_QUESTIONNAIRE_FINISHED_EVENT = "questionnaire_completed"
         const val INTERACT_ALTERNATIVE_PRODUCTS_SECTION_EVENT = "interact_alternative_section"
+        const val INTERACTION_CHECKOUT_NEXT = "interaction_checkout_next"
+        const val INTERACTION_CHOOSE_PARTNER_CLICK = "interaction_choose_partner_click"
     }
 
     enum class GALLERIES_FROM_CALLED {

@@ -43,12 +43,11 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/img_alcohol_1" />
 
-	<include
-		layout="@layout/cart_footer_view"
-		app:viewModel="@{model.footerViewModel}"
-		app:layout_constraintBottom_toBottomOf="parent"
-		android:layout_width="match_parent"
-		android:layout_height="@dimen/value_56dp"
+        <androidx.compose.ui.platform.ComposeView
+            android:id="@+id/footer"
+		    app:layout_constraintBottom_toBottomOf="parent"
+		    android:layout_width="match_parent"
+		    android:layout_height="wrap_content"
 		/>
 </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

@@ -392,7 +392,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
         if (newQuantity == 0) {
             cancellableRemoveFromShoppingCart(product, oldQuantity, offerId)
         } else {
-            shoppingCartView.startLoading()
+            viewModel.startLoading()
             viewModel.updateItemQuantity(
                 product = product,
                 newQuantity = newQuantity,
@@ -400,7 +400,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
                 offerId = offerId,
                 observer = object : CompletableObserver {
                     override fun onComplete() {
-                        shoppingCartView.stopLoading()
+                        viewModel.stopLoading()
                         showStockChangedDialog(viewModel.getStockChanged())
                     }
 
@@ -408,7 +408,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
                     }
 
                     override fun onError(e: Throwable) {
-                        shoppingCartView.stopLoading()
+                        viewModel.stopLoading()
                         Timber.e(e.toString())
                     }
                 }
@@ -504,8 +504,6 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
             }
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
-            .doOnSubscribe { shoppingCartView.startLoading() }
-            .doFinally { shoppingCartView.stopLoading() }
             .subscribe(
                 {
                     resolveNextStep(it.first, it.second)
@@ -533,7 +531,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
 
     private fun resolveNextStep(deliveries: Deliveries, recommendations: List<Product>) {
         if (recommendations.isNotEmpty() && viewModel.getCartSummary(ITM).itemCount > 0) {
-            shoppingCartView.stopLoading()
+            viewModel.stopLoading()
             supportFragmentManager.beginTransaction()
                 .replace(
                     R.id.recommendation_container,
@@ -549,7 +547,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
             toolbar?.setTitle(R.string.cart_recommendation_title)
             recommendationsSet = true
             invalidateOptionsMenu()
-            shoppingCartView.onRecommendationSet()
+            viewModel.setRecommendationFooterAction(true)
         } else {
             val cartSummary = viewModel.getCartSummary(ALL)
             injector.initializeCheckoutComponent(deliveries, cartSummary)
@@ -612,9 +610,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
     }
 
     internal fun onDeleteUnavailableItems() {
-        shoppingCartView.startLoading()
         viewModel.deleteUnavailableItems(onDeleted = { undoRemove ->
-            shoppingCartView.stopLoading()
             displaySnackbar(
                 view = getSnackBarContainer(),
                 message = if (undoRemove.size > 1)
@@ -625,9 +621,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
             ) {
                 viewModel.addListOfProductToCart(undoRemove)
             }
-        }, onDeletedFail = {
-            shoppingCartView.stopLoading()
-        })
+        }, onDeletedFail = {})
     }
 
     private fun startAccountCompletionFlow() {
@@ -753,7 +747,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
                 .remove(it)
                 .commit()
             toolbar?.setTitle(packageManager.getActivityInfo(this.componentName, 0).labelRes)
-            shoppingCartView.onRecommendationUnSet()
+            viewModel.setRecommendationFooterAction(false)
             recommendationsSet = false
             recommendationContainer?.go(true)
             invalidateOptionsMenu()

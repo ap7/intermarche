@@ -306,6 +306,7 @@ class DeliveryMethodsMainViewModel(
             DeliveryMethodsRedirections.RecapAddress
         }
 
+        tagManager.sendCheckoutNext(TagManager.SCREEN_EVENT_CHECKOUT_DRIVE_STEP)
         actionNavigate.pushEvent(next)
     }
 

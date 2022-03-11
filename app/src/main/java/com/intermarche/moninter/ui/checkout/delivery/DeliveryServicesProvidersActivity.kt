@@ -6,12 +6,15 @@ import android.os.Bundle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.PARTNER_CHOICE
 import com.intermarche.moninter.databinding.ActivityDeliverySevicesProvidersActivtiyBinding
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.ui.cart.view.CheckoutFooter
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity.Companion.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE
 import com.intermarche.moninter.ui.checkout.packages.PackagesSellerActivity
 import com.intermarche.moninter.ui.checkout.recap.RecapAddressActivity
 import com.intermarche.moninter.ui.checkout.recap.RecapDeliveryDetailsActivity
+import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -44,6 +47,16 @@ class DeliveryServicesProvidersActivity :
         binding.lifecycleOwner = this
 
         deliveryServicesProvidersViewModel.nextActivityToDisplay.observe(this) { goToNextActivity(it) }
+
+        binding.cartFooter.setContent {
+            MonInterTheme {
+                CheckoutFooter(
+                    cartFooterViewModel = deliveryServicesProvidersViewModel.cartFooterViewModel,
+                    actionLabelNew = R.string.common_continue,
+                    showNewLayout = FeatureFlippingConfig.isOptimCtaPanierEnabled()
+                )
+            }
+        }
     }
 
     override fun onResume() {
@@ -66,11 +79,6 @@ class DeliveryServicesProvidersActivity :
     }
 
     private fun goToNextActivity(type: DeliveryServicesProvidersViewModel.NextActivityType) {
-        tagManager.tagEvent(
-            appellant = getString(R.string.interaction_choose_partner_click),
-            eventLabel = deliveryServicesProvidersViewModel.chosenPartnerLabel
-        )
-
         val intent = when (type) {
             DeliveryServicesProvidersViewModel.NextActivityType.MKP_PACKAGES_SELLER ->
                 PackagesSellerActivity.createIntent(this)

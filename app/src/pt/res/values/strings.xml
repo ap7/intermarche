@@ -746,7 +746,7 @@
   Não preencha o cheque antecipadamente.<br/>]]></string>
 
     <string name="payment_fees">Taxas</string>
-    <string name="payment_cta">Pagar</string>
+    <string name="payment_cta_legacy">Pagar</string>
 
     <string name="payment_fidelity_cashback">Saldo do cartão fidelidade utilizado</string>
     <string name="payment_reduction">Os meus descontos</string>

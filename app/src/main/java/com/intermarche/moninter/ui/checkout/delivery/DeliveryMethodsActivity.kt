@@ -19,6 +19,8 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_CHECKO
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.TUNNEL_STEP_1
 import com.intermarche.moninter.databinding.DeliveryMethodsActivityBinding
 import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.ui.cart.view.CheckoutFooter
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.DeliveryServiceProviders
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.MKPPackagesSeller
@@ -26,6 +28,7 @@ import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections
 import com.intermarche.moninter.ui.checkout.drive24.DeliverySlotsDrive24Fragment
 import com.intermarche.moninter.ui.checkout.packages.PackagesSellerActivity
 import com.intermarche.moninter.ui.checkout.recap.RecapAddressActivity
+import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -109,6 +112,16 @@ class DeliveryMethodsActivity :
                 finish()
             }
         )
+
+        binding.cartFooter.setContent {
+            MonInterTheme {
+                CheckoutFooter(
+                    cartFooterViewModel = mainViewModel.cartFooterViewModel,
+                    actionLabelNew = R.string.common_continue,
+                    showNewLayout = FeatureFlippingConfig.isOptimCtaPanierEnabled()
+                )
+            }
+        }
     }
 
     private fun updateViews(deliveryMethodsViewModel: DeliveryMethodsViewModel) {
@@ -170,21 +183,24 @@ class DeliveryMethodsActivity :
 
     private fun navigate(redirection: DeliveryMethodsRedirections) {
         when (redirection) {
-            is DeliveryServiceProviders ->
+            is DeliveryServiceProviders -> {
                 goTo(
                     DeliveryServicesProvidersActivity.createIntent(this),
                     INSTRUCTIONS_REQUEST_CODE
                 )
+            }
             is MKPPackagesSeller -> {
                 if (redirection.doFinish) {
                     finish()
                     goTo(PackagesSellerActivity.createIntent(this))
                 } else goTo(PackagesSellerActivity.createIntent(this), INSTRUCTIONS_REQUEST_CODE)
             }
-            is RecapAddress -> goTo(
-                RecapAddressActivity.createIntent(this),
-                INSTRUCTIONS_REQUEST_CODE
-            )
+            is RecapAddress -> {
+                goTo(
+                    RecapAddressActivity.createIntent(this),
+                    INSTRUCTIONS_REQUEST_CODE
+                )
+            }
             is DeliveryMethodsRedirections.PopupBag ->
                 OwnBagsDialogFragment.newInstance().show(supportFragmentManager, "alert")
             is DeliveryMethodsRedirections.ClosedShelf -> {

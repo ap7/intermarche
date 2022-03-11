@@ -31,13 +31,12 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/toolbar" />
 
-        <include
+        <androidx.compose.ui.platform.ComposeView
             android:id="@+id/recap_delivery_footer"
-            layout="@layout/cart_footer_view"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:viewModel="@{model.cartFooterViewModel}" />
+            />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

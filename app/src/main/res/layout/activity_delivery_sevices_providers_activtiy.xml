@@ -38,12 +38,10 @@
             android:layout_height="0dp"
             android:layout_weight="1" />
 
-		<include
-			layout="@layout/cart_footer_view"
-			app:viewModel="@{model.cartFooterViewModel}"
+		<androidx.compose.ui.platform.ComposeView
 			android:id="@+id/cart_footer"
 			android:layout_width="match_parent"
-			android:layout_height="@dimen/value_56dp"
+			android:layout_height="wrap_content"
 			android:layout_gravity="bottom"
 			/>
     </LinearLayout>

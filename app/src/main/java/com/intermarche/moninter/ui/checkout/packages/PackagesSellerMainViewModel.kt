@@ -6,6 +6,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication.Companion.resources
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
@@ -18,7 +19,8 @@ import com.intermarche.moninter.utils.toLiveData
 
 class PackagesSellerMainViewModel(
     val chooseDeliveryUseCase: ChooseDeliveryUseCase,
-    val totalCommandUseCase: TotalCommandUseCase
+    val totalCommandUseCase: TotalCommandUseCase,
+    private val tagManager: TagManager
 ) : ViewModel() {
     private val cartSellers = chooseDeliveryUseCase.mkpSellers
 
@@ -92,6 +94,9 @@ class PackagesSellerMainViewModel(
 
     private fun onNextClicked() {
         updateRecapItems()
+
+        tagManager.sendCheckoutNext(PackagesSellerFragment::class.simpleName)
+
         nextRedirection.value = if (currentIndex < (cartSellers.size - 1)) {
             currentIndex++
             NextSellerRedirection(seller = cartSellers.elementAt(currentIndex), isFirst = false)
@@ -118,9 +123,12 @@ class PackagesSellerMainViewModel(
 
 class PackagesSellerMainViewModelFactory(
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
-    private val totalCommandUseCase: TotalCommandUseCase
+    private val totalCommandUseCase: TotalCommandUseCase,
+    private val tagManager: TagManager
 ) : Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return PackagesSellerMainViewModel(chooseDeliveryUseCase, totalCommandUseCase) as T
+        return PackagesSellerMainViewModel(
+            chooseDeliveryUseCase, totalCommandUseCase, tagManager
+        ) as T
     }
 }

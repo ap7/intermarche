@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.checkout.conflicts
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.ItemTouchHelper
@@ -14,11 +15,14 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.UiConflictCartItem
+import com.intermarche.moninter.ui.cart.view.CartFooter
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
+import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.utils.SwipeDismissCallbacks
@@ -106,10 +110,6 @@ class CheckoutConflictActivity :
             viewModel = getViewModel {
                 vmFactory.supply(
                     deliveries = deliveries,
-                    footerCartView = bindings.shoppingCartV2Footer.apply {
-                        setLifecycleOwner(this@CheckoutConflictActivity)
-                        setNextText(R.string.checkout_conflict_validation, ::onNextButtonClick)
-                    },
                     tagContext = tagContext,
                     conflicts = checkoutConflicts
                 )
@@ -171,6 +171,25 @@ class CheckoutConflictActivity :
                         conflictAdapter?.updateData(it)
                 }
             )
+
+            bindings.shoppingCartV2Footer.setContent {
+                val state = viewModel.state.collectAsState()
+                state.value.apply {
+                    MonInterTheme {
+                        CartFooter(
+                            price = totalPrice,
+                            cartsCount = cartsCount,
+                            productCount = totalProductsCount,
+                            savings = savings,
+                            actionLabel = R.string.checkout_conflict_validation,
+                            isLoading = false,
+                            enabled = true,
+                            onClick = ::onNextButtonClick,
+                            showNewLayout = FeatureFlippingConfig.isOptimCtaPanierEnabled()
+                        )
+                    }
+                }
+            }
         } else {
             finish()
         }

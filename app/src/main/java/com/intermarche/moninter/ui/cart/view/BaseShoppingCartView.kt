@@ -10,11 +10,7 @@ abstract class BaseShoppingCartView {
     abstract fun showEmptyState()
     abstract fun showNoEcommerce()
     abstract fun changeState(newState: State)
-    abstract fun startLoading()
-    abstract fun stopLoading()
     abstract fun scrollToProduct(ean13: String)
-    abstract fun onRecommendationSet()
-    abstract fun onRecommendationUnSet()
 
     enum class State { UNDEFINED, NO_ECOMMERCE, EMPTY, FILLED }
 }

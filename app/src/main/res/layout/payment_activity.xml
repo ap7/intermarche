@@ -115,8 +115,10 @@
             android:layout_height="wrap_content"
             app:model="@{viewModel.termsOfService}" />
 
-        <include
-            layout="@layout/cart_footer_view"
-            app:viewModel="@{viewModel.footerViewModel}" />
+        <androidx.compose.ui.platform.ComposeView
+            android:id="@+id/footer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            />
     </LinearLayout>
 </layout>

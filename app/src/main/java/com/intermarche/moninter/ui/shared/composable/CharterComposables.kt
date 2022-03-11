@@ -4,8 +4,10 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Button
+import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.Icon
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Surface
@@ -179,7 +181,8 @@ fun PrimaryButton(
     onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    contentDesc: String = toContentDescription(label = label)
+    contentDesc: String = toContentDescription(label = label),
+    isLoading: Boolean = false
 ) {
     Button(
         onClick = onClick ?: {},
@@ -187,10 +190,18 @@ fun PrimaryButton(
         enabled = enabled,
         elevation = null
     ) {
-        Text(
-            toAnnotatedString(label),
-            modifier = Modifier.semantics { contentDescription = contentDesc }
-        )
+        if (isLoading) {
+            CircularProgressIndicator(
+                modifier = Modifier.size(20.dp),
+                color = ItmColors.white,
+                strokeWidth = 2.dp
+            )
+        } else {
+            Text(
+                toAnnotatedString(label),
+                modifier = Modifier.semantics { contentDescription = contentDesc }
+            )
+        }
     }
 }
 

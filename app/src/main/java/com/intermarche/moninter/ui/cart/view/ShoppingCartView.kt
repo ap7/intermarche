@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.cart.view
 
-import com.intermarche.moninter.R
+import android.view.View
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ui.cart.ShoppingCartAnimationsViewModel
 import com.intermarche.moninter.ui.cart.UiCartBenefits
@@ -9,7 +9,6 @@ import com.intermarche.moninter.ui.cart.view.BaseShoppingCartView.State.EMPTY
 import com.intermarche.moninter.ui.cart.view.BaseShoppingCartView.State.FILLED
 import com.intermarche.moninter.ui.cart.view.BaseShoppingCartView.State.NO_ECOMMERCE
 import com.intermarche.moninter.ui.cart.view.BaseShoppingCartView.State.UNDEFINED
-import com.intermarche.moninter.ui.widget.CartFooterView
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
 
@@ -17,16 +16,16 @@ class ShoppingCartView(
     private val filledView: FilledCartView,
     private val emptyView: EmptyCartView,
     private val noEcommerceView: NoEcommerceCartView,
-    private val footerView: CartFooterView,
+    private val footerView: View,
     private val onStateChange: (State) -> Unit
 ) : BaseShoppingCartView() {
 
     fun setData(
         eCommerceAvailable: Boolean,
         isAlcoholPresent: Boolean,
-        shopppingCartViewData: List<SellerCartViewData>
+        shoppingCartViewData: List<SellerCartViewData>
     ) {
-        updateViews(eCommerceAvailable, isAlcoholPresent, shopppingCartViewData)
+        updateViews(eCommerceAvailable, isAlcoholPresent, shoppingCartViewData)
     }
 
     private fun updateViews(
@@ -50,16 +49,6 @@ class ShoppingCartView(
         }
 
         filledView.setData(isAlcoholPresent, sellerCartDataList)
-
-        val itemCount = sellerCartDataList.flatMap { it.uiShoppingCart.items }.count()
-        val totalEco = sellerCartDataList.map { it.uiBenefit?.totalDiscountSource ?: 0.0 }.sum()
-        val totalPrice = sellerCartDataList.map { it.uiShoppingCart.totalPrice }.sum()
-
-        footerView.setTotalProducts(itemCount)
-
-        footerView.setTotalPrice(totalPrice)
-
-        footerView.setEconomies(totalEco)
     }
 
     override fun showShoppingCartContent() {
@@ -90,24 +79,8 @@ class ShoppingCartView(
         }
     }
 
-    override fun startLoading() {
-        footerView.setLoading(true)
-    }
-
-    override fun stopLoading() {
-        footerView.setLoading(false)
-    }
-
     override fun scrollToProduct(ean13: String) {
         filledView.scrollToProduct(ean13)
-    }
-
-    override fun onRecommendationSet() {
-        footerView.setNextText(R.string.cart_recommendation_cta)
-    }
-
-    override fun onRecommendationUnSet() {
-        footerView.setNextText(R.string.next)
     }
 
     data class SellerCartViewData(

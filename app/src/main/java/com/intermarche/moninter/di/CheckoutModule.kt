@@ -74,8 +74,9 @@ class CheckoutModule {
     @Provides
     @CheckoutScope
     fun provideCheckoutAlcoholWarningViewModelFactory(
-        totalCommandUseCase: TotalCommandUseCase
-    ) = CheckoutAlcoholWarningViewModelFactory(totalCommandUseCase)
+        totalCommandUseCase: TotalCommandUseCase,
+        tagManager: TagManager
+    ) = CheckoutAlcoholWarningViewModelFactory(totalCommandUseCase, tagManager)
 
     @Provides
     @CheckoutScope
@@ -112,20 +113,24 @@ class CheckoutModule {
     @CheckoutScope
     fun provideDeliveryServicesProvidersViewModelFactory(
         chooseDeliveryUseCase: ChooseDeliveryUseCase,
-        totalCommandUseCase: TotalCommandUseCase
+        totalCommandUseCase: TotalCommandUseCase,
+        tagManager: TagManager
     ) = DeliveryServicesProvidersViewModelFactory(
         chooseDeliveryUseCase = chooseDeliveryUseCase,
-        totalCommandUseCase = totalCommandUseCase
+        totalCommandUseCase = totalCommandUseCase,
+        tagManager = tagManager
     )
 
     @Provides
     @CheckoutScope
     fun providePackagesSellerMainViewModelFactory(
         chooseDeliveryUseCase: ChooseDeliveryUseCase,
-        totalCommandUseCase: TotalCommandUseCase
+        totalCommandUseCase: TotalCommandUseCase,
+        tagManager: TagManager
     ) = PackagesSellerMainViewModelFactory(
         chooseDeliveryUseCase = chooseDeliveryUseCase,
-        totalCommandUseCase = totalCommandUseCase
+        totalCommandUseCase = totalCommandUseCase,
+        tagManager = tagManager
     )
 
     @Provides

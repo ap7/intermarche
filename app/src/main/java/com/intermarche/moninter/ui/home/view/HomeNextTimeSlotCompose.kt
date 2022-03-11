@@ -282,21 +282,34 @@ private fun NextLADTimeSlotRow(ladTimeSlot: NextTimeSlot) {
     }
 }
 
+@Suppress("ComplexMethod")
 @Composable
 private fun FreeDelivery(timeSlot: NextTimeSlot?, modifier: Modifier = Modifier) {
     timeSlot?.apply {
-        freeDeliveryThresholdAmount?.let {
-            val threshold = PriceFormatter.itmPriceFormat(price = it, fractionDigits = 0)
+        freeDeliveryThresholdAmount?.let { thresholdAmount ->
+            val threshold = PriceFormatter.itmPriceFormat(price = thresholdAmount, fractionDigits = 0)
+            val hasTreshold = thresholdAmount > 0.0
             val res = when {
-                firstOrderFreeDelivery == true ->
+                firstOrderFreeDelivery && hasTreshold ->
+                    R.string.home_store_free_delivery_first_order_cart_threshold
+                firstOrderFreeDelivery ->
                     R.string.home_store_free_delivery_first_order
-                existExtraCost == true && existIncreasedPricing == true ->
+                existExtraCost && existIncreasedPricing && hasTreshold ->
+                    R.string.home_store_free_delivery_extra_costs_depend_timeslot_cart_threshold
+                existExtraCost && existIncreasedPricing ->
                     R.string.home_store_free_delivery_extra_costs_depend_timeslot
-                existExtraCost == true ->
+                existExtraCost && hasTreshold ->
+                    R.string.home_store_free_delivery_extra_costs_cart_threshold
+                existExtraCost ->
                     R.string.home_store_free_delivery_extra_costs
-                existIncreasedPricing == true ->
+                existIncreasedPricing && hasTreshold ->
+                    R.string.home_store_free_delivery_depend_timeslot_cart_threshold
+                existIncreasedPricing ->
                     R.string.home_store_free_delivery_depend_timeslot
-                else -> R.string.home_store_free_delivery
+                hasTreshold ->
+                    R.string.home_store_free_delivery_cart_threshold
+                else ->
+                    R.string.home_store_free_delivery
             }
 
             Text(

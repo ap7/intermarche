@@ -399,11 +399,16 @@
     <string name="home_store_selected_not_found">Aucun magasin n\'est sélectionné</string>
     <string name="home_store_menu_change">Changer de magasin</string>
     <string name="home_store_menu_time_slots">Voir les créneaux</string>
-    <string name="home_store_free_delivery_first_order"><![CDATA[<font color="#E2001A"><b>Livraison offerte</b></font> sur votre 1re commande dès %s d’achats]]></string>
-    <string name="home_store_free_delivery"><![CDATA[<font color="#E2001A"><b>Livraison offerte</b></font> dès %s d’achats]]></string>
-    <string name="home_store_free_delivery_extra_costs"><![CDATA[<font color="#E2001A"><b>Livraison offerte</b></font> dès %s d’achats, hors surcoûts éventuels]]></string>
-    <string name="home_store_free_delivery_depend_timeslot"><![CDATA[<font color="#E2001A"><b>Livraison offerte</b></font> dès %s d’achats et selon les créneaux disponibles]]></string>
-    <string name="home_store_free_delivery_extra_costs_depend_timeslot"><![CDATA[<font color="#E2001A"><b>Livraison offerte</b></font> dès %s d’achats, hors surcoûts éventuels et selon les créneaux disponibles]]></string>
+    <string name="home_store_free_delivery_first_order"><![CDATA[<font color="#E2001A"><b>Livraison offerte</b></font> sur votre 1re commande, hors produits partenaires]]></string>
+    <string name="home_store_free_delivery_first_order_cart_threshold"><![CDATA[<font color="#E2001A"><b>Livraison offerte</b></font> sur votre 1re commande dès %s d’achats, hors produits partenaires]]></string>
+    <string name="home_store_free_delivery_cart_threshold"><![CDATA[<font color="#E2001A"><b>Livraison offerte</b></font> dès %s d’achats, hors produits partenaires]]></string>
+    <string name="home_store_free_delivery_extra_costs_cart_threshold"><![CDATA[<font color="#E2001A"><b>Livraison offerte</b></font> dès %s d’achats, hors produits partenaires, hors surcoûts éventuels]]></string>
+    <string name="home_store_free_delivery_depend_timeslot_cart_threshold"><![CDATA[<font color="#E2001A"><b>Livraison offerte</b></font> dès %s d’achats, hors produits partenaires et selon les créneaux disponibles]]></string>
+    <string name="home_store_free_delivery_extra_costs_depend_timeslot_cart_threshold"><![CDATA[<font color="#E2001A"><b>Livraison offerte</b></font> dès %s d’achats, hors produits partenaires, hors surcoûts éventuels et selon les créneaux disponibles]]></string>
+    <string name="home_store_free_delivery"><![CDATA[<font color="#E2001A"><b>Livraison offerte</b></font> hors produits partenaires]]></string>
+    <string name="home_store_free_delivery_extra_costs"><![CDATA[<font color="#E2001A"><b>Livraison offerte</b></font> hors produits partenaires, hors surcoûts éventuels]]></string>
+    <string name="home_store_free_delivery_depend_timeslot"><![CDATA[<font color="#E2001A"><b>Livraison offerte</b></font> hors produits partenaires, selon les créneaux disponibles]]></string>
+    <string name="home_store_free_delivery_extra_costs_depend_timeslot"><![CDATA[<font color="#E2001A"><b>Livraison offerte</b></font> hors produits partenaires, hors surcoûts éventuels et selon les créneaux disponibles]]></string>
 
     <string name="home_shops_error">Nous sommes désolés, nous n\'avons pas pu afficher l\'information.</string>
     <string name="home_shops_error_retry">@string/retry</string>
@@ -1197,7 +1202,7 @@
     <string name="shopping_cart_payment_online_message">Paiement en ligne uniquement</string>
     <string name="shopping_cart_substion_enable_message">L’ensemble des produits éligibles au service de remplacement sont sélectionnés par défaut.</string>
 
-    <string name="shopping_cart_freeshipping_message">Plus que %s d’achats pour profiter de la livraison offerte.</string>
+    <string name="shopping_cart_freeshipping_message">Plus que %s d’achats pour profiter de la livraison offerte, hors produits partenaires.</string>
     <string name="dialog_products_limitation_title">Pas si vite !</string>
     <string name="dialog_products_limitation_description">En ajoutant cet article, vous dépassez le nombre maximum autorisé de produits (244). Veuillez retirer un article de votre panier pour l\'ajouter.</string>
     <string name="dialog_products_limitation_description_with_products_to_delete_number">Votre panier dépasse le nombre maximum autorisé de produits (244). Vous devez retirer %d produits de votre panier pour passer commande.</string>

@@ -87,7 +87,7 @@ fun ThreadJson.toDiscussion() =
         topic = topic.toTopic(),
         messages = messages?.map { it.toMessage() } ?: emptyList(),
         creationDate = creationDate.parseInstantDate(),
-        lastUpdateDate = creationDate.parseInstantDate()
+        lastUpdateDate = lastUpdateDate.parseInstantDate()
     )
 
 fun MessageResponse.toListDiscussion(): List<Discussion> =

@@ -103,7 +103,7 @@ class BilanConsoProductByScoreActivity :
                             cellProductModel.product,
                             null, null,
                             null, null,
-                            "", null
+                            ""
                         )
                     )
                 }

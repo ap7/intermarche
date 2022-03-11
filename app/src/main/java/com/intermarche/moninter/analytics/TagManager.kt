@@ -4,9 +4,6 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.os.Bundle
-import com.criteo.storetailsdk.view.StoFormatOptionType
-import com.criteo.storetailsdk.view.managing.StoPageType
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
@@ -60,12 +57,10 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate.ECOM
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate.INTERACTION
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate.SCREEN
-import com.intermarche.moninter.ui.shared.views.product.getProductIdStoTracker
 import com.intermarche.moninter.utils.toJavaArrayList
 import com.usabilla.sdk.ubform.Usabilla
 import io.reactivex.Observable
@@ -78,7 +73,6 @@ class TagManager(
     private val tagLooper: TagLooper,
     private val batchTagManager: BatchTagManager,
     private val dynatraceTagManager: DynatraceTagManager,
-    val criteoSdkManager: CriteoSdkManager,
     private val adjustTagManager: AdjustTagManager,
     private val contentSquareTagManager: ContentSquareTagManager,
     private val isDynatraceEnabled: Boolean,
@@ -338,7 +332,6 @@ class TagManager(
                 itmOrderId
             )
         }
-        criteoSdkManager.trackOrderConfirmation(orderId)
         if (items.isNotEmpty()) {
             sendOrderFloodlight(orderId, totalPrice = itmOrderValue, items)
         }
@@ -1412,65 +1405,6 @@ class TagManager(
                 fireBaseTagManager.sendEcomTag(EComTag(name = name, eComBundle = orderBundle))
             }
         }
-    }
-
-    fun trackScreenCriteo(
-        stoPageType: StoPageType,
-        availableProducts: Int = 0,
-        univers: String? = null,
-        shelf: String? = null,
-        family: String? = null,
-        product: Product? = null
-    ) {
-        criteoSdkManager.trackScreen(
-            stoPageType,
-            availableProducts,
-            univers,
-            shelf,
-            family,
-            product
-        )
-    }
-
-    fun sendProductAddBasketCriteo(product: Product, stoFormat: StoFormat?, quantity: Int) {
-        val productId = product.getProductIdStoTracker()
-        if (stoFormat != null) {
-            criteoSdkManager.sendBasket(productId, stoFormat, quantity)
-        } else {
-            criteoSdkManager.sendNativeBasket(productId, product.label)
-        }
-    }
-
-    fun sendOpenProductCriteo(product: Product, stoFormat: StoFormat?) {
-        val productId = product.getProductIdStoTracker()
-        if (stoFormat != null) {
-            criteoSdkManager.openProductPage(stoFormat, productId)
-        } else {
-            criteoSdkManager.openNativeProductPage(productId, product.label)
-        }
-    }
-
-    fun sendAddToListCriteo(stoFormat: StoFormat?, product: Product) {
-        if (stoFormat != null) {
-            criteoSdkManager.addToList(stoFormat, product.getProductIdStoTracker())
-        }
-    }
-
-    fun sendStoFormatBind(stoFormat: StoFormat, availability: Int, nodisplay: Boolean = false) {
-        criteoSdkManager.onBindStoFormatTags(
-            stoFormat = stoFormat,
-            availability = availability,
-            nodisplay = nodisplay
-        )
-    }
-
-    fun sendOpenOptionTagCriteo(stoFormat: StoFormat, stoFormatOptionType: StoFormatOptionType) {
-        criteoSdkManager.openOptionTag(stoFormat, stoFormatOptionType)
-    }
-
-    fun sendBrowseTagCriteo(stoFormat: StoFormat, product: Product) {
-        val productId = product.getProductIdStoTracker()
-        criteoSdkManager.browseTag(stoFormat = stoFormat, productId = productId)
     }
 
     fun sendQuestionnaireFinished() {

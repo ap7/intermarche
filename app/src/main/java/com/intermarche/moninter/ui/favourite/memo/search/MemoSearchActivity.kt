@@ -6,7 +6,6 @@ import android.os.Bundle
 import android.view.ViewGroup
 import androidx.activity.viewModels
 import androidx.viewpager.widget.ViewPager
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.google.android.material.tabs.TabLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ActivityMemoSearchBinding
@@ -59,8 +58,7 @@ class MemoSearchActivity :
 
     override fun onShowDetails(
         productItemViewModel: ProductItemViewModel,
-        view: ViewGroup,
-        stoFormat: StoFormat?
+        view: ViewGroup
     ) {
         val product = productItemViewModel.cellModel.product
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view)
@@ -79,8 +77,8 @@ class MemoSearchActivity :
                 product,
                 OpenedFrom.FROM_SEARCH,
 
-                quantityTextInitial = if (productItemViewModel.isProductInCart.get()) productItemViewModel.quantityLabel.get() else "",
-                stoFormat = stoFormat
+                quantityTextInitial = if (productItemViewModel.isProductInCart.get())
+                    productItemViewModel.quantityLabel.get() else ""
             ),
             activityOptions.toBundle()
         )

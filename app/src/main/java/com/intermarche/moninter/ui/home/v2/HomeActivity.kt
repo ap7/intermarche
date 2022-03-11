@@ -14,9 +14,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.batch.android.Batch
 import com.bumptech.glide.Glide
-import com.criteo.storetailsdk.extras.StoFormatsListener
-import com.criteo.storetailsdk.view.managing.StoPageType.StoHomePage
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagContext
@@ -34,7 +31,6 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.ShortcutFactory
 import com.intermarche.moninter.system.event.EmptyEventObserver
 import com.intermarche.moninter.system.event.EventObserver
@@ -45,7 +41,6 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel.Listener
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.addToShoppingCartList
-import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
@@ -79,7 +74,6 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.openRedirectCriteo
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.Calendar
@@ -98,7 +92,6 @@ class HomeActivity :
     ),
     Listener,
     HomeGalleryViewModel.Listener,
-    StoFormatsListener,
     QuantityPickerDialog.OnDialogInteractionListener,
     ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback {
 
@@ -109,18 +102,6 @@ class HomeActivity :
         offerId: String?,
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
-    }
-
-    override fun onStoFormatsReceived(formats: MutableList<StoFormat>?, identifier: String?) {
-        if (FeatureFlippingConfig.isCriteoEnabled()) {
-            formats?.forEach {
-                Timber.e(it.toString())
-            }
-        }
-    }
-
-    override fun onStoFailure(message: String?, identifier: String?) {
-        Timber.e(message.toString())
     }
 
     companion object {
@@ -158,9 +139,6 @@ class HomeActivity :
 
     @Inject
     lateinit var homeCustomisationViewModelFactory: HomeCustomisationViewModelFactory
-
-    @Inject
-    lateinit var stoFormatViewModelFactory: StoFormatViewModelFactory
     private lateinit var homeCustomisationViewModel: HomeCustomisationViewModel
     override val bindings by bind<HomeActivityBinding>(R.id.cl_root_content)
 
@@ -178,7 +156,6 @@ class HomeActivity :
 
         lifecycle.addObserver(viewModel)
         bindings.model = viewModel
-        lifecycle.addObserver(viewModel.flagshipViewModel)
         lifecycle.addObserver(viewModel.homeGalleries)
         bindings.lifecycleOwner = this
         viewModel.goToUrl.observe(
@@ -212,34 +189,19 @@ class HomeActivity :
                 tagManager.sendShowProspectus(uiHomeProspectus.homeProspectus, position)
             }
         )
-
-        viewModel.goToADOption.observe(
-            this,
-            Observer {
-                val optionValue = it.first
-                val stoFormatOptionType = it.second
-                openRedirectCriteo(optionValue, stoFormatOptionType)
-            }
-        )
         viewModel.onAddToShoppingList.observe(this) { product ->
             addToShoppingCartList(product)
         }
 
         viewModel.onAddToShoppingCart.observe(this) {
             val model = it.first
-            val stoFormat = it.second
-            val isInCart = it.third
+            val isInCart = it.second
             if (!isInCart) {
                 addToShoppingCart(
                     model.product,
                     tagManager = tagManager,
                     action = { quantity ->
                         viewModel.updateItemQuantity(model.product, quantity)
-                        tagManager.sendProductAddBasketCriteo(
-                            model.product,
-                            stoFormat,
-                            quantity
-                        )
                     },
                     isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
                         listOf(
@@ -252,22 +214,18 @@ class HomeActivity :
                     this@HomeActivity,
                     model.product,
                     viewModel.shoppingCart[model.product.getIdProduct()]?.quantityIncrementCount,
-                    offerId = null,
-                    stoFormat = stoFormat
+                    offerId = null
                 )
             }
         }
         viewModel.onShowProductDetails.observe(
             this,
             Observer {
-                val productItemViewModel = it.first
-                val stoFormat = it.second
                 goTo(
                     ProductDetailsActivity.createIntent(
                         this@HomeActivity,
-                        productItemViewModel.cellModel.product,
-                        FROM_FLAGSHIP,
-                        stoFormat = stoFormat
+                        it.cellModel.product,
+                        FROM_FLAGSHIP
                     )
                 )
             }
@@ -452,7 +410,6 @@ class HomeActivity :
         super.onResume()
         manageInAppBatch()
         loadHeaderRemoteImage()
-        tagManager.trackScreenCriteo(StoHomePage)
         storeDisposable += viewModel.observeStore()
             .distinctUntilChanged()
             .subscribeOn(ItmSchedulers.io())

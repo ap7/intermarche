@@ -85,18 +85,6 @@
       "isEnabled": true
     },
     {
-      "id": "criteo",
-      "name": "Criteo",
-      "description": "Arrêt CRITEO au 31/03/22",
-      "isEnabled": false
-    },
-    {
-      "id": "criteo_flagship",
-      "name": "Criteo Flagship",
-      "description": "",
-      "isEnabled": true
-    },
-    {
       "id": "datadome",
       "name": "Datadome",
       "description": "",

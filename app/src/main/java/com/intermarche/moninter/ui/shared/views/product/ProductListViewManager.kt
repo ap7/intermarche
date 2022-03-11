@@ -9,8 +9,6 @@ import androidx.databinding.ObservableBoolean
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.criteo.storetailsdk.view.StoFormatOptionType
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
@@ -85,10 +83,6 @@ class ProductListViewManager(
         )
     }
 
-    fun addCriteoButterFly(butterFlyModel: ButterFlyModel?) {
-        productsAdapter.setButterFly(butterFlyModel)
-    }
-
     fun setDyptique(dyptiqueViewModel: DyptiqueViewModel?) {
         productsAdapter.setDyptique(dyptiqueViewModel = dyptiqueViewModel)
     }
@@ -133,8 +127,7 @@ class ProductListViewManager(
                     } ?: false
                 } ?: false
             }
-        val attachCriteo = selectedFilters.isEmpty()
-        productsAdapter.updateData(filteredItems, attachCriteo, containsAlcoholBanner)
+        productsAdapter.updateData(filteredItems, containsAlcoholBanner)
         if (shouldResetRecyclerPosition) {
             recyclerView.scrollToPosition(0)
         }
@@ -201,8 +194,8 @@ class ProductListViewManager(
         callbacks?.onShoppingCartClick(model)
     }
 
-    override fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?) {
-        callbacks?.onShoppingCartQuantityClick(model, stoFormat)
+    override fun onShoppingCartQuantityClick(model: CellProductModel) {
+        callbacks?.onShoppingCartQuantityClick(model)
     }
 
     override fun onLoadNext(nextPosition: Int) {
@@ -216,11 +209,10 @@ class ProductListViewManager(
     override fun onShowDetails(
         productItemViewModel: ProductItemViewModel,
         view: ViewGroup,
-        position: Int,
-        stoFormat: StoFormat?
+        position: Int
     ) {
         tagContext.updateProductProperties(productItemViewModel.cellModel.product, position)
-        callbacks?.onShowDetails(productItemViewModel, view, stoFormat)
+        callbacks?.onShowDetails(productItemViewModel, view)
     }
 
     override fun onAddToShoppingListClick(product: Product) {
@@ -229,13 +221,6 @@ class ProductListViewManager(
 
     override fun onFlashSaleFinished(productId: String) {
         callbacks?.onFlashSaleFinished(productId)
-    }
-
-    override fun openRedirectButterFly(
-        stoFormatOptionValue: String,
-        stoFormatOptionType: StoFormatOptionType
-    ) {
-        callbacks?.openRedirectCriteoButterfly(stoFormatOptionValue, stoFormatOptionType)
     }
 
     override fun onRecommendationClick(product: Product) {
@@ -252,10 +237,6 @@ class ProductListViewManager(
         fun onRetryRequested()
         fun onQuickViewOpened(product: Product)
         fun onFlashSaleFinished(productId: String)
-        fun openRedirectCriteoButterfly(
-            stoFormatOptionValue: String,
-            stoFormatOptionType: StoFormatOptionType
-        )
     }
 
     /* ***************** */

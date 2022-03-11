@@ -44,7 +44,6 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
-import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
 import com.intermarche.moninter.tools.wording.PhilologyRepositoryImp
 import com.intermarche.moninter.tools.wording.WordingServiceImp
@@ -222,7 +221,6 @@ class MonInterApplication : BuildTypeApplication() {
     }
 
     private fun enableVendorsInCaseDidomiOff() {
-        appInitializer.criteoSdkManager.initCriteo()
         appInitializer.initAdjust()
         DidomiFeatureFlipping.luckyCartEnabled = true
     }
@@ -242,11 +240,6 @@ class MonInterApplication : BuildTypeApplication() {
     private fun loadVendorsAndPurposes() {
         vendors.forEach {
             when (it) {
-                Vendors.Criteo -> {
-                    checkDidomiConsentAndInit(it.idDidomi) {
-                        appInitializer.criteoSdkManager.initCriteo()
-                    }
-                }
                 Vendors.Lucky_cart -> {
                     checkDidomiConsentAndInit(it.idDidomi) {
                         DidomiFeatureFlipping.luckyCartEnabled = true
@@ -333,9 +326,6 @@ class MonInterApplication : BuildTypeApplication() {
         @Inject
         @JvmField
         var dynatraceEnvConfig: DynatraceEnvConfig? = null
-
-        @Inject
-        lateinit var criteoSdkManager: CriteoSdkManager
 
         @Inject
         lateinit var smartConsoRefreshStrategy: SmartConsoRefreshStrategy
@@ -496,7 +486,6 @@ private class LifeCycleInterceptor : ActivityLifecycleCallbacks {
 }
 
 enum class Vendors(val idDidomi: String) {
-    Criteo("91"),
     Lucky_cart("c:luckycart-LJbPFrSj"),
     Google("google"),
     GoogleAnalytics("c:googleana-rJxzcc63"),

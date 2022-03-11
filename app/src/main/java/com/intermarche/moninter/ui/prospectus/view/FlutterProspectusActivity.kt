@@ -239,8 +239,7 @@ class FlutterProspectusActivity :
                                     this,
                                     product,
                                     lastQuantity,
-                                    offerId = null,
-                                    stoFormat = null
+                                    offerId = null
                                 )
                             }
                         }

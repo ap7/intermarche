@@ -9,7 +9,6 @@ import androidx.databinding.Bindable
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toVolumeLabel
@@ -44,7 +43,6 @@ open class ProductItemViewModel(
     val isMatchParent: Boolean = false,
     override val layout: Int = R.layout.product_list_item,
     override val variable: Int = BR.model,
-    val stoFormat: StoFormat? = null,
     val mentionProspectusVisibility: Boolean = false,
     val addToCartVisibility: ObservableBoolean = ObservableBoolean(true),
     val priceVisibility: ObservableBoolean = ObservableBoolean(false),
@@ -162,7 +160,7 @@ open class ProductItemViewModel(
 
     fun onAddToShoppingListCLick() {
         if (listener is FavouriteProductsViewModel.ProductRegularListener) {
-            listener.onAddToFavouriteListClick(cellModel.product, stoFormat)
+            listener.onAddToFavouriteListClick(cellModel.product)
         }
     }
 
@@ -190,16 +188,16 @@ open class ProductItemViewModel(
 
     fun onShoppingCartQuantityClick(view: View? = null) {
         if (listener is FavouriteProductsViewModel.ProductRegularListener) {
-            listener.onShoppingCartQuantityClick(cellModel, stoFormat)
+            listener.onShoppingCartQuantityClick(cellModel)
         }
     }
 
     fun onShoppingCartClick(view: View? = null) {
         if (listener is FavouriteProductsViewModel.ProductRegularListener) {
             if (!isProductReplace) {
-                listener.onShoppingCartClick(cellModel, stoFormat)
+                listener.onShoppingCartClick(cellModel)
             } else {
-                listener.onShoppingCartQuantityClick(cellModel, stoFormat)
+                listener.onShoppingCartQuantityClick(cellModel)
             }
         }
     }
@@ -211,7 +209,7 @@ open class ProductItemViewModel(
     }
 
     fun onProductClicked(view: View) {
-        listener?.onShowDetails(this, view as ViewGroup, stoFormat)
+        listener?.onShowDetails(this, view as ViewGroup)
     }
 
     override fun onCleared() {

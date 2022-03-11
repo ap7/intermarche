@@ -54,7 +54,6 @@ class TagManagerTest {
             mock(),
             mock(),
             mock(),
-            mock(),
             isDynatraceEnabled = false,
             fireBaseTagManager = mock(),
             tagContext = mock(),

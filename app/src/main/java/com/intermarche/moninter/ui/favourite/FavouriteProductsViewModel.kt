@@ -10,7 +10,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.recyclerview.widget.DividerItemDecoration
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
@@ -111,9 +110,9 @@ class FavouriteProductsViewModel(
     }
 
     interface ProductRegularListener : BaseProductsListListener {
-        fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat? = null)
-        fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat? = null)
-        fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat? = null)
+        fun onShoppingCartClick(model: CellProductModel)
+        fun onShoppingCartQuantityClick(model: CellProductModel)
+        fun onAddToFavouriteListClick(product: Product)
         fun onRecommendationClick(product: Product)
     }
 
@@ -124,8 +123,7 @@ class FavouriteProductsViewModel(
     interface BaseProductsListListener {
         fun onShowDetails(
             productItemViewModel: ProductItemViewModel,
-            productCellLayout: ViewGroup,
-            stoFormat: StoFormat?
+            productCellLayout: ViewGroup
         )
     }
 

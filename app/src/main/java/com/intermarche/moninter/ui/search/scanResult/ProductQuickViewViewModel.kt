@@ -5,7 +5,6 @@ import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableFloat
 import androidx.lifecycle.MutableLiveData
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SCAN_RESULT_AVAILABLE
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SCAN_RESULT_SOON
@@ -69,11 +68,11 @@ abstract class BaseProductInteractionViewModel(
     val onTrackingProductReady: MutableLiveData<String> = MutableLiveData()
     val onRecommendationClicked: MutableLiveData<Product> = MutableLiveData()
 
-    override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
+    override fun onShoppingCartClick(model: CellProductModel) {
         onAddToCart.value = AddToCartParams(model.product, null, null)
     }
 
-    override fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?) {
+    override fun onShoppingCartQuantityClick(model: CellProductModel) {
         onOpenQuantityPicker.value = QuantityUpdateParams(
             model.product,
             shoppingCart[model.product.getIdProduct()]?.quantityIncrementCount
@@ -82,7 +81,7 @@ abstract class BaseProductInteractionViewModel(
         )
     }
 
-    override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
+    override fun onAddToFavouriteListClick(product: Product) {
         onAddToShoppingListClick.value = AddToShoppingList(product, null)
     }
 
@@ -92,8 +91,7 @@ abstract class BaseProductInteractionViewModel(
 
     override fun onShowDetails(
         productItemViewModel: ProductItemViewModel,
-        productCellLayout: ViewGroup,
-        stoFormat: StoFormat?
+        productCellLayout: ViewGroup
     ) {
         onShowDetails.value = productItemViewModel.cellModel.product
     }
@@ -109,7 +107,13 @@ open class ProductQuickViewViewModel(
     private val quickViewUseCase: QuickViewUseCase
 ) : BaseProductInteractionViewModel(shoppingCart, userSession, tagContext) {
     val priceVisibility: ObservableBoolean =
-        ObservableBoolean(if (productDetails.isFromZoom) !(productDetails.product.idProduit.isBlank() && productDetails.product.addToCartRules?.addToCart == false) else false)
+        ObservableBoolean(
+            if (productDetails.isFromZoom)
+                !(
+                    productDetails.product.idProduit.isBlank() &&
+                        productDetails.product.addToCartRules?.addToCart == false
+                    ) else false
+        )
 
     private val compositeSubscription = CompositeDisposable()
 

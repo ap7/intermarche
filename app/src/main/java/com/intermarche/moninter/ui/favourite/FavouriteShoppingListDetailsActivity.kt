@@ -5,7 +5,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.ViewGroup
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FavouriteListDetailsActivityBinding
@@ -114,13 +113,12 @@ class FavouriteShoppingListDetailsActivity :
         return true
     }
 
-    private fun showQuantityPicker(product: Product, stoFormat: StoFormat?) {
+    private fun showQuantityPicker(product: Product) {
         QuantityPickerDialog.show(
             this,
             product,
             viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.getIdProduct()),
-            offerId = null,
-            stoFormat = stoFormat
+            offerId = null
         )
     }
 
@@ -133,12 +131,11 @@ class FavouriteShoppingListDetailsActivity :
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
     }
 
-    override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
+    override fun onShoppingCartClick(model: CellProductModel) {
         dialog = addToShoppingCart(
             model.product,
             tagManager = tagManager,
             action = { quantity ->
-                tagManager.sendProductAddBasketCriteo(model.product, null, quantity)
                 viewModel.updateItemQuantity(model.product, quantity)
                 tagManager.sendAddToCartFromShoppingList(model.product)
             },
@@ -146,16 +143,14 @@ class FavouriteShoppingListDetailsActivity :
         )
     }
 
-    override fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?) {
-        showQuantityPicker(model.product, stoFormat)
+    override fun onShoppingCartQuantityClick(model: CellProductModel) {
+        showQuantityPicker(model.product)
     }
 
     override fun onShowDetails(
         productItemViewModel: ProductItemViewModel,
-        productCellLayout: ViewGroup,
-        stoFormat: StoFormat?
+        productCellLayout: ViewGroup
     ) {
-        tagManager.sendOpenProductCriteo(productItemViewModel.cellModel.product, null)
         val activityOptions =
             ProductDetailsActivity.makeTransitionAnimations(this, productCellLayout)
         this.window.applyDefaultTransitions()
@@ -262,7 +257,7 @@ class FavouriteShoppingListDetailsActivity :
         // Nothing to do
     }
 
-    override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
+    override fun onAddToFavouriteListClick(product: Product) {
         addToShoppingCartList(product)
     }
 

@@ -32,4 +32,9 @@
     <color name="benefit_voucher_transparent">#881F9849</color>
     <color name="cart_footer_disabled">#66FFFFFF</color>
     <color name="white_unavailable">#E6FFFFFF</color>
+
+    <color name="colorAccent">#FF4081</color>
+    <color name="colorPrimary">#3F51B5</color>
+    <color name="colorPrimaryDark">#303F9F</color>
+    <color name="red">#DC0707</color>
 </resources>

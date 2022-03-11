@@ -1,9 +1,7 @@
 package com.intermarche.moninter.ui.shared.views.product
 
-import com.criteo.storetailsdk.view.models.StoButterfly
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
-import com.intermarche.moninter.ui.criteo.StoButtonContentModel
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 
@@ -12,11 +10,6 @@ object AlcoholBannerModel : ItemListModels
 object LuckyCartBannerModel : ItemListModels
 data class DisplayViewModel(val displayFormat: DisplayFormat) :
     ItemListModels
-
-data class ButterFlyModel(
-    val stoButterfly: StoButterfly,
-    val buttonsButterfly: List<StoButtonContentModel>
-) : ItemListModels
 
 data class CellProductModel(
     val product: Product,
@@ -33,7 +26,7 @@ data class CellProductModel(
     val productOrigin: String,
     val marketPlaceSeller: String?,
     val offerId: String? = null,
-    val marketPlaceDelivery: String?
+    val marketPlaceDelivery: String?,
 ) : ItemListModels {
 
     override fun equals(other: Any?): Boolean {

@@ -166,7 +166,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_4dp"
-            android:backgroundTint="@color/red"
+            android:backgroundTint="@color/red500"
             android:fontFamily="@font/opensans_bold"
             android:onClick="@{() -> model.clickRetry()}"
             android:text="@string/scan_cta_error"

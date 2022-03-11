@@ -10,8 +10,6 @@ import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.viewModelScope
-import com.criteo.storetailsdk.view.StoFormatOptionType
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
@@ -87,8 +85,6 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel
 import com.intermarche.moninter.ui.asSuccess
-import com.intermarche.moninter.ui.criteo.FlagShipBannerClickListener
-import com.intermarche.moninter.ui.criteo.FlagshipViewModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.home.v2.HomeRemoteBannerViewModel
@@ -183,12 +179,11 @@ class HomeViewModel(
     val remoteEditoDisposables = CompositeDisposable()
     val goToProspectus: MutableLiveData<Pair<UiHomeProspectus, Int>> =
         MutableLiveData<Pair<UiHomeProspectus, Int>>()
-    val onAddToShoppingCart: MutableLiveData<Triple<CellProductModel, StoFormat?, Boolean>> =
+    val onAddToShoppingCart: MutableLiveData<Pair<CellProductModel, Boolean>> =
         MutableLiveData()
-    val onShowProductDetails: MutableLiveData<Pair<ProductItemViewModel, StoFormat?>> =
+    val onShowProductDetails: MutableLiveData<ProductItemViewModel> =
         MutableLiveData()
     val onAddToShoppingList: MutableLiveData<Product> = MutableLiveData()
-    val goToADOption: MutableLiveData<Pair<String, StoFormatOptionType>> = MutableLiveData()
     val goToUrl: MutableLiveData<Pair<Uri, String?>> = MutableLiveData()
     val goToShop: MutableLiveData<String> = MutableLiveData()
     val luckyCartAd: MutableLiveData<LuckyCartAd?> = MutableLiveData()
@@ -214,48 +209,6 @@ class HomeViewModel(
     val searchTextMode: ObservableBoolean = ObservableBoolean(false)
     val scanOnly: ObservableBoolean = ObservableBoolean(false)
     val searchAvailable: ObservableBoolean = ObservableBoolean(false)
-
-    val flagshipViewModel = FlagshipViewModel(
-        shoppingCart = shoppingCart,
-        storesManager = storesManager,
-        productSearchRepository = productSearchRepository,
-        resources = androidResources,
-        productListener = object : ProductRegularListener {
-            override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
-                onAddToShoppingCart.value = Triple(model, stoFormat, false)
-            }
-
-            override fun onShoppingCartQuantityClick(
-                model: CellProductModel,
-                stoFormat: StoFormat?
-            ) {
-                onAddToShoppingCart.value = Triple(model, stoFormat, true)
-            }
-
-            override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
-            }
-
-            override fun onRecommendationClick(product: Product) {
-            }
-
-            override fun onShowDetails(
-                productItemViewModel: ProductItemViewModel,
-                productCellLayout: ViewGroup,
-                stoFormat: StoFormat?
-            ) {
-                onShowProductDetails.value = Pair(productItemViewModel, stoFormat)
-            }
-        },
-        flagShipBannerClickListener = object : FlagShipBannerClickListener {
-            override fun onFlagShipBannerClick(
-                optionValue: String,
-                stoFormatOptionType: StoFormatOptionType
-            ) {
-                goToADOption.value = Pair(optionValue, stoFormatOptionType)
-            }
-        },
-        tagManager = tagManager
-    )
 
     val vouchers by lazy {
         LoyaltyDownloadableVouchersViewModel(getUserVoucherInteractor)
@@ -846,15 +799,15 @@ class HomeViewModel(
         goToShop.value = shopId
     }
 
-    override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
-        onAddToShoppingCart.value = Triple(model, stoFormat, false)
+    override fun onShoppingCartClick(model: CellProductModel) {
+        onAddToShoppingCart.value = Pair(model, false)
     }
 
-    override fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?) {
-        onAddToShoppingCart.value = Triple(model, stoFormat, true)
+    override fun onShoppingCartQuantityClick(model: CellProductModel) {
+        onAddToShoppingCart.value = Pair(model, true)
     }
 
-    override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
+    override fun onAddToFavouriteListClick(product: Product) {
         onAddToShoppingList.value = product
     }
 
@@ -864,10 +817,9 @@ class HomeViewModel(
 
     override fun onShowDetails(
         productItemViewModel: ProductItemViewModel,
-        productCellLayout: ViewGroup,
-        stoFormat: StoFormat?
+        productCellLayout: ViewGroup
     ) {
-        onShowProductDetails.value = Pair(productItemViewModel, stoFormat)
+        onShowProductDetails.value = productItemViewModel
     }
 }
 

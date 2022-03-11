@@ -7,7 +7,6 @@ import androidx.databinding.BindingAdapter
 import androidx.databinding.ObservableArrayList
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
 import com.intermarche.moninter.BR
@@ -75,29 +74,24 @@ class QuadriptiqueViewModel(
                         resources = androidResources,
                         listener = object : FavouriteProductsViewModel.ProductRegularListener {
                             override fun onShoppingCartClick(
-                                model: CellProductModel,
-                                stoFormat: StoFormat?
+                                model: CellProductModel
                             ) {
-                                productListener?.onShoppingCartClick(model, stoFormat = null)
+                                productListener?.onShoppingCartClick(model)
                             }
 
                             override fun onShoppingCartQuantityClick(
-                                model: CellProductModel,
-                                stoFormat: StoFormat?
+                                model: CellProductModel
                             ) {
                                 productListener?.onShoppingCartQuantityClick(
-                                    model,
-                                    stoFormat = null
+                                    model
                                 )
                             }
 
                             override fun onAddToFavouriteListClick(
-                                product: Product,
-                                stoFormat: StoFormat?
+                                product: Product
                             ) {
                                 productListener?.onAddToFavouriteListClick(
-                                    product = product,
-                                    stoFormat = null
+                                    product = product
                                 )
                             }
 
@@ -107,13 +101,11 @@ class QuadriptiqueViewModel(
 
                             override fun onShowDetails(
                                 productItemViewModel: ProductItemViewModel,
-                                productCellLayout: ViewGroup,
-                                stoFormat: StoFormat?
+                                productCellLayout: ViewGroup
                             ) {
                                 productListener?.onShowDetails(
                                     productItemViewModel,
-                                    productCellLayout,
-                                    stoFormat = null
+                                    productCellLayout
                                 )
                             }
                         },

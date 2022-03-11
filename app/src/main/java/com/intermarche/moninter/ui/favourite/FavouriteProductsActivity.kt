@@ -6,7 +6,6 @@ import android.os.Bundle
 import android.view.MenuItem
 import android.view.ViewGroup
 import androidx.coordinatorlayout.widget.CoordinatorLayout
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FavouriteProductsActivityBinding
@@ -105,13 +104,12 @@ class FavouriteProductsActivity :
         toolbar?.setTitle(R.string.favourite_activity_product_title)
     }
 
-    private fun showQuantityPicker(product: Product, stoFormat: StoFormat?) {
+    private fun showQuantityPicker(product: Product) {
         QuantityPickerDialog.show(
             this,
             product,
             viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.getIdProduct()),
-            offerId = null,
-            stoFormat = stoFormat
+            offerId = null
         )
     }
 
@@ -148,7 +146,7 @@ class FavouriteProductsActivity :
     @Suppress("TooManyFunctions")
     val listener = object : FavouriteProductsViewModel.FavouriteProductsListener {
 
-        override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
+        override fun onAddToFavouriteListClick(product: Product) {
             addToShoppingCartList(product = product)
         }
 
@@ -204,17 +202,12 @@ class FavouriteProductsActivity :
         override fun onQuickViewClose(productId: String) {
         }
 
-        override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
+        override fun onShoppingCartClick(model: CellProductModel) {
             dialog = addToShoppingCart(
                 model.product,
                 tagManager = tagManager,
                 action = { quantity ->
                     viewModel.updateItemQuantity(model.product, quantity)
-                    tagManager.sendProductAddBasketCriteo(
-                        model.product,
-                        stoFormat = null,
-                        quantity = quantity
-                    )
                 },
                 isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
                     listOf(model.product)
@@ -224,8 +217,8 @@ class FavouriteProductsActivity :
             tagManager.sendAdjustAddToCartEvent(isMarketPlace = model.product.isMarketPlace)
         }
 
-        override fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?) {
-            showQuantityPicker(model.product, stoFormat)
+        override fun onShoppingCartQuantityClick(model: CellProductModel) {
+            showQuantityPicker(model.product)
             tagManager.sendAddToCartFromFavourites(model.product)
         }
 
@@ -235,13 +228,8 @@ class FavouriteProductsActivity :
 
         override fun onShowDetails(
             productItemViewModel: ProductItemViewModel,
-            productCellLayout: ViewGroup,
-            stoFormat: StoFormat?
+            productCellLayout: ViewGroup
         ) {
-            tagManager.sendOpenProductCriteo(
-                productItemViewModel.cellModel.product,
-                stoFormat = null
-            )
             val activityOptions = ProductDetailsActivity.makeTransitionAnimations(
                 this@FavouriteProductsActivity,
                 productCellLayout
@@ -251,7 +239,8 @@ class FavouriteProductsActivity :
                 ProductDetailsActivity.createIntent(
                     this@FavouriteProductsActivity,
                     productItemViewModel.cellModel.product, FROM_FAVOURITE,
-                    quantityTextInitial = if (productItemViewModel.isProductInCart.get()) productItemViewModel.quantityLabel.get() else ""
+                    quantityTextInitial = if (productItemViewModel.isProductInCart.get())
+                        productItemViewModel.quantityLabel.get() else ""
                 ),
                 activityOptions.toBundle()
             )

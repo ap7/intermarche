@@ -5,7 +5,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.ViewGroup
 import androidx.activity.viewModels
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ActivityRecommendationBinding
 import com.intermarche.moninter.domain.product.Product
@@ -154,7 +153,7 @@ class RecommendationActivity :
         displayConfirmationSnackBar(this, shoppingListItem)
     }
 
-    override fun showQuantityPicker(product: Product, offerId: String?, stoFormat: StoFormat?) {
+    override fun showQuantityPicker(product: Product, offerId: String?) {
         QuantityPickerDialog.show(
             this,
             product,
@@ -162,15 +161,13 @@ class RecommendationActivity :
                 productId = product.getIdProduct(offerId), offerId = offerId
             ),
             offerId = offerId,
-            stoFormat = stoFormat,
             isProductReplace = true
         )
     }
 
     override fun onShowDetails(
         productItemViewModel: ProductItemViewModel,
-        view: ViewGroup,
-        stoFormat: StoFormat?
+        view: ViewGroup
     ) {
         val product = productItemViewModel.cellModel.product
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view)
@@ -189,8 +186,7 @@ class RecommendationActivity :
                 product,
                 null,
                 quantityTextInitial = if (productItemViewModel.isProductInCart.get())
-                    productItemViewModel.quantityLabel.get() else "",
-                stoFormat = stoFormat
+                    productItemViewModel.quantityLabel.get() else ""
             ),
             activityOptions.toBundle()
         )

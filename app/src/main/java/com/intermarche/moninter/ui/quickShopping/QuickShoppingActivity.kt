@@ -109,7 +109,7 @@ class QuickShoppingActivity :
                             cellProductModel.product,
                             null, null,
                             null, null,
-                            "", null
+                            ""
                         )
                     )
                 }
@@ -130,7 +130,7 @@ class QuickShoppingActivity :
                         activity = this@QuickShoppingActivity,
                         product = cellProductModel.product,
                         quantityIncrementCount = cellProductModel.quantity,
-                        offerId = null, stoFormat = null
+                        offerId = null
                     )
                 }
                 else -> {

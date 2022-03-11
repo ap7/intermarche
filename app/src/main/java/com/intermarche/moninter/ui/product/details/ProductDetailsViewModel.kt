@@ -16,7 +16,6 @@ import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.OnLifecycleEvent
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
@@ -127,7 +126,6 @@ class ProductDetailsViewModelFactory(
         tagManager: TagManager,
         tagContext: TagContext,
         cartInitialQuantityLabel: String = "",
-        stoFormat: StoFormat?,
         openedFrom: OpenedFrom? = null
     ): ProductDetailsViewModel {
         return ProductDetailsViewModel(
@@ -143,13 +141,13 @@ class ProductDetailsViewModelFactory(
             scoreLevelsRepository = scoreLevelsRepository,
             dynamicPositionsRepository = dynamicPositionsRepository,
             cartInitialQuantityLabel = cartInitialQuantityLabel,
-            stoFormat = stoFormat,
             openedFrom = openedFrom,
             remoteParamsUseCase = remoteParamsUseCase
         )
     }
 }
 
+@Suppress("LongParameterList")
 open class ProductDetailsViewModel(
     private val storesManager: UserStoresManager,
     override val shoppingCart: ShoppingCart,
@@ -163,7 +161,6 @@ open class ProductDetailsViewModel(
     private val scoreLevelsRepository: ScoreLevelsRepository,
     private val dynamicPositionsRepository: DynamicPositionsRepository,
     cartInitialQuantityLabel: String = "",
-    val stoFormat: StoFormat?,
     private val openedFrom: OpenedFrom?,
     remoteParamsUseCase: RemoteParamsUseCase
 ) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase),
@@ -278,10 +275,8 @@ open class ProductDetailsViewModel(
                     FavouriteProductsViewModel.BaseProductsListListener {
                     override fun onShowDetails(
                         productItemViewModel: ProductItemViewModel,
-                        productCellLayout: ViewGroup,
-                        stoFormat: StoFormat?
+                        productCellLayout: ViewGroup
                     ) {
-                        tagManager.sendOpenProductCriteo(product, null)
                         onLotProductCompositionClick.value = product
                     }
                 }
@@ -651,8 +646,7 @@ open class ProductDetailsViewModel(
                         },
                         productListener = object : ProductRegularListener {
                             override fun onAddToFavouriteListClick(
-                                product: Product,
-                                stoFormat: StoFormat?
+                                product: Product
                             ) {
                                 sendAlternativeProductInteraction()
                                 onAddToShoppingListClick.value = AddToShoppingList(product, null)
@@ -663,8 +657,7 @@ open class ProductDetailsViewModel(
                             }
 
                             override fun onShoppingCartClick(
-                                model: CellProductModel,
-                                stoFormat: StoFormat?
+                                model: CellProductModel
                             ) {
                                 sendAlternativeProductInteraction()
                                 onAddToCart.value =
@@ -672,8 +665,7 @@ open class ProductDetailsViewModel(
                             }
 
                             override fun onShoppingCartQuantityClick(
-                                model: CellProductModel,
-                                stoFormat: StoFormat?
+                                model: CellProductModel
                             ) {
                                 sendAlternativeProductInteraction()
                                 onOpenQuantityPicker.value =
@@ -688,8 +680,7 @@ open class ProductDetailsViewModel(
 
                             override fun onShowDetails(
                                 productItemViewModel: ProductItemViewModel,
-                                productCellLayout: ViewGroup,
-                                stoFormat: StoFormat?
+                                productCellLayout: ViewGroup
                             ) {
                                 sendAlternativeProductInteraction()
                                 onShowDetails.value = productItemViewModel.cellModel.product

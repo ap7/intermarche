@@ -25,28 +25,18 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.accessibility.AccessibilityEventCompat.setAction
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.Lifecycle.State.RESUMED
 import androidx.lifecycle.ProcessLifecycleOwner
-import com.criteo.storetailsdk.view.StoFormatOptionType
-import com.criteo.storetailsdk.view.StoFormatOptionType.LEGAL
-import com.criteo.storetailsdk.view.StoFormatOptionType.NONE
-import com.criteo.storetailsdk.view.StoFormatOptionType.PDF
-import com.criteo.storetailsdk.view.StoFormatOptionType.REDIRECTION
-import com.criteo.storetailsdk.view.StoFormatOptionType.VIDEO
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.data.wording.WordingRepositoryImp.Companion.RESID_PREFIX
 import com.intermarche.moninter.domain.NetworkInfo
-import com.intermarche.moninter.system.SHOPS_PATH_PATTERN
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.signup.hintSubscriptionBirthDate
 import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
-import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.splash.view.SignInDialog
-import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.android.buildCharSequence
 import com.intermarche.moninter.utils.android.toSpannable
 import io.flutter.embedding.engine.FlutterEngine
@@ -289,34 +279,6 @@ fun Context.openPdvFile(uri: Uri) {
         this.startActivity(intent)
     } catch (e: ActivityNotFoundException) {
         CrashlyticsExceptionReporter.reportNotFatalException(e, "open Pdv file")
-    }
-}
-
-fun FragmentActivity.openRedirectCriteo(
-    stoFormatOptionValue: String,
-    stoFormatOptionType: StoFormatOptionType
-) {
-    when (stoFormatOptionType) {
-        NONE -> {
-        }
-        REDIRECTION -> {
-            val uri = Uri.parse(stoFormatOptionValue)
-            if ((uri.encodedPath ?: "").matches(SHOPS_PATH_PATTERN.toRegex())) {
-                uri.lastPathSegment?.let {
-                    startActivity(ShopActivity.createIntent(this, uri.lastPathSegment ?: ""))
-                }
-            } else {
-                openCustomTab(uri)
-            }
-        }
-        VIDEO, LEGAL -> {
-            val uri = Uri.parse(stoFormatOptionValue)
-            openCustomTab(uri)
-        }
-        PDF -> {
-            val uri = Uri.parse(stoFormatOptionValue)
-            this.openPdvFile(uri)
-        }
     }
 }
 

@@ -7,7 +7,6 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.viewpager.widget.ViewPager
 import androidx.viewpager.widget.ViewPager.OnPageChangeListener
-import com.criteo.storetailsdk.view.managing.StoPageType.StoProductsListPage
 import com.google.android.material.tabs.TabLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
@@ -58,13 +57,6 @@ class ProductFamiliesViewManager(
                         tagManager.tagScreenView(
                             appellant = SCREEN_NAME_FAMILIES
                         )
-                        tagManager.trackScreenCriteo(
-                            StoProductsListPage,
-                            family.category.productCount,
-                            univers = universe.name,
-                            shelf = shelf.name,
-                            family = family.name
-                        )
                         tagManager.sendFamilyVisited(familiesAdapter.families[position].name)
                     }
                 })
@@ -92,13 +84,6 @@ class ProductFamiliesViewManager(
         }
 
         tagContext.updatePageSubSubCategory(items[viewPager.currentItem].name)
-        tagManager.trackScreenCriteo(
-            StoProductsListPage,
-            items[viewPager.currentItem].category.productCount,
-            univers = universe.name,
-            shelf = shelf.name,
-            family = items[viewPager.currentItem].name
-        )
         tagManager.sendFamilyVisited(items[viewPager.currentItem].name)
     }
 

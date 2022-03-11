@@ -3,8 +3,6 @@ package com.intermarche.moninter.ui.product.families.view
 import android.app.Activity
 import android.os.Bundle
 import android.view.ViewGroup
-import com.criteo.storetailsdk.view.managing.StoPageType.StoProductsListPage
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagError
 import com.intermarche.moninter.databinding.ProductFamiliesActivityBinding
@@ -12,7 +10,6 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PRODUCT_FAMILY
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
@@ -20,7 +17,6 @@ import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
-import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -53,9 +49,6 @@ class ProductFamiliesActivity :
     }
 
     @Inject
-    lateinit var stoFormatViewModelFactory: StoFormatViewModelFactory
-
-    @Inject
     override lateinit var viewModel: ProductFamiliesViewModel
     override fun getCurrentFragment(): BaseListProductFragment<*>? {
         return viewManager.currentFragment
@@ -86,10 +79,6 @@ class ProductFamiliesActivity :
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        val butterFlyViewModelContainer = getViewModel {
-            stoFormatViewModelFactory.supply(tagManager)
-        }
-        lifecycle.addObserver(butterFlyViewModelContainer.butterflyViewModel)
         shelf = intent.extras?.getParcelable(ARG_SHELF_CATEGORY)!!
         universe = intent.extras?.getParcelable(ARG_UNIVERSE_CATEGORY)!!
         if (intent.hasExtra(ARG_FAMILY_ID)) {
@@ -128,16 +117,6 @@ class ProductFamiliesActivity :
                     Timber.e(t)
                 }
             )
-
-        viewManager.getCurrentFamily()?.let {
-            tagManager.trackScreenCriteo(
-                StoProductsListPage,
-                it.category.productCount,
-                univers = universe.name,
-                shelf = shelf.name,
-                family = it.name
-            )
-        }
     }
 
     override fun onPause() {
@@ -168,8 +147,7 @@ class ProductFamiliesActivity :
         * ****************************************/
     override fun onShowDetails(
         productItemViewModel: ProductItemViewModel,
-        view: ViewGroup,
-        stoFormat: StoFormat?
+        view: ViewGroup
     ) {
         val product = productItemViewModel.cellModel.product
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view)
@@ -190,8 +168,8 @@ class ProductFamiliesActivity :
                 universeName = universe.name,
                 shelfName = shelf.name,
                 familyName = viewManager.getCurrentFamilyName(),
-                quantityTextInitial = if (productItemViewModel.isProductInCart.get()) productItemViewModel.quantityLabel.get() else "",
-                stoFormat = stoFormat
+                quantityTextInitial = if (productItemViewModel.isProductInCart.get())
+                    productItemViewModel.quantityLabel.get() else ""
             ),
             activityOptions.toBundle()
         )

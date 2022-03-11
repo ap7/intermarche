@@ -378,8 +378,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
         this,
         item.product,
         item.quantityIncrementCount,
-        offerId = item.offerId,
-        stoFormat = null
+        offerId = item.offerId
     )
 
     override fun onQuantityItemPicked(

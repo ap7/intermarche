@@ -7,12 +7,10 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.viewpager.widget.ViewPager
 import androidx.viewpager.widget.ViewPager.OnPageChangeListener
-import com.criteo.storetailsdk.view.managing.StoPageType.StoProductsListPage
 import com.google.android.material.tabs.TabLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.store.shop.Shop
-import com.intermarche.moninter.tools.criteo.CriteoSdkManager.Companion.SHOP_TRACK_UNIVERS
 import com.intermarche.moninter.ui.BaseFragmentPagerAdapter
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesViewManager
 import com.intermarche.moninter.utils.bindView
@@ -36,9 +34,6 @@ class ShopViewManager(
         tagManager.sendShopVisited(shop.title)
         tagManager.tagContext.updateBoutiquePageName(shop.categories[0].title)
         if (shop == adapter?.shop) return // Do not reload pager when nothing changed
-        if (shop.categories.isNotEmpty()) {
-            trackShopCriteo(0, shop)
-        }
         PagerAdapter(view.context, supportFragmentManager, shop).let {
             adapter = it
             viewPager.apply {
@@ -54,23 +49,13 @@ class ShopViewManager(
                     }
 
                     override fun onPageSelected(position: Int) {
-                        tagManager.tagContext.updateBoutiquePageName(shop.categories[position].title)
-                        trackShopCriteo(position, shop)
+                        tagManager
+                            .tagContext.updateBoutiquePageName(shop.categories[position].title)
                     }
                 })
                 adapter = it
             }
         }
-    }
-
-    private fun trackShopCriteo(position: Int, shop: Shop) {
-        tagManager.trackScreenCriteo(
-            StoProductsListPage,
-            availableProducts = shop.categories[position].productsCount,
-            univers = SHOP_TRACK_UNIVERS,
-            shelf = shop.title,
-            family = shop.categories[position].title
-        )
     }
 
     fun setTabTitle(categoryId: String, productsCount: Int) {

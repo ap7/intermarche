@@ -9,6 +9,6 @@
         android:strokeColor="#00000000"
         android:strokeWidth="1" />
     <path
-        android:fillColor="@color/red"
+        android:fillColor="@color/red500"
         android:pathData="M14,8m-4,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
 </vector>

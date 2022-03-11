@@ -11,9 +11,6 @@ import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.DefaultItemAnimator
 import androidx.recyclerview.widget.RecyclerView
-import com.criteo.storetailsdk.view.StoFormatOptionType
-import com.criteo.storetailsdk.view.managing.StoPageType.StoSearchPage
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagError
@@ -41,8 +38,6 @@ import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
-import com.intermarche.moninter.ui.criteo.ButterflyViewModel
-import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
@@ -68,7 +63,6 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig
-import com.intermarche.moninter.ui.shared.views.product.ButterFlyModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.DyptiqueViewModel
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter
@@ -91,7 +85,6 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.openRedirectCriteo
 import com.intermarche.moninter.utils.safeGet
 import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
@@ -168,10 +161,6 @@ class SearchActivity :
 
     private var isCommingFromHome = false
     private var blockReload = false
-
-    @Inject
-    lateinit var stoFormatViewModelFactory: StoFormatViewModelFactory
-    lateinit var butterFlyViewModel: ButterflyViewModel
     lateinit var eventTechnicalName: String
     /* ***************** */
     /*     Life cycle    */
@@ -181,16 +170,7 @@ class SearchActivity :
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        butterFlyViewModel = getViewModel {
-            stoFormatViewModelFactory.supply(tagManager)
-        }.butterflyViewModel
-        lifecycle.addObserver(butterFlyViewModel)
-        butterFlyViewModel.stoFormat.observe(
-            this,
-            Observer<ButterFlyModel?> {
-                searchViewManager.productListViewManager.addCriteoButterFly(it)
-            }
-        )
+
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         var initialQuery = intent.getStringExtra(ARG_QUERY) ?: ""
 
@@ -323,7 +303,7 @@ class SearchActivity :
 
     private fun getProductCellListener(): ProductRegularListener {
         return object : ProductRegularListener {
-            override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
+            override fun onShoppingCartClick(model: CellProductModel) {
                 addToShoppingCart(
                     model.product,
                     tagManager = tagManager,
@@ -343,7 +323,6 @@ class SearchActivity :
 
             override fun onShoppingCartQuantityClick(
                 model: CellProductModel,
-                stoFormat: StoFormat?
             ) {
                 QuantityPickerDialog.show(
                     activity = this@SearchActivity,
@@ -351,12 +330,11 @@ class SearchActivity :
                     quantityIncrementCount = viewModel.shoppingCart.getShoppingCartItemQuantity(
                         productId = model.product.getIdProduct()
                     ),
-                    offerId = null,
-                    stoFormat = stoFormat
+                    offerId = null
                 )
             }
 
-            override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
+            override fun onAddToFavouriteListClick(product: Product) {
                 addToShoppingCartList(product = product)
             }
 
@@ -373,7 +351,6 @@ class SearchActivity :
             override fun onShowDetails(
                 productItemViewModel: ProductItemViewModel,
                 productCellLayout: ViewGroup,
-                stoFormat: StoFormat?
             ) {
                 tagManager.tagEvent(
                     getString(R.string.interaction_search_product_product_item),
@@ -388,10 +365,9 @@ class SearchActivity :
                     ProductDetailsActivity.createIntent(
                         this@SearchActivity,
                         productItemViewModel.cellModel.product,
-                        FROM_FAVOURITE,
-                        stoFormat = stoFormat
+                        FROM_FAVOURITE
                     ),
-                    activityOptions?.toBundle()
+                    activityOptions.toBundle()
                 )
             }
         }
@@ -399,13 +375,13 @@ class SearchActivity :
 
     private fun setUpDisplayMode(savedInstanceState: Bundle?) {
 
-        if (savedInstanceState != null && !savedInstanceState?.getBoolean(
+        if (savedInstanceState != null && !savedInstanceState.getBoolean(
                 ARG_IS_SEARCH_MODE,
                 true
             )
         ) {
             searchViewManager.isSearchMode = false
-            searchViewManager.searchTerms = savedInstanceState?.getString(ARG_CURRENT_TERMS) ?: ""
+            searchViewManager.searchTerms = savedInstanceState.getString(ARG_CURRENT_TERMS) ?: ""
             setResultsMode(searchViewManager.searchTerms)
         } else {
             val options =
@@ -485,7 +461,6 @@ class SearchActivity :
                                     totalPageNumber = productList.totPageCount,
                                     totalResult = productList.totalProductCount
                                 )
-                                tagManager.trackScreenCriteo(StoSearchPage)
                                 val selectedFilters =
                                     viewModel.getCurrentSelectedFilters()
                                 tagFilters(selectedFilters)
@@ -509,7 +484,6 @@ class SearchActivity :
                         }
                         state.error -> {
                             tagContext.updateSearchResult(0, 0)
-                            tagManager.trackScreenCriteo(StoSearchPage)
                             tagManager.tagScreenView(screenName)
                             handleError(state.asError())
                         }
@@ -566,21 +540,18 @@ class SearchActivity :
                                 FavouriteProductsViewModel.ProductRegularListener {
                                 override fun onShoppingCartClick(
                                     model: CellProductModel,
-                                    stoFormat: StoFormat?
                                 ) {
                                     (this@SearchActivity).onShoppingCartClick(model)
                                 }
 
                                 override fun onShoppingCartQuantityClick(
                                     model: CellProductModel,
-                                    stoFormat: StoFormat?
                                 ) {
                                     this@SearchActivity.onShoppingCartQuantityClick(model)
                                 }
 
                                 override fun onAddToFavouriteListClick(
                                     product: Product,
-                                    stoFormat: StoFormat?
                                 ) {
                                     this@SearchActivity.onAddToFavouriteListClick(product)
                                 }
@@ -591,12 +562,10 @@ class SearchActivity :
                                 override fun onShowDetails(
                                     productItemViewModel: ProductItemViewModel,
                                     productCellLayout: ViewGroup,
-                                    stoFormat: StoFormat?
                                 ) {
                                     this@SearchActivity.onShowDetails(
                                         productItemViewModel,
-                                        productCellLayout,
-                                        null
+                                        productCellLayout
                                     )
                                 }
                             },
@@ -618,7 +587,9 @@ class SearchActivity :
                     }
                     is DisplayFormat -> {
                         if (displayRetailFormat?.retailMediaAd != retailFormat.retailMediaAd) {
-                            searchViewManager.productListViewManager.setDisplay(retailFormat)
+                            searchViewManager.productListViewManager.setDisplay(
+                                retailFormat
+                            )
                             tagManager.sendRetailMediaImpression(
                                 retailFormat.retailMediaAd,
                                 from = retailMediaFromCalled
@@ -777,9 +748,8 @@ class SearchActivity :
     private fun setResultsMode(
         currentTerms: String,
         filters: List<Filter> = emptyList(),
-        forceReload: Boolean = true
+        forceReload: Boolean = true,
     ) {
-        butterFlyViewModel.clearFormat()
         if (searchViewManager.shouldRunSearch(currentTerms, forceReload)) {
             searchViewManager.clearContent()
             viewModel.setSearchQuery(currentTerms, filters)
@@ -825,7 +795,7 @@ class SearchActivity :
         )
     }
 
-    private fun showQuantityPicker(product: Product, stoFormat: StoFormat?) {
+    private fun showQuantityPicker(product: Product) {
         product.marketPlace?.let {
             val offerId = it.offerId
             if (offerId != null) {
@@ -835,8 +805,7 @@ class SearchActivity :
                     quantityIncrementCount = viewModel.getMKPCartItem(
                         idPdrouct = product.getIdProduct(offerId), offerId = offerId
                     )?.quantityIncrementCount,
-                    offerId = it.offerId,
-                    stoFormat = stoFormat
+                    offerId = it.offerId
                 )
             }
         } ?: kotlin.run {
@@ -846,8 +815,7 @@ class SearchActivity :
                 quantityIncrementCount = viewModel.shoppingCart.getShoppingCartItemQuantity(
                     productId = product.getIdProduct()
                 ),
-                offerId = null,
-                stoFormat = stoFormat
+                offerId = null
             )
         }
     }
@@ -866,13 +834,6 @@ class SearchActivity :
         viewModel.removeFlashSaleFromShoppingCart(productId)
     }
 
-    override fun openRedirectCriteoButterfly(
-        stoFormatOptionValue: String,
-        stoFormatOptionType: StoFormatOptionType
-    ) {
-        openRedirectCriteo(stoFormatOptionValue, stoFormatOptionType)
-    }
-
     override fun onRecommendationClick(product: Product) {
         goTo(
             RecommendationActivity.createIntent(
@@ -883,7 +844,7 @@ class SearchActivity :
         )
     }
 
-    override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
+    override fun onShoppingCartClick(model: CellProductModel) {
         updateMarketPlacePriceLocal(model.product)
         dialog = addToShoppingCart(
             model.product,
@@ -908,8 +869,8 @@ class SearchActivity :
         tagManager.sendAdjustAddToCartEvent(isMarketPlace = model.product.isMarketPlace)
     }
 
-    override fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?) {
-        showQuantityPicker(model.product, stoFormat)
+    override fun onShoppingCartQuantityClick(model: CellProductModel) {
+        showQuantityPicker(model.product)
         tagManager.sendUsedQuantityPicker()
         tagManager.sendAddToCartFromSearch(model.product)
     }
@@ -932,8 +893,7 @@ class SearchActivity :
 
     override fun onShowDetails(
         productItemViewModel: ProductItemViewModel,
-        view: ViewGroup,
-        stoFormat: StoFormat?
+        view: ViewGroup
     ) {
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view)
         this.window.applyDefaultTransitions()
@@ -948,14 +908,13 @@ class SearchActivity :
             ProductDetailsActivity.createIntent(
                 this,
                 productItemViewModel.cellModel.product,
-                FROM_SEARCH,
-                stoFormat = stoFormat
+                FROM_SEARCH
             ),
             activityOptions.toBundle()
         )
     }
 
-    override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
+    override fun onAddToFavouriteListClick(product: Product) {
         addToShoppingCartList(product)
     }
 

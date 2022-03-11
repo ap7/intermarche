@@ -6,7 +6,6 @@ import android.view.MenuItem
 import android.view.ViewGroup
 import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.lifecycle.Observer
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.databinding.ProductShopActivityBinding
@@ -276,15 +275,14 @@ class ShopActivity :
         tagManager.sendAddToCartECom(product, 1, 0)
     }
 
-    override fun showQuantityPicker(product: Product, offerId: String?, stoFormat: StoFormat?) {
+    override fun showQuantityPicker(product: Product, offerId: String?) {
         QuantityPickerDialog.show(
             this,
             product,
             viewModel.shoppingCart.getShoppingCartItemQuantity(
                 productId = product.getIdProduct(offerId), offerId = offerId
             ),
-            offerId = offerId,
-            stoFormat = stoFormat
+            offerId = offerId
         )
     }
 
@@ -293,10 +291,8 @@ class ShopActivity :
      * ****************************************/
     override fun onShowDetails(
         productItemViewModel: ProductItemViewModel,
-        view: ViewGroup,
-        stoFormat: StoFormat?
+        view: ViewGroup
     ) {
-        tagManager.sendOpenProductCriteo(productItemViewModel.cellModel.product, null)
         tagManager.sendProductClickECom(
             product = productItemViewModel.cellModel.product,
             quantity = viewModel.getShoppingCartItem(productItemViewModel.cellModel.product.getIdProduct())?.quantityIncrementCount
@@ -310,8 +306,8 @@ class ShopActivity :
                 this,
                 productItemViewModel.cellModel.product,
                 openFrom,
-                quantityTextInitial = if (productItemViewModel.isProductInCart.get()) productItemViewModel.quantityLabel.get() else "",
-                stoFormat = stoFormat
+                quantityTextInitial = if (productItemViewModel.isProductInCart.get())
+                    productItemViewModel.quantityLabel.get() else ""
             ),
             activityOptions.toBundle()
         )

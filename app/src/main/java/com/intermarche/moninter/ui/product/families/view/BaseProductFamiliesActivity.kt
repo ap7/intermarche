@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.product.families.view
 
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
@@ -40,15 +39,14 @@ abstract class BaseProductFamiliesActivity(val layoutId: Int, type: Type) :
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity, product.isMarketPlace)
     }
 
-    override fun showQuantityPicker(product: Product, offerId: String?, stoFormat: StoFormat?) {
+    override fun showQuantityPicker(product: Product, offerId: String?) {
         QuantityPickerDialog.show(
             this,
             product,
             viewModel.shoppingCart.getShoppingCartItemQuantity(
                 productId = product.getIdProduct(offerId), offerId = offerId
             ),
-            offerId = offerId,
-            stoFormat = stoFormat
+            offerId = offerId
         )
     }
 

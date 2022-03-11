@@ -3,7 +3,6 @@ package com.intermarche.moninter.di
 import android.app.Application
 import android.content.Context
 import android.location.Geocoder
-import com.criteo.storetailsdk.extras.interfaces.StoRetrieverInterface
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.vision.barcode.Barcode
@@ -141,8 +140,6 @@ import com.intermarche.moninter.system.UriToIntentMapperFactory
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
-import com.intermarche.moninter.tools.criteo.CriteoSdkManager
-import com.intermarche.moninter.tools.criteo.StoRetrieverInterfaceImp
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -189,7 +186,6 @@ import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.DeliveryShippingViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModelFactory
-import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteListCreationDialogViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteListRenamingDialogViewModelFactory
@@ -666,15 +662,6 @@ class AppModule(private val application: Application) {
         )
     }
 
-    @Provides
-    fun provideButterflyViewModelFactory(
-        shoppingCart: ShoppingCart,
-        storesManager: UserStoresManager,
-        productSearchRepository: ProductSearchRepository
-    ): StoFormatViewModelFactory {
-        return StoFormatViewModelFactory(shoppingCart, storesManager, productSearchRepository)
-    }
-
     @Suppress("LongParameterList")
     @Provides
     fun provideProductListViewModelFamilyFactory(
@@ -720,21 +707,6 @@ class AppModule(private val application: Application) {
         authConfiguration: AppAuthConfiguration
     ): AuthorizationService {
         return AuthorizationService(context, authConfiguration)
-    }
-
-    @Singleton
-    @Provides
-    fun provideCriteoSdkManager(
-        userStoresManager: UserStoresManager,
-        tagContext: TagContext,
-        stoRetrieverInterface: StoRetrieverInterface
-    ): CriteoSdkManager {
-        return CriteoSdkManager(
-            userStoresManager = userStoresManager,
-            applicationContext = application,
-            tagContext = tagContext,
-            stoRetrieverInterface = stoRetrieverInterface
-        )
     }
 
     @Singleton
@@ -1576,12 +1548,6 @@ class AppModule(private val application: Application) {
             tagManager = tagManager,
             tagContext = tagContext
         )
-    }
-
-    @Provides
-    @Singleton
-    fun provideStoRetrieverInterface(shoppingCart: ShoppingCart): StoRetrieverInterface {
-        return StoRetrieverInterfaceImp(shoppingCart)
     }
 
     @Provides

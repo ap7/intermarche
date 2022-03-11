@@ -11,7 +11,6 @@ import androidx.fragment.app.FragmentActivity
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.product.Product
@@ -37,7 +36,6 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
 
     private lateinit var product: Product
     private var offerId: String? = null
-    private var stoFormat: StoFormat? = null
     private var selectedQuantityIncrementCount: Int = 0
 
     @Inject
@@ -64,14 +62,12 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         private const val ARG_PRODUCT_QUANTITY_SELECTED = "quantity_selected"
         private const val ARG_OFFER_ID = "offer_id"
         private const val IS_PRODUCT_REPLACE = "is_product_replace"
-        private const val STO_FORMAT = "sto_format"
 
         private fun newInstance(
             product: Product,
             quantityIncrementCount: Int?,
             isProductReplace: Boolean,
-            offerId: String?,
-            stoFormat: StoFormat?
+            offerId: String?
         ): QuantityPickerDialog {
             val fragment = QuantityPickerDialog()
 
@@ -82,9 +78,6 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
                 offerId?.let {
                     putString(ARG_OFFER_ID, offerId)
                 }
-                stoFormat?.let {
-                    putSerializable(STO_FORMAT, stoFormat)
-                }
             }
             return fragment
         }
@@ -94,8 +87,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
             product: Product,
             quantityIncrementCount: Int?,
             isProductReplace: Boolean = false,
-            offerId: String?,
-            stoFormat: StoFormat?
+            offerId: String?
         ) {
 
             val ft = activity.supportFragmentManager.beginTransaction()
@@ -109,8 +101,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
                 product,
                 quantityIncrementCount,
                 isProductReplace,
-                offerId,
-                stoFormat = stoFormat
+                offerId
             )
             newFragment.show(activity.supportFragmentManager, TAG)
         }
@@ -124,7 +115,6 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
             offerId = getString(ARG_OFFER_ID, null)
             selectedQuantityIncrementCount = getInt(ARG_PRODUCT_QUANTITY_SELECTED)
             isProductReplace = getBoolean(IS_PRODUCT_REPLACE, false)
-            stoFormat = getSerializable(STO_FORMAT) as? StoFormat
         }
     }
 
@@ -173,13 +163,6 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
     }
 
     override fun onQuantityItemPicked(item: Item) {
-        if (stoFormat != null) {
-            tagManager.sendProductAddBasketCriteo(
-                product,
-                stoFormat,
-                item.units - selectedQuantityIncrementCount
-            )
-        }
         listener?.onQuantityItemPicked(product, item.units, selectedQuantityIncrementCount, offerId)
         dismiss()
     }

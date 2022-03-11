@@ -46,7 +46,7 @@
                 app:layout_constraintBottom_toBottomOf="@id/banner"
                 app:layout_constraintTop_toTopOf="@id/banner"
                 tools:visibility="gone"
-                tools:src="@drawable/ic_logo_intermarche" />
+                tools:src="@drawable/ic_logo_intermarche" tools:ignore="MissingConstraints" />
 
             <Button
                 android:id="@+id/button_redirection"

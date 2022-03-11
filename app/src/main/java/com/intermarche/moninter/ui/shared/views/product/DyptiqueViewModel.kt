@@ -6,7 +6,6 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.BindingAdapter
 import androidx.databinding.ObservableField
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
@@ -93,26 +92,22 @@ class DyptiqueViewModel(
                     isUserConnected = it.second,
                     listener = object : FavouriteProductsViewModel.ProductRegularListener {
                         override fun onShoppingCartClick(
-                            model: CellProductModel,
-                            stoFormat: StoFormat?
+                            model: CellProductModel
                         ) {
-                            productListener?.onShoppingCartClick(model, stoFormat = null)
+                            productListener?.onShoppingCartClick(model)
                         }
 
                         override fun onShoppingCartQuantityClick(
-                            model: CellProductModel,
-                            stoFormat: StoFormat?
+                            model: CellProductModel
                         ) {
-                            productListener?.onShoppingCartQuantityClick(model, stoFormat = null)
+                            productListener?.onShoppingCartQuantityClick(model)
                         }
 
                         override fun onAddToFavouriteListClick(
-                            product: Product,
-                            stoFormat: StoFormat?
+                            product: Product
                         ) {
                             productListener?.onAddToFavouriteListClick(
-                                product = product,
-                                stoFormat = null
+                                product = product
                             )
                         }
 
@@ -121,13 +116,11 @@ class DyptiqueViewModel(
 
                         override fun onShowDetails(
                             productItemViewModel: ProductItemViewModel,
-                            productCellLayout: ViewGroup,
-                            stoFormat: StoFormat?
+                            productCellLayout: ViewGroup
                         ) {
                             productListener?.onShowDetails(
                                 productItemViewModel,
-                                productCellLayout,
-                                stoFormat = null
+                                productCellLayout
                             )
                         }
                     }

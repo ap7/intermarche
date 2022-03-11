@@ -84,7 +84,7 @@ class ScanHistoryActivity :
                             cellProductModel.product,
                             null, null,
                             null, null,
-                            "", null
+                            ""
                         )
                     )
                 }
@@ -106,7 +106,7 @@ class ScanHistoryActivity :
                         activity = this@ScanHistoryActivity,
                         product = cellProductModel.product,
                         quantityIncrementCount = cellProductModel.quantity,
-                        offerId = null, stoFormat = null
+                        offerId = null
                     )
                 }
                 CellProductActions.DELETE -> {

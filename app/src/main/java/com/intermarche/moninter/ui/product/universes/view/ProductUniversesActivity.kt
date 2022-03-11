@@ -4,7 +4,6 @@ import android.app.Activity
 import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.lifecycle.Observer
-import com.criteo.storetailsdk.view.managing.StoPageType.StoCategoryPage
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ProductUniversesActivityBinding
 import com.intermarche.moninter.tools.databinding.bind
@@ -60,7 +59,6 @@ class ProductUniversesActivity :
             Observer { event ->
                 event?.getValue()?.let {
                     tagContext.updatePageCategory(it)
-                    tagManager.trackScreenCriteo(StoCategoryPage, univers = it.name)
                     tagManager.tagEvent(
                         appellant = getString(R.string.interaction_show_rayon),
                         eventLabel = it.name

@@ -184,8 +184,7 @@ class RecommendationProductListFragment : BaseFragment() {
                             viewModel.shoppingCart.lotListProducts?.firstOrNull { paramas.product.idProduit == it.productId }?.quantity
                                 ?: paramas.quantityIncrementCount,
                             isProductReplace = isReplaceScope,
-                            offerId = paramas.offerId,
-                            stoFormat = null
+                            offerId = paramas.offerId
                         )
                     }
                 }

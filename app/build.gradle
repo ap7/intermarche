@@ -272,7 +272,7 @@ dependencies {
     implementation "com.contentsquare.android:library:$contentsquare_version"
     implementation "com.usabilla.sdk:ubform:$usabilla_version"
     implementation "io.didomi.sdk:android:$didomi_version"
-    implementation files('libs/criteo-storetailsdk-2.1.0-release.aar')
+
     implementation files('libs/datadome-sdk-release.aar')
     implementation(name: 'critizr', ext: 'aar')
 

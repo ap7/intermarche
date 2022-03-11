@@ -232,7 +232,6 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingRepository
 import com.intermarche.moninter.system.MobileNotificationsManager
 import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.auth.NetworkSyncAccountService
-import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -1035,7 +1034,6 @@ class DataModule {
         contentSquareTagManager: ContentSquareTagManager,
         fireBaseTagManager: FireBaseTagManager,
         tagContext: TagContext,
-        criteoSdkManager: CriteoSdkManager,
         onlinePreferences: OnlinePreferences,
         userProfile: UserProfile,
         retailMediaUseCase: RetailMediaUseCase,
@@ -1047,7 +1045,6 @@ class DataModule {
             batchTagManager = batchTagManager,
             dynatraceTagManager = dynatraceTagManager,
             adjustTagManager = adjustTagManager,
-            criteoSdkManager = criteoSdkManager,
             isDynatraceEnabled = BuildConfig.DYNATRACE_ENABLED,
             contentSquareTagManager = contentSquareTagManager,
             fireBaseTagManager = fireBaseTagManager,

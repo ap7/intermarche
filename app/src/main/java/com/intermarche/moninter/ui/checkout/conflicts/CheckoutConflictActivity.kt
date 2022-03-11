@@ -66,8 +66,7 @@ class CheckoutConflictActivity :
         this,
         item.product,
         item.quantityIncrementCount,
-        offerId = null,
-        stoFormat = null
+        offerId = null
     )
 
     override fun onQuantityItemPicked(

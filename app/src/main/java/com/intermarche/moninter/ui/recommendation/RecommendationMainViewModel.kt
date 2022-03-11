@@ -5,7 +5,6 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -68,16 +67,15 @@ open class RecommendationMainViewModel(
             showSimilarProducts = false,
             readOnly = isReplaceScope,
             listener = object : FavouriteProductsViewModel.ProductRegularListener {
-                override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
+                override fun onShoppingCartClick(model: CellProductModel) {
                 }
 
                 override fun onShoppingCartQuantityClick(
-                    model: CellProductModel,
-                    stoFormat: StoFormat?
+                    model: CellProductModel
                 ) {
                 }
 
-                override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
+                override fun onAddToFavouriteListClick(product: Product) {
                     _addToShoppingListLiveData.postValue(Unit)
                 }
 
@@ -86,8 +84,7 @@ open class RecommendationMainViewModel(
 
                 override fun onShowDetails(
                     productItemViewModel: ProductItemViewModel,
-                    productCellLayout: ViewGroup,
-                    stoFormat: StoFormat?
+                    productCellLayout: ViewGroup
                 ) {
                 }
             }

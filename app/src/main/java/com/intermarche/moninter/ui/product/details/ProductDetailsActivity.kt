@@ -10,8 +10,6 @@ import android.view.View
 import android.view.View.VISIBLE
 import android.view.ViewGroup
 import androidx.lifecycle.Observer
-import com.criteo.storetailsdk.view.managing.StoPageType.StoProductPage
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
@@ -63,7 +61,7 @@ class ProductDetailsActivity :
         private const val EXTRA_SHELF_NAME = "shelf_name"
         private const val EXTRA_FAMILY_NAME = "family_name"
         private const val QUANTITY_IN_CART_NAME = "quantity_in_cart_name"
-        private const val EXTRA_STO_FORMAT = "STO_FORMAT"
+
         fun createIntent(
             context: Context,
             product: Product,
@@ -71,8 +69,7 @@ class ProductDetailsActivity :
             universeName: String? = null,
             shelfName: String? = null,
             familyName: String? = null,
-            quantityTextInitial: String = "",
-            stoFormat: StoFormat? = null
+            quantityTextInitial: String = ""
         ): Intent =
             context.intentFor<ProductDetailsActivity>()
                 .apply {
@@ -81,7 +78,6 @@ class ProductDetailsActivity :
                     if (universeName != null) putExtra(EXTRA_UNIVERSE_NAME, universeName)
                     if (shelfName != null) putExtra(EXTRA_SHELF_NAME, shelfName)
                     if (familyName != null) putExtra(EXTRA_FAMILY_NAME, familyName)
-                    if (stoFormat != null) putExtra(EXTRA_STO_FORMAT, stoFormat)
                     putExtra(QUANTITY_IN_CART_NAME, quantityTextInitial)
                 }
 
@@ -193,7 +189,6 @@ class ProductDetailsActivity :
                 tagContext,
                 intent.getStringExtra(QUANTITY_IN_CART_NAME)
                     ?: "",
-                stoFormat = intent.getSerializableExtra(EXTRA_STO_FORMAT) as? StoFormat,
                 openedFrom = openedFrom
             )
         }
@@ -233,13 +228,6 @@ class ProductDetailsActivity :
 
     override fun onResume() {
         super.onResume()
-        tagManager.trackScreenCriteo(
-            StoProductPage,
-            product = product,
-            univers = universeName,
-            shelf = universeName,
-            family = familyName
-        )
         if (sendTag) {
             tagManager.sendProductDetailECom(
                 product,

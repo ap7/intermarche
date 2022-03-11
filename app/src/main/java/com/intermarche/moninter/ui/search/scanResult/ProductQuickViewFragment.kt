@@ -283,8 +283,7 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                             paramas.product,
                             viewModel.shoppingCart.lotListProducts?.firstOrNull { paramas.product.idProduit == it.productId }?.quantity
                                 ?: paramas.quantityIncrementCount,
-                            offerId = paramas.offerId,
-                            stoFormat = null
+                            offerId = paramas.offerId
                         )
                     }
                 }

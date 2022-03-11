@@ -99,7 +99,6 @@ class ProductDetailsViewModelTest {
         tagContext = mock(),
         scoreLevelsRepository = mock(),
         dynamicPositionsRepository = mock(),
-        stoFormat = mock(),
         openedFrom = openedFrom,
         remoteParamsUseCase = mock()
     )
@@ -290,7 +289,6 @@ class ProductDetailsViewModelTest {
             tagContext = mock(),
             scoreLevelsRepository = mock(),
             dynamicPositionsRepository = mock(),
-            stoFormat = mock(),
             openedFrom = null,
             remoteParamsUseCase = mock()
         )
@@ -316,7 +314,6 @@ class ProductDetailsViewModelTest {
             tagContext = mock(),
             scoreLevelsRepository = mock(),
             dynamicPositionsRepository = mock(),
-            stoFormat = mock(),
             openedFrom = null,
             remoteParamsUseCase = mock()
         )

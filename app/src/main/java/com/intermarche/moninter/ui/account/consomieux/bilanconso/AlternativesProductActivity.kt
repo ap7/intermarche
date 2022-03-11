@@ -98,7 +98,7 @@ class AlternativesProductActivity :
                             cellProductModel.product,
                             null, null,
                             null, null,
-                            "", null
+                            ""
                         )
                     )
                 }
@@ -120,7 +120,7 @@ class AlternativesProductActivity :
                         activity = this@AlternativesProductActivity,
                         product = cellProductModel.product,
                         quantityIncrementCount = cellProductModel.quantity,
-                        offerId = null, stoFormat = null
+                        offerId = null
                     )
                 }
                 else -> {

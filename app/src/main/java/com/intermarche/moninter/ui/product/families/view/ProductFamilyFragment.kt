@@ -1,10 +1,7 @@
 package com.intermarche.moninter.ui.product.families.view
 
 import android.os.Bundle
-import android.view.View
 import android.view.ViewGroup
-import androidx.fragment.app.activityViewModels
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
@@ -18,7 +15,6 @@ import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.criteo.ButterFlyViewModelContainer
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFactory
@@ -98,13 +94,6 @@ class ProductFamilyFragment :
         }
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        sharedViewModel.butterflyViewModel.stoFormat.observe(viewLifecycleOwner, { butterFlyModel ->
-            productListViewManager.addCriteoButterFly(butterFlyModel)
-        })
-    }
-
     private fun buildRetailMediaRequest(selectedFilters: List<Query.Filter>): RetailMediaRequest {
         val userAgent = activity?.getXanderUserAgent()
         return RetailMediaRequest(
@@ -166,25 +155,21 @@ class ProductFamilyFragment :
                         FavouriteProductsViewModel.ProductRegularListener {
 
                         override fun onShoppingCartClick(
-                            model: CellProductModel,
-                            stoFormat: StoFormat?
+                            model: CellProductModel
                         ) {
                             (this@ProductFamilyFragment).onShoppingCartClick(model)
                         }
 
                         override fun onShoppingCartQuantityClick(
-                            model: CellProductModel,
-                            stoFormat: StoFormat?
+                            model: CellProductModel
                         ) {
                             this@ProductFamilyFragment.onShoppingCartQuantityClick(
-                                model,
-                                stoFormat
+                                model
                             )
                         }
 
                         override fun onAddToFavouriteListClick(
-                            product: Product,
-                            stoFormat: StoFormat?
+                            product: Product
                         ) {
                             this@ProductFamilyFragment.onAddToFavouriteListClick(product)
                         }
@@ -195,13 +180,11 @@ class ProductFamilyFragment :
 
                         override fun onShowDetails(
                             productItemViewModel: ProductItemViewModel,
-                            productCellLayout: ViewGroup,
-                            stoFormat: StoFormat?
+                            productCellLayout: ViewGroup
                         ) {
                             this@ProductFamilyFragment.onShowDetails(
                                 productItemViewModel,
-                                productCellLayout,
-                                null
+                                productCellLayout
                             )
                         }
                     },
@@ -254,8 +237,6 @@ class ProductFamilyFragment :
 
     @Inject
     override lateinit var viewModelFactory: ProductListViewModelFamilyFactory
-    val sharedViewModel by activityViewModels<ButterFlyViewModelContainer>()
-
     override fun injectViewModel() {
         injector.appComponent().inject(this)
     }

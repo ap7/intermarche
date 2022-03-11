@@ -290,11 +290,6 @@ open class ProductDetailsFragment : BaseFragment() {
                             quantity,
                             offerId = addToCartParams.offerId
                         )
-                        tagManager.sendProductAddBasketCriteo(
-                            product = addToCartParams.product,
-                            stoFormat = viewModel.stoFormat,
-                            quantity = quantity
-                        )
                     },
                     isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
                         listOf(addToCartParams.product)
@@ -331,8 +326,7 @@ open class ProductDetailsFragment : BaseFragment() {
                                 paramas.product.idProduit == it.productId
                             }?.quantity
                                 ?: paramas.quantityIncrementCount,
-                            offerId = paramas.offerId,
-                            stoFormat = viewModel.stoFormat
+                            offerId = paramas.offerId
                         )
                     }
                 }

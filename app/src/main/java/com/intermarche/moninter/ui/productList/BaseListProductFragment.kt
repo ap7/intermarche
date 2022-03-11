@@ -9,8 +9,6 @@ import androidx.annotation.LayoutRes
 import androidx.appcompat.app.AlertDialog
 import androidx.compose.ui.platform.ComposeView
 import androidx.recyclerview.widget.RecyclerView
-import com.criteo.storetailsdk.view.StoFormatOptionType
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.core.product.ProductListResult
@@ -40,7 +38,6 @@ import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.openRedirectCriteo
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
@@ -217,7 +214,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
     }
 
     abstract fun sendAddToCart(product: Product)
-    override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
+    override fun onShoppingCartClick(model: CellProductModel) {
         dialog = activity?.addToShoppingCart(
             model.product,
             tagManager = tagManager,
@@ -236,8 +233,8 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
         sendAddToCart(model.product)
     }
 
-    override fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?) {
-        delegate?.showQuantityPicker(model.product, model.offerId, stoFormat)
+    override fun onShoppingCartQuantityClick(model: CellProductModel) {
+        delegate?.showQuantityPicker(model.product, model.offerId)
         tagManager.sendUsedQuantityPicker()
         sendAddToCart(model.product)
     }
@@ -248,13 +245,6 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
 
     override fun onFlashSaleFinished(productId: String) {
         viewModel.removeFlashSaleFromShoppingCart(productId)
-    }
-
-    override fun openRedirectCriteoButterfly(
-        stoFormatOptionValue: String,
-        stoFormatOptionType: StoFormatOptionType
-    ) {
-        activity?.openRedirectCriteo(stoFormatOptionValue, stoFormatOptionType)
     }
 
     override fun onRecommendationClick(product: Product) {
@@ -269,7 +259,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
         }
     }
 
-    override fun onAddToFavouriteListClick(product: Product, stoFormat: StoFormat?) {
+    override fun onAddToFavouriteListClick(product: Product) {
         (activity as? BaseActivity)?.addToShoppingCartList(product = product)
     }
 
@@ -287,10 +277,9 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
 
     override fun onShowDetails(
         productItemViewModel: ProductItemViewModel,
-        productCellLayout: ViewGroup,
-        stoFormat: StoFormat?
+        productCellLayout: ViewGroup
     ) {
-        delegate?.onShowDetails(productItemViewModel, productCellLayout, stoFormat)
+        delegate?.onShowDetails(productItemViewModel, productCellLayout)
     }
 
     /* ***************** */
@@ -298,11 +287,10 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
     /* ***************** */
 
     interface Delegate {
-        fun showQuantityPicker(product: Product, offerId: String?, stoFormat: StoFormat?)
+        fun showQuantityPicker(product: Product, offerId: String?)
         fun onShowDetails(
             productItemViewModel: ProductItemViewModel,
-            view: ViewGroup,
-            stoFormat: StoFormat?
+            view: ViewGroup
         )
     }
 }

@@ -1008,7 +1008,7 @@ class TagManager(
             }
             val eComBundle = Bundle()
             ecomBundleJson?.values?.forEach { json ->
-                if (json.key == EVENT_LABEL_KEY.uppercase()) {
+                if (json.key?.uppercase() == EVENT_LABEL_KEY.uppercase()) {
                     if (eventLabel != null) {
                         eComBundle.putString(json.key, eventLabel.toSlugify())
                     } else {

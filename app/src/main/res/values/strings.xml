@@ -1444,7 +1444,7 @@
     <string name="account_contact_form_detail_delete_file_image_desc">bouton supprimer le fichier chargé</string>
 
 
-    <string name="account_credentials_modify_email">Modifier mon email</string>
+    <string name="account_credentials_modify_email_title">Modification de votre email.</string>
     <string name="account_credentials_modify_email_desc">Votre nouvel email ne sera pris en compte qu\'après vérification, à partir du lien envoyé sur la boîte email associée à votre adresse.</string>
     <string name="account_credentials_send_link">Envoyer le lien</string>
     <string name="account_credentials_error_same_email">Email identique</string>

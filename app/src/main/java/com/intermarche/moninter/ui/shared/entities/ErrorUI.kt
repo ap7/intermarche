@@ -8,7 +8,7 @@ data class ErrorUI(
     val traceId: String?,
     val supportCode: String?,
     val primaryLabel: Any = R.string.ok,
-    val primaryAction: IntentUI = Dimiss
+    val primaryAction: IntentUI = IntentDismiss
 ) {
     fun formatSupportErrorCode() = when {
         supportCode != null && traceId != null -> "$supportCode-$traceId"

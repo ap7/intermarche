@@ -20,8 +20,8 @@ import com.intermarche.moninter.domain.product.Product
 import java.util.Locale
 
 @Composable
-fun CellProductExceededQuantities(product: Product) {
-    CellProductExceededQuantities(
+fun CellProductForDialogs(product: Product) {
+    CellProductForDialogs(
         product.toCellProductModelV2(
             cartRendering = CellProductCartRendering.QUANTITY_ERROR,
             quantityLabel = product.formatQuantity(product.quantityIncrement, Locale.getDefault()),
@@ -32,7 +32,7 @@ fun CellProductExceededQuantities(product: Product) {
 }
 
 @Composable
-fun CellProductExceededQuantities(model: CellProductModelV2) {
+fun CellProductForDialogs(model: CellProductModelV2) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),

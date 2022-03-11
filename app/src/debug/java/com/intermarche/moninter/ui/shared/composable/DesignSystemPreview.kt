@@ -127,6 +127,9 @@ fun MainDesignSystemView(
                 SecondaryDesignSystemView(title = "Tuiles Produit “Encombrants“", view = view) {
                     PresentCumbersomeCellProduct()
                 }
+                SecondaryDesignSystemView(title = "Dialog avec liste de produits", view = view) {
+                    PresentDialogProductList()
+                }
             }
         }
     }

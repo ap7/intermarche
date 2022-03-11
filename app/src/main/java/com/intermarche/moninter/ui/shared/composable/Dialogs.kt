@@ -23,6 +23,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -97,6 +98,7 @@ fun ItmDialogCustomContent(
     primaryAction: (() -> Unit)? = onDismissRequest,
     secondaryActionLabel: Any? = null,
     secondaryAction: (() -> Unit)? = null,
+    horizontalPadding: Dp = 24.dp,
     content: @Composable () -> Unit
 ) {
     // AlertDialog doesn't work with the Icon above title, so create a custom Dialog.
@@ -126,7 +128,7 @@ fun ItmDialogCustomContent(
                         contentDescription = null,
                         modifier = Modifier
                             .align(Alignment.CenterHorizontally)
-                            .padding(horizontal = 24.dp)
+                            .padding(horizontal = horizontalPadding)
                             .padding(bottom = 16.dp)
                     )
                 }
@@ -134,7 +136,7 @@ fun ItmDialogCustomContent(
                     H3(
                         label = title,
                         modifier = Modifier
-                            .padding(horizontal = 24.dp)
+                            .padding(horizontal = horizontalPadding)
                             .padding(bottom = 16.dp)
                     )
                 }
@@ -145,7 +147,7 @@ fun ItmDialogCustomContent(
                     horizontalArrangement = Arrangement.End,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 24.dp)
+                        .padding(horizontal = horizontalPadding)
                 ) {
                     if (secondaryActionLabel != null && secondaryAction != null) {
                         SecondaryButton(label = secondaryActionLabel, onClick = secondaryAction)

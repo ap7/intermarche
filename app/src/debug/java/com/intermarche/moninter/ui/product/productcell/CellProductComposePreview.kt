@@ -437,6 +437,6 @@ fun CellProductExceededQuantity() {
         isAvailable = false
     )
     MonInterTheme {
-        CellProductExceededQuantities(cellProductFixtureExceededItem)
+        CellProductForDialogs(cellProductFixtureExceededItem)
     }
 }

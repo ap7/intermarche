@@ -74,9 +74,7 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
                             duration = 3000,
                             snackbarType = SnackbarType.ERROR,
                             view = getSnackBarContainer()
-                        ) {
-                            viewModel.updateCartItmSubstition(false)
-                        }
+                        ) { viewModel.updateCartItmSubstition(false) }
                     is ShoppingCartViewModel.SingleEvent.ToastAlmostFreeShipping ->
                         displaySnackbar(
                             message = getStringI18N(
@@ -98,14 +96,17 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
                     footerAction = {
                         if (!viewModel.state.value.loading) {
                             tagManager.sendCheckoutNext(this::class.java.simpleName)
-                            if (recommendationsSet) {
-                                nextStepAfterRecommendation()
-                            } else {
-                                validateUserStatus()
-                            }
+                            if (recommendationsSet) nextStepAfterRecommendation()
+                            else validateUserStatus()
                         }
                     },
-                    onExceededItemsViewed = viewModel::onExceededItemsViewed
+                    onExceededItemsViewed = viewModel::onExceededItemsViewed,
+                    onContinueWithoutServicePromo = {
+                        viewModel.onUnavailableServicePromoItemsViewed()
+                        viewModel.deliveries?.let { resolveNextStep(it, emptyList()) }
+                    },
+                    onUnavailableServicePromoItemsViewed =
+                    viewModel::onUnavailableServicePromoItemsViewed
                 )
             }
         }
@@ -247,9 +248,5 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
         viewModel.listener = null
         viewModel.updateValorizationNeeds(false)
         super.onPause()
-    }
-
-    override fun validateCart(isRetry: Boolean) {
-        validate(isRetry)
     }
 }

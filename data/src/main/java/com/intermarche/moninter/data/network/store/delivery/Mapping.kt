@@ -327,7 +327,7 @@ internal fun StoreDeliveryJson.ShoppingCartJson.CheckoutConflictsJson.toCheckout
         invalidAdvantagesProducts = invalidAdvantagesProducts,
         unavailableProducts = unavailableProducts,
         noStockProducts = noStockProducts,
-        stockChanged = stockChanged
+        stockChanged = stockChanged,
     )
 
 const val VALORIZATION_STATUS_SUCCESS = "SUCCESS"

@@ -31,6 +31,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.getIdProduct
+import com.intermarche.moninter.domain.product.hasDiscount
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.recommendation.RecommendationScope.CART
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
@@ -408,6 +409,10 @@ class ShoppingCartViewModel(
         _state.value = _state.value.copy(exceededItems = emptyList())
     }
 
+    fun onUnavailableServicePromoItemsViewed() {
+        _state.update { it.copy(unavailableServicePromoItems = emptyList()) }
+    }
+
     private fun conflictCheck(deliveries: Deliveries): Observable<Deliveries> {
         return if (shouldShowCheckoutConflictScreen()) {
             Observable.error(buildCheckoutConflicts())
@@ -463,6 +468,16 @@ class ShoppingCartViewModel(
         }
     }
 
+    fun getProductsItmWithDiscount(): List<Product> {
+        return shoppingCart.getItems(ITM).mapNotNull {
+            if (it.product.hasDiscount) it.product else null
+        }
+    }
+
+    fun onServicePromoUnavailable(products: List<Product>) {
+        _state.update { it.copy(unavailableServicePromoItems = products) }
+    }
+
     interface Listener : ShoppingCartAnimationsListener
 }
 
@@ -484,7 +499,6 @@ abstract class BaseShoppingCartViewModel(
             .flatMap { deliveriesUseCase.getDeliveries(it.id) }
     }
 
-    var uiCartBenefits: UiCartBenefits? = null
     var totalCartValorization: PreOrderStatus? = null
 
     var uiSellerCartBenefits: MutableMap<String, UiCartBenefits> = mutableMapOf()

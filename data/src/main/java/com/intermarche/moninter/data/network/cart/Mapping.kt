@@ -195,6 +195,7 @@ fun ShoppingCartJson.MetaDataJson.toCheckoutConflicts(): CheckoutConflicts = Che
     maxVolumeExceeded = invalid?.volumeConflict?.firstOrNull()
         ?.deliveryTypeAuthorizedVolume?.firstOrNull()?.authorizedVolume,
     exceededQuantities = invalid?.exceededQuantities?.map { it.toDomain() } ?: emptyList(),
+    servicePromoUnavailable = invalid?.services?.firstOrNull()?.isUnavailable() ?: false,
     unsynchronizedItems = unsynchronized?.unsynchronizedClientItems?.mapNotNull { it.itemId }
         ?: emptyList(),
 )
@@ -235,3 +236,7 @@ fun ShoppingCartJson.InvalidCartItemJson.toDomain(): Product = Product(
     universeId = null,
     volume = 0
 )
+
+fun ShoppingCartJson.ServiceConflictJson.isUnavailable(): Boolean {
+    return service == "PROMO" && catalog == "PDV"
+}

@@ -84,6 +84,7 @@ import java.util.Locale
 import javax.inject.Inject
 import timber.log.Timber
 
+@Suppress("LargeClass")
 abstract class ShoppingCartBaseActivity(resourceId: Int) :
     BaseActivity(resourceId),
     OnDialogInteractionListener,
@@ -178,7 +179,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
                 if (resultCode == Activity.RESULT_OK) {
                     retryStepOne = true
                     if (!viewModel.shoppingCart.getItems().isEmpty()) {
-                        validateCart(true)
+                        validate(true)
                     }
                 } else if (resultCode == CheckoutConflictActivity.CODE_GO_TO_DELIVERY_METHODS) {
                     retryStepOne = false
@@ -203,7 +204,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
                         when {
                             !hasToChangeStore && hasCartChanged -> showCartChangedDialog() // SOUNDS LIKE THERE IS A BUG WHEN CART HAS CHANGED, THIS IS NEVER CALLED
                             !hasToChangeStore && !hasCartChanged -> {
-                                validateCart(isRetry = true)
+                                validate(isRetry = true)
                             }
                         }
                     }
@@ -223,7 +224,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
 
             COMPLETE_FORM_REQUEST_CODE -> {
                 if (resultCode == Activity.RESULT_OK) {
-                    validateCart()
+                    validate()
                 } else {
                     showAccountCompletionFailedSnackBar()
                 }
@@ -470,7 +471,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
                     if (account.isMinimal) {
                         startAccountCompletionFlow()
                     } else {
-                        validateCart()
+                        validate()
                     }
                 }, {
                     Timber.e(it)
@@ -484,9 +485,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
         }
     }
 
-    abstract fun validateCart(isRetry: Boolean = false)
-
-    fun validate(isRetry: Boolean) {
+    fun validate(isRetry: Boolean = false) {
         if (checkProductLimit()) return
         val cartItemsRecommendable = viewModel.getCartItemsRecommendable()
         val needRecommendation =
@@ -518,18 +517,18 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
 
     fun nextStepAfterRecommendation() {
         if (reCallStep1AfterRecommendation) {
-            validateCart(false)
+            validate(false)
             reCallStep1AfterRecommendation = false
         } else {
             viewModel.deliveries?.let {
                 resolveNextStep(it, emptyList())
             } ?: kotlin.run {
-                validateCart(false)
+                validate(false)
             }
         }
     }
 
-    private fun resolveNextStep(deliveries: Deliveries, recommendations: List<Product>) {
+    protected fun resolveNextStep(deliveries: Deliveries, recommendations: List<Product>) {
         if (recommendations.isNotEmpty() && viewModel.getCartSummary(ITM).itemCount > 0) {
             viewModel.stopLoading()
             supportFragmentManager.beginTransaction()
@@ -666,6 +665,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
         }
     }
 
+    @Suppress("ComplexMethod")
     private fun manageConflicts(throwable: ShoppingCartConflictFoundException) {
         val conflicts = throwable.synchronizedItems.conflict
         conflicts?.let {
@@ -676,18 +676,29 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
                 mkpDeliveryMethods = mkpDeliveries,
                 defaultPaymentTypes = throwable.synchronizedItems.defaultPayments
             )
-            if (it.invalidAdvantagesProducts.isEmpty() && it.unavailableProducts.isEmpty() && it.noStockProducts.isEmpty() && it.stockChanged.isEmpty() && it.unsynchronizedItems.isEmpty()) {
-                if (itmDeliveries != null || mkpDeliveries.keys.isEmpty()) {
-                    resolveNextStep(deliveries, emptyList())
-                } else {
-                    displayCommonError(throwable)
-                }
-            } else {
-                if (it.unsynchronizedItems.isNotEmpty()) {
-                    displayUnsynchronizedCartDialog {
-                        refreshData()
+            var unavailablePromoItems = emptyList<Product>()
+            if (it.servicePromoUnavailable) {
+                unavailablePromoItems = viewModel.getProductsItmWithDiscount()
+                viewModel.deliveries = deliveries
+            }
+
+            when {
+                (
+                    it.invalidAdvantagesProducts.isEmpty() && it.unavailableProducts.isEmpty() &&
+                        it.noStockProducts.isEmpty() && it.stockChanged.isEmpty() &&
+                        it.unsynchronizedItems.isEmpty() && unavailablePromoItems.isEmpty()
+                    ) -> {
+                    if (itmDeliveries != null || mkpDeliveries.keys.isEmpty()) {
+                        resolveNextStep(deliveries, emptyList())
+                    } else {
+                        displayCommonError(throwable)
                     }
-                } else {
+                }
+                it.unsynchronizedItems.isNotEmpty() ->
+                    displayUnsynchronizedCartDialog { refreshData() }
+                unavailablePromoItems.isNotEmpty() ->
+                    viewModel.onServicePromoUnavailable(unavailablePromoItems)
+                else -> {
                     goTo(
                         CheckoutConflictActivity.createIntent(
                             this,

@@ -12,5 +12,6 @@ data class CheckoutConflicts(
     val stockChanged: List<String> = emptyList(),
     val unsynchronizedItems: List<String> = emptyList(),
     val maxVolumeExceeded: Int? = null,
-    val exceededQuantities: List<Product> = emptyList()
+    val exceededQuantities: List<Product> = emptyList(),
+    val servicePromoUnavailable: Boolean = false,
 ) : Parcelable

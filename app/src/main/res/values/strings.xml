@@ -1241,6 +1241,16 @@
         <item quantity="other">En raison d’un dépassement de la quantité maximum commandable, les produits suivants ont été retirés de votre panier.</item>
     </plurals>
 
+    <string name="shopping_cart_unavailable_service_promo_title">Promotions indisponibles</string>
+    <plurals name="shopping_cart_unavailable_service_promo_message">
+        <item quantity="one">Un problème technique est survenu et nos promotions sont temporairement indisponibles.\nSi vous le souhaitez, vous pouvez toujours acheter ce produit mais malheureusement, la promotion ne pourra pas être appliquée. Sinon, nous vous invitons à modifier votre panier.</item>
+        <item quantity="other">Un problème technique est survenu et nos promotions sont temporairement indisponibles.\nSi vous le souhaitez, vous pouvez toujours acheter ces produits mais malheureusement, les promotions ne pourront pas être appliquées. Sinon, nous vous invitons à modifier votre panier.</item>
+    </plurals>
+    <plurals name="shopping_cart_unavailable_service_promo_cta">
+        <item quantity="one">Conserver le produit</item>
+        <item quantity="other">Conserver les produits</item>
+    </plurals>
+    <string name="shopping_cart_unavailable_service_promo_cancel">Modifier mon panier</string>
 
     <string name="substitution_all_title">Produits remplaçables (%d)</string>
     <string name="substitution_cancel_action">@string/cancel</string>

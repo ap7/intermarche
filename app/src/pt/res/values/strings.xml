@@ -36,6 +36,7 @@
     <string name="to">à</string>
     <string name="to2">ao</string>
     <string name="understood">Percebi</string>
+    <string name="send">T_Envoyer</string>
 
     <string name="error_ws">Ocorreu um erro</string>
 
@@ -2592,7 +2593,8 @@
     <string name="order_mkp_contact_seller_back_pressed_error_dialog_title">T_Voulez-vous vraiment quitter la messagerie ?</string>
     <string name="order_mkp_contact_seller_back_pressed_error_dialog_message">T_Vous allez perdre votre message.</string>
     <string name="order_mkp_contact_seller_back_pressed_error_dialog_message_positive_button">T_Quitter</string>
-    <string name="order_mkp_contact_seller_back_pressed_error_dialog_message_negative_button">T_Continuer mon message</string>
-
+    <string name="order_mkp_contact_seller_back_pressed_error_dialog_message_negative_button">T_Terminer le message</string>
+    <string name="order_mkp_contact_seller_error_message">T_Nous rencontrons un petit problème technique.</string>
+    <string name="see_all_products_fab_cta">T_Voir tous les produits</string>
 </resources>
 

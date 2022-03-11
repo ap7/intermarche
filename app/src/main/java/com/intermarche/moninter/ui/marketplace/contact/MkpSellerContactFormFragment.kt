@@ -28,7 +28,7 @@ class MkpSellerContactFormFragment : BaseFragment() {
 
     companion object {
         const val SUBJECT_MAX_LENGTH = 100
-        const val MESSAGE_MIN_LENGTH = 3
+        const val MESSAGE_SUBJECT_MIN_LENGTH = 3
         const val MESSAGE_MAX_LENGTH = 2000
     }
 
@@ -160,7 +160,7 @@ class MkpSellerContactFormFragment : BaseFragment() {
     }
 
     private fun shouldShowBackErrorDialog() =
-        mkpSellerContactFormViewModel.state.value.message.length >= MESSAGE_MIN_LENGTH
+        mkpSellerContactFormViewModel.state.value.message.length >= MESSAGE_SUBJECT_MIN_LENGTH
 
     override fun onPause() {
         super.onPause()

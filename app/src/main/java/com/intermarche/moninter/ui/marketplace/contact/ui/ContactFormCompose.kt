@@ -24,7 +24,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactFormFragment.Companion.MESSAGE_MAX_LENGTH
-import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactFormFragment.Companion.MESSAGE_MIN_LENGTH
+import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactFormFragment.Companion.MESSAGE_SUBJECT_MIN_LENGTH
 import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactFormFragment.Companion.SUBJECT_MAX_LENGTH
 import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactFormViewModel
 import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactFormViewModel.ContactFormAction
@@ -80,10 +80,15 @@ fun ContactFormComposable(
                 disabledIndicatorColor = Color.Transparent
             )
         )
+        val message = uiState.value.message
+        val subject = uiState.value.subject
+        val isSendMessageEnabled = message.length >= MESSAGE_SUBJECT_MIN_LENGTH &&
+            message.isNotBlank() && subject.length >= MESSAGE_SUBJECT_MIN_LENGTH &&
+            subject.isNotBlank()
         ContactFormSubmitComposable(
-            message = uiState.value.message,
-            maxLength = MESSAGE_MAX_LENGTH,
-            minLength = MESSAGE_MIN_LENGTH
+            isEnabled = isSendMessageEnabled,
+            currentLength = message.length,
+            maxLength = MESSAGE_MAX_LENGTH
         ) {
             focusManager.clearFocus(true)
             action(ContactFormAction.SendMessage(uiState.value))
@@ -139,12 +144,11 @@ fun SubjectCompose(
 
 @Composable
 fun ContactFormSubmitComposable(
-    message: String,
+    isEnabled: Boolean,
+    currentLength: Int,
     maxLength: Int,
-    minLength: Int,
     onSubmit: () -> Unit
 ) {
-    val currentLength = message.length
     Divider(color = ItmColors.grey200)
     Row(
         horizontalArrangement = Arrangement.End,
@@ -163,10 +167,10 @@ fun ContactFormSubmitComposable(
         )
         Spacer(modifier = Modifier.width(16.dp))
         PrimaryButton(
-            label = stringResource(id = R.string.validate), onClick = {
+            label = stringResource(id = R.string.send), onClick = {
                 onSubmit()
             },
-            enabled = currentLength in minLength..maxLength && message.isNotBlank(),
+            enabled = isEnabled,
             modifier = Modifier.align(Alignment.CenterVertically)
         )
     }
@@ -179,21 +183,15 @@ fun PreviewContactFormSubmitComposable() {
     MonInterTheme {
         Column(verticalArrangement = Arrangement.SpaceEvenly) {
             ContactFormSubmitComposable(
-                message = "",
+                isEnabled = true,
+                currentLength = 12,
                 maxLength = 1000,
-                minLength = 3,
                 onSubmit = {}
             )
             ContactFormSubmitComposable(
-                message = "      ",
+                isEnabled = false,
+                currentLength = 0,
                 maxLength = 1000,
-                minLength = 3,
-                onSubmit = {}
-            )
-            ContactFormSubmitComposable(
-                message = "test de la longeur",
-                maxLength = 1000,
-                minLength = 3,
                 onSubmit = {}
             )
         }

@@ -35,7 +35,7 @@ fun MkpSellerContactCompose(
     retry: () -> Unit = {},
     errorContent: @Composable () -> Unit = {
         ErrorState(
-            titleRef = R.string.error_unexpected,
+            titleRef = R.string.order_mkp_contact_seller_error_message,
             onClickPrimaryAction = { retry() }
         )
     },

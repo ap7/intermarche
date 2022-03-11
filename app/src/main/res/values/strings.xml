@@ -36,6 +36,7 @@
     <string name="to">à</string>
     <string name="to2">au</string>
     <string name="understood">J’ai compris</string>
+    <string name="send">Envoyer</string>
 
     <string name="error_ws">Une erreur est survenue</string>
     <string name="dialog_error_support_code">Code erreur : %s</string>
@@ -2695,7 +2696,8 @@
     <string name="order_mkp_contact_seller_back_pressed_error_dialog_title">Voulez-vous vraiment quitter la messagerie ?</string>
     <string name="order_mkp_contact_seller_back_pressed_error_dialog_message">Vous allez perdre votre message.</string>
     <string name="order_mkp_contact_seller_back_pressed_error_dialog_message_positive_button">Quitter</string>
-    <string name="order_mkp_contact_seller_back_pressed_error_dialog_message_negative_button">Continuer mon message</string>
+    <string name="order_mkp_contact_seller_back_pressed_error_dialog_message_negative_button">Terminer le message</string>
+    <string name="order_mkp_contact_seller_error_message">Nous rencontrons un petit problème technique.</string>
     <string name="see_all_products_fab_cta">Voir tous les produits</string>
 
 </resources>

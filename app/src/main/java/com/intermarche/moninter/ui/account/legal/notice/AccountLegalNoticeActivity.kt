@@ -19,6 +19,8 @@ class AccountLegalNoticeActivity :
     NavigableActivity(R.layout.account_legal_notice_activity, Type.ACCOUNT) {
 
     companion object {
+        const val SCREEN_NAME_LEGAL_NOTICE_ITM = "screen_legal_notice_itm"
+        const val SCREEN_NAME_LEGAL_NOTICE_MKP = "screen_legal_notice_mkp"
         fun createIntent(source: Context) = source.intentFor<AccountLegalNoticeActivity>()
     }
 
@@ -33,10 +35,19 @@ class AccountLegalNoticeActivity :
         findViewById<ComposeView>(R.id.account_legal_notice_layout).setContent {
             LegalNoticeCompose(viewModel.uiState) { action ->
                 when (action) {
-                    is LegalNoticeAction.NavigateToWebTab -> openCustomTab(action.url)
-                    LegalNoticeAction.NavigateToCguFid -> goTo(
+                    is LegalNoticeAction.NavigateToWebTab -> {
+                        openCustomTab(action.url)
+                    }
+                    is LegalNoticeAction.NavigateToCguFid -> goTo(
                         LoyaltyTosActivity.createIntent(this, true)
                     )
+                }
+                tagManager.tagEvent(
+                    appellant = getString(R.string.interaction_sous_rubrique_mon_compte),
+                    eventLabel = action.type.interactionTag
+                )
+                action.type.screenName?.let {
+                    tagManager.tagScreenView(it)
                 }
             }
         }

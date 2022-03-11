@@ -85,16 +85,34 @@ fun AccountInfoCompose(
     }
 }
 
-enum class AccountInfoEntries(val imageRes: Int, val textRes: Int, val isVisible: Boolean = true) {
-    PROFILE(R.drawable.ic_compte_client, R.string.account_info_item_profile),
-    ADDRESS(R.drawable.ic_adresse, R.string.account_info_item_address),
+enum class AccountInfoEntries(
+    val imageRes: Int,
+    val textRes: Int,
+    val isVisible: Boolean = true,
+    val interactionLabel: String
+) {
+    PROFILE(
+        R.drawable.ic_compte_client, R.string.account_info_item_profile,
+        interactionLabel = "mes_informations::mon_profil"
+    ),
+    ADDRESS(
+        R.drawable.ic_adresse, R.string.account_info_item_address,
+        interactionLabel = "mes_informations::mes_adresses"
+    ),
     PAYMENT(
         R.drawable.ic_wallet_black,
         R.string.account_info_item_means_of_payment,
-        FeatureFlippingConfig.isPelWalletEnabled()
+        FeatureFlippingConfig.isPelWalletEnabled(),
+        interactionLabel = "mes_informations::mes_moyens_de_paiement"
     ),
-    CREDENTIALS(R.drawable.ic_lock_black, R.string.account_info_item_credentials),
-    CONSENT(R.drawable.ic_user_prefs, R.string.account_info_item_preferences)
+    CREDENTIALS(
+        R.drawable.ic_lock_black, R.string.account_info_item_credentials,
+        interactionLabel = "mes_informations::mes_identifiants"
+    ),
+    CONSENT(
+        R.drawable.ic_user_prefs, R.string.account_info_item_preferences,
+        interactionLabel = "mes_informations::mes_préférences"
+    )
 }
 
 @Composable

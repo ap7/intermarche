@@ -61,9 +61,17 @@ class AccountChangeMailActivity :
         }
     }
 
+    private fun tagEMailChangeStatus(isSuccess: Boolean) {
+        tagManager.tagEvent(
+            getString(R.string.interaction_change_email),
+            getString(if (isSuccess) R.string.interaction_success else R.string.interaction_error)
+        )
+    }
+
     @Composable
     fun ShowMailChangedDialog(uiData: AccountChangeMailForm) {
         if (uiData.showConfirmationDialog) {
+            tagEMailChangeStatus(true)
             ItmDialog(
                 onDismissRequest = {
                     finish()
@@ -80,6 +88,7 @@ class AccountChangeMailActivity :
         scaffoldState: ScaffoldState
     ) {
         if (uiData.hasGlobalError) {
+            tagEMailChangeStatus(false)
             ShowGenericErrorSnackBar(
                 scaffoldState,
                 onDismiss = {

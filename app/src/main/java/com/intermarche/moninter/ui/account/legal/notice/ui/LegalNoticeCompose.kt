@@ -161,7 +161,10 @@ fun PreviewLegalNoticeContentCompose() {
         LegalNoticeItem(
             icon = R.drawable.ic_account_legal_notice_form,
             title = R.string.account_legal_notice_cgv_title,
-            action = LegalNoticeAction.NavigateToWebTab("")
+            action = LegalNoticeAction.NavigateToWebTab(
+                "",
+                LegalNoticeAction.WebLegalNoticeType.ITM
+            )
         )
     }.let {
         LegalNoticeCompose(MutableStateFlow(it.toState()))

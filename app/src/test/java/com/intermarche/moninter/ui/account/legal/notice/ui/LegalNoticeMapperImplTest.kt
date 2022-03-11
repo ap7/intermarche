@@ -22,9 +22,17 @@ class LegalNoticeMapperImplTest {
             mapper.map(itmCgvUrl = fakeItmCgvUrl, marketPlaceCguUrl = fakeMarketPlaceCguUrl)
         Truth.assertThat(items).hasSize(3)
         Truth.assertThat(items.map { it.action }).containsExactly(
-            LegalNoticeAction.NavigateToWebTab(fakeItmCgvUrl),
-            LegalNoticeAction.NavigateToWebTab(fakeMarketPlaceCguUrl),
-            LegalNoticeAction.NavigateToCguFid
+            LegalNoticeAction.NavigateToWebTab(
+                fakeItmCgvUrl,
+                LegalNoticeAction.WebLegalNoticeType.ITM
+            ),
+            LegalNoticeAction.NavigateToWebTab(
+                fakeMarketPlaceCguUrl,
+                LegalNoticeAction.WebLegalNoticeType.MKP
+            ),
+            LegalNoticeAction.NavigateToCguFid(
+                LegalNoticeAction.WebLegalNoticeType.FID
+            )
         )
     }
 }

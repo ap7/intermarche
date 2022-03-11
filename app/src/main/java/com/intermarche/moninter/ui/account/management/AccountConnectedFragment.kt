@@ -27,6 +27,7 @@ import com.intermarche.moninter.system.event.EventObserver
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxActivity
+import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivity
 import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivityLegacy
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivityLegacy
@@ -215,6 +216,9 @@ class AccountConnectedFragment : BaseFragment() {
             if (FeatureFlippingConfig.isPelWalletEnabled()) {
                 show()
                 meansOfPayment.setOnClickListener {
+                    tagManager.tagScreenView(
+                        AccountInfoActivity.MEANS_OF_PAYMENT_SCREEN_NAME
+                    )
                     disposable += activityViewModel.observeMeansOfPayments()
                         .subscribeOn(ItmSchedulers.io())
                         .observeOn(ItmSchedulers.mainThread())

@@ -143,4 +143,13 @@
 
     <string name="interaction_local_producer">interaction_local_producer</string>
 
+    <!-- credentials modification -->
+    <string name="interaction_change_password">interaction_change_password</string>
+    <string name="interaction_change_email">interaction_change_email</string>
+
+    <!-- mon compte -->
+    <string name="interaction_sous_rubrique_mon_compte">interaction_sous_rubrique_mon_compte</string>
+    <string name="interaction_rubrique_mon_compte">interaction_rubrique_mon_compte</string>
+    <string name="interaction_more_menu_mon_compte">interaction_more_menu_mon_compte</string>
+
 </resources>

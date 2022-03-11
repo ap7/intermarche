@@ -167,13 +167,35 @@ class AccountActivity :
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.account_menu_legal_notice -> goToCGU()
-            R.id.account_menu_personal_data -> goToCookies()
-            R.id.account_menu_cgv_mkp -> openCustomTab(BuildConfig.TOS_MKP_URL)
-            R.id.account_menu_cgv_itm -> openCustomTab("${BuildConfig.TOS_BASE_URL}/$storeId")
-            R.id.account_menu_user_consent_data -> consentManager.showConsentManagementCenter()
+            MoreMenuItems.CGU.itemId -> {
+                tagMoreMenuInteraction(MoreMenuItems.CGU)
+                goToCGU()
+            }
+            MoreMenuItems.PERSONAL_DATA.itemId -> {
+                tagMoreMenuInteraction(MoreMenuItems.PERSONAL_DATA)
+                goToCookies()
+            }
+            MoreMenuItems.CGV_MKP.itemId -> {
+                tagMoreMenuInteraction(MoreMenuItems.CGV_MKP)
+                openCustomTab(BuildConfig.TOS_MKP_URL)
+            }
+            MoreMenuItems.CGV_ITM.itemId -> {
+                tagMoreMenuInteraction(MoreMenuItems.CGV_ITM)
+                openCustomTab("${BuildConfig.TOS_BASE_URL}/$storeId")
+            }
+            MoreMenuItems.USER_CONSENT.itemId -> {
+                tagMoreMenuInteraction(MoreMenuItems.USER_CONSENT)
+                consentManager.showConsentManagementCenter()
+            }
         }
         return super.onOptionsItemSelected(item)
+    }
+
+    fun tagMoreMenuInteraction(moreMenuItem: MoreMenuItems) {
+        tagManager.tagEvent(
+            getString(R.string.interaction_more_menu_mon_compte),
+            moreMenuItem.interactionLabel
+        )
     }
 
     override fun onSignInSuccess() {
@@ -186,6 +208,16 @@ class AccountActivity :
             R.string.signin_email_error_dialog_unknown_msg,
             Snackbar.LENGTH_LONG
         )
+    }
+
+    enum class MoreMenuItems(val itemId: Int, val interactionLabel: String) {
+        CGU(R.id.account_menu_legal_notice, "cgu"),
+        PERSONAL_DATA(R.id.account_menu_personal_data, "données_personnelles"),
+        CGV_ITM(R.id.account_menu_cgv_itm, "cgv_itm"),
+        CGV_MKP(R.id.account_menu_cgv_mkp, "cgv_mkp"),
+        USER_CONSENT(R.id.account_menu_user_consent_data, "mes_consentements"),
+        DELETE_ACCOUNT(R.id.account_menu_delete, "supprimer_mon_compte"),
+        LOGOUT(R.id.account_menu_signout, "déconnexion")
     }
 
     /* *********************************************

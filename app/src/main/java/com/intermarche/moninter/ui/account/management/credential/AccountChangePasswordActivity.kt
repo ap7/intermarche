@@ -177,12 +177,14 @@ class AccountChangePasswordActivity :
                 tagManager.sendSaveNewPassword()
                 modifyPasswordButton.startAnimation()
                 viewModel.updatePassword().onSuccess {
+                    tagPasswordChangeStatus(true)
                     clearPasswordInputs()
                     displaySnackbar(
                         message = R.string.account_credentials_password_success,
                         duration = Snackbar.LENGTH_LONG
                     )
                 }.onFailure { throwable ->
+                    tagPasswordChangeStatus(false)
                     showAlertDialog {
                         setTitle(getString(R.string.account_credentials_password_fail))
                         when (throwable) {
@@ -207,5 +209,12 @@ class AccountChangePasswordActivity :
         newPasswordLayout.clearFocus()
         currentPasswordLayout.wording = ""
         currentPasswordLayout.clearFocus()
+    }
+
+    private fun tagPasswordChangeStatus(isSuccess: Boolean) {
+        tagManager.tagEvent(
+            getString(R.string.interaction_change_password),
+            getString(if (isSuccess) R.string.interaction_success else R.string.interaction_error)
+        )
     }
 }

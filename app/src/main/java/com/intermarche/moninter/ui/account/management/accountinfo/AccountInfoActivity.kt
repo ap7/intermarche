@@ -26,6 +26,7 @@ import javax.inject.Inject
 class AccountInfoActivity : NavigableActivity(R.layout.account_info_activity, Type.ACCOUNT) {
 
     companion object {
+        const val MEANS_OF_PAYMENT_SCREEN_NAME = "screen_means_of_payment"
         fun createIntent(source: Context) = source.intentFor<AccountInfoActivity>()
     }
 
@@ -50,26 +51,38 @@ class AccountInfoActivity : NavigableActivity(R.layout.account_info_activity, Ty
     }
 
     private val actionListener: (AccountInfoEntries) -> Unit = { entry ->
+        tagInteractions(entry.interactionLabel)
         when (entry) {
-            AccountInfoEntries.PROFILE -> accountProfileActivityLauncher.launch(
-                AccountProfileActivity.createIntent(this)
-            )
-            AccountInfoEntries.ADDRESS -> goTo(
-                AccountAddressesActivity.createIntent(this)
-            )
-            AccountInfoEntries.CREDENTIALS -> goTo(
-                AccountCredentialsInfosActivity.createIntent(this)
-            )
-            AccountInfoEntries.CONSENT -> goTo(
-                NotificationsActivity.createIntent(this)
-            )
-            AccountInfoEntries.PAYMENT -> openWallet()
+            AccountInfoEntries.PROFILE -> {
+                accountProfileActivityLauncher.launch(
+                    AccountProfileActivity.createIntent(this)
+                )
+            }
+            AccountInfoEntries.ADDRESS -> {
+                goTo(
+                    AccountAddressesActivity.createIntent(this)
+                )
+            }
+            AccountInfoEntries.CREDENTIALS -> {
+                goTo(
+                    AccountCredentialsInfosActivity.createIntent(this)
+                )
+            }
+            AccountInfoEntries.CONSENT -> {
+                goTo(
+                    NotificationsActivity.createIntent(this)
+                )
+            }
+            AccountInfoEntries.PAYMENT -> {
+                openWallet()
+            }
         }
     }
 
     private fun openWallet() {
         disposable += viewModel.observeAccountMeansOfPayment()
             .subscribe({
+                tagManager.tagScreenView(MEANS_OF_PAYMENT_SCREEN_NAME)
                 openCustomTab(it.redirectURL)
             }, {
                 val message = if (it is PaylineNotConfiguredException) {
@@ -91,4 +104,12 @@ class AccountInfoActivity : NavigableActivity(R.layout.account_info_activity, Ty
                 )
             }
         }
+
+    // TAGS
+    private fun tagInteractions(label: String) {
+        tagManager.tagEvent(
+            appellant = getString(R.string.interaction_sous_rubrique_mon_compte),
+            eventLabel = label
+        )
+    }
 }

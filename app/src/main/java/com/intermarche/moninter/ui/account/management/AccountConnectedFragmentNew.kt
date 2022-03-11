@@ -73,11 +73,14 @@ class AccountConnectedFragmentNew : BaseFragment() {
 
     private val eventActionListener: (AccountDashboardActions) -> Unit = { action ->
         when (action) {
-            AccountDashboardActions.GoToOrders -> goTo(
-                AccountOrdersListWithMarketPlaceActivity.createIntent(
-                    requireActivity()
+            AccountDashboardActions.GoToOrders -> {
+                tagInteractionOnAccountDashboard(InteractionTags.ORDERS)
+                goTo(
+                    AccountOrdersListWithMarketPlaceActivity.createIntent(
+                        requireActivity()
+                    )
                 )
-            )
+            }
             AccountDashboardActions.GoToLoyalty -> goTo(
                 AccountAdvantagesActivity.createIntent(
                     requireActivity()
@@ -88,21 +91,27 @@ class AccountConnectedFragmentNew : BaseFragment() {
                     requireActivity()
                 )
             )
-            AccountDashboardActions.GoToAccountInformation -> goTo(
-                AccountInfoActivity.createIntent(
-                    requireActivity()
+            AccountDashboardActions.GoToAccountInformation -> {
+                tagInteractionOnAccountDashboard(InteractionTags.INFORMATIONS)
+                goTo(
+                    AccountInfoActivity.createIntent(
+                        requireActivity()
+                    )
                 )
-            )
+            }
             AccountDashboardActions.GoToSAV -> goTo(
                 AccountHelpActivity.createIntent(
                     requireActivity()
                 )
             )
-            AccountDashboardActions.GoToLegalNotice -> goTo(
-                AccountLegalNoticeActivity.createIntent(
-                    requireActivity()
+            AccountDashboardActions.GoToLegalNotice -> {
+                tagInteractionOnAccountDashboard(InteractionTags.LEGAL_NOTICE)
+                goTo(
+                    AccountLegalNoticeActivity.createIntent(
+                        requireActivity()
+                    )
                 )
-            )
+            }
             AccountDashboardActions.GoToCard -> goTo(
                 FullScreenLoyaltyCardActivity.createIntent(
                     requireActivity()
@@ -183,8 +192,16 @@ class AccountConnectedFragmentNew : BaseFragment() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.account_menu_signout -> showSignOutDialog()
-            R.id.account_menu_delete -> context?.let {
+            AccountActivity.MoreMenuItems.LOGOUT.itemId -> {
+                (requireActivity() as? AccountActivity)?.tagMoreMenuInteraction(
+                    AccountActivity.MoreMenuItems.LOGOUT
+                )
+                showSignOutDialog()
+            }
+            AccountActivity.MoreMenuItems.DELETE_ACCOUNT.itemId -> context?.let {
+                (requireActivity() as? AccountActivity)?.tagMoreMenuInteraction(
+                    AccountActivity.MoreMenuItems.DELETE_ACCOUNT
+                )
                 goTo(AccountDeletionActivity.createIntent(it))
             }
         }
@@ -229,6 +246,20 @@ class AccountConnectedFragmentNew : BaseFragment() {
             }
             setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
         }
+    }
+
+    // TAGS
+    private enum class InteractionTags(val label: String) {
+        ORDERS("mes_commandes"),
+        INFORMATIONS("mes_informations"),
+        LEGAL_NOTICE("mentions_légales")
+    }
+
+    private fun tagInteractionOnAccountDashboard(tag: InteractionTags) {
+        tagManager.tagEvent(
+            appellant = getString(R.string.interaction_rubrique_mon_compte),
+            eventLabel = tag.label
+        )
     }
 }
 

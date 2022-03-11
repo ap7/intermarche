@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.checkout.packages
 import android.content.SharedPreferences
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.google.common.truth.Truth
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
@@ -33,6 +34,9 @@ class PackagesSellerMainViewModelTest {
     @Mock
     lateinit var totalCommandUseCase: TotalCommandUseCase
 
+    @Mock
+    lateinit var tagManager: TagManager
+
     @Before
     fun setup() {
         FeatureFlippingLocal.init(prefsMock)
@@ -49,7 +53,8 @@ class PackagesSellerMainViewModelTest {
 
         val mainViewModel = PackagesSellerMainViewModel(
             chooseDeliveryUseCase,
-            totalCommandUseCase
+            totalCommandUseCase,
+            tagManager
         )
 
         given(chooseDeliveryUseCase.hasItmDeliveries).willAnswer { true }
@@ -70,7 +75,8 @@ class PackagesSellerMainViewModelTest {
 
         val mainViewModel = PackagesSellerMainViewModel(
             chooseDeliveryUseCase,
-            totalCommandUseCase
+            totalCommandUseCase,
+            tagManager
         )
 
         mainViewModel.cartFooterViewModel.clickAction?.invoke()

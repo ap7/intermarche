@@ -8,8 +8,8 @@ apply plugin: 'com.google.firebase.appdistribution'
 apply plugin: 'androidx.navigation.safeargs.kotlin'
 
 
-ext.versionMajor = 7
-ext.versionMinor = 7
+ext.versionMajor = 8
+ext.versionMinor = 0
 ext.versionPatch = 0
 ext.versionClassifier = ""
 

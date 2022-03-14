@@ -79,15 +79,16 @@ private fun EmptyStateView(
         modifier = Modifier
             .fillMaxWidth()
             .fillMaxHeight()
-            .padding(vertical = 24.dp, horizontal = 24.dp)
+            .padding(horizontal = 24.dp)
     ) {
         Image(
             painter = painterResource(id = imageRef),
             contentDescription = ""
         )
+        Spacer(modifier = Modifier.height(80.dp))
         Text(
             text = title,
-            style = MaterialTheme.typography.h4,
+            style = MaterialTheme.typography.h3,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = DP_16)
         )

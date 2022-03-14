@@ -27,7 +27,7 @@ fun quantityStringResourceWithZero(
     return if (quantity == 0) {
         LocalContext.current.resources.getString(zeroId)
     } else {
-        quantityStringResource(id = id, quantity, formatArgs)
+        quantityStringResource(id = id, quantity = quantity, *formatArgs)
     }
 }
 

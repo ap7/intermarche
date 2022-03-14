@@ -85,8 +85,8 @@ fun FiltersView(
                         )
                         PrimaryButton(
                             label = quantityStringResourceWithZero(
-                                R.plurals.productsfilters_footer_ok,
-                                if (state is FiltersViewModel.State.Ready) state.productCount else 2,
+                                id = R.plurals.productsfilters_footer_ok,
+                                quantity = if (state is FiltersViewModel.State.Ready) state.productCount else 2,
                                 zeroId = R.string.productsfilters_footer_ok_zero,
                                 if (state is FiltersViewModel.State.Ready) state.productCount.toString() else ""
                             ),

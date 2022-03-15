@@ -99,11 +99,14 @@ class AccountConnectedFragmentNew : BaseFragment() {
                     )
                 )
             }
-            AccountDashboardActions.GoToSAV -> goTo(
-                AccountHelpActivity.createIntent(
-                    requireActivity()
+            AccountDashboardActions.GoToSAV -> {
+                tagInteractionOnAccountDashboard(InteractionTags.SAV)
+                goTo(
+                    AccountHelpActivity.createIntent(
+                        requireActivity()
+                    )
                 )
-            )
+            }
             AccountDashboardActions.GoToLegalNotice -> {
                 tagInteractionOnAccountDashboard(InteractionTags.LEGAL_NOTICE)
                 goTo(
@@ -252,7 +255,8 @@ class AccountConnectedFragmentNew : BaseFragment() {
     private enum class InteractionTags(val label: String) {
         ORDERS("mes_commandes"),
         INFORMATIONS("mes_informations"),
-        LEGAL_NOTICE("mentions_légales")
+        LEGAL_NOTICE("mentions_légales"),
+        SAV("aide_et_contact")
     }
 
     private fun tagInteractionOnAccountDashboard(tag: InteractionTags) {

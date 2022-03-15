@@ -68,6 +68,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     private var cardConflict = false
     private var isCardOperational = false
     private val compositeDisposable = CompositeDisposable()
+    private var isReadOnly = false
 
     // ================================================
     // Lifecycle
@@ -75,7 +76,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
-        val isReadOnly = intent.getBooleanExtra(READ_ONLY_KEY, false)
+        isReadOnly = intent.getBooleanExtra(READ_ONLY_KEY, false)
         if (isReadOnly) {
             viewModel.shouldResetLoyaltyFlow = false
         }
@@ -161,6 +162,9 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     }
 
     private fun initScreenTagName() {
+        if (isReadOnly) {
+            return
+        }
         screenName = if (viewModel.flowType is CREATION) {
             CARD_CREATION_SCREEN_NAME
         } else CARD_LINKING_SCREEN_NAME

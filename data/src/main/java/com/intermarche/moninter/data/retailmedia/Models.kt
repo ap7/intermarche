@@ -36,7 +36,7 @@ data class KeywordJson(
 fun RetailMediaRequest.prepareRequest(): XanderAdsRequestJson {
     val requests = mutableListOf<KeywordJson>()
     searchKeyword?.let {
-        requests.add(KeywordJson(SEARCH_KEY, listOf(it.toSlugify())))
+        requests.add(KeywordJson(SEARCH_KEY, listOf(it.toSlugify(false))))
     }
     firstCategoryId?.let {
         requests.add(KeywordJson(CAT_1_KEY, listOf(it)))

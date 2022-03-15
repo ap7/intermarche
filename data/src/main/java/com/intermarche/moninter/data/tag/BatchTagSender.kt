@@ -127,7 +127,7 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
      */
     fun logEvent(id: String, tagLabel: String? = null) {
 
-        val label = tagLabel?.toSlugify()
+        val label = tagLabel?.toSlugify(false)
 
         if (BuildConfig.DEBUG) {
             Timber.d("Logging Batch event [$id] with label='$label'")

@@ -99,7 +99,7 @@ class LRUPersistentCache<T>(
     }
 
     private fun getClearKey(): String {
-        val key = "${type.simpleName.lowercase().toSlugify()}_clear"
+        val key = "${type.simpleName.lowercase().toSlugify(false)}_clear"
         return if (key.length > 64) key.substring(0, 63) else key
     }
 

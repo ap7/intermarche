@@ -1102,8 +1102,7 @@ class TagManager(
             tag.value.params.forEach {
                 val value = it.value
                 if (value is String && value.startsWith(PREFIX_GA)) {
-                    var v = tagContext.getScreenVariable(it.key).toString()
-                    if (!v.contains("::")) v = v.toSlugify() // do not slugify otherwise
+                    val v = tagContext.getScreenVariable(it.key).toString().toSlugify()
                     newParams.add(FieldJson(key = it.key, value = v, values = null))
                 } else {
                     newParams.add(FieldJson(key = it.key, value = it.value, values = null))

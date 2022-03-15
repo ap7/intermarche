@@ -13,4 +13,8 @@ private val slugifier = Slugify().apply {
     withCustomReplacement("'", "")
 }
 
-fun String.toSlugify(): String = slugifier.slugify(this)
+fun String.toSlugify(checkForGa: Boolean = true): String = if (checkForGa) {
+    if (this.contains("::")) {
+        this
+    } else slugifier.slugify(this)
+} else slugifier.slugify(this)

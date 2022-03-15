@@ -2841,7 +2841,7 @@
     },
     {
       "name": "mon_compte_menu",
-      "technicalName": "AccountConnectedFragment",
+      "technicalName": "AccountConnectedFragmentNew",
       "value": {
         "type": "screen",
         "params": [
@@ -3765,7 +3765,7 @@
     },
     {
       "name": "mon_compte_mes_preferences",
-      "technicalName": "PreferencesActivity",
+      "technicalName": "NotificationsActivity",
       "value": {
         "type": "screen",
         "params": [
@@ -3842,7 +3842,7 @@
     },
     {
       "name": "mon_compte_mes_notifications",
-      "technicalName": "NotificationsActivity",
+      "technicalName": "NotificationCenterActivity",
       "value": {
         "type": "screen",
         "params": [

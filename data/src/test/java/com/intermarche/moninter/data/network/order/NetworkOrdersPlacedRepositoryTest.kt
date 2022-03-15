@@ -31,6 +31,7 @@ class NetworkOrdersPlacedRepositoryTest {
                 any(),
                 any(),
                 any(),
+                any(),
                 any()
             )
         ).willAnswer { Single.create<OrdersPlacedResponse> { it.onSuccess(data.json.response) } }

@@ -2,11 +2,11 @@ package com.intermarche.moninter.ui.account.ordersList
 
 import android.app.Activity
 import android.content.Context
-import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import com.google.android.material.snackbar.Snackbar
@@ -18,6 +18,7 @@ import com.intermarche.moninter.ui.account.management.AccountOrdersViewModel
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.order.OrderDetailActivity
+import com.intermarche.moninter.ui.order.OrderDetailActivity.Companion.REFRESH_ITM_ORDERS_LIST
 import com.intermarche.moninter.utils.SnackbarType.ERROR
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
@@ -43,11 +44,34 @@ class InterMarcheOrderListFragment : BaseFragment() {
     var listener: TagManagerInterfaceOrderList? = null
     private lateinit var accountOrderViewModel: AccountOrdersViewModel
 
+    val orderDetailActivityLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            if (it.resultCode == Activity.RESULT_OK) {
+                val data = it?.data
+                if (data?.hasExtra(REFRESH_ITM_ORDERS_LIST) == true) {
+                    accountOrderViewModel.refreshData()
+                }
+                if (data?.hasExtra(OrderDetailActivity.EXTRA_SYNC_CART_RESULT) == true) {
+                    activity?.displaySnackbar(
+                        message = getString(R.string.order_relaunch_poduct_successfully_added),
+                        duration = Snackbar.LENGTH_LONG,
+                        snackbarType = ERROR,
+                        actionLabel = R.string.order_details_see_cart
+                    ) { snackbar ->
+                        snackbar.dismiss()
+                        if (isAdded) {
+                            goTo(ShoppingCartActivity.createIntent(requireActivity()))
+                        }
+                    }
+                }
+            }
+        }
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         // Inflate the layout for this fragment
 
         binding = DataBindingUtil.inflate(
@@ -68,7 +92,10 @@ class InterMarcheOrderListFragment : BaseFragment() {
         binding.model?.listener = object : AccountOrdersViewModel.Listener {
             override fun onClick(order: OrderPlaced) {
                 if (isAdded) {
-                    goTo(OrderDetailActivity.createIntent(requireActivity(), order), AccountOrdersListWithMarketPlaceActivity.DETAIL_REQUEST_CODE)
+                    orderDetailActivityLauncher.launch(
+                        OrderDetailActivity
+                            .createIntent(requireActivity(), order.orderNumber)
+                    )
                 }
             }
 
@@ -93,28 +120,6 @@ class InterMarcheOrderListFragment : BaseFragment() {
     override fun onDetach() {
         super.onDetach()
         listener = null
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == AccountOrdersListWithMarketPlaceActivity.DETAIL_REQUEST_CODE &&
-            resultCode == Activity.RESULT_OK
-        ) {
-            accountOrderViewModel.refreshData()
-            if (data?.hasExtra(OrderDetailActivity.EXTRA_SYNC_CART_RESULT) == true) {
-                activity?.displaySnackbar(
-                    message = getString(R.string.order_relaunch_poduct_successfully_added),
-                    duration = Snackbar.LENGTH_LONG,
-                    snackbarType = ERROR,
-                    actionLabel = R.string.order_details_see_cart
-                ) { snackbar ->
-                    snackbar.dismiss()
-                    if (isAdded) {
-                        goTo(ShoppingCartActivity.createIntent(requireActivity()))
-                    }
-                }
-            }
-        }
     }
 }
 

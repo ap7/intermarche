@@ -317,7 +317,7 @@ class HomeActivity :
                 viewModel.state,
                 onRedoOrderClick = { goTo(QuickShoppingActivity.createIntent(this)) },
                 onOrderClick = { orderPlaced ->
-                    goTo(OrderDetailActivity.createIntent(this, orderPlaced))
+                    goTo(OrderDetailActivity.createIntent(this, orderPlaced.orderNumber))
                 },
 
                 onClickStoreDetails = {

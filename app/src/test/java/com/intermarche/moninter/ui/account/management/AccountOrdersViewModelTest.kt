@@ -5,12 +5,9 @@ import android.os.Build
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.domain.order.ItmOrdersUseCase
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrderPlaced.Status
-import com.intermarche.moninter.domain.order.OrdersPlacedRepository
-import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.wording.WordingRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
@@ -42,13 +39,8 @@ class AccountOrdersViewModelTest {
     private lateinit var context: Context
 
     @Mock
-    lateinit var userProfile: UserProfile
+    private val itmOrdersUseCase = mock<ItmOrdersUseCase>()
 
-    @Mock
-    private lateinit var ordersPlacedRepository: OrdersPlacedRepository
-
-    @Mock
-    private lateinit var userLocalStoreRepository: UserLocalStoreRepository
     lateinit var viewModel: AccountOrdersViewModel
     private val order = Data().domain.orders[0]
 
@@ -60,22 +52,12 @@ class AccountOrdersViewModelTest {
         WordingServiceImp.wordingRepository = wordingRepository
         resources = AndroidResources(RuntimeEnvironment.application)
         context = RuntimeEnvironment.application
-
-        given(userProfile.getAuthProfile())
-            .willReturn(AuthProfile("access_token", "account_id"))
     }
 
     @Test
     fun should_have_only_one_order_history() {
         given(
-            ordersPlacedRepository.placedOrders(
-                any(),
-                any(),
-                any(),
-                any(),
-                any(),
-                any(),
-                any(),
+            itmOrdersUseCase.getItmOrdersForSelectedMonths(
                 any()
             )
         )
@@ -83,12 +65,10 @@ class AccountOrdersViewModelTest {
         viewModel = AccountOrdersViewModel(
             resources,
             context,
-            userProfile,
-            ordersPlacedRepository,
-            userLocalStoreRepository,
+            itmOrdersUseCase,
             mock()
         )
-        viewModel.refresh()
+        viewModel.refreshData()
         assertThat(viewModel.ordersViewModel).hasSize(2)
 
         assertThat(viewModel.ordersViewModel[0]).isInstanceOf(ListHeaderViewModel::class.java)
@@ -99,14 +79,7 @@ class AccountOrdersViewModelTest {
     @Test
     fun should_have_only_one_ongoing_order() {
         given(
-            ordersPlacedRepository.placedOrders(
-                any(),
-                any(),
-                any(),
-                any(),
-                any(),
-                any(),
-                any(),
+            itmOrdersUseCase.getItmOrdersForSelectedMonths(
                 any()
             )
         )
@@ -114,12 +87,10 @@ class AccountOrdersViewModelTest {
         viewModel = AccountOrdersViewModel(
             resources,
             context,
-            userProfile,
-            ordersPlacedRepository,
-            userLocalStoreRepository,
+            itmOrdersUseCase,
             mock()
         )
-        viewModel.refresh()
+        viewModel.refreshData()
         assertThat(viewModel.ordersViewModel).hasSize(2)
         assertThat(viewModel.ordersViewModel[0]).isInstanceOf(ListHeaderViewModel::class.java)
         assertThat((viewModel.ordersViewModel[0] as ListHeaderViewModel).title)
@@ -134,14 +105,7 @@ class AccountOrdersViewModelTest {
         orders.add(order.copy(status = Status.DELIVERED))
 
         given(
-            ordersPlacedRepository.placedOrders(
-                any(),
-                any(),
-                any(),
-                any(),
-                any(),
-                any(),
-                any(),
+            itmOrdersUseCase.getItmOrdersForSelectedMonths(
                 any()
             )
         )
@@ -149,12 +113,10 @@ class AccountOrdersViewModelTest {
         viewModel = AccountOrdersViewModel(
             resources,
             context,
-            userProfile,
-            ordersPlacedRepository,
-            userLocalStoreRepository,
+            itmOrdersUseCase,
             mock()
         )
-        viewModel.refresh()
+        viewModel.refreshData()
         assertThat(viewModel.ordersViewModel).hasSize(5)
         assertThat(viewModel.ordersViewModel[0]).isInstanceOf(ListHeaderViewModel::class.java)
         assertThat((viewModel.ordersViewModel[0] as ListHeaderViewModel).title)
@@ -177,14 +139,7 @@ class AccountOrdersViewModelTest {
     fun should_have_no_order_history() {
 
         given(
-            ordersPlacedRepository.placedOrders(
-                any(),
-                any(),
-                any(),
-                any(),
-                any(),
-                any(),
-                any(),
+            itmOrdersUseCase.getItmOrdersForSelectedMonths(
                 any()
             )
         )
@@ -192,12 +147,10 @@ class AccountOrdersViewModelTest {
         viewModel = AccountOrdersViewModel(
             resources,
             context,
-            userProfile,
-            ordersPlacedRepository,
-            userLocalStoreRepository,
+            itmOrdersUseCase,
             mock()
         )
-        viewModel.refresh()
+        viewModel.refreshData()
         assertThat(viewModel.ordersViewModel).hasSize(0)
         assertThat(viewModel.emptyStateViewModel.get()).isNotNull()
     }

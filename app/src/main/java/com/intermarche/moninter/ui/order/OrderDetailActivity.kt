@@ -4,6 +4,8 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.widget.ProgressBar
+import androidx.compose.ui.platform.ComposeView
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.HISTORIC
@@ -11,14 +13,19 @@ import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.shared.composable.EmptyState
+import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.addEventToCalendar
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.isLandscape
+import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
@@ -31,10 +38,11 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
 
     companion object {
         const val EXTRA_SYNC_CART_RESULT = "EXTRA_SYNC_CART_RESULT"
-        private const val EXTRA_ORDER = "EXTRA_ORDER"
-        fun createIntent(source: Activity, order: OrderPlaced) =
+        const val REFRESH_ITM_ORDERS_LIST = "REFRESH_ITM_ORDERS_LIST"
+        private const val EXTRA_ORDER_ID = "EXTRA_ORDER_ID"
+        fun createIntent(source: Activity, orderId: String) =
             source.intentFor<OrderDetailActivity>().apply {
-                putExtra(EXTRA_ORDER, order)
+                putExtra(EXTRA_ORDER_ID, orderId)
             }
     }
 
@@ -55,24 +63,66 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
         )
     }
 
-    private lateinit var order: OrderPlaced
+    private var orderId: String? = null
+    private val loader: ProgressBar by lazy { findViewById(R.id.order_detail_loader) }
+    private val emptyState: ComposeView by lazy { findViewById(R.id.order_detail_empty_state) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        order = intent.getParcelableExtra(EXTRA_ORDER) ?: return finish()
+        orderId = intent.getStringExtra(EXTRA_ORDER_ID) ?: return finish()
         supportActionBar?.apply {
             setDisplayShowTitleEnabled(true)
             setDisplayHomeAsUpEnabled(true)
-            title =
-                getString(R.string.order_details_activity_title, order.toCreationDateTimeLabel(at = resources.getString(R.string.at)))
+            title = getString(
+                R.string.order_details_activity_title,
+                orderId
+            )
         }
         toolbar?.setNavigationOnClickListener { finish() }
+        manageOrderDetail()
+        if (viewModel.shouldShowFullScreenBarcodeOnCreate(isLandscape)) showFullScreen()
+    }
 
+    private fun manageOrderDetail() {
+        emptyState.setContent {
+            MonInterTheme {
+                EmptyState(
+                    primaryActionLabel = R.string.retry,
+                    primaryAction = {
+                        orderId?.let {
+                            viewModel.fetchOrderDetails(it)
+                        }
+                    }
+                )
+            }
+        }
+        viewModel.state.observe(this, {
+            when (it) {
+                is State.Loading -> {
+                    emptyState.go()
+                    loader.show()
+                }
+                is State.Success -> {
+                    emptyState.go()
+                    loader.go()
+                    viewManager.setData(
+                        it.data,
+                        remoteOrderStatusConfigUseCase.remoteOrderStatusConfig
+                    )
+                }
+                is State.Error -> {
+                    loader.go()
+                    emptyState.show()
+                }
+            }
+        })
         disposables += viewModel.isEcommerceAvailable()
             .subscribe({
                 isEcomAvailable = it
-                viewManager.setData(order, remoteOrderStatusConfigUseCase.remoteOrderStatusConfig)
+                orderId?.let {
+                    viewModel.fetchOrderDetails(it)
+                } ?: finish()
             }, {
                 Timber.e(it)
                 CrashlyticsExceptionReporter.reportNotFatalException(
@@ -80,8 +130,6 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
                     "${this::class.java.simpleName}.isEcommerceAvailable()"
                 )
             })
-
-        if (viewModel.shouldShowFullScreenBarcodeOnCreate(isLandscape)) showFullScreen()
     }
 
     override fun onResume() {
@@ -110,7 +158,10 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
                     appellant = getString(R.string.interaction_cancel_order),
                     eventLabel = orderNumber
                 )
-                setResult(Activity.RESULT_OK)
+                setResult(
+                    Activity.RESULT_OK,
+                    Intent().putExtra(REFRESH_ITM_ORDERS_LIST, true)
+                )
                 finish()
             }, { showCancellationFailedSnackBar() })
     }
@@ -150,10 +201,11 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
         startActivity(browserIntent)
     }
 
-    private fun showFullScreen() = goTo(OrderBarcodeActivity.createIntent(this, order.orderNumber))
+    private fun showFullScreen() = orderId?.let {
+        goTo(OrderBarcodeActivity.createIntent(this, it))
+    }
 
-    private fun showOrderDialog() {
-
+    private fun showOrderDialog(order: OrderPlaced) {
         val availableProductsNumber = viewModel.getAvailableProductsNumber(order)
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
@@ -169,7 +221,11 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
                 if (availableProductNumber == 0) {
                     showUnavailableProductsDialog()
                 } else {
-                    showRelaunchOrderDialog(availableProductNumber, productsTotalPrice)
+                    showRelaunchOrderDialog(
+                        order,
+                        availableProductNumber,
+                        productsTotalPrice
+                    )
                 }
             }
         ).subscribe({}, {
@@ -191,9 +247,12 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
         }
     }
 
-    private fun showRelaunchOrderDialog(availableProductNumber: Int, productsTotalPrice: Double) {
+    private fun showRelaunchOrderDialog(
+        order: OrderPlaced,
+        availableProductNumber: Int,
+        productsTotalPrice: Double
+    ) {
         val allProductsNumber = order.itemCount
-
         dialog = showAlertDialog {
             setTitle(R.string.order_relaunch_order)
             setMessage(
@@ -206,14 +265,14 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
             )
             setPositiveButton(R.string.order_relaunch_poduct_add_all) { dialog, _ ->
                 dialog.dismiss()
-                addProductsToCart()
+                addProductsToCart(order)
             }
             setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
         }
     }
 
     @Suppress("TooGenericExceptionCaught", "SwallowedException")
-    private fun addProductsToCart() {
+    private fun addProductsToCart(order: OrderPlaced) {
         try {
             val addedItems = viewModel.reorder(order)
             addedItems.forEach { (product, quantity) ->

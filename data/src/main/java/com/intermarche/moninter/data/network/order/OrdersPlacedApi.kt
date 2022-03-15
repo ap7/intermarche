@@ -23,7 +23,8 @@ interface OrdersPlacedApi {
         @Query("withPdv") withStoreDetails: Boolean,
         @Query("adresses") withBillingAddress: Boolean,
         @Query("nombre") resultsNumber: Int,
-        @Query("numeroPDV") pdvId: String
+        @Query("numeroPDV") pdvId: String,
+        @Query("nbMois") numberOfMonths: Int?
     ): Single<OrdersPlacedResponse>
 
     @DELETE("/commandes/v2/consommateurs/{idConsommateur}/commandes/{numeroCommande}")
@@ -50,4 +51,11 @@ interface OrdersPlacedApi {
         @Path("subOrderId") subOrderId: String,
         @Body request: CancelMkpOrderRequest
     ): Response<Unit>
+
+    @GET("commandes/v1/consommateurs/{customerId}/commandes/{orderId}")
+    suspend fun getItmOrderDetail(
+        @Path("customerId") accountId: String,
+        @Path("orderId") orderId: String,
+        @Query("numeroPDV") pdvId: String
+    ): OrdersPlacedResponse.OrderPlacedJson
 }

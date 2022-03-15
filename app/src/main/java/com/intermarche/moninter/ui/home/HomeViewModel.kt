@@ -282,7 +282,7 @@ class HomeViewModel(
                     accountId = userProfile.getAuthProfile()!!.accountId,
                     withOnGoing = true,
                     withFulfilled = true,
-                    withProductDetails = true,
+                    withProductDetails = false,
                     withStoreDetails = true,
                     withBillingAddress = false,
                     resultCount = 1,

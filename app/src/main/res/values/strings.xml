@@ -623,7 +623,7 @@
     <string name="order_relaunch_poduct_not_available_title">Cette commande ne peut pas être repassée</string>
 
     <!-- Orders history -->
-    <string name="order_details_activity_title">Commande du %s</string>
+    <string name="order_details_activity_title">Commande Nº%s</string>
     <string name="mk_order_details_activity_title">Commande Nº%s</string>
     <string name="order_details_barcode_caption"><b>Astuce</b> : Pour afficher votre code-barres lors de votre retrait, basculez votre mobile.</string>
     <string name="order_details_cancellation_dialog_title">Annuler ma commande</string>

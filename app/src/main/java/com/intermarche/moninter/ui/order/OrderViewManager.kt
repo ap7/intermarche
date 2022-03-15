@@ -42,7 +42,7 @@ class OrderViewManager(
     onCancelOrderClicked: (orderNumber: String) -> Unit,
     onAddReminderClicked: (order: OrderPlaced) -> Unit,
     onDisplayInvoiceClicked: (invoiceUrl: String) -> Unit,
-    onRelaunchButtonClicked: () -> Unit
+    onRelaunchButtonClicked: (order: OrderPlaced) -> Unit
 ) {
 
     private val orderAdapter by unsafeLazy {

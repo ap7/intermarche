@@ -15,10 +15,17 @@ interface OrdersPlacedRepository {
         withStoreDetails: Boolean = false,
         withBillingAddress: Boolean = false,
         resultCount: Int,
-        storeId: String
+        storeId: String,
+        numberOfMonths: Int? = null
     ): Single<List<OrderPlaced>>
 
     fun cancelOrder(accountId: String, orderNumber: String): Completable
+
+    suspend fun getItmOrderDetail(
+        orderId: String,
+        accountId: String,
+        storeId: String
+    ): Result<OrderPlaced>
 }
 
 interface PagedOrderPlacedRepository {
@@ -30,7 +37,15 @@ interface PagedOrderPlacedRepository {
         orderStatus: List<String>?
     ): Single<OrderPlacedPageResult>
 
-    fun getOrderInfos(customerID: String, subOrderId: String, days: String): Single<OrderPlacedV2Created>
+    fun getOrderInfos(
+        customerID: String,
+        subOrderId: String,
+        days: String
+    ): Single<OrderPlacedV2Created>
 
-    suspend fun cancelMkpOrder(customerId: String, subOrderId: String, items: List<Item>): Result<Unit>
+    suspend fun cancelMkpOrder(
+        customerId: String,
+        subOrderId: String,
+        items: List<Item>
+    ): Result<Unit>
 }

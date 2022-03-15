@@ -9,3 +9,5 @@ interface UserLocalStoreRepository {
     fun saveLocalStore(store: Store)
     fun clear()
 }
+
+class NoLocalStoreIdFound : Throwable()

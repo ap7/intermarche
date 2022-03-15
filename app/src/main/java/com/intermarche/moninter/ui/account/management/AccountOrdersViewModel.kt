@@ -5,9 +5,7 @@ import android.view.View
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
-import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
-import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import androidx.recyclerview.widget.DividerItemDecoration
 import com.intermarche.moninter.BR
@@ -15,14 +13,11 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toStatusColorRes
 import com.intermarche.moninter.core.toStatusLabel
-import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.order.ItmOrdersUseCase
 import com.intermarche.moninter.domain.order.OrderPlaced
-import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.isActive
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.RemoteOrderStatusConfig
-import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModel.Listener
 import com.intermarche.moninter.ui.order.getStoreLabel
@@ -43,24 +38,18 @@ import timber.log.Timber
 class AccountOrdersViewModelFactory(
     val resources: AndroidResources,
     val context: Context,
-    val userProfile: UserProfile,
-    private val ordersPlacedRepository: OrdersPlacedRepository,
-    private val userLocalStoreRepository: UserLocalStoreRepository,
+    val itmOrdersUseCase: ItmOrdersUseCase,
     val remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase
 ) {
     fun supply(isSav: Boolean = false) = if (!isSav) AccountOrdersViewModel(
         resources,
         context,
-        userProfile,
-        ordersPlacedRepository,
-        userLocalStoreRepository,
+        itmOrdersUseCase,
         remoteOrderStatusConfigUseCase
     ) else SavOrdersViewModel(
         resources,
         context,
-        userProfile,
-        ordersPlacedRepository,
-        userLocalStoreRepository,
+        itmOrdersUseCase,
         remoteOrderStatusConfigUseCase
     )
 }
@@ -68,9 +57,7 @@ class AccountOrdersViewModelFactory(
 open class AccountOrdersViewModel(
     val resources: AndroidResources,
     context: Context,
-    val userProfile: UserProfile,
-    private val ordersPlacedRepository: OrdersPlacedRepository,
-    private val userLocalStoreRepository: UserLocalStoreRepository,
+    val itmOrdersUseCase: ItmOrdersUseCase,
     val remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase
 ) : ViewModel(), LifecycleObserver {
 
@@ -100,31 +87,23 @@ open class AccountOrdersViewModel(
     // Lifecycle
     // ================================================
 
+    init {
+        refreshData()
+    }
+
     fun refreshData() {
         compositeDisposable.clear()
-        compositeDisposable +=
-            ordersPlacedRepository.placedOrders(
-                userProfile.getAuthProfile()?.accountId ?: "",
-                withOnGoing = true,
-                withFulfilled = true,
-                withProductDetails = true,
-                withStoreDetails = true,
-                withBillingAddress = false,
-                resultCount = 999,
-                storeId = userLocalStoreRepository.getLocalStore()?.id
-                    ?: ""
+        compositeDisposable += itmOrdersUseCase.getItmOrdersForSelectedMonths()
+            .doOnSubscribe { isLoading.set(true) }
+            .doFinally { isLoading.set(false) }
+            .subscribe(
+                ::onOrdersLoaded,
+                ::onError
             )
-                .subscribeOn(ItmSchedulers.io())
-                .doOnSubscribe { isLoading.set(true) }
-                .doFinally { isLoading.set(false) }
-                .subscribe(
-                    ::onOrdersLoaded,
-                    ::onError
-                )
     }
 
     open fun onOrdersLoaded(orders: List<OrderPlaced>) {
-        val OrderStatusConfig = remoteOrderStatusConfigUseCase.remoteOrderStatusConfig
+        val orderStatusConfig = remoteOrderStatusConfigUseCase.remoteOrderStatusConfig
         ordersViewModel.clear()
         if (orders.isEmpty()) {
             listener?.onDisplayEmptyState()
@@ -145,7 +124,7 @@ open class AccountOrdersViewModel(
                         AccountOrderViewModel(
                             order,
                             resources,
-                            OrderStatusConfig,
+                            orderStatusConfig,
                             listener
                         )
                     }
@@ -181,9 +160,6 @@ open class AccountOrdersViewModel(
         isLoading.set(false)
     }
 
-    @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
-    fun refresh() = refreshData()
-
     override fun onCleared() {
         super.onCleared()
         compositeDisposable.clear()
@@ -193,16 +169,12 @@ open class AccountOrdersViewModel(
 class SavOrdersViewModel(
     resources: AndroidResources,
     context: Context,
-    userProfile: UserProfile,
-    ordersPlacedRepository: OrdersPlacedRepository,
-    userLocalStoreRepository: UserLocalStoreRepository,
+    itmOrdersUseCase: ItmOrdersUseCase,
     remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase
 ) : AccountOrdersViewModel(
     resources,
     context,
-    userProfile,
-    ordersPlacedRepository,
-    userLocalStoreRepository,
+    itmOrdersUseCase,
     remoteOrderStatusConfigUseCase
 ) {
     override fun onOrdersLoaded(orders: List<OrderPlaced>) {

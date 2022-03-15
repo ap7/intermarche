@@ -370,6 +370,7 @@ class HomeViewModelTest {
                 any(),
                 any(),
                 any(),
+                any(),
                 any()
             )
         )
@@ -388,6 +389,7 @@ class HomeViewModelTest {
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
         given(
             orderPlacedRepository.placedOrders(
+                any(),
                 any(),
                 any(),
                 any(),
@@ -419,6 +421,7 @@ class HomeViewModelTest {
                 any(),
                 any(),
                 any(),
+                any(),
                 any()
             )
         ).willReturn(Single.create<List<OrderPlaced>> { it.onSuccess(listOf()) })
@@ -437,6 +440,7 @@ class HomeViewModelTest {
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
         given(
             orderPlacedRepository.placedOrders(
+                any(),
                 any(),
                 any(),
                 any(),

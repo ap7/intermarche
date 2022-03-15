@@ -507,14 +507,12 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideOrderDetailViewModel(
-        userProfile: UserProfile,
-        ordersPlacedRepository: OrdersPlacedRepository,
+        itmOrdersUseCase: ItmOrdersUseCase,
         userStoresManager: UserStoresManager,
         quantityUpdateUseCase: QuantityUpdateUseCase
     ): OrderDetailViewModel {
         return OrderDetailViewModel(
-            userProfile = userProfile,
-            orderPlacedRepository = ordersPlacedRepository,
+            itmOrdersUseCase = itmOrdersUseCase,
             userStoresManager = userStoresManager,
             quantityUpdateUseCase = quantityUpdateUseCase
         )
@@ -839,17 +837,13 @@ class AppModule(private val application: Application) {
     fun provideAccountOrdersViewModelFactory(
         resources: AndroidResources,
         context: Context,
-        ordersPlacedRepository: OrdersPlacedRepository,
-        userProfile: UserProfile,
-        userLocalStoreRepository: UserLocalStoreRepository,
+        itmOrdersUseCase: ItmOrdersUseCase,
         remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase
     ) =
         AccountOrdersViewModelFactory(
             resources,
             context,
-            userProfile,
-            ordersPlacedRepository,
-            userLocalStoreRepository,
+            itmOrdersUseCase,
             remoteOrderStatusConfigUseCase
         )
 

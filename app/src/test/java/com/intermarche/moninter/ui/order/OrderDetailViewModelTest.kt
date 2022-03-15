@@ -1,12 +1,10 @@
 package com.intermarche.moninter.ui.order
 
 import com.google.common.truth.Truth
-import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
-import com.intermarche.moninter.domain.order.OrdersPlacedRepository
+import com.intermarche.moninter.domain.order.ItmOrdersUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.fullMock
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Completable
@@ -16,22 +14,18 @@ import org.junit.Test
 class OrderDetailViewModelTest {
 
     private lateinit var viewModel: OrderDetailViewModel
-    private lateinit var ordersPlacedRepository: OrdersPlacedRepository
+    private val itmOrdersUseCase: ItmOrdersUseCase = mock()
     private lateinit var userStoresManager: UserStoresManager
     private lateinit var quantityUpdateUseCase: QuantityUpdateUseCase
-    private lateinit var userProfile: UserProfile
     private val orderWithNoAvailableProducts = Data().domain.orders[0]
     private val orderWithAvailableProducts = Data().domain.orders[1]
 
     @Before
     fun before() {
-        userProfile = fullMock()
-        ordersPlacedRepository = mock()
         userStoresManager = mock()
         quantityUpdateUseCase = mock()
         viewModel = OrderDetailViewModel(
-            userProfile,
-            ordersPlacedRepository,
+            itmOrdersUseCase,
             userStoresManager,
             quantityUpdateUseCase
         )
@@ -40,8 +34,7 @@ class OrderDetailViewModelTest {
     @Test
     fun should_succeed_to_cancel_order() {
         // given
-        given(ordersPlacedRepository.cancelOrder(any(), any())).willReturn(Completable.complete())
-        given(userProfile.getAuthProfile()!!.accountId).willReturn("accountId")
+        given(itmOrdersUseCase.cancelOrder(any())).willReturn(Completable.complete())
         // when
         viewModel.cancelOrder("orderNumber")
             .test()
@@ -53,12 +46,11 @@ class OrderDetailViewModelTest {
     @Test
     fun should_fail_to_cancel_order() {
         // given
-        given(ordersPlacedRepository.cancelOrder(any(), any())).willReturn(
+        given(itmOrdersUseCase.cancelOrder(any())).willReturn(
             Completable.error(
                 Throwable()
             )
         )
-        given(userProfile.getAuthProfile()!!.accountId).willReturn("accountId")
         // when
         viewModel.cancelOrder("orderNumber")
             .test()

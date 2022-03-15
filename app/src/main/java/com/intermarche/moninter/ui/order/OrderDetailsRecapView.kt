@@ -22,7 +22,7 @@ class OrderDetailsRecapView(
     private val onCancelOrderClicked: (orderNumber: String) -> Unit,
     private val onAddReminderClicked: (order: OrderPlaced) -> Unit,
     private val onDownloadInvoiceClicked: (invoiceUrl: String) -> Unit,
-    private val onRelaunchButtonClicked: () -> Unit
+    private val onRelaunchButtonClicked: (order: OrderPlaced) -> Unit
 ) : ViewHolderDelegate<UiOrderDetailsRecap> {
 
     private val statusView = view.findViewById<TextView>(R.id.order_detail_status)
@@ -113,7 +113,7 @@ class OrderDetailsRecapView(
         relaunchOrderButton.apply {
             if (item.canDisplayRelaunchOrder) {
                 if (isEcommerceAvailable) {
-                    setOnClickListener { onRelaunchButtonClicked() }
+                    setOnClickListener { onRelaunchButtonClicked(item.recapItem) }
                 } else {
                     isEnabled = false
                     background.alpha = 70

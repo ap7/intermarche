@@ -1,11 +1,18 @@
 package com.intermarche.moninter.data.network.order
 
+import com.intermarche.moninter.data.network.executeSafeApiCall
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import io.reactivex.Completable
 import io.reactivex.Single
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
-class NetworkOrdersPlacedRepository(private val ordersPlacedApi: OrdersPlacedApi) :
+class NetworkOrdersPlacedRepository(
+    private val ordersPlacedApi: OrdersPlacedApi,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+) :
     OrdersPlacedRepository {
     override fun placedOrders(
         accountId: String,
@@ -15,22 +22,40 @@ class NetworkOrdersPlacedRepository(private val ordersPlacedApi: OrdersPlacedApi
         withStoreDetails: Boolean,
         withBillingAddress: Boolean,
         resultCount: Int,
-        storeId: String
+        storeId: String,
+        numberOfMonths: Int?
     ): Single<List<OrderPlaced>> {
         return ordersPlacedApi.ordersPlaced(
-            accountId,
-            withOnGoing,
-            withFulfilled,
-            withProductDetails,
-            withStoreDetails,
-            withBillingAddress,
-            resultCount,
-            pdvId = storeId
+            accountId = accountId,
+            withOnGoing = withOnGoing,
+            withFulfilled = withFulfilled,
+            withProductDetails = withProductDetails,
+            withStoreDetails = withStoreDetails,
+            withBillingAddress = withBillingAddress,
+            resultsNumber = resultCount,
+            pdvId = storeId,
+            numberOfMonths = numberOfMonths
         )
             .map { orderPlacedResponse -> orderPlacedResponse.toOrders() }
     }
 
     override fun cancelOrder(accountId: String, orderNumber: String): Completable {
         return ordersPlacedApi.cancelOrder(accountId, orderNumber)
+    }
+
+    override suspend fun getItmOrderDetail(
+        orderId: String,
+        accountId: String,
+        storeId: String
+    ): Result<OrderPlaced> = withContext(backgroundDispatcher) {
+        executeSafeApiCall {
+            ordersPlacedApi.getItmOrderDetail(
+                accountId,
+                orderId,
+                storeId
+            )
+        }.mapCatching {
+            it.toOrderPlaced()
+        }
     }
 }

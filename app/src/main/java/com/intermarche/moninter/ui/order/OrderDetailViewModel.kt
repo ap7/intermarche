@@ -1,11 +1,12 @@
 package com.intermarche.moninter.ui.order
 
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
+import com.intermarche.moninter.domain.order.ItmOrdersUseCase
 import com.intermarche.moninter.domain.order.OrderPlaced
-import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.computePrice
 import com.intermarche.moninter.domain.product.isAvailable
@@ -14,25 +15,38 @@ import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.State
 import io.reactivex.Completable
 import io.reactivex.Observable
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 class OrderDetailViewModel(
-    private val userProfile: UserProfile,
-    private val orderPlacedRepository: OrdersPlacedRepository,
+    private val itmOrdersUseCase: ItmOrdersUseCase,
     private val userStoresManager: UserStoresManager,
-    val quantityUpdateUseCase: QuantityUpdateUseCase
+    val quantityUpdateUseCase: QuantityUpdateUseCase,
+    @BackgroundDispatcher
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
+
+    private val _state = MutableLiveData<State<OrderPlaced>>()
+    var state = _state
 
     private var fullScreenWasShown = false
 
-    fun cancelOrder(orderNumber: String): Completable {
-        return orderPlacedRepository.cancelOrder(
-            accountId = userProfile.getAuthProfile()!!.accountId,
-            orderNumber = orderNumber
-        )
+    fun cancelOrder(orderNumber: String): Completable = itmOrdersUseCase.cancelOrder(orderNumber)
+
+    fun fetchOrderDetails(orderId: String) {
+        viewModelScope.launch(backgroundDispatcher) {
+            _state.postValue(State.Loading())
+            itmOrdersUseCase.getOrderDetail(orderId)
+                .onSuccess { orderDetail ->
+                    _state.postValue(State.Success(orderDetail))
+                }.onFailure {
+                    _state.postValue(State.Error(it))
+                }
+        }
     }
 
     fun shouldShowFullScreenBarcodeOnCreate(isLandscape: Boolean): Boolean = when {

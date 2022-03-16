@@ -17,7 +17,7 @@
         android:layout_height="wrap_content"
         android:clipToPadding="false"
         android:orientation="vertical"
-        visible="@{!model.hideLoyalty}">
+        visibleRecyclerView="@{!model.hideLoyalty}">
 
         <androidx.cardview.widget.CardView
             android:id="@+id/home_loyalty"

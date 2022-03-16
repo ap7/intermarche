@@ -22,6 +22,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -29,10 +31,11 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.account.loyalty.getLoyaltyMessageByVisitRemaining
+import com.intermarche.moninter.app.MonInterApplication.Companion.resources
 import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.ItmColors.conifer500
 import com.intermarche.moninter.ui.shared.composable.intermarcheFont
+import com.intermarche.moninter.ui.shared.composable.opensansFont
 
 @Suppress("LongMethod")
 @Composable
@@ -49,9 +52,8 @@ fun CreateMonthDiscount(visitData: VisitDiscountUIData) {
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 16.dp)
         )
-        val remainingVisits = visitData.maxVisit - visitData.listVisits.count { it.activated }
         Text(
-            getLoyaltyMessageByVisitRemaining(remainingVisits, conifer500),
+            VisitLoyaltyMessage(visitData),
             modifier = Modifier.padding(horizontal = 24.dp)
         )
         Row(horizontalArrangement = Arrangement.Center, modifier = Modifier.fillMaxWidth()) {
@@ -73,6 +75,84 @@ fun CreateMonthDiscount(visitData: VisitDiscountUIData) {
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+fun VisitLoyaltyMessage(visitInfo: VisitDiscountUIData): AnnotatedString {
+    val textOnline = resources.getQuantityString(
+        R.plurals.advantages_discount_visit_online,
+        visitInfo.remainingOrderOnline,
+        visitInfo.remainingOrderOnline
+    )
+
+    val textStore = resources.getQuantityString(
+        R.plurals.advantages_discount_visit_store,
+        visitInfo.remainingVisitStore,
+        visitInfo.remainingVisitStore
+    )
+
+    val textBonus = stringResource(
+        R.string.advantages_discount_visit_bonus,
+        visitInfo.maxVisitBonus
+    )
+
+    val fullText = when {
+        (visitInfo.currentVisits == 0) -> {
+            stringResource(
+                id = R.string.advantages_discount_visit_zero,
+                textOnline,
+                textStore,
+                textBonus
+            )
+        }
+        (visitInfo.currentVisits > 0 && visitInfo.currentVisits < visitInfo.maxVisit) -> {
+            stringResource(
+                id = R.string.advantages_discount_visit_regular,
+                textOnline,
+                textStore,
+                textBonus
+            )
+        }
+        else -> {
+            stringResource(
+                id = R.string.advantages_discount_visit_full,
+                textBonus
+            )
+        }
+    }
+
+    return buildAnnotatedString {
+        val style = SpanStyle(
+            color = conifer500,
+            fontFamily = opensansFont,
+            fontWeight = FontWeight.Bold
+        )
+        append(fullText)
+        val indexOnline = fullText.indexOf(textOnline)
+        if (indexOnline != -1) {
+            addStyle(
+                style,
+                start = indexOnline,
+                end = indexOnline + textOnline.length
+            )
+        }
+        val indexStore = fullText.indexOf(textStore)
+        if (indexStore != -1) {
+            addStyle(
+                style,
+                start = indexStore,
+                end = indexStore + textStore.length
+            )
+        }
+        val indexBonus = fullText.indexOf(textBonus)
+        if (indexBonus != -1) {
+            addStyle(
+                style,
+                start = indexBonus,
+                end = indexBonus + textBonus.length
+            )
         }
     }
 }

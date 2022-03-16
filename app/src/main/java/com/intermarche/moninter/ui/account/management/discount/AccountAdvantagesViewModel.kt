@@ -20,11 +20,12 @@ import com.intermarche.moninter.utils.formatPriceFromDecimals
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import kotlin.math.ceil
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
-const val MaxVisitNumber = 3
+const val MaxVisitNumber = 4
 const val MaxVisitBonus = 10
 const val RegularBonus = 5
 
@@ -201,12 +202,22 @@ class AccountAdvantagesViewModel(
                 )
             )
         }
+        val maxVisitsNumber = getRemainingVisitsNeeded(maxVisits, currentVisits)
         return VisitDiscountUIData(
             currentMonth,
+            currentVisits,
             maxVisits,
             MaxVisitBonus,
+            maxVisitsNumber.first,
+            maxVisitsNumber.second,
             listVisits
         )
+    }
+
+    private fun getRemainingVisitsNeeded(maxVisits: Int, currentVisit: Int): Pair<Int, Int> {
+        val storeVisits = maxVisits - currentVisit
+        val onlineOrder = if (storeVisits > 0) ceil(storeVisits.toFloat() / 2f).toInt() else 0
+        return Pair(onlineOrder, storeVisits)
     }
 
     private fun getVouchers() {
@@ -346,8 +357,11 @@ data class VoucherInfosUIData(
 
 data class VisitDiscountUIData(
     val month: Int = 1,
+    val currentVisits: Int = 0,
     val maxVisit: Int = MaxVisitNumber,
     val maxVisitBonus: Int = MaxVisitBonus,
+    val remainingOrderOnline: Int = 0,
+    val remainingVisitStore: Int = 0,
     val listVisits: ArrayList<VisitDiscountInfosUIData> = arrayListOf()
 )
 

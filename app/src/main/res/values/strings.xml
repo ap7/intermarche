@@ -583,14 +583,27 @@
         <item quantity="other">%d offres personnalisées</item>
     </plurals>
     <string name="advantages_tile_low_budget">L\'avantage petits budgets</string>
-    <string name="advantages_explanation_title">Tous savoir sur mes avantages fidélité</string>
-    <string name="advantages_explanation_text1">Des euros à cumuler sur votre cagnotte</string>
-    <string name="advantages_explanation_text2">Des remises exclusives en magasin ou en ligne</string>
-    <string name="advantages_explanation_text3">5 à 10 % en avantage carte tous les jours sur les fruits et légumes</string>
-    <string name="advantages_explanation_text4">Et encore plus d\'avantages avec les communautés et l\'avantage petits budgets</string>
+    <string name="advantages_explanation_title">Tout savoir sur mes avantages fidélité</string>
+    <string name="advantages_explanation_text1">Des euros à cumuler sur votre carte de fidélité</string>
+    <string name="advantages_explanation_text2">Jusqu’à 10 % en avantage carte tous les jours sur les fruits et légumes</string>
+    <string name="advantages_explanation_text3">10 % en avantage carte tous les jours avec les communautés bébés et familles nombreuses</string>
+    <string name="advantages_explanation_text4">5 % en avantage carte tous les jours sur toutes vos courses avec l’avantage petits budgets</string>
     <string name="advantages_explanation_text5">Des offres personnalisées rien que pour vous</string>
     <string name="advantages_explanation_cta">Voir mes avantages carte</string>
     <string name="advantages_current_store">Dans le magasin sélectionné</string>
+    <plurals name="advantages_discount_visit_online">
+        <item quantity="one">%d commande en ligne</item>
+        <item quantity="other">%d commandes en ligne</item>
+    </plurals>
+    <plurals name="advantages_discount_visit_store">
+        <item quantity="one">%d visite en magasin</item>
+        <item quantity="other">%d visites en magasin</item>
+    </plurals>
+    <string name="advantages_discount_visit_bonus">%d \%% sur tous les fruits et légumes jusqu’à la fin du mois</string>
+
+    <string name="advantages_discount_visit_zero">Dès %1$s ou %2$s, vous bénéficiez de %3$s</string>
+    <string name="advantages_discount_visit_regular">Encore %1$s ou %2$s, pour bénéficier de %3$s</string>
+    <string name="advantages_discount_visit_full">Félicitations, vous bénéficiez de %1$s jusqu’à la fin du mois.</string>
 
 
     <string name="loyalty_state_waiting_association_title">Association de votre carte en cours</string>

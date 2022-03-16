@@ -175,6 +175,8 @@ fun AccountAdvantagesCompose(
                         )
                     }
                 }
+            } else {
+                item { Spacer(modifier = Modifier.height(150.dp)) }
             }
         }
         CreateCardIncentive(this, status, listenerFidelity)

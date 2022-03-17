@@ -49,7 +49,7 @@ class ItmOrdersUseCase(
                 withProductDetails = false,
                 withStoreDetails = true,
                 withBillingAddress = false,
-                resultCount = 999,
+                resultCount = 100,
                 storeId = it.second,
                 numberOfMonths = numberOfMonths
             )

@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.cart
 import android.content.SharedPreferences
 import android.os.Build
 import android.text.SpannableString
+import app.cash.turbine.test
 import com.google.common.truth.Truth
 import com.google.gson.Gson
 import com.intermarche.moninter.app.TestApplication
@@ -16,12 +17,11 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.CartType.ITM
+import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
-import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.LatLon
@@ -37,6 +37,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.product.Data
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
@@ -45,11 +46,16 @@ import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.then
+import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.runBlockingTest
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers
@@ -67,6 +73,10 @@ class ShoppingCartViewModelTest {
     private lateinit var shoppingCart: ShoppingCart
     private lateinit var viewModel: ShoppingCartViewModel
     private lateinit var userProfile: UserProfile
+
+    @ExperimentalCoroutinesApi
+    @get:Rule
+    var coroutinesTestRule = CoroutinesTestRule()
 
     @Mock
     private lateinit var sharedPreferencesStorage: PreferencesStorage
@@ -91,6 +101,10 @@ class ShoppingCartViewModelTest {
 
     @Mock
     private lateinit var localPreferences: LocalPreferences
+
+    @Mock
+    private lateinit var freeShippingConditionUseCase: FreeShippingConditionUseCase
+
     private lateinit var resources: AndroidResources
 
     val productData = Data().domain
@@ -364,108 +378,79 @@ class ShoppingCartViewModelTest {
     }
 
     @Test
-    fun should_get_snack_bar_state_only_payment_online_when_2_condition_satisfied() {
-        given(shoppingCart.observeItemsCarts())
-            .willReturn(
-                Observable.just(
-                    mutableMapOf(
-                        SynchronizedItems.CartSeller(
-                            "12",
-                            "test"
-                        ) to listOf(
-                            Item(
-                                productData.product.copy(marketPlace = productData.marketPlace),
-                                quantityIncrementCount = 1,
-                                acceptsSubstitution = true,
-                                seller = SynchronizedItems.CartSeller("12", "test"),
-                                offerId = productData.offerId,
-                                isSynced = true
-                            )
-                        )
+    fun should_get_snack_bar_state_only_payment_online_when_2_condition_satisfied() =
+        runBlockingTest {
+
+            given(storesManager.getStoreOrError()).willReturn(
+                Single.just(
+                    store.copy(
+                        eCommerceServices = listOf(Store.ECommerceService(SHIPPING))
                     )
                 )
             )
-        given(shoppingCart.cartAcceptsSubstitionObservable()).willReturn(
-            Observable.just(
-                Optional(
-                    true
+            given(shoppingCart.syncForCheckout()).willReturn(Completable.complete())
+            given(shoppingCart.countUniqueMkp).willReturn(1)
+
+            viewModel.singleEvent.test {
+                val test = viewModel.syncCart().test()
+                test.assertComplete()
+
+                assertEquals(
+                    ShoppingCartViewModel.SingleEvent.ToastOnlinePaymentOnly,
+                    awaitItem()
                 )
-            )
-        )
-        viewModel.snackBarInfoStat.observeForever {
-            Truth.assertThat(it).isEqualTo(SNACK_BAR_INFO_CART.ONLINE_PAYMENT_ONLY)
+            }
         }
-    }
 
     @Test
-    fun should_get_snack_bar_state_cart_susbstition() {
-        given(shoppingCart.observeItemsCarts())
-            .willReturn(
-                Observable.just(
-                    mutableMapOf(
-                        SynchronizedItems.CartSeller(
-                            ITM_SELLER_ID,
-                            "itm"
-                        ) to listOf(
-                            Item(
-                                productData.product,
-                                quantityIncrementCount = 1,
-                                acceptsSubstitution = true,
-                                seller = SynchronizedItems.CartSeller(ITM_SELLER_ID, "itm"),
-                                offerId = productData.offerId,
-                                isSynced = true
-                            )
-                        )
-                    )
-                )
-            )
-        given(shoppingCart.cartAcceptsSubstitionObservable()).willReturn(
-            Observable.just(
-                Optional(
-                    true
+    fun should_get_snack_bar_state_cart_susbstition() = runBlockingTest {
+        given(storesManager.getStoreOrError()).willReturn(
+            Single.just(
+                store.copy(
+                    eCommerceServices = listOf(Store.ECommerceService(SHIPPING))
                 )
             )
         )
+        given(shoppingCart.syncForCheckout()).willReturn(Completable.complete())
+        given(shoppingCart.countUniqueMkp).willReturn(0)
+        given(freeShippingConditionUseCase.getAmountRemainingForFreeShipping())
+            .willReturn(null)
+        given(shoppingCart.isCartSubtitutionAccepted()).willReturn(Optional(true))
         given(localPreferences.getNumberOfShowSubstutionAlertUser()).willReturn(0)
-        viewModel.observeSnackBarState()
-        viewModel.snackBarInfoStat.observeForever {
-            Truth.assertThat(it).isEqualTo(SNACK_BAR_INFO_CART.SUBSTITUION_DEFAULT_ENABLED)
+
+        // Then
+        viewModel.singleEvent.test {
+            // When
+            val test = viewModel.syncCart().test()
+            test.assertComplete()
+
+            assertEquals(
+                ShoppingCartViewModel.SingleEvent.ToastSubstitutionEnabled,
+                awaitItem()
+            )
         }
     }
 
     @Test
-    fun should_get_snack_bar_state_nothing() {
-        given(shoppingCart.observeItemsCarts())
-            .willReturn(
-                Observable.just(
-                    mutableMapOf(
-                        SynchronizedItems.CartSeller(
-                            ITM_SELLER_ID,
-                            "itm"
-                        ) to listOf(
-                            Item(
-                                productData.product,
-                                quantityIncrementCount = 1,
-                                acceptsSubstitution = true,
-                                seller = SynchronizedItems.CartSeller(ITM_SELLER_ID, "itm"),
-                                offerId = productData.offerId,
-                                isSynced = true
-                            )
-                        )
-                    )
-                )
-            )
-        given(shoppingCart.cartAcceptsSubstitionObservable()).willReturn(
-            Observable.just(
-                Optional(
-                    false
+    fun should_get_snack_bar_state_nothing() = runBlockingTest {
+        given(storesManager.getStoreOrError()).willReturn(
+            Single.just(
+                store.copy(
+                    eCommerceServices = listOf(Store.ECommerceService(SHIPPING))
                 )
             )
         )
+        given(shoppingCart.syncForCheckout()).willReturn(Completable.complete())
+        given(shoppingCart.countUniqueMkp).willReturn(0)
+        given(freeShippingConditionUseCase.getAmountRemainingForFreeShipping())
+            .willReturn(null)
+        given(shoppingCart.isCartSubtitutionAccepted()).willReturn(Optional(false))
         given(localPreferences.getNumberOfShowSubstutionAlertUser()).willReturn(4)
-        viewModel.observeSnackBarState()
-        viewModel.snackBarInfoStat.observeForever {
-            Truth.assertThat(it).isNull()
+
+        viewModel.singleEvent.test {
+            viewModel.syncCart().test().assertComplete()
+
+            expectNoEvents()
         }
     }
 }

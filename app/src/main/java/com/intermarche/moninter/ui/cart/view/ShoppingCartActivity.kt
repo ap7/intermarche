@@ -12,12 +12,9 @@ import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.CART
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
-import com.intermarche.moninter.domain.product.ITM_SELLER_ID
-import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.exceededitems.ShoppingCartScreen
-import com.intermarche.moninter.ui.cart.view.ShoppingCartView.SellerCartViewData
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_CART
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
@@ -67,7 +64,7 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
                             snackbarType = SnackbarType.NORMAL,
                             view = getSnackBarContainer()
                         ) {}
-                    ShoppingCartViewModel.SingleEvent.ToastSubstitutionEnabled ->
+                    ShoppingCartViewModel.SingleEvent.ToastSubstitutionEnabled -> {
                         displaySnackbar(
                             message = R.string.shopping_cart_substion_enable_message,
                             actionLabel = R.string.modify,
@@ -75,6 +72,8 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
                             snackbarType = SnackbarType.ERROR,
                             view = getSnackBarContainer()
                         ) { viewModel.updateCartItmSubstition(false) }
+                        viewModel.updateAlertUserSubstitutionTimesCount()
+                    }
                     is ShoppingCartViewModel.SingleEvent.ToastAlmostFreeShipping ->
                         displaySnackbar(
                             message = getStringI18N(
@@ -87,7 +86,10 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
                 }
             }
         }
+        initComposeView()
+    }
 
+    private fun initComposeView() {
         findViewById<ComposeView>(R.id.shopping_cart_v2_footer).setContent {
             MonInterTheme {
                 val state = viewModel.state.collectAsState()
@@ -195,46 +197,12 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
             .observeOn(ItmSchedulers.mainThread())
             .subscribe(
                 {
-                    val sellerCartViewData = mutableListOf<SellerCartViewData>()
-                    it.third.forEach { entry ->
-                        val shoppingCart = entry.value.a
-                        val universes = entry.value.b
-                        val benefits = entry.value.c
-                        val animations = entry.value.d
-                        if (entry.key == ITM_SELLER_ID) {
-                            sellerCartViewData.add(
-                                0,
-                                SellerCartViewData(
-                                    entry.key,
-                                    ITM_SELLER_NAME,
-                                    shoppingCart,
-                                    universes,
-                                    benefits,
-                                    animations
-                                )
-                            )
-                        } else {
-                            sellerCartViewData.add(
-                                SellerCartViewData(
-                                    entry.key,
-                                    shoppingCart.sellerName,
-                                    shoppingCart,
-                                    universes,
-                                    benefits,
-                                    animations
-                                )
-                            )
-                        }
-                    }
-
                     isEcommerceAvailable = it.first
                     (shoppingCartView as ShoppingCartView).setData(
                         isEcommerceAvailable,
                         it.second,
-                        sellerCartViewData
+                        it.third
                     )
-
-                    disposables += viewModel.observeSnackBarState()
                 },
                 {
                     Timber.e(it.toString())

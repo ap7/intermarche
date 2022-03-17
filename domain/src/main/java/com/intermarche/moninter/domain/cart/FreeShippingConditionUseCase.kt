@@ -27,10 +27,12 @@ class FreeShippingConditionUseCase(
     }
 
     suspend fun getAmountRemainingForFreeShipping(): Double? {
-        getNextLADTimeSlot()?.freeDeliveryThresholdAmount?.let {
-            val diff = it - shoppingCart.totalPriceItm
-            if (diff > 0 && diff <= remainingAmountMaxDiff) {
-                return diff
+        if (shoppingCart.isItmSellerPresent()) {
+            getNextLADTimeSlot()?.freeDeliveryThresholdAmount?.let {
+                val diff = it - shoppingCart.totalPriceItm
+                if (diff > 0 && diff <= remainingAmountMaxDiff) {
+                    return diff
+                }
             }
         }
 

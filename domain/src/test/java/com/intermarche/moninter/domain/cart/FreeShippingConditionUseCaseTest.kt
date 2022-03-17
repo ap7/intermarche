@@ -55,6 +55,7 @@ class FreeShippingConditionUseCaseTest {
             )
         )
         given(shoppingCart.totalPriceItm).willReturn(32.0)
+        given(shoppingCart.isItmSellerPresent()).willReturn(true)
 
         // When
         val res = useCase.getAmountRemainingForFreeShipping()
@@ -64,8 +65,20 @@ class FreeShippingConditionUseCaseTest {
     }
 
     @Test
+    fun should_not_return_when_itm_cart_empty() = runBlockingTest {
+        given(shoppingCart.isItmSellerPresent()).willReturn(false)
+
+        // When
+        val res = useCase.getAmountRemainingForFreeShipping()
+
+        // Then
+        assertNull(res)
+    }
+
+    @Test
     fun should_not_return_amount_when_remaining_above_30() = runBlockingTest {
         // Given
+        given(shoppingCart.isItmSellerPresent()).willReturn(true)
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
                 StorePresent(Data.store)
@@ -93,6 +106,7 @@ class FreeShippingConditionUseCaseTest {
     @Test
     fun should_not_return_amount_when_above_threshold() = runBlockingTest {
         // Given
+        given(shoppingCart.isItmSellerPresent()).willReturn(true)
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
                 StorePresent(Data.store)
@@ -120,6 +134,7 @@ class FreeShippingConditionUseCaseTest {
     @Test
     fun should_not_return_amount_when_no_threshold() = runBlockingTest {
         // Given
+        given(shoppingCart.isItmSellerPresent()).willReturn(true)
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
                 StorePresent(Data.store)

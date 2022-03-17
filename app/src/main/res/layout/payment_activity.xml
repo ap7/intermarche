@@ -55,11 +55,11 @@
                 <include
                     layout="@layout/payment_discount_view"
                     app:model="@{viewModel.discount}"
-                    android:visibility="@{viewModel.hasItmDeliveries? View.VISIBLE: View.GONE}" />
+                    android:visibility="@{viewModel.isItmReductionsVisible? View.VISIBLE: View.GONE}" />
 
                 <View
                     style="@style/separatorHorizontal"
-                    visible="@{viewModel.hasItmDeliveries}" />
+                    visible="@{viewModel.isItmReductionsVisible}" />
 
                 <include
                     layout="@layout/payment_coupon"

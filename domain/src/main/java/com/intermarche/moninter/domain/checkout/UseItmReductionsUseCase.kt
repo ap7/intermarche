@@ -24,7 +24,13 @@ class UseItmReductionsUseCase(
     private val userProfile: UserProfile,
     shoppingCart: ShoppingCart
 ) {
-    class PaymentTotalMustBePositiveException() : Exception()
+    companion object {
+        private const val MIN_ITM_AMOUNT = 1.0
+
+        private const val CENTS = 100.0
+    }
+
+    class PaymentTotalMustBePositiveException : Exception()
 
     private val itmCartPrice = shoppingCart.totalPriceItm
 
@@ -44,14 +50,18 @@ class UseItmReductionsUseCase(
         coupons: Double = vouchersAmount,
         cashback: Double = cashbackAmount
     ) {
-        if (toCents(itmCartPrice - (benefit + coupons + cashback)) < 100) {
+        if (toCents(itmCartPrice - (benefit + coupons + cashback))
+            < toCents(MIN_ITM_AMOUNT)
+        ) {
             throw PaymentTotalMustBePositiveException()
         }
     }
 
+    val enableItmReductions = itmCartPrice > MIN_ITM_AMOUNT
+
     val usableReductionAmount: Observable<Double> = checkoutInfosRepository.checkoutDataObservable
         .map {
-            itmCartPrice - (discountAmount + vouchersAmount + cashbackAmount) - 1.0
+            itmCartPrice - (discountAmount + vouchersAmount + cashbackAmount) - MIN_ITM_AMOUNT
         }.distinctUntilChanged()
 
     // *********************************************
@@ -90,6 +100,7 @@ class UseItmReductionsUseCase(
     /**
      * Filter vouchers that are available now for the current selected store.
      */
+    @Suppress("ReturnCount")
     fun getVouchersAvailableAmount(): Single<Double> {
         val deliveryMode: Store.AccessMode = checkoutInfosRepository.checkoutData.chosenAccessMode
             ?: return Single.error(IllegalStateException("A delivery method should have been chosen at this point !"))
@@ -140,12 +151,9 @@ class UseItmReductionsUseCase(
     fun getLoyaltyStoreName(): String? = userProfile.getLoyaltyStore()?.fullStoreName
 
     fun getAvailableBalance(): Single<Double> {
-        val loyaltyCard = requireAccount().loyaltyCard
-        return if (loyaltyCard == null) {
-            Single.just(0.0)
-        } else {
-            getLoyaltyCardInfo(loyaltyCard).map { it.infos?.balance?.let { it / 100.0 } ?: .0 }
-        }
+        return getLoyaltyCardInfo()
+            .map { it.infos?.balance?.let { cents -> centsToPrice(cents) } ?: .0 }
+            .onErrorReturn { 0.0 }
     }
 
     @Throws(PaymentTotalMustBePositiveException::class)
@@ -160,7 +168,7 @@ class UseItmReductionsUseCase(
         }
     }
 
-    private fun getLoyaltyCardInfo(loyaltyCard: Account.LoyaltyCard): Single<LoyaltyState> {
+    private fun getLoyaltyCardInfo(): Single<LoyaltyState> {
         val loyaltyIdentifiers = userProfile.getAccount()?.toLoyaltyIdentifiers()
         return if (loyaltyIdentifiers != null) {
             loyaltyRepository.getLoyaltyInfos(
@@ -179,6 +187,10 @@ class UseItmReductionsUseCase(
     }
 
     private fun toCents(price: Double): Int {
-        return Math.round(price * 100.0).toInt()
+        return Math.round(price * CENTS).toInt()
+    }
+
+    private fun centsToPrice(cents: Long): Double {
+        return cents / CENTS
     }
 }

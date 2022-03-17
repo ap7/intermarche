@@ -174,12 +174,13 @@ class PaymentViewModel(
     val addressesViewModel = ObservableField<OrderRecapAddressesViewHolder>()
 
     val hasItmDeliveries = paymentMethodUseCase.hasItmDeliveries
+    val isItmReductionsVisible = itmReductionsUseCase.enableItmReductions
 
-    val cashback = if (hasItmDeliveries) CashbackViewModel(itmReductionsUseCase, viewModelScope) else null
-    val isCashbackVisible = hasItmDeliveries && cashback?.isShown == true
+    val cashback = if (isItmReductionsVisible) CashbackViewModel(itmReductionsUseCase, viewModelScope) else null
+    val isCashbackVisible = isItmReductionsVisible && cashback?.isShown == true
 
     val discount =
-        if (hasItmDeliveries) DiscountViewModel(itmReductionsUseCase, resources) else null
+        if (isItmReductionsVisible) DiscountViewModel(itmReductionsUseCase, resources) else null
 
     val termsOfService = TermsOfServiceViewModel(
         this,
@@ -635,7 +636,7 @@ class PaymentViewModel(
                 )
             }, { Timber.e(it) })
 
-        if (hasItmDeliveries) {
+        if (isItmReductionsVisible) {
             compositeDisposable += itmReductionsUseCase.getVouchersAvailableAmount()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())

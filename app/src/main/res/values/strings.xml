@@ -606,6 +606,19 @@
     <string name="advantages_discount_visit_full">Félicitations, vous bénéficiez de %1$s jusqu’à la fin du mois.</string>
 
 
+    <string name="custom_offers_title">Mes offres personnalisées</string>
+    <plurals name="custom_offers_days_remaining">
+        <item quantity="one">%d jour restant</item>
+        <item quantity="other">%d jours restant</item>
+    </plurals>
+    <string name="custom_offers_offers_remaining">Offre valable %d fois</string>
+    <string name="custom_offers_products_offers">Voir les %d produits</string>
+    <string name="custom_offers_discount_value_percentage">%s\%%</string>
+    <string name="custom_offers_discount_value_currency">%s</string>
+    <string name="custom_offers_discount_type_immediate">de remise immédiate</string>
+    <string name="custom_offers_discount_type_loyalty">en avantage carte</string>
+    <string name="custom_offers_discount_type_package">sur le %dè acheté</string>
+
     <string name="loyalty_state_waiting_association_title">Association de votre carte en cours</string>
     <string name="loyalty_state_waiting_association_message">Nous sommes en train d\’associer votre carte de fidélité à votre compte Intermarché. Cette opération peut prendre quelques minutes.</string>
 

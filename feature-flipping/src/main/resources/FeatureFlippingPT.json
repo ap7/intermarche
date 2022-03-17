@@ -377,6 +377,11 @@
       "id": "card_code_de_reduction",
       "name": "Code de réduction",
       "isEnabled": true
+    },
+    {
+      "id": "offres_personnalisees",
+      "name": "Offres personnalisées",
+      "isEnabled": true
     }
   ]
 }

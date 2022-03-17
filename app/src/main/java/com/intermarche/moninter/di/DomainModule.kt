@@ -84,6 +84,8 @@ import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInterac
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilteringRules
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingRepository
+import com.intermarche.moninter.domain.offers.CustomOffersRepository
+import com.intermarche.moninter.domain.offers.CustomOffersUseCase
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.onboarding.OnboardingRepository
 import com.intermarche.moninter.domain.order.ItmOrdersUseCase
@@ -868,6 +870,12 @@ class DomainModule {
         accountService,
         now
     )
+
+    @Provides
+    fun provideCustomOffersUseCase(
+        repo: CustomOffersRepository,
+        userProfile: UserProfile
+    ) = CustomOffersUseCase(repo, userProfile)
 
     @Provides
     @Singleton

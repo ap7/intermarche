@@ -32,6 +32,7 @@ import com.intermarche.moninter.data.network.favourite.FavouriteListsApi
 import com.intermarche.moninter.data.network.gasstation.GasStationApi
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
 import com.intermarche.moninter.data.network.loyalty.voucher.VoucherApi
+import com.intermarche.moninter.data.network.offers.CustomOffersApi
 import com.intermarche.moninter.data.network.order.OrdersPlacedApi
 import com.intermarche.moninter.data.network.order.marketplace.MkpSellerContactApi
 import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
@@ -273,6 +274,20 @@ class NetworkModule {
             baseUrl = urlEnvConfig.accountApiBaseUrl,
             gsonConverterFactory = gsonConverterFactory
         ).create(AccountIdentityApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideCustomOffersApi(
+        okHttpClient: OkHttpClient,
+        gsonConverterFactory: GsonConverterFactory,
+        urlEnvConfig: UrlEnvConfig
+    ): CustomOffersApi {
+        return buildRetrofit(
+            okHttpClient = okHttpClient,
+            baseUrl = urlEnvConfig.accountApiBaseUrl,
+            gsonConverterFactory = gsonConverterFactory
+        ).create(CustomOffersApi::class.java)
     }
 
     @Provides

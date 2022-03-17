@@ -93,6 +93,8 @@ import com.intermarche.moninter.data.network.loyalty.voucher.NetworkVoucherRepos
 import com.intermarche.moninter.data.network.loyalty.voucher.UserVouchersStatus
 import com.intermarche.moninter.data.network.loyalty.voucher.VoucherApi
 import com.intermarche.moninter.data.network.notification.NotificationRepositoryImpl
+import com.intermarche.moninter.data.network.offers.CustomOffersApi
+import com.intermarche.moninter.data.network.offers.CustomOffersRepositoryImpl
 import com.intermarche.moninter.data.network.order.NetworkOrdersPlacedRepository
 import com.intermarche.moninter.data.network.order.OrdersPlacedApi
 import com.intermarche.moninter.data.network.order.PagedOrderPlacedRepositoryImpl
@@ -176,6 +178,7 @@ import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilter
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
 import com.intermarche.moninter.domain.notification.NotificationRepository
+import com.intermarche.moninter.domain.offers.CustomOffersRepository
 import com.intermarche.moninter.domain.onboarding.OnboardingRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.PagedOrderPlacedRepository
@@ -943,6 +946,11 @@ class DataModule {
     @Provides
     fun provideAccountIdentityRepository(accountIdentityApi: AccountIdentityApi): AccountIdentityRepository {
         return AccountIdentityRepositoryImpl(accountIdentityApi)
+    }
+
+    @Provides
+    fun provideCustomOffersRepository(api: CustomOffersApi): CustomOffersRepository {
+        return CustomOffersRepositoryImpl(api)
     }
 
     /* ****************************************

@@ -103,6 +103,7 @@ import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactDiscussio
 import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactFormFragment
 import com.intermarche.moninter.ui.mobileLanding.MobileLandingActivity
 import com.intermarche.moninter.ui.notification.NotificationCenterActivity
+import com.intermarche.moninter.ui.offers.CustomOffersActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingFragment
 import com.intermarche.moninter.ui.order.OrderDetailActivity
@@ -282,6 +283,7 @@ interface AppComponent {
     fun inject(notificationCenterActivity: NotificationCenterActivity)
     fun inject(navigableActivity: NavigableActivity)
     fun inject(activity: AccountAdvantagesActivity)
+    fun inject(activity: CustomOffersActivity)
     fun inject(navigableActivity: BaseShoppingCartToolbarActivity)
     fun inject(activity: QuickShoppingActivity)
     fun inject(navigableActivity: NavigableShoppingCartToolbarActivity)

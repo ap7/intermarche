@@ -568,7 +568,14 @@
     <string name="advantages_explanation_cta">T_Voir mes avantages carte</string>
     <string name="advantages_current_store">T_Dans le magasin sélectionné</string>
 
-    <string name="loyalty_state_waiting_association_title">A associação do seu cartão está em curso</string>
+  <plurals name="custom_offers_days_remaining">
+    <item quantity="one">T_%d jour restant</item>
+    <item quantity="other">T_%d jours restant</item>
+  </plurals>
+  <string name="custom_offers_offers_remaining">T_Offre valable %d fois</string>
+  <string name="custom_offers_products_offers">T_Voir les %d produits</string>
+
+  <string name="loyalty_state_waiting_association_title">A associação do seu cartão está em curso</string>
     <string name="loyalty_state_waiting_association_message">Estamos a associar o seu cartão de fidelidade à conta Intermarché. Esta operação pode levar alguns minutos.</string>
 
     <string name="loyalty_exceed_error_dialog_message">O montante do saldo creditado no seu cartão de fidelidade não parece estar atualizado. Introduza novamente o montante do saldo que pretende utilizar.</string>

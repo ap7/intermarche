@@ -1,0 +1,271 @@
+package com.intermarche.moninter.ui.offers
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.Card
+import androidx.compose.material.ExperimentalMaterialApi
+import androidx.compose.material.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.constraintlayout.compose.ConstraintLayout
+import androidx.constraintlayout.compose.Dimension
+import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.shared.composable.ItmColors.grey50
+import com.intermarche.moninter.ui.shared.composable.ItmColors.orange500
+import com.intermarche.moninter.ui.shared.composable.ItmColors.red500
+import com.intermarche.moninter.ui.shared.composable.ItmColors.shadeBlack90
+import com.intermarche.moninter.ui.shared.composable.LoadImage
+import com.intermarche.moninter.ui.shared.composable.Loader
+import com.intermarche.moninter.ui.shared.composable.intermarcheFont
+import com.intermarche.moninter.ui.shared.composable.opensansFont
+import com.intermarche.moninter.ui.shared.composable.quantityStringResource
+
+const val DashStrokeOffset = 10f
+
+@Composable
+fun CustomOffersScreen(
+    viewModel: CustomOffersViewModel,
+    listenerCustomOffers: (action: CustomOffersAction) -> Unit
+) {
+    val customOffersState = viewModel.customOffers.collectAsState()
+
+    when (val uiState = customOffersState.value) {
+        is State.Success -> CustomOffersList(uiState.data, listenerCustomOffers)
+        else -> Loader()
+    }
+}
+
+@Composable
+fun CustomOffersList(
+    offers: List<CustomOfferUIData>,
+    listenerCustomOffers: (action: CustomOffersAction) -> Unit
+) {
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(grey50)
+            .padding(horizontal = 8.dp, vertical = 8.dp)
+    ) {
+        items(offers) { item ->
+            CustomOfferCell(item, listenerCustomOffers)
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterialApi::class)
+@Composable
+fun CustomOfferCell(
+    offer: CustomOfferUIData,
+    listenerCustomOffers: (action: CustomOffersAction) -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(128.dp)
+            .padding(vertical = 8.dp)
+            .clickable {
+                listenerCustomOffers.invoke(CustomOffersAction.ClickOffer)
+            }
+    ) {
+        Card(
+            shape = RoundedCornerShape(16.dp),
+            modifier = Modifier
+                .width(92.dp)
+                .fillMaxHeight()
+        ) {
+            Column(
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .padding(horizontal = 4.dp)
+                    .fillMaxWidth()
+                    .fillMaxHeight()
+            ) {
+                Text(
+                    text = stringResource(
+                        id = offer.discountValue.second,
+                        offer.discountValue.first
+                    ),
+                    color = red500,
+                    fontFamily = intermarcheFont,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 25.sp,
+                    textAlign = TextAlign.Center
+                )
+                val discountType = if (offer.discountQuantity > 1) {
+                    stringResource(id = offer.discountType, offer.discountQuantity)
+                } else {
+                    stringResource(id = offer.discountType)
+                }
+                Text(
+                    text = discountType.uppercase(),
+                    fontFamily = intermarcheFont,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 11.sp,
+                    textAlign = TextAlign.Center
+                )
+            }
+        }
+        val stroke = Stroke(
+            width = 0.5f,
+            pathEffect = PathEffect.dashPathEffect(
+                floatArrayOf(
+                    DashStrokeOffset,
+                    DashStrokeOffset
+                ),
+                0f
+            )
+        )
+        Canvas(
+            Modifier
+                .width(1.dp)
+                .fillMaxHeight()
+                .padding(vertical = 16.dp)
+        ) {
+            drawRoundRect(color = shadeBlack90, style = stroke)
+        }
+        Card(
+            shape = RoundedCornerShape(16.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .fillMaxHeight()
+        ) {
+            Row(
+                horizontalArrangement = Arrangement.Center,
+                modifier = Modifier
+                    .padding(4.dp)
+            ) {
+                LoadImage(
+                    url = offer.image,
+                    placeholderRes = R.drawable.bg_product_placeholder,
+                    errorRes = R.drawable.ic_product_error,
+                    modifier = Modifier
+                        .fillMaxHeight()
+                        .width(50.dp)
+                )
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .fillMaxHeight()
+                        .padding(start = 8.dp, end = 8.dp, top = 8.dp)
+                ) {
+                    ConstraintLayout(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 4.dp)
+                    ) {
+                        val (imgRef, textRef) = createRefs()
+                        Text(
+                            text = offer.title,
+                            fontFamily = intermarcheFont,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 16.sp,
+                            modifier = Modifier.constrainAs(textRef) {
+                                top.linkTo(parent.top)
+                                start.linkTo(parent.start)
+                                end.linkTo(imgRef.start)
+                                width = Dimension.fillToConstraints
+                            }
+                        )
+                        Image(
+                            painter = painterResource(id = R.drawable.ic_offers_fav),
+                            contentDescription = null,
+                            modifier = Modifier
+                                .constrainAs(imgRef) {
+                                    top.linkTo(parent.top)
+                                    end.linkTo(parent.end)
+                                }
+                                .alpha(0.0f)
+                        )
+                    }
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.padding(top = 4.dp)
+                    ) {
+                        Image(
+                            painter = painterResource(id = R.drawable.ic_offers_expiration),
+                            contentDescription = null,
+                            modifier = Modifier
+                                .size(16.dp)
+                        )
+                        Text(
+                            text = quantityStringResource(
+                                id = R.plurals.custom_offers_days_remaining,
+                                offer.daysRemaining.toInt(),
+                                offer.daysRemaining
+                            ),
+                            color = orange500,
+                            fontFamily = opensansFont,
+                            fontWeight = FontWeight.Normal,
+                            fontSize = 13.sp,
+                            modifier = Modifier.padding(start = 8.dp)
+                        )
+                    }
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.padding(top = 4.dp)
+                    ) {
+                        Image(
+                            painter = painterResource(id = R.drawable.ic_offers_ticket),
+                            contentDescription = null,
+                            modifier = Modifier
+                                .size(16.dp)
+                        )
+                        Text(
+                            text = stringResource(
+                                id = R.string.custom_offers_offers_remaining,
+                                offer.offersRemaining
+                            ),
+                            fontFamily = opensansFont,
+                            fontWeight = FontWeight.Normal,
+                            fontSize = 13.sp,
+                            modifier = Modifier.padding(start = 8.dp)
+                        )
+                    }
+                    Text(
+                        text = stringResource(
+                            id = R.string.custom_offers_products_offers,
+                            offer.totalProducts
+                        ),
+                        color = red500,
+                        fontFamily = opensansFont,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 13.sp,
+                        textAlign = TextAlign.End,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 12.dp)
+                            .alpha(0.0f)
+                    )
+                }
+            }
+        }
+    }
+}

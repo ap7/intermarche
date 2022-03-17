@@ -10,6 +10,7 @@ import androidx.activity.viewModels
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.GenericActivityNocartComposeBinding
 import com.intermarche.moninter.domain.account.LoyaltyStatus
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.NavigableActivity
@@ -21,6 +22,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
+import com.intermarche.moninter.ui.offers.CustomOffersActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.splash.view.SplashFidHelperActivity
@@ -182,7 +184,11 @@ sealed class FidelityActions {
 
     object CustomOffersLink : FidelityActions() {
         override fun action(activity: Activity) {
-            activity.goTo(DownloadableVouchersActivity.createIntent(activity, false))
+            if (FeatureFlippingConfig.isOffresPersonnaliseesEnabled()) {
+                activity.goTo(CustomOffersActivity.createIntent(activity))
+            } else {
+                activity.goTo(DownloadableVouchersActivity.createIntent(activity, false))
+            }
         }
     }
 

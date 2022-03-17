@@ -85,6 +85,7 @@ import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilteringRules
 import com.intermarche.moninter.domain.notification.NotificationRepository
+import com.intermarche.moninter.domain.offers.CustomOffersUseCase
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.order.ItmOrdersUseCase
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
@@ -205,6 +206,7 @@ import com.intermarche.moninter.ui.marketplace.MKPOrderDetailViewModelFactoryBui
 import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactFormViewModelFactory
 import com.intermarche.moninter.ui.mobileLanding.MobileLandingViewModelFactory
 import com.intermarche.moninter.ui.notification.NotificationCenterViewModelFactory
+import com.intermarche.moninter.ui.offers.CustomOffersViewModelFactory
 import com.intermarche.moninter.ui.onboarding.OnboardingViewModel
 import com.intermarche.moninter.ui.order.OrderDetailViewModel
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModelFactory
@@ -1389,6 +1391,18 @@ class AppModule(private val application: Application) {
             useCase,
             remoteParamsUseCase,
             stickersUseCase
+        )
+    }
+
+    @Provides
+    @Singleton
+    fun provideCustomOffersViewModelFactory(
+        useCase: CustomOffersUseCase,
+        advantagesUseCase: AccountAdvantagesUseCase
+    ): CustomOffersViewModelFactory {
+        return CustomOffersViewModelFactory(
+            useCase,
+            advantagesUseCase
         )
     }
 

@@ -4,11 +4,14 @@ import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
 import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
+import com.intermarche.moninter.domain.offers.CustomOffersUseCase
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.stickers.StickersOperation
 import com.intermarche.moninter.domain.stickers.StickersUseCase
@@ -21,6 +24,9 @@ import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlin.math.ceil
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
@@ -31,12 +37,13 @@ const val RegularBonus = 5
 
 class AccountAdvantagesViewModelFactory(
     private val useCase: AccountAdvantagesUseCase,
+    private val customOffersUseCase: CustomOffersUseCase,
     private val remoteParamsUseCase: RemoteParamsUseCase,
     private val stickersUseCase: StickersUseCase
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return AccountAdvantagesViewModel(
-            useCase, remoteParamsUseCase, stickersUseCase
+            useCase, customOffersUseCase, remoteParamsUseCase, stickersUseCase
         ) as T
     }
 }
@@ -44,8 +51,11 @@ class AccountAdvantagesViewModelFactory(
 @Suppress("TooManyFunctions")
 class AccountAdvantagesViewModel(
     private val useCase: AccountAdvantagesUseCase,
+    private val customOffersUseCase: CustomOffersUseCase,
     private val remoteParamsUseCase: RemoteParamsUseCase,
-    private val stickersUseCase: StickersUseCase
+    private val stickersUseCase: StickersUseCase,
+    @BackgroundDispatcher
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel(),
     LifecycleObserver {
 
@@ -92,7 +102,7 @@ class AccountAdvantagesViewModel(
         if (FeatureFlippingConfig.isCardCodeDeReductionEnabled()) {
             listTiles.add(AdvantageTileTypeUI.DiscountCode(tilesDataHolder.discountCode))
         }
-        listAdvantagesTiles.value = listTiles.toList()
+        listAdvantagesTiles.postValue(listTiles.toList())
     }
 
     private fun getLoyaltyStatus() {
@@ -119,24 +129,38 @@ class AccountAdvantagesViewModel(
             getStickers()
         }
         if (FeatureFlippingConfig.isCardMesOffresPersonnaliseesEnabled()) {
-            getCustomOffers()
+            getCustomOffers(status)
         }
     }
 
-    private fun getCustomOffers() {
-        compositeDisposable += useCase
-            .getUserVoucherNumber()
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe(
-                {
-                    tilesDataHolder.customOffers = CustomOffersInfosUIData(it)
+    private fun getCustomOffers(card: LoyaltyStatus.Card) {
+        if (FeatureFlippingConfig.isOffresPersonnaliseesEnabled()) {
+            viewModelScope.launch(backgroundDispatcher) {
+                val userId = customOffersUseCase.getAccountID()
+                val cardId = card.account.loyaltyCard?.cardNumber
+
+                if (userId != null && cardId != null) {
+                    val offersNb = customOffersUseCase.getCustomOffers(userId, cardId)
+                        .map { it.offersTotalNumber }.getOrDefault(0)
+                    tilesDataHolder.customOffers = CustomOffersInfosUIData(offersNb.toInt())
                     updateTiles()
-                },
-                {
-                    Timber.e("Error while fetching custom offers")
                 }
-            )
+            }
+        } else {
+            compositeDisposable += useCase
+                .getUserVoucherNumber()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe(
+                    {
+                        tilesDataHolder.customOffers = CustomOffersInfosUIData(it)
+                        updateTiles()
+                    },
+                    {
+                        Timber.e("Error while fetching custom offers")
+                    }
+                )
+        }
     }
 
     private fun getLoyaltyInfos(account: Account) {

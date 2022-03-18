@@ -1384,11 +1384,13 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideAccountAdvantagesViewModelFactory(
         useCase: AccountAdvantagesUseCase,
+        customOffersUseCase: CustomOffersUseCase,
         remoteParamsUseCase: RemoteParamsUseCase,
         stickersUseCase: StickersUseCase
     ): AccountAdvantagesViewModelFactory {
         return AccountAdvantagesViewModelFactory(
             useCase,
+            customOffersUseCase,
             remoteParamsUseCase,
             stickersUseCase
         )

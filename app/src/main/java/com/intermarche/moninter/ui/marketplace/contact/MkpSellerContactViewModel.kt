@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.marketplace.contact
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.order.marketplace.MkpSellerContactUseCases
 import com.intermarche.moninter.ui.State
@@ -25,7 +26,8 @@ class MkpSellerContactViewModel(
     private val useCases: MkpSellerContactUseCases,
     private val mapper: MkpSellerContactUiMapper,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    private val tagManager: TagManager
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<State<UiMkpSellerScreen>>(loading())
@@ -55,6 +57,7 @@ class MkpSellerContactViewModel(
     private fun fetchCommandDiscussion() {
         viewModelScope.launch(backgroundDispatcher) {
             useCases.fetchUserDiscussionForOrder(orderId = orderId).onFailure { error ->
+                tagManager.tagErrorFetchDiscussions()
                 _uiState.update { error.toState() }
             }.onSuccess { discussions ->
                 _uiState.update {
@@ -74,14 +77,16 @@ class MkpSellerContactViewModel(
 class MkpSellerContactViewModelFactory @AssistedInject constructor(
     @Assisted private val orderId: String,
     private val mkpSellerContactUseCases: MkpSellerContactUseCases,
-    private val mapper: MkpSellerContactUiMapper
+    private val mapper: MkpSellerContactUiMapper,
+    private val tagManager: TagManager
 ) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return MkpSellerContactViewModel(
             orderId = orderId,
             useCases = mkpSellerContactUseCases,
-            mapper = mapper
+            mapper = mapper,
+            tagManager = tagManager
         ) as T
     }
 }

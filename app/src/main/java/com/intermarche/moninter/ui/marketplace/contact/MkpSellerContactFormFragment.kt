@@ -46,13 +46,16 @@ class MkpSellerContactFormFragment : BaseFragment() {
 
     private val actionListener: (ContactFormAction) -> Unit = {
         when (it) {
-            is ContactFormAction.SendMessage -> mkpSellerContactFormViewModel.sendMessage(
-                orderId = args.orderId,
-                sellerId = args.sellerId,
-                subject = it.contactState.subject,
-                message = it.contactState.message,
-                threadId = args.threadId
-            )
+            is ContactFormAction.SendMessage -> {
+                tagManager.tagSendMessageToSeller()
+                mkpSellerContactFormViewModel.sendMessage(
+                    orderId = args.orderId,
+                    sellerId = args.sellerId,
+                    subject = it.contactState.subject,
+                    message = it.contactState.message,
+                    threadId = args.threadId
+                )
+            }
             is ContactFormAction.ShowErrorDialog -> showSendMessageErrorDialog()
             is ContactFormAction.ChangeSubject -> mkpSellerContactFormViewModel.updateSubject(
                 it.subject
@@ -75,6 +78,7 @@ class MkpSellerContactFormFragment : BaseFragment() {
 
     private fun showSendMessageErrorDialog() {
         if (mkpSellerContactFormViewModel.state.value.isError) {
+            tagManager.tagSendMessageError()
             mkpSellerContactFormViewModel.resetError()
             errorDialog = requireContext().showAlertDialog {
                 setTitle(getString(R.string.order_mkp_contact_seller_network_error_dialog_title))
@@ -91,6 +95,7 @@ class MkpSellerContactFormFragment : BaseFragment() {
     }
 
     private fun showBackPressErrorDialog() {
+        tagManager.tagQuitContactFormDialog()
         requireContext().showAlertDialog {
             setTitle(getString(R.string.order_mkp_contact_seller_back_pressed_error_dialog_title))
             setMessage(

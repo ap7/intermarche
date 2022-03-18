@@ -58,6 +58,7 @@ class MkpSellerContactDiscussionDetailFragment : BaseFragment() {
                                 uiData.isRefreshing,
                                 onRefresh = { viewModel.refresh() },
                                 onNewMessage = { threadId ->
+                                    tagManager.tagReplyToSellerMessage()
                                     findNavController().navigate(
                                         fromDiscussionDetailToSendMessage(
                                             orderId = args.orderId,

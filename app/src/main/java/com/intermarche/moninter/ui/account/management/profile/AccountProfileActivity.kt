@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.text.method.LinkMovementMethod
 import android.view.View
 import androidx.appcompat.app.AlertDialog
+import androidx.core.view.isVisible
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.UpdateProfileInteractor.WarningOnLostLoyaltyException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -13,6 +14,7 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
+import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.inflateStub
 import com.intermarche.moninter.utils.injector
@@ -49,7 +51,10 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
     private var datePickerDialog: DatePickerDialog? = null
 
     private var shouldShowSubmitButton = false
+    private var shouldTagScreenModification = true
     private lateinit var viewManager: FormViewManager
+
+    private val submitButton: LoadingButton by lazy { findViewById(R.id.account_profil_save) }
 
     // ================================================
     // Lifecycle
@@ -60,7 +65,7 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
         injector.signUpComponent().inject(this)
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-
+        tagManager.tagAccountProfileScreen()
         viewModel = getViewModel { factory.supply() }
 
         val rootView = findViewById<View>(R.id.account_profil_container).apply {
@@ -84,10 +89,15 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
                 rootView,
                 viewModel.form,
                 viewModel.genders,
-                locale,
                 { date, listener -> showDatePicker(listener, date) },
                 ::submitForm
             )
+        }
+        submitButton.viewTreeObserver.addOnGlobalLayoutListener {
+            if (submitButton.isVisible && shouldTagScreenModification) {
+                tagManager.tagAccountProfileModificationScreen()
+                shouldTagScreenModification = false
+            }
         }
         showProfileModificationAlert()
     }
@@ -104,7 +114,10 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
 
     override fun onResume() {
         super.onResume()
-        if (shouldShowSubmitButton) viewManager.showSubmitButton(animated = false)
+        if (shouldShowSubmitButton) {
+            tagManager.tagAccountProfileModificationScreen()
+            viewManager.showSubmitButton(animated = false)
+        }
     }
 
     override fun onStop() {

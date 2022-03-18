@@ -76,7 +76,8 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
                     duration = Snackbar.LENGTH_LONG
                 )
                 CancelMkpOrderSuccess -> addResultAndFinish(bundleOf(EXTRA_ORDER_CANCELED_RESULT to true))
-                is TypeEventMKPOrderDetail.NavigateToSellerContact ->
+                is TypeEventMKPOrderDetail.NavigateToSellerContact -> {
+                    tagManager.tagContactSellerButtonClick()
                     goTo(
                         MkpSellerContactActivity.createIntent(
                             source = this,
@@ -84,6 +85,7 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
                             sellerId = it.sellerId
                         )
                     )
+                }
             }
         }
     }

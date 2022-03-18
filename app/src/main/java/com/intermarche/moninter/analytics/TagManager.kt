@@ -1514,6 +1514,40 @@ class TagManager(
         batchTagManager.resetAppData()
     }
 
+    // Contact seller tags
+    fun tagContactSellerButtonClick() {
+        tagEvent(INTERACTION_CONTACT_SELLER)
+    }
+
+    fun tagReplyToSellerMessage() {
+        tagEvent(INTERACTION_CONTACT_SELLER_REPLY)
+    }
+
+    fun tagSendMessageToSeller() {
+        tagEvent(INTERACTION_CONTACT_SELLER_SEND_MESSAGE)
+    }
+
+    fun tagErrorFetchDiscussions() {
+        tagScreenView(SCREEN_FETCH_DISCUSSIONS_ERROR)
+    }
+
+    fun tagSendMessageError() {
+        tagScreenView(SCREEN_SEND_MESSAGE_ERROR)
+    }
+
+    fun tagQuitContactFormDialog() {
+        tagScreenView(SCREEN_QUIT_FORM_MESSAGE)
+    }
+
+// Account tags
+    fun tagAccountProfileScreen() {
+        tagScreenView(SCREEN_ACCOUNT_PROFILE)
+    }
+
+    fun tagAccountProfileModificationScreen() {
+        tagScreenView(SCREEN_ACCOUNT_PROFILE_MODIFICATION)
+    }
+
     companion object PDMData {
         const val PDM_FILE_NAME = "tag.json"
         const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
@@ -1568,6 +1602,19 @@ class TagManager(
         const val INTERACT_ALTERNATIVE_PRODUCTS_SECTION_EVENT = "interact_alternative_section"
         const val INTERACTION_CHECKOUT_NEXT = "interaction_checkout_next"
         const val INTERACTION_CHOOSE_PARTNER_CLICK = "interaction_choose_partner_click"
+        // Contact seller
+        private const val INTERACTION_CONTACT_SELLER = "interaction_contact_seller"
+        private const val INTERACTION_CONTACT_SELLER_SEND_MESSAGE =
+            "interaction_contact_seller_send_message"
+        private const val INTERACTION_CONTACT_SELLER_REPLY = "interaction_contact_seller_reply"
+        private const val SCREEN_FETCH_DISCUSSIONS_ERROR =
+            "screen_contact_seller_fetch_discussions_error"
+        private const val SCREEN_SEND_MESSAGE_ERROR = "screen_contact_seller_send_message_error"
+        private const val SCREEN_QUIT_FORM_MESSAGE = "screen_contact_seller_quit_form_message"
+        // Account
+        private const val SCREEN_ACCOUNT_PROFILE = "screen_account_profile"
+        private const val SCREEN_ACCOUNT_PROFILE_MODIFICATION =
+            "screen_account_profile_modification"
     }
 
     enum class GALLERIES_FROM_CALLED {

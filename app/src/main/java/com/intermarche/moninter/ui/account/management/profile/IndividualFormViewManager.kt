@@ -10,14 +10,12 @@ import com.intermarche.moninter.utils.applyWithoutHintAnimation
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.wording
-import java.util.Locale
 import org.threeten.bp.LocalDate
 
 class IndividualFormViewManager(
     view: View,
     private val form: AccountProfileViewModel.FormModel,
     genders: List<Account.Gender>,
-    private val locale: Locale,
     private val showBirthDatePicker: (LocalDate?, DatePickerDialog.OnDateSetListener) -> Unit,
     submitForm: () -> Unit
 ) : BaseFormViewManager(

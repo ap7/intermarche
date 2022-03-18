@@ -241,7 +241,7 @@ private fun CreateCardIncentive(
                         modifier = Modifier.padding(top = 8.dp)
                     ) {
                         Image(
-                            painter = painterResource(id = R.drawable.img_kiwi_itm),
+                            painter = painterResource(id = R.drawable.img_card_loyalty_kiwi),
                             contentDescription = "",
                             modifier = Modifier
                                 .size(width = 108.dp, height = 70.dp)

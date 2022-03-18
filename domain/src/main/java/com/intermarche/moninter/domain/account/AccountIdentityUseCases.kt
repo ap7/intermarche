@@ -15,12 +15,14 @@ class AccountIdentityUseCases(
         userProfile.getAuthProfile()?.accountId.takeUnless {
             it.isNullOrBlank()
         }?.let { userId ->
-            if (newEmail.trim()
+            if (newEmail.asMailInput()
                 .equals(userProfile.getAccount()?.email?.trim(), ignoreCase = true)
             ) {
                 Result.failure(EmailUnchangedError())
             } else {
-                val account = AccountRequestBuilder.createAccountRequest { email = newEmail.trim() }
+                val account = AccountRequestBuilder.createAccountRequest {
+                    email = newEmail.asMailInput()
+                }
                 accountService.updateAccount(userId, account).toSingle {
                     Result.success(Unit)
                 }.onErrorReturn { Result.failure(it) }.await()

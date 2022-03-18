@@ -44,15 +44,16 @@ class FormTextCounterLayout(context: Context, attrs: AttributeSet? = null) :
         }
     }
 
-    override fun validate(checkIfEmpty: Boolean): Boolean {
+    override fun validate(checkIfEmpty: Boolean, hideErrorIfEmpty: Boolean): Boolean {
+        val isEmpty = isEmpty()
         return wording?.let { text ->
-            (!checkIfEmpty && isEmpty()) || validate(text)
+            (!checkIfEmpty && isEmpty) || validate(text, hideErrorIfEmpty && isEmpty)
         } ?: !checkIfEmpty
     }
 
-    private fun validate(text: String): Boolean {
+    private fun validate(text: String, hideError: Boolean): Boolean {
         return validator.invoke(text, isRequired).let { result ->
-            error = if (result.value) null else context.getString(result.message)
+            error = if (result.value || hideError) null else context.getString(result.message)
             result.value
         }
     }

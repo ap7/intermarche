@@ -5,7 +5,7 @@ import io.reactivex.Single
 
 class ResetPasswordUseCase(private val resetPasswordRepository: ResetPasswordRepository) {
     fun requestResetPassword(email: String): Single<String> {
-        return resetPasswordRepository.resetPasswordRequest(email)
+        return resetPasswordRepository.resetPasswordRequest(email.asMailInput())
     }
 
     fun setNewPassword(token: String, newPassword: String): Completable {

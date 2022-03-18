@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.Floor
+import com.intermarche.moninter.domain.account.asMailInput
 import com.intermarche.moninter.domain.account.isMobilePhone
 import com.intermarche.moninter.domain.loyalty.LoyaltyActivationOptin
 import com.intermarche.moninter.domain.loyalty.LoyaltyIdentifiers
@@ -129,15 +130,22 @@ class LoyaltyFlowViewModel(
         }
     }
 
+    @SuppressWarnings("LongMethod", "ComplexMethod")
     private fun buildAccountRequest(): AccountRequest {
         val userAccount = userProfile.getAccount()
         return AccountRequestBuilder.createAccountRequest {
             loyaltyCardNumber = form.loyaltyCardNumber
             loyaltyStoreId = getStoreLoyaltyId()
-            email =
-                if (flowType.withAccountCreation && newEmail != null) newEmail else form.email orAccountValue userAccount?.email
-            password =
-                if (flowType.withAccountCreation && newPassword != null) newPassword else form.password orAccountValue userAccount?.password
+            email = if (flowType.withAccountCreation && newEmail != null) {
+                newEmail.asMailInput()
+            } else {
+                form.email.asMailInput() orAccountValue userAccount?.email
+            }
+            password = if (flowType.withAccountCreation && newPassword != null) {
+                newPassword
+            } else {
+                form.password orAccountValue userAccount?.password
+            }
             if (flowType.withAccountCreation) storeId = form.storeId
             when (val localFlowType = flowType) {
                 is CREATION -> {
@@ -167,7 +175,6 @@ class LoyaltyFlowViewModel(
             country = form.country orAccountValue userAccount?.address?.country
             codeCgu = tosCode
             versionCgu = tosVersion
-
             form.phone?.let {
                 if (it.isMobilePhone(form.country)) {
                     cellPhone = it orAccountValue userAccount?.cellPhone

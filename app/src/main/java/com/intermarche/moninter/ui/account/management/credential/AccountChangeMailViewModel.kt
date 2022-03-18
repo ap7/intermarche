@@ -7,6 +7,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.EmailUnchangedError
 import com.intermarche.moninter.domain.account.AccountIdentityUseCases
+import com.intermarche.moninter.domain.account.asMailInput
 import com.intermarche.moninter.ui.account.management.credential.ui.AccountChangeMailForm
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.android.isEmailValid
@@ -27,37 +28,65 @@ class AccountChangeMailViewModel(
 
     fun updateUserInput(formInput: String) {
         if (!uiState.value.isLoading) {
-            val validateEmail = formInput.isEmailValid()
-            val isEmailValid = validateEmail == Either.OK
-            _uiState.update {
-                it.copy(
-                    emailInput = formInput,
-                    isInputValid = isEmailValid || formInput.isBlank(),
-                    errorMessage = validateEmail.message.takeIf { it > 0 },
-                    isChangeEmailCtaEnabled = isEmailValid
-                )
+            _uiState.update { oldState ->
+                if (oldState.isInputValid) {
+                    oldState.copy(
+                        emailInput = formInput,
+                    )
+                } else {
+                    val validateEmail = formInput.asMailInput().isEmailValid()
+                    val isEmailValid = validateEmail == Either.OK
+                    oldState.copy(
+                        emailInput = formInput,
+                        isInputValid = isEmailValid,
+                        errorMessage = validateEmail.message.takeIf { it > 0 }
+                    )
+                }
             }
         }
     }
 
     fun changeAccountEmail() {
         viewModelScope.launch(backgroundDispatcher) {
-            _uiState.update { it.copy(isLoading = true) }
-            accountIdentityUseCases.updateEmail(uiState.value.emailInput).onFailure { error ->
+            val validateEmail = _uiState.value.emailInput.isEmailValid()
+            val isEmailValid = validateEmail == Either.OK
+            if (isEmailValid) {
+                saveMailUpdate()
+            } else {
+                _uiState.update { oldState ->
+                    oldState.copy(
+                        isInputValid = isEmailValid,
+                        errorMessage = if (uiState.value.emailInput.isBlank()) {
+                            R.string.signup_error_field_required
+                        } else {
+                            validateEmail.message.takeIf { it > 0 }
+                        }
+                    )
+                }
+            }
+        }
+    }
+
+    private suspend fun saveMailUpdate() {
+        _uiState.update { it.copy(isLoading = true) }
+        accountIdentityUseCases.updateEmail(uiState.value.emailInput).onFailure { error ->
+            _uiState.update {
                 when (error) {
-                    is EmailUnchangedError -> _uiState.update {
+                    is EmailUnchangedError ->
                         it.copy(
                             isLoading = false,
                             hasGlobalError = false,
                             errorMessage = R.string.account_credentials_error_same_email,
                             isInputValid = false
                         )
-                    }
-                    else -> _uiState.update { it.copy(isLoading = false, hasGlobalError = true) }
+                    else -> it.copy(
+                        isLoading = false,
+                        hasGlobalError = true
+                    )
                 }
-            }.onSuccess {
-                _uiState.update { it.copy(isLoading = false, showConfirmationDialog = true) }
             }
+        }.onSuccess {
+            _uiState.update { it.copy(isLoading = false, showConfirmationDialog = true) }
         }
     }
 

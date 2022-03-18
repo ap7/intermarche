@@ -166,12 +166,14 @@ class DateInputView @JvmOverloads constructor(
 
     override fun isEmpty(): Boolean = date == null
 
-    override fun validate(checkIfEmpty: Boolean): Boolean {
-        if (!checkIfEmpty && date == null) {
+    override fun validate(checkIfEmpty: Boolean, hideErrorIfEmpty: Boolean): Boolean {
+        val isEmpty = date == null
+        if (!checkIfEmpty && isEmpty) {
             return true
         }
         val (isValid, message) = validator.validate(date, isRequired)
-        this.error = if (isValid) null else context.getString(message)
+        this.error =
+            if (isValid || (isEmpty && hideErrorIfEmpty)) null else context.getString(message)
         return isValid
     }
 

@@ -17,7 +17,6 @@ sealed class AccountCredentialInfosAction {
 data class AccountChangeMailForm(
     val emailInput: String = "",
     val isInputValid: Boolean = true,
-    val isChangeEmailCtaEnabled: Boolean = false,
     @StringRes val errorMessage: Int? = null,
     val isLoading: Boolean = false,
     val hasGlobalError: Boolean = false,

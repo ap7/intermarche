@@ -63,7 +63,7 @@ fun AccountChangeMailForm(
             ),
             keyboardActions = KeyboardActions(onSend = {
                 focusManager.clearFocus(true)
-                if (!form.isLoading && form.isChangeEmailCtaEnabled) {
+                if (!form.isLoading) {
                     onChangeMailClick()
                 }
             }),
@@ -87,7 +87,11 @@ fun AccountChangeMailForm(
                     CompositionLocalProvider(
                         LocalTextStyle provides LocalTextStyle.current.copy(
                             fontSize = 12.sp,
-                            color = if (!form.isInputValid) MaterialTheme.colors.error else LocalTextStyle.current.color
+                            color = if (!form.isInputValid) {
+                                MaterialTheme.colors.error
+                            } else {
+                                LocalTextStyle.current.color
+                            }
                         )
                     ) {
                         Text(
@@ -107,8 +111,7 @@ fun AccountChangeMailForm(
                         focusManager.clearFocus()
                         onChangeMailClick()
                     }
-                },
-                enabled = form.isChangeEmailCtaEnabled,
+                }
             ) {
                 if (form.isLoading) {
                     CircularProgressIndicator(
@@ -119,7 +122,10 @@ fun AccountChangeMailForm(
                         strokeWidth = 2.dp
                     )
                 } else {
-                    Text(text = toAnnotatedString(label = R.string.account_profile_cta).toUpperCase())
+                    Text(
+                        text =
+                        toAnnotatedString(label = R.string.account_profile_cta).toUpperCase()
+                    )
                 }
             }
         }

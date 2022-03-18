@@ -35,3 +35,7 @@ fun Account.hasMobilePhone(): Boolean = when {
     phone?.isMobilePhone(this.address?.country) == true -> true
     else -> false
 }
+
+@JvmName("asMailInputOrNull")
+fun String?.asMailInput(): String? = this?.trim()?.lowercase()
+fun String.asMailInput(): String = this.trim().lowercase()

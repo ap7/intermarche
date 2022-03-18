@@ -74,7 +74,7 @@ class AccountRequestBuilder private constructor() {
             accountCreationBuilder.f()
             return AccountRequest(
                 isPro = accountCreationBuilder.isPro,
-                email = accountCreationBuilder.email,
+                email = accountCreationBuilder.email.asMailInput(),
                 password = accountCreationBuilder.password,
                 oldPassword = accountCreationBuilder.oldPassword,
                 firstName = accountCreationBuilder.firstName,

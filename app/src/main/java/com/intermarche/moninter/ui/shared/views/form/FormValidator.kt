@@ -77,6 +77,6 @@ class FormValidator {
 interface FormInputValidator {
     fun hasFocus(): Boolean
     fun isEmpty(): Boolean
-    fun validate(checkIfEmpty: Boolean = true): Boolean
+    fun validate(checkIfEmpty: Boolean = true, hideErrorIfEmpty: Boolean = false): Boolean
     val view: View
 }

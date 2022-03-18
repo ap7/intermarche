@@ -1,13 +1,12 @@
 package com.intermarche.moninter.ui.shared.views.form
 
 import android.content.Context
-import android.text.Editable
-import android.text.TextWatcher
 import android.util.AttributeSet
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.core.widget.doOnTextChanged
 import androidx.databinding.BindingAdapter
 import com.google.android.material.textfield.TextInputLayout
 import com.intermarche.moninter.R
@@ -21,6 +20,9 @@ import kotlin.properties.Delegates
 class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) :
     LinearLayout(context, attrs), FormInputValidator {
 
+    companion object {
+        private const val FIVE = 5
+    }
     private var isRequired: Boolean = false
 
     private var addStarSuffix: Boolean = false
@@ -53,14 +55,19 @@ class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) :
         }
     }
 
-    override fun validate(checkIfEmpty: Boolean): Boolean {
+    override fun validate(checkIfEmpty: Boolean, hideErrorIfEmpty: Boolean): Boolean {
         updateViews(textInputLayout.editText?.wording)
-        return (!checkIfEmpty && isEmpty()) || validator.invoke(
+        val isEmpty = isEmpty()
+        return (!checkIfEmpty && isEmpty) || validator.invoke(
             textInputLayout.wording!!,
             isRequired
         ).let { result ->
-            textInputLayout.error = if (result.value) null else " "
-            if (textInputLayout.getChildCount() == 2) {
+            textInputLayout.error = if (result.value || (hideErrorIfEmpty && isEmpty)) {
+                null
+            } else {
+                " "
+            }
+            if (textInputLayout.childCount == 2) {
                 textInputLayout.getChildAt(1).visibility = View.GONE
             }
             result.value
@@ -74,26 +81,20 @@ class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) :
             textInputLayout.hint = "${textInputLayout.hint}*"
         }
 
-        textInputLayout.editText?.addTextChangedListener(object : TextWatcher {
-            override fun afterTextChanged(s: Editable) {}
-
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                if (s != null) {
-                    for (c in s) {
-                        // manage emoji
-                        val type = Character.getType(c)
-                        if (type == Character.SURROGATE.toInt() || type == Character.OTHER_SYMBOL.toInt()) {
-                            textInputLayout.editText?.setText("")
-                        }
+        textInputLayout.editText?.doOnTextChanged { charSequence, _, _, _ ->
+            if (charSequence != null) {
+                for (c in charSequence) {
+                    // manage emoji
+                    val type = Character.getType(c)
+                    if (type == Character.SURROGATE.toInt() || type == Character.OTHER_SYMBOL.toInt()) {
+                        textInputLayout.editText?.setText("")
                     }
                 }
-                textChangeListener?.invoke(s.toString())
-                validate()
-                updateViews(s)
             }
-        })
+            textChangeListener?.invoke(charSequence.toString())
+            validate()
+            updateViews(charSequence)
+        }
 
         // Workaround for hints that don't have correct font when edit text mode is newPassword
         textInputLayout.editText?.let { textInputLayout.setTypeface(it.typeface) }
@@ -131,8 +132,8 @@ class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) :
             if (Field.StrongPasswordConditions.SPECIALCHAR.isValid(s.toString())) shouldBeFive =
                 setPasswordConditionValid(strongPasswordConditionSpecialChar, shouldBeFive)
         }
-        isValid = (shouldBeFive == 5)
-        if (shouldBeFive == 5) {
+        isValid = (shouldBeFive == FIVE)
+        if (shouldBeFive == FIVE) {
             textInputLayout.boxStrokeColor =
                 ContextCompat.getColor(context, R.color.green500)
             textInputLayout.hintTextColor =

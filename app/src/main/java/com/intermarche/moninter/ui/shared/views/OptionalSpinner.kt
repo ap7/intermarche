@@ -169,12 +169,15 @@ class OptionalSpinner @JvmOverloads constructor(
 
     override fun isEmpty(): Boolean = selectedValue == null
 
-    override fun validate(checkIfEmpty: Boolean): Boolean {
-        if (!checkIfEmpty && isEmpty()) return true
+    override fun validate(checkIfEmpty: Boolean, hideErrorIfEmpty: Boolean): Boolean {
+        val isEmpty = isEmpty()
+        if (!checkIfEmpty && isEmpty) return true
 
         val validationResult = validator.validate(selectedValue, isRequired)
-        if (!validationResult.value) {
-            error = context.getString(validationResult.message)
+        error = if (validationResult.value || (isEmpty && hideErrorIfEmpty)) {
+            null
+        } else {
+            context.getString(validationResult.message)
         }
         return validationResult.value
     }

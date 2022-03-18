@@ -3,8 +3,6 @@ package com.intermarche.moninter.ui.account.signup
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
-import android.text.Editable
-import android.text.TextWatcher
 import android.text.method.LinkMovementMethod
 import android.view.View
 import android.view.ViewGroup
@@ -13,6 +11,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.core.widget.doOnTextChanged
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputLayout
 import com.intermarche.moninter.R
@@ -114,44 +113,20 @@ abstract class SignUpCredentialsBaseActivity :
         formContainer.setOnFocusChangeListener { v, hasFocus -> if (hasFocus) hideKeyboard(v) }
 
         formValidator.setFormRootView(formContainer)
-
-        val textWatcher = object : TextWatcher {
-            override fun afterTextChanged(s: Editable) {}
-
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                viewModel.isProgressButtonEnabledWithStyle.set(false)
-                emailInputLayout.editText?.setImeOption(EditorInfo.IME_ACTION_DONE)
-                passwordInputLayout.editText?.setImeOption(EditorInfo.IME_ACTION_DONE)
-
-                val isEmailValid = emailInputLayout.validate()
-                val isPasswordValid = passwordInputParentLayout.validate()
-                if (isEmailValid) {
-                    emailInputLayout.editText?.setImeOption(EditorInfo.IME_ACTION_NEXT)
-                }
-
-                if (isEmailValid && isPasswordValid) {
-                    passwordInputLayout.editText?.setImeOption(EditorInfo.IME_ACTION_SEND)
-                    viewModel.isProgressButtonEnabledWithStyle.set(true)
-                }
-
-                // reset to default style if strings are empty, button will remain disabled
-                if (emailInputLayout.editText?.text.isNullOrEmpty()) emailInputLayout.error = null
-                if (passwordInputLayout.editText?.text.isNullOrEmpty()) passwordInputLayout.error =
-                    null
-            }
-        }
-
         emailInputLayout.apply {
             validator = EmailField::validate
             textChangeListener = { viewModel.form.email = it }
             editText?.apply {
-                setOnFocusChangeListener { _, _ ->
-                    if (emailInputLayout.editText?.text.isNullOrEmpty()) emailInputLayout.error =
-                        null
+                setOnFocusChangeListener { _, hasFocus ->
+                    if (!hasFocus) {
+                        validateFullForm()
+                    }
                 }
-                addTextChangedListener(textWatcher)
+                doOnTextChanged { _, _, _, _ ->
+                    if (emailInputLayout.error != null) {
+                        validateFullForm()
+                    }
+                }
             }
         }
 
@@ -178,7 +153,7 @@ abstract class SignUpCredentialsBaseActivity :
                     }, 200)
                 }
             }
-            addTextChangedListener(textWatcher)
+            doOnTextChanged { _, _, _, _ -> validateFullForm() }
         }
 
         tosTextView.apply {
@@ -201,7 +176,13 @@ abstract class SignUpCredentialsBaseActivity :
 
         storeChange.apply {
             compoundDrawables[1].tint(getColorCompat(R.color.red500))
-            setOnClickListener { goTo(StoreLocatorActivity.createIntent(this@SignUpCredentialsBaseActivity)) }
+            setOnClickListener {
+                goTo(
+                    StoreLocatorActivity.createIntent(
+                        this@SignUpCredentialsBaseActivity
+                    )
+                )
+            }
         }
     }
 
@@ -212,7 +193,13 @@ abstract class SignUpCredentialsBaseActivity :
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe(this::storeObtained)
-        tagManager.apply { if (isFirstStartup) sendFirstSignUpCredentialsViewTag() else sendSignUpCredentialsViewTag() }
+        tagManager.apply {
+            if (isFirstStartup) {
+                sendFirstSignUpCredentialsViewTag()
+            } else {
+                sendSignUpCredentialsViewTag()
+            }
+        }
     }
 
     override fun onBackPressed() {
@@ -268,15 +255,24 @@ abstract class SignUpCredentialsBaseActivity :
         if (viewModel.form.storeId == null) {
             handleError(StoreNotSelectedException())
         } else if (formValidator.validateForm()) {
+            bindings.signupEmailLayout.clearFocus()
             checkRecpatcha {
                 disposable += viewModel.validateCredentials(it)
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .doOnSubscribe { progressButton.startAnimation() }
-                    .doFinally { progressButton.revertAnimation() }
+                    .doOnTerminate {
+                        progressButton.revertAnimation()
+                    }
                     .subscribe(
                         {
-                            tagManager.apply { if (isFirstStartup) sendFirstValidSignUpCredentialsViewTag() else sendValidSignUpCredentialsViewTag() }
+                            tagManager.apply {
+                                if (isFirstStartup) {
+                                    sendFirstValidSignUpCredentialsViewTag()
+                                } else {
+                                    sendValidSignUpCredentialsViewTag()
+                                }
+                            }
                             onValidationCallback()
                         },
                         { error -> handleError(error) }
@@ -341,6 +337,22 @@ abstract class SignUpCredentialsBaseActivity :
         }
     }
 
+    private fun validateFullForm() {
+        viewModel.isProgressButtonEnabledWithStyle.set(false)
+        emailInputLayout.editText?.setImeOption(EditorInfo.IME_ACTION_DONE)
+        passwordInputLayout.editText?.setImeOption(EditorInfo.IME_ACTION_DONE)
+
+        val isEmailValid = emailInputLayout.validate(hideErrorIfEmpty = true)
+        val isPasswordValid = passwordInputParentLayout.validate(hideErrorIfEmpty = true)
+        if (isEmailValid) {
+            emailInputLayout.editText?.setImeOption(EditorInfo.IME_ACTION_NEXT)
+        }
+
+        if (isEmailValid && isPasswordValid) {
+            passwordInputLayout.editText?.setImeOption(EditorInfo.IME_ACTION_SEND)
+            viewModel.isProgressButtonEnabledWithStyle.set(true)
+        }
+    }
     // ================================================
     // SignInFragment Callbacks
     // ================================================

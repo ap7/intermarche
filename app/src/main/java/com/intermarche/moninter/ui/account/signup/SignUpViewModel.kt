@@ -4,6 +4,7 @@ import androidx.databinding.ObservableBoolean
 import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.asMailInput
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import io.reactivex.Completable
@@ -26,7 +27,7 @@ class SignUpViewModel(
 
     fun validateCredentials(captchaToken: String?): Completable {
         val account = AccountRequestBuilder.createAccountRequest {
-            email = form.email
+            email = form.email?.asMailInput()
             password = form.password
         }
         return accountService.validateFields(account, captchaToken)

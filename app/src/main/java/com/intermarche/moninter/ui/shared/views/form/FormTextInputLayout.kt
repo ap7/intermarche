@@ -1,10 +1,9 @@
 package com.intermarche.moninter.ui.shared.views.form
 
 import android.content.Context
-import android.text.Editable
-import android.text.TextWatcher
 import android.util.AttributeSet
 import android.view.View
+import androidx.core.widget.doOnTextChanged
 import com.google.android.material.textfield.TextInputLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.views.form.Field.RequiredField
@@ -40,10 +39,16 @@ class FormTextInputLayout(context: Context, attrs: AttributeSet? = null) :
         }
     }
 
-    override fun validate(checkIfEmpty: Boolean): Boolean {
-        return (!checkIfEmpty && isEmpty()) || validator.invoke(wording!!, isRequired)
+    override fun validate(checkIfEmpty: Boolean, hideErrorIfEmpty: Boolean): Boolean {
+        val isEmpty = isEmpty()
+        return (!checkIfEmpty && isEmpty) || validator.invoke(wording!!, isRequired)
             .let { result ->
-                error = if (result.value == true) null else context.getString(result.message)
+                error =
+                    if (result.value || (hideErrorIfEmpty && isEmpty)) {
+                        null
+                    } else {
+                        context.getString(result.message)
+                    }
                 result.value
             }
     }
@@ -55,17 +60,9 @@ class FormTextInputLayout(context: Context, attrs: AttributeSet? = null) :
             hint = "$hint*"
         }
 
-        editText?.addTextChangedListener(object : TextWatcher {
-            override fun afterTextChanged(s: Editable) {
-                textChangeListener?.invoke(s.toString())
-            }
-
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
-            }
-
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-            }
-        })
+        editText?.doOnTextChanged { text, _, _, _ ->
+            textChangeListener?.invoke(text.toString())
+        }
         // Workaround for hints that don't have correct font when edit text mode is newPassword
         editText?.let { setTypeface(it.typeface) }
     }

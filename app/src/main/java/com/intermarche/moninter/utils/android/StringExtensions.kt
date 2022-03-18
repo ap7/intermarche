@@ -13,6 +13,7 @@ import android.text.style.TextAppearanceSpan
 import androidx.annotation.StyleRes
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
+import com.intermarche.moninter.domain.account.asMailInput
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.capitalize
@@ -60,7 +61,7 @@ fun String.capitalized(): String {
 fun String.isEmailValid(): Either<Boolean, Int> {
     return when {
         this.length > 64 -> Either(false, R.string.signup_error_email_too_long)
-        !Pattern.compile(Field.emailValidatorPattern).matcher(this).matches() -> Either(
+        !Pattern.compile(Field.emailValidatorPattern).matcher(this.asMailInput()).matches() -> Either(
             false,
             R.string.signup_error_invalid_email
         )

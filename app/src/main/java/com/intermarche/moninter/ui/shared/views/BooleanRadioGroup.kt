@@ -176,12 +176,13 @@ class BooleanRadioGroup @JvmOverloads constructor(
     var validator: Field<Boolean?> =
         DelegatedField { Either(it != null, R.string.signup_error_field_required) }
 
-    override fun validate(checkIfEmpty: Boolean): Boolean {
-        if (!checkIfEmpty && value == null) {
+    override fun validate(checkIfEmpty: Boolean, hideErrorIfEmpty: Boolean): Boolean {
+        val isEmpty = value == null
+        if (!checkIfEmpty && isEmpty) {
             return true
         }
         validator.validate(value, true).let { (success, error) ->
-            if (success) {
+            if (success || (hideErrorIfEmpty && isEmpty)) {
                 errorView.wording = null
                 errorView.hide()
             } else {

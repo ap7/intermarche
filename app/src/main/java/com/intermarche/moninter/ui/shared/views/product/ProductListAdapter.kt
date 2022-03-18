@@ -5,6 +5,8 @@ import android.os.CountDownTimer
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import android.widget.TextView
 import androidx.compose.ui.platform.ComposeView
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
@@ -29,16 +31,15 @@ import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DYPTIQUE_BA
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DYPTIQUE_BANNER_SEARCH_POSITION
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.databinding.GenericAutobindedViewHolder
-import com.intermarche.moninter.utils.inflate
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.milliSecondsToTime
-import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.toCalendar
 import com.intermarche.moninter.utils.toJavaArrayList
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
 import org.threeten.bp.ZonedDateTime
 
-@Suppress("LongParameterList")
+@Suppress("LongParameterList", "TooManyFunctions")
 class ProductListAdapter(
     private val context: Context,
     private var itemCallBacks: ItemCallBacks?,
@@ -46,11 +47,12 @@ class ProductListAdapter(
     private val isUserConnected: Boolean,
     private val tagManager: TagManager,
     private val luckyCartClickListener: LuckyCartClickListener,
-    private val isSearch: Boolean = false
+    private val isSearch: Boolean = false,
+    private val onErrorAction: (Int) -> Unit
 ) : RecyclerView.Adapter<ViewHolder>() {
 
     enum class ViewType {
-        PRODUCT, LUCKY_CART, ALCOHOL_BANNER, DYPTIQUE, DISPLAY
+        PRODUCT, LUCKY_CART, ALCOHOL_BANNER, DYPTIQUE, DISPLAY, LOADER, ERROR
     }
 
     private var models: ArrayList<ItemListModels> = ArrayList()
@@ -148,6 +150,12 @@ class ProductListAdapter(
             is DisplayViewHolder -> {
                 holder.bind(displayFormat)
             }
+            is ErrorHolder -> {
+                val errorModel = getItem(position)
+                if (errorModel is ErrorListItem) {
+                    holder.setErrorMessage(message = errorModel.errorString)
+                }
+            }
             else -> {
             }
         }
@@ -172,7 +180,7 @@ class ProductListAdapter(
                         ),
                         luckyCartClickListener
                     )
-                } ?: ErrorViewHolder(context.inflate(R.layout.empty_item_layout, parent, false))
+                } ?: createErrorHolder(inflater = inflater, parent = parent)
             }
             ViewType.PRODUCT.ordinal -> {
                 GenericAutobindedViewHolder(ProductListItemBinding.inflate(inflater, parent, false))
@@ -202,13 +210,20 @@ class ProductListAdapter(
                         fromCalled = if (isSearch) TagManager.RetailMediaFromCalled.SEARCH
                         else TagManager.RetailMediaFromCalled.RAYON
                     )
-                } ?: ErrorViewHolder(
+                } ?: createErrorHolder(inflater = inflater, parent = parent)
+            }
+            ViewType.LOADER.ordinal -> {
+                LoadingHolder(
                     inflater.inflate(
-                        R.layout.empty_item_layout, parent, false
+                        R.layout.view_paging_adapter_default_loading,
+                        parent,
+                        false
                     )
                 )
             }
-            else -> ErrorViewHolder(inflater.inflate(R.layout.empty_item_layout, parent, false))
+            else -> {
+                createErrorHolder(inflater = inflater, parent = parent)
+            }
         }
     }
 
@@ -219,7 +234,8 @@ class ProductListAdapter(
             is AlcoholBannerModel -> ViewType.ALCOHOL_BANNER.ordinal
             is DyptiqueViewModel -> ViewType.DYPTIQUE.ordinal
             is DisplayViewModel -> ViewType.DISPLAY.ordinal
-
+            is LoaderListItem -> ViewType.LOADER.ordinal
+            is ErrorListItem -> ViewType.ERROR.ordinal
             else -> -1
         }
     }
@@ -292,6 +308,56 @@ class ProductListAdapter(
         countDownTimers.clear()
     }
 
+    fun setLoader(loading: Boolean, recyclerView: RecyclerView) {
+        val oldModels = this.models.toList()
+        models.removeAll { it is LoaderListItem }
+        if (loading) {
+            models.add(LoaderListItem)
+        }
+        recyclerView.post {
+            DiffUtil.calculateDiff(
+                DiffUtilCallBack(
+                    newItems = this.models.toList(),
+                    oldItems = oldModels
+                )
+            )
+                .dispatchUpdatesTo(this)
+        }
+    }
+
+    fun setError(error: String?, recyclerView: RecyclerView) {
+        val oldModels = this.models.toList()
+        models.removeAll { it is ErrorListItem }
+        if (error != null) {
+            models.add(ErrorListItem(errorString = error))
+        }
+        recyclerView.post {
+            DiffUtil.calculateDiff(
+                DiffUtilCallBack(
+                    newItems = this.models.toList(),
+                    oldItems = oldModels
+                )
+            )
+                .dispatchUpdatesTo(this)
+        }
+    }
+
+    private fun createErrorHolder(
+        inflater: LayoutInflater,
+        parent: ViewGroup
+    ): RecyclerView.ViewHolder {
+        return ErrorHolder(
+            itemView = inflater.inflate(
+                R.layout.view_paging_adapter_error_message,
+                parent,
+                false
+            ),
+            onRetry = {
+                onErrorAction(it.absoluteAdapterPosition)
+            }
+        )
+    }
+
     /* ******************** */
     /*  ItemCallBacks */
     /* ******************** */
@@ -321,8 +387,23 @@ class ProductListAdapter(
     /* ***************** */
 
     class AlcoholBannerViewHolder(val view: View) : ViewHolder(view)
+    class ErrorHolder(itemView: View, onRetry: (ErrorHolder) -> Unit) :
+        RecyclerView.ViewHolder(itemView) {
 
-    inner class ErrorViewHolder(val view: View) : ViewHolder(view)
+        private val errorTextView: TextView = itemView.findViewById(R.id.error_message)
+        private val retryButton: Button = itemView.findViewById(R.id.retry_button)
+
+        init {
+            retryButton.setOnClickListener {
+                onRetry(this)
+            }
+        }
+
+        fun setErrorMessage(message: CharSequence?) {
+            errorTextView.wording = message
+        }
+    }
+
     class DisplayViewHolder(
         val view: View,
         val tagManager: TagManager,
@@ -355,6 +436,8 @@ class ProductListAdapter(
             }
         }
     }
+
+    class LoadingHolder(itemView: View) : RecyclerView.ViewHolder(itemView)
 
     /* ***************** */
     /*      DiffUtil      */

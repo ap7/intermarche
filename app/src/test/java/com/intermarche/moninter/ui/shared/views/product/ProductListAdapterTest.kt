@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.shared.views.product
 
 import android.os.Build
+import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.utils.mock
 import junit.framework.TestCase
@@ -18,7 +19,8 @@ class ProductListAdapterTest : TestCase() {
 
     @Before
     fun setup() {
-        productListAdapter = ProductListAdapter(mock(), mock(), false, false, mock(), mock(), false)
+        productListAdapter =
+            ProductListAdapter(mock(), mock(), false, false, mock(), mock(), false, mock())
     }
 
     @Test
@@ -89,5 +91,42 @@ class ProductListAdapterTest : TestCase() {
         val expectedList = 3
 
         assertEquals(expectedList, productListAdapter.getAlcoholBannerPositions(modelsSize))
+    }
+
+    @Test
+    fun should_get_only_one_error() {
+        productListAdapter.setError(error = "test", mock())
+        productListAdapter.setError(error = "test2", mock())
+        Truth.assertThat(productListAdapter.getItems()).isEqualTo(
+            listOf(
+                ErrorListItem("test2")
+            )
+        )
+    }
+
+    @Test
+    fun sould_get_no_error() {
+        productListAdapter.setError(error = "test", mock())
+        productListAdapter.setError(error = null, mock())
+        Truth.assertThat(productListAdapter.getItems()).isEmpty()
+    }
+
+    @Test
+    fun should_get_only_one_Loader() {
+        productListAdapter.setLoader(loading = true, mock())
+        productListAdapter.setLoader(loading = true, mock())
+        productListAdapter.setLoader(loading = true, mock())
+        Truth.assertThat(productListAdapter.getItems()).isEqualTo(
+            listOf(
+                LoaderListItem
+            )
+        )
+    }
+
+    @Test
+    fun sould_get_no_Loader() {
+        productListAdapter.setLoader(loading = true, mock())
+        productListAdapter.setLoader(loading = false, mock())
+        Truth.assertThat(productListAdapter.getItems()).isEmpty()
     }
 }

@@ -140,18 +140,14 @@ class SearchViewManager(
     }
 
     fun setData(
-        totalItemCount: Int,
         selectedFilters: List<Query.Filter>,
         items: List<CellProductModel>,
-        recalculatedTotalItemCount: Int,
         containsAlcoholBanner: Boolean,
         shouldResetRecyclerViewPosition: Boolean = false
     ) {
         productListViewManager.setData(
-            totalItemCount = totalItemCount,
             selectedFilters = selectedFilters,
             items = items,
-            recalculatedTotalItemCount = recalculatedTotalItemCount,
             containsAlcoholBanner = containsAlcoholBanner,
             shouldResetRecyclerViewPosition
         )
@@ -159,7 +155,7 @@ class SearchViewManager(
 
     fun showEmptyStateScan(barCodeText: String) {
         updateResultMode(barCodeText)
-        setData(0, emptyList(), emptyList(), 0, false)
+        setData(emptyList(), emptyList(), false)
     }
 
     fun onLoading() = productListViewManager.onLoading()

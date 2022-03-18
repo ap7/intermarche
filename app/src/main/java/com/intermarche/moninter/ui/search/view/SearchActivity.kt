@@ -91,7 +91,6 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 import kotlinx.android.parcel.Parcelize
-import kotlinx.android.synthetic.main.search_activity.*
 import timber.log.Timber
 
 @Suppress("LargeClass")
@@ -223,14 +222,14 @@ class SearchActivity :
             }
         )
 
-        search_last_layout.itemAnimator = DefaultItemAnimator()
+        bindings.searchLastLayout.itemAnimator = DefaultItemAnimator()
 
         if (showScan) {
-            scan.show()
-            scan_divider.show()
+            bindings.scan.show()
+            bindings.scanDivider.show()
         } else {
-            scan.go()
-            scan_divider.go()
+            bindings.scan.go()
+            bindings.scanDivider.go()
         }
         initEventTechnicalName()
         searchViewManager.setOnQueryTextListener(object : OnQueryTextListener {
@@ -254,13 +253,13 @@ class SearchActivity :
                     initialQuery = ""
                 }
                 if (text.isNotEmpty()) {
-                    scan.go(true)
-                    search_last_layout.go(true)
-                    scan_divider.go(true)
+                    bindings.scan.go(true)
+                    bindings.searchLastLayout.go(true)
+                    bindings.scanDivider.go(true)
                 } else {
-                    scan.show(true)
-                    scan_divider.show(false)
-                    search_last_layout.show(true)
+                    bindings.scan.show(true)
+                    bindings.searchLastLayout.show(false)
+                    bindings.scanDivider.show(true)
                 }
                 searchViewManager.onQueryTextChanged(text)
                 return true
@@ -270,7 +269,7 @@ class SearchActivity :
         setUpDisplayMode(savedInstanceState)
 
         tagManager.sendStartDisplayProductsBySearch()
-        scan.setOnClickListener {
+        bindings.scan.setOnClickListener {
             goTo(SearchBarCodeScannerActivity.createIntent(this), REQUEST_CODE_BARCODE_SCAN)
         }
 
@@ -282,9 +281,9 @@ class SearchActivity :
             this,
             Observer {
                 if (it.isNotBlank()) {
-                    search_last_layout.go(true)
-                    scan.go(true)
-                    scan_divider.go(true)
+                    bindings.searchLastLayout.go(true)
+                    bindings.scan.go(true)
+                    bindings.scanDivider.go(true)
                     tagContext.updateSearchKeyword(it)
                     setResultsMode(it)
                 }
@@ -453,6 +452,9 @@ class SearchActivity :
                     snackbars.forEach { it.dismiss() }
                     when {
                         state.success -> state.asSuccess().data.let { productList ->
+                            if (productList.lastPageIndex == productList.totPageCount) {
+                                searchViewManager.productListViewManager.fullScrolled = true
+                            }
                             productList.redirectionShopId?.let {
                                 goTo(ShopActivity.createIntent(this, shopId = it))
                                 finish()
@@ -468,12 +470,8 @@ class SearchActivity :
                                     viewModel.shouldResetRecyclerPosition
                                 viewModel.shouldResetRecyclerPosition = false
                                 searchViewManager.setData(
-                                    totalItemCount = productList.totalProductCount,
                                     selectedFilters = selectedFilters,
                                     items = productList.products,
-                                    recalculatedTotalItemCount = productList.recalculatedTotalItemCount,
-                                    // When we add it to search, uncomment this line
-                                    // containsAlcoholBanner = productList.containsAlcohol ?: false)
                                     containsAlcoholBanner = false,
                                     shouldResetRecyclerViewPosition = shouldResetRecyclerViewPosition
                                 )
@@ -626,9 +624,9 @@ class SearchActivity :
     }
 
     private fun showBarCodeEmptyState(barCodeText: String) {
-        scan.go(true)
-        search_last_layout.go(true)
-        scan_divider.go(true)
+        bindings.scan.go(true)
+        bindings.searchLastLayout.go(true)
+        bindings.scanDivider.go(true)
         searchViewManager.showEmptyStateScan(barCodeText)
         viewModel.emptyResultText.set(
             resources.getString(
@@ -688,10 +686,10 @@ class SearchActivity :
         if (isCommingFromHome) {
             finish()
         }
-        if (scan.visibility == View.VISIBLE) {
-            scan.go()
-            scan_divider.go()
-            search_last_layout.go()
+        if (bindings.scan.visibility == View.VISIBLE) {
+            bindings.scan.go()
+            bindings.scanDivider.go()
+            bindings.searchLastLayout.go()
         }
         if (searchViewManager.shouldDisplayResultMode) setResultsMode(
             searchViewManager.searchTerms,

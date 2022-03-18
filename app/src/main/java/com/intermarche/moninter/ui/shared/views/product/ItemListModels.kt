@@ -11,6 +11,9 @@ object LuckyCartBannerModel : ItemListModels
 data class DisplayViewModel(val displayFormat: DisplayFormat) :
     ItemListModels
 
+internal object LoaderListItem : ItemListModels
+internal data class ErrorListItem(val errorString: String) : ItemListModels
+
 data class CellProductModel(
     val product: Product,
     val quantity: Int,

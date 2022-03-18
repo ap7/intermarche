@@ -33,9 +33,10 @@ fun ProductList.addPage(
     val (_, newPageIndex, _, newProducts, _) = newPage
 
     return when {
-        newPageIndex == 1 -> newPage
-        (newPageIndex == previousPageIndex + 1) && (newPageIndex <= totalPageCount) -> newPage.copy(
-            products = previousProducts + newProducts
+        newPage.lastPageIndex == 1 -> newPage
+        (newPage.lastPageIndex == this.lastPageIndex + 1) &&
+            (newPage.lastPageIndex <= this.totalPageCount) -> newPage.copy(
+            products = this.products + newPage.products
         )
         else -> {
             exceptionReporter?.reportException(

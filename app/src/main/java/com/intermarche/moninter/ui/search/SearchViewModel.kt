@@ -147,11 +147,7 @@ class SearchViewModel(
         productList.luckyCartSearchCategoryId?.let {
             lucyCartCategorySearchId = it
         }
-        return if (productList.lastPageIndex <= productList.totalPageCount) {
-            lastProductList.addPage(productList, exceptionReporter)
-        } else {
-            ProductList.EMPTY_PRODUCT_LIST
-        }
+        return lastProductList.addPage(productList, exceptionReporter)
     }
 
     var currentSearchKeyWord = ""

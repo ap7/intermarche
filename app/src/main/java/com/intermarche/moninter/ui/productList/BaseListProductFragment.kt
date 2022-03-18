@@ -155,6 +155,8 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
     override fun onResume() {
         super.onResume()
         disposables += viewModel.productList
+            .distinctUntilChanged()
+            .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({ state ->
                 when {
@@ -193,12 +195,14 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
         val shouldResetRecyclerViewPosition = viewModel.shouldResetRecyclerPosition
         viewModel.shouldResetRecyclerPosition = false
         productListViewManager.setData(
-            totalItemCount = productListResult.totalProductCount,
             selectedFilters = selectedFilters,
             items = productListResult.products,
             containsAlcoholBanner = productListResult.containsAlcohol,
             shouldResetRecyclerPosition = shouldResetRecyclerViewPosition
         )
+        if (productListResult.lastPageIndex == productListResult.totPageCount) {
+            productListViewManager.fullScrolled = true
+        }
         manageRetailMedia(selectedFilters)
     }
 

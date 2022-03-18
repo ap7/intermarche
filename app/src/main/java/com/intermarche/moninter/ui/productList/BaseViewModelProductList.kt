@@ -131,6 +131,7 @@ open class BaseViewModelProductList(
                         Pair(queryParams.toQuery(it), it)
                     }
                 }
+                .subscribeOn(ItmSchedulers.io())
                 .switchMap { pair ->
                     val query = pair.first
                     val itmOnly = pair.second
@@ -232,15 +233,6 @@ open class BaseViewModelProductList(
                 categoryId = categoryId,
             )
             queryParams.accept(currentQueryParams)
-        } else {
-            if (currentQueryParams is QueryParamsProducts &&
-                categoryId != currentQueryParams.categoryId
-            ) {
-                currentQueryParams.categoryId = categoryId
-                queryParams.accept(currentQueryParams)
-            } else {
-                return
-            }
         }
     }
 
@@ -268,7 +260,7 @@ open class BaseViewModelProductList(
         currentSort = sort
         withSearchCache.set(false)
         val currentQueryParams = queryParams.value
-        currentQueryParams.sort = sort as Sort
+        currentQueryParams.sort = sort
         currentQueryParams.page = 1
         queryParams.accept(currentQueryParams)
     }

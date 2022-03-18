@@ -5,7 +5,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.ProgressBar
-import androidx.databinding.ObservableBoolean
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -19,9 +18,6 @@ import com.intermarche.moninter.domain.retailmedia.DisplayFormat
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.widget.FilterChip
-import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter
-import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.RefreshCallbacks
-import com.intermarche.moninter.ui.widget.UntilLastItemDividerItemDecoration
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.go
@@ -50,21 +46,12 @@ class ProductListViewManager(
         private const val STATE_RECYCLER_VIEW = "ProductListViewManager-recycler.view"
     }
 
-    val shouldResetRecyclerPosition = ObservableBoolean(false)
-
     private val headerViewManager by unsafeLazy {
         if (headerView == null) null else {
             val onFilterDelete: ((filter: Query.Filter) -> Unit)? =
                 if (filterEnabled) { filter -> callbacks?.onFilterDelete(filter) } else null
             HeaderViewManager(headerView, onFilterDelete)
         }
-    }
-
-    private val pagingAdapter by unsafeLazy {
-        PagingRecyclerAdapter(
-            adapter = productsAdapter,
-            refreshCallbacks = this
-        ).apply { recyclerView.adapter = this }
     }
 
     private val productsAdapter by unsafeLazy {
@@ -79,8 +66,13 @@ class ProductListViewManager(
                     luckyCartClickListener?.onAdClicked(luckyCartAd)
                 }
             },
-            isInSearch
-        )
+            isInSearch,
+            onErrorAction = {
+                onRetry(it)
+            }
+        ).apply {
+            recyclerView.adapter = this
+        }
     }
 
     fun setDyptique(dyptiqueViewModel: DyptiqueViewModel?) {
@@ -91,34 +83,72 @@ class ProductListViewManager(
         productsAdapter.setDisplay(displayFormat = displayFormat)
     }
 
+    var loading = true
+        set(value) {
+            if (!fullScrolled) {
+                if (value) progressBar.show() else progressBar.hide()
+                productsAdapter.setLoader(value, recyclerView = recyclerView)
+            }
+            field = value
+        }
+    var fullScrolled = false
+        set(value) {
+            if (value) {
+                recyclerView.removeOnScrollListener(endLessScrollListener)
+                loading = false
+                productsAdapter.setLoader(false, recyclerView)
+                progressBar.hide()
+            }
+            field = value
+        }
+
+    var error: Boolean = false
+
+    private val endLessScrollListener = object : RecyclerView.OnScrollListener() {
+        override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+            super.onScrolled(recyclerView, dx, dy)
+            if (dy > 0 && !error) {
+                val visibleItemCount =
+                    (recyclerView.layoutManager as LinearLayoutManager).childCount
+                val totalItemCount = (recyclerView.layoutManager as LinearLayoutManager).itemCount
+                val pastVisibleItems =
+                    (recyclerView.layoutManager as LinearLayoutManager).findFirstVisibleItemPosition()
+                if (!loading && pastVisibleItems + visibleItemCount >= totalItemCount) {
+                    callbacks?.onNextPageRequested()
+                    loading = true
+                }
+            }
+        }
+    }
+
     init {
         recyclerView.apply {
             this.itemAnimator = null
             layoutManager = LinearLayoutManager(context, RecyclerView.VERTICAL, false)
             addItemDecoration(
-                UntilLastItemDividerItemDecoration(
+                DividerItemDecoration(
                     context,
                     DividerItemDecoration.VERTICAL
                 )
             )
+            addOnScrollListener(endLessScrollListener)
         }
     }
 
     fun clearData() {
+        error = false
         productsAdapter.clear()
         headerViewManager?.hide()
-        pagingAdapter.maxItems = 0
     }
 
     fun setData(
-        totalItemCount: Int,
         selectedFilters: List<Query.Filter>,
         items: List<CellProductModel>,
-        recalculatedTotalItemCount: Int = totalItemCount,
         containsAlcoholBanner: Boolean,
         shouldResetRecyclerPosition: Boolean = false
     ) {
-        progressBar.hide()
+        loading = false
+        error = false
         val filteredItems = items.toMutableList()
             .filterNot {
                 it.product.benefits.firstOrNull()?.let { benefit ->
@@ -131,7 +161,6 @@ class ProductListViewManager(
         if (shouldResetRecyclerPosition) {
             recyclerView.scrollToPosition(0)
         }
-        pagingAdapter.maxItems = recalculatedTotalItemCount
         if (items.isEmpty()) {
             headerViewManager?.hide()
             emptyView.show(true)
@@ -146,13 +175,14 @@ class ProductListViewManager(
     }
 
     fun onLoading() {
-        progressBar.show()
+        if (!fullScrolled) progressBar.show()
     }
 
     fun onError(error: String) {
-        progressBar.hide()
-        pagingAdapter.onError(error)
-        recyclerView.smoothScrollToPosition(pagingAdapter.itemCount - 1)
+        loading = false
+        this.error = true
+        productsAdapter.setError(error, recyclerView = recyclerView)
+        recyclerView.smoothScrollToPosition(productsAdapter.itemCount - 1)
         emptyView.go()
     }
 
@@ -203,6 +233,8 @@ class ProductListViewManager(
     }
 
     override fun onRetry(nextPosition: Int) {
+        productsAdapter.setError(null, recyclerView)
+        loading = true
         callbacks?.onRetryRequested()
     }
 
@@ -288,4 +320,9 @@ fun Query.Filter.toChipView(
         setText(name)
         setOnDeleteClicked { onFilterDelete?.invoke(this@toChipView) }
     }
+}
+
+interface RefreshCallbacks {
+    fun onLoadNext(nextPosition: Int)
+    fun onRetry(nextPosition: Int)
 }

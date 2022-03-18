@@ -33,6 +33,7 @@ import com.intermarche.moninter.domain.cart.getTimeSlots
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isPopupStockPartielEnabled
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -170,8 +171,10 @@ class NetworkShoppingCartSyncer(
                 )
                     .map { it.toSynchronizedItems() }
                     .map {
-                        it.conflict?.stockChanged?.let { ids ->
-                            onlinePreferences.saveStockChanged(ids)
+                        if (isPopupStockPartielEnabled()) {
+                            it.conflict?.stockChanged?.let { ids ->
+                                onlinePreferences.saveStockChanged(ids)
+                            }
                         }
                         it
                     }

@@ -370,6 +370,11 @@
       "id": "offres_personnalisees",
       "name": "Offres personnalisées",
       "isEnabled": true
+    },
+    {
+      "id": "popup_stock_partiel",
+      "name": "Popup stock partiel",
+      "isEnabled": false
     }
   ]
 }

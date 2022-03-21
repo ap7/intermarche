@@ -34,6 +34,7 @@
             autobind="@{productUniversesViewModel.homeUniverseItemViewModels}"
             layoutManager="@{productUniversesViewModel.getLayoutManager(context)}"
             onItemClick="@{productUniversesViewModel::onItemClick}"
+            android:nestedScrollingEnabled="false"
             android:paddingStart="@dimen/value_4dp"
             android:paddingEnd="@dimen/value_4dp"
             android:layout_width="wrap_content"

@@ -300,9 +300,6 @@
                 <androidx.core.widget.NestedScrollView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:clipChildren="false"
-                    android:clipToPadding="false"
-                    android:clipToOutline="false"
                     android:scrollbars="none"
                     app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
@@ -321,7 +318,8 @@
                         <androidx.recyclerview.widget.RecyclerView
                             android:layout_width="match_parent"
                             autobind="@{model.viewModelItems}"
-                            android:nestedScrollingEnabled="true"
+                            android:id="@+id/dynamic_items"
+                            android:nestedScrollingEnabled="false"
                             android:layout_height="match_parent" />
 
                         <androidx.compose.ui.platform.ComposeView

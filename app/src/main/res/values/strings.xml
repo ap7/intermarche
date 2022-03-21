@@ -606,6 +606,7 @@
     <string name="advantages_discount_visit_full">Félicitations, vous bénéficiez de %1$s jusqu’à la fin du mois.</string>
 
 
+    <string name="custom_offers_store_warning">Uniquement en magasin avec la carte de fidélité</string>
     <string name="custom_offers_title">Mes offres personnalisées</string>
     <plurals name="custom_offers_days_remaining">
         <item quantity="one">%d jour restant</item>

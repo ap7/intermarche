@@ -41,6 +41,7 @@ import com.intermarche.moninter.ui.shared.composable.ItmColors.grey50
 import com.intermarche.moninter.ui.shared.composable.ItmColors.orange500
 import com.intermarche.moninter.ui.shared.composable.ItmColors.red500
 import com.intermarche.moninter.ui.shared.composable.ItmColors.shadeBlack90
+import com.intermarche.moninter.ui.shared.composable.ItmColors.white
 import com.intermarche.moninter.ui.shared.composable.LoadImage
 import com.intermarche.moninter.ui.shared.composable.Loader
 import com.intermarche.moninter.ui.shared.composable.intermarcheFont
@@ -71,8 +72,24 @@ fun CustomOffersList(
         modifier = Modifier
             .fillMaxSize()
             .background(grey50)
-            .padding(horizontal = 8.dp, vertical = 8.dp)
     ) {
+        item {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(white)
+                    .padding(vertical = 8.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.custom_offers_store_warning),
+                    fontFamily = opensansFont,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 12.sp,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        }
         items(offers) { item ->
             CustomOfferCell(item, listenerCustomOffers)
         }
@@ -89,7 +106,7 @@ fun CustomOfferCell(
         modifier = Modifier
             .fillMaxWidth()
             .height(128.dp)
-            .padding(vertical = 8.dp)
+            .padding(horizontal = 8.dp, vertical = 16.dp)
             .clickable {
                 listenerCustomOffers.invoke(CustomOffersAction.ClickOffer)
             }

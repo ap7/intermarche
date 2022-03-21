@@ -1,10 +1,7 @@
-package com.intermarche.moninter.ui.cart.exceededitems
-
 import androidx.compose.runtime.Composable
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.cart.CartUiState
-import com.intermarche.moninter.ui.cart.view.CartFooter
 import com.intermarche.moninter.ui.shared.composable.DialogProductList
 import com.intermarche.moninter.ui.shared.composable.quantityStringResource
 
@@ -14,10 +11,11 @@ fun ShoppingCartScreen(
     footerAction: () -> Unit,
     onExceededItemsViewed: () -> Unit,
     onContinueWithoutServicePromo: () -> Unit,
-    onUnavailableServicePromoItemsViewed: () -> Unit
+    onUnavailableServicePromoItemsViewed: () -> Unit,
+    onStockChangedViewed: () -> Unit
 ) {
     state.apply {
-        CartFooter(
+        com.intermarche.moninter.ui.cart.view.CartFooter(
             price = totalPrice,
             cartsCount = cartsCount,
             productCount = totalProductsCount,
@@ -29,12 +27,16 @@ fun ShoppingCartScreen(
             showNewLayout = showNewLayout
         )
 
-        ExceededItemsDialog(state.exceededItems, onExceededItemsViewed)
-        UnavailableServicePromoItemsDialog(
-            state.unavailableServicePromoItems,
-            onContinueWithoutServicePromo,
-            onUnavailableServicePromoItemsViewed
-        )
+        when {
+            exceededItems != null -> ExceededItemsDialog(exceededItems, onExceededItemsViewed)
+            stockChangedItems != null -> StockChangedDialog(stockChangedItems, onStockChangedViewed)
+            unavailableServicePromoItems != null ->
+                UnavailableServicePromoItemsDialog(
+                    unavailableServicePromoItems,
+                    onContinueWithoutServicePromo,
+                    onUnavailableServicePromoItemsViewed
+                )
+        }
     }
 }
 
@@ -43,19 +45,17 @@ fun ExceededItemsDialog(
     exceededItems: List<Product>,
     dismiss: () -> Unit
 ) {
-    if (exceededItems.isNotEmpty()) {
-        DialogProductList(
-            onDismissRequest = dismiss,
-            title = quantityStringResource(
-                R.plurals.exceededitems_products_count,
-                exceededItems.size,
-                exceededItems.size
-            ),
-            message = quantityStringResource(R.plurals.exceededitems_message, exceededItems.size),
-            products = exceededItems,
-            primaryActionLabel = R.string.understood
-        )
-    }
+    DialogProductList(
+        onDismissRequest = dismiss,
+        title = quantityStringResource(
+            R.plurals.exceededitems_products_count,
+            exceededItems.size,
+            exceededItems.size
+        ),
+        message = quantityStringResource(R.plurals.exceededitems_message, exceededItems.size),
+        products = exceededItems,
+        primaryActionLabel = R.string.understood
+    )
 }
 
 @Composable
@@ -64,22 +64,34 @@ fun UnavailableServicePromoItemsDialog(
     primaryAction: () -> Unit,
     cancel: () -> Unit
 ) {
-    if (products.isNotEmpty()) {
-        DialogProductList(
-            onDismissRequest = cancel,
-            title = R.string.shopping_cart_unavailable_service_promo_title,
-            message = quantityStringResource(
-                R.plurals.shopping_cart_unavailable_service_promo_message,
-                products.size
-            ),
-            products = products,
-            primaryActionLabel = quantityStringResource(
-                R.plurals.shopping_cart_unavailable_service_promo_cta,
-                products.size
-            ),
-            primaryAction = primaryAction,
-            secondaryActionLabel = R.string.shopping_cart_unavailable_service_promo_cancel,
-            secondaryAction = cancel
-        )
-    }
+    DialogProductList(
+        onDismissRequest = cancel,
+        title = R.string.shopping_cart_unavailable_service_promo_title,
+        message = quantityStringResource(
+            R.plurals.shopping_cart_unavailable_service_promo_message,
+            products.size
+        ),
+        products = products,
+        primaryActionLabel = quantityStringResource(
+            R.plurals.shopping_cart_unavailable_service_promo_cta,
+            products.size
+        ),
+        primaryAction = primaryAction,
+        secondaryActionLabel = R.string.shopping_cart_unavailable_service_promo_cancel,
+        secondaryAction = cancel
+    )
+}
+
+@Composable
+fun StockChangedDialog(
+    products: List<Product>,
+    dismiss: () -> Unit
+) {
+    DialogProductList(
+        onDismissRequest = dismiss,
+        title = quantityStringResource(R.plurals.stock_changed_dialog_title, products.size),
+        message = quantityStringResource(R.plurals.stock_changed_dialog_message, products.size),
+        products = products,
+        primaryActionLabel = R.string.stock_changed_dialog_button
+    )
 }

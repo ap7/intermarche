@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.cart.view
 
+import ShoppingCartScreen
 import android.content.Context
 import android.os.Bundle
 import android.view.Menu
@@ -14,7 +15,6 @@ import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.CART
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
-import com.intermarche.moninter.ui.cart.exceededitems.ShoppingCartScreen
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_CART
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
@@ -108,7 +108,8 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
                         viewModel.deliveries?.let { resolveNextStep(it, emptyList()) }
                     },
                     onUnavailableServicePromoItemsViewed =
-                    viewModel::onUnavailableServicePromoItemsViewed
+                    viewModel::onUnavailableServicePromoItemsViewed,
+                    onStockChangedViewed = viewModel::onStockChangedViewed
                 )
             }
         }

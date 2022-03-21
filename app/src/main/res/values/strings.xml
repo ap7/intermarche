@@ -2094,9 +2094,16 @@
     <string name="preferences_innit_hide">Masquer</string>
     <string name="preferences_innit_total">Voir les %d préférences</string>
     <!--stock_changed-->
-    <string name="stock_changed_dialog_title"><b>Stock(s) limité(s)</b></string>
-    <string name="stock_changed_dialog_message">Les quantités des produits ci dessous ont été mis à jour en fonction des stocks disponibles dans votre magasin</string>
-    <string name="stock_changed_dialog_button">OK</string>
+    <plurals name="stock_changed_dialog_title">
+        <item quantity="one">Stock limité</item>
+        <item quantity="other">Stocks limités</item>
+    </plurals>
+
+    <plurals name="stock_changed_dialog_message">
+        <item quantity="one">La quantité du produit ci dessous ont été mis à jour en fonction du stock disponible dans votre magasin</item>
+        <item quantity="other">Les quantités des produits ci dessous ont été mis à jour en fonction des stocks disponibles dans votre magasin</item>
+</plurals>
+    <string name="stock_changed_dialog_button">@string/ok</string>
 
     <!--Notification center-->
 

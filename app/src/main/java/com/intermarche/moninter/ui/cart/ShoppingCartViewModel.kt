@@ -159,7 +159,8 @@ class ShoppingCartViewModel(
                     totalPrice = shoppingCart.getTotalCartsPrice(),
                     savings = sellerCartDataList.sumOf { it.uiBenefit?.totalDiscountSource ?: 0.0 },
                     cartsCount = shoppingCart.getSellerCount(),
-                    showNewLayout = FeatureFlippingConfig.isOptimCtaPanierEnabled()
+                    showNewLayout = FeatureFlippingConfig.isOptimCtaPanierEnabled(),
+                    stockChangedItems = getStockChanged().ifEmpty { state.stockChangedItems }
                 )
             }
 
@@ -383,16 +384,20 @@ class ShoppingCartViewModel(
 
     fun observeStore() = userStoresManager.observeStoreStatus()
 
-    fun getStockChanged(): List<Item> {
+    private fun getStockChanged(): List<Product> {
         val productIds = onlinePreferences.getStockChanged()
         if (productIds.isEmpty()) return emptyList()
         return productIds.mapNotNull { ean13 ->
-            shoppingCart[ean13]
+            shoppingCart[ean13]?.product
         }
     }
 
     fun onExceededItemsViewed() {
-        _state.value = _state.value.copy(exceededItems = emptyList())
+        _state.update { it.copy(exceededItems = null) }
+    }
+
+    fun onStockChangedViewed() {
+        _state.update { it.copy(stockChangedItems = null) }
     }
 
     fun onUnavailableServicePromoItemsViewed() {

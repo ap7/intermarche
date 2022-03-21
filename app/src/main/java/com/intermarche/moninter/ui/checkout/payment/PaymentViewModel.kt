@@ -55,6 +55,7 @@ import com.intermarche.moninter.domain.order.UnavailableProductException
 import com.intermarche.moninter.domain.order.orderExceptionToSupportCode
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
@@ -78,6 +79,7 @@ import io.reactivex.rxkotlin.plusAssign
 import java.security.InvalidParameterException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 import timber.log.Timber
 
 @Suppress("LongParameterList")
@@ -102,7 +104,8 @@ class PaymentViewModel(
     data class PaymentUIState(
         val error: ErrorUI? = null,
         val isOnlineErrorWarningVisible: Boolean = false,
-        val errorPaymentFallback: ErrorUI? = null
+        val errorPaymentFallback: ErrorUI? = null,
+        val errorStockChangedItems: List<Product>? = null
     )
 
     sealed class SingleEvent {
@@ -120,10 +123,6 @@ class PaymentViewModel(
         object BackToCart : SingleEvent()
         object BackToDeliveries : SingleEvent()
         object BackToHome : SingleEvent()
-
-        data class ShowShoppingCartStockChangedDialog(
-            val stockChangedItems: List<ShoppingCart.Item>
-        ) : SingleEvent()
 
         object TagPlaceOrder : SingleEvent()
         data class TagOrderSuccess(
@@ -166,7 +165,7 @@ class PaymentViewModel(
     val state: StateFlow<PaymentUIState> = _state
 
     private fun showError(error: ErrorUI) {
-        _state.value = _state.value.copy(error = error)
+        _state.update { it.copy(error = error) }
     }
 
     val singleEvent = LiveEvent<SingleEvent>()
@@ -386,9 +385,12 @@ class PaymentViewModel(
                     traceId = throwable.traceId
                 )
             )
-            is StockChangedProductsCheckout -> SingleEvent.ShowShoppingCartStockChangedDialog(
-                getCheckoutStockChangedUseCase.execute(throwable.productsId)
-            )
+            is StockChangedProductsCheckout -> _state.update {
+                it.copy(
+                    errorStockChangedItems = getCheckoutStockChangedUseCase
+                        .execute(throwable.productsId).ifEmpty { it.errorStockChangedItems }
+                )
+            }
 
             else -> showError(
                 ErrorUI(

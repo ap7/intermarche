@@ -282,10 +282,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
             .observeOn(ItmSchedulers.mainThread())
             .doOnSubscribe { swipeRefresh.isRefreshing = true }
             .doFinally { swipeRefresh.isRefreshing = false }
-            .subscribe({
-                val stockChanged = viewModel.getStockChanged()
-                showStockChangedDialog(stockChanged)
-            }, {
+            .subscribe({}, {
                 when (it) {
                     is NotECommerceStoreException -> swipeRefresh.isEnabled = false
                     else -> {
@@ -299,17 +296,6 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
     /* ********************** */
     /*  Dialogs & SnackBars  */
     /* ********************* */
-    internal fun showStockChangedDialog(products: List<Item>) {
-        if (products.isEmpty()) return
-        dialog?.dismiss()
-        val shoppingCartStockChangedDialogFragment =
-            ShoppingCartStockChangedDialogFragment.newInstance(products)
-        shoppingCartStockChangedDialogFragment.show(
-            supportFragmentManager,
-            this::class.java.simpleName
-        )
-    }
-
     internal fun showClearCartConfirmDialog(sellerId: String, sellerName: String) {
         tagManager.tagScreenView(CLEAR_CART_DIALOG_SCREEN_TAG)
         dialog?.dismiss()
@@ -402,7 +388,6 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
                 observer = object : CompletableObserver {
                     override fun onComplete() {
                         viewModel.stopLoading()
-                        showStockChangedDialog(viewModel.getStockChanged())
                     }
 
                     override fun onSubscribe(d: Disposable) {

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.checkout.payment
 
+import StockChangedDialog
 import android.app.Activity
 import android.content.Context
 import android.content.DialogInterface
@@ -29,7 +30,6 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.cart.view.CheckoutFooter
-import com.intermarche.moninter.ui.cart.view.ShoppingCartStockChangedDialogFragment
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.orderrecap.OrderRecapActivity
@@ -143,6 +143,12 @@ class PaymentActivity :
                         )
                     } ?: error?.let {
                         ItmDialog(it) { intentUI -> paymentViewModel.submitIntent(intentUI) }
+                    } ?: errorStockChangedItems?.let {
+                        StockChangedDialog(it) {
+                            paymentViewModel.submitIntent(
+                                PaymentViewModel.PaymentIntentUI.DismissError()
+                            )
+                        }
                     }
                 }
             }
@@ -199,10 +205,6 @@ class PaymentActivity :
                     leaveFlow(LEAVE_FLOW_RESULT_CODE)
                     goTo(HomeActivity.createIntent(this))
                 }
-
-                is SingleEvent.ShowShoppingCartStockChangedDialog ->
-                    ShoppingCartStockChangedDialogFragment.newInstance(it.stockChangedItems)
-                        .show(supportFragmentManager, this::class.java.simpleName)
 
                 is SingleEvent.TagPlaceOrder -> {
                     tagManager.sendCheckoutNext(PaymentActivity::class.java.simpleName)

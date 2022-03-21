@@ -4,7 +4,7 @@
       "id": "advantages_v2",
       "name": "Avantages V2",
       "description": "",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "app_rating_popup",
@@ -40,7 +40,7 @@
       "id": "card_vignettes",
       "name": "Card Vignettes",
       "description": "",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "consomieux_account",
@@ -367,7 +367,7 @@
       "isEnabled": true
     },
     {
-      "id": "offres_personnalisees",
+      "id": "tech_offres_personnalisees",
       "name": "Offres personnalisées",
       "isEnabled": true
     },

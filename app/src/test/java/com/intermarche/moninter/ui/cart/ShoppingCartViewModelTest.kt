@@ -38,7 +38,6 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.utils.CoroutinesTestRule
-import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
@@ -415,7 +414,7 @@ class ShoppingCartViewModelTest {
         given(shoppingCart.countUniqueMkp).willReturn(0)
         given(freeShippingConditionUseCase.getAmountRemainingForFreeShipping())
             .willReturn(null)
-        given(shoppingCart.isCartSubtitutionAccepted()).willReturn(Optional(true))
+        given(shoppingCart.isCartSubtitutionAccepted()).willReturn(true)
         given(localPreferences.getNumberOfShowSubstutionAlertUser()).willReturn(0)
 
         // Then
@@ -444,7 +443,7 @@ class ShoppingCartViewModelTest {
         given(shoppingCart.countUniqueMkp).willReturn(0)
         given(freeShippingConditionUseCase.getAmountRemainingForFreeShipping())
             .willReturn(null)
-        given(shoppingCart.isCartSubtitutionAccepted()).willReturn(Optional(false))
+        given(shoppingCart.isCartSubtitutionAccepted()).willReturn(false)
         given(localPreferences.getNumberOfShowSubstutionAlertUser()).willReturn(4)
 
         viewModel.singleEvent.test {

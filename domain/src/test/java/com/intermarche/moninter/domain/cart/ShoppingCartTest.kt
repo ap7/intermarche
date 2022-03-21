@@ -10,7 +10,6 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Empty
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.product.Data
-import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.computePrice
 import com.intermarche.moninter.domain.product.price
@@ -23,7 +22,6 @@ import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.now
-import com.intermarche.moninter.utils.safeGet
 import com.intermarche.moninter.utils.toJavaArrayList
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
@@ -289,45 +287,9 @@ class ShoppingCartTest {
     }
 
     @Test
-    fun should_have_accepts_susbtitution_cart() {
-        given(cartRepository.snapshot).willReturn(
-            CartSnapshot(
-                lastSyncDate = now(),
-                syncedItems = listOf(
-                    SnapshotItem(
-                        "ean1",
-                        "privateData",
-                        true,
-                        2,
-                        1.0,
-                        comment = "",
-                        catalog = CatalogType.PDV
-                    ),
-                ),
-                price = 175.0, detailsPaniers = null, acceptSubstitution = true
-            )
-        )
-        given(cartRepository.getAll(ITM)).willReturn(
-            listOf(
-                Item(
-                    defaultProduct,
-                    2,
-                    false,
-                    true,
-                    comment = "",
-                    seller = SynchronizedItems.CartSeller(ITM_SELLER_ID, "itm")
-                )
-            )
-        )
-        Truth.assertThat(localShoppingCart.isCartSubtitutionAccepted().get()).isTrue()
-    }
-
-    @Test
-    fun should_get_null_accepts_susbtitution_cart_when_all_cart_is_Mkp() {
-        given(cartRepository.getAll(ITM)).willReturn(
-            emptyList()
-        )
-        Truth.assertThat(localShoppingCart.isCartSubtitutionAccepted().safeGet()).isNull()
+    fun should_cart_substitution_reflect_repository() {
+        given(cartRepository.cartSubstitution).willReturn(true)
+        Truth.assertThat(localShoppingCart.isCartSubtitutionAccepted()).isTrue()
     }
 
     @Test
@@ -448,7 +410,7 @@ class ShoppingCartTest {
     }
 }
 
-internal fun Product.toItem(
+fun Product.toItem(
     quantity: Int = 1,
     acceptsSubstitution: Boolean = true,
     isSynced: Boolean = false,

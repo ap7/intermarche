@@ -38,6 +38,8 @@ interface UserShoppingCartRepository {
      */
     val isPresentAlcoholProduct: Boolean
 
+    val cartSubstitution: Boolean
+
     /**
      * List of the current batch products present in cart.
      */

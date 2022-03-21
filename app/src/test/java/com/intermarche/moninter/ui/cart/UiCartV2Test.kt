@@ -12,7 +12,6 @@ import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.product.Data
-import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import java.util.Currency
@@ -42,7 +41,7 @@ class UiCartV2Test {
     }
 
     @Test
-    fun should_have_substitution_header_when_accepts_substitution_and_user_signed() {
+    fun should_have_substitution_header_when_accepts_substitution() {
         // given
         val product1 =
             productData.product.copy(idProduit = "1", isSubstitutable = true, pricePerUnit = 2.20)
@@ -96,17 +95,16 @@ class UiCartV2Test {
             currency = currency,
             resources = resources,
             totalPrice = shoppingCart.getCartPrice(ITM_SELLER_ID),
-            isUserSignedIn = true,
             economies = 2.0,
             sellerName = ITM_SELLER_NAME,
-            cartAcceptsSubstationOptional = Optional(true)
+            cartAcceptsSubstation = true
         )
         // then
         Truth.assertThat(uiCart.uiSubstitution).isEqualTo(expected.uiSubstitution)
     }
 
     @Test
-    fun should_have_substitution_header_when_refuses_substitution_and_user_signed() {
+    fun should_have_substitution_header_when_refuses_substitution() {
         // given
         val product1 =
             productData.product.copy(idProduit = "1", isSubstitutable = true, pricePerUnit = 2.20)
@@ -161,33 +159,11 @@ class UiCartV2Test {
             currency = currency,
             resources = resources,
             totalPrice = shoppingCart.getCartPrice(ITM_SELLER_ID),
-            isUserSignedIn = true,
             economies = 2.0,
             sellerName = ITM_SELLER_NAME,
-            cartAcceptsSubstationOptional = Optional(true)
+            cartAcceptsSubstation = true
         )
         // then
         Truth.assertThat(uiCart.uiSubstitution).isEqualTo(expected.uiSubstitution)
-    }
-
-    @Test
-    fun should_not_have_substitution_header_when_user_not_signed() {
-        // given
-        val shoppingCart: ShoppingCart = mock()
-        given(shoppingCart.getItems()).willReturn(emptyList())
-
-        val uiCart = shoppingCart.getItems().toUiCartV2(
-            locale = locale,
-            currency = currency,
-            resources = resources,
-            totalPrice = shoppingCart.getCartPrice(ITM_SELLER_ID),
-            isUserSignedIn = false,
-            economies = 2.0,
-            sellerName = ITM_SELLER_NAME,
-            cartAcceptsSubstationOptional = Optional(true)
-        )
-
-        // then
-        Truth.assertThat(uiCart.uiSubstitution).isNull()
     }
 }

@@ -26,7 +26,6 @@ import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsVi
 import com.intermarche.moninter.ui.shared.views.product.formatOrigin
 import com.intermarche.moninter.ui.shared.views.product.getDeliveryLabel
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
-import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.PriceFormatter
 import java.util.Currency
 import java.util.Locale
@@ -175,13 +174,9 @@ fun Collection<Item>.toUiCartV2(
     resources: AndroidResources,
     economies: Double,
     totalPrice: Double,
-    isUserSignedIn: Boolean,
-    cartAcceptsSubstationOptional: Optional<Boolean>
+    cartAcceptsSubstation: Boolean
 ): UiCartV2 {
-    val uiSubstitution =
-        if (isUserSignedIn && cartAcceptsSubstationOptional.isPresent) UiSubstitution(
-            cartAcceptsSubstationOptional.get()
-        ) else null
+    val uiSubstitution = UiSubstitution(cartAcceptsSubstation)
     val sizeUnavailableItems = this.filter {
         !it.product.isAvailable
     }.size

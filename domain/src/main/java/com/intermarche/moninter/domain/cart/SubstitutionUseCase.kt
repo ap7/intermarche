@@ -2,7 +2,6 @@ package com.intermarche.moninter.domain.cart
 
 import com.intermarche.moninter.domain.product.Product
 import kotlin.coroutines.resume
-import kotlinx.coroutines.rx2.await
 import kotlinx.coroutines.suspendCancellableCoroutine
 
 class SubstitutionUseCase(
@@ -14,17 +13,22 @@ class SubstitutionUseCase(
         cartSubstitution: Boolean,
         productIdToSubstitutionStatus: Map<Product, Boolean>
     ) {
-        val currentCartSubtitution = shoppingCartRepository.snapshot?.acceptSubstitution ?: true
+        val currentCartSubstitution = shoppingCartRepository.cartSubstitution
 
-        if (currentCartSubtitution != cartSubstitution) {
+        val toUpdate = if (currentCartSubstitution != cartSubstitution) {
             internalUpdateCartSubstitution(cartSubstitution)
-            // Sync before, otherwise items-specific choice may be overriden
-            syncer.forceSyncNowBlocking(false).await()
+            productIdToSubstitutionStatus.entries.filter { it.value != cartSubstitution }
+        } else {
+            productIdToSubstitutionStatus.entries.filter { (product, acceptSubstitution) ->
+                shoppingCartRepository.get(product.itemId ?: product.idProduit)
+                    ?.acceptsSubstitution != acceptSubstitution
+            }
         }
 
-        productIdToSubstitutionStatus.entries.forEach { (product, substitutable) ->
+        toUpdate.forEach { (product, substitutable) ->
             internalUpdateSubstitution(product, substitutable)
         }
+
         syncer.notifyChange()
     }
 

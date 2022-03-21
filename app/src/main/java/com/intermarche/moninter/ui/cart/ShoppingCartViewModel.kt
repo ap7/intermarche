@@ -51,7 +51,6 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.isNullOrEmpty
-import com.intermarche.moninter.utils.safeGet
 import io.reactivex.Completable
 import io.reactivex.CompletableObserver
 import io.reactivex.Observable
@@ -124,7 +123,7 @@ class ShoppingCartViewModel(
             _singleEvent.emit(SingleEvent.ToastOnlinePaymentOnly)
         } else freeShippingConditionUseCase.getAmountRemainingForFreeShipping()?.let {
             _singleEvent.emit(SingleEvent.ToastAlmostFreeShipping(it))
-        } ?: if (shoppingCart.isCartSubtitutionAccepted().safeGet() == true &&
+        } ?: if (shoppingCart.isCartSubtitutionAccepted() &&
             shouldShowAlertUserSubstitution()
         ) {
             _singleEvent.emit(SingleEvent.ToastSubstitutionEnabled)
@@ -141,13 +140,13 @@ class ShoppingCartViewModel(
             productCategoryRepository.observeUniverses(),
             observeStoreEcommerceStatus(),
             shoppingCart.observeSynchronizedItems(),
-            observeCartAcceptsSubstitution(),
-        ) { sellerToItems, universes, eCommerceStatus, synchronizedItems, cartAcceptsSubstitionOptionel ->
+            observeCartAcceptsSubstitution()
+        ) { sellerToItems, universes, eCommerceStatus, synchronizedItems, cartAcceptsSubstition ->
             val sellerCartDataList = mapToSellerCartViewData(
                 synchronizedItems,
                 sellerToItems,
                 universes,
-                cartAcceptsSubstitionOptionel
+                cartAcceptsSubstition
             )
 
             _state.update { state ->
@@ -172,7 +171,7 @@ class ShoppingCartViewModel(
         }
     }
 
-    private fun observeCartAcceptsSubstitution(): Observable<Optional<Boolean>> {
+    private fun observeCartAcceptsSubstitution(): Observable<Boolean> {
         return shoppingCart.cartAcceptsSubstitionObservable()
             .distinctUntilChanged()
     }
@@ -194,7 +193,7 @@ class ShoppingCartViewModel(
         synchronizedItems: SynchronizedItems,
         sellerToItems: MutableMap<CartSeller, List<Item>>,
         universes: List<ProductCategory>,
-        cartAcceptsSubstitionOptionel: Optional<Boolean>
+        cartAcceptsSubstition: Boolean
     ): List<ShoppingCartView.SellerCartViewData> {
         val res = mutableListOf<ShoppingCartView.SellerCartViewData>()
 
@@ -277,8 +276,7 @@ class ShoppingCartViewModel(
                     androidResources,
                     cart?.valorization?.totalDiscount ?: 0.0,
                     cart?.amount ?: shoppingCart.getCartPrice(entry.key.id),
-                    isUserSignedIn,
-                    cartAcceptsSubstitionOptionel
+                    cartAcceptsSubstition
                 ),
                 universes,
                 uiBenefits,

@@ -15,7 +15,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.product.Data
-import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.once
@@ -70,7 +69,7 @@ class SubstitutionViewModelTest {
 
         given(productCategoryRepository.observeUniverses()).willReturn(Observable.just(emptyList()))
         given(productLocalPreferences.userHasClosedSubstitutionTutorial).willReturn(true)
-        given(shoppingCart.isCartSubtitutionAccepted()).willReturn(Optional(true))
+        given(shoppingCart.isCartSubtitutionAccepted()).willReturn(true)
         given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(emptyList()))
     }
 

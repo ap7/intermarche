@@ -179,10 +179,9 @@ class ShoppingCart(
         shoppingCartRepository.isPresentAlcoholProduct
     }.startWith(shoppingCartRepository.isPresentAlcoholProduct)
 
-    fun isCartSubtitutionAccepted() =
-        if (countUniqueItm == 0) empty() else Optional(shoppingCartRepository.snapshot?.acceptSubstitution)
+    fun isCartSubtitutionAccepted() = shoppingCartRepository.cartSubstitution
 
-    fun cartAcceptsSubstitionObservable(): Observable<Optional<Boolean>> =
+    fun cartAcceptsSubstitionObservable(): Observable<Boolean> =
         shoppingCartRepository.changes.map {
             isCartSubtitutionAccepted()
         }.startWith(isCartSubtitutionAccepted())

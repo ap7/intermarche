@@ -46,7 +46,6 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.android.toCategoryFormat
 import com.intermarche.moninter.utils.countryLocale
-import com.intermarche.moninter.utils.safeGet
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
 import io.reactivex.rxkotlin.plusAssign
@@ -95,7 +94,7 @@ class SubstitutionViewModel(
             }
             .subscribeOn(ItmSchedulers.io())
             .subscribe({
-                updateContent(it, shoppingCart.isCartSubtitutionAccepted().safeGet() ?: true)
+                updateContent(it, shoppingCart.isCartSubtitutionAccepted())
             }, ::handleError)
     }
 

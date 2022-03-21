@@ -64,6 +64,9 @@ class LocalShoppingCartRepository(
     private val cartApi: CartApi,
     private val exceptionReporter: ExceptionReporter
 ) : ShoppingCartRepository {
+    companion object {
+        private const val DEFAULT_ACCEPT_SUBSTITUTION = true
+    }
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -96,6 +99,9 @@ class LocalShoppingCartRepository(
 
     override val isPresentAlcoholProduct: Boolean
         get() = dao.isAlcoholPresentProduct
+
+    override var cartSubstitution: Boolean = true
+        private set
 
     override val lotListProducts: MutableList<SynchronizedItems.LotProductItem> = mutableListOf()
 
@@ -143,9 +149,9 @@ class LocalShoppingCartRepository(
                     synchronized(cart) {
                         cart.clear()
                         val snapshotItems = mutableListOf<SnapshotItem>()
-                        var cartSubstitution =
-                            (synchronizedItems as? FilledSynchronizedItems)?.carts?.firstOrNull { it.cartType == SynchronizedItems.CartType.PDV }?.acceptsSubstitution
-                                ?: true
+                        cartSubstitution = (synchronizedItems as? FilledSynchronizedItems)?.carts
+                            ?.firstOrNull { it.cartType == SynchronizedItems.CartType.PDV }
+                            ?.acceptsSubstitution ?: DEFAULT_ACCEPT_SUBSTITUTION
                         events.forEach { event ->
                             when (event.type) {
                                 SNAPSHOT -> {
@@ -319,6 +325,9 @@ class LocalShoppingCartRepository(
                         syncedSnapshot.set(null)
                         cart.clear()
                         if (it is FilledSynchronizedItems) {
+                            cartSubstitution = it.carts?.firstOrNull {
+                                it.cartType == SynchronizedItems.CartType.PDV
+                            }?.acceptsSubstitution ?: DEFAULT_ACCEPT_SUBSTITUTION
                             it.carts?.map { syncedCart ->
                                 if (syncedCart.cartType == SynchronizedItems.CartType.PDV) {
                                     syncedCart.items.map {
@@ -372,24 +381,21 @@ class LocalShoppingCartRepository(
     ): Item {
         val currentItem = cart[ITM_SELLER_ID]?.get(product.itemId)
         val currentCartItemQuantity = currentItem?.quantityIncrementCount ?: 0
-        val currentSubstitution = currentItem?.acceptsSubstitution ?: true
         val currentComment = currentItem?.comment ?: ""
         val toComplete = mutableListOf<Completable>()
-        if (currentSubstitution != substitutable) {
-            toComplete += dao.insert(
-                substitutionEvent(
-                    productId = product.idProduit,
-                    privateData = product.privateData ?: "",
-                    productJson = productConverter.toJson(product),
-                    acceptsSubstitution = substitutable,
-                    comment = currentComment,
-                    date = System.currentTimeMillis(),
-                    itemId = product.itemId,
-                    itemParentId = product.itemParentId,
-                    catalog = product.toCatalogType()
-                )
+        toComplete += dao.insert(
+            substitutionEvent(
+                productId = product.idProduit,
+                privateData = product.privateData ?: "",
+                productJson = productConverter.toJson(product),
+                acceptsSubstitution = substitutable,
+                comment = currentComment,
+                date = System.currentTimeMillis(),
+                itemId = product.itemId,
+                itemParentId = product.itemParentId,
+                catalog = product.toCatalogType()
             )
-        }
+        )
 
         compositeDisposable += Completable.concat(toComplete)
             .subscribeOn(ItmSchedulers.computation())

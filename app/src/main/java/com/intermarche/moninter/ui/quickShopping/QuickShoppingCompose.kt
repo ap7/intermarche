@@ -14,7 +14,6 @@ import androidx.compose.material.Card
 import androidx.compose.material.Divider
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.ScrollableTabRow
-import androidx.compose.material.Tab
 import androidx.compose.material.TabRowDefaults
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
@@ -44,6 +43,9 @@ import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.shared.composable.EmptyState
 import com.intermarche.moninter.ui.shared.composable.HorizontalLoadingBar
 import com.intermarche.moninter.ui.shared.composable.ItmColors
+import com.intermarche.moninter.ui.shared.composable.ItmColors.red500
+import com.intermarche.moninter.ui.shared.composable.ItmColors.white
+import com.intermarche.moninter.ui.shared.composable.ItmTab
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.PrimaryButton
 import com.intermarche.moninter.ui.shared.composable.opensansFont
@@ -106,7 +108,8 @@ fun QuickShoppingMainScreen(
 
             ScrollableTabRow(
                 selectedTabIndex = pagerState.currentPage,
-                backgroundColor = ItmColors.white,
+                backgroundColor = white,
+                contentColor = red500,
                 edgePadding = 0.dp,
                 indicator = { tabPositions ->
                     TabRowDefaults.Indicator(
@@ -115,8 +118,8 @@ fun QuickShoppingMainScreen(
                 }
             ) {
                 pages.forEachIndexed { index, title ->
-                    Tab(
-                        text = { Text(title) },
+                    ItmTab(
+                        text = title,
                         selected = pagerState.currentPage == index,
                         onClick = {
                             scope.launch {

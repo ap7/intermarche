@@ -209,7 +209,8 @@ class ShoppingCartViewModel(
                 getBenefitsFromStatus(
                     Optional(
                         PreOrderStatus(
-                            valorization.totalLoyaltyCardBenefit,
+                            if (userProfile.getAccount()?.isPro == true) null
+                            else valorization.totalLoyaltyCardBenefit,
                             valorization.totalDiscount,
                             cart.animations,
                             valorization.collectors ?: emptyList()

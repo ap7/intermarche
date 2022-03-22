@@ -58,6 +58,9 @@ class ShopViewManager(
         }
     }
 
+    /**
+     * setTabTitle is apply into families app bar layout to see category & total product count for each section.
+     */
     fun setTabTitle(categoryId: String, productsCount: Int) {
         adapter?.shop?.categories?.find { it.id == categoryId }?.let { category ->
             adapter?.shop?.categories?.indexOf(category)?.let { index ->
@@ -85,11 +88,7 @@ class ShopViewManager(
 
         override fun getCount() = shop.categories.size
 
-        override fun getPageTitle(position: Int): String =
-            ProductFamiliesViewManager.buildTabTitle(
-                shop.categories[position].title,
-                shop.categories[position].productsCount
-            )
+        override fun getPageTitle(position: Int): String = shop.categories[position].title
 
         override fun setPrimaryItem(container: ViewGroup, position: Int, any: Any) {
             currentFragment = any as ShopCategoryFragment

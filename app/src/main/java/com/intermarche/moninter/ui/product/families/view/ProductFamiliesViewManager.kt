@@ -129,10 +129,7 @@ class ProductFamiliesViewManager(
 
         override fun getCount() = families.size
 
-        override fun getPageTitle(position: Int): String = buildTabTitle(
-            families[position].name,
-            families[position].category.productCount
-        )
+        override fun getPageTitle(position: Int): String = families[position].name
 
         override fun setPrimaryItem(container: ViewGroup, position: Int, any: Any) {
             currentFragment = any as ProductFamilyFragment

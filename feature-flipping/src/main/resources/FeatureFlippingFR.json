@@ -301,10 +301,10 @@
       "isEnabled": false
     },
     {
-      "id": "tech_contact_mkp_seller",
+      "id": "contact_mkp_seller",
       "name": "mkp contact vendeur",
       "description": "mkp contact vendeur",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "too_good_to_go",

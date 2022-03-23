@@ -58,6 +58,7 @@ import com.intermarche.moninter.ui.shared.composable.ItmColors.red500
 import com.intermarche.moninter.ui.shared.composable.ItmColors.white
 import com.intermarche.moninter.ui.shared.composable.Loader
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
+import com.intermarche.moninter.ui.shared.composable.TextContentSB
 import com.intermarche.moninter.ui.shared.composable.intermarcheFont
 import com.intermarche.moninter.ui.shared.composable.opensansFont
 import kotlin.math.min
@@ -303,6 +304,8 @@ fun AccountDashboardHeader(
                             .padding(top = 8.dp)
                     ) {
                         val isNotPro = headerStateObserver.value.loyaltyStatus !is LoyaltyStatus.Pro
+                        val isActivating =
+                            headerStateObserver.value.loyaltyStatus is LoyaltyStatus.Activating
                         Box(
                             contentAlignment = Alignment.BottomCenter,
                             modifier = Modifier.padding(top = 8.dp)
@@ -315,7 +318,7 @@ fun AccountDashboardHeader(
                                     .padding(bottom = 8.dp)
                             )
 
-                            if (isNotPro) {
+                            if (isNotPro && !isActivating) {
                                 Card(
                                     shape = RoundedCornerShape(8.dp),
                                     modifier = Modifier
@@ -340,19 +343,10 @@ fun AccountDashboardHeader(
                                 }
                             }
                         }
-                        if (isNotPro) {
-                            Card(
-                                shape = RoundedCornerShape(8.dp),
-                                border = BorderStroke(1.dp, grey900),
-                                modifier = Modifier
-                                    .width(180.dp)
-                                    .padding(top = 8.dp)
-                                    .clickable {
-                                        actionListener.invoke(AccountDashboardActions.GoToLinkCard)
-                                    }
-                            ) {
+                        when {
+                            (isActivating) -> {
                                 Text(
-                                    stringResource(id = R.string.loyalty_setup_linking_cta),
+                                    stringResource(id = R.string.loyalty_setup_activating),
                                     fontFamily = opensansFont,
                                     fontWeight = FontWeight.Bold,
                                     textAlign = TextAlign.Center,
@@ -360,6 +354,26 @@ fun AccountDashboardHeader(
                                     modifier = Modifier
                                         .padding(8.dp)
                                 )
+                            }
+                            (isNotPro) -> {
+                                Card(
+                                    shape = RoundedCornerShape(8.dp),
+                                    border = BorderStroke(1.dp, grey900),
+                                    modifier = Modifier
+                                        .width(180.dp)
+                                        .padding(top = 8.dp)
+                                        .clickable {
+                                            actionListener.invoke(
+                                                AccountDashboardActions.GoToLinkCard
+                                            )
+                                        }
+                                ) {
+                                    TextContentSB(
+                                        stringResource(id = R.string.loyalty_setup_linking_cta),
+                                        textAlign = TextAlign.Center,
+                                        modifier = Modifier.padding(8.dp)
+                                    )
+                                }
                             }
                         }
                     }

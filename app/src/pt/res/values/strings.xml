@@ -490,6 +490,7 @@
     <string name="loyalty_pro_not_available">O cartão de fidelidade está reservado a particulares.</string>
     <string name="loyalty_pro_not_available_explanation">Mas pode aproveitar todas as promoções em vigor com a sua conta profissional.</string>
     <string name="loyalty_setup_linking_cta">Ativar o meu cartão</string>
+    <string name="loyalty_setup_linking_cta">T_Votre carte est en cours de création</string>
     <string name="loyalty_setup_text"><![CDATA[Usufrua sem demora <a href="https://www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html"> <font color="#EF1033"><b>das vantagens de fidelidade exclusivas </b></font> </a> associando o seu cartão à conta. Ou crie-o em apenas alguns segundos.]]></string>
     <string name="loyalty_setup_title">As vantagens de fidelidade são suas\u00a0!</string>
     <string name="loyalty_signup_desc">Antes de criar ou associar o seu cartão de fidelidade, tem de se registar. As vantagens Intermarché são suas.</string>

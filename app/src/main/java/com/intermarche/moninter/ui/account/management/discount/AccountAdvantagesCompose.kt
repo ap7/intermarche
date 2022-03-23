@@ -223,7 +223,7 @@ private fun CreateCardIncentive(
     listenerFidelity: (FidelityActions) -> Unit
 ) {
     boxScope.apply {
-        if (status == LoyaltyStatus.None) {
+        if (status == LoyaltyStatus.None || status == LoyaltyStatus.Activating) {
             Card(
                 elevation = 32.dp,
                 modifier = Modifier
@@ -247,19 +247,29 @@ private fun CreateCardIncentive(
                                 .size(width = 108.dp, height = 70.dp)
                                 .padding(bottom = 8.dp)
                         )
-                        PrimaryButton(
-                            R.string.loyalty_create_card,
-                            { listenerFidelity.invoke(FidelityActions.CardCreate) }
-                        )
+                        if (status != LoyaltyStatus.Activating) {
+                            PrimaryButton(
+                                R.string.loyalty_create_card,
+                                { listenerFidelity.invoke(FidelityActions.CardCreate) }
+                            )
+                        }
                     }
+                    val wording =
+                        if (status != LoyaltyStatus.Activating) R.string.loyalty_setup_linking_cta
+                        else R.string.loyalty_setup_activating
+                    val size = if (status != LoyaltyStatus.Activating) 14.sp else 12.sp
                     Text(
-                        stringResource(id = R.string.loyalty_setup_linking_cta),
+                        stringResource(id = wording),
                         fontFamily = opensansFont,
                         fontWeight = FontWeight.Bold,
-                        fontSize = 14.sp,
+                        fontSize = size,
                         modifier = Modifier
                             .padding(top = 8.dp)
-                            .clickable { listenerFidelity.invoke(FidelityActions.CardLink) }
+                            .clickable {
+                                if (status != LoyaltyStatus.Activating) {
+                                    listenerFidelity.invoke(FidelityActions.CardLink)
+                                }
+                            }
                     )
                 }
             }

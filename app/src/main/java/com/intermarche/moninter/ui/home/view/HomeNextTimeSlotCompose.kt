@@ -32,6 +32,7 @@ import com.intermarche.moninter.core.getLabel
 import com.intermarche.moninter.core.getLabelFrom
 import com.intermarche.moninter.core.getNextExceptionalDate
 import com.intermarche.moninter.core.timeSlotCloseDate
+import com.intermarche.moninter.core.timeSlotOpenDate
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
@@ -194,17 +195,18 @@ private fun NextDriveTimeSlotRow(driveTimeSlot: NextTimeSlot) {
 @Composable
 private fun storeOpenUntilText(store: Store): AnnotatedString {
     val (state, timeSlot, wording) = store.computeState(System.currentTimeMillis())
-    val timeLabel = TimeFormatter.format(timeSlotCloseDate(timeSlot))
+    val closureTimeLabel = TimeFormatter.format(timeSlotCloseDate(timeSlot))
+    val openingTimeLabel = TimeFormatter.format(timeSlotOpenDate(timeSlot))
     return when (state) {
         StoreState.OPEN -> annotatedStringResource(
-            R.string.store_locator_cell_open_till_msg_with_font, timeLabel
+            R.string.store_locator_cell_open_till_msg_with_font, closureTimeLabel
         )
         StoreState.CLOSED_WILL_OPEN_SAME_DAY -> annotatedStringResource(
-            R.string.store_locator_cell_closed_will_open_same_day_msg_with_font, timeLabel
+            R.string.store_locator_cell_closed_will_open_same_day_msg_with_font, openingTimeLabel
         )
         StoreState.CLOSED_WILL_OPEN_NEXT_DAYS -> annotatedStringResource(
             R.string.store_locator_cell_closed_will_open_next_days_msg_with_font,
-            wording, timeLabel
+            wording, openingTimeLabel
         )
         StoreState.UNDEFINED ->
             AnnotatedString(stringResource(R.string.home_next_timeslot_error_message))
@@ -287,7 +289,8 @@ private fun NextLADTimeSlotRow(ladTimeSlot: NextTimeSlot) {
 private fun FreeDelivery(timeSlot: NextTimeSlot?, modifier: Modifier = Modifier) {
     timeSlot?.apply {
         freeDeliveryThresholdAmount?.let { thresholdAmount ->
-            val threshold = PriceFormatter.itmPriceFormat(price = thresholdAmount, fractionDigits = 0)
+            val threshold =
+                PriceFormatter.itmPriceFormat(price = thresholdAmount, fractionDigits = 0)
             val hasTreshold = thresholdAmount > 0.0
             val res = when {
                 firstOrderFreeDelivery && hasTreshold ->

@@ -11,10 +11,12 @@ import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
+import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
@@ -109,7 +111,15 @@ class ScanHistoryActivity :
                 CellProductActions.DELETE -> {
                     viewModel.deleteEan(cellProductModel.product.idProduit)
                 }
-                else -> {
+                CellProductActions.ALTERNATIVES -> {
+                    goTo(
+                        RecommendationActivity.createIntent(
+                            this@ScanHistoryActivity,
+                            cellProductModel.product,
+                            false,
+                            null
+                        )
+                    )
                 }
             }
         }

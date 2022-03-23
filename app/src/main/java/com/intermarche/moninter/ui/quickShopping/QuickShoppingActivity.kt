@@ -15,6 +15,7 @@ import com.intermarche.moninter.ui.favourite.ShoppingListEditTextDialogFragment
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
+import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
@@ -52,7 +53,12 @@ class QuickShoppingActivity :
 
     private fun onStartRequest() {
         bindings.composeQuickShopping.setContent {
-            QuickShoppingScreen(viewModel, listenerQuickShopping, listenerCellActions, listenerTracking)
+            QuickShoppingScreen(
+                viewModel,
+                listenerQuickShopping,
+                listenerCellActions,
+                listenerTracking
+            )
         }
         viewModel.getLastOrderProducts()
     }
@@ -133,7 +139,18 @@ class QuickShoppingActivity :
                         offerId = null
                     )
                 }
+                CellProductActions.ALTERNATIVES -> {
+                    goTo(
+                        RecommendationActivity.createIntent(
+                            this@QuickShoppingActivity,
+                            cellProductModel.product,
+                            false,
+                            null
+                        )
+                    )
+                }
                 else -> {
+                    // Nothing
                 }
             }
         }

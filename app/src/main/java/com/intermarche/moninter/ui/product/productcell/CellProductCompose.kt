@@ -850,6 +850,26 @@ fun CreateCartContent(
                                 )
                             }
                         }
+                    } else {
+                        Row(
+                            horizontalArrangement = Arrangement.SpaceEvenly,
+                            verticalAlignment = CenterVertically,
+                            modifier = modifierCart
+                                .clickable {
+                                    listener.invoke(
+                                        CellProductActions.ALTERNATIVES,
+                                        cellModel
+                                    )
+                                }
+                                .background(redItmCart)
+                        ) {
+                            Image(
+                                painter = painterResource(id = R.drawable.ic_substitution),
+                                contentDescription = "",
+                                modifier = Modifier
+                                    .size(24.dp)
+                            )
+                        }
                     }
                 }
                 CellProductCartRendering.ALTERNATIVES_HISTORY,

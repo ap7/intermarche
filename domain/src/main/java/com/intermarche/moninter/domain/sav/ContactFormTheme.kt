@@ -37,5 +37,6 @@ enum class SavContactFormThemeType : Parcelable {
     Services,
     RentCar,
     Ticket,
+    Filters,
     Camera
 }

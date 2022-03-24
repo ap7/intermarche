@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.marketplace.contact
+package com.intermarche.moninter.ui.order.mkp.contact
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider

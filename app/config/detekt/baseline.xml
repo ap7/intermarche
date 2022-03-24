@@ -247,15 +247,15 @@
     <ID>ImportOrdering:com.intermarche.moninter.ui.home.v2.HomeCustomisationActivity.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.home.view.HomeStoreLayout.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.loyalty.LoyaltyViewModelTest.kt:3</ID>
-    <ID>ImportOrdering:com.intermarche.moninter.ui.marketplace.MKPOrderDetailViewModel.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.ui.order.mkp.MKPOrderDetailViewModel.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.mobileLanding.MobileLandingActivity.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.notification.NotificationCenterActivity.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.order.Data.kt:3</ID>
-    <ID>ImportOrdering:com.intermarche.moninter.ui.order.OrderDetailActivity.kt:3</ID>
-    <ID>ImportOrdering:com.intermarche.moninter.ui.order.OrderViewManager.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.ui.order.itm.OrderDetailActivity.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.ui.order.itm.OrderViewManager.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.order.OrderViewManagerTest.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.order.UiOrderDetailsProductTest.kt:3</ID>
-    <ID>ImportOrdering:com.intermarche.moninter.ui.order.UiOrderDetailsRecap.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.ui.order.itm.UiOrderDetailsRecap.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.order.UiOrderDetailsRecapTest.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.product.ProductLegalMentionTest.kt:3</ID>
@@ -1600,9 +1600,9 @@
     <ID>MaximumLineLength:com.intermarche.moninter.ui.loyalty.LoyaltyViewModelTest.kt:510</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.loyalty.LoyaltyViewModelTest.kt:578</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.loyalty.LoyaltyViewModelTest.kt:588</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.marketplace.MKPOrderDetailActivity.kt:76</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.marketplace.MKPOrderDetailActivity.kt:89</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.marketplace.MKPOrderDetailViewModel.kt:92</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.order.mkp.MKPOrderDetailActivity.kt:76</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.order.mkp.MKPOrderDetailActivity.kt:89</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.order.mkp.MKPOrderDetailViewModel.kt:92</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.marketplace.OrderPlacedV2CreatedExt.kt:163</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.marketplace.OrderPlacedV2CreatedExt.kt:219</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.notification.NotificationCenterViewModel.kt:113</ID>
@@ -1610,11 +1610,11 @@
     <ID>MaximumLineLength:com.intermarche.moninter.ui.notification.NotificationCenterViewModel.kt:207</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.notification.NotificationItemViewModel.kt:90</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.order.Data.kt:54</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.order.OrderDetailActivity.kt:68</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.order.OrderDetailsRecapView.kt:83</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.order.OrderViewManager.kt:109</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.order.OrderViewManager.kt:180</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.order.OrderViewManager.kt:193</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.order.itm.OrderDetailActivity.kt:68</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.order.itm.OrderDetailsRecapView.kt:83</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.order.itm.OrderViewManager.kt:109</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.order.itm.OrderViewManager.kt:180</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.order.itm.OrderViewManager.kt:193</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.product.Data.kt:40</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.product.EcoscoreExplanationDialogFragment.kt:34</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.product.GaugeExplanationDialogFragment.kt:30</ID>

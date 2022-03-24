@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.order
+package com.intermarche.moninter.ui.order.itm
 
 import android.view.View
 import android.widget.Button
@@ -20,8 +20,6 @@ class OrderDetailsRecapView(
     override val view: View,
     private val isEcommerceAvailable: Boolean,
     private val onCancelOrderClicked: (orderNumber: String) -> Unit,
-    private val onAddReminderClicked: (order: OrderPlaced) -> Unit,
-    private val onDownloadInvoiceClicked: (invoiceUrl: String) -> Unit,
     private val onRelaunchButtonClicked: (order: OrderPlaced) -> Unit
 ) : ViewHolderDelegate<UiOrderDetailsRecap> {
 
@@ -41,10 +39,6 @@ class OrderDetailsRecapView(
     private val cartRecapView = view.findViewById<TextView>(R.id.order_detail_cart_recap)
     private val nonCancellableMsg =
         view.findViewById<Group>(R.id.order_details_non_cancellable_group)
-    private val addReminderButton =
-        view.findViewById<Button>(R.id.order_details_add_reminder_button)
-    private val downloadInvoiceButton =
-        view.findViewById<Button>(R.id.order_details_display_invoice)
     private val barcodeGroup = view.findViewById<Group>(R.id.order_detail_barcode_group)
     private val barcodeView = view.findViewById<BarcodeView>(R.id.order_detail_barcode)
     private val codeView = view.findViewById<TextView>(R.id.order_detail_code)
@@ -80,7 +74,9 @@ class OrderDetailsRecapView(
         if (item.shouldShowCancellationStatus) {
             if (item.isCancelable) {
                 nonCancellableMsg.go()
-                cancelButtonView.setOnClickListener { onCancelOrderClicked(item.recapItem.orderNumber) }
+                cancelButtonView.setOnClickListener {
+                    onCancelOrderClicked(item.recapItem.orderNumber)
+                }
                 cancelButtonView.show()
             } else {
                 cancelButtonView.go()
@@ -89,25 +85,6 @@ class OrderDetailsRecapView(
         } else {
             cancelButtonView.go()
             nonCancellableMsg.go()
-        }
-        addReminderButton.apply {
-            if (item.canHaveEventReminder) {
-                setOnClickListener { onAddReminderClicked(item.recapItem) }
-                show()
-            } else {
-                go()
-            }
-        }
-
-        downloadInvoiceButton.apply {
-            //            if (item.canDisplayInvoice) {
-//                setOnClickListener { (onDownloadInvoiceClicked(item.invoiceUrl!!)) }
-//                show()
-//            } else {
-//                go()
-//            }
-            // Hide the invoice button momentarily till we reactivate the feature.
-            go()
         }
 
         relaunchOrderButton.apply {

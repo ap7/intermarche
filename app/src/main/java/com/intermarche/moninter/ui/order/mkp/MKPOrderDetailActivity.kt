@@ -1,9 +1,11 @@
-package com.intermarche.moninter.ui.marketplace
+package com.intermarche.moninter.ui.order.mkp
 
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import androidx.activity.viewModels
 import androidx.core.os.bundleOf
 import com.google.android.material.snackbar.Snackbar
@@ -15,19 +17,21 @@ import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.domain.product.Vendeur
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.marketplace.TypeEventMKPOrderDetail.AskToCancelMkpOrder
-import com.intermarche.moninter.ui.marketplace.TypeEventMKPOrderDetail.AskToDisplayParcelForOrder
-import com.intermarche.moninter.ui.marketplace.TypeEventMKPOrderDetail.AskToMakeTheSameOrderAgain
-import com.intermarche.moninter.ui.marketplace.TypeEventMKPOrderDetail.CancelMkpOrderFail
-import com.intermarche.moninter.ui.marketplace.TypeEventMKPOrderDetail.CancelMkpOrderSuccess
-import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactActivity
 import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.AskToCancelMkpOrder
+import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.AskToMakeTheSameOrderAgain
+import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.CancelMkpOrderFail
+import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.CancelMkpOrderSuccess
+import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactActivity
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.utils.databinding.observe
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.reactivex.CompletableObserver
+import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
+import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 
 class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_details_item) {
@@ -52,6 +56,7 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
         )
     }
     val binding by bind<OrderMkpDetailsItemBinding>(R.id.mkp_view_order_details)
+    val disposable = CompositeDisposable()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -68,14 +73,15 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
         binding.lifecycleOwner = this
         viewModel.onEvent.observe(this) {
             when (it) {
-                is AskToDisplayParcelForOrder -> openWebViewForParcel(it.url)
                 AskToMakeTheSameOrderAgain -> showRelaunchOrderDialog()
                 AskToCancelMkpOrder -> showCancelOrderConfirmationDialog()
                 CancelMkpOrderFail -> displaySnackbar(
                     message = R.string.order_details_cancellation_failed,
                     duration = Snackbar.LENGTH_LONG
                 )
-                CancelMkpOrderSuccess -> addResultAndFinish(bundleOf(EXTRA_ORDER_CANCELED_RESULT to true))
+                CancelMkpOrderSuccess -> addResultAndFinish(
+                    bundleOf(EXTRA_ORDER_CANCELED_RESULT to true)
+                )
                 is TypeEventMKPOrderDetail.NavigateToSellerContact -> {
                     tagManager.tagContactSellerButtonClick()
                     goTo(
@@ -90,15 +96,34 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
         }
     }
 
-    private fun openWebViewForParcel(url: String) {
-        openCustomTab(url)
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        disposable += viewModel.urlTrackingForParcel.observe().subscribe({
+            menuInflater.inflate(R.menu.mkp_order_detail_menu, menu)
+            val trackingMenuItem = menu.findItem(R.id.mkp_order_detail_menu_tracking_package)
+            trackingMenuItem.isVisible = it.isNotBlank()
+        }, {})
+        return super.onCreateOptionsMenu(menu)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == R.id.mkp_order_detail_menu_tracking_package) {
+            openCustomTab(viewModel.urlTrackingForParcel.get())
+        }
+        return super.onOptionsItemSelected(item)
+    }
+
+    override fun onDestroy() {
+        disposable.clear()
+        super.onDestroy()
     }
 
     private fun showRelaunchOrderDialog() {
         dialog?.dismiss()
         dialog = showAlertDialog {
             setTitle(R.string.order_relaunch_order)
-            setMessage(MonInterApplication.getStringI18N(R.string.order_relaunch_product_alert_message_mkp))
+            setMessage(
+                MonInterApplication.getStringI18N(R.string.order_relaunch_product_alert_message_mkp)
+            )
             setPositiveButton(R.string.order_relaunch_poduct_add_all) { dialog, _ ->
                 dialog.dismiss()
                 addProductsToCart()

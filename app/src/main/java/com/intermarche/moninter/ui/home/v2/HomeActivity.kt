@@ -49,7 +49,7 @@ import com.intermarche.moninter.ui.goToScanActivity
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.home.view.StoreAndLastOrderCompose
-import com.intermarche.moninter.ui.order.OrderDetailActivity
+import com.intermarche.moninter.ui.order.itm.OrderDetailActivity
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FLAGSHIP
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity

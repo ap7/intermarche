@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.marketplace.contact
+package com.intermarche.moninter.ui.order.mkp.contact
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -10,13 +10,13 @@ import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import androidx.navigation.navOptions
 import com.intermarche.moninter.ui.BaseFragment
-import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactDiscussionsListFragmentDirections.Companion.fromListDiscussionsToDetail
-import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactDiscussionsListFragmentDirections.Companion.fromListDiscussionsToSendMessage
-import com.intermarche.moninter.ui.marketplace.contact.ui.MkpSellerContactActionEvent
-import com.intermarche.moninter.ui.marketplace.contact.ui.MkpSellerContactActionEvent.GoToMessageList
-import com.intermarche.moninter.ui.marketplace.contact.ui.MkpSellerContactActionEvent.GoToSendMessage
-import com.intermarche.moninter.ui.marketplace.contact.ui.MkpSellerContactCompose
-import com.intermarche.moninter.ui.marketplace.contact.ui.SellerContactContent
+import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactDiscussionsListFragmentDirections.Companion.fromListDiscussionsToDetail
+import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactDiscussionsListFragmentDirections.Companion.fromListDiscussionsToSendMessage
+import com.intermarche.moninter.ui.order.mkp.contact.ui.MkpSellerContactActionEvent
+import com.intermarche.moninter.ui.order.mkp.contact.ui.MkpSellerContactActionEvent.GoToMessageList
+import com.intermarche.moninter.ui.order.mkp.contact.ui.MkpSellerContactActionEvent.GoToSendMessage
+import com.intermarche.moninter.ui.order.mkp.contact.ui.MkpSellerContactCompose
+import com.intermarche.moninter.ui.order.mkp.contact.ui.SellerContactContent
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject

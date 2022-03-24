@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.marketplace.contact
+package com.intermarche.moninter.ui.order.mkp.contact
 
 import android.app.Dialog
 import android.content.Context
@@ -14,8 +14,8 @@ import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseFragment
-import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactFormViewModel.ContactFormAction
-import com.intermarche.moninter.ui.marketplace.contact.ui.ContactFormScreen
+import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactFormViewModel.ContactFormAction
+import com.intermarche.moninter.ui.order.mkp.contact.ui.ContactFormScreen
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector

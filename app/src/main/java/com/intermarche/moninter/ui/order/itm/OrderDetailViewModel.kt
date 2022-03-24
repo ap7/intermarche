@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.order
+package com.intermarche.moninter.ui.order.itm
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel

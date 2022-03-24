@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.marketplace
+package com.intermarche.moninter.ui.order.mkp
 
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
@@ -28,17 +28,6 @@ import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.Vendeur
 import org.threeten.bp.ZonedDateTime
 
-fun OrderPlacedV2Created.getUrlForParcel(): String {
-    val shippingDetails = this.shippingDetails
-    if (shippingDetails != null) {
-        val url = shippingDetails.urlTracking
-        if (url != null) {
-            return url
-        }
-    }
-    return ""
-}
-
 fun OrderPlacedV2Created.toDatePrevision(): ZonedDateTime? {
     val dateCreation = this.createdDate
     val nbDaysBeforeDelivery = this.shippingDetails?.totalDeliveryTime
@@ -50,14 +39,11 @@ fun OrderPlacedV2Created.isDataAvailableToShowDateIndicative(): Boolean {
     return this.shippingDetails?.totalDeliveryTime != 0
 }
 
-fun OrderPlacedV2Created.toProductList(): List<ProductDisplayForRecyclerViewMkp> =
-    items.map { it.toProduct() }
-
 fun OrderPlacedV2Created.Item.toProduct(): ProductDisplayForRecyclerViewMkp {
     return ProductDisplayForRecyclerViewMkp(
         description = decorateLabel,
         imageUrl = picture,
-        quantityLabel = getQuantityLabel(),
+        quantityLabel = quantity.toString(),
         currency = currency,
         quantityIncrementCount = quantity,
         status = status,
@@ -65,10 +51,6 @@ fun OrderPlacedV2Created.Item.toProduct(): ProductDisplayForRecyclerViewMkp {
         totalInitialPriceLabel = this.price,
         totalPriceLabel = this.price
     )
-}
-
-fun OrderPlacedV2Created.shouldShowCustomerName(): Boolean {
-    return this.shippingDetails?.shippingTypeEnum != ShippingTypeEnum.RETPDV
 }
 
 fun OrderPlacedV2Created.Item.toCartProduct(seller: Vendeur): Product {
@@ -141,10 +123,6 @@ fun OrderPlacedV2Created.Item.toCartProduct(seller: Vendeur): Product {
     )
 }
 
-fun OrderPlacedV2Created.Item.getQuantityLabel(): String {
-    return quantity.toString()
-}
-
 val OrderPlacedV2Created.Item.decorateLabel: CharSequence
     get() = decorateLabel(label, brandName)
 
@@ -172,18 +150,6 @@ fun OrderPlacedV2Created.whichIconForStatus(): Int = when (this.status) {
     CANCELED, REFUSED, ABORTED -> R.drawable.ic_order_cancelled
     INCIDENT_OPEN, CONTACT_STORE -> R.drawable.ic_alerte
     UNKNOWN -> R.drawable.ic_commande_enregistree
-}
-
-fun OrderPlacedV2Created.getIfShouldShowDeliveryFees(): Boolean {
-    return this.shippingDetails?.price != null
-}
-
-fun OrderPlacedV2Created.getWhereToDeliver(): String {
-    val detailsShipping = this.shippingDetails
-    if (detailsShipping != null) {
-        return detailsShipping.label
-    }
-    return ""
 }
 
 fun OrderPlacedV2Created.getCustomerName(): String {

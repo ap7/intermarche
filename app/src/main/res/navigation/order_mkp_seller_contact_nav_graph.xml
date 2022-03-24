@@ -6,7 +6,7 @@
 
     <fragment
         android:id="@+id/mkp_seller_contact_list_discussion_fragment"
-        android:name="com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactDiscussionsListFragment">
+        android:name="com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactDiscussionsListFragment">
         <argument
             android:name="orderId"
             app:argType="string" />
@@ -26,7 +26,7 @@
 
     <fragment
         android:id="@+id/mkp_seller_contact_form_fragment"
-        android:name="com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactFormFragment">
+        android:name="com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactFormFragment">
         <argument
             android:name="orderId"
             app:argType="string" />
@@ -53,7 +53,7 @@
 
     <fragment
         android:id="@+id/mkp_seller_contact_discussion_detail"
-        android:name="com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactDiscussionDetailFragment">
+        android:name="com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactDiscussionDetailFragment">
         <argument
             android:name="orderId"
             app:argType="string" />

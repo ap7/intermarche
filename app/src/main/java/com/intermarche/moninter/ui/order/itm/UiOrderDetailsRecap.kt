@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.order
+package com.intermarche.moninter.ui.order.itm
 
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.fullAddress

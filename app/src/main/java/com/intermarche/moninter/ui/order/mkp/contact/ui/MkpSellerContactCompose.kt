@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.marketplace.contact.ui
+package com.intermarche.moninter.ui.order.mkp.contact.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column

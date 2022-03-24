@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.order
+package com.intermarche.moninter.ui.order.itm
 
 import android.text.Spannable
 import androidx.recyclerview.widget.DividerItemDecoration
@@ -27,24 +27,21 @@ import com.intermarche.moninter.ui.shared.widget.Binder
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.ui.widget.LoadingButton
-import com.intermarche.moninter.utils.capitalize
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 import java.util.Currency
 import java.util.Locale
-import org.threeten.bp.format.DateTimeFormatter
 
 class OrderViewManager(
     private val view: RecyclerView,
     private val isEcommerceAvailable: Boolean,
     onCancelOrderClicked: (orderNumber: String) -> Unit,
-    onAddReminderClicked: (order: OrderPlaced) -> Unit,
-    onDisplayInvoiceClicked: (invoiceUrl: String) -> Unit,
     onRelaunchButtonClicked: (order: OrderPlaced) -> Unit
 ) {
 
+    var orderPlaced: OrderPlaced? = null
     private val orderAdapter by unsafeLazy {
         ArrayAdapter<Item>(
             MixedDelegate(
@@ -56,8 +53,6 @@ class OrderViewManager(
                         view,
                         isEcommerceAvailable,
                         onCancelOrderClicked,
-                        onAddReminderClicked,
-                        onDisplayInvoiceClicked,
                         onRelaunchButtonClicked
                     )
                 },
@@ -85,6 +80,7 @@ class OrderViewManager(
     }
 
     fun setData(order: OrderPlaced, remoteOrderStatusConfig: RemoteOrderStatusConfig?) {
+        orderPlaced = order
         val resources = AndroidResources(view.context)
         val itemList = mutableListOf<Item>(
             order.toUiOrderDetailsRecap(
@@ -175,11 +171,6 @@ internal val OrderPlaced.canDisplayInvoice: Boolean
 
 internal val OrderPlaced.canDisplayRelaunchOrder: Boolean
     get() = status in listOf(Status.DELIVERED, Status.DENIED, Status.CANCELED, Status.CONTACT_STORE)
-
-private fun dateTimeFormatter(at: String) = DateTimeFormatter.ofPattern("dd/MM '$at' HH:mm")
-internal fun OrderPlaced.toCreationDateTimeLabel(locale: Locale = countryLocale, at: String): String {
-    return creationDateTime.format(dateTimeFormatter(at).withLocale(locale)).capitalize()
-}
 
 fun OrderPlaced.Item.getQuantityLabel(locale: Locale): String = when (type) {
     Product.ProductType.PVI -> formatQuantity(

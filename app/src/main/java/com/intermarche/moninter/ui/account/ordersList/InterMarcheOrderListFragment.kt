@@ -17,8 +17,8 @@ import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModel
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
-import com.intermarche.moninter.ui.order.OrderDetailActivity
-import com.intermarche.moninter.ui.order.OrderDetailActivity.Companion.REFRESH_ITM_ORDERS_LIST
+import com.intermarche.moninter.ui.order.itm.OrderDetailActivity
+import com.intermarche.moninter.ui.order.itm.OrderDetailActivity.Companion.REFRESH_ITM_ORDERS_LIST
 import com.intermarche.moninter.utils.SnackbarType.ERROR
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel

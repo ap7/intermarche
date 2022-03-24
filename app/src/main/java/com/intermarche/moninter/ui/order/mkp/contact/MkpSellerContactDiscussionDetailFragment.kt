@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.marketplace.contact
+package com.intermarche.moninter.ui.order.mkp.contact
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -11,9 +11,9 @@ import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseFragment
-import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactDiscussionDetailFragmentDirections.Companion.fromDiscussionDetailToSendMessage
-import com.intermarche.moninter.ui.marketplace.contact.ui.MkpMessageContentCompose
-import com.intermarche.moninter.ui.marketplace.contact.ui.MkpSellerContactCompose
+import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactDiscussionDetailFragmentDirections.Companion.fromDiscussionDetailToSendMessage
+import com.intermarche.moninter.ui.order.mkp.contact.ui.MkpMessageContentCompose
+import com.intermarche.moninter.ui.order.mkp.contact.ui.MkpSellerContactCompose
 import com.intermarche.moninter.ui.shared.composable.ErrorState
 import com.intermarche.moninter.ui.shared.composable.Loader
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme

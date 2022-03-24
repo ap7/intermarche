@@ -1,7 +1,7 @@
 package com.intermarche.moninter.di.marketplace
 
-import com.intermarche.moninter.ui.marketplace.contact.ui.MkpSellerContactUiMapper
-import com.intermarche.moninter.ui.marketplace.contact.ui.MkpSellerContactUiMapperImpl
+import com.intermarche.moninter.ui.order.mkp.contact.ui.MkpSellerContactUiMapper
+import com.intermarche.moninter.ui.order.mkp.contact.ui.MkpSellerContactUiMapperImpl
 import dagger.Binds
 import dagger.Module
 

@@ -13,9 +13,9 @@ import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.databinding.FragmentAccountOrderdsListWithMarketPlaceBinding
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
-import com.intermarche.moninter.ui.marketplace.MkpOrderDetailActivityResultContract
-import com.intermarche.moninter.ui.marketplace.MkpOrderDetailResult.OrderCanceled
-import com.intermarche.moninter.ui.marketplace.MkpOrderDetailResult.SynchroniseCart
+import com.intermarche.moninter.ui.order.mkp.MkpOrderDetailActivityResultContract
+import com.intermarche.moninter.ui.order.mkp.MkpOrderDetailResult.OrderCanceled
+import com.intermarche.moninter.ui.order.mkp.MkpOrderDetailResult.SynchroniseCart
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.displaySnackbar

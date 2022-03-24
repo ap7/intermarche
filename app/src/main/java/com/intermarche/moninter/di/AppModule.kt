@@ -202,13 +202,13 @@ import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewMod
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModelFactory
 import com.intermarche.moninter.ui.home.v2.HomeUniversesViewModel
-import com.intermarche.moninter.ui.marketplace.MKPOrderDetailViewModelFactoryBuilder
-import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactFormViewModelFactory
 import com.intermarche.moninter.ui.mobileLanding.MobileLandingViewModelFactory
 import com.intermarche.moninter.ui.notification.NotificationCenterViewModelFactory
 import com.intermarche.moninter.ui.offers.CustomOffersViewModelFactory
 import com.intermarche.moninter.ui.onboarding.OnboardingViewModel
-import com.intermarche.moninter.ui.order.OrderDetailViewModel
+import com.intermarche.moninter.ui.order.itm.OrderDetailViewModel
+import com.intermarche.moninter.ui.order.mkp.MKPOrderDetailViewModelFactoryBuilder
+import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactFormViewModelFactory
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModelFactory
 import com.intermarche.moninter.ui.product.GaugeExplanationViewModelFactory
 import com.intermarche.moninter.ui.product.InnitExplanationViewModelFactory

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.marketplace
+package com.intermarche.moninter.ui.order.mkp
 
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R

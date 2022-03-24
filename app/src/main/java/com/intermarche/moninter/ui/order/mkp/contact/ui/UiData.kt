@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.marketplace.contact.ui
+package com.intermarche.moninter.ui.order.mkp.contact.ui
 
 data class UiMessage(
     val id: String,

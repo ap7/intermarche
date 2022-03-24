@@ -15,7 +15,7 @@ import com.intermarche.moninter.domain.order.OrderPlacedV2MinimInfo
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.RemoteOrderStatusConfig
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.getRemoteMkpOrderColor
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.marketplace.isDataAvailableToShowDateIndicative
+import com.intermarche.moninter.ui.order.mkp.isDataAvailableToShowDateIndicative
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 

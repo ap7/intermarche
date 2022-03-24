@@ -1,9 +1,10 @@
-package com.intermarche.moninter.ui.order
+package com.intermarche.moninter.ui.order.itm
 
 import android.app.Activity
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import android.widget.ProgressBar
 import androidx.compose.ui.platform.ComposeView
 import com.google.android.material.snackbar.Snackbar
@@ -57,8 +58,6 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
             rootView.findViewById(R.id.order_details_list),
             isEcomAvailable,
             this::showCancellationDialog,
-            this::addReminder,
-            this::displayInvoice,
             this::showOrderDialog
         )
     }
@@ -166,8 +165,27 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
             }, { showCancellationFailedSnackBar() })
     }
 
-    private fun addReminder(order: OrderPlaced) {
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        viewModel.state.observe(this, {
+            (it as? State.Success)?.data?.let { orderPlaced ->
+                menuInflater.inflate(R.menu.itm_order_detail_menu, menu)
+                val reminderMenuItem = menu.findItem(R.id.itm_order_detail_menu_calendar)
+                reminderMenuItem.isVisible = orderPlaced.canHaveReminder
+            }
+        })
+        return super.onCreateOptionsMenu(menu)
+    }
 
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == R.id.itm_order_detail_menu_calendar) {
+            viewManager.orderPlaced?.let {
+                addReminder(it)
+            }
+        }
+        return super.onOptionsItemSelected(item)
+    }
+
+    private fun addReminder(order: OrderPlaced) {
         addEventToCalendar(
             title = getString(R.string.order_reminder_event_title),
             startDate = order.pickupTimeSlot.start,
@@ -195,11 +213,11 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
         )
     }
 
-    private fun displayInvoice(invoiceUrl: String) {
+    /*private fun displayInvoice(invoiceUrl: String) {
         val browserIntent = Intent(Intent.ACTION_VIEW)
         browserIntent.setDataAndType(Uri.parse(invoiceUrl), "application/pdf")
         startActivity(browserIntent)
-    }
+    }*/
 
     private fun showFullScreen() = orderId?.let {
         goTo(OrderBarcodeActivity.createIntent(this, it))

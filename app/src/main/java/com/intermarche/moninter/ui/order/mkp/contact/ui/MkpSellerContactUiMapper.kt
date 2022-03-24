@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.marketplace.contact.ui
+package com.intermarche.moninter.ui.order.mkp.contact.ui
 
 import android.content.Context
 import androidx.annotation.WorkerThread

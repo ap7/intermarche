@@ -7,6 +7,8 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.ui.order.itm.UiOrderDetailsRecap
+import com.intermarche.moninter.ui.order.itm.toUiOrderDetailsRecap
 import com.intermarche.moninter.utils.mock
 import java.util.Locale
 import org.junit.Before
@@ -54,14 +56,6 @@ class OrderViewManagerTest {
         )
 
         Truth.assertThat(order.toUiOrderDetailsRecap(resources, defaultLocale)).isEqualTo(expected)
-    }
-
-    @Test
-    fun should_format_creation_date_time_label() {
-        val order = data.domain.orders[0]
-        val expected = "04/03 à 10:30"
-
-        Truth.assertThat(order.toCreationDateTimeLabel(defaultLocale, "à")).isEqualTo(expected)
     }
 
     @Test

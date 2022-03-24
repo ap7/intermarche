@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.marketplace.contact
+package com.intermarche.moninter.ui.order.mkp.contact
 
 import android.content.Context
 import android.os.Bundle

@@ -1,12 +1,12 @@
-package com.intermarche.moninter.ui.marketplace
+package com.intermarche.moninter.ui.order.mkp
 
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import androidx.activity.result.contract.ActivityResultContract
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
-import com.intermarche.moninter.ui.marketplace.MkpOrderDetailResult.OrderCanceled
-import com.intermarche.moninter.ui.marketplace.MkpOrderDetailResult.SynchroniseCart
+import com.intermarche.moninter.ui.order.mkp.MkpOrderDetailResult.OrderCanceled
+import com.intermarche.moninter.ui.order.mkp.MkpOrderDetailResult.SynchroniseCart
 
 sealed class MkpOrderDetailResult {
     object SynchroniseCart : MkpOrderDetailResult()

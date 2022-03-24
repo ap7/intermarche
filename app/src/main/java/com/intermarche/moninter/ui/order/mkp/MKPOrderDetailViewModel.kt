@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.marketplace
+package com.intermarche.moninter.ui.order.mkp
 
 import android.content.Context
 import android.widget.TextView
@@ -21,6 +21,7 @@ import com.intermarche.moninter.core.shouldShowDateIndicative
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
+import com.intermarche.moninter.domain.cart.ShippingTypeEnum
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.order.ORDER_STATUS.PENDING
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
@@ -28,9 +29,9 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.ObservableString
-import com.intermarche.moninter.ui.marketplace.TypeEventMKPOrderDetail.AskToCancelMkpOrder
-import com.intermarche.moninter.ui.marketplace.TypeEventMKPOrderDetail.CancelMkpOrderFail
-import com.intermarche.moninter.ui.marketplace.TypeEventMKPOrderDetail.CancelMkpOrderSuccess
+import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.AskToCancelMkpOrder
+import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.CancelMkpOrderFail
+import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.CancelMkpOrderSuccess
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.DateFormatter
@@ -89,9 +90,7 @@ class MKPOrderDetailViewModel(
     private fun initPackages() {
         listItemsBoughtMKP.apply {
             addAll(
-                order.toProductList().map {
-                    MKPOrderItemViewHolder(it)
-                }
+                order.items.map { MKPOrderItemViewHolder(it.toProduct()) }
             )
         }
 
@@ -117,7 +116,7 @@ class MKPOrderDetailViewModel(
 
     val statusOrderMkp = order.toOriginalStringFr()
 
-    val whereToDeliver = order.getWhereToDeliver()
+    val whereToDeliver = order.shippingDetails?.label ?: ""
 
     val customerName = order.getCustomerName()
 
@@ -125,20 +124,22 @@ class MKPOrderDetailViewModel(
 
     val sellerName = order.seller.name
 
-    val shouldShowDeliveryFees = order.getIfShouldShowDeliveryFees()
+    val shouldShowDeliveryFees = order.shippingDetails?.price != null
 
     val colorBackgroundTop = order.status.color
 
     val dateParcelPrevision = order.toDatePrevision()
 
-    val shouldShowUserName = order.shouldShowCustomerName()
+    val shouldShowUserName = order.shippingDetails?.shippingTypeEnum != ShippingTypeEnum.RETPDV
 
     val shouldShowDateIndicative =
         order.status.shouldShowDateIndicative() && order.isDataAvailableToShowDateIndicative()
 
     val whichIconStatus = order.whichIconForStatus()
 
-    var urlTrackingForParcel: ObservableString = ObservableString(order.getUrlForParcel())
+    var urlTrackingForParcel: ObservableString = ObservableString(
+        order.shippingDetails?.urlTracking ?: ""
+    )
 
     var titleWhereToDeliverSection = order.getTitleForWhereToDeliver()
 
@@ -159,11 +160,6 @@ class MKPOrderDetailViewModel(
             order.id,
             order.seller.id
         )
-    }
-
-    fun openWebForParcelUrl() {
-        _onEvent.value =
-            TypeEventMKPOrderDetail.AskToDisplayParcelForOrder(urlTrackingForParcel.get())
     }
 
     fun makeTheSameOrderAgain() {
@@ -238,7 +234,6 @@ fun getDeliveryFees(txtView: TextView, order: OrderPlacedV2Created) {
 }
 
 sealed class TypeEventMKPOrderDetail {
-    class AskToDisplayParcelForOrder(val url: String) : TypeEventMKPOrderDetail()
     object AskToMakeTheSameOrderAgain : TypeEventMKPOrderDetail()
     object AskToCancelMkpOrder : TypeEventMKPOrderDetail()
     object CancelMkpOrderFail : TypeEventMKPOrderDetail()

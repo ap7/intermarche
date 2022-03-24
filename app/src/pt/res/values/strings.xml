@@ -600,7 +600,7 @@
     <string name="nav_bar_store">Loja</string>
 
     <!-- Orders -->
-    <string name="order_reminder_add_event">Guardar no meu calendário</string>
+    <string name="order_reminder_add_event">T_Ajouter au calendrier</string>
     <string name="order_reminder_event_title">Encomenda Drive Intermarché</string>
     <string name="order_display_invoice">Ver a fatura</string>
 
@@ -2536,7 +2536,7 @@
     <string name="mkp_detail_title_two_section">Morada de entrega</string>
     <string name="mkp_detail_title_three_section">Pagamento online</string>
     <string name="mkp_detail_title_four_section">Vendida e enviada por</string>
-    <string name="mkp_detail_follow_parcel">Seguir este volume</string>
+    <string name="mkp_detail_follow_parcel">T_Suivi colis</string>
     <string name="mkp_detail_delivery_fees">Dos quais taxa de entrega %1$s</string>
     <string name="mkp_detail_delivery_fees_free">Dos quais taxa de entrega gratuita</string>
     <string name="mkp_detail_status_item">Estado:</string>
@@ -2598,7 +2598,7 @@
     <string name="quick_shopping_list_empty_create">Criar uma lista</string>
 
     <string name="order_mkp_contact_seller_message_me">T_Moi</string>
-    <string name="order_mkp_detail_contact_seller">T_Contacter</string>
+    <string name="order_mkp_detail_contact_seller">T_Contacter vendeur</string>
     <string name="order_mkp_contact_seller_discussion_date_prefix">T_Dernier message le:</string>
     <string name="order_mkp_contact_seller_subject_prefix">T_Objet :</string>
     <string name="order_mkp_contact_seller_new_message">T_Nouveau message</string>

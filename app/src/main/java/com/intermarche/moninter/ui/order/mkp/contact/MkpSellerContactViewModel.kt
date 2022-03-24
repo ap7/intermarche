@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.marketplace.contact
+package com.intermarche.moninter.ui.order.mkp.contact
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -8,8 +8,8 @@ import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.order.marketplace.MkpSellerContactUseCases
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.loading
-import com.intermarche.moninter.ui.marketplace.contact.ui.MkpSellerContactUiMapper
-import com.intermarche.moninter.ui.marketplace.contact.ui.UiMkpSellerScreen
+import com.intermarche.moninter.ui.order.mkp.contact.ui.MkpSellerContactUiMapper
+import com.intermarche.moninter.ui.order.mkp.contact.ui.UiMkpSellerScreen
 import com.intermarche.moninter.ui.toState
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory

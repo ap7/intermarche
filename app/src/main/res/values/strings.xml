@@ -640,7 +640,7 @@
     <string name="nav_bar_store">Magasin</string>
 
     <!-- Orders -->
-    <string name="order_reminder_add_event">Enregistrer dans mon agenda</string>
+    <string name="order_reminder_add_event">Ajouter au calendrier</string>
     <string name="order_reminder_event_title">Commande Drive Intermarché</string>
     <string name="order_display_invoice">Voir la facture</string>
 
@@ -2661,7 +2661,7 @@
     <string name="mkp_detail_title_two_section">Adresse de livraison</string>
     <string name="mkp_detail_title_three_section">Paiement en ligne</string>
     <string name="mkp_detail_title_four_section">Vendue et expédiée par</string>
-    <string name="mkp_detail_follow_parcel">Suivre ce colis</string>
+    <string name="mkp_detail_follow_parcel">Suivi colis</string>
     <string name="mkp_detail_delivery_fees">Dont frais de livraison %1$s</string>
     <string name="mkp_detail_delivery_fees_free">Dont frais de livraison gratuits</string>
     <string name="mkp_detail_status_item">État :</string>
@@ -2727,7 +2727,7 @@
 
     <string name="description_label">Label certifiant qu\'un produit est issu de l\'agriculture biologique telle que pratiquée sur le territoire européen. Ce nouveau label a été sélectionné par les européens à l\'issue d\'un vote public. Il s\'applique à tous les produits biologiques de l\'Union Européenne depuis juillet 2010.</string>
     <string name="order_mkp_contact_seller_message_me">Moi</string>
-    <string name="order_mkp_detail_contact_seller">Contacter</string>
+    <string name="order_mkp_detail_contact_seller">Contacter vendeur</string>
     <string name="order_mkp_contact_seller_discussion_date_prefix">Dernier message le:</string>
     <string name="order_mkp_contact_seller_subject_prefix">Objet :</string>
     <string name="order_mkp_contact_seller_new_message">Nouveau message</string>

@@ -18,21 +18,6 @@
                 android:layout_height="match_parent"
                 android:layout_width="match_parent">
 
-
-                <Button
-                    style="@style/AppTheme.Button"
-                    android:id="@+id/order_details_display_invoice"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/value_16dp"
-                    android:layout_marginStart="@dimen/value_16dp"
-                    android:layout_width="0dp"
-                    android:text="@string/order_display_invoice"
-                    android:visibility="gone"
-                    app:layout_constraintEnd_toEndOf="@id/guideline_right"
-                    app:layout_constraintStart_toStartOf="@id/guideline_left"
-                    app:layout_constraintTop_toBottomOf="@id/order_detail_seller_name"
-                    tools:visibility="gone" />
-
                 <Button
                     style="@style/AppTheme.Button"
                     visible="@{!viewModel.canCancelOrder}"
@@ -48,6 +33,36 @@
                     app:layout_constraintStart_toStartOf="@id/guideline_left"
                     app:layout_constraintTop_toBottomOf="@id/order_detail_seller_name"
                     tools:visibility="visible" />
+
+                <com.intermarche.moninter.ui.widget.LoadingButton
+                    loading="@{viewModel.isCancelOrderInProgress}"
+                    visible="@{viewModel.canCancelOrder}"
+                    android:onClick="@{()->viewModel.askCancelOrderConfirmation()}"
+                    android:id="@+id/order_details_cancel_button"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/value_16dp"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_marginTop="@dimen/value_16dp"
+                    android:layout_width="0dp"
+                    android:text="@string/order_details_mkp_cancel_button"
+                    app:layout_constraintEnd_toEndOf="@id/guideline_right"
+                    app:layout_constraintStart_toStartOf="@id/guideline_left"
+                    app:layout_constraintTop_toBottomOf="@id/order_details_relaunch_order"
+                    tools:visibility="visible" />
+
+                <Button
+                    android:id="@+id/order_detail_contact_seller"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    style="@style/AppTheme.Button.Borderless"
+                    android:onClick="@{()->viewModel.openSellerContact()}"
+                    app:visible="@{viewModel.canContactSeller}"
+                    android:layout_marginEnd="@dimen/value_16dp"
+                    android:text="@string/order_mkp_detail_contact_seller"
+                    app:layout_constraintEnd_toEndOf="@id/guideline_right"
+                    app:layout_constraintStart_toEndOf="@id/order_detail_seller_ic"
+                    app:layout_constraintTop_toBottomOf="@id/primary_actions_bottom_barrier"
+                    android:visibility="visible"/>
 
                 <!-- ORDER DELIVERY SLOT / ACCESS MODE -->
                 <ImageView
@@ -139,19 +154,6 @@
                     app:layout_constraintStart_toEndOf="@id/order_detail_access_mode_img"
                     app:layout_constraintTop_toBottomOf="@id/order_detail_status2" />
 
-                <TextView
-                    style="@style/AppTheme.TextAppearance.Red"
-                    visible="@{TextUtils.isEmpty(viewModel.urlTrackingForParcel) ? false : true}"
-                    android:id="@+id/order_delivery_follow"
-                    android:layout_height="wrap_content"
-                    android:layout_width="0dp"
-                    android:onClick="@{()->viewModel.openWebForParcelUrl()}"
-                    android:text="@string/mkp_detail_follow_parcel"
-                    android:textAlignment="viewEnd"
-                    app:layout_constraintHorizontal_chainStyle="spread"
-                    app:layout_constraintRight_toRightOf="@id/order_detail_slot"
-                    app:layout_constraintTop_toBottomOf="@id/order_detail_slot" />
-
                 <!-- ORDER PAYMENT -->
 
                 <TextView
@@ -160,7 +162,7 @@
                     android:layout_width="0dp"
                     android:text="@{viewModel.whereToDeliver}"
                     android:textAlignment="viewStart"
-                    app:layout_constraintEnd_toStartOf="@id/order_delivery_follow"
+                    app:layout_constraintEnd_toEndOf="@id/order_detail_slot"
                     app:layout_constraintHorizontal_chainStyle="spread"
                     app:layout_constraintStart_toStartOf="@+id/order_detail_slot"
                     app:layout_constraintTop_toBottomOf="@id/order_detail_slot" />
@@ -249,17 +251,6 @@
                     app:layout_constraintEnd_toEndOf="@id/guideline_right"
                     app:layout_constraintStart_toEndOf="@id/order_detail_seller_ic"
                     app:layout_constraintTop_toBottomOf="@+id/order_detail_cart_delivery_fee" />
-                <Button
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    style="@style/AppTheme.Button.Borderless"
-                    app:layout_constraintTop_toTopOf="@+id/order_detail_seller"
-                    app:layout_constraintBottom_toBottomOf="@+id/order_detail_seller_name"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    android:onClick="@{()->viewModel.openSellerContact()}"
-                    app:visible="@{viewModel.canContactSeller}"
-                    android:layout_marginEnd="@dimen/value_16dp"
-                    android:text="@string/order_mkp_detail_contact_seller"/>
 
                 <!-- relaunch order -->
                 <TextView
@@ -276,6 +267,13 @@
 
                 <androidx.constraintlayout.widget.Barrier
                     android:id="@+id/order_detail_barrier"
+                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    app:barrierDirection="bottom"
+                    app:constraint_referenced_ids="order_details_cancel_button,order_details_relaunch_order, order_detail_contact_seller" />
+
+                <androidx.constraintlayout.widget.Barrier
+                    android:id="@+id/primary_actions_bottom_barrier"
                     android:layout_height="wrap_content"
                     android:layout_width="wrap_content"
                     app:barrierDirection="bottom"
@@ -318,23 +316,6 @@
                     android:layout_width="match_parent"
                     app:layout_constraintStart_toStartOf="@id/guideline_left"
                     app:layout_constraintTop_toBottomOf="@id/order_detail_barrier" />
-
-                <com.intermarche.moninter.ui.widget.LoadingButton
-                    style="@style/AppTheme.Button.Loading.Borderless"
-                    loading="@{viewModel.isCancelOrderInProgress}"
-                    visible="@{viewModel.canCancelOrder}"
-                    android:onClick="@{()->viewModel.askCancelOrderConfirmation()}"
-                    android:id="@+id/order_details_cancel_button"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/value_16dp"
-                    android:layout_marginStart="@dimen/value_16dp"
-                    android:layout_marginTop="@dimen/value_16dp"
-                    android:layout_width="0dp"
-                    android:text="@string/order_details_mkp_cancel_button"
-                    app:layout_constraintEnd_toEndOf="@id/guideline_right"
-                    app:layout_constraintStart_toStartOf="@id/guideline_left"
-                    app:layout_constraintTop_toBottomOf="@id/order_details_relaunch_order"
-                    tools:visibility="visible" />
             </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.core.widget.NestedScrollView>
 
@@ -366,7 +347,7 @@
 
         <variable
             name="viewModel"
-            type="com.intermarche.moninter.ui.marketplace.MKPOrderDetailViewModel" />
+            type="com.intermarche.moninter.ui.order.mkp.MKPOrderDetailViewModel" />
 
     </data>
 

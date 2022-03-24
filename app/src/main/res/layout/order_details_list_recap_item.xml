@@ -165,38 +165,6 @@
         app:layout_constraintTop_toBottomOf="@id/order_detail_cart_payment"
         tools:text="17 articles - 101,89 €" />
 
-    <!-- CALENDAR EVENT -->
-
-    <Button
-        android:id="@+id/order_details_add_reminder_button"
-        style="@style/AppTheme.Button"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="@dimen/value_16dp"
-        android:layout_marginStart="@dimen/value_16dp"
-        android:layout_marginTop="@dimen/value_16dp"
-        android:text="@string/order_reminder_add_event"
-        app:layout_constraintEnd_toEndOf="@id/guideline_right"
-        app:layout_constraintStart_toStartOf="@id/guideline_left"
-        app:layout_constraintTop_toBottomOf="@id/order_detail_cart_recap"
-        tools:visibility="visible" />
-
-    <!-- CALENDAR EVENT -->
-
-    <Button
-        android:id="@+id/order_details_display_invoice"
-        style="@style/AppTheme.Button"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="@dimen/value_16dp"
-        android:layout_marginStart="@dimen/value_16dp"
-        android:text="@string/order_display_invoice"
-        android:visibility="gone"
-        app:layout_constraintEnd_toEndOf="@id/guideline_right"
-        app:layout_constraintStart_toStartOf="@id/guideline_left"
-        app:layout_constraintTop_toBottomOf="@id/order_details_add_reminder_button"
-        tools:visibility="gone" />
-
     <!-- relaunch order -->
     <Button
         android:id="@+id/order_details_relaunch_order"
@@ -210,22 +178,20 @@
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="@id/guideline_right"
         app:layout_constraintStart_toStartOf="@id/guideline_left"
-        app:layout_constraintTop_toBottomOf="@id/order_details_add_reminder_button"
-        tools:visibility="visible" />
-    <!-- relaunch order -->
+        app:layout_constraintTop_toBottomOf="@id/order_detail_cart_recap" />
 
     <!-- CANCELING ORDER -->
 
     <com.intermarche.moninter.ui.widget.LoadingButton
         android:id="@+id/order_details_cancel_button"
-        style="@style/AppTheme.Button.Loading.Borderless"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/value_16dp"
         android:text="@string/order_details_cancel_button"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/order_details_add_reminder_button"
-        tools:visibility="gone" />
+        app:layout_constraintEnd_toEndOf="@id/guideline_right"
+        app:layout_constraintStart_toStartOf="@id/guideline_left"
+        app:layout_constraintTop_toBottomOf="@id/order_detail_cart_recap"
+        android:visibility="gone"/>
 
     <androidx.constraintlayout.widget.Group
         android:id="@+id/order_details_non_cancellable_group"
@@ -250,7 +216,7 @@
         android:text="@string/order_details_non_cancelable_title"
         app:layout_constraintEnd_toEndOf="@id/order_details_non_cancellable_group"
         app:layout_constraintStart_toStartOf="@id/order_details_non_cancellable_group"
-        app:layout_constraintTop_toBottomOf="@id/order_details_relaunch_order" />
+        app:layout_constraintTop_toBottomOf="@id/primary_actions_bottom_barrier" />
 
     <TextView
         android:id="@+id/order_details_non_cancellable_msg"
@@ -279,6 +245,13 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         app:layout_constraintGuide_end="@dimen/value_16dp" />
+
+    <androidx.constraintlayout.widget.Barrier
+        android:id="@+id/primary_actions_bottom_barrier"
+        android:layout_height="wrap_content"
+        android:layout_width="wrap_content"
+        app:barrierDirection="bottom"
+        app:constraint_referenced_ids="order_details_cancel_button,order_details_relaunch_order" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

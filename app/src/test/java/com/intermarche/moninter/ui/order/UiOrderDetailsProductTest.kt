@@ -14,6 +14,10 @@ import com.intermarche.moninter.domain.product.Discount
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.order.itm.decorateLabel
+import com.intermarche.moninter.ui.order.itm.decoratePriceBeforeDiscount
+import com.intermarche.moninter.ui.order.itm.decorateTotalPrice
+import com.intermarche.moninter.ui.order.itm.getQuantityLabel
 import com.intermarche.moninter.ui.product.Data as ProductData
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock

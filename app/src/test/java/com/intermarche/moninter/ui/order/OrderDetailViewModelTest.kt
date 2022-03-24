@@ -4,6 +4,7 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.order.ItmOrdersUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.ui.order.itm.OrderDetailViewModel
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock

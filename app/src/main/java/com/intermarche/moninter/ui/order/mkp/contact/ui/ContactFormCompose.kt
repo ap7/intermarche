@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.marketplace.contact.ui
+package com.intermarche.moninter.ui.order.mkp.contact.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,11 +23,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactFormFragment.Companion.MESSAGE_MAX_LENGTH
-import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactFormFragment.Companion.MESSAGE_SUBJECT_MIN_LENGTH
-import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactFormFragment.Companion.SUBJECT_MAX_LENGTH
-import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactFormViewModel
-import com.intermarche.moninter.ui.marketplace.contact.MkpSellerContactFormViewModel.ContactFormAction
+import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactFormFragment.Companion.MESSAGE_MAX_LENGTH
+import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactFormFragment.Companion.MESSAGE_SUBJECT_MIN_LENGTH
+import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactFormFragment.Companion.SUBJECT_MAX_LENGTH
+import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactFormViewModel
+import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactFormViewModel.ContactFormAction
 import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.Loader
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme

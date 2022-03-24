@@ -145,6 +145,11 @@ open class BaseViewModelProductList(
                         .toObservable()
                         .subscribeOn(ItmSchedulers.io())
                         .map {
+                            tagManager.tagProductList(
+                                it.products,
+                                lastProductList.totalPageCount,
+                                shoppingCart
+                            )
                             onProductListUpdated(it)
                         }
                         .doOnNext { productList -> lastProductList = productList }

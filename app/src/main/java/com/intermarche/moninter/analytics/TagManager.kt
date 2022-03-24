@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.os.Bundle
+import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
@@ -30,6 +31,7 @@ import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.CartType
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.CANCEL
@@ -65,6 +67,10 @@ import com.intermarche.moninter.utils.toJavaArrayList
 import com.usabilla.sdk.ubform.Usabilla
 import io.reactivex.Observable
 import kotlinx.coroutines.DelicateCoroutinesApi
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import timber.log.Timber
 
@@ -1133,10 +1139,9 @@ class TagManager(
             bundleArray.add(
                 product.toBundle(
                     newQuantity - oldQuantity,
-                    context = context,
-                    isInDetails = isInDetails,
-                    productNutrition = productNutrition,
                     index = searchProductData?.position,
+                    productNutrition = productNutrition,
+                    isInDetails = isInDetails,
                     keyword = searchProductData?.searchKeyword
                 )
             )
@@ -1178,9 +1183,8 @@ class TagManager(
         bundleArray.add(
             product.toBundle(
                 quantityToRemove,
-                context = context,
-                isInDetails = false,
-                productNutrition = null
+                productNutrition = null,
+                isInDetails = false
             )
         )
         updatePageProperties()
@@ -1265,9 +1269,8 @@ class TagManager(
             extraBundle = arrayListOf(
                 product.toBundle(
                     quantity,
-                    context = context,
-                    isInDetails = false,
-                    productNutrition = null
+                    productNutrition = null,
+                    isInDetails = false
                 )
             ),
             singleElement = true
@@ -1284,9 +1287,8 @@ class TagManager(
             extraBundle = arrayListOf(
                 product.toBundle(
                     quantity,
-                    context = context,
-                    isInDetails = true,
-                    productNutrition = productNutrition
+                    productNutrition = productNutrition,
+                    isInDetails = true
                 )
             ),
             singleElement = true
@@ -1302,9 +1304,8 @@ class TagManager(
             extraBundle = arrayListOf(
                 product.toBundle(
                     0,
-                    context = context,
-                    isInDetails = true,
-                    productNutrition = productNutrition
+                    productNutrition = productNutrition,
+                    isInDetails = true
                 )
             ),
             singleElement = true
@@ -1328,9 +1329,8 @@ class TagManager(
             extraBundle = items.map {
                 it.product.toBundle(
                     quantity = it.product.getQuantity(it.quantityIncrementCount),
-                    context = context,
-                    isInDetails = false,
-                    productNutrition = null
+                    productNutrition = null,
+                    isInDetails = false
                 )
             }.toJavaArrayList()
         )
@@ -1342,9 +1342,8 @@ class TagManager(
             extraBundle = items.map {
                 it.product.toBundle(
                     quantity = it.quantityIncrementCount,
-                    context = context,
-                    isInDetails = false,
-                    productNutrition = null
+                    productNutrition = null,
+                    isInDetails = false
                 )
             }.toJavaArrayList()
         )
@@ -1539,13 +1538,57 @@ class TagManager(
         tagScreenView(SCREEN_QUIT_FORM_MESSAGE)
     }
 
-// Account tags
+    // Account tags
     fun tagAccountProfileScreen() {
         tagScreenView(SCREEN_ACCOUNT_PROFILE)
     }
 
     fun tagAccountProfileModificationScreen() {
         tagScreenView(SCREEN_ACCOUNT_PROFILE_MODIFICATION)
+    }
+
+    @OptIn(DelicateCoroutinesApi::class)
+    fun tagProductList(
+        products: List<Product>,
+        firstIndex: Int = 1,
+        shoppingCart: ShoppingCart
+    ) {
+        GlobalScope.launch {
+            withContext(Dispatchers.IO) {
+                val eComBundle = Bundle()
+                eComBundle.putString(
+                    EVENT_LABEL_KEY,
+                    tagContext.getScreenVariable(PAGE_TYPE_KEY).toString()
+                )
+                eComBundle.putString(
+                    EVENT_ACTION_KEY,
+                    "product impression"
+                )
+                eComBundle.putString(
+                    EVENT_CATEGORY_KEY,
+                    "ecommerce"
+                )
+                eComBundle.putString(
+                    EVENT_SCREEN_KEY,
+                    tagContext.getScreenVariable(PAGE_NAME_KEY).toString()
+                )
+                eComBundle.putParcelableArray(
+                    FirebaseAnalytics.Param.ITEMS,
+                    products.mapIndexed { index, product ->
+                        product.toBundle(
+                            quantity = product.itemId?.let { itemId ->
+                                shoppingCart[itemId]?.quantityIncrementCount ?: 0
+                            } ?: 0,
+                            index = firstIndex + index + 1,
+                            keyword = tagContext.getSearchQuery(),
+                            isInDetails = false,
+                            productNutrition = null
+                        )
+                    }.toTypedArray()
+                )
+                fireBaseTagManager.sendEcomTag(EComTag(eComBundle, "view_item"))
+            }
+        }
     }
 
     companion object PDMData {
@@ -1602,6 +1645,7 @@ class TagManager(
         const val INTERACT_ALTERNATIVE_PRODUCTS_SECTION_EVENT = "interact_alternative_section"
         const val INTERACTION_CHECKOUT_NEXT = "interaction_checkout_next"
         const val INTERACTION_CHOOSE_PARTNER_CLICK = "interaction_choose_partner_click"
+
         // Contact seller
         private const val INTERACTION_CONTACT_SELLER = "interaction_contact_seller"
         private const val INTERACTION_CONTACT_SELLER_SEND_MESSAGE =
@@ -1611,6 +1655,7 @@ class TagManager(
             "screen_contact_seller_fetch_discussions_error"
         private const val SCREEN_SEND_MESSAGE_ERROR = "screen_contact_seller_send_message_error"
         private const val SCREEN_QUIT_FORM_MESSAGE = "screen_contact_seller_quit_form_message"
+
         // Account
         private const val SCREEN_ACCOUNT_PROFILE = "screen_account_profile"
         private const val SCREEN_ACCOUNT_PROFILE_MODIFICATION =

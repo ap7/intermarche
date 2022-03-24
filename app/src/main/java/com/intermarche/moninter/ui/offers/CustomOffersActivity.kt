@@ -6,9 +6,12 @@ import android.view.MenuItem
 import androidx.activity.viewModels
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.GenericActivityNocartComposeBinding
+import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
+import com.intermarche.moninter.ui.store.shop.view.ShopActivity
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
@@ -31,6 +34,15 @@ class CustomOffersActivity :
         when (it) {
             CustomOffersAction.ClickOffer -> {
                 Timber.d("Redirect in future US")
+            }
+            CustomOffersAction.SeePromotions -> {
+                goTo(
+                    ShopActivity.createIntent(
+                        this,
+                        PROMOTION_SHOP_ID,
+                        contextType = Type.ACCOUNT
+                    )
+                )
             }
         }
     }
@@ -59,4 +71,5 @@ class CustomOffersActivity :
 
 sealed class CustomOffersAction {
     object ClickOffer : CustomOffersAction()
+    object SeePromotions : CustomOffersAction()
 }

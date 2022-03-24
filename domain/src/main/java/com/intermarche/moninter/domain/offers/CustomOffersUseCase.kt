@@ -1,10 +1,16 @@
 package com.intermarche.moninter.domain.offers
 
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.store.eCommerceIsAvailable
+import com.intermarche.moninter.domain.store.user.StoreStatusException
+import com.intermarche.moninter.domain.store.user.UserStoresManager
+import kotlinx.coroutines.rx2.await
+import timber.log.Timber
 
 class CustomOffersUseCase(
     private val repo: CustomOffersRepository,
-    private val userProfile: UserProfile
+    private val userProfile: UserProfile,
+    private val storesManager: UserStoresManager
 ) {
 
     suspend fun getCustomOffers(userId: String, cardId: String): Result<CustomOfferResponse> {
@@ -13,5 +19,14 @@ class CustomOffersUseCase(
 
     suspend fun getAccountID(): String? {
         return userProfile.getAuthProfile()?.accountId
+    }
+
+    suspend fun isOnlineStore(): Boolean {
+        return try {
+            storesManager.getStoreOrError().await().eCommerceIsAvailable()
+        } catch (exception: StoreStatusException) {
+            Timber.e(exception)
+            false
+        }
     }
 }

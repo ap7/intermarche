@@ -44,8 +44,8 @@ class CustomOffersViewModel(
 
     private val compositeDisposable = CompositeDisposable()
 
-    private val _customOffers = MutableStateFlow<State<List<CustomOfferUIData>>>(loading())
-    val customOffers: StateFlow<State<List<CustomOfferUIData>>> = _customOffers
+    private val _customOffers = MutableStateFlow<State<CustomOffersUIData>>(loading())
+    val customOffers: StateFlow<State<CustomOffersUIData>> = _customOffers
 
     override fun onCleared() {
         super.onCleared()
@@ -55,6 +55,7 @@ class CustomOffersViewModel(
     fun getCustomOffersData() {
         viewModelScope.launch(backgroundDispatcher) {
             val loyalty = advantagesUseCase.getLoyaltyStatus().await()
+            val onlineStore = useCase.isOnlineStore()
 
             if (loyalty is LoyaltyStatus.Card) {
                 val userId = useCase.getAccountID()
@@ -74,8 +75,8 @@ class CustomOffersViewModel(
                                 offer.products.size
                             )
                         }
-                    }.getOrDefault(emptyList()).toState()
-                    _customOffers.value = listOffers
+                    }.getOrDefault(emptyList())
+                    _customOffers.value = CustomOffersUIData(onlineStore, listOffers).toState()
                 }
             }
         }
@@ -105,6 +106,11 @@ class CustomOffersViewModel(
         }
     }
 }
+
+data class CustomOffersUIData(
+    val onlineStore: Boolean = false,
+    val listOffers: List<CustomOfferUIData> = emptyList()
+)
 
 data class CustomOfferUIData(
     val image: String,

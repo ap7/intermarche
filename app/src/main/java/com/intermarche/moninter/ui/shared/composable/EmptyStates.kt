@@ -85,7 +85,7 @@ private fun EmptyStateView(
             painter = painterResource(id = imageRef),
             contentDescription = ""
         )
-        Spacer(modifier = Modifier.height(80.dp))
+        Spacer(modifier = Modifier.height(40.dp))
         Text(
             text = title,
             style = MaterialTheme.typography.h3,

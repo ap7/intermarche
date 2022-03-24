@@ -5,6 +5,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -37,6 +38,8 @@ import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.shared.composable.EmptyStateFromModel
+import com.intermarche.moninter.ui.shared.composable.EmptyStateModel
 import com.intermarche.moninter.ui.shared.composable.ItmColors.grey50
 import com.intermarche.moninter.ui.shared.composable.ItmColors.orange500
 import com.intermarche.moninter.ui.shared.composable.ItmColors.red500
@@ -65,33 +68,50 @@ fun CustomOffersScreen(
 
 @Composable
 fun CustomOffersList(
-    offers: List<CustomOfferUIData>,
+    offers: CustomOffersUIData,
     listenerCustomOffers: (action: CustomOffersAction) -> Unit
 ) {
-    LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(grey50)
-    ) {
-        item {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(white)
-                    .padding(vertical = 8.dp)
-            ) {
-                Text(
-                    text = stringResource(R.string.custom_offers_store_warning),
-                    fontFamily = opensansFont,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 12.sp,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth()
-                )
+    if (offers.listOffers.isNotEmpty()) {
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(grey50)
+                .padding(horizontal = 8.dp, vertical = 8.dp)
+        ) {
+            item {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(white)
+                        .padding(vertical = 8.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.custom_offers_store_warning),
+                        fontFamily = opensansFont,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 12.sp,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            }
+            items(offers.listOffers) { item ->
+                CustomOfferCell(item, listenerCustomOffers)
             }
         }
-        items(offers) { item ->
-            CustomOfferCell(item, listenerCustomOffers)
+    } else {
+        Box(modifier = Modifier.fillMaxSize()) {
+            val redirectWording =
+                if (offers.onlineStore) R.string.custom_offers_empty_cta_message else null
+            EmptyStateFromModel(
+                EmptyStateModel(
+                    title = R.string.custom_offers_empty_title,
+                    desc = R.string.custom_offers_empty_message,
+                    imageRef = R.drawable.ic_custom_offers_empty,
+                    primaryActionLabel = redirectWording,
+                    { listenerCustomOffers.invoke(CustomOffersAction.SeePromotions) }
+                )
+            )
         }
     }
 }

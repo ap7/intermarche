@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.cart
 
+import com.intermarche.moninter.domain.remoteParams.RemoteParamsRepository
 import com.intermarche.moninter.domain.store.Data
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
@@ -29,11 +30,16 @@ class FreeShippingConditionUseCaseTest {
     @Mock
     lateinit var storesManager: UserStoresManager
 
+    @Mock
+    lateinit var remoteParamsRepository: RemoteParamsRepository
+
     lateinit var useCase: FreeShippingConditionUseCase
 
     @Before
     fun setup() {
-        useCase = FreeShippingConditionUseCase(shoppingCart, storeRepository, storesManager)
+        useCase = FreeShippingConditionUseCase(
+            shoppingCart, storeRepository, storesManager, remoteParamsRepository
+        )
     }
 
     @Test
@@ -239,5 +245,34 @@ class FreeShippingConditionUseCaseTest {
 
         // Then
         assertFalse(res)
+    }
+
+    @Test
+    fun should_use_remote_param_for_threshold() = runBlockingTest {
+        // Given
+        given(remoteParamsRepository.getCartFreeDeliveryThresholdDiff()).willReturn(45.0)
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(Data.store)
+            )
+        )
+        given(storeRepository.getNextTimeSlot(eq(Data.store.id), eq(false))).willReturn(
+            Result.success(
+                listOf(
+                    Data.timeSlot.copy(
+                        accessMode = Store.AccessMode.SHIPPING,
+                        freeDeliveryThresholdAmount = 50.0
+                    )
+                )
+            )
+        )
+        given(shoppingCart.totalPriceItm).willReturn(7.0)
+        given(shoppingCart.isItmSellerPresent()).willReturn(true)
+
+        // When
+        val res = useCase.getAmountRemainingForFreeShipping()
+
+        // Then
+        assertEquals(43.0, res ?: 0.0, 0.01)
     }
 }

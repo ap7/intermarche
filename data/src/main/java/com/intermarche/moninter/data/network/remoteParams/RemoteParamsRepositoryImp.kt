@@ -4,6 +4,8 @@ import com.intermarche.moninter.domain.remoteParams.RemoteParamsRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.featureflipping.REMOTE_PARAMS
 import io.reactivex.Single
+import java.lang.Exception
+import kotlinx.coroutines.rx2.await
 import org.json.JSONObject
 
 class RemoteParamsRepositoryImp(val remoteConfigContract: RemoteConfigContract) :
@@ -14,5 +16,19 @@ class RemoteParamsRepositoryImp(val remoteConfigContract: RemoteConfigContract) 
             .map {
                 JSONObject(it)
             }
+    }
+
+    @Suppress("TooGenericExceptionCaught", "SwallowedException")
+    override suspend fun getCartFreeDeliveryThresholdDiff(): Double? {
+        return try {
+            val jsonObject = getRemoteParams().await()
+            jsonObject.getDouble(CART_FREE_DELIVERY_THRESHOLD_DIFF)
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    companion object {
+        const val CART_FREE_DELIVERY_THRESHOLD_DIFF = "cartFreeDeliveryThresholdDiff"
     }
 }

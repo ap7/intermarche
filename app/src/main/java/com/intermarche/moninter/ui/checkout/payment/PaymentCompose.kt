@@ -35,6 +35,8 @@ fun PaymentFallbackDialog(
     ItmDialogCustomContent(
         onDismissRequest = dismiss,
         iconRes = R.drawable.img_warning_connect,
+        primaryActionLabel = null,
+        primaryAction = null,
         content = {
             Column(
                 verticalArrangement = Arrangement.Center,

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.cart
 
+import com.intermarche.moninter.domain.remoteParams.RemoteParamsRepository
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
@@ -10,7 +11,8 @@ import kotlinx.coroutines.rx2.awaitFirst
 class FreeShippingConditionUseCase(
     private val shoppingCart: ShoppingCart,
     private val storeRepository: StoreRepository,
-    private val storesManager: UserStoresManager
+    private val storesManager: UserStoresManager,
+    private val remoteParamsRepository: RemoteParamsRepository
 ) {
     companion object {
         private const val remainingAmountMaxDiff = 30.0
@@ -30,7 +32,10 @@ class FreeShippingConditionUseCase(
         if (shoppingCart.isItmSellerPresent()) {
             getNextLADTimeSlot()?.freeDeliveryThresholdAmount?.let {
                 val diff = it - shoppingCart.totalPriceItm
-                if (diff > 0 && diff <= remainingAmountMaxDiff) {
+                val maxDiff = remoteParamsRepository.getCartFreeDeliveryThresholdDiff()
+                    ?: remainingAmountMaxDiff
+
+                if (diff > 0 && diff <= maxDiff) {
                     return diff
                 }
             }

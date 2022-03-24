@@ -3832,4 +3832,16 @@
             ]
         </value>
     </entry>
+    <entry>
+        <key>parameters</key>
+        <value>
+            {
+            "add_to_cart_count": 2,
+            "loyalty_visits_needed_for_bonus": 4,
+            "cart_substitution_count": 3,
+            "redo_order_days_number": 7,
+            "cartFreeDeliveryThresholdDiff": 30
+            }
+        </value>
+    </entry>
 </defaultsMap>

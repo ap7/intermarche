@@ -905,8 +905,11 @@ class DomainModule {
     fun provideFreeShippingConditionUseCase(
         shoppingCart: ShoppingCart,
         storeRepository: StoreRepository,
-        storesManager: UserStoresManager
-    ) = FreeShippingConditionUseCase(shoppingCart, storeRepository, storesManager)
+        storesManager: UserStoresManager,
+        remoteParamsRepository: RemoteParamsRepository
+    ) = FreeShippingConditionUseCase(
+        shoppingCart, storeRepository, storesManager, remoteParamsRepository
+    )
 
     @Provides
     fun provideMkpSellerContactUserCases(

@@ -16,7 +16,6 @@ import com.intermarche.moninter.domain.sav.SavContactFormThemeType.Services
 import com.intermarche.moninter.domain.sav.SavContactFormThemeType.Store
 import com.intermarche.moninter.domain.sav.SavContactFormThemeType.Ticket
 import com.intermarche.moninter.domain.sav.SavContactFormThemeType.User
-import com.intermarche.moninter.domain.sav.SavContactFormThemeType.Filters
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
 class AccountSavContactFormThemeViewModel(

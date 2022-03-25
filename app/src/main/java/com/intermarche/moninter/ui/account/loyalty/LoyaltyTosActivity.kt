@@ -294,7 +294,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
             )
             finishAffinity()
         } else {
-            goTo(LoyaltyActivity.createIntent(this))
+            goTo(LoyaltyActivity.createIntent(this, clearTop = true))
             finish()
         }
     }

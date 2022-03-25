@@ -69,7 +69,7 @@ class LoyaltyAuthenticationLegacyActivity :
     }
 
     private fun notifySuccessfulSignInAndFinish() {
-        goTo(LoyaltyActivity.createIntent(this))
+        goTo(LoyaltyActivity.createIntent(this, clearTop = true))
         finish()
     }
 

@@ -45,9 +45,15 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         private const val LOYALTY_EMPTY_SCREEN_NAME = "screen_loyalty_empty"
         const val DELETE_REQUEST_CODE = 1
         private const val REQUEST_SIGN_IN = 2
-        fun createIntent(source: Context, customContext: Type? = null): Intent {
+        fun createIntent(
+            source: Context,
+            customContext: Type? = null,
+            clearTop: Boolean = false
+        ): Intent {
             val intentLoyalty = if (BottomNavBarHelper.isRubricageCompteEnabled) {
-                source.intentFor<AccountAdvantagesActivity>()
+                source.intentFor<AccountAdvantagesActivity>().apply {
+                    if (clearTop) addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                }
             } else {
                 source.intentFor<LoyaltyActivity>().apply {
                     customContext?.let {

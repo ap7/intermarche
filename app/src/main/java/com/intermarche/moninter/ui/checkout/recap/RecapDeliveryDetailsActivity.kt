@@ -5,8 +5,8 @@ import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ActivityRecapDeliveryDetailsBinding
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.event.EventObserver
+import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.cart.view.CheckoutFooter
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
@@ -54,7 +54,7 @@ class RecapDeliveryDetailsActivity :
                 CheckoutFooter(
                     cartFooterViewModel = recapDeliveryViewModel.cartFooterViewModel,
                     actionLabelNew = R.string.common_continue,
-                    showNewLayout = FeatureFlippingConfig.isOptimCtaPanierEnabled()
+                    showNewLayout = ABTest.isOptimCTACheckoutEnabled
                 )
             }
         }

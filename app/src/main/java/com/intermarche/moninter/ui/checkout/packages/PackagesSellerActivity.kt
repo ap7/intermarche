@@ -10,7 +10,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.MKP_PACKAGE_CHOICE
 import com.intermarche.moninter.databinding.ActivityPackagesBinding
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.cart.view.CheckoutFooter
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
@@ -70,7 +70,7 @@ class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) 
                 CheckoutFooter(
                     cartFooterViewModel = mainViewModel.cartFooterViewModel,
                     actionLabelNew = R.string.common_continue,
-                    showNewLayout = FeatureFlippingConfig.isOptimCtaPanierEnabled()
+                    showNewLayout = ABTest.isOptimCTACheckoutEnabled
                 )
             }
         }

@@ -15,7 +15,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.UiConflictCartItem
@@ -185,7 +185,7 @@ class CheckoutConflictActivity :
                             isLoading = false,
                             enabled = true,
                             onClick = ::onNextButtonClick,
-                            showNewLayout = FeatureFlippingConfig.isOptimCtaPanierEnabled()
+                            showNewLayout = ABTest.isOptimCTACheckoutEnabled
                         )
                     }
                 }

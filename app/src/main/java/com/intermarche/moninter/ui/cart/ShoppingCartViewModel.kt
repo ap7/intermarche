@@ -44,8 +44,8 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.ui.cart.view.ShoppingCartView
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.utils.Optional
@@ -158,7 +158,7 @@ class ShoppingCartViewModel(
                     totalPrice = shoppingCart.getTotalCartsPrice(),
                     savings = sellerCartDataList.sumOf { it.uiBenefit?.totalDiscountSource ?: 0.0 },
                     cartsCount = shoppingCart.getSellerCount(),
-                    showNewLayout = FeatureFlippingConfig.isOptimCtaPanierEnabled(),
+                    showNewLayout = ABTest.isOptimCTACheckoutEnabled,
                     stockChangedItems = getStockChanged().ifEmpty { state.stockChangedItems }
                 )
             }

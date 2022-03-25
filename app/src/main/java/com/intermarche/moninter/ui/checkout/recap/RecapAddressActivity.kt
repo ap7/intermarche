@@ -8,8 +8,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ActivityRecapAddressBinding
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.UserAddress
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.event.EventObserver
+import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
@@ -73,7 +73,7 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
                 CheckoutFooter(
                     cartFooterViewModel = recapAddressViewModel.cartFooterViewModel,
                     actionLabelNew = R.string.common_continue,
-                    showNewLayout = FeatureFlippingConfig.isOptimCtaPanierEnabled()
+                    showNewLayout = ABTest.isOptimCTACheckoutEnabled
                 )
             }
         }

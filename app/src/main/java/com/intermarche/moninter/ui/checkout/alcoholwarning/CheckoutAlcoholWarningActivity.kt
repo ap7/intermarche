@@ -12,7 +12,7 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.CheckoutWarningActivityBinding
 import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.view.CheckoutFooter
@@ -68,7 +68,7 @@ class CheckoutAlcoholWarningActivity : BaseActivity(R.layout.checkout_warning_ac
                 CheckoutFooter(
                     cartFooterViewModel = actViewModel.footerViewModel,
                     actionLabelNew = R.string.checkout_warning_footer_next_action,
-                    showNewLayout = FeatureFlippingConfig.isOptimCtaPanierEnabled()
+                    showNewLayout = ABTest.isOptimCTACheckoutEnabled
                 )
             }
         }

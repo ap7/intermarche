@@ -342,11 +342,6 @@
       "isEnabled": true
     },
     {
-      "id": "optim_cta_panier",
-      "name": "A/B Test CTA panier",
-      "isEnabled": false
-    },
-    {
       "id": "card_ba",
       "name": "Card BA",
       "isEnabled": true

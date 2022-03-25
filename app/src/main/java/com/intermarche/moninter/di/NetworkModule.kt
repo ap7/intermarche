@@ -68,6 +68,7 @@ import dagger.Provides
 import java.io.File
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineDispatcher
 import net.openid.appauth.AuthorizationService
 import okhttp3.Cache
 import okhttp3.Interceptor
@@ -564,11 +565,15 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideRemoteConfigContract(): RemoteConfigContract {
+    fun provideRemoteConfigContract(
+        @BackgroundDispatcher
+        backgroundDispatcher: CoroutineDispatcher
+    ): RemoteConfigContract {
         val isDebugMode = BuildConfig.DEBUG
         return RemoteConfigApi(
             if (isDebugMode) 60 else (60 * 15).toLong(),
-            R.xml.remote_config_defaults
+            R.xml.remote_config_defaults,
+            backgroundDispatcher
         ) // 1 minute for debug and for users the refresh will be every 15 minutes.
     }
 

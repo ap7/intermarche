@@ -38,10 +38,12 @@ import com.intermarche.moninter.app.data.SmartConsoRefreshStrategy
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.StartAppWorker
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.featureflipping.FEATURE_FLIPPING_KEY
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
+import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
@@ -62,6 +64,7 @@ import io.didomi.sdk.events.EventListener
 import io.github.inflationx.viewpump.ViewPump
 import java.util.Locale
 import javax.inject.Inject
+import kotlinx.coroutines.GlobalScope
 import org.json.JSONObject
 import org.threeten.bp.LocalDate
 import timber.log.Timber
@@ -333,6 +336,9 @@ class MonInterApplication : BuildTypeApplication() {
         @Inject
         lateinit var pixieTagManager: PixieTagManager
 
+        @Inject
+        lateinit var remoteConfigContract: RemoteConfigContract
+
         var adjustInitialized = false
         private val startAppWorkers = mutableListOf<StartAppWorker>()
 
@@ -364,6 +370,8 @@ class MonInterApplication : BuildTypeApplication() {
                 )
                 Usabilla.debugEnabled = BuildConfig.DEBUG
             }
+
+            ABTest.init(remoteConfigContract, GlobalScope)
         }
 
         @Suppress("ConstantConditionIf")

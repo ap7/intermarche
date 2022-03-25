@@ -26,7 +26,7 @@ import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
 import com.intermarche.moninter.domain.checkout.OrderResponse.OrderStatus.SENT_BO
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.cart.view.CheckoutFooter
@@ -159,7 +159,7 @@ class PaymentActivity :
                 CheckoutFooter(
                     cartFooterViewModel = paymentViewModel.footerViewModel,
                     actionLabelNew = R.string.payment_cta_new,
-                    showNewLayout = FeatureFlippingConfig.isOptimCtaPanierEnabled()
+                    showNewLayout = ABTest.isOptimCTACheckoutEnabled
                 )
             }
         }

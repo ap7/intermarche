@@ -295,10 +295,10 @@
       "isEnabled": false
     },
     {
-      "id": "tech_rubricage_compte",
+      "id": "rubricage_compte",
       "name": "rubricage compte",
       "description": "refonte rubricage compte",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "contact_mkp_seller",

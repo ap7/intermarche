@@ -23,8 +23,8 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import timber.log.Timber
 import javax.inject.Inject
+import timber.log.Timber
 
 class ProductFamiliesActivity :
     BaseProductFamiliesActivity(R.layout.product_families_activity, Type.SHELVES) {

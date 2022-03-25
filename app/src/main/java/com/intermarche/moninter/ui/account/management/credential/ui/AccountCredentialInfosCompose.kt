@@ -23,9 +23,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.State as UiState
-import com.intermarche.moninter.ui.shared.composable.ItmColors
-import com.intermarche.moninter.ui.shared.composable.Loader
-import com.intermarche.moninter.ui.shared.composable.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import kotlinx.coroutines.flow.StateFlow
 
 @Composable

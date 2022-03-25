@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.shared.composable
+package com.intermarche.moninter.ui.designsystem.utils
 
 import android.graphics.Bitmap
 import android.graphics.drawable.Drawable
@@ -21,7 +21,7 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.request.target.CustomTarget
 import com.bumptech.glide.request.transition.Transition
 import com.intermarche.moninter.R
-
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 @Composable
 fun LoadImage(
     modifier: Modifier,

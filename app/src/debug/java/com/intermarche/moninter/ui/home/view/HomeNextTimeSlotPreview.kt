@@ -13,7 +13,7 @@ import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
-import com.intermarche.moninter.ui.shared.composable.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.jakewharton.threetenabp.AndroidThreeTen
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.ZonedDateTime

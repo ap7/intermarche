@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.shared.composable
+package com.intermarche.moninter.ui.designsystem.utils
 
 import android.graphics.Typeface
 import android.text.style.ForegroundColorSpan

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.shared.composable
+package com.intermarche.moninter.ui.designsystem.foundations
 
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.material.Text
@@ -10,6 +10,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
+import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 
 @Composable
 fun TextDisplay(

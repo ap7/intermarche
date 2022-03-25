@@ -32,12 +32,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.LoyaltyStatus
-import com.intermarche.moninter.ui.shared.composable.ItmColors.blueGrey
-import com.intermarche.moninter.ui.shared.composable.ItmColors.green50
-import com.intermarche.moninter.ui.shared.composable.ItmColors.white
-import com.intermarche.moninter.ui.shared.composable.PrimaryButton
-import com.intermarche.moninter.ui.shared.composable.intermarcheFont
-import com.intermarche.moninter.ui.shared.composable.opensansFont
+import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.green50
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
+import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
+import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 
 @Composable
 fun AccountAdvantagesActivityCompose(

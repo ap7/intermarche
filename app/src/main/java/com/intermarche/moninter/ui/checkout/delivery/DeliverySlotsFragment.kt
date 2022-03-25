@@ -12,8 +12,8 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ui.checkout.CheckoutFlowFragment
 import com.intermarche.moninter.ui.checkout.minAmountLabel
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
-import com.intermarche.moninter.ui.shared.composable.EmptyStateFromModel
-import com.intermarche.moninter.ui.shared.composable.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsView
 import com.intermarche.moninter.ui.store.delivery.toTitle
 import com.intermarche.moninter.ui.utils.requiredArguments

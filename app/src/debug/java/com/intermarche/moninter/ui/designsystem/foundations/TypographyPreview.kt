@@ -5,6 +5,19 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentLB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentLR
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentLSB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMSB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSSB
+import com.intermarche.moninter.ui.designsystem.foundations.TextDisplay
+import com.intermarche.moninter.ui.designsystem.foundations.TextTitle1
+import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 
 @Composable
 fun PresentTypography() {

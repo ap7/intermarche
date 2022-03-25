@@ -21,7 +21,7 @@ import com.intermarche.moninter.ui.checkout.recap.RecapAddressRedirections.Finis
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity.Companion.EXTRA_CURRENT_CHOSEN_ADDRESS
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity.Companion.EXTRA_REQUEST_UPDATE
-import com.intermarche.moninter.ui.shared.composable.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo

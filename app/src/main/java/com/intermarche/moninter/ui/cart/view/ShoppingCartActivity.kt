@@ -15,10 +15,10 @@ import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.CART
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_CART
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
-import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.SnackbarType

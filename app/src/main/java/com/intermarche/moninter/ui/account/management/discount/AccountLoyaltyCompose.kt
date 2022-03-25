@@ -21,11 +21,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.LoyaltyStatus
-import com.intermarche.moninter.ui.shared.composable.ItmColors.conifer100
-import com.intermarche.moninter.ui.shared.composable.ItmColors.conifer500
-import com.intermarche.moninter.ui.shared.composable.ItmColors.white
-import com.intermarche.moninter.ui.shared.composable.intermarcheFont
-import com.intermarche.moninter.ui.shared.composable.opensansFont
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.conifer100
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.conifer500
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
+import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
+import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 
 @Suppress("LongMethod")
 @Composable

@@ -1,31 +1,20 @@
-package com.intermarche.moninter.ui.shared.composable
+package com.intermarche.moninter.ui.designsystem.foundations
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Button
-import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.Icon
 import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Surface
 import androidx.compose.material.Text
-import androidx.compose.material.TextButton
 import androidx.compose.material.TopAppBar
 import androidx.compose.material.Typography
 import androidx.compose.material.lightColors
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -36,7 +25,7 @@ import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 
 val intermarcheFont = FontFamily(
     Font(R.font.intermarche_regular, FontWeight.Normal),
@@ -101,6 +90,7 @@ fun MonInterTheme(content: @Composable () -> Unit) {
     )
 }
 
+@Deprecated("Use TextContent* instead")
 @Composable
 fun BodyText(
     label: Any,
@@ -119,6 +109,7 @@ fun BodyText(
     )
 }
 
+@Deprecated("Use TextContent* instead")
 @Composable
 fun Legend(
     label: Any,
@@ -133,6 +124,7 @@ fun Legend(
     )
 }
 
+@Deprecated("Use TextTitle* instead")
 @Composable
 fun H3(
     label: Any,
@@ -147,6 +139,7 @@ fun H3(
     )
 }
 
+@Deprecated("Use TextTitle* instead")
 @Composable
 fun H4(
     label: Any,
@@ -165,6 +158,7 @@ fun H4(
     )
 }
 
+@Deprecated("Use TextTitle* instead")
 @Composable
 fun H5(
     label: Any,
@@ -177,56 +171,6 @@ fun H5(
         textAlign = textAlign,
         modifier = modifier
     )
-}
-
-@Composable
-fun PrimaryButton(
-    label: Any,
-    onClick: (() -> Unit)?,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-    contentDesc: String = toContentDescription(label = label),
-    isLoading: Boolean = false
-) {
-    Button(
-        onClick = onClick ?: {},
-        modifier = modifier,
-        enabled = enabled,
-        elevation = null
-    ) {
-        if (isLoading) {
-            CircularProgressIndicator(
-                modifier = Modifier.size(20.dp),
-                color = ItmColors.white,
-                strokeWidth = 2.dp
-            )
-        } else {
-            Text(
-                toAnnotatedString(label),
-                modifier = Modifier.semantics { contentDescription = contentDesc }
-            )
-        }
-    }
-}
-
-@Composable
-fun SecondaryButton(
-    label: Any,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-    contentDesc: String = toContentDescription(label = label)
-) {
-    TextButton(
-        modifier = modifier.alpha(if (enabled) 1F else 0.5F),
-        onClick = onClick,
-        enabled = enabled
-    ) {
-        Text(
-            toAnnotatedString(label = label),
-            modifier = Modifier.semantics { contentDescription = contentDesc }
-        )
-    }
 }
 
 @Composable
@@ -246,47 +190,6 @@ fun TopAppBarBack(
         },
         backgroundColor = ItmColors.white
     )
-}
-
-fun Query.FilterState.toColor(switchMode: Boolean = false) =
-    when (this) {
-        Query.FilterState.SELECTED -> if (switchMode) ItmColors.grey900 else ItmColors.red500
-        Query.FilterState.ENABLED -> ItmColors.grey900
-        Query.FilterState.DISABLED -> ItmColors.grey100
-    }
-
-@Composable
-fun Chips(
-    label: String,
-    contentDesc: String = label,
-    onClick: (Boolean) -> Unit,
-    state: Query.FilterState
-) {
-    val color = state.toColor()
-
-    Surface(
-        shape = RoundedCornerShape(8.dp),
-        border = BorderStroke(1.dp, color),
-        modifier = Modifier
-            .clickable(
-                onClick = {
-                    onClick.invoke(state == Query.FilterState.ENABLED)
-                },
-                enabled = state != Query.FilterState.DISABLED
-            )
-            .height(32.dp)
-    ) {
-        Text(
-            label,
-            fontFamily = opensansFont,
-            fontWeight = FontWeight.Bold,
-            fontSize = 12.sp,
-            color = color,
-            modifier = Modifier
-                .padding(8.dp)
-                .semantics { contentDescription = contentDesc }
-        )
-    }
 }
 
 @Composable

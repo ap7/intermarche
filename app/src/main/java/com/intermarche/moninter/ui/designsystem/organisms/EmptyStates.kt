@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.shared.composable
+package com.intermarche.moninter.ui.designsystem.organisms
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -28,6 +28,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.NetworkUnavailableException
+import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
+import com.intermarche.moninter.ui.designsystem.utils.toNullableAnnotatedString
+import com.intermarche.moninter.ui.shared.composable.ToggleSection
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 
 @Composable
@@ -90,14 +96,14 @@ private fun EmptyStateView(
             text = title,
             style = MaterialTheme.typography.h3,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = DP_16)
+            modifier = Modifier.padding(top = 16.dp)
         )
         desc?.let {
             Text(
                 text = it,
                 style = MaterialTheme.typography.body1,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = DP_16)
+                modifier = Modifier.padding(top = 16.dp)
             )
         }
         primaryActionLabel?.let {
@@ -139,7 +145,7 @@ fun HorizontalLoadingBar() {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(DP_2)
+            .height(2.dp)
     ) {
         LinearProgressIndicator(
             color = ItmColors.red500,

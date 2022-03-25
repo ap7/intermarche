@@ -19,11 +19,11 @@ import androidx.compose.ui.unit.dp
 import com.google.accompanist.swiperefresh.SwipeRefresh
 import com.google.accompanist.swiperefresh.rememberSwipeRefreshState
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.shared.composable.ItmColors
-import com.intermarche.moninter.ui.shared.composable.MonInterTheme
-import com.intermarche.moninter.ui.shared.composable.PrimaryButton
-import com.intermarche.moninter.ui.shared.composable.TextContentMB
-import com.intermarche.moninter.ui.shared.composable.TextContentMR
+import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 
 @Composable

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.shared.composable
+package com.intermarche.moninter.ui.designsystem.utils
 
 import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
@@ -10,7 +10,6 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.BuildConfig
 
-val DP_2 = 2.dp
 val DP_4 = 4.dp
 val DP_8 = 8.dp
 val DP_12 = 12.dp

@@ -16,7 +16,7 @@ import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.view.CheckoutFooter
-import com.intermarche.moninter.ui.shared.composable.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.widget.CartFooterViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector

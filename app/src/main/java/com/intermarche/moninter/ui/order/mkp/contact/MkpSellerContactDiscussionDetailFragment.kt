@@ -11,12 +11,12 @@ import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseFragment
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
+import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactDiscussionDetailFragmentDirections.Companion.fromDiscussionDetailToSendMessage
 import com.intermarche.moninter.ui.order.mkp.contact.ui.MkpMessageContentCompose
 import com.intermarche.moninter.ui.order.mkp.contact.ui.MkpSellerContactCompose
-import com.intermarche.moninter.ui.shared.composable.ErrorState
-import com.intermarche.moninter.ui.shared.composable.Loader
-import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 

@@ -25,12 +25,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.shared.composable.ItmColors
-import com.intermarche.moninter.ui.shared.composable.PrimaryButton
-import com.intermarche.moninter.ui.shared.composable.intermarcheFont
-import com.intermarche.moninter.ui.shared.composable.opensansFont
-import com.intermarche.moninter.ui.shared.composable.quantityStringResource
-import com.intermarche.moninter.ui.shared.composable.toAnnotatedString
+import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
+import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
+import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
+import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 import com.intermarche.moninter.ui.widget.CartFooterViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 

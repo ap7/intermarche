@@ -23,17 +23,17 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
+import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactFormFragment.Companion.MESSAGE_MAX_LENGTH
 import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactFormFragment.Companion.MESSAGE_SUBJECT_MIN_LENGTH
 import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactFormFragment.Companion.SUBJECT_MAX_LENGTH
 import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactFormViewModel
 import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactFormViewModel.ContactFormAction
-import com.intermarche.moninter.ui.shared.composable.ItmColors
-import com.intermarche.moninter.ui.shared.composable.Loader
-import com.intermarche.moninter.ui.shared.composable.MonInterTheme
-import com.intermarche.moninter.ui.shared.composable.PrimaryButton
-import com.intermarche.moninter.ui.shared.composable.TextContentMB
-import com.intermarche.moninter.ui.shared.composable.TextContentSR
 import kotlinx.coroutines.flow.StateFlow
 
 @Composable

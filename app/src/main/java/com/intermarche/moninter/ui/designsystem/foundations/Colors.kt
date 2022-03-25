@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.shared.composable
+package com.intermarche.moninter.ui.designsystem.foundations
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box

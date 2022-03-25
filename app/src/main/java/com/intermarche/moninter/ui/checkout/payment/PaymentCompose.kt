@@ -15,14 +15,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.shared.composable.BodyText
-import com.intermarche.moninter.ui.shared.composable.DP_16
-import com.intermarche.moninter.ui.shared.composable.H4
-import com.intermarche.moninter.ui.shared.composable.ItmColors
+import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
+import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
+import com.intermarche.moninter.ui.designsystem.foundations.BodyText
+import com.intermarche.moninter.ui.designsystem.foundations.H4
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
+import com.intermarche.moninter.ui.designsystem.utils.DP_16
 import com.intermarche.moninter.ui.shared.composable.ItmDialogCustomContent
-import com.intermarche.moninter.ui.shared.composable.PrimaryButton
-import com.intermarche.moninter.ui.shared.composable.SecondaryButton
-import com.intermarche.moninter.ui.shared.composable.opensansFont
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable

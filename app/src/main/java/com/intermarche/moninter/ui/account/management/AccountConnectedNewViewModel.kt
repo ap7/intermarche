@@ -18,9 +18,9 @@ import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.order.ItmOrdersUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.ui.designsystem.foundations.InnitColors
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.home.toLabel
-import com.intermarche.moninter.ui.shared.composable.InnitColors
-import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.utils.defaultZone
 import com.intermarche.moninter.utils.formatPrice
 import com.intermarche.moninter.utils.formatPriceFromDecimals

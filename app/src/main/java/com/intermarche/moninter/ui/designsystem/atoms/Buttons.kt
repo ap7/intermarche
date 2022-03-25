@@ -1,0 +1,67 @@
+package com.intermarche.moninter.ui.designsystem.atoms
+
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.Button
+import androidx.compose.material.CircularProgressIndicator
+import androidx.compose.material.Text
+import androidx.compose.material.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
+import com.intermarche.moninter.ui.designsystem.utils.toContentDescription
+
+@Composable
+fun PrimaryButton(
+    label: Any,
+    onClick: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    contentDesc: String = toContentDescription(label = label),
+    isLoading: Boolean = false
+) {
+    Button(
+        onClick = onClick ?: {},
+        modifier = modifier,
+        enabled = enabled,
+        elevation = null
+    ) {
+        if (isLoading) {
+            CircularProgressIndicator(
+                modifier = Modifier.size(20.dp),
+                color = ItmColors.white,
+                strokeWidth = 2.dp
+            )
+        } else {
+            Text(
+                toAnnotatedString(label),
+                modifier = Modifier.semantics { contentDescription = contentDesc }
+            )
+        }
+    }
+}
+
+@Suppress("MagicNumber")
+@Composable
+fun SecondaryButton(
+    label: Any,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    contentDesc: String = toContentDescription(label = label)
+) {
+    TextButton(
+        modifier = modifier.alpha(if (enabled) 1F else 0.5F),
+        onClick = onClick,
+        enabled = enabled
+    ) {
+        Text(
+            toAnnotatedString(label = label),
+            modifier = Modifier.semantics { contentDescription = contentDesc }
+        )
+    }
+}

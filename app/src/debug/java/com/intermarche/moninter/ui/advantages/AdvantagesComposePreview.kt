@@ -12,7 +12,7 @@ import com.intermarche.moninter.ui.account.management.discount.StickersInfosUIDa
 import com.intermarche.moninter.ui.account.management.discount.VisitDiscountInfosUIData
 import com.intermarche.moninter.ui.account.management.discount.VisitDiscountUIData
 import com.intermarche.moninter.ui.account.management.discount.VoucherInfosUIData
-import com.intermarche.moninter.ui.shared.composable.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 
 val loyaltyStatusCard = LoyaltyStatus.Card(
     Account(

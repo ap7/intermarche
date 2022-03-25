@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.cart.view
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.shared.composable.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 
 @Composable
 @Preview

@@ -33,9 +33,9 @@ import com.intermarche.moninter.domain.order.OrderPlaced.Status.CONFIRMED
 import com.intermarche.moninter.domain.order.OrderPlaced.StoreInfo
 import com.intermarche.moninter.domain.order.OrderPlaced.TimeSlot
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.home.UiLastOrder
-import com.intermarche.moninter.ui.shared.composable.MonInterTheme
-import com.intermarche.moninter.ui.shared.composable.intermarcheFont
 import com.intermarche.moninter.utils.now
 import java.util.Currency
 

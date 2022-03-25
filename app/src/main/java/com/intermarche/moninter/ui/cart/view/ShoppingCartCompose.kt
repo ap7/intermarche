@@ -2,8 +2,8 @@ import androidx.compose.runtime.Composable
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.cart.CartUiState
+import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
 import com.intermarche.moninter.ui.shared.composable.DialogProductList
-import com.intermarche.moninter.ui.shared.composable.quantityStringResource
 
 @Composable
 fun ShoppingCartScreen(

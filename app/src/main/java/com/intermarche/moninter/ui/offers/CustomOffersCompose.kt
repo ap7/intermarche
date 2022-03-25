@@ -38,18 +38,18 @@ import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.shared.composable.EmptyStateFromModel
-import com.intermarche.moninter.ui.shared.composable.EmptyStateModel
-import com.intermarche.moninter.ui.shared.composable.ItmColors.grey50
-import com.intermarche.moninter.ui.shared.composable.ItmColors.orange500
-import com.intermarche.moninter.ui.shared.composable.ItmColors.red500
-import com.intermarche.moninter.ui.shared.composable.ItmColors.shadeBlack90
-import com.intermarche.moninter.ui.shared.composable.ItmColors.white
-import com.intermarche.moninter.ui.shared.composable.LoadImage
-import com.intermarche.moninter.ui.shared.composable.Loader
-import com.intermarche.moninter.ui.shared.composable.intermarcheFont
-import com.intermarche.moninter.ui.shared.composable.opensansFont
-import com.intermarche.moninter.ui.shared.composable.quantityStringResource
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey50
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.orange500
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.red500
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.shadeBlack90
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
+import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
+import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
+import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
+import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
+import com.intermarche.moninter.ui.designsystem.organisms.Loader
+import com.intermarche.moninter.ui.designsystem.utils.LoadImage
+import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
 
 const val DashStrokeOffset = 10f
 

@@ -12,9 +12,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
-import com.intermarche.moninter.ui.shared.composable.LoadImage
-import com.intermarche.moninter.ui.shared.composable.MonInterTheme
-import com.intermarche.moninter.ui.shared.composable.PrimaryButton
+import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.utils.LoadImage
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DISPLAY_RATIO
 import com.intermarche.moninter.ui.utils.clickhandler.handleDisplayRetailMediaClick
 

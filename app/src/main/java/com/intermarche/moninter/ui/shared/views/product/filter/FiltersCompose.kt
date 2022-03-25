@@ -28,21 +28,21 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.search.Query
-import com.intermarche.moninter.ui.shared.composable.Chips
-import com.intermarche.moninter.ui.shared.composable.DP_16
-import com.intermarche.moninter.ui.shared.composable.DP_8
-import com.intermarche.moninter.ui.shared.composable.EmptyState
-import com.intermarche.moninter.ui.shared.composable.FlowLayout
-import com.intermarche.moninter.ui.shared.composable.ItmColors
-import com.intermarche.moninter.ui.shared.composable.Loader
-import com.intermarche.moninter.ui.shared.composable.MonInterTheme
-import com.intermarche.moninter.ui.shared.composable.PrimaryButton
-import com.intermarche.moninter.ui.shared.composable.SecondaryButton
+import com.intermarche.moninter.ui.designsystem.atoms.Chips
+import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
+import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
+import com.intermarche.moninter.ui.designsystem.atoms.toColor
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.TopAppBarBack
+import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
+import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
+import com.intermarche.moninter.ui.designsystem.organisms.Loader
+import com.intermarche.moninter.ui.designsystem.utils.DP_16
+import com.intermarche.moninter.ui.designsystem.utils.DP_8
+import com.intermarche.moninter.ui.designsystem.utils.FlowLayout
+import com.intermarche.moninter.ui.designsystem.utils.quantityStringResourceWithZero
 import com.intermarche.moninter.ui.shared.composable.ToggleSection
-import com.intermarche.moninter.ui.shared.composable.TopAppBarBack
-import com.intermarche.moninter.ui.shared.composable.intermarcheFont
-import com.intermarche.moninter.ui.shared.composable.quantityStringResourceWithZero
-import com.intermarche.moninter.ui.shared.composable.toColor
 
 @Composable
 fun FiltersScreen(viewModel: FiltersViewModel) {

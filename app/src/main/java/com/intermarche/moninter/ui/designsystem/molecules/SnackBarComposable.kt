@@ -8,6 +8,8 @@ import androidx.compose.material.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 
 @Composable
 fun ShowGenericErrorSnackBar(

@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
-import com.intermarche.moninter.ui.shared.composable.LoadImage
+import com.intermarche.moninter.ui.designsystem.utils.LoadImage
 
 const val LUCK_BANNER_RATIO_LIST = 0.38
 

@@ -21,17 +21,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
+import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
+import com.intermarche.moninter.ui.designsystem.organisms.HorizontalLoadingBar
+import com.intermarche.moninter.ui.designsystem.utils.DP_12
+import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
 import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.product.productcell.listPreviewCells
 import com.intermarche.moninter.ui.product.productcell.listenerCell
-import com.intermarche.moninter.ui.shared.composable.DP_12
-import com.intermarche.moninter.ui.shared.composable.EmptyState
-import com.intermarche.moninter.ui.shared.composable.HorizontalLoadingBar
-import com.intermarche.moninter.ui.shared.composable.ItmColors
-import com.intermarche.moninter.ui.shared.composable.MonInterTheme
-import com.intermarche.moninter.ui.shared.composable.opensansFont
-import com.intermarche.moninter.ui.shared.composable.quantityStringResource
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 
 @Composable

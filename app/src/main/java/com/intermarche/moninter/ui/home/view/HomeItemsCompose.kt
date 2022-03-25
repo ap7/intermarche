@@ -36,11 +36,11 @@ import androidx.constraintlayout.compose.Dimension
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.order.OrderPlaced
+import com.intermarche.moninter.ui.designsystem.atoms.NewFeatureCompose
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.home.HomeUiState
-import com.intermarche.moninter.ui.shared.composable.ItmColors
-import com.intermarche.moninter.ui.shared.composable.MonInterTheme
-import com.intermarche.moninter.ui.shared.composable.NewFeatureCompose
-import com.intermarche.moninter.ui.shared.composable.opensansFont
 import kotlinx.coroutines.flow.StateFlow
 
 @Composable

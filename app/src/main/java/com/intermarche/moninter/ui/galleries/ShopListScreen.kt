@@ -7,8 +7,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.livedata.observeAsState
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.store.shop.HomeShop
-import com.intermarche.moninter.ui.shared.composable.EmptyState
-import com.intermarche.moninter.ui.shared.composable.Loader
+import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
+import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 
 @Composable

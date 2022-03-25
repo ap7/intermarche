@@ -30,6 +30,13 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
+import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
+import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
+import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.shared.entities.ErrorUI
 import com.intermarche.moninter.ui.shared.entities.IntentUI
 
@@ -68,7 +75,7 @@ fun ItmDialog(
         secondaryAction = secondaryAction
     ) {
         Column(modifier = Modifier.padding(horizontal = 24.dp)) {
-            BodyText(
+            TextContentMR(
                 label = message,
                 modifier = Modifier
                     .padding(bottom = 16.dp)
@@ -133,7 +140,7 @@ fun ItmDialogCustomContent(
                     )
                 }
                 title?.let {
-                    H3(
+                    TextTitle2(
                         label = title,
                         modifier = Modifier
                             .padding(horizontal = horizontalPadding)

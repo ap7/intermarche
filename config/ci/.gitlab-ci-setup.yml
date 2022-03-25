@@ -1,0 +1,18 @@
+get_build_number:
+  stage: setup
+  extends:
+    - .rules_fr_rc
+  script:
+    - |
+      versionFull=$(./gradlew -q getAppVersionName)
+      version=$(echo $versionFull | sed 's/\.//g')
+      oldBuildNumber=$(curl https://intermarche-tools.firebaseio.com/ci_android/build_number/$version.json)
+      if [[ $oldBuildNumber == "null" ]]; then
+          oldBuildNumber=0
+      fi
+      BUILD_NUMBER=$((oldBuildNumber+1))
+      echo "BUILD_NUMBER=$((oldBuildNumber+1))" >> build.env
+      curl -X PATCH -d '{"'"$version"'":'$BUILD_NUMBER'}' 'https://intermarche-tools.firebaseio.com/ci_android/build_number.json'
+  artifacts:
+    reports:
+      dotenv: build.env

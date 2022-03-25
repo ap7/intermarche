@@ -1,3 +1,5 @@
+import com.github.triplet.gradle.androidpublisher.ReleaseStatus
+
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-android-extensions'
@@ -6,7 +8,7 @@ apply plugin: 'com.google.gms.google-services'
 apply plugin: 'com.google.firebase.crashlytics'
 apply plugin: 'com.google.firebase.appdistribution'
 apply plugin: 'androidx.navigation.safeargs.kotlin'
-
+apply plugin: 'com.github.triplet.play'
 
 ext.versionMajor = 8
 ext.versionMinor = 0
@@ -31,6 +33,11 @@ ext.pixi_id_release = "37dbe41a-7007-4f45-b60f-8bfa4f2ef5fa"
 /* ======== */
 
 def buildNumber = project.properties['build_number'] ?: "XX"
+def defaultEnvironment = project.properties['default_environment'] ?: "HOMOLOGATION"
+def rcName = { ->
+    if (defaultEnvironment == "HOMOLOGATION") return "RC"
+    else return "CT"
+}
 
 ext.app_scheme = "monintermarche"
 ext.app_host = "intermarche.com"
@@ -143,31 +150,17 @@ android {
 
             firebaseAppDistribution {
                 releaseNotes = releaseCommits()
-                groups = "team-mobile"
             }
         }
 
         rc {
             initWith(buildTypes.debug)
-            versionNameSuffix = checkVersionNumber("RC", buildNumber)
+            versionNameSuffix = checkVersionNumber(rcName, buildNumber)
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
             matchingFallbacks = ['profile', 'debug']
 
             firebaseAppDistribution {
                 releaseNotes = releaseCommits()
-                groups = "team-mobile, homologateurs-tnr"
-            }
-        }
-
-        ct {
-            initWith(buildTypes.debug)
-            versionNameSuffix = checkVersionNumber("CT", buildNumber)
-            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
-            matchingFallbacks = ['profile', 'debug']
-
-            firebaseAppDistribution {
-                releaseNotes = releaseCommits()
-                groups = "team-mobile, tests-de-charge"
             }
         }
 
@@ -208,9 +201,6 @@ android {
 
         rc.java.srcDirs += "src/debug/java"
         rc.res.srcDirs += "src/debug/res"
-
-        ct.java.srcDirs += "src/debug/java"
-        ct.res.srcDirs += "src/debug/res"
     }
 
     testOptions {
@@ -241,14 +231,14 @@ android.applicationVariants.all { variant ->
         if (variant.buildType.name == "release") {
             setupReleaseFRBuildConfig(variant)
         } else {
-            setupDebugFRBuildConfig(variant)
+            setupDebugFRBuildConfig(variant, defaultEnvironment)
         }
     } else if (variant.flavorName == "pt") {
         setupDefaultPTBuildConfig(variant)
         if (variant.buildType.name == "release") {
             setupReleasePTBuildConfig(variant)
         } else {
-            setupDebugPTBuildConfig(variant)
+            setupDebugPTBuildConfig(variant, defaultEnvironment)
         }
     }
 }
@@ -267,7 +257,6 @@ dependencies {
     debugImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
     autoImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
     rcImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
-    ctImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
     releaseImplementation(name: 'frstimemcommerce-adjust-android-signaturev2-v1.3.8-s10', ext: 'aar')
     implementation "com.contentsquare.android:library:$contentsquare_version"
     implementation "com.usabilla.sdk:ubform:$usabilla_version"
@@ -377,7 +366,11 @@ dependencies {
 
     androidTestImplementation 'androidx.compose.ui:ui-test-junit4:1.0.1'
 
+}
 
+play {
+    track.set("internal")
+    releaseStatus.set(ReleaseStatus.COMPLETED)
 }
 
 private setupDefaultFRBuildConfig(variant) {
@@ -487,12 +480,8 @@ private setupDefaultPTBuildConfig(variant) {
     variant.buildConfigField "String", "DEFAULT_BOUNDARIES_SW_LONGITUDE", "\"-9.485276\""
 }
 
-private setupDebugFRBuildConfig(variant) {
-    if (variant.buildType.name == "ct") {
-        variant.buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("PREPROD")}\""
-    } else {
-        variant.buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("HOMOLOGATION")}\""
-    }
+private setupDebugFRBuildConfig(variant, defaultEnvironment) {
+    variant.buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${defaultEnvironment}\""
     variant.buildConfigField "String", "ADJUST_TOKEN", "\"zfmu3g7ap7gg\""
     variant.buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "false"
     variant.buildConfigField "String", "BATCH_API_KEY", "\"${ext.batch_dev_api_key}\""
@@ -520,14 +509,10 @@ private setupDebugFRBuildConfig(variant) {
 
 }
 
-private setupDebugPTBuildConfig(variant) {
+private setupDebugPTBuildConfig(variant, defaultEnvironment) {
     variant.buildConfigField "String", "CDN_URL", "\"https://int-cdn.dev.intermarche.pt/\""
 
-    if (variant.buildType.name == "ct") {
-        variant.buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("PREPROD")}\""
-    } else {
-        variant.buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("HOMOLOGATION")}\""
-    }
+    variant.buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${defaultEnvironment}\""
 
     variant.buildConfigField "String", "ADJUST_TOKEN", "\"adjustTokenPtDebug\""
     variant.buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "false"
@@ -621,11 +606,6 @@ private int generateVersionCode() {
     return Integer.parseInt(vc)
 }
 
-
-private String getDefaultEnvironmentOr(String defaultEnvironment) {
-    return findProperty("itm.environment.default") ?: defaultEnvironment
-}
-
 private boolean dynatraceEnabled() {
     /* *************************************************** */
     /* Set into local.properties or commandLine (priority) */
@@ -665,12 +645,6 @@ def checkVersionNumber(prefix, versionNumber) {
     } else {
         return "#" + prefix + versionNumber
         // return generateVersionName() + "#" + prefix + versionNumber
-    }
-}
-
-task apkName {
-    doLast {
-        new File("version.txt").text = "${generateVersion()}"
     }
 }
 

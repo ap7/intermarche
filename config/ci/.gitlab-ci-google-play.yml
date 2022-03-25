@@ -1,0 +1,27 @@
+publish_5_percent:
+  stage: google_play
+  rules:
+    - if: $PIPELINE_TYPE == "PUBLISH_5_PERCENT"
+  script:
+    - ./gradlew promoteFrArtifact  --from-track internal --promote-track production --release-status inProgress --user-fraction .05
+
+publish_20_percent:
+  stage: google_play
+  rules:
+    - if: $PIPELINE_TYPE == "PUBLISH_20_PERCENT"
+  script:
+    - ./gradlew promoteFrArtifact --update production --release-status inProgress --user-fraction .2
+
+publish_50_percent:
+  stage: google_play
+  rules:
+    - if: $PIPELINE_TYPE == "PUBLISH_50_PERCENT"
+  script:
+    - ./gradlew promoteFrArtifact --update production --release-status inProgress --user-fraction .5
+
+publish_100_percent:
+  stage: google_play
+  rules:
+    - if: $PIPELINE_TYPE == "PUBLISH_100_PERCENT"
+  script:
+    - ./gradlew promoteFrArtifact --update production --release-status completed

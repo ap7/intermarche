@@ -1,0 +1,36 @@
+default:
+  image: registry-red.mousquetaires.com/red/app-android-moninter-builder
+  tags:
+    - mobile
+  cache:
+    key: APP_AND_MONINTER_CACHE_KEY
+    paths:
+      - .android/
+      - .gradle/
+      - $CI_PROJECT_DIR/.pub-cache/
+
+variables:
+  GRADLE_OPTS: '-Dorg.gradle.daemon=false -Dkotlin.incremental=false -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=2g -XX:+HeapDumpOnOutOfMemoryError -Dfile.encoding=UTF-8" -Dandroid.enableUnitTestBinaryResource=false'
+
+before_script:
+  - export GRADLE_USER_HOME=`pwd`/.gradle
+
+include:
+  - 'config/ci/.gitlab-ci-setup.yml'
+  - 'config/ci/.gitlab-ci-rules-and-artifacts.yml'
+  - 'config/ci/.gitlab-ci-quality.yml'
+  - 'config/ci/.gitlab-ci-fr.yml'
+  - 'config/ci/.gitlab-ci-pt.yml'
+  - 'config/ci/.gitlab-ci-jira-confluence.yml'
+  - 'config/ci/.gitlab-ci-google-play.yml'
+
+stages:
+  - setup
+  - quality
+  - build
+  - upload_app_distrib
+  - release
+  - update_jira
+  - update_confluence
+  - google_play
+  - teams_notification

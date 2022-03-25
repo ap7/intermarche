@@ -1,0 +1,63 @@
+build_fr_auto:
+  stage: build
+  extends:
+    - .rules_fr_auto
+    - .artifacts_assemble
+  script:
+    - ./gradlew assembleFrAuto -P build_number=$CI_PIPELINE_ID --info --stacktrace > assemble.log
+
+appdistrib_fr_auto:
+  stage: upload_app_distrib
+  extends:
+    - .rules_fr_auto
+    - .artifacts_appdistrib
+  script:
+    - ./gradlew appDistributionUploadFrAuto -PappDistribution-serviceCredentialsFile=app/dev-fr.json -PappDistribution-groups=team-mobile -PappDistribution-appId=1:961318148718:android:86893a39c4a793e462247f > appdistrib.log
+
+build_fr_rc:
+  stage: build
+  extends:
+    - .rules_fr_rc
+    - .artifacts_assemble
+  script:
+    - echo $BUILD_NUMBER
+    - ./gradlew compileFrReleaseSources assembleFrRc -P build_number=$BUILD_NUMBER --info --stacktrace > assemble.log
+  dependencies:
+    - get_build_number
+
+appdistrib_fr_rc:
+  stage: upload_app_distrib
+  extends:
+    - .rules_fr_rc
+    - .artifacts_appdistrib
+  script:
+    - ./gradlew appDistributionUploadFrRc -PappDistribution-serviceCredentialsFile=app/recette-fr.json -PappDistribution-groups=team-mobile,homologateurs-tnr -PappDistribution-appId=1:1053044486004:android:5655a240d7b07834078621 > appdistrib.log
+
+build_fr_ct:
+  stage: build
+  extends:
+    - .rules_fr_ct
+    - .artifacts_assemble
+  script:
+    - ./gradlew assembleFrRc -P build_number=$CI_PIPELINE_ID -P default_environment=PREPROD --info --stacktrace > assemble.log
+
+appdistrib_fr_ct:
+  stage: upload_app_distrib
+  extends:
+    - .rules_fr_ct
+    - .artifacts_appdistrib
+  script:
+    - ./gradlew appDistributionUploadFrRc -PappDistribution-serviceCredentialsFile=app/recette-fr.json -PappDistribution-groups=tests-de-charge -PappDistribution-appId=1:1053044486004:android:5655a240d7b07834078621 > appdistrib.log
+
+build_fr_release:
+  stage: release
+  extends:
+    - .rules_fr_rc
+    - .artifacts_publish
+  script:
+    - echo -n ${ANDROID_KEYSTORE} | base64 -d > app/itm.keystore
+    - |
+      version=$(./gradlew -q getAppVersionName)
+      ./gradlew publishFrApk --release-name "${version}#$BUILD_NUMBER" --info --stacktrace > publish.log
+  dependencies:
+    - get_build_number

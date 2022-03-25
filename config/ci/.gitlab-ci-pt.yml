@@ -1,0 +1,31 @@
+build_pt_auto:
+  stage: build
+  extends:
+    - .rules_pt_auto
+    - .artifacts_assemble
+  script:
+    - ./gradlew assemblePtAuto -P build_number=$CI_PIPELINE_ID --info --stacktrace > assemble.log
+
+appdistrib_pt_auto:
+  stage: upload_app_distrib
+  extends:
+    - .rules_pt_auto
+    - .artifacts_appdistrib
+  script:
+    - ./gradlew appDistributionUploadPtAuto -PappDistribution-serviceCredentialsFile=app/dev-pt.json -PappDistribution-groups=team-mobile,portugal -PappDistribution-appId=1:697324716954:android:4988193052606d10777023 > appdistrib.log
+
+build_pt_rc:
+  stage: build
+  extends:
+    - .rules_pt_rc
+    - .artifacts_assemble
+  script:
+    - ./gradlew compilePtReleaseSources assemblePtRc -P build_number=$CI_PIPELINE_ID --info --stacktrace > assemble.log
+
+appdistrib_pt_rc:
+  stage: upload_app_distrib
+  extends:
+    - .rules_pt_rc
+    - .artifacts_appdistrib
+  script:
+    - ./gradlew appDistributionUploadPtRc -PappDistribution-serviceCredentialsFile=app/recette-pt.json -PappDistribution-groups=team-mobile,portugal -PappDistribution-appId=1:548674544705:android:c160dbcbb74570200892c0 > appdistrib.log

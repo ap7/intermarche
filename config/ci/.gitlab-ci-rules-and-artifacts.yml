@@ -1,0 +1,60 @@
+.rules_teams_notification:
+  rules:
+    - if: $CI_COMMIT_BRANCH == "develop" || $CI_COMMIT_BRANCH =~ /^release.*/
+      when: on_failure
+
+.rules_setup:
+  rules:
+    - if: $CI_PIPELINE_SOURCE != "merge_request_event"
+
+.rules_quality:
+  rules:
+    - if: $CI_COMMIT_MESSAGE =~ /-draft$/
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+.rules_fr_auto:
+  rules:
+    - if: $CI_COMMIT_BRANCH == "develop" && ($PIPELINE_TYPE == "FR_AUTO" || $CI_PIPELINE_SOURCE == "push")
+
+.rules_fr_rc:
+  rules:
+    - if: $PIPELINE_TYPE == "FR_RC" || $CI_COMMIT_BRANCH =~ /^release.*/
+
+.rules_update_jira:
+  rules:
+    - if: ($CI_COMMIT_BRANCH == "develop" && ($PIPELINE_TYPE == "FR_AUTO" || $CI_PIPELINE_SOURCE == "push")) || ($PIPELINE_TYPE == "FR_RC" || $CI_COMMIT_BRANCH =~ /^release.*/)
+
+.rules_fr_ct:
+  rules:
+    - if: $PIPELINE_TYPE == "FR_CT"
+
+.rules_pt_auto:
+  rules:
+    - if: $PIPELINE_TYPE == "PT_AUTO"
+
+.rules_pt_rc:
+  rules:
+    - if: $PIPELINE_TYPE == "PT_RC"
+
+.artifacts_assemble:
+  artifacts:
+    when: always
+    paths:
+      - assemble.log
+      - app/build/outputs/apk/*
+    expire_in: 1 day
+
+.artifacts_publish:
+  artifacts:
+    when: always
+    paths:
+      - publish.log
+    expire_in: 1 day
+
+.artifacts_appdistrib:
+  artifacts:
+    when: always
+    paths:
+      - appdistrib.log
+    expire_in: 1 day

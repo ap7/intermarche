@@ -24,6 +24,7 @@ import com.intermarche.moninter.domain.coupon.CouponType.SPONSORSHIP_SPONSOR
 import com.intermarche.moninter.domain.coupon.CouponType.UNKNOWN_TYPE
 import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import timber.log.Timber
 
@@ -56,7 +57,8 @@ private fun CouponJson.toCouponModel(): Coupon =
 private fun String?.toDeliveryMethods(): List<AccessMode> = when (this) {
     null, "TOUS" -> AccessMode.values().toList() // I've heard that all coupons have this value...
     "DOMICILE" -> listOf(SHIPPING)
-    "DRIVEPIETON", "DRIVE", "DRIVELIGHT", "DRIVESOLO" -> listOf(AccessMode.DRIVE)
+    "DRIVEPIETON" -> listOf(PICKUP)
+    "DRIVE", "DRIVELIGHT", "DRIVESOLO" -> listOf(AccessMode.DRIVE)
     "DRIVE24" -> listOf(AccessMode.DRIVE24)
     else -> emptyList<AccessMode>().also { Timber.w("Unknown deliveryMode for coupon : $this") }
 }

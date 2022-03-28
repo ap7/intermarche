@@ -31,6 +31,7 @@ import com.intermarche.moninter.ui.shared.composable.HorizontalLoadingBar
 import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.opensansFont
+import com.intermarche.moninter.ui.shared.composable.quantityStringResource
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 
 @Composable
@@ -125,7 +126,7 @@ fun CreateScanHistoryHeader(
             .padding(DP_12)
     ) {
         val resources = LocalContext.current.resources
-        val text = resources.getQuantityString(
+        val text = quantityStringResource(
             R.plurals.product_list_header_results_nbr, listProducts.size, listProducts.size
         )
         Text(

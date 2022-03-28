@@ -229,7 +229,7 @@ private fun lowBudgetTile(): AccountTileData {
 fun AccountAdvantageTile(tile: AccountTileData, modifier: Modifier) {
     Box(
         modifier = Modifier
-            .padding(12.dp)
+            .padding(horizontal = 24.dp, vertical = 12.dp)
             .height(150.dp)
     ) {
         Card(

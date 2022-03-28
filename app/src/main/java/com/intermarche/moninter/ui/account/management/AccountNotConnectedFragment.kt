@@ -6,14 +6,19 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.TextView
+import androidx.core.view.doOnLayout
 import com.intermarche.moninter.R
+import com.intermarche.moninter.system.USABILLA_FORM_ID_SES_SURVEY
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
+import com.intermarche.moninter.ui.usabilla.UsabillaViewWrapper
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.launchSignInFragment
+import kotlin.math.abs
 
 class AccountNotConnectedFragment : BaseFragment() {
 
@@ -32,6 +37,7 @@ class AccountNotConnectedFragment : BaseFragment() {
     private val signInButton by bindView<Button>(R.id.sign_in_button)
     private val signUpButton by bindView<Button>(R.id.sign_up_button)
     private val goToHelpButton by bindView<Button>(R.id.sign_in_go_to_help_button)
+    private val usabillaCta by bindView<TextView>(R.id.usabilla_cta)
 
     // ================================================
     // Lifecycle
@@ -50,10 +56,27 @@ class AccountNotConnectedFragment : BaseFragment() {
         injector.appComponent().inject(this)
     }
 
-    override fun onActivityCreated(savedInstanceState: Bundle?) {
-        super.onActivityCreated(savedInstanceState)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
         initViews()
         setHasOptionsMenu(false)
+        usabillaCta.doOnLayout {
+            it.apply {
+                rotation = 270.toFloat()
+                translationX = ((abs(width - height) / 2)).toFloat()
+                if (visibility != View.VISIBLE) {
+                    visibility = View.GONE
+                }
+            }
+        }
+        addUsabillaVerticalCta()
+    }
+
+    private fun addUsabillaVerticalCta() {
+        (requireActivity() as? BaseActivity)?.let {
+            it.usabillaCta = UsabillaViewWrapper(usabillaCta)
+            it.loadUsabilla(USABILLA_FORM_ID_SES_SURVEY)
+        }
     }
 
     override fun onResume() {

@@ -3,7 +3,9 @@ package com.intermarche.moninter.ui.account.consomieux
 import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
+import android.view.View
 import androidx.activity.viewModels
+import androidx.core.view.doOnLayout
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountConsomieuxActivityBinding
@@ -14,11 +16,13 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
+import com.intermarche.moninter.ui.usabilla.UsabillaViewWrapper
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.usabilla.sdk.ubform.sdk.entity.FeedbackResult
 import javax.inject.Inject
+import kotlin.math.abs
 
 class AccountConsoMieuxActivity :
     NavigableActivity(R.layout.account_consomieux_activity, Type.ACCOUNT) {
@@ -72,6 +76,16 @@ class AccountConsoMieuxActivity :
                 }
             }
         )
+        bindings.usabillaCta.doOnLayout {
+            it.apply {
+                rotation = 270.toFloat()
+                translationX = ((abs(width - height) / 2)).toFloat()
+                if (visibility != View.VISIBLE) {
+                    visibility = View.GONE
+                }
+            }
+        }
+        usabillaCta = UsabillaViewWrapper(bindings.usabillaCta)
         loadUsabillaConsomieux()
     }
 
@@ -81,7 +95,6 @@ class AccountConsoMieuxActivity :
     }
 
     private fun loadUsabillaConsomieux() {
-        usabillaButton = bindings.fabUsabillaButton
         if (FeatureFlippingConfig.isIntercalaireConsomieuxEnabled()) {
             loadUsabilla(USABILLA_FORM_ID_BILANCONSO)
         }

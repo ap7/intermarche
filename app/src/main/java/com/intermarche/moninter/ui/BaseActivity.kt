@@ -38,7 +38,6 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle.State.RESUMED
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.google.android.gms.safetynet.SafetyNet
-import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
@@ -81,6 +80,7 @@ import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFra
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
+import com.intermarche.moninter.ui.usabilla.UsabillaCta
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.welcome.WelcomeActivity
 import com.intermarche.moninter.ui.widget.NetworkBaseActivity
@@ -90,7 +90,6 @@ import com.intermarche.moninter.utils.checkIsUrl
 import com.intermarche.moninter.utils.children
 import com.intermarche.moninter.utils.getStringResourceId
 import com.intermarche.moninter.utils.getViewModel
-import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.launchSignInFragment
 import com.usabilla.sdk.ubform.UbConstants
@@ -475,7 +474,7 @@ abstract class BaseActivity(
     }
 
     open fun onUsabillaFormClosed(feedbackResult: FeedbackResult?) {
-        usabillaButton?.go()
+        usabillaCta?.hide()
         usabillaFragment?.let {
             usabillaFragmentManager.beginTransaction().remove(it).commit()
             usabillaFragment = null
@@ -583,7 +582,7 @@ abstract class BaseActivity(
     }
 
     lateinit var rootView: FrameLayout
-    var usabillaButton: ExtendedFloatingActionButton? = null
+    var usabillaCta: UsabillaCta? = null
     var containerUsabillaID: Int = R.id.usabilla_frame
     var usabillaFragmentManager = supportFragmentManager
     var onUsabillaFragmentDismissed: (() -> Unit)? = {}
@@ -646,7 +645,7 @@ abstract class BaseActivity(
                         Timber.i("Usabilla formLoadSuccess")
                         if (!isFinishing) {
                             usabillaFragment = formClient.fragment
-                            usabillaButton?.apply {
+                            usabillaCta?.apply {
                                 show()
                                 setOnClickListener {
                                     if (!isFinishing) {

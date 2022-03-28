@@ -1929,7 +1929,6 @@
     <ID>MaximumLineLength:com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.kt:216</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.widget.SmartConsoRadioButton.kt:49</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.widget.TimeSlotDividerItemDecoration.kt:24</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.widget.VerticalLayout.kt:50</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.uitests.utils.helpers.kt:52</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.uitests.utils.helpers.kt:62</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.utils.ArchitectureExtensions.kt:14</ID>

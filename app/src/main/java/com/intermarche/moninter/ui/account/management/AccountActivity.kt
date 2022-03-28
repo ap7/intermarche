@@ -82,10 +82,8 @@ class AccountActivity :
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         openOrdersActivityAfterSignIn = intent.getBooleanExtra(EXTRA_OPEN_ORDER_AFTER_SIGNIN, false)
-        usabillaButton = findViewById(R.id.fab_usabilla_button)
         toolbarNotification = findViewById(R.id.toolbar_notification)
         toolbarNotificationCount = findViewById(R.id.toolbar_notification_count)
-        loadUsabilla(USABILLA_FORM_ID_SES_SURVEY)
     }
 
     override fun onUsabillaFormClosed(feedbackResult: FeedbackResult?) {

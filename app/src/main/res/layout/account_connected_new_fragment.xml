@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.compose.ui.platform.ComposeView
+        android:id="@+id/compose_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fab_usabilla_button"
+        android:layout_width="wrap_content"
+        app:backgroundTint="@color/red"
+        android:text="@string/usabilla_button_title"
+        android:visibility="gone"
+        android:textColor="@color/white"
+        android:textAllCaps="false"
+        android:fontFamily="@font/opensans_bold"
+        android:layout_gravity="end|bottom"
+        android:gravity="center"
+        android:padding="@dimen/value_0dp"
+        android:paddingStart="@dimen/value_4dp"
+        android:paddingEnd="@dimen/value_4dp"
+        android:layout_marginEnd="@dimen/value_16dp"
+        android:layout_marginBottom="@dimen/value_8dp"
+        app:strokeColor="@color/white"
+        app:strokeWidth="@dimen/value_1dp"
+        android:layout_height="wrap_content"
+        tools:visibility="visible" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

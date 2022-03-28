@@ -25,174 +25,189 @@
 
         </com.google.android.material.appbar.AppBarLayout>
 
-        <androidx.core.widget.NestedScrollView
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-            <LinearLayout
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.17" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toTopOf="@+id/guideline"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:id="@+id/usabilla_cta"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:paddingStart="@dimen/value_16dp"
+                android:paddingEnd="@dimen/value_16dp"
+                android:textSize="@dimen/value_16sp"
+                android:rotation="-90"
+                android:elevation="@dimen/value_8dp"
+                android:visibility="visible"
+                android:textColor="@color/white"
+                android:text="@string/usabilla_button_title"
+                android:background="@drawable/bg_floating_button" />
+
+            <androidx.core.widget.NestedScrollView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:orientation="vertical">
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent">
 
-                <androidx.constraintlayout.widget.ConstraintLayout
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@color/grey50"
-                    android:orientation="vertical"
-                    android:paddingStart="@dimen/value_40dp"
-                    android:paddingTop="@dimen/value_24dp"
-                    android:paddingEnd="@dimen/value_40dp"
-                    android:paddingBottom="@dimen/value_24dp">
+                    android:layout_height="match_parent"
+                    android:orientation="vertical">
 
-                    <ImageView
-                        android:id="@+id/account_info_icon"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:contentDescription="@null"
-                        android:paddingBottom="@dimen/value_24dp"
-                        android:src="@drawable/ic_consomieux_header"
-                        app:layout_constraintLeft_toLeftOf="parent"
-                        app:layout_constraintRight_toRightOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                    <TextView
-                        android:id="@+id/account_info_title"
+                    <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"
-                        app:layout_constraintLeft_toLeftOf="@id/account_info_icon"
-                        app:layout_constraintRight_toRightOf="@id/account_info_icon"
-                        app:layout_constraintTop_toBottomOf="@id/account_info_icon"
-                        tools:text="Michelle Lambert" />
+                        android:background="@color/grey50"
+                        android:orientation="vertical"
+                        android:paddingStart="@dimen/value_40dp"
+                        android:paddingTop="@dimen/value_24dp"
+                        android:paddingEnd="@dimen/value_40dp"
+                        android:paddingBottom="@dimen/value_24dp">
 
-                    <TextView
-                        android:id="@+id/account_info_description"
+                        <ImageView
+                            android:id="@+id/account_info_icon"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@null"
+                            android:paddingBottom="@dimen/value_24dp"
+                            android:src="@drawable/ic_consomieux_header"
+                            app:layout_constraintLeft_toLeftOf="parent"
+                            app:layout_constraintRight_toRightOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/account_info_title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"
+                            app:layout_constraintLeft_toLeftOf="@id/account_info_icon"
+                            app:layout_constraintRight_toRightOf="@id/account_info_icon"
+                            app:layout_constraintTop_toBottomOf="@id/account_info_icon"
+                            tools:text="Michelle Lambert" />
+
+                        <TextView
+                            android:id="@+id/account_info_description"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/value_16dp"
+                            android:text="@string/conso_mieux_description"
+                            app:layout_constraintLeft_toLeftOf="@id/account_info_title"
+                            app:layout_constraintRight_toRightOf="@id/account_info_title"
+                            app:layout_constraintTop_toBottomOf="@id/account_info_title" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <View style="@style/separatorHorizontal" />
+
+                    <LinearLayout
+                        visible="@{model.isSavingsAllowed}"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/value_16dp"
-                        android:text="@string/conso_mieux_description"
-                        app:layout_constraintLeft_toLeftOf="@id/account_info_title"
-                        app:layout_constraintRight_toRightOf="@id/account_info_title"
-                        app:layout_constraintTop_toBottomOf="@id/account_info_title" />
-                </androidx.constraintlayout.widget.ConstraintLayout>
+                        android:layout_height="@dimen/value_48dp"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:gravity="center_vertical"
+                        android:onClick="@{() -> model.savingsClicked()}"
+                        android:orientation="horizontal">
 
-                <View style="@style/separatorHorizontal" />
+                        <ImageView
+                            android:layout_width="@dimen/value_56dp"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@null"
+                            app:srcCompat="@drawable/ic_saved_money" />
 
-                <LinearLayout
-                    visible="@{model.isSavingsAllowed}"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/value_48dp"
-                    android:background="?android:attr/selectableItemBackground"
-                    android:gravity="center_vertical"
-                    android:onClick="@{() -> model.savingsClicked()}"
-                    android:orientation="horizontal">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:text="@string/conso_mieux_saved"
+                            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4" />
 
-                    <ImageView
-                        android:layout_width="@dimen/value_56dp"
-                        android:layout_height="wrap_content"
-                        android:contentDescription="@null"
-                        app:srcCompat="@drawable/ic_saved_money" />
+                    </LinearLayout>
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:ellipsize="end"
-                        android:text="@string/conso_mieux_saved"
-                        android:textAppearance="@style/AppTheme.TextAppearance.Title.H4" />
+                    <LinearLayout
+                        visible="@{model.isSpendableAllowed}"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/value_48dp"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:gravity="center_vertical"
+                        android:onClick="@{() -> model.spendableClicked()}"
+                        android:orientation="horizontal">
 
+                        <ImageView
+                            android:layout_width="@dimen/value_56dp"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@null"
+                            app:srcCompat="@drawable/ic_spendable" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:text="@string/conso_mieux_spendable"
+                            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        visible="@{model.isProductsAllowed}"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/value_48dp"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:gravity="center_vertical"
+                        android:onClick="@{() -> model.productsDetailsClicked()}"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="@dimen/value_56dp"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@null"
+                            app:srcCompat="@drawable/ic_products_details" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:text="@string/conso_mieux_products"
+                            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/value_48dp"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:gravity="center_vertical"
+                        android:onClick="@{() -> model.preferencesClicked()}"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="@dimen/value_56dp"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@null"
+                            app:srcCompat="@drawable/ic_preferences" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:text="@string/conso_mieux_prefs"
+                            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4" />
+
+                    </LinearLayout>
                 </LinearLayout>
-
-                <LinearLayout
-                    visible="@{model.isSpendableAllowed}"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/value_48dp"
-                    android:background="?android:attr/selectableItemBackground"
-                    android:gravity="center_vertical"
-                    android:onClick="@{() -> model.spendableClicked()}"
-                    android:orientation="horizontal">
-
-                    <ImageView
-                        android:layout_width="@dimen/value_56dp"
-                        android:layout_height="wrap_content"
-                        android:contentDescription="@null"
-                        app:srcCompat="@drawable/ic_spendable" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:ellipsize="end"
-                        android:text="@string/conso_mieux_spendable"
-                        android:textAppearance="@style/AppTheme.TextAppearance.Title.H4" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    visible="@{model.isProductsAllowed}"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/value_48dp"
-                    android:background="?android:attr/selectableItemBackground"
-                    android:gravity="center_vertical"
-                    android:onClick="@{() -> model.productsDetailsClicked()}"
-                    android:orientation="horizontal">
-
-                    <ImageView
-                        android:layout_width="@dimen/value_56dp"
-                        android:layout_height="wrap_content"
-                        android:contentDescription="@null"
-                        app:srcCompat="@drawable/ic_products_details" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:ellipsize="end"
-                        android:text="@string/conso_mieux_products"
-                        android:textAppearance="@style/AppTheme.TextAppearance.Title.H4" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/value_48dp"
-                    android:background="?android:attr/selectableItemBackground"
-                    android:gravity="center_vertical"
-                    android:onClick="@{() -> model.preferencesClicked()}"
-                    android:orientation="horizontal">
-
-                    <ImageView
-                        android:layout_width="@dimen/value_56dp"
-                        android:layout_height="wrap_content"
-                        android:contentDescription="@null"
-                        app:srcCompat="@drawable/ic_preferences" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:ellipsize="end"
-                        android:text="@string/conso_mieux_prefs"
-                        android:textAppearance="@style/AppTheme.TextAppearance.Title.H4" />
-
-                </LinearLayout>
-            </LinearLayout>
-        </androidx.core.widget.NestedScrollView>
-
-        <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-            android:id="@+id/fab_usabilla_button"
-            android:layout_width="wrap_content"
-            app:backgroundTint="@color/red"
-            android:text="@string/usabilla_button_title"
-            android:visibility="gone"
-            android:textColor="@color/white"
-            android:textAllCaps="false"
-            android:fontFamily="@font/opensans_bold"
-            android:layout_gravity="end|bottom"
-            android:layout_margin="@dimen/value_8dp"
-            android:gravity="center"
-            android:paddingStart="@dimen/value_16dp"
-            android:paddingEnd="@dimen/value_16dp"
-            app:strokeColor="@color/white"
-            app:strokeWidth="@dimen/value_1dp"
-            android:layout_height="wrap_content"
-            tools:visibility="visible" />
+            </androidx.core.widget.NestedScrollView>
+        </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

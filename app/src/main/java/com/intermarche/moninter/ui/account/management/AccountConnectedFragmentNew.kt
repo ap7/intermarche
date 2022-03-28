@@ -22,9 +22,12 @@ import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.system.USABILLA_FORM_ID_SES_SURVEY
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxActivity
 import com.intermarche.moninter.ui.account.legal.notice.AccountLegalNoticeActivity
@@ -37,6 +40,8 @@ import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoAct
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.usabilla.UsabillaExtendedFabWrapper
+import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
@@ -52,6 +57,7 @@ class AccountConnectedFragmentNew : BaseFragment() {
         fun newInstance() = AccountConnectedFragmentNew()
     }
 
+    private val usabillaCta by bindView<ExtendedFloatingActionButton>(R.id.fab_usabilla_button)
     private var alertDialog: AlertDialog? = null
 
     private val disposable = CompositeDisposable()
@@ -135,8 +141,8 @@ class AccountConnectedFragmentNew : BaseFragment() {
         savedInstanceState: Bundle?
     ): View {
         lifecycle.addObserver(viewModel)
-        return ComposeView(requireContext()).apply {
-            setContent {
+        return inflater.inflate(R.layout.account_connected_new_fragment, container, false).also {
+            it.findViewById<ComposeView>(R.id.compose_content).setContent {
                 AccountDashboardCompose(
                     accountHeaderState = viewModel.accountHeaderState,
                     ordersState = viewModel.ordersState,
@@ -161,6 +167,14 @@ class AccountConnectedFragmentNew : BaseFragment() {
         }
         activityViewModel.actionShowLogoutTab.observe(viewLifecycleOwner) {
             context?.let { customTabsLogoutHelper.startCustomTabsForLogout(it) }
+        }
+        bindUsabillaFabCta()
+    }
+
+    private fun bindUsabillaFabCta() {
+        (requireActivity() as? BaseActivity)?.let {
+            it.usabillaCta = UsabillaExtendedFabWrapper(usabillaCta)
+            it.loadUsabilla(USABILLA_FORM_ID_SES_SURVEY)
         }
     }
 

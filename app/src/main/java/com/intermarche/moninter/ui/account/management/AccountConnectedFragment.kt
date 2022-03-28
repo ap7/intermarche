@@ -11,6 +11,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.constraintlayout.widget.Group
+import androidx.core.view.doOnLayout
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import com.google.android.material.snackbar.Snackbar
@@ -23,8 +24,10 @@ import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.system.USABILLA_FORM_ID_SES_SURVEY
 import com.intermarche.moninter.system.event.EventObserver
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxActivity
 import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivity
@@ -36,6 +39,7 @@ import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarke
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.stickers.StickersActivity
+import com.intermarche.moninter.ui.usabilla.UsabillaViewWrapper
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.bindView
@@ -47,6 +51,7 @@ import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
+import kotlin.math.abs
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.browser.BrowserSelector
 import timber.log.Timber
@@ -120,7 +125,12 @@ class AccountConnectedFragment : BaseFragment() {
         super.onViewCreated(view, savedInstanceState)
         binding.model = connectedViewModel
         binding.executePendingBindings()
-
+        setHasOptionsMenu(true)
+        initViews()
+        if (isAdded) {
+            initCustomTabsForLogout()
+        }
+        addUsabillaVerticalCta()
         connectedViewModel.nextActivity.observe(
             viewLifecycleOwner,
             EventObserver { goToNextActivity(it) }
@@ -130,20 +140,26 @@ class AccountConnectedFragment : BaseFragment() {
         }
     }
 
+    private fun addUsabillaVerticalCta() {
+        binding.usabillaCta.doOnLayout {
+            it.apply {
+                rotation = 270.toFloat()
+                translationX = ((abs(width - height) / 2)).toFloat()
+                if (visibility != View.VISIBLE) {
+                    visibility = View.GONE
+                }
+            }
+        }
+
+        (activity as? BaseActivity)?.let {
+            it.usabillaCta = UsabillaViewWrapper(binding.usabillaCta)
+            it.loadUsabilla(USABILLA_FORM_ID_SES_SURVEY)
+        }
+    }
+
     override fun onAttach(context: Context) {
         super.onAttach(context)
         injector.appComponent().inject(this)
-    }
-
-    override fun onActivityCreated(savedInstanceState: Bundle?) {
-        super.onActivityCreated(savedInstanceState)
-
-        setHasOptionsMenu(true)
-
-        initViews()
-        if (isAdded) {
-            initCustomTabsForLogout()
-        }
     }
 
     override fun onResume() {

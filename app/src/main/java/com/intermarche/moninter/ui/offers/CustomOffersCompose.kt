@@ -201,7 +201,7 @@ fun CustomOfferCell(
             ) {
                 LoadImage(
                     url = offer.image,
-                    placeholderRes = R.drawable.bg_product_placeholder,
+                    placeholderRes = R.drawable.ic_objet_question,
                     errorRes = R.drawable.ic_product_error,
                     modifier = Modifier
                         .fillMaxHeight()

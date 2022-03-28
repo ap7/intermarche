@@ -47,7 +47,6 @@ fun LoadImage(
     } else {
         LoadImageWithGlide(
             url = url,
-            placeholderRes = placeholderRes,
             errorRes = errorRes
         ).value?.let { bitmap ->
             val imageRes = bitmap.asImageBitmap()
@@ -58,6 +57,16 @@ fun LoadImage(
                 colorFilter = colorFilter,
                 contentScale = contentScale
             )
+        } ?: run {
+            if (placeholderRes != null) {
+                Image(
+                    painter = painterResource(placeholderRes),
+                    contentDescription = "",
+                    modifier = modifier,
+                    colorFilter = colorFilter,
+                    contentScale = contentScale
+                )
+            }
         }
     }
 }
@@ -65,7 +74,6 @@ fun LoadImage(
 @Composable
 fun LoadImageWithGlide(
     url: String?,
-    @DrawableRes placeholderRes: Int?,
     @DrawableRes errorRes: Int?
 ): MutableState<Bitmap?> {
     val bitmapState: MutableState<Bitmap?> = remember {
@@ -78,17 +86,6 @@ fun LoadImageWithGlide(
             .into(object : CustomTarget<Bitmap>() {
                 override fun onResourceReady(resource: Bitmap, transition: Transition<in Bitmap>?) {
                     bitmapError = resource
-                }
-
-                override fun onLoadCleared(placeholder: Drawable?) {}
-            })
-    }
-
-    placeholderRes?.let {
-        Glide.with(LocalContext.current).asBitmap().load(placeholderRes)
-            .into(object : CustomTarget<Bitmap>() {
-                override fun onResourceReady(resource: Bitmap, transition: Transition<in Bitmap>?) {
-                    bitmapState.value = resource
                 }
 
                 override fun onLoadCleared(placeholder: Drawable?) {}
@@ -109,6 +106,7 @@ fun LoadImageWithGlide(
             }
 
             override fun onLoadCleared(placeholder: Drawable?) {
+                // Do nothing
             }
         })
     }

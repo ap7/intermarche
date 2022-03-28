@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
+import com.intermarche.moninter.domain.loyalty.LoyaltyWallet
 import com.intermarche.moninter.domain.loyalty.toLoyaltyIdentifiers
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.utils.Now
@@ -122,6 +123,10 @@ class AccountAdvantagesUseCase(
                 codesUsableCount
             )
         }
+    }
+
+    suspend fun getWalletActivationID(userId: String): Result<LoyaltyWallet> {
+        return loyaltyRepository.getWalletActivationUrl(userId)
     }
 }
 

@@ -38,4 +38,9 @@ interface LoyaltyApi {
         @Path("accountNumber") accountNumber: String,
         @Body query: LoyaltyActivationRequest
     ): Single<HttpResponse<LoyaltyActivationResponse>>
+
+    @GET("customers/{customerId}/loyalty_card/issue_pass")
+    suspend fun getWalletActivationUrl(
+        @Path("customerId") customerId: String
+    ): HttpResponse<LoyaltyWalletResponse>
 }

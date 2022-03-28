@@ -156,6 +156,7 @@ import com.intermarche.moninter.ui.account.consomieux.bilanconso.AlternativesPro
 import com.intermarche.moninter.ui.account.consomieux.bilanconso.BilanConsoProductByScoreViewModelFactory
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailViewModelFactory
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQViewModelFactory
+import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsViewModelFactory
@@ -414,6 +415,15 @@ class AppModule(private val application: Application) {
         chooseDeliveryUseCase: ChooseDeliveryUseCase
     ): DeliveryShippingViewModelFactory {
         return DeliveryShippingViewModelFactory(checkoutAddressesUseCase, chooseDeliveryUseCase)
+    }
+
+    @Provides
+    @Singleton
+    fun provideFullScreenLoyaltyViewModelFactory(
+        useCase: AccountAdvantagesUseCase,
+        userProfile: UserProfile
+    ): FullScreenLoyaltyCardViewModelFactory {
+        return FullScreenLoyaltyCardViewModelFactory(useCase, userProfile)
     }
 
     @Provides

@@ -5,9 +5,10 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
+import androidx.activity.viewModels
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.shared.views.BarcodeView
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.injector
@@ -23,7 +24,8 @@ class FullScreenLoyaltyCardActivity : BaseActivity() {
     }
 
     @Inject
-    lateinit var userProfile: UserProfile
+    lateinit var factory: FullScreenLoyaltyCardViewModelFactory
+    private val viewModel by viewModels<FullScreenLoyaltyCardViewModel> { factory }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,14 +33,24 @@ class FullScreenLoyaltyCardActivity : BaseActivity() {
 
         injector.appComponent().inject(this)
 
-        val account = userProfile.getAccount() ?: return finish()
-        val card = account.loyaltyCard ?: return finish()
+        viewModel.walletActivationUrl.observe(this) {
+            openCustomTab(it)
+        }
+        viewModel.userData.observe(this) { infos ->
+            findViewById<BarcodeView>(R.id.kiwi_barcode).code = infos.cardNumber
+            findViewById<TextView>(R.id.kiwi_code).wording = infos.cardNumber
+            findViewById<TextView>(R.id.kiwi_firstname).wording = infos.firstName
+            findViewById<TextView>(R.id.kiwi_lastname).wording = infos.lastName
+        }
+        viewModel.finishScreen.observe(this) {
+            finish()
+        }
 
-        findViewById<BarcodeView>(R.id.kiwi_barcode).code = card.cardNumber
-        findViewById<TextView>(R.id.kiwi_code).wording = card.cardNumber
-        findViewById<TextView>(R.id.kiwi_firstname).wording = account.firstName
-        findViewById<TextView>(R.id.kiwi_lastname).wording = account.lastName
+        viewModel.getUserAccountInfos()
         findViewById<View>(R.id.close_button).setOnClickListener { finish() }
+        findViewById<View>(R.id.save_wallet).setOnClickListener {
+            viewModel.getWalletActivationUrl()
+        }
     }
 
     override fun onStart() {

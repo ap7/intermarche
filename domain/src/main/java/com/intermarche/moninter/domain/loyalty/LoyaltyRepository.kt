@@ -41,4 +41,8 @@ interface LoyaltyRepository {
         mob: String?,
         tosData: List<LoyaltyTosData>?
     ): Completable
+
+    suspend fun getWalletActivationUrl(
+        customerId: String
+    ): Result<LoyaltyWallet>
 }

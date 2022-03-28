@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.loyalty
 import com.google.gson.Gson
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.ErrorJson
+import com.intermarche.moninter.data.network.executeSafeApiResponse
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.ServiceUnavailableException
 import com.intermarche.moninter.domain.UnexpectedException
@@ -14,6 +15,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyIdentifiers
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyTosData
+import com.intermarche.moninter.domain.loyalty.LoyaltyWallet
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.SingleSource
@@ -175,6 +177,16 @@ class NetworkLoyaltyRepository(
             }
         }.ignoreElement()
     }
+
+    override suspend fun getWalletActivationUrl(customerId: String): Result<LoyaltyWallet> =
+        executeSafeApiResponse {
+            loyaltyApi.getWalletActivationUrl(customerId)
+        }.map {
+            LoyaltyWallet(
+                it.redirectUrl,
+                it.saveUrl
+            )
+        }
 }
 
 internal fun Response<*>.parseError(gson: Gson) =

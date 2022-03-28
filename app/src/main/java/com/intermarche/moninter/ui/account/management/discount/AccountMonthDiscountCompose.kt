@@ -31,11 +31,11 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.app.MonInterApplication.Companion.resources
 import com.intermarche.moninter.ui.shared.composable.ItmColors
 import com.intermarche.moninter.ui.shared.composable.ItmColors.conifer500
 import com.intermarche.moninter.ui.shared.composable.intermarcheFont
 import com.intermarche.moninter.ui.shared.composable.opensansFont
-import com.intermarche.moninter.ui.shared.composable.quantityStringResource
 
 @Suppress("LongMethod")
 @Composable
@@ -59,7 +59,7 @@ fun CreateMonthDiscount(visitData: VisitDiscountUIData) {
         Row(horizontalArrangement = Arrangement.Center, modifier = Modifier.fillMaxWidth()) {
             Card(
                 shape = RoundedCornerShape(24.dp),
-                modifier = Modifier.padding(vertical = 16.dp, horizontal = 16.dp)
+                modifier = Modifier.padding(vertical = 16.dp, horizontal = 24.dp)
             ) {
                 LazyRow(modifier = Modifier.height(48.dp)) {
                     itemsIndexed(visitData.listVisits) { index, item ->
@@ -81,13 +81,13 @@ fun CreateMonthDiscount(visitData: VisitDiscountUIData) {
 
 @Composable
 fun VisitLoyaltyMessage(visitInfo: VisitDiscountUIData): AnnotatedString {
-    val textOnline = quantityStringResource(
+    val textOnline = resources.getQuantityString(
         R.plurals.advantages_discount_visit_online,
         visitInfo.remainingOrderOnline,
         visitInfo.remainingOrderOnline
     )
 
-    val textStore = quantityStringResource(
+    val textStore = resources.getQuantityString(
         R.plurals.advantages_discount_visit_store,
         visitInfo.remainingVisitStore,
         visitInfo.remainingVisitStore

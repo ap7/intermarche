@@ -141,7 +141,7 @@ class AccountConnectedFragmentNew : BaseFragment() {
                     accountHeaderState = viewModel.accountHeaderState,
                     ordersState = viewModel.ordersState,
                     loyaltyState = viewModel.loyaltyState,
-                    consoMieuxState = viewModel.consoMieuxState,
+                    consoMieuxData = Pair(viewModel.shouldShowConsoMieux, viewModel.consoMieuxState),
                     actionListener = eventActionListener
                 )
             }

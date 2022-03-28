@@ -17,6 +17,7 @@ import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.order.ItmOrdersUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.home.toLabel
 import com.intermarche.moninter.ui.shared.composable.InnitColors
 import com.intermarche.moninter.ui.shared.composable.ItmColors
@@ -53,13 +54,14 @@ class AccountConnectedNewViewModel(
     val ordersState = _ordersState
     private val _loyaltyState = MutableLiveData<DashBoardEntryState>()
     val loyaltyState = _loyaltyState
+    val shouldShowConsoMieux = FeatureFlippingConfig.isEntreeConsomieuxEnabled()
     private val _consoMieuxState = MutableLiveData<DashBoardEntryState>()
     val consoMieuxState = _consoMieuxState
     private val disposable = CompositeDisposable()
 
     init {
         observerLastOrders()
-        observeSavedAmount()
+        if (shouldShowConsoMieux) observeSavedAmount()
     }
 
     private fun observerLastOrders() {

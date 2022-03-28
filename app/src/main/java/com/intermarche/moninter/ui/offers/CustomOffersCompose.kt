@@ -125,8 +125,8 @@ fun CustomOfferCell(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(144.dp)
-            .padding(horizontal = 4.dp, vertical = 8.dp)
+            .height(128.dp)
+            .padding(horizontal = 8.dp, vertical = 16.dp)
             .clickable {
                 listenerCustomOffers.invoke(CustomOffersAction.ClickOffer)
             }
@@ -134,7 +134,7 @@ fun CustomOfferCell(
         Card(
             shape = RoundedCornerShape(16.dp),
             modifier = Modifier
-                .width(104.dp)
+                .width(92.dp)
                 .fillMaxHeight()
         ) {
             Column(

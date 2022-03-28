@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.ui.BottomNavBarHelper
 
 class AccountConsoMieuxViewModelFactory(val userProfile: UserProfile) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -16,7 +17,8 @@ class AccountConsoMieuxViewModel(private val userProfile: UserProfile) : ViewMod
 
     val redirectionLiveData: MutableLiveData<ConsoMieuxRedirection> = MutableLiveData()
     val isSavingsAllowed = FeatureFlippingConfig.isConsomieuxSavedMoneyEnabled()
-    val isSpendableAllowed = FeatureFlippingConfig.isConsomieuxSpendableMoneyEnabled()
+    val isSpendableAllowed = FeatureFlippingConfig.isConsomieuxSpendableMoneyEnabled() &&
+        !BottomNavBarHelper.isRubricageCompteEnabled
     val isProductsAllowed = FeatureFlippingConfig.isConsomieuxProductsDetailsEnabled()
 
     fun savingsClicked() {

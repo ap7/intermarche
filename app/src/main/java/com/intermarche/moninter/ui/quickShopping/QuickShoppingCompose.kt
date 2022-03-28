@@ -49,7 +49,6 @@ import com.intermarche.moninter.ui.shared.composable.ItmTab
 import com.intermarche.moninter.ui.shared.composable.MonInterTheme
 import com.intermarche.moninter.ui.shared.composable.PrimaryButton
 import com.intermarche.moninter.ui.shared.composable.opensansFont
-import com.intermarche.moninter.ui.shared.composable.quantityStringResource
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
@@ -321,7 +320,7 @@ fun CreateShoppingListView(
                             fontWeight = FontWeight.Bold,
                             fontSize = 14.sp
                         )
-                        val productsText = quantityStringResource(
+                        val productsText = resources.getQuantityString(
                             R.plurals.product_list_header_results_nbr,
                             shoppingItem.nbProduct,
                             shoppingItem.nbProduct

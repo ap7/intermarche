@@ -73,7 +73,7 @@ fun AccountDashboardCompose(
     accountHeaderState: LiveData<DashBoardHeaderAccountDisplay>,
     ordersState: LiveData<DashBoardEntryState>,
     loyaltyState: LiveData<DashBoardEntryState>,
-    consoMieuxState: LiveData<DashBoardEntryState>,
+    consoMieuxData: Pair<Boolean, LiveData<DashBoardEntryState>>,
     actionListener: (AccountDashboardActions) -> Unit
 ) {
     MonInterTheme {
@@ -90,12 +90,6 @@ fun AccountDashboardCompose(
             loyaltyState.observeAsState(
                 DashBoardEntryState.INIT(
                     AccountDashboardEntry.LOYALTY
-                )
-            )
-        val consoMieuxStateObserver =
-            consoMieuxState.observeAsState(
-                DashBoardEntryState.INIT(
-                    AccountDashboardEntry.SMARTCONSO
                 )
             )
         val scrollState = rememberLazyListState()
@@ -139,9 +133,17 @@ fun AccountDashboardCompose(
                     DashboardEntryCompose(entryState = loyaltyStateObserver.value) {
                         actionListener(it)
                     }
-                    Spacer(modifier = Modifier.height(24.dp))
-                    DashboardEntryCompose(entryState = consoMieuxStateObserver.value) {
-                        actionListener(it)
+                    if (consoMieuxData.first) {
+                        Spacer(modifier = Modifier.height(24.dp))
+                        val consoMieuxStateObserver =
+                            consoMieuxData.second.observeAsState(
+                                DashBoardEntryState.INIT(
+                                    AccountDashboardEntry.SMARTCONSO
+                                )
+                            )
+                        DashboardEntryCompose(entryState = consoMieuxStateObserver.value) {
+                            actionListener(it)
+                        }
                     }
                     Spacer(modifier = Modifier.height(32.dp))
                     AccountClickableEntryText(

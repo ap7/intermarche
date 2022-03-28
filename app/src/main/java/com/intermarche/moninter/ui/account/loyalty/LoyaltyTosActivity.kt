@@ -18,6 +18,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyCardActivationReceiver
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
+import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.tos.BaseTosFragment
 import com.intermarche.moninter.ui.tos.ToSWebView.OnScrollListener
@@ -294,7 +295,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
             )
             finishAffinity()
         } else {
-            goTo(LoyaltyActivity.createIntent(this, clearTop = true))
+            goTo(AccountActivity.createIntent(this))
             finish()
         }
     }

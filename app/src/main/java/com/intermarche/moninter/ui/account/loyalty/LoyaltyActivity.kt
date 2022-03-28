@@ -47,13 +47,10 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         private const val REQUEST_SIGN_IN = 2
         fun createIntent(
             source: Context,
-            customContext: Type? = null,
-            clearTop: Boolean = false
+            customContext: Type? = null
         ): Intent {
             val intentLoyalty = if (BottomNavBarHelper.isRubricageCompteEnabled) {
-                source.intentFor<AccountAdvantagesActivity>().apply {
-                    if (clearTop) addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
-                }
+                source.intentFor<AccountAdvantagesActivity>()
             } else {
                 source.intentFor<LoyaltyActivity>().apply {
                     customContext?.let {

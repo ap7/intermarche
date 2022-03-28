@@ -8,6 +8,7 @@ import android.widget.TextView
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.utils.databinding.wording
@@ -69,7 +70,7 @@ class LoyaltyAuthenticationLegacyActivity :
     }
 
     private fun notifySuccessfulSignInAndFinish() {
-        goTo(LoyaltyActivity.createIntent(this, clearTop = true))
+        goTo(AccountActivity.createIntent(this))
         finish()
     }
 

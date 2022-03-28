@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.loyalty
 import android.os.Bundle
 import com.intermarche.moninter.di.DaggerInjectionException
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.utils.goTo
 
 abstract class LoyaltyFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
@@ -16,13 +17,13 @@ abstract class LoyaltyFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
         super.onCreate(savedInstanceState)
         try {
             if (viewModel.shouldResetLoyaltyFlow) {
-                goTo(LoyaltyActivity.createIntent(this, clearTop = true))
+                goTo(AccountActivity.createIntent(this))
                 finish()
             }
         } catch (e: UninitializedPropertyAccessException) {
-            throw DaggerInjectionException("You must make injection before calling super.onCreate()").initCause(
-                e
-            )
+            throw DaggerInjectionException(
+                "You must make injection before calling super.onCreate()"
+            ).initCause(e)
         }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
     }

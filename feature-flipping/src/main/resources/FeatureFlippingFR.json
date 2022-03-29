@@ -364,7 +364,12 @@
     {
       "id": "tech_offres_personnalisees",
       "name": "Offres personnalisées",
-      "isEnabled": true
+      "isEnabled": false
+    },
+    {
+      "id": "tech_add_to_wallet",
+      "name": "Ajout Wallet",
+      "isEnabled": false
     },
     {
       "id": "popup_stock_partiel",

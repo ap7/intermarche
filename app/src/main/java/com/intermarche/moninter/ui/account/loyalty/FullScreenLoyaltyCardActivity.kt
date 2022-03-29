@@ -7,10 +7,12 @@ import android.view.View
 import android.widget.TextView
 import androidx.activity.viewModels
 import com.intermarche.moninter.R
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.shared.views.BarcodeView
 import com.intermarche.moninter.ui.utils.databinding.wording
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.setLocalBrightness
@@ -48,8 +50,11 @@ class FullScreenLoyaltyCardActivity : BaseActivity() {
 
         viewModel.getUserAccountInfos()
         findViewById<View>(R.id.close_button).setOnClickListener { finish() }
-        findViewById<View>(R.id.save_wallet).setOnClickListener {
-            viewModel.getWalletActivationUrl()
+        findViewById<View>(R.id.save_wallet).apply {
+            if (!FeatureFlippingConfig.isAddToWalletEnabled()) go()
+            setOnClickListener {
+                viewModel.getWalletActivationUrl()
+            }
         }
     }
 

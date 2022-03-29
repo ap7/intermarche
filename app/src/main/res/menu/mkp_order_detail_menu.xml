@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <item
         android:id="@+id/mkp_order_detail_menu_tracking_package"
-        android:title="@string/mkp_detail_follow_parcel" />
+        android:title="@string/mkp_detail_follow_parcel"
+        android:visible="false"
+        tools:visible="true" />
 </menu>

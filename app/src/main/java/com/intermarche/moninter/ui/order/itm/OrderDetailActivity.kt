@@ -97,6 +97,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
             }
         }
         viewModel.state.observe(this, {
+            invalidateOptionsMenu()
             when (it) {
                 is State.Loading -> {
                     emptyState.go()
@@ -166,13 +167,11 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        viewModel.state.observe(this, {
-            (it as? State.Success)?.data?.let { orderPlaced ->
-                menuInflater.inflate(R.menu.itm_order_detail_menu, menu)
-                val reminderMenuItem = menu.findItem(R.id.itm_order_detail_menu_calendar)
-                reminderMenuItem.isVisible = orderPlaced.canHaveReminder
-            }
-        })
+        menuInflater.inflate(R.menu.itm_order_detail_menu, menu)
+        val reminderMenuItem = menu.findItem(R.id.itm_order_detail_menu_calendar)
+        (viewModel.state.value as? State.Success)?.data?.let { orderPlaced ->
+            reminderMenuItem.isVisible = orderPlaced.canHaveReminder
+        }
         return super.onCreateOptionsMenu(menu)
     }
 
@@ -213,11 +212,11 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
         )
     }
 
-    /*private fun displayInvoice(invoiceUrl: String) {
-        val browserIntent = Intent(Intent.ACTION_VIEW)
-        browserIntent.setDataAndType(Uri.parse(invoiceUrl), "application/pdf")
-        startActivity(browserIntent)
-    }*/
+        /*private fun displayInvoice(invoiceUrl: String) {
+            val browserIntent = Intent(Intent.ACTION_VIEW)
+            browserIntent.setDataAndType(Uri.parse(invoiceUrl), "application/pdf")
+            startActivity(browserIntent)
+        }*/
 
     private fun showFullScreen() = orderId?.let {
         goTo(OrderBarcodeActivity.createIntent(this, it))

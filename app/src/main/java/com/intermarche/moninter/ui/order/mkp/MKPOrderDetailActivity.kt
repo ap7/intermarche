@@ -24,14 +24,12 @@ import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.CancelMkpOr
 import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.CancelMkpOrderSuccess
 import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactActivity
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.ui.utils.databinding.observe
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.reactivex.CompletableObserver
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
-import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 
 class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_details_item) {
@@ -73,6 +71,7 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
         binding.lifecycleOwner = this
         viewModel.onEvent.observe(this) {
             when (it) {
+                TypeEventMKPOrderDetail.FetchDetailsEnded -> invalidateOptionsMenu()
                 AskToMakeTheSameOrderAgain -> showRelaunchOrderDialog()
                 AskToCancelMkpOrder -> showCancelOrderConfirmationDialog()
                 CancelMkpOrderFail -> displaySnackbar(
@@ -97,11 +96,9 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        disposable += viewModel.urlTrackingForParcel.observe().subscribe({
-            menuInflater.inflate(R.menu.mkp_order_detail_menu, menu)
-            val trackingMenuItem = menu.findItem(R.id.mkp_order_detail_menu_tracking_package)
-            trackingMenuItem.isVisible = it.isNotBlank()
-        }, {})
+        menuInflater.inflate(R.menu.mkp_order_detail_menu, menu)
+        val trackingMenuItem = menu.findItem(R.id.mkp_order_detail_menu_tracking_package)
+        trackingMenuItem.isVisible = viewModel.urlTrackingForParcel.get().isNotBlank()
         return super.onCreateOptionsMenu(menu)
     }
 

@@ -103,8 +103,10 @@ class MKPOrderDetailViewModel(
             .subscribe(
                 {
                     it.shippingDetails?.urlTracking?.let { it1 -> urlTrackingForParcel.set(it1) }
+                    _onEvent.value = TypeEventMKPOrderDetail.FetchDetailsEnded
                 }, {
                 Timber.e(it)
+                _onEvent.value = TypeEventMKPOrderDetail.FetchDetailsEnded
             }
             )
     }
@@ -240,6 +242,8 @@ sealed class TypeEventMKPOrderDetail {
     object CancelMkpOrderSuccess : TypeEventMKPOrderDetail()
     data class NavigateToSellerContact(val orderId: String, val sellerId: String) :
         TypeEventMKPOrderDetail()
+
+    object FetchDetailsEnded : TypeEventMKPOrderDetail()
 }
 
 data class ProductDisplayForRecyclerViewMkp(

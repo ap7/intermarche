@@ -4,6 +4,10 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.product.Tracking
 import com.intermarche.moninter.tools.log.ExceptionReporter
+import java.net.HttpURLConnection
+import java.util.concurrent.atomic.AtomicBoolean
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.runBlocking
 import okhttp3.Interceptor
 import okhttp3.Interceptor.Chain
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
@@ -18,7 +22,8 @@ class ItmInterceptor(
     private val config: Config,
     private val reporter: ExceptionReporter,
     private val onlinePreferences: OnlinePreferences,
-    private val uniqueIdGenerator: UniqueIdGenerator
+    private val uniqueIdGenerator: UniqueIdGenerator,
+    private val authorizationDomain: String = BASE_AUTHORIZATION_DOMAIN
 ) : Interceptor {
 
     companion object {
@@ -33,43 +38,52 @@ class ItmInterceptor(
 
         val CODES_NEEDING_REAUTH = arrayOf(401, 403)
         const val MAX_TIME_BLOCKING = 3000
+        private const val BASE_AUTHORIZATION_DOMAIN = "api.intermarche.com"
+        private const val MIN_WAITING_TIME = 20L
     }
 
     var trackingHeader: Tracking? = null
     var shouldReturnResponse = false
+    private var isRefreshing = AtomicBoolean(false)
 
     init {
         tokenProvider.onEndRefresh = {
             Timber.e("onEnd refresh")
-            if (isRefreshing) {
-                isRefreshing = false
+            if (isRefreshing.get()) {
+                isRefreshing.set(false)
             }
         }
     }
 
-    var isRefreshing = false
-
+    @Suppress("ReturnCount")
     override fun intercept(chain: Chain): Response {
         val baseRequest = chain.request()
         // Get a first token from token provider
-        val needToken = if (tokenProvider.isAuthorized()) true else onlinePreferences.containsAccount()
-        if (!needToken || baseRequest.url.toString().contains("weborama")) {
+        val isApiAuthNotRequired = !baseRequest.url.toString().contains(
+            authorizationDomain, true
+        )
+        if (isApiAuthNotRequired || !(tokenProvider.isAuthorized() || onlinePreferences.containsAccount())) {
             return chain.proceed(addHeaders(baseRequest, null))
         }
 
-        var firstToken = tokenProvider.getAccessToken()
+        var firstToken = tokenProvider.getFreshAccessTokenOrNull()
 
         if (firstToken == null) {
             firstToken = blockRefresh(false)
             if (firstToken == null) {
-
-                reporter.reportException(ITMConnectAccessTokenIsNull("rcId:${onlinePreferences.getAuthProfile()?.accountId} api:${chain.request().url}"))
+                reporter.reportException(
+                    ITMConnectAccessTokenIsNull(
+                        "rcId:${
+                        onlinePreferences.getAuthProfile()?.accountId
+                        } api:${chain.request().url}"
+                    )
+                )
                 Timber.e("Fake Response")
                 return Response.Builder()
                     .addHeader("content-type", "text")
                     .body("test".toResponseBody("text".toMediaTypeOrNull()))
                     .message("")
-                    .code(500)
+                    .code(HttpURLConnection.HTTP_INTERNAL_ERROR)
                     .protocol(Protocol.HTTP_1_0)
                     .request(chain.request())
                     .build()
@@ -98,7 +112,7 @@ class ItmInterceptor(
         firstToken: String?,
         traceId: String? = null
     ): String? {
-        val currentToken = tokenProvider.getAccessToken()
+        val currentToken = tokenProvider.getFreshAccessTokenOrNull()
         return if (currentToken != null && firstToken == currentToken) {
             // refresh Token
             blockRefresh(true, traceId, onlinePreferences.getAuthProfile()?.accountId)
@@ -111,16 +125,19 @@ class ItmInterceptor(
         traceId: String? = null,
         rcId: String? = null
     ): String? {
-        if (!isRefreshing) {
-            isRefreshing = true
+        if (!isRefreshing.get()) {
+            isRefreshing.set(true)
             tokenProvider.refreshToken(forceRefresh = forceRefresh, traceId = traceId, rcId = rcId)
         }
         val startTime = System.currentTimeMillis()
         var diffTime = System.currentTimeMillis() - startTime
-        while (isRefreshing && diffTime < MAX_TIME_BLOCKING) {
+        while (isRefreshing.get() && diffTime < MAX_TIME_BLOCKING) {
+            runBlocking {
+                delay(MIN_WAITING_TIME)
+            }
             diffTime = System.currentTimeMillis() - startTime
         }
-        return tokenProvider.getAccessToken()
+        return tokenProvider.getFreshAccessTokenOrNull()
     }
 
     private fun addHeaders(request: Request, accessToken: String?): Request =
@@ -149,9 +166,11 @@ class ItmInterceptor(
 
     data class Config(val platformId: String, val appVersion: String)
 
-    abstract class TokenProvider() {
-        val numberRetryFail = 2
-        var needRefresh: Boolean = false
+    abstract class TokenProvider {
+        companion object {
+            const val MAX_RETRY_FAIL = 2
+        }
+
         var onEndRefresh: (() -> Unit)? = null
         abstract fun signOut()
         abstract fun refreshToken(
@@ -160,9 +179,8 @@ class ItmInterceptor(
             rcId: String? = null
         )
 
-        abstract fun getAccessToken(): String?
+        abstract fun getFreshAccessTokenOrNull(): String?
         abstract fun isAuthorized(): Boolean
-        abstract fun isTokenExpired(): Boolean
     }
 }
 

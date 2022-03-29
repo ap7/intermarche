@@ -17,7 +17,7 @@ class ManageAuthUseCase(
 ) {
 
     companion object {
-        val AUTH_CLIENT_ID = if (BuildConfig.FLAVOR == "pt") "mobile-android" else "red-mobile"
+        val AUTH_CLIENT_ID = if (BuildConfig.FLAVOR == "pt") "mobile-android" else "android"
         const val AUTH_REDIRECT_URI = "com.intermarche.moninter://oauth2callback"
     }
 

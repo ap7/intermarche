@@ -1030,11 +1030,11 @@
     <ID>MaximumLineLength:com.intermarche.moninter.core.product.ProductSearchExtensions.kt:53</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.core.product.ProductSearchExtensions.kt:54</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.data.analytics.TagManagerTest.kt:50</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.data.local.account.ItmConnectTokenProvider.kt:24</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.data.local.account.ItmConnectTokenProvider.kt:64</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.data.local.account.ItmConnectTokenProvider.kt:67</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.data.local.account.ItmConnectTokenProvider.kt:73</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.data.local.account.ItmConnectTokenProvider.kt:79</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.tools.auth.ItmConnectTokenProvider.kt:24</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.tools.auth.ItmConnectTokenProvider.kt:64</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.tools.auth.ItmConnectTokenProvider.kt:67</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.tools.auth.ItmConnectTokenProvider.kt:73</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.tools.auth.ItmConnectTokenProvider.kt:79</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.di.AppComponent.kt:161</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.di.AppModule.kt:1258</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.di.AppModule.kt:1400</ID>

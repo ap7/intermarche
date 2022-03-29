@@ -29,6 +29,7 @@ class ItmInterceptorTest {
 
     @Mock
     private lateinit var tokenProvider: ItmInterceptor.TokenProvider
+
     @Mock
     private lateinit var onlinePreferences: OnlinePreferences
 
@@ -38,7 +39,14 @@ class ItmInterceptorTest {
         appVersion = "v1"
         platformId = "platformId"
         itmInterceptor =
-            ItmInterceptor(tokenProvider, Config(platformId, appVersion), mock(), onlinePreferences, mock())
+            ItmInterceptor(
+                tokenProvider = tokenProvider,
+                config = Config(platformId, appVersion),
+                reporter = mock(),
+                onlinePreferences = onlinePreferences,
+                uniqueIdGenerator = mock(),
+                authorizationDomain = mockServer.baseUrl
+            )
         given(tokenProvider.isAuthorized()).willAnswer { true }
         given(onlinePreferences.containsAccount()).willAnswer { true }
 
@@ -55,7 +63,7 @@ class ItmInterceptorTest {
 
     @Test
     fun should_add_header_platform_id_to_request() {
-        given(tokenProvider.getAccessToken()).willReturn("token")
+        given(tokenProvider.getFreshAccessTokenOrNull()).willReturn("token")
 
         okHttpClient.newCall(Request.Builder().url(mockServer.baseUrl).build()).execute()
 
@@ -65,7 +73,7 @@ class ItmInterceptorTest {
 
     @Test
     fun should_add_header_app_version_to_request() {
-        given(tokenProvider.getAccessToken()).willReturn("token")
+        given(tokenProvider.getFreshAccessTokenOrNull()).willReturn("token")
 
         okHttpClient.newCall(Request.Builder().url(mockServer.baseUrl).build()).execute()
 
@@ -75,7 +83,7 @@ class ItmInterceptorTest {
 
     @Test
     fun should_add_header_authorization_to_request() {
-        given(tokenProvider.getAccessToken()).willAnswer { "fakeAccessToken" }
+        given(tokenProvider.getFreshAccessTokenOrNull()).willAnswer { "fakeAccessToken" }
         val mockAuthProfile = AuthProfile("fakeAccessToken", "fakeAccountId")
         val baseRequest = Request.Builder().url("${mockServer.baseUrl}/bonachat").build()
         okHttpClient.newCall(baseRequest).execute()

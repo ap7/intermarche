@@ -1,5 +1,7 @@
 package com.intermarche.moninter.domain.recommendation
 
+import com.intermarche.moninter.domain.cart.CartType
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.Data.store as dummyStore
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -22,6 +24,9 @@ class RecommendationUseCaseTest {
     @Mock
     lateinit var recommendationParamsRepository: RecommendationParamsRepository
 
+    @Mock
+    lateinit var shoppingCart: ShoppingCart
+
     lateinit var useCase: RecommendationUseCase
 
     @Before
@@ -29,7 +34,8 @@ class RecommendationUseCaseTest {
         useCase = RecommendationUseCase(
             userStoresManager,
             recommendationRepository,
-            recommendationParamsRepository
+            recommendationParamsRepository,
+            shoppingCart
         )
     }
 
@@ -45,7 +51,10 @@ class RecommendationUseCaseTest {
                 listOf(productId),
                 scope,
                 dummyStore.id,
-                true
+                true,
+                shoppingCart.getItems(CartType.ITM).mapNotNull {
+                    it.product.itemId
+                }
             )
         ).willReturn(Single.just(value))
 

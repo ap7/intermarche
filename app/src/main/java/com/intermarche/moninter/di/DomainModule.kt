@@ -800,12 +800,14 @@ class DomainModule {
     fun provideRecommendationUseCase(
         recommendationRepository: RecommendationRepository,
         userStoresManager: UserStoresManager,
-        recommendationParamsRepository: RecommendationParamsRepository
+        recommendationParamsRepository: RecommendationParamsRepository,
+        shoppingCart: ShoppingCart
     ): RecommendationUseCase {
         return RecommendationUseCase(
             userStoresManager,
             recommendationRepository,
-            recommendationParamsRepository = recommendationParamsRepository
+            recommendationParamsRepository = recommendationParamsRepository,
+            shoppingCart = shoppingCart
         )
     }
 

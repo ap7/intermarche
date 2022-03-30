@@ -16,7 +16,8 @@ class RecommendationRepositoryImp(
         productIds: List<String>,
         scope: RecommendationScope,
         storeId: String,
-        userConsent: Boolean
+        userConsent: Boolean,
+        excludeFromResponse: List<String>?
     ): Single<List<Product>> {
         return scoreLevelsRepository.getScoreLevels()
             .onErrorReturn { emptyList() }
@@ -26,7 +27,9 @@ class RecommendationRepositoryImp(
                     RecommendationRequestJson(
                         productIds = productIds,
                         scope = scope.name,
-                        userConsent
+                        scopePrediggo = scope.name,
+                        excludeFromResponse = excludeFromResponse,
+                        userConsent = userConsent
                     )
                 )
                     .map {

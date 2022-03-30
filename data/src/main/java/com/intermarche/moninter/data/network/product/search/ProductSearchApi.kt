@@ -19,6 +19,7 @@ import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.Query
 
+@Suppress("TooManyFunctions")
 interface ProductSearchApi {
 
     @POST("produits/v2/pdvs/{storeId}/products/byKeywordAndCategory")

@@ -341,7 +341,7 @@ class TagManager(
         if (items.isNotEmpty()) {
             sendOrderFloodlight(orderId, totalPrice = itmOrderValue, items)
         }
-        pixieTagManager.sendPurchase(totalPrice, items)
+        pixieTagManager.sendPurchase(orderId = orderId, items = items)
     }
 
     @SuppressLint("CheckResult")

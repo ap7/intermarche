@@ -37,6 +37,7 @@ import com.intermarche.moninter.domain.NetworkInfoSource
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
+import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account.Country
@@ -1874,8 +1875,15 @@ class AppModule(private val application: Application) {
     fun providePixieTagManager(
         context: Context,
         onlinePreferences: OnlinePreferences,
+        gson: Gson,
+        uniqueIdGenerator: UniqueIdGenerator
     ): PixieTagManager {
-        return PixieTagManager(context = context, onlinePreferences = onlinePreferences)
+        return PixieTagManager(
+            context = context,
+            onlinePreferences = onlinePreferences,
+            gson = gson,
+            uniqueIdGenerator = uniqueIdGenerator
+        )
     }
 
     @Provides

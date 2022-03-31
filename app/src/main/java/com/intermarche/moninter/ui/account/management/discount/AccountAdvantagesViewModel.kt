@@ -106,7 +106,7 @@ class AccountAdvantagesViewModel(
     }
 
     private fun getLoyaltyStatus() {
-        compositeDisposable += useCase.getLoyaltyStatus()
+        compositeDisposable += useCase.getLoyaltyStatus(true)
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({ status ->
@@ -114,6 +114,8 @@ class AccountAdvantagesViewModel(
                 updateOptionsMenu.value = true
                 if (status is LoyaltyStatus.Card) {
                     getLoyaltyRelatedInfos(status)
+                } else {
+                    loyaltyInfosData.value = LoyaltyInfosUIData()
                 }
                 if (status == LoyaltyStatus.SignedOut) signedOutRedirection.value = true
                 updateTiles()

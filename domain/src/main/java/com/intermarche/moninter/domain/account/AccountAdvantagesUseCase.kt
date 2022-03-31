@@ -26,7 +26,7 @@ class AccountAdvantagesUseCase(
     private val now: Now
 ) {
 
-    fun getLoyaltyStatus(): Single<LoyaltyStatus> {
+    fun getLoyaltyStatus(forceRefresh: Boolean = false): Single<LoyaltyStatus> {
         return Maybe.fromCallable {
             val localAccount = userProfile.getAccount()
             val accountId = userProfile.getAuthProfile()?.accountId
@@ -36,7 +36,7 @@ class AccountAdvantagesUseCase(
                 Pair(localAccount, accountId)
             }
         }.flatMapSingleElement { (localAccount, accountId) ->
-            if (localAccount.isLoyaltyPending) {
+            if (localAccount.isLoyaltyPending || forceRefresh) {
                 accountService.fetchAccount(accountId).subscribeOn(ItmSchedulers.io())
             } else {
                 Single.just(localAccount)

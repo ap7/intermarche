@@ -34,10 +34,11 @@ ext.pixi_id_release = "37dbe41a-7007-4f45-b60f-8bfa4f2ef5fa"
 
 def buildNumber = project.properties['build_number'] ?: "XX"
 def defaultEnvironment = project.properties['default_environment'] ?: "HOMOLOGATION"
-def rcName = { ->
-    if (defaultEnvironment == "HOMOLOGATION") return "RC"
-    else return "CT"
+def rcName = "RC"
+if (defaultEnvironment == "PREPROD") {
+    rcName = "CT"
 }
+
 
 ext.app_scheme = "monintermarche"
 ext.app_host = "intermarche.com"

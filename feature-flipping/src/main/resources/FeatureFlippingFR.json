@@ -4,7 +4,7 @@
       "id": "advantages_v2",
       "name": "Avantages V2",
       "description": "",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
       "id": "app_rating_popup",
@@ -33,6 +33,30 @@
     {
       "id": "bilan_conso_details_sections",
       "name": "Bilan Conso - Détails conso Sections",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "card_avantages_petits_budgets",
+      "name": "Avantages petits budgets",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "card_ba",
+      "name": "Card BA",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "card_code_de_reduction",
+      "name": "Code de réduction",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "card_mes_offres_personnalisees",
+      "name": "Card Mes offres personnalisées",
       "description": "",
       "isEnabled": true
     },
@@ -70,6 +94,12 @@
       "id": "consomieux_temporality",
       "name": "Mes économies historique",
       "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "contact_mkp_seller",
+      "name": "mkp contact vendeur",
+      "description": "mkp contact vendeur",
       "isEnabled": true
     },
     {
@@ -205,8 +235,20 @@
       "isEnabled": true
     },
     {
+      "id": "popup_stock_partiel",
+      "name": "Popup stock partiel",
+      "description": "",
+      "isEnabled": false
+    },
+    {
       "id": "produits_categories_consomieux",
       "name": "Produits Categories ConsoMieux",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "quadriptique_helena",
+      "name": "Quadriptique Helena",
       "description": "",
       "isEnabled": true
     },
@@ -235,6 +277,12 @@
       "isEnabled": true
     },
     {
+      "id": "rubricage_compte",
+      "name": "rubricage compte",
+      "description": "refonte rubricage compte",
+      "isEnabled": true
+    },
+    {
       "id": "savings_last_year",
       "name": "Economies Année - 1",
       "description": "",
@@ -243,18 +291,6 @@
     {
       "id": "scan_extended",
       "name": "scan étendu",
-      "description": "",
-      "isEnabled": true
-    },
-    {
-      "id": "scan_extended_unavailable_cta",
-      "name": "scan étendu CTA",
-      "description": "",
-      "isEnabled": false
-    },
-    {
-      "id": "scan_extended_v_2",
-      "name": "scan étendu v2",
       "description": "",
       "isEnabled": true
     },
@@ -277,6 +313,12 @@
       "isEnabled": true
     },
     {
+      "id": "tech_add_to_wallet",
+      "name": "Ajout Wallet",
+      "description": "",
+      "isEnabled": false
+    },
+    {
       "id": "tech_cacom_is_enabled",
       "name": "Cacom (Prospectus)",
       "description": "",
@@ -289,22 +331,16 @@
       "isEnabled": false
     },
     {
-      "id": "tech_origin_france",
-      "name": "filtre origine France",
+      "id": "tech_offres_personnalisees",
+      "name": "Offres personnalisées",
       "description": "",
       "isEnabled": false
     },
     {
-      "id": "rubricage_compte",
-      "name": "rubricage compte",
-      "description": "refonte rubricage compte",
-      "isEnabled": true
-    },
-    {
-      "id": "contact_mkp_seller",
-      "name": "mkp contact vendeur",
-      "description": "mkp contact vendeur",
-      "isEnabled": true
+      "id": "tech_origin_france",
+      "name": "filtre origine France",
+      "description": "",
+      "isEnabled": false
     },
     {
       "id": "too_good_to_go",
@@ -335,46 +371,6 @@
       "name": "dmp",
       "description": "",
       "isEnabled": true
-    },
-    {
-      "id": "quadriptique_helena",
-      "name": "Quadriptique Helena",
-      "isEnabled": true
-    },
-    {
-      "id": "card_ba",
-      "name": "Card BA",
-      "isEnabled": true
-    },
-    {
-      "id": "card_mes_offres_personnalisees",
-      "name": "Card Mes offres personnalisées",
-      "isEnabled": true
-    },
-    {
-      "id": "card_avantages_petits_budgets",
-      "name": "Avantages petits budgets",
-      "isEnabled": true
-    },
-    {
-      "id": "card_code_de_reduction",
-      "name": "Code de réduction",
-      "isEnabled": true
-    },
-    {
-      "id": "tech_offres_personnalisees",
-      "name": "Offres personnalisées",
-      "isEnabled": false
-    },
-    {
-      "id": "tech_add_to_wallet",
-      "name": "Ajout Wallet",
-      "isEnabled": false
-    },
-    {
-      "id": "popup_stock_partiel",
-      "name": "Popup stock partiel",
-      "isEnabled": false
     }
   ]
 }

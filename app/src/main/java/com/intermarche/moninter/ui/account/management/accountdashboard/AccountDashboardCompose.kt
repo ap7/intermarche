@@ -10,7 +10,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -189,43 +188,45 @@ fun AccountDashboardCollapsedHeader(
     headerStateObserver: State<DashBoardHeaderAccountDisplay>,
     actionListener: (AccountDashboardActions) -> Unit
 ) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
+    Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(74.dp)
-            .padding(horizontal = 12.dp, vertical = 6.dp)
+            .height(80.dp)
+            .padding(start = 24.dp)
     ) {
+        Divider(modifier = Modifier.width(24.dp))
         Text(
             text = headerStateObserver.value.displayName,
             fontFamily = intermarcheFont,
             fontWeight = FontWeight.Bold,
             fontSize = 24.sp,
             modifier = Modifier
-                .weight(HeaderCollapseWeight)
+                .align(Alignment.CenterStart)
         )
-        Box(
-            modifier = Modifier
-                .clickable {
-                    actionListener.invoke(
-                        AccountDashboardActions.GoToCard
-                    )
-                }
-                .weight(1f)
-                .padding(4.dp)
-        ) {
-            Image(
-                painter = painterResource(id = R.drawable.img_card_loyalty_kiwi),
-                contentDescription = "",
+        if (headerStateObserver.value.loyaltyStatus is LoyaltyStatus.Card) {
+            Box(
                 modifier = Modifier
-                    .size(width = 80.dp, height = 70.dp)
-                    .padding(bottom = 8.dp, top = 12.dp)
-            )
-            if (headerStateObserver.value.loyaltyStatus is LoyaltyStatus.Card) {
+                    .align(Alignment.CenterEnd)
+                    .clickable {
+                        actionListener.invoke(AccountDashboardActions.GoToCard)
+                    }
+                    .padding(end = 24.dp)
+                    .height(60.dp)
+                    .width(72.dp)
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.img_card_loyalty_kiwi),
+                    contentDescription = "",
+                    modifier = Modifier
+                        .align(Alignment.CenterStart)
+                        .size(width = 60.dp, height = 48.dp)
+                )
                 Image(
                     painter = painterResource(id = R.drawable.ic_eye_black),
                     contentDescription = "",
-                    modifier = Modifier.align(Alignment.BottomEnd)
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .size(24.dp)
                 )
             }
         }
@@ -280,22 +281,28 @@ fun AccountDashboardHeader(
                     modifier = Modifier.padding(top = 16.dp)
                 )
                 if (headerStateObserver.value.loyaltyStatus is LoyaltyStatus.Card) {
+                    Spacer(modifier = Modifier.height(20.dp))
                     Box(
-                        modifier = Modifier.clickable {
-                            actionListener.invoke(AccountDashboardActions.GoToCard)
-                        }
+                        modifier = Modifier
+                            .clickable {
+                                actionListener.invoke(AccountDashboardActions.GoToCard)
+                            }
+                            .height(58.dp)
+                            .width(86.dp)
                     ) {
                         Image(
                             painter = painterResource(id = R.drawable.img_card_loyalty_kiwi),
                             contentDescription = "",
                             modifier = Modifier
-                                .size(width = 80.dp, height = 70.dp)
-                                .padding(bottom = 8.dp, top = 12.dp)
+                                .align(Alignment.TopStart)
+                                .size(width = 74.dp, height = 46.dp)
                         )
                         Image(
                             painter = painterResource(id = R.drawable.ic_eye_black),
                             contentDescription = "",
-                            modifier = Modifier.align(Alignment.BottomEnd)
+                            modifier = Modifier
+                                .align(Alignment.BottomEnd)
+                                .size(24.dp)
                         )
                     }
                 } else {
@@ -303,28 +310,28 @@ fun AccountDashboardHeader(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = 8.dp)
                     ) {
                         val isNotPro = headerStateObserver.value.loyaltyStatus !is LoyaltyStatus.Pro
                         val isActivating =
                             headerStateObserver.value.loyaltyStatus is LoyaltyStatus.Activating
+                        Spacer(modifier = Modifier.height(12.dp))
                         Box(
                             contentAlignment = Alignment.BottomCenter,
-                            modifier = Modifier.padding(top = 8.dp)
+                            modifier = Modifier.height(60.dp)
                         ) {
                             Image(
                                 painter = painterResource(id = R.drawable.img_card_loyalty_kiwi),
                                 contentDescription = "",
                                 modifier = Modifier
-                                    .size(width = 108.dp, height = 70.dp)
-                                    .padding(bottom = 8.dp)
+                                    .size(width = 74.dp, height = 46.dp)
+                                    .align(Alignment.TopCenter)
                             )
-
                             if (isNotPro && !isActivating) {
                                 Card(
                                     shape = RoundedCornerShape(8.dp),
                                     modifier = Modifier
                                         .width(180.dp)
+                                        .align(Alignment.BottomCenter)
                                         .clickable {
                                             actionListener.invoke(
                                                 AccountDashboardActions.GoToCreateCard
@@ -347,6 +354,7 @@ fun AccountDashboardHeader(
                         }
                         when {
                             (isActivating) -> {
+                                Spacer(modifier = Modifier.height(8.dp))
                                 Text(
                                     stringResource(id = R.string.loyalty_setup_activating),
                                     fontFamily = opensansFont,
@@ -358,6 +366,7 @@ fun AccountDashboardHeader(
                                 )
                             }
                             (isNotPro) -> {
+                                Spacer(modifier = Modifier.height(8.dp))
                                 Card(
                                     shape = RoundedCornerShape(8.dp),
                                     border = BorderStroke(1.dp, grey900),

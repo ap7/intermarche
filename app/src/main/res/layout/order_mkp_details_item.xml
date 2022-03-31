@@ -62,7 +62,7 @@
                     app:layout_constraintEnd_toEndOf="@id/guideline_right"
                     app:layout_constraintStart_toEndOf="@id/order_detail_seller_ic"
                     app:layout_constraintTop_toBottomOf="@id/primary_actions_bottom_barrier"
-                    android:visibility="visible"/>
+                    android:visibility="visible" />
 
                 <!-- ORDER DELIVERY SLOT / ACCESS MODE -->
                 <ImageView
@@ -288,9 +288,8 @@
                     app:layout_constraintEnd_toEndOf="@id/guideline_right"
                     app:layout_constraintStart_toStartOf="@id/guideline_left"
                     tools:visibility="visible" />
-                <!-- relaunch order -->
 
-
+                <!-- Guidelines -->
                 <androidx.constraintlayout.widget.Guideline
                     android:id="@+id/guideline_left"
                     android:layout_height="wrap_content"
@@ -305,7 +304,11 @@
                     android:orientation="vertical"
                     app:layout_constraintGuide_end="@dimen/value_16dp" />
 
-                <!-- Guidelines -->
+                <View
+                    android:id="@+id/separator"
+                    style="@style/separatorHorizontal"
+                    android:layout_marginTop="@dimen/value_8dp"
+                    app:layout_constraintTop_toBottomOf="@id/order_detail_barrier"/>
 
                 <androidx.recyclerview.widget.RecyclerView
                     autobind="@{viewModel.listItemsBoughtMKP}"
@@ -315,7 +318,7 @@
                     android:layout_height="0dp"
                     android:layout_width="match_parent"
                     app:layout_constraintStart_toStartOf="@id/guideline_left"
-                    app:layout_constraintTop_toBottomOf="@id/order_detail_barrier" />
+                    app:layout_constraintTop_toBottomOf="@id/separator" />
             </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.core.widget.NestedScrollView>
 

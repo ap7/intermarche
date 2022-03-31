@@ -94,7 +94,10 @@
     <string name="account_consent_update_infos_message">As suas alterações serão tidas em conta na próxima vez que iniciar a aplicação.</string>
 
     <string name="account_orders">As minhas encomendas</string>
-    <string name="account_orders_item_detail">N.º %1$s - %2$s - %3$s</string>
+    <string name="account_orders_item_detail_list_item">N.°%1$s - %2$s - %3$s</string>
+    <string name="account_orders_item_detail_list_item_zero_products">N.°%1$s - %2$s</string>
+    <string name="account_orders_item_detail_zero_products">%s</string>
+    <string name="account_orders_item_detail">%1$s - %2$s</string>
     <string name="account_orders_ongoing">As minhas encomendas em curso</string>
     <string name="account_orders_history">O meu histórico de encomendas</string>
     <string name="account_orders_no_history_main_text">Ainda não efetuou encomendas.</string>

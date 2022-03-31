@@ -50,16 +50,53 @@ internal fun OrderPlaced.toPaymentLabel(androidResources: AndroidResources): Str
         PaymentOption.Type.DELIVERY -> androidResources.getString(R.string.payment_type_delivery)
     }
 
-internal fun OrderPlaced.toCartDetails(
+internal fun OrderPlaced.toUiOrderInformations(
     androidResources: AndroidResources,
-    locale: Locale = countryLocale
+    locale: Locale = countryLocale,
+    isInList: Boolean = false
 ): String {
-    return androidResources.getPluralString(
-        R.plurals.shopping_cart_item_count,
-        itemCount,
-        itemCount
-    ) + " - " +
-        PriceFormatter.format(locale, currency, totalPayable)
+    val formattedPrice = PriceFormatter.format(
+        locale,
+        currency,
+        totalPayable
+    )
+    return if (isInList) {
+        if (itemCount == 0) {
+            androidResources.getString(
+                R.string.account_orders_item_detail_list_item_zero_products,
+                orderNumber,
+                formattedPrice
+            )
+        } else {
+            androidResources.getString(
+                R.string.account_orders_item_detail_list_item,
+                orderNumber,
+                androidResources.getPluralString(
+                    R.plurals.shopping_cart_item_count,
+                    itemCount,
+                    itemCount
+                ),
+                formattedPrice
+            )
+        }
+    } else {
+        if (itemCount == 0) {
+            androidResources.getString(
+                R.string.account_orders_item_detail_zero_products,
+                formattedPrice
+            )
+        } else {
+            androidResources.getString(
+                R.string.account_orders_item_detail,
+                androidResources.getPluralString(
+                    R.plurals.shopping_cart_item_count,
+                    itemCount,
+                    itemCount
+                ),
+                formattedPrice
+            )
+        }
+    }
 }
 
 fun OrderPlaced.getStoreLabel(resources: AndroidResources): String {

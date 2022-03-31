@@ -21,17 +21,16 @@ import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.RemoteOrde
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModel.Listener
 import com.intermarche.moninter.ui.order.itm.getStoreLabel
+import com.intermarche.moninter.ui.order.itm.toUiOrderInformations
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ListHeaderViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.capitalize
 import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.util.Currency
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
 
@@ -225,16 +224,7 @@ class AccountOrderViewModel(
             countryLocale
         )
     ).capitalize()
-    val orderDetails = resources.getString(
-        R.string.account_orders_item_detail,
-        order.orderNumber,
-        resources.getPluralString(
-            R.plurals.account_orders_item_count,
-            order.itemCount,
-            order.itemCount
-        ),
-        PriceFormatter.format(countryLocale, Currency.getInstance("EUR"), order.totalPayable)
-    )
+    val orderDetails = order.toUiOrderInformations(resources, isInList = true)
     val orderStoreName = order.getStoreLabel(resources)
     val orderStatus = order.toStatusLabel(remoteOrderStatusConfig)
     val orderStatusColor = order.toStatusColorRes(resources, remoteOrderStatusConfig)

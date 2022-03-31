@@ -10,9 +10,9 @@ import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption.Type
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.order.itm.canDisplayBarcode
 import com.intermarche.moninter.ui.order.itm.getStoreLabel
-import com.intermarche.moninter.ui.order.itm.toCartDetails
 import com.intermarche.moninter.ui.order.itm.toPaymentLabel
 import com.intermarche.moninter.ui.order.itm.toPickUpDateTimeLabel
+import com.intermarche.moninter.ui.order.itm.toUiOrderInformations
 import java.util.Locale
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -99,7 +99,7 @@ class UiOrderDetailsRecapTest {
         val expected = "10 produits - 35,95 €"
 
         // then
-        Truth.assertThat(order.toCartDetails(resources, Locale.FRANCE)).isEqualTo(expected)
+        Truth.assertThat(order.toUiOrderInformations(resources, Locale.FRANCE)).isEqualTo(expected)
     }
 
     @Test

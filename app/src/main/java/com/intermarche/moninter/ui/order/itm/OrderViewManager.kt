@@ -122,7 +122,7 @@ fun OrderPlaced.toUiOrderDetailsRecap(
         storeLabel = this.getStoreLabel(resources),
         storeAddress = storeAddress,
         paymentLabel = toPaymentLabel(resources),
-        cartDetails = toCartDetails(resources, locale),
+        cartDetails = toUiOrderInformations(resources, locale),
         shouldShowCancellationStatus = isActive,
         isCancelable = isCancelable,
         canHaveEventReminder = canHaveReminder,
@@ -170,7 +170,12 @@ internal val OrderPlaced.canDisplayInvoice: Boolean
     get() = status == Status.DELIVERED && !invoiceUrl.isNullOrEmpty()
 
 internal val OrderPlaced.canDisplayRelaunchOrder: Boolean
-    get() = status in listOf(Status.DELIVERED, Status.DENIED, Status.CANCELED, Status.CONTACT_STORE)
+    get() {
+        val isStatusOk = status in listOf(
+            Status.DELIVERED, Status.DENIED, Status.CANCELED, Status.CONTACT_STORE
+        )
+        return isStatusOk && itemCount > 0
+    }
 
 fun OrderPlaced.Item.getQuantityLabel(locale: Locale): String = when (type) {
     Product.ProductType.PVI -> formatQuantity(

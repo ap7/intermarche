@@ -39,6 +39,7 @@ import androidx.constraintlayout.compose.Dimension
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey50
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.orange500
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.red500
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.shadeBlack90
@@ -52,6 +53,7 @@ import com.intermarche.moninter.ui.designsystem.utils.LoadImage
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
 
 const val DashStrokeOffset = 10f
+const val DaysOffersThreshold = 10
 
 @Composable
 fun CustomOffersScreen(
@@ -251,13 +253,14 @@ fun CustomOfferCell(
                             modifier = Modifier
                                 .size(16.dp)
                         )
+                        val daysRemaining = offer.daysRemaining
                         Text(
                             text = quantityStringResource(
                                 id = R.plurals.custom_offers_days_remaining,
-                                offer.daysRemaining.toInt(),
-                                offer.daysRemaining
+                                daysRemaining.toInt(),
+                                daysRemaining
                             ),
-                            color = orange500,
+                            color = if (daysRemaining < DaysOffersThreshold) orange500 else grey900,
                             fontFamily = opensansFont,
                             fontWeight = FontWeight.Normal,
                             fontSize = 13.sp,

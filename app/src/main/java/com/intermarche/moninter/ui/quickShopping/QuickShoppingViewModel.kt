@@ -3,9 +3,7 @@ package com.intermarche.moninter.ui.quickShopping
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
-import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.analytics.TagContext
@@ -196,7 +194,9 @@ class QuickShoppingViewModel(
         addAllCases = case
     }
 
-    private fun mapCellListWithShoppingCart(originList: List<CellProductModel>? = null): List<CellProductModel>? {
+    private fun mapCellListWithShoppingCart(
+        originList: List<CellProductModel>? = null
+    ): List<CellProductModel>? {
         return originList?.map {
             it.product
         }?.map {
@@ -219,7 +219,6 @@ class QuickShoppingViewModel(
         }
     }
 
-    @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
     fun updateCellList() {
         compositeDisposable += shoppingCart.observeChanges(CartType.ALL)
             .distinctUntilChanged()
@@ -240,6 +239,10 @@ class QuickShoppingViewModel(
             })
     }
 
+    fun refreshShoppingList() {
+        getShoppingLists()
+    }
+
     fun isUserSignedIn() = userSession.isSignedIn()
 
     override fun onCleared() {
@@ -253,6 +256,7 @@ sealed class QuickShoppingActions {
     object AddAllProducts : QuickShoppingActions()
     object GoShopping : QuickShoppingActions()
     object CreateShoppingList : QuickShoppingActions()
+    object DisplayedShoppingList : QuickShoppingActions()
     class SeeShoppingListDetail(val item: ShoppingListItem) : QuickShoppingActions()
 }
 

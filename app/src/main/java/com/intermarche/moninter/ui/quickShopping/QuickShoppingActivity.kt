@@ -48,7 +48,12 @@ class QuickShoppingActivity :
         super.onCreate(savedInstanceState)
         bindings.model = viewModel
         onStartRequest()
-        lifecycle.addObserver(viewModel)
+        viewModel.updateCellList()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.refreshShoppingList()
     }
 
     private fun onStartRequest() {
@@ -99,6 +104,9 @@ class QuickShoppingActivity :
                 goTo(ProductUniversesActivity.createIntent(this))
             }
             QuickShoppingActions.RetryLastOrder -> viewModel.getLastOrderProducts()
+            QuickShoppingActions.DisplayedShoppingList -> {
+                viewModel.refreshShoppingList()
+            }
         }
     }
 

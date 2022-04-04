@@ -104,6 +104,9 @@ fun QuickShoppingMainScreen(
             LaunchedEffect(pagerState) {
                 snapshotFlow { pagerState.currentPage }.collect { page ->
                     listenerTracking.invoke(pages[page].toSlugify())
+                    if (page == pages.lastIndex) {
+                        quickShoppingActions.invoke(QuickShoppingActions.DisplayedShoppingList)
+                    }
                 }
             }
 

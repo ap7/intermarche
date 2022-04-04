@@ -350,6 +350,7 @@ dependencies {
     implementation 'com.xandr.pixie:pixie-sdk:[1,2)'
     implementation "com.google.android.gms:play-services-ads-identifier:$play_services_ads_identifier_version"
 
+    implementation "com.github.skydoves:landscapist-glide:$landcapist_version"
 
     testImplementation(project(':commons-test'))
     testImplementation "androidx.test:core-ktx:$androidx_test_version"

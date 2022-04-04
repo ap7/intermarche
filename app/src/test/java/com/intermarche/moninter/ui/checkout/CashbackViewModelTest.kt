@@ -15,6 +15,7 @@ import com.intermarche.moninter.utils.times
 import io.reactivex.Observable
 import io.reactivex.Single
 import kotlinx.coroutines.test.TestCoroutineScope
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runBlockingTest
 import org.junit.Assert.assertEquals
 import org.junit.Before

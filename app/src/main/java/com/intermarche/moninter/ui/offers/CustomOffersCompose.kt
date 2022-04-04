@@ -49,8 +49,8 @@ import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
-import com.intermarche.moninter.ui.designsystem.utils.LoadImage
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
+import com.skydoves.landscapist.glide.GlideImage
 
 const val DashStrokeOffset = 10f
 const val DaysOffersThreshold = 10
@@ -200,14 +200,15 @@ fun CustomOfferCell(
                 modifier = Modifier
                     .padding(4.dp)
             ) {
-                LoadImage(
-                    url = offer.image,
-                    placeholderRes = R.drawable.ic_objet_question,
-                    errorRes = R.drawable.ic_product_error,
+                GlideImage(
+                    imageModel = offer.image,
+                    placeHolder = R.drawable.ic_objet_question,
+                    error = R.drawable.ic_product_error,
                     modifier = Modifier
                         .fillMaxHeight()
                         .width(50.dp)
                 )
+
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()

@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
@@ -24,7 +25,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.shop.HomeShop.ShopImages
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
-import com.intermarche.moninter.ui.designsystem.utils.LoadImage
+import com.skydoves.landscapist.CircularReveal
+import com.skydoves.landscapist.glide.GlideImage
 
 @Composable
 fun ShopListItem(
@@ -46,13 +48,13 @@ fun ShopListItem(
             modifier = Modifier
                 .fillMaxSize()
         ) {
-            LoadImage(
-                modifier = Modifier
-                    .fillMaxHeight(),
-                url = shop.images.mainImageUrl,
-                placeholderRes = R.drawable.ic_product_error,
-                errorRes = R.drawable.ic_product_error,
-                contentScale = ContentScale.FillHeight
+
+            GlideImage(
+                imageModel = shop.images.mainImageUrl,
+                modifier = Modifier.size(120.dp),
+                circularReveal = CircularReveal(),
+                contentScale = ContentScale.Crop,
+                previewPlaceholder = R.drawable.ic_product_error
             )
 
             Divider(
@@ -83,5 +85,5 @@ fun ShopListItemPreview() {
         "",
         shopImg,
     )
-    ShopListItem(shop, {})
+    ShopListItem(shop) {}
 }

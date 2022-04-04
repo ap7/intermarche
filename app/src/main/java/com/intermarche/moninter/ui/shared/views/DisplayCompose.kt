@@ -14,9 +14,9 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.designsystem.utils.LoadImage
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DISPLAY_RATIO
 import com.intermarche.moninter.ui.utils.clickhandler.handleDisplayRetailMediaClick
+import com.skydoves.landscapist.glide.GlideImage
 
 @Composable
 fun DisplayRetailMediaCompose(
@@ -42,9 +42,9 @@ fun DisplayRetailMediaCompose(
                             )
                         }
                 ) {
-                    LoadImage(
-                        modifier = Modifier.fillMaxWidth(),
-                        url = displayFormat.retailMediaAd.bannerImageUrl
+                    GlideImage(
+                        imageModel = displayFormat.retailMediaAd.bannerImageUrl,
+                        modifier = Modifier.fillMaxWidth()
                     )
                     displayFormat.retailMediaAd.retailMediaPlacement.callToAction?.let {
                         PrimaryButton(

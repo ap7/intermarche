@@ -34,6 +34,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -87,13 +89,13 @@ import com.intermarche.moninter.ui.designsystem.utils.DP_16
 import com.intermarche.moninter.ui.designsystem.utils.DP_24
 import com.intermarche.moninter.ui.designsystem.utils.DP_4
 import com.intermarche.moninter.ui.designsystem.utils.DP_8
-import com.intermarche.moninter.ui.designsystem.utils.LoadImage
 import com.intermarche.moninter.ui.product.formattedScore
 import com.intermarche.moninter.ui.product.getScoreColor
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.formatOrigin
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
+import com.skydoves.landscapist.glide.GlideImage
 
 @Preview
 @Composable
@@ -353,7 +355,7 @@ fun CreateVolumeContent(
                     bottom.linkTo(image.bottom, margin = 8.dp)
                 }
                 .width(40.dp)
-                .border(1.dp, color = ItmColors.grey900, RoundedCornerShape(4.dp))
+                .border(1.dp, color = grey900, RoundedCornerShape(4.dp))
                 .padding(vertical = 2.dp)
         )
     }
@@ -370,11 +372,12 @@ fun ProductImage(
         contentAlignment = Alignment.Center,
         modifier = modifier
     ) {
-        LoadImage(
-            url = imageUrl,
-            placeholderRes = R.drawable.ic_objet_question,
-            errorRes = R.drawable.ic_product_error,
-            modifier = Modifier.size(size)
+        GlideImage(
+            imageModel = imageUrl,
+            placeHolder = R.drawable.ic_objet_question,
+            error = R.drawable.ic_product_error,
+            modifier = Modifier.size(size),
+            previewPlaceholder = R.drawable.ic_product_no_visual
         )
 
         if (!isAvailable) {
@@ -547,7 +550,7 @@ fun Description(
         conditioning?.let {
             Text(
                 text = it,
-                color = ItmColors.grey400,
+                color = grey400,
                 fontFamily = opensansFont,
                 fontWeight = FontWeight.Normal
             )
@@ -562,7 +565,7 @@ private fun BrandAndLabel(
     modifier: Modifier = Modifier,
     isAvailable: Boolean = true
 ) {
-    val colorText = if (isAvailable) ItmColors.grey900 else ItmColors.grey400
+    val colorText = if (isAvailable) grey900 else grey400
 
     val brandAndLabel = buildAnnotatedString {
         var regularFontInitialPos = 0
@@ -596,15 +599,17 @@ private fun BrandAndLabel(
 
 @Composable
 fun CreatePictos(pictogramUrl: String?, isAvailable: Boolean) {
+    val colorFilter = if (isAvailable) ColorFilter.colorMatrix(grayScaleMatrix) else null
     pictogramUrl?.let {
         val modifierPicto = Modifier
             .width(32.dp)
             .height(DP_24)
-        LoadImage(
+        GlideImage(
+            imageModel = it,
             modifier = modifierPicto,
-            url = it,
-            placeholderRes = R.drawable.ic_qualification_placeholder,
-            grayScale = !isAvailable
+            placeHolder = R.drawable.ic_qualification_placeholder,
+            colorFilter = colorFilter,
+            previewPlaceholder = R.drawable.ic_product_error
         )
     } ?: run {
         Spacer(modifier = Modifier.height(DP_24))
@@ -926,7 +931,7 @@ fun CreatePriceContent(
                     modifier = Modifier.constrainAs(oldPrice) { }
                 )
                 Divider(
-                    color = ItmColors.grey900,
+                    color = grey900,
                     modifier = Modifier.constrainAs(strike) {
                         start.linkTo(oldPrice.start)
                         end.linkTo(oldPrice.end)
@@ -1037,3 +1042,12 @@ enum class CellProductActions {
     ALTERNATIVES,
     DELETE
 }
+
+val grayScaleMatrix = ColorMatrix(
+    floatArrayOf(
+        0.88f, 0.88f, 0.88f, 0f, 0f,
+        0.88f, 0.88f, 0.88f, 0f, 0f,
+        0.88f, 0.88f, 0.88f, 0f, 0f,
+        0f, 0f, 0f, 1f, 0f
+    )
+)

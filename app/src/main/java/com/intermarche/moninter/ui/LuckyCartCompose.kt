@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
-import com.intermarche.moninter.ui.designsystem.utils.LoadImage
+import com.skydoves.landscapist.glide.GlideImage
 
 const val LUCK_BANNER_RATIO_LIST = 0.38
 
@@ -25,6 +25,6 @@ fun LuckyCartBannerCompose(
         if (inList) {
             modifier.aspectRatio(LUCK_BANNER_RATIO_LIST.toFloat())
         }
-        LoadImage(modifier = modifier, url = luckyCartAd.imageUrl)
+        GlideImage(imageModel = luckyCartAd.imageUrl, modifier = modifier)
     }
 }

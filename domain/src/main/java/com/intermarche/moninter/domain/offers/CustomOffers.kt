@@ -11,6 +11,7 @@ data class CustomOfferResponse(
 
 @Parcelize
 data class CustomOffer(
+    val offerId: String,
     val name: String,
     val nbDaysRemaining: Long,
     val numberOfRemainingOffers: Long,

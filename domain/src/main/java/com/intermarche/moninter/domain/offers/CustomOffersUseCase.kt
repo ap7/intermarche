@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.offers
 
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -27,6 +28,14 @@ class CustomOffersUseCase(
         } catch (exception: StoreStatusException) {
             Timber.e(exception)
             false
+        }
+    }
+
+    suspend fun getCustomOfferProducts(offerId: String): Result<List<Product>> {
+        return try {
+            repo.getCustomOfferProducts(offerId, storesManager.getStoreOrError().await().id)
+        } catch (exception: StoreStatusException) {
+            Result.failure(exception)
         }
     }
 }

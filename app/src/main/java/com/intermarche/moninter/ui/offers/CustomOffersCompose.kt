@@ -127,7 +127,7 @@ fun CustomOfferCell(
             .height(144.dp)
             .padding(horizontal = 12.dp, vertical = 16.dp)
             .clickable {
-                listenerCustomOffers.invoke(CustomOffersAction.ClickOffer)
+                listenerCustomOffers.invoke(CustomOffersAction.ClickOffer(offer))
             }
     ) {
         Card(
@@ -298,7 +298,6 @@ fun CustomOfferCell(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = 12.dp)
-                            .alpha(0.0f)
                     )
                 }
             }

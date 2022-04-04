@@ -699,6 +699,10 @@
             android:name=".ui.offers.CustomOffersActivity"
             android:label="@string/custom_offers_title"
             android:screenOrientation="sensorPortrait" />
+        <activity
+            android:name=".ui.offers.CustomOfferProductsActivity"
+            android:label="@string/custom_offers_title"
+            android:screenOrientation="sensorPortrait" />
 
         <meta-data
             android:name="com.google.android.geo.API_KEY"

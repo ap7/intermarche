@@ -98,6 +98,7 @@ import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationActivity
 import com.intermarche.moninter.ui.mobileLanding.MobileLandingActivity
 import com.intermarche.moninter.ui.notification.NotificationCenterActivity
+import com.intermarche.moninter.ui.offers.CustomOfferProductsActivity
 import com.intermarche.moninter.ui.offers.CustomOffersActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingFragment
@@ -284,6 +285,7 @@ interface AppComponent {
     fun inject(navigableActivity: NavigableActivity)
     fun inject(activity: AccountAdvantagesActivity)
     fun inject(activity: CustomOffersActivity)
+    fun inject(activity: CustomOfferProductsActivity)
     fun inject(navigableActivity: BaseShoppingCartToolbarActivity)
     fun inject(activity: QuickShoppingActivity)
     fun inject(navigableActivity: NavigableShoppingCartToolbarActivity)

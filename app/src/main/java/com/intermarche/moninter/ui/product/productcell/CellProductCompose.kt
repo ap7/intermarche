@@ -320,13 +320,10 @@ fun CellProduct(
                 verticalAlignment = Alignment.Bottom
             ) {
                 // BASE PRICE, ACTUAL PRICE, UNIT PRICE
-                if (cellModel.isAvailable &&
-                    cellModel.renderingMode != CellProductCartRendering.ALTERNATIVES_HISTORY &&
-                    cellModel.price != null
-                ) {
-                    CreatePriceContent(
-                        cellModel.price
-                    )
+                if (cellModel.shouldDisplayPrice()) {
+                    cellModel.price?.let {
+                        CreatePriceContent(it)
+                    }
                 }
                 Spacer(modifier = Modifier.width(12.dp))
                 // CART MANAGER
@@ -1014,6 +1011,12 @@ fun shouldDisplayHistory(cartRendering: CellProductCartRendering): Boolean {
     return cartRendering == CellProductCartRendering.HISTORY ||
         cartRendering == CellProductCartRendering.ALTERNATIVES_HISTORY ||
         cartRendering == CellProductCartRendering.CUMBERSOME
+}
+
+fun CellProductModelV2.shouldDisplayPrice(): Boolean {
+    val renderingModeValid = renderingMode != CellProductCartRendering.NONE &&
+        renderingMode != CellProductCartRendering.ALTERNATIVES_HISTORY
+    return isAvailable && renderingModeValid && price != null
 }
 
 enum class CellProductCartRendering {

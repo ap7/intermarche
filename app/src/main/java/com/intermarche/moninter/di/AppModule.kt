@@ -206,6 +206,7 @@ import com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModelFactory
 import com.intermarche.moninter.ui.home.v2.HomeUniversesViewModel
 import com.intermarche.moninter.ui.mobileLanding.MobileLandingViewModelFactory
 import com.intermarche.moninter.ui.notification.NotificationCenterViewModelFactory
+import com.intermarche.moninter.ui.offers.CustomOfferProductsViewModelFactory
 import com.intermarche.moninter.ui.offers.CustomOffersViewModelFactory
 import com.intermarche.moninter.ui.onboarding.OnboardingViewModel
 import com.intermarche.moninter.ui.order.itm.OrderDetailViewModel
@@ -1416,6 +1417,18 @@ class AppModule(private val application: Application) {
         return CustomOffersViewModelFactory(
             useCase,
             advantagesUseCase
+        )
+    }
+
+    @Provides
+    @Singleton
+    fun provideCustomOfferProductsViewModelFactory(
+        useCase: CustomOffersUseCase,
+        resources: AndroidResources
+    ): CustomOfferProductsViewModelFactory {
+        return CustomOfferProductsViewModelFactory(
+            useCase,
+            resources,
         )
     }
 

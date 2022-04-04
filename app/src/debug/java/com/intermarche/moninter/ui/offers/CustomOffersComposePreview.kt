@@ -19,7 +19,8 @@ fun previewCell() {
                     "Café l'or Espresso",
                     3,
                     8,
-                    35
+                    35,
+                    "1"
                 ),
                 CustomOfferUIData(
                     "ssf",
@@ -29,7 +30,8 @@ fun previewCell() {
                     "Café l'or Espresso",
                     3,
                     8,
-                    35
+                    35,
+                    "1"
                 ),
                 CustomOfferUIData(
                     "ssf",
@@ -39,7 +41,8 @@ fun previewCell() {
                     "Café l'or Espresso",
                     3,
                     8,
-                    35
+                    35,
+                    "1"
                 ),
                 CustomOfferUIData(
                     "ssf",
@@ -49,7 +52,8 @@ fun previewCell() {
                     "Café l'or Espresso",
                     3,
                     8,
-                    35
+                    35,
+                    "1"
                 ),
                 CustomOfferUIData(
                     "ssf",
@@ -59,7 +63,8 @@ fun previewCell() {
                     "Café l'or Espresso",
                     3,
                     8,
-                    35
+                    35,
+                    "1"
                 ),
                 CustomOfferUIData(
                     "ssf",
@@ -69,7 +74,8 @@ fun previewCell() {
                     "Café l'or Espresso",
                     3,
                     8,
-                    35
+                    35,
+                    "1"
                 ),
             )
         )

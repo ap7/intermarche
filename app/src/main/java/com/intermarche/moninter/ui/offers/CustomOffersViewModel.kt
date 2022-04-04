@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.offers
 
+import android.os.Parcelable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -16,6 +17,7 @@ import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.ui.toState
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.disposables.CompositeDisposable
+import kotlinx.android.parcel.Parcelize
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -72,7 +74,8 @@ class CustomOffersViewModel(
                                 offer.name,
                                 offer.nbDaysRemaining,
                                 offer.numberOfRemainingOffers,
-                                offer.products.size
+                                offer.products.size,
+                                offer.offerId
                             )
                         }
                     }.getOrDefault(emptyList())
@@ -112,6 +115,7 @@ data class CustomOffersUIData(
     val listOffers: List<CustomOfferUIData> = emptyList()
 )
 
+@Parcelize
 data class CustomOfferUIData(
     val image: String,
     val discountValue: Pair<String, Int>,
@@ -121,4 +125,5 @@ data class CustomOfferUIData(
     val daysRemaining: Long,
     val offersRemaining: Long,
     val totalProducts: Int,
-)
+    val offerId: String
+) : Parcelable

@@ -14,6 +14,7 @@ data class CustomOfferResponseJson(
 )
 
 data class CustomOfferJson(
+    @SerializedName("offerId") val offerId: String,
     @SerializedName("name") val name: String,
     @SerializedName("nbDaysRemaining") val nbDaysRemaining: Long,
     @SerializedName("numberOfRemainingOffers") val numberOfRemainingOffers: Long,
@@ -39,6 +40,7 @@ data class CustomOfferProductJson(
 
 fun CustomOfferJson.toDomain(): CustomOffer {
     return CustomOffer(
+        offerId,
         name,
         nbDaysRemaining,
         numberOfRemainingOffers,

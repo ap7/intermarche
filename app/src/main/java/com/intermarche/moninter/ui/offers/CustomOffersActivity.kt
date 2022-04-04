@@ -15,7 +15,6 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
-import timber.log.Timber
 
 class CustomOffersActivity :
     NavigableActivity(R.layout.generic_activity_nocart_compose, Type.ACCOUNT) {
@@ -32,8 +31,8 @@ class CustomOffersActivity :
 
     private val listenerCustomOffers: (action: CustomOffersAction) -> Unit = {
         when (it) {
-            CustomOffersAction.ClickOffer -> {
-                Timber.d("Redirect in future US")
+            is CustomOffersAction.ClickOffer -> {
+                goTo(CustomOfferProductsActivity.createIntent(this, it.offer))
             }
             CustomOffersAction.SeePromotions -> {
                 goTo(
@@ -70,6 +69,6 @@ class CustomOffersActivity :
 }
 
 sealed class CustomOffersAction {
-    object ClickOffer : CustomOffersAction()
+    class ClickOffer(val offer: CustomOfferUIData) : CustomOffersAction()
     object SeePromotions : CustomOffersAction()
 }

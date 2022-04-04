@@ -616,6 +616,7 @@
         <item quantity="one">%d jour restant</item>
         <item quantity="other">%d jours restants</item>
     </plurals>
+    <string name="custom_offers_offers_cgu">Voir les conditions d\'utilisation</string>
     <string name="custom_offers_offers_remaining">Offre valable %d fois</string>
     <string name="custom_offers_products_offers">Voir les %d produits</string>
     <string name="custom_offers_discount_value_percentage">%s\%%</string>

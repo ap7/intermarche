@@ -400,7 +400,7 @@ class ShoppingCartViewModel(
     }
 
     fun onUnavailableServicePromoItemsViewed() {
-        _state.update { it.copy(unavailableServicePromoItems = emptyList()) }
+        _state.update { it.copy(unavailableServicePromoItems = null) }
     }
 
     private fun conflictCheck(deliveries: Deliveries): Observable<Deliveries> {

@@ -76,7 +76,6 @@ fun CustomOffersList(
             modifier = Modifier
                 .fillMaxSize()
                 .background(grey50)
-                .padding(horizontal = 8.dp, vertical = 8.dp)
         ) {
             item {
                 Row(
@@ -126,7 +125,7 @@ fun CustomOfferCell(
         modifier = Modifier
             .fillMaxWidth()
             .height(144.dp)
-            .padding(horizontal = 4.dp, vertical = 8.dp)
+            .padding(horizontal = 12.dp, vertical = 16.dp)
             .clickable {
                 listenerCustomOffers.invoke(CustomOffersAction.ClickOffer)
             }

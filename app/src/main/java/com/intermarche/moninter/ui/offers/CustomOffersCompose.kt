@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -200,15 +201,19 @@ fun CustomOfferCell(
                 modifier = Modifier
                     .padding(4.dp)
             ) {
-                GlideImage(
-                    imageModel = offer.image,
-                    placeHolder = R.drawable.ic_objet_question,
-                    error = R.drawable.ic_product_error,
+                Column(
                     modifier = Modifier
-                        .fillMaxHeight()
-                        .width(50.dp)
-                )
-
+                        .width(48.dp)
+                        .height(80.dp)
+                ) {
+                    Spacer(modifier = Modifier.height(16.dp))
+                    GlideImage(
+                        imageModel = offer.image,
+                        placeHolder = painterResource(R.drawable.ic_objet_question),
+                        error = R.drawable.ic_product_error,
+                        modifier = Modifier.width(48.dp)
+                    )
+                }
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()

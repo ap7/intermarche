@@ -374,7 +374,7 @@ fun ProductImage(
     ) {
         GlideImage(
             imageModel = imageUrl,
-            placeHolder = R.drawable.ic_objet_question,
+            placeHolder = painterResource(R.drawable.ic_objet_question),
             error = R.drawable.ic_product_error,
             modifier = Modifier.size(size),
             previewPlaceholder = R.drawable.ic_product_no_visual
@@ -607,7 +607,7 @@ fun CreatePictos(pictogramUrl: String?, isAvailable: Boolean) {
         GlideImage(
             imageModel = it,
             modifier = modifierPicto,
-            placeHolder = R.drawable.ic_qualification_placeholder,
+            placeHolder = painterResource(R.drawable.ic_qualification_placeholder),
             colorFilter = colorFilter,
             previewPlaceholder = R.drawable.ic_product_error
         )

@@ -135,6 +135,7 @@ import com.intermarche.moninter.data.remoteActions.RemoteActionsRepositoryImp
 import com.intermarche.moninter.data.retailmedia.RetailMediaRepositoryImp
 import com.intermarche.moninter.data.retailmedia.XanderApi
 import com.intermarche.moninter.data.scan.ScanHistoryDao
+import com.intermarche.moninter.data.scan.ScanInnitFeedbackRepositoryImp
 import com.intermarche.moninter.data.search.LocalUserQueryRepository
 import com.intermarche.moninter.data.search.SuggestionsConfigRepositoryImpl
 import com.intermarche.moninter.data.search.UserQueryDao
@@ -189,6 +190,7 @@ import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.domain.product.scan.ScanHistoryRepository
+import com.intermarche.moninter.domain.product.scan.ScanInnitFeedbackRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.recommendation.RecommendationParamsRepository
 import com.intermarche.moninter.domain.recommendation.RecommendationRepository
@@ -650,6 +652,12 @@ class DataModule {
         scoreLevelsRepository: ScoreLevelsRepository
     ): ScanHistoryRepository {
         return ScanHistoryRepositoryImp(scanHistoryDao, productSearchApi, scoreLevelsRepository)
+    }
+
+    @Provides
+    @Singleton
+    fun provideScanInnitFeedbackRepository(preferencesStorage: LocalPreferences): ScanInnitFeedbackRepository {
+        return ScanInnitFeedbackRepositoryImp(preferencesStorage)
     }
 
     @Provides

@@ -101,6 +101,7 @@ import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.domain.product.scan.QuickViewUseCase
 import com.intermarche.moninter.domain.product.scan.ScanHistoryRepository
 import com.intermarche.moninter.domain.product.scan.ScanHistoryUseCase
+import com.intermarche.moninter.domain.product.scan.ScanInnitFeedbackRepository
 import com.intermarche.moninter.domain.product.search.AutoCompleteUseCase
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.quickShopping.QuickShoppingUseCase
@@ -648,7 +649,7 @@ class DomainModule {
     )
 
     @Provides
-    fun provideQuickViewUseCase() = QuickViewUseCase()
+    fun provideQuickViewUseCase(repo: ScanInnitFeedbackRepository) = QuickViewUseCase(repo)
 
     @Provides
     @Singleton

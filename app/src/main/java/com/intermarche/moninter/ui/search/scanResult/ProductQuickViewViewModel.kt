@@ -5,6 +5,7 @@ import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableFloat
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SCAN_RESULT_AVAILABLE
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SCAN_RESULT_SOON
@@ -32,6 +33,8 @@ import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 class ProductQuickViewViewModelFactory(
@@ -176,8 +179,10 @@ open class ProductQuickViewViewModel(
     }
 
     fun checkFeedbackAvailability() {
-        if (quickViewUseCase.canAskForFeedback(productDetails)) {
-            shouldAskFeedbackLiveData.value = true
+        viewModelScope.launch(Dispatchers.IO) {
+            if (quickViewUseCase.canAskForFeedback(productDetails)) {
+                shouldAskFeedbackLiveData.postValue(true)
+            }
         }
     }
 }

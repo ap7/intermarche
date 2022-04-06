@@ -3,8 +3,11 @@ package com.intermarche.moninter.domain.scan
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.domain.product.scan.QuickViewUseCase
+import com.intermarche.moninter.domain.product.scan.ScanInnitFeedbackRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.runBlockingTest
 import org.junit.Assert
 import org.junit.Before
 import org.junit.Test
@@ -13,6 +16,7 @@ import org.mockito.BDDMockito.given
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
 
+@ExperimentalCoroutinesApi
 @RunWith(MockitoJUnitRunner::class)
 class QuickViewUseCaseTest {
 
@@ -22,16 +26,19 @@ class QuickViewUseCaseTest {
     @Mock
     lateinit var scoreInnit: ProductScoreInnit
 
+    @Mock
+    lateinit var repo: ScanInnitFeedbackRepository
+
     lateinit var useCase: QuickViewUseCase
 
     @Before
     fun setup() {
         ItmSchedulers.initForTests()
-        useCase = QuickViewUseCase()
+        useCase = QuickViewUseCase(repo)
     }
 
     @Test
-    fun should_have_product_invalid() {
+    fun should_have_product_invalid() = runBlockingTest {
         // Given
         given(productDetails.getScoreInnit()).willReturn(null)
 
@@ -43,9 +50,36 @@ class QuickViewUseCaseTest {
     }
 
     @Test
-    fun should_have_product_valid() {
+    fun should_have_product_invalid_scan_0() = runBlockingTest {
         // Given
         given(productDetails.getScoreInnit()).willReturn(scoreInnit)
+        given(repo.getScanNumber()).willReturn(0)
+
+        // When
+        val res = useCase.canAskForFeedback(productDetails)
+
+        // Then
+        Assert.assertEquals(res, false)
+    }
+
+    @Test
+    fun should_have_product_invalid_scan_1() = runBlockingTest {
+        // Given
+        given(productDetails.getScoreInnit()).willReturn(scoreInnit)
+        given(repo.getScanNumber()).willReturn(1)
+
+        // When
+        val res = useCase.canAskForFeedback(productDetails)
+
+        // Then
+        Assert.assertEquals(res, false)
+    }
+
+    @Test
+    fun should_have_product_valid_scan() = runBlockingTest {
+        // Given
+        given(productDetails.getScoreInnit()).willReturn(scoreInnit)
+        given(repo.getScanNumber()).willReturn(2)
 
         // When
         val res = useCase.canAskForFeedback(productDetails)

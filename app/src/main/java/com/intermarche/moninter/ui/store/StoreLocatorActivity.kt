@@ -20,8 +20,6 @@ import androidx.core.app.ActivityCompat.shouldShowRequestPermissionRationale
 import androidx.core.content.ContextCompat.checkSelfPermission
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
-import com.google.android.gms.common.ConnectionResult
-import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
 import com.google.android.gms.location.LocationServices
 import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_COLLAPSED
 import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_HIDDEN
@@ -81,7 +79,6 @@ import timber.log.Timber
 
 class StoreLocatorActivity :
     BaseActivity(R.layout.store_locator_activity),
-    OnConnectionFailedListener,
     PrivateStorePasswordDialogFragment.Callbacks {
 
     companion object {
@@ -90,7 +87,10 @@ class StoreLocatorActivity :
         private const val DETAIL_REQUEST_CODE = 1001
         private const val LOCAL_ZOOM = 13f
         private const val DEFAULT_ZOOM = 5.2f
-        private val DEFAULT_CENTER = LatLon(BuildConfig.DEFAULT_LATITUDE.toDouble(), BuildConfig.DEFAULT_LONGITUDE.toDouble())
+        private val DEFAULT_CENTER = LatLon(
+            BuildConfig.DEFAULT_LATITUDE.toDouble(),
+            BuildConfig.DEFAULT_LONGITUDE.toDouble()
+        )
 
         fun createIntent(source: Context, storeType: StoreType = StoreType.DRIVE): Intent {
             return source.intentFor<StoreLocatorActivity>().apply {
@@ -265,25 +265,29 @@ class StoreLocatorActivity :
         }
 
         storeMapManager =
-            StoreMapManager(supportFragmentManager.findFragmentById(R.id.store_locator_map) as TouchableMapFragment).apply {
-                onMapReady = { map ->
-                    map.apply {
-                        isMyLocationEnabled = locationPermissionGranted
+            StoreMapManager(
+                supportFragmentManager
+                    .findFragmentById(R.id.store_locator_map) as TouchableMapFragment
+            )
+                .apply {
+                    onMapReady = { map ->
+                        map.apply {
+                            isMyLocationEnabled = locationPermissionGranted
 
-                        uiSettings.apply {
-                            isZoomControlsEnabled = false
-                            isMyLocationButtonEnabled = false
+                            uiSettings.apply {
+                                isZoomControlsEnabled = false
+                                isMyLocationButtonEnabled = false
+                            }
+                        }
+                    }
+                    onTouchMapListener = { _, event ->
+                        if (event.action == MotionEvent.ACTION_DOWN) {
+                            shouldCollapseStoresBottomSheet = false
+                            minStoreResults = 0
+                            storeListLayoutManager.state = STATE_HIDDEN
                         }
                     }
                 }
-                onTouchMapListener = { _, event ->
-                    if (event.action == MotionEvent.ACTION_DOWN) {
-                        shouldCollapseStoresBottomSheet = false
-                        minStoreResults = 0
-                        storeListLayoutManager.state = STATE_HIDDEN
-                    }
-                }
-            }
 
         filterFragment.apply {
             onFilterChangedListener = {
@@ -327,7 +331,8 @@ class StoreLocatorActivity :
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.store_locator_menu, menu)
-        menu.findItem(R.id.store_locator_menu_item_my_location).icon.tint(getColorCompat(R.color.red500))
+        menu.findItem(R.id.store_locator_menu_item_my_location)
+            .icon.tint(getColorCompat(R.color.red500))
         return super.onCreateOptionsMenu(menu)
     }
 
@@ -532,12 +537,12 @@ class StoreLocatorActivity :
 
     override fun onPause() {
         super.onPause()
-        compositeDisposable.clear()
         storeMapManager.clearMap()
     }
 
     override fun onDestroy() {
         super.onDestroy()
+        compositeDisposable.clear()
         rationaleDialog?.dismiss()
     }
 
@@ -569,7 +574,10 @@ class StoreLocatorActivity :
         grantResults: IntArray
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode == 1 && grantResults.isNotEmpty() && grantResults[0] == PERMISSION_GRANTED) {
+        if (requestCode == 1 &&
+            grantResults.isNotEmpty() &&
+            grantResults[0] == PERMISSION_GRANTED
+        ) {
             storeMapManager.enableMyLocation(true)
             locationPermissionGranted = true
         } else {
@@ -630,7 +638,10 @@ class StoreLocatorActivity :
                             isWriteOperation = true
                         )
                     )
-                    setPositiveButton(getString(R.string.ok)) { dialogInterface, _ -> dialogInterface.dismiss() }
+                    setPositiveButton(getString(R.string.ok)) {
+                        dialogInterface, _ ->
+                        dialogInterface.dismiss()
+                    }
                 }
             }
         }
@@ -641,13 +652,10 @@ class StoreLocatorActivity :
         reloadDataLayer()
         setResult(
             Activity.RESULT_OK,
-            Intent().apply { putExtra(StoreLocatorActivity.EXTRA_STORE, store) }
+            Intent().apply { putExtra(EXTRA_STORE, store) }
         )
         finish()
     }
 
     override fun onStoreSaved(store: Store) = onSuccess(store)
-
-    override fun onConnectionFailed(connectionResult: ConnectionResult) {
-    }
 }

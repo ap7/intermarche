@@ -114,6 +114,12 @@ class AccountConnectedNewViewModel(
                 )
                 if (card is LoyaltyStatus.Card) {
                     observeLoyaltyAmount(card.account)
+                } else {
+                    _loyaltyState.postValue(
+                        DashBoardEntryState.INIT(
+                            accountDashboardEntry = AccountDashboardEntry.LOYALTY
+                        )
+                    )
                 }
             }, {
                 Timber.e("Error while fetching loyalty status")

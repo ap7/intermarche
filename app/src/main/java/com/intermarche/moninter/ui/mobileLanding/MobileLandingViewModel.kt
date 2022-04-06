@@ -3,6 +3,8 @@ package com.intermarche.moninter.ui.mobileLanding
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Color
+import android.graphics.Rect
+import android.view.View
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableInt
 import androidx.lifecycle.MutableLiveData
@@ -14,6 +16,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.landing.MobileLandingUseCase
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem.Type.BANNER
+import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem.Type.Divider
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem.Type.HEADER
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem.Type.HEADER_TITLE
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem.Type.IMAGE
@@ -33,6 +36,7 @@ class MobileLandingViewModelFactory(private val mobileLandingUseCase: MobileLand
     }
 }
 
+@Suppress("TooManyFunctions")
 class MobileLandingViewModel(private val mobileLandingUseCase: MobileLandingUseCase) : ViewModel() {
 
     private val listMobileItems: ArrayList<MobileLandingItem> = arrayListOf()
@@ -88,23 +92,53 @@ class MobileLandingViewModel(private val mobileLandingUseCase: MobileLandingUseC
         }
     }
 
+    fun getItemDecoration(): List<RecyclerView.ItemDecoration> =
+        listOf(object : RecyclerView.ItemDecoration() {
+            override fun getItemOffsets(
+                outRect: Rect,
+                view: View,
+                parent: RecyclerView,
+                state: RecyclerView.State
+            ) {
+                super.getItemOffsets(outRect, view, parent, state)
+                with(outRect) {
+                    val space =
+                        parent.context.resources.getDimensionPixelSize(R.dimen.value_8dp)
+                    val position = parent.getChildAdapterPosition(view)
+                    val lastPosition = (parent.adapter?.itemCount ?: 0) - 1
+                    left = if (position == 0) 0 else space
+                    right = if (position == 0) 0 else space
+                    top = if (position == 0) 0 else space
+                    bottom = if (position == lastPosition) 0 else space
+                }
+            }
+        })
+
     private fun prepareListContent() {
         val listItems = arrayListOf<AutobindedViewModel>()
         listItems.addAll(
             listMobileItems
                 .filter {
-                    // We filter out those elements as they are not part of the display (title used for toolbar, moremenu used by overflow and sticky displayed outside of the recyclerview
+                    // We filter out those elements as they are not part of
+                    // the display (title used for toolbar, moremenu used by
+                    // overflow and sticky displayed outside of the recyclerview
                     it.type != TITLE && it.type != MORE_MENU && it.isSticky != true
                 }
                 .map {
-                    if (it.type == BANNER) {
-                        MobileLandingBannerViewHolder(it, layout = getLayoutId(it.type))
-                    } else {
-                        MobileLandingItemViewHolder(
-                            it,
-                            ::onTileClicked,
-                            layout = getLayoutId(it.type)
-                        )
+                    when (it.type) {
+                        BANNER -> {
+                            MobileLandingBannerViewHolder(it, layout = getLayoutId(it.type))
+                        }
+                        Divider -> {
+                            MobileLandingDividerItemViewHolder(it)
+                        }
+                        else -> {
+                            MobileLandingItemViewHolder(
+                                it,
+                                ::onTileClicked,
+                                layout = getLayoutId(it.type)
+                            )
+                        }
                     }
                 }
         )
@@ -123,6 +157,7 @@ class MobileLandingViewModel(private val mobileLandingUseCase: MobileLandingUseC
             SECONDARY_ACTION -> R.layout.mobile_landing_link_tile
             TITLE,
             MORE_MENU -> -1
+            Divider -> R.layout.mobile_landing_divder
         }
     }
 

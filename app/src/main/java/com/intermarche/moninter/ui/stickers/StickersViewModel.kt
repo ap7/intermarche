@@ -56,7 +56,6 @@ class StickersViewModel(
                 StickersManualViewModel::class.java ->
                     StickersManualViewModel(
                         this@StickersViewModel,
-                        isHighlightShownUseCase,
                         stickersUseCase,
                         isShowManualOnStart
                     )

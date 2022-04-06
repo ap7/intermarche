@@ -6,7 +6,6 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import androidx.activity.viewModels
-import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountMobileLandingActivityBinding
 import com.intermarche.moninter.system.CGU_PATH
@@ -15,18 +14,17 @@ import com.intermarche.moninter.system.SMART_CONSO_RECAP_PATH
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
-import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 import timber.log.Timber
 
-const val LANDING_KEY = "landing_key"
-
 class MobileLandingActivity : BaseActivity(R.layout.account_mobile_landing_activity) {
 
     companion object {
+        const val LANDING_KEY = "landing_key"
+
         fun createIntent(source: Context, key: String) =
             source.intentFor<MobileLandingActivity>().apply {
                 putExtra(LANDING_KEY, key)
@@ -50,25 +48,23 @@ class MobileLandingActivity : BaseActivity(R.layout.account_mobile_landing_activ
             (
                 intent.getStringExtra(LANDING_KEY)
                     ?: ""
-                ).lowercase(countryLocale)
+                )
         )
         viewModel.redirectLivedata.observe(
-            this,
-            Observer {
-                trackCtaIfEligible(it)
-                redirectTo(it)
-            }
-        )
+            this
+        ) {
+            trackCtaIfEligible(it)
+            redirectTo(it)
+        }
         viewModel.landingFullyLoaded.observe(
-            this,
-            Observer { loaded ->
-                if (loaded) {
-                    invalidateOptionsMenu()
-                } else {
-                    onBackPressed()
-                }
+            this
+        ) { loaded ->
+            if (loaded) {
+                invalidateOptionsMenu()
+            } else {
+                onBackPressed()
             }
-        )
+        }
     }
 
     private fun trackCtaIfEligible(it: String?) {
@@ -85,6 +81,7 @@ class MobileLandingActivity : BaseActivity(R.layout.account_mobile_landing_activ
         super.sendScreenTag()
     }
 
+    @Suppress("TooGenericExceptionCaught", "SwallowedException")
     private fun redirectTo(value: String?) {
         value?.let {
             try {
@@ -106,9 +103,9 @@ class MobileLandingActivity : BaseActivity(R.layout.account_mobile_landing_activ
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menu?.clear()
+        menu.clear()
         viewModel.getMenuItems().forEach {
-            menu?.add(it.value)
+            menu.add(it.value)
         }
         return super.onCreateOptionsMenu(menu)
     }
@@ -117,13 +114,13 @@ class MobileLandingActivity : BaseActivity(R.layout.account_mobile_landing_activ
         return when (item.itemId) {
             android.R.id.home -> {
                 onBackPressed()
-                return true
+                true
             }
             else -> {
                 val matchingItem = viewModel.getMenuItemFromName(item.title.toString())
                 if (matchingItem != null) {
                     redirectTo(matchingItem.actionValue)
-                    return true
+                    true
                 } else {
                     super.onOptionsItemSelected(item)
                 }

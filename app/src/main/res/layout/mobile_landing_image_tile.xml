@@ -9,19 +9,12 @@
             type="com.intermarche.moninter.ui.mobileLanding.MobileLandingItemViewHolder" />
     </data>
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <ImageView
+        imageUrl="@{model.imageUrl}"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/value_16dp"
-        android:onClick="@{()-> model.onCTAClicked()}">
+        android:onClick="@{()-> model.onCTAClicked()}"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-        <ImageView
-            imageUrl="@{model.imageUrl}"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_24dp"
-            app:layout_constraintLeft_toLeftOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

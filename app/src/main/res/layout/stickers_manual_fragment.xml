@@ -51,7 +51,7 @@
             android:paddingTop="@dimen/value_16dp"
             android:paddingBottom="@dimen/value_16dp"
             android:layout_gravity="right"
-            android:onClick="@{model::onClickOk}"
+            android:onClick="@{()->model.onClickOk()}"
             visible="@{model.isOnboarding}" />
     </LinearLayout>
 </layout>

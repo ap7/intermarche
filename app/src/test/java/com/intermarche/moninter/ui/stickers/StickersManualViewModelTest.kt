@@ -7,7 +7,6 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem.Type.HEADER
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem.Type.HEADER_TITLE
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem.Type.PARAGRAPH
-import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
@@ -36,9 +35,6 @@ class StickersManualViewModelTest {
     private lateinit var parentViewModel: StickersViewModel
 
     @Mock
-    private lateinit var isHighlightShownUseCase: IsHighlightShownUseCase
-
-    @Mock
     private lateinit var stickersUseCase: StickersUseCase
 
     private lateinit var viewModel: StickersManualViewModel
@@ -55,12 +51,11 @@ class StickersManualViewModelTest {
         // When
         val viewModel1 = StickersManualViewModel(
             parentViewModel,
-            isHighlightShownUseCase,
             stickersUseCase,
             false
         )
         val viewModel2 =
-            StickersManualViewModel(parentViewModel, isHighlightShownUseCase, stickersUseCase, true)
+            StickersManualViewModel(parentViewModel, stickersUseCase, true)
 
         // Then
         assertEquals(R.string.stickers_manual_title2, viewModel1.title)
@@ -75,7 +70,7 @@ class StickersManualViewModelTest {
     fun should_close_parent_when_onboarding_and_onClickclose() {
         // Given
         val viewModel =
-            StickersManualViewModel(parentViewModel, isHighlightShownUseCase, stickersUseCase, true)
+            StickersManualViewModel(parentViewModel, stickersUseCase, true)
 
         // When
         viewModel.onClickClose()
@@ -88,10 +83,10 @@ class StickersManualViewModelTest {
     fun should_set_seen_when_clickok() {
         // Given
         val viewModel =
-            StickersManualViewModel(parentViewModel, isHighlightShownUseCase, stickersUseCase, true)
+            StickersManualViewModel(parentViewModel, stickersUseCase, true)
 
         // When
-        viewModel.onClickOk(null)
+        viewModel.onClickOk()
 
         // Then
         Mockito.verify(parentViewModel).hasSeenManual()
@@ -113,7 +108,6 @@ class StickersManualViewModelTest {
         // When
         viewModel = StickersManualViewModel(
             parentViewModel,
-            isHighlightShownUseCase,
             stickersUseCase,
             false
         )
@@ -123,7 +117,7 @@ class StickersManualViewModelTest {
         assertTrue(viewModel.sections.get(0) is StickersManualParagraphViewModel)
         assertEquals(
             "paragraph1",
-            (viewModel.sections.get(0) as StickersManualParagraphViewModel).text
+            (viewModel.sections.get(0) as StickersManualParagraphViewModel).text.get()
         )
 
         assertTrue(viewModel.sections.get(1) is StickersManualHeaderViewModel)

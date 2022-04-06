@@ -13,15 +13,13 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/value_16dp"
         android:onClick="@{()-> model.onCTAClicked()}">
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_24dp"
             android:fontFamily="@font/opensans_bold"
-            android:text="@{model.item.value}"
+            android:text="@{model.text}"
             android:textColor="@{model.textColor}"
             android:textSize="13sp"
             app:layout_constraintLeft_toLeftOf="parent"

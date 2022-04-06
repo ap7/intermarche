@@ -40,6 +40,7 @@
                 android:layout_height="0dp"
                 android:background="@color/white"
                 android:paddingBottom="@dimen/value_24dp"
+                itemDecoration="@{model.getItemDecoration()}"
                 app:layoutManager="@{model.getLayoutManager(context)}"
                 app:layout_constraintBottom_toTopOf="@id/container_sticky"
                 app:layout_constraintLeft_toLeftOf="parent"

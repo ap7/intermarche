@@ -17,7 +17,9 @@ data class MobileLandingItem(
     @SerializedName("rank") val rank: Int?,
     @SerializedName("prefix") val prefix: String?,
     @SerializedName("height") val height: Int?,
-    @SerializedName("width") val width: Int?
+    @SerializedName("width") val width: Int?,
+    @SerializedName("subTexts") val subTexts: List<SubText>? = null,
+    @SerializedName("styles") val style: MobileLandingItemStyle? = null
 ) : Parcelable {
     enum class Type {
         @SerializedName("title")
@@ -46,5 +48,46 @@ data class MobileLandingItem(
 
         @SerializedName("moreMenu")
         MORE_MENU,
+
+        @SerializedName("divider")
+        Divider,
+    }
+}
+
+@Parcelize
+data class SubText(
+    @SerializedName("text") val text: String,
+    @SerializedName("styles") val style: MobileLandingItemStyle
+) : Parcelable
+
+@Parcelize
+data class MobileLandingItemStyle(
+    @SerializedName("color") val color: String?,
+    @SerializedName("weight") val fontWegiht: FontWeight? = FontWeight.REGULAR,
+    @SerializedName("allignement") val textAlignment: TextAlignment = TextAlignment.START
+) : Parcelable {
+    enum class FontWeight(val htmlTag: String) {
+        @SerializedName("bold")
+        BOLD("b"),
+
+        @SerializedName("regular")
+        REGULAR(""),
+
+        @SerializedName("italic")
+        ITALIC("i"),
+
+        @SerializedName("underline")
+        UnderLine("u")
+    }
+
+    enum class TextAlignment {
+        @SerializedName("start")
+        START,
+
+        @SerializedName("center")
+        CENTER,
+
+        @SerializedName("end")
+        END
     }
 }

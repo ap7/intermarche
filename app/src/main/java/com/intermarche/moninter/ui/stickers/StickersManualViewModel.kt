@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.stickers
 
-import android.view.View
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.library.baseAdapters.BR
 import androidx.lifecycle.MutableLiveData
@@ -12,19 +11,22 @@ import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem.Type.HEAD
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem.Type.HEADER_TITLE
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem.Type.IMAGE
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem.Type.PARAGRAPH
-import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.ObservableString
+import com.intermarche.moninter.ui.mobileLanding.setSubTextAndReplace
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 class StickersManualViewModel(
     private val parentViewModel: StickersViewModel,
-    private val isHighlightShownUseCase: IsHighlightShownUseCase,
-    private val stickersUseCase: StickersUseCase,
+    stickersUseCase: StickersUseCase,
     val isOnboarding: Boolean
 ) : ViewModel() {
 
@@ -46,7 +48,7 @@ class StickersManualViewModel(
         }
     }
 
-    fun onClickOk(view: View?) {
+    fun onClickOk() {
         parentViewModel.hasSeenManual()
         actionDismiss.value = true
     }
@@ -90,11 +92,32 @@ class StickersManualHeaderViewModel(item: MobileLandingItem) : AutobindedViewMod
     val text = item.value
 }
 
-class StickersManualParagraphViewModel(item: MobileLandingItem) : AutobindedViewModel {
+class StickersManualParagraphViewModel(
+    val item: MobileLandingItem
+) :
+    AutobindedViewModel {
     override val layout = R.layout.stickers_manual_item_paragraph
     override val variable = BR.model
+    val text: ObservableString =
+        ObservableString(if (item.subTexts.isNullOrEmpty()) addPrefix(item.value) else "")
+    private val coroutineScope = CoroutineScope(Dispatchers.Main)
 
-    val text = if (item.prefix.isNullOrBlank()) item.value else "<b>${item.prefix}</b>${item.value}"
+    init {
+        coroutineScope.launch {
+            val textFormatted = item.setSubTextAndReplace()
+            text.set(
+                addPrefix(textFormatted)
+            )
+        }
+    }
+
+    override fun onCleared() {
+        coroutineScope.cancel()
+        super.onCleared()
+    }
+
+    private fun addPrefix(text: String): String = if (item.prefix.isNullOrBlank()) text else
+        "<b>${item.prefix}</b>$text"
 }
 
 class StickersManualImageViewModel(item: MobileLandingItem) : AutobindedViewModel {

@@ -2738,7 +2738,7 @@
     <string name="order_mkp_contact_seller_discussion_date_prefix">Dernier message le:</string>
     <string name="order_mkp_contact_seller_subject_prefix">Objet :</string>
     <string name="order_mkp_contact_seller_new_message">Nouveau message</string>
-    <string name="mkp_contact_seller_title">Contacter vendeur</string>
+    <string name="mkp_contact_seller_title">Contacter le vendeur</string>
     <string name="order_mkp_contact_seller_default_subject">Commande N°%s</string>
     <string name="order_mkp_contact_seller_mail_length">%1d/%2d</string>
     <string name="order_mkp_contact_seller_network_error_dialog_title">Votre message n’a pas été envoyé</string>

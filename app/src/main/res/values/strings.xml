@@ -618,7 +618,10 @@
     </plurals>
     <string name="custom_offers_offers_cgu">Voir les conditions d\'utilisation</string>
     <string name="custom_offers_offers_remaining">Offre valable %d fois</string>
-    <string name="custom_offers_products_offers">Voir les %d produits</string>
+    <plurals name="custom_offers_products_offers">
+        <item quantity="one">Voir le produit</item>
+        <item quantity="other">Voir les %d produits</item>
+    </plurals>
     <string name="custom_offers_discount_value_percentage">%s\%%</string>
     <string name="custom_offers_discount_value_currency">%s</string>
     <string name="custom_offers_discount_type_immediate">de remise immédiate</string>

@@ -295,8 +295,9 @@ fun CustomOfferCell(
                         )
                     }
                     Text(
-                        text = stringResource(
-                            id = R.string.custom_offers_products_offers,
+                        text = quantityStringResource(
+                            id = R.plurals.custom_offers_products_offers,
+                            offer.totalProducts,
                             offer.totalProducts
                         ),
                         color = red500,

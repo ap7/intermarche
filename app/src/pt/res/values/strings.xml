@@ -577,7 +577,10 @@
     <item quantity="other">T_%d jours restant</item>
   </plurals>
   <string name="custom_offers_offers_remaining">T_Offre valable %d fois</string>
-  <string name="custom_offers_products_offers">T_Voir les %d produits</string>
+  <plurals name="custom_offers_products_offers">
+    <item quantity="one">T_Voir le produit</item>
+    <item quantity="other">T_Voir les %d produits</item>
+  </plurals>
   <string name="custom_offers_discount_value_percentage">T_%s\%%</string>
   <string name="custom_offers_discount_value_currency">T_%s</string>
   <string name="custom_offers_discount_type_immediate">T_de remise immédiate</string>

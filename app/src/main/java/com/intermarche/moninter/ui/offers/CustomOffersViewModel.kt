@@ -65,19 +65,23 @@ class CustomOffersViewModel(
 
                 if (userId != null && cardId != null) {
                     val listOffers = useCase.getCustomOffers(userId, cardId).map {
-                        it.offers.map { offer ->
-                            CustomOfferUIData(
-                                offer.image,
-                                getDiscountUnit(offer.discount),
-                                getDiscountType(offer.discount),
-                                offer.discount.minimumNumberProduct,
-                                offer.name,
-                                offer.nbDaysRemaining,
-                                offer.numberOfRemainingOffers,
-                                offer.products.size,
-                                offer.offerId
-                            )
-                        }
+                        it.offers
+                            .filter { offer ->
+                                offer.products.isNotEmpty()
+                            }
+                            .map { offer ->
+                                CustomOfferUIData(
+                                    offer.image,
+                                    getDiscountUnit(offer.discount),
+                                    getDiscountType(offer.discount),
+                                    offer.discount.minimumNumberProduct,
+                                    offer.name,
+                                    offer.nbDaysRemaining,
+                                    offer.numberOfRemainingOffers,
+                                    offer.products.size,
+                                    offer.offerId
+                                )
+                            }
                     }.getOrDefault(emptyList())
                     _customOffers.value = CustomOffersUIData(onlineStore, listOffers).toState()
                 }

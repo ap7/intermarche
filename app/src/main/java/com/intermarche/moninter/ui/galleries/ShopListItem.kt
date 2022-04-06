@@ -24,9 +24,9 @@ import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.shop.HomeShop.ShopImages
+import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.skydoves.landscapist.CircularReveal
-import com.skydoves.landscapist.glide.GlideImage
 
 @Composable
 fun ShopListItem(
@@ -49,12 +49,14 @@ fun ShopListItem(
                 .fillMaxSize()
         ) {
 
-            GlideImage(
-                imageModel = shop.images.mainImageUrl,
+            LoadImage(
+                imageUrl = shop.images.mainImageUrl,
+                placeHolder = R.drawable.bg_product_placeholder,
+                error = R.drawable.ic_product_error,
                 modifier = Modifier.size(120.dp),
-                circularReveal = CircularReveal(),
                 contentScale = ContentScale.Crop,
-                previewPlaceholder = R.drawable.ic_product_error
+                circularReveal = CircularReveal(),
+                previewPlaceHolder = R.drawable.ic_product_error
             )
 
             Divider(

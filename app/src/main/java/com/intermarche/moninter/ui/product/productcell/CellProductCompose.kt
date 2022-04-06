@@ -73,6 +73,7 @@ import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.paidUnits
 import com.intermarche.moninter.domain.product.price
+import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.cart.decoratePriceBeforeDiscount
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.conifer500
@@ -95,7 +96,6 @@ import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.formatOrigin
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
-import com.skydoves.landscapist.glide.GlideImage
 
 @Preview
 @Composable
@@ -372,12 +372,12 @@ fun ProductImage(
         contentAlignment = Alignment.Center,
         modifier = modifier
     ) {
-        GlideImage(
-            imageModel = imageUrl,
-            placeHolder = painterResource(R.drawable.ic_objet_question),
-            error = R.drawable.ic_product_error,
+        LoadImage(
+            imageUrl = imageUrl,
+            placeHolder = R.drawable.bg_product_placeholder,
+            error = R.drawable.ic_product_no_visual,
             modifier = Modifier.size(size),
-            previewPlaceholder = R.drawable.ic_product_no_visual
+            previewPlaceHolder = R.drawable.ic_product_no_visual
         )
 
         if (!isAvailable) {
@@ -604,12 +604,13 @@ fun CreatePictos(pictogramUrl: String?, isAvailable: Boolean) {
         val modifierPicto = Modifier
             .width(32.dp)
             .height(DP_24)
-        GlideImage(
-            imageModel = it,
+        LoadImage(
+            imageUrl = it,
             modifier = modifierPicto,
-            placeHolder = painterResource(R.drawable.ic_qualification_placeholder),
+            placeHolder = R.drawable.ic_qualification_placeholder,
             colorFilter = colorFilter,
-            previewPlaceholder = R.drawable.ic_product_error
+            error = R.drawable.ic_product_error,
+            previewPlaceHolder = R.drawable.ic_qualification_placeholder
         )
     } ?: run {
         Spacer(modifier = Modifier.height(DP_24))

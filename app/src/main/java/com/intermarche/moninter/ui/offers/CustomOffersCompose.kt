@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey50
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
@@ -51,7 +52,6 @@ import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
-import com.skydoves.landscapist.glide.GlideImage
 
 const val DashStrokeOffset = 10f
 const val DaysOffersThreshold = 10
@@ -207,11 +207,12 @@ fun CustomOfferCell(
                         .height(80.dp)
                 ) {
                     Spacer(modifier = Modifier.height(16.dp))
-                    GlideImage(
-                        imageModel = offer.image,
-                        placeHolder = painterResource(R.drawable.ic_objet_question),
+                    LoadImage(
+                        imageUrl = offer.image,
+                        placeHolder = R.drawable.bg_product_placeholder,
                         error = R.drawable.ic_product_error,
-                        modifier = Modifier.width(48.dp)
+                        modifier = Modifier.width(48.dp),
+                        previewPlaceHolder = R.drawable.ic_product_error
                     )
                 }
                 Column(

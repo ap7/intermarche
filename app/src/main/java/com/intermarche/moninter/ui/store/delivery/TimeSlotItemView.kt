@@ -41,16 +41,18 @@ class TimeSlotItemView(
         } else {
             if (FeatureFlippingConfig.isLadEnabled()) {
                 item.slot.minFees?.let {
-                    val fees = PriceFormatter.format(countryLocale, currency, it)
-                    timeSlotFeesView.show()
-                    if (item.slot.serviceProviders.size > 1) {
-                        timeSlotFeesView.wording = view.context.getString(
-                            R.string.delivery_shipping_slots_from_price,
-                            fees
-                        )
-                    } else {
-                        timeSlotFeesView.wording = fees
-                    }
+                    if (it > 0) {
+                        val fees = PriceFormatter.format(countryLocale, currency, it)
+                        timeSlotFeesView.show()
+                        if (item.slot.serviceProviders.size > 1) {
+                            timeSlotFeesView.wording = view.context.getString(
+                                R.string.delivery_shipping_slots_from_price,
+                                fees
+                            )
+                        } else {
+                            timeSlotFeesView.wording = fees
+                        }
+                    } else timeSlotFeesView.go()
                 } ?: run {
                     if (item.slot.fees > 0) {
                         timeSlotFeesView.show()

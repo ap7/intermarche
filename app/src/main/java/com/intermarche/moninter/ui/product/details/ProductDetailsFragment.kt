@@ -25,12 +25,14 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
 import com.intermarche.moninter.databinding.ProductDetailsFragmentBinding
+import com.intermarche.moninter.domain.landing.MobileLandingUseCase
 import com.intermarche.moninter.system.SMART_CONSO_RECAP_PATH
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.mobileLanding.MobileLandingActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.product.EcoscoreExplanationDialogFragment
 import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
@@ -208,11 +210,24 @@ open class ProductDetailsFragment : BaseFragment() {
             }
         )
 
-        viewModel.onSeeAllProductClicked.observe(
+        viewModel.onSeeAllLocalProductClicked.observe(
             viewLifecycleOwner
-        ) {
+        ) { productId ->
+            tagManager.sendSeeAllLocalProductClick(productId)
             activity?.let {
                 goTo(ShopActivity.createIntent(it, shopId = LOCAL_PRODUCTS_SHOP_ID))
+            }
+        }
+
+        viewModel.onRedirectToLocalProducerMobileLanding.observe(viewLifecycleOwner) {
+            activity?.let {
+                tagManager.tagclickLocalProducerLandingPage()
+                goTo(
+                    MobileLandingActivity.createIntent(
+                        it,
+                        key = MobileLandingUseCase.LOCAL_PRODUCER_MOBILE_LANDING_KEY
+                    )
+                )
             }
         }
 
@@ -550,8 +565,7 @@ open class ProductDetailsFragment : BaseFragment() {
                 }
 
                 binding.navBarSectionsProduct.addOnTabSelectedListener(listenerTabsNavigation)
-                binding.scrollView.setOnScrollChangeListener {
-                    _: NestedScrollView?, _: Int, scrollY: Int, _: Int, _: Int ->
+                binding.scrollView.setOnScrollChangeListener { _: NestedScrollView?, _: Int, scrollY: Int, _: Int, _: Int ->
                     updateScrollTabValue(scrollY)
                 }
                 lastTabList = list

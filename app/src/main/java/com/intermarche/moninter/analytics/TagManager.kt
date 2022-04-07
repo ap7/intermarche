@@ -63,6 +63,7 @@ import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTempl
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate.ECOM
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate.INTERACTION
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate.SCREEN
+import com.intermarche.moninter.ui.product.details.ProductDetailsActivity.Companion.ITM_PRODUCT_DETAILS_SCREEN_NAME
 import com.intermarche.moninter.utils.toJavaArrayList
 import com.usabilla.sdk.ubform.Usabilla
 import io.reactivex.Observable
@@ -1547,6 +1548,21 @@ class TagManager(
         tagScreenView(SCREEN_ACCOUNT_PROFILE_MODIFICATION)
     }
 
+    fun sendSeeAllLocalProductClick(productId: String) {
+        tagEvent(
+            INTERACTION_LOCAL_PRODUCER,
+            eventLabel = productId,
+            eventPageName = ITM_PRODUCT_DETAILS_SCREEN_NAME
+        )
+    }
+
+    fun tagclickLocalProducerLandingPage() {
+        tagEvent(
+            INTERACTION_LOCAL_PRODUCER_LANDING_PAGE,
+            eventPageName = ITM_PRODUCT_DETAILS_SCREEN_NAME
+        )
+    }
+
     @OptIn(DelicateCoroutinesApi::class)
     fun tagProductList(
         products: List<Product>,
@@ -1645,6 +1661,9 @@ class TagManager(
         const val INTERACT_ALTERNATIVE_PRODUCTS_SECTION_EVENT = "interact_alternative_section"
         const val INTERACTION_CHECKOUT_NEXT = "interaction_checkout_next"
         const val INTERACTION_CHOOSE_PARTNER_CLICK = "interaction_choose_partner_click"
+        const val INTERACTION_LOCAL_PRODUCER = "interaction_local_producer"
+        const val INTERACTION_LOCAL_PRODUCER_LANDING_PAGE =
+            "interaction_local_producer_landing_page"
 
         // Contact seller
         private const val INTERACTION_CONTACT_SELLER = "interaction_contact_seller"

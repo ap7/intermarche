@@ -14564,6 +14564,30 @@
           }
         ]
       }
+    },
+    {
+      "technicalName": "interaction_local_producer_landing_page",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "engagement"
+          },
+          {
+            "key": "event_action",
+            "value": "producteur d'ici"
+          },
+          {
+            "key": "event_label",
+            "value": "decouvrir initiative"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
     }
   ],
   "ecom": [

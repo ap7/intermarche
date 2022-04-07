@@ -1221,7 +1221,8 @@ class AppModule(private val application: Application) {
         userSession: UserSession,
         scoreLevelsRepository: ScoreLevelsRepository,
         dynamicPositionsRepository: DynamicPositionsRepository,
-        remoteParamsUseCase: RemoteParamsUseCase
+        remoteParamsUseCase: RemoteParamsUseCase,
+        mobileLandingUsecase: MobileLandingUseCase
     ): ProductDetailsViewModelFactory {
         return ProductDetailsViewModelFactory(
             storesManager,
@@ -1231,7 +1232,8 @@ class AppModule(private val application: Application) {
             userSession = userSession,
             scoreLevelsRepository = scoreLevelsRepository,
             dynamicPositionsRepository = dynamicPositionsRepository,
-            remoteParamsUseCase = remoteParamsUseCase
+            remoteParamsUseCase = remoteParamsUseCase,
+            mobileLandingUseCase = mobileLandingUsecase
         )
     }
 

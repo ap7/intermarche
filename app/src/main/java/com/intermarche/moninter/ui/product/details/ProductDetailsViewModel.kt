@@ -35,6 +35,7 @@ import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.landing.MobileLandingUseCase
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Mode
@@ -110,6 +111,7 @@ import java.util.concurrent.TimeUnit.MINUTES
 import java.util.concurrent.TimeUnit.SECONDS
 import timber.log.Timber
 
+@Suppress("LongParameterList")
 class ProductDetailsViewModelFactory(
     private val storesManager: UserStoresManager,
     private val shoppingCart: ShoppingCart,
@@ -118,7 +120,8 @@ class ProductDetailsViewModelFactory(
     private val productDetailsInteractor: GetProductDetailsInteractor,
     private val scoreLevelsRepository: ScoreLevelsRepository,
     private val dynamicPositionsRepository: DynamicPositionsRepository,
-    private val remoteParamsUseCase: RemoteParamsUseCase
+    private val remoteParamsUseCase: RemoteParamsUseCase,
+    private val mobileLandingUseCase: MobileLandingUseCase
 ) {
     fun supply(
         product: Product,
@@ -142,12 +145,13 @@ class ProductDetailsViewModelFactory(
             dynamicPositionsRepository = dynamicPositionsRepository,
             cartInitialQuantityLabel = cartInitialQuantityLabel,
             openedFrom = openedFrom,
-            remoteParamsUseCase = remoteParamsUseCase
+            remoteParamsUseCase = remoteParamsUseCase,
+            mobileLandingUseCase = mobileLandingUseCase
         )
     }
 }
 
-@Suppress("LongParameterList")
+@Suppress("LongParameterList", "LargeClass")
 open class ProductDetailsViewModel(
     private val storesManager: UserStoresManager,
     override val shoppingCart: ShoppingCart,
@@ -162,7 +166,8 @@ open class ProductDetailsViewModel(
     private val dynamicPositionsRepository: DynamicPositionsRepository,
     cartInitialQuantityLabel: String = "",
     private val openedFrom: OpenedFrom?,
-    remoteParamsUseCase: RemoteParamsUseCase
+    remoteParamsUseCase: RemoteParamsUseCase,
+    private val mobileLandingUseCase: MobileLandingUseCase
 ) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase),
     LifecycleObserver,
     TransitionListener {
@@ -186,7 +191,8 @@ open class ProductDetailsViewModel(
             ?: product
         ).productInfoUnavailableType
     val onLabelClicked: MutableLiveData<Pair<Int, Int>> = MutableLiveData()
-    val onSeeAllProductClicked: LiveEvent<Unit> = LiveEvent()
+    val onSeeAllLocalProductClicked: LiveEvent<String> = LiveEvent()
+    val onRedirectToLocalProducerMobileLanding: LiveEvent<Unit> = LiveEvent()
     val onSimilarOfferUpdated: MutableLiveData<String> = MutableLiveData()
     val onExpendLabels: MutableLiveData<Boolean> = MutableLiveData()
     val onGotoShoppingCart: MutableLiveData<Unit> = MutableLiveData()
@@ -737,9 +743,13 @@ open class ProductDetailsViewModel(
                         onLabelClicked.value = Pair(newValue, oldValue)
                     },
                     onLocalProducerButtonIsClicked = {
-                        onSeeAllProductClicked.pushEvent(Unit)
+                        onSeeAllLocalProductClicked.pushEvent(product.idProduit)
                     },
-                    tagProductId = product.idProduit
+                    onRedirectToLocalProducerMobileLanding = {
+                        onRedirectToLocalProducerMobileLanding.pushEvent(Unit)
+                    },
+                    tagProductId = product.idProduit,
+                    mobileLandingUseCase = mobileLandingUseCase
                 )
             )
             return true
@@ -806,10 +816,14 @@ open class ProductDetailsViewModel(
                         }?.imageUrl,
                         onLocalProducerButtonIsClicked = {
                             if (product.isLocalProducerProduct()) {
-                                onSeeAllProductClicked.pushEvent(Unit)
-                            } else null
+                                onSeeAllLocalProductClicked.pushEvent(product.idProduit)
+                            }
                         },
-                        tagProductId = product.idProduit
+                        tagProductId = product.idProduit,
+                        mobileLandingUseCase = mobileLandingUseCase,
+                        onRedirectToLocalProducerMobileLanding = {
+                            onRedirectToLocalProducerMobileLanding.pushEvent(Unit)
+                        }
                     )
                 )
             } else {
@@ -869,8 +883,6 @@ open class ProductDetailsViewModel(
                                 ?: "",
                             description = resources.getString(R.string.energy_class_description),
                             order = 1,
-                            seeAllLocalProduct = null,
-                            listenerSeeAllLocalProduct = null
                         )
                     )
                 }
@@ -882,9 +894,7 @@ open class ProductDetailsViewModel(
                             picto = formatCDNImageUrl(REPAIRABILITY_CDN_REPO, it)
                                 ?: "",
                             description = resources.getString(R.string.repair_index_description),
-                            order = 2,
-                            seeAllLocalProduct = null,
-                            listenerSeeAllLocalProduct = null
+                            order = 2
                         )
                     )
                 }

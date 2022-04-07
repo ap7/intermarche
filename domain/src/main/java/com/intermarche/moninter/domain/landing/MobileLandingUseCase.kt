@@ -5,6 +5,9 @@ import com.intermarche.moninter.domain.mobileLanding.MobileLandingRepository
 import io.reactivex.Single
 
 class MobileLandingUseCase(private val mobileLandingRepository: MobileLandingRepository) {
+    companion object {
+        const val LOCAL_PRODUCER_MOBILE_LANDING_KEY = "localProducer"
+    }
 
     fun getMobileLandingDataByKey(key: String): Single<List<MobileLandingItem>> {
         return mobileLandingRepository.getMobileLanding().flatMap {
@@ -15,5 +18,12 @@ class MobileLandingUseCase(private val mobileLandingRepository: MobileLandingRep
             }
             Single.just(result)
         }
+    }
+
+    fun hasLocalProducerMobileLanding(): Single<Boolean> {
+        return mobileLandingRepository.getMobileLanding()
+            .map {
+                it.containsKey(LOCAL_PRODUCER_MOBILE_LANDING_KEY)
+            }
     }
 }

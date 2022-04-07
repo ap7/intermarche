@@ -100,7 +100,8 @@ class ProductDetailsViewModelTest {
         scoreLevelsRepository = mock(),
         dynamicPositionsRepository = mock(),
         openedFrom = openedFrom,
-        remoteParamsUseCase = mock()
+        remoteParamsUseCase = mock(),
+        mobileLandingUseCase = mock()
     )
 
     /* ****************************************
@@ -290,7 +291,8 @@ class ProductDetailsViewModelTest {
             scoreLevelsRepository = mock(),
             dynamicPositionsRepository = mock(),
             openedFrom = null,
-            remoteParamsUseCase = mock()
+            remoteParamsUseCase = mock(),
+            mobileLandingUseCase = mock()
         )
         viewModel.initViewModel()
 
@@ -315,7 +317,8 @@ class ProductDetailsViewModelTest {
             scoreLevelsRepository = mock(),
             dynamicPositionsRepository = mock(),
             openedFrom = null,
-            remoteParamsUseCase = mock()
+            remoteParamsUseCase = mock(),
+            mobileLandingUseCase = mock()
         )
         viewModel.initViewModel()
 

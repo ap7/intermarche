@@ -2628,5 +2628,8 @@
     <string name="account_orders_no_history_main_text_years">T_Vous n\'avez passé aucune commande Intermarché en %d.</string>
     <string name="account_orders_no_history_desc">T_Et si vous alliez faire un tour dans nos rayons ?</string>
     <string name="account_orders_no_history_button">T_Voir toutes nos promos</string>
+    <!-- Local producer  -->
+    <string name="local_producer_see_mobile_landing">T_Découvrir l’initiative</string>
+    <string name="no_alimentary_section_title">T_Mieux choisir</string>
 </resources>
 

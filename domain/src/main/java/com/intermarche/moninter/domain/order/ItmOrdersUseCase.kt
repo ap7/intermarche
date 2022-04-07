@@ -34,7 +34,7 @@ class ItmOrdersUseCase(
             .observeOn(ItmSchedulers.mainThread())
     }
 
-    fun getItmOrdersForSelectedMonths(numberOfMonths: Int = 12): Single<List<OrderPlaced>> {
+    fun getItmOrdersForSelectedMonths(numberOfMonths: Int = 3): Single<List<OrderPlaced>> {
         return Single.zip(
             getAccountId(),
             getLocalStoreId(),
@@ -52,6 +52,29 @@ class ItmOrdersUseCase(
                 resultCount = 100,
                 storeId = it.second,
                 numberOfMonths = numberOfMonths
+            )
+        }.subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+    }
+
+    fun getItmOrdersForSelectedYear(year: Int): Single<List<OrderPlaced>> {
+        return Single.zip(
+            getAccountId(),
+            getLocalStoreId(),
+            BiFunction { accountId, storeId ->
+                Pair(accountId, storeId)
+            }
+        ).flatMap {
+            ordersPlacedRepository.placedOrders(
+                accountId = it.first,
+                withOnGoing = true,
+                withFulfilled = true,
+                withProductDetails = false,
+                withStoreDetails = true,
+                withBillingAddress = false,
+                resultCount = 100,
+                storeId = it.second,
+                year = year
             )
         }.subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())

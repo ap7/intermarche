@@ -14,6 +14,7 @@ import retrofit2.http.Query
 
 interface OrdersPlacedApi {
 
+    @Suppress("LongParameterList")
     @GET("/commandes/v2/consommateurs/{idConsommateur}/commandes")
     fun ordersPlaced(
         @Path("idConsommateur") accountId: String,
@@ -24,7 +25,8 @@ interface OrdersPlacedApi {
         @Query("adresses") withBillingAddress: Boolean,
         @Query("nombre") resultsNumber: Int,
         @Query("numeroPDV") pdvId: String,
-        @Query("nbMois") numberOfMonths: Int?
+        @Query("nbMois") numberOfMonths: Int?,
+        @Query("year") year: Int?
     ): Single<OrdersPlacedResponse>
 
     @DELETE("/commandes/v2/consommateurs/{idConsommateur}/commandes/{numeroCommande}")

@@ -13,14 +13,15 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
  * @param actions an optional list of actions to be suggested at the bottom of the state (as buttons)
  */
 class EmptyStateViewModel(
-    val titleRes: Int,
+    val titleRes: Int? = null,
     val imageRes: Int? = drawable.img_warning_connect,
     val infoRes: Int? = null,
     val actions: List<ActionViewModel> = emptyList(),
     val isScrollable: Boolean = false,
     override val layout: Int = R.layout.commons_empty_state,
     override val variable: Int = BR.model,
-    val infoArgs: Array<Any?>? = null
+    val infoArgs: Array<Any?>? = null,
+    val titleString: String? = null
 ) : AutobindedViewModel
 
 /**

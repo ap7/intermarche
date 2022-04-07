@@ -67,7 +67,7 @@ fun setTextResource(
     isPlural: Boolean?,
     textStringValue: String?
 ) {
-    if (stringRes == null) return
+    if (stringRes == null && textStringValue == null) return
     val stringRes = stringRes ?: 0
     val isPlural = isPlural ?: false
     val text = if (stringRes == 0) {

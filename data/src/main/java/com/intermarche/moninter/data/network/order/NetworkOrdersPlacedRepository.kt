@@ -23,7 +23,8 @@ class NetworkOrdersPlacedRepository(
         withBillingAddress: Boolean,
         resultCount: Int,
         storeId: String,
-        numberOfMonths: Int?
+        numberOfMonths: Int?,
+        year: Int?
     ): Single<List<OrderPlaced>> {
         return ordersPlacedApi.ordersPlaced(
             accountId = accountId,
@@ -34,7 +35,8 @@ class NetworkOrdersPlacedRepository(
             withBillingAddress = withBillingAddress,
             resultsNumber = resultCount,
             pdvId = storeId,
-            numberOfMonths = numberOfMonths
+            numberOfMonths = numberOfMonths,
+            year = year
         )
             .map { orderPlacedResponse -> orderPlacedResponse.toOrders() }
     }

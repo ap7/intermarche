@@ -6,10 +6,13 @@ import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.recyclerview.widget.DividerItemDecoration
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toStatusColorRes
 import com.intermarche.moninter.core.toStatusLabel
@@ -20,15 +23,18 @@ import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteO
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.RemoteOrderStatusConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModel.Listener
+import com.intermarche.moninter.ui.account.ordersList.ItmOrdersFiltersHeaderViewHolder
 import com.intermarche.moninter.ui.order.itm.getStoreLabel
 import com.intermarche.moninter.ui.order.itm.toUiOrderInformations
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ListHeaderViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.ui.utils.databinding.observe
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.capitalize
 import com.intermarche.moninter.utils.countryLocale
+import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import org.threeten.bp.format.DateTimeFormatter
@@ -79,6 +85,9 @@ open class AccountOrdersViewModel(
     val itemDecoration = listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
     val compositeDisposable = CompositeDisposable()
     val isLoading = ObservableBoolean(false)
+    val itmOrdersFiltersHeaderViewHolder = ItmOrdersFiltersHeaderViewHolder()
+    private val _onGoToPromoClick = MutableLiveData<Unit>()
+    val onGoToPromoClick: LiveData<Unit> = _onGoToPromoClick
 
     var listener: Listener? = null
 
@@ -87,12 +96,17 @@ open class AccountOrdersViewModel(
     // ================================================
 
     init {
-        refreshData()
+        compositeDisposable += itmOrdersFiltersHeaderViewHolder.selectedFilter.observe()
+            .subscribe(
+                {
+                    refreshData()
+                },
+                { Timber.e(it) }
+            )
     }
 
     fun refreshData() {
-        compositeDisposable.clear()
-        compositeDisposable += itmOrdersUseCase.getItmOrdersForSelectedMonths()
+        compositeDisposable += getFetchOrdersObservable()
             .doOnSubscribe { isLoading.set(true) }
             .doFinally { isLoading.set(false) }
             .subscribe(
@@ -101,18 +115,24 @@ open class AccountOrdersViewModel(
             )
     }
 
+    private fun getFetchOrdersObservable(): Single<List<OrderPlaced>> {
+        val selectedFilter = itmOrdersFiltersHeaderViewHolder.selectedFilter.get()
+        return selectedFilter?.let {
+            val dateValue = it.value
+            if (it.isMonth) {
+                itmOrdersUseCase.getItmOrdersForSelectedMonths(dateValue)
+            } else {
+                itmOrdersUseCase.getItmOrdersForSelectedYear(dateValue)
+            }
+        } ?: itmOrdersUseCase.getItmOrdersForSelectedMonths()
+    }
+
     open fun onOrdersLoaded(orders: List<OrderPlaced>) {
         val orderStatusConfig = remoteOrderStatusConfigUseCase.remoteOrderStatusConfig
         ordersViewModel.clear()
         if (orders.isEmpty()) {
             listener?.onDisplayEmptyState()
-            emptyStateViewModel.set(
-                EmptyStateViewModel(
-                    R.string.account_orders_no_history_main_text,
-                    R.drawable.img_order,
-                    R.string.account_orders_no_history_secondary_text
-                )
-            )
+            displayNoOrdersEmptySate()
         } else {
             listener?.onDisplayOrders()
             val (onGoingOrders, finishedOrders) = orders.partition { it.isActive }
@@ -143,6 +163,38 @@ open class AccountOrdersViewModel(
             emptyStateViewModel.set(null)
         }
         isLoading.set(false)
+    }
+
+    private fun displayNoOrdersEmptySate() {
+        val dateValue = itmOrdersFiltersHeaderViewHolder.selectedFilter.get()
+        val mainMessage = dateValue?.let {
+            if (it.isMonth) {
+                MonInterApplication.getStringI18N(
+                    R.string.account_orders_no_history_main_text_months,
+                    it.value
+                )
+            } else {
+                MonInterApplication.getStringI18N(
+                    R.string.account_orders_no_history_main_text_years,
+                    it.value
+                )
+            }
+        } ?: MonInterApplication.getStringI18N(R.string.account_orders_no_history_main_text)
+        emptyStateViewModel.set(
+            EmptyStateViewModel(
+                titleString = mainMessage,
+                imageRes = R.drawable.img_order,
+                infoRes = R.string.account_orders_no_history_desc,
+                actions = listOf(
+                    ActionViewModel(
+                        actionRes = R.string.account_orders_no_history_button,
+                        onClick = {
+                            _onGoToPromoClick.postValue(Unit)
+                        }
+                    )
+                )
+            )
+        )
     }
 
     fun onError(throwable: Throwable) {

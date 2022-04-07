@@ -2750,5 +2750,15 @@
     <string name="order_mkp_contact_seller_error_message">Nous rencontrons un petit problème technique.</string>
     <string name="see_all_products_fab_cta">Voir tous les produits</string>
 
+    <!-- orders list filters -->
+    <string name="orders_list_filter_three_months">3 derniers mois</string>
+    <string name="orders_list_filter_six_months">6 derniers mois</string>
+    <string name="orders_list_filter_current_year">Année en cours</string>
+    <string name="orders_list_filter_year">Année %d</string>
+    <string name="account_orders_no_history_main_text_months">Vous n\'avez passé aucune commande Intermarché au cours des %d derniers mois.</string>
+    <string name="account_orders_no_history_main_text_years">Vous n\'avez passé aucune commande Intermarché en %d.</string>
+    <string name="account_orders_no_history_desc">Et si vous alliez faire un tour dans nos rayons ?</string>
+    <string name="account_orders_no_history_button">Voir toutes nos promos</string>
+
 </resources>
 

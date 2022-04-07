@@ -16,7 +16,8 @@ interface OrdersPlacedRepository {
         withBillingAddress: Boolean = false,
         resultCount: Int,
         storeId: String,
-        numberOfMonths: Int? = null
+        numberOfMonths: Int? = null,
+        year: Int? = null
     ): Single<List<OrderPlaced>>
 
     fun cancelOrder(accountId: String, orderNumber: String): Completable

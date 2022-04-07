@@ -120,7 +120,8 @@ object Data {
             shippingDetails = null,
             billingAddress = null,
             itemCount = 1,
-            items = listOf(orderItem)
+            items = listOf(orderItem),
+            invoices = emptyList()
         )
     }
 

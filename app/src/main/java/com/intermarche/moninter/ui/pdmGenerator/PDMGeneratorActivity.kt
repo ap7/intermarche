@@ -57,8 +57,11 @@ class PDMGeneratorActivity : BaseActivity(layoutId = R.layout.pdm_generator_layo
         if (file.exists()) {
             intentShareFile.type = "text/*"
             intentShareFile.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            val fileURI: Uri =
-                FileProvider.getUriForFile(this, "${BuildConfig.APPLICATION_ID}.provider", file)
+            val fileURI: Uri = FileProvider.getUriForFile(
+                this,
+                "${BuildConfig.APPLICATION_ID}.LocalFileProvider",
+                file
+            )
             intentShareFile.putExtra(Intent.EXTRA_STREAM, fileURI)
             intentShareFile.putExtra(Intent.EXTRA_SUBJECT, "PDM")
             startActivity(Intent.createChooser(intentShareFile, "partage de fichier"))

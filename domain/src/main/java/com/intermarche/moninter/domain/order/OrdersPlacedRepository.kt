@@ -4,6 +4,7 @@ import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created.Item
 import io.reactivex.Completable
 import io.reactivex.Single
+import java.io.InputStream
 
 interface OrdersPlacedRepository {
 
@@ -49,4 +50,10 @@ interface PagedOrderPlacedRepository {
         subOrderId: String,
         items: List<Item>
     ): Result<Unit>
+
+    suspend fun downloadMkpInvoice(
+        customerId: String,
+        subOrderId: String,
+        invoiceId: String
+    ): Result<InputStream>
 }

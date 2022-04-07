@@ -6,4 +6,10 @@
         android:title="@string/mkp_detail_follow_parcel"
         android:visible="false"
         tools:visible="true" />
+
+    <item
+        android:id="@+id/mkp_order_detail_menu_download_invoices"
+        android:title="@string/mkp_order_detail_download_invoice"
+        android:visible="false"
+        tools:visible="true" />
 </menu>

@@ -212,6 +212,8 @@ import com.intermarche.moninter.ui.onboarding.OnboardingViewModel
 import com.intermarche.moninter.ui.order.itm.OrderDetailViewModel
 import com.intermarche.moninter.ui.order.mkp.MKPOrderDetailViewModelFactoryBuilder
 import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactFormViewModelFactory
+import com.intermarche.moninter.ui.order.mkp.local.LocalStorageDelegate
+import com.intermarche.moninter.ui.order.mkp.local.LocalStorageDelegateImpl
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModelFactory
 import com.intermarche.moninter.ui.product.GaugeExplanationViewModelFactory
 import com.intermarche.moninter.ui.product.InnitExplanationViewModelFactory
@@ -1856,9 +1858,19 @@ class AppModule(private val application: Application) {
     fun provideMKPOrderDetailViewModelFactoryBuilder(
         shoppingCart: ShoppingCart,
         userSession: UserSession,
-        orderPlacedPageUseCase: OrderPlacedPageUseCase
+        orderPlacedPageUseCase: OrderPlacedPageUseCase,
+        localStorageDelegate: LocalStorageDelegate,
     ): MKPOrderDetailViewModelFactoryBuilder =
-        MKPOrderDetailViewModelFactoryBuilder(shoppingCart, userSession, orderPlacedPageUseCase)
+        MKPOrderDetailViewModelFactoryBuilder(
+            shoppingCart = shoppingCart,
+            userSession = userSession,
+            orderPlacedPagUseCase = orderPlacedPageUseCase,
+            localStorageDelegate = localStorageDelegate
+        )
+
+    @Provides
+    fun provideLocalStorageDelegate(context: Context): LocalStorageDelegate =
+        LocalStorageDelegateImpl(context = context.applicationContext)
 
     @Provides
     fun provideAccountInfoViewModelFactory(accountWalletUseCase: AccountWalletUseCase) =

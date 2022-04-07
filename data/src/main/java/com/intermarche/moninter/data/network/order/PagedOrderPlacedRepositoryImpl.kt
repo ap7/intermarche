@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created.Item
 import com.intermarche.moninter.domain.order.PagedOrderPlacedRepository
 import io.reactivex.Single
+import java.io.InputStream
 
 class PagedOrderPlacedRepositoryImpl(
     private val ordersPlacedApi: OrdersPlacedApi,
@@ -63,4 +64,19 @@ class PagedOrderPlacedRepositoryImpl(
             )
         }
     }
+
+    override suspend fun downloadMkpInvoice(
+        customerId: String,
+        subOrderId: String,
+        invoiceId: String
+    ): Result<InputStream> =
+        executeSafeApiResponse {
+            ordersPlacedApi.downloadMkpInvoice(
+                accountId = customerId,
+                subOrderId = subOrderId,
+                invoiceId = invoiceId
+            )
+        }.mapCatching {
+            it.byteStream()
+        }
 }

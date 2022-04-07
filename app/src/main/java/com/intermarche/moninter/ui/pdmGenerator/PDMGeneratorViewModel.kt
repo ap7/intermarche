@@ -11,6 +11,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.countryLocale
+import com.intermarche.moninter.utils.safeCreateFile
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import java.io.BufferedWriter
@@ -37,7 +38,7 @@ class PDMGeneratorViewModel(private val tagManager: TagManager) : ViewModel(), L
     fun generatePdm(context: Context, type: GATagTemplate) {
         disposable.add(
             Single.create<File> {
-                val screenPdmFile = createPDMFolder(context, type)
+                val screenPdmFile = createPDMFolder(context, type.fileName)
                 try {
                     screenPdmFile.bufferedWriter().use { writer ->
                         writer.writeLn(type.templateList.joinToString(SEPARATOR))
@@ -91,18 +92,10 @@ class PDMGeneratorViewModel(private val tagManager: TagManager) : ViewModel(), L
         return eventsFormattedList
     }
 
-    private fun createPDMFolder(context: Context, type: GATagTemplate): File {
+    private fun createPDMFolder(context: Context, fileName: String): File {
         val rootFile =
             File(context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), PDM_DIRECTORY_NAME)
-        if (!rootFile.exists()) {
-            rootFile.mkdirs()
-        }
-        val pfmFile = File(rootFile, type.fileName)
-        if (pfmFile.exists()) {
-            pfmFile.delete()
-        }
-        pfmFile.createNewFile()
-        return pfmFile
+        return safeCreateFile(rootFile, fileName)
     }
 
     override fun onCleared() {

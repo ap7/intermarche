@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.order.OrderPlacedPageResult
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.domain.order.PagedOrderPlacedRepository
 import io.reactivex.Single
+import java.io.InputStream
 
 class OrderPlacedPageUseCase(
     private val pagedOrderPlacedRepository: PagedOrderPlacedRepository,
@@ -36,4 +37,9 @@ class OrderPlacedPageUseCase(
             pagedOrderPlacedRepository.cancelMkpOrder(it, order.id, order.items)
         } ?: Result.failure(NoAccountFound())
     }
+
+    suspend fun downloadInvoice(orderId: String, invoiceId: String): Result<InputStream> =
+        userProfile.getAuthProfile()?.accountId?.let {
+            pagedOrderPlacedRepository.downloadMkpInvoice(it, orderId, invoiceId)
+        } ?: Result.failure(NoAccountFound())
 }

@@ -3,14 +3,17 @@ package com.intermarche.moninter.data.network.order
 import com.intermarche.moninter.data.network.order.entity.CancelMkpOrderRequest
 import io.reactivex.Completable
 import io.reactivex.Single
+import okhttp3.ResponseBody
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
+import retrofit2.http.Headers
 import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Path
 import retrofit2.http.Query
+import retrofit2.http.Streaming
 
 interface OrdersPlacedApi {
 
@@ -60,4 +63,13 @@ interface OrdersPlacedApi {
         @Path("orderId") orderId: String,
         @Query("numeroPDV") pdvId: String
     ): OrdersPlacedResponse.OrderPlacedJson
+
+    @Headers("accept:application/pdf")
+    @Streaming
+    @GET("commandes/v1/customers/{customerId}/sub_orders/{subOrderId}/invoices/{invoiceId}")
+    suspend fun downloadMkpInvoice(
+        @Path("customerId") accountId: String,
+        @Path("subOrderId") subOrderId: String,
+        @Path("invoiceId") invoiceId: String
+    ): Response<ResponseBody>
 }

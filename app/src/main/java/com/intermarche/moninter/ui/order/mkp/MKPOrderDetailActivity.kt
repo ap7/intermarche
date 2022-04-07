@@ -24,9 +24,11 @@ import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.CancelMkpOr
 import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.CancelMkpOrderSuccess
 import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactActivity
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.openPdfFile
 import io.reactivex.CompletableObserver
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
@@ -69,8 +71,8 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
         setTitleInToolbar(getString(R.string.mk_order_details_activity_title, viewModel.order.id))
         binding.viewModel = viewModel
         binding.lifecycleOwner = this
-        viewModel.onEvent.observe(this) {
-            when (it) {
+        viewModel.onEvent.observe(this) { event ->
+            when (event) {
                 TypeEventMKPOrderDetail.FetchDetailsEnded -> invalidateOptionsMenu()
                 AskToMakeTheSameOrderAgain -> showRelaunchOrderDialog()
                 AskToCancelMkpOrder -> showCancelOrderConfirmationDialog()
@@ -86,10 +88,21 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
                     goTo(
                         MkpSellerContactActivity.createIntent(
                             source = this,
-                            orderId = it.orderId,
-                            sellerId = it.sellerId
+                            orderId = event.orderId,
+                            sellerId = event.sellerId
                         )
                     )
+                }
+                TypeEventMKPOrderDetail.DownloadInvoiceError ->
+                    displaySnackbar(
+                        R.string.error_ws,
+                        R.string.ok,
+                        Snackbar.LENGTH_LONG,
+                        SnackbarType.ERROR
+                    ) { it.dismiss() }
+
+                is TypeEventMKPOrderDetail.ShareInvoiceFile -> {
+                    openPdfFile(event.uri)
                 }
             }
         }
@@ -99,15 +112,24 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
         menuInflater.inflate(R.menu.mkp_order_detail_menu, menu)
         val trackingMenuItem = menu.findItem(R.id.mkp_order_detail_menu_tracking_package)
         trackingMenuItem.isVisible = viewModel.urlTrackingForParcel.get().isNotBlank()
+        val invoiceDownloadItem = menu.findItem(R.id.mkp_order_detail_menu_download_invoices)
+        invoiceDownloadItem.isVisible = viewModel.order.invoices.isNotEmpty()
         return super.onCreateOptionsMenu(menu)
     }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == R.id.mkp_order_detail_menu_tracking_package) {
-            openCustomTab(viewModel.urlTrackingForParcel.get())
+    override fun onOptionsItemSelected(item: MenuItem): Boolean =
+        when (item.itemId) {
+            R.id.mkp_order_detail_menu_tracking_package -> {
+                openCustomTab(viewModel.urlTrackingForParcel.get())
+                true
+            }
+
+            R.id.mkp_order_detail_menu_download_invoices -> {
+                viewModel.downloadLastInvoice()
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
         }
-        return super.onOptionsItemSelected(item)
-    }
 
     override fun onDestroy() {
         disposable.clear()
@@ -156,8 +178,7 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
                     offerId = prod.itemId,
                     withSync = false,
                     observer = object : CompletableObserver {
-                        override fun onSubscribe(d: Disposable) {
-                        }
+                        override fun onSubscribe(d: Disposable) = Unit
 
                         override fun onComplete() {
                             tagManager.sendAddToCartECom(
@@ -176,8 +197,7 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
                             }
                         }
 
-                        override fun onError(e: Throwable) {
-                        }
+                        override fun onError(e: Throwable) = Unit
                     }
                 )
             }

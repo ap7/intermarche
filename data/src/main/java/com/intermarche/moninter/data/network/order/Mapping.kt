@@ -25,6 +25,7 @@ import com.intermarche.moninter.domain.order.ShippingDetails
 import com.intermarche.moninter.domain.store.delivery.formatDeliveryDatePackages
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.capitalize
+import com.intermarche.moninter.utils.parseInstantDate
 import com.intermarche.moninter.utils.toCalendar
 import com.intermarche.moninter.utils.toZonedDateTime
 import java.util.Currency
@@ -195,7 +196,8 @@ fun OrderPlacedV2Json.toDomain(days: String): OrderPlacedV2? {
                     shippingDetails = shippingDetails,
                     items = items.map { it.toItemMKP() },
                     billingAddress = billingAddress,
-                    shippingAddress = shippingAddress
+                    shippingAddress = shippingAddress,
+                    invoices = invoiceList?.map { it.toDomain() } ?: emptyList()
                 )
             } else {
                 null
@@ -245,3 +247,6 @@ fun Neo9OrderAddressJson.toDomain(label: String): UserAddress? {
         )
     )
 }
+
+fun InvoiceJson.toDomain(): OrderPlacedV2Created.Invoice =
+    OrderPlacedV2Created.Invoice(id, filename, uploadDate.parseInstantDate())

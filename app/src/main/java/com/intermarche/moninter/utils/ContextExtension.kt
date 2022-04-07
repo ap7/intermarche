@@ -23,7 +23,6 @@ import android.webkit.WebSettings
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import androidx.core.view.accessibility.AccessibilityEventCompat.setAction
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle.State.RESUMED
 import androidx.lifecycle.ProcessLifecycleOwner
@@ -271,14 +270,16 @@ fun Context.shareText(text: String, shareTitle: String) {
     }
 }
 
-fun Context.openPdvFile(uri: Uri) {
+const val PDF_FILE_TYPE = "application/pdf"
+fun Context.openPdfFile(uri: Uri) {
     try {
         val intent = Intent(Intent.ACTION_VIEW)
-        intent.setDataAndType(uri, "application/pdf")
-        intent.flags = Intent.FLAG_ACTIVITY_NO_HISTORY
+        intent.setDataAndType(uri, PDF_FILE_TYPE)
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        intent.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)
         this.startActivity(intent)
     } catch (e: ActivityNotFoundException) {
-        CrashlyticsExceptionReporter.reportNotFatalException(e, "open Pdv file")
+        CrashlyticsExceptionReporter.reportNotFatalException(e, "open Pdf file $uri")
     }
 }
 

@@ -25,8 +25,8 @@ data class OrderPlacedV2Json(
     @SerializedName("items") val items: List<ItemJson>?,
     @SerializedName("shippingDetails") val shippingDetailsJson: ShippingDetailsJson?,
     @SerializedName("billingAddress") val billingAddressJson: Neo9OrderAddressJson?,
-    @SerializedName("shippingAddress") val shippingAddressJson: Neo9OrderAddressJson?
-
+    @SerializedName("shippingAddress") val shippingAddressJson: Neo9OrderAddressJson?,
+    @SerializedName("invoices") val invoiceList: List<InvoiceJson>?
 ) {
     data class ItemJson(
         @SerializedName("id") val id: String,
@@ -111,4 +111,10 @@ data class Neo9OrderAddressJson(
     @SerializedName("digicode") val digicode: String?,
     @SerializedName("mobile") val mobile: String?,
     @SerializedName("phone") val phone: String?
+)
+
+data class InvoiceJson(
+    @SerializedName("filename") val filename: String,
+    @SerializedName("uploadDate") val uploadDate: String,
+    @SerializedName("id") val id: String
 )

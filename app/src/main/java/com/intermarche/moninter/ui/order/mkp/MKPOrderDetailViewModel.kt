@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.order.mkp
 
 import android.content.Context
+import android.net.Uri
 import android.widget.TextView
 import androidx.databinding.BindingAdapter
 import androidx.databinding.ObservableArrayList
@@ -29,9 +30,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.ObservableString
-import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.AskToCancelMkpOrder
-import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.CancelMkpOrderFail
-import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.CancelMkpOrderSuccess
+import com.intermarche.moninter.ui.order.mkp.local.LocalStorageDelegate
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.DateFormatter
@@ -41,7 +40,9 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.Currency
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
@@ -49,7 +50,8 @@ import timber.log.Timber
 class MKPOrderDetailViewModelFactoryBuilder(
     private val shoppingCart: ShoppingCart,
     private val userSession: UserSession,
-    private val orderPlacedPagUseCase: OrderPlacedPageUseCase
+    private val orderPlacedPagUseCase: OrderPlacedPageUseCase,
+    private val localStorageDelegate: LocalStorageDelegate
 ) {
     fun build(order: OrderPlacedV2Created, tagContext: TagContext): Factory {
         return object : Factory {
@@ -59,7 +61,8 @@ class MKPOrderDetailViewModelFactoryBuilder(
                     userSession,
                     tagContext,
                     order,
-                    orderPlacedPagUseCase
+                    orderPlacedPagUseCase,
+                    localStorageDelegate
                 ) as T
             }
         }
@@ -72,12 +75,14 @@ class MKPOrderDetailViewModel(
     override val tagContext: TagContext,
     val order: OrderPlacedV2Created,
     private val orderPlacedPagUseCase: OrderPlacedPageUseCase,
+    private val localStorageDelegate: LocalStorageDelegate,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : QuantityUpdateViewModel(shoppingCart, userSession = userSession, tagContext) {
 
     val listItemsBoughtMKP = ObservableArrayList<AutobindedViewModel>()
     private val disposablesMkpOrderDetails = CompositeDisposable()
+    private var lastInvoiceUri: Uri? = null
 
     init {
         initPackages()
@@ -111,9 +116,15 @@ class MKPOrderDetailViewModel(
             )
     }
 
+    @DelicateCoroutinesApi
     override fun onCleared() {
         super.onCleared()
         disposablesMkpOrderDetails.clear()
+        GlobalScope.launch(backgroundDispatcher) {
+            lastInvoiceUri?.let {
+                localStorageDelegate.deleteFile(it)
+            }
+        }
     }
 
     val statusOrderMkp = order.toOriginalStringFr()
@@ -153,6 +164,7 @@ class MKPOrderDetailViewModel(
     val canContactSeller = FeatureFlippingConfig.isContactMkpSellerEnabled()
 
     val isCancelOrderInProgress = ObservableBoolean(false)
+    val isLoadingInvoiceInProgress = ObservableBoolean(false)
 
     private val _onEvent: MutableLiveData<TypeEventMKPOrderDetail> = MutableLiveData()
     val onEvent: LiveData<TypeEventMKPOrderDetail> = _onEvent
@@ -169,19 +181,45 @@ class MKPOrderDetailViewModel(
     }
 
     fun askCancelOrderConfirmation() {
-        _onEvent.value = AskToCancelMkpOrder
+        _onEvent.value = TypeEventMKPOrderDetail.AskToCancelMkpOrder
     }
 
     fun cancelMkpOrder() {
         isCancelOrderInProgress.set(true)
         viewModelScope.launch(backgroundDispatcher) {
             orderPlacedPagUseCase.cancelMkpOrder(order).onSuccess {
-                _onEvent.postValue(CancelMkpOrderSuccess)
+                _onEvent.postValue(TypeEventMKPOrderDetail.CancelMkpOrderSuccess)
             }.onFailure {
-                _onEvent.postValue(CancelMkpOrderFail)
+                _onEvent.postValue(TypeEventMKPOrderDetail.CancelMkpOrderFail)
             }.also {
                 isCancelOrderInProgress.set(false)
             }
+        }
+    }
+
+    fun downloadLastInvoice() {
+        isLoadingInvoiceInProgress.set(true)
+        viewModelScope.launch(backgroundDispatcher) {
+            lastInvoiceUri?.let {
+                localStorageDelegate.deleteFile(it)
+            }
+            order.invoices.maxByOrNull {
+                it.uploadDate
+            }?.let { invoice ->
+                val response = orderPlacedPagUseCase.downloadInvoice(
+                    orderId = order.id,
+                    invoiceId = invoice.id
+                )
+                response.mapCatching { input ->
+                    localStorageDelegate.saveInvoiceFile(invoice, input)
+                }.onSuccess {
+                    lastInvoiceUri = it
+                    _onEvent.postValue(TypeEventMKPOrderDetail.ShareInvoiceFile(it))
+                }.onFailure {
+                    _onEvent.postValue(TypeEventMKPOrderDetail.DownloadInvoiceError)
+                }
+            } ?: _onEvent.postValue(TypeEventMKPOrderDetail.DownloadInvoiceError)
+            isLoadingInvoiceInProgress.set(false)
         }
     }
 
@@ -228,7 +266,11 @@ fun getDeliveryFees(txtView: TextView, order: OrderPlacedV2Created) {
         } else {
             txtView.text = txtView.resources.getString(
                 R.string.mkp_detail_delivery_fees,
-                PriceFormatter.format(countryLocale, currency, order.shippingDetails?.price!!)
+                PriceFormatter.format(
+                    countryLocale,
+                    currency,
+                    order.shippingDetails?.price!!
+                )
             )
         }
     }
@@ -244,6 +286,9 @@ sealed class TypeEventMKPOrderDetail {
         TypeEventMKPOrderDetail()
 
     object FetchDetailsEnded : TypeEventMKPOrderDetail()
+
+    object DownloadInvoiceError : TypeEventMKPOrderDetail()
+    data class ShareInvoiceFile(val uri: Uri) : TypeEventMKPOrderDetail()
 }
 
 data class ProductDisplayForRecyclerViewMkp(

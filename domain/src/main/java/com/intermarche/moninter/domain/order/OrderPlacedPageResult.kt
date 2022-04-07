@@ -4,7 +4,8 @@ import android.os.Parcelable
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
-import kotlinx.android.parcel.Parcelize
+import kotlinx.parcelize.Parcelize
+import org.threeten.bp.LocalDateTime
 import org.threeten.bp.ZonedDateTime
 
 data class OrderPlacedPageResult(
@@ -47,7 +48,8 @@ data class OrderPlacedV2Created(
     val billingAddress: UserAddress?,
     val shippingAddress: UserAddress?,
     val itemCount: Int,
-    val items: List<Item>
+    val items: List<Item>,
+    val invoices: List<Invoice>
 ) : OrderPlacedV2(status = status), Parcelable {
     @Parcelize
     data class Item(
@@ -76,30 +78,28 @@ data class OrderPlacedV2Created(
         INCIDENT_OPEN;
 
         fun toOriginalString(): String = when (this) {
-            OrderPlacedV2Created.Status.PENDING -> "ENREGISTREE"
-            OrderPlacedV2Created.Status.VALIDATED -> "CONFIRMEE"
-            OrderPlacedV2Created.Status.PREPARATION_IN_PROGRESS -> "EN_PREPARATION"
-            OrderPlacedV2Created.Status.PREPARED -> "PREPAREE"
-            OrderPlacedV2Created.Status.DELIVERY_IN_PROGRESS -> "EN_CHEMIN"
-            OrderPlacedV2Created.Status.DELIVERED -> "LIVREE"
-            OrderPlacedV2Created.Status.CANCELED -> "ANNULEE"
-            OrderPlacedV2Created.Status.CLOSED -> "TERMINE"
-            OrderPlacedV2Created.Status.REFUNDED -> "REMBOURSE"
-            OrderPlacedV2Created.Status.INCIDENT_OPEN -> "CONTACT_MAGASIN"
+            PENDING -> "ENREGISTREE"
+            VALIDATED -> "CONFIRMEE"
+            PREPARATION_IN_PROGRESS -> "EN_PREPARATION"
+            PREPARED -> "PREPAREE"
+            DELIVERY_IN_PROGRESS -> "EN_CHEMIN"
+            DELIVERED -> "LIVREE"
+            CANCELED -> "ANNULEE"
+            CLOSED -> "TERMINE"
+            REFUNDED -> "REMBOURSE"
+            INCIDENT_OPEN -> "CONTACT_MAGASIN"
         }
     }
+
+    @Parcelize
+    data class Invoice(
+        val id: String,
+        val filename: String,
+        val uploadDate: LocalDateTime
+    ) : Parcelable
 }
 
 data class OrderPlacedSlot(
     val beginDate: ZonedDateTime,
     val endDate: ZonedDateTime
-)
-
-data class OrderPlacedItem(
-    val id: Int,
-    val itemParentId: String,
-    val quantity: Int,
-    val price: Double,
-    val label: String,
-    val picture: String
 )

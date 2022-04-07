@@ -2670,6 +2670,7 @@
     <string name="mkp_detail_title_three_section">Paiement en ligne</string>
     <string name="mkp_detail_title_four_section">Vendue et expédiée par</string>
     <string name="mkp_detail_follow_parcel">Suivi colis</string>
+    <string name="mkp_order_detail_download_invoice">Télécharger facture</string>
     <string name="mkp_detail_delivery_fees">Dont frais de livraison %1$s</string>
     <string name="mkp_detail_delivery_fees_free">Dont frais de livraison gratuits</string>
     <string name="mkp_detail_status_item">État :</string>

@@ -2543,6 +2543,7 @@
     <string name="mkp_detail_title_three_section">Pagamento online</string>
     <string name="mkp_detail_title_four_section">Vendida e enviada por</string>
     <string name="mkp_detail_follow_parcel">T_Suivi colis</string>
+    <string name="mkp_order_detail_download_invoice">T_Télécharger facture</string>
     <string name="mkp_detail_delivery_fees">Dos quais taxa de entrega %1$s</string>
     <string name="mkp_detail_delivery_fees_free">Dos quais taxa de entrega gratuita</string>
     <string name="mkp_detail_status_item">Estado:</string>

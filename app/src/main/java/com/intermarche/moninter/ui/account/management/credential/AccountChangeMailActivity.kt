@@ -15,7 +15,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.credential.ui.AccountChangeMailForm
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.shared.composable.ItmDialog
+import com.intermarche.moninter.ui.designsystem.molecules.ItmDialog
 import com.intermarche.moninter.ui.shared.composable.ItmRetrySnackbarHost
 import com.intermarche.moninter.ui.shared.composable.ShowGenericErrorSnackBar
 import com.intermarche.moninter.utils.injector

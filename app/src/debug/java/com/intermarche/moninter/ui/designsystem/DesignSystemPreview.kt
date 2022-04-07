@@ -22,6 +22,8 @@ import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.designsystem.atoms.Chips
+import com.intermarche.moninter.ui.designsystem.atoms.ItmOutlinedRadioButton
+import com.intermarche.moninter.ui.designsystem.atoms.ItmRadioButton
 import com.intermarche.moninter.ui.designsystem.atoms.NewFeatureCompose
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
@@ -32,6 +34,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentLR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 import com.intermarche.moninter.ui.designsystem.foundations.TopAppBarBack
+import com.intermarche.moninter.ui.designsystem.molecules.PresentDialogs
 import com.intermarche.moninter.ui.designsystem.organisms.PresentEmptyStates
 import com.intermarche.moninter.ui.product.productcell.PresentAlternativeHistoryCellProduct
 import com.intermarche.moninter.ui.product.productcell.PresentCartCellProduct
@@ -165,6 +168,13 @@ fun MainDesignSystemView(
                         )
 
                         ItmRadioButton(
+                            isSelected = checkedState.value,
+                            label = "Radio button disabled",
+                            enabled = false,
+                            onSelected = { checkedState.value = true }
+                        )
+
+                        ItmOutlinedRadioButton(
                             isSelected = checkedState.value,
                             label = "Radio button disabled",
                             enabled = false,

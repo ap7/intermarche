@@ -62,6 +62,7 @@ import com.intermarche.moninter.domain.bilanconso.AlternativesProductUseCase
 import com.intermarche.moninter.domain.bilanconso.ProductsByScoreUseCase
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
+import com.intermarche.moninter.domain.cart.CheckCartBeforeAuthUseCase
 import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -723,19 +724,20 @@ class AppModule(private val application: Application) {
         return AuthorizationService(context, authConfiguration)
     }
 
-    @Singleton
     @Provides
     fun provideItmConnectViewModelFactory(
         manageAuthUseCase: ManageAuthUseCase,
         authStateManager: AuthStateManager,
         authorizationService: AuthorizationService,
-        exceptionReporter: ExceptionReporter
+        exceptionReporter: ExceptionReporter,
+        checkCartBeforeAuthUseCase: CheckCartBeforeAuthUseCase
     ): ItmConnectViewModelFactory {
         return ItmConnectViewModelFactory(
             manageAuthUseCase,
             authStateManager,
             authorizationService,
-            exceptionReporter
+            exceptionReporter,
+            checkCartBeforeAuthUseCase
         )
     }
 

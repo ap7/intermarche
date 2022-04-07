@@ -91,7 +91,7 @@ class AccountNotConnectedFragment : BaseFragment() {
     private fun initViews() {
         signInButton.setOnClickListener {
             tagManager.sendAccountAuthenticationTouchTag()
-            (activity as? BaseActivity)?.checkLocalCartAndSignIn() ?: launchSignInFragment()
+            launchSignInFragment()
         }
         signUpButton.setOnClickListener {
             context?.run {

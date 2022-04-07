@@ -4,16 +4,20 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.platform.ComposeView
+import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.Finish
 import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.RequestCode
 import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.SignOut
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class ItmConnectActivity : BaseActivity() {
+class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
 
     // ===============================================
     // Companion object
@@ -42,9 +46,20 @@ class ItmConnectActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
 
+        findViewById<ComposeView>(R.id.compose_view).setContent {
+            MonInterTheme {
+                val state = viewModel.state.collectAsState()
+                ItmConnectScreen(
+                    state = state.value,
+                    onSelectOption = viewModel::onSelectOption,
+                    onValidateLocalCartChoice = viewModel::onValidateLocalCartChoice
+                )
+            }
+        }
+
         viewModel.redirectionAction.observe(this, ::onRedirection)
 
-        viewModel.startDance()
+        viewModel.checkLocalCart()
         tagManager.sendAuthenticationViewTag()
     }
 

@@ -3,7 +3,6 @@ package com.intermarche.moninter.data.cart
 import android.content.SharedPreferences
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
-import com.intermarche.moninter.data.cart.DaoCartEventType.CLEAR
 import com.intermarche.moninter.data.cart.DaoCartEventType.COMMENT
 import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
@@ -800,50 +799,6 @@ class LocalShoppingCartRepositoryTest {
         assertThat(repository["product1"]).isNull()
         assertThat(repository.getAll(ITM)).isEmpty()
         verify(dao).clear()
-        test.assertValueCount(1)
-    }
-
-    @Test
-    fun should_append_a_clear_event_when_clear_is_called_when_user_connected_and_service_call_fails() {
-        val isUserConnected = true
-        // Given
-        given(dao.getAllEvents()).willReturn(Single.just(emptyList()))
-        repository.addProductToCart(defaultProduct.copy(itemId = "product1"), 1, {})
-        repository.addProductToCart(defaultProduct.copy(itemId = "product2"), 1, {})
-        repository.addProductToCart(defaultProduct.copy(itemId = "product3"), 2, {})
-        repository.addProductToCart(defaultProduct.copy(itemId = "product3"), 0, {})
-        given(cartApi.clearSellerCart(any(), any())).willAnswer { Completable.error(Throwable()) }
-
-        // When
-        val test = repository.changes.test()
-        repository.clearSellerCart(isUserConnected, ITM_SELLER_ID).test()
-
-        // Then
-        assertThat(repository.getAll(ITM)).isEmpty()
-        verify(dao).insertEvent(argThat { it.type == CLEAR })
-        verify(dao).removeSellerEvents(ITM_SELLER_ID)
-        test.assertValueCount(1)
-    }
-
-    @Test
-    fun should_not_append_a_clear_event_when_clear_is_called_when_user_connected_and_service_call_succeeds() {
-        val isUserConnected = true
-        // Given
-        given(dao.getAllEvents()).willReturn(Single.just(emptyList()))
-        repository.addProductToCart(defaultProduct.copy(itemId = "product1"), 1, {})
-        repository.addProductToCart(defaultProduct.copy(itemId = "product2"), 1, {})
-        repository.addProductToCart(defaultProduct.copy(itemId = "product3"), 2, {})
-        repository.addProductToCart(defaultProduct.copy(itemId = "product3"), 0, {})
-        given(cartApi.clearSellerCart(any(), any())).willAnswer { Completable.complete() }
-
-        // When
-        val test = repository.changes.test()
-        repository.clearSellerCart(isUserConnected, ITM_SELLER_ID).test()
-
-        // Then
-        assertThat(repository.getAll(ITM)).isEmpty()
-        verify(dao, Times(3)).insert(argThat { it.type != CLEAR })
-        verify(dao).removeSellerEvents(ITM_SELLER_ID)
         test.assertValueCount(1)
     }
 

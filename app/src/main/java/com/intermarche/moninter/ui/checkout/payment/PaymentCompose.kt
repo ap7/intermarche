@@ -21,8 +21,8 @@ import com.intermarche.moninter.ui.designsystem.foundations.BodyText
 import com.intermarche.moninter.ui.designsystem.foundations.H4
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
+import com.intermarche.moninter.ui.designsystem.molecules.ItmDialogCustomContent
 import com.intermarche.moninter.ui.designsystem.utils.DP_16
-import com.intermarche.moninter.ui.shared.composable.ItmDialogCustomContent
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable

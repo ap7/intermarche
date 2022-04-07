@@ -21,6 +21,6 @@ interface CartApi {
     @DELETE("panier/v1/customers/{customerId}/carts")
     fun clearSellerCart(
         @Path("customerId") accountId: String,
-        @Query("sellerId") sellerId: String
+        @Query("sellerId") sellerId: String?
     ): Completable
 }

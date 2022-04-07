@@ -43,6 +43,7 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.launchSignInFragment
 import com.intermarche.moninter.utils.retrieveSignInFragment
 import javax.inject.Inject
 
@@ -188,7 +189,7 @@ class FavouriteProductsActivity :
         }
 
         override fun onSignInClick() {
-            checkLocalCartAndSignIn()
+            launchSignInFragment()
         }
 
         override fun onSignUpClick() {

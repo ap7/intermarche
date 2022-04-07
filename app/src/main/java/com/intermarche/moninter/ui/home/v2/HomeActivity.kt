@@ -74,6 +74,7 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.launchSignInFragment
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.Calendar
@@ -379,7 +380,7 @@ class HomeActivity :
             setMessage(R.string.home_logout_popup_message)
             setPositiveButton(R.string.home_logout_popup_positve_action) { dialogInterface, _ ->
                 dialogInterface.dismiss()
-                checkLocalCartAndSignIn()
+                launchSignInFragment()
             }
             setNegativeButton(R.string.home_logout_popup_negative_action) { dialogInterface, _ ->
                 dialogInterface.dismiss()

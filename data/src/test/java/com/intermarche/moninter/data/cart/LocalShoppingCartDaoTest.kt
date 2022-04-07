@@ -3,7 +3,6 @@ package com.intermarche.moninter.data.cart
 import android.content.SharedPreferences
 import android.os.Build
 import com.google.common.truth.Truth.assertThat
-import com.intermarche.moninter.data.cart.DaoCartEventType.CLEAR
 import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -98,9 +97,8 @@ class LocalShoppingCartDaoTest {
                 cartEvent(7L, SNAPSHOT, "1"),
                 cartEvent(8L, SNAPSHOT, "1"),
                 cartEvent(9L, SNAPSHOT, "1"),
-                cartEvent(10L, CLEAR, "1"),
-                cartEvent(11L, QUANTITY, "1"),
-                cartEvent(12L, QUANTITY, "1")
+                cartEvent(10L, QUANTITY, "1"),
+                cartEvent(11L, QUANTITY, "1")
             )
         )
 
@@ -111,7 +109,7 @@ class LocalShoppingCartDaoTest {
         val result = allEvents.values()[0]
         assertThat(result.map { it.id }).containsExactly(
             7L, 8L, 9L, // SNAPSHOT
-            5L, 6L, 10L, 11L, 12L // Other events in order
+            5L, 6L, 10L, 11L // Other events in order
         ).inOrder()
     }
 

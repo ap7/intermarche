@@ -307,6 +307,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
                 disposables += viewModel.clearShoppingCart(sellerId)
                     .subscribe({}, {
                         Timber.e(it)
+                        displayCommonError(it)
                     })
                 dialog.dismiss()
             }

@@ -46,7 +46,6 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ResetAppDataUseCase
-import com.intermarche.moninter.domain.cart.CheckCartBeforeAuthUseCase
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
@@ -91,7 +90,6 @@ import com.intermarche.moninter.utils.children
 import com.intermarche.moninter.utils.getStringResourceId
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.launchSignInFragment
 import com.usabilla.sdk.ubform.UbConstants
 import com.usabilla.sdk.ubform.Usabilla
 import com.usabilla.sdk.ubform.UsabillaFormCallback
@@ -149,9 +147,6 @@ abstract class BaseActivity(
 
     @Inject
     lateinit var remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase
-
-    @Inject
-    lateinit var checkCartBeforeAuthUseCase: CheckCartBeforeAuthUseCase
 
     @Inject
     lateinit var exceptionReporter: ExceptionReporter
@@ -329,28 +324,6 @@ abstract class BaseActivity(
             if (message != null) setMessage(message)
             setPositiveButton(cta) { dialog, _ -> dialog.dismiss() }
         }
-    }
-
-    fun checkLocalCartAndSignIn() {
-        if (!checkCartBeforeAuthUseCase.isLocalCartEmpty()) {
-            dialog = showAlertDialog {
-                setTitle(R.string.delete_local_cart_before_auth_dialog_title)
-                setMessage(R.string.delete_local_cart_before_auth_dialog_msg)
-                setPositiveButton(R.string.yes) { dialog, _ ->
-                    dialog.dismiss()
-                    launchSignInFragment()
-                }
-                setNegativeButton(R.string.no) { dialog, _ ->
-                    dialog.dismiss()
-                    baseCompositeDisposable += checkCartBeforeAuthUseCase.deleteLocalCartAndEvents()
-                        .doOnComplete { launchSignInFragment() }
-                        .subscribe({
-                        }, {
-                            Timber.e(it)
-                        })
-                }
-            }
-        } else launchSignInFragment()
     }
 
     private fun showRatingDialog() {

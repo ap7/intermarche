@@ -1,9 +1,13 @@
-package com.intermarche.moninter.ui.shared.composable
+package com.intermarche.moninter.ui.designsystem.atoms
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.RadioButton
 import androidx.compose.material.RadioButtonDefaults
 import androidx.compose.runtime.Composable
@@ -15,6 +19,13 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLR
 
 @Composable
+fun radioButtonColors() = RadioButtonDefaults.colors(
+    selectedColor = ItmColors.grey900,
+    unselectedColor = ItmColors.grey900,
+    disabledColor = ItmColors.grey300
+)
+
+@Composable
 fun ItmRadioButton(
     isSelected: Boolean,
     label: Any,
@@ -23,11 +34,6 @@ fun ItmRadioButton(
     enabled: Boolean = true
 ) {
 
-    val colors = RadioButtonDefaults.colors(
-        selectedColor = ItmColors.grey900,
-        unselectedColor = ItmColors.grey900,
-        disabledColor = ItmColors.grey300
-    )
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = spacedBy(16.dp),
@@ -41,7 +47,43 @@ fun ItmRadioButton(
     ) {
         RadioButton(
             selected = isSelected,
-            colors = colors,
+            colors = radioButtonColors(),
+            enabled = enabled,
+            onClick = null // null recommended for accessibility with screenreaders
+        )
+        TextContentLR(label, color = ItmColors.grey900)
+    }
+}
+
+@Composable
+fun ItmOutlinedRadioButton(
+    isSelected: Boolean,
+    label: Any,
+    onSelected: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true
+) {
+    Row(
+        verticalAlignment = Alignment.Top,
+        horizontalArrangement = spacedBy(16.dp),
+        modifier = modifier
+            .border(
+                border = BorderStroke(
+                    2.dp,
+                    if (isSelected) ItmColors.grey900 else ItmColors.grey200
+                ),
+                shape = RoundedCornerShape(16.dp)
+            ).selectable(
+                selected = isSelected,
+                onClick = onSelected,
+                role = Role.RadioButton
+            )
+            .padding(16.dp)
+            .defaultMinSize(minHeight = 56.dp)
+    ) {
+        RadioButton(
+            selected = isSelected,
+            colors = radioButtonColors(),
             enabled = enabled,
             onClick = null // null recommended for accessibility with screenreaders
         )

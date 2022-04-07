@@ -138,5 +138,8 @@ interface SyncingCartRepository {
      */
     fun drop(): Completable
 
+    fun markDeleteRemoteCartOnNextSync()
+    fun popDeleteRemoteCartOnNextSync(): Boolean
+
     fun clearSellersCarts(sellersIds: List<String> = emptyList()): Completable
 }

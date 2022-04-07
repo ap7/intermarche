@@ -1,16 +1,15 @@
 package com.intermarche.moninter.data.cart
 
-import com.intermarche.moninter.data.cart.DaoCartEventType.CLEAR
+import com.intermarche.moninter.data.cart.DaoCartEventType.CART_SUBSTITUTION
 import com.intermarche.moninter.data.cart.DaoCartEventType.COMMENT
 import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
+import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY_MKP
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
 import com.intermarche.moninter.data.network.cart.CartApi
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.CartEvent
 import com.intermarche.moninter.domain.cart.CartEventType
-import com.intermarche.moninter.domain.cart.CartEventType.CART_SUBSTITUTION
-import com.intermarche.moninter.domain.cart.CartEventType.QUANTITY_MKP
 import com.intermarche.moninter.domain.cart.CartSnapshot
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.CartType.ALL
@@ -293,10 +292,6 @@ class LocalShoppingCartRepository(
                                             )
                                         }
                                     }
-                                }
-                                CLEAR -> {
-                                    cart.remove(event.sellerId)
-                                    dao.writeSnapshotPrice(null)
                                 }
 
                                 DaoCartEventType.QUANTITY_MKP -> Timber.e("should not happen in V2")
@@ -842,6 +837,18 @@ class LocalShoppingCartRepository(
             }
     }
 
+    private var isDeleteRemoteCartOnNextSync: Boolean = false
+
+    override fun markDeleteRemoteCartOnNextSync() {
+        isDeleteRemoteCartOnNextSync = true
+    }
+
+    override fun popDeleteRemoteCartOnNextSync(): Boolean {
+        val value = isDeleteRemoteCartOnNextSync
+        isDeleteRemoteCartOnNextSync = false
+        return value
+    }
+
     private fun clearSellersLocalCarts(sellersIds: List<String>): Completable {
         return Completable.fromCallable {
             sellersIds.map { dao.removeSellerEvents(it) }
@@ -880,18 +887,12 @@ class LocalShoppingCartRepository(
     private fun clearOnlineCart(sellerId: String): Completable {
         val accountId = onlinePreferences.getAuthProfile()?.accountId ?: ""
         return cartApi.clearSellerCart(accountId = accountId, sellerId = sellerId)
-            .doOnError {
-                dao.removeSellerEvents(sellerId)
-                dao.insertEvent(clearEvent(System.currentTimeMillis(), sellerId))
-            }
             .doOnComplete {
                 dao.removeSellerEvents(sellerId)
-            }
-            .subscribeOn(ItmSchedulers.computation())
-            .doFinally {
                 cart.remove(sellerId)
                 onChange.onNext(empty())
             }
+            .subscribeOn(ItmSchedulers.computation())
     }
 
     override fun getTotalItems(): Int {
@@ -947,9 +948,8 @@ private fun DaoCartEventType.toDao(): CartEventType = when (this) {
     SNAPSHOT, QUANTITY -> CartEventType.QUANTITY
     SUBSTITUTION -> CartEventType.SUBSTITUTION
     COMMENT -> CartEventType.COMMENT
-    CLEAR -> CartEventType.CLEAR
-    DaoCartEventType.QUANTITY_MKP -> QUANTITY_MKP
-    DaoCartEventType.CART_SUBSTITUTION -> CART_SUBSTITUTION
+    QUANTITY_MKP -> CartEventType.QUANTITY_MKP
+    CART_SUBSTITUTION -> CartEventType.CART_SUBSTITUTION
 }
 
 private fun Product.toCatalogType() = if (isMarketPlace) CatalogType.MKP else CatalogType.PDV

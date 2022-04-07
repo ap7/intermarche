@@ -5,29 +5,37 @@ import android.os.Build
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import androidx.browser.customtabs.CustomTabsIntent
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.cart.CheckCartBeforeAuthUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.RequestCode
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.once
 import io.reactivex.Completable
 import io.reactivex.Single
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.TestCoroutineDispatcher
+import kotlinx.coroutines.test.runBlockingTest
 import net.openid.appauth.AuthorizationResponse.EXTRA_RESPONSE
 import net.openid.appauth.AuthorizationService
 import net.openid.appauth.AuthorizationService.TokenResponseCallback
 import net.openid.appauth.AuthorizationServiceConfiguration
 import net.openid.appauth.TokenResponse
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Assume
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -39,10 +47,16 @@ class ItmConnectViewModelTest {
     @JvmField
     var instantTaskExecutorRule = InstantTaskExecutorRule()
 
+    private val testDispatcher = TestCoroutineDispatcher()
+    @ExperimentalCoroutinesApi
+    @get:Rule
+    var coroutinesTestRule = CoroutinesTestRule()
+
     private lateinit var manageAuthUseCase: ManageAuthUseCase
     private lateinit var authStateManager: AuthStateManager
     private lateinit var authorizationService: AuthorizationService
     private lateinit var exceptionReporter: ExceptionReporter
+    private lateinit var checkCartBeforeAuthUseCase: CheckCartBeforeAuthUseCase
 
     private lateinit var viewModel: ItmConnectViewModel
 
@@ -62,17 +76,20 @@ class ItmConnectViewModelTest {
         authStateManager = mock()
         authorizationService = mock()
         exceptionReporter = mock()
+        checkCartBeforeAuthUseCase = mock()
 
         viewModel = ItmConnectViewModel(
             manageAuthUseCase,
             authStateManager,
             authorizationService,
-            exceptionReporter
+            exceptionReporter,
+            checkCartBeforeAuthUseCase,
+            testDispatcher
         )
     }
 
     @Test
-    fun should_fetch_config_and_build_intent_when_start_dance() {
+    fun should_fetch_config_and_build_intent_when_start_dance() = runBlockingTest {
         // Given
         val config = mock<AuthorizationServiceConfiguration>()
         given(manageAuthUseCase.updateServiceConfiguration()).willReturn(Single.just(config))
@@ -82,12 +99,82 @@ class ItmConnectViewModelTest {
         given(authorizationService.createCustomTabsIntentBuilder()).willReturn(builder)
         given(authorizationService.getAuthorizationRequestIntent(any(), any())).willReturn(intent)
 
+        given(checkCartBeforeAuthUseCase.isLocalCartEmpty()).willReturn(true)
+
         // When
-        viewModel.startDance()
+        viewModel.checkLocalCart()
 
         // Then
         assertTrue(viewModel.redirectionAction.getEventValue() is RequestCode)
         assertEquals(intent, (viewModel.redirectionAction.getEventValue() as RequestCode).intent)
+    }
+
+    @Test
+    fun should_show_check_local_cart() = runBlockingTest {
+        // Given
+        given(checkCartBeforeAuthUseCase.isLocalCartEmpty()).willReturn(false)
+
+        // When
+        viewModel.checkLocalCart()
+
+        // Then
+        assertTrue(viewModel.state.value.checkLocalCart)
+    }
+
+    @Test
+    fun should_do_nothing_when_fusion_carts_selected() = runBlockingTest {
+        // Given
+        given(manageAuthUseCase.updateServiceConfiguration()).willReturn(Single.error(Exception()))
+
+        given(checkCartBeforeAuthUseCase.isLocalCartEmpty()).willReturn(false)
+        viewModel.checkLocalCart()
+        viewModel.onSelectOption(ItmConnectUiState.LocalCartOptions.FUSION)
+
+        // When
+        viewModel.onValidateLocalCartChoice()
+
+        // Then
+        assertFalse(viewModel.state.value.checkLocalCart)
+        verify(checkCartBeforeAuthUseCase, never()).deleteRemoteCartAfterLogin()
+        verify(checkCartBeforeAuthUseCase, never()).deleteLocalCartAndEvents()
+    }
+
+    @Test
+    fun should_clear_local_events_when_keep_remote_selected() = runBlockingTest {
+        // Given
+        given(manageAuthUseCase.updateServiceConfiguration()).willReturn(Single.error(Exception()))
+
+        given(checkCartBeforeAuthUseCase.isLocalCartEmpty()).willReturn(false)
+        viewModel.checkLocalCart()
+        viewModel.onSelectOption(ItmConnectUiState.LocalCartOptions.KEEP_REMOTE)
+
+        given(checkCartBeforeAuthUseCase.deleteLocalCartAndEvents())
+            .willReturn(Completable.complete())
+
+        // When
+        viewModel.onValidateLocalCartChoice()
+
+        // Then
+        assertFalse(viewModel.state.value.checkLocalCart)
+        verify(checkCartBeforeAuthUseCase, never()).deleteRemoteCartAfterLogin()
+    }
+
+    @Test
+    fun should_mark_remove_distant_when_keep_local_selected() = runBlockingTest {
+        // Given
+        given(manageAuthUseCase.updateServiceConfiguration()).willReturn(Single.error(Exception()))
+
+        given(checkCartBeforeAuthUseCase.isLocalCartEmpty()).willReturn(false)
+        viewModel.checkLocalCart()
+        viewModel.onSelectOption(ItmConnectUiState.LocalCartOptions.KEEP_LOCAL)
+
+        // When
+        viewModel.onValidateLocalCartChoice()
+
+        // Then
+        assertFalse(viewModel.state.value.checkLocalCart)
+        verify(checkCartBeforeAuthUseCase, once()).deleteRemoteCartAfterLogin()
+        verify(checkCartBeforeAuthUseCase, never()).deleteLocalCartAndEvents()
     }
 
     @Test

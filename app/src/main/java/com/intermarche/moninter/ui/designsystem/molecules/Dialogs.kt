@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.shared.composable
+package com.intermarche.moninter.ui.designsystem.molecules
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image

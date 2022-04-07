@@ -18,7 +18,6 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.cart.CartEvent
 import com.intermarche.moninter.domain.cart.CartEventType.CART_SUBSTITUTION
-import com.intermarche.moninter.domain.cart.CartEventType.CLEAR
 import com.intermarche.moninter.domain.cart.CartEventType.COMMENT
 import com.intermarche.moninter.domain.cart.CartEventType.QUANTITY
 import com.intermarche.moninter.domain.cart.CartEventType.QUANTITY_MKP
@@ -196,7 +195,7 @@ class NetworkShoppingCartSyncer(
     private fun getElementsForSync(isUserConnected: Boolean): Single<ElementsForSync> {
         return cartRepository.getElementsForSync(isUserConnected)
             .flatMap {
-                clearBasketIfNeeded(it)
+                clearBasketIfNeeded()
                     .toSingleDefault(it)
             }
     }
@@ -225,11 +224,8 @@ class NetworkShoppingCartSyncer(
 
     private fun forceSyncBlocking(): Single<ShoppingCartJson> {
         val isUserConnected = onlinePreferences.getAuthProfile() != null
-        return cartRepository.getElementsForSync(isUserConnected)
-            .flatMap {
-                clearBasketIfNeeded(it)
-                    .toSingleDefault(it)
-            }
+
+        return getElementsForSync(isUserConnected)
             .flatMap { (cartSnapshot, events) ->
                 synchronizeAndWriteRepository(cartSnapshot, events, false, isUserConnected)
                     .flatMap { shoppingCartJson ->
@@ -253,16 +249,13 @@ class NetworkShoppingCartSyncer(
     ): Single<ShoppingCartJson> {
         val minimumEventDate = cartSnapshot?.lastSyncDate?.plusSeconds(1)
         val rcId = onlinePreferences.getAuthProfile()?.accountId
-        val keptEvents = (
-            events.filter { it.type != CLEAR }
-            ).map { it.toJson(minimumEventDate) }
         return storeManager.getStoreOrError()
             .flatMap {
                 cartApi.synchronizeCart(
                     storeId = it.id,
                     actions = getActions(valorisationNeeded),
                     synchronizeCartRequestJson = SynchronizeCartRequestJson(
-                        events = keptEvents,
+                        events = events.map { it.toJson(minimumEventDate) },
                         lastSynchronizedCart = if (!isUserConnected) null else cartSnapshot?.toJson(
                             it.id,
                             gson
@@ -276,29 +269,13 @@ class NetworkShoppingCartSyncer(
     private fun getActions(valorisationNeeded: Boolean): List<String> =
         if (!valorisationNeeded) emptyList() else listOf("VALUATION", "ANIMATIONS")
 
-    private fun clearBasketIfNeeded(elementsForSync: ElementsForSync): Completable {
+    private fun clearBasketIfNeeded(): Completable {
         val authProfile = onlinePreferences.getAuthProfile()
 
-        return when {
-            // If no event is a clear, then nothing special to do, process to a normal sync
-            elementsForSync.events.none { it.type == CLEAR } -> Completable.complete()
-
-            // User is not logged => process clear locally
-            authProfile == null -> Completable.complete()
-
-            // User is logged AND a clear event is in the pipe => process an API call to "clearItm shopping cart"
-            else -> {
-                val cartSellers =
-                    elementsForSync.events.filter { it.type == CLEAR }.mapNotNull { it.sellerId }
-                        .toList()
-                Completable.concatArray(
-                    *cartSellers.map {
-                        cartApi.clearSellerCart(authProfile.accountId, it)
-                            .subscribeOn(ItmSchedulers.io())
-                    }.toTypedArray()
-                )
-            }
-        }
+        return if (cartRepository.popDeleteRemoteCartOnNextSync() && authProfile != null) {
+            cartApi.clearSellerCart(authProfile.accountId, null)
+                .subscribeOn(ItmSchedulers.io())
+        } else Completable.complete()
     }
 }
 
@@ -344,10 +321,6 @@ private fun CartEvent.toJson(minimumEventDate: ZonedDateTime?): EventJson {
             catalog = catalog,
             modificationDate = eventDate,
             acceptsSubstitution = acceptsSubstitution
-        )
-
-        CLEAR -> throw IllegalStateException(
-            "CLEAR events should not be sent as events inside sync !"
         )
     }
 }

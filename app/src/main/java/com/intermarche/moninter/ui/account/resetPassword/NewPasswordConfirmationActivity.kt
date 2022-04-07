@@ -12,6 +12,7 @@ import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.launchSignInFragment
 
 class NewPasswordConfirmationActivity :
     BaseActivity(layoutId = R.layout.activity_new_password_confiramtion), SignInDialog.Callbacks {
@@ -26,7 +27,7 @@ class NewPasswordConfirmationActivity :
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
         findViewById<Button>(R.id.principal_action).setOnClickListener {
-            checkLocalCartAndSignIn()
+            launchSignInFragment()
         }
         findViewById<Button>(R.id.later).setOnClickListener {
             goTo(HomeActivity.createIntentNewTask(this))

@@ -1616,9 +1616,14 @@
     <string name="loyalty_store_change_dialog_keep_button">Conserver</string>
     <string name="loyalty_store_change_dialog_change_button">Changer de magasin fidelité</string>
 
-    <string name="delete_local_cart_before_auth_dialog_title">Attention !</string>
-    <string name="delete_local_cart_before_auth_dialog_msg">Si un panier est déjà associé à votre compte, il sera fusionné avec vos derniers ajouts. Souhaitez-vous fusionner vos paniers ? Si non, vos ajouts hors connexion ne seront pas conservés.</string>
+    <string name="delete_local_cart_before_auth_dialog_title">Avez-vous déjà un panier associé à votre compte ?</string>
+    <string name="delete_local_cart_before_auth_dialog_msg">Que voulez-vous faire ?</string>
 
+    <string name="delete_local_cart_before_auth_cta_fusion">Fusionner mes 2 paniers</string>
+    <string name="delete_local_cart_before_auth_cta_local">Continuer avec mon panier
+en cours</string>
+    <string name="delete_local_cart_before_auth_cta_remote">Continuer avec le panier
+déjà associé à mon compte</string>
 
     <!-- Onboarding -->
     <string name="onboarding_cta_next">Lire la suite</string>

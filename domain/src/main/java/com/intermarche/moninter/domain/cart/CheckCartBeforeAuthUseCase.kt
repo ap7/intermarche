@@ -12,4 +12,8 @@ class CheckCartBeforeAuthUseCase(private val shoppingCartRepository: ShoppingCar
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
     }
+
+    fun deleteRemoteCartAfterLogin() {
+        shoppingCartRepository.markDeleteRemoteCartOnNextSync()
+    }
 }

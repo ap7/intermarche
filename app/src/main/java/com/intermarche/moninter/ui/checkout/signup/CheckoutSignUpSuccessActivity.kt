@@ -12,6 +12,7 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.launchSignInFragment
 
 class CheckoutSignUpSuccessActivity :
     SignUpSuccessBaseActivity(
@@ -28,7 +29,7 @@ class CheckoutSignUpSuccessActivity :
     }
 
     override val onAction = {
-        checkLocalCartAndSignIn()
+        launchSignInFragment()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

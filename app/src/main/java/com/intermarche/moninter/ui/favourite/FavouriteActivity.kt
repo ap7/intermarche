@@ -23,6 +23,7 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.launchSignInFragment
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
@@ -66,7 +67,7 @@ class FavouriteActivity :
                     )
                     OnChangePdv -> goTo(StoreLocatorActivity.createIntent(this))
                     OnSignInClick -> {
-                        checkLocalCartAndSignIn()
+                        launchSignInFragment()
                     }
                     OnSignUpClick -> goTo(SignUpCredentialsActivity.createIntent(this))
                     LaunchMemoActivity -> goTo(GroceryMemoActivity.createIntent(this))

@@ -42,6 +42,7 @@ import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.launchSignInFragment
 import com.intermarche.moninter.utils.setImeOption
 import com.intermarche.moninter.utils.tint
 import io.reactivex.disposables.CompositeDisposable
@@ -299,7 +300,7 @@ abstract class SignUpCredentialsBaseActivity :
                     setMessage(R.string.signup_email_error_dialog_already_exist_message)
                     setPositiveButton(R.string.signup_email_error_dialog_already_exist_action) { dialog, _ ->
                         dialog.dismiss()
-                        checkLocalCartAndSignIn()
+                        launchSignInFragment()
                     }
                     setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
                 }

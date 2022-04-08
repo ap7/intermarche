@@ -153,10 +153,10 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
 
     private fun showCancelOrderConfirmationDialog() {
         dialog = showAlertDialog {
-            setTitle(R.string.order_mkp_details_cancellation_dialog_title)
-            setMessage(R.string.order_mkp_details_cancellation_dialog_msg)
+            setTitle(R.string.order_details_cancellation_dialog_title)
+            setMessage(R.string.order_details_cancellation_dialog_msg)
             setPositiveButton(R.string.no) { _, _ -> }
-            setNegativeButton(R.string.yes) { _, _ ->
+            setNegativeButton(R.string.ok) { _, _ ->
                 viewModel.cancelMkpOrder()
             }
         }

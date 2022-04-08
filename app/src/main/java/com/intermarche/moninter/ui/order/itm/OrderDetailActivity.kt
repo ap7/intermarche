@@ -208,11 +208,11 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
         dialog = showAlertDialog {
             setTitle(R.string.order_details_cancellation_dialog_title)
             setMessage(R.string.order_details_cancellation_dialog_msg)
-            setPositiveButton(R.string.ok) { dialog, _ ->
+            setNegativeButton(R.string.ok) { dialog, _ ->
                 dialog.dismiss()
                 cancelOrder(orderNumber)
             }
-            setNegativeButton(R.string.no) { dialog, _ -> dialog.dismiss() }
+            setPositiveButton(R.string.no) { dialog, _ -> dialog.dismiss() }
         }
     }
 

@@ -1,0 +1,34 @@
+package com.intermarche.moninter.data.network.account.util
+
+import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.domain.account.AddressAutoComplete
+
+data class AddressJson(
+    @SerializedName("postalCode") val postalCode: String?,
+    @SerializedName("city") val city: String?,
+    @SerializedName("streetNumber") val streetNumber: String?,
+    @SerializedName("streetName") val streetName: String?,
+    @SerializedName("label") val label: String?,
+    @SerializedName("country") val country: String?,
+    @SerializedName("validStreetNumber") val validStreetNumber: Boolean,
+    @SerializedName("streetId") val streetId: String?,
+    @SerializedName("longitude") val longitude: Double?,
+    @SerializedName("latitude") val latitude: Double?,
+    @SerializedName("checksum") val checksum: String?,
+    @SerializedName("streetNumberList") val streetNumberList: List<String>?
+)
+
+fun AddressJson.toAddressAutoComplete() = kotlin.runCatching {
+    AddressAutoComplete(
+        label = label!!,
+        postalCode = postalCode!!,
+        city = city!!,
+        streetNumber = streetNumber!!,
+        streetName = streetName!!,
+        country = country!!,
+        streetId = streetId!!,
+        longitude = longitude,
+        latitude = latitude,
+        checksum = checksum!!
+    )
+}.getOrNull()

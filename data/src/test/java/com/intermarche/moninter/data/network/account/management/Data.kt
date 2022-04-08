@@ -16,7 +16,7 @@ object Data {
         address2 = "building",
         address3 = "mainAddress",
         address4 = "postBox",
-        isGroundFloor = true,
+        isCRAddress = true,
         isFlat = true,
         hasElevator = true,
         civility = "Mme",
@@ -39,7 +39,7 @@ object Data {
         address2 = null,
         address3 = null,
         address4 = null,
-        isGroundFloor = null,
+        isCRAddress = null,
         isFlat = null,
         hasElevator = null,
         civility = "M",
@@ -54,7 +54,12 @@ object Data {
         firstName = "Marcel",
         cityName = "Chaource",
         countryCode = "UK",
-        isMainAddress = false
+        isMainAddress = false,
+        validity = UserAddressesJson.ValidityJson(
+            valid = true,
+            serviceProvider = "Dqe",
+            verificationDate = "2021-10-14T15:22:48.31591"
+        )
     )
 
     val address = UserAddress(

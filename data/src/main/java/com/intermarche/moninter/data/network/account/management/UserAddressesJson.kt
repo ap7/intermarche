@@ -13,15 +13,18 @@ class UserAddressesJson(
     /**
      * A user address.
      */
+    @Suppress("LongParameterList")
     class UserAddressJson(
         @SerializedName("adresse1", alternate = ["address1"]) val address1: String?,
         @SerializedName("adresse2", alternate = ["address2"]) val address2: String?,
         @SerializedName("adresse3", alternate = ["address3"]) val address3: String?,
         @SerializedName("adresse4", alternate = ["address4"]) val address4: String?,
-        @SerializedName("adresseRc", alternate = ["rcAddress"]) val isGroundFloor: Boolean?,
+        // adresseRc: addresse Référentiel Client.
+        @SerializedName("adresseRc", alternate = ["rcAddress"]) val isCRAddress: Boolean?,
         @SerializedName("appartement", alternate = ["apartment"]) val isFlat: Boolean?,
         @SerializedName("ascenseur", alternate = ["elevator"]) val hasElevator: Boolean?,
         @SerializedName("civilite", alternate = ["civility"]) val civility: String? = null,
+        @SerializedName("checksum") val checksum: String? = null,
         @SerializedName("codePostal", alternate = ["zipCode"]) val zipCode: String,
         @SerializedName("consigneLivreur") val adviceForDeliveryMan: String?,
         @SerializedName("digicode") val digiCode: String?,
@@ -36,6 +39,13 @@ class UserAddressesJson(
             alternate = ["isMainAddress"]
         ) val isMainAddress: Boolean? = false,
         @SerializedName("tel") val homePhoneNumber: String?,
+        @SerializedName("validity") val validity: ValidityJson? = null,
         @SerializedName("ville", alternate = ["city"]) val cityName: String
+    )
+
+    class ValidityJson(
+        @SerializedName("serviceProvider") val serviceProvider: String?,
+        @SerializedName("valid") val valid: Boolean,
+        @SerializedName("verificationDate") val verificationDate: String?
     )
 }

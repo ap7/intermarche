@@ -205,12 +205,14 @@ internal fun UserAddressJson.asUserAddress(countries: Map<String, Country>): Use
             cityName = cityName,
             zipCode = zipCode,
             country = countryCode.toCountry(countries),
-            isGroundFloor = isGroundFloor
+            isGroundFloor = isCRAddress
                 ?: false,
+
             isFlat = isFlat ?: false,
             hasElevator = hasElevator ?: false,
             digiCode = digiCode,
-            adviceForDeliveryMan = adviceForDeliveryMan
+            adviceForDeliveryMan = adviceForDeliveryMan,
+            isValid = validity?.valid ?: false
         ),
         userInfo = UserInfo(firstName ?: "", lastName ?: "", mobilePhoneNumber, homePhoneNumber)
     )
@@ -231,7 +233,7 @@ internal fun UserAddress.toJson() = UserAddressJson(
     address2 = addressInfo.building,
     address3 = addressInfo.mainAddress,
     address4 = addressInfo.postBox,
-    isGroundFloor = addressInfo.isGroundFloor,
+    isCRAddress = addressInfo.isGroundFloor,
     isFlat = addressInfo.isFlat,
     adviceForDeliveryMan = addressInfo.adviceForDeliveryMan,
     cityName = addressInfo.cityName,

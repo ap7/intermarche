@@ -21,7 +21,7 @@ interface UserAddressesRepository {
     /**
      * delete a user address
      */
-    fun deleteShippingAddress(userAddress: UserAddress): Completable
+    fun deleteShippingAddress(accountId: String, addressId: Int): Completable
 
     /**
      * Maybe get the user's favorite address, if available for the current store.

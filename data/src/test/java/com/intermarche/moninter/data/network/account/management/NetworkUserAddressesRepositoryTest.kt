@@ -364,6 +364,23 @@ class NetworkUserAddressesRepositoryTest {
             .assertValueAt(0) { it.isEmpty() }
         verify(storeApi, never()).getCitiesShippedByStore(any(), any())
     }
+
+    @Test
+    fun should_delete_call_api() {
+        // Given
+        val accountId = "accountId"
+        val addressId = 1
+
+        given(accountApi.deleteUserAddress(eq(accountId), eq(addressId)))
+            .willReturn(Completable.complete())
+
+        // When
+        val test = userAddressesRepository.deleteShippingAddress(accountId, addressId).test()
+
+        // Then
+        test.assertComplete()
+            .assertNoErrors()
+    }
 }
 
 private val authProfile = AuthProfile("accessToken", "accountId")

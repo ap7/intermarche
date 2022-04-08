@@ -6,6 +6,19 @@ import retrofit2.http.Query
 
 interface GeolocationApi {
 
-    @GET("/geolocalisation/v1/communes")
+    @GET("geolocalisation/v1/addresses/supplements")
+    suspend fun getAddressesSupplements(
+        @Query("streetNumber") streetNumber: String,
+        @Query("streetId") streetId: String,
+        @Query("country") countryCode: String,
+    ): AddressSupplementJson
+
+    @GET("geolocalisation/v1/addresses/autocomplete")
+    suspend fun getAddressesAutocomplete(
+        @Query("input") search: String,
+        @Query("country") countryCode: String,
+    ): List<AddressJson>
+
+    @GET("geolocalisation/v1/communes")
     fun getCities(@Query("code_postal") zipcode: String): Single<List<CityJson>>
 }

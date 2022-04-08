@@ -50,11 +50,8 @@ class NetworkUserAddressesRepository(
         }
             ?: Completable.error(IllegalStateException("An auth profile should be defined to fetch user addresses."))
 
-    override fun deleteShippingAddress(userAddress: UserAddress): Completable =
-        onlinePreferences.getAuthProfile()?.let { authProfile ->
-            accountApi.deleteUserAddress(authProfile.accountId, userAddress.id)
-        }
-            ?: Completable.error(IllegalStateException("An auth profile should be defined to fetch user addresses."))
+    override fun deleteShippingAddress(accountId: String, addressId: Int): Completable =
+        accountApi.deleteUserAddress(accountId, addressId)
 
     override fun getFirstShippingAddressForUserStore(): Maybe<UserAddress> {
         return getUserAddresses()

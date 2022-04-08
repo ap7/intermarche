@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -39,9 +40,8 @@ class MarketPlaceOrdersListFragmentViewModel(
     val emptyStateViewModel: ObservableField<EmptyStateViewModel> = ObservableField()
     private val orderPlacedLoaded: MutableList<OrderPlacedV2> = mutableListOf()
     val isLoading: ObservableBoolean = ObservableBoolean(false)
-
-    val clickForOrder: MutableLiveData<OrderPlacedV2Created> =
-        MutableLiveData<OrderPlacedV2Created>()
+    private val _userActions = MutableLiveData<UserActions>()
+    val userActions: LiveData<UserActions> = _userActions
 
     fun getLayoutManager(context: Context): LayoutManager {
         return LinearLayoutManager(context, RecyclerView.VERTICAL, false)
@@ -99,9 +99,17 @@ class MarketPlaceOrdersListFragmentViewModel(
         if (orderPlacedLoaded.none { it.status != UNKNOWN }) {
             emptyStateViewModel.set(
                 EmptyStateViewModel(
-                    string.account_mkp_orders_no_history_main_text,
-                    drawable.img_order,
-                    string.account_mkp_orders_no_history_secondary_text
+                    titleRes = string.account_mkp_orders_no_history_main_text,
+                    imageRes = drawable.img_order,
+                    infoRes = string.account_orders_no_history_desc,
+                    actions = listOf(
+                        ActionViewModel(
+                            actionRes = string.account_orders_no_history_button,
+                            onClick = {
+                                _userActions.postValue(UserActions.GoToPromo)
+                            }
+                        )
+                    )
                 )
             )
         } else {
@@ -129,9 +137,11 @@ class MarketPlaceOrdersListFragmentViewModel(
         val orderStatusConfig = remoteOrderStatusConfigUseCase.remoteOrderStatusConfig
         return when (this) {
             is OrderPlacedV2Created -> OrderPlacedItemViewHolder(
-                this,
-                clickForOrder,
-                orderStatusConfig
+                orderPlaced = this,
+                remoteOrderStatusConfig = orderStatusConfig,
+                clickOnMkpCommand = {
+                    _userActions.postValue(UserActions.ShowMkpOrderDetails(it))
+                }
             )
             is OrderPlacedV2MinimInfo -> OrderPlacedCreationInProgressItemView(
                 this,
@@ -143,5 +153,12 @@ class MarketPlaceOrdersListFragmentViewModel(
     override fun onCleared() {
         disposables.clear()
         super.onCleared()
+    }
+
+    sealed class UserActions {
+        object GoToPromo : UserActions()
+        data class ShowMkpOrderDetails(
+            val orderPlacedV2Created: OrderPlacedV2Created
+        ) : UserActions()
     }
 }

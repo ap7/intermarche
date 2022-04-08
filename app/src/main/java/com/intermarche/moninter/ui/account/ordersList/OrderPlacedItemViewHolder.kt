@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.account.ordersList
 
 import android.content.Context
 import android.view.View
-import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.plurals
@@ -21,8 +20,7 @@ import com.intermarche.moninter.utils.PriceFormatter
 
 class OrderPlacedItemViewHolder(
     private val orderPlaced: OrderPlacedV2Created,
-    val clickOnMkpCommand:
-        MutableLiveData<OrderPlacedV2Created>,
+    private val clickOnMkpCommand: (OrderPlacedV2Created) -> Unit,
     private val remoteOrderStatusConfig: RemoteOrderStatusConfig?,
     override val layout: Int = R.layout.order_placed_layout,
     override val variable: Int = BR.model
@@ -51,7 +49,7 @@ class OrderPlacedItemViewHolder(
 
     fun onClick(view: View) {
         if (orderPlaced.status.hasMoreDataToShow) {
-            clickOnMkpCommand.value = orderPlaced
+            clickOnMkpCommand.invoke(orderPlaced)
         }
     }
 }

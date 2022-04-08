@@ -101,7 +101,7 @@
     <string name="account_orders_ongoing">As minhas encomendas em curso</string>
     <string name="account_orders_history">O meu histórico de encomendas</string>
     <string name="account_orders_no_history_main_text">Ainda não efetuou encomendas.</string>
-    <string name="account_mkp_orders_no_history_main_text">Ainda não efetuou encomendas junto dos parceiros.</string>
+    <string name="account_mkp_orders_no_history_main_text">T_Vous n\'avez pas encore passé de commande auprès de nos vendeurs partenaires.</string>
     <string name="account_orders_no_history_secondary_text">Aqui encontrará o histórico e o estado das suas encomendas,
   assim que efetuar as suas primeiras compras online.</string>
     <string name="account_mkp_orders_no_history_secondary_text">Aqui encontrará o histórico e o estado das suas encomendas nos parceiros, assim que efetuar as suas primeiras compras online.</string>

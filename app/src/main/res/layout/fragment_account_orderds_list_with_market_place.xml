@@ -37,6 +37,7 @@
                 <androidx.recyclerview.widget.RecyclerView
                     autobind="@{model.models}"
                     android:scrollbars="vertical"
+                    visible="@{model.emptyStateViewModel == null}"
                     layoutManager="@{model.getLayoutManager(context)}"
                     itemDividerOrientation="@{ITEM_DIVIDER_ORIENTATION.VERTICAL}"
                     lastPositionReached="@{() -> model.onLastPositionReached()}"

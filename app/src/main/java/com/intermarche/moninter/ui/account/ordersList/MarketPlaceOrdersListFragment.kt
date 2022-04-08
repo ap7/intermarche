@@ -11,7 +11,10 @@ import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FragmentAccountOrderdsListWithMarketPlaceBinding
 import com.intermarche.moninter.ui.BaseFragment
+import com.intermarche.moninter.ui.account.ordersList.MarketPlaceOrdersListFragmentViewModel.UserActions.GoToPromo
+import com.intermarche.moninter.ui.account.ordersList.MarketPlaceOrdersListFragmentViewModel.UserActions.ShowMkpOrderDetails
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.order.mkp.MkpOrderDetailActivityResultContract
 import com.intermarche.moninter.ui.order.mkp.MkpOrderDetailResult.OrderCanceled
 import com.intermarche.moninter.ui.order.mkp.MkpOrderDetailResult.SynchroniseCart
@@ -60,9 +63,18 @@ class MarketPlaceOrdersListFragment : BaseFragment() {
         )
         binding.model = viewModel
         viewModel.getNextPage()
-        viewModel.clickForOrder.observe(viewLifecycleOwner) {
-            mkpOrderDetailActivityResultLauncher.launch(it)
-        }
+        viewModel.userActions.observe(viewLifecycleOwner, {
+            when (it) {
+                is ShowMkpOrderDetails -> mkpOrderDetailActivityResultLauncher.launch(
+                    it.orderPlacedV2Created
+                )
+                is GoToPromo -> goTo(
+                    GalleriesActivity.createIntent(
+                        requireContext(), isFromUniverses = false
+                    )
+                )
+            }
+        })
         return binding.root
     }
 

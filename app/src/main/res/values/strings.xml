@@ -105,7 +105,7 @@
     <string name="account_orders_ongoing">Mes commandes en cours</string>
     <string name="account_orders_history">Mon historique de commandes</string>
     <string name="account_orders_no_history_main_text">Vous n\'avez pas encore passé de commande.</string>
-    <string name="account_mkp_orders_no_history_main_text">Vous n\'avez pas encore passé de commande auprès de partenaires.</string>
+    <string name="account_mkp_orders_no_history_main_text">Vous n\'avez pas encore passé de commande auprès de nos vendeurs partenaires.</string>
     <string name="account_orders_no_history_secondary_text">Ici, vous retrouverez l\'historique et l\'état d\'avancement de vos commandes,
         dès que vous aurez fait vos premiers achats en ligne.</string>
     <string name="account_mkp_orders_no_history_secondary_text">Ici, vous retrouverez l\'historique et l\'état d\'avancement de vos commandes partenaires, dès que vous aurez fait vos achats en ligne.</string>

@@ -102,7 +102,9 @@ class OrderViewManager(
     }
 
     private fun cancelButton(): LoadingButton? {
-        return view.findViewHolderForAdapterPosition(0)?.itemView?.findViewById(R.id.order_details_cancel_button)
+        return view.findViewHolderForAdapterPosition(0)?.itemView?.findViewById(
+            R.id.order_details_cancel_button
+        )
     }
 }
 
@@ -167,7 +169,7 @@ internal val OrderPlaced.canHaveReminder: Boolean
     }
 
 internal val OrderPlaced.canDisplayInvoice: Boolean
-    get() = status == Status.DELIVERED && !invoiceUrl.isNullOrEmpty()
+    get() = !invoiceUrl.isNullOrEmpty()
 
 internal val OrderPlaced.canDisplayRelaunchOrder: Boolean
     get() {
@@ -186,7 +188,8 @@ fun OrderPlaced.Item.getQuantityLabel(locale: Locale): String = when (type) {
         ),
         type, locale
     )
-    Product.ProductType.PPV, Product.ProductType.PUV, Product.ProductType.PUP, Product.ProductType.PU -> quantityIncrementCount.toString()
+    Product.ProductType.PPV, Product.ProductType.PUV, Product.ProductType.PUP,
+    Product.ProductType.PU -> quantityIncrementCount.toString()
 }
 
 val OrderPlaced.Item.decorateLabel: CharSequence

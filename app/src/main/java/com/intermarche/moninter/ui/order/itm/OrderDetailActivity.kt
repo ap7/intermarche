@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.order.itm
 
 import android.app.Activity
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -26,11 +27,11 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.isLandscape
+import com.intermarche.moninter.utils.openPdfFile
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.functions.BiFunction
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 import timber.log.Timber
@@ -96,7 +97,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
                 )
             }
         }
-        viewModel.state.observe(this, {
+        viewModel.state.observe(this) {
             invalidateOptionsMenu()
             when (it) {
                 is State.Loading -> {
@@ -116,7 +117,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
                     emptyState.show()
                 }
             }
-        })
+        }
         disposables += viewModel.isEcommerceAvailable()
             .subscribe({
                 isEcomAvailable = it
@@ -169,19 +170,29 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.itm_order_detail_menu, menu)
         val reminderMenuItem = menu.findItem(R.id.itm_order_detail_menu_calendar)
+        val invoiceMenuItem = menu.findItem(R.id.itm_order_detail_menu_download_invoices)
         (viewModel.state.value as? State.Success)?.data?.let { orderPlaced ->
             reminderMenuItem.isVisible = orderPlaced.canHaveReminder
+            invoiceMenuItem.isVisible = orderPlaced.canDisplayInvoice
         }
         return super.onCreateOptionsMenu(menu)
     }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == R.id.itm_order_detail_menu_calendar) {
+    override fun onOptionsItemSelected(item: MenuItem): Boolean = when (item.itemId) {
+        R.id.itm_order_detail_menu_calendar -> {
             viewManager.orderPlaced?.let {
                 addReminder(it)
             }
+            true
         }
-        return super.onOptionsItemSelected(item)
+        R.id.itm_order_detail_menu_download_invoices -> {
+            viewManager.orderPlaced?.invoiceUrl?.let {
+                openPdfFile(Uri.parse(it))
+            }
+            true
+        }
+
+        else -> super.onOptionsItemSelected(item)
     }
 
     private fun addReminder(order: OrderPlaced) {
@@ -212,12 +223,6 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
         )
     }
 
-        /*private fun displayInvoice(invoiceUrl: String) {
-            val browserIntent = Intent(Intent.ACTION_VIEW)
-            browserIntent.setDataAndType(Uri.parse(invoiceUrl), "application/pdf")
-            startActivity(browserIntent)
-        }*/
-
     private fun showFullScreen() = orderId?.let {
         goTo(OrderBarcodeActivity.createIntent(this, it))
     }
@@ -233,19 +238,20 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
 
         disposables += Observable.zip(
             availableProductsNumber,
-            availableProductsTotalPrice,
-            BiFunction { availableProductNumber: Int, productsTotalPrice: Double ->
-                if (availableProductNumber == 0) {
-                    showUnavailableProductsDialog()
-                } else {
-                    showRelaunchOrderDialog(
-                        order,
-                        availableProductNumber,
-                        productsTotalPrice
-                    )
-                }
+            availableProductsTotalPrice
+        ) { availableProductNumber: Int, productsTotalPrice: Double ->
+            Pair(availableProductNumber, productsTotalPrice)
+        }.subscribe({ (availableProductNumber: Int, productsTotalPrice: Double) ->
+            if (availableProductNumber == 0) {
+                showUnavailableProductsDialog()
+            } else {
+                showRelaunchOrderDialog(
+                    order,
+                    availableProductNumber,
+                    productsTotalPrice
+                )
             }
-        ).subscribe({}, {
+        }, {
             Timber.e(it)
             CrashlyticsExceptionReporter.reportNotFatalException(
                 it,
@@ -314,9 +320,9 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
         finish()
     }
 
-    // ================================================
-    // BaseActivity
-    // ================================================
+// ================================================
+// BaseActivity
+// ================================================
 
     override fun shouldLockOrientation(): Boolean {
         return false

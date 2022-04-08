@@ -649,7 +649,6 @@
     <!-- Orders -->
     <string name="order_reminder_add_event">Ajouter au calendrier</string>
     <string name="order_reminder_event_title">Commande Drive Intermarché</string>
-    <string name="order_display_invoice">Voir la facture</string>
 
     <!-- Relaunch order -->
     <string name="order_relaunch_order">Repasser cette commande</string>

@@ -608,7 +608,6 @@
     <!-- Orders -->
     <string name="order_reminder_add_event">T_Ajouter au calendrier</string>
     <string name="order_reminder_event_title">Encomenda Drive Intermarché</string>
-    <string name="order_display_invoice">Ver a fatura</string>
 
     <!-- Relaunch order -->
     <string name="order_relaunch_order">Repetir esta encomenda</string>

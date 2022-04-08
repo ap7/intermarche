@@ -211,11 +211,11 @@ class OrderViewManagerTest {
     }
 
     @Test
-    fun should_not_be_able_to_download_invoice_with_no_delivery_status() {
+    fun should_be_able_to_download_invoice_with_no_delivery_status() {
         val order = order.copy(status = OrderPlaced.Status.CONFIRMED, invoiceUrl = "invoice.pdf")
         val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
 
-        Truth.assertThat(uiOrder.canDisplayInvoice).isFalse()
+        Truth.assertThat(uiOrder.canDisplayInvoice).isTrue()
     }
 
     @Test

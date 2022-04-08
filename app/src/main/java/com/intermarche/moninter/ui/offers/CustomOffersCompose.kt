@@ -26,7 +26,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
@@ -239,15 +238,21 @@ fun CustomOfferCell(
                                 width = Dimension.fillToConstraints
                             }
                         )
+                        val favIcon = if (offer.favorite) R.drawable.ic_offers_fav_on
+                        else R.drawable.ic_offers_fav
                         Image(
-                            painter = painterResource(id = R.drawable.ic_offers_fav),
+                            painter = painterResource(id = favIcon),
                             contentDescription = null,
                             modifier = Modifier
+                                .clickable {
+                                    listenerCustomOffers.invoke(
+                                        CustomOffersAction.ClickFavorite(offer)
+                                    )
+                                }
                                 .constrainAs(imgRef) {
                                     top.linkTo(parent.top)
                                     end.linkTo(parent.end)
                                 }
-                                .alpha(0.0f)
                         )
                     }
                     Row(

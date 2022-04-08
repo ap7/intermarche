@@ -7,6 +7,8 @@ import com.intermarche.moninter.domain.offers.CustomOfferProduct
 import com.intermarche.moninter.domain.offers.CustomOfferResponse
 import com.intermarche.moninter.domain.offers.CustomOfferType
 import com.intermarche.moninter.domain.offers.CustomOfferUnit
+import com.intermarche.moninter.utils.DateFormatter
+import com.intermarche.moninter.utils.toZonedDateTime
 
 data class CustomOfferResponseJson(
     @SerializedName("offersTotalNumber") val offersTotalNumber: Long,
@@ -14,9 +16,9 @@ data class CustomOfferResponseJson(
 )
 
 data class CustomOfferJson(
-    @SerializedName("offerId") val offerId: String,
+    @SerializedName("id") val offerId: String,
     @SerializedName("name") val name: String,
-    @SerializedName("nbDaysRemaining") val nbDaysRemaining: Long,
+    @SerializedName("endDate") val endDate: String,
     @SerializedName("numberOfRemainingOffers") val numberOfRemainingOffers: Long,
     @SerializedName("discount") val discount: CustomOfferDiscountJson,
     @SerializedName("products") val products: List<CustomOfferProductJson>,
@@ -42,7 +44,7 @@ fun CustomOfferJson.toDomain(): CustomOffer {
     return CustomOffer(
         offerId,
         name,
-        nbDaysRemaining,
+        endDate.toZonedDateTime(),
         numberOfRemainingOffers,
         discount.toDomain(),
         products.map { it.toDomain() },
@@ -64,4 +66,34 @@ fun CustomOfferDiscountJson.toDomain(): CustomOfferDiscount {
 
 fun CustomOfferProductJson.toDomain(): CustomOfferProduct {
     return CustomOfferProduct(ean, category, brand, department)
+}
+
+fun CustomOffer.toData(): CustomOfferJson {
+    return CustomOfferJson(
+        offerId,
+        name,
+        DateFormatter.format(endDate),
+        numberOfRemainingOffers,
+        discount.toData(),
+        products.map { it.toData() },
+        image,
+        favorite
+    )
+}
+
+fun CustomOfferResponse.toData(): CustomOfferResponseJson {
+    return CustomOfferResponseJson(offersTotalNumber, offers.map { it.toData() })
+}
+
+fun CustomOfferDiscount.toData(): CustomOfferDiscountJson {
+    return CustomOfferDiscountJson(
+        type.name,
+        unit.name,
+        value,
+        minimumNumberProduct
+    )
+}
+
+fun CustomOfferProduct.toData(): CustomOfferProductJson {
+    return CustomOfferProductJson(ean, category, brand, department)
 }

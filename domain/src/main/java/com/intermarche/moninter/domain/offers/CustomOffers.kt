@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.offers
 
 import android.os.Parcelable
 import kotlinx.parcelize.Parcelize
+import org.threeten.bp.ZonedDateTime
 
 @Parcelize
 data class CustomOfferResponse(
@@ -13,12 +14,12 @@ data class CustomOfferResponse(
 data class CustomOffer(
     val offerId: String,
     val name: String,
-    val nbDaysRemaining: Long,
+    val endDate: ZonedDateTime,
     val numberOfRemainingOffers: Long,
     val discount: CustomOfferDiscount,
     val products: List<CustomOfferProduct>,
     val image: String,
-    val favorite: Boolean
+    var favorite: Boolean
 ) : Parcelable
 
 @Parcelize

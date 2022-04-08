@@ -8,15 +8,16 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
 import com.intermarche.moninter.domain.account.LoyaltyStatus
+import com.intermarche.moninter.domain.offers.CustomOffer
 import com.intermarche.moninter.domain.offers.CustomOfferDiscount
 import com.intermarche.moninter.domain.offers.CustomOfferType
 import com.intermarche.moninter.domain.offers.CustomOfferUnit
 import com.intermarche.moninter.domain.offers.CustomOffersUseCase
+import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.ui.toState
 import com.intermarche.moninter.utils.PriceFormatter
-import io.reactivex.disposables.CompositeDisposable
 import kotlinx.android.parcel.Parcelize
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -24,15 +25,20 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
+import org.threeten.bp.Period
+import org.threeten.bp.ZonedDateTime
+import timber.log.Timber
 
 class CustomOffersViewModelFactory(
     private val useCase: CustomOffersUseCase,
     private val advantagesUseCase: AccountAdvantagesUseCase,
+    private val now: Now
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return CustomOffersViewModel(
             useCase,
-            advantagesUseCase
+            advantagesUseCase,
+            now
         ) as T
     }
 }
@@ -40,21 +46,21 @@ class CustomOffersViewModelFactory(
 class CustomOffersViewModel(
     private val useCase: CustomOffersUseCase,
     private val advantagesUseCase: AccountAdvantagesUseCase,
+    private val now: Now,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
 
-    private val compositeDisposable = CompositeDisposable()
-
     private val _customOffers = MutableStateFlow<State<CustomOffersUIData>>(loading())
     val customOffers: StateFlow<State<CustomOffersUIData>> = _customOffers
 
-    override fun onCleared() {
-        super.onCleared()
-        compositeDisposable.clear()
+    private val rawOffers = ArrayList<CustomOffer>()
+
+    init {
+        getCustomOffersData()
     }
 
-    fun getCustomOffersData() {
+    private fun getCustomOffersData() {
         viewModelScope.launch(backgroundDispatcher) {
             val loyalty = advantagesUseCase.getLoyaltyStatus().await()
             val onlineStore = useCase.isOnlineStore()
@@ -65,28 +71,38 @@ class CustomOffersViewModel(
 
                 if (userId != null && cardId != null) {
                     val listOffers = useCase.getCustomOffers(userId, cardId).map {
-                        it.offers
-                            .filter { offer ->
+                        rawOffers.addAll(
+                            it.offers.filter { offer ->
                                 offer.products.isNotEmpty()
                             }
-                            .map { offer ->
-                                CustomOfferUIData(
-                                    offer.image,
-                                    getDiscountUnit(offer.discount),
-                                    getDiscountType(offer.discount),
-                                    offer.discount.minimumNumberProduct,
-                                    offer.name,
-                                    offer.nbDaysRemaining,
-                                    offer.numberOfRemainingOffers,
-                                    offer.products.size,
-                                    offer.offerId
-                                )
-                            }
+                        )
+                        rawOffers.map { offer ->
+                            createUIDataFromOffer(offer)
+                        }
                     }.getOrDefault(emptyList())
                     _customOffers.value = CustomOffersUIData(onlineStore, listOffers).toState()
                 }
             }
         }
+    }
+
+    private fun createUIDataFromOffer(offer: CustomOffer): CustomOfferUIData {
+        return CustomOfferUIData(
+            offer.image,
+            getDiscountUnit(offer.discount),
+            getDiscountType(offer.discount),
+            offer.discount.minimumNumberProduct,
+            offer.name,
+            getEndDays(offer.endDate),
+            offer.numberOfRemainingOffers,
+            offer.products.size,
+            offer.offerId,
+            offer.favorite
+        )
+    }
+
+    private fun getEndDays(endDate: ZonedDateTime): Long {
+        return Period.between(now.localDate(), endDate.toLocalDate()).days.toLong()
     }
 
     private fun getDiscountUnit(discount: CustomOfferDiscount): Pair<String, Int> {
@@ -112,6 +128,36 @@ class CustomOffersViewModel(
             }
         }
     }
+
+    fun favoriteOffer(offer: CustomOfferUIData) {
+        viewModelScope.launch(backgroundDispatcher) {
+            rawOffers.firstOrNull {
+                it.offerId == offer.offerId
+            }?.let {
+                val favResult = useCase.handleFavoriteOffer(it)
+                if (favResult.isSuccess) {
+                    refreshFavoriteStatus(offer)
+                } else {
+                    Timber.e("Failure to switch fav status")
+                }
+            }
+        }
+    }
+
+    private fun refreshFavoriteStatus(offer: CustomOfferUIData) {
+        viewModelScope.launch(backgroundDispatcher) {
+            (_customOffers.value as? State.Success)?.let { uiData ->
+                rawOffers.firstOrNull {
+                    it.offerId == offer.offerId
+                }?.apply {
+                    favorite = !favorite
+                }
+                val refreshedOffers = rawOffers.map { createUIDataFromOffer(it) }
+                _customOffers.value =
+                    CustomOffersUIData(uiData.data.onlineStore, refreshedOffers).toState()
+            }
+        }
+    }
 }
 
 data class CustomOffersUIData(
@@ -129,5 +175,6 @@ data class CustomOfferUIData(
     val daysRemaining: Long,
     val offersRemaining: Long,
     val totalProducts: Int,
-    val offerId: String
+    val offerId: String,
+    val favorite: Boolean
 ) : Parcelable

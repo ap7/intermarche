@@ -20,7 +20,8 @@ fun previewCell() {
                     3,
                     8,
                     35,
-                    "1"
+                    "1",
+                    true
                 ),
                 CustomOfferUIData(
                     "ssf",
@@ -31,7 +32,8 @@ fun previewCell() {
                     3,
                     8,
                     35,
-                    "1"
+                    "1",
+                    false
                 ),
                 CustomOfferUIData(
                     "ssf",
@@ -42,7 +44,8 @@ fun previewCell() {
                     3,
                     8,
                     35,
-                    "1"
+                    "1",
+                    true
                 ),
                 CustomOfferUIData(
                     "ssf",
@@ -53,7 +56,8 @@ fun previewCell() {
                     3,
                     8,
                     35,
-                    "1"
+                    "1",
+                    false
                 ),
                 CustomOfferUIData(
                     "ssf",
@@ -64,7 +68,8 @@ fun previewCell() {
                     3,
                     8,
                     35,
-                    "1"
+                    "1",
+                    true
                 ),
                 CustomOfferUIData(
                     "ssf",
@@ -75,7 +80,8 @@ fun previewCell() {
                     3,
                     8,
                     35,
-                    "1"
+                    "1",
+                    false
                 ),
             )
         )

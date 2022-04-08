@@ -43,6 +43,9 @@ class CustomOffersActivity :
                     )
                 )
             }
+            is CustomOffersAction.ClickFavorite -> {
+                viewModel.favoriteOffer(it.offer)
+            }
         }
     }
 
@@ -57,11 +60,6 @@ class CustomOffersActivity :
         }
     }
 
-    override fun onResume() {
-        super.onResume()
-        viewModel.getCustomOffersData()
-    }
-
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home) onBackPressed()
         return super.onOptionsItemSelected(item)
@@ -70,5 +68,6 @@ class CustomOffersActivity :
 
 sealed class CustomOffersAction {
     class ClickOffer(val offer: CustomOfferUIData) : CustomOffersAction()
+    class ClickFavorite(val offer: CustomOfferUIData) : CustomOffersAction()
     object SeePromotions : CustomOffersAction()
 }

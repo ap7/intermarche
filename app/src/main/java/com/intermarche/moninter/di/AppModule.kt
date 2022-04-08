@@ -132,6 +132,7 @@ import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
+import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.domain.versionstatus.VersionStatusRepo
 import com.intermarche.moninter.system.AndroidResources
@@ -1418,11 +1419,13 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideCustomOffersViewModelFactory(
         useCase: CustomOffersUseCase,
-        advantagesUseCase: AccountAdvantagesUseCase
+        advantagesUseCase: AccountAdvantagesUseCase,
+        now: Now
     ): CustomOffersViewModelFactory {
         return CustomOffersViewModelFactory(
             useCase,
-            advantagesUseCase
+            advantagesUseCase,
+            now
         )
     }
 

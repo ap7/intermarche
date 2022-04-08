@@ -38,4 +38,16 @@ class CustomOffersUseCase(
             Result.failure(exception)
         }
     }
+
+    suspend fun handleFavoriteOffer(offer: CustomOffer): Result<Boolean> {
+        return getAccountID()?.let { accountId ->
+            if (offer.favorite) {
+                repo.unfavOffer(accountId, offer.offerId)
+            } else {
+                repo.favOffer(accountId, offer)
+            }
+        } ?: kotlin.run {
+            Result.failure(Throwable("No account id found"))
+        }
+    }
 }

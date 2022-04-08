@@ -1,8 +1,10 @@
 package com.intermarche.moninter.data.network.offers
 
-import com.intermarche.moninter.data.network.product.ProductJson
 import retrofit2.Response
+import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
+import retrofit2.http.POST
 import retrofit2.http.Path
 
 interface CustomOffersApi {
@@ -17,5 +19,17 @@ interface CustomOffersApi {
     suspend fun getCustomOfferProducts(
         @Path("offerId") offerId: String,
         @Path("storeId") storeId: String
-    ): Response<List<ProductJson>>
+    ): Response<CustomOfferProductsResponseJson>
+
+    @POST("/avantages/v1/customers/{userId}/favorite_offer")
+    suspend fun favOffer(
+        @Path("userId") userId: String,
+        @Body body: CustomOfferJson,
+    ): Response<CustomOfferFavResponseJson>
+
+    @DELETE("/avantages/v1/customers/{userId}/offers/{offerId}/favorite_offer")
+    suspend fun unfavOffer(
+        @Path("userId") userId: String,
+        @Path("offerId") offerId: String
+    ): Response<CustomOfferFavResponseJson>
 }

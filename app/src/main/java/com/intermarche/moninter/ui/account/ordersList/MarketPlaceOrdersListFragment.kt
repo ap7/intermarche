@@ -9,14 +9,12 @@ import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.viewModels
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.databinding.FragmentAccountOrderdsListWithMarketPlaceBinding
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.order.mkp.MkpOrderDetailActivityResultContract
 import com.intermarche.moninter.ui.order.mkp.MkpOrderDetailResult.OrderCanceled
 import com.intermarche.moninter.ui.order.mkp.MkpOrderDetailResult.SynchroniseCart
-import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
@@ -35,13 +33,7 @@ class MarketPlaceOrdersListFragment : BaseFragment() {
         registerForActivityResult(MkpOrderDetailActivityResultContract()) { result ->
             result?.let {
                 when (it) {
-                    OrderCanceled ->
-                        activity?.showAlertDialog {
-                            setTitle(MonInterApplication.getStringI18N(R.string.order_mkp_cancellation_success_title))
-                            setMessage(MonInterApplication.getStringI18N(R.string.order_mkp_cancellation_success_message))
-                            setPositiveButton(R.string.ok) { _, _ ->
-                            }
-                        }
+                    OrderCanceled -> viewModel.onRefresh()
                     SynchroniseCart -> showSyncCartInformationMessage()
                 }
             }

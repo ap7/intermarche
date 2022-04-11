@@ -79,7 +79,7 @@ import com.intermarche.moninter.utils.ZONE_ID_UTC
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.toDate
 import java.security.MessageDigest
-import java.util.concurrent.ConcurrentHashMap
+import java.util.Collections
 import kotlin.math.roundToInt
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
@@ -115,8 +115,8 @@ class TagContext(
     // ================================================
     // Exposed data
     // ================================================
-    val screensVariables: MutableMap<String, Any?> = ConcurrentHashMap()
-    val userProperties: MutableMap<String, Any?> = ConcurrentHashMap()
+    val screensVariables: MutableMap<String, Any?> = Collections.synchronizedMap(mutableMapOf())
+    val userProperties: MutableMap<String, Any?> = Collections.synchronizedMap(mutableMapOf())
     val nonNullKeys = listOf(SEARCH_RESULTS_NUMBER_KEY)
     var dataLayer: DataLayer? = null
 

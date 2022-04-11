@@ -10,7 +10,9 @@ import android.view.ViewGroup
 import androidx.fragment.app.DialogFragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.databinding.CommonsLoaderBinding
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
+import com.intermarche.moninter.ui.shared.viewmodel.LoaderAutobindedViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.launchSignInActivity
 import javax.inject.Inject
@@ -45,7 +47,7 @@ class SignInDialog : DialogFragment() {
     }
 
     override fun getTheme(): Int {
-        return R.style.FullScreenDialog
+        return R.style.AppTheme_Callback
     }
 
     override fun onCreateView(
@@ -53,7 +55,13 @@ class SignInDialog : DialogFragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        return inflater.inflate(R.layout.splash_screen_layout, container, false)
+        return inflater.inflate(R.layout.commons_loader, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        val binding = CommonsLoaderBinding.bind(view)
+        binding.model = LoaderAutobindedViewModel()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

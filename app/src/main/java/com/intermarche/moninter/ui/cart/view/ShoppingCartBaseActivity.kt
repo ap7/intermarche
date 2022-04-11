@@ -12,6 +12,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagError.ERROR_CHECKOUT_MIN_CART
 import com.intermarche.moninter.analytics.TagError.ERROR_TIME_SLOTS_REQUEST
 import com.intermarche.moninter.analytics.TagError.ERROR_UNKOWN
+import com.intermarche.moninter.data.cart.EmptyShoppingCartException
 import com.intermarche.moninter.domain.BusinessException
 import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.account.isMinimal
@@ -645,6 +646,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
             }
             is ShoppingCartConflictFoundException -> manageConflicts(throwable)
 
+            is EmptyShoppingCartException -> {} // Empty cart view is explicit enough.
             else -> {
                 displayCommonError(throwable)
             }

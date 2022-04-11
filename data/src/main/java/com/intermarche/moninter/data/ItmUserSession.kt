@@ -21,6 +21,7 @@ class ItmUserSession(
     }
 
     override fun signOut() {
+        authStateManager.removeAuthState()
         onlinePreferences.apply {
             removeAccount()
             removeAuthProfile()
@@ -29,7 +30,6 @@ class ItmUserSession(
         }
         userCacheService.dropUserCache()
         newsletterOptionsStorage.localOptions = null
-        authStateManager.removeAuthState()
         shoppingCartSyncer.clearData().subscribe({}, {
             Timber.e(it)
         })

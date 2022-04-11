@@ -11,14 +11,12 @@ data class LoyaltyIdentifiers(
 )
 
 fun Account.toLoyaltyIdentifiers(): LoyaltyIdentifiers? {
-    return try {
+    return kotlin.runCatching {
         LoyaltyIdentifiers(
             cardNumber = loyaltyCard!!.cardNumber,
             firstName = firstName!!,
             lastName = lastName!!,
             birthDate = birthDate!!
         )
-    } catch (e: Exception) {
-        null
-    }
+    }.getOrNull()
 }

@@ -58,7 +58,7 @@ object DateFormatter {
         return LocalDate.parse(date, formatter)
     }
 
-    fun formatStringToDate(date: String): LocalDate {
-        return date.toLocalDate(formatStingToDate)
+    fun formatStringToDateOrNull(date: String): LocalDate? {
+        return kotlin.runCatching { date.toLocalDate(formatStingToDate) }.getOrNull()
     }
 }

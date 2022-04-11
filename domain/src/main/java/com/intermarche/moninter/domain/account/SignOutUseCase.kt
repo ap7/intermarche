@@ -20,22 +20,21 @@ class SignOutUseCase(
 ) {
 
     fun doSignOut(): Single<SignOutInfos> {
-        val rcId = onlinePreferences.getAuthProfile()?.accountId
-        val loyaltyId = onlinePreferences.getAccount()?.toLoyaltyIdentifiers()
-
-        val stickersBalancesObservable = if (loyaltyId != null)
-            loyaltyRepository.getLoyaltyInfos(
-                loyaltyIdentifiers = loyaltyId,
-                forceLoad = false,
-                withCacheFallBack = true
-            )
-                .map { SignOutInfos(rcId, it.infos?.stickersBalances) }
-        else Single.just(SignOutInfos(rcId, null))
-
-        return stickersBalancesObservable.doFinally {
+        return Single.fromCallable {
+            val rcId = onlinePreferences.getAuthProfile()?.accountId
+            val loyaltyId = onlinePreferences.getAccount()?.toLoyaltyIdentifiers()
             userSession.signOut()
             syncAccountInteractor.reinitCache()
             localPreferences.removeLsUpdateRequest()
+            Pair(rcId, loyaltyId)
+        }.flatMap { (rcId, loyaltyId) ->
+            if (loyaltyId != null)
+                loyaltyRepository.getLoyaltyInfos(
+                    loyaltyIdentifiers = loyaltyId,
+                    forceLoad = false,
+                    withCacheFallBack = true
+                ).map { SignOutInfos(rcId, it.infos?.stickersBalances) }
+            else Single.just(SignOutInfos(rcId, null))
         }
     }
 

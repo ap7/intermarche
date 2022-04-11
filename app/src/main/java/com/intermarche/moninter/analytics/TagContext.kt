@@ -79,6 +79,7 @@ import com.intermarche.moninter.utils.ZONE_ID_UTC
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.toDate
 import java.security.MessageDigest
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.roundToInt
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
@@ -114,8 +115,8 @@ class TagContext(
     // ================================================
     // Exposed data
     // ================================================
-    val screensVariables: MutableMap<String, Any?> = mutableMapOf()
-    val userProperties: MutableMap<String, Any?> = mutableMapOf()
+    val screensVariables: MutableMap<String, Any?> = ConcurrentHashMap()
+    val userProperties: MutableMap<String, Any?> = ConcurrentHashMap()
     val nonNullKeys = listOf(SEARCH_RESULTS_NUMBER_KEY)
     var dataLayer: DataLayer? = null
 
@@ -135,7 +136,7 @@ class TagContext(
     fun getDataLayer() {
         dataLayerRepository.getDataLayer()
             .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
+            .observeOn(ItmSchedulers.computation())
             .subscribe({
                 dataLayer = it
                 updateProperties(it)
@@ -158,12 +159,10 @@ class TagContext(
         dataLayer.userBirthdate?.let {
             batchTagSender.sendUsersBirthdate(it.toDate(ZONE_ID_UTC))
         }
-        dataLayer.userLastOrderDate?.let {
-            batchTagSender.sendUserLastOrderDate(
-                DateFormatter.formatStringToDate(it)
-                    .toDate(ZONE_ID_UTC)
-            )
-        }
+        dataLayer.userLastOrderDate.takeUnless { it.isNullOrBlank() }
+            ?.let { DateFormatter.formatStringToDateOrNull(it) }?.let {
+                batchTagSender.sendUserLastOrderDate(it.toDate(ZONE_ID_UTC))
+            }
         dataLayer.userOrdersCountInMonth?.let {
             batchTagSender.sendUserOrdersInMonth(it)
         }
@@ -192,7 +191,7 @@ class TagContext(
         screensVariables[PRODUCT_NAME_KEY] = product.label.toSlugify()
         screensVariables[PRODUCT_BRAND_KEY] = product.brand?.toSlugify() ?: ""
         screensVariables[PRODUCT_TYPE_KEY] =
-            if (product.marketPlace != null) MARKETPLACE else CLASSIC
+            if (product.marketPlace != null) MARKETPLACE else TagManager.ADD_TO_CART_FROM.CLASSIC
         screensVariables[PRODUCT_CATEGORY_KEY] = product.universeId.toString().toSlugify()
         screensVariables[PRODUCT_sub_CATEGORY_KEY] = product.shelveId.toString().toSlugify()
         screensVariables[PRODUCT_sub_sub_CATEGORY_KEY] = product.familyId.toString().toSlugify()
@@ -369,9 +368,9 @@ class TagContext(
     fun getShelfName() = screensVariables[PAGE_SUB_CATEGORY_KEY]
     fun getFamilyName() = screensVariables[PAGE_SUB_SUB_CATEGORY_KEY]
 
-    // ================================================
-    // Private method
-    // ================================================
+// ================================================
+// Private method
+// ================================================
 
     private fun updateProperties(dataLayer: DataLayer) {
         pdvId = dataLayer.storeIdITM

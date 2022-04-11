@@ -1,7 +1,7 @@
 package com.intermarche.moninter.utils
 
 import com.google.common.truth.Truth
-import com.intermarche.moninter.utils.DateFormatter.formatStringToDate
+import com.intermarche.moninter.utils.DateFormatter.formatStringToDateOrNull
 import org.junit.Test
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZoneId
@@ -66,7 +66,7 @@ class DateTimeExtensionsTest {
     @Test
     fun should_parse_string_to_local_date() {
         Truth.assertThat(
-            formatStringToDate("20171225")
+            formatStringToDateOrNull("20171225")
         ).isEqualTo(LocalDate.of(2017, 12, 25))
     }
 }

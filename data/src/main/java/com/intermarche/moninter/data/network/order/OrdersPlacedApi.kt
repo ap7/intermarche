@@ -29,7 +29,7 @@ interface OrdersPlacedApi {
         @Query("nombre") resultsNumber: Int,
         @Query("numeroPDV") pdvId: String,
         @Query("nbMois") numberOfMonths: Int?,
-        @Query("year") year: Int?
+        @Query("annee") year: Int?
     ): Single<OrdersPlacedResponse>
 
     @DELETE("/commandes/v2/consommateurs/{idConsommateur}/commandes/{numeroCommande}")

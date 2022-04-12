@@ -148,23 +148,26 @@ class ProductFamilyFragment :
                     retailFormatInteractionListener = object :
                         RetailFormatInteractionListener {
                         override fun onRedirectionClicked(shopId: String) {
-                            activity?.handleShopRedirection(shopId)
+                            activity?.handleShopRedirection(shopId, null)
                         }
                     },
                     productListener = object :
                         FavouriteProductsViewModel.ProductRegularListener {
 
                         override fun onShoppingCartClick(
-                            model: CellProductModel
+                            model: CellProductModel,
+                            auctionId: String?
                         ) {
-                            (this@ProductFamilyFragment).onShoppingCartClick(model)
+                            (this@ProductFamilyFragment).onShoppingCartClick(model, auctionId)
                         }
 
                         override fun onShoppingCartQuantityClick(
-                            model: CellProductModel
+                            model: CellProductModel,
+                            auctionId: String?
                         ) {
                             this@ProductFamilyFragment.onShoppingCartQuantityClick(
-                                model
+                                model,
+                                auctionId
                             )
                         }
 

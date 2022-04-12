@@ -71,11 +71,11 @@ abstract class BaseProductInteractionViewModel(
     val onTrackingProductReady: MutableLiveData<String> = MutableLiveData()
     val onRecommendationClicked: MutableLiveData<Product> = MutableLiveData()
 
-    override fun onShoppingCartClick(model: CellProductModel) {
+    override fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {
         onAddToCart.value = AddToCartParams(model.product, null, null)
     }
 
-    override fun onShoppingCartQuantityClick(model: CellProductModel) {
+    override fun onShoppingCartQuantityClick(model: CellProductModel, auctionId: String?) {
         onOpenQuantityPicker.value = QuantityUpdateParams(
             model.product,
             shoppingCart[model.product.getIdProduct()]?.quantityIncrementCount

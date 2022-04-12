@@ -68,15 +68,18 @@ class ShopActivity :
         private const val ARG_SHOP_ID = "x-shop_id"
         private const val ARG_SHOP_IMAGE_URL = "x-image_url"
         private const val ARG_CONTEXT_TYPE = "x-context-type"
+        private const val ARG_AUCTION_ID = "x-auction-id"
 
         fun createIntent(
             source: Context,
             shopId: String,
             imageUrl: String? = null,
-            contextType: Type = Type.SHELVES
+            contextType: Type = Type.SHELVES,
+            auctionId: String? = null
         ) = source.intentFor<ShopActivity>().apply {
             putExtra(ARG_SHOP_ID, shopId)
             putExtra(ARG_CONTEXT_TYPE, contextType)
+            putExtra(ARG_AUCTION_ID, auctionId)
             imageUrl?.let { putExtra(ARG_SHOP_IMAGE_URL, it) }
         }
     }
@@ -268,21 +271,22 @@ class ShopActivity :
         product: Product,
         newQuantity: Int,
         oldQuantity: Int,
-        offerId: String?
+        offerId: String?,
+        auctionId: String?
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
-        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity, product.isMarketPlace)
-        tagManager.sendAddToCartECom(product, 1, 0)
+        tagManager.tagAddToCart(product, 1, 0, auctionId = intent.getStringExtra(ARG_AUCTION_ID))
     }
 
-    override fun showQuantityPicker(product: Product, offerId: String?) {
+    override fun showQuantityPicker(product: Product, offerId: String?, auctionId: String?) {
         QuantityPickerDialog.show(
             this,
             product,
             viewModel.shoppingCart.getShoppingCartItemQuantity(
                 productId = product.getIdProduct(offerId), offerId = offerId
             ),
-            offerId = offerId
+            offerId = offerId,
+            auctionId = intent.getStringExtra(ARG_AUCTION_ID)
         )
     }
 

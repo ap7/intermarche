@@ -30,13 +30,15 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
             product: Product,
             newQuantity: Int,
             oldQuantity: Int,
-            offerId: String? = null
+            offerId: String? = null,
+            auctionId: String? = null
         )
     }
 
     private lateinit var product: Product
     private var offerId: String? = null
     private var selectedQuantityIncrementCount: Int = 0
+    private var auctionId: String? = null
 
     @Inject
     lateinit var tagManager: TagManager
@@ -61,13 +63,15 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         private const val ARG_PRODUCT = "product"
         private const val ARG_PRODUCT_QUANTITY_SELECTED = "quantity_selected"
         private const val ARG_OFFER_ID = "offer_id"
+        private const val ARG_AUCTION_ID = "auction_id"
         private const val IS_PRODUCT_REPLACE = "is_product_replace"
 
         private fun newInstance(
             product: Product,
             quantityIncrementCount: Int?,
             isProductReplace: Boolean,
-            offerId: String?
+            offerId: String?,
+            auctionId: String?
         ): QuantityPickerDialog {
             val fragment = QuantityPickerDialog()
 
@@ -78,6 +82,9 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
                 offerId?.let {
                     putString(ARG_OFFER_ID, offerId)
                 }
+                auctionId?.let {
+                    putString(ARG_AUCTION_ID, it)
+                }
             }
             return fragment
         }
@@ -87,7 +94,8 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
             product: Product,
             quantityIncrementCount: Int?,
             isProductReplace: Boolean = false,
-            offerId: String?
+            offerId: String?,
+            auctionId: String? = null
         ) {
 
             val ft = activity.supportFragmentManager.beginTransaction()
@@ -101,7 +109,8 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
                 product,
                 quantityIncrementCount,
                 isProductReplace,
-                offerId
+                offerId,
+                auctionId = auctionId
             )
             newFragment.show(activity.supportFragmentManager, TAG)
         }
@@ -115,6 +124,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
             offerId = getString(ARG_OFFER_ID, null)
             selectedQuantityIncrementCount = getInt(ARG_PRODUCT_QUANTITY_SELECTED)
             isProductReplace = getBoolean(IS_PRODUCT_REPLACE, false)
+            auctionId = getString(ARG_AUCTION_ID, null)
         }
     }
 
@@ -163,7 +173,13 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
     }
 
     override fun onQuantityItemPicked(item: Item) {
-        listener?.onQuantityItemPicked(product, item.units, selectedQuantityIncrementCount, offerId)
+        listener?.onQuantityItemPicked(
+            product,
+            item.units,
+            selectedQuantityIncrementCount,
+            offerId,
+            auctionId = auctionId
+        )
         dismiss()
     }
 

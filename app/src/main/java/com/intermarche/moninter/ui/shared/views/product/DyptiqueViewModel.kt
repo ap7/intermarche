@@ -92,15 +92,23 @@ class DyptiqueViewModel(
                     isUserConnected = it.second,
                     listener = object : FavouriteProductsViewModel.ProductRegularListener {
                         override fun onShoppingCartClick(
-                            model: CellProductModel
+                            model: CellProductModel,
+                            auctionId: String?
                         ) {
-                            productListener?.onShoppingCartClick(model)
+                            productListener?.onShoppingCartClick(
+                                model,
+                                dyptique.retailMediaAd.auctionId
+                            )
                         }
 
                         override fun onShoppingCartQuantityClick(
-                            model: CellProductModel
+                            model: CellProductModel,
+                            auctionId: String?
                         ) {
-                            productListener?.onShoppingCartQuantityClick(model)
+                            productListener?.onShoppingCartQuantityClick(
+                                model,
+                                dyptique.retailMediaAd.auctionId
+                            )
                         }
 
                         override fun onAddToFavouriteListClick(

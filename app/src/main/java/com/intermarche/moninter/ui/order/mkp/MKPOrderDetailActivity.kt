@@ -181,7 +181,7 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
                         override fun onSubscribe(d: Disposable) = Unit
 
                         override fun onComplete() {
-                            tagManager.sendAddToCartECom(
+                            tagManager.tagAddToCart(
                                 product = prod,
                                 newQuantity = item.quantity,
                                 oldQuantity = 0,

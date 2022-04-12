@@ -38,7 +38,8 @@ fun DisplayRetailMediaCompose(
                                 context,
                                 tagManager,
                                 shopId,
-                                fromCalled = fromCalled
+                                fromCalled = fromCalled,
+                                auctionId = displayFormat.retailMediaAd.auctionId
                             )
                         }
                 ) {
@@ -54,7 +55,8 @@ fun DisplayRetailMediaCompose(
                                     context,
                                     tagManager,
                                     shopId,
-                                    fromCalled = fromCalled
+                                    fromCalled = fromCalled,
+                                    auctionId = displayFormat.retailMediaAd.auctionId
                                 )
                             },
                             modifier = Modifier

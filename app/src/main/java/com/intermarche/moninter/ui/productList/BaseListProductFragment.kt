@@ -218,7 +218,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
     }
 
     abstract fun sendAddToCart(product: Product)
-    override fun onShoppingCartClick(model: CellProductModel) {
+    override fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {
         dialog = activity?.addToShoppingCart(
             model.product,
             tagManager = tagManager,
@@ -231,14 +231,14 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
             },
             isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
                 listOf(model.product)
-            )
+            ),
+            auctionId = auctionId
         )
-        tagManager.sendAdjustAddToCartEvent(isMarketPlace = model.product.isMarketPlace)
         sendAddToCart(model.product)
     }
 
-    override fun onShoppingCartQuantityClick(model: CellProductModel) {
-        delegate?.showQuantityPicker(model.product, model.offerId)
+    override fun onShoppingCartQuantityClick(model: CellProductModel, auctionId: String?) {
+        delegate?.showQuantityPicker(model.product, model.offerId, auctionId = auctionId)
         tagManager.sendUsedQuantityPicker()
         sendAddToCart(model.product)
     }
@@ -291,7 +291,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
     /* ***************** */
 
     interface Delegate {
-        fun showQuantityPicker(product: Product, offerId: String?)
+        fun showQuantityPicker(product: Product, offerId: String?, auctionId: String?)
         fun onShowDetails(
             productItemViewModel: ProductItemViewModel,
             view: ViewGroup

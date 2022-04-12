@@ -32,7 +32,8 @@ class DisplayRetailMediaDefaultClickHandlerKtTest {
             context = context,
             tagManager = tagManager,
             shopId = "12",
-            fromCalled = fromCalled
+            fromCalled = fromCalled,
+            auctionId = null
         )
         BDDMockito.verify(tagManager)
             .sendRetailMediaClick(testFormat.retailMediaAd, fromCalled)

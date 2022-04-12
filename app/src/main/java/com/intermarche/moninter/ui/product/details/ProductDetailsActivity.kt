@@ -269,7 +269,8 @@ class ProductDetailsActivity :
         product: Product,
         newQuantity: Int,
         oldQuantity: Int,
-        offerId: String?
+        offerId: String?,
+        auctionId: String?
     ) {
         viewModel.updateItemQuantity(
             product,
@@ -277,14 +278,13 @@ class ProductDetailsActivity :
             oldQuantity,
             offerId = viewModel.currentOfferId
         )
-        tagManager.sendAddToCartECom(
+        tagManager.tagAddToCart(
             product,
             newQuantity,
             oldQuantity,
             isInDetails = true,
             productNutrition = productDetails?.nutrition
         )
-        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity, product.isMarketPlace)
     }
 
     override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {

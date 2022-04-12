@@ -225,7 +225,7 @@ class FavouriteProductsItemViewModelTest {
         // when
         viewModel.onShoppingCartClick()
         // then
-        verify(listener, once()).onShoppingCartClick(productCellModel)
+        verify(listener, once()).onShoppingCartClick(productCellModel, null)
     }
 
     @Test
@@ -240,7 +240,7 @@ class FavouriteProductsItemViewModelTest {
         // when
         viewModel.onShoppingCartQuantityClick()
         // then
-        verify(listener, once()).onShoppingCartQuantityClick(productCellModel)
+        verify(listener, once()).onShoppingCartQuantityClick(productCellModel, null)
     }
 
     @Test

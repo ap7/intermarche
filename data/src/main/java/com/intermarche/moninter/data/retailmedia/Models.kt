@@ -62,7 +62,10 @@ fun RetailMediaRequest.prepareRequest(): XanderAdsRequestJson {
 
 data class XanderAdsResponse(@SerializedName("tags") val tags: List<XanderTagResponseJson>?)
 
-data class XanderTagResponseJson(@SerializedName("ads") val ads: List<AdJson>?)
+data class XanderTagResponseJson(
+    @SerializedName("auction_id") val auctionId: String?,
+    @SerializedName("ads") val ads: List<AdJson>?
+)
 
 data class AdJson(@SerializedName("rtb") val rtb: Rtb?) {
 

@@ -450,7 +450,7 @@ class TagManager(
     /**
      * default values used to send one time the event.
      */
-    fun sendAdjustAddToCartEvent(
+    private fun sendAdjustAddToCartEvent(
         oldQuantity: Int = 0,
         newQuantity: Int = 1,
         isMarketPlace: Boolean
@@ -1126,15 +1126,25 @@ class TagManager(
         }
     }
 
-    fun sendAddToCartECom(
+    @DelicateCoroutinesApi
+    fun tagAddToCart(
         product: Product,
         newQuantity: Int,
         oldQuantity: Int,
         form: ADD_TO_CART_FROM = CLASSIC,
         isInDetails: Boolean = false,
         productNutrition: ProductNutrition? = null,
-        searchProductData: SearchProductData? = null
+        searchProductData: SearchProductData? = null,
+        auctionId: String? = null
     ) {
+        sendAdjustAddToCartEvent(
+            oldQuantity = oldQuantity,
+            newQuantity = newQuantity,
+            isMarketPlace = product.isMarketPlace
+        )
+        if (auctionId != null && newQuantity > 0) {
+            pixieTagManager.sendAddToCart(product, auctionId, newQuantity)
+        }
         if (newQuantity > oldQuantity) {
             val bundleArray = ArrayList<Bundle>()
             bundleArray.add(

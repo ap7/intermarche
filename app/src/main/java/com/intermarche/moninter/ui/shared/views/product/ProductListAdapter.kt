@@ -483,12 +483,13 @@ class ProductListAdapter(
             return object : FavouriteProductsViewModel.ProductRegularListener {
 
                 override fun onShoppingCartQuantityClick(
-                    model: CellProductModel
+                    model: CellProductModel,
+                    auctionId: String?
                 ) {
                     itemClickListener?.onShoppingCartQuantityClick(model)
                 }
 
-                override fun onShoppingCartClick(model: CellProductModel) {
+                override fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {
                     itemClickListener?.onShoppingCartClick(model)
                 }
 

@@ -28,7 +28,9 @@ class RetailMediaRepositoryImp(
     override fun fetchAds(request: RetailMediaRequest): Single<Optional<RetailMediaAd>> {
         return xanderApi.fetchAdds(request.prepareRequest(), request.userAgent ?: "")
             .map { xanderAdsResponse ->
-                val ads = xanderAdsResponse.tags?.firstOrNull()?.ads?.firstOrNull()?.rtb?.native
+                val tag = xanderAdsResponse.tags?.firstOrNull()
+                val auctionId = tag?.auctionId
+                val ads = tag?.ads?.firstOrNull()?.rtb?.native
                 ads?.nativeAdJson?.let { nativeAdJson ->
                     if (nativeAdJson.isBlank()) {
                         null
@@ -44,6 +46,7 @@ class RetailMediaRepositoryImp(
                         gson.fromJson(nativeAdJson, RetailMediaPlacementJson::class.java).toDomain()
                             ?.let { retailMediaPlacement ->
                                 RetailMediaAd(
+                                    auctionId = auctionId,
                                     brandImageUrl = ads.brandImage?.url,
                                     bannerImageUrl = ads.mainImage?.url,
                                     retailMediaPlacement = retailMediaPlacement,

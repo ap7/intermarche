@@ -80,7 +80,6 @@ import io.reactivex.rxkotlin.plusAssign
 import java.util.Calendar
 import javax.inject.Inject
 import kotlinx.android.synthetic.main.home_activity.*
-import kotlinx.coroutines.flow.collect
 import timber.log.Timber
 
 @Suppress("TooManyFunctions")
@@ -101,7 +100,14 @@ class HomeActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
+        auctionId: String?,
     ) {
+        tagManager.tagAddToCart(
+            product,
+            newQuantity = newQuantity,
+            oldQuantity = oldQuantity,
+            auctionId = auctionId
+        )
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
     }
 
@@ -208,14 +214,16 @@ class HomeActivity :
                         listOf(
                             model.product
                         )
-                    )
+                    ),
+                    auctionId = it.third
                 )?.show()
             } else {
                 QuantityPickerDialog.show(
                     this@HomeActivity,
                     model.product,
                     viewModel.shoppingCart[model.product.getIdProduct()]?.quantityIncrementCount,
-                    offerId = null
+                    offerId = null,
+                    auctionId = it.third
                 )
             }
         }

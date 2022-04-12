@@ -302,7 +302,7 @@ class SearchActivity :
 
     private fun getProductCellListener(): ProductRegularListener {
         return object : ProductRegularListener {
-            override fun onShoppingCartClick(model: CellProductModel) {
+            override fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {
                 addToShoppingCart(
                     model.product,
                     tagManager = tagManager,
@@ -316,12 +316,14 @@ class SearchActivity :
                     searchProductData = SearchProductData(
                         autocompleteViewModel.getCurrentKeyword(),
                         autocompleteViewModel.getProductPosition(model.product)
-                    )
+                    ),
+                    auctionId = auctionId
                 )
             }
 
             override fun onShoppingCartQuantityClick(
                 model: CellProductModel,
+                auctionId: String?,
             ) {
                 QuantityPickerDialog.show(
                     activity = this@SearchActivity,
@@ -329,7 +331,8 @@ class SearchActivity :
                     quantityIncrementCount = viewModel.shoppingCart.getShoppingCartItemQuantity(
                         productId = model.product.getIdProduct()
                     ),
-                    offerId = null
+                    offerId = null,
+                    auctionId = auctionId
                 )
             }
 
@@ -538,14 +541,19 @@ class SearchActivity :
                                 FavouriteProductsViewModel.ProductRegularListener {
                                 override fun onShoppingCartClick(
                                     model: CellProductModel,
+                                    auctionId: String?,
                                 ) {
-                                    (this@SearchActivity).onShoppingCartClick(model)
+                                    (this@SearchActivity).onShoppingCartClick(model, auctionId)
                                 }
 
                                 override fun onShoppingCartQuantityClick(
                                     model: CellProductModel,
+                                    auctionId: String?,
                                 ) {
-                                    this@SearchActivity.onShoppingCartQuantityClick(model)
+                                    this@SearchActivity.onShoppingCartQuantityClick(
+                                        model,
+                                        auctionId
+                                    )
                                 }
 
                                 override fun onAddToFavouriteListClick(
@@ -570,7 +578,7 @@ class SearchActivity :
                             retailFormatInteractionListener = object :
                                 RetailFormatInteractionListener {
                                 override fun onRedirectionClicked(shopId: String) {
-                                    handleShopRedirection(shopId)
+                                    handleShopRedirection(shopId, null)
                                 }
                             },
                             tagManager = tagManager,
@@ -771,7 +779,8 @@ class SearchActivity :
         product: Product,
         newQuantity: Int,
         oldQuantity: Int,
-        offerId: String?
+        offerId: String?,
+        auctionId: String?
     ) {
 
         viewModel.updateItemQuantity(
@@ -780,8 +789,7 @@ class SearchActivity :
             oldQuantity,
             offerId = product.marketPlace?.offerId
         )
-        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity, product.isMarketPlace)
-        tagManager.sendAddToCartECom(
+        tagManager.tagAddToCart(
             product,
             newQuantity,
             oldQuantity,
@@ -789,11 +797,12 @@ class SearchActivity :
             searchProductData = SearchProductData(
                 autocompleteViewModel.getCurrentKeyword(),
                 autocompleteViewModel.getProductPosition(product)
-            )
+            ),
+            auctionId = auctionId
         )
     }
 
-    private fun showQuantityPicker(product: Product) {
+    private fun showQuantityPicker(product: Product, auctionId: String?) {
         product.marketPlace?.let {
             val offerId = it.offerId
             if (offerId != null) {
@@ -803,7 +812,8 @@ class SearchActivity :
                     quantityIncrementCount = viewModel.getMKPCartItem(
                         idPdrouct = product.getIdProduct(offerId), offerId = offerId
                     )?.quantityIncrementCount,
-                    offerId = it.offerId
+                    offerId = it.offerId,
+                    auctionId = auctionId
                 )
             }
         } ?: kotlin.run {
@@ -813,7 +823,8 @@ class SearchActivity :
                 quantityIncrementCount = viewModel.shoppingCart.getShoppingCartItemQuantity(
                     productId = product.getIdProduct()
                 ),
-                offerId = null
+                offerId = null,
+                auctionId = auctionId
             )
         }
     }
@@ -842,7 +853,7 @@ class SearchActivity :
         )
     }
 
-    override fun onShoppingCartClick(model: CellProductModel) {
+    override fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {
         updateMarketPlacePriceLocal(model.product)
         dialog = addToShoppingCart(
             model.product,
@@ -861,14 +872,14 @@ class SearchActivity :
             searchProductData = SearchProductData(
                 autocompleteViewModel.getCurrentKeyword(),
                 autocompleteViewModel.getProductPosition(model.product)
-            )
+            ),
+            auctionId = auctionId
         )
         tagManager.sendAddToCartFromSearch(model.product)
-        tagManager.sendAdjustAddToCartEvent(isMarketPlace = model.product.isMarketPlace)
     }
 
-    override fun onShoppingCartQuantityClick(model: CellProductModel) {
-        showQuantityPicker(model.product)
+    override fun onShoppingCartQuantityClick(model: CellProductModel, auctionId: String?) {
+        showQuantityPicker(model.product, auctionId)
         tagManager.sendUsedQuantityPicker()
         tagManager.sendAddToCartFromSearch(model.product)
     }

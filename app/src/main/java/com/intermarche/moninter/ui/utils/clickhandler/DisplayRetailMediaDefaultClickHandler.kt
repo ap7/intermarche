@@ -8,11 +8,12 @@ fun RetailMediaAdFormat.handleDisplayRetailMediaClick(
     context: Context,
     tagManager: TagManager,
     shopId: String,
-    fromCalled: TagManager.RetailMediaFromCalled
+    fromCalled: TagManager.RetailMediaFromCalled,
+    auctionId: String?
 ) {
     tagManager.sendRetailMediaClick(
         retailMediaAd = this.retailMediaAd,
         from = fromCalled
     )
-    context.handleShopRedirection(shopId)
+    context.handleShopRedirection(shopId, auctionId)
 }

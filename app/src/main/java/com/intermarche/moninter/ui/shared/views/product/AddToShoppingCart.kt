@@ -27,7 +27,8 @@ fun Fragment.addToShoppingCart(
     isLimitationExceeded: Boolean = false,
     isInDetails: Boolean = false,
     productNutrition: ProductNutrition? = null,
-    from: TagManager.ADD_TO_CART_FROM = CLASSIC
+    from: TagManager.ADD_TO_CART_FROM = CLASSIC,
+    auctionId: String? = null
 ): AlertDialog? {
     return activity?.addToShoppingCart(
         product,
@@ -36,7 +37,8 @@ fun Fragment.addToShoppingCart(
         isLimitationExceeded,
         isInDetails,
         productNutrition,
-        from
+        from,
+        auctionId = auctionId
     )
 }
 
@@ -48,7 +50,8 @@ fun Context.addToShoppingCart(
     isInDetails: Boolean = false,
     productNutrition: ProductNutrition? = null,
     from: TagManager.ADD_TO_CART_FROM = CLASSIC,
-    searchProductData: SearchProductData? = null
+    searchProductData: SearchProductData? = null,
+    auctionId: String? = null
 ): AlertDialog? {
     return if (isLimitationExceeded) {
         showAddProductLimitationDialog(this)
@@ -65,14 +68,15 @@ fun Context.addToShoppingCart(
                 )
             } else {
                 action(1)
-                tagManager.sendAddToCartECom(
+                tagManager.tagAddToCart(
                     product,
                     1,
                     0,
                     form = from,
                     isInDetails = isInDetails,
                     productNutrition = productNutrition,
-                    searchProductData = searchProductData
+                    searchProductData = searchProductData,
+                    auctionId = auctionId
                 )
                 null
             }
@@ -99,7 +103,7 @@ private fun Context.showBundleDiscountDialog(
     )
     setPositiveButton(R.string.shopping_cart_add_bundle_dialog_button_yes) { dialog, _ ->
         addToShoppingCart(discount.bundleSize)
-        tagManager.sendAddToCartECom(
+        tagManager.tagAddToCart(
             product,
             discount.bundleSize,
             0,
@@ -111,7 +115,7 @@ private fun Context.showBundleDiscountDialog(
     }
     setNegativeButton(R.string.shopping_cart_add_bundle_dialog_button_no) { dialog, _ ->
         addToShoppingCart(1)
-        tagManager.sendAddToCartECom(
+        tagManager.tagAddToCart(
             product,
             1,
             0,

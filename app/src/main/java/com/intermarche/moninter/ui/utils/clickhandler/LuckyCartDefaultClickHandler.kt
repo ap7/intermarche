@@ -24,6 +24,6 @@ fun Activity.handleLuckyCartClick(luckyCartAd: LuckyCartAd) {
     }
 }
 
-fun Context.handleShopRedirection(shopId: String) {
-    startActivity(ShopActivity.createIntent(this, shopId))
+fun Context.handleShopRedirection(shopId: String, auctionId: String?) {
+    startActivity(ShopActivity.createIntent(this, shopId, auctionId = auctionId))
 }

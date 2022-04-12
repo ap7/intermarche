@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.ViewGroup
 import androidx.activity.viewModels
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.ActivityRecommendationBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
@@ -122,8 +123,15 @@ class RecommendationActivity :
         product: Product,
         newQuantity: Int,
         oldQuantity: Int,
-        offerId: String?
+        offerId: String?,
+        auctionId: String?
     ) {
+        tagManager.tagAddToCart(
+            product,
+            newQuantity = newQuantity,
+            oldQuantity = oldQuantity,
+            TagManager.ADD_TO_CART_FROM.RECOMMENDATION_UNAVAILABLE
+        )
         if (isReplaceScope) {
             viewModel.replaceProduct(
                 newProduct = product,
@@ -135,11 +143,6 @@ class RecommendationActivity :
                         intent.apply {
                             putExtra(ProductReplacementLegacyFragment.ARG_NEW_PRODUCT, product)
                         }
-                    )
-                    tagManager.sendAdjustAddToCartEvent(
-                        oldQuantity,
-                        newQuantity,
-                        product.isMarketPlace
                     )
                     finish()
                 }
@@ -153,7 +156,7 @@ class RecommendationActivity :
         displayConfirmationSnackBar(this, shoppingListItem)
     }
 
-    override fun showQuantityPicker(product: Product, offerId: String?) {
+    override fun showQuantityPicker(product: Product, offerId: String?, auctionId: String?) {
         QuantityPickerDialog.show(
             this,
             product,

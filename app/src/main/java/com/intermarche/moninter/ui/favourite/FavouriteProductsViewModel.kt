@@ -110,8 +110,8 @@ class FavouriteProductsViewModel(
     }
 
     interface ProductRegularListener : BaseProductsListListener {
-        fun onShoppingCartClick(model: CellProductModel)
-        fun onShoppingCartQuantityClick(model: CellProductModel)
+        fun onShoppingCartClick(model: CellProductModel, auctionId: String?)
+        fun onShoppingCartQuantityClick(model: CellProductModel, auctionId: String?)
         fun onAddToFavouriteListClick(product: Product)
         fun onRecommendationClick(product: Product)
     }

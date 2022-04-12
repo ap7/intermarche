@@ -217,7 +217,8 @@ class SearchBarCodeScannerActivity :
         product: Product,
         newQuantity: Int,
         oldQuantity: Int,
-        offerId: String?
+        offerId: String?,
+        auctionId: String?
     ) {
         barCodeviewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
     }

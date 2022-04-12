@@ -74,16 +74,22 @@ class QuadriptiqueViewModel(
                         resources = androidResources,
                         listener = object : FavouriteProductsViewModel.ProductRegularListener {
                             override fun onShoppingCartClick(
-                                model: CellProductModel
+                                model: CellProductModel,
+                                auctionId: String?
                             ) {
-                                productListener?.onShoppingCartClick(model)
+                                productListener?.onShoppingCartClick(
+                                    model,
+                                    quadriptique.retailMediaAd.auctionId
+                                )
                             }
 
                             override fun onShoppingCartQuantityClick(
-                                model: CellProductModel
+                                model: CellProductModel,
+                                auctionId: String?
                             ) {
                                 productListener?.onShoppingCartQuantityClick(
-                                    model
+                                    model,
+                                    quadriptique.retailMediaAd.auctionId
                                 )
                             }
 

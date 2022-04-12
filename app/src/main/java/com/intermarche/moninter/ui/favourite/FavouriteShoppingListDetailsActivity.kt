@@ -126,12 +126,13 @@ class FavouriteShoppingListDetailsActivity :
         product: Product,
         newQuantity: Int,
         oldQuantity: Int,
-        offerId: String?
+        offerId: String?,
+        auctionId: String?
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
     }
 
-    override fun onShoppingCartClick(model: CellProductModel) {
+    override fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {
         dialog = addToShoppingCart(
             model.product,
             tagManager = tagManager,
@@ -143,7 +144,7 @@ class FavouriteShoppingListDetailsActivity :
         )
     }
 
-    override fun onShoppingCartQuantityClick(model: CellProductModel) {
+    override fun onShoppingCartQuantityClick(model: CellProductModel, auctionId: String?) {
         showQuantityPicker(model.product)
     }
 

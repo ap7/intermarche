@@ -374,10 +374,10 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
         product: Product,
         newQuantity: Int,
         oldQuantity: Int,
-        offerId: String?
+        offerId: String?,
+        auctionId: String?
     ) {
-        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity, product.isMarketPlace)
-        tagManager.sendAddToCartECom(product, newQuantity, oldQuantity)
+        tagManager.tagAddToCart(product, newQuantity, oldQuantity)
         if (newQuantity == 0) {
             cancellableRemoveFromShoppingCart(product, oldQuantity, offerId)
         } else {

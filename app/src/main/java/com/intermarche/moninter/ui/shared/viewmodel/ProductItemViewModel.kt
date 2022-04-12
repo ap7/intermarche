@@ -188,16 +188,16 @@ open class ProductItemViewModel(
 
     fun onShoppingCartQuantityClick(view: View? = null) {
         if (listener is FavouriteProductsViewModel.ProductRegularListener) {
-            listener.onShoppingCartQuantityClick(cellModel)
+            listener.onShoppingCartQuantityClick(cellModel, null)
         }
     }
 
     fun onShoppingCartClick(view: View? = null) {
         if (listener is FavouriteProductsViewModel.ProductRegularListener) {
             if (!isProductReplace) {
-                listener.onShoppingCartClick(cellModel)
+                listener.onShoppingCartClick(cellModel, null)
             } else {
-                listener.onShoppingCartQuantityClick(cellModel)
+                listener.onShoppingCartQuantityClick(cellModel, null)
             }
         }
     }

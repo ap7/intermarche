@@ -32,3 +32,18 @@ fun ShoppingCart.Item.toProductOrderPixie(): ProductOrderPixie {
         quantity = this.quantityIncrementCount
     )
 }
+
+@Parcelize
+data class AddToCartPixie(
+    val price: Double,
+
+    @SerializedName("auction_id")
+    val auctionID: String,
+
+    val currency: String,
+
+    @SerializedName("product_id")
+    val productID: String,
+
+    val quantity: Int
+) : Parcelable

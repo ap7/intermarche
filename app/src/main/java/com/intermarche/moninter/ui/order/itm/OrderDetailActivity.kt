@@ -299,7 +299,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
         try {
             val addedItems = viewModel.reorder(order)
             addedItems.forEach { (product, quantity) ->
-                tagManager.sendAddToCartECom(
+                tagManager.tagAddToCart(
                     product = product,
                     newQuantity = quantity,
                     oldQuantity = 0,

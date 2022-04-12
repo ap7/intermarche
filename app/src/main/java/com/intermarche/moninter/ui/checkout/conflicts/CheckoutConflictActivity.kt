@@ -77,7 +77,8 @@ class CheckoutConflictActivity :
         product: Product,
         newQuantity: Int,
         oldQuantity: Int,
-        offerId: String?
+        offerId: String?,
+        auctionId: String?
     ) {
         if (newQuantity == 0) {
             cancellableRemoveFromShoppingCart(product, oldQuantity)

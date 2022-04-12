@@ -118,11 +118,11 @@ class FavouriteProductsActivity :
         product: Product,
         newQuantity: Int,
         oldQuantity: Int,
-        offerId: String?
+        offerId: String?,
+        auctionId: String?
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
-        tagManager.sendAddToCartECom(product, newQuantity, oldQuantity)
-        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity, product.isMarketPlace)
+        tagManager.tagAddToCart(product, newQuantity, oldQuantity)
     }
 
     // ================================================
@@ -203,7 +203,7 @@ class FavouriteProductsActivity :
         override fun onQuickViewClose(productId: String) {
         }
 
-        override fun onShoppingCartClick(model: CellProductModel) {
+        override fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {
             dialog = addToShoppingCart(
                 model.product,
                 tagManager = tagManager,
@@ -215,10 +215,9 @@ class FavouriteProductsActivity :
                 )
             )
             tagManager.sendAddToCartFromFavourites(model.product)
-            tagManager.sendAdjustAddToCartEvent(isMarketPlace = model.product.isMarketPlace)
         }
 
-        override fun onShoppingCartQuantityClick(model: CellProductModel) {
+        override fun onShoppingCartQuantityClick(model: CellProductModel, auctionId: String?) {
             showQuantityPicker(model.product)
             tagManager.sendAddToCartFromFavourites(model.product)
         }

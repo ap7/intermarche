@@ -127,7 +127,6 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
@@ -179,7 +178,7 @@ class HomeViewModel(
     val remoteEditoDisposables = CompositeDisposable()
     val goToProspectus: MutableLiveData<Pair<UiHomeProspectus, Int>> =
         MutableLiveData<Pair<UiHomeProspectus, Int>>()
-    val onAddToShoppingCart: MutableLiveData<Pair<CellProductModel, Boolean>> =
+    val onAddToShoppingCart: MutableLiveData<Triple<CellProductModel, Boolean, String?>> =
         MutableLiveData()
     val onShowProductDetails: MutableLiveData<ProductItemViewModel> =
         MutableLiveData()
@@ -799,12 +798,12 @@ class HomeViewModel(
         goToShop.value = shopId
     }
 
-    override fun onShoppingCartClick(model: CellProductModel) {
-        onAddToShoppingCart.value = Pair(model, false)
+    override fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {
+        onAddToShoppingCart.value = Triple(model, false, auctionId)
     }
 
-    override fun onShoppingCartQuantityClick(model: CellProductModel) {
-        onAddToShoppingCart.value = Pair(model, true)
+    override fun onShoppingCartQuantityClick(model: CellProductModel, auctionId: String?) {
+        onAddToShoppingCart.value = Triple(model, true, auctionId)
     }
 
     override fun onAddToFavouriteListClick(product: Product) {

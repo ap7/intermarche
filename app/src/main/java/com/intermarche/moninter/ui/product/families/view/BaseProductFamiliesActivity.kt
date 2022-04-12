@@ -32,21 +32,22 @@ abstract class BaseProductFamiliesActivity(val layoutId: Int, type: Type) :
         product: Product,
         newQuantity: Int,
         oldQuantity: Int,
-        offerId: String?
+        offerId: String?,
+        auctionId: String?
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
-        tagManager.sendAddToCartECom(product, newQuantity, oldQuantity)
-        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity, product.isMarketPlace)
+        tagManager.tagAddToCart(product, newQuantity, oldQuantity, auctionId = auctionId)
     }
 
-    override fun showQuantityPicker(product: Product, offerId: String?) {
+    override fun showQuantityPicker(product: Product, offerId: String?, auctionId: String?) {
         QuantityPickerDialog.show(
             this,
             product,
             viewModel.shoppingCart.getShoppingCartItemQuantity(
                 productId = product.getIdProduct(offerId), offerId = offerId
             ),
-            offerId = offerId
+            offerId = offerId,
+            auctionId = auctionId
         )
     }
 

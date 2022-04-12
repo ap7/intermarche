@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.analytics.trackers.pixie.AddToCartPixie
 import com.intermarche.moninter.analytics.trackers.pixie.OrderPixieTag
 import com.intermarche.moninter.analytics.trackers.pixie.toProductOrderPixie
 import com.intermarche.moninter.core.currency
@@ -11,6 +12,8 @@ import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.safeGet
 import com.xandr.pixie.Pixie
@@ -21,6 +24,7 @@ import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.rx2.await
 import timber.log.Timber
 
 /***
@@ -45,6 +49,8 @@ class PixieTagManager(
         const val IDENTIFY_EVENT = "identify"
         const val ORDER_KEY = "order"
         const val ORDER_EVENT = "order_completed"
+        const val ADD_CART_EVENT = "add_cart"
+        const val CART_KEY = "cart"
     }
 
     @SuppressLint("CheckResult")
@@ -100,6 +106,36 @@ class PixieTagManager(
                 )
                 Timber.i("event $ORDER_EVENT $eventSent")
             }
+        }
+    }
+
+    @DelicateCoroutinesApi
+    fun sendAddToCart(product: Product, auctionId: String, quantity: Int) {
+        GlobalScope.launch(backgroundDispatcher) {
+            val pixieParams = PixieParams()
+
+            onlinePreferences.getAuthProfile()?.accountId?.let {
+                pixieParams.put(USER_ID_PARAM_KEY, it)
+            } ?: kotlin.run {
+                pixieParams.put(
+                    ANONYMOUS_USER_ID_PARAM_KEY,
+                    uniqueIdGenerator.observeAdvertisingInfo().onErrorReturn { "" }.await()
+                )
+            }
+            pixieParams.put(
+                CART_KEY,
+                gson.toJson(
+                    AddToCartPixie(
+                        price = product.price,
+                        quantity = quantity,
+                        productID = product.idProduit,
+                        currency = currency.currencyCode,
+                        auctionID = auctionId
+                    )
+                )
+            )
+            val eventSent = Pixie.fireEvent(ADD_CART_EVENT, pixieParams, context)
+            Timber.i("event $ADD_CART_EVENT $eventSent")
         }
     }
 }

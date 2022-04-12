@@ -67,11 +67,12 @@ open class RecommendationMainViewModel(
             showSimilarProducts = false,
             readOnly = isReplaceScope,
             listener = object : FavouriteProductsViewModel.ProductRegularListener {
-                override fun onShoppingCartClick(model: CellProductModel) {
+                override fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {
                 }
 
                 override fun onShoppingCartQuantityClick(
-                    model: CellProductModel
+                    model: CellProductModel,
+                    auctionId: String?
                 ) {
                 }
 

@@ -221,11 +221,11 @@ class ProductListViewManager(
     }
 
     override fun onShoppingCartClick(model: CellProductModel) {
-        callbacks?.onShoppingCartClick(model)
+        callbacks?.onShoppingCartClick(model, null)
     }
 
     override fun onShoppingCartQuantityClick(model: CellProductModel) {
-        callbacks?.onShoppingCartQuantityClick(model)
+        callbacks?.onShoppingCartQuantityClick(model, null)
     }
 
     override fun onLoadNext(nextPosition: Int) {

@@ -470,7 +470,6 @@ open class ProductDetailsViewModel(
     fun addToCart() {
         onAddToCart.value =
             AddToCartParams(product, currentOfferId, productNutrition = productDetails?.nutrition)
-        tagManager.sendAdjustAddToCartEvent(0, 1, product.isMarketPlace)
     }
 
     fun onSearch() {
@@ -663,7 +662,8 @@ open class ProductDetailsViewModel(
                             }
 
                             override fun onShoppingCartClick(
-                                model: CellProductModel
+                                model: CellProductModel,
+                                auctionId: String?
                             ) {
                                 sendAlternativeProductInteraction()
                                 onAddToCart.value =
@@ -671,7 +671,8 @@ open class ProductDetailsViewModel(
                             }
 
                             override fun onShoppingCartQuantityClick(
-                                model: CellProductModel
+                                model: CellProductModel,
+                                auctionId: String?
                             ) {
                                 sendAlternativeProductInteraction()
                                 onOpenQuantityPicker.value =

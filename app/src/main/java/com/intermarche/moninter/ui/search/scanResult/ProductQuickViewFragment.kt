@@ -294,7 +294,7 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
             Observer { params ->
                 (activity as? BaseActivity)?.let { context ->
                     params?.let {
-                        tagManager.sendAddToCartECom(
+                        tagManager.tagAddToCart(
                             it.product,
                             1,
                             0,

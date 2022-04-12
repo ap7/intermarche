@@ -1,10 +1,13 @@
 package com.intermarche.moninter.data.analytics
 
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.Account.OptOuts
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -26,6 +29,7 @@ class TagManagerTest {
     @Before
     fun setUp() {
         tagLooper = mock()
+        ItmSchedulers.initForTests()
         val onlinePreferences = mock<OnlinePreferences>()
         val userProfile = mock<UserProfile>()
         val partAccount = Account(
@@ -69,7 +73,12 @@ class TagManagerTest {
     @Test
     fun shouldSendTwoAdjustEvents() {
         // When
-        tagManager.sendAdjustAddToCartEvent(5, 7, false)
+        tagManager.tagAddToCart(
+            product = mock(), 7,
+            5,
+            TagManager.ADD_TO_CART_FROM.CLASSIC,
+            false
+        )
 
         // Then
         Mockito.verify(tagLooper, twice()).sendTag(any())
@@ -78,7 +87,13 @@ class TagManagerTest {
     @Test
     fun shouldNotSendAdjustEvents() {
         // When
-        tagManager.sendAdjustAddToCartEvent(2, 2, false)
+        tagManager.tagAddToCart(
+            product = mock(),
+            2,
+            2,
+            TagManager.ADD_TO_CART_FROM.CLASSIC,
+            false
+        )
 
         // Then
         Mockito.verify(tagLooper, never()).sendTag(any())
@@ -87,7 +102,13 @@ class TagManagerTest {
     @Test
     fun shouldSendOneAdjustEvent() {
         // When
-        tagManager.sendAdjustAddToCartEvent(isMarketPlace = false)
+        tagManager.tagAddToCart(
+            product = mock(),
+            3,
+            2,
+            TagManager.ADD_TO_CART_FROM.CLASSIC,
+            false
+        )
 
         // Then
         Mockito.verify(tagLooper, once()).sendTag(any())

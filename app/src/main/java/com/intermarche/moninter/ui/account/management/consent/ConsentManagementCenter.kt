@@ -44,11 +44,11 @@ private class UserConsentEventListener(private val onUserConsentChanged: () -> U
     EventListener() {
     private var hasUserConsentChanged: Boolean = false
 
-    override fun consentChanged(event: ConsentChangedEvent?) {
+    override fun consentChanged(event: ConsentChangedEvent) {
         hasUserConsentChanged = true
     }
 
-    override fun hideNotice(event: HideNoticeEvent?) {
+    override fun hideNotice(event: HideNoticeEvent) {
         if (hasUserConsentChanged) {
             onUserConsentChanged()
             hasUserConsentChanged = false

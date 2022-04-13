@@ -364,6 +364,7 @@ dependencies {
     testImplementation "org.threeten:threetenbp:$threetenbp_version"
     testImplementation "org.jetbrains.kotlinx:kotlinx-coroutines-test:$coroutine_version"
     testImplementation "app.cash.turbine:turbine:$turbine_version"
+    testImplementation "org.mockito.kotlin:mockito-kotlin:$mockito_kotlin_version"
 
     androidTestImplementation 'androidx.compose.ui:ui-test-junit4:1.0.1'
 

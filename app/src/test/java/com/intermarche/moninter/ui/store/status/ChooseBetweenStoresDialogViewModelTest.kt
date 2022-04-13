@@ -18,8 +18,8 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
-import org.mockito.Mockito.verifyZeroInteractions
 import org.mockito.junit.MockitoJUnitRunner
+import org.mockito.kotlin.verifyNoInteractions
 
 @RunWith(MockitoJUnitRunner::class)
 class ChooseBetweenStoresDialogViewModelTest {
@@ -57,7 +57,7 @@ class ChooseBetweenStoresDialogViewModelTest {
 
         // Then
         assertThat(viewModel.isValid.get()).isFalse()
-        verifyZeroInteractions(interactor)
+        verifyNoInteractions(interactor)
     }
 
     @Test

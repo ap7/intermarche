@@ -29,7 +29,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.verify
-import org.mockito.Mockito.verifyZeroInteractions
+import org.mockito.Mockito.verifyNoInteractions
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
@@ -76,7 +76,7 @@ class UserStoresManagerTest {
             .assertValueCount(1)
             .assertValueAt(0) { it === UserShouldChoose }
 
-        verifyZeroInteractions(storeRepository)
+        verifyNoInteractions(storeRepository)
     }
 
     @Test
@@ -93,7 +93,7 @@ class UserStoresManagerTest {
             .assertValueCount(1)
             .assertValueAt(0) { it is StorePresent && it.store == store }
 
-        verifyZeroInteractions(storeRepository)
+        verifyNoInteractions(storeRepository)
     }
 
     @Test
@@ -118,7 +118,7 @@ class UserStoresManagerTest {
             .assertValueCount(1)
             .assertValueAt(0) { it is StorePresent && it.store == store }
 
-        verifyZeroInteractions(storeRepository)
+        verifyNoInteractions(storeRepository)
     }
 
     @Test
@@ -147,7 +147,7 @@ class UserStoresManagerTest {
             .assertValueAt(0) { it is StorePresent && it.store == distantStore }
 
         verify(userLocalStoreRepository).saveLocalStore(eq(distantStore))
-        verifyZeroInteractions(accountService)
+        verifyNoInteractions(accountService)
     }
 
     @Test
@@ -242,7 +242,7 @@ class UserStoresManagerTest {
                 )
             }
         verify(userLocalStoreRepository, never()).saveLocalStore(any())
-        verifyZeroInteractions(accountService)
+        verifyNoInteractions(accountService)
     }
 
     @Test
@@ -403,7 +403,7 @@ class UserStoresManagerTest {
         val test = userStoreManager.saveStore(store).test()
 
         // Then
-        verifyZeroInteractions(accountService)
+        verifyNoInteractions(accountService)
         verify(userLocalStoreRepository).saveLocalStore(eq(store))
         test.assertComplete()
     }

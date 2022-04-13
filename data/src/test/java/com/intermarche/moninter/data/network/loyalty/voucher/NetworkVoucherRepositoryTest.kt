@@ -19,7 +19,7 @@ import org.junit.Test
 import org.mockito.Mockito.doReturn
 import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
-import org.mockito.Mockito.verifyZeroInteractions
+import org.mockito.Mockito.verifyNoInteractions
 
 class NetworkVoucherRepositoryTest {
 
@@ -242,7 +242,7 @@ class NetworkVoucherRepositoryTest {
             .assertNoErrors()
             .assertValueAt(0) { it.available.isEmpty() && it.loaded.isEmpty() }
 
-        verifyZeroInteractions(api)
+        verifyNoInteractions(api)
     }
 
     @Test

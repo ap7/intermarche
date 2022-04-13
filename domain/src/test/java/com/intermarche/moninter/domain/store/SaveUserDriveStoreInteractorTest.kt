@@ -16,7 +16,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.verify
-import org.mockito.Mockito.verifyZeroInteractions
+import org.mockito.Mockito.verifyNoInteractions
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
@@ -54,7 +54,7 @@ class SaveUserDriveStoreInteractorTest {
         test.assertComplete()
         verify(storesManager).saveStore(eq(Data.store))
         verify(cartSyncer, once()).notifyChange()
-        verifyZeroInteractions(storeRepository)
+        verifyNoInteractions(storeRepository)
     }
 
     @Test
@@ -72,7 +72,7 @@ class SaveUserDriveStoreInteractorTest {
             verify(cartSyncer, once()).notifyChange()
             verifyNoMoreInteractions()
         }
-        verifyZeroInteractions(storeRepository)
+        verifyNoInteractions(storeRepository)
     }
 
     @Test
@@ -90,7 +90,7 @@ class SaveUserDriveStoreInteractorTest {
             verify(cartSyncer, never()).notifyChange()
             verifyNoMoreInteractions()
         }
-        verifyZeroInteractions(storeRepository)
+        verifyNoInteractions(storeRepository)
     }
 
     @Test
@@ -104,7 +104,7 @@ class SaveUserDriveStoreInteractorTest {
 
         // Then
         test.assertError { it is PrivateStoreException }
-        verifyZeroInteractions(storeRepository)
+        verifyNoInteractions(storeRepository)
     }
 
     @Test
@@ -120,7 +120,7 @@ class SaveUserDriveStoreInteractorTest {
         // Then
         test.assertNoErrors()
         verify(storesManager).saveStore(eq(privateStore))
-        verifyZeroInteractions(storeRepository)
+        verifyNoInteractions(storeRepository)
     }
 
     @Test

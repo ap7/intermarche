@@ -51,7 +51,7 @@ import org.junit.runner.RunWith
 import org.mockito.BDDMockito
 import org.mockito.Mock
 import org.mockito.Mockito.verify
-import org.mockito.Mockito.verifyZeroInteractions
+import org.mockito.Mockito.verifyNoInteractions
 import org.mockito.junit.MockitoJUnitRunner
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZoneId
@@ -475,7 +475,7 @@ class LoyaltyViewModelTest {
 
         // Then
         assertThat(should).isFalse()
-        verifyZeroInteractions(userProfile)
+        verifyNoInteractions(userProfile)
     }
 
     @Test

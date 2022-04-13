@@ -75,9 +75,9 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.verify
-import org.mockito.Mockito.verifyZeroInteractions
 import org.mockito.Mockito.`when`
 import org.mockito.MockitoAnnotations
+import org.mockito.kotlin.verifyNoInteractions
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
@@ -517,7 +517,7 @@ class HomeViewModelTest {
             // Then
             .assertValue { loyaltyState -> loyaltyState.status == NO_LOYALTY }
             .assertNoErrors()
-        verifyZeroInteractions(getVouchersInteractor)
+        verifyNoInteractions(getVouchersInteractor)
     }
 
     @Test
@@ -529,7 +529,7 @@ class HomeViewModelTest {
             // Then
             .assertValue { loyaltyState -> loyaltyState.status == NOT_CONNECTED }
             .assertNoErrors()
-        verifyZeroInteractions(getVouchersInteractor)
+        verifyNoInteractions(getVouchersInteractor)
     }
 
     @Test

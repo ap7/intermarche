@@ -231,7 +231,7 @@ class MonInterApplication : BuildTypeApplication() {
     private fun addDidomiConsentListener() {
         val didomi = Didomi.getInstance()
         val singleChangeListener = object : EventListener() {
-            override fun consentChanged(event: ConsentChangedEvent?) {
+            override fun consentChanged(event: ConsentChangedEvent) {
                 super.consentChanged(event)
                 loadVendorsAndPurposes()
                 didomi.removeEventListener(this)

@@ -17,8 +17,8 @@ import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
-import org.mockito.Mockito.verifyZeroInteractions
 import org.mockito.junit.MockitoJUnitRunner
+import org.mockito.kotlin.verifyNoInteractions
 
 @RunWith(MockitoJUnitRunner::class)
 class EditCityViewModelTest {
@@ -118,7 +118,7 @@ class EditCityViewModelTest {
         assertThat(viewModel.error.get()).isEqualTo(0)
         assertThat(viewModel.isLoading.get()).isFalse()
 
-        verifyZeroInteractions(repository)
+        verifyNoInteractions(repository)
     }
 
     @Test

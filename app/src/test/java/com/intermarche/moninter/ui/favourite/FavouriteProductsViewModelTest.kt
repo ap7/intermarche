@@ -53,7 +53,7 @@ import org.mockito.ArgumentMatchers
 import org.mockito.BDDMockito.given
 import org.mockito.BDDMockito.isNull
 import org.mockito.BDDMockito.verify
-import org.mockito.BDDMockito.verifyZeroInteractions
+import org.mockito.BDDMockito.verifyNoInteractions
 import org.mockito.Mock
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
@@ -415,7 +415,7 @@ class FavouriteProductsViewModelTest {
         Shadows.shadowOf(Looper.getMainLooper()).idle()
 
         // Then
-        verifyZeroInteractions(usualProductsRepository)
+        verifyNoInteractions(usualProductsRepository)
         val emptyStateViewModel = viewModel.emptyStateViewModel.get()!!
         assertThat(emptyStateViewModel).isNotNull()
         assertThat(emptyStateViewModel.titleRes).isEqualTo(R.string.not_an_ecommerce_store)

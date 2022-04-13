@@ -37,7 +37,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.verify
-import org.mockito.Mockito.verifyZeroInteractions
+import org.mockito.Mockito.verifyNoInteractions
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -102,7 +102,7 @@ class ProductSearchAutocompleteViewModelTest {
 
         // Then
         assertThat(viewModel.suggestions).isEmpty()
-        verifyZeroInteractions(productSearchRepository)
+        verifyNoInteractions(productSearchRepository)
     }
 
     @Test
@@ -215,7 +215,7 @@ class ProductSearchAutocompleteViewModelTest {
         // Then
         assertThat(viewModel.suggestions).hasSize(0)
         assertThat(viewModel.isLoading.get()).isFalse()
-        verifyZeroInteractions(productSearchRepository)
+        verifyNoInteractions(productSearchRepository)
     }
 
     @Test

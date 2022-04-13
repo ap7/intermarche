@@ -23,7 +23,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.verify
-import org.mockito.Mockito.verifyZeroInteractions
+import org.mockito.Mockito.verifyNoInteractions
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
@@ -92,7 +92,7 @@ class NetworkShopRepositoryTest {
             .assertNoErrors()
             .assertComplete()
 
-        verifyZeroInteractions(api)
+        verifyNoInteractions(api)
     }
 
     @Test
@@ -166,7 +166,7 @@ class NetworkShopRepositoryTest {
         test.assertValue(data.domain.shop)
             .assertNoErrors()
             .assertComplete()
-        verifyZeroInteractions(api)
+        verifyNoInteractions(api)
     }
 
     @Test

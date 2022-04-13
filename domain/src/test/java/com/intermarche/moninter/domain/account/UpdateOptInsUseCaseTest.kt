@@ -14,7 +14,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.verify
-import org.mockito.Mockito.verifyZeroInteractions
+import org.mockito.Mockito.verifyNoInteractions
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
@@ -65,8 +65,8 @@ class UpdateOptInsUseCaseTest {
         test.assertComplete()
             .assertNoErrors()
 
-        verifyZeroInteractions(accountService)
-        verifyZeroInteractions(newsletterService)
+        verifyNoInteractions(accountService)
+        verifyNoInteractions(newsletterService)
     }
 
     @Test
@@ -113,7 +113,7 @@ class UpdateOptInsUseCaseTest {
                 it.optins?.emailItm == false
             }
         )
-        verifyZeroInteractions(newsletterService)
+        verifyNoInteractions(newsletterService)
     }
 
     @Test

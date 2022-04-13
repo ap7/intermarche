@@ -20,10 +20,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -285,14 +283,15 @@ fun CreateShoppingListView(
             primaryAction = { quickShoppingActions.invoke(QuickShoppingActions.CreateShoppingList) }
         )
     } else {
-        val resources = LocalContext.current.resources
         LazyColumn(modifier = Modifier.fillMaxSize()) {
             item {
                 Row(
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalAlignment = CenterVertically,
                     modifier = Modifier
                         .padding(12.dp)
-                        .clickable { quickShoppingActions.invoke(QuickShoppingActions.CreateShoppingList) }
+                        .clickable {
+                            quickShoppingActions.invoke(QuickShoppingActions.CreateShoppingList)
+                        }
                 ) {
                     Image(
                         painter = painterResource(id = R.drawable.ic_quick_shopping_add_list),
@@ -337,7 +336,7 @@ fun CreateShoppingListView(
                         )
                     }
                     Image(
-                        painter = painterResource(id = R.drawable.ic_small_arrow),
+                        painter = painterResource(id = R.drawable.chevron_right),
                         contentDescription = null,
                         modifier = Modifier.weight(1f)
                     )
@@ -357,7 +356,7 @@ fun QuickShoppingAddAll(
     Row(
         verticalAlignment = CenterVertically,
         modifier = Modifier
-            .background(color = ItmColors.white)
+            .background(color = white)
             .padding(8.dp)
     ) {
         Text(

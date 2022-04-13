@@ -45,7 +45,7 @@ class ComputeAvailableCouponsAmountInteractorTest {
 
         // Then
         assertThat(availableAmount).isEqualTo(0.0)
-        Mockito.verifyZeroInteractions(userProfile)
+        Mockito.verifyNoInteractions(userProfile)
     }
 
     @Test

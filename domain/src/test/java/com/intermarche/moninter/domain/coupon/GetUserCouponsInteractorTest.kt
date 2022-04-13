@@ -16,7 +16,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
-import org.mockito.Mockito.verifyZeroInteractions
+import org.mockito.Mockito.verifyNoInteractions
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
@@ -47,7 +47,7 @@ class GetUserCouponsInteractorTest {
 
         // Then
         test.assertError(IllegalStateException::class.java)
-        verifyZeroInteractions(couponRepository)
+        verifyNoInteractions(couponRepository)
     }
 
     @Test

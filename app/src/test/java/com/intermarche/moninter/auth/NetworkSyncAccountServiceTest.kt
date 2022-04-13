@@ -32,8 +32,8 @@ import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito
 import org.mockito.Mockito.verify
-import org.mockito.Mockito.verifyZeroInteractions
 import org.mockito.MockitoAnnotations
+import org.mockito.kotlin.verifyNoInteractions
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.LooperMode
@@ -255,8 +255,8 @@ class NetworkSyncAccountServiceTest {
         state.onNext(currentState)
 
         // Then
-        verifyZeroInteractions(accountService)
-        verifyZeroInteractions(storeApi)
+        verifyNoInteractions(accountService)
+        verifyNoInteractions(storeApi)
     }
 
     @Test
@@ -300,8 +300,8 @@ class NetworkSyncAccountServiceTest {
         state.onNext(currentState)
 
         // Then
-        verifyZeroInteractions(accountService)
-        verifyZeroInteractions(storeApi)
+        verifyNoInteractions(accountService)
+        verifyNoInteractions(storeApi)
     }
 
     @Test

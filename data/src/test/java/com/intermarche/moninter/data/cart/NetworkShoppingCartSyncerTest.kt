@@ -49,7 +49,7 @@ import org.mockito.ArgumentMatchers
 import org.mockito.Mock
 import org.mockito.Mockito.atMost
 import org.mockito.Mockito.verify
-import org.mockito.Mockito.verifyZeroInteractions
+import org.mockito.Mockito.verifyNoInteractions
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
@@ -651,8 +651,8 @@ class NetworkShoppingCartSyncerTest {
         Thread.sleep(200)
 
         // Then
-        verifyZeroInteractions(cartApi)
-        verifyZeroInteractions(shoppingCartRepository)
+        verifyNoInteractions(cartApi)
+        verifyNoInteractions(shoppingCartRepository)
     }
 
     @Test

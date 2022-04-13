@@ -13,7 +13,7 @@ import io.reactivex.Single
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
-import org.mockito.Mockito.verifyZeroInteractions
+import org.mockito.Mockito.verifyNoInteractions
 import org.mockito.junit.MockitoJUnitRunner
 import org.threeten.bp.ZonedDateTime
 
@@ -41,7 +41,7 @@ class GetUserDiscountCodesInteractorTest {
         // Then
         test.assertError(IllegalStateException::class.java)
 
-        verifyZeroInteractions(repository)
+        verifyNoInteractions(repository)
     }
 
     @Test

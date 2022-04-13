@@ -108,9 +108,10 @@ class InterMarcheOrderListFragment : BaseFragment() {
                 listener?.OrdersDislayed()
             }
         }
-        accountOrderViewModel.onGoToPromoClick.observe(viewLifecycleOwner, {
+        accountOrderViewModel.onGoToPromoClick.observe(viewLifecycleOwner) {
+            tagManager.tagGoToPromosFromEmptyOrderHistory()
             goTo(GalleriesActivity.createIntent(requireContext(), isFromUniverses = false))
-        })
+        }
     }
 
     override fun onAttach(context: Context) {

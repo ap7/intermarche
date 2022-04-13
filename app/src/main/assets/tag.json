@@ -3457,7 +3457,7 @@
     },
     {
       "name": "mon_compte_mes_avantages",
-      "technicalName": "AccountDiscountsMainFragment",
+      "technicalName": "AccountAdvantagesActivity",
       "value": {
         "type": "screen",
         "params": [
@@ -8140,7 +8140,7 @@
       }
     },
     {
-      "name": "Mobile Landing page",
+      "name": "Mobile Landing page consomieux",
       "technicalName": "MobileLandingActivity",
       "value": {
         "type": "screen",
@@ -8203,7 +8203,7 @@
           },
           {
             "key": "page_name",
-            "value": "mobile_landing_%mobile_landing_key%"
+            "value": "mobile_landing_consomieux"
           },
           {
             "key": "page_type",
@@ -11016,7 +11016,7 @@
       }
     },
     {
-      "name": "Mes_listes_memo_course",
+      "name": "mes_listes_memo_course",
       "technicalName": "GroceryMemoActivity",
       "value": {
         "type": "screen",
@@ -14572,15 +14572,39 @@
         "params": [
           {
             "key": "event_category",
-            "value": "engagement"
+            "value": "recherche produit"
           },
           {
             "key": "event_action",
-            "value": "producteur d'ici"
+            "value": "boutique producteurs d'ici"
           },
           {
             "key": "event_label",
-            "value": "decouvrir initiative"
+            "value": "%page_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_order_history_go_to_all_promo",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "compte"
+          },
+          {
+            "key": "event_action",
+            "value": "clic toutes mes promos"
+          },
+          {
+            "key": "event_label",
+            "value": "toutes mes promos"
           },
           {
             "key": "event_screen",

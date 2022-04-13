@@ -1558,6 +1558,13 @@ class TagManager(
         tagScreenView(SCREEN_ACCOUNT_PROFILE_MODIFICATION)
     }
 
+    @OptIn(DelicateCoroutinesApi::class)
+    fun tagGoToPromosFromEmptyOrderHistory() {
+        GlobalScope.launch(Dispatchers.IO) {
+            tagEvent(INTERACTION_ORDER_HISTORY_GO_TO_ALL_PROMO)
+        }
+    }
+
     fun sendSeeAllLocalProductClick(productId: String) {
         tagEvent(
             INTERACTION_LOCAL_PRODUCER,
@@ -1689,6 +1696,8 @@ class TagManager(
         private const val SCREEN_ACCOUNT_PROFILE = "screen_account_profile"
         private const val SCREEN_ACCOUNT_PROFILE_MODIFICATION =
             "screen_account_profile_modification"
+        private const val INTERACTION_ORDER_HISTORY_GO_TO_ALL_PROMO =
+            "interaction_order_history_go_to_all_promo"
     }
 
     enum class GALLERIES_FROM_CALLED {

@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.offers.CustomOffersUseCase
+import com.intermarche.moninter.domain.offers.toBenefit
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.loading
@@ -53,12 +54,14 @@ class CustomOfferProductsViewModel(
     }
 
     fun getCustomOffersData() {
-        customOffer.value?.let {
+        customOffer.value?.let { customOffer ->
             viewModelScope.launch(backgroundDispatcher) {
                 isOnlineStore.postValue(useCase.isOnlineStore())
-                val products = useCase.getCustomOfferProducts(it.offerId)
+                val products = useCase.getCustomOfferProducts(customOffer.offerId)
+                val overriddenBenefits = arrayListOf(customOffer.data.discount.toBenefit())
                 products.getOrNull()?.map {
-                    it.toCellModel(resources = resources, locale = countryLocale)
+                    it.copy(benefits = overriddenBenefits)
+                        .toCellModel(resources = resources, locale = countryLocale)
                 }?.let {
                     _customOfferProducts.value = it.toState()
                 } ?: kotlin.run {

@@ -36,6 +36,7 @@ val cellProductFixtureEmpty = CellProductModelV2(
     isUserConnected = false,
     quantity = 0,
     price = null,
+    customOffer = false
 
     // TODO 20220105 : these fields will be required
     // localProducerPictoUrl = null,

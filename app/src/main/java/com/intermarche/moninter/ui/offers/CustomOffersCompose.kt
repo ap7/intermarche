@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.offers
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -40,8 +41,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey50
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.orange500
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.red500
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.shadeBlack90
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
@@ -53,7 +52,6 @@ import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
 
 const val DashStrokeOffset = 10f
-const val DaysOffersThreshold = 10
 
 @Composable
 fun CustomOffersScreen(
@@ -68,6 +66,7 @@ fun CustomOffersScreen(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun CustomOffersList(
     offers: CustomOffersUIData,
@@ -79,7 +78,7 @@ fun CustomOffersList(
                 .fillMaxSize()
                 .background(grey50)
         ) {
-            item {
+            stickyHeader {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -259,20 +258,19 @@ fun CustomOfferCell(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier.padding(top = 4.dp)
                     ) {
+                        val colorInfos = offer.getRemainingDaysUIInfos()
                         Image(
-                            painter = painterResource(id = R.drawable.ic_offers_expiration),
+                            painter = painterResource(id = colorInfos.second),
                             contentDescription = null,
-                            modifier = Modifier
-                                .size(16.dp)
+                            modifier = Modifier.size(16.dp)
                         )
-                        val daysRemaining = offer.daysRemaining
                         Text(
                             text = quantityStringResource(
                                 id = R.plurals.custom_offers_days_remaining,
-                                daysRemaining.toInt(),
-                                daysRemaining
+                                offer.daysRemaining.toInt(),
+                                offer.daysRemaining
                             ),
-                            color = if (daysRemaining < DaysOffersThreshold) orange500 else grey900,
+                            color = colorInfos.first,
                             fontFamily = opensansFont,
                             fontWeight = FontWeight.Normal,
                             fontSize = 13.sp,

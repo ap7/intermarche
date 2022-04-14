@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.offers
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -60,6 +61,7 @@ fun CustomOffersProductsScreen(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun CustomOffersProductsList(
     offer: CustomOfferUIData?,
@@ -70,7 +72,7 @@ fun CustomOffersProductsList(
 ) {
     LazyColumn {
         offer?.let {
-            item {
+            stickyHeader {
                 CustomOfferDetail(it, listenerActions)
             }
         }
@@ -79,7 +81,8 @@ fun CustomOffersProductsList(
                 cellModel = product,
                 isUserConnected = allowShoppingList,
                 listener = listenerCell,
-                cartRendering = CellProductCartRendering.NONE
+                cartRendering = CellProductCartRendering.NONE,
+                customOffer = true
             )
             Divider(color = ItmColors.grey50)
         }
@@ -103,8 +106,9 @@ fun CustomOfferDetail(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.weight(1f)
                 ) {
+                    val colorInfos = offer.getRemainingDaysUIInfos()
                     Image(
-                        painter = painterResource(id = R.drawable.ic_offers_expiration),
+                        painter = painterResource(id = colorInfos.second),
                         contentDescription = null,
                         modifier = Modifier.size(16.dp)
                     )
@@ -114,9 +118,9 @@ fun CustomOfferDetail(
                             offer.daysRemaining.toInt(),
                             offer.daysRemaining
                         ),
-                        color = ItmColors.orange500,
+                        color = colorInfos.first,
                         fontFamily = opensansFont,
-                        fontWeight = FontWeight.Normal,
+                        fontWeight = FontWeight.SemiBold,
                         fontSize = 13.sp,
                         modifier = Modifier.padding(start = 8.dp)
                     )
@@ -136,7 +140,7 @@ fun CustomOfferDetail(
                             offer.offersRemaining
                         ),
                         fontFamily = opensansFont,
-                        fontWeight = FontWeight.Normal,
+                        fontWeight = FontWeight.SemiBold,
                         fontSize = 13.sp,
                         modifier = Modifier.padding(start = 8.dp)
                     )
@@ -151,14 +155,14 @@ fun CustomOfferDetail(
                     .clickable { listener.invoke(CustomOfferProductsAction.SeeCGU) }
             ) {
                 Image(
-                    painter = painterResource(id = R.drawable.ic_question),
+                    painter = painterResource(id = R.drawable.ic_offers_question_cgu),
                     contentDescription = null,
                     modifier = Modifier.size(16.dp)
                 )
                 Text(
                     text = stringResource(id = R.string.custom_offers_offers_cgu),
                     fontFamily = opensansFont,
-                    fontWeight = FontWeight.Normal,
+                    fontWeight = FontWeight.SemiBold,
                     fontSize = 13.sp,
                     modifier = Modifier.padding(start = 8.dp)
                 )

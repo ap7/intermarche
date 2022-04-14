@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.offers
 
 import android.os.Parcelable
+import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -15,6 +16,7 @@ import com.intermarche.moninter.domain.offers.CustomOfferUnit
 import com.intermarche.moninter.domain.offers.CustomOffersUseCase
 import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.ui.toState
 import com.intermarche.moninter.utils.PriceFormatter
@@ -28,6 +30,8 @@ import kotlinx.coroutines.rx2.await
 import org.threeten.bp.Period
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
+
+const val DaysOffersThreshold = 10
 
 class CustomOffersViewModelFactory(
     private val useCase: CustomOffersUseCase,
@@ -97,7 +101,8 @@ class CustomOffersViewModel(
             offer.numberOfRemainingOffers,
             offer.products.size,
             offer.offerId,
-            offer.favorite
+            offer.favorite,
+            offer
         )
     }
 
@@ -176,5 +181,14 @@ data class CustomOfferUIData(
     val offersRemaining: Long,
     val totalProducts: Int,
     val offerId: String,
-    val favorite: Boolean
+    val favorite: Boolean,
+    val data: CustomOffer
 ) : Parcelable
+
+fun CustomOfferUIData.getRemainingDaysUIInfos(): Pair<Color, Int> {
+    val expiresSoon = daysRemaining < DaysOffersThreshold
+    val color = if (expiresSoon) ItmColors.orange500 else ItmColors.conifer500
+    val icon = if (expiresSoon) R.drawable.ic_time_orange
+    else R.drawable.ic_time_green
+    return Pair(color, icon)
+}

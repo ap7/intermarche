@@ -154,7 +154,8 @@ fun CellProduct(
     listener: (CellProductActions, CellProductModel) -> Unit,
     listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf(),
     cartRendering: CellProductCartRendering = CellProductCartRendering.CART,
-    showPromos: Boolean = true
+    showPromos: Boolean = true,
+    customOffer: Boolean = false
 ) {
     CellProduct(
         cellModel = cellModel.product.toCellProductModelV2(
@@ -162,7 +163,8 @@ fun CellProduct(
             quantityLabel = cellModel.quantityLabel,
             quantity = cellModel.quantity,
             isUserConnected = isUserConnected,
-            strikeThroughPrice = cellModel.priceOrigin?.toString()
+            strikeThroughPrice = cellModel.priceOrigin?.toString(),
+            customOffer = customOffer
         ),
         listener = { action, _ -> listener(action, cellModel) },
         listActionsOverflow = listActionsOverflow
@@ -191,7 +193,8 @@ fun Product.toCellProductModelV2(
     quantityLabel: String,
     quantity: Int,
     strikeThroughPrice: String?,
-    isUserConnected: Boolean = false
+    isUserConnected: Boolean = false,
+    customOffer: Boolean = false
 ): CellProductModelV2 {
     return CellProductModelV2(
         renderingMode = cartRendering,
@@ -218,7 +221,8 @@ fun Product.toCellProductModelV2(
             price = PriceFormatter.format(price = price),
             strikeThroughPrice = strikeThroughPrice,
             pricePerUnit = toPricePerUnitLabel(countryLocale)
-        )
+        ),
+        customOffer = customOffer
     )
 }
 
@@ -243,6 +247,7 @@ data class CellProductModelV2(
     val quantity: Int,
 
     val price: ProductPriceModel?,
+    val customOffer: Boolean
 )
 
 data class ProductPriceModel(
@@ -524,6 +529,16 @@ fun CreateBasicProductInfos(
         ) {
             // PRODUCT BENEFITS
             CreateBenefits(cellModel.benefit)
+        }
+        if (cellModel.customOffer) {
+            Text(
+                text = stringResource(R.string.advantages_custom_offer_subtext),
+                color = grey900,
+                fontFamily = opensansFont,
+                fontWeight = FontWeight.Normal,
+                fontSize = 10.sp
+            )
+            Spacer(modifier = Modifier.height(12.dp))
         }
     }
 }
@@ -1020,8 +1035,7 @@ fun shouldDisplayHistory(cartRendering: CellProductCartRendering): Boolean {
 }
 
 fun CellProductModelV2.shouldDisplayPrice(): Boolean {
-    val renderingModeValid = renderingMode != CellProductCartRendering.NONE &&
-        renderingMode != CellProductCartRendering.ALTERNATIVES_HISTORY
+    val renderingModeValid = renderingMode != CellProductCartRendering.ALTERNATIVES_HISTORY
     return isAvailable && renderingModeValid && price != null
 }
 

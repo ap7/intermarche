@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.offers
 
 import android.os.Parcelable
 import androidx.compose.ui.graphics.Color
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -60,6 +61,8 @@ class CustomOffersViewModel(
 
     private val rawOffers = ArrayList<CustomOffer>()
 
+    val favouriteWordingFeedback = MutableLiveData<Int>()
+
     init {
         getCustomOffersData()
     }
@@ -84,7 +87,11 @@ class CustomOffersViewModel(
                             createUIDataFromOffer(offer)
                         }
                     }.getOrDefault(emptyList())
-                    _customOffers.value = CustomOffersUIData(onlineStore, listOffers).toState()
+                    _customOffers.value = CustomOffersUIData(
+                        onlineStore,
+                        listOffers,
+                        listOffers.filter { it.favorite }
+                    ).toState()
                 }
             }
         }
@@ -142,7 +149,13 @@ class CustomOffersViewModel(
                 val favResult = useCase.handleFavoriteOffer(it)
                 if (favResult.isSuccess) {
                     refreshFavoriteStatus(offer)
+                    if (offer.favorite) {
+                        favouriteWordingFeedback.postValue(R.string.custom_offers_unfav)
+                    } else {
+                        favouriteWordingFeedback.postValue(R.string.custom_offers_fav)
+                    }
                 } else {
+                    favouriteWordingFeedback.postValue(R.string.custom_offers_fav_error)
                     Timber.e("Failure to switch fav status")
                 }
             }
@@ -159,7 +172,11 @@ class CustomOffersViewModel(
                 }
                 val refreshedOffers = rawOffers.map { createUIDataFromOffer(it) }
                 _customOffers.value =
-                    CustomOffersUIData(uiData.data.onlineStore, refreshedOffers).toState()
+                    CustomOffersUIData(
+                        uiData.data.onlineStore,
+                        refreshedOffers,
+                        refreshedOffers.filter { it.favorite }
+                    ).toState()
             }
         }
     }
@@ -167,7 +184,8 @@ class CustomOffersViewModel(
 
 data class CustomOffersUIData(
     val onlineStore: Boolean = false,
-    val listOffers: List<CustomOfferUIData> = emptyList()
+    val listOffers: List<CustomOfferUIData> = emptyList(),
+    val listOffersFav: List<CustomOfferUIData> = emptyList()
 )
 
 @Parcelize

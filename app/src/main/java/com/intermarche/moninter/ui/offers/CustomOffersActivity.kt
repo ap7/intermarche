@@ -11,6 +11,7 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -57,6 +58,9 @@ class CustomOffersActivity :
             MonInterTheme {
                 CustomOffersScreen(viewModel, listenerCustomOffers)
             }
+        }
+        viewModel.favouriteWordingFeedback.observe(this) {
+            displaySnackbar(getString(it))
         }
     }
 

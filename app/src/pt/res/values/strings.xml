@@ -557,6 +557,8 @@
         <item quantity="one">T_%d code de réduction à dépenser</item>
         <item quantity="other">T_%d codes de réduction à dépenser</item>
     </plurals>
+  <string name="custom_offers_tab_all">T_Toutes les offres (%1$s)</string>
+  <string name="custom_offers_tab_fav">T_Mes coups de coeur (%1$s)</string>
     <string name="advantages_tiles_custom_offers_none">T_Mes offres personnalisées</string>
     <plurals name="advantages_tiles_custom_offers">
         <item quantity="one">T_%d offre personnalisée</item>
@@ -571,6 +573,9 @@
     <string name="advantages_explanation_text5">T_Des offres personnalisées rien que pour vous</string>
     <string name="advantages_explanation_cta">T_Voir mes avantages carte</string>
     <string name="advantages_current_store">T_Dans le magasin sélectionné</string>
+  <string name="custom_offers_fav_error">_Une erreur est survenue, veuillez réessayer</string>
+  <string name="custom_offers_fav">T_L\'offre a bien été ajoutée à vos coups de coeur.</string>
+  <string name="custom_offers_unfav">T_L\'offre a bien été retirée de vos coups de coeur.</string>
 
   <plurals name="custom_offers_days_remaining">
     <item quantity="one">T_%d jour restant</item>

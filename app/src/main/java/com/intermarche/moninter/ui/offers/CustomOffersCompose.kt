@@ -22,9 +22,14 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
 import androidx.compose.material.ExperimentalMaterialApi
+import androidx.compose.material.TabRow
+import androidx.compose.material.TabRowDefaults
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.PathEffect
@@ -37,6 +42,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
+import com.google.accompanist.pager.ExperimentalPagerApi
+import com.google.accompanist.pager.HorizontalPager
+import com.google.accompanist.pager.pagerTabIndicatorOffset
+import com.google.accompanist.pager.rememberPagerState
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.State
@@ -44,12 +53,15 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey50
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.red500
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.shadeBlack90
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
+import com.intermarche.moninter.ui.designsystem.foundations.ItmTab
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
+import kotlinx.coroutines.launch
 
 const val DashStrokeOffset = 10f
 
@@ -61,8 +73,67 @@ fun CustomOffersScreen(
     val customOffersState = viewModel.customOffers.collectAsState()
 
     when (val uiState = customOffersState.value) {
-        is State.Success -> CustomOffersList(uiState.data, listenerCustomOffers)
+        is State.Success -> CustomOffersPager(uiState.data, listenerCustomOffers)
         else -> Loader()
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class, ExperimentalPagerApi::class)
+@Composable
+fun CustomOffersPager(
+    offers: CustomOffersUIData,
+    listenerCustomOffers: (action: CustomOffersAction) -> Unit
+) {
+    val pages = arrayListOf(
+        stringResource(id = R.string.custom_offers_tab_all, offers.listOffers.size),
+        stringResource(id = R.string.custom_offers_tab_fav, offers.listOffersFav.size)
+    )
+
+    val scope = rememberCoroutineScope()
+    val pagerState = rememberPagerState()
+
+    LaunchedEffect(pagerState) {
+        snapshotFlow { pagerState.currentPage }.collect { page ->
+            // Future tracking goes here
+        }
+    }
+    Column {
+        TabRow(
+            selectedTabIndex = pagerState.currentPage,
+            backgroundColor = white,
+            contentColor = red500,
+            indicator = { tabPositions ->
+                TabRowDefaults.Indicator(
+                    Modifier.pagerTabIndicatorOffset(pagerState, tabPositions)
+                )
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            pages.forEachIndexed { index, title ->
+                ItmTab(
+                    text = title,
+                    selected = pagerState.currentPage == index,
+                    onClick = {
+                        scope.launch {
+                            pagerState.animateScrollToPage(index)
+                        }
+                    },
+                )
+            }
+        }
+        HorizontalPager(
+            count = pages.size,
+            state = pagerState
+        ) { page ->
+            when (page) {
+                0 -> {
+                    CustomOffersList(offers, listenerCustomOffers)
+                }
+                1 -> {
+                    CustomOffersFavoriteList(offers, listenerCustomOffers)
+                }
+            }
+        }
     }
 }
 
@@ -79,21 +150,7 @@ fun CustomOffersList(
                 .background(grey50)
         ) {
             stickyHeader {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(white)
-                        .padding(vertical = 8.dp)
-                ) {
-                    Text(
-                        text = stringResource(R.string.custom_offers_store_warning),
-                        fontFamily = opensansFont,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 12.sp,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
+                HeaderCustomOffer()
             }
             items(offers.listOffers) { item ->
                 CustomOfferCell(item, listenerCustomOffers)
@@ -113,6 +170,44 @@ fun CustomOffersList(
                 )
             )
         }
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun CustomOffersFavoriteList(
+    offers: CustomOffersUIData,
+    listenerCustomOffers: (action: CustomOffersAction) -> Unit
+) {
+    if (offers.listOffers.isNotEmpty()) {
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(grey50)
+        ) {
+            stickyHeader {
+                HeaderCustomOffer()
+            }
+            items(offers.listOffersFav) { item ->
+                CustomOfferCell(item, listenerCustomOffers)
+            }
+        }
+    }
+}
+
+@Composable
+fun HeaderCustomOffer() {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(white)
+            .padding(vertical = 8.dp)
+    ) {
+        TextContentSB(
+            label = stringResource(R.string.custom_offers_store_warning),
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth()
+        )
     }
 }
 

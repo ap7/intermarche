@@ -583,6 +583,8 @@
     </plurals>
     <string name="advantages_tiles_custom_offers_none">Mes offres personnalisées</string>
     <string name="advantages_custom_offer_startup_message">Offre valable sur présentation de la carte de fidélité</string>
+    <string name="custom_offers_tab_all">Toutes les offres (%1$s)</string>
+    <string name="custom_offers_tab_fav">Mes coups de coeur (%1$s)</string>
     <string name="advantages_custom_offer_subtext">Offre personnalisée</string>
     <plurals name="advantages_tiles_custom_offers">
         <item quantity="one">%d offre personnalisée</item>
@@ -611,6 +613,10 @@
     <string name="advantages_discount_visit_regular">Encore %1$s ou %2$s, pour bénéficier de %3$s</string>
     <string name="advantages_discount_visit_full">Félicitations, vous bénéficiez de %1$s jusqu’à la fin du mois.</string>
 
+
+    <string name="custom_offers_fav_error">Une erreur est survenue, veuillez réessayer</string>
+    <string name="custom_offers_fav">L\'offre a bien été ajoutée à vos coups de coeur.</string>
+    <string name="custom_offers_unfav">L\'offre a bien été retirée de vos coups de coeur.</string>
 
     <string name="custom_offers_store_warning">Uniquement en magasin avec la carte de fidélité</string>
     <string name="custom_offers_title">Mes offres personnalisées</string>

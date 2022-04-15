@@ -10,6 +10,7 @@ import com.intermarche.moninter.databinding.GenericActivityNocartComposeBinding
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
+import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
@@ -65,13 +66,24 @@ class CustomOfferProductsActivity :
         return super.onOptionsItemSelected(item)
     }
 
-    private val listenerCell: (CellProductActions, CellProductModel) -> Unit = { _, _ -> }
+    private val listenerCell: (CellProductActions, CellProductModel) -> Unit =
+        { action, cellProductModel ->
+            when (action) {
+                CellProductActions.SHOPPING_LIST -> {
+                    addToShoppingCartList(cellProductModel.product)
+                }
+                else -> {
+                    // Future US implementation for cell product click
+                }
+            }
+        }
 
     private val listenerActions: (CustomOfferProductsAction) -> Unit = { action ->
         when (action) {
             CustomOfferProductsAction.SeeCGU -> {
                 goTo(LoyaltyTosActivity.createIntent(this, true))
             }
+            CustomOfferProductsAction.Retry -> viewModel.getCustomOffersData(true)
         }
     }
 }

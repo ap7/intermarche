@@ -32,6 +32,7 @@ import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
+import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
 import com.intermarche.moninter.ui.product.productcell.CellProduct
@@ -56,6 +57,10 @@ fun CustomOffersProductsScreen(
             allowShoppingList.value,
             listenerActions,
             listenerCell
+        )
+        is State.Error -> ErrorState(
+            onClickPrimaryAction = { listenerActions.invoke(CustomOfferProductsAction.Retry) },
+            throwable = productList.throwable
         )
         else -> Loader()
     }
@@ -173,4 +178,5 @@ fun CustomOfferDetail(
 
 sealed class CustomOfferProductsAction {
     object SeeCGU : CustomOfferProductsAction()
+    object Retry : CustomOfferProductsAction()
 }

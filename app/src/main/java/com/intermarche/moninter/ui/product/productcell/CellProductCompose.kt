@@ -614,7 +614,7 @@ private fun BrandAndLabel(
 
 @Composable
 fun CreatePictos(pictogramUrl: String?, isAvailable: Boolean) {
-    val colorFilter = if (isAvailable) ColorFilter.colorMatrix(grayScaleMatrix) else null
+    val colorFilter = if (!isAvailable) ColorFilter.colorMatrix(grayScaleMatrix) else null
     pictogramUrl?.let {
         val modifierPicto = Modifier
             .width(32.dp)

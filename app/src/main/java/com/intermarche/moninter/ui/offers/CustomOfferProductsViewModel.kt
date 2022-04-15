@@ -53,7 +53,10 @@ class CustomOfferProductsViewModel(
         compositeDisposable.clear()
     }
 
-    fun getCustomOffersData() {
+    fun getCustomOffersData(displayLoading: Boolean = false) {
+        if (displayLoading) {
+            _customOfferProducts.value = loading()
+        }
         customOffer.value?.let { customOffer ->
             viewModelScope.launch(backgroundDispatcher) {
                 isOnlineStore.postValue(useCase.isOnlineStore())

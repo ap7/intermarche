@@ -118,13 +118,14 @@ class CustomOffersViewModel(
     }
 
     private fun getDiscountUnit(discount: CustomOfferDiscount): Pair<String, Int> {
+        val prefix = if (discount.minimumNumberProduct > 1) "-" else ""
         return when (discount.unit) {
             CustomOfferUnit.PERCENTAGE -> Pair(
-                discount.value.toInt().toString(),
+                prefix + discount.value.toInt().toString(),
                 R.string.custom_offers_discount_value_percentage
             )
             CustomOfferUnit.CURRENCY -> Pair(
-                PriceFormatter.format(price = discount.value),
+                prefix + PriceFormatter.format(price = discount.value),
                 R.string.custom_offers_discount_value_currency
             )
         }
@@ -204,7 +205,7 @@ data class CustomOfferUIData(
 ) : Parcelable
 
 fun CustomOfferUIData.getRemainingDaysUIInfos(): Pair<Color, Int> {
-    val expiresSoon = daysRemaining < DaysOffersThreshold
+    val expiresSoon = daysRemaining <= DaysOffersThreshold
     val color = if (expiresSoon) ItmColors.orange500 else ItmColors.conifer500
     val icon = if (expiresSoon) R.drawable.ic_time_orange
     else R.drawable.ic_time_green

@@ -17,6 +17,7 @@ import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.domain.product.Vendeur
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.mkpSellerInfo.MkpSellerInfoActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.AskToCancelMkpOrder
 import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.AskToMakeTheSameOrderAgain
@@ -103,6 +104,9 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
 
                 is TypeEventMKPOrderDetail.ShareInvoiceFile -> {
                     openPdfFile(event.uri)
+                }
+                is TypeEventMKPOrderDetail.NavigateToSellerInfo -> {
+                    goTo(MkpSellerInfoActivity.createIntent(this, event.seller))
                 }
             }
         }

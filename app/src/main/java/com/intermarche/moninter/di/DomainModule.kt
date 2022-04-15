@@ -83,6 +83,8 @@ import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilteringRules
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
+import com.intermarche.moninter.domain.mkpSellerInfo.GetMkpSellerInfoUseCase
+import com.intermarche.moninter.domain.mkpSellerInfo.MkpSellerInfoRepository
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingRepository
 import com.intermarche.moninter.domain.offers.CustomOffersRepository
 import com.intermarche.moninter.domain.offers.CustomOffersUseCase
@@ -922,4 +924,11 @@ class DomainModule {
         repository = repository,
         userProfile = userProfile
     )
+
+    @Provides
+    fun provideGetMkpSellerInfoUseCase(
+        repository: MkpSellerInfoRepository
+    ): GetMkpSellerInfoUseCase {
+        return GetMkpSellerInfoUseCase(repository)
+    }
 }

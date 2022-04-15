@@ -86,6 +86,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilteringRules
+import com.intermarche.moninter.domain.mkpSellerInfo.GetMkpSellerInfoUseCase
 import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.domain.offers.CustomOffersUseCase
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
@@ -206,6 +207,7 @@ import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewMod
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModelFactory
 import com.intermarche.moninter.ui.home.v2.HomeUniversesViewModel
+import com.intermarche.moninter.ui.mkpSellerInfo.MkpSellerInfoViewModelFactory
 import com.intermarche.moninter.ui.mobileLanding.MobileLandingViewModelFactory
 import com.intermarche.moninter.ui.notification.NotificationCenterViewModelFactory
 import com.intermarche.moninter.ui.offers.CustomOfferProductsViewModelFactory
@@ -1923,5 +1925,12 @@ class AppModule(private val application: Application) {
         mkpSellerContactUseCases: MkpSellerContactUseCases
     ) = MkpSellerContactFormViewModelFactory(
         mkpSellerContactUseCases = mkpSellerContactUseCases
+    )
+
+    @Provides
+    fun provideGetMkpSellerInfoViewModelFactory(
+        mkpSellerInfoUseCase: GetMkpSellerInfoUseCase
+    ) = MkpSellerInfoViewModelFactory(
+        getMkpSellerInfoUseCase = mkpSellerInfoUseCase
     )
 }

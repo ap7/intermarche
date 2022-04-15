@@ -139,6 +139,8 @@ import com.intermarche.moninter.data.scan.ScanInnitFeedbackRepositoryImp
 import com.intermarche.moninter.data.search.LocalUserQueryRepository
 import com.intermarche.moninter.data.search.SuggestionsConfigRepositoryImpl
 import com.intermarche.moninter.data.search.UserQueryDao
+import com.intermarche.moninter.data.sellerpage.MkpSellerInfoApi
+import com.intermarche.moninter.data.sellerpage.MkpSellerRepositoryImpl
 import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.data.wording.WordingRepositoryImp
 import com.intermarche.moninter.domain.LocalPreferences
@@ -178,6 +180,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilter
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
+import com.intermarche.moninter.domain.mkpSellerInfo.MkpSellerInfoRepository
 import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.domain.offers.CustomOffersRepository
 import com.intermarche.moninter.domain.onboarding.OnboardingRepository
@@ -1398,5 +1401,13 @@ class DataModule {
         return MkpSellerContactRepositoryImpl(
             mkpSellerContactApi
         )
+    }
+
+    @Provides
+    @Singleton
+    fun provideMkpSellerInfoRepository(
+        mkpSellerInfoApi: MkpSellerInfoApi
+    ): MkpSellerInfoRepository {
+        return MkpSellerRepositoryImpl(mkpSellerInfoApi)
     }
 }

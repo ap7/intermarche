@@ -42,6 +42,7 @@ class AccountConsoMieuxActivity :
         injector.appComponent().inject(this)
         bindings.model = viewModel
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        toolbar?.setNavigationOnClickListener { finish() }
 
         viewModel.redirectionLiveData.observe(
             this,

@@ -27,6 +27,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.order.ORDER_STATUS.PENDING
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.Vendeur
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.ObservableString
@@ -176,6 +177,15 @@ class MKPOrderDetailViewModel(
         )
     }
 
+    fun openSellerMkpInfo() {
+        _onEvent.value = TypeEventMKPOrderDetail.NavigateToSellerInfo(
+            Vendeur(
+                id = order.seller.id,
+                name = order.seller.name,
+            )
+        )
+    }
+
     fun makeTheSameOrderAgain() {
         _onEvent.value = TypeEventMKPOrderDetail.AskToMakeTheSameOrderAgain
     }
@@ -289,6 +299,7 @@ sealed class TypeEventMKPOrderDetail {
 
     object DownloadInvoiceError : TypeEventMKPOrderDetail()
     data class ShareInvoiceFile(val uri: Uri) : TypeEventMKPOrderDetail()
+    data class NavigateToSellerInfo(val seller: Vendeur) : TypeEventMKPOrderDetail()
 }
 
 data class ProductDisplayForRecyclerViewMkp(

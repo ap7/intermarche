@@ -147,8 +147,8 @@ data class Delivery(
 data class Vendeur(
     val id: String? = null,
     val name: String? = "",
-    @SerializedName("rating") val ratings: Ratings?,
-    @SerializedName("url") val detailSeller: String?
+    @SerializedName("rating") val ratings: Ratings? = null,
+    @SerializedName("url") val detailSeller: String? = null
 ) : Parcelable
 
 @Parcelize

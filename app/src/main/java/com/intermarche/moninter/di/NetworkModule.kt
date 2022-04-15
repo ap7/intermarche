@@ -49,6 +49,7 @@ import com.intermarche.moninter.data.network.versionstatus.VersionStatusApi
 import com.intermarche.moninter.data.payment.PaymentApi
 import com.intermarche.moninter.data.retailmedia.XanderApi
 import com.intermarche.moninter.data.retailmedia.XanderCookieJar
+import com.intermarche.moninter.data.sellerpage.MkpSellerInfoApi
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.dmp.DmpRepository
@@ -702,5 +703,19 @@ class NetworkModule {
             .build()
         return buildRetrofit(okHttpClient, urlEnvConfig.xanderApiBaseUrl, gsonConverterFactory)
             .create(XanderApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideMkpSellerApi(
+        okHttpClient: OkHttpClient,
+        urlEnvConfig: UrlEnvConfig,
+        gsonConverterFactory: GsonConverterFactory
+    ): MkpSellerInfoApi {
+        return buildRetrofit(
+            okHttpClient,
+            urlEnvConfig.mkpSellerBaseUrl,
+            gsonConverterFactory = gsonConverterFactory
+        ).create(MkpSellerInfoApi::class.java)
     }
 }

@@ -38,7 +38,8 @@ class UrlEnvConfig private constructor(
     val gasStationBaseUrl: String,
     val dmpBaseUrl: String = "https://wamfactory.solution.weborama.fr",
     val prospectusWsApi: String,
-    val xanderApiBaseUrl: String
+    val xanderApiBaseUrl: String,
+    val mkpSellerBaseUrl: String
 ) {
 
     companion object {
@@ -226,7 +227,8 @@ class UrlEnvConfig private constructor(
             appVersionBaseUrl = baseUrl,
             gasStationBaseUrl = baseUrl + gasStationPath,
             prospectusWsApi = baseUrl,
-            xanderApiBaseUrl = "https://mediation.adnxs.com/"
+            xanderApiBaseUrl = "https://mediation.adnxs.com/",
+            mkpSellerBaseUrl = baseUrl
         )
     }
 }

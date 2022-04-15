@@ -2122,7 +2122,7 @@ déjà associé à mon compte</string>
     <plurals name="stock_changed_dialog_message">
         <item quantity="one">La quantité du produit ci dessous ont été mis à jour en fonction du stock disponible dans votre magasin</item>
         <item quantity="other">Les quantités des produits ci dessous ont été mis à jour en fonction des stocks disponibles dans votre magasin</item>
-</plurals>
+    </plurals>
     <string name="stock_changed_dialog_button">@string/ok</string>
 
     <!--Notification center-->
@@ -2758,6 +2758,12 @@ déjà associé à mon compte</string>
     <string name="order_mkp_contact_seller_back_pressed_error_dialog_message_positive_button">Quitter</string>
     <string name="order_mkp_contact_seller_back_pressed_error_dialog_message_negative_button">Terminer le message</string>
     <string name="order_mkp_contact_seller_error_message">Nous rencontrons un petit problème technique.</string>
+
+    <string name="see_all_review_mkp_seller">Voir les %s avis</string>
+    <string name="mkp_seller_country_shipping">Pays d\'expédition:</string>
+    <string name="mkp_seller_shipping_title">Modes de livraison</string>
+    <string name="mkp_seller_description">Description du vendeur</string>
+    <string name="mkp_seller_return_policy">Politique de retour</string>
     <string name="see_all_products_fab_cta">Voir tous les produits</string>
 
     <!-- orders list filters -->

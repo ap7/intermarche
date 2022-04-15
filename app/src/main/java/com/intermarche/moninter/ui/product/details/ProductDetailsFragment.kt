@@ -27,13 +27,12 @@ import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_L
 import com.intermarche.moninter.databinding.ProductDetailsFragmentBinding
 import com.intermarche.moninter.domain.landing.MobileLandingUseCase
 import com.intermarche.moninter.system.SMART_CONSO_RECAP_PATH
-import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.mkpSellerInfo.MkpSellerInfoActivity
 import com.intermarche.moninter.ui.mobileLanding.MobileLandingActivity
-import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.product.EcoscoreExplanationDialogFragment
 import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
 import com.intermarche.moninter.ui.product.additives.ProductAdditivesExplanationActivity
@@ -50,7 +49,6 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.show
 import com.pixelcan.inkpageindicator.InkPageIndicator
-import timber.log.Timber
 
 open class ProductDetailsFragment : BaseFragment() {
     companion object {
@@ -349,24 +347,19 @@ open class ProductDetailsFragment : BaseFragment() {
         )
 
         viewModel.onDetailSellerClick.observe(
-            viewLifecycleOwner,
-            Observer { url ->
+            viewLifecycleOwner
+        ) { seller ->
+            if (seller != null) {
                 activity?.let {
-                    try {
-                        if (url != null) {
-                            it.openCustomTab(url)
-                        }
-                    } catch (e: Exception) {
-                        Timber.e(e.toString())
-                        CrashlyticsExceptionReporter.reportNotFatalException(
-                            e,
-                            "ProductDetailsActivity onDetailSellerClick"
+                    goTo(
+                        MkpSellerInfoActivity.createIntent(
+                            it,
+                            seller = seller
                         )
-                    }
+                    )
                 }
             }
-        )
-
+        }
         viewModel.onTaxClick.observe(
             viewLifecycleOwner,
             { taxType ->

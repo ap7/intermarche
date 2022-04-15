@@ -179,7 +179,7 @@ fun TopAppBarBack(
     title: String
 ) {
     TopAppBar(
-        title = { Text(title) },
+        title = { Text(title, overflow = TextOverflow.Ellipsis) },
         navigationIcon = {
             Icon(
                 painterResource(R.drawable.ic_arrow_back), null,

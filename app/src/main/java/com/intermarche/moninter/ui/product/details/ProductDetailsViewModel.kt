@@ -199,7 +199,7 @@ open class ProductDetailsViewModel(
     val onSearchProduct: MutableLiveData<Unit> = MutableLiveData()
     val onShowStatePopup: MutableLiveData<Unit> = MutableLiveData()
     val onOpenQuantityPicker: MutableLiveData<QuantityUpdateParams> = MutableLiveData()
-    val onDetailSellerClick: MutableLiveData<String> = MutableLiveData()
+    val onDetailSellerClick: MutableLiveData<Vendeur> = MutableLiveData()
     val onTaxClick: MutableLiveData<TaxType> = MutableLiveData()
     val onAddToCart: MutableLiveData<AddToCartParams> = MutableLiveData()
     val onAddToShoppingListClick: MutableLiveData<AddToShoppingList> = MutableLiveData()
@@ -1200,7 +1200,7 @@ open class ProductDetailsViewModel(
     var currentOfferId = bestOfferId
 
     fun onDetailSellerClick() {
-        marketPlaceSeller?.detailSeller?.let {
+        marketPlaceSeller?.let {
             onDetailSellerClick.value = it
         }
     }

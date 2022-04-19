@@ -142,7 +142,7 @@
             android:layout_marginStart="@dimen/value_8dp"
             app:layout_constraintBottom_toTopOf="@+id/order_product_product_price"
             app:layout_constraintEnd_toStartOf="@id/order_product_quantity"
-            setPriceWithFormat="@{model.item.totalInitialPriceLabel}" />
+            setPriceWithFormat="@{model.item.totalPriceLabel}" />
 
         <TextView
             android:id="@+id/order_product_product_price"
@@ -152,7 +152,7 @@
             android:gravity="end"
             app:layout_constraintBottom_toBottomOf="@+id/order_product_quantity"
             app:layout_constraintEnd_toEndOf="@+id/order_product_total_price"
-            setPriceWithFormat="@{model.item.totalPriceLabel}" />
+            setPriceWithFormat="@{model.item.totalInitialPriceLabel}" />
 
         <!-- Quantity -->
         <TextView

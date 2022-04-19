@@ -48,8 +48,8 @@ fun OrderPlacedV2Created.Item.toProduct(): ProductDisplayForRecyclerViewMkp {
         quantityIncrementCount = quantity,
         status = status,
         product = null,
-        totalInitialPriceLabel = this.price,
-        totalPriceLabel = this.price
+        totalInitialPriceLabel = price,
+        totalPriceLabel = amount
     )
 }
 @Suppress("LongMethod")

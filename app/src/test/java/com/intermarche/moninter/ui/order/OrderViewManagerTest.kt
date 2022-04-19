@@ -40,7 +40,7 @@ class OrderViewManagerTest {
             orderNumber = "orderNumber",
             statusLabel = "Confirmée",
             statusColorRes = resources.getColor(R.color.orange500),
-            pickUpDateTime = "Lundi 06/03 à 10:00",
+            pickUpDateTime = "Lundi 06/03/2017 à 10:00",
             accessModeLabel = "Drive",
             accessModeImageRes = R.drawable.ic_drive,
             storeLabel = "Express Bastille",

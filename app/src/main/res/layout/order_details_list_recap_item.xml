@@ -80,7 +80,7 @@
         app:layout_constraintEnd_toEndOf="@id/guideline_right"
         app:layout_constraintStart_toEndOf="@id/order_detail_access_mode_img"
         app:layout_constraintTop_toBottomOf="@id/order_detail_status"
-        tools:text="Lundi 12/09 à 15H30" />
+        tools:text="Lundi 12/09/2022 à 15H30" />
 
     <TextView
         android:id="@+id/order_detail_access_mode_label"

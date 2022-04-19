@@ -32,7 +32,7 @@ class UiOrderDetailsRecapTest {
     fun should_format_pickup_date_time_label() {
         // given
         val order = orderPlaced
-        val expected = "Lundi 06/03 à 10:00"
+        val expected = "Lundi 06/03/2017 à 10:00"
 
         // then
         Truth.assertThat(order.toPickUpDateTimeLabel(Locale.FRANCE, "à")).isEqualTo(expected)

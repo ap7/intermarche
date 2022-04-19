@@ -37,7 +37,10 @@ data class UiOrderDetailsRecap(
     override val viewType = R.id.type_order_details_recap_item
 }
 
-private fun dateTimeFormatter(at: String) = DateTimeFormatter.ofPattern("EEEE dd/MM '$at' HH:mm")
+private fun dateTimeFormatter(at: String) = DateTimeFormatter.ofPattern(
+    "EEEE dd/MM/YYYY '$at' HH:mm"
+)
+
 internal fun OrderPlaced.toPickUpDateTimeLabel(locale: Locale = countryLocale, at: String): String {
     return pickupTimeSlot.start.format(dateTimeFormatter(at).withLocale(locale)).capitalize()
 }

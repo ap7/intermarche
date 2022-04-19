@@ -38,7 +38,7 @@
             android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
             app:layout_constraintLeft_toRightOf="@id/order_item_picto"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="Lundi 12/09 à 15:30" />
+            tools:text="Lundi 12/09/2022 à 15:30" />
 
         <TextView
             android:id="@+id/order_item_details"

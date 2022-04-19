@@ -272,7 +272,7 @@ class AccountOrderViewModel(
 
     val orderSlotDate = order.pickupTimeSlot.start.format(
         DateTimeFormatter.ofPattern(
-            "EEEE dd/MM '${resources.getString(R.string.at)}' HH:mm",
+            "EEEE dd/MM/YYYY '${resources.getString(R.string.at)}' HH:mm",
             countryLocale
         )
     ).capitalize()

@@ -24,8 +24,8 @@ import com.intermarche.moninter.domain.order.ORDER_STATUS.VALIDATED
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ProductMarketPlace
+import com.intermarche.moninter.domain.product.Seller
 import com.intermarche.moninter.domain.product.SimilarOffer
-import com.intermarche.moninter.domain.product.Vendeur
 import org.threeten.bp.ZonedDateTime
 
 fun OrderPlacedV2Created.toDatePrevision(): ZonedDateTime? {
@@ -52,8 +52,8 @@ fun OrderPlacedV2Created.Item.toProduct(): ProductDisplayForRecyclerViewMkp {
         totalPriceLabel = this.price
     )
 }
-
-fun OrderPlacedV2Created.Item.toCartProduct(seller: Vendeur): Product {
+@Suppress("LongMethod")
+fun OrderPlacedV2Created.Item.toCartProduct(seller: Seller): Product {
     return Product(
         imageUrl = picture,
         idProduit = this.id,

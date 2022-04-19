@@ -24,8 +24,8 @@ import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.Mode
 import com.intermarche.moninter.domain.product.Ratings
+import com.intermarche.moninter.domain.product.Seller
 import com.intermarche.moninter.domain.product.SimilarOffer
-import com.intermarche.moninter.domain.product.Vendeur
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -91,7 +91,7 @@ class LocalShoppingCartRepositoryTest {
     private val defaultProduct = domain.puProduct
     private val defaultMkpProduct = domain.mkpProduct
 
-    private val malformedSeller = Vendeur(
+    private val malformedSeller = Seller(
         id = null,
         name = "Boutique de test",
         ratings = Ratings(rate = 0.toFloat(), reviewsCount = 0),

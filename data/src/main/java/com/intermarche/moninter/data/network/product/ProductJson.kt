@@ -7,7 +7,7 @@ import com.intermarche.moninter.data.network.product.details.FlashSaleJson
 import com.intermarche.moninter.data.network.product.details.ProductScoreInnitJson
 import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Product.LotType
-import com.intermarche.moninter.domain.product.Vendeur
+import com.intermarche.moninter.domain.product.Seller
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
@@ -106,7 +106,7 @@ data class ProductMarketPlaceJson(
     val offers: List<SimilarOfferJson>?,
     val state: String?,
     @SerializedName("avantages") val benefits: List<BenefitJson>?,
-    val seller: Vendeur?
+    val seller: Seller?
 ) : Parcelable
 
 @Parcelize
@@ -119,7 +119,7 @@ data class SimilarOfferJson(
     @SerializedName("unit_price", alternate = arrayOf("prix", "unitPrice")) val price: Double,
     @SerializedName("price") val amount: Double?,
     val state: String?,
-    val seller: Vendeur?,
+    val seller: Seller?,
     val prixBarre: Double?,
     val quantity: Int = 0,
     val stock: Int?,

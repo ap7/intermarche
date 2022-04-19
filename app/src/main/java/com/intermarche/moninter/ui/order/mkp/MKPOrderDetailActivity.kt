@@ -15,7 +15,7 @@ import com.intermarche.moninter.analytics.data.OrderHistoryAnalyticsKeys.MoreMen
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.databinding.OrderMkpDetailsItemBinding
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
-import com.intermarche.moninter.domain.product.Vendeur
+import com.intermarche.moninter.domain.product.Seller
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.mkpSellerInfo.MkpSellerInfoActivity
@@ -172,7 +172,7 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
     private fun addProductsToCart() {
         viewModel.order.items.forEachIndexed { index, item ->
             item.toCartProduct(
-                Vendeur(
+                Seller(
                     viewModel.order.seller.id,
                     viewModel.order.seller.name,
                     null,

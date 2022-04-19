@@ -10,6 +10,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.data.advertisement.LuckyCartApi
 import com.intermarche.moninter.data.advertisement.LuckyCartGameApi
 import com.intermarche.moninter.data.local.UserCacheService
+import com.intermarche.moninter.data.mkpSellerpInfo.MkpSellerInfoApi
 import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.ItmInterceptor.TokenProvider
 import com.intermarche.moninter.data.network.RxJava2ErrorHandlingCallAdapterFactory
@@ -49,7 +50,6 @@ import com.intermarche.moninter.data.network.versionstatus.VersionStatusApi
 import com.intermarche.moninter.data.payment.PaymentApi
 import com.intermarche.moninter.data.retailmedia.XanderApi
 import com.intermarche.moninter.data.retailmedia.XanderCookieJar
-import com.intermarche.moninter.data.sellerpage.MkpSellerInfoApi
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.dmp.DmpRepository

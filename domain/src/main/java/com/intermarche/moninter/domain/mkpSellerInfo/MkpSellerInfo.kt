@@ -15,3 +15,16 @@ data class ShippingMkpSellerInfo(
     val code: String,
     val label: String
 )
+
+data class MkpSellerEvaluation(
+    val comment: String?,
+    val name: String,
+    val date: String?,
+    val rating: Double
+)
+
+data class MkpSellerEvaluationResult(
+    val totalCount: Int,
+    val pageCount: Int,
+    val evaluations: List<MkpSellerEvaluation>
+)

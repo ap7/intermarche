@@ -22,8 +22,8 @@ import com.intermarche.moninter.domain.product.Product.Collector
 import com.intermarche.moninter.domain.product.Product.Pictogram
 import com.intermarche.moninter.domain.product.Product.ProductType
 import com.intermarche.moninter.domain.product.ProductMarketPlace
+import com.intermarche.moninter.domain.product.Seller
 import com.intermarche.moninter.domain.product.SimilarOffer
-import com.intermarche.moninter.domain.product.Vendeur
 import org.threeten.bp.ZonedDateTime
 
 class ProductToDatabaseEntityConverter(private val gson: Gson) {
@@ -120,7 +120,7 @@ data class SimilarOfferEntity(
     val price: Double,
     val amount: Double?,
     val state: String?,
-    val seller: Vendeur?,
+    val seller: Seller?,
     val prixBarre: Double?,
     val quantity: Int = 0,
     val stock: Int?,
@@ -133,7 +133,7 @@ data class ProductMarketPlaceEntity(
     val offers: List<SimilarOfferEntity>?,
     val state: String?,
     val benefits: List<BenefitEntity>?,
-    val seller: Vendeur?
+    val seller: Seller?
 )
 
 fun SimilarOffer.asEntity(): SimilarOfferEntity {

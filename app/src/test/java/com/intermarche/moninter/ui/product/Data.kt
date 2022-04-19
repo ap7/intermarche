@@ -4,7 +4,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.Ratings
-import com.intermarche.moninter.domain.product.Vendeur
+import com.intermarche.moninter.domain.product.Seller
 import com.intermarche.moninter.domain.product.details.NutritionFacts
 import com.intermarche.moninter.domain.product.details.ORIGIN_INFO_KEY
 import com.intermarche.moninter.domain.product.details.OriginInfo
@@ -54,7 +54,7 @@ class Data {
             delivery = null,
             offerId = offerId,
             offers = emptyList(),
-            seller = Vendeur(name = "Test", ratings = Ratings(3.5F, 12), detailSeller = ""),
+            seller = Seller(name = "Test", ratings = Ratings(3.5F, 12), detailSeller = ""),
             state = "Neuf",
             benefits = emptyList()
         )

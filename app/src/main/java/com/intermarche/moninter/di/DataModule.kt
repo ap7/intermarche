@@ -53,6 +53,8 @@ import com.intermarche.moninter.data.local.sqlite.Transaction
 import com.intermarche.moninter.data.local.sqlite.provideSQLiteMigrations
 import com.intermarche.moninter.data.local.sqlite.toRoomMigration
 import com.intermarche.moninter.data.local.store.user.SharedPrefUserLocalStoreRepository
+import com.intermarche.moninter.data.mkpSellerpInfo.MkpSellerInfoApi
+import com.intermarche.moninter.data.mkpSellerpInfo.MkpSellerRepositoryImpl
 import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.account.AccountIdentityApi
@@ -141,8 +143,6 @@ import com.intermarche.moninter.data.scan.ScanInnitFeedbackRepositoryImp
 import com.intermarche.moninter.data.search.LocalUserQueryRepository
 import com.intermarche.moninter.data.search.SuggestionsConfigRepositoryImpl
 import com.intermarche.moninter.data.search.UserQueryDao
-import com.intermarche.moninter.data.sellerpage.MkpSellerInfoApi
-import com.intermarche.moninter.data.sellerpage.MkpSellerRepositoryImpl
 import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.data.wording.WordingRepositoryImp
 import com.intermarche.moninter.domain.LocalPreferences

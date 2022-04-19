@@ -13,8 +13,8 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PUP
 import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.Ratings
+import com.intermarche.moninter.domain.product.Seller
 import com.intermarche.moninter.domain.product.SimilarOffer
-import com.intermarche.moninter.domain.product.Vendeur
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 
@@ -253,7 +253,7 @@ class Data {
                         price = 0.0,
                         amount = 675.0,
                         state = "Neuf",
-                        seller = Vendeur(
+                        seller = Seller(
                             id = "2000",
                             name = "Boutique de test",
                             ratings = Ratings(rate = 0.toFloat(), reviewsCount = 0),
@@ -311,7 +311,7 @@ class Data {
                         price = 0.0,
                         amount = 646.0,
                         state = "Neuf",
-                        seller = Vendeur(
+                        seller = Seller(
                             id = "2000",
                             name = "Boutique de test",
                             ratings = Ratings(rate = 0.toFloat(), reviewsCount = 0),
@@ -326,7 +326,7 @@ class Data {
                 ),
                 state = "Neuf",
                 benefits = emptyList(),
-                seller = Vendeur(
+                seller = Seller(
                     id = "2000",
                     name = "Boutique de test",
                     ratings = Ratings(rate = 0.toFloat(), reviewsCount = 0),

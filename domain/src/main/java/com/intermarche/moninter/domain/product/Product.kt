@@ -144,7 +144,7 @@ data class Delivery(
 ) : Parcelable
 
 @Parcelize
-data class Vendeur(
+data class Seller(
     val id: String? = null,
     val name: String? = "",
     @SerializedName("rating") val ratings: Ratings? = null,
@@ -164,7 +164,7 @@ data class ProductMarketPlace(
     val offers: List<SimilarOffer>?,
     val state: String?,
     @SerializedName("avantages") val benefits: List<Benefit>?,
-    val seller: Vendeur?
+    val seller: Seller?
 ) : Parcelable
 
 @Parcelize
@@ -177,7 +177,7 @@ data class SimilarOffer(
     @SerializedName("unit_price", alternate = arrayOf("prix")) val price: Double,
     @SerializedName("price") val amount: Double?,
     val state: String? = null,
-    val seller: Vendeur?,
+    val seller: Seller?,
     val prixBarre: Double? = null,
     val quantity: Int = 0,
     val stock: Int? = null,

@@ -1,9 +1,10 @@
 package com.intermarche.moninter.ui.mkpSellerInfo
 
 import android.graphics.drawable.LayerDrawable
+import androidx.annotation.StringRes
 import androidx.appcompat.widget.AppCompatRatingBar
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.ExperimentalAnimationApi
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -20,16 +21,24 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.ButtonDefaults.textButtonColors
 import androidx.compose.material.Divider
 import androidx.compose.material.Icon
+import androidx.compose.material.ScrollableTabRow
 import androidx.compose.material.Text
+import androidx.compose.material.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment.Companion.Center
 import androidx.compose.ui.Alignment.Companion.CenterVertically
+import androidx.compose.ui.Alignment.Companion.TopStart
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -38,7 +47,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -52,160 +60,274 @@ import com.intermarche.moninter.domain.mkpSellerInfo.ShippingMkpSellerInfo
 import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.ItmTab
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
+import com.intermarche.moninter.ui.mkpSellerInfo.MkpSellerInfoItemConst.NUMBER_OF_REVIEW_MAX
 import com.intermarche.moninter.ui.mkpSellerInfo.MkpSellerInfoItemConst.NUMBER_OF_STARS
 import com.intermarche.moninter.ui.mkpSellerInfo.MkpSellerInfoItemConst.SHIPPING_STORE_CODE
-import com.skydoves.landscapist.CircularReveal
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 @Composable
 fun MkpSellerInfoItem(
-    mkpSellerInfo: MkpSellerInfo
+    mkpSellerInfoState: MkpSellerInfoState,
+    seeAllReview: (Double?) -> Unit
 ) {
     val listState = rememberLazyListState()
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        state = listState
-    ) {
+    var tabIndex by remember { mutableStateOf(0) }
+    val coroutineScopeScope = rememberCoroutineScope()
+    val listOfTabs = mkpSellerInfoState.listOfTabs
 
-        item {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(170.dp)
-                    .padding(top = 15.dp),
-            ) {
-                CardImgSeller(mkpSellerInfo, Modifier.align(Center))
+    val indexTabs = remember {
+        derivedStateOf {
+            listState.firstVisibleItemIndex
+        }
+    }
+
+    val firstVisibleItemInfo = remember {
+        derivedStateOf {
+            listState.layoutInfo.visibleItemsInfo.firstOrNull()
+        }
+    }
+
+    var tabVisible by remember {
+        mutableStateOf<Boolean>(false)
+    }
+    LaunchedEffect(key1 = firstVisibleItemInfo) {
+        snapshotFlow {
+            firstVisibleItemInfo.value
+        }.filterNotNull()
+            .filter {
+                it.index == 0
+            }.map {
+                it.offset != 0
+            }.distinctUntilChanged()
+            .collect {
+                Timber.e("tabvisible $it")
+                tabVisible = it
             }
+    }
+    LaunchedEffect(indexTabs) {
+        snapshotFlow { indexTabs.value }
+            .filterNotNull()
+            .filter { it in listOfTabs.indices }
+            .distinctUntilChanged()
+            .collect {
+                Timber.e("index of item $it")
+                tabIndex = it
+            }
+    }
+    Box(modifier = Modifier.fillMaxSize()) {
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize(),
+            state = listState
+        ) {
+            val mkpSellerInfo = mkpSellerInfoState.mkpSellerInfo
+            val mkpSellerEvaluationList = mkpSellerInfoState.evaluationList
+            if (mkpSellerInfo != null) {
+                item {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(170.dp)
+                            .padding(top = 15.dp),
+                    ) {
+                        CardImgSeller(mkpSellerInfo, Modifier.align(Center))
+                    }
 
-            Spacer(modifier = Modifier.height(32.dp))
-            Text(
-                text = mkpSellerInfo.name,
-                Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp),
-                fontWeight = FontWeight.Bold,
-                fontFamily = intermarcheFont,
-                fontSize = 16.sp
-            )
-
-            Spacer(modifier = Modifier.height(4.dp))
-            Row(
-                Modifier.padding(horizontal = 16.dp),
-                horizontalArrangement = Arrangement.End,
-                verticalAlignment = CenterVertically,
-            ) {
-                val rate = mkpSellerInfo.rate
-                if (rate != null) {
-                    RatingBarComposable(rating = rate.toFloat(), color = R.color.yellow900)
+                    Spacer(modifier = Modifier.height(32.dp))
                     Text(
-                        text = "($rate/5)",
-                        fontSize = 16.sp,
-                        fontFamily = opensansFont,
-                        modifier = Modifier.padding(start = 16.dp)
+                        text = mkpSellerInfo.name,
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp),
+                        fontWeight = FontWeight.Bold,
+                        fontFamily = intermarcheFont,
+                        fontSize = 16.sp
                     )
-                }
-            }
 
-            Spacer(modifier = Modifier.height(4.dp))
-            mkpSellerInfo.evaluationsCount?.let {
-                if (it > 0) {
-                    SecondaryButton(
-                        label = stringResource(
-                            R.string.see_all_review_mkp_seller,
-                            it.toString()
-                        ),
-                        onClick = {
-                        },
-                        modifier = Modifier.padding(start = 16.dp)
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(4.dp))
-            mkpSellerInfo.shippingCountry?.let {
-                Text(
-                    text = buildAnnotatedString {
-                        pushStyle(
-                            SpanStyle(
-                                color = Color.Black,
-                                fontSize = 16.sp,
-                                fontFamily = opensansFont
-                            )
-                        )
-                        append(
-                            stringResource(
-                                R.string.mkp_seller_country_shipping,
-                            )
-                        )
-                        pop()
-                        pushStyle(
-                            SpanStyle(
-                                color = Color.Black,
-                                fontSize = 16.sp,
-                                fontFamily = opensansFont,
-                                fontWeight = FontWeight.Bold
-                            )
-                        )
-                        append(" $it")
-                    },
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp),
-                )
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-            DividingLine()
-        }
-        var indexItem = 0
-        if (mkpSellerInfo.shippingMkpSellerInfoList.isNotEmpty()) {
-            indexItem += 1
-            item {
-                DropDownInfo(
-                    title = stringResource(R.string.mkp_seller_shipping_title)
-                ) {
-                    DividingLine()
-                    ShippingMethod(mkpSellerInfo.shippingMkpSellerInfoList)
-                }
-                DividingLine()
-            }
-        }
-        mkpSellerInfo.description?.let {
-            indexItem += 1
-            item {
-                DropDownInfo(
-                    title = stringResource(R.string.mkp_seller_description),
-                    content = {
-                        DividingLine()
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Row(
+                        Modifier.padding(horizontal = 16.dp),
+                        horizontalArrangement = Arrangement.End,
+                        verticalAlignment = CenterVertically,
+                    ) {
+                        val rate = mkpSellerInfo.rate ?: 0
+                        RatingBarComposable(rating = rate.toFloat(), color = R.color.yellow900)
                         Text(
-                            it,
+                            text = "($rate/5)",
+                            fontSize = 16.sp,
                             fontFamily = opensansFont,
-                            fontSize = 14.sp,
-                            modifier = Modifier.padding(16.dp)
+                            modifier = Modifier.padding(start = 16.dp)
                         )
                     }
 
-                )
-                DividingLine()
+                    Spacer(modifier = Modifier.height(4.dp))
+                    mkpSellerInfo.evaluationsCount?.let {
+                        if (it > 1) {
+                            SecondaryButton(
+                                label = stringResource(
+                                    R.string.see_all_review_mkp_seller,
+                                    it.toString()
+                                ),
+                                onClick = {
+                                    seeAllReview(mkpSellerInfo.rate)
+                                },
+                                modifier = Modifier.padding(start = 16.dp)
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(4.dp))
+                    mkpSellerInfo.shippingCountry?.let {
+                        Text(
+                            text = buildAnnotatedString {
+                                pushStyle(
+                                    SpanStyle(
+                                        color = Color.Black,
+                                        fontSize = 16.sp,
+                                        fontFamily = opensansFont
+                                    )
+                                )
+                                append(
+                                    stringResource(
+                                        R.string.mkp_seller_country_shipping,
+                                    )
+                                )
+                                pop()
+                                pushStyle(
+                                    SpanStyle(
+                                        color = Color.Black,
+                                        fontSize = 16.sp,
+                                        fontFamily = opensansFont,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                )
+                                append(" $it")
+                            },
+                            Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp),
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(16.dp))
+                    DividingLine()
+                }
+                if (mkpSellerInfo.shippingMkpSellerInfoList.isNotEmpty()) {
+                    item {
+                        DropDownInfo(
+                            title = stringResource(R.string.mkp_seller_shipping_title)
+                        ) {
+                            DividingLine()
+                            ShippingMethod(mkpSellerInfo.shippingMkpSellerInfoList)
+                        }
+                        DividingLine()
+                    }
+                }
+                mkpSellerInfo.description?.let {
+                    item {
+                        DropDownInfo(
+                            title = stringResource(R.string.mkp_seller_description),
+                            content = {
+                                DividingLine()
+                                Text(
+                                    it,
+                                    fontFamily = opensansFont,
+                                    fontSize = 14.sp,
+                                    modifier = Modifier.padding(16.dp)
+                                )
+                            }
+
+                        )
+                        DividingLine()
+                    }
+                }
+                mkpSellerInfo.returnPolicy?.let {
+                    item {
+                        DropDownInfo(
+                            title = stringResource(R.string.mkp_seller_return_policy),
+                        ) {
+                            DividingLine()
+                            Text(
+                                it,
+                                fontFamily = opensansFont,
+                                fontSize = 14.sp,
+                                modifier = Modifier.padding(16.dp)
+                            )
+                        }
+                        DividingLine()
+                    }
+                }
+                if (mkpSellerEvaluationList.isNotEmpty()) {
+                    item {
+                        DropDownInfo(
+                            title = stringResource(R.string.mkp_seller_evaluation),
+                        ) {
+                            DividingLine()
+                            Column(
+                                Modifier
+                                    .fillMaxSize()
+                            ) {
+                                mkpSellerEvaluationList.forEachIndexed { index, item ->
+                                    MkpSellerReviewComposable(
+                                        item,
+                                        if (index == 0) Modifier.padding(
+                                            top = 16.dp,
+                                            start = 16.dp,
+                                            end = 16.dp
+                                        )
+                                        else Modifier.padding(horizontal = 16.dp)
+                                    )
+                                }
+                                if ((mkpSellerInfo.evaluationsCount ?: 0) > NUMBER_OF_REVIEW_MAX) {
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(bottom = 16.dp)
+                                    ) {
+                                        TextButton(
+                                            onClick = { seeAllReview.invoke(mkpSellerInfo.rate) },
+                                            shape = RoundedCornerShape(8.dp),
+                                            border = BorderStroke(1.dp, Color.Black),
+                                            colors = textButtonColors(
+                                                backgroundColor = Color.White,
+                                                contentColor = Color.Black
+                                            ),
+                                            modifier = Modifier.align(Center)
+                                        ) {
+                                            Text(text = stringResource(R.string.see_more_reviews_button_text))
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        DividingLine()
+                    }
+                }
             }
         }
-        mkpSellerInfo.returnPolicy?.let {
-            indexItem += 1
-            item {
-                DropDownInfo(
-                    title = stringResource(R.string.mkp_seller_return_policy)
-                ) {
-                    DividingLine()
-                    Text(
-                        it,
-                        fontFamily = opensansFont,
-                        fontSize = 14.sp,
-                        modifier = Modifier.padding(16.dp)
-                    )
+        AnimatedVisibility(tabVisible) {
+            ScrollableTabRow(
+                selectedTabIndex = tabIndex, backgroundColor = ItmColors.white,
+                contentColor = ItmColors.red500,
+                edgePadding = 0.dp,
+                modifier = Modifier.align(TopStart)
+            ) {
+                listOfTabs.forEachIndexed { index, tab ->
+                    ItmTab(selected = index == tabIndex, onClick = {
+                        tabIndex = index
+                        coroutineScopeScope.launch {
+                            listState.animateScrollToItem(index)
+                        }
+                    }, text = stringResource(id = tab.title))
                 }
-                DividingLine()
             }
         }
     }
@@ -230,7 +352,6 @@ fun CardImgSeller(mkpSellerInfo: MkpSellerInfo, modifier: Modifier) {
                 .padding(horizontal = 16.dp)
                 .align(Center),
             contentScale = ContentScale.Inside,
-            circularReveal = CircularReveal(),
             previewPlaceHolder = R.drawable.ic_product_error
         )
     }
@@ -239,6 +360,7 @@ fun CardImgSeller(mkpSellerInfo: MkpSellerInfo, modifier: Modifier) {
 @Composable
 fun DropDownInfo(
     title: String,
+    onExpended: (() -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
     var expanded by remember { mutableStateOf(true) }
@@ -248,6 +370,7 @@ fun DropDownInfo(
                 .fillMaxWidth()
                 .clickable {
                     expanded = !expanded
+                    if (expanded) onExpended?.invoke()
                 }
                 .padding(16.dp),
             verticalAlignment = CenterVertically,
@@ -292,8 +415,7 @@ fun ShippingMethod(shippingMkpSellerInfoList: List<ShippingMkpSellerInfo>) {
 
                 Image(
                     painter = painterResource(
-                        id =
-                        if (it.code != SHIPPING_STORE_CODE) R.drawable.ic_mode_de_livraison
+                        id = if (it.code != SHIPPING_STORE_CODE) R.drawable.ic_mode_de_livraison
                         else R.drawable.ic_magasin
                     ),
                     contentDescription = "",
@@ -326,7 +448,7 @@ fun DividingLine(thickness: Dp = 1.dp) {
 
 @Suppress("TooGenericExceptionCaught")
 @Composable
-fun RatingBarComposable(rating: Float, color: Int?) {
+fun RatingBarComposable(rating: Float, color: Int?, numberOfStar: Int = NUMBER_OF_STARS) {
     AndroidView(factory = { context ->
         AppCompatRatingBar(context, null, android.R.attr.ratingBarStyleSmall).apply {
             setIsIndicator(true)
@@ -343,45 +465,20 @@ fun RatingBarComposable(rating: Float, color: Int?) {
                     Timber.e("failed to set color ")
                 }
             }
-            numStars = NUMBER_OF_STARS
+            numStars = numberOfStar
         }
     })
 }
 
-@ExperimentalAnimationApi
-@Preview(showBackground = true)
-@Composable
-fun MkpSellerInfoItemPreview() {
-
-    val shippingList = listOf(
-        ShippingMkpSellerInfo("3", "Livraison au pied du domicile"),
-        ShippingMkpSellerInfo("4", "Livraison dans la pièce de votre choix"),
-        ShippingMkpSellerInfo("5", "Standard"),
-        ShippingMkpSellerInfo("RETPDV", "En magasin")
-    )
-
-    val mkpSellerInfoPreview = MkpSellerInfo(
-        image = "R.drawable.banner",
-        name = "Nouveaux Marchand",
-        rate = 3.5,
-        evaluationsCount = 234,
-        shippingCountry = "FRA",
-        description = "Lorem Ipsum is simply dummy text of the printing and typesetting industry. " +
-            "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, " +
-            "when an unknown printer took a galley of type and scrambled it to make a type " +
-            "specimen book. It has survived not only five centuries, but also " +
-            "the leap into electronic typesetting, remaining essentially unchanged. " +
-            "It was popularised in the 1960s with the release of Letraset sheets " +
-            "containing Lorem Ipsum passages, and more recently with desktop " +
-            "publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
-        returnPolicy = "No return policy",
-        shippingMkpSellerInfoList = shippingList
-    )
-
-    MkpSellerInfoItem(mkpSellerInfoPreview)
-}
-
 object MkpSellerInfoItemConst {
     const val NUMBER_OF_STARS = 5
+    const val NUMBER_OF_REVIEW_MAX = 10
     const val SHIPPING_STORE_CODE = "RETPDV"
+}
+
+enum class TabMkpInfo(@StringRes val title: Int) {
+    SHIPPING_MODES(R.string.mkp_seller_shipping_title),
+    DESCRIPTION(R.string.mkp_seller_description),
+    RETURN_POLICY(R.string.mkp_seller_return_policy),
+    REVIEWS(R.string.mkp_seller_evaluation)
 }

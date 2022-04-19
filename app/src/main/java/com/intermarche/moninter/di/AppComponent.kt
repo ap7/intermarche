@@ -97,6 +97,7 @@ import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationActivity
+import com.intermarche.moninter.ui.mkpSellerInfo.MkpSellerEvaluationsListActivity
 import com.intermarche.moninter.ui.mkpSellerInfo.MkpSellerInfoActivity
 import com.intermarche.moninter.ui.mobileLanding.MobileLandingActivity
 import com.intermarche.moninter.ui.notification.NotificationCenterActivity
@@ -341,5 +342,6 @@ interface AppComponent {
     fun inject(activity: NewPasswordConfirmationActivity)
     fun inject(activity: OCRActivity)
     fun inject(activity: GalleriesActivity)
+    fun inject(activity: MkpSellerEvaluationsListActivity)
     fun inject(activity: MkpSellerInfoActivity)
 }

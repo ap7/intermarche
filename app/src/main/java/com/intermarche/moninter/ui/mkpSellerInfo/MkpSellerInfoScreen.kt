@@ -12,7 +12,8 @@ import com.intermarche.moninter.ui.designsystem.organisms.Loader
 @Composable
 fun MkpSellerInfoScreen(
     viewModel: MkpSellerInfoViewModel,
-    onRetry: () -> Unit
+    onRetry: () -> Unit,
+    seeAllReviews: (Double?) -> Unit
 ) {
     Surface(modifier = Modifier.fillMaxSize()) {
         val mkpSellerInfoState = viewModel.state.observeAsState()
@@ -29,8 +30,8 @@ fun MkpSellerInfoScreen(
                 )
             }
             else -> {
-                mkpSellerInfoState.value?.mkpSellerInfo?.let {
-                    MkpSellerInfoItem(it)
+                mkpSellerInfoState.value?.let {
+                    MkpSellerInfoItem(it, seeAllReviews)
                 }
             }
         }

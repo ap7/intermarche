@@ -44,8 +44,8 @@ import com.intermarche.moninter.domain.product.Product.Pictogram
 import com.intermarche.moninter.domain.product.Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER
 import com.intermarche.moninter.domain.product.QualityLabel
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
+import com.intermarche.moninter.domain.product.Seller
 import com.intermarche.moninter.domain.product.SimilarOffer
-import com.intermarche.moninter.domain.product.Vendeur
 import com.intermarche.moninter.domain.product.benefitList
 import com.intermarche.moninter.domain.product.details.BIO_KEY_JSON
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
@@ -199,7 +199,7 @@ open class ProductDetailsViewModel(
     val onSearchProduct: MutableLiveData<Unit> = MutableLiveData()
     val onShowStatePopup: MutableLiveData<Unit> = MutableLiveData()
     val onOpenQuantityPicker: MutableLiveData<QuantityUpdateParams> = MutableLiveData()
-    val onDetailSellerClick: MutableLiveData<Vendeur> = MutableLiveData()
+    val onDetailSellerClick: MutableLiveData<Seller> = MutableLiveData()
     val onTaxClick: MutableLiveData<TaxType> = MutableLiveData()
     val onAddToCart: MutableLiveData<AddToCartParams> = MutableLiveData()
     val onAddToShoppingListClick: MutableLiveData<AddToShoppingList> = MutableLiveData()
@@ -1192,7 +1192,7 @@ open class ProductDetailsViewModel(
         }
     }
 
-    var marketPlaceSeller: Vendeur? = product.marketPlace?.seller
+    var marketPlaceSeller: Seller? = product.marketPlace?.seller
     var marketPlaceDelivery: Delivery? = product.marketPlace?.delivery
     var marketPlaceProductPrice: Double = product.price
     var similarOffers = ArrayList<SimilarOffer?>()

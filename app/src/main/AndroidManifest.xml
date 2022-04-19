@@ -724,6 +724,11 @@
         <activity
             android:name=".ui.mkpSellerInfo.MkpSellerInfoActivity"
             android:screenOrientation="sensorPortrait" />
+        <activity
+            android:name=".ui.mkpSellerInfo.MkpSellerEvaluationsListActivity"
+            android:screenOrientation="sensorPortrait"
+            android:label="@string/mkp_seller_reviews_title"
+            android:exported="false" />
 
         <meta-data
             android:name="com.google.android.geo.API_KEY"

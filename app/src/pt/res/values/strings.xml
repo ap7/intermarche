@@ -2641,5 +2641,7 @@
     <!-- Local producer  -->
     <string name="local_producer_see_mobile_landing">T_Découvrir l’initiative</string>
     <string name="no_alimentary_section_title">T_Mieux choisir</string>
+    <!--MKP Seller-->
+    <string name="mkp_seller_reviews_title">T_Commentaires</string>
 </resources>
 

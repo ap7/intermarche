@@ -17,6 +17,7 @@ object DateFormatter {
     private const val YEAR_MONTH_DAY_PATTERN = "yyyyMMdd"
     private const val DATE_PARCEL_PATTERN = "dd LLL yy"
     private const val DATE_ITEM_PATTERN_FR = "dd/MM 'à' HH:mm"
+    private const val DATE_MKP_SELLER_PATTERN = "yyyy-MM-dd'T'HH:mm:ss.SSS"
 
     private val formatter = DateTimeFormatter.ofPattern(DATE_PATTERN)
     private val formatterDayName = DateTimeFormatter.ofPattern(DATE_DAY_PATTERN)
@@ -24,6 +25,7 @@ object DateFormatter {
     private val dateParcel = DateTimeFormatter.ofPattern(DATE_PARCEL_PATTERN)
     private val dateItemPatternFr = DateTimeFormatter.ofPattern(DATE_ITEM_PATTERN_FR)
     private val formatStingToDate = DateTimeFormatter.ofPattern(YEAR_MONTH_DAY_PATTERN)
+    val mkpSellerDateFomatter = DateTimeFormatter.ofPattern(DATE_MKP_SELLER_PATTERN)
 
     fun format(year: Int, month: Month, dayOfMonth: Int, locale: Locale): String {
         return format(LocalDate.of(year, month, dayOfMonth))
@@ -54,8 +56,8 @@ object DateFormatter {
         return dateTime.withZoneSameInstant(ZoneId.systemDefault()).format(dateItemPatternFr)
     }
 
-    fun parse(date: String): LocalDate {
-        return LocalDate.parse(date, formatter)
+    fun parse(date: String, dateTimeFormatter: DateTimeFormatter = formatter): LocalDate {
+        return LocalDate.parse(date, dateTimeFormatter)
     }
 
     fun formatStringToDateOrNull(date: String): LocalDate? {

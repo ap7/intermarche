@@ -87,6 +87,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilteringRules
+import com.intermarche.moninter.domain.mkpSellerInfo.GetMkpSellerEvaluationsUseCase
 import com.intermarche.moninter.domain.mkpSellerInfo.GetMkpSellerInfoUseCase
 import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.domain.offers.CustomOffersUseCase
@@ -209,6 +210,7 @@ import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewMod
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModelFactory
 import com.intermarche.moninter.ui.home.v2.HomeUniversesViewModel
+import com.intermarche.moninter.ui.mkpSellerInfo.MkpSellerEvaluationListViewModelFactoryBuilder
 import com.intermarche.moninter.ui.mkpSellerInfo.MkpSellerInfoViewModelFactory
 import com.intermarche.moninter.ui.mobileLanding.MobileLandingViewModelFactory
 import com.intermarche.moninter.ui.notification.NotificationCenterViewModelFactory
@@ -1937,8 +1939,19 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideGetMkpSellerInfoViewModelFactory(
-        mkpSellerInfoUseCase: GetMkpSellerInfoUseCase
+        mkpSellerInfoUseCase: GetMkpSellerInfoUseCase,
+        getMkpSellerEvaluationsUseCase: GetMkpSellerEvaluationsUseCase
     ) = MkpSellerInfoViewModelFactory(
-        getMkpSellerInfoUseCase = mkpSellerInfoUseCase
+        getMkpSellerInfoUseCase = mkpSellerInfoUseCase,
+        getMkpSellerEvaluationsUseCase = getMkpSellerEvaluationsUseCase
     )
+
+    @Provides
+    fun provideMkpSellerEvaluationListViewModelFactoryBuilder(
+        mkpSellerEvaluationsUseCase: GetMkpSellerEvaluationsUseCase
+    ) =
+        MkpSellerEvaluationListViewModelFactoryBuilder(
+            getMkpSellerEvaluationsUseCase =
+            mkpSellerEvaluationsUseCase
+        )
 }

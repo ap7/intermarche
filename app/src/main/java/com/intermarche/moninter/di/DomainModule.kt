@@ -85,6 +85,7 @@ import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilteringRules
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
+import com.intermarche.moninter.domain.mkpSellerInfo.GetMkpSellerEvaluationsUseCase
 import com.intermarche.moninter.domain.mkpSellerInfo.GetMkpSellerInfoUseCase
 import com.intermarche.moninter.domain.mkpSellerInfo.MkpSellerInfoRepository
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingRepository
@@ -940,4 +941,11 @@ class DomainModule {
         userAddressesRepository: UserAddressesRepository,
         onlinePreferences: OnlinePreferences
     ) = EditShippingAddressUseCase(geolocationRepository, userAddressesRepository, onlinePreferences)
+
+    @Provides
+    fun provideGetMkpSellerEvaluationsUseCase(
+        repository: MkpSellerInfoRepository
+    ): GetMkpSellerEvaluationsUseCase {
+        return GetMkpSellerEvaluationsUseCase(repository)
+    }
 }

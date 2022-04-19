@@ -10,7 +10,7 @@ import com.intermarche.moninter.data.network.product.details.NetworkProductDetai
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.ORIGINE
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.PRIX
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
-import com.intermarche.moninter.domain.product.Vendeur
+import com.intermarche.moninter.domain.product.Seller
 import com.intermarche.moninter.domain.product.details.ORIGIN_INFO_KEY
 import com.intermarche.moninter.domain.product.details.OriginInfo
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -334,7 +334,7 @@ class NetworkProductDetailsRepositoryTest {
                 delivery = null,
                 offerId = "1",
                 benefits = emptyList(),
-                seller = Vendeur(id = "1", name = "test", ratings = null, detailSeller = null),
+                seller = Seller(id = "1", name = "test", ratings = null, detailSeller = null),
                 state = "Neuf"
             )
         )

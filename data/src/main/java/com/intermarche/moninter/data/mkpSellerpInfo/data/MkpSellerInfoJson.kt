@@ -1,4 +1,4 @@
-package com.intermarche.moninter.data.sellerpage.data
+package com.intermarche.moninter.data.mkpSellerpInfo.data
 
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.mkpSellerInfo.MkpSellerInfo

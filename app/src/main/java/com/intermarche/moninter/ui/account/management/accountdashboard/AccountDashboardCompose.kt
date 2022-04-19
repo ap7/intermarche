@@ -27,7 +27,7 @@ import androidx.compose.material.Card
 import androidx.compose.material.Divider
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,6 +47,7 @@ import androidx.constraintlayout.compose.Dimension
 import androidx.lifecycle.LiveData
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.LoyaltyStatus
+import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.AccountDashboardActions
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.AccountDashboardEntry
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.DashBoardEntryState
@@ -61,6 +62,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import kotlin.math.min
+import kotlinx.coroutines.flow.StateFlow
 
 const val HeaderScrollOffsetTrigger = 200
 const val HeaderHeightNoFidOffset = 40
@@ -69,16 +71,14 @@ const val HeaderCollapseWeight = 4f
 @Suppress("LongMethod")
 @Composable
 fun AccountDashboardCompose(
-    accountHeaderState: LiveData<DashBoardHeaderAccountDisplay>,
+    accountHeaderState: StateFlow<State<DashBoardHeaderAccountDisplay>>,
     ordersState: LiveData<DashBoardEntryState>,
     loyaltyState: LiveData<DashBoardEntryState>,
     consoMieuxData: Pair<Boolean, LiveData<DashBoardEntryState>>,
     actionListener: (AccountDashboardActions) -> Unit
 ) {
     MonInterTheme {
-        val headerStateObserver = accountHeaderState.observeAsState(
-            DashBoardHeaderAccountDisplay()
-        )
+        val headerStateObserver = accountHeaderState.collectAsState()
         val ordersStateObserver =
             ordersState.observeAsState(
                 DashBoardEntryState.INIT(
@@ -107,10 +107,13 @@ fun AccountDashboardCompose(
                     .height(80.dp)
                     .background(white)
             ) {
-                AccountDashboardCollapsedHeader(headerStateObserver, actionListener)
+                AccountDashboardCollapsedHeader(headerStateObserver.value, actionListener)
             }
-            val heightOffset = if (headerStateObserver.value.loyaltyStatus !is LoyaltyStatus.Card)
-                HeaderHeightNoFidOffset else 0
+            val heightOffset = when (val headerData = headerStateObserver.value) {
+                is State.Success -> if (headerData.data.loyaltyStatus !is LoyaltyStatus.Card)
+                    HeaderHeightNoFidOffset else 0
+                else -> 0
+            }
             LazyColumn(
                 state = scrollState,
                 modifier = Modifier
@@ -177,7 +180,7 @@ fun AccountDashboardCompose(
                 }
             }
             AccountDashboardHeader(
-                headerStateObserver, actionListener, scrollState, heightOffset
+                headerStateObserver.value, actionListener, scrollState, heightOffset
             )
         }
     }
@@ -194,41 +197,47 @@ fun AccountDashboardCollapsedHeader(
             .height(80.dp)
             .padding(start = 24.dp)
     ) {
-        Divider(modifier = Modifier.width(24.dp))
-        Text(
-            text = headerStateObserver.value.displayName,
-            fontFamily = intermarcheFont,
-            fontWeight = FontWeight.Bold,
-            fontSize = 24.sp,
-            modifier = Modifier
-                .align(Alignment.CenterStart)
-        )
-        if (headerStateObserver.value.loyaltyStatus is LoyaltyStatus.Card) {
-            Box(
-                modifier = Modifier
-                    .align(Alignment.CenterEnd)
-                    .clickable {
-                        actionListener.invoke(AccountDashboardActions.GoToCard)
-                    }
-                    .padding(end = 24.dp)
-                    .height(60.dp)
-                    .width(72.dp)
-            ) {
-                Image(
-                    painter = painterResource(id = R.drawable.img_card_loyalty_kiwi),
-                    contentDescription = "",
+
+        when (headerStateObserver) {
+            is State.Success -> {
+                Divider(modifier = Modifier.width(24.dp))
+                Text(
+                    text = headerStateObserver.data.displayName,
+                    fontFamily = intermarcheFont,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 24.sp,
                     modifier = Modifier
                         .align(Alignment.CenterStart)
-                        .size(width = 60.dp, height = 48.dp)
                 )
-                Image(
-                    painter = painterResource(id = R.drawable.ic_eye_black),
-                    contentDescription = "",
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .size(24.dp)
-                )
+                if (headerStateObserver.data.loyaltyStatus is LoyaltyStatus.Card) {
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.CenterEnd)
+                            .clickable {
+                                actionListener.invoke(AccountDashboardActions.GoToCard)
+                            }
+                            .padding(end = 24.dp)
+                            .height(60.dp)
+                            .width(72.dp)
+                    ) {
+                        Image(
+                            painter = painterResource(id = R.drawable.img_card_loyalty_kiwi),
+                            contentDescription = "",
+                            modifier = Modifier
+                                .align(Alignment.CenterStart)
+                                .size(width = 60.dp, height = 48.dp)
+                        )
+                        Image(
+                            painter = painterResource(id = R.drawable.ic_eye_black),
+                            contentDescription = "",
+                            modifier = Modifier
+                                .align(Alignment.BottomEnd)
+                                .size(24.dp)
+                        )
+                    }
+                }
             }
+            else -> Loader()
         }
     }
 }
@@ -264,131 +273,137 @@ fun AccountDashboardHeader(
                 .background(white)
                 .height(140.dp + heightOffset.dp)
         ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier
-                    .padding(6.dp)
-                    .fillMaxWidth()
-            ) {
-                Text(
-                    text = stringResource(
-                        R.string.home_hello_title,
-                        headerStateObserver.value.displayName
-                    ),
-                    fontFamily = intermarcheFont,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
-                    modifier = Modifier.padding(top = 16.dp)
-                )
-                if (headerStateObserver.value.loyaltyStatus is LoyaltyStatus.Card) {
-                    Spacer(modifier = Modifier.height(20.dp))
-                    Box(
-                        modifier = Modifier
-                            .clickable {
-                                actionListener.invoke(AccountDashboardActions.GoToCard)
-                            }
-                            .height(58.dp)
-                            .width(86.dp)
-                    ) {
-                        Image(
-                            painter = painterResource(id = R.drawable.img_card_loyalty_kiwi),
-                            contentDescription = "",
-                            modifier = Modifier
-                                .align(Alignment.TopStart)
-                                .size(width = 74.dp, height = 46.dp)
-                        )
-                        Image(
-                            painter = painterResource(id = R.drawable.ic_eye_black),
-                            contentDescription = "",
-                            modifier = Modifier
-                                .align(Alignment.BottomEnd)
-                                .size(24.dp)
-                        )
-                    }
-                } else {
+            when (headerStateObserver) {
+                is State.Success -> {
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier
+                            .padding(6.dp)
                             .fillMaxWidth()
                     ) {
-                        val isNotPro = headerStateObserver.value.loyaltyStatus !is LoyaltyStatus.Pro
-                        val isActivating =
-                            headerStateObserver.value.loyaltyStatus is LoyaltyStatus.Activating
-                        Spacer(modifier = Modifier.height(12.dp))
-                        Box(
-                            contentAlignment = Alignment.BottomCenter,
-                            modifier = Modifier.height(60.dp)
-                        ) {
-                            Image(
-                                painter = painterResource(id = R.drawable.img_card_loyalty_kiwi),
-                                contentDescription = "",
+                        Text(
+                            text = stringResource(
+                                R.string.home_hello_title,
+                                headerStateObserver.data.displayName
+                            ),
+                            fontFamily = intermarcheFont,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 18.sp,
+                            modifier = Modifier.padding(top = 16.dp)
+                        )
+                        if (headerStateObserver.data.loyaltyStatus is LoyaltyStatus.Card) {
+                            Spacer(modifier = Modifier.height(20.dp))
+                            Box(
                                 modifier = Modifier
-                                    .size(width = 74.dp, height = 46.dp)
-                                    .align(Alignment.TopCenter)
-                            )
-                            if (isNotPro && !isActivating) {
-                                Card(
-                                    shape = RoundedCornerShape(8.dp),
+                                    .clickable {
+                                        actionListener.invoke(AccountDashboardActions.GoToCard)
+                                    }
+                                    .height(58.dp)
+                                    .width(86.dp)
+                            ) {
+                                Image(
+                                    painter = painterResource(id = R.drawable.img_card_loyalty_kiwi),
+                                    contentDescription = "",
                                     modifier = Modifier
-                                        .width(180.dp)
-                                        .align(Alignment.BottomCenter)
-                                        .clickable {
-                                            actionListener.invoke(
-                                                AccountDashboardActions.GoToCreateCard
-                                            )
-                                        }
-                                ) {
-                                    Text(
-                                        stringResource(id = R.string.loyalty_create_card),
-                                        fontFamily = opensansFont,
-                                        color = white,
-                                        fontWeight = FontWeight.Bold,
-                                        textAlign = TextAlign.Center,
-                                        fontSize = 12.sp,
-                                        modifier = Modifier
-                                            .background(red500)
-                                            .padding(8.dp)
-                                    )
-                                }
-                            }
-                        }
-                        when {
-                            (isActivating) -> {
-                                Spacer(modifier = Modifier.height(8.dp))
-                                Text(
-                                    stringResource(id = R.string.loyalty_setup_activating),
-                                    fontFamily = opensansFont,
-                                    fontWeight = FontWeight.Bold,
-                                    textAlign = TextAlign.Center,
-                                    fontSize = 12.sp,
+                                        .align(Alignment.TopStart)
+                                        .size(width = 74.dp, height = 46.dp)
+                                )
+                                Image(
+                                    painter = painterResource(id = R.drawable.ic_eye_black),
+                                    contentDescription = "",
                                     modifier = Modifier
-                                        .padding(8.dp)
+                                        .align(Alignment.BottomEnd)
+                                        .size(24.dp)
                                 )
                             }
-                            (isNotPro) -> {
-                                Spacer(modifier = Modifier.height(8.dp))
-                                Card(
-                                    shape = RoundedCornerShape(8.dp),
-                                    border = BorderStroke(1.dp, grey900),
-                                    modifier = Modifier
-                                        .width(180.dp)
-                                        .padding(top = 8.dp)
-                                        .clickable {
-                                            actionListener.invoke(
-                                                AccountDashboardActions.GoToLinkCard
+                        } else {
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                            ) {
+                                val isNotPro =
+                                    headerStateObserver.data.loyaltyStatus !is LoyaltyStatus.Pro
+                                val isActivating =
+                                    headerStateObserver.data.loyaltyStatus is LoyaltyStatus.Activating
+                                Spacer(modifier = Modifier.height(12.dp))
+                                Box(
+                                    contentAlignment = Alignment.BottomCenter,
+                                    modifier = Modifier.height(60.dp)
+                                ) {
+                                    Image(
+                                        painter = painterResource(id = R.drawable.img_card_loyalty_kiwi),
+                                        contentDescription = "",
+                                        modifier = Modifier
+                                            .size(width = 74.dp, height = 46.dp)
+                                            .align(Alignment.TopCenter)
+                                    )
+                                    if (isNotPro && !isActivating) {
+                                        Card(
+                                            shape = RoundedCornerShape(8.dp),
+                                            modifier = Modifier
+                                                .width(180.dp)
+                                                .align(Alignment.BottomCenter)
+                                                .clickable {
+                                                    actionListener.invoke(
+                                                        AccountDashboardActions.GoToCreateCard
+                                                    )
+                                                }
+                                        ) {
+                                            Text(
+                                                stringResource(id = R.string.loyalty_create_card),
+                                                fontFamily = opensansFont,
+                                                color = white,
+                                                fontWeight = FontWeight.Bold,
+                                                textAlign = TextAlign.Center,
+                                                fontSize = 12.sp,
+                                                modifier = Modifier
+                                                    .background(red500)
+                                                    .padding(8.dp)
                                             )
                                         }
-                                ) {
-                                    TextContentSB(
-                                        stringResource(id = R.string.loyalty_setup_linking_cta),
-                                        textAlign = TextAlign.Center,
-                                        modifier = Modifier.padding(8.dp)
-                                    )
+                                    }
+                                }
+                                when {
+                                    (isActivating) -> {
+                                        Spacer(modifier = Modifier.height(8.dp))
+                                        Text(
+                                            stringResource(id = R.string.loyalty_setup_activating),
+                                            fontFamily = opensansFont,
+                                            fontWeight = FontWeight.Bold,
+                                            textAlign = TextAlign.Center,
+                                            fontSize = 12.sp,
+                                            modifier = Modifier
+                                                .padding(8.dp)
+                                        )
+                                    }
+                                    (isNotPro) -> {
+                                        Spacer(modifier = Modifier.height(8.dp))
+                                        Card(
+                                            shape = RoundedCornerShape(8.dp),
+                                            border = BorderStroke(1.dp, grey900),
+                                            modifier = Modifier
+                                                .width(180.dp)
+                                                .padding(top = 8.dp)
+                                                .clickable {
+                                                    actionListener.invoke(
+                                                        AccountDashboardActions.GoToLinkCard
+                                                    )
+                                                }
+                                        ) {
+                                            TextContentSB(
+                                                stringResource(id = R.string.loyalty_setup_linking_cta),
+                                                textAlign = TextAlign.Center,
+                                                modifier = Modifier.padding(8.dp)
+                                            )
+                                        }
+                                    }
                                 }
                             }
                         }
                     }
                 }
+                else -> Loader()
             }
         }
     }

@@ -18,9 +18,12 @@ import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.order.ItmOrdersUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.designsystem.foundations.InnitColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.home.toLabel
+import com.intermarche.moninter.ui.loading
+import com.intermarche.moninter.ui.toState
 import com.intermarche.moninter.utils.defaultZone
 import com.intermarche.moninter.utils.formatPrice
 import com.intermarche.moninter.utils.formatPriceFromDecimals
@@ -28,6 +31,8 @@ import com.intermarche.moninter.utils.now
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import net.openid.appauth.AppAuthConfiguration
 import timber.log.Timber
 
@@ -48,8 +53,10 @@ class AccountConnectedNewViewModel(
     tagManager = tagManager,
     tagContext = tagContext
 ) {
-    private val _accountHeaderState = MutableLiveData<DashBoardHeaderAccountDisplay>()
-    val accountHeaderState = _accountHeaderState
+    private val _accountHeaderState = MutableStateFlow<State<DashBoardHeaderAccountDisplay>>(
+        loading()
+    )
+    val accountHeaderState: StateFlow<State<DashBoardHeaderAccountDisplay>> = _accountHeaderState
     private val _ordersState = MutableLiveData<DashBoardEntryState>()
     val ordersState = _ordersState
     private val _loyaltyState = MutableLiveData<DashBoardEntryState>()
@@ -109,9 +116,7 @@ class AccountConnectedNewViewModel(
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({ (name, card) ->
-                _accountHeaderState.postValue(
-                    DashBoardHeaderAccountDisplay(name, card)
-                )
+                _accountHeaderState.value = DashBoardHeaderAccountDisplay(name, card).toState()
                 if (card is LoyaltyStatus.Card) {
                     observeLoyaltyAmount(card.account)
                 } else {

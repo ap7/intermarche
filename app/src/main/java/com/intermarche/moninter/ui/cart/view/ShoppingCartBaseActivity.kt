@@ -338,7 +338,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
         }
     }
 
-    internal fun showAccountCompletionFailedSnackBar() {
+    private fun showAccountCompletionFailedSnackBar() {
         displaySnackbar(
             view = getSnackBarContainer(),
             message = R.string.shopping_cart_account_completion_failed,
@@ -347,7 +347,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
         ) { startAccountCompletionFlow() }
     }
 
-    internal fun showCumbersomeSnackbar() {
+    private fun showCumbersomeSnackbar() {
         displaySnackbar(
             view = getSnackBarContainer(),
             message = R.string.shopping_cart_cumbersome_products_deleted,
@@ -456,7 +456,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
             disposables += viewModel.observeAccount()
                 .subscribe({ account ->
                     if (account.isMinimal) {
-                        startAccountCompletionFlow()
+                        showAccountCompletionDialog()
                     } else {
                         validate()
                     }
@@ -469,6 +469,17 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
                 })
         } else {
             attemptLogin()
+        }
+    }
+
+    private fun showAccountCompletionDialog() {
+        dialog = showAlertDialog {
+            setTitle(R.string.shopping_cart_account_completion_title)
+            setMessage(R.string.shopping_cart_account_completion_message)
+            setPositiveButton(R.string.shopping_cart_account_completion_positive_CTA) { dialog, _ ->
+                startAccountCompletionFlow()
+                dialog.dismiss()
+            }
         }
     }
 
@@ -611,10 +622,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
     }
 
     private fun startAccountCompletionFlow() {
-        goTo(
-            AccountCompletionActivity.createIntent(this, isFromCart = true),
-            COMPLETE_FORM_REQUEST_CODE
-        )
+        goTo(AccountCompletionActivity.createIntent(this), COMPLETE_FORM_REQUEST_CODE)
     }
 
     private fun handleError(throwable: Throwable) {

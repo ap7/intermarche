@@ -4,6 +4,7 @@ import com.intermarche.moninter.data.local.UserCacheService
 import com.intermarche.moninter.data.network.account.newsletter.LocalNewsletterOptionsStorage
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.auth.AuthStateRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import timber.log.Timber
@@ -33,5 +34,9 @@ class ItmUserSession(
         shoppingCartSyncer.clearData().subscribe({}, {
             Timber.e(it)
         })
+    }
+
+    override fun isAccountMinimal(): Boolean {
+        return onlinePreferences.getAccount()?.isMinimal == true
     }
 }

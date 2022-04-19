@@ -10,7 +10,6 @@ import androidx.appcompat.app.AlertDialog
 import androidx.compose.ui.platform.ComposeView
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.product.Product
@@ -35,7 +34,6 @@ import com.intermarche.moninter.ui.store.shop.ProductListViewModelFactory
 import com.intermarche.moninter.ui.utils.clickhandler.handleLuckyCartClick
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
-import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import io.reactivex.disposables.CompositeDisposable
@@ -127,11 +125,6 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
                 }
             }
         )
-        viewModel.alertUserToConnect.observe(viewLifecycleOwner) {
-            if (it == true) {
-                activity?.displaySnackbar(string.alert_to_connect_add_to_cart)
-            }
-        }
     }
 
     private fun setupBanner() {

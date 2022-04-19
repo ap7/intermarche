@@ -9,7 +9,6 @@ import android.view.MenuItem
 import android.view.View
 import android.view.View.VISIBLE
 import android.view.ViewGroup
-import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
@@ -29,7 +28,6 @@ import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SCAN_DEEPLINK
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SEARCH
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
-import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -211,14 +209,6 @@ class ProductDetailsActivity :
             }
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
         }
-        viewModel.alertUserToConnect.observe(
-            this,
-            Observer {
-                if (it == true) {
-                    displaySnackbar(string.alert_to_connect_add_to_cart)
-                }
-            }
-        )
     }
 
     override fun handleBack(intent: Intent) {

@@ -11,34 +11,15 @@ import com.intermarche.moninter.utils.intentFor
 class AccountCompletionActivity : BaseActivity(R.layout.full_form_activity) {
 
     companion object {
-        private const val CAME_FROM_CART = "CAME_FROM_CART"
-        fun createIntent(source: Context, isFromCart: Boolean = false) =
-            source.intentFor<AccountCompletionActivity>().apply {
-                putExtra(CAME_FROM_CART, isFromCart)
-            }
+        fun createIntent(source: Context) = source.intentFor<AccountCompletionActivity>()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         supportFragmentManager.beginTransaction()
-            .add(R.id.full_form_container, AccountCompletionFragment())
+            .add(R.id.full_form_container, AccountCompletionFragment.newInstance())
             .commit()
-        intent?.extras?.getBoolean(CAME_FROM_CART)?.let { isFromCart ->
-            if (isFromCart) {
-                showAccountCompletionReminderDialog()
-            }
-        }
-    }
-
-    private fun showAccountCompletionReminderDialog() {
-        dialog = showAlertDialog {
-            setTitle(R.string.account_empty_address_button)
-            setMessage(R.string.account_empty_address_reminder_msg_dialog)
-            setPositiveButton(R.string.ok) { dialog, _ ->
-                dialog.dismiss()
-            }
-        }
     }
 
     override fun onBackPressed() {
@@ -53,7 +34,7 @@ class AccountCompletionActivity : BaseActivity(R.layout.full_form_activity) {
     private fun showAccountCompletionDialog() {
         dialog?.dismiss()
         dialog = showAlertDialog {
-            setTitle(R.string.account_empty_address_button)
+            setTitle(R.string.shopping_cart_account_completion_title)
             setMessage(R.string.account_empty_address_msg_dialog)
             setPositiveButton(R.string.common_continue) { dialog, _ ->
                 dialog.dismiss()

@@ -7,7 +7,6 @@ import android.view.ViewGroup
 import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.databinding.ProductShopActivityBinding
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.product.Product
@@ -42,7 +41,6 @@ import com.intermarche.moninter.ui.store.shop.ShopViewModelListener
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -137,14 +135,6 @@ class ShopActivity :
             this,
             Observer {
                 openCustomTab(it)
-            }
-        )
-        viewModel.alertUserToConnect.observe(
-            this,
-            Observer {
-                if (it == true) {
-                    displaySnackbar(string.alert_to_connect_add_to_cart)
-                }
             }
         )
     }

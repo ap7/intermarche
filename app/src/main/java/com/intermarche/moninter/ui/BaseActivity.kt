@@ -27,6 +27,7 @@ import android.view.View
 import android.view.ViewGroup.LayoutParams
 import android.view.inputmethod.InputMethodManager
 import android.widget.FrameLayout
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDelegate
@@ -38,6 +39,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle.State.RESUMED
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.google.android.gms.safetynet.SafetyNet
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
@@ -69,6 +71,7 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
+import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.account.management.CustomTabsLogoutHelper
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
@@ -78,6 +81,9 @@ import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
+import com.intermarche.moninter.ui.shared.dialog.OnAddToCartAdditionalEventHandler
+import com.intermarche.moninter.ui.shared.dialog.OnAddToCartAdditionalEventHandler.ActionOnAddToCart.PushUserToCompleteAccount
+import com.intermarche.moninter.ui.shared.dialog.OnAddToCartAdditionalEventHandler.ActionOnAddToCart.PushUserToConnect
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.usabilla.UsabillaCta
 import com.intermarche.moninter.ui.utils.requiredArguments
@@ -87,6 +93,7 @@ import com.intermarche.moninter.utils.HighlightUtils
 import com.intermarche.moninter.utils.RxErrorHandlerManager
 import com.intermarche.moninter.utils.checkIsUrl
 import com.intermarche.moninter.utils.children
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getStringResourceId
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -273,6 +280,16 @@ abstract class BaseActivity(
         super.getDelegate()
     }
 
+    private val accountCompletionActivityLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            when (it.resultCode) {
+                RESULT_OK -> displaySnackbar(
+                    string.full_form_submit_success_message,
+                    Snackbar.LENGTH_LONG
+                )
+            }
+        }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
@@ -282,6 +299,30 @@ abstract class BaseActivity(
             Didomi.getInstance().setupUI(this)
             shouldShowDidomi = false
         }
+        manageOnAddToCartAdditionalEvents()
+    }
+
+    private fun manageOnAddToCartAdditionalEvents() {
+        OnAddToCartAdditionalEventHandler.addToCartEvents.observe(this, {
+            when (it) {
+                is PushUserToConnect -> displaySnackbar(string.alert_to_connect_add_to_cart)
+                is PushUserToCompleteAccount -> dialog = showAlertDialog {
+                    setTitle(string.add_to_cart_account_completion_title)
+                    setMessage(string.add_to_cart_account_completion_message)
+                    setPositiveButton(
+                        string.add_to_cart_account_completion_positive_CTA
+                    ) { dialog, _ ->
+                        accountCompletionActivityLauncher.launch(
+                            AccountCompletionActivity.createIntent(this@BaseActivity)
+                        )
+                        dialog.dismiss()
+                    }
+                    setNegativeButton(string.close_dialog) { dialog, _ ->
+                        dialog.dismiss()
+                    }
+                }
+            }
+        })
     }
 
     override fun onNetworkResumed() {

@@ -34,7 +34,6 @@ import com.intermarche.moninter.ui.shared.views.benefit.toFlutter
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
 import com.intermarche.moninter.utils.countryLocale
-import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getFlutterEngine
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -125,15 +124,6 @@ class FlutterProspectusActivity :
             this,
             Observer { listJson ->
                 cartChannel.invokeMethod(CART_CHANGED_METHOD, listJson)
-            }
-        )
-
-        viewModel.alertUserToConnect.observe(
-            this,
-            Observer {
-                if (it == true) {
-                    displaySnackbar(string.alert_to_connect_add_to_cart)
-                }
             }
         )
 

@@ -82,6 +82,7 @@ abstract class BasePlacesFragment : BaseFragment(), OnConnectionFailedListener {
                 placesQueryList[textAddress]?.let {
                     addressSearchViewModel.newPlaceQuery(it)
                     autoCompleteAddress.setText(it.primaryText)
+                    autoCompleteAddress.setSelection(it.primaryText.length)
                     autoCompleteAddress.dismissDropDown()
                     showAutoComplete = false
                     updateFromViewModelWithPrimaryAddress(it.primaryText)

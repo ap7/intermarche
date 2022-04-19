@@ -15,7 +15,6 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.batch.android.Batch
 import com.bumptech.glide.Glide
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
@@ -69,7 +68,6 @@ import com.intermarche.moninter.ui.utils.clickhandler.handleLuckyCartClick
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.countryLocale
-import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -243,15 +241,6 @@ class HomeActivity :
         viewModel.goToShop.observe(this) {
             startActivity(ShopActivity.createIntent(this, it))
         }
-
-        viewModel.alertUserToConnect.observe(
-            this,
-            androidx.lifecycle.Observer {
-                if (it == true) {
-                    displaySnackbar(string.alert_to_connect_add_to_cart)
-                }
-            }
-        )
 
         viewModel.homeUniversesViewModel.actionGoToPromoGallery.observe(
             this,

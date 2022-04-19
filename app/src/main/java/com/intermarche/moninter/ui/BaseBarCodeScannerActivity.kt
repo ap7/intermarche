@@ -19,12 +19,10 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.widget.ImageViewCompat
-import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
 import com.google.android.gms.vision.barcode.Barcode
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -38,7 +36,6 @@ import com.intermarche.moninter.utils.CameraSource
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.android.vibratePhone
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.displaySnackbar
 import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.Single
@@ -117,14 +114,6 @@ abstract class BaseBarCodeScannerActivity(
         })
 
         initButtons()
-        barCodeviewModel.alertUserToConnect.observe(
-            this,
-            Observer {
-                if (it == true) {
-                    displaySnackbar(string.alert_to_connect_add_to_cart)
-                }
-            }
-        )
     }
 
     private fun initButtons() {

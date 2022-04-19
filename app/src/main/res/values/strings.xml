@@ -1189,9 +1189,6 @@
 
 
     <!-- Shopping Cart -->
-    <string name="shopping_cart_account_completion_failed">Nous n\'avons pas pu mettre à jour votre compte. Merci de réessayer.</string>
-    <string name="shopping_cart_account_completion_message">Merci de compléter votre compte pour finaliser votre commande</string>
-    <string name="shopping_cart_account_completion_title">@string/information</string>
     <string name="shopping_cart_authentication_failed">Nous n\'avons pas pu vous connecter à votre compte. Merci de réessayer.</string>
     <string name="shopping_cart_authentication_cart_changed_msg">Voilà, vous êtes maintenant identifié. Votre magasin a recalculé votre panier.</string>
     <string name="shopping_cart_authentication_cart_changed_title">@string/information</string>
@@ -1460,7 +1457,6 @@
     <string name="account_empty_address_desc">Enregistrez votre première adresse\u00a0! Elle sera définie comme adresse de livraison par défaut.</string>
     <string name="account_empty_address_button">Compléter mon compte</string>
     <string name="account_empty_address_msg_dialog">Vous ne pourrez pas finaliser votre commande si votre compte n\'est pas complet. Êtes-vous sur de vouloir quitter cette page ?</string>
-    <string name="account_empty_address_reminder_msg_dialog">Prenez quelques secondes pour compléter votre compte. Et vous pourrez finaliser votre commande !</string>
 
     <string name="account_help_title">Aide et contact</string>
     <string name="account_help_faq_title">Questions fréquentes</string>
@@ -2786,5 +2782,13 @@ déjà associé à mon compte</string>
     <string name="mkp_seller_reviews_title">Commentaires</string>
     <string name="see_more_reviews_button_text">Plus de commentaires</string>
 
+    <!-- account completion flow -->
+    <string name="shopping_cart_account_completion_failed">Nous n\'avons pas pu mettre à jour votre compte. Merci de réessayer.</string>
+    <string name="shopping_cart_account_completion_title">Vos informations personnelles ne sont pas complètes.</string>
+    <string name="shopping_cart_account_completion_message">Pour pouvoir passer commande, mettez à jour vos informations personnelles. Cela vous prendra quelques secondes.</string>
+    <string name="shopping_cart_account_completion_positive_CTA">Mettre à jour mes informations</string>
+    <string name="add_to_cart_account_completion_title">Avant de continuer</string>
+    <string name="add_to_cart_account_completion_message">Il semblerait que vos informations personnelles ne soient pas complètes. Prenez le temps de les vérifier et mettez-les à jour si nécessaire.</string>
+    <string name="add_to_cart_account_completion_positive_CTA">Vérifier mes informations</string>
 </resources>
 

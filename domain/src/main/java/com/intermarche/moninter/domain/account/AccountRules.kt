@@ -28,7 +28,13 @@ val portugal = Account.Country(PORTUGAL_CODE, "Portugal")
 val defaultCountry: Account.Country = if (BuildConfig.FLAVOR == "pt") portugal else france
 
 val Account.isMinimal: Boolean
-    get() = address == null
+    get() {
+        return address == null ||
+            firstName.isNullOrBlank() ||
+            lastName.isNullOrBlank() ||
+            gender == null ||
+            (phone.isNullOrBlank() && cellPhone.isNullOrBlank())
+    }
 
 fun Account.hasMobilePhone(): Boolean = when {
     cellPhone?.isMobilePhone(this.address?.country) == true -> true

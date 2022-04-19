@@ -1,7 +1,5 @@
 package com.intermarche.moninter.ui.shared.dialog
 
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
@@ -12,7 +10,10 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.shared.dialog.OnAddToCartAdditionalEventHandler.ActionOnAddToCart
 import io.reactivex.CompletableObserver
+import io.reactivex.Maybe
+import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 
@@ -27,10 +28,7 @@ open class QuantityUpdateViewModel(
         const val MAXIMUM_ITM_PRODUCTS_COUNT = 244
     }
 
-    val remoteParamsDisposable = CompositeDisposable()
-
-    private val _alertUserToConnect: MutableLiveData<Boolean> = MutableLiveData<Boolean>()
-    val alertUserToConnect: LiveData<Boolean> = _alertUserToConnect
+    private val disposable = CompositeDisposable()
 
     fun updateItemQuantity(
         product: Product,
@@ -56,24 +54,40 @@ open class QuantityUpdateViewModel(
                 offerId
             )
         }
-        remoteParamsUseCase?.let { remoteParamsUseCase ->
-            remoteParamsDisposable.clear()
-            remoteParamsDisposable += remoteParamsUseCase.getRemoteAddToCartCountToAlert()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .map {
-                    shoppingCart.getItems().size >= it && !userSession.isSignedIn()
-                }
-                .subscribe({
-                    _alertUserToConnect.value = it
-                }, {
-                })
-        }
+        manageAdditionalEvents()
+    }
+
+    private fun manageAdditionalEvents() {
+        disposable.clear()
+        disposable += Single.fromCallable {
+            Pair(userSession.isSignedIn(), userSession.isAccountMinimal())
+        }.flatMapMaybe { (isUserSignedIn, isAccountMinimal) ->
+            if (isUserSignedIn && isAccountMinimal &&
+                OnAddToCartAdditionalEventHandler.firstTimeShowingCompletionPopup.get()
+            ) {
+                OnAddToCartAdditionalEventHandler.firstTimeShowingCompletionPopup.set(false)
+                Maybe.just(ActionOnAddToCart.PushUserToCompleteAccount)
+            } else {
+                remoteParamsUseCase?.let { remoteParamsUseCase ->
+                    remoteParamsUseCase.getRemoteAddToCartCountToAlert()
+                        .subscribeOn(ItmSchedulers.io())
+                        .flatMapMaybe {
+                            if (shoppingCart.getItems().size >= it && !userSession.isSignedIn()) {
+                                Maybe.just(ActionOnAddToCart.PushUserToConnect)
+                            } else Maybe.empty()
+                        }
+                } ?: Maybe.empty()
+            }
+        }.subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({
+                OnAddToCartAdditionalEventHandler.addToCartEvents.pushEvent(it)
+            }, {})
     }
 
     override fun onCleared() {
         super.onCleared()
-        remoteParamsDisposable.clear()
+        disposable.clear()
     }
 
     fun removeFlashSaleFromShoppingCart(productId: String) {

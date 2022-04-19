@@ -3303,7 +3303,7 @@
     },
     {
       "name": "mon_compte_mes_commandes",
-      "technicalName": "AccountOrdersListWithMarketPlaceActivity",
+      "technicalName": "InterMarcheOrderListFragment",
       "value": {
         "type": "screen",
         "params": [

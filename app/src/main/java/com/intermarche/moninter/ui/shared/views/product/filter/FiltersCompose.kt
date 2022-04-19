@@ -34,10 +34,10 @@ import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
 import com.intermarche.moninter.ui.designsystem.atoms.toColor
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.designsystem.foundations.TopAppBarBack
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
+import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.designsystem.utils.DP_16
 import com.intermarche.moninter.ui.designsystem.utils.DP_8
 import com.intermarche.moninter.ui.designsystem.utils.FlowLayout

@@ -24,8 +24,10 @@ import com.intermarche.moninter.domain.account.AccountIdentityRepository
 import com.intermarche.moninter.domain.account.AccountIdentityUseCases
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.AccountWalletUseCase
+import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.account.EmailActivationRepository
 import com.intermarche.moninter.domain.account.EmailActivationService
+import com.intermarche.moninter.domain.account.GeolocationRepository
 import com.intermarche.moninter.domain.account.GetOptInsUseCase
 import com.intermarche.moninter.domain.account.NewsletterService
 import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
@@ -931,4 +933,11 @@ class DomainModule {
     ): GetMkpSellerInfoUseCase {
         return GetMkpSellerInfoUseCase(repository)
     }
+
+    @Provides
+    fun provideEditShippingAddressUseCase(
+        geolocationRepository: GeolocationRepository,
+        userAddressesRepository: UserAddressesRepository,
+        onlinePreferences: OnlinePreferences
+    ) = EditShippingAddressUseCase(geolocationRepository, userAddressesRepository, onlinePreferences)
 }

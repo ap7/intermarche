@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.shared.composable
+package com.intermarche.moninter.ui.designsystem.atoms
 
 import androidx.compose.material.DropdownMenuItem
 import androidx.compose.material.ExperimentalMaterialApi
@@ -15,11 +15,14 @@ import com.intermarche.moninter.ui.designsystem.utils.toNullableAnnotatedString
 
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
-fun ItmDropdownOutlinedField(
-    options: List<Any>,
-    selectedIndex: Int?,
-    onSelected: (Int) -> Unit,
+fun <E> ItmDropdownOutlinedField(
+    options: List<Pair<E, Any>>,
+    selectedOption: E?,
+    onSelectOption: (E) -> Unit,
+    label: Any? = null,
     modifier: Modifier = Modifier,
+    isError: Boolean = false,
+    errorMessage: Any? = null,
 ) {
     var expanded by remember { mutableStateOf(false) }
 
@@ -29,20 +32,25 @@ fun ItmDropdownOutlinedField(
         modifier = modifier
     ) {
         ItmOutlinedTextField(
-            value = toNullableAnnotatedString(label = options.getOrNull(selectedIndex ?: -1)).toString(),
+            label = label,
+            value = toNullableAnnotatedString(
+                label = options.find { it.first == selectedOption }?.second
+            ).toString(),
             readOnly = true,
             onValueChange = {},
             trailingIcon = {
                 ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
-            }
+            },
+            isError = isError,
+            errorMessage = errorMessage
         )
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            options.forEachIndexed { index, option ->
+            options.forEach { (key, label) ->
                 DropdownMenuItem(onClick = {
                     expanded = false
-                    onSelected(index)
+                    onSelectOption(key)
                 }) {
-                    TextContentMR(option)
+                    TextContentMR(label)
                 }
             }
         }

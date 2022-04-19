@@ -18,7 +18,7 @@ import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.databinding.DeliverySlotsShippingFragmentBinding
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
-import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
+import com.intermarche.moninter.ui.account.management.address.EditShippingAddressActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel.Listener
@@ -131,10 +131,10 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener, PagerAw
 
     override fun onCreateAddress(templateAddress: UserAddress?) {
         startActivityForResult(
-            AccountEditShippingAddressActivity.createIntent(
+            EditShippingAddressActivity.createIntent(
                 requireContext(),
                 templateAddress,
-                markAsFavorite = true,
+                isMainAddress = true,
                 restrictToCurrentStore = true
             ),
             REQUEST_CODE_CREATE_ADDRESS

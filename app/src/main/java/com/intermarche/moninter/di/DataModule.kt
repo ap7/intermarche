@@ -65,6 +65,8 @@ import com.intermarche.moninter.data.network.account.sav.NetworkSavService
 import com.intermarche.moninter.data.network.account.sav.SavApi
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDataBase
+import com.intermarche.moninter.data.network.account.util.GeolocationApi
+import com.intermarche.moninter.data.network.account.util.GeolocationRepositoryImpl
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoApi
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoReportsRepositoryImp
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoSavingsRepositoryImp
@@ -153,6 +155,7 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.AccountIdentityRepository
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.EmailActivationRepository
+import com.intermarche.moninter.domain.account.GeolocationRepository
 import com.intermarche.moninter.domain.account.ResetPasswordRepository
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
@@ -1410,4 +1413,9 @@ class DataModule {
     ): MkpSellerInfoRepository {
         return MkpSellerRepositoryImpl(mkpSellerInfoApi)
     }
+
+    @Provides
+    fun provideGeolocationRepository(
+        geolocationApi: GeolocationApi
+    ): GeolocationRepository = GeolocationRepositoryImpl(geolocationApi)
 }

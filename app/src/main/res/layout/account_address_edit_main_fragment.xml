@@ -288,7 +288,7 @@
                 style="@style/AppTheme.TextAppearance.EditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="@string/account_address_edit_comment"
+                android:hint="@string/account_address_edit_comment_legacy"
                 android:inputType="textMultiLine"
                 android:maxLength="@integer/delivery_address_message_max_length"
                 android:maxLines="5"

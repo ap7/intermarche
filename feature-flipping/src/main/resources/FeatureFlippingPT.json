@@ -7,6 +7,12 @@
       "isEnabled": false
     },
     {
+      "id": "tech_address_rectification",
+      "name": "Redressement d'adresse",
+      "description": "",
+      "isEnabled": false
+    },
+    {
       "id": "app_rating_popup",
       "name": "notation de l'app",
       "description": "",

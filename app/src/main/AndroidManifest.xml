@@ -123,6 +123,14 @@
             android:windowSoftInputMode="adjustResize"
             android:screenOrientation="sensorPortrait" />
         <activity
+            android:name=".ui.account.management.address.EditShippingAddressActivity"
+            android:label="@string/account_address_edit_title"
+            android:parentActivityName=".ui.account.management.address.AccountAddressesActivity"
+            android:windowSoftInputMode="adjustResize"
+            android:screenOrientation="sensorPortrait" />
+
+
+        <activity
             android:name=".ui.account.management.AccountCompletionActivity"
             android:label="@string/full_form_title"
             android:parentActivityName=".ui.account.management.address.AccountAddressesActivity"

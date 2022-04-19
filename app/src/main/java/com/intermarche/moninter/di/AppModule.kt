@@ -45,6 +45,7 @@ import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.AccountWalletUseCase
+import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.account.EmailActivationService
 import com.intermarche.moninter.domain.account.GetOptInsUseCase
 import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
@@ -173,6 +174,7 @@ import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoViewModelFactory
 import com.intermarche.moninter.ui.account.management.address.EditBillingAddressViewModelAssets
 import com.intermarche.moninter.ui.account.management.address.EditShippingAddressAssets
+import com.intermarche.moninter.ui.account.management.address.EditShippingAddressViewModelFactory
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesViewModelFactory
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsViewModelFactory
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModelFactory
@@ -814,6 +816,12 @@ class AppModule(private val application: Application) {
             userAddressesRepository
         )
     }
+
+    @Provides
+    fun provideNewEditShippingAddressViewModelFactory(
+        editShippingAddressUseCase: EditShippingAddressUseCase,
+        tagManager: TagManager
+    ) = EditShippingAddressViewModelFactory(editShippingAddressUseCase, tagManager)
 
     @Provides
     @Singleton

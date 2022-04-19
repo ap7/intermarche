@@ -3,7 +3,12 @@ package com.intermarche.moninter.ui.account
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
+import com.intermarche.moninter.domain.account.AddressAutoComplete
 import com.intermarche.moninter.domain.account.BillingAddress
+import com.intermarche.moninter.domain.account.Floor
+import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.account.UserAddressInfo
+import com.intermarche.moninter.domain.account.UserInfo
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.BalanceReset
@@ -111,5 +116,43 @@ object Data {
             emptyList()
         ),
         status = LoyaltyState.Status.OK
+    )
+
+    val address = UserAddress(
+        label = "Principal",
+        isMainAddress = true,
+        addressInfo = UserAddressInfo(
+            floor = Floor.FLOOR_2,
+            zipCode = "75001",
+            digiCode = "Digicode",
+            hasElevator = true,
+            cityName = "Paris",
+            adviceForDeliveryMan = "Caution !",
+            isFlat = true,
+            isGroundFloor = false,
+            building = "Bat G1",
+            country = Country("FRA", "France"),
+            mainAddress = "33 rue du chemin vert",
+            postBox = "BP 467"
+        ),
+        userInfo = UserInfo(
+            firstName = "Marcèle",
+            lastName = "Michu",
+            mobilePhoneNumber = "0600000000",
+            homePhoneNumber = "0100000000"
+        )
+    )
+
+    val addressAutoComplete = AddressAutoComplete(
+        postalCode = "92230",
+        city = "Châtillon",
+        streetNumber = "123",
+        streetName = "Avenue de la République",
+        label = "123 Avenue de la République 92230 Châtillon",
+        country = "FRA",
+        streetId = "1234",
+        longitude = null,
+        latitude = null,
+        checksum = "AZERTY="
     )
 }

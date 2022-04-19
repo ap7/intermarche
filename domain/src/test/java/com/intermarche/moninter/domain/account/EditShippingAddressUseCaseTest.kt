@@ -1,0 +1,149 @@
+package com.intermarche.moninter.domain.account
+
+import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.utils.CoroutinesTestRule
+import com.intermarche.moninter.utils.eq
+import io.reactivex.Completable
+import kotlinx.coroutines.test.runBlockingTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.BDDMockito.given
+import org.mockito.Mock
+import org.mockito.junit.MockitoJUnitRunner
+
+@RunWith(MockitoJUnitRunner::class)
+class EditShippingAddressUseCaseTest {
+    @get:Rule
+    val coroutinesTestRule = CoroutinesTestRule()
+
+    @Mock
+    lateinit var geolocationRepository: GeolocationRepository
+    @Mock
+    lateinit var userAddressesRepository: UserAddressesRepository
+    @Mock
+    lateinit var onlinePreferences: OnlinePreferences
+
+    lateinit var useCase: EditShippingAddressUseCase
+
+    @Before
+    fun setup() {
+        useCase = EditShippingAddressUseCase(
+            geolocationRepository,
+            userAddressesRepository,
+            onlinePreferences
+        )
+    }
+
+    @Test
+    fun should_fetch_supplements() = runBlockingTest {
+        // Given
+        val addressAutoComplete = Data.addressAutoComplete
+        given(geolocationRepository.addressSupplements(eq(addressAutoComplete)))
+            .willReturn(Result.success(listOf("BAT A", "BAT B")))
+
+        // When
+        val res = useCase.addressSupplements(addressAutoComplete)
+
+        // Then
+        assertEquals(listOf("BAT A", "BAT B"), res)
+    }
+
+    @Test
+    fun should_return_empty_list_on_fetch_supplements_error() = runBlockingTest {
+        // Given
+        val addressAutoComplete = Data.addressAutoComplete
+        given(geolocationRepository.addressSupplements(eq(addressAutoComplete)))
+            .willReturn(Result.failure(Exception()))
+
+        // When
+        val res = useCase.addressSupplements(addressAutoComplete)
+
+        // Then
+        assertEquals(emptyList<String>(), res)
+    }
+
+    @Test
+    fun should_map_fields_and_save_address() = runBlockingTest {
+        // Given
+        val userAddress = UserAddress(
+            id = 2,
+            label = "Principal",
+            isMainAddress = true,
+            addressInfo = UserAddressInfo(
+                floor = Floor.FLOOR_2,
+                zipCode = "75001",
+                digiCode = "DigiCode",
+                hasElevator = true,
+                cityName = "Paris",
+                adviceForDeliveryMan = "Caution !",
+                isFlat = true,
+                country = useCase.country,
+                mainAddress = "33 rue du chemin vert",
+                postBox = "BP 467",
+                checksum = "#1234"
+            ),
+            userInfo = UserInfo(
+                firstName = "Marcèle",
+                lastName = "Michu",
+                mobilePhoneNumber = "0600000000",
+                homePhoneNumber = "0100000000"
+            )
+        )
+        print(userAddress)
+
+        given(userAddressesRepository.upsertAddress(eq(userAddress)))
+            .willReturn(Completable.complete())
+
+        given(onlinePreferences.getAccount()).willReturn(
+            Data.partAccount.copy(
+                firstName = "Marcèle",
+                lastName = "Michu",
+                cellPhone = "0600000000",
+                phone = "0100000000"
+            )
+        )
+
+        // When
+        val res = useCase.saveAddress(
+            id = 2,
+            label = "Principal",
+            address = Data.addressAutoComplete.copy(
+                streetNumber = "33",
+                streetName = "rue du chemin vert",
+                postalCode = "75001",
+                city = "Paris",
+                checksum = "#1234",
+            ),
+            supplement = "BP 467",
+            isFlat = true,
+            hasElevator = true,
+            floor = Floor.FLOOR_2,
+            digiCode = "DigiCode",
+            adviceForDeliveryMan = "Caution !",
+            isMainAddress = true,
+        )
+
+        // Then
+        assertTrue(res.isSuccess)
+    }
+
+    @Test
+    fun should_delete_address() = runBlockingTest {
+        // Given
+        given(onlinePreferences.getAuthProfile()).willReturn(Data.authProfile)
+        given(userAddressesRepository.deleteShippingAddress(eq("accountId"), eq(2)))
+            .willReturn(
+                Completable.complete()
+            )
+
+        // When
+        val res = useCase.deleteAddress(2)
+
+        // Then
+        assertTrue(res.isSuccess)
+    }
+}

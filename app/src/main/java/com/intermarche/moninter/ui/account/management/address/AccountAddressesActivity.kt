@@ -98,7 +98,7 @@ class AccountAddressesActivity :
 
         override fun onEditShippingAddress(userAddress: UserAddress) {
             goTo(
-                AccountEditShippingAddressActivity.createIntent(
+                EditShippingAddressActivity.createIntent(
                     this@AccountAddressesActivity,
                     userAddress
                 ),
@@ -108,7 +108,7 @@ class AccountAddressesActivity :
 
         override fun onNewShippingAddress() {
             goTo(
-                AccountEditShippingAddressActivity.createIntent(this@AccountAddressesActivity),
+                EditShippingAddressActivity.createIntent(this@AccountAddressesActivity),
                 EDIT_ADDRESS_REQUEST_CODE
             )
         }

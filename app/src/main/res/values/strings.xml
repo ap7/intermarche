@@ -37,6 +37,7 @@
     <string name="to2">au</string>
     <string name="understood">J’ai compris</string>
     <string name="send">Envoyer</string>
+    <string name="optional">Facultatif</string>
 
     <string name="error_ws">Une erreur est survenue</string>
     <string name="dialog_error_support_code">Code erreur : %s</string>
@@ -832,7 +833,7 @@
     <string name="payment_error_default_cart_message">@string/payment_error_default_message</string>
     <string name="payment_error_cart_amount_title">Le montant de votre panier est inférieur au minimum autorisé.</string>
     <string name="payment_error_cart_amount_message">Le minimum pour un panier Intermarché est de 1 € après application des avantages.</string>
-    <string name="payment_error_cart_big_title">Votre panier dépasse le nombre de produits autorisé (%s).</string>
+    <string name="payment_error_cart_big_title">Votre panier dépasse le nombre de produits autorisé %s.</string>
     <string name="payment_error_cart_big_message">Veuillez retirer des produits pour passer votre commande.</string>
     <string name="payment_error_cart_changed_title">Votre panier est susceptible d’avoir changé.</string>
     <string name="payment_error_cart_changed_message">Vérifiez les articles de votre panier avant de passer votre commande.</string>
@@ -840,7 +841,7 @@
     <string name="payment_error_empty_cart_message">Vérifiez si votre commande a déjà été enregistrée. Si c’est le cas, vous devez recevoir un e-mail de confirmation. Dans le cas contraire, merci de nous contacter.</string>
     <string name="payment_error_loyalty_balance_title">Le montant saisi est supérieur à votre solde fidélité.</string>
     <string name="payment_error_loyalty_balance_message">Veuillez saisir un autre montant.</string>
-    <string name="payment_error_max_amount_title">Votre panier dépasse le maximim autorisé (%s).</string>
+    <string name="payment_error_max_amount_title">Votre panier dépasse le maximum autorisé %s.</string>
     <string name="payment_error_max_amount_message">Veuillez retirer des produits de votre panier pour passer commande.</string>
     <string name="payment_error_min_amount_title">Le montant minimum pour une commande est de %s.</string>
     <string name="payment_error_min_amount_message">Veuillez ajouter des produits à votre panier pour passer commande.</string>
@@ -1406,10 +1407,13 @@
     <string name="account_creadential_infos_email_cta_label">CHANGER</string>
     <string name="account_creadential_infos_password_cta_label">MODIFIER</string>
 
-
+    <string name="account_address_edit_need_rectification">Cette adresse a besoin de précisions. Cliquez dessus pour la vérifier.</string>
     <string name="account_address_edit_building">Bât, résidence, immeuble</string>
+    <string name="account_address_edit_supplement">Complément d\'adresse</string>
     <string name="account_address_edit_city">Ville</string>
-    <string name="account_address_edit_comment">Commentaire à l\'attention du livreur</string>
+    <string name="account_address_edit_comment_legacy">Commentaire à l\'attention du livreur</string>
+    <string name="account_address_edit_comment">Commentaire au livreur</string>
+
     <string name="account_address_edit_comment_error_message">Le commentaire ne doit pas dépasser les 256 caractères</string>
     <string name="account_address_edit_country">Pays</string>
     <string name="account_address_edit_digicode">Digicode</string>
@@ -1419,7 +1423,11 @@
     <string name="account_address_edit_floor">Étage</string>
     <string name="account_address_edit_house">Maison</string>
     <string name="account_address_edit_label">Libellé de l\'adresse</string>
+    <string name="account_address_edit_full_address">Adresse complète</string>
+    <string name="account_address_edit_postcode">Code postal</string>
+
     <string name="account_address_edit_main">Adresse</string>
+
     <string name="account_address_edit_postbox">Lieu-dit ou boîte postale</string>
     <string name="account_address_edit_save">Enregistrer</string>
     <string name="account_address_edit_title">Adresse</string>

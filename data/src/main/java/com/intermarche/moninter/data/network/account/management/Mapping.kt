@@ -243,10 +243,11 @@ internal fun UserAddress.toJson() = UserAddressJson(
     digiCode = addressInfo.digiCode,
     label = label,
     zipCode = addressInfo.zipCode,
+    checksum = addressInfo.checksum,
     firstName = userInfo.firstName,
     lastName = userInfo.lastName,
     mobilePhoneNumber = userInfo.mobilePhoneNumber,
-    homePhoneNumber = userInfo.homePhoneNumber
+    homePhoneNumber = userInfo.homePhoneNumber,
 )
 
 private fun String.toCountry(countries: Map<String, Country>): Country =

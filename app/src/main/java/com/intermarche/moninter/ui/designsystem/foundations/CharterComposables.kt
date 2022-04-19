@@ -5,16 +5,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Icon
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
-import androidx.compose.material.TopAppBar
 import androidx.compose.material.Typography
 import androidx.compose.material.lightColors
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -43,7 +40,8 @@ fun MonInterTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colors = lightColors(
             primary = ItmColors.red500,
-            secondaryVariant = ItmColors.red500
+            secondaryVariant = ItmColors.red500,
+            error = ItmColors.red600
         ),
         typography = Typography(
             body1 = TextStyle(
@@ -170,25 +168,6 @@ fun H5(
         style = MaterialTheme.typography.h5,
         textAlign = textAlign,
         modifier = modifier
-    )
-}
-
-@Composable
-fun TopAppBarBack(
-    onBack: () -> Unit,
-    title: String
-) {
-    TopAppBar(
-        title = { Text(title, overflow = TextOverflow.Ellipsis) },
-        navigationIcon = {
-            Icon(
-                painterResource(R.drawable.ic_arrow_back), null,
-                modifier = Modifier
-                    .clickable(onClick = onBack)
-                    .padding(16.dp)
-            )
-        },
-        backgroundColor = ItmColors.white
     )
 }
 

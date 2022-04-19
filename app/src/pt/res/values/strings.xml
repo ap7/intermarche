@@ -37,8 +37,10 @@
     <string name="to2">ao</string>
     <string name="understood">Percebi</string>
     <string name="send">T_Envoyer</string>
+    <string name="optional">T_Facultatif</string>
 
-    <string name="error_ws">Ocorreu um erro</string>
+
+  <string name="error_ws">Ocorreu um erro</string>
 
     <string name="account_deletion_warning">Atenção\u00a0!</string>
     <string name="account_deletion_1">Está prestes a eliminar a sua conta\u00a0!</string>
@@ -1313,7 +1315,9 @@
 
     <string name="account_address_edit_building">Edifício, residência, imóvel</string>
     <string name="account_address_edit_city">Cidade</string>
-    <string name="account_address_edit_comment">Comentário para a transportadora</string>
+  <string name="account_address_edit_comment">T_Commentaire au livreur</string>
+  <string name="account_address_edit_comment_legacy">Comentário para a transportadora</string>
+
     <string name="account_address_edit_comment_error_message">O comentário não pode ultrapassar os 256 carateres</string>
     <string name="account_address_edit_country">País</string>
     <string name="account_address_edit_digicode">Digicode</string>
@@ -1329,6 +1333,8 @@
     <string name="account_address_edit_title">Morada</string>
     <string name="account_address_edit_type">Tipo de habitação</string>
     <string name="account_address_edit_zipcode">Código postal</string>
+    <string name="account_address_edit_full_address">T_Adresse complète</string>
+    <string name="account_address_edit_postcode">T_Code postal</string>
 
     <string name="account_addresses_no_delivery_address_title">Ainda não tem morada de entrega</string>
     <string name="account_addresses_no_delivery_address_desc">Guarde a sua morada para avançar mais rapidamente após a sua primeira encomenda.</string>
@@ -1403,7 +1409,10 @@
     <string name="account_credentials_success_footer">Caso não receba este e-mail, poderá iniciar sessão a qualquer momento com o seu endereço anterior.</string>
     <string name="account_credentials_success_submit">@string/common_continue</string>
     <string name="account_credentials_password_save">@string/save</string>
-    <string name="account_credentials_password_title">Alterar a minha palavra-passe</string>
+    <string name="account_address_edit_need_rectification">T_Cette adresse a besoin de précisions. Cliquez dessus pour la vérifier.</string>
+    <string name="account_address_edit_supplement">T_Complément d\'adresse</string>
+
+  <string name="account_credentials_password_title">Alterar a minha palavra-passe</string>
     <string name="account_credentials_password_success">Boa, a alteração da sua palavra-passe foi registada com sucesso.</string>
     <string name="account_credentials_password_fail">Lamentamos, mas não foi possível atualizar a sua palavra-passe.</string>
     <string name="account_credentials_password_current">Palavra-passe atual</string>

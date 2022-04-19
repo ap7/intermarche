@@ -11,6 +11,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.intermarche.moninter.ui.designsystem.atoms.ItmDropdownOutlinedField
+import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledTextField
+import com.intermarche.moninter.ui.designsystem.atoms.ItmOutlinedTextField
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 
@@ -112,11 +115,16 @@ fun PresentOutlinedTextFields() {
             errorMessage = "Error Message"
         )
 
-        var selectedIndex by remember { mutableStateOf(0) }
+        var selectedOption by remember { mutableStateOf(0) }
         ItmDropdownOutlinedField(
-            options = listOf("Choix 1", "Choix 2", "Choix 3"),
-            selectedIndex = selectedIndex,
-            onSelected = { selectedIndex = it }
+            options = listOf(
+                0 to "Choix 1",
+                1 to "Choix 2",
+                2 to "Choix 3"
+            ),
+            selectedOption = selectedOption,
+            onSelectOption = { selectedOption = it },
+            label = "Label"
         )
 
         ItmOutlinedTextField(

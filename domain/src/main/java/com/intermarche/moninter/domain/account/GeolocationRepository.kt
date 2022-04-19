@@ -20,4 +20,5 @@ data class AddressAutoComplete(
     val checksum: String,
 ) {
     val line3 get() = "$streetNumber $streetName"
+    fun asTwoLines() = "$streetNumber $streetName\n$postalCode $city"
 }

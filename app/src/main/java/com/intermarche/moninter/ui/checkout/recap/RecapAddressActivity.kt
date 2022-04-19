@@ -12,7 +12,7 @@ import com.intermarche.moninter.system.event.EventObserver
 import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
-import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
+import com.intermarche.moninter.ui.account.management.address.EditShippingAddressActivity
 import com.intermarche.moninter.ui.cart.view.CheckoutFooter
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity.Companion.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE
@@ -131,10 +131,10 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
             )
         } ?: run {
             goTo(
-                AccountEditShippingAddressActivity.createIntent(
+                EditShippingAddressActivity.createIntent(
                     this,
                     userAddress,
-                    markAsFavorite = true,
+                    isMainAddress = true,
                     restrictToCurrentStore = recapAddressViewModel.isAddressRestrictedToCurrentStore()
                 ),
                 CODE_CREATE_SHIPPING_ADDRESS

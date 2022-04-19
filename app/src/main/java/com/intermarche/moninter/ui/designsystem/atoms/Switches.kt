@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.shared.composable
+package com.intermarche.moninter.ui.designsystem.atoms
 
 import androidx.compose.material.Switch
 import androidx.compose.material.SwitchDefaults

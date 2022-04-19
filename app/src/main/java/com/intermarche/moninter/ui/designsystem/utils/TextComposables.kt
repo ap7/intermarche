@@ -35,7 +35,7 @@ fun AutoSizeText(
     textStyle: TextStyle = LocalTextStyle.current,
     color: Color = Color.Unspecified,
     fontFamily: FontFamily? = null,
-    fontWeight: FontWeight? = null
+    fontWeight: FontWeight? = null,
 ) {
     var scaledTextStyle by remember { mutableStateOf(textStyle) }
     var readyToDraw by remember { mutableStateOf(false) }

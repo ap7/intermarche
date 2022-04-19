@@ -1,5 +1,7 @@
-package com.intermarche.moninter.ui.shared.composable
+package com.intermarche.moninter.ui.designsystem.atoms
 
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -7,14 +9,18 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.OutlinedTextField
 import androidx.compose.material.Text
 import androidx.compose.material.TextField
 import androidx.compose.material.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
@@ -23,6 +29,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentSSB
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.utils.toNullableAnnotatedString
 
+@Suppress("ComplexMethod")
 @Composable
 fun ItmOutlinedTextField(
     value: String,
@@ -37,6 +44,8 @@ fun ItmOutlinedTextField(
     errorMessage: Any? = null,
     maxChars: Int? = null,
     trailingIcon: @Composable (() -> Unit)? = null,
+    onClick: (() -> Unit)? = null,
+    imeAction: ImeAction = ImeAction.Done,
 ) {
     val colors = TextFieldDefaults.textFieldColors(
         textColor = ItmColors.grey900,
@@ -60,6 +69,21 @@ fun ItmOutlinedTextField(
     )
 
     val counterLabel = maxChars?.let { "${value.length} / $it" }
+    val maxCountError = maxChars?.let { value.length > it } ?: false
+
+    val interactionSource = remember { MutableInteractionSource() }
+
+    if (onClick != null) {
+        interactionSource.also { interactionSource ->
+            LaunchedEffect(interactionSource) {
+                interactionSource.interactions.collect {
+                    if (it is PressInteraction.Release) {
+                        onClick()
+                    }
+                }
+            }
+        }
+    }
 
     Column(
         modifier = modifier
@@ -72,7 +96,7 @@ fun ItmOutlinedTextField(
             readOnly = readOnly,
             label = { toNullableAnnotatedString(label = label)?.let { TextContentSSB(it) } },
             placeholder = { toNullableAnnotatedString(label = placeholder)?.let { Text(it) } },
-            isError = isError,
+            isError = isError || maxCountError,
             colors = colors,
             textStyle = TextStyle(
                 fontSize = 16.sp,
@@ -81,6 +105,8 @@ fun ItmOutlinedTextField(
                 lineHeight = 24.sp
             ),
             trailingIcon = trailingIcon,
+            interactionSource = interactionSource,
+            keyboardOptions = KeyboardOptions.Default.copy(imeAction = imeAction),
             modifier = Modifier.fillMaxWidth()
         )
         if (bottomLabel != null || counterLabel != null) {
@@ -98,7 +124,10 @@ fun ItmOutlinedTextField(
                 }
                 Spacer(modifier = Modifier.weight(1f))
                 counterLabel?.let {
-                    TextContentSR(it, color = ItmColors.grey600)
+                    TextContentSR(
+                        it,
+                        color = if (maxCountError) ItmColors.red600 else ItmColors.grey600
+                    )
                 }
             }
         }
@@ -118,10 +147,6 @@ fun ItmFilledTextField(
     helpText: Any? = null,
     errorMessage: Any? = null,
     maxChars: Int? = null
-    // interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
-    // shape: Shape =
-//        MaterialTheme.shapes.small.copy(bottomEnd = ZeroCornerSize, bottomStart = ZeroCornerSize),
-    // colors: TextFieldColors = TextFieldDefaults.textFieldColors()
 ) {
     val colors = TextFieldDefaults.textFieldColors(
         textColor = ItmColors.grey900,

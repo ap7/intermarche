@@ -206,6 +206,11 @@ class TagContext(
         updateUserPropertiesListener?.onUpdateUserProperties()
     }
 
+    fun updateUserConsoMieuxProperties(flag: Boolean) {
+        userProperties[USER_CONSOMIEUX_OPTIN] = flag.toFormattedIntGa()
+        updateUserPropertiesListener?.onUpdateUserProperties()
+    }
+
     fun updateShopProprieties(shop: HomeShop, postion: Int, fromHome: Boolean) {
         screensVariables[AUTOPROMO_NAME_KEY] = shop.title
         screensVariables[AUTOPROMO_TYPE_KEY] = if (fromHome) {
@@ -561,6 +566,7 @@ class TagContext(
         const val PAGE_FILTER_KEY = "page_filter"
         const val PAGE_SORT_KEY = "page_sort"
         const val USER_SES_OPTIN = "user_ses_optin"
+        const val USER_CONSOMIEUX_OPTIN = "user_consomieux_optin"
         const val USER_QUEST_OPTIN = "user_questionnaire_optin"
         const val THEMATIQUE_NAME_KEY = "thematique_name"
         const val MOBILE_LANDING_KEY = "mobile_landing_key"

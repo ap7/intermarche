@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.management.smartconso.recap
 import android.content.SharedPreferences
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.google.common.truth.Truth
+import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
@@ -43,6 +44,9 @@ class SmartConsoRecapViewModelTest {
     lateinit var questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository
 
     @Mock
+    lateinit var tagContext: TagContext
+
+    @Mock
     lateinit var androidResources: AndroidResources
     lateinit var viewModel: SmartConsoRecapViewModel
 
@@ -61,7 +65,8 @@ class SmartConsoRecapViewModelTest {
             smartConsoPreferencesRepository = smartConsoPreferencesRepository,
             questionnairePreferencesRepository = questionnairePreferencesRepository,
             androidResources = androidResources,
-            syncAccountInteractor = syncAccountInteractor
+            syncAccountInteractor = syncAccountInteractor,
+            tagContext = tagContext
         )
     }
 

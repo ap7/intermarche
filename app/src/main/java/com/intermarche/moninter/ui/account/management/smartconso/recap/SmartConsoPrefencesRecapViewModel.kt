@@ -14,6 +14,7 @@ import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.OnLifecycleEvent
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.NoAccountFound
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -42,6 +43,9 @@ import kotlin.properties.Delegates
 import retrofit2.HttpException
 import timber.log.Timber
 
+const val CustomScoreThreshold = 3
+
+@Suppress("LongParameterList")
 class SmartConsoOptinViewModelFactory(
     private val accountService: AccountService,
     val userProfile: UserProfile,
@@ -49,7 +53,8 @@ class SmartConsoOptinViewModelFactory(
     private val smartConsoPreferncesRepository: SmartConsoPreferencesRepository,
     private val questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
     val androidResources: AndroidResources,
-    private val syncAccountInteractor: SyncAccountInteractor
+    private val syncAccountInteractor: SyncAccountInteractor,
+    private val tagContext: TagContext
 ) {
     fun supplyRecapView() = SmartConsoRecapViewModel(
         accountService,
@@ -58,12 +63,14 @@ class SmartConsoOptinViewModelFactory(
         smartConsoPreferncesRepository,
         questionnairePreferencesRepository,
         androidResources,
-        syncAccountInteractor
+        syncAccountInteractor,
+        tagContext
     )
 
     fun supplyOptinView() = SmartConsoOptinViewModel(accountService, userProfile, onlinePreferences)
 }
 
+@Suppress("LongParameterList")
 class SmartConsoRecapViewModel(
     accountService: AccountService,
     userProfile: UserProfile,
@@ -71,7 +78,8 @@ class SmartConsoRecapViewModel(
     private val smartConsoPreferencesRepository: SmartConsoPreferencesRepository,
     private val questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
     val androidResources: AndroidResources,
-    private val syncAccountInteractor: SyncAccountInteractor
+    private val syncAccountInteractor: SyncAccountInteractor,
+    private val tagContext: TagContext
 ) : BaseSmartConsoOptinViewModel(
     accountService,
     userProfile,
@@ -211,6 +219,7 @@ class SmartConsoRecapViewModel(
                         screenNameObservable.value = newState.screenName
                         loadingAnswers.set(false)
                         answeredQuestion = it
+                        tagContext.updateUserConsoMieuxProperties(answeredQuestion >= CustomScoreThreshold)
                     }, {
                         loadingAnswers.set(false)
                         Timber.e(it.toString())
@@ -267,6 +276,7 @@ class SmartConsoRecapViewModel(
         questionnaireState.set(QUESTIONNAIRE_STATE.START_QUESTIONNAIRE)
         screenNameObservable.value = QUESTIONNAIRE_STATE.START_QUESTIONNAIRE.screenName
         if (updateOptin) updateOptinSmartConso(false)
+        tagContext.updateUserConsoMieuxProperties(false)
         preferencesDeletedComplete.postValue(true)
     }
 

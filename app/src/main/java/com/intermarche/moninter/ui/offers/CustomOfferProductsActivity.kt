@@ -44,6 +44,7 @@ class CustomOfferProductsActivity :
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         val offer = intent.getParcelableExtra(EXTRA_CUSTOM_OFFER_ID) as? CustomOfferUIData
         viewModel.storeOfferInfos(offer)
+        tagContext.updatePageBrand(offer?.title ?: "")
         setTitleInToolbar(offer?.title ?: "")
         bindings.genericComposeView.setContent {
             MonInterTheme {

@@ -1522,6 +1522,22 @@ class TagManager(
         sendEventTag(if (optin) "optin_filtre_produit_itm" else "optout_filtre_produit_itm", null)
     }
 
+    fun sendFavOfferClick(fav: Boolean, brand: String) {
+        if (fav) {
+            sendEventTag("interaction_custom_offer_favorite_add", brand)
+        } else {
+            sendEventTag("interaction_custom_offer_favorite_remove", brand)
+        }
+    }
+
+    fun sendOfferDetailClick(brand: String) {
+        sendEventTag("interaction_custom_offer_details", brand)
+    }
+
+    fun sendOffersCount(count: String) {
+        sendEventTag("interaction_custom_offers_count", count)
+    }
+
     fun resetAppData() {
         batchTagManager.resetAppData()
     }
@@ -1707,6 +1723,13 @@ class TagManager(
             "screen_account_profile_modification"
         private const val INTERACTION_ORDER_HISTORY_GO_TO_ALL_PROMO =
             "interaction_order_history_go_to_all_promo"
+
+        // Custom Offers
+        const val CUSTOM_OFFERS_ALL = "screen_custom_offers_all"
+        const val CUSTOM_OFFERS_FAV = "screen_custom_offers_favorites"
+        const val CUSTOM_OFFERS_EMPTY = "screen_custom_offers_favorites"
+        const val CUSTOM_OFFERS_FAV_EMPTY = "screen_custom_offers_favorites_empty"
+        const val CUSTOM_OFFERS_ERROR = "screen_custom_offers_error"
     }
 
     enum class GALLERIES_FROM_CALLED {

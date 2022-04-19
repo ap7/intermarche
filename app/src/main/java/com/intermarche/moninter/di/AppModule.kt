@@ -1706,7 +1706,8 @@ class AppModule(private val application: Application) {
         smartConsoPreferencesRepository: SmartConsoPreferencesRepository,
         questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
         androidResources: AndroidResources,
-        syncAccountInteractor: SyncAccountInteractor
+        syncAccountInteractor: SyncAccountInteractor,
+        tagContext: TagContext
     ): SmartConsoOptinViewModelFactory = SmartConsoOptinViewModelFactory(
         accountService,
         userProfile,
@@ -1714,7 +1715,8 @@ class AppModule(private val application: Application) {
         smartConsoPreferencesRepository,
         questionnairePreferencesRepository,
         androidResources,
-        syncAccountInteractor
+        syncAccountInteractor,
+        tagContext
     )
 
     @Provides

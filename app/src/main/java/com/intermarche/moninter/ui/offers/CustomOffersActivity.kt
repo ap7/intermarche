@@ -5,6 +5,11 @@ import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.viewModels
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager.PDMData.CUSTOM_OFFERS_ALL
+import com.intermarche.moninter.analytics.TagManager.PDMData.CUSTOM_OFFERS_EMPTY
+import com.intermarche.moninter.analytics.TagManager.PDMData.CUSTOM_OFFERS_ERROR
+import com.intermarche.moninter.analytics.TagManager.PDMData.CUSTOM_OFFERS_FAV
+import com.intermarche.moninter.analytics.TagManager.PDMData.CUSTOM_OFFERS_FAV_EMPTY
 import com.intermarche.moninter.databinding.GenericActivityNocartComposeBinding
 import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.tools.databinding.bind
@@ -33,6 +38,7 @@ class CustomOffersActivity :
     private val listenerCustomOffers: (action: CustomOffersAction) -> Unit = {
         when (it) {
             is CustomOffersAction.ClickOffer -> {
+                tagManager.sendOfferDetailClick(it.offer.title)
                 goTo(CustomOfferProductsActivity.createIntent(this, it.offer))
             }
             CustomOffersAction.SeePromotions -> {
@@ -50,13 +56,33 @@ class CustomOffersActivity :
         }
     }
 
+    private val listenerTracking: (action: CustomOffersTracking) -> Unit = {
+        tagManager.tagScreenView(it.key)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         bindings.genericComposeView.setContent {
             MonInterTheme {
-                CustomOffersScreen(viewModel, listenerCustomOffers)
+                CustomOffersScreen(viewModel, listenerCustomOffers, listenerTracking)
+            }
+        }
+        viewModel.favouriteWordingFeedback.observe(this) {
+            displaySnackbar(getString(it))
+        }
+        viewModel.trackingScreen.observe(this) {
+            listenerTracking.invoke(it)
+        }
+        viewModel.trackingInteraction.observe(this) { interaction ->
+            when (interaction) {
+                is CustomOffersTrackingInteraction.FavInteraction -> {
+                    tagManager.sendFavOfferClick(interaction.fav, interaction.brand)
+                }
+                is CustomOffersTrackingInteraction.OffersLoaded -> {
+                    tagManager.sendOffersCount(interaction.nb)
+                }
             }
         }
         viewModel.favouriteWordingFeedback.observe(this) {
@@ -74,4 +100,17 @@ sealed class CustomOffersAction {
     class ClickOffer(val offer: CustomOfferUIData) : CustomOffersAction()
     class ClickFavorite(val offer: CustomOfferUIData) : CustomOffersAction()
     object SeePromotions : CustomOffersAction()
+}
+
+sealed class CustomOffersTracking(val key: String) {
+    object AllOffers : CustomOffersTracking(CUSTOM_OFFERS_ALL)
+    object NoOffers : CustomOffersTracking(CUSTOM_OFFERS_EMPTY)
+    object FavOffers : CustomOffersTracking(CUSTOM_OFFERS_FAV)
+    object NoFavOffers : CustomOffersTracking(CUSTOM_OFFERS_FAV_EMPTY)
+    object Error : CustomOffersTracking(CUSTOM_OFFERS_ERROR)
+}
+
+sealed class CustomOffersTrackingInteraction {
+    class FavInteraction(val brand: String, val fav: Boolean) : CustomOffersTrackingInteraction()
+    class OffersLoaded(val nb: String) : CustomOffersTrackingInteraction()
 }

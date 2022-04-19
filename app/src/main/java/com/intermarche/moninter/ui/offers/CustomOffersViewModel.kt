@@ -61,6 +61,8 @@ class CustomOffersViewModel(
 
     private val rawOffers = ArrayList<CustomOffer>()
 
+    val trackingScreen = MutableLiveData<CustomOffersTracking>()
+    val trackingInteraction = MutableLiveData<CustomOffersTrackingInteraction>()
     val favouriteWordingFeedback = MutableLiveData<Int>()
 
     init {
@@ -78,6 +80,11 @@ class CustomOffersViewModel(
 
                 if (userId != null && cardId != null) {
                     val listOffers = useCase.getCustomOffers(userId, cardId).map {
+                        trackingInteraction.postValue(
+                            CustomOffersTrackingInteraction.OffersLoaded(
+                                it.offersTotalNumber.toString()
+                            )
+                        )
                         rawOffers.addAll(
                             it.offers.filter { offer ->
                                 offer.products.isNotEmpty()
@@ -86,11 +93,15 @@ class CustomOffersViewModel(
                         rawOffers.map { offer ->
                             createUIDataFromOffer(offer)
                         }
-                    }.getOrDefault(emptyList())
+                    }
+                    val offers = listOffers.getOrDefault(emptyList())
+                    if (listOffers.isFailure) {
+                        trackingScreen.postValue(CustomOffersTracking.Error)
+                    }
                     _customOffers.value = CustomOffersUIData(
                         onlineStore,
-                        listOffers,
-                        listOffers.filter { it.favorite }
+                        offers,
+                        offers.filter { it.favorite }
                     ).toState()
                 }
             }
@@ -149,6 +160,12 @@ class CustomOffersViewModel(
             }?.let {
                 val favResult = useCase.handleFavoriteOffer(it)
                 if (favResult.isSuccess) {
+                    trackingInteraction.postValue(
+                        CustomOffersTrackingInteraction.FavInteraction(
+                            offer.title,
+                            !offer.favorite
+                        )
+                    )
                     refreshFavoriteStatus(offer)
                     if (offer.favorite) {
                         favouriteWordingFeedback.postValue(R.string.custom_offers_unfav)

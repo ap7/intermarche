@@ -6,8 +6,6 @@ import com.intermarche.moninter.domain.offers.CustomOffer
 import com.intermarche.moninter.domain.offers.CustomOfferResponse
 import com.intermarche.moninter.domain.offers.CustomOffersRepository
 import com.intermarche.moninter.domain.product.Product
-import java.lang.NullPointerException
-import timber.log.Timber
 
 class CustomOffersRepositoryImpl(private val api: CustomOffersApi) :
     CustomOffersRepository {
@@ -22,13 +20,8 @@ class CustomOffersRepositoryImpl(private val api: CustomOffersApi) :
                 userId = userId,
                 cardId = cardId
             )
-        }.map {
-            try {
-                it.toDomain()
-            } catch (exception: NullPointerException) {
-                Timber.e(exception)
-                CustomOfferResponse(0, emptyList())
-            }
+        }.mapCatching {
+            it.toDomain()
         }
 
     override suspend fun getCustomOfferProducts(
@@ -40,7 +33,7 @@ class CustomOffersRepositoryImpl(private val api: CustomOffersApi) :
                 offerId,
                 storeId
             )
-        }.map { response ->
+        }.mapCatching { response ->
             response.products.map { product ->
                 product.toProduct()
             }
@@ -52,7 +45,7 @@ class CustomOffersRepositoryImpl(private val api: CustomOffersApi) :
                 userId,
                 body.toData()
             )
-        }.map {
+        }.mapCatching {
             it.updated
         }
 
@@ -62,7 +55,7 @@ class CustomOffersRepositoryImpl(private val api: CustomOffersApi) :
                 userId,
                 offerId
             )
-        }.map {
+        }.mapCatching {
             it.updated
         }
 }

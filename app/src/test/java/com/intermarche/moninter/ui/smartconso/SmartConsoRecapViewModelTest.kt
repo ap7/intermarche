@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.smartconso
 import android.content.SharedPreferences
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.google.common.truth.Truth
+import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.UserProfile
@@ -64,6 +65,9 @@ class SmartConsoRecapViewModelTest {
     @Mock
     lateinit var mockPreferences: SharedPreferences
 
+    @Mock
+    lateinit var tagContext: TagContext
+
     lateinit var viewModel: SmartConsoRecapViewModel
     val authProfile = AuthProfile(accessToken = "test", accountId = "1234")
     val account = Data.baseAccount
@@ -86,7 +90,8 @@ class SmartConsoRecapViewModelTest {
             smartConsoPreferncesRepository,
             questionnairePreferencesRepository,
             androidResources,
-            accountInteractor
+            accountInteractor,
+            tagContext
         )
     }
 

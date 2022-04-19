@@ -68,12 +68,13 @@ const val DashStrokeOffset = 10f
 @Composable
 fun CustomOffersScreen(
     viewModel: CustomOffersViewModel,
-    listenerCustomOffers: (action: CustomOffersAction) -> Unit
+    listenerCustomOffers: (action: CustomOffersAction) -> Unit,
+    listenerTracking: (action: CustomOffersTracking) -> Unit
 ) {
     val customOffersState = viewModel.customOffers.collectAsState()
 
     when (val uiState = customOffersState.value) {
-        is State.Success -> CustomOffersPager(uiState.data, listenerCustomOffers)
+        is State.Success -> CustomOffersPager(uiState.data, listenerCustomOffers, listenerTracking)
         else -> Loader()
     }
 }
@@ -82,7 +83,8 @@ fun CustomOffersScreen(
 @Composable
 fun CustomOffersPager(
     offers: CustomOffersUIData,
-    listenerCustomOffers: (action: CustomOffersAction) -> Unit
+    listenerCustomOffers: (action: CustomOffersAction) -> Unit,
+    listenerTracking: (action: CustomOffersTracking) -> Unit
 ) {
     val pages = arrayListOf(
         stringResource(id = R.string.custom_offers_tab_all, offers.listOffers.size),
@@ -94,7 +96,20 @@ fun CustomOffersPager(
 
     LaunchedEffect(pagerState) {
         snapshotFlow { pagerState.currentPage }.collect { page ->
-            // Future tracking goes here
+            val trackingType = if (page == 0) {
+                if (offers.listOffers.isNotEmpty()) {
+                    CustomOffersTracking.AllOffers
+                } else {
+                    CustomOffersTracking.NoOffers
+                }
+            } else {
+                if (offers.listOffersFav.isNotEmpty()) {
+                    CustomOffersTracking.FavOffers
+                } else {
+                    CustomOffersTracking.NoFavOffers
+                }
+            }
+            listenerTracking.invoke(trackingType)
         }
     }
     Column {

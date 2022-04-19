@@ -63,18 +63,21 @@ class MarketPlaceOrdersListFragment : BaseFragment() {
         )
         binding.model = viewModel
         viewModel.getNextPage()
-        viewModel.userActions.observe(viewLifecycleOwner, {
+        viewModel.userActions.observe(viewLifecycleOwner) {
             when (it) {
                 is ShowMkpOrderDetails -> mkpOrderDetailActivityResultLauncher.launch(
                     it.orderPlacedV2Created
                 )
-                is GoToPromo -> goTo(
-                    GalleriesActivity.createIntent(
-                        requireContext(), isFromUniverses = false
+                is GoToPromo -> {
+                    tagManager.tagGoToPromosFromEmptyOrderHistory()
+                    goTo(
+                        GalleriesActivity.createIntent(
+                            requireContext(), isFromUniverses = false
+                        )
                     )
-                )
+                }
             }
-        })
+        }
         return binding.root
     }
 

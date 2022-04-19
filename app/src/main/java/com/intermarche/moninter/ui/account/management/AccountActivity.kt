@@ -10,6 +10,7 @@ import androidx.activity.viewModels
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.data.OrderHistoryAnalyticsKeys.INTERACTION_MORE_MENU_MON_COMPTE
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
@@ -185,7 +186,7 @@ class AccountActivity :
 
     fun tagMoreMenuInteraction(moreMenuItem: MoreMenuItems) {
         tagManager.tagEvent(
-            getString(R.string.interaction_more_menu_mon_compte),
+            INTERACTION_MORE_MENU_MON_COMPTE,
             moreMenuItem.interactionLabel
         )
     }

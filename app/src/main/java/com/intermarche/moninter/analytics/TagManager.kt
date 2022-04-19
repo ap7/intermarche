@@ -15,6 +15,8 @@ import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.CLASSIC
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.HISTORIC
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.POP_DISCOUNT
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
+import com.intermarche.moninter.analytics.data.OrderHistoryAnalyticsKeys.INTERACTION_MORE_MENU_MON_COMPTE
+import com.intermarche.moninter.analytics.data.OrderHistoryAnalyticsKeys.MoreMenuAction
 import com.intermarche.moninter.analytics.trackers.adjust.AdjustTagManager
 import com.intermarche.moninter.analytics.trackers.batch.BatchTagManager
 import com.intermarche.moninter.analytics.trackers.contentsquare.ContentSquareTagManager
@@ -1562,6 +1564,13 @@ class TagManager(
     fun tagGoToPromosFromEmptyOrderHistory() {
         GlobalScope.launch(Dispatchers.IO) {
             tagEvent(INTERACTION_ORDER_HISTORY_GO_TO_ALL_PROMO)
+        }
+    }
+
+    @OptIn(DelicateCoroutinesApi::class)
+    fun tagOrderHistoryMoreMenuActionClicked(action: MoreMenuAction) {
+        GlobalScope.launch(Dispatchers.IO) {
+            tagEvent(INTERACTION_MORE_MENU_MON_COMPTE, action.key)
         }
     }
 

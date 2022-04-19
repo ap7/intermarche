@@ -11,6 +11,7 @@ import androidx.compose.ui.platform.ComposeView
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.HISTORIC
+import com.intermarche.moninter.analytics.data.OrderHistoryAnalyticsKeys.MoreMenuAction
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -181,12 +182,14 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
     override fun onOptionsItemSelected(item: MenuItem): Boolean = when (item.itemId) {
         R.id.itm_order_detail_menu_calendar -> {
             viewManager.orderPlaced?.let {
+                tagManager.tagOrderHistoryMoreMenuActionClicked(MoreMenuAction.AddToCalendar)
                 addReminder(it)
             }
             true
         }
         R.id.itm_order_detail_menu_download_invoices -> {
             viewManager.orderPlaced?.invoiceUrl?.let {
+                tagManager.tagOrderHistoryMoreMenuActionClicked(MoreMenuAction.DownloadInvoice)
                 openPdfFile(Uri.parse(it))
             }
             true

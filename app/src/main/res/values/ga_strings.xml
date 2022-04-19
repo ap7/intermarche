@@ -153,6 +153,5 @@
     <!-- mon compte -->
     <string name="interaction_sous_rubrique_mon_compte">interaction_sous_rubrique_mon_compte</string>
     <string name="interaction_rubrique_mon_compte">interaction_rubrique_mon_compte</string>
-    <string name="interaction_more_menu_mon_compte">interaction_more_menu_mon_compte</string>
 
 </resources>

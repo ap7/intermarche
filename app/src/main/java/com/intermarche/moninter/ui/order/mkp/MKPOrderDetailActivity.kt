@@ -11,6 +11,7 @@ import androidx.core.os.bundleOf
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.data.OrderHistoryAnalyticsKeys.MoreMenuAction
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.databinding.OrderMkpDetailsItemBinding
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
@@ -124,11 +125,13 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
     override fun onOptionsItemSelected(item: MenuItem): Boolean =
         when (item.itemId) {
             R.id.mkp_order_detail_menu_tracking_package -> {
+                tagManager.tagOrderHistoryMoreMenuActionClicked(MoreMenuAction.PackageTracking)
                 openCustomTab(viewModel.urlTrackingForParcel.get())
                 true
             }
 
             R.id.mkp_order_detail_menu_download_invoices -> {
+                tagManager.tagOrderHistoryMoreMenuActionClicked(MoreMenuAction.DownloadInvoice)
                 viewModel.downloadLastInvoice()
                 true
             }

@@ -639,6 +639,8 @@
     <string name="custom_offers_empty_title">Patience, vos avantages\nseront bientôt disponibles !</string>
     <string name="custom_offers_empty_message">Pensez à revenir régulièrement pour faire le plein de nouvelles offres.</string>
     <string name="custom_offers_empty_cta_message">Voir nos autres promotions</string>
+    <string name="custom_offers_fav_empty_title">Vous n\’avez pas encore trouvé votre bonheur parmi nos %s offres personnalisées ?</string>
+    <string name="custom_offers_fav_empty_message">Ajoutez une offre à vos coups de coeur pour en profiter comme il vous plaît.</string>
 
     <string name="loyalty_state_waiting_association_title">Association de votre carte en cours</string>
     <string name="loyalty_state_waiting_association_message">Nous sommes en train d\’associer votre carte de fidélité à votre compte Intermarché. Cette opération peut prendre quelques minutes.</string>

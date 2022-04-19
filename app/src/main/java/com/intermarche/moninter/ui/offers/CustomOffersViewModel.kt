@@ -79,7 +79,7 @@ class CustomOffersViewModel(
                 val cardId = loyalty.account.loyaltyCard?.cardNumber
 
                 if (userId != null && cardId != null) {
-                    val listOffers = useCase.getCustomOffers(userId, cardId).map {
+                    val offersRawResponse = useCase.getCustomOffers(userId, cardId).map {
                         trackingInteraction.postValue(
                             CustomOffersTrackingInteraction.OffersLoaded(
                                 it.offersTotalNumber.toString()
@@ -90,16 +90,21 @@ class CustomOffersViewModel(
                                 offer.products.isNotEmpty()
                             }
                         )
-                        rawOffers.map { offer ->
-                            createUIDataFromOffer(offer)
-                        }
+                        Pair(
+                            it.offersTotalNumber.toInt(),
+                            rawOffers.map { offer ->
+                                createUIDataFromOffer(offer)
+                            }
+                        )
                     }
-                    val offers = listOffers.getOrDefault(emptyList())
-                    if (listOffers.isFailure) {
+                    val offersResponse = offersRawResponse.getOrDefault(Pair(0, emptyList()))
+                    if (offersRawResponse.isFailure) {
                         trackingScreen.postValue(CustomOffersTracking.Error)
                     }
+                    val offers = offersResponse.second
                     _customOffers.value = CustomOffersUIData(
                         onlineStore,
+                        offersResponse.first,
                         offers,
                         offers.filter { it.favorite }
                     ).toState()
@@ -192,6 +197,7 @@ class CustomOffersViewModel(
                 _customOffers.value =
                     CustomOffersUIData(
                         uiData.data.onlineStore,
+                        uiData.data.maxNbOffers,
                         refreshedOffers,
                         refreshedOffers.filter { it.favorite }
                     ).toState()
@@ -202,6 +208,7 @@ class CustomOffersViewModel(
 
 data class CustomOffersUIData(
     val onlineStore: Boolean = false,
+    val maxNbOffers: Int = 0,
     val listOffers: List<CustomOfferUIData> = emptyList(),
     val listOffersFav: List<CustomOfferUIData> = emptyList()
 )

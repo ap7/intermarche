@@ -37,17 +37,17 @@ val offerUiDataPreview = CustomOfferUIData(
 @Preview
 @Composable
 fun previewOffersList() {
-    CustomOffersList(CustomOffersUIData(true, arrayListOf(offerUiDataPreview))) {}
+    CustomOffersList(CustomOffersUIData(true, 10, arrayListOf(offerUiDataPreview))) {}
 }
 
 @Preview
 @Composable
 fun previewEmptyCellNoEcommerce() {
-    CustomOffersList(CustomOffersUIData(false, emptyList())) {}
+    CustomOffersList(CustomOffersUIData(false, 0, emptyList())) {}
 }
 
 @Preview
 @Composable
 fun previewEmptyCellEcommerce() {
-    CustomOffersList(CustomOffersUIData(true, emptyList())) {}
+    CustomOffersList(CustomOffersUIData(true, 5, emptyList())) {}
 }

@@ -87,7 +87,7 @@ fun CustomOffersPager(
     listenerTracking: (action: CustomOffersTracking) -> Unit
 ) {
     val pages = arrayListOf(
-        stringResource(id = R.string.custom_offers_tab_all, offers.listOffers.size),
+        stringResource(id = R.string.custom_offers_tab_all, offers.maxNbOffers),
         stringResource(id = R.string.custom_offers_tab_fav, offers.listOffersFav.size)
     )
 
@@ -194,7 +194,7 @@ fun CustomOffersFavoriteList(
     offers: CustomOffersUIData,
     listenerCustomOffers: (action: CustomOffersAction) -> Unit
 ) {
-    if (offers.listOffers.isNotEmpty()) {
+    if (offers.listOffersFav.isNotEmpty()) {
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
@@ -206,6 +206,19 @@ fun CustomOffersFavoriteList(
             items(offers.listOffersFav) { item ->
                 CustomOfferCell(item, listenerCustomOffers)
             }
+        }
+    } else {
+        Box(modifier = Modifier.fillMaxSize()) {
+            EmptyStateFromModel(
+                EmptyStateModel(
+                    title = stringResource(
+                        R.string.custom_offers_fav_empty_title,
+                        offers.maxNbOffers
+                    ),
+                    desc = R.string.custom_offers_fav_empty_message,
+                    imageRef = R.drawable.ic_custom_offers_empty,
+                )
+            )
         }
     }
 }

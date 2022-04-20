@@ -24,6 +24,7 @@ import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
+import kotlin.properties.Delegates
 
 @Suppress("TooManyFunctions", "LongParameterList")
 class ProductListViewManager(
@@ -91,16 +92,19 @@ class ProductListViewManager(
             }
             field = value
         }
-    var fullScrolled = false
-        set(value) {
-            if (value) {
-                recyclerView.removeOnScrollListener(endLessScrollListener)
-                loading = false
-                productsAdapter.setLoader(false, recyclerView)
-                progressBar.hide()
+
+    var fullScrolled by Delegates.observable(false) { _, oldValue, newValue ->
+        if (newValue) {
+            recyclerView.removeOnScrollListener(endLessScrollListener)
+            loading = false
+            productsAdapter.setLoader(false, recyclerView)
+            progressBar.hide()
+        } else {
+            if (oldValue) {
+                recyclerView.addOnScrollListener(endLessScrollListener)
             }
-            field = value
         }
+    }
 
     var error: Boolean = false
 

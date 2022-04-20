@@ -83,6 +83,7 @@ open class BaseViewModelProductList(
     val filtersFabState = MutableLiveData<RefineFABState>(RefineFABState.NoRefine)
 
     val totalProductsCount = MutableLiveData<Int>()
+    val resetListState = MutableLiveData<Unit>()
 
     @VisibleForTesting
     val productListSubject = BehaviorSubject.create<State<ProductListResult>>()
@@ -262,6 +263,7 @@ open class BaseViewModelProductList(
 
     override fun setSort(sort: Sort) {
         shouldResetRecyclerPosition = true
+        resetListState.postValue(Unit)
         currentSort = sort
         withSearchCache.set(false)
         val currentQueryParams = queryParams.value
@@ -272,6 +274,7 @@ open class BaseViewModelProductList(
 
     override fun updateFilters(): Completable {
         shouldResetRecyclerPosition = true
+        resetListState.postValue(Unit)
         withSearchCache.set(false)
 
         val currentQueryParams = queryParams.value
@@ -283,6 +286,7 @@ open class BaseViewModelProductList(
 
     override fun clearFilterAndSort(): Completable {
         shouldResetRecyclerPosition = true
+        resetListState.postValue(Unit)
         withSearchCache.set(false)
 
         val currentQueryParams = queryParams.value
@@ -299,6 +303,8 @@ open class BaseViewModelProductList(
                 saveOnlyItmProductOptin(optin = onlyItmProducts)
                 tagManager.sendOptinItmProductOnly(onlyItmProducts)
             }
+            shouldResetRecyclerPosition = true
+            resetListState.postValue(Unit)
             val currentQueryParams = queryParams.value
             currentQueryParams.filters = emptyList()
             currentQueryParams.page = 1

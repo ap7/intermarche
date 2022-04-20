@@ -112,6 +112,7 @@
     <dimen name="score_image_height">40dp</dimen>
     <dimen name="dyptique_banner_height">120dp</dimen>
     <dimen name="dot_quadriptique_size">8dp</dimen>
+    <dimen name="extra_padding_product_list">72dp</dimen>
 
 
 </resources>

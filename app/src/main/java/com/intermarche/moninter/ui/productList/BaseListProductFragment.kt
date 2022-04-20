@@ -90,6 +90,9 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         recyclerView = view.findViewById(R.id.product_list_recyclerview)
+        viewModel.resetListState.observe(viewLifecycleOwner) {
+            productListViewManager.fullScrolled = false
+        }
         val headerView = view.findViewById<View>(R.id.product_list_header)
 
         view.findViewById<ComposeView>(R.id.fab_filter)?.setContent {

@@ -51,4 +51,9 @@ class AccountCompletionActivity : BaseActivity(R.layout.full_form_activity) {
         super.onPause()
         dialog?.dismiss()
     }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        injector.releaseSignUpComponent()
+    }
 }

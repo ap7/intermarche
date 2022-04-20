@@ -18,7 +18,6 @@ class AccountCompletionFragment : FullFormFragment() {
     override lateinit var viewModel: AccountCompletionViewModel
 
     override fun onAccountCreated() {
-        requireActivity().injector.releaseSignUpComponent()
         requireActivity().setResult(Activity.RESULT_OK)
         requireActivity().finish()
     }

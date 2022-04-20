@@ -659,10 +659,10 @@
 
     <!-- Orders -->
     <string name="order_reminder_add_event">Ajouter au calendrier</string>
-    <string name="order_reminder_event_title">Commande Drive Intermarché</string>
+    <string name="itm_order_reminder_event_title">Commande Drive Intermarché</string>
 
     <!-- Relaunch order -->
-    <string name="order_relaunch_order">Repasser cette commande</string>
+    <string name="order_relaunch_order">Repasser la commande</string>
     <string name="order_relaunch_product_alert_message"><![CDATA[<font face="Open Sans"><b>%1$s produits disponibles sur %2$s</b><br/><b>pour un total de %3$s €</b><br/><br/>Les quantités sont identiques à celles de votre commande initiale, dans la limite des stocks disponibles de votre magasin.<br/>Souhaitez-vous continuer ?</font>]]></string>
     <string name="order_relaunch_product_alert_message_mkp">Les quantités sont identiques à celles de votre commande initiale, dans la limite des stocks disponibles de votre magasin.\nSouhaitez-vous continuer ?</string>
     <string name="order_relaunch_poduct_successfully_added">Votre panier a été mis a jour</string>
@@ -676,8 +676,8 @@
     <string name="order_details_barcode_caption"><b>Astuce</b> : Pour afficher votre code-barres lors de votre retrait, basculez votre mobile.</string>
     <string name="order_details_cancellation_dialog_title">Annuler ma commande</string>
     <string name="order_details_cancellation_dialog_msg">Êtes-vous sûr de vouloir annuler cette commande\u00a0?</string>
-    <string name="order_details_cancel_button">Annuler ma commande</string>
-    <string name="order_details_mkp_cancel_button">Annuler ma commande</string>
+    <string name="order_details_cancel_button">Annuler la commande</string>
+    <string name="order_details_mkp_cancel_button">Annuler la commande</string>
     <string name="order_details_cancellation_failed">Votre demande d\’annulation n\’a pas pu aboutir. Veuillez réessayer ultérieurement.</string>
     <string name="order_details_non_cancelable_msg">Nous sommes déjà en train de préparer votre commande. Vous ne pouvez plus l\'annuler.</string>
     <string name="order_details_non_cancelable_title">@string/reminder</string>
@@ -2685,8 +2685,8 @@ déjà associé à mon compte</string>
     <string name="mkp_detail_title_two_section">Adresse de livraison</string>
     <string name="mkp_detail_title_three_section">Paiement en ligne</string>
     <string name="mkp_detail_title_four_section">Vendue et expédiée par</string>
-    <string name="mkp_detail_follow_parcel">Suivi colis</string>
-    <string name="mkp_order_detail_download_invoice">Télécharger facture</string>
+    <string name="mkp_detail_follow_parcel">Suivre le colis</string>
+    <string name="order_detail_download_invoice">Télécharger la facture</string>
     <string name="mkp_detail_delivery_fees">Dont frais de livraison %1$s</string>
     <string name="mkp_detail_delivery_fees_free">Dont frais de livraison gratuits</string>
     <string name="mkp_detail_status_item">État :</string>
@@ -2752,7 +2752,7 @@ déjà associé à mon compte</string>
 
     <string name="description_label">Label certifiant qu\'un produit est issu de l\'agriculture biologique telle que pratiquée sur le territoire européen. Ce nouveau label a été sélectionné par les européens à l\'issue d\'un vote public. Il s\'applique à tous les produits biologiques de l\'Union Européenne depuis juillet 2010.</string>
     <string name="order_mkp_contact_seller_message_me">Moi</string>
-    <string name="order_mkp_detail_contact_seller">Contacter vendeur</string>
+    <string name="order_mkp_detail_contact_seller">Contacter le vendeur</string>
     <string name="order_mkp_contact_seller_discussion_date_prefix">Dernier message le:</string>
     <string name="order_mkp_contact_seller_subject_prefix">Objet :</string>
     <string name="order_mkp_contact_seller_new_message">Nouveau message</string>

@@ -8,7 +8,7 @@
         tools:visible="true" />
     <item
         android:id="@+id/itm_order_detail_menu_download_invoices"
-        android:title="@string/mkp_order_detail_download_invoice"
+        android:title="@string/order_detail_download_invoice"
         android:visible="false"
         tools:visible="true" />
 </menu>

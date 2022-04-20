@@ -614,10 +614,10 @@
 
     <!-- Orders -->
     <string name="order_reminder_add_event">T_Ajouter au calendrier</string>
-    <string name="order_reminder_event_title">Encomenda Drive Intermarché</string>
+    <string name="itm_order_reminder_event_title">Encomenda Drive Intermarché</string>
 
     <!-- Relaunch order -->
-    <string name="order_relaunch_order">Repetir esta encomenda</string>
+    <string name="order_relaunch_order">T_Repasser la commande</string>
     <string name="order_relaunch_product_alert_message"><![CDATA[<font face="Open Sans"><b>%1$s produtos disponíveis em %2$s</b><br/><b>num total de %3$s €</b><br/><br/>As quantidades são idênticas às da sua encomenda inicial, dentro do limite dos stocks disponíveis na sua loja.<br/>Pretende continuar?</font>]]></string>
     <string name="order_relaunch_product_alert_message_mkp">As quantidades são idênticas às da sua encomenda inicial, dentro do limite dos stocks disponíveis na sua loja.\nPretende continuar?</string>
     <string name="order_relaunch_poduct_successfully_added">O seu carrinho foi atualizado com sucesso</string>
@@ -631,8 +631,8 @@
     <string name="order_details_barcode_caption"><b>Dica</b>: Para ver o código de barras durante a recolha, rode o telemóvel.</string>
     <string name="order_details_cancellation_dialog_title">Cancelar a minha encomenda</string>
     <string name="order_details_cancellation_dialog_msg">Tem a certeza de que pretende cancelar esta encomenda\u00a0?</string>
-    <string name="order_details_cancel_button">Cancelar a minha encomenda</string>
-    <string name="order_details_mkp_cancel_button">Cancelar a minha encomenda</string>
+    <string name="order_details_cancel_button">T_Annuler la commande</string>
+    <string name="order_details_mkp_cancel_button">T_Annuler la commande</string>
     <string name="order_details_cancellation_failed">Não foi possível cancelar a sua encomenda</string>
     <string name="order_details_non_cancelable_msg">Já estamos a preparar a sua encomenda. Já não a pode cancelar.</string>
     <string name="order_details_non_cancelable_title">@string/reminder</string>
@@ -2548,8 +2548,8 @@
     <string name="mkp_detail_title_two_section">Morada de entrega</string>
     <string name="mkp_detail_title_three_section">Pagamento online</string>
     <string name="mkp_detail_title_four_section">Vendida e enviada por</string>
-    <string name="mkp_detail_follow_parcel">T_Suivi colis</string>
-    <string name="mkp_order_detail_download_invoice">T_Télécharger facture</string>
+    <string name="mkp_detail_follow_parcel">T_Suivre le colis</string>
+    <string name="order_detail_download_invoice">T_Télécharger la facture</string>
     <string name="mkp_detail_delivery_fees">Dos quais taxa de entrega %1$s</string>
     <string name="mkp_detail_delivery_fees_free">Dos quais taxa de entrega gratuita</string>
     <string name="mkp_detail_status_item">Estado:</string>
@@ -2611,7 +2611,7 @@
     <string name="quick_shopping_list_empty_create">Criar uma lista</string>
 
     <string name="order_mkp_contact_seller_message_me">T_Moi</string>
-    <string name="order_mkp_detail_contact_seller">T_Contacter vendeur</string>
+    <string name="order_mkp_detail_contact_seller">T_Contacter le vendeur</string>
     <string name="order_mkp_contact_seller_discussion_date_prefix">T_Dernier message le:</string>
     <string name="order_mkp_contact_seller_subject_prefix">T_Objet :</string>
     <string name="order_mkp_contact_seller_new_message">T_Nouveau message</string>

@@ -2,14 +2,13 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <item
-        android:id="@+id/mkp_order_detail_menu_tracking_package"
-        android:title="@string/mkp_detail_follow_parcel"
+        android:id="@+id/mkp_order_detail_menu_download_invoices"
+        android:title="@string/order_detail_download_invoice"
         android:visible="false"
         tools:visible="true" />
-
     <item
-        android:id="@+id/mkp_order_detail_menu_download_invoices"
-        android:title="@string/mkp_order_detail_download_invoice"
+        android:id="@+id/mkp_order_detail_menu_tracking_package"
+        android:title="@string/mkp_detail_follow_parcel"
         android:visible="false"
         tools:visible="true" />
 </menu>

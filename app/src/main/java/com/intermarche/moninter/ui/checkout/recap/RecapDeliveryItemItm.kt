@@ -126,7 +126,7 @@ class RecapDeliveryItemItm(
     fun onAddReminderClick(context: Context) {
         timeSlot?.let {
             context.addEventToCalendar(
-                title = context.resources.getString(R.string.order_reminder_event_title),
+                title = context.resources.getString(R.string.itm_order_reminder_event_title),
                 startDate = it.start,
                 endDate = it.end,
                 location = storeName

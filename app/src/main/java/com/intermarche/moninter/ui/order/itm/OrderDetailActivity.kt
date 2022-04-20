@@ -200,7 +200,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
 
     private fun addReminder(order: OrderPlaced) {
         addEventToCalendar(
-            title = getString(R.string.order_reminder_event_title),
+            title = getString(R.string.itm_order_reminder_event_title),
             startDate = order.pickupTimeSlot.start,
             endDate = order.pickupTimeSlot.end,
             location = null /* Still missing in WS*/

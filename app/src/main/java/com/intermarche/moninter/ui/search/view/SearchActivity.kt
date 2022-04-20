@@ -43,7 +43,6 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
-import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FAVOURITE
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SEARCH
@@ -210,11 +209,13 @@ class SearchActivity :
 
         bindings.autocomplete = autocompleteViewModel
         bindings.model = viewModel
-        bindings.homeGalleriesViewModel = viewModel.galleries.apply {
-            listener = this@SearchActivity
-            this@SearchActivity.lifecycle.addObserver(this)
-            loadGalleries()
-        }
+        bindings.homeGalleriesViewModel = viewModel.galleries
+        viewModel.galleries.listener = this
+        disposables += viewModel.observeHomeGalleries()
+            .subscribe({
+                viewModel.galleries.setGalleries(it)
+            }, {
+            })
         viewModel.onShelvesClick.observe(
             this,
             Observer {
@@ -933,10 +934,6 @@ class SearchActivity :
 
     override fun sendScreenTag() {
         // Send Tag Manually
-    }
-
-    override fun onGallerySelected(galleryTitle: String) {
-        goTo(GalleriesActivity.createIntent(this))
     }
 
     override fun onShopSelected(homeShop: HomeShop) {

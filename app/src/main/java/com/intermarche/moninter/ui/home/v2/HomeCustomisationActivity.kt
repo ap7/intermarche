@@ -77,12 +77,12 @@ class HomeCustomisationActivity :
         )
         initToolbar()
         showTitle(false)
-        homeView.homeGalleries.onHomeGalleryLoaded.observe(this, {
-            viewModel.updateIsDisabledNowItem(it.homeGallery == null, GALLERIES)
-        })
-        homeView.homeGalleries.onHomeGalleryFailed.observe(this, {
+        homeView.homeGalleries.onHomeGalleryLoaded.observe(this) {
+            viewModel.updateIsDisabledNowItem(false, GALLERIES)
+        }
+        homeView.homeGalleries.onHomeGalleryFailed.observe(this) {
             viewModel.updateIsDisabledNowItem(true, GALLERIES)
-        })
+        }
     }
 
     override fun onSupportNavigateUp(): Boolean {
@@ -125,8 +125,6 @@ class HomeCustomisationActivity :
                     Timber.e(it.toString())
                 }
             )
-
-        homeView.homeGalleries.loadGalleries(isForCheck = true, forceLoad = false)
     }
 
     override fun onDestroy() {

@@ -8,7 +8,7 @@
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.home.view.HomeGalleryViewModel" />
+            type="com.intermarche.moninter.ui.home.v2.BaseHomeShopsListViewModel" />
     </data>
 
     <LinearLayout
@@ -18,7 +18,7 @@
         android:orientation="vertical"
         android:paddingBottom="@dimen/value_16dp"
         android:paddingTop="@dimen/value_16dp"
-        visibleRecyclerView="@{!model.homeGalleryList.isEmpty}"
+        visibleRecyclerView="@{!model.models.isEmpty}"
         tools:context=".ui.home.HomeActivity">
 
         <!-- Title -->
@@ -29,7 +29,7 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/value_8dp"
             android:layout_marginStart="@dimen/value_8dp"
-            android:text="@string/home_shop_title" />
+            android:text="@{model.title}" />
 
         <!-- Shop List -->
         <androidx.recyclerview.widget.RecyclerView
@@ -37,7 +37,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:nestedScrollingEnabled="false"
-            autobind="@{model.homeGalleryList}"
+            autobind="@{model.models}"
             layoutManager="@{model.getLayoutManager(context)}"
             android:layout_marginTop="@dimen/value_8dp" />
 

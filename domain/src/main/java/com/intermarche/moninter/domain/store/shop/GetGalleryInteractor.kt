@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.store.shop
 
+import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import io.reactivex.Observable
@@ -31,14 +32,17 @@ class GetHomeGalleriesInteractor(
     private val storesManager: UserStoresManager
 ) {
     fun execute(force: Boolean = false): Observable<HomeGalleries> {
-        return storesManager.observeStoreStatus()
+        return storesManager.observeStoreStatusSafe()
+            .distinctUntilChanged()
             .filter {
-                it is StorePresent
+                it.isPresent
             }
             .flatMapSingle {
-                return@flatMapSingle when (it) {
-                    is StorePresent -> shopRepository.getShopGalleries(it.store.id, force)
-                    else -> Single.just(HomeGalleries(null, null))
+                val store = it.get().store
+                if (store.eCommerceIsAvailable()) {
+                    shopRepository.getShopGalleries(storeId = store.id, force)
+                } else {
+                    Single.just(HomeGalleries(null, null))
                 }
             }
     }

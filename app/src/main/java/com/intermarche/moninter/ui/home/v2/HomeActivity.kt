@@ -52,7 +52,6 @@ import com.intermarche.moninter.ui.order.itm.OrderDetailActivity
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FLAGSHIP
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
-import com.intermarche.moninter.ui.prospectus.view.FlutterProspectusActivity
 import com.intermarche.moninter.ui.quickShopping.QuickShoppingActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
@@ -161,7 +160,6 @@ class HomeActivity :
 
         lifecycle.addObserver(viewModel)
         bindings.model = viewModel
-        lifecycle.addObserver(viewModel.homeGalleries)
         bindings.lifecycleOwner = this
         viewModel.goToUrl.observe(
             this
@@ -173,27 +171,10 @@ class HomeActivity :
                 redirect(it.first)
             }
         }
-        viewModel.homeGalleries.onHomeGalleryLoaded.observe(this) {
-            it?.homeGallery?.shops?.let { list ->
-                tagManager.sendGalleriesECom(homeShop = list, from = HOME)
-            }
+        viewModel.homeGalleries.onHomeGalleryLoaded.observe(this) { list ->
+            tagManager.sendGalleriesECom(homeShop = list, from = HOME)
         }
-        viewModel.goToProspectus.observe(
-            this,
-            Observer {
-                val uiHomeProspectus = it.first
-                val position = it.second
-                goTo(
-                    FlutterProspectusActivity.createIntent(
-                        this,
-                        uiHomeProspectus.name,
-                        uiHomeProspectus.catalogId,
-                        uiHomeProspectus.homeProspectus
-                    )
-                )
-                tagManager.sendShowProspectus(uiHomeProspectus.homeProspectus, position)
-            }
-        )
+
         viewModel.onAddToShoppingList.observe(this) { product ->
             addToShoppingCartList(product)
         }
@@ -585,10 +566,6 @@ class HomeActivity :
                 showLoadedVouchers = isMaximumReached
             )
         )
-    }
-
-    override fun onGallerySelected(galleryTitle: String) {
-        goTo(GalleriesActivity.createIntent(this@HomeActivity))
     }
 
     override fun onShopSelected(homeShop: HomeShop) {

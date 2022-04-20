@@ -13,10 +13,10 @@ import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_PROMO_ID
 import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_TYPE
 import com.intermarche.moninter.domain.dynamicui.DynamicUiItem
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
-import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult.NoEcommerceStoreResult
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult.StoreStatusExceptionResult
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult.SuccessResult
+import com.intermarche.moninter.domain.product.category.GetUniversesWithPromoShopUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.fullStoreName
@@ -40,7 +40,7 @@ import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
 class ProductUniversesViewModelFactory(
-    private val getUniverses: GetUniversesUseCase,
+    private val getUniverses: GetUniversesWithPromoShopUseCase,
     private val getDynamicUiUseCase: GetDynamicUiUseCase,
     private val storesManager: UserStoresManager,
     private val localPreferences: LocalPreferences,
@@ -56,14 +56,15 @@ class ProductUniversesViewModelFactory(
 }
 
 class ProductUniversesViewModel(
-    private val getUniverses: GetUniversesUseCase,
+    private val getUniverses: GetUniversesWithPromoShopUseCase,
     private val getDynamicUiUseCase: GetDynamicUiUseCase,
     storesManager: UserStoresManager,
     private val localPreferences: LocalPreferences,
 ) : ViewModel() {
 
     var forceRefresh = false
-    private val compositeSubscription = CompositeDisposable()
+    private val storeSubscription = CompositeDisposable()
+    private val universeSubscription = CompositeDisposable()
     val isLoading: ObservableBoolean = ObservableBoolean(false)
     val changeStore: EmptyLiveEvent = EmptyLiveEvent()
     val onGalleryClick: EmptyLiveEvent = EmptyLiveEvent()
@@ -81,7 +82,7 @@ class ProductUniversesViewModel(
     private var isGridView = localPreferences.isGridDisplayChosen()
 
     init {
-        compositeSubscription += storesManager.getStoreOrError()
+        storeSubscription += storesManager.getStoreOrError()
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({
@@ -117,7 +118,8 @@ class ProductUniversesViewModel(
 
     fun observeCategories(forceLoad: Boolean = false) {
         isLoading.set(true)
-        compositeSubscription += getUniverses.execute(forceLoad = forceLoad || forceRefresh)
+        universeSubscription.clear()
+        universeSubscription += getUniverses.execute(forceLoad = forceLoad)
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .doOnSubscribe {
@@ -135,7 +137,7 @@ class ProductUniversesViewModel(
                         handelStoreStatus.pushEvent(it.storeStatusException)
                     }
                     is SuccessResult -> {
-                        compositeSubscription += setupUniverse(it)
+                        universeSubscription += setupUniverse(it)
                     }
                 }
             }, {
@@ -263,7 +265,7 @@ class ProductUniversesViewModel(
     }
 
     override fun onCleared() {
-        compositeSubscription.clear()
+        universeSubscription.clear()
         super.onCleared()
     }
 }

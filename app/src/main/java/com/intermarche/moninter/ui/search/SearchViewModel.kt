@@ -22,6 +22,7 @@ import com.intermarche.moninter.domain.retailmedia.RetailMediaAdFormat
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
 import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
+import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -155,7 +156,7 @@ class SearchViewModel(
     var lastRetailMediaFilterSent: String? = null
 
     val galleries by lazy {
-        HomeGalleryViewModel(getHomeGalleriesInteractor)
+        HomeGalleryViewModel()
     }
 
     val emptyResultText = ObservableString("")
@@ -241,6 +242,14 @@ class SearchViewModel(
     override fun onCleared() {
         luckyCartDisposable.clear()
         super.onCleared()
+    }
+
+    fun observeHomeGalleries(): Observable<List<HomeShop>> {
+        return getHomeGalleriesInteractor.execute()
+            .map {
+                (it.homeGallery?.shops) ?: emptyList()
+            }.subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
     }
 }
 

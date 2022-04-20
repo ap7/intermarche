@@ -1479,9 +1479,10 @@
     <string name="benefit_prospectus_description">Oferta válida até %s.</string>
     <string name="benefit_currently_text_right_no_html">Em destaque agora!</string>
     <string name="home_shop_title_legacy">Ofertas do momento</string>
-    <string name="home_shop_title">As nossas ofertas do momento</string>
+    <string name="home_gallerys_title">As nossas ofertas do momento</string>
     <string name="home_shop_promotions">Todas as nossas promoções</string>
-
+    <string name="home_promo_shops_title">T_Promotions et prospectus</string>
+    <string name="prospectus_item_title">T_Feuilleter les prospectus</string>
     <string name="shop_no_product">Não existem produtos que correspondam a esta operação comercial nesta loja</string>
 
     <string name="usual_products_tutorial_title">Os hábitos são uma coisa boa</string>

@@ -3,7 +3,6 @@ package com.intermarche.moninter.domain.home
 import com.intermarche.moninter.domain.home.KeyHomeItems.GALLERIES
 import com.intermarche.moninter.domain.home.KeyHomeItems.GAS_PRICES
 import com.intermarche.moninter.domain.home.KeyHomeItems.LOYALTY
-import com.intermarche.moninter.domain.home.KeyHomeItems.PROSPECTUS
 import com.intermarche.moninter.domain.home.KeyHomeItems.RAYONS
 import com.intermarche.moninter.domain.home.KeyHomeItems.SHOPANIMATION
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -22,7 +21,7 @@ object HomeCustomisation {
     fun firstSate() {
         items.clear()
         items.add(LOYALTY)
-        items.add(PROSPECTUS)
+        items.add(KeyHomeItems.PROMO_SHOPS)
         items.add(RAYONS)
         items.add(GALLERIES)
         if (FeatureFlippingConfig.isFicheCarburantEnabled()) {
@@ -33,5 +32,5 @@ object HomeCustomisation {
 }
 
 enum class KeyHomeItems {
-    RAYONS, PROSPECTUS, GALLERIES, SHOPANIMATION, LOYALTY, GAS_PRICES
+    RAYONS, PROMO_SHOPS, GALLERIES, SHOPANIMATION, LOYALTY, GAS_PRICES
 }

@@ -67,7 +67,6 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.fullStoreName
-import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
@@ -82,11 +81,10 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel
-import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.home.v2.HomeActivity
+import com.intermarche.moninter.ui.home.v2.HomePromoShopsViewModel
 import com.intermarche.moninter.ui.home.v2.HomeRemoteBannerViewModel
 import com.intermarche.moninter.ui.home.v2.HomeRemoteCardViewModel
 import com.intermarche.moninter.ui.home.v2.HomeRemoteContainer
@@ -97,8 +95,6 @@ import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsViewModel
 import com.intermarche.moninter.ui.home.view.HomeTgTgViewModel
 import com.intermarche.moninter.ui.home.view.LoyaltyHomeViewModel
-import com.intermarche.moninter.ui.home.view.ProspectusesHomeViewModel
-import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.SearchType
 import com.intermarche.moninter.ui.shared.logic.observeSearchType
@@ -106,7 +102,6 @@ import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.QUADRIPTIQUE_HOME_POSITION
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.ui.toState
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.empty
@@ -141,7 +136,6 @@ class HomeViewModel(
     shoppingCart: ShoppingCart,
     private val userProfile: UserProfile,
     private val storesManager: UserStoresManager,
-    private val prospectusProviderUseCase: ProspectusProviderUseCase,
     private val shopAnimationsRepository: ShopAnimationsRepository,
     private val orderPlacedRepository: OrdersPlacedRepository,
     private val loyaltyRepository: LoyaltyRepository,
@@ -167,7 +161,7 @@ class HomeViewModel(
     val incidentsUseCase: IncidentsUseCase,
     val productSearchRepository: ProductSearchRepository,
     val tagManager: TagManager,
-    val retailMediaUseCase: RetailMediaUseCase
+    val retailMediaUseCase: RetailMediaUseCase,
 ) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase),
     LifecycleObserver,
     ProductRegularListener,
@@ -175,9 +169,11 @@ class HomeViewModel(
 
     val viewModelItems: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
     val disposables = CompositeDisposable()
+    val homeShopsDisposables = CompositeDisposable()
     val remoteEditoDisposables = CompositeDisposable()
-    val goToProspectus: MutableLiveData<Pair<UiHomeProspectus, Int>> =
-        MutableLiveData<Pair<UiHomeProspectus, Int>>()
+    val homeUniversesDisposable = CompositeDisposable()
+    val homeShopAnimationDisposable = CompositeDisposable()
+
     val onAddToShoppingCart: MutableLiveData<Triple<CellProductModel, Boolean, String?>> =
         MutableLiveData()
     val onShowProductDetails: MutableLiveData<ProductItemViewModel> =
@@ -197,12 +193,6 @@ class HomeViewModel(
 
     var isRearranging = false
     val loyaltyHomeViewModel by lazy { LoyaltyHomeViewModel() }
-    val prospectusesHomeViewModel by lazy {
-        ProspectusesHomeViewModel(
-            onProspectusSelected = goToProspectus,
-            onRetryProspectusSelected = { retryProspectusesLoad() }
-        )
-    }
 
     var quadriptiqueViewModel: QuadriptiqueViewModel? = null
     val searchTextMode: ObservableBoolean = ObservableBoolean(false)
@@ -213,6 +203,13 @@ class HomeViewModel(
         LoyaltyDownloadableVouchersViewModel(getUserVoucherInteractor)
     }
 
+    val homePromoShopsViewModel by lazy {
+        HomePromoShopsViewModel(onShopRedirection = { homeShop ->
+            goToShop.value = homeShop.shopId
+        }, onProspectusRedirection = {
+            // TODO
+        })
+    }
     val homeUniversesViewModel by lazy {
         HomeUniversesViewModel(
             getUniverses = getUniversesUseCase,
@@ -220,7 +217,7 @@ class HomeViewModel(
         )
     }
     val homeGalleries by lazy {
-        HomeGalleryViewModel(getHomeGalleriesInteractor)
+        HomeGalleryViewModel()
     }
     val homeTgTgViewModel by lazy {
         HomeTgTgViewModel { url ->
@@ -246,33 +243,6 @@ class HomeViewModel(
     fun forceRefreshStore(): Single<Store> {
         return storesManager.getStoreOrError(true)
     }
-
-    fun observeProspectuses(): Observable<State<List<UiHomeProspectus>>> =
-        storesManager.observeStoreStatus()
-            .distinctUntilChanged()
-            .replayWhen(prospectusesRetry)
-            .switchMap { (storeStatus, force) ->
-                when (storeStatus) {
-                    is StorePresent -> prospectusProviderUseCase.getHomeProspectuses(
-                        storeStatus.toStoreOrException().storeCode
-                            ?: storeStatus.toStoreOrException().id,
-                        force
-                    )
-                        .subscribeOn(ItmSchedulers.io())
-                        .observeOn(ItmSchedulers.mainThread())
-                        .map { list ->
-                            list.map { prospectus ->
-                                prospectus.toUiHomeProspectus(
-                                    androidResources
-                                )
-                            }.toState()
-                        }
-                        .toObservable()
-                        .startWith(loading())
-                        .onErrorResumeNext { t: Throwable -> Observable.just(t.toState()) }
-                    else -> Observable.just(State.Error(StoreStatusException(storeStatus)))
-                }
-            }
 
     fun observeLastOrder(): Observable<Optional<UiLastOrder>> {
         return lastOrderRetry.flatMap {
@@ -512,8 +482,8 @@ class HomeViewModel(
     fun retryLoyalty(): Unit = loyaltyRetry.onNext(true)
     fun retryPendingOrders(): Unit = lastOrderRetry.onNext(Unit)
     fun retryShopAnimationsLoad(): Unit = shopAnimationRetry.onNext(Unit)
-    fun retryGalleries(forceLoad: Boolean = true): Unit =
-        homeGalleries.loadGalleries(forceLoad = forceLoad)
+    fun retryGalleries(): Unit =
+        setHomeShopsAndGalleries(true)
 
     fun loadLuckyCartBanner() {
         luckyCartCompositeDisposable.clear()
@@ -627,7 +597,7 @@ class HomeViewModel(
             val localViewItems = mutableListOf(
                 loyaltyHomeViewModel,
                 gasPricesViewModel,
-                prospectusesHomeViewModel,
+                homePromoShopsViewModel,
                 homeUniversesViewModel,
                 homeGalleries
             )
@@ -684,29 +654,11 @@ class HomeViewModel(
                         }
                 }
             }
-
-            homeGalleries.loadGalleries()
-            homeUniversesViewModel.setHomeUniverse(onSuccessHomeGalleries = {
-                homeGalleries.onSuccess(it)
-            }, onFailureHomeGalleries = {
-                homeGalleries.onError(it)
-            })
-            disposables += observeProspectuses()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe(
-                    { state ->
-                        when {
-                            state.success -> prospectusesHomeViewModel.bindProspectuses(state.asSuccess().data)
-                            state.loading -> prospectusesHomeViewModel.onLoading()
-                            state.error -> prospectusesHomeViewModel.onError()
-                        }
-                    },
-                    { error ->
-                        Timber.e(error)
-                    }
-                )
-            disposables += observeHomeShopAnimations()
+            setHomeShopsAndGalleries(false)
+            homeUniversesDisposable.clear()
+            homeUniversesDisposable += homeUniversesViewModel.setHomeUniverse()
+            homeShopAnimationDisposable.clear()
+            homeShopAnimationDisposable += observeHomeShopAnimations()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ animations ->
@@ -776,6 +728,21 @@ class HomeViewModel(
         gasPricesViewModel.onResume()
     }
 
+    private fun setHomeShopsAndGalleries(force: Boolean) {
+        homeShopsDisposables.clear()
+        homeShopsDisposables += getHomeGalleriesInteractor.execute(force)
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({
+                homeGalleries.setGalleries(it.homeGallery?.shops)
+                homePromoShopsViewModel.setHomeShops(it.promoGallery?.shops)
+            }, {
+                Timber.e(it.toString())
+                homeGalleries.setGalleries(null)
+                homePromoShopsViewModel.setHomeShops(null)
+            })
+    }
+
     fun onRemoteConfigSynced() {
         if (!isRearranging) {
             addRemoteRows()
@@ -787,6 +754,9 @@ class HomeViewModel(
         disposables.clear()
         remoteEditoDisposables.clear()
         luckyCartCompositeDisposable.clear()
+        homeUniversesDisposable.clear()
+        homeShopsDisposables.clear()
+        homeShopAnimationDisposable.clear()
         quadriptiqueViewModel?.dispose()
     }
 

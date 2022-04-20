@@ -9,9 +9,10 @@ import com.intermarche.moninter.domain.store.Store.Contact
 import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.Store.Service
 import com.intermarche.moninter.domain.store.user.StorePresent
-import com.intermarche.moninter.domain.store.user.StoreStatusUnknown
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.never
@@ -43,13 +44,16 @@ class GetHomeGalleriesInteractorTest {
     fun should_return_galleries_when_store_is_present() {
         // Given
 
-        given(storesManager.observeStoreStatus()).willReturn(
+        given(storesManager.observeStoreStatusSafe()).willReturn(
             Observable.just(
-                StorePresent(
-                    eCommerceStore
+                Optional(
+                    StorePresent(
+                        eCommerceStore
+                    )
                 )
             )
         )
+
         given(shopRepository.getShopGalleries(eq("storeId"), any())).willReturn(
             Single.just(
                 galleries
@@ -69,14 +73,11 @@ class GetHomeGalleriesInteractorTest {
     @Test
     fun should_dont_call_repo_when_store_is_not_present() {
         // Given
-        given(storesManager.observeStoreStatus()).willReturn(
+        given(storesManager.observeStoreStatusSafe()).willReturn(
             Observable.just(
-                StoreStatusUnknown(
-                    Throwable()
-                )
+                empty()
             )
         )
-
         // When
         val test = interactor.execute(true).test()
 

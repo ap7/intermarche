@@ -40,12 +40,10 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
-import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
-import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
@@ -75,7 +73,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.verify
-import org.mockito.Mockito.`when`
 import org.mockito.MockitoAnnotations
 import org.mockito.kotlin.verifyNoInteractions
 import org.robolectric.RobolectricTestRunner
@@ -103,9 +100,6 @@ class HomeViewModelTest {
 
     @Mock
     private lateinit var userSession: UserSession
-
-    @Mock
-    private lateinit var prospectusProviderUseCase: ProspectusProviderUseCase
 
     @Mock
     private lateinit var orderPlacedRepository: OrdersPlacedRepository
@@ -189,7 +183,6 @@ class HomeViewModelTest {
             shoppingCart = shoppingCart,
             userProfile = userProfile,
             storesManager = storesManager,
-            prospectusProviderUseCase = prospectusProviderUseCase,
             shopAnimationsRepository = shopAnimationsRepository,
             orderPlacedRepository = orderPlacedRepository,
             loyaltyRepository = loyaltyRepository,
@@ -217,102 +210,6 @@ class HomeViewModelTest {
             productSearchRepository = mock(),
             retailMediaUseCase = mock()
         )
-    }
-
-    @Test
-    fun should_observe_prospectuses_with_error() {
-        // Given
-        val storeStatusSubject = BehaviorSubject.create<StoreStatus>()
-        storeStatusSubject.onNext(StorePresent(store))
-        given(storesManager.observeStoreStatus()).willReturn(storeStatusSubject)
-        given(
-            prospectusProviderUseCase.getHomeProspectuses(
-                any(),
-                any()
-            )
-        ).willReturn(Single.create { emitter -> emitter.onError(mock()) })
-        // Then
-        viewModel.observeProspectuses()
-            .test()
-            .assertNoErrors()
-            .assertNotComplete()
-            .assertValueCount(2)
-            .assertValueAt(0) { value -> value.loading }
-            .assertValueAt(1) { value -> value.error }
-    }
-
-    @Test
-    fun should_observe_prospectuses() {
-        // Given
-        val storeStatusSubject = BehaviorSubject.create<StoreStatus>()
-        storeStatusSubject.onNext(StorePresent(store))
-        given(storesManager.observeStoreStatus()).willReturn(storeStatusSubject)
-        given(prospectusProviderUseCase.getHomeProspectuses(any(), any())).willReturn(
-            Single.just(
-                emptyList()
-            )
-        )
-
-        // Then
-        viewModel.observeProspectuses()
-            .test()
-            .assertNoErrors()
-            .assertValueCount(2)
-            .assertValueAt(0) { value -> value.loading == true }
-            .assertValueAt(1) { value -> value.success == true }
-    }
-
-    @Test
-    fun should_retry_automatically_when_a_new_store_is_found() {
-        // Given
-        val storeStatusSubject = BehaviorSubject.create<StoreStatus>()
-        storeStatusSubject.onNext(UserShouldChoose)
-        given(storesManager.observeStoreStatus()).willReturn(storeStatusSubject)
-        given(prospectusProviderUseCase.getHomeProspectuses(any(), any())).willReturn(
-            Single.just(
-                emptyList()
-            )
-        )
-
-        val test = viewModel.observeProspectuses()
-            .test()
-
-        test
-            .assertNoErrors()
-            .assertNotComplete()
-            .assertValueCount(1)
-            .assertValueAt(0) { it.error }
-
-        // When
-        storeStatusSubject.onNext(StorePresent(store))
-
-        // Then
-        test.assertNoErrors()
-            .assertValueCount(3)
-            .assertValueAt(1) { it.loading }
-            .assertValueAt(2) { it.success }
-    }
-
-    @Test
-    fun should_retry_prospectuses() {
-        // Given
-        `when`(prospectusProviderUseCase.getHomeProspectuses(any(), any()))
-            .thenReturn(Single.create { emitter -> emitter.onError(Exception()) })
-            .thenReturn(Single.create { emitter -> emitter.onSuccess(listOf()) })
-        val storeStatusSubject = BehaviorSubject.create<StoreStatus>()
-        storeStatusSubject.onNext(StorePresent(store))
-        given(storesManager.observeStoreStatus()).willReturn(storeStatusSubject)
-
-        val observable = viewModel.observeProspectuses().test()
-        // When
-        viewModel.retryProspectusesLoad()
-        // Then
-        observable.assertNoErrors()
-            .assertValueCount(4)
-            .assertValueAt(0) { value -> value.loading == true }
-            .assertValueAt(1) { value -> value.error == true }
-            .assertValueAt(2) { value -> value.loading == true }
-            .assertValueAt(3) { value -> value.success == true }
     }
 
     @Test

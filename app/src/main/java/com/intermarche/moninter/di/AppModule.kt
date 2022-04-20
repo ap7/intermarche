@@ -98,6 +98,7 @@ import com.intermarche.moninter.domain.order.marketplace.MkpSellerContactUseCase
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
+import com.intermarche.moninter.domain.product.category.GetUniversesWithPromoShopUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.scan.QuickViewUseCase
@@ -600,7 +601,7 @@ class AppModule(private val application: Application) {
     @Provides
     @Singleton
     fun provideUniversesViewModelFactory(
-        usecase: GetUniversesUseCase,
+        usecase: GetUniversesWithPromoShopUseCase,
         getDynamicUiUseCase: GetDynamicUiUseCase,
         storesManager: UserStoresManager,
         localPreferences: LocalPreferences
@@ -616,7 +617,6 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideHomeUniversesViewModelFactory(
         usecase: GetUniversesUseCase,
-        storesManager: UserStoresManager,
         getDynamicUiUseCase: GetDynamicUiUseCase
     ): HomeUniversesViewModel {
         return HomeUniversesViewModel(usecase, getDynamicUiUseCase)
@@ -1520,7 +1520,6 @@ class AppModule(private val application: Application) {
         shoppingCart: ShoppingCart,
         userProfile: UserProfile,
         storesManager: UserStoresManager,
-        prospectusProviderUseCase: ProspectusProviderUseCase,
         shopAnimations: ShopAnimationsRepository,
         ordersPlacedRepository: OrdersPlacedRepository,
         loyaltyRepository: LoyaltyRepository,
@@ -1552,7 +1551,6 @@ class AppModule(private val application: Application) {
             shoppingCart = shoppingCart,
             userProfile = userProfile,
             storesManager = storesManager,
-            prospectusProviderUseCase = prospectusProviderUseCase,
             shopAnimationsRepository = shopAnimations,
             orderPlacedRepository = ordersPlacedRepository,
             loyaltyRepository = loyaltyRepository,
@@ -1578,7 +1576,7 @@ class AppModule(private val application: Application) {
             productSearchRepository = productSearchRepository,
             tagManager = tagManager,
             getUniversesUseCase = getUniversesUseCase,
-            retailMediaUseCase = retailMediaUseCase
+            retailMediaUseCase = retailMediaUseCase,
         )
     }
 

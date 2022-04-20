@@ -31,7 +31,9 @@ class ProductUniversesActivity :
     @Inject
     lateinit var productUniversesViewModelFactory: ProductUniversesViewModelFactory
 
-    val viewModel: ProductUniversesViewModel by viewModels<ProductUniversesViewModel> { productUniversesViewModelFactory }
+    val viewModel: ProductUniversesViewModel by viewModels<ProductUniversesViewModel> {
+        productUniversesViewModelFactory
+    }
     override val bindings by bind<ProductUniversesActivityBinding>(R.id.root_unvierses)
 
     /* ***************** */
@@ -42,6 +44,7 @@ class ProductUniversesActivity :
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         bindings.model = viewModel
+        viewModel.observeCategories()
         viewModel.onGalleryClick.observe(
             this,
             Observer {
@@ -85,7 +88,6 @@ class ProductUniversesActivity :
 
     override fun onResume() {
         super.onResume()
-        viewModel.observeCategories()
         tagManager.sendStartDisplayProductsByCategory()
     }
 

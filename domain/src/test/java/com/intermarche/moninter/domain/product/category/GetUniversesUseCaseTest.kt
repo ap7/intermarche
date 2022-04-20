@@ -32,14 +32,15 @@ class GetUniversesUseCaseTest {
     private lateinit var storesManager: UserStoresManager
     private val eCommerceStore = StoreData.store.copy(eCommerceServices = listOf(mock()))
     private val notECommerceStore = StoreData.store.copy(eCommerceServices = emptyList())
-    private lateinit var useCase: GetUniversesUseCase
+    private lateinit var useCase: GetUniversesWithPromoShopUseCase
 
     @Before
     fun before() {
         categoryRepository = mock()
         shopRepository = mock()
         storesManager = mock()
-        useCase = GetUniversesUseCase(categoryRepository, shopRepository, storesManager)
+        useCase =
+            GetUniversesWithPromoShopUseCase(categoryRepository, shopRepository, storesManager)
     }
 
     @Test
@@ -154,7 +155,6 @@ class GetUniversesUseCaseTest {
         observer.assertNoErrors()
             .assertValueCount(1)
             .check(0) {
-                assertThat(it is SuccessResult)
                 assertThat((it as SuccessResult).failedToLoad).isFalse()
             }
         then(categoryRepository).should(once()).refresh(any(), eq(true))

@@ -5,9 +5,9 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_TYPE
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
-import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult.NoEcommerceStoreResult
+import com.intermarche.moninter.domain.product.category.GetUniversesWithPromoShopUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -17,6 +17,7 @@ import com.intermarche.moninter.ui.store.Data as storeData
 import com.intermarche.moninter.ui.store.shop.store
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.empty
+import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
@@ -32,7 +33,7 @@ import org.robolectric.annotation.Config
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class ProductUniversesViewModelTest {
 
-    private lateinit var useCase: GetUniversesUseCase
+    private lateinit var useCase: GetUniversesWithPromoShopUseCase
     private lateinit var viewModel: ProductUniversesViewModel
     private lateinit var productData: productData
     private lateinit var storeData: storeData
@@ -49,6 +50,12 @@ class ProductUniversesViewModelTest {
         dynamicUiUseCase = mock()
         storesManager = mock()
         given(storesManager.getStoreOrError(any())).willReturn(Single.just(store))
+        given(
+            dynamicUiUseCase.getCategoryDynamicUi(
+                "2",
+                DYNAMIC_UI_TYPE.RAYON
+            )
+        ).willReturn(Single.just(empty()))
         viewModel = ProductUniversesViewModel(useCase, dynamicUiUseCase, storesManager, mock())
     }
 
@@ -57,13 +64,7 @@ class ProductUniversesViewModelTest {
         // Given
         val observable: Observable<GetUniversesUseCaseResult> =
             Observable.just(GetUniversesUseCaseResult.SuccessResult(null, listOf(category), false))
-        given(useCase.execute(any(), any(), any())).willReturn(observable)
-        given(
-            dynamicUiUseCase.getCategoryDynamicUi(
-                "2",
-                DYNAMIC_UI_TYPE.RAYON
-            )
-        ).willReturn(Single.just(empty()))
+        given(useCase.execute(eq(false))).willReturn(observable)
         viewModel.observeCategories()
         // Then
         Truth.assertThat(viewModel.models).hasSize(1)
@@ -75,13 +76,7 @@ class ProductUniversesViewModelTest {
         // Given
         val single: Observable<GetUniversesUseCaseResult> =
             Observable.just(GetUniversesUseCaseResult.SuccessResult(null, listOf(category), false))
-        given(useCase.execute(any(), any(), any())).willReturn(single)
-        given(
-            dynamicUiUseCase.getCategoryDynamicUi(
-                "2",
-                DYNAMIC_UI_TYPE.RAYON
-            )
-        ).willReturn(Single.just(empty()))
+        given(useCase.execute(eq(false))).willReturn(single)
         viewModel.empty.set(true)
         viewModel.observeCategories()
 
@@ -96,13 +91,8 @@ class ProductUniversesViewModelTest {
         // Given
         val observable: Observable<GetUniversesUseCaseResult> =
             Observable.just(GetUniversesUseCaseResult.SuccessResult(null, listOf(category), false))
-        given(useCase.execute(any(), any(), any())).willReturn(observable)
-        given(
-            dynamicUiUseCase.getCategoryDynamicUi(
-                "2",
-                DYNAMIC_UI_TYPE.RAYON
-            )
-        ).willReturn(Single.just(empty()))
+        given(useCase.execute(eq(false))).willReturn(observable)
+
         viewModel.noEcommerceViewHolder.onChangeStoreClicked()
         Truth.assertThat(viewModel.forceRefresh).isTrue()
         viewModel.observeCategories()
@@ -116,13 +106,7 @@ class ProductUniversesViewModelTest {
     @Test
     fun should_observe_false_when_store_is_not_ecommerce() {
         // Given
-        given(
-            dynamicUiUseCase.getCategoryDynamicUi(
-                "2",
-                DYNAMIC_UI_TYPE.RAYON
-            )
-        ).willReturn(Single.just(empty()))
-        given(useCase.execute(any(), any(), any())).willReturn(
+        given(useCase.execute(eq(false))).willReturn(
             Observable.just(
                 NoEcommerceStoreResult
             )

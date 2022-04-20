@@ -214,6 +214,8 @@ class StoreDetailViewModel(
             Timber.e(view.eventLabel)
         }
         compositeDisposables += saveStore(store, storeType, force = false)
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
             .doOnSubscribe { saveInProgress.set(true) }
             .doFinally { saveInProgress.set(false) }
             .subscribe(

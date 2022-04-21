@@ -306,19 +306,24 @@ abstract class BaseActivity(
         OnAddToCartAdditionalEventHandler.addToCartEvents.observe(this, {
             when (it) {
                 is PushUserToConnect -> displaySnackbar(string.alert_to_connect_add_to_cart)
-                is PushUserToCompleteAccount -> dialog = showAlertDialog {
-                    setTitle(string.add_to_cart_account_completion_title)
-                    setMessage(string.add_to_cart_account_completion_message)
-                    setPositiveButton(
-                        string.add_to_cart_account_completion_positive_CTA
-                    ) { dialog, _ ->
-                        accountCompletionActivityLauncher.launch(
-                            AccountCompletionActivity.createIntent(this@BaseActivity)
-                        )
-                        dialog.dismiss()
-                    }
-                    setNegativeButton(string.close_dialog) { dialog, _ ->
-                        dialog.dismiss()
+                is PushUserToCompleteAccount -> {
+                    tagManager.tagScreenAccountCompletionFlowLauncherPopup()
+                    dialog = showAlertDialog {
+                        setTitle(string.add_to_cart_account_completion_title)
+                        setMessage(string.add_to_cart_account_completion_message)
+                        setPositiveButton(
+                            string.add_to_cart_account_completion_positive_CTA
+                        ) { dialog, _ ->
+                            tagManager.tagInteractionAccountCompletionFlowLauncherPopup(false)
+                            accountCompletionActivityLauncher.launch(
+                                AccountCompletionActivity.createIntent(this@BaseActivity)
+                            )
+                            dialog.dismiss()
+                        }
+                        setNegativeButton(string.close_dialog) { dialog, _ ->
+                            tagManager.tagInteractionAccountCompletionFlowLauncherPopup(true)
+                            dialog.dismiss()
+                        }
                     }
                 }
             }

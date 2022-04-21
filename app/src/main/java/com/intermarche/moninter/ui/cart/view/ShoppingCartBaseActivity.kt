@@ -473,10 +473,12 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
     }
 
     private fun showAccountCompletionDialog() {
+        tagManager.tagScreenAccountCompletionFlowLauncherPopup()
         dialog = showAlertDialog {
             setTitle(R.string.shopping_cart_account_completion_title)
             setMessage(R.string.shopping_cart_account_completion_message)
             setPositiveButton(R.string.shopping_cart_account_completion_positive_CTA) { dialog, _ ->
+                tagManager.tagInteractionAccountCompletionFlowLauncherPopup(false)
                 startAccountCompletionFlow()
                 dialog.dismiss()
             }

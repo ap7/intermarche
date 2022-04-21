@@ -1649,6 +1649,28 @@ class TagManager(
         }
     }
 
+    fun tagScreenAccountCompletionFlowLauncherPopup() {
+        tagScreenView(SCREEN_ACCOUNT_COMPLETION_POPUP_LAUNCHER)
+    }
+
+    fun tagScreenAccountCompletionFlowQuitPopup() {
+        tagScreenView(SCREEN_ACCOUNT_COMPLETION_POPUP_FORM_QUIT)
+    }
+
+    fun tagInteractionAccountCompletionFlowLauncherPopup(actionClose: Boolean) {
+        tagEvent(
+            INTERACTION_ACCOUNT_COMPLETION_POPUP_LAUNCHER,
+            if (actionClose) "fermer" else "verifier"
+        )
+    }
+
+    fun tagInteractionAccountCompletionFlowQuitPopup(actionQuit: Boolean) {
+        tagEvent(
+            INTERACTION_ACCOUNT_COMPLETION_POPUP_FORM_QUIT,
+            if (actionQuit) "quitter" else "continuer"
+        )
+    }
+
     companion object PDMData {
         const val PDM_FILE_NAME = "tag.json"
         const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
@@ -1730,6 +1752,16 @@ class TagManager(
         const val CUSTOM_OFFERS_EMPTY = "screen_custom_offers_favorites"
         const val CUSTOM_OFFERS_FAV_EMPTY = "screen_custom_offers_favorites_empty"
         const val CUSTOM_OFFERS_ERROR = "screen_custom_offers_error"
+
+        // AccountCompletion
+        private const val SCREEN_ACCOUNT_COMPLETION_POPUP_LAUNCHER =
+            "screen_account_completion_popup_launcher"
+        private const val SCREEN_ACCOUNT_COMPLETION_POPUP_FORM_QUIT =
+            "screen_account_completion_popup_form_quit"
+        private const val INTERACTION_ACCOUNT_COMPLETION_POPUP_FORM_QUIT =
+            "interaction_account_completion_popup_form_quit"
+        private const val INTERACTION_ACCOUNT_COMPLETION_POPUP_LAUNCHER =
+            "interaction_account_completion_popup_launcher"
     }
 
     enum class GALLERIES_FROM_CALLED {

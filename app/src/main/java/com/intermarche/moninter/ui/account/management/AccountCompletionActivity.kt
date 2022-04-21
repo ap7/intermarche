@@ -32,14 +32,17 @@ class AccountCompletionActivity : BaseActivity(R.layout.full_form_activity) {
     }
 
     private fun showAccountCompletionDialog() {
+        tagManager.tagScreenAccountCompletionFlowQuitPopup()
         dialog?.dismiss()
         dialog = showAlertDialog {
             setTitle(R.string.shopping_cart_account_completion_title)
             setMessage(R.string.account_empty_address_msg_dialog)
             setPositiveButton(R.string.common_continue) { dialog, _ ->
+                tagManager.tagInteractionAccountCompletionFlowQuitPopup(false)
                 dialog.dismiss()
             }
             setNegativeButton(R.string.quitter) { dialog, _ ->
+                tagManager.tagInteractionAccountCompletionFlowQuitPopup(true)
                 dialog.dismiss()
                 finish()
             }

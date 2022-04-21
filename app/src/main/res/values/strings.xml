@@ -2785,6 +2785,7 @@ déjà associé à mon compte</string>
     <string name="see_all_products_fab_cta">Voir tous les produits</string>
     <string name="mkp_seller_reviews_title">Commentaires</string>
     <string name="see_more_reviews_button_text">Plus de commentaires</string>
+    <string name="mkp_seller_date_posted">posté le %s</string>
 
     <!-- account completion flow -->
     <string name="shopping_cart_account_completion_failed">Nous n\'avons pas pu mettre à jour votre compte. Merci de réessayer.</string>

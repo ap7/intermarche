@@ -28,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.mkpSellerInfo.MkpSellerEvaluation
@@ -35,6 +36,7 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLR
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
@@ -171,7 +173,6 @@ fun MkpSellerReviewsList(
 
 @Composable
 fun MkpSellerReviewComposable(evaluation: MkpSellerEvaluation, modifier: Modifier) {
-
     Column(
         Modifier
             .fillMaxWidth()
@@ -183,14 +184,14 @@ fun MkpSellerReviewComposable(evaluation: MkpSellerEvaluation, modifier: Modifie
             verticalAlignment = Alignment.CenterVertically
         ) {
             RatingBarComposable(evaluation.rating.toFloat(), color = R.color.yellow900)
-            TextContentMR(
+            TextContentMB(
                 label = evaluation.name,
                 color = Color.Black
             )
         }
         evaluation.date?.let {
             TextContentMR(
-                label = it,
+                label = stringResource(id = R.string.mkp_seller_date_posted, it),
                 color = ItmColors.shadeBlack62,
             )
         }

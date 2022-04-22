@@ -391,6 +391,7 @@ private setupDefaultFRBuildConfig(variant) {
     variant.buildConfigField "String", "PAYMENT_TIMEOUT_PATH", "\"/paiement/actionmobile/timeout\""
 
     variant.buildConfigField "String", "CDN_URL", "\"https://cdn.intermarche.com/mobileAppAssets/\""
+    variant.buildConfigField "String", "CDN_URL_BASE_URL", "\"https://cdn.intermarche.com/\""
 
     variant.buildConfigField "String", "TOS_BASE_URL", "\"https://wsmcommerce.intermarche.com/Cgv/Pdv\""
     variant.buildConfigField "String", "TOS_MKP_URL", "\"https://www.intermarche.com/informations-legales/conditions-generales-marketplace\""
@@ -514,6 +515,8 @@ private setupDebugFRBuildConfig(variant, defaultEnvironment) {
 
 private setupDebugPTBuildConfig(variant, defaultEnvironment) {
     variant.buildConfigField "String", "CDN_URL", "\"https://int-cdn.dev.intermarche.pt/\""
+    variant.buildConfigField "String", "CDN_URL_BASE_URL", "\"https://cdn.intermarche.com/\""
+
 
     variant.buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${defaultEnvironment}\""
 
@@ -568,6 +571,7 @@ private setupReleaseFRBuildConfig(variant) {
 
 private setupReleasePTBuildConfig(variant) {
     variant.buildConfigField "String", "CDN_URL", "\"https://cdn.intermarche.com/mobileAppAssets/\""
+    variant.buildConfigField "String", "CDN_URL_BASE_URL", "\"https://cdn.intermarche.com/\""
 
     variant.buildConfigField "String", "ADJUST_TOKEN", "\"c9b3thpi11xc\""
 

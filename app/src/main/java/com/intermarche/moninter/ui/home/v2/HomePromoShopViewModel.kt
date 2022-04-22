@@ -6,6 +6,7 @@ import androidx.databinding.ObservableArrayList
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.BR
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.home.KeyHomeItems
@@ -33,6 +34,11 @@ class HomePromoShopsViewModel(
     val onProspectusRedirection: () -> Unit
 ) : HomeItemViewModel,
     BaseHomeShopsListViewModel(title = R.string.home_promo_shops_title) {
+    companion object {
+        const val PROSPECTUS_ITEM_IMAGE_URL =
+            BuildConfig.CDN_URL_BASE_URL + "visuels/visuel-prospectus-generique.png"
+    }
+
     fun setHomeShops(homeShops: List<HomeShop>?) {
         val newModels = (homeShops ?: emptyList()).map {
             HomeShopItemViewHolder(
@@ -51,7 +57,7 @@ class HomePromoShopsViewModel(
     private fun buildProspectusItem(): HomeShopItemViewHolder {
         return HomeShopItemViewHolder(
             title = MonInterApplication.getStringI18N(R.string.prospectus_item_title),
-            imageUrl = null,
+            imageUrl = PROSPECTUS_ITEM_IMAGE_URL,
             onItemClick = {
                 onProspectusRedirection()
             }

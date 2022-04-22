@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.cart
 
 import android.content.SharedPreferences
 import android.os.Build
-import android.text.SpannableString
 import app.cash.turbine.test
 import com.google.common.truth.Truth
 import com.google.gson.Gson
@@ -21,18 +20,13 @@ import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
-import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.Store.Address
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
-import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
@@ -108,41 +102,6 @@ class ShoppingCartViewModelTest {
 
     val productData = Data().domain
 
-    private fun checkoutMethods(deliveryMethod: Map<AccessMode, DeliveryMethod>) = Deliveries(
-        itmDeliveryMethods = DeliveryMethods(
-            isDiscountActive = false,
-            isLoyaltyActive = false,
-            deliveryMethods = deliveryMethod
-        )
-    )
-
-    private fun product(price: Double) = Data().domain.product.copy(initialPrice = price)
-
-    private val uiCartItem = UiCartItem(
-        Item(
-            product = Data().domain.product,
-            quantityIncrementCount = 2,
-            acceptsSubstitution = true,
-            isSynced = true
-        ),
-        id = "id",
-        conditioning = "La barquette de 4 tranches ",
-        description = SpannableString("labeyrie - Saumon fumé BIO"),
-        imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
-        // ktlint-disable max-line-length
-        quantity = "1",
-        productPrice = "7,43 €/Kilo",
-        totalPrice = SpannableString("7,43 €"),
-        totalInitialPrice = null,
-        volume = null,
-        benefit = null,
-        isAvailable = true,
-        importantPicto = null,
-        productOrigin = null,
-        marketPlaceSeller = null,
-        marketPlaceDelivery = null
-    )
-
     private val store = Store(
         id = "storeId",
         storeCode = "storeCode",
@@ -162,37 +121,6 @@ class ShoppingCartViewModelTest {
         services = emptyList(),
         tradeNameLabel = "",
         exceptionalDates = null
-    )
-
-    private fun deliveryMethod(minAmount: Double) = DeliveryMethod(
-        accessMode = SHIPPING,
-        deliveryType = DeliveryType.DOMICILE,
-        serviceStatus = null,
-        volumeFees = 0.0,
-        locationFees = 0.0,
-        minAmount = minAmount,
-        firstDeliveryMsg = null,
-        smallCartThreshold = 0,
-        bigCartThreshold = 0,
-        smallCartNormalPricing = 0.0,
-        normalCartNormalPricing = 0.0,
-        bigCartNormalPricing = 0.0,
-        smallCartIncreasedPricing = 0.0,
-        normalCartIncreasedPricing = 0.0,
-        bigCartIncreasedPricing = 0.0,
-        smallCartPromoPricing = 0.0,
-        normalCartPromoPricing = 0.0,
-        bigCartPromoPricing = 0.0,
-        hasLocationExtraCost = false,
-        locationExtraCostAmount = 0.0,
-        floorType = 0,
-        hasVolumeExtraCost = false,
-        volumeExtraCostAmount = 0.0,
-        volumeExtraCost = 0,
-        daysList = listOf(),
-        paymentsList = listOf(),
-        hasMobileParking = false,
-        isMovingForThePlanet = false
     )
 
     @Before

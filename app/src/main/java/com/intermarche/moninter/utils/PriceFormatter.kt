@@ -34,8 +34,6 @@ object PriceFormatter {
         if (round && price.isInt()) 0 else 2
     )
 
-    var nbsp = "\u00a0"
-
     fun itmPriceFormat(
         locale: Locale = countryLocale,
         currency: Currency? = com.intermarche.moninter.core.currency,
@@ -53,7 +51,7 @@ object PriceFormatter {
                         this.maximumFractionDigits = it
                         this.minimumFractionDigits = it
                     }
-                    this.format(price).replace("\u00a0", " ")
+                    this.format(price)
                 }
             }
         } ?: kotlin.run {
@@ -64,7 +62,7 @@ object PriceFormatter {
                 roundingMode = HALF_UP
             }
             synchronized(numberFormat) {
-                numberFormat.format(price).replace("\u00a0", " ")
+                numberFormat.format(price)
             }
         }
     }

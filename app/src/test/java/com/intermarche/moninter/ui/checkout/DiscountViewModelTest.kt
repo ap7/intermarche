@@ -151,7 +151,7 @@ class DiscountViewModelTest {
         viewModel.onClickValidateDiscountCode(null)
 
         // Then
-        val expected = "Code de réduction valide : 7,29 € de remise immédiate"
+        val expected = "Code de réduction valide : 7,29 € de remise immédiate"
         assertThat(viewModel.validBenefitMessage.get()).isEqualTo(expected)
     }
 
@@ -197,7 +197,7 @@ class DiscountViewModelTest {
 
         // Then
         val expected =
-            "Code de réduction valide : 7,29 € de réduction sur votre prochaine commande sous forme de bon d'achat"
+            "Code de réduction valide : 7,29 € de réduction sur votre prochaine commande sous forme de bon d'achat"
         assertThat(viewModel.validBenefitMessage.get()).isEqualTo(expected)
     }
 

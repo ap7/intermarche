@@ -91,7 +91,7 @@ class ShippingExtraCostViewModelTest {
         assertEquals(
             viewModel.getLabel(resources),
             """Les frais de livraison varieront en fonction du/des critère(s) suivant(s) :
-• le nombre d’étages (plus de 4 étages = +2,00 €)
+• le nombre d’étages (plus de 4 étages = +2,00 €)
 • le prix établi par le livreur"""
         )
     }
@@ -108,7 +108,7 @@ class ShippingExtraCostViewModelTest {
         assertEquals(
             viewModel.getLabel(resources),
             """Les frais de livraison varieront en fonction du/des critère(s) suivant(s) :
-• la quantité de liquides lourds (+3,00 € tous les 10 litres)
+• la quantité de liquides lourds (+3,00 € tous les 10 litres)
 • le prix établi par le livreur"""
         )
     }
@@ -127,8 +127,8 @@ class ShippingExtraCostViewModelTest {
         assertEquals(
             viewModel.getLabel(resources),
             """Les frais de livraison varieront en fonction du/des critère(s) suivant(s) :
-• le nombre d’étages (plus de 3 étages = +5,00 €)
-• la quantité de liquides lourds (+2,00 € tous les 20 litres)
+• le nombre d’étages (plus de 3 étages = +5,00 €)
+• la quantité de liquides lourds (+2,00 € tous les 20 litres)
 • le prix établi par le livreur"""
         )
     }

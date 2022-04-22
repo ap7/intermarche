@@ -66,7 +66,7 @@ class PaymentVouchersViewModelTest {
         assertThat(viewModel.isMinimumWarningShown.get()).isFalse()
         assertThat(
             viewModel.text.get().toString()
-        ).isEqualTo("Utiliser mes bons d'achat\n1 € disponibles")
+        ).isEqualTo("Utiliser mes bons d'achat\n1 € disponibles")
         assertThat(viewModel.isSwitchEnabled.get()).isTrue()
     }
 
@@ -84,7 +84,7 @@ class PaymentVouchersViewModelTest {
         assertThat(viewModel.isMinimumWarningShown.get()).isFalse()
         assertThat(
             viewModel.text.get().toString()
-        ).isEqualTo("Utiliser mes bons d'achat\n1 € disponibles")
+        ).isEqualTo("Utiliser mes bons d'achat\n1 € disponibles")
         assertThat(viewModel.isSwitchEnabled.get()).isTrue()
 
         val arg1: ArgumentCaptor<Double> = ArgumentCaptor.forClass(Double::class.java)
@@ -116,7 +116,7 @@ class PaymentVouchersViewModelTest {
         assertThat(viewModel.isSwitchEnabled.get()).isFalse()
         assertThat(
             viewModel.text.get().toString()
-        ).isEqualTo("Utiliser mes bons d'achat\n19 € disponibles")
+        ).isEqualTo("Utiliser mes bons d'achat\n19 € disponibles")
     }
 
     @Test

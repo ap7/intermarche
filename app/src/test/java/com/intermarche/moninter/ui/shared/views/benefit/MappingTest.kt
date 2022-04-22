@@ -66,7 +66,7 @@ class MappingTest {
             type = BenefitType.AMOUNT,
             value = 2.0
         )
-        val expectedLeftText = "2 €"
+        val expectedLeftText = "2 €"
         val expectedRightText = "DE REMISE\nIMMÉDIATE"
         // When
         val uiBenefit = reduction.toUiBenefit(resources, locale, currency)
@@ -82,7 +82,7 @@ class MappingTest {
             type = BenefitType.AMOUNT,
             value = 2.3
         )
-        val expectedLeftText = "2,30 €"
+        val expectedLeftText = "2,30 €"
         val expectedRightText = "DE REMISE\nIMMÉDIATE"
         // When
         val uiBenefit = reduction.toUiBenefit(resources, locale, currency)
@@ -116,7 +116,7 @@ class MappingTest {
             value = 2.0,
             amount = 2.0
         )
-        val expectedLeftText = "2 €"
+        val expectedLeftText = "2 €"
         val expectedRightText = "EN AVANTAGE CARTE"
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
@@ -133,7 +133,7 @@ class MappingTest {
             value = 2.3,
             amount = 2.3
         )
-        val expectedLeftText = "2,30 €"
+        val expectedLeftText = "2,30 €"
         val expectedRightText = "EN AVANTAGE CARTE"
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
@@ -150,7 +150,7 @@ class MappingTest {
             value = 1.2,
             amount = 1.2
         )
-        val expectedLeftText = "1,20 €"
+        val expectedLeftText = "1,20 €"
         val expectedRightText = "EN AVANTAGE CARTE"
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
@@ -184,7 +184,7 @@ class MappingTest {
             value = 2.3,
             bundleSize = 3
         )
-        val expectedLeftText = "-2,30 €"
+        val expectedLeftText = "-2,30 €"
         val expectedRightText = "SUR LE\n3ÈME"
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)

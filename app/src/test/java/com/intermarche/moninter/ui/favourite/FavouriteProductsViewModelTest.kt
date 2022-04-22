@@ -311,7 +311,7 @@ class FavouriteProductsViewModelTest {
         Shadows.shadowOf(Looper.getMainLooper()).idle()
         assertThat(viewModel.shoppingCartInfo.get()).apply {
             isInstanceOf(ToolbarShoppingCartSummary.Model.FilledCart::class.java)
-            isEqualTo(FilledCart("10,00 €", 1))
+            isEqualTo(FilledCart("10,00 €", 1))
         }
     }
 

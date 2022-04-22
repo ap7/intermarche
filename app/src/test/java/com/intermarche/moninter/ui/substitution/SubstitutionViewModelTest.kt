@@ -137,7 +137,7 @@ class SubstitutionViewModelTest {
         assertThat(
             (viewModel.viewModels[2] as SubstitutableProductViewModel).price.toString()
         ).isEqualTo(
-            "7,43 €"
+            "7,43 €"
         )
         assertThat((viewModel.viewModels[2] as SubstitutableProductViewModel).priceOrigin).isNull()
         assertThat(

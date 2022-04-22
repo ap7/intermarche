@@ -44,7 +44,7 @@ class PaymentDetailsViewModelTest {
         )
 
         // Then
-        assertThat(viewModel.cartTotal).isEqualTo("25,00 €")
+        assertThat(viewModel.cartTotal).isEqualTo("25,00 €")
 
         assertThat(viewModel.hasLoyaltyCashback).isFalse()
         assertThat(viewModel.hasReduction).isFalse()
@@ -56,7 +56,7 @@ class PaymentDetailsViewModelTest {
         assertThat(viewModel.hasFloorFees).isFalse()
 
         assertThat(viewModel.totalPrice).isEqualTo(25.0)
-        assertThat(viewModel.total).isEqualTo("25,00 €")
+        assertThat(viewModel.total).isEqualTo("25,00 €")
 
         assertThat(viewModel.isValid).isTrue()
     }
@@ -82,7 +82,7 @@ class PaymentDetailsViewModelTest {
         )
 
         // Then
-        assertThat(viewModel.cartTotal).isEqualTo("25,00 €")
+        assertThat(viewModel.cartTotal).isEqualTo("25,00 €")
 
         assertThat(viewModel.hasLoyaltyCashback).isFalse()
         assertThat(viewModel.hasReduction).isFalse()
@@ -91,16 +91,16 @@ class PaymentDetailsViewModelTest {
         assertThat(viewModel.hasDeliveryFees).isFalse()
 
         assertThat(viewModel.hasFloorFees).isTrue()
-        assertThat(viewModel.getFloorFeeAmount(context)).isEqualTo("1,00 €")
+        assertThat(viewModel.getFloorFeeAmount(context)).isEqualTo("1,00 €")
 
         assertThat(viewModel.hasPreparationFees).isTrue()
-        assertThat(viewModel.getPreparationFeeAmount(context)).isEqualTo("3,00 €")
+        assertThat(viewModel.getPreparationFeeAmount(context)).isEqualTo("3,00 €")
 
         assertThat(viewModel.hasLiquidFees).isTrue()
         assertThat(viewModel.getLiquidFeeAmount(context)).isEqualTo("Offert")
 
         assertThat(viewModel.totalPrice).isEqualTo(29.0)
-        assertThat(viewModel.total).isEqualTo("29,00 €")
+        assertThat(viewModel.total).isEqualTo("29,00 €")
 
         assertThat(viewModel.isValid).isTrue()
     }
@@ -122,10 +122,10 @@ class PaymentDetailsViewModelTest {
         )
 
         // Then
-        assertThat(viewModel.cartTotal).isEqualTo("25,00 €")
+        assertThat(viewModel.cartTotal).isEqualTo("25,00 €")
 
         assertThat(viewModel.hasLoyaltyCashback).isTrue()
-        assertThat(viewModel.loyaltyCashback).isEqualTo("-7 €") // No .00 at the end (explicit rule¯\_(ツ)_/¯)
+        assertThat(viewModel.loyaltyCashback).isEqualTo("-7 €") // No .00 at the end (explicit rule¯\_(ツ)_/¯)
         assertThat(viewModel.hasReduction).isTrue()
 
         assertThat(viewModel.hasFees).isFalse()
@@ -135,7 +135,7 @@ class PaymentDetailsViewModelTest {
         assertThat(viewModel.hasFloorFees).isFalse()
 
         assertThat(viewModel.totalPrice).isEqualTo(18.0)
-        assertThat(viewModel.total).isEqualTo("18,00 €")
+        assertThat(viewModel.total).isEqualTo("18,00 €")
 
         assertThat(viewModel.isValid).isTrue()
     }
@@ -157,10 +157,10 @@ class PaymentDetailsViewModelTest {
         )
 
         // Then
-        assertThat(viewModel.cartTotal).isEqualTo("25,00 €")
+        assertThat(viewModel.cartTotal).isEqualTo("25,00 €")
 
         assertThat(viewModel.hasLoyaltyCashback).isTrue()
-        assertThat(viewModel.loyaltyCashback).isEqualTo("-24,10 €")
+        assertThat(viewModel.loyaltyCashback).isEqualTo("-24,10 €")
         assertThat(viewModel.hasReduction).isTrue()
 
         assertThat(viewModel.hasFees).isFalse()
@@ -169,7 +169,7 @@ class PaymentDetailsViewModelTest {
         assertThat(viewModel.hasLiquidFees).isFalse()
         assertThat(viewModel.hasFloorFees).isFalse()
 
-        assertThat(viewModel.total).isEqualTo("0,90 €")
+        assertThat(viewModel.total).isEqualTo("0,90 €")
 
         assertThat(viewModel.isValid).isFalse()
     }
@@ -192,14 +192,14 @@ class PaymentDetailsViewModelTest {
         )
 
         // Then
-        assertThat(viewModel.cartTotal).isEqualTo("25,00 €")
+        assertThat(viewModel.cartTotal).isEqualTo("25,00 €")
 
         assertThat(viewModel.hasReduction).isTrue()
 
         assertThat(viewModel.hasLoyaltyCashback).isFalse()
 
         assertThat(viewModel.hasCoupon).isTrue()
-        assertThat(viewModel.couponDiscount).isEqualTo("-12 €")
+        assertThat(viewModel.couponDiscount).isEqualTo("-12 €")
 
         assertThat(viewModel.hasFees).isFalse()
         assertThat(viewModel.hasDeliveryFees).isFalse()
@@ -208,7 +208,7 @@ class PaymentDetailsViewModelTest {
         assertThat(viewModel.hasFloorFees).isFalse()
 
         assertThat(viewModel.totalPrice).isEqualTo(13.0)
-        assertThat(viewModel.total).isEqualTo("13,00 €")
+        assertThat(viewModel.total).isEqualTo("13,00 €")
 
         assertThat(viewModel.isValid).isTrue()
     }

@@ -315,7 +315,7 @@ class SearchViewModelTest {
             .assertValueAt(1) {
                 it.asSuccess().data.products[0].run {
                     description.toString() == "labeyrie - Saumon fumé BIO" &&
-                        price.toString() == "7,43 €" &&
+                        price.toString() == "7,43 €" &&
                         pricePerUnit == "7,43 €/Kilo"
                 }
             }

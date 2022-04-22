@@ -197,7 +197,7 @@ class UiOrderDetailsProductTest {
         // when
         val decoratePrice = item.decorateTotalPrice(resources, Locale.FRANCE, currency)
         // then
-        Truth.assertThat(decoratePrice.toString()).isEqualTo("216,15 €")
+        Truth.assertThat(decoratePrice.toString()).isEqualTo("216,15 €")
     }
 
     @Test
@@ -268,7 +268,7 @@ class UiOrderDetailsProductTest {
             ),
             quantityIncrementCount = 2
         )
-        val expected = "74,00 €"
+        val expected = "74,00 €"
         // when
         val totalPriceBeforeDiscount = item.decoratePriceBeforeDiscount(Locale.FRANCE, currency)
         // then

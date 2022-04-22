@@ -109,7 +109,7 @@ class UiCartItemTest {
                 resources,
                 true
             ).totalInitialPrice.toString()
-        ).isEqualTo("7,43 €")
+        ).isEqualTo("7,43 €")
     }
 
     @Test
@@ -141,7 +141,7 @@ class UiCartItemTest {
                 resources,
                 true
             ).totalInitialPrice.toString()
-        ).isEqualTo("37,15 €")
+        ).isEqualTo("37,15 €")
     }
 
     @Test
@@ -151,7 +151,7 @@ class UiCartItemTest {
         // when
         val decoratePrice = item.decoratePrice(resources, Locale.FRANCE, currency)
         // then
-        Truth.assertThat(decoratePrice.toString()).isEqualTo("37,15 €")
+        Truth.assertThat(decoratePrice.toString()).isEqualTo("37,15 €")
     }
 
     @Test
@@ -223,7 +223,7 @@ class UiCartItemTest {
             ),
             quantityIncrementCount = 2
         )
-        val expected = "74,00 €"
+        val expected = "74,00 €"
         // when
         val totalPriceBeforeDiscount = item.decoratePriceBeforeDiscount(Locale.FRANCE, currency)
         // then

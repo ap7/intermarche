@@ -52,6 +52,7 @@ import com.intermarche.moninter.ui.order.itm.OrderDetailActivity
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FLAGSHIP
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
+import com.intermarche.moninter.ui.prospectus.prosprectusList.ProspectusListActivity
 import com.intermarche.moninter.ui.quickShopping.QuickShoppingActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
@@ -221,6 +222,10 @@ class HomeActivity :
 
         viewModel.goToShop.observe(this) {
             startActivity(ShopActivity.createIntent(this, it))
+        }
+
+        viewModel.onProspectusItemTitleClicked.observe(this) {
+            startActivity(ProspectusListActivity.createIntent(this))
         }
 
         viewModel.homeUniversesViewModel.actionGoToPromoGallery.observe(

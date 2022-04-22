@@ -46,7 +46,7 @@ class UiHomeProspectusTest {
             catalogId = 17
         )
         // Then
-        Truth.assertThat(prospectus.toUiHomeProspectus(androidResources, ZoneId.of("+01:00")))
+        Truth.assertThat(prospectus.toUiHomeProspectus(ZoneId.of("+01:00")))
             .isEqualTo(expected)
     }
 }

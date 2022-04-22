@@ -125,6 +125,7 @@ import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamilyFragment
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
+import com.intermarche.moninter.ui.prospectus.prosprectusList.ProspectusListActivity
 import com.intermarche.moninter.ui.prospectus.view.FlutterProspectusActivity
 import com.intermarche.moninter.ui.quickShopping.QuickShoppingActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
@@ -344,4 +345,5 @@ interface AppComponent {
     fun inject(activity: GalleriesActivity)
     fun inject(activity: MkpSellerEvaluationsListActivity)
     fun inject(activity: MkpSellerInfoActivity)
+    fun inject(activity: ProspectusListActivity)
 }

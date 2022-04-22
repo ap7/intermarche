@@ -1,8 +1,8 @@
 package com.intermarche.moninter.ui.home
 
 import com.intermarche.moninter.R
+import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
-import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.defaultZone
 import com.intermarche.moninter.utils.format
 import org.threeten.bp.ZoneId
@@ -19,13 +19,12 @@ data class UiHomeProspectus(
 )
 
 fun HomeProspectus.toUiHomeProspectus(
-    androidResources: AndroidResources,
     zoneId: ZoneId = defaultZone
 ) = UiHomeProspectus(
     homeProspectus = this,
     name = name,
     thumbnailUrl = thumbnailUrl,
-    validity = androidResources.getString(
+    validity = MonInterApplication.getStringI18N(
         R.string.home_prospectus_list_item_validity,
         validityStartDate.toLabel(zoneId),
         validityEndDate.toLabel(zoneId)

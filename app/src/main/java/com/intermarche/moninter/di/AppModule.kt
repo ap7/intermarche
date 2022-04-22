@@ -234,6 +234,7 @@ import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFa
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModelFactory
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModelFactory
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModelFactory
+import com.intermarche.moninter.ui.prospectus.prosprectusList.ProspectusListViewModelFactory
 import com.intermarche.moninter.ui.quickShopping.QuickShoppingViewModelFactory
 import com.intermarche.moninter.ui.recommendation.RecommendationListViewModelFactoryBuilder
 import com.intermarche.moninter.ui.recommendation.RecommendationMainViewModelFactoryBuilder
@@ -1953,5 +1954,15 @@ class AppModule(private val application: Application) {
         MkpSellerEvaluationListViewModelFactoryBuilder(
             getMkpSellerEvaluationsUseCase =
             mkpSellerEvaluationsUseCase
+        )
+
+    @Provides
+    fun provideProspectusViewModelFactoryBuilder(
+        prospectusUseCase: ProspectusProviderUseCase,
+        storeManager: UserStoresManager
+    ) =
+        ProspectusListViewModelFactory(
+            prospectusUseCase,
+            storeManager
         )
 }

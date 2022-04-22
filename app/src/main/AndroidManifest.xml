@@ -730,6 +730,12 @@
             android:label="@string/mkp_seller_reviews_title"
             android:exported="false" />
 
+        <activity
+            android:name=".ui.prospectus.prosprectusList.ProspectusListActivity"
+            android:screenOrientation="sensorPortrait"
+            android:label="@string/prospectus_item_title"
+            android:exported="false" />
+
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyDXSrqo9hMpOu0H6X5yHxkq0dZib0lzh0A" />

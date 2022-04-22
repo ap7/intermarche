@@ -1,0 +1,88 @@
+package com.intermarche.moninter.ui.prospectus.prosprectusList
+
+import androidx.compose.animation.ExperimentalAnimationApi
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.lazy.GridCells
+import androidx.compose.foundation.lazy.LazyVerticalGrid
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.unit.dp
+import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
+import com.intermarche.moninter.ui.home.UiHomeProspectus
+import com.intermarche.moninter.ui.prospectus.prosprectusList.components.ProspectusDataProviderPreview
+import com.intermarche.moninter.ui.prospectus.prosprectusList.components.ProspectusItem
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun ProspectusGridLayout(
+    prospectusList: List<UiHomeProspectus>,
+    onProspectusClick: (prospectus: UiHomeProspectus) -> Unit
+) {
+    LazyVerticalGrid(
+        cells = GridCells.Fixed(2),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+        contentPadding = PaddingValues(16.dp)
+    ) {
+        items(prospectusList.size) { prospectusItem ->
+            ProspectusItem(
+                uiHomeProspectus = prospectusList[prospectusItem],
+                onProspectusClick = { onProspectusClick(it) }
+            )
+        }
+    }
+}
+
+@ExperimentalAnimationApi
+@Preview(showBackground = true)
+@Composable
+fun ProspectusGridLayoutPreview(
+    @PreviewParameter(ProspectusDataProviderPreview::class) fakeHomeProspectus: HomeProspectus
+) {
+    val p1 = UiHomeProspectus(
+        homeProspectus = fakeHomeProspectus,
+        name = "Les 4 semaines les moins chères de France",
+        thumbnailUrl = "https://www.intermarche.com/home/prospectus.html/proximite/" +
+            "uploads/catalog/3255/images/3/0.jpg",
+        validity = "Du 16/01 au 21/01",
+        catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/" +
+            "0118GRJanvier2?v=v01",
+        catalogId = 17
+    )
+
+    val p2 = UiHomeProspectus(
+        homeProspectus = fakeHomeProspectus,
+        name = "Les 4 semaines les moins chères de France",
+        thumbnailUrl = "https://www.intermarche.com/home/prospectus.html/proximite/" +
+            "uploads/catalog/3255/images/3/0.jpg",
+        validity = "Du 16/01 au 21/01",
+        catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/" +
+            "0118GRJanvier2?v=v01",
+        catalogId = 17
+    )
+    val p3 = UiHomeProspectus(
+        homeProspectus = fakeHomeProspectus,
+        name = "Les 4 semaines les moins chères de France",
+        thumbnailUrl = "https://www.intermarche.com/home/prospectus.html/proximite/" +
+            "uploads/catalog/3255/images/3/0.jpg",
+        validity = "Du 16/01 au 21/01",
+        catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/" +
+            "0118GRJanvier2?v=v01",
+        catalogId = 17
+    )
+    val p4 = UiHomeProspectus(
+        homeProspectus = fakeHomeProspectus,
+        name = "Les 4 semaines les moins chères de France",
+        thumbnailUrl = "https://www.intermarche.com/home/prospectus.html/proximite/" +
+            "uploads/catalog/3255/images/3/0.jpg",
+        validity = "Du 16/01 au 21/01",
+        catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/" +
+            "0118GRJanvier2?v=v01",
+        catalogId = 17
+    )
+    val fakeProspectusList = listOf(p1, p2, p3, p4)
+    ProspectusGridLayout(fakeProspectusList) {}
+}

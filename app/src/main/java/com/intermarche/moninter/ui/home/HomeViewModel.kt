@@ -198,6 +198,7 @@ class HomeViewModel(
     val searchTextMode: ObservableBoolean = ObservableBoolean(false)
     val scanOnly: ObservableBoolean = ObservableBoolean(false)
     val searchAvailable: ObservableBoolean = ObservableBoolean(false)
+    val onProspectusItemTitleClicked: LiveEvent<Unit> = LiveEvent()
 
     val vouchers by lazy {
         LoyaltyDownloadableVouchersViewModel(getUserVoucherInteractor)
@@ -207,7 +208,7 @@ class HomeViewModel(
         HomePromoShopsViewModel(onShopRedirection = { homeShop ->
             goToShop.value = homeShop.shopId
         }, onProspectusRedirection = {
-            // TODO
+            onProspectusItemTitleClicked.pushEvent(Unit)
         })
     }
     val homeUniversesViewModel by lazy {

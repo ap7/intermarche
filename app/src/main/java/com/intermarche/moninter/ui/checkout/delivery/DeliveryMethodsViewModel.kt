@@ -248,7 +248,11 @@ class DeliveryMethodsMainViewModel(
                 EmptyStateModel(
                     title = getStringI18N(
                         R.string.delivery_error_min_command_title,
-                        PriceFormatter.format(price = deliveryMethod.minAmount)
+                        PriceFormatter.format(
+                            price = deliveryMethod.minAmount,
+                            currency = null,
+                            round = true
+                        )
                     ),
                     imageRef = imageRef,
                     desc = R.string.delivery_error_min_command_msg

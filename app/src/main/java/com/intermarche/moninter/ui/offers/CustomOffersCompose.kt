@@ -21,7 +21,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
-import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.TabRow
 import androidx.compose.material.TabRowDefaults
 import androidx.compose.material.Text
@@ -164,7 +163,7 @@ fun CustomOffersList(
                 .fillMaxSize()
                 .background(grey50)
         ) {
-            stickyHeader {
+            item {
                 HeaderCustomOffer()
             }
             items(offers.listOffers) { item ->
@@ -200,7 +199,7 @@ fun CustomOffersFavoriteList(
                 .fillMaxSize()
                 .background(grey50)
         ) {
-            stickyHeader {
+            item {
                 HeaderCustomOffer()
             }
             items(offers.listOffersFav) { item ->
@@ -212,8 +211,7 @@ fun CustomOffersFavoriteList(
             EmptyStateFromModel(
                 EmptyStateModel(
                     title = stringResource(
-                        R.string.custom_offers_fav_empty_title,
-                        offers.maxNbOffers
+                        R.string.custom_offers_fav_empty_title
                     ),
                     desc = R.string.custom_offers_fav_empty_message,
                     imageRef = R.drawable.ic_custom_offers_empty,
@@ -239,7 +237,6 @@ fun HeaderCustomOffer() {
     }
 }
 
-@OptIn(ExperimentalMaterialApi::class)
 @Composable
 fun CustomOfferCell(
     offer: CustomOfferUIData,
@@ -248,7 +245,7 @@ fun CustomOfferCell(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(144.dp)
+            .height(156.dp)
             .padding(horizontal = 12.dp, vertical = 16.dp)
             .clickable {
                 listenerCustomOffers.invoke(CustomOffersAction.ClickOffer(offer))
@@ -327,7 +324,7 @@ fun CustomOfferCell(
                         .width(48.dp)
                         .height(80.dp)
                 ) {
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(8.dp))
                     LoadImage(
                         imageUrl = offer.image,
                         placeHolder = R.drawable.bg_product_placeholder,
@@ -434,7 +431,7 @@ fun CustomOfferCell(
                         textAlign = TextAlign.End,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = 12.dp)
+                            .padding(top = 12.dp, end = 12.dp)
                     )
                 }
             }

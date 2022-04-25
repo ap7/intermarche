@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.offers
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -73,7 +72,6 @@ fun CustomOffersProductsScreen(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun CustomOffersProductsList(
     offer: CustomOfferUIData?,
@@ -84,7 +82,7 @@ fun CustomOffersProductsList(
 ) {
     LazyColumn {
         offer?.let {
-            stickyHeader {
+            item {
                 CustomOfferDetail(it, listener = listenerActions)
             }
         }

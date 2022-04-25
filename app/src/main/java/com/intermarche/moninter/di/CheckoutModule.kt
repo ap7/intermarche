@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.bagmanagement.OwnBagsChoiceUseCase
@@ -48,13 +49,13 @@ import com.intermarche.moninter.ui.checkout.CheckoutFlowViewModelFactory
 import com.intermarche.moninter.ui.checkout.alcoholwarning.CheckoutAlcoholWarningViewModelFactory
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsMainViewModelFactory
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryServicesProvidersViewModelFactory
+import com.intermarche.moninter.ui.checkout.delivery.DeliverySlotsShippingViewModelFactory
 import com.intermarche.moninter.ui.checkout.orderrecap.OrderRecapViewModelFactory
 import com.intermarche.moninter.ui.checkout.packages.PackagesSellerMainViewModelFactory
 import com.intermarche.moninter.ui.checkout.payment.PaymentValidationViewModelFactory
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModelFactory
 import com.intermarche.moninter.ui.checkout.recap.RecapAddressViewModelFactory
 import com.intermarche.moninter.ui.checkout.recap.RecapDeliveryViewModelFactory
-import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel
 import dagger.Module
 import dagger.Provides
 
@@ -77,15 +78,6 @@ class CheckoutModule {
         totalCommandUseCase: TotalCommandUseCase,
         tagManager: TagManager
     ) = CheckoutAlcoholWarningViewModelFactory(totalCommandUseCase, tagManager)
-
-    @Provides
-    @CheckoutScope
-    fun provideShippingAddressViewModel(
-        checkoutAddressesUseCase: CheckoutAddressesUseCase,
-        chooseDeliveryUseCase: ChooseDeliveryUseCase
-    ): CheckoutShippingAddressViewModel {
-        return CheckoutShippingAddressViewModel(checkoutAddressesUseCase, chooseDeliveryUseCase)
-    }
 
     @Provides
     @CheckoutScope
@@ -386,4 +378,16 @@ class CheckoutModule {
     ): OwnBagsChoiceUseCase {
         return OwnBagsChoiceUseCase(checkoutInfosRepository, localPreferences)
     }
+
+    @Provides
+    @CheckoutScope
+    fun provideDeliverySlotsShippingViewModelFactory(
+        checkoutAddressesUseCase: CheckoutAddressesUseCase,
+        editShippingAddressesUseCase: EditShippingAddressUseCase,
+        tagManager: TagManager
+    ) = DeliverySlotsShippingViewModelFactory(
+        checkoutAddressesUseCase = checkoutAddressesUseCase,
+        editShippingAddressesUseCase = editShippingAddressesUseCase,
+        tagManager = tagManager
+    )
 }

@@ -1,0 +1,146 @@
+package com.intermarche.moninter.ui.checkout.delivery
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.account.AddressAutoComplete
+import com.intermarche.moninter.ui.designsystem.atoms.ItmDropdownOutlinedField
+import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
+import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
+import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
+import com.intermarche.moninter.ui.designsystem.molecules.AutoCompleteOutlinedTextField
+import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
+import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
+import com.intermarche.moninter.ui.designsystem.organisms.Loader
+import com.intermarche.moninter.ui.shared.composable.InfoCard
+
+@Composable
+fun DeliverySlotsShippingView(
+    state: DeliverySlotsShippingUiState,
+    onClickVerifyAddress: () -> Unit,
+    onSelectSuggestion: (AddressAutoComplete?) -> Unit,
+    onSelectSupplement: (String?) -> Unit,
+    onClickCancelRectifyAddress: () -> Unit,
+    onClickValidateAddress: () -> Unit,
+) {
+    when (state.type) {
+        DeliverySlotsShippingUiState.Type.LOADING ->
+            Loader()
+        DeliverySlotsShippingUiState.Type.EMPTY_STATE ->
+            EmptyStateFromModel(
+                emptyStateModel = state.emptyStateModel ?: EmptyStateModel(),
+                modifier = Modifier.padding(bottom = 48.dp)
+            )
+        DeliverySlotsShippingUiState.Type.SHOULD_VERIFY ->
+            ShouldRectifyAddress(state = state, onClickVerifyAddress = onClickVerifyAddress)
+        DeliverySlotsShippingUiState.Type.VERIFY ->
+            RectifyAddress(
+                state = state,
+                onSelectSuggestion = onSelectSuggestion,
+                onSelectSupplement = onSelectSupplement,
+                onClickCancelRectifyAddress = onClickCancelRectifyAddress,
+                onClickValidateAddress = onClickValidateAddress
+            )
+    }
+}
+
+@Composable
+private fun ShouldRectifyAddress(
+    state: DeliverySlotsShippingUiState,
+    onClickVerifyAddress: () -> Unit,
+) {
+
+    state.apply {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.padding(horizontal = 24.dp)
+        ) {
+            TextTitle2(
+                label = R.string.delivery_shipping_address_should_rectify_title,
+                color = ItmColors.grey900,
+                modifier = Modifier.padding(top = 32.dp)
+            )
+
+            InfoCard(
+                text = address,
+                modifier = Modifier.padding(top = 24.dp)
+            )
+
+            PrimaryButton(
+                label = R.string.delivery_shipping_address_should_rectify_cta,
+                onClick = onClickVerifyAddress,
+                modifier = Modifier.padding(top = 24.dp)
+            )
+
+            TextContentSR(
+                label = R.string.delivery_shipping_address_should_rectify_subtitle,
+                color = ItmColors.grey400
+            )
+        }
+    }
+}
+
+@Composable
+internal fun RectifyAddress(
+    state: DeliverySlotsShippingUiState,
+    onSelectSuggestion: (AddressAutoComplete?) -> Unit,
+    onSelectSupplement: (String?) -> Unit,
+    onClickCancelRectifyAddress: () -> Unit,
+    onClickValidateAddress: () -> Unit,
+) {
+    state.apply {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.padding(horizontal = 24.dp)
+        ) {
+            TextTitle2(
+                label = R.string.delivery_shipping_address_rectification_title,
+                color = ItmColors.grey900,
+                modifier = Modifier.padding(top = 32.dp)
+            )
+
+            InfoCard(
+                text = address,
+                modifier = Modifier.padding(top = 16.dp)
+            )
+            suggestions?.let {
+                ItmDropdownOutlinedField(
+                    label = R.string.delivery_shipping_address_rectification_full_address,
+                    options = suggestions,
+                    selectedOption = selectedAddress,
+                    onSelectOption = onSelectSuggestion,
+                    isError = addressError,
+                    errorMessage = R.string.signup_error_field_required,
+                    modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
+                )
+            }
+
+            AutoCompleteOutlinedTextField(
+                label = R.string.delivery_shipping_address_rectification_supplement,
+                suggestions = supplements,
+                value = supplement ?: "",
+                onValueChange = onSelectSupplement,
+                modifier = Modifier.fillMaxWidth().padding(top = 16.dp)
+            )
+
+            PrimaryButton(
+                label = R.string.delivery_shipping_address_rectification_cta,
+                isLoading = isLoading,
+                onClick = onClickValidateAddress,
+                modifier = Modifier.padding(top = 24.dp)
+            )
+
+            SecondaryButton(
+                label = R.string.cancel,
+                onClick = onClickCancelRectifyAddress
+            )
+        }
+    }
+}

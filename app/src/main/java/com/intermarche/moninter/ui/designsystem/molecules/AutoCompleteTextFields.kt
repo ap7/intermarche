@@ -37,13 +37,18 @@ fun AutoCompleteOutlinedTextField(
             value = value,
             onValueChange = onValueChange,
             trailingIcon = {
-                ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
+                if (suggestions.isNotEmpty()) {
+                    ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
+                }
             },
             isError = isError,
             errorMessage = errorMessage,
             modifier = Modifier.fillMaxWidth()
         )
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        ExposedDropdownMenu(
+            expanded = expanded && suggestions.isNotEmpty(),
+            onDismissRequest = { expanded = false }
+        ) {
             suggestions.forEach {
                 DropdownMenuItem(onClick = {
                     expanded = false

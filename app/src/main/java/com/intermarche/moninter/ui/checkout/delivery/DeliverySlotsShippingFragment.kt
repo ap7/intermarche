@@ -2,36 +2,30 @@ package com.intermarche.moninter.ui.checkout.delivery
 
 import android.app.Activity
 import android.content.Intent
-import android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP
 import android.os.Bundle
 import android.text.SpannableStringBuilder
 import android.text.style.ImageSpan
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
-import androidx.databinding.DataBindingUtil
-import androidx.lifecycle.Observer
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.platform.ComposeView
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
-import com.intermarche.moninter.databinding.DeliverySlotsShippingFragmentBinding
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ui.account.management.address.EditShippingAddressActivity
-import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
-import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel
-import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel.Listener
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
-import com.intermarche.moninter.utils.PagerAware
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.displaySnackbar
-import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
+import kotlinx.coroutines.flow.map
 
-class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener, PagerAware {
+class DeliverySlotsShippingFragment : DeliverySlotsFragment() {
 
     companion object {
         fun newInstance(
@@ -46,39 +40,32 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener, PagerAw
         private const val REQUEST_CODE_CHOOSE_ADDRESS = 5
     }
 
-    @Inject lateinit var viewModel: CheckoutShippingAddressViewModel
-
-    private lateinit var bindings: DeliverySlotsShippingFragmentBinding
-
-    private val compositeDisposable = CompositeDisposable()
-
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        lifecycle.addObserver(viewModel)
-        bindings = DataBindingUtil.inflate(
-            inflater,
-            R.layout.delivery_slots_shipping_fragment,
-            container,
-            false
-        )
-        return bindings.root
-    }
+    @Inject lateinit var viewModelFactory: DeliverySlotsShippingViewModelFactory
+    private val viewModel: DeliverySlotsShippingViewModel by viewModels { viewModelFactory }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        viewModel.goToCartObserver.observe(
-            viewLifecycleOwner,
-            Observer {
-                goTo(
-                    ShoppingCartActivity.createIntent(requireActivity()).apply {
-                        this.addFlags(FLAG_ACTIVITY_CLEAR_TOP)
-                    }
-                )
+
+        if (!isInEmptyState) {
+            initShippingView(view)
+        }
+    }
+
+    private fun initShippingView(view: View) {
+        lifecycleScope.launchWhenStarted {
+            viewModel.singleEvent.collect {
+                when (it) {
+                    is DeliverySlotsShippingViewModel.SingleEvent.ChooseAnotherAddress ->
+                        onChooseAnotherAddress(it.activeAddress)
+                    is DeliverySlotsShippingViewModel.SingleEvent.CreateAddress ->
+                        onCreateAddress(it.address)
+                    is DeliverySlotsShippingViewModel.SingleEvent.ShowError ->
+                        requireActivity().displaySnackbar(
+                            it.throwable.toCommonErrorString(resources)
+                        )
+                }
             }
-        )
+        }
 
         lifecycleScope.launchWhenStarted {
             if (activityViewModel.isShippingOffered()) {
@@ -93,26 +80,36 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener, PagerAw
                 )
             }
         }
-    }
 
-    override fun onStart() {
-        super.onStart()
-        bindings.viewModel = viewModel
-        viewModel.addListener(this)
-    }
-
-    override fun onStop() {
-        super.onStop()
-        compositeDisposable.clear()
-        viewModel.removeListener(this)
-    }
-
-    override fun onPageSelected() {
-        super.onPageSelected()
-        when (viewModel.emptyState.get()?.titleRes) {
-            R.string.delivery_shipping_address_no_address_state -> tagManager.sendNoDeliveryAddressOnCheckoutSlots()
-            R.string.delivery_shipping_address_zipcode_not_served -> tagManager.sendAddressNotServedOnCheckoutSlots()
+        lifecycleScope.launchWhenStarted {
+            viewModel.state.map {
+                it.type == DeliverySlotsShippingUiState.Type.OK
+            }.collect { showTimeSlots ->
+                if (showTimeSlots) {
+                    viewManager?.showTimeSlots()
+                } else {
+                    viewManager?.showEmptyView()
+                }
+            }
         }
+
+        view.findViewById<ComposeView>(R.id.delivery_empty_view).setContent {
+            MonInterTheme {
+                viewModel.apply {
+                    val state = state.collectAsState()
+                    DeliverySlotsShippingView(
+                        state = state.value,
+                        onClickVerifyAddress = ::onClickVerifyAddress,
+                        onSelectSuggestion = ::onSelectSuggestion,
+                        onSelectSupplement = ::onSelectSupplement,
+                        onClickCancelRectifyAddress = ::onClickCancelRectifyAddress,
+                        onClickValidateAddress = ::onClickValidateAddress
+                    )
+                }
+            }
+        }
+
+        viewModel.getCandidateShippingAddresses()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -129,7 +126,7 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener, PagerAw
         requireActivity().injector.checkoutComponent().inject(this)
     }
 
-    override fun onCreateAddress(templateAddress: UserAddress?) {
+    fun onCreateAddress(templateAddress: UserAddress?) {
         startActivityForResult(
             EditShippingAddressActivity.createIntent(
                 requireContext(),
@@ -141,7 +138,7 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener, PagerAw
         )
     }
 
-    override fun onChooseAnotherAddress(current: UserAddress?) {
+    fun onChooseAnotherAddress(current: UserAddress?) {
         startActivityForResult(
             SelectShippingAddressActivity.createIntent(
                 requireContext(),

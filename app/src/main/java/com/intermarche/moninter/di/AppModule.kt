@@ -69,8 +69,6 @@ import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.SubstitutionUseCase
-import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
-import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
@@ -194,7 +192,6 @@ import com.intermarche.moninter.ui.account.sav.SendMessageViewModelFactory
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictViewModelFactory
-import com.intermarche.moninter.ui.checkout.shipping.DeliveryShippingViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModelFactory
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteListCreationDialogViewModelFactory
@@ -420,15 +417,6 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideCouponRepository(couponApi: CouponApi): CouponRepository {
         return NetworkCouponRepository(couponApi)
-    }
-
-    @Provides
-    @Singleton
-    fun provideDeliveryShippingViewModelFactory(
-        checkoutAddressesUseCase: CheckoutAddressesUseCase,
-        chooseDeliveryUseCase: ChooseDeliveryUseCase
-    ): DeliveryShippingViewModelFactory {
-        return DeliveryShippingViewModelFactory(checkoutAddressesUseCase, chooseDeliveryUseCase)
     }
 
     @Provides

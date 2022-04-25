@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.NetworkUnavailableException
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
+import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
@@ -37,7 +38,10 @@ import com.intermarche.moninter.ui.shared.composable.ToggleSection
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 
 @Composable
-fun EmptyStateFromModel(emptyStateModel: EmptyStateModel = EmptyStateModel()) {
+fun EmptyStateFromModel(
+    emptyStateModel: EmptyStateModel = EmptyStateModel(),
+    modifier: Modifier = Modifier
+) {
     val title = when {
         emptyStateModel.errorThrowable != null -> AnnotatedString(stringResource(emptyStateModel.errorThrowable.toCommonErrorStringRes()))
         emptyStateModel.title != null -> toAnnotatedString(label = emptyStateModel.title)
@@ -49,7 +53,10 @@ fun EmptyStateFromModel(emptyStateModel: EmptyStateModel = EmptyStateModel()) {
         desc = emptyStateModel.desc,
         imageRef = emptyStateModel.imageRef,
         primaryActionLabel = emptyStateModel.primaryActionLabel,
-        primaryAction = emptyStateModel.primaryAction
+        primaryAction = emptyStateModel.primaryAction,
+        secondaryActionLabel = emptyStateModel.secondaryActionLabel,
+        secondaryAction = emptyStateModel.secondaryAction,
+        modifier = modifier
     )
 }
 
@@ -59,7 +66,10 @@ fun EmptyState(
     desc: Any? = null,
     imageRef: Int = R.drawable.img_no_product,
     primaryActionLabel: Any? = null,
-    primaryAction: (() -> Unit)? = null
+    primaryAction: (() -> Unit)? = null,
+    secondaryActionLabel: Any? = null,
+    secondaryAction: (() -> Unit)? = null,
+    modifier: Modifier = Modifier
 ) {
 
     EmptyStateView(
@@ -67,7 +77,10 @@ fun EmptyState(
         desc = toNullableAnnotatedString(label = desc),
         imageRef = imageRef,
         primaryActionLabel = toNullableAnnotatedString(label = primaryActionLabel),
-        onClickPrimaryAction = primaryAction
+        onClickPrimaryAction = primaryAction,
+        secondaryActionLabel = toNullableAnnotatedString(label = secondaryActionLabel),
+        onClickSecondaryAction = secondaryAction,
+        modifier = modifier
     )
 }
 
@@ -77,15 +90,17 @@ private fun EmptyStateView(
     desc: AnnotatedString? = null,
     imageRef: Int,
     primaryActionLabel: AnnotatedString?,
-    onClickPrimaryAction: (() -> Unit)?
+    onClickPrimaryAction: (() -> Unit)?,
+    secondaryActionLabel: AnnotatedString?,
+    onClickSecondaryAction: (() -> Unit)?,
+    modifier: Modifier = Modifier
 ) {
     Column(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier
-            .fillMaxWidth()
-            .fillMaxHeight()
-            .padding(horizontal = 24.dp)
+        modifier = modifier
+            .fillMaxSize()
+            .padding(24.dp)
     ) {
         Image(
             painter = painterResource(id = imageRef),
@@ -112,7 +127,16 @@ private fun EmptyStateView(
                 onClick = onClickPrimaryAction,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(70.dp)
+                    .defaultMinSize(48.dp)
+                    .padding(top = 24.dp)
+            )
+        }
+        secondaryActionLabel?.let {
+            SecondaryButton(
+                label = it,
+                onClick = onClickSecondaryAction ?: {},
+                modifier = Modifier
+                    .fillMaxWidth()
                     .padding(top = 24.dp)
             )
         }
@@ -176,6 +200,8 @@ data class EmptyStateModel(
     val imageRef: Int = R.drawable.img_no_product,
     val primaryActionLabel: Any? = null,
     val primaryAction: (() -> Unit)? = null,
+    val secondaryActionLabel: Any? = null,
+    val secondaryAction: (() -> Unit)? = null,
     val errorThrowable: Throwable? = null
 )
 

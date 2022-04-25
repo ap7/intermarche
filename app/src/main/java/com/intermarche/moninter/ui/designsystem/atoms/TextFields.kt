@@ -146,7 +146,8 @@ fun ItmFilledTextField(
     isError: Boolean = false,
     helpText: Any? = null,
     errorMessage: Any? = null,
-    maxChars: Int? = null
+    maxChars: Int? = null,
+    trailingIcon: @Composable (() -> Unit)? = null,
 ) {
     val colors = TextFieldDefaults.textFieldColors(
         textColor = ItmColors.grey900,
@@ -190,7 +191,8 @@ fun ItmFilledTextField(
                 fontFamily = opensansFont,
                 lineHeight = 24.sp
             ),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            trailingIcon = trailingIcon,
         )
         if (bottomLabel != null || counterLabel != null) {
             Row(

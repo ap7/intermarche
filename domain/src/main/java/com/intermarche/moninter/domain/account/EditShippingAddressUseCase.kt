@@ -22,12 +22,13 @@ class EditShippingAddressUseCase(
         input: Flow<String>,
         debounceDelay: Long = DEBOUNCE_DELAY
     ): Flow<List<AddressAutoComplete>> {
-        return input.debounce(debounceDelay).map(::addressAutoComplete)
+        return input.debounce(debounceDelay).map {
+            addressAutoComplete(it).getOrDefault(emptyList())
+        }
     }
 
-    suspend fun addressAutoComplete(search: String): List<AddressAutoComplete> {
+    suspend fun addressAutoComplete(search: String): Result<List<AddressAutoComplete>> {
         return geolocationRepository.addressAutoComplete(search, defaultCountry)
-            .getOrDefault(emptyList())
     }
 
     suspend fun addressSupplements(addressAutoComplete: AddressAutoComplete): List<String> {
@@ -70,7 +71,26 @@ class EditShippingAddressUseCase(
             isMainAddress = isMainAddress
         )
         return kotlin.runCatching {
-            print(userAddress)
+            userAddressesRepository.upsertAddress(userAddress).await()
+        }
+    }
+
+    suspend fun rectifyAddress(
+        invalidAddress: UserAddress,
+        validAddress: AddressAutoComplete,
+        supplement: String?
+    ): Result<Unit> {
+        val userAddress = invalidAddress.copy(
+            addressInfo = invalidAddress.addressInfo.copy(
+                mainAddress = validAddress.line3,
+                postBox = supplement,
+                cityName = validAddress.city,
+                zipCode = validAddress.postalCode,
+                checksum = validAddress.checksum
+            )
+        )
+
+        return kotlin.runCatching {
             userAddressesRepository.upsertAddress(userAddress).await()
         }
     }

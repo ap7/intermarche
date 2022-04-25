@@ -271,6 +271,13 @@
     <string name="delivery_pickup_fragment_subtitle">A combinação certa</string>
     <string name="delivery_pickup_fragment_title">@string/delivery_access_mode_pickup</string>
     <string name="delivery_shipping_address_not_available">Esta morada não é abrangida pela loja</string>
+  <string name="delivery_shipping_address_should_rectify_title">T_Avant de continuer, assurez-vous que votre adresse est correcte.</string>
+  <string name="delivery_shipping_address_should_rectify_cta">T_Vérifier mon adresse</string>
+  <string name="delivery_shipping_address_should_rectify_subtitle">T_Cela vous prendra quelques secondes.</string>
+  <string name="delivery_shipping_address_rectification_title">T_Vérification d’adresse</string>
+  <string name="delivery_shipping_address_rectification_full_address">T_Adresse complète</string>
+  <string name="delivery_shipping_address_rectification_supplement">T_Bâtiment, résidence, immeuble…</string>
+  <string name="delivery_shipping_address_rectification_cta">T_Valider mon adresse</string>
     <string name="delivery_shipping_address_selected">Selecionada</string>
     <string name="delivery_shipping_fragment_desc_legacy">As suas compras quando quiser, onde quiser. Incluindo no 5.º andar.</string>
     <string name="delivery_shipping_fragment_desc">Aproveitar a entrega ao domicílio com o seu carrinho de %1$s.</string>

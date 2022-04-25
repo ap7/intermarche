@@ -44,10 +44,10 @@ interface StoreApi {
     ): Single<List<SigmaStoreDetailJson>>
 
     @POST("pdvs/v3/pdvs/{storeId}/adresses-livraison")
-    fun getCitiesShippedByStore(
+    suspend fun getCitiesShippedByStore(
         @Path("storeId") storeId: String,
         @Body request: GetCitiesShippedByStoreRequestJson
-    ): Single<List<ShippedCityJson>>
+    ): List<ShippedCityJson>
 
     @GET("pdvs/v2/pdvs/{idStore}/verification-code/{accessCode}")
     fun checkPassword(

@@ -21,6 +21,11 @@ open class DeliverySlotsViewManager(
         emptyView.show()
     }
 
+    fun showTimeSlots() {
+        slotPickerList.show()
+        emptyView.go()
+    }
+
     fun updateSelected(slotId: Int?) {
         timeSlotView.updateSelected(slotId)
     }

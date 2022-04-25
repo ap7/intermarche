@@ -1,7 +1,7 @@
 package com.intermarche.moninter.domain.account
 
+import com.intermarche.moninter.domain.store.City
 import io.reactivex.Completable
-import io.reactivex.Maybe
 import io.reactivex.Single
 
 /**
@@ -24,11 +24,6 @@ interface UserAddressesRepository {
     fun deleteShippingAddress(accountId: String, addressId: Int): Completable
 
     /**
-     * Maybe get the user's favorite address, if available for the current store.
-     */
-    fun getFirstShippingAddressForUserStore(): Maybe<UserAddress>
-
-    /**
      * Check if the provided address is available for current store.
      */
     fun isAvailableForCurrentStore(cityName: String, zipcode: String): Single<Boolean>
@@ -47,4 +42,6 @@ interface UserAddressesRepository {
      * Get the billing address
      */
     fun getBillingAddress(): BillingAddress?
+
+    suspend fun getShippedCities(storeId: String, addresses: List<UserAddress>): Result<List<City>>
 }

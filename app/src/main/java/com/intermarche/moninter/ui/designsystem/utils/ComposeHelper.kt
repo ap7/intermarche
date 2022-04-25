@@ -74,6 +74,17 @@ fun toNullableAnnotatedString(label: Any?): AnnotatedString? {
 
 @Composable
 @ReadOnlyComposable
+fun toNullableString(label: Any?): String? {
+    return if (label == null) null
+    else when (label) {
+        is Int -> stringResource(label)
+        is String -> label
+        else -> label.toString()
+    }
+}
+
+@Composable
+@ReadOnlyComposable
 fun toContentDescription(label: Any): String {
     return when (label) {
         is Int -> stringResource(label)

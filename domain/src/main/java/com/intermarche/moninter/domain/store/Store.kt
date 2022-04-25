@@ -138,4 +138,9 @@ data class StoreNews(
     val highestPriority: Boolean
 ) : Parcelable
 
+data class City(
+    val city: String,
+    val postalCode: String
+)
+
 class StoreNotSelectedException : Exception()

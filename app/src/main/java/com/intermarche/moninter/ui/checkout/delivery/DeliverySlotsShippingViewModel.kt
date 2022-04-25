@@ -1,0 +1,269 @@
+package com.intermarche.moninter.ui.checkout.delivery
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.di.BackgroundDispatcher
+import com.intermarche.moninter.domain.account.AddressAutoComplete
+import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
+import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isAddressRectificationEnabled
+import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+@Suppress("TooManyFunctions")
+class DeliverySlotsShippingViewModel(
+    private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
+    private val editShippingAddressesUseCase: EditShippingAddressUseCase,
+    private val tagManager: TagManager,
+    @BackgroundDispatcher
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+) : ViewModel() {
+
+    private val _state: MutableStateFlow<DeliverySlotsShippingUiState> = MutableStateFlow(
+        DeliverySlotsShippingUiState()
+    )
+    val state: StateFlow<DeliverySlotsShippingUiState> = _state
+
+    sealed class SingleEvent {
+        data class ChooseAnotherAddress(val activeAddress: UserAddress?) : SingleEvent()
+        data class CreateAddress(val address: UserAddress? = null) : SingleEvent()
+        data class ShowError(val throwable: Throwable) : SingleEvent()
+    }
+
+    private val _singleEvent = MutableSharedFlow<SingleEvent>()
+    val singleEvent: SharedFlow<SingleEvent> = _singleEvent
+    private var candidateAddress: CheckoutAddressesUseCase.CandidateShippingAddress? = null
+
+    fun getCandidateShippingAddresses() {
+        viewModelScope.launch(backgroundDispatcher) {
+            _state.update {
+                it.copy(
+                    type = DeliverySlotsShippingUiState.Type.LOADING,
+                    isLoading = true
+                )
+            }
+            checkoutAddressesUseCase.getCandidatesShippingAddresses().onSuccess { candidate ->
+                candidateAddress = candidate
+                when (candidate) {
+                    is CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress ->
+                        manageActiveAddress(candidate)
+
+                    is CheckoutAddressesUseCase.CandidateShippingAddress.OtherShippingAddress ->
+                        showSelectOtherShippingAddress(candidate)
+
+                    is CheckoutAddressesUseCase.CandidateShippingAddress.BillingAddress ->
+                        showConvertBillingAddress(candidate)
+                    is CheckoutAddressesUseCase.CandidateShippingAddress.None ->
+                        showCreateAddress()
+                }
+            }.onFailure { throwable ->
+                _state.update {
+                    it.copy(
+                        type = DeliverySlotsShippingUiState.Type.EMPTY_STATE,
+                        isLoading = false,
+                        emptyStateModel = EmptyStateModel(
+                            errorThrowable = throwable,
+                            secondaryActionLabel = R.string.retry,
+                            secondaryAction = ::getCandidateShippingAddresses
+                        )
+                    )
+                }
+            }
+        }
+    }
+
+    private fun showSelectOtherShippingAddress(
+        candidate: CheckoutAddressesUseCase.CandidateShippingAddress.OtherShippingAddress
+    ) {
+        tagManager.sendAddressNotServedOnCheckoutSlots()
+        _state.update {
+            it.copy(
+                type = DeliverySlotsShippingUiState.Type.EMPTY_STATE,
+                isLoading = false,
+                emptyStateModel = EmptyStateModel(
+                    title = R.string.delivery_shipping_address_principal_not_served,
+                    imageRef = R.drawable.img_shipping,
+                    primaryActionLabel = R.string.delivery_shipping_address_choose_other,
+                    primaryAction = { emitSingleEvent(SingleEvent.ChooseAnotherAddress(candidate.activeAddress)) }
+                )
+            )
+        }
+    }
+    private fun showConvertBillingAddress(
+        candidate: CheckoutAddressesUseCase.CandidateShippingAddress.BillingAddress
+    ) {
+        _state.update {
+            it.copy(
+                type = DeliverySlotsShippingUiState.Type.EMPTY_STATE,
+                isLoading = false,
+                emptyStateModel = EmptyStateModel(
+                    title = R.string.delivery_shipping_address_convert_billing_address_title,
+                    imageRef = R.drawable.img_shipping,
+                    desc = R.string.delivery_shipping_address_convert_billing_address_body,
+                    primaryActionLabel = R.string.delivery_shipping_address_convert_billing_address_action,
+                    primaryAction = {
+                        emitSingleEvent(
+                            SingleEvent.CreateAddress(
+                                candidate.billingAddress
+                            )
+                        )
+                    },
+                    secondaryActionLabel = R.string.delivery_shipping_address_add_address,
+                    secondaryAction = { emitSingleEvent(SingleEvent.CreateAddress()) }
+                )
+            )
+        }
+    }
+
+    private fun showCreateAddress() {
+        tagManager.sendNoDeliveryAddressOnCheckoutSlots()
+        _state.update {
+            it.copy(
+                type = DeliverySlotsShippingUiState.Type.EMPTY_STATE,
+                isLoading = false,
+                emptyStateModel = EmptyStateModel(
+                    title = R.string.delivery_shipping_address_no_delivered_address_state,
+                    imageRef = R.drawable.img_shipping,
+                    primaryActionLabel = R.string.delivery_shipping_address_add_address,
+                    primaryAction = { emitSingleEvent(SingleEvent.CreateAddress()) }
+                )
+            )
+        }
+    }
+
+    private suspend fun manageActiveAddress(
+        candidate: CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress
+    ) {
+        if (isAddressRectificationEnabled() &&
+            !candidate.userAddress.addressInfo.isValid
+        ) {
+            val address = candidate.userAddress
+
+            editShippingAddressesUseCase.addressAutoComplete(address.asOneLine())
+                .onSuccess { showShouldVerifyAddress(address, it) }
+                .onFailure { showAddressValid(address) }
+        } else {
+            showAddressValid(candidate.userAddress)
+        }
+    }
+
+    private fun showShouldVerifyAddress(
+        address: UserAddress,
+        suggestions: List<AddressAutoComplete>
+    ) {
+        _state.update {
+            it.copy(
+                type = DeliverySlotsShippingUiState.Type.SHOULD_VERIFY,
+                isLoading = false,
+                invalidAddress = address,
+                address = address.asTwoLines(),
+                supplement = address.addressInfo.postBox,
+                suggestions = suggestions.map { it to it.asTwoLines() }
+            )
+        }
+    }
+
+    private fun showAddressValid(address: UserAddress) {
+        checkoutAddressesUseCase.pickedShippingAddress = address
+        _state.update {
+            it.copy(
+                type = DeliverySlotsShippingUiState.Type.OK,
+                isLoading = false,
+            )
+        }
+    }
+
+    fun onClickVerifyAddress() = viewModelScope.launch(backgroundDispatcher) {
+        _state.update { it.copy(type = DeliverySlotsShippingUiState.Type.VERIFY) }
+    }
+
+    fun onSelectSuggestion(suggestion: AddressAutoComplete?) = viewModelScope.launch(backgroundDispatcher) {
+        suggestion?.let {
+            _state.update {
+                it.copy(
+                    address = suggestion.asTwoLines(),
+                    selectedAddress = suggestion,
+                    addressError = false,
+                )
+            }
+
+            _state.update {
+                it.copy(
+                    supplements = editShippingAddressesUseCase.addressSupplements(suggestion),
+                    supplement = null,
+                    isLoading = false,
+                    isValid = true,
+                )
+            }
+        } ?: run {
+            _state.update {
+                it.copy(
+                    selectedAddress = null,
+                )
+            }
+        }
+    }
+
+    fun onSelectSupplement(supplement: String?) {
+        _state.update { it.copy(supplement = supplement) }
+    }
+
+    fun onClickCancelRectifyAddress() {
+        _state.update {
+            it.copy(
+                type = DeliverySlotsShippingUiState.Type.SHOULD_VERIFY,
+                suggestions = null
+            )
+        }
+    }
+
+    fun onClickValidateAddress() = viewModelScope.launch(backgroundDispatcher) {
+        if (state.value.selectedAddress == null) {
+            _state.update { it.copy(addressError = true) }
+        } else {
+            _state.update { it.copy(isLoading = true) }
+            val baseAddress = _state.value.invalidAddress
+            val suggestion = _state.value.selectedAddress
+            if (baseAddress != null && suggestion != null) {
+                editShippingAddressesUseCase.rectifyAddress(
+                    invalidAddress = baseAddress,
+                    validAddress = suggestion,
+                    supplement = _state.value.supplement
+                ).onSuccess {
+                    _state.update { it.copy(type = DeliverySlotsShippingUiState.Type.OK) }
+                }.onFailure {
+                    _singleEvent.emit(SingleEvent.ShowError(it))
+                }
+            }
+        }
+    }
+
+    private fun emitSingleEvent(event: SingleEvent) = viewModelScope.launch {
+        _singleEvent.emit(event)
+    }
+}
+
+class DeliverySlotsShippingViewModelFactory(
+    private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
+    private val editShippingAddressesUseCase: EditShippingAddressUseCase,
+    private val tagManager: TagManager
+) : ViewModelProvider.Factory {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        return DeliverySlotsShippingViewModel(
+            checkoutAddressesUseCase,
+            editShippingAddressesUseCase,
+            tagManager
+        ) as T
+    }
+}

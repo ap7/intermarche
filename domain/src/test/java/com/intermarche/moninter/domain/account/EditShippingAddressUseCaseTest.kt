@@ -39,6 +39,35 @@ class EditShippingAddressUseCaseTest {
     }
 
     @Test
+    fun should_fetch_suggestions() = runBlockingTest {
+        // Given
+        val addressLine = "33 rue du chemin vert 75001 Paris"
+        given(geolocationRepository.addressAutoComplete(eq(addressLine), eq(useCase.country)))
+            .willReturn(Result.success(listOf(Data.addressAutoComplete)))
+
+        // When
+        val res = useCase.addressAutoComplete(addressLine)
+
+        // Then
+        assertTrue(res.isSuccess)
+        assertEquals(listOf(Data.addressAutoComplete), res.getOrNull())
+    }
+
+    @Test
+    fun should_throw_error_on_suggestions_unavailable() = runBlockingTest {
+        // Given
+        val addressLine = "33 rue du chemin vert 75001 Paris"
+        given(geolocationRepository.addressAutoComplete(eq(addressLine), eq(useCase.country)))
+            .willReturn(Result.failure(Exception()))
+
+        // When
+        val res = useCase.addressAutoComplete(addressLine)
+
+        // Then
+        assertTrue(res.isFailure)
+    }
+
+    @Test
     fun should_fetch_supplements() = runBlockingTest {
         // Given
         val addressAutoComplete = Data.addressAutoComplete
@@ -93,7 +122,6 @@ class EditShippingAddressUseCaseTest {
                 homePhoneNumber = "0100000000"
             )
         )
-        print(userAddress)
 
         given(userAddressesRepository.upsertAddress(eq(userAddress)))
             .willReturn(Completable.complete())
@@ -126,6 +154,57 @@ class EditShippingAddressUseCaseTest {
             adviceForDeliveryMan = "Caution !",
             isMainAddress = true,
         )
+
+        // Then
+        assertTrue(res.isSuccess)
+    }
+
+    @Test
+    fun should_rectify_address_with_suggestion() = runBlockingTest {
+        // Given
+        val invalidAddress = UserAddress(
+            id = 2,
+            label = "Principal",
+            isMainAddress = true,
+            addressInfo = UserAddressInfo(
+                floor = Floor.FLOOR_2,
+                zipCode = "75001",
+                digiCode = "DigiCode",
+                hasElevator = true,
+                cityName = "Paris",
+                adviceForDeliveryMan = "Caution !",
+                isFlat = true,
+                country = useCase.country,
+                mainAddress = "33 rue du chemin vert",
+                postBox = "BP 467"
+            ),
+            userInfo = UserInfo(
+                firstName = "Marcèle",
+                lastName = "Michu",
+                mobilePhoneNumber = "0600000000",
+                homePhoneNumber = "0100000000"
+            )
+        )
+        val validAddress = Data.addressAutoComplete.copy(
+            streetNumber = "33",
+            streetName = "rue du chemin vert",
+            postalCode = "75001",
+            city = "Paris",
+            checksum = "#1234",
+        )
+
+        val expectedAddress = invalidAddress.copy(
+            addressInfo = invalidAddress.addressInfo.copy(
+                checksum = "#1234",
+                postBox = "Complement"
+            )
+        )
+
+        given(userAddressesRepository.upsertAddress(eq(expectedAddress)))
+            .willReturn(Completable.complete())
+        // When
+
+        val res = useCase.rectifyAddress(invalidAddress, validAddress, "Complement")
 
         // Then
         assertTrue(res.isSuccess)

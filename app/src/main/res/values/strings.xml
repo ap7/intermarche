@@ -281,6 +281,15 @@
     <string name="delivery_pickup_fragment_subtitle">Le bon mix</string>
     <string name="delivery_pickup_fragment_title">@string/delivery_access_mode_pickup</string>
     <string name="delivery_shipping_address_not_available">Cette adresse n\'est pas desservie par le magasin</string>
+    <string name="delivery_shipping_address_should_rectify_title">Avant de continuer, assurez-vous que votre adresse est correcte.</string>
+    <string name="delivery_shipping_address_should_rectify_cta">Vérifier mon adresse</string>
+    <string name="delivery_shipping_address_should_rectify_subtitle">Cela vous prendra quelques secondes.</string>
+    <string name="delivery_shipping_address_rectification_title">Vérification d’adresse</string>
+    <string name="delivery_shipping_address_rectification_full_address">Adresse complète</string>
+    <string name="delivery_shipping_address_rectification_supplement">Bâtiment, résidence, immeuble…</string>
+    <string name="delivery_shipping_address_rectification_cta">Valider mon adresse</string>
+
+
     <string name="delivery_shipping_address_selected">Sélectionnée</string>
     <string name="delivery_shipping_fragment_desc_legacy">Vos courses quand vous voulez, où vous voulez. Et même au 5ème étage.</string>
     <string name="delivery_shipping_fragment_desc">Profiter de la livraison à domicile avec votre panier de %1$s.</string>

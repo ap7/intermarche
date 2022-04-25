@@ -36,6 +36,9 @@ data class UserAddress(
     companion object {
         const val ID_ADDRESS_IN_CREATION = 0
     }
+
+    fun asTwoLines() = "${addressInfo.mainAddress}\n${addressInfo.zipCode} ${addressInfo.cityName}"
+    fun asOneLine() = "${addressInfo.mainAddress} ${addressInfo.zipCode} ${addressInfo.cityName}"
 }
 
 @Parcelize
@@ -77,3 +80,29 @@ enum class Floor {
     FLOOR_9,
     FLOOR_10_PLUS;
 }
+
+fun BillingAddress.toUserAddressTemplate(): UserAddress =
+    UserAddress(
+        label = "",
+        isMainAddress = true,
+        userInfo = UserInfo(
+            firstName = "",
+            lastName = "",
+            mobilePhoneNumber = null,
+            homePhoneNumber = null
+        ),
+        addressInfo = UserAddressInfo(
+            floor = this.floor,
+            cityName = this.city,
+            zipCode = this.zipCode,
+            adviceForDeliveryMan = null,
+            digiCode = null,
+            hasElevator = false,
+            isFlat = false,
+            isGroundFloor = true,
+            country = this.country,
+            postBox = this.sublocality,
+            mainAddress = this.address,
+            building = this.building
+        )
+    )

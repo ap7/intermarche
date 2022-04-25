@@ -1,19 +1,19 @@
 package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.account.BillingAddress
-import com.intermarche.moninter.domain.account.CandidateUserAddress
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressesRepository
+import com.intermarche.moninter.domain.account.toUserAddressTemplate
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Single
+import kotlinx.coroutines.rx2.await
 
 class CheckoutAddressesUseCase(
     private val checkoutInfosRepository: CheckoutInfosRepository,
     private val userAddressesRepository: UserAddressesRepository,
-    private val userLocalStoreRepository: UserLocalStoreRepository
+    private val userLocalStoreRepository: UserLocalStoreRepository,
 ) {
 
     private val data get() = checkoutInfosRepository.checkoutData
@@ -50,39 +50,71 @@ class CheckoutAddressesUseCase(
         return userLocalStoreRepository.getLocalStore()
     }
 
-    fun getCandidatesShippingAddresses(): Single<Pair<List<CandidateUserAddress>, BillingAddress?>> {
-        return userAddressesRepository.getShippableAddressesForCurrentStore()
-            .flatMap { addresses ->
-                if (addresses.isNotEmpty()) {
-                    Single.just(addresses to null)
-                } else {
-                    val billingAddress = userAddressesRepository.getBillingAddress()
-                        ?: return@flatMap Single.just(addresses to null)
-                    userAddressesRepository.isAvailableForCurrentStore(
-                        billingAddress.city, billingAddress.zipCode
-                    )
-                        .map { available ->
-                            addresses to if (available) billingAddress else null
-                        }
-                }
+    sealed class CandidateShippingAddress {
+        data class ActiveAddress(val userAddress: UserAddress) : CandidateShippingAddress()
+        data class OtherShippingAddress(val activeAddress: UserAddress?) : CandidateShippingAddress()
+        data class BillingAddress(val billingAddress: UserAddress) : CandidateShippingAddress()
+        object None : CandidateShippingAddress()
+    }
+
+    @Suppress("ReturnCount")
+    suspend fun getCandidatesShippingAddresses(): Result<CandidateShippingAddress> {
+        val storeId = getStore()?.id ?: return Result.failure(
+            IllegalStateException("A store id should be set at that point")
+        )
+
+        val addresses = mutableListOf<UserAddress>()
+
+        val shippingAddresses: List<UserAddress> = kotlin.runCatching {
+            userAddressesRepository.getUserAddresses().await().shippingAddresses
+        }.getOrElse { return Result.failure(it) }
+
+        addresses.addAll(shippingAddresses)
+
+        val billingAddress = kotlin.runCatching { getBillingAddress()!!.toUserAddressTemplate() }
+            .getOrElse { return Result.failure(it) }
+        addresses.add(billingAddress)
+
+        val cities = userAddressesRepository.getShippedCities(storeId, addresses)
+            .getOrElse { return Result.failure(it) }
+
+        val isInCities = { userAddress: UserAddress ->
+            cities.any { city ->
+                userAddress.addressInfo.zipCode == city.postalCode &&
+                    city.city.equals(userAddress.addressInfo.cityName, ignoreCase = true)
             }
+        }
+
+        val activeAddress = shippingAddresses.find { it.isMainAddress && isInCities(it) }
+        if (activeAddress != null) {
+            return Result.success(CandidateShippingAddress.ActiveAddress(activeAddress))
+        }
+
+        if (shippingAddresses.any { isInCities(it) }) {
+            return Result.success(
+                CandidateShippingAddress.OtherShippingAddress(shippingAddresses.find { it.isMainAddress })
+            )
+        }
+
+        if (isInCities(billingAddress)) {
+            return Result.success(CandidateShippingAddress.BillingAddress(billingAddress))
+        }
+        return Result.success(CandidateShippingAddress.None)
     }
 
     fun loadShippingAddress(): Single<UserAddress> {
         return if (pickedShippingAddress != null) {
             Single.just(pickedShippingAddress)
         } else {
-            userAddressesRepository.getShippableAddressesForCurrentStore()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .map {
-                    if (it.isEmpty()) {
-                        throw EmptyAddressesException()
-                    } else {
-                        pickedShippingAddress = it[0].userAddress
-                        pickedShippingAddress!!
-                    }
+            userAddressesRepository.getUserAddresses().map {
+                if (it.shippingAddresses.isEmpty()) {
+                    throw EmptyAddressesException()
+                } else {
+                    val address = it.shippingAddresses[0]
+                    pickedShippingAddress = address
+                    address
                 }
+            }
         }
     }
 

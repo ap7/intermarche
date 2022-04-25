@@ -1,0 +1,269 @@
+package com.intermarche.moninter.ui.checkout.delivery
+
+import android.content.SharedPreferences
+import android.os.Build
+import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
+import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
+import com.intermarche.moninter.ui.checkout.shipping.Data
+import com.intermarche.moninter.utils.CoroutinesTestRule
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.utils.given
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.TestCoroutineDispatcher
+import kotlinx.coroutines.test.runBlockingTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.Mock
+import org.mockito.MockitoAnnotations
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
+class DeliverySlotsShippingViewModelTest {
+
+    private val testDispatcher = TestCoroutineDispatcher()
+
+    @ExperimentalCoroutinesApi
+    @get:Rule
+    var coroutinesTestRule = CoroutinesTestRule()
+
+    @Mock
+    lateinit var checkoutAddressesUseCase: CheckoutAddressesUseCase
+    @Mock
+    lateinit var editShippingAddressesUseCase: EditShippingAddressUseCase
+
+    @Mock
+    lateinit var mockPrefs: SharedPreferences
+
+    @Mock
+    lateinit var tagManager: TagManager
+
+    private lateinit var viewModel: DeliverySlotsShippingViewModel
+
+    @Before
+    fun setup() {
+        MockitoAnnotations.initMocks(this)
+        FeatureFlippingLocal.init(mockPrefs)
+        viewModel = DeliverySlotsShippingViewModel(
+            checkoutAddressesUseCase,
+            editShippingAddressesUseCase,
+            tagManager,
+            testDispatcher
+        )
+    }
+
+    @Test
+    fun should_set_shipping_address_when_it_exists() = runBlockingTest {
+        // Given
+        given(checkoutAddressesUseCase.getCandidatesShippingAddresses()).willReturn(
+            Result.success(
+                CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress(Data.address)
+            )
+        )
+
+        // When
+        viewModel.getCandidateShippingAddresses()
+
+        // Then
+        viewModel.state.value.apply {
+            assertEquals(DeliverySlotsShippingUiState.Type.OK, type)
+            assertFalse(isLoading)
+        }
+    }
+
+    @Test
+    fun should_get_empty_state_when_no_address_exist_on_server_side() = runBlockingTest {
+        // Given
+        given(checkoutAddressesUseCase.getCandidatesShippingAddresses()).willReturn(
+            Result.success(
+                CheckoutAddressesUseCase.CandidateShippingAddress.None
+            )
+        )
+
+        // When
+        viewModel.getCandidateShippingAddresses()
+
+        // Then
+        viewModel.state.value.apply {
+            assertEquals(DeliverySlotsShippingUiState.Type.EMPTY_STATE, type)
+            assertFalse(isLoading)
+            assertNotNull(emptyStateModel)
+            assertEquals(
+                R.string.delivery_shipping_address_no_delivered_address_state,
+                emptyStateModel?.title
+            )
+            assertEquals(
+                R.string.delivery_shipping_address_add_address,
+                emptyStateModel?.primaryActionLabel
+            )
+        }
+    }
+
+    @Test
+    fun should_check_billing_address_and_suggest_convert_it_when_no_other_address_is_served_and_billing_is_served() =
+        runBlockingTest {
+
+            // Given
+            given(checkoutAddressesUseCase.getCandidatesShippingAddresses()).willReturn(
+                Result.success(
+                    CheckoutAddressesUseCase.CandidateShippingAddress.BillingAddress(Data.address)
+                )
+            )
+
+            // When
+            viewModel.getCandidateShippingAddresses()
+
+            // Then
+            viewModel.state.value.apply {
+                assertEquals(DeliverySlotsShippingUiState.Type.EMPTY_STATE, type)
+                assertFalse(isLoading)
+                assertNotNull(emptyStateModel)
+                assertEquals(
+                    R.string.delivery_shipping_address_convert_billing_address_title,
+                    emptyStateModel?.title
+                )
+                assertEquals(
+                    R.string.delivery_shipping_address_convert_billing_address_body,
+                    emptyStateModel?.desc
+                )
+                assertEquals(
+                    R.string.delivery_shipping_address_convert_billing_address_action,
+                    emptyStateModel?.primaryActionLabel
+                )
+                assertEquals(
+                    R.string.delivery_shipping_address_add_address,
+                    emptyStateModel?.secondaryActionLabel
+                )
+            }
+        }
+
+    @Test
+    fun should_not_be_loading_and_result_be_null_when_error_occurred() = runBlockingTest {
+        // Given
+        given(checkoutAddressesUseCase.getCandidatesShippingAddresses()).willReturn(
+            Result.failure(Exception())
+        )
+
+        // When
+        viewModel.getCandidateShippingAddresses()
+
+        // Then
+        // Then
+        viewModel.state.value.apply {
+            assertEquals(DeliverySlotsShippingUiState.Type.EMPTY_STATE, type)
+            assertFalse(isLoading)
+            assertNotNull(emptyStateModel)
+            assertEquals(
+                R.string.retry,
+                emptyStateModel?.secondaryActionLabel
+            )
+        }
+    }
+
+    @Test
+    fun should_ask_verify_address() = runBlockingTest {
+        // Given
+        given(
+            mockPrefs.getBoolean(
+                eq(FeatureFlippingConfig.getAddressRectificationId()),
+                any()
+            )
+        ).willReturn(true)
+
+        val userAddress = Data.address.let { it.copy(addressInfo = it.addressInfo.copy(isValid = false)) }
+        given(checkoutAddressesUseCase.getCandidatesShippingAddresses()).willReturn(
+            Result.success(
+                CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress(userAddress)
+            )
+        )
+
+        given(editShippingAddressesUseCase.addressAutoComplete(any()))
+            .willReturn(Result.success(emptyList()))
+
+        // When
+        viewModel.getCandidateShippingAddresses()
+
+        // Then
+        viewModel.state.value.apply {
+            assertEquals(DeliverySlotsShippingUiState.Type.SHOULD_VERIFY, type)
+            assertFalse(isLoading)
+        }
+    }
+
+    @Test
+    fun should_not_verify_address_when_autocomplete_unavailable() = runBlockingTest {
+        // Given
+        given(
+            mockPrefs.getBoolean(
+                eq(FeatureFlippingConfig.getAddressRectificationId()),
+                any()
+            )
+        ).willReturn(true)
+
+        val userAddress = Data.address.let { it.copy(addressInfo = it.addressInfo.copy(isValid = false)) }
+        given(checkoutAddressesUseCase.getCandidatesShippingAddresses()).willReturn(
+            Result.success(
+                CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress(userAddress)
+            )
+        )
+
+        given(editShippingAddressesUseCase.addressAutoComplete(any()))
+            .willReturn(Result.failure(Exception()))
+
+        // When
+        viewModel.getCandidateShippingAddresses()
+
+        // Then
+        viewModel.state.value.apply {
+            assertEquals(DeliverySlotsShippingUiState.Type.OK, type)
+            assertFalse(isLoading)
+        }
+    }
+
+    @Test
+    fun should_select_rectification_suggestion() = runBlockingTest {
+        // Given
+        given(
+            mockPrefs.getBoolean(
+                eq(FeatureFlippingConfig.getAddressRectificationId()),
+                any()
+            )
+        ).willReturn(true)
+
+        val userAddress = Data.address.let { it.copy(addressInfo = it.addressInfo.copy(isValid = false)) }
+        given(checkoutAddressesUseCase.getCandidatesShippingAddresses()).willReturn(
+            Result.success(
+                CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress(userAddress)
+            )
+        )
+
+        given(editShippingAddressesUseCase.addressAutoComplete(any()))
+            .willReturn(Result.success(emptyList()))
+
+        viewModel.getCandidateShippingAddresses()
+        viewModel.onClickVerifyAddress()
+
+        // When
+        viewModel.onClickValidateAddress()
+
+        // Then
+        viewModel.state.value.apply {
+            assertEquals(DeliverySlotsShippingUiState.Type.VERIFY, type)
+            assertTrue(addressError)
+            assertFalse(isLoading)
+        }
+    }
+}

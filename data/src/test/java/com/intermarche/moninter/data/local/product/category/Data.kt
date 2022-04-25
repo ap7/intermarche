@@ -14,6 +14,8 @@ class Data {
         val category1 = ProductCategoryJson(1, "name1", "url1", 0, listOf(category2))
         val category3 = ProductCategoryJson(3, "name", "url3", null, null)
         val category4 = ProductCategoryJson(4, "name4", "url4", 3, listOf(category1))
+        val category5 =
+            ProductCategoryJson(5, "name5", "url5", 5, emptyList(), shopId = "1234")
     }
 
     class Domain {
@@ -23,6 +25,16 @@ class Data {
             ProductCategory(2, "name2", "url2", 2, false, isPresentAlcoholProduct = false)
         val category4 =
             ProductCategory(4, "name4", "url4", 3, true, isPresentAlcoholProduct = false)
+        val category5 =
+            ProductCategory(
+                5,
+                "name5",
+                "url5",
+                5,
+                false,
+                isPresentAlcoholProduct = false,
+                shopId = "1234"
+            )
     }
 
     class Db {
@@ -61,6 +73,19 @@ class Data {
             imageHomeUrl = null,
             isPresentAlcoholProduct = false,
             imageGridUrl = null
+        )
+        val category5 = ProductCategoryEntity(
+            5,
+            "name5",
+            "url5",
+            5,
+            false,
+            null,
+            0,
+            imageHomeUrl = null,
+            isPresentAlcoholProduct = false,
+            imageGridUrl = null,
+            shopId = "1234"
         )
     }
 }

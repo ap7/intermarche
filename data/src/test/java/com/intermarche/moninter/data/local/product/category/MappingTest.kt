@@ -36,4 +36,13 @@ class MappingTest {
         // Then
         Truth.assertThat(categories.toEntities(null)).isEqualTo(expected)
     }
+
+    @Test
+    fun should_map_to_entities_when_categories_has_shop_id() {
+        // Given
+        val categories = listOf(data.json.category5)
+        val expected = listOf(data.db.category5)
+        // Then
+        Truth.assertThat(categories.toEntities(null)).isEqualTo(expected)
+    }
 }

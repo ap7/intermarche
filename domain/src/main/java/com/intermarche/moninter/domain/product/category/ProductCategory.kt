@@ -12,7 +12,8 @@ data class ProductCategory(
     val hasSubCategories: Boolean,
     val imageHome: String? = null,
     val isPresentAlcoholProduct: Boolean? = null,
-    val gridImageUrl: String? = null
+    val gridImageUrl: String? = null,
+    val shopId: String? = null
 ) : Parcelable
 
 @Parcelize

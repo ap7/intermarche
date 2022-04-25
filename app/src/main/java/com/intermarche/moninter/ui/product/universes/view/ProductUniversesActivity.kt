@@ -10,9 +10,9 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
-import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModelFactory
+import com.intermarche.moninter.ui.shared.views.onUniversesClicked
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.utils.displaySnackbar
@@ -61,12 +61,7 @@ class ProductUniversesActivity :
             this,
             Observer { event ->
                 event?.getValue()?.let {
-                    tagContext.updatePageCategory(it)
-                    tagManager.tagEvent(
-                        appellant = getString(R.string.interaction_show_rayon),
-                        eventLabel = it.name
-                    )
-                    goTo(ProductShelvesActivity.createIntent(this, it))
+                    onUniversesClicked(it)
                 }
             }
         )

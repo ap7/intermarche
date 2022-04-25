@@ -13,7 +13,8 @@ data class ProductCategoryJson(
     @SerializedName("nb_produits") val productCount: Int? = null,
     @SerializedName("categories") val categories: List<ProductCategoryJson>? = null,
     @SerializedName("images") val images: List<ProductCategoryImageJson>? = null,
-    @SerializedName("isPresentAlcoholProduct") val isPresentAlcoholProduct: Boolean? = null
+    @SerializedName("isPresentAlcoholProduct") val isPresentAlcoholProduct: Boolean? = null,
+    @SerializedName("shopId") val shopId: String? = null
 )
 
 data class ProductCategoryImageJson(val url: String?, val format: ProductCategoryImageFormat)

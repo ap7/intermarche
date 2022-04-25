@@ -64,6 +64,11 @@ class ProductShelvesActivity :
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         parentCategory = intent.extras?.getParcelable(ARG_CATEGORY)!!
+        tagContext.updatePageCategory(parentCategory)
+        tagManager.tagEvent(
+            appellant = getString(R.string.interaction_show_rayon),
+            eventLabel = parentCategory.name
+        )
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         title = parentCategory.name
 

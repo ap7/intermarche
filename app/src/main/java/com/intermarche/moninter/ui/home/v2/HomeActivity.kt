@@ -51,11 +51,11 @@ import com.intermarche.moninter.ui.home.view.StoreAndLastOrderCompose
 import com.intermarche.moninter.ui.order.itm.OrderDetailActivity
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FLAGSHIP
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
-import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.prospectus.prosprectusList.ProspectusListActivity
 import com.intermarche.moninter.ui.quickShopping.QuickShoppingActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
+import com.intermarche.moninter.ui.shared.views.onUniversesClicked
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
@@ -238,8 +238,7 @@ class HomeActivity :
         viewModel.homeUniversesViewModel.actionGoToUniverse.observe(
             this,
             EventObserver {
-                tagContext.updatePageCategory(it)
-                goTo(ProductShelvesActivity.createIntent(this@HomeActivity, it))
+                onUniversesClicked(it)
             }
         )
 

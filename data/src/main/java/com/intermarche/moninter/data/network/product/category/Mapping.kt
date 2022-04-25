@@ -11,7 +11,8 @@ internal fun ProductCategoryJson.toCategory() = ProductCategory(
     productCount ?: 0,
     categories?.isNotEmpty() ?: false,
     getImageHomeUrl(),
-    isPresentAlcoholProduct
+    isPresentAlcoholProduct,
+    shopId = shopId
 )
 
 fun ProductCategoryJson.getImageHomeUrl() = images?.firstOrNull { it.format == PORTRAIT }?.url

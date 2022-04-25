@@ -27,5 +27,6 @@ data class ProductCategoryEntity(
     @ColumnInfo(name = "sequence") val order: Int,
     @ColumnInfo(name = "image_home_url") val imageHomeUrl: String?,
     @ColumnInfo(name = "is_present_alcohol_product") val isPresentAlcoholProduct: Boolean?,
-    @ColumnInfo(name = "image_grid_url") val imageGridUrl: String?
+    @ColumnInfo(name = "image_grid_url") val imageGridUrl: String?,
+    @ColumnInfo(name = "shop_id") val shopId: String? = null
 )

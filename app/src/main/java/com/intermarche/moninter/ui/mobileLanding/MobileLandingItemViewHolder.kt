@@ -4,6 +4,7 @@ import android.graphics.Color
 import android.view.Gravity
 import android.widget.TextView
 import androidx.databinding.BindingAdapter
+import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.BuildConfig
@@ -31,6 +32,7 @@ class MobileLandingItemViewHolder(
     val textColor: ObservableInt =
         ObservableInt(item.colorText?.toColor(Color.BLACK) ?: Color.BLACK)
 
+    val ctaColor: ObservableField<Int?> = ObservableField(item.color?.toColor(R.color.red500))
     fun onCTAClicked() {
         onTileClicked?.invoke(item)
     }

@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.graphics.Rect
 import android.view.View
 import androidx.databinding.ObservableArrayList
+import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableInt
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -55,12 +56,16 @@ class MobileLandingViewModel(private val mobileLandingUseCase: MobileLandingUseC
     val primaryActionBackgroundColor: ObservableInt = ObservableInt(Color.BLACK)
     val secondaryActionBackgroundColor: ObservableInt = ObservableInt(Color.BLACK)
 
+    val hasStickyItems: ObservableBoolean = ObservableBoolean(false)
+
     @SuppressLint("CheckResult")
     fun getMobileLandingInfos(key: String) {
         mobileLandingUseCase.getMobileLandingDataByKey(key).subscribe({
             handleMobileLandingResponse(it)
+            hasStickyItems.set(it.any { item -> item.isSticky == true })
         }, {
             landingFullyLoaded.value = false
+            hasStickyItems.set(false)
         })
     }
 

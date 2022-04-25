@@ -125,15 +125,24 @@ fun setExpandable(view: View, expand: Boolean?) {
     }
 }
 
-@BindingAdapter("backgroundColorRes", "backgroundRes", "backgroundColorCode", requireAll = false)
+@BindingAdapter(
+    "backgroundColorRes",
+    "backgroundRes",
+    "backgroundColorCode",
+    "backgroundColor",
+    requireAll = false
+)
 fun setBackgroundColor(
     view: View,
     @ColorRes color: Int?,
     @DrawableRes drawableRes: Int?,
-    colorCode: String?
+    colorCode: String?,
+    colorValue: Int?
 ) {
     when {
-        color == null && drawableRes == null && colorCode == null -> view.background = null
+        color == null && drawableRes == null && colorCode == null && colorValue == null ->
+            view.background =
+                null
         drawableRes != null -> view.setBackgroundResource(drawableRes)
         color != null -> view.setBackgroundColor(
             ResourcesCompat.getColor(
@@ -146,6 +155,9 @@ fun setBackgroundColor(
             view.setCardBackgroundColor(Color.parseColor(colorCode))
         } else {
             view.setBackgroundColor(Color.parseColor(colorCode))
+        }
+        colorValue != null -> {
+            view.setBackgroundColor(colorValue)
         }
     }
 }

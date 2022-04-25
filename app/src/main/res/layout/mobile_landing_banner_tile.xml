@@ -12,18 +12,18 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="146dp">
+        android:layout_height="wrap_content">
 
         <ImageView
             android:id="@+id/image_background"
             imageUrl="@{model.imageBanner}"
             android:layout_width="match_parent"
-            android:layout_height="146dp"
+            android:layout_height="wrap_content"
             android:adjustViewBounds="true"
-            android:scaleType="fitXY"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
+            tools:src="@drawable/bg_rayon_marchefrais"
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView

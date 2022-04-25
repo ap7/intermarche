@@ -29,6 +29,7 @@
             android:text="@{model.item.value}"
             android:textColor="@{model.textColor}"
             android:textSize="@dimen/value_15sp"
+            backgroundColor="@{model.ctaColor}"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toTopOf="parent" />

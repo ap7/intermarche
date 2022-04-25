@@ -64,7 +64,7 @@ data class SubText(
 data class MobileLandingItemStyle(
     @SerializedName("color") val color: String?,
     @SerializedName("weight") val fontWegiht: FontWeight? = FontWeight.REGULAR,
-    @SerializedName("allignement") val textAlignment: TextAlignment = TextAlignment.START
+    @SerializedName("alignment") val textAlignment: TextAlignment = TextAlignment.START
 ) : Parcelable {
     enum class FontWeight(val htmlTag: String) {
         @SerializedName("bold")

@@ -1749,7 +1749,7 @@ class TagManager(
         // Custom Offers
         const val CUSTOM_OFFERS_ALL = "screen_custom_offers_all"
         const val CUSTOM_OFFERS_FAV = "screen_custom_offers_favorites"
-        const val CUSTOM_OFFERS_EMPTY = "screen_custom_offers_favorites"
+        const val CUSTOM_OFFERS_EMPTY = "screen_custom_offers_empty"
         const val CUSTOM_OFFERS_FAV_EMPTY = "screen_custom_offers_favorites_empty"
         const val CUSTOM_OFFERS_ERROR = "screen_custom_offers_error"
 

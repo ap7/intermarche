@@ -58,6 +58,9 @@ class CustomOffersActivity :
 
     private val listenerTracking: (action: CustomOffersTracking) -> Unit = {
         tagManager.tagScreenView(it.key)
+        if (viewModel.canTagOffersCount()) {
+            tagManager.sendOffersCount(viewModel.maxOffers.toString())
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

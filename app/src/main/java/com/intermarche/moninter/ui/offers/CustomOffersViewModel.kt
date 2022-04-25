@@ -51,6 +51,8 @@ class CustomOffersViewModel(
     private val _customOffers = MutableStateFlow<State<CustomOffersUIData>>(loading())
     val customOffers: StateFlow<State<CustomOffersUIData>> = _customOffers
 
+    private var offersCountInteractionSent: Boolean = false
+    var maxOffers: Long = 0
     private val rawOffers = ArrayList<CustomOffer>()
 
     val trackingScreen = MutableLiveData<CustomOffersTracking>()
@@ -72,11 +74,7 @@ class CustomOffersViewModel(
 
                 if (userId != null && cardId != null) {
                     val offersRawResponse = useCase.getCustomOffers(userId, cardId).map {
-                        trackingInteraction.postValue(
-                            CustomOffersTrackingInteraction.OffersLoaded(
-                                it.offersTotalNumber.toString()
-                            )
-                        )
+                        maxOffers = it.offersTotalNumber
                         rawOffers.addAll(
                             it.offers.filter { offer ->
                                 offer.products.isNotEmpty()
@@ -149,6 +147,15 @@ class CustomOffersViewModel(
                         refreshedOffers.filter { it.favorite }
                     ).toState()
             }
+        }
+    }
+
+    fun canTagOffersCount(): Boolean {
+        return if (!offersCountInteractionSent) {
+            offersCountInteractionSent = true
+            true
+        } else {
+            false
         }
     }
 }

@@ -87,16 +87,22 @@ class AccountConnectedFragmentNew : BaseFragment() {
                     )
                 )
             }
-            AccountDashboardActions.GoToLoyalty -> goTo(
-                AccountAdvantagesActivity.createIntent(
-                    requireActivity()
+            AccountDashboardActions.GoToLoyalty -> {
+                tagInteractionOnAccountDashboard(InteractionTags.ADVANTAGES)
+                goTo(
+                    AccountAdvantagesActivity.createIntent(
+                        requireActivity()
+                    )
                 )
-            )
-            AccountDashboardActions.GoToConso -> goTo(
-                AccountConsoMieuxActivity.createIntent(
-                    requireActivity()
+            }
+            AccountDashboardActions.GoToConso -> {
+                tagInteractionOnAccountDashboard(InteractionTags.CONSOMIEUX)
+                goTo(
+                    AccountConsoMieuxActivity.createIntent(
+                        requireActivity()
+                    )
                 )
-            )
+            }
             AccountDashboardActions.GoToAccountInformation -> {
                 tagInteractionOnAccountDashboard(InteractionTags.INFORMATIONS)
                 goTo(
@@ -147,7 +153,10 @@ class AccountConnectedFragmentNew : BaseFragment() {
                     accountHeaderState = viewModel.accountHeaderState,
                     ordersState = viewModel.ordersState,
                     loyaltyState = viewModel.loyaltyState,
-                    consoMieuxData = Pair(viewModel.shouldShowConsoMieux, viewModel.consoMieuxState),
+                    consoMieuxData = Pair(
+                        viewModel.shouldShowConsoMieux,
+                        viewModel.consoMieuxState
+                    ),
                     actionListener = eventActionListener
                 )
             }
@@ -268,6 +277,8 @@ class AccountConnectedFragmentNew : BaseFragment() {
     // TAGS
     private enum class InteractionTags(val label: String) {
         ORDERS("mes_commandes"),
+        ADVANTAGES("mes_avantages"),
+        CONSOMIEUX("consomieux"),
         INFORMATIONS("mes_informations"),
         LEGAL_NOTICE("mentions_légales"),
         SAV("aide_et_contact")

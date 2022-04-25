@@ -9689,7 +9689,7 @@
     },
     {
       "name": "offres personnalisees marque",
-      "technicalName": "screen_custom_offers_details",
+      "technicalName": "CustomOfferProductsActivity",
       "value": {
         "type": "screen",
         "params": [

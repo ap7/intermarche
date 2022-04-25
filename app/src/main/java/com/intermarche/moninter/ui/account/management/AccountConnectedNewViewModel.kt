@@ -116,15 +116,29 @@ class AccountConnectedNewViewModel(
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({ (name, card) ->
-                _accountHeaderState.value = DashBoardHeaderAccountDisplay(name, card).toState()
-                if (card is LoyaltyStatus.Card) {
-                    observeLoyaltyAmount(card.account)
-                } else {
-                    _loyaltyState.postValue(
-                        DashBoardEntryState.INIT(
-                            accountDashboardEntry = AccountDashboardEntry.LOYALTY
+                _accountHeaderState.value = DashBoardHeaderAccountDisplay(
+                    name,
+                    card,
+                    card !is LoyaltyStatus.Pro
+                ).toState()
+                when (card) {
+                    is LoyaltyStatus.Card -> {
+                        observeLoyaltyAmount(card.account)
+                    }
+                    LoyaltyStatus.Pro -> {
+                        _loyaltyState.postValue(
+                            DashBoardEntryState.INIT(
+                                accountDashboardEntry = AccountDashboardEntry.LOYALTY_PRO
+                            )
                         )
-                    )
+                    }
+                    else -> {
+                        _loyaltyState.postValue(
+                            DashBoardEntryState.INIT(
+                                accountDashboardEntry = AccountDashboardEntry.LOYALTY
+                            )
+                        )
+                    }
                 }
             }, {
                 Timber.e("Error while fetching loyalty status")
@@ -195,7 +209,9 @@ class AccountConnectedNewViewModel(
 
     data class DashBoardHeaderAccountDisplay(
         val displayName: String = "",
-        val loyaltyStatus: LoyaltyStatus = LoyaltyStatus.None
+        val loyaltyStatus: LoyaltyStatus = LoyaltyStatus.None,
+        val headerExpandedVisible: Boolean = false,
+        val headerOffset: Int = 0
     )
 
     sealed class DashBoardEntryState(open val accountDashboardEntry: AccountDashboardEntry) {
@@ -240,6 +256,15 @@ class AccountConnectedNewViewModel(
             defaultDescRes = R.string.account_dashboard_entry_loyalty_default_desc,
             descRes = R.string.account_dashboard_entry_loyalty_desc,
             defaultValueRes = R.string.account_dashboard_default_value_euros,
+            color = ItmColors.conifer500,
+            action = AccountDashboardActions.GoToLoyalty
+        ),
+        LOYALTY_PRO(
+            iconRes = R.drawable.ic_account_loyalty_entry,
+            titleRes = R.string.account_dashboard_entry_loyalty_title,
+            defaultDescRes = R.string.account_dashboard_entry_loyalty_pro_desc,
+            descRes = R.string.account_dashboard_entry_loyalty_desc,
+            defaultValueRes = R.string.account_dashboard_default_value_empty,
             color = ItmColors.conifer500,
             action = AccountDashboardActions.GoToLoyalty
         ),

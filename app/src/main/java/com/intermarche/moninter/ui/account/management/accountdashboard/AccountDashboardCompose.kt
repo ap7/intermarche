@@ -66,6 +66,7 @@ import kotlinx.coroutines.flow.StateFlow
 
 const val HeaderScrollOffsetTrigger = 200
 const val HeaderHeightNoFidOffset = 40
+const val HeaderHeightFirstElem = 80
 const val HeaderCollapseWeight = 4f
 
 @Suppress("LongMethod")
@@ -114,6 +115,11 @@ fun AccountDashboardCompose(
                     HeaderHeightNoFidOffset else 0
                 else -> 0
             }
+            val heightFirstElem = when (val headerData = headerStateObserver.value) {
+                is State.Success -> if (headerData.data.loyaltyStatus !is LoyaltyStatus.Pro)
+                    HeaderHeightFirstElem else 0
+                else -> 0
+            }
             LazyColumn(
                 state = scrollState,
                 modifier = Modifier
@@ -127,7 +133,7 @@ fun AccountDashboardCompose(
                     }
             ) {
                 item {
-                    Spacer(modifier = Modifier.height(80.dp + heightOffset.dp))
+                    Spacer(modifier = Modifier.height(heightFirstElem.dp + heightOffset.dp))
                     DashboardEntryCompose(entryState = ordersStateObserver.value) {
                         actionListener(it)
                     }
@@ -200,6 +206,9 @@ fun AccountDashboardCollapsedHeader(
 
         when (headerStateObserver) {
             is State.Success -> {
+                val nameAlignment =
+                    if (headerStateObserver.data.loyaltyStatus is LoyaltyStatus.Pro)
+                        Alignment.Center else Alignment.CenterStart
                 Divider(modifier = Modifier.width(24.dp))
                 Text(
                     text = headerStateObserver.data.displayName,
@@ -207,7 +216,7 @@ fun AccountDashboardCollapsedHeader(
                     fontWeight = FontWeight.Bold,
                     fontSize = 24.sp,
                     modifier = Modifier
-                        .align(Alignment.CenterStart)
+                        .align(nameAlignment)
                 )
                 if (headerStateObserver.data.loyaltyStatus is LoyaltyStatus.Card) {
                     Box(
@@ -259,7 +268,8 @@ fun AccountDashboardHeader(
                 )
         )
     AnimatedVisibility(
-        visible = scrollState.firstVisibleItemScrollOffset < HeaderScrollOffsetTrigger,
+        visible = scrollState.firstVisibleItemScrollOffset < HeaderScrollOffsetTrigger &&
+            (headerStateObserver as? State.Success)?.data?.headerExpandedVisible ?: false,
         enter = fadeIn(),
         exit = fadeOut(),
     ) {

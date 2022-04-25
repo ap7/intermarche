@@ -29,10 +29,12 @@ import com.intermarche.moninter.domain.landing.MobileLandingUseCase
 import com.intermarche.moninter.system.SMART_CONSO_RECAP_PATH
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.mkpSellerInfo.MkpSellerInfoActivity
 import com.intermarche.moninter.ui.mobileLanding.MobileLandingActivity
+import com.intermarche.moninter.ui.offers.CustomOfferExplanationDetailScreen
 import com.intermarche.moninter.ui.product.EcoscoreExplanationDialogFragment
 import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
 import com.intermarche.moninter.ui.product.additives.ProductAdditivesExplanationActivity
@@ -260,6 +262,13 @@ open class ProductDetailsFragment : BaseFragment() {
                 }, DELAY_TIME_SCROLL)
             }
         )
+        binding.customOfferDesc.setContent {
+            CustomOfferExplanationDetailScreen(
+                viewModel.customOfferData
+            ) {
+                goTo(LoyaltyTosActivity.createIntent(requireActivity(), true))
+            }
+        }
         binding.nutritionTabs.getTabAt(1)?.apply {
             this.customView = layoutInflater.inflate(R.layout.innit_tab_layout, container, false)
             this.select()

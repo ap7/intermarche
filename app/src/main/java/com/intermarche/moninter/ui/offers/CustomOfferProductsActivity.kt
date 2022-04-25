@@ -12,6 +12,8 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.product.details.OpenedFrom
+import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.utils.displaySnackbar
@@ -74,7 +76,14 @@ class CustomOfferProductsActivity :
                     addToShoppingCartList(cellProductModel.product)
                 }
                 else -> {
-                    // Future US implementation for cell product click
+                    goTo(
+                        ProductDetailsActivity.createIntent(
+                            context = this,
+                            product = cellProductModel.product,
+                            from = OpenedFrom.FROM_CUSTOM_OFFERS,
+                            customOffer = viewModel.customOffer.value?.data
+                        )
+                    )
                 }
             }
         }

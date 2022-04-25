@@ -36,6 +36,8 @@ import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.landing.MobileLandingUseCase
+import com.intermarche.moninter.domain.offers.CustomOffer
+import com.intermarche.moninter.domain.offers.toBenefit
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Mode
@@ -62,6 +64,7 @@ import com.intermarche.moninter.domain.product.isLocalProducerProduct
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.event.LiveEvent
@@ -69,6 +72,8 @@ import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
+import com.intermarche.moninter.ui.offers.CustomOfferUIData
+import com.intermarche.moninter.ui.offers.createUIDataFromOffer
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.product.FlashSaleViewModel
 import com.intermarche.moninter.ui.product.ProductInfoUnavailableType.PRODUCT_NOT_SOLD_IN_PDV
@@ -102,6 +107,7 @@ import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withStrikethrough
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.formatCDNImageUrl
+import com.intermarche.moninter.utils.now
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -121,7 +127,8 @@ class ProductDetailsViewModelFactory(
     private val scoreLevelsRepository: ScoreLevelsRepository,
     private val dynamicPositionsRepository: DynamicPositionsRepository,
     private val remoteParamsUseCase: RemoteParamsUseCase,
-    private val mobileLandingUseCase: MobileLandingUseCase
+    private val mobileLandingUseCase: MobileLandingUseCase,
+    private val now: Now
 ) {
     fun supply(
         product: Product,
@@ -129,7 +136,8 @@ class ProductDetailsViewModelFactory(
         tagManager: TagManager,
         tagContext: TagContext,
         cartInitialQuantityLabel: String = "",
-        openedFrom: OpenedFrom? = null
+        openedFrom: OpenedFrom? = null,
+        customOffer: CustomOffer? = null
     ): ProductDetailsViewModel {
         return ProductDetailsViewModel(
             storesManager,
@@ -146,7 +154,9 @@ class ProductDetailsViewModelFactory(
             cartInitialQuantityLabel = cartInitialQuantityLabel,
             openedFrom = openedFrom,
             remoteParamsUseCase = remoteParamsUseCase,
-            mobileLandingUseCase = mobileLandingUseCase
+            mobileLandingUseCase = mobileLandingUseCase,
+            customOffer = customOffer,
+            now = now
         )
     }
 }
@@ -167,7 +177,9 @@ open class ProductDetailsViewModel(
     cartInitialQuantityLabel: String = "",
     private val openedFrom: OpenedFrom?,
     remoteParamsUseCase: RemoteParamsUseCase,
-    private val mobileLandingUseCase: MobileLandingUseCase
+    private val mobileLandingUseCase: MobileLandingUseCase,
+    private val customOffer: CustomOffer?,
+    private val now: Now
 ) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase),
     LifecycleObserver,
     TransitionListener {
@@ -206,6 +218,7 @@ open class ProductDetailsViewModel(
     val onLotProductCompositionClick: MutableLiveData<Product> = MutableLiveData()
     val onShowDetails: MutableLiveData<Product> = MutableLiveData()
     val mentionProspectusVisibility = (product.addToCartRules?.addToCart == false)
+    val customOfferData: MutableLiveData<Pair<CustomOfferUIData, String>> = MutableLiveData()
     val addToCartVisibility: ObservableBoolean = ObservableBoolean(
         if (product.idProduit.isBlank()) {
             false
@@ -348,6 +361,7 @@ open class ProductDetailsViewModel(
 
     private var benefits = emptyList<Benefit>()
     var hasBenefit: ObservableBoolean = ObservableBoolean(false)
+    var hasCustomOffer: ObservableBoolean = ObservableBoolean(false)
     val benefitUi: ObservableArrayList<UiBenefit> = ObservableArrayList()
     val benefitConditions: ObservableArrayList<ProductBenefitDescriptionViewModel> =
         ObservableArrayList()
@@ -618,7 +632,8 @@ open class ProductDetailsViewModel(
                 }
             }.subscribe({
                 handler.post {
-                    setDetails(it)
+                    val productDetails = handleCustomOfferData(it)
+                    setDetails(productDetails)
                     isLoading.set(false)
                 }
             }, { error ->
@@ -628,6 +643,28 @@ open class ProductDetailsViewModel(
                     isLoading.set(false)
                 }
             })
+    }
+
+    /**
+     * Since the custom offer data is not returned by the ProductDetails endpoint, we must keep it
+     * in memory and overwrite the benefits and the discount amount in the new ProductDetails model
+     * If no custom offer is found, we don't touch the WS response
+     */
+    private fun handleCustomOfferData(details: ProductDetails): ProductDetails {
+        return customOffer?.let { customData ->
+            hasCustomOffer.set(true)
+            customOfferData.value = Pair(
+                customData.createUIDataFromOffer(now),
+                PriceFormatter.format(
+                    locale = countryLocale,
+                    price = product.discountAmount ?: 0.0
+                )
+            )
+            val overridenBenefits = arrayListOf(customData.discount.toBenefit())
+            details.copy(product = details.product.copy(benefits = overridenBenefits))
+        } ?: kotlin.run {
+            details
+        }
     }
 
     private fun setAlternativeProducts(productDetails: ProductDetails) {

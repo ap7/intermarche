@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.Divider
@@ -22,15 +23,21 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey100
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
@@ -78,7 +85,7 @@ fun CustomOffersProductsList(
     LazyColumn {
         offer?.let {
             stickyHeader {
-                CustomOfferDetail(it, listenerActions)
+                CustomOfferDetail(it, listener = listenerActions)
             }
         }
         items(listProducts) { product ->
@@ -97,12 +104,13 @@ fun CustomOffersProductsList(
 @Composable
 fun CustomOfferDetail(
     offer: CustomOfferUIData,
+    backgroundColor: Color = blueGrey,
     listener: (CustomOfferProductsAction) -> Unit
 ) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .background(blueGrey)
+            .background(backgroundColor)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(modifier = Modifier.fillMaxWidth()) {
@@ -173,6 +181,60 @@ fun CustomOfferDetail(
                 )
             }
         }
+    }
+}
+
+@Composable
+fun CustomOfferExplanationDetailScreen(
+    offer: MutableLiveData<Pair<CustomOfferUIData, String>>,
+    listener: () -> Unit
+) {
+    val customOfferData = offer.observeAsState().value
+    customOfferData?.apply {
+        CustomOfferExplanationDetail(first, second, listener)
+    }
+}
+
+@Composable
+fun CustomOfferExplanationDetail(
+    offer: CustomOfferUIData,
+    discount: String,
+    listener: () -> Unit
+) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Spacer(modifier = Modifier.height(24.dp))
+        TextContentSR(
+            stringResource(R.string.custom_offers_detail_discount_detail, discount, offer.endDate),
+            modifier = Modifier.padding(horizontal = 16.dp)
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        TextContentSR(
+            R.string.custom_offers_detail_discount_conditions,
+            modifier = Modifier.padding(horizontal = 16.dp)
+        )
+        CustomOfferDetail(offer, white) {
+            if (it is CustomOfferProductsAction.SeeCGU) listener.invoke()
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        Divider(color = grey100, modifier = Modifier.padding(horizontal = 16.dp))
+        Spacer(modifier = Modifier.height(16.dp))
+        TextContentSB(
+            label = R.string.custom_offers_detail_discount_usage_title,
+            modifier = Modifier.padding(horizontal = 16.dp)
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+        ) {
+            Image(painterResource(R.drawable.ic_custom_offer_store), contentDescription = null)
+            Spacer(modifier = Modifier.width(8.dp))
+            TextContentSB(label = R.string.custom_offers_detail_discount_usage_store_title)
+            Spacer(modifier = Modifier.width(4.dp))
+            TextContentSR(label = R.string.custom_offers_detail_discount_usage_store_text)
+        }
+        Spacer(modifier = Modifier.height(24.dp))
     }
 }
 

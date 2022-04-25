@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.offers
 
 import android.os.Parcelable
-import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -11,16 +10,11 @@ import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
 import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.domain.offers.CustomOffer
-import com.intermarche.moninter.domain.offers.CustomOfferDiscount
-import com.intermarche.moninter.domain.offers.CustomOfferType
-import com.intermarche.moninter.domain.offers.CustomOfferUnit
 import com.intermarche.moninter.domain.offers.CustomOffersUseCase
 import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.ui.toState
-import com.intermarche.moninter.utils.PriceFormatter
 import kotlinx.android.parcel.Parcelize
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -28,8 +22,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
-import org.threeten.bp.Period
-import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
 const val DaysOffersThreshold = 10
@@ -93,7 +85,7 @@ class CustomOffersViewModel(
                         Pair(
                             it.offersTotalNumber.toInt(),
                             rawOffers.map { offer ->
-                                createUIDataFromOffer(offer)
+                                offer.createUIDataFromOffer(now)
                             }
                         )
                     }
@@ -109,51 +101,6 @@ class CustomOffersViewModel(
                         offers.filter { it.favorite }
                     ).toState()
                 }
-            }
-        }
-    }
-
-    private fun createUIDataFromOffer(offer: CustomOffer): CustomOfferUIData {
-        return CustomOfferUIData(
-            offer.image,
-            getDiscountUnit(offer.discount),
-            getDiscountType(offer.discount),
-            offer.discount.minimumNumberProduct,
-            offer.name,
-            getEndDays(offer.endDate),
-            offer.numberOfRemainingOffers,
-            offer.products.size,
-            offer.offerId,
-            offer.favorite,
-            offer
-        )
-    }
-
-    private fun getEndDays(endDate: ZonedDateTime): Long {
-        return Period.between(now.localDate(), endDate.toLocalDate()).days.toLong()
-    }
-
-    private fun getDiscountUnit(discount: CustomOfferDiscount): Pair<String, Int> {
-        val prefix = if (discount.minimumNumberProduct > 1) "-" else ""
-        return when (discount.unit) {
-            CustomOfferUnit.PERCENTAGE -> Pair(
-                prefix + discount.value.toInt().toString(),
-                R.string.custom_offers_discount_value_percentage
-            )
-            CustomOfferUnit.CURRENCY -> Pair(
-                prefix + PriceFormatter.format(price = discount.value),
-                R.string.custom_offers_discount_value_currency
-            )
-        }
-    }
-
-    private fun getDiscountType(discount: CustomOfferDiscount): Int {
-        return if (discount.minimumNumberProduct > 1) {
-            R.string.custom_offers_discount_type_package
-        } else {
-            when (discount.type) {
-                CustomOfferType.IMMEDIATE -> R.string.custom_offers_discount_type_immediate
-                CustomOfferType.LOYALTY -> R.string.custom_offers_discount_type_loyalty
             }
         }
     }
@@ -193,7 +140,7 @@ class CustomOffersViewModel(
                 }?.apply {
                     favorite = !favorite
                 }
-                val refreshedOffers = rawOffers.map { createUIDataFromOffer(it) }
+                val refreshedOffers = rawOffers.map { it.createUIDataFromOffer(now) }
                 _customOffers.value =
                     CustomOffersUIData(
                         uiData.data.onlineStore,
@@ -221,17 +168,10 @@ data class CustomOfferUIData(
     val discountQuantity: Long,
     val title: String,
     val daysRemaining: Long,
+    val endDate: String,
     val offersRemaining: Long,
     val totalProducts: Int,
     val offerId: String,
     val favorite: Boolean,
     val data: CustomOffer
 ) : Parcelable
-
-fun CustomOfferUIData.getRemainingDaysUIInfos(): Pair<Color, Int> {
-    val expiresSoon = daysRemaining <= DaysOffersThreshold
-    val color = if (expiresSoon) ItmColors.orange500 else ItmColors.conifer500
-    val icon = if (expiresSoon) R.drawable.ic_time_orange
-    else R.drawable.ic_time_green
-    return Pair(color, icon)
-}

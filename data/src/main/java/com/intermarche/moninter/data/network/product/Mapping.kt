@@ -86,6 +86,7 @@ internal fun ProductJson.toProduct(
         imageUrl = imageUrls?.firstOrNull() ?: image,
         imageUrls = imageUrls,
         benefits = benefits,
+        discountAmount = discountAmount,
         benefitsJson = benefitsJson,
         productOrigin = productOrigin,
         privateData = privateData,

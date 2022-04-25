@@ -1217,6 +1217,7 @@ class AppModule(private val application: Application) {
         )
     }
 
+    @Suppress("LongParameterList")
     @Provides
     @Singleton
     fun provideProductDetailsViewModelFactory(
@@ -1228,7 +1229,8 @@ class AppModule(private val application: Application) {
         scoreLevelsRepository: ScoreLevelsRepository,
         dynamicPositionsRepository: DynamicPositionsRepository,
         remoteParamsUseCase: RemoteParamsUseCase,
-        mobileLandingUsecase: MobileLandingUseCase
+        mobileLandingUsecase: MobileLandingUseCase,
+        now: Now
     ): ProductDetailsViewModelFactory {
         return ProductDetailsViewModelFactory(
             storesManager,
@@ -1239,7 +1241,8 @@ class AppModule(private val application: Application) {
             scoreLevelsRepository = scoreLevelsRepository,
             dynamicPositionsRepository = dynamicPositionsRepository,
             remoteParamsUseCase = remoteParamsUseCase,
-            mobileLandingUseCase = mobileLandingUsecase
+            mobileLandingUseCase = mobileLandingUsecase,
+            now = now
         )
     }
 

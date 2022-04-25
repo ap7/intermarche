@@ -12,6 +12,7 @@ import android.view.ViewGroup
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
+import com.intermarche.moninter.domain.offers.CustomOffer
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
@@ -59,6 +60,7 @@ class ProductDetailsActivity :
         private const val EXTRA_SHELF_NAME = "shelf_name"
         private const val EXTRA_FAMILY_NAME = "family_name"
         private const val QUANTITY_IN_CART_NAME = "quantity_in_cart_name"
+        private const val CUSTOM_OFFER = "custom_offer"
 
         fun createIntent(
             context: Context,
@@ -67,7 +69,8 @@ class ProductDetailsActivity :
             universeName: String? = null,
             shelfName: String? = null,
             familyName: String? = null,
-            quantityTextInitial: String = ""
+            quantityTextInitial: String = "",
+            customOffer: CustomOffer? = null
         ): Intent =
             context.intentFor<ProductDetailsActivity>()
                 .apply {
@@ -76,6 +79,7 @@ class ProductDetailsActivity :
                     if (universeName != null) putExtra(EXTRA_UNIVERSE_NAME, universeName)
                     if (shelfName != null) putExtra(EXTRA_SHELF_NAME, shelfName)
                     if (familyName != null) putExtra(EXTRA_FAMILY_NAME, familyName)
+                    if (customOffer != null) putExtra(CUSTOM_OFFER, customOffer)
                     putExtra(QUANTITY_IN_CART_NAME, quantityTextInitial)
                 }
 
@@ -147,6 +151,7 @@ class ProductDetailsActivity :
     private var universeName: String? = null
     private var shelfName: String? = null
     private var familyName: String? = null
+    private var customOffer: CustomOffer? = null
     private var sendTag = false
     override val bindings by bind<ProductDetailsActivityBinding>(R.id.product_details_activity)
 
@@ -170,6 +175,9 @@ class ProductDetailsActivity :
         if (intent.hasExtra(EXTRA_FAMILY_NAME)) {
             familyName = intent.getStringExtra(EXTRA_FAMILY_NAME)
         }
+        if (intent.hasExtra(CUSTOM_OFFER)) {
+            customOffer = intent.getParcelableExtra(CUSTOM_OFFER)
+        }
         product = intent.getParcelableExtra(EXTRA_PRODUCT) ?: return finish()
         contentSquareScreenName = product.getScoreInnit()?.let {
             if (product.getScoreInnitType() == STANDARD) INNIT_PRODUCT_DETAILS_SCREEN_NAME else INNIT_PRODUCT_DETAILS_CUSTOM_SCORE_SCREEN_NAME
@@ -187,7 +195,8 @@ class ProductDetailsActivity :
                 tagContext,
                 intent.getStringExtra(QUANTITY_IN_CART_NAME)
                     ?: "",
-                openedFrom = openedFrom
+                openedFrom = openedFrom,
+                customOffer = customOffer
             )
         }
         if (openedFrom?.hasTransition != true) {
@@ -318,4 +327,5 @@ enum class OpenedFrom(val hasTransition: Boolean) {
     FROM_CART(false),
     FROM_FLAGSHIP(false),
     FROM_PROSPECTUS(false),
+    FROM_CUSTOM_OFFERS(false),
 }

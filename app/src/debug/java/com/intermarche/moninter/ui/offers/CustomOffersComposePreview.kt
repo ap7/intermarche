@@ -27,6 +27,7 @@ val offerUiDataPreview = CustomOfferUIData(
     3,
     "Café l'or Espresso",
     3,
+    "03/06/2022",
     8,
     35,
     "1",

@@ -8,7 +8,8 @@
         <variable
             name="model"
             type="com.intermarche.moninter.ui.product.details.ProductDetailsViewModel" />
-        <import type="com.intermarche.moninter.ui.product.details.TaxType"/>
+
+        <import type="com.intermarche.moninter.ui.product.details.TaxType" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -51,8 +52,18 @@
             </LinearLayout>
 
             <TextView
+                android:id="@+id/mention_custom_offer"
+                android:layout_width="wrap_content"
+                visible="@{model.hasCustomOffer}"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/opensans_regular"
+                android:textSize="@dimen/value_12sp"
+                android:text="@string/advantages_custom_offer_subtext"
+                android:textColor="@color/grey900" />
+
+            <TextView
                 android:id="@+id/mention_prospectus"
-                visible="@{model.mentionProspectusVisibility}"
+                visible="@{model.mentionProspectusVisibility &amp;&amp; !model.hasCustomOffer}"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/mention_prospectus_product"

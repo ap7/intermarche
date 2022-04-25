@@ -76,13 +76,17 @@
 
                     <LinearLayout
                         autobind="@{model.benefitConditions}"
-                        visible="@{model.hasBenefit}"
+                        visible="@{model.hasBenefit &amp;&amp; !model.hasCustomOffer}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical">
 
                     </LinearLayout>
 
+                    <androidx.compose.ui.platform.ComposeView
+                        android:id="@+id/custom_offer_desc"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
 
                     <com.intermarche.moninter.ui.widget.GATagConstraintLayout
                         visible="@{model.hasMarketPlaceSeller}"

@@ -36,6 +36,7 @@ data class ProductJson(
     @SerializedName("substituable") val isSubstitutable: Boolean?,
     @SerializedName("privateData") val privateData: String? = null,
     @SerializedName("avantages") val benefits: List<BenefitJson>?,
+    @SerializedName("discountAmount") val discountAmount: Double? = null,
     @SerializedName("compatibleConsigne") val isDrive24Compatible: Boolean?,
     @SerializedName("idRayon") val shelveId: Int?,
     @SerializedName("idFamille") val familyId: Int?,

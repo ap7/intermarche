@@ -78,11 +78,18 @@ fun ProspectusScreen(
     when (val uiState = prospectusState.value) {
         is State.Loading -> Loader()
         is State.Success -> {
-            ProspectusGridLayout(uiState.data, onProspectusClick = onProspectusClick)
+            if (uiState.data.isEmpty()) {
+                EmptyState(
+                    imageRef = R.drawable.img_prospectus_empty,
+                    title = R.string.home_prospectus_empty
+                )
+            } else {
+                ProspectusGridLayout(uiState.data, onProspectusClick = onProspectusClick)
+            }
         }
         is State.Error -> {
             EmptyState(
-                title = prospectusState.value.error,
+                title = R.string.home_prospectus_error,
                 desc = null,
                 primaryActionLabel = R.string.retry,
                 primaryAction = { onRetry() }

@@ -8,16 +8,16 @@ import kotlinx.parcelize.Parcelize
 data class MobileLandingItem(
     @SerializedName("type") val type: Type,
     @SerializedName("value") val value: String,
-    @SerializedName("media") val media: String?,
-    @SerializedName("color") val color: String?,
-    @SerializedName("colorText") val colorText: String?,
-    @SerializedName("actionType") val actionType: String?,
-    @SerializedName("actionValue") val actionValue: String?,
-    @SerializedName("isSticky") val isSticky: Boolean?,
-    @SerializedName("rank") val rank: Int?,
-    @SerializedName("prefix") val prefix: String?,
-    @SerializedName("height") val height: Int?,
-    @SerializedName("width") val width: Int?,
+    @SerializedName("media") val media: String? = null,
+    @SerializedName("color") val color: String? = null,
+    @SerializedName("colorText") val colorText: String? = null,
+    @SerializedName("actionType") val actionType: String? = null,
+    @SerializedName("actionValue") val actionValue: String? = null,
+    @SerializedName("isSticky") val isSticky: Boolean? = null,
+    @SerializedName("rank") val rank: Int? = null,
+    @SerializedName("prefix") val prefix: String? = null,
+    @SerializedName("height") val height: Int? = null,
+    @SerializedName("width") val width: Int? = null,
     @SerializedName("subTexts") val subTexts: List<SubText>? = null,
     @SerializedName("styles") val style: MobileLandingItemStyle? = null
 ) : Parcelable {
@@ -62,7 +62,7 @@ data class SubText(
 
 @Parcelize
 data class MobileLandingItemStyle(
-    @SerializedName("color") val color: String?,
+    @SerializedName("color") val color: String? = null,
     @SerializedName("weight") val fontWegiht: FontWeight? = FontWeight.REGULAR,
     @SerializedName("alignment") val textAlignment: TextAlignment = TextAlignment.START
 ) : Parcelable {

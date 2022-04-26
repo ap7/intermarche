@@ -18,6 +18,7 @@ import com.intermarche.moninter.ui.mobileLanding.setSubTextAndReplace
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
@@ -93,7 +94,8 @@ class StickersManualHeaderViewModel(item: MobileLandingItem) : AutobindedViewMod
 }
 
 class StickersManualParagraphViewModel(
-    val item: MobileLandingItem
+    val item: MobileLandingItem,
+    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) :
     AutobindedViewModel {
     override val layout = R.layout.stickers_manual_item_paragraph
@@ -104,7 +106,7 @@ class StickersManualParagraphViewModel(
 
     init {
         coroutineScope.launch {
-            val textFormatted = item.setSubTextAndReplace()
+            val textFormatted = item.setSubTextAndReplace(backgroundDispatcher)
             text.set(
                 addPrefix(textFormatted)
             )

@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.mobileLanding.MobileLandingItemStyle
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.toColor
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
@@ -26,6 +27,7 @@ class MobileLandingItemViewHolder(
     private val onTileClicked: ((MobileLandingItem) -> Unit)? = null,
     override val layout: Int = R.layout.mobile_landing_header_tile,
     override val variable: Int = BR.model,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : AutobindedViewModel {
 
     val imageUrl = BuildConfig.CDN_URL + item.value
@@ -38,12 +40,16 @@ class MobileLandingItemViewHolder(
     }
 
     private val coroutineScope = CoroutineScope(Dispatchers.Main)
-
     val text: ObservableString = ObservableString("")
 
     init {
         coroutineScope.launch {
-            text.set(item.setSubTextAndReplace())
+            val fontWeight = item.style?.fontWegiht
+            text.set(
+                if (fontWeight != null)
+                    "<${fontWeight.htmlTag}>${item.setSubTextAndReplace(backgroundDispatcher)}</${fontWeight.htmlTag}>"
+                else item.setSubTextAndReplace(backgroundDispatcher)
+            )
         }
     }
 
@@ -61,8 +67,8 @@ data class MobileLandingDividerItemViewHolder(
     val color = item.style?.color?.toColor(defaultColor = R.color.grey200)
 }
 
-suspend fun MobileLandingItem.setSubTextAndReplace(): String {
-    return withContext(Dispatchers.IO) {
+suspend fun MobileLandingItem.setSubTextAndReplace(backgroundDispatcher: CoroutineDispatcher): String {
+    return withContext(backgroundDispatcher) {
         var text = this@setSubTextAndReplace.value
         this@setSubTextAndReplace.subTexts?.forEach {
             val textColor = it.style.color

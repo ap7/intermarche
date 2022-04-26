@@ -19,7 +19,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:fontFamily="@font/opensans_bold"
-            android:text="@{model.text}"
+            textHtml="@{model.text}"
             android:textColor="@{model.textColor}"
             android:textSize="13sp"
             app:layout_constraintLeft_toLeftOf="parent"

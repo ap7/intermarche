@@ -136,18 +136,18 @@ data class OriginInfo(val originInfoKeys: ORIGIN_INFO_KEY, val value: String) : 
 @Parcelize
 class OriginInfosProductType(val infos: List<OriginInfo>) : Parcelable
 
-enum class ORIGIN_INFO_KEY(val isHighlighted: Boolean) {
-    FISHING_ZONE(isHighlighted = true),
-    FISHING_SUB_ZONE(isHighlighted = false),
-    ORIGIN(isHighlighted = true),
-    CATEGORY(isHighlighted = false),
-    CALIBRE(isHighlighted = false),
+enum class ORIGIN_INFO_KEY(val isHighlighted: Boolean, val isMandatory: Boolean = false) {
+    FISHING_ZONE(isHighlighted = true, true),
+    FISHING_SUB_ZONE(isHighlighted = false, true),
+    ORIGIN(isHighlighted = true, true),
+    CATEGORY(isHighlighted = false, true),
+    CALIBRE(isHighlighted = false, true),
     TREATMENT(isHighlighted = false),
-    VARIETY(isHighlighted = false),
-    KILLED_AT(isHighlighted = true),
-    BORN_AT(isHighlighted = false),
+    VARIETY(isHighlighted = false, true),
+    KILLED_AT(isHighlighted = true, true),
+    BORN_AT(isHighlighted = false, true),
     SPECIE(isHighlighted = false),
-    RAISED_AT(isHighlighted = false)
+    RAISED_AT(isHighlighted = false, true)
 }
 
 @Parcelize

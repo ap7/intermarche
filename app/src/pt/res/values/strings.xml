@@ -38,6 +38,7 @@
     <string name="understood">Percebi</string>
     <string name="send">T_Envoyer</string>
     <string name="optional">T_Facultatif</string>
+    <string name="not_disclosed">T_Non communiqué</string>
 
 
   <string name="error_ws">Ocorreu um erro</string>

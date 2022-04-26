@@ -57,6 +57,7 @@ class CustomOffersActivity :
     }
 
     private val listenerTracking: (action: CustomOffersTracking) -> Unit = {
+        viewModel.storeLastScreenView(it.key)
         tagManager.tagScreenView(it.key)
         if (viewModel.canTagOffersCount()) {
             tagManager.sendOffersCount(viewModel.maxOffers.toString())
@@ -90,6 +91,13 @@ class CustomOffersActivity :
         }
         viewModel.favouriteWordingFeedback.observe(this) {
             displaySnackbar(getString(it))
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.lastScreenView?.let {
+            tagManager.tagScreenView(it)
         }
     }
 

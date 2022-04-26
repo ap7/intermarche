@@ -56,6 +56,7 @@ class CustomOffersViewModel(
     private val rawOffers = ArrayList<CustomOffer>()
 
     val trackingScreen = MutableLiveData<CustomOffersTracking>()
+    var lastScreenView: String? = null
     val trackingInteraction = MutableLiveData<CustomOffersTrackingInteraction>()
     val favouriteWordingFeedback = MutableLiveData<Int>()
 
@@ -157,6 +158,10 @@ class CustomOffersViewModel(
         } else {
             false
         }
+    }
+
+    fun storeLastScreenView(key: String) {
+        lastScreenView = key
     }
 }
 

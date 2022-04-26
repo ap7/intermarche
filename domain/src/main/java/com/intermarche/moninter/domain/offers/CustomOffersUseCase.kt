@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.offers
 
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -11,7 +12,8 @@ import timber.log.Timber
 class CustomOffersUseCase(
     private val repo: CustomOffersRepository,
     private val userProfile: UserProfile,
-    private val storesManager: UserStoresManager
+    private val storesManager: UserStoresManager,
+    private val scoreLevelsRepository: ScoreLevelsRepository
 ) {
 
     suspend fun getCustomOffers(userId: String, cardId: String): Result<CustomOfferResponse> {
@@ -33,7 +35,8 @@ class CustomOffersUseCase(
 
     suspend fun getCustomOfferProducts(offerId: String): Result<List<Product>> {
         return try {
-            repo.getCustomOfferProducts(offerId, storesManager.getStoreOrError().await().id)
+            val scores = scoreLevelsRepository.getScoreLevels().await() ?: emptyList()
+            repo.getCustomOfferProducts(offerId, storesManager.getStoreOrError().await().id, scores)
         } catch (exception: StoreStatusException) {
             Result.failure(exception)
         }

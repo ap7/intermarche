@@ -6,9 +6,9 @@ import com.intermarche.moninter.domain.offers.CustomOffer
 import com.intermarche.moninter.domain.offers.CustomOfferResponse
 import com.intermarche.moninter.domain.offers.CustomOffersRepository
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.ScoreLevel
 
-class CustomOffersRepositoryImpl(private val api: CustomOffersApi) :
-    CustomOffersRepository {
+class CustomOffersRepositoryImpl(private val api: CustomOffersApi) : CustomOffersRepository {
 
     @SuppressWarnings("TooGenericExceptionCaught")
     override suspend fun getCustomOffers(
@@ -26,7 +26,8 @@ class CustomOffersRepositoryImpl(private val api: CustomOffersApi) :
 
     override suspend fun getCustomOfferProducts(
         offerId: String,
-        storeId: String
+        storeId: String,
+        scoreLevels: List<ScoreLevel>
     ): Result<List<Product>> =
         executeSafeApiResponse {
             api.getCustomOfferProducts(
@@ -35,7 +36,7 @@ class CustomOffersRepositoryImpl(private val api: CustomOffersApi) :
             )
         }.mapCatching { response ->
             response.products.map { product ->
-                product.toProduct()
+                product.toProduct(scoreLevels)
             }
         }
 

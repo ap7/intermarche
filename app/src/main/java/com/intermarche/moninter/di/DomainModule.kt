@@ -892,8 +892,9 @@ class DomainModule {
     fun provideCustomOffersUseCase(
         repo: CustomOffersRepository,
         userProfile: UserProfile,
-        storesManager: UserStoresManager
-    ) = CustomOffersUseCase(repo, userProfile, storesManager)
+        storesManager: UserStoresManager,
+        scoreLevelsRepository: ScoreLevelsRepository
+    ) = CustomOffersUseCase(repo, userProfile, storesManager, scoreLevelsRepository)
 
     @Provides
     @Singleton

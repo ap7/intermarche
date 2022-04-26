@@ -9,6 +9,7 @@ import android.view.MenuItem
 import android.view.View
 import android.view.View.VISIBLE
 import android.view.ViewGroup
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
@@ -29,6 +30,7 @@ import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SCAN_DEEPLINK
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SEARCH
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -177,6 +179,10 @@ class ProductDetailsActivity :
         }
         if (intent.hasExtra(CUSTOM_OFFER)) {
             customOffer = intent.getParcelableExtra(CUSTOM_OFFER)
+            displaySnackbar(
+                R.string.advantages_custom_offer_startup_message,
+                Snackbar.LENGTH_LONG
+            )
         }
         product = intent.getParcelableExtra(EXTRA_PRODUCT) ?: return finish()
         contentSquareScreenName = product.getScoreInnit()?.let {

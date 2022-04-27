@@ -29,7 +29,7 @@
 <!-- For more emoji, check there -> https://gist.github.com/rxaviers/7360908 !-->
 ## 🧩 Jira issue, ECITM
 <!-- Replace XXX by your jira issue 🤩 -->
-#### https://mousquetaires.atlassian.net/browse/ECITM-XXXX
+#### https://mousquetaires.atlassian.net/browse/XXXX
 
 ### 💚 How have you tested it ?
 ```
@@ -55,8 +55,3 @@ Probably none
 
 
 -----
-## :control_knobs: Code review check list
-
-- [ ] :sparkles: Functional test.
-- [ ] :robot: Unit test`./gradlew test`.
-- [ ] :pill:  detekt pass `./gradlew detekt`.

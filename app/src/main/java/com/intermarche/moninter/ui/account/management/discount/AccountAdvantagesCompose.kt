@@ -78,7 +78,16 @@ fun AccountAdvantagesCompose(
                 .background(blueGrey)
         ) {
             item(span = { GridItemSpan(VerticalGridMaxRow) }) {
-                LoyaltyAmount(status, loyaltyInfo, listenerFidelity)
+                if (status != LoyaltyStatus.Pro) {
+                    LoyaltyAmount(status, loyaltyInfo, listenerFidelity)
+                } else {
+                    Spacer(
+                        modifier = Modifier
+                            .height(20.dp)
+                            .fillMaxWidth()
+                            .background(white)
+                    )
+                }
             }
             item(span = { GridItemSpan(VerticalGridMaxRow) }) {
                 VoucherAmount(voucherInfos)

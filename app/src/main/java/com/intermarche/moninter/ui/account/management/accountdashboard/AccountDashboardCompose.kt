@@ -475,7 +475,7 @@ fun DashboardEntryCompose(
                             id = entryState.accountDashboardEntry.defaultDescRes
                         ),
                         fontFamily = opensansFont,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = entryState.accountDashboardEntry.defaultDescResStyle,
                         color = ItmColors.grey700
                     )
                     is DashBoardEntryState.SUCCESS -> {

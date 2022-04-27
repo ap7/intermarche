@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.management
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.OnLifecycleEvent
@@ -240,7 +241,8 @@ class AccountConnectedNewViewModel(
         val descRes: Int,
         val defaultValueRes: Int,
         val color: Color,
-        val action: AccountDashboardActions
+        val action: AccountDashboardActions,
+        val defaultDescResStyle: FontWeight = FontWeight.Bold
     ) {
         ORDERS(
             iconRes = R.drawable.ic_account_orders_entry,
@@ -267,7 +269,8 @@ class AccountConnectedNewViewModel(
             descRes = R.string.account_dashboard_entry_loyalty_desc,
             defaultValueRes = R.string.account_dashboard_default_value_empty,
             color = ItmColors.conifer500,
-            action = AccountDashboardActions.GoToLoyalty
+            action = AccountDashboardActions.GoToLoyalty,
+            defaultDescResStyle = FontWeight.Normal
         ),
         SMARTCONSO(
             iconRes = R.drawable.ic_account_conso_entry,

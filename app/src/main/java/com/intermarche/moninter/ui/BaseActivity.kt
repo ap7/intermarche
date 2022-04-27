@@ -1049,6 +1049,7 @@ abstract class BaseActivity(
     fun openEmailsApps() {
         val intent = Intent(Intent.ACTION_MAIN)
         intent.addCategory(Intent.CATEGORY_APP_EMAIL)
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         startActivity(Intent.createChooser(intent, getString(string.chose_email_client)))
     }
 

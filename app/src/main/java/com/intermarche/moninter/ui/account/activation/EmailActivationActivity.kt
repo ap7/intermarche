@@ -27,6 +27,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.launchSignInFragment
 import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.showAutoFillConfirmation
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
@@ -85,6 +86,7 @@ class EmailActivationActivity :
                     setOnClickListener(showEmailClients)
                 }
                 stateName = SCREEN_EVENT_CONFIRMATION
+                showAutoFillConfirmation()
             }
 
             is SecondStep -> {
@@ -173,6 +175,7 @@ class EmailActivationActivity :
     }
     private val showEmailClients = OnClickListener {
         openEmailsApps()
+        onBackPressed()
     }
 
     private val retryActivation = OnClickListener {

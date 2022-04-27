@@ -12,12 +12,14 @@ import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.net.ConnectivityManager
 import android.net.Uri
+import android.os.Build
 import android.provider.CalendarContract
 import android.text.Spannable
 import android.util.DisplayMetrics
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.autofill.AutofillManager
 import android.view.inputmethod.InputMethodManager
 import android.webkit.WebSettings
 import android.widget.Toast
@@ -337,4 +339,14 @@ fun Context.getFlutterEngine(): FlutterEngine? {
         cacheFlutterEngine()
     }
     return flutterEngineCache.get(MonInterApplication.PROSPECTUS_ENGINE)
+}
+
+fun Context.showAutoFillConfirmation() {
+    kotlin.runCatching {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val autofillManager: AutofillManager? =
+                getSystemService(AutofillManager::class.java)
+            autofillManager?.takeIf { it.isAutofillSupported && it.isEnabled }?.commit()
+        }
+    }
 }

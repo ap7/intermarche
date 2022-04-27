@@ -3,16 +3,40 @@ package com.intermarche.moninter.ui.shared.views.form
 import android.content.Context
 import android.util.AttributeSet
 import android.view.View
+import androidx.core.content.withStyledAttributes
 import androidx.core.widget.doOnTextChanged
 import com.google.android.material.textfield.TextInputLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.views.form.Field.RequiredField
 import com.intermarche.moninter.utils.Either
-import com.intermarche.moninter.utils.use
 import com.intermarche.moninter.utils.wording
 
-class FormTextInputLayout(context: Context, attrs: AttributeSet? = null) :
-    TextInputLayout(context, attrs), FormInputValidator {
+class FormTextInputLayout : TextInputLayout, FormInputValidator {
+
+    constructor(context: Context) : super(context)
+    constructor(
+        context: Context,
+        attrs: AttributeSet?,
+        defStyleAttr: Int
+    ) : super(context, attrs, defStyleAttr)
+
+    constructor(context: Context, attrs: AttributeSet?) : super(context, attrs) {
+        context.withStyledAttributes(attrs, R.styleable.TextInputLayout) {
+            val errorTextAppearance =
+                getResourceId(R.styleable.TextInputLayout_errorTextAppearance, 0)
+            if (errorTextAppearance == 0) {
+                setErrorTextAppearance(R.style.AppTheme_TextAppearance_Warning)
+            }
+        }
+        context.withStyledAttributes(attrs, R.styleable.TextInputLayout) {
+            isRequired = getBoolean(R.styleable.FormTextInputLayout_isRequired, false)
+            addStarSuffix =
+                isRequired && getBoolean(
+                R.styleable.FormTextInputLayout_hasStarSuffix,
+                isRequired
+            )
+        }
+    }
 
     private var isRequired: Boolean = false
 
@@ -23,21 +47,6 @@ class FormTextInputLayout(context: Context, attrs: AttributeSet? = null) :
 
     override val view: View
         get() = this
-
-    init {
-        context.obtainStyledAttributes(attrs, R.styleable.TextInputLayout, 0, 0).use {
-            val errorTextAppearance =
-                getResourceId(R.styleable.TextInputLayout_errorTextAppearance, 0)
-            if (errorTextAppearance == 0) {
-                setErrorTextAppearance(R.style.AppTheme_TextAppearance_Warning)
-            }
-        }
-        context.obtainStyledAttributes(attrs, R.styleable.FormTextInputLayout, 0, 0).use {
-            isRequired = getBoolean(R.styleable.FormTextInputLayout_isRequired, false)
-            addStarSuffix =
-                isRequired && getBoolean(R.styleable.FormTextInputLayout_hasStarSuffix, isRequired)
-        }
-    }
 
     override fun validate(checkIfEmpty: Boolean, hideErrorIfEmpty: Boolean): Boolean {
         val isEmpty = isEmpty()

@@ -3,9 +3,11 @@ package com.intermarche.moninter.ui.shared.views
 import android.app.DatePickerDialog
 import android.app.DatePickerDialog.OnDateSetListener
 import android.content.Context
+import android.os.Build
 import android.util.AttributeSet
 import android.view.View
 import android.view.View.OnClickListener
+import android.view.autofill.AutofillValue
 import android.widget.DatePicker
 import androidx.annotation.AttrRes
 import androidx.databinding.BindingAdapter
@@ -23,10 +25,12 @@ import com.intermarche.moninter.ui.shared.views.form.FormInputValidator
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.Either
+import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.setDrawableRight
 import com.intermarche.moninter.utils.toEpochMilli
 import kotlinx.android.synthetic.main.view_date_picker.view.*
+import org.threeten.bp.Instant
 import org.threeten.bp.LocalDate
 
 @BindingMethods(
@@ -179,6 +183,30 @@ class DateInputView @JvmOverloads constructor(
 
     override val view: View
         get() = this
+
+    override fun getAutofillType(): Int = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        View.AUTOFILL_TYPE_DATE
+    } else {
+        0
+    }
+
+    override fun getAutofillValue() = date?.let {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            AutofillValue.forDate(it.toEpochMilli())
+        } else {
+            null
+        }
+    }
+
+    override fun autofill(value: AutofillValue) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && value.isDate) {
+            kotlin.runCatching {
+                date = Instant.ofEpochMilli(value.dateValue)
+                    .atZone(ZONE_ID_PARIS)
+                    .toLocalDate()
+            }
+        }
+    }
 }
 
 @BindingAdapter("dateAttrChanged")

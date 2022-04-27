@@ -82,6 +82,8 @@
                 style="@style/AppTheme.TextAppearance.EditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:autofillHints="phoneNational,phone"
+                android:importantForAutofill="auto"
                 android:hint="@string/signup_identity_part_field_phone"
                 android:imeOptions="actionNext"
                 android:inputType="phone"

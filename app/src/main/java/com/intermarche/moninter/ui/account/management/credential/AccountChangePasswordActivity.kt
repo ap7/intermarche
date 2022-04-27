@@ -30,6 +30,7 @@ import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.setImeOption
+import com.intermarche.moninter.utils.showAutoFillConfirmation
 import com.intermarche.moninter.utils.wording
 import javax.inject.Inject
 
@@ -183,6 +184,8 @@ class AccountChangePasswordActivity :
                         message = R.string.account_credentials_password_success,
                         duration = Snackbar.LENGTH_LONG
                     )
+                    setResult(Activity.RESULT_OK)
+                    showAutoFillConfirmation()
                 }.onFailure { throwable ->
                     tagPasswordChangeStatus(false)
                     showAlertDialog {

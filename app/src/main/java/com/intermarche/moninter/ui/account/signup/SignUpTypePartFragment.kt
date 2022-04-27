@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.signup
 
+import android.app.Activity
 import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -41,6 +42,7 @@ class SignUpTypePartFragment : FullFormFragment() {
                 eventLabel = getString(R.string.event_label_succes)
             )
         }
+        activity?.setResult(Activity.RESULT_OK)
         requireActivity().goTo(
             EmailActivationActivity.createFirstStepIntent(
                 requireActivity(),

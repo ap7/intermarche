@@ -285,6 +285,7 @@ dependencies {
     implementation "androidx.lifecycle:lifecycle-runtime-ktx:$androidx_lifecycle_version"
     implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:$androidx_lifecycle_viewmodel_ktx_version"
     implementation "androidx.room:room-rxjava2:$androidx_room_version"
+    implementation "androidx.autofill:autofill:$androidx_autofill_version"
     implementation "com.airbnb.android:lottie:$lottie_version"
     // Unused ?implementation "com.android.installreferrer:installreferrer:$installreferer_version"
     implementation "com.dynatrace.agent:agent-android:$dynatrace_version@aar"

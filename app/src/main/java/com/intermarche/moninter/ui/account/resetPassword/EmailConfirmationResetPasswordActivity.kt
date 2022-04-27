@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.resetPassword
 
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -27,6 +28,7 @@ class EmailConfirmationResetPasswordActivity :
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
+        setResult(Activity.RESULT_OK)
         findViewById<TextView>(R.id.body).text = getString(
             R.string.email_rest_password_succes,
             intent.getStringExtra(EMAIL_EXTRA_KEY)

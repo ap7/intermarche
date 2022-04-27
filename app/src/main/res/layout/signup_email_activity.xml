@@ -119,6 +119,8 @@
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/signup_email"
                         style="@style/AppTheme.TextAppearance.EditText"
+                        android:autofillHints="newUsername,emailAddress"
+                        android:importantForAutofill="auto"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:imeOptions="actionDone"
@@ -156,6 +158,8 @@
                             style="@style/AppTheme.TextAppearance.EditText"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:autofillHints="newPassword"
+                            android:importantForAutofill="auto"
                             android:imeOptions="actionDone"
                             android:inputType="textPassword" />
 

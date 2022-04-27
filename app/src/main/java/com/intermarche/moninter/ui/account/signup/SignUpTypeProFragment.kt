@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.signup
 
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.location.Address
@@ -36,6 +37,7 @@ class SignUpTypeProFragment :
     }
 
     private fun onSuccessValidation() {
+        activity?.setResult(Activity.RESULT_OK)
         requireActivity().finish()
         goTo(
             EmailActivationActivity.createFirstStepIntent(

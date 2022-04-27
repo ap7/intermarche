@@ -53,7 +53,7 @@
                 android:layout_height="wrap_content"
                 android:autofillHints="phone"
                 android:hint="@string/account_prefs_cellphone_hint"
-                android:importantForAutofill="yes"
+                android:importantForAutofill="auto"
                 android:inputType="phone"
                 android:text="@={model.cellphone}" />
 

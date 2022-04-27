@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.loyalty
 
+import android.app.Activity
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
@@ -286,6 +287,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
         compositeDisposable.clear()
         if (viewModel.flowType.withAccountCreation) {
             val isLsCardFlow = viewModel.flowType is LS_CARD_FLOW
+            setResult(Activity.RESULT_OK)
             goTo(
                 EmailActivationActivity.createFirstStepIntent(
                     this,

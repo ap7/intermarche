@@ -22,13 +22,13 @@ class ItmUserSession(
     }
 
     override fun signOut() {
-        authStateManager.removeAuthState()
         onlinePreferences.apply {
             removeAccount()
             removeAuthProfile()
             removeLoyaltyStore()
             removeStockChanged()
         }
+        authStateManager.removeAuthState()
         userCacheService.dropUserCache()
         newsletterOptionsStorage.localOptions = null
         shoppingCartSyncer.clearData().subscribe({}, {

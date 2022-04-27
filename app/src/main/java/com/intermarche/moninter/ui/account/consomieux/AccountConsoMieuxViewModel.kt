@@ -48,10 +48,10 @@ class AccountConsoMieuxViewModel(private val userProfile: UserProfile) : ViewMod
     }
 }
 
-enum class ConsoMieuxRedirection {
-    PREFERENCES,
-    SAVINGS,
-    SPENDABLE,
-    PRODUCTS,
+enum class ConsoMieuxRedirection(val eventName: String = "") {
+    PREFERENCES("consomieux::mes_preferences_alimentaires"),
+    SAVINGS("consomieux::mes_euros_economises"),
+    SPENDABLE("consomieux::mes_euros_a_depenser"),
+    PRODUCTS("consomieux::mes_preferences_alimentaires"),
     LOYALTY,
 }

@@ -48,6 +48,10 @@ class AccountConsoMieuxActivity :
             this,
             Observer {
                 it?.let { redirection ->
+                    tagManager.tagEvent(
+                        appellant = getString(R.string.interaction_sous_rubrique_mon_compte),
+                        eventLabel = redirection.eventName
+                    )
                     when (redirection) {
                         ConsoMieuxRedirection.PREFERENCES -> startActivity(
                             SmartConsoPrefencesRecapActivity.createIntent(this)

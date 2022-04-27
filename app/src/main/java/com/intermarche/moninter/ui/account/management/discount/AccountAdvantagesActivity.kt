@@ -71,6 +71,10 @@ class AccountAdvantagesActivity :
     }
 
     private val listenerFidelity: (FidelityActions) -> Unit = {
+        tagManager.tagEvent(
+            appellant = getString(R.string.interaction_sous_rubrique_mon_compte),
+            eventLabel = it.eventLabel
+        )
         if (it is FidelityActions.SeeFidelityAdvantagesLink) {
             openCustomTab(urlEnvConfig.loyaltyAdvantagesUrl)
         } else {
@@ -129,7 +133,7 @@ class AccountAdvantagesActivity :
     }
 }
 
-sealed class FidelityActions {
+sealed class FidelityActions(val eventLabel: String = "") {
 
     abstract fun action(activity: Activity)
 
@@ -154,13 +158,13 @@ sealed class FidelityActions {
         }
     }
 
-    object StickersLink : FidelityActions() {
+    object StickersLink : FidelityActions("mes_avantages::mes_vignettes") {
         override fun action(activity: Activity) {
             activity.goTo(StickersActivity.createIntent(activity))
         }
     }
 
-    object VouchersLink : FidelityActions() {
+    object VouchersLink : FidelityActions("mes_avantages::mes_bons_d_achat") {
         override fun action(activity: Activity) {
             activity.goTo(
                 AccountDiscountsActivityLegacy.createIntent(
@@ -171,7 +175,7 @@ sealed class FidelityActions {
         }
     }
 
-    object DiscountLink : FidelityActions() {
+    object DiscountLink : FidelityActions("mes_avantages::mes_codes_de_reduction") {
         override fun action(activity: Activity) {
             activity.goTo(
                 AccountDiscountsActivityLegacy.createIntent(
@@ -182,7 +186,7 @@ sealed class FidelityActions {
         }
     }
 
-    object CustomOffersLink : FidelityActions() {
+    object CustomOffersLink : FidelityActions("mes_avantages::mes_offres_personnalisees") {
         override fun action(activity: Activity) {
             if (FeatureFlippingConfig.isOffresPersonnaliseesEnabled()) {
                 activity.goTo(CustomOffersActivity.createIntent(activity))
@@ -198,7 +202,7 @@ sealed class FidelityActions {
         }
     }
 
-    object SeeCommunityLowBudgetLink : FidelityActions() {
+    object SeeCommunityLowBudgetLink : FidelityActions("mes_avantages::l_avantage_petits_budgets") {
         override fun action(activity: Activity) {
             activity.openCustomTab(Uri.parse(activity.getString(R.string.loyalty_low_budget_url)))
         }

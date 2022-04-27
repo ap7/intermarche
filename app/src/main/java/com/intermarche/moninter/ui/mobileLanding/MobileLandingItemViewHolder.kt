@@ -1,6 +1,8 @@
 package com.intermarche.moninter.ui.mobileLanding
 
+import android.content.Context
 import android.graphics.Color
+import android.graphics.Typeface
 import android.view.Gravity
 import android.widget.TextView
 import androidx.databinding.BindingAdapter
@@ -14,6 +16,7 @@ import com.intermarche.moninter.domain.mobileLanding.MobileLandingItemStyle
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.toColor
+import com.intermarche.moninter.utils.FontProvider
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -44,12 +47,42 @@ class MobileLandingItemViewHolder(
 
     init {
         coroutineScope.launch {
-            val fontWeight = item.style?.fontWegiht
             text.set(
-                if (fontWeight != null)
-                    "<${fontWeight.htmlTag}>${item.setSubTextAndReplace(backgroundDispatcher)}</${fontWeight.htmlTag}>"
-                else item.setSubTextAndReplace(backgroundDispatcher)
+                item.setSubTextAndReplace(backgroundDispatcher)
             )
+        }
+    }
+
+    fun getFontFamily(context: Context): Typeface? {
+        return if (item.type == MobileLandingItem.Type.HEADER || item.type ==
+            MobileLandingItem.Type.HEADER_TITLE
+        ) FontProvider.getFont(
+            context,
+            FontProvider.FontType.OPENSANS,
+            Typeface.BOLD
+        ) else {
+            when (item.style?.fontWegiht) {
+                MobileLandingItemStyle.FontWeight.BOLD -> FontProvider.getFont(
+                    context,
+                    FontProvider.FontType.OPENSANS,
+                    Typeface.BOLD
+                )
+                MobileLandingItemStyle.FontWeight.REGULAR -> FontProvider.getFont(
+                    context,
+                    FontProvider.FontType.OPENSANS,
+                    Typeface.NORMAL
+                )
+                MobileLandingItemStyle.FontWeight.ITALIC -> FontProvider.getFont(
+                    context,
+                    FontProvider.FontType.OPENSANS,
+                    Typeface.ITALIC
+                )
+                else -> FontProvider.getFont(
+                    context,
+                    FontProvider.FontType.OPENSANS,
+                    Typeface.NORMAL
+                )
+            }
         }
     }
 

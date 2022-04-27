@@ -18,10 +18,10 @@
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/opensans_regular"
+            typeFace="@{model.getFontFamily(context)}"
             textHtml="@{model.text}"
             textAlignmentMobileLanding="@{model.item}"
-            android:textColor="@color/grey700"
+            android:textColor="@color/text_black"
             android:textSize="13sp"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"

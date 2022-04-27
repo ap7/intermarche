@@ -383,6 +383,13 @@ fun setTextViewBackgroundColor(view: TextView, colorCode: Int) {
     view.setBackgroundColor(colorCode)
 }
 
+@BindingAdapter("typeFace")
+fun setTextViewTypeFace(textView: TextView, typeface: Typeface?) {
+    typeface?.let {
+        textView.typeface = it
+    }
+}
+
 abstract class TextViewLinkHandler : LinkMovementMethod() {
     override fun onTouchEvent(widget: TextView, buffer: Spannable, event: MotionEvent): Boolean {
         if (event.action != MotionEvent.ACTION_UP) return super.onTouchEvent(widget, buffer, event)

@@ -18,58 +18,10 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class MobileLandingItemViewHolderTest {
 
-    private fun buildTextItemWithFontWeight(fontWeight: MobileLandingItemStyle.FontWeight) =
-        MobileLandingItem(
-            value = "test",
-            type = MobileLandingItem.Type.PARAGRAPH,
-
-            style = MobileLandingItemStyle(fontWegiht = fontWeight)
-
-        )
-
     @ExperimentalCoroutinesApi
     @Before
     fun setup() {
         Dispatchers.setMain(StandardTestDispatcher())
-    }
-
-    @ExperimentalCoroutinesApi
-    @Test
-    fun should_set_bold_font_to_text() {
-        runTest {
-            val mobileLandingItemViewHolder = MobileLandingItemViewHolder(
-                item = buildTextItemWithFontWeight(MobileLandingItemStyle.FontWeight.BOLD),
-                backgroundDispatcher = StandardTestDispatcher()
-            )
-            delay(100)
-            Truth.assertThat(mobileLandingItemViewHolder.text.get()).isEqualTo("<b>test</b>")
-        }
-    }
-
-    @ExperimentalCoroutinesApi
-    @Test
-    fun should_set_italic_font_to_text() {
-        runTest {
-            val mobileLandingItemViewHolder = MobileLandingItemViewHolder(
-                item = buildTextItemWithFontWeight(MobileLandingItemStyle.FontWeight.ITALIC),
-                backgroundDispatcher = StandardTestDispatcher()
-            )
-            delay(100)
-            Truth.assertThat(mobileLandingItemViewHolder.text.get()).isEqualTo("<i>test</i>")
-        }
-    }
-
-    @ExperimentalCoroutinesApi
-    @Test
-    fun should_set_underline_font_to_text() {
-        runTest {
-            val mobileLandingItemViewHolder = MobileLandingItemViewHolder(
-                item = buildTextItemWithFontWeight(MobileLandingItemStyle.FontWeight.UnderLine),
-                backgroundDispatcher = StandardTestDispatcher()
-            )
-            delay(100)
-            Truth.assertThat(mobileLandingItemViewHolder.text.get()).isEqualTo("<u>test</u>")
-        }
     }
 
     @ExperimentalCoroutinesApi

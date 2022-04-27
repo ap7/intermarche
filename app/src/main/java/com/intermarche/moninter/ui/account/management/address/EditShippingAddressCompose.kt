@@ -14,6 +14,7 @@ import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.Divider
 import androidx.compose.material.Scaffold
 import androidx.compose.material.SnackbarDuration
 import androidx.compose.material.rememberScaffoldState
@@ -88,7 +89,8 @@ fun EditShippingAddressCompose(
                 suggestions = suggestions,
                 onChangeInput = onAddressChanged,
                 onSelectSuggestion = onSelectSuggestion,
-                onClickBack = onClickCloseSuggestions
+                onClickBack = onClickCloseSuggestions,
+                isLoading = isLoadingSuggestions
             )
         } else Scaffold(
             scaffoldState = scaffoldState,
@@ -119,12 +121,13 @@ fun EditShippingAddressCompose(
 
                 ItmOutlinedTextField(
                     value = address,
-                    onValueChange = {},
+                    onValueChange = { onClickAddressInput() },
                     onClick = onClickAddressInput,
                     label = R.string.account_address_edit_full_address,
                     isError = addressMainErrorMessage != null,
                     errorMessage = addressMainErrorMessage,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    imeAction = ImeAction.Next
                 )
 
                 AutoCompleteOutlinedTextField(
@@ -132,7 +135,8 @@ fun EditShippingAddressCompose(
                     suggestions = supplements,
                     value = supplement ?: "",
                     onValueChange = onSelectSupplement,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    imeAction = ImeAction.Done
                 )
 
                 ItmOutlinedTextField(
@@ -184,7 +188,8 @@ fun EditShippingAddressCompose(
                     label = R.string.account_address_edit_comment_legacy,
                     maxChars = commentMaxLength,
                     helpText = R.string.optional,
-                    imeAction = ImeAction.None,
+                    imeAction = ImeAction.Done,
+                    singleLine = true,
                     modifier = Modifier
                         .fillMaxWidth()
                         .bringIntoViewRequester(bringCommentIntoViewRequester)
@@ -234,6 +239,7 @@ fun EditShippingAddressCompose(
 fun SearchScreen(
     input: String,
     suggestions: List<AddressAutoComplete>,
+    isLoading: Boolean,
     onChangeInput: (String) -> Unit,
     onSelectSuggestion: (AddressAutoComplete) -> Unit,
     onClickBack: () -> Unit
@@ -247,26 +253,42 @@ fun SearchScreen(
             value = input,
             onValueChange = onChangeInput,
             hint = R.string.account_address_edit_full_address,
-            focusRequester = focusRequester
+            focusRequester = focusRequester,
+            isLoading = isLoading && suggestions.isNotEmpty()
         )
         LaunchedEffect(Unit) {
             if (input.isEmpty()) {
                 focusRequester.requestFocus()
             }
         }
-        if (suggestions.isEmpty()) Loader()
-        else LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-        ) {
-            items(suggestions) { suggestion ->
-                TextContentSR(
-                    label = suggestion.asTwoLines(),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp)
-                        .clickable { onSelectSuggestion(suggestion) }
-                )
+        when {
+            input.isEmpty() -> {}
+            suggestions.isEmpty() && isLoading -> Loader()
+            else -> LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+            ) {
+                items(suggestions) { suggestion ->
+                    TextContentSR(
+                        label = suggestion.asTwoLines(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp)
+                            .clickable { onSelectSuggestion(suggestion) }
+                    )
+                }
+                item {
+                    Divider(
+                        color = ItmColors.grey200,
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
+                    )
+                    TextContentSR(
+                        R.string.account_address_edit_no_address,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp)
+                    )
+                }
             }
         }
     }
@@ -319,7 +341,8 @@ private fun FlatFields(
             onValueChange = onChangeDigiCode,
             label = R.string.account_address_edit_digicode,
             helpText = R.string.optional,
-            imeAction = ImeAction.Next,
+            imeAction = ImeAction.Done,
+            singleLine = true,
             modifier = Modifier
                 .weight(1f)
                 .onFocusEvent {

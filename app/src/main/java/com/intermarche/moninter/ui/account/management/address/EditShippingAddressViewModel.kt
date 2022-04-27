@@ -121,12 +121,22 @@ class EditShippingAddressViewModel(
     private val addressInputFlow = MutableSharedFlow<String>()
     init {
         viewModelScope.launch(backgroundDispatcher) {
-            editShippingAddressUseCase.autoCompleteAddressFlow(addressInputFlow)
-                .collect(
+            val (suggestionsFlow, isLoadingFlow) = editShippingAddressUseCase
+                .autoCompleteAddressFlow(addressInputFlow)
+
+            launch {
+                isLoadingFlow.collect(
+                    FlowCollector { isLoading -> _state.update { it.copy(isLoadingSuggestions = isLoading) } }
+                )
+            }
+
+            launch {
+                suggestionsFlow.collect(
                     FlowCollector { suggestions ->
                         _state.update { it.copy(suggestions = suggestions) }
                     }
                 )
+            }
         }
     }
 
@@ -147,7 +157,8 @@ class EditShippingAddressViewModel(
         _state.update {
             it.copy(
                 addressInput = input,
-                address = input
+                address = input,
+                selectedAddress = if (it.addressInput != input) null else it.selectedAddress,
             )
         }
 

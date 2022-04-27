@@ -19,6 +19,6 @@ data class AddressAutoComplete(
     val latitude: Double?,
     val checksum: String,
 ) {
-    val line3 get() = "$streetNumber $streetName"
-    fun asTwoLines() = "$streetNumber $streetName\n$postalCode $city"
+    val line3 get() = if (streetNumber.isNotBlank()) "$streetNumber $streetName" else streetName
+    fun asTwoLines() = "$line3\n$postalCode $city"
 }

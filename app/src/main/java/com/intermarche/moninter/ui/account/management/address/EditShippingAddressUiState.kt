@@ -26,6 +26,7 @@ data class EditShippingAddressUiState(
     val comment: String? = null,
     val commentMaxLength: Int = 256,
     val suggestions: List<AddressAutoComplete>? = null,
+    val isLoadingSuggestions: Boolean = false,
     val isMainAddress: Boolean = false,
     val checksum: String? = null,
     val needRectification: Boolean = false,

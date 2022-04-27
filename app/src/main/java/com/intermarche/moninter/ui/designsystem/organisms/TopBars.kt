@@ -2,9 +2,13 @@ package com.intermarche.moninter.ui.designsystem.organisms
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.Icon
 import androidx.compose.material.Text
 import androidx.compose.material.TopAppBar
@@ -38,6 +42,7 @@ fun TopAppBarBack(
 @Composable
 fun TopAppBarBack(
     onBack: () -> Unit,
+    actions: @Composable RowScope.() -> Unit = {},
     content: @Composable () -> Unit
 ) {
     TopAppBar(
@@ -47,9 +52,11 @@ fun TopAppBarBack(
                 painterResource(R.drawable.ic_arrow_back), null,
                 modifier = Modifier
                     .clickable(onClick = onBack)
-                    .padding(16.dp)
+                    .fillMaxHeight()
+                    .padding(horizontal = 12.dp)
             )
         },
+        actions = actions,
         backgroundColor = ItmColors.white
     )
 }
@@ -61,9 +68,29 @@ fun TopAppBarSearch(
     onValueChange: (String) -> Unit,
     hint: Any? = null,
     focusRequester: FocusRequester? = null,
+    isLoading: Boolean = false,
     modifier: Modifier = Modifier
 ) {
-    TopAppBarBack(onBack = onBack) {
+    TopAppBarBack(
+        onBack = onBack,
+        actions = {
+            if (isLoading) {
+                CircularProgressIndicator(
+                    modifier = Modifier.padding(horizontal = 12.dp).size(20.dp),
+                    color = ItmColors.red500,
+                    strokeWidth = 2.dp
+                )
+            } else if (value.isNotEmpty()) {
+                Icon(
+                    painterResource(R.drawable.ic_croix_menu), null,
+                    modifier = Modifier
+                        .clickable(onClick = { onValueChange("") })
+                        .fillMaxHeight()
+                        .padding(horizontal = 12.dp)
+                )
+            }
+        }
+    ) {
         Box {
             BasicTextField(
                 value = value,
@@ -75,7 +102,7 @@ fun TopAppBarSearch(
                     fontFamily = opensansFont,
                     lineHeight = 24.sp
                 ),
-                maxLines = 1,
+                singleLine = true,
                 cursorBrush = SolidColor(ItmColors.red500),
                 keyboardOptions = KeyboardOptions.Default.copy(imeAction = ImeAction.Search),
                 modifier = focusRequester?.let { Modifier.focusRequester(it) } ?: Modifier

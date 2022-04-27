@@ -11,6 +11,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.ImeAction
 import com.intermarche.moninter.ui.designsystem.atoms.ItmOutlinedTextField
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 
@@ -24,6 +25,7 @@ fun AutoCompleteOutlinedTextField(
     label: Any? = null,
     isError: Boolean = false,
     errorMessage: Any? = null,
+    imeAction: ImeAction = ImeAction.Done
 ) {
     var expanded by remember { mutableStateOf(false) }
 
@@ -43,7 +45,9 @@ fun AutoCompleteOutlinedTextField(
             },
             isError = isError,
             errorMessage = errorMessage,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            imeAction = imeAction,
+            singleLine = true
         )
         ExposedDropdownMenu(
             expanded = expanded && suggestions.isNotEmpty(),

@@ -1439,6 +1439,7 @@
     <string name="account_address_edit_label">Libellé de l\'adresse</string>
     <string name="account_address_edit_full_address">Adresse complète</string>
     <string name="account_address_edit_postcode">Code postal</string>
+    <string name="account_address_edit_no_address">Je ne trouve pas mon adresse …</string>
 
     <string name="account_address_edit_main">Adresse</string>
 

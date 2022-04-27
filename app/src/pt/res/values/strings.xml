@@ -1340,8 +1340,10 @@
     <string name="account_address_edit_zipcode">Código postal</string>
     <string name="account_address_edit_full_address">T_Adresse complète</string>
     <string name="account_address_edit_postcode">T_Code postal</string>
+  <string name="account_address_edit_no_address">T_Je ne trouve pas mon adresse …</string>
 
-    <string name="account_addresses_no_delivery_address_title">Ainda não tem morada de entrega</string>
+
+  <string name="account_addresses_no_delivery_address_title">Ainda não tem morada de entrega</string>
     <string name="account_addresses_no_delivery_address_desc">Guarde a sua morada para avançar mais rapidamente após a sua primeira encomenda.</string>
     <string name="account_addresses_no_delivery_add_address">Adicionar uma morada de entrega</string>
     <string name="account_addresses_billing_address">Morada de faturação</string>

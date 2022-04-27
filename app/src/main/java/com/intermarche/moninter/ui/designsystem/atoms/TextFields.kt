@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.OutlinedTextField
 import androidx.compose.material.Text
@@ -17,7 +18,9 @@ import androidx.compose.material.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -29,6 +32,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentSSB
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.utils.toNullableAnnotatedString
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Suppress("ComplexMethod")
 @Composable
 fun ItmOutlinedTextField(
@@ -46,6 +50,8 @@ fun ItmOutlinedTextField(
     trailingIcon: @Composable (() -> Unit)? = null,
     onClick: (() -> Unit)? = null,
     imeAction: ImeAction = ImeAction.Done,
+    singleLine: Boolean = false,
+    maxLines: Int = Int.MAX_VALUE
 ) {
     val colors = TextFieldDefaults.textFieldColors(
         textColor = ItmColors.grey900,
@@ -70,6 +76,8 @@ fun ItmOutlinedTextField(
 
     val counterLabel = maxChars?.let { "${value.length} / $it" }
     val maxCountError = maxChars?.let { value.length > it } ?: false
+
+    val keyboardController = LocalSoftwareKeyboardController.current
 
     val interactionSource = remember { MutableInteractionSource() }
 
@@ -107,6 +115,9 @@ fun ItmOutlinedTextField(
             trailingIcon = trailingIcon,
             interactionSource = interactionSource,
             keyboardOptions = KeyboardOptions.Default.copy(imeAction = imeAction),
+            keyboardActions = KeyboardActions(onDone = { keyboardController?.hide() }),
+            singleLine = singleLine,
+            maxLines = maxLines,
             modifier = Modifier.fillMaxWidth()
         )
         if (bottomLabel != null || counterLabel != null) {

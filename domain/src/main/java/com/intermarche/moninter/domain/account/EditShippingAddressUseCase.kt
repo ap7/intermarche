@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.account
 import com.intermarche.moninter.domain.OnlinePreferences
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.rx2.await
@@ -21,10 +22,20 @@ class EditShippingAddressUseCase(
     suspend fun autoCompleteAddressFlow(
         input: Flow<String>,
         debounceDelay: Long = DEBOUNCE_DELAY
-    ): Flow<List<AddressAutoComplete>> {
-        return input.debounce(debounceDelay).map {
-            addressAutoComplete(it).getOrDefault(emptyList())
+    ): Pair<Flow<List<AddressAutoComplete>>, Flow<Boolean>> {
+        var lastLoadingValue = ""
+        val isLoading = MutableStateFlow(false)
+        val suggestions = input.map {
+            lastLoadingValue = it
+            isLoading.value = true
+            it
+        }.debounce(debounceDelay).map {
+            val res = addressAutoComplete(it).getOrDefault(emptyList())
+            if (it == lastLoadingValue) isLoading.value = false
+            res
         }
+
+        return suggestions to isLoading
     }
 
     suspend fun addressAutoComplete(search: String): Result<List<AddressAutoComplete>> {
@@ -65,7 +76,7 @@ class EditShippingAddressUseCase(
                 hasElevator = hasElevator,
                 digiCode = digiCode,
                 adviceForDeliveryMan = adviceForDeliveryMan,
-                checksum = address.checksum
+                checksum = if (address.checksum.isNotBlank()) address.checksum else null
             ),
             userInfo = userInfo,
             isMainAddress = isMainAddress

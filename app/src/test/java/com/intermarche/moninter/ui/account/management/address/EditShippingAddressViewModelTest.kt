@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.test.TestCoroutineDispatcher
 import kotlinx.coroutines.test.runBlockingTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -49,6 +50,7 @@ class EditShippingAddressViewModelTest {
     private lateinit var viewModel: EditShippingAddressViewModel
 
     private val completionOutputFlow = MutableSharedFlow<List<AddressAutoComplete>>()
+    private val isSuggestionsLoadingFlow = MutableSharedFlow<Boolean>()
     @Before
     fun setup() {
         MockitoAnnotations.initMocks(this)
@@ -57,7 +59,8 @@ class EditShippingAddressViewModelTest {
     }
 
     suspend fun initViewModel() {
-        given(editShippingAddressUseCase.autoCompleteAddressFlow(any(), anyLong())).willReturn(completionOutputFlow)
+        given(editShippingAddressUseCase.autoCompleteAddressFlow(any(), anyLong()))
+            .willReturn(completionOutputFlow to isSuggestionsLoadingFlow)
         viewModel = EditShippingAddressViewModel(
             editShippingAddressUseCase,
             tagManager,
@@ -89,6 +92,48 @@ class EditShippingAddressViewModelTest {
             assertEquals("Caution !", comment)
             assertTrue(needRectification)
             assertEquals(R.string.account_address_edit_need_rectification, addressMainErrorMessage)
+        }
+    }
+
+    @Test
+    fun should_prefill_with_old_valid_address() = runBlockingTest {
+        // Given
+        initViewModel()
+
+        val testAddress = Data.address.copy(addressInfo = Data.address.addressInfo.copy(isValid = true))
+
+        // When
+        viewModel.setInitialState(testAddress, true)
+
+        // Then
+        viewModel.state.value.apply {
+            assertEquals(0, id)
+            assertEquals("Principal", label)
+            assertEquals("33 rue du chemin vert\n75001 Paris", address)
+            assertEquals("33 rue du chemin vert 75001 Paris", addressInput)
+            assertEquals("BP 467", supplement)
+            assertEquals(
+                AddressAutoComplete(
+                    label = "33 rue du chemin vert 75001 Paris",
+                    postalCode = "75001",
+                    city = "Paris",
+                    streetNumber = "",
+                    streetName = "33 rue du chemin vert",
+                    country = "FRA",
+                    streetId = "",
+                    longitude = null,
+                    latitude = null,
+                    checksum = "",
+                ),
+                selectedAddress
+            )
+            assertTrue(isFlat == true)
+            assertTrue(hasElevator)
+            assertEquals(Floor.FLOOR_2, floorSelectedOption)
+            assertEquals("Digicode", digiCode)
+            assertEquals("Caution !", comment)
+            assertFalse(needRectification)
+            assertNull(addressMainErrorMessage)
         }
     }
 

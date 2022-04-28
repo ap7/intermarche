@@ -41,6 +41,7 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus.ERROR
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
+import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.StickersBalance
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductNutrition
@@ -388,6 +389,10 @@ class TagManager(
             retailMediaPlacement = retailMediaAd.retailMediaPlacement,
             from = from
         )
+    }
+
+    fun updateLoyaltyInfos(infos: LoyaltyState.Infos?) {
+        batchTagManager.updateLoyaltyInfos(infos)
     }
 
     @SuppressLint("CheckResult")

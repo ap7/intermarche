@@ -44,7 +44,7 @@ class AccountConnectedNewViewModel(
     appAuthConfiguration: AppAuthConfiguration,
     luckyCartUseCase: LuckyCartUseCase,
     signOutUseCase: SignOutUseCase,
-    tagManager: TagManager,
+    private val tagManager: TagManager,
     tagContext: TagContext
 ) : SignOutViewModel(
     signOutUseCase = signOutUseCase,
@@ -157,6 +157,7 @@ class AccountConnectedNewViewModel(
                 )
             }
             .subscribe({
+                tagManager.updateLoyaltyInfos(it.infos)
                 _loyaltyState.postValue(
                     DashBoardEntryState.SUCCESS(
                         accountDashboardEntry = AccountDashboardEntry.LOYALTY,

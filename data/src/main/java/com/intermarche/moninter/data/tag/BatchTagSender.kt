@@ -22,6 +22,10 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
         const val BATCH_CHOSEN_STORE_ID = "id_magasin_choisi"
         const val BATCH_USER_FIRSTNAME = "prenom"
         const val BATCH_USER_BIRTHDATE = "date_anniversaire"
+        const val BATCH_USER_LOYALTY_CARD = "a_carte_fidelite"
+        const val BATCH_USER_LOYALTY_AMOUNT = "montant_solde"
+        const val BATCH_USER_LOYALTY_AMOUNT_TEMP = "montant_fin_validite_solde"
+        const val BATCH_USER_LOYALTY_VISITS = "nbe_visite_pour_bonus"
         fun saveAttribute(
             attributeId: String,
             value: Any
@@ -95,13 +99,45 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
         saveAttribute(BATCH_USER_BIRTHDATE, date)
     }
 
+    fun sendUsersCard(card: Boolean) {
+        saveAttribute(BATCH_USER_LOYALTY_CARD, card)
+    }
+
+    fun sendUsersCardAmount(amount: Int) {
+        saveAttribute(BATCH_USER_LOYALTY_AMOUNT, amount)
+    }
+
+    fun sendUsersCardVisits(visits: Int) {
+        saveAttribute(BATCH_USER_LOYALTY_VISITS, visits)
+    }
+
+    fun sendUsersCardAmountTemp(amountTemp: Int) {
+        saveAttribute(BATCH_USER_LOYALTY_AMOUNT_TEMP, amountTemp)
+    }
+
+    fun resetLoyaltyAmount() {
+        val attributesList = listOf(
+            BATCH_USER_LOYALTY_CARD,
+            BATCH_USER_LOYALTY_AMOUNT,
+            BATCH_USER_LOYALTY_VISITS,
+            BATCH_USER_LOYALTY_AMOUNT_TEMP,
+        )
+        attributesList.forEach {
+            removeAttribute(it)
+        }
+    }
+
     fun resetOnSignOut() {
         val attributesList = listOf(
             BATCH_RC_ID,
             BATCH_USER_LAST_ORDER_DATE,
             BATCH_ORDERS_IN_MONTH,
             BATCH_USER_FIRSTNAME,
-            BATCH_USER_BIRTHDATE
+            BATCH_USER_BIRTHDATE,
+            BATCH_USER_LOYALTY_CARD,
+            BATCH_USER_LOYALTY_AMOUNT,
+            BATCH_USER_LOYALTY_VISITS,
+            BATCH_USER_LOYALTY_AMOUNT_TEMP,
         )
         attributesList.forEach {
             removeAttribute(it)

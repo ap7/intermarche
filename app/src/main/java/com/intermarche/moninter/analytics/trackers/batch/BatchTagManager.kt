@@ -3,7 +3,9 @@ package com.intermarche.moninter.analytics.trackers.batch
 import com.batch.android.Batch
 import com.intermarche.moninter.analytics.TagDebug
 import com.intermarche.moninter.data.tag.BatchTagSender
+import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.StickersBalance
+import com.intermarche.moninter.utils.DivideOperatorHundred
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
 
@@ -149,6 +151,19 @@ class BatchTagManager(private val sender: BatchTagSender) {
 
     private fun buildStickersId(stickersBalance: StickersBalance) =
         "fid_stickers_nb_${stickersBalance.code.lowercase()}"
+
+    fun updateLoyaltyInfos(infos: LoyaltyState.Infos?) {
+        infos?.apply {
+            sender.sendUsersCard(true)
+            sender.sendUsersCardAmount((balance / DivideOperatorHundred).toInt())
+            sender.sendUsersCardAmountTemp(
+                ((balanceReset?.amount ?: 0) / DivideOperatorHundred).toInt()
+            )
+            sender.sendUsersCardVisits(visitsInProgress)
+        } ?: kotlin.run {
+            sender.resetLoyaltyAmount()
+        }
+    }
 
     /* *********************************************
      * Store

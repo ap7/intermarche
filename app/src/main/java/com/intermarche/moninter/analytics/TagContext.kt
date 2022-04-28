@@ -159,6 +159,9 @@ class TagContext(
         dataLayer.userBirthdate?.let {
             batchTagSender.sendUsersBirthdate(it.toDate(ZONE_ID_UTC))
         }
+        dataLayer.userCardHolder?.let {
+            batchTagSender.sendUsersCard(it == 1)
+        }
         dataLayer.userLastOrderDate.takeUnless { it.isNullOrBlank() }
             ?.let { DateFormatter.formatStringToDateOrNull(it) }?.let {
                 batchTagSender.sendUserLastOrderDate(it.toDate(ZONE_ID_UTC))

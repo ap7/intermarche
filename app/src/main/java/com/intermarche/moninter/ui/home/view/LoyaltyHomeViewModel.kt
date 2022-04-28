@@ -35,7 +35,7 @@ class LoyaltyHomeViewModel(
     val hideStatus: ObservableBoolean = ObservableBoolean(true)
 
     companion object {
-        const val DEFAULT_VALUE_NUMBER_VISIT_TO_BONUS = 3
+        const val DEFAULT_VALUE_NUMBER_VISIT_TO_BONUS = 4
     }
 
     fun onClick() {

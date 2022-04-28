@@ -315,6 +315,11 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content" />
 
+                        <androidx.compose.ui.platform.ComposeView
+                            android:id="@+id/home_loyalty_visit_compose"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+
                         <androidx.recyclerview.widget.RecyclerView
                             android:layout_width="match_parent"
                             autobind="@{model.viewModelItems}"

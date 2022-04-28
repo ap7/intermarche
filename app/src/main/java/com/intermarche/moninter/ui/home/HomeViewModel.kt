@@ -82,6 +82,8 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel
+import com.intermarche.moninter.ui.account.management.discount.VisitDiscountUIData
+import com.intermarche.moninter.ui.account.management.discount.formatVisitsInfos
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.home.v2.HomePromoShopsViewModel
@@ -126,6 +128,7 @@ import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.asFlow
+import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
@@ -182,6 +185,8 @@ class HomeViewModel(
     val goToUrl: MutableLiveData<Pair<Uri, String?>> = MutableLiveData()
     val goToShop: MutableLiveData<String> = MutableLiveData()
     val luckyCartAd: MutableLiveData<LuckyCartAd?> = MutableLiveData()
+    val loyaltyVisitData: MutableLiveData<Pair<LoyaltyState?, VisitDiscountUIData?>> =
+        MutableLiveData()
     val sendQuadriptiqueImpression: LiveEvent<RetailMediaAd> = LiveEvent()
     private val luckyCartCompositeDisposable = CompositeDisposable()
 
@@ -412,14 +417,27 @@ class HomeViewModel(
         val lastOrder = it.first
         val loyaltyState = it.second
         loyaltyHomeViewModel.numberVisitToBonus = it.third
-        if (FeatureFlippingConfig.isOptimFidEnabled()) {
-            loyaltyHomeViewModel.handleLoyaltyStateOptimFidOn(loyaltyState)
-        } else {
-            loyaltyHomeViewModel.handleLoyaltyStateLegacy(
-                loyaltyState,
-                userFirstName,
-                !lastOrder.isPresent
-            )
+        when {
+            FeatureFlippingConfig.isFidHomeVisitComposeEnabled() -> {
+                loyaltyVisitData.value = Pair(
+                    it.second,
+                    formatVisitsInfos(
+                        loyaltyState?.infos,
+                        it.third,
+                        LocalDate.now().monthValue - 1
+                    )
+                )
+            }
+            FeatureFlippingConfig.isOptimFidEnabled() -> {
+                loyaltyHomeViewModel.handleLoyaltyStateOptimFidOn(loyaltyState)
+            }
+            else -> {
+                loyaltyHomeViewModel.handleLoyaltyStateLegacy(
+                    loyaltyState,
+                    userFirstName,
+                    !lastOrder.isPresent
+                )
+            }
         }
     }
 
@@ -596,12 +614,14 @@ class HomeViewModel(
         disposables += HomeCustomisation.onChange.subscribe({
             isRearranging = true
             val localViewItems = mutableListOf(
-                loyaltyHomeViewModel,
                 gasPricesViewModel,
                 homePromoShopsViewModel,
                 homeUniversesViewModel,
                 homeGalleries
             )
+            if (!FeatureFlippingConfig.isFidHomeVisitComposeEnabled()) {
+                localViewItems.add(0, loyaltyHomeViewModel)
+            }
             val ordinateItems = mutableListOf<AutobindedViewModel>()
 
             HomeCustomisation.items.forEach { item ->

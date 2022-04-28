@@ -1,14 +1,18 @@
 package com.intermarche.moninter.ui.account.management.discount
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -33,6 +37,8 @@ import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.conifer500
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
@@ -205,6 +211,94 @@ fun CreateMonthDiscountTile(discountTile: VisitDiscountInfosUIData) {
                     }
                 }
             )
+        }
+    }
+}
+
+@Composable
+fun HomeLoyaltyVisitCounter(uiData: VisitDiscountUIData, clickListener: () -> Unit) {
+    Card(
+        shape = RoundedCornerShape(4.dp),
+        modifier = Modifier.padding(vertical = 8.dp, horizontal = 8.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { clickListener.invoke() },
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Spacer(modifier = Modifier.width(12.dp))
+            Icon(
+                painter = painterResource(R.drawable.ic_cadis),
+                contentDescription = null,
+                tint = grey900,
+                modifier = Modifier.size(20.dp)
+            )
+            Spacer(modifier = Modifier.width(16.dp))
+            Column(
+                modifier = Modifier
+                    .padding(horizontal = 8.dp, vertical = 8.dp)
+            ) {
+                Text(
+                    stringArrayResource(R.array.loyalty_advantages_title)[uiData.month],
+                    fontFamily = intermarcheFont,
+                    fontWeight = FontWeight.Bold
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    VisitLoyaltyMessage(uiData),
+                    fontFamily = opensansFont,
+                    fontWeight = FontWeight.Normal
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun HomeLoyaltyNoCard(clickListener: () -> Unit) {
+    Card(
+        shape = RoundedCornerShape(4.dp),
+        modifier = Modifier.padding(vertical = 8.dp, horizontal = 8.dp)
+    ) {
+        Box(modifier = Modifier.clickable { clickListener.invoke() }) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(conifer500)
+                    .padding(top = 12.dp, bottom = 12.dp, end = 12.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Image(
+                    painter = painterResource(R.drawable.img_kiwi_home),
+                    contentDescription = null,
+                    modifier = Modifier.height(32.dp)
+                )
+                Spacer(modifier = Modifier.width(16.dp))
+                Text(
+                    buildAnnotatedString {
+                        withStyle(
+                            style = SpanStyle(
+                                color = white,
+                                fontFamily = opensansFont,
+                                fontWeight = FontWeight.Bold
+                            )
+                        ) {
+                            append(stringResource(id = R.string.home_no_loyalty_desc_bold))
+                        }
+                        withStyle(
+                            style = SpanStyle(
+                                color = white,
+                                fontFamily = opensansFont,
+                                fontWeight = FontWeight.Normal
+                            )
+                        ) {
+                            append(" ")
+                            append(stringResource(id = R.string.home_no_loyalty_desc_regular))
+                        }
+                    }
+                )
+            }
         }
     }
 }

@@ -77,7 +77,11 @@ class MobileLandingActivity : BaseActivity(R.layout.account_mobile_landing_activ
     }
 
     override fun sendScreenTag() {
-        tagContext.updateMobileLandingKey(intent.getStringExtra(LANDING_KEY) ?: "")
+        screenName = when (intent.getStringExtra(LANDING_KEY)) {
+            "smartconso" -> "screen_mobile_landing_consomieux"
+            "localProducer" -> "screen_landing_page_local_producer"
+            else -> MobileLandingActivity::class.simpleName ?: ""
+        }
         super.sendScreenTag()
     }
 

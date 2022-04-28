@@ -1732,7 +1732,7 @@ class TagManager(
         const val INTERACTION_CHOOSE_PARTNER_CLICK = "interaction_choose_partner_click"
         const val INTERACTION_LOCAL_PRODUCER = "interaction_local_producer"
         const val INTERACTION_LOCAL_PRODUCER_LANDING_PAGE =
-            "interaction_local_producer_landing_page"
+            "interaction_mobile_lading_page_local_producer"
 
         // Contact seller
         private const val INTERACTION_CONTACT_SELLER = "interaction_contact_seller"

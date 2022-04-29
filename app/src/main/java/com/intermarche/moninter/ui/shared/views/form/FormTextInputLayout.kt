@@ -11,16 +11,21 @@ import com.intermarche.moninter.ui.shared.views.form.Field.RequiredField
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.wording
 
-class FormTextInputLayout : TextInputLayout, FormInputValidator {
+class FormTextInputLayout @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0
+) : TextInputLayout(context, attrs, defStyleAttr), FormInputValidator {
+    private var isRequired: Boolean = false
+    private var addStarSuffix: Boolean = false
 
-    constructor(context: Context) : super(context)
-    constructor(
-        context: Context,
-        attrs: AttributeSet?,
-        defStyleAttr: Int
-    ) : super(context, attrs, defStyleAttr)
+    var validator: (String, Boolean) -> Either<Boolean, Int> = RequiredField::validate
+    var textChangeListener: ((String) -> Unit)? = null
 
-    constructor(context: Context, attrs: AttributeSet?) : super(context, attrs) {
+    override val view: View
+        get() = this
+
+    init {
         context.withStyledAttributes(attrs, R.styleable.TextInputLayout) {
             val errorTextAppearance =
                 getResourceId(R.styleable.TextInputLayout_errorTextAppearance, 0)
@@ -37,16 +42,6 @@ class FormTextInputLayout : TextInputLayout, FormInputValidator {
             )
         }
     }
-
-    private var isRequired: Boolean = false
-
-    private var addStarSuffix: Boolean = false
-
-    var validator: (String, Boolean) -> Either<Boolean, Int> = RequiredField::validate
-    var textChangeListener: ((String) -> Unit)? = null
-
-    override val view: View
-        get() = this
 
     override fun validate(checkIfEmpty: Boolean, hideErrorIfEmpty: Boolean): Boolean {
         val isEmpty = isEmpty()

@@ -53,6 +53,9 @@ class FormValidator {
                         }
                     }
                 }
+                is FormPasswordLayout -> {
+                    acc.add(childView)
+                }
                 is BooleanRadioGroup -> {
                     acc.add(childView)
                     childView.addOnOptionChangeListener { _ ->

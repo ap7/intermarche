@@ -4,6 +4,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.R
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.AddToCartRules
 import com.intermarche.moninter.domain.offers.CustomOffersUseCase
@@ -11,6 +12,7 @@ import com.intermarche.moninter.domain.offers.toBenefit
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.loading
+import com.intermarche.moninter.ui.shared.composable.SnackBarComposeDataHolder
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.ui.toState
@@ -18,7 +20,9 @@ import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.disposables.CompositeDisposable
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
@@ -45,6 +49,9 @@ class CustomOfferProductsViewModel(
 
     private val _customOfferProducts = MutableStateFlow<State<List<CellProductModel>>>(loading())
     val customOfferProducts: StateFlow<State<List<CellProductModel>>> = _customOfferProducts
+
+    private val _wordingFeedback = MutableSharedFlow<SnackBarComposeDataHolder>()
+    val wordingFeedback: SharedFlow<SnackBarComposeDataHolder> = _wordingFeedback
 
     val customOffer = MutableLiveData<CustomOfferUIData>()
     val isOnlineStore = MutableLiveData(false)
@@ -73,6 +80,11 @@ class CustomOfferProductsViewModel(
                         .toCellModel(resources = resources, locale = countryLocale)
                 }?.let {
                     _customOfferProducts.value = it.toState()
+                    _wordingFeedback.emit(
+                        SnackBarComposeDataHolder(
+                            resources.getString(R.string.advantages_custom_offer_startup_message)
+                        )
+                    )
                 } ?: kotlin.run {
                     _customOfferProducts.value =
                         State.Error(Throwable("Error while fetching products"))

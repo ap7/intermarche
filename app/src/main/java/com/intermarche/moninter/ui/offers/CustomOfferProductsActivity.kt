@@ -4,7 +4,6 @@ import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.viewModels
-import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.GenericActivityNocartComposeBinding
 import com.intermarche.moninter.tools.databinding.bind
@@ -16,7 +15,6 @@ import com.intermarche.moninter.ui.product.details.OpenedFrom
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -53,10 +51,6 @@ class CustomOfferProductsActivity :
                 CustomOffersProductsScreen(viewModel, listenerActions, listenerCell)
             }
         }
-        displaySnackbar(
-            R.string.advantages_custom_offer_startup_message,
-            duration = Snackbar.LENGTH_LONG
-        )
     }
 
     override fun onResume() {

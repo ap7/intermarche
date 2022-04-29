@@ -16,7 +16,6 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
-import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -73,9 +72,6 @@ class CustomOffersActivity :
                 CustomOffersScreen(viewModel, listenerCustomOffers, listenerTracking)
             }
         }
-        viewModel.favouriteWordingFeedback.observe(this) {
-            displaySnackbar(getString(it))
-        }
         viewModel.trackingScreen.observe(this) {
             listenerTracking.invoke(it)
         }
@@ -88,9 +84,6 @@ class CustomOffersActivity :
                     tagManager.sendOffersCount(interaction.nb)
                 }
             }
-        }
-        viewModel.favouriteWordingFeedback.observe(this) {
-            displaySnackbar(getString(it))
         }
     }
 

@@ -16,7 +16,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.Divider
+import androidx.compose.material.Scaffold
 import androidx.compose.material.Text
+import androidx.compose.material.rememberScaffoldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.livedata.observeAsState
@@ -44,6 +46,8 @@ import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
 import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering
+import com.intermarche.moninter.ui.shared.composable.CollectMessagesForGenericSnackbar
+import com.intermarche.moninter.ui.shared.composable.ItmRetrySnackbarHost
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 
 @Composable
@@ -56,19 +60,28 @@ fun CustomOffersProductsScreen(
     val products = viewModel.customOfferProducts.collectAsState()
     val allowShoppingList = viewModel.isOnlineStore.observeAsState(false)
 
-    when (val productList = products.value) {
-        is State.Success -> CustomOffersProductsList(
-            customOffer.value,
-            productList.data,
-            allowShoppingList.value,
-            listenerActions,
-            listenerCell
-        )
-        is State.Error -> ErrorState(
-            onClickPrimaryAction = { listenerActions.invoke(CustomOfferProductsAction.Retry) },
-            throwable = productList.throwable
-        )
-        else -> Loader()
+    val scaffoldState = rememberScaffoldState()
+
+    Scaffold(
+        modifier = Modifier,
+        scaffoldState = scaffoldState,
+        snackbarHost = ItmRetrySnackbarHost()
+    ) {
+        CollectMessagesForGenericSnackbar(viewModel.wordingFeedback, scaffoldState)
+        when (val productList = products.value) {
+            is State.Success -> CustomOffersProductsList(
+                customOffer.value,
+                productList.data,
+                allowShoppingList.value,
+                listenerActions,
+                listenerCell
+            )
+            is State.Error -> ErrorState(
+                onClickPrimaryAction = { listenerActions.invoke(CustomOfferProductsAction.Retry) },
+                throwable = productList.throwable
+            )
+            else -> Loader()
+        }
     }
 }
 

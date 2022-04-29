@@ -1424,11 +1424,13 @@ class AppModule(private val application: Application) {
     fun provideCustomOffersViewModelFactory(
         useCase: CustomOffersUseCase,
         advantagesUseCase: AccountAdvantagesUseCase,
+        resources: AndroidResources,
         now: Now
     ): CustomOffersViewModelFactory {
         return CustomOffersViewModelFactory(
             useCase,
             advantagesUseCase,
+            resources,
             now
         )
     }

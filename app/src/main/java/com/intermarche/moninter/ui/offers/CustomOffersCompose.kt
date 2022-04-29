@@ -21,9 +21,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
+import androidx.compose.material.Scaffold
 import androidx.compose.material.TabRow
 import androidx.compose.material.TabRowDefaults
 import androidx.compose.material.Text
+import androidx.compose.material.rememberScaffoldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -60,6 +62,8 @@ import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
+import com.intermarche.moninter.ui.shared.composable.CollectMessagesForGenericSnackbar
+import com.intermarche.moninter.ui.shared.composable.ItmRetrySnackbarHost
 import kotlinx.coroutines.launch
 
 const val DashStrokeOffset = 10f
@@ -72,9 +76,22 @@ fun CustomOffersScreen(
 ) {
     val customOffersState = viewModel.customOffers.collectAsState()
 
-    when (val uiState = customOffersState.value) {
-        is State.Success -> CustomOffersPager(uiState.data, listenerCustomOffers, listenerTracking)
-        else -> Loader()
+    val scaffoldState = rememberScaffoldState()
+
+    Scaffold(
+        modifier = Modifier,
+        scaffoldState = scaffoldState,
+        snackbarHost = ItmRetrySnackbarHost()
+    ) {
+        CollectMessagesForGenericSnackbar(viewModel.wordingFeedback, scaffoldState)
+        when (val uiState = customOffersState.value) {
+            is State.Success -> CustomOffersPager(
+                uiState.data,
+                listenerCustomOffers,
+                listenerTracking
+            )
+            else -> Loader()
+        }
     }
 }
 

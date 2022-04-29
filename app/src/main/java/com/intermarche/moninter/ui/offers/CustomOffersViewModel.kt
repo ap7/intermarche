@@ -12,13 +12,17 @@ import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.domain.offers.CustomOffer
 import com.intermarche.moninter.domain.offers.CustomOffersUseCase
 import com.intermarche.moninter.domain.utils.Now
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.loading
+import com.intermarche.moninter.ui.shared.composable.SnackBarComposeDataHolder
 import com.intermarche.moninter.ui.toState
 import kotlinx.android.parcel.Parcelize
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
@@ -29,12 +33,14 @@ const val DaysOffersThreshold = 10
 class CustomOffersViewModelFactory(
     private val useCase: CustomOffersUseCase,
     private val advantagesUseCase: AccountAdvantagesUseCase,
+    private val resources: AndroidResources,
     private val now: Now
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return CustomOffersViewModel(
             useCase,
             advantagesUseCase,
+            resources,
             now
         ) as T
     }
@@ -43,6 +49,7 @@ class CustomOffersViewModelFactory(
 class CustomOffersViewModel(
     private val useCase: CustomOffersUseCase,
     private val advantagesUseCase: AccountAdvantagesUseCase,
+    private val resources: AndroidResources,
     private val now: Now,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
@@ -51,6 +58,9 @@ class CustomOffersViewModel(
     private val _customOffers = MutableStateFlow<State<CustomOffersUIData>>(loading())
     val customOffers: StateFlow<State<CustomOffersUIData>> = _customOffers
 
+    private val _wordingFeedback = MutableSharedFlow<SnackBarComposeDataHolder>()
+    val wordingFeedback: SharedFlow<SnackBarComposeDataHolder> = _wordingFeedback
+
     private var offersCountInteractionSent: Boolean = false
     var maxOffers: Long = 0
     private val rawOffers = ArrayList<CustomOffer>()
@@ -58,7 +68,6 @@ class CustomOffersViewModel(
     val trackingScreen = MutableLiveData<CustomOffersTracking>()
     var lastScreenView: String? = null
     val trackingInteraction = MutableLiveData<CustomOffersTrackingInteraction>()
-    val favouriteWordingFeedback = MutableLiveData<Int>()
 
     init {
         getCustomOffersData()
@@ -118,13 +127,20 @@ class CustomOffersViewModel(
                         )
                     )
                     refreshFavoriteStatus(offer)
-                    if (offer.favorite) {
-                        favouriteWordingFeedback.postValue(R.string.custom_offers_unfav)
+                    val wording = if (offer.favorite) {
+                        R.string.custom_offers_unfav
                     } else {
-                        favouriteWordingFeedback.postValue(R.string.custom_offers_fav)
+                        R.string.custom_offers_fav
                     }
+                    _wordingFeedback.emit(
+                        SnackBarComposeDataHolder(resources.getString(wording))
+                    )
                 } else {
-                    favouriteWordingFeedback.postValue(R.string.custom_offers_fav_error)
+                    _wordingFeedback.emit(
+                        SnackBarComposeDataHolder(
+                            resources.getString(R.string.custom_offers_fav_error)
+                        )
+                    )
                     Timber.e("Failure to switch fav status")
                 }
             }
@@ -140,6 +156,7 @@ class CustomOffersViewModel(
                     favorite = !favorite
                 }
                 val refreshedOffers = rawOffers.map { it.createUIDataFromOffer(now) }
+
                 _customOffers.value =
                     CustomOffersUIData(
                         uiData.data.onlineStore,

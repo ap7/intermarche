@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.shared.composable
 
 import androidx.compose.material.ScaffoldState
 import androidx.compose.material.Snackbar
+import androidx.compose.material.SnackbarDuration
 import androidx.compose.material.SnackbarHost
 import androidx.compose.material.SnackbarHostState
 import androidx.compose.material.SnackbarResult
@@ -10,6 +11,7 @@ import androidx.compose.runtime.LaunchedEffect
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
+import kotlinx.coroutines.flow.Flow
 
 @Composable
 fun ShowGenericErrorSnackBar(
@@ -43,3 +45,23 @@ fun ItmRetrySnackbarHost(): @Composable (SnackbarHostState) -> Unit =
             )
         }
     }
+
+@Composable
+fun CollectMessagesForGenericSnackbar(
+    snackbarData: Flow<SnackBarComposeDataHolder>,
+    scaffoldState: ScaffoldState
+) {
+    LaunchedEffect(Unit) {
+        snackbarData.collect { snackBarMessage ->
+            scaffoldState.snackbarHostState.showSnackbar(
+                message = snackBarMessage.message,
+                duration = snackBarMessage.duration
+            )
+        }
+    }
+}
+
+data class SnackBarComposeDataHolder(
+    val message: String,
+    val duration: SnackbarDuration = SnackbarDuration.Short
+)

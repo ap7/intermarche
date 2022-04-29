@@ -620,7 +620,7 @@
         <item quantity="one">%d visite en magasin</item>
         <item quantity="other">%d visites en magasin</item>
     </plurals>
-    <string name="advantages_discount_visit_bonus">%d \%% sur tous les fruits et légumes jusqu’à la fin du mois</string>
+    <string name="advantages_discount_visit_bonus">%d \%% sur tous les fruits et légumes.</string>
 
     <string name="advantages_discount_visit_zero">Dès %1$s ou %2$s, vous bénéficiez de %3$s</string>
     <string name="advantages_discount_visit_regular">Encore %1$s ou %2$s, pour bénéficier de %3$s</string>

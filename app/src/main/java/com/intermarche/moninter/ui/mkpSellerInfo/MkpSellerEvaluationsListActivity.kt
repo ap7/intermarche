@@ -38,6 +38,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
+import com.intermarche.moninter.ui.designsystem.molecules.Rating
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
@@ -144,7 +145,7 @@ fun MkpSellerReviewsList(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.padding(vertical = 16.dp)
                 ) {
-                    RatingBarComposable(rating = globalReview, color = R.color.yellow900)
+                    Rating(rating = globalReview)
                     TextContentLR(
                         label = "($globalReview/5)",
                     )
@@ -183,7 +184,7 @@ fun MkpSellerReviewComposable(evaluation: MkpSellerEvaluation, modifier: Modifie
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            RatingBarComposable(evaluation.rating.toFloat(), color = R.color.yellow900)
+            Rating(evaluation.rating.toFloat())
             TextContentMB(
                 label = evaluation.name,
                 color = Color.Black

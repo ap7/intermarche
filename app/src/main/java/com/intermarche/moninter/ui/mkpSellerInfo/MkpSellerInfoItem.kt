@@ -1,8 +1,6 @@
 package com.intermarche.moninter.ui.mkpSellerInfo
 
-import android.graphics.drawable.LayerDrawable
 import androidx.annotation.StringRes
-import androidx.appcompat.widget.AppCompatRatingBar
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -50,10 +48,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.viewinterop.AndroidView
-import androidx.core.content.ContextCompat
-import androidx.core.graphics.BlendModeColorFilterCompat
-import androidx.core.graphics.BlendModeCompat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.mkpSellerInfo.MkpSellerInfo
 import com.intermarche.moninter.domain.mkpSellerInfo.ShippingMkpSellerInfo
@@ -63,8 +57,8 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmTab
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
+import com.intermarche.moninter.ui.designsystem.molecules.Rating
 import com.intermarche.moninter.ui.mkpSellerInfo.MkpSellerInfoItemConst.NUMBER_OF_REVIEW_MAX
-import com.intermarche.moninter.ui.mkpSellerInfo.MkpSellerInfoItemConst.NUMBER_OF_STARS
 import com.intermarche.moninter.ui.mkpSellerInfo.MkpSellerInfoItemConst.SHIPPING_STORE_CODE
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
@@ -159,7 +153,7 @@ fun MkpSellerInfoItem(
                         verticalAlignment = CenterVertically,
                     ) {
                         val rate = mkpSellerInfo.rate ?: 0
-                        RatingBarComposable(rating = rate.toFloat(), color = R.color.yellow900)
+                        Rating(rating = rate.toFloat())
                         Text(
                             text = "($rate/5)",
                             fontSize = 16.sp,
@@ -446,32 +440,7 @@ fun DividingLine(thickness: Dp = 1.dp) {
     )
 }
 
-@Suppress("TooGenericExceptionCaught")
-@Composable
-fun RatingBarComposable(rating: Float, color: Int?, numberOfStar: Int = NUMBER_OF_STARS) {
-    AndroidView(factory = { context ->
-        AppCompatRatingBar(context, null, android.R.attr.ratingBarStyleSmall).apply {
-            setIsIndicator(true)
-            this.rating = rating
-            if (color != null) {
-                try {
-                    (progressDrawable as LayerDrawable).getDrawable(2)
-                        .colorFilter =
-                        BlendModeColorFilterCompat.createBlendModeColorFilterCompat(
-                            ContextCompat.getColor(context, color),
-                            BlendModeCompat.SRC_ATOP
-                        )
-                } catch (e: Throwable) {
-                    Timber.e("failed to set color ")
-                }
-            }
-            numStars = numberOfStar
-        }
-    })
-}
-
 object MkpSellerInfoItemConst {
-    const val NUMBER_OF_STARS = 5
     const val NUMBER_OF_REVIEW_MAX = 10
     const val SHIPPING_STORE_CODE = "RETPDV"
 }

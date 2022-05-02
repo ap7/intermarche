@@ -52,6 +52,6 @@ enum class ConsoMieuxRedirection(val eventName: String = "") {
     PREFERENCES("consomieux::mes_preferences_alimentaires"),
     SAVINGS("consomieux::mes_euros_economises"),
     SPENDABLE("consomieux::mes_euros_a_depenser"),
-    PRODUCTS("consomieux::mes_preferences_alimentaires"),
+    PRODUCTS("consomieux::ma_consommation_en_detail"),
     LOYALTY,
 }

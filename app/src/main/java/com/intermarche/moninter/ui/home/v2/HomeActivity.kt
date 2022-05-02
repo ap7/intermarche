@@ -335,14 +335,26 @@ class HomeActivity :
             val loyaltyVisitData = viewModel.loyaltyVisitData.observeAsState()
             loyaltyVisitData.value?.let { (loyaltyState, uiData) ->
                 loyaltyState?.status?.let { status ->
-                    if (status == LoyaltyState.Status.NO_LOYALTY) {
-                        HomeLoyaltyNoCard {
-                            goTo(LoyaltyActivity.createIntent(this@HomeActivity))
+                    when (status) {
+                        LoyaltyState.Status.NO_LOYALTY, LoyaltyState.Status.NOT_CONNECTED -> {
+                            HomeLoyaltyNoCard {
+                                goTo(LoyaltyActivity.createIntent(this@HomeActivity))
+                            }
                         }
-                    } else if (status == LoyaltyState.Status.OK && uiData != null) {
-                        HomeLoyaltyVisitCounter(uiData) {
-                            goTo(LoyaltyActivity.createIntent(this@HomeActivity))
+                        LoyaltyState.Status.OK -> {
+                            uiData?.let {
+                                HomeLoyaltyVisitCounter(it) {
+                                    goTo(LoyaltyActivity.createIntent(this@HomeActivity))
+                                }
+                            }
                         }
+                        else -> {
+                            // Display nothing
+                        }
+                    }
+                } ?: kotlin.run {
+                    HomeLoyaltyNoCard {
+                        goTo(LoyaltyActivity.createIntent(this@HomeActivity))
                     }
                 }
             }

@@ -12107,7 +12107,7 @@
     },
     {
       "name": "Affichage Nouvelle Page Vendeur",
-      "technicalName": "screen_mkp_seller_info",
+      "technicalName": "MkpSellerInfoActivity",
       "value": {
         "type": "screen",
         "params": [

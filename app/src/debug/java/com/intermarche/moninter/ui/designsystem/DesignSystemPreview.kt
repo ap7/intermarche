@@ -6,10 +6,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.Icon
+import androidx.compose.material.IconButton
+import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -17,10 +21,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.ui.designsystem.SearchDesignSystemScreen
 import com.intermarche.moninter.ui.designsystem.atoms.Chips
 import com.intermarche.moninter.ui.designsystem.atoms.ItmOutlinedRadioButton
 import com.intermarche.moninter.ui.designsystem.atoms.ItmRadioButton
@@ -49,11 +55,29 @@ fun MainDesignSystemView(
     onClickOldGraphicCharter: () -> Unit
 ) {
     MonInterTheme {
-        Column() {
+        Column(
+            modifier = Modifier
+                .background(ItmColors.white)
+                .fillMaxSize()
+        ) {
             TopAppBarBack(
-                { (view.parent as ViewGroup).removeView(view) },
-                stringResource(R.string.debug_designsystem_title)
-            )
+                onBack = { (view.parent as ViewGroup).removeView(view) },
+                actions = {
+                    IconButton(
+                        onClick = {
+                            view.setContent {
+                                MonInterTheme {
+                                    SearchDesignSystemScreen(
+                                        onBack = { view.setContent { MainDesignSystemView(view, {}) } }
+                                    )
+                                }
+                            }
+                        }
+                    ) {
+                        Icon(painterResource(R.drawable.ic_search), null)
+                    }
+                }
+            ) { Text(stringResource(R.string.debug_designsystem_title)) }
 
             Column(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -62,13 +86,6 @@ fun MainDesignSystemView(
                     .verticalScroll(rememberScrollState())
                     .padding(16.dp)
             ) {
-
-                SecondaryButton(
-                    R.string.debug_graphical_charter_title,
-                    onClick = onClickOldGraphicCharter,
-                    modifier = Modifier.padding(16.dp)
-                )
-
                 var expandFoundations by remember { mutableStateOf(false) }
 
                 ToggleSection(
@@ -274,6 +291,12 @@ fun MainDesignSystemView(
                         }
                     }
                 }
+
+                SecondaryButton(
+                    R.string.debug_graphical_charter_title,
+                    onClick = onClickOldGraphicCharter,
+                    modifier = Modifier.padding(16.dp)
+                )
             }
         }
     }

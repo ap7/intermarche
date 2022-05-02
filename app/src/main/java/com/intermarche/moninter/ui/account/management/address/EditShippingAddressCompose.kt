@@ -33,7 +33,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.AddressAutoComplete
 import com.intermarche.moninter.domain.account.Floor
 import com.intermarche.moninter.ui.designsystem.atoms.ItmDropdownOutlinedField
-import com.intermarche.moninter.ui.designsystem.atoms.ItmOutlinedTextField
 import com.intermarche.moninter.ui.designsystem.atoms.ItmRadioButton
 import com.intermarche.moninter.ui.designsystem.atoms.ItmSwitch
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
@@ -42,6 +41,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.molecules.AutoCompleteOutlinedTextField
+import com.intermarche.moninter.ui.designsystem.molecules.ItmOutlinedTextField
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarSearch

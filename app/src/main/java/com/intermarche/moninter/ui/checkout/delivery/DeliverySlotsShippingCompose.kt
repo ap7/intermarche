@@ -16,10 +16,10 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 import com.intermarche.moninter.ui.designsystem.molecules.AutoCompleteOutlinedTextField
+import com.intermarche.moninter.ui.designsystem.molecules.InfoCard
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
-import com.intermarche.moninter.ui.shared.composable.InfoCard
 
 @Composable
 fun DeliverySlotsShippingView(

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.shared.composable
+package com.intermarche.moninter.ui.designsystem.molecules
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background

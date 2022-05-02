@@ -42,9 +42,9 @@ import com.intermarche.moninter.ui.designsystem.foundations.BodyText
 import com.intermarche.moninter.ui.designsystem.foundations.H4
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
+import com.intermarche.moninter.ui.designsystem.organisms.MoreMenu
 import com.intermarche.moninter.ui.designsystem.utils.annotatedStringResource
 import com.intermarche.moninter.ui.designsystem.utils.getContentDescriptionForAutomation
-import com.intermarche.moninter.ui.shared.composable.MoreMenu
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.TimeFormatter
 import com.intermarche.moninter.utils.capitalize

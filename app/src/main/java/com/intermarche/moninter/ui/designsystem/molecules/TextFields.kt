@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.designsystem.atoms
+package com.intermarche.moninter.ui.designsystem.molecules
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction

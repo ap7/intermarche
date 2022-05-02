@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.shared.composable
+package com.intermarche.moninter.ui.designsystem.organisms
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column

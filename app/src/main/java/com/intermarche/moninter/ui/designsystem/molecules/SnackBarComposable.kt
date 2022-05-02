@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.shared.composable
+package com.intermarche.moninter.ui.designsystem.molecules
 
 import androidx.compose.material.ScaffoldState
 import androidx.compose.material.Snackbar

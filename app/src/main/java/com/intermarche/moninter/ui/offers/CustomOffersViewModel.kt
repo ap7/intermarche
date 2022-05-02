@@ -14,8 +14,8 @@ import com.intermarche.moninter.domain.offers.CustomOffersUseCase
 import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.designsystem.molecules.SnackBarComposeDataHolder
 import com.intermarche.moninter.ui.loading
-import com.intermarche.moninter.ui.shared.composable.SnackBarComposeDataHolder
 import com.intermarche.moninter.ui.toState
 import kotlinx.android.parcel.Parcelize
 import kotlinx.coroutines.CoroutineDispatcher

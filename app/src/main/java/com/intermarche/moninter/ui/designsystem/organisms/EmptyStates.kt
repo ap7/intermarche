@@ -30,11 +30,11 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.NetworkUnavailableException
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
+import com.intermarche.moninter.ui.designsystem.atoms.ToggleSection
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 import com.intermarche.moninter.ui.designsystem.utils.toNullableAnnotatedString
-import com.intermarche.moninter.ui.shared.composable.ToggleSection
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 
 @Composable

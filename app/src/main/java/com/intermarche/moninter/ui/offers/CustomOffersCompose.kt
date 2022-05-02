@@ -58,12 +58,12 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmTab
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
+import com.intermarche.moninter.ui.designsystem.molecules.CollectMessagesForGenericSnackbar
+import com.intermarche.moninter.ui.designsystem.molecules.ItmRetrySnackbarHost
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
-import com.intermarche.moninter.ui.shared.composable.CollectMessagesForGenericSnackbar
-import com.intermarche.moninter.ui.shared.composable.ItmRetrySnackbarHost
 import kotlinx.coroutines.launch
 
 const val DashStrokeOffset = 10f

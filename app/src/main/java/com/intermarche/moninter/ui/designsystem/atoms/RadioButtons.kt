@@ -18,6 +18,10 @@ import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLR
 
+/**
+ * Implement radio buttons :
+ * https://www.figma.com/file/hIX8fTrJ294lVRckJrjPw5/Intermarche%CC%81-Design-System?node-id=5273%3A23420
+ */
 @Composable
 fun radioButtonColors() = RadioButtonDefaults.colors(
     selectedColor = ItmColors.grey900,

@@ -5,6 +5,12 @@ import androidx.compose.material.SwitchDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+
+/**
+ * Implement Switch of the design system :
+ * https://www.figma.com/file/hIX8fTrJ294lVRckJrjPw5/Intermarche%CC%81-Design-System?node-id=5079%3A24663
+ *
+ */
 @Composable
 fun ItmSwitch(
     checked: Boolean,

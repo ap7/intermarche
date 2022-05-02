@@ -10,6 +10,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.organisms.DialogContentProductList
+import com.intermarche.moninter.ui.designsystem.organisms.DialogProductList
 import com.intermarche.moninter.ui.product.productcell.previewProduct1
 import com.intermarche.moninter.ui.product.productcell.previewProduct2
 
@@ -49,7 +51,7 @@ fun PresentDialogProductList() {
 
 @Composable
 @Preview
-private fun DialogContentProductList() {
+private fun DialogContentProductListPreview() {
     MonInterTheme {
         DialogContentProductList(
             message = "Lorem ipsum",

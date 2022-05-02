@@ -31,6 +31,7 @@ import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.designsystem.atoms.Chips
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
+import com.intermarche.moninter.ui.designsystem.atoms.ToggleSection
 import com.intermarche.moninter.ui.designsystem.atoms.toColor
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
@@ -42,7 +43,6 @@ import com.intermarche.moninter.ui.designsystem.utils.DP_16
 import com.intermarche.moninter.ui.designsystem.utils.DP_8
 import com.intermarche.moninter.ui.designsystem.utils.FlowLayout
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResourceWithZero
-import com.intermarche.moninter.ui.shared.composable.ToggleSection
 
 @Composable
 fun FiltersScreen(viewModel: FiltersViewModel) {

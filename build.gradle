@@ -93,7 +93,7 @@ ext {
     androidx_autofill_version="1.1.0"
     androidx_prefererence_version = "1.1.1"
     androidx_version = "1.0.0"
-    appauth_version = "0.8.0"
+    appauth_version = "0.11.1"
     apptentive_version = '5.3.2'
     batch_version = "1.18.2"
     contentsquare_version = '4.7.0'

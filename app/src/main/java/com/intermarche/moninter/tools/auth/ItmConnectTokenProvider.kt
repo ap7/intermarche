@@ -28,25 +28,37 @@ class ItmConnectTokenProvider(
         const val NETWORK_ERROR_CODE = 3
     }
 
-    override fun isAuthorized(): Boolean = authStateManager.currentState.isAuthorized
+    override fun isAuthorized(): Boolean = lock.withLock {
+        authStateManager.currentState.isAuthorized
+    }
 
-    override fun refreshToken(forceRefresh: Boolean, traceId: String?, rcId: String?) {
+    override fun getRefreshToken(forceRefresh: Boolean, traceId: String?, rcId: String?): String? {
         lock.withLock {
             if (forceRefresh) {
-                authStateManager.currentState.needsTokenRefresh = true
+                forceRefreshValue()
             }
-            refreshTokenIfNeeded(traceId, rcId)
+            val currentToken = getFreshAccessTokenOrNull()
+            if (currentToken == null) {
+                refreshTokenIfNeeded(traceId = traceId, rcId = rcId)
+            }
+            return getFreshAccessTokenOrNull()
         }
     }
 
-    override fun getFreshAccessTokenOrNull(): String? =
+    private fun forceRefreshValue() {
+        lock.withLock {
+            authStateManager.currentState.needsTokenRefresh = true
+        }
+    }
+
+    private fun getFreshAccessTokenOrNull(): String? =
         if (authStateManager.currentState.needsTokenRefresh) {
             null
         } else {
             authStateManager.currentState.accessToken
         }
 
-    override fun signOut(): Unit = lock.withLock {
+    private fun signOut(): Unit = lock.withLock {
         authStateManager.currentState.needsTokenRefresh = false
         authStateManager.removeAuthState()
         numberOfFail.set(0)
@@ -65,7 +77,6 @@ class ItmConnectTokenProvider(
                 if (authException == null) {
                     authStateManager.saveCurrent()
                     numberOfFail.set(0)
-                    onEndRefresh?.invoke()
                 } else {
                     Timber.e("numberOfFail $numberOfFail")
                     Timber.e("error Refresh Token $authException")
@@ -73,10 +84,11 @@ class ItmConnectTokenProvider(
                         is ItmConnectAuthorizationException.Fatal -> {
                             reportRefreshTokenException(rcId, traceId, authException)
                             signOut()
-                            onEndRefresh?.invoke()
                         }
                         // on fait rien si pas de network.
-                        is ItmConnectAuthorizationException.NoNetwork -> onEndRefresh?.invoke()
+                        is ItmConnectAuthorizationException.NoNetwork -> {
+                            // Nothing To do
+                        }
                         is ItmConnectAuthorizationException.Retryable -> {
                             reportRefreshTokenException(
                                 rcId,
@@ -89,7 +101,6 @@ class ItmConnectTokenProvider(
                 }
             } else {
                 numberOfFail.set(0)
-                onEndRefresh?.invoke()
             }
         }.onFailure {
             reportRefreshTokenUnexpectedException(
@@ -106,7 +117,6 @@ class ItmConnectTokenProvider(
             refreshTokenIfNeeded(traceId, rcId)
         } else {
             signOut()
-            onEndRefresh?.invoke()
         }
     }
 

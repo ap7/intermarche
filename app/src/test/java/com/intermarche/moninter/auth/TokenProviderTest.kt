@@ -70,7 +70,7 @@ class TokenProviderTest {
         given(currentState.refreshToken).willReturn("refresh token")
 
         // when
-        tokenProvider.refreshToken(false)
+        tokenProvider.getRefreshToken(false)
 
         // then
         BDDMockito.verify(authStateManager.currentState, once())
@@ -83,7 +83,7 @@ class TokenProviderTest {
         given(currentState.needsTokenRefresh).willReturn(false)
 
         // when
-        tokenProvider.refreshToken(false)
+        tokenProvider.getRefreshToken(false)
 
         // then
         BDDMockito.verify(authStateManager.currentState, never())
@@ -97,7 +97,7 @@ class TokenProviderTest {
         given(currentState.refreshToken).willReturn("refresh token")
 
         // when
-        tokenProvider.refreshToken(false)
+        tokenProvider.getRefreshToken(false)
 
         // then
         BDDMockito.verify(authStateManager, once()).saveCurrent()
@@ -110,7 +110,7 @@ class TokenProviderTest {
         given(currentState.refreshToken).willReturn(null)
 
         // when
-        tokenProvider.refreshToken(false)
+        tokenProvider.getRefreshToken(false)
 
         // then
         BDDMockito.verify(authStateManager.currentState, never())
@@ -135,7 +135,7 @@ class TokenProviderTest {
             })
         given(currentState.needsTokenRefresh).willReturn(true)
 
-        tokenProvider.refreshToken(false)
+        tokenProvider.getRefreshToken(false)
 
         BDDMockito.verify(authStateManager, never()).saveCurrent()
     }

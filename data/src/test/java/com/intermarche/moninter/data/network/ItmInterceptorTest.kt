@@ -4,6 +4,7 @@ import com.intermarche.moninter.data.network.ItmInterceptor.Config
 import com.intermarche.moninter.data.utils.MockServer
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import junit.framework.TestCase.assertEquals
@@ -63,7 +64,7 @@ class ItmInterceptorTest {
 
     @Test
     fun should_add_header_platform_id_to_request() {
-        given(tokenProvider.getFreshAccessTokenOrNull()).willReturn("token")
+        given(tokenProvider.getRefreshToken(any(), any(), any())).willReturn("token")
 
         okHttpClient.newCall(Request.Builder().url(mockServer.baseUrl).build()).execute()
 
@@ -73,7 +74,7 @@ class ItmInterceptorTest {
 
     @Test
     fun should_add_header_app_version_to_request() {
-        given(tokenProvider.getFreshAccessTokenOrNull()).willReturn("token")
+        given(tokenProvider.getRefreshToken(any(), any(), any())).willReturn("token")
 
         okHttpClient.newCall(Request.Builder().url(mockServer.baseUrl).build()).execute()
 
@@ -83,7 +84,7 @@ class ItmInterceptorTest {
 
     @Test
     fun should_add_header_authorization_to_request() {
-        given(tokenProvider.getFreshAccessTokenOrNull()).willAnswer { "fakeAccessToken" }
+        given(tokenProvider.getRefreshToken(any(), any(), any())).willAnswer { "fakeAccessToken" }
         val mockAuthProfile = AuthProfile("fakeAccessToken", "fakeAccountId")
         val baseRequest = Request.Builder().url("${mockServer.baseUrl}/bonachat").build()
         okHttpClient.newCall(baseRequest).execute()

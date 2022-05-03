@@ -379,7 +379,7 @@
       "isEnabled": true
     },
     {
-      "id": "fid_home_visit_compose",
+      "id": "tech_fid_home_visit_compose",
       "name": "Visites FID Home",
       "description": "",
       "isEnabled": false

@@ -9,6 +9,8 @@ import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import kotlinx.parcelize.Parcelize
 import org.threeten.bp.ZonedDateTime
 
+const val FREE_PRODUCT_PERCENTAGE = 100.0
+
 @Parcelize
 data class CustomOfferResponse(
     val offersTotalNumber: Long,
@@ -53,6 +55,17 @@ enum class CustomOfferUnit {
     CURRENCY
 }
 
+fun CustomOfferDiscount.isFreeBundle() = getFreeBundleQty() > 0.0
+
+fun CustomOfferDiscount.getFreeBundleQty(): Double {
+    val qty = if (minimumNumberProduct > 1 && value >= FREE_PRODUCT_PERCENTAGE) {
+        value / FREE_PRODUCT_PERCENTAGE
+    } else {
+        0.0
+    }
+    return qty
+}
+
 fun CustomOfferDiscount.toBenefit(): Benefit {
     return if (minimumNumberProduct == 1L) {
         if (type == CustomOfferType.IMMEDIATE) {
@@ -73,14 +86,25 @@ fun CustomOfferDiscount.toBenefit(): Benefit {
             )
         }
     } else {
-        BundleDiscount(
-            type = unit.toBenefitBundleType(),
-            value = value,
-            amount = 0.0,
-            bundleSize = minimumNumberProduct.toInt(),
-            maxAllowedCount = null,
-            expirationDate = null
-        )
+        if (isFreeBundle()) {
+            BundleDiscount(
+                type = BundleDiscount.Type.UNIT,
+                value = null,
+                amount = getFreeBundleQty(),
+                bundleSize = minimumNumberProduct.toInt(),
+                maxAllowedCount = null,
+                expirationDate = null
+            )
+        } else {
+            BundleDiscount(
+                type = unit.toBenefitBundleType(),
+                value = value,
+                amount = 0.0,
+                bundleSize = minimumNumberProduct.toInt(),
+                maxAllowedCount = null,
+                expirationDate = null
+            )
+        }
     }
 }
 

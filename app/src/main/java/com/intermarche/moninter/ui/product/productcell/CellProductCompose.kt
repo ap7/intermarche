@@ -747,14 +747,11 @@ fun CreateBenefits(benefit: Benefit) {
                                 modifier = Modifier.weight(1f)
                             )
                             AutoSizeText(
-                                text = if (benefit.freeUnits > 1)
-                                    LocalContext.current.resources.getString(
-                                        R.string.benefit_bundle_discount_unit_text
-                                    ) else
-                                    LocalContext.current.resources.getString(
-                                        R.string.benefit_bundle_discount_unit_plurals_text
-                                    ),
-                                color = ItmColors.white,
+                                text = LocalContext.current.resources.getQuantityString(
+                                    R.plurals.benefit_loyalty_card_unit_bundle_text,
+                                    benefit.freeUnits
+                                ),
+                                color = bundleTextColor,
                                 fontFamily = intermarcheFont,
                                 fontWeight = FontWeight.Bold,
                                 modifier = Modifier.weight(1f)

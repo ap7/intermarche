@@ -293,10 +293,16 @@ fun CustomOfferCell(
                     fontSize = 25.sp,
                     textAlign = TextAlign.Center
                 )
-                val discountType = if (offer.discountQuantity > 1) {
-                    stringResource(id = offer.discountType, offer.discountQuantity)
-                } else {
-                    stringResource(id = offer.discountType)
+                val discountType = when {
+                    offer.freeBundleQty > 0 -> {
+                        quantityStringResource(offer.discountType, offer.freeBundleQty)
+                    }
+                    offer.discountQuantity > 1 -> {
+                        stringResource(id = offer.discountType, offer.discountQuantity)
+                    }
+                    else -> {
+                        stringResource(id = offer.discountType)
+                    }
                 }
                 Text(
                     text = discountType.uppercase(),

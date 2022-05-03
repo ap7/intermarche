@@ -643,6 +643,10 @@
         <item quantity="one">Voir le produit</item>
         <item quantity="other">Voir les %d produits</item>
     </plurals>
+    <plurals name="benefit_loyalty_card_unit_bundle_text">
+        <item quantity="one">OFFERT</item>
+        <item quantity="other">OFFERTS</item>
+    </plurals>
     <string name="custom_offers_discount_value_percentage">%s\%%</string>
     <string name="custom_offers_discount_value_currency">%s</string>
     <string name="custom_offers_discount_type_immediate">de remise immédiate</string>
@@ -653,6 +657,7 @@
     <string name="custom_offers_empty_cta_message">Voir nos autres promotions</string>
     <string name="custom_offers_fav_empty_title">Vous n\’avez pas encore trouvé votre bonheur ?</string>
     <string name="custom_offers_fav_empty_message">Ajoutez une offre à vos coups de coeur pour en profiter comme il vous plaît.</string>
+    <string name="custom_offers_detail_discount_detail_bundle">Soit %1$s de remise immédiate pour l’achat de %2$s produits, jusqu’au %3$s</string>
     <string name="custom_offers_detail_discount_detail">Soit %1$s de remise immédiate pour l’achat de ce produit, jusqu’au %2$s</string>
     <string name="custom_offers_detail_discount_conditions">Offre non cumulable avec toutes autres offres promotionnelles en cours et limitée à une seule utilisation par passage en caisse par porteur de carte.</string>
     <string name="custom_offers_detail_discount_usage_title">Comment profiter de cette promotion ?</string>

@@ -6,6 +6,8 @@ import com.intermarche.moninter.domain.offers.CustomOffer
 import com.intermarche.moninter.domain.offers.CustomOfferDiscount
 import com.intermarche.moninter.domain.offers.CustomOfferType
 import com.intermarche.moninter.domain.offers.CustomOfferUnit
+import com.intermarche.moninter.domain.offers.getFreeBundleQty
+import com.intermarche.moninter.domain.offers.isFreeBundle
 import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.utils.DateFormatter
@@ -26,6 +28,7 @@ fun CustomOffer.createUIDataFromOffer(now: Now): CustomOfferUIData {
         products.size,
         offerId,
         favorite,
+        discount.getFreeBundleQty().toInt(),
         this
     )
 }
@@ -39,6 +42,13 @@ fun getFormattedEndDate(endDate: ZonedDateTime): String {
 }
 
 fun getDiscountUnit(discount: CustomOfferDiscount): Pair<String, Int> {
+    if (discount.isFreeBundle()) {
+        return Pair(
+            (discount.minimumNumberProduct - discount.getFreeBundleQty()).toInt().toString() +
+                "+" + discount.getFreeBundleQty().toInt(),
+            R.string.custom_offers_discount_value_currency
+        )
+    }
     val prefix = if (discount.minimumNumberProduct > 1) "-" else ""
     return when (discount.unit) {
         CustomOfferUnit.PERCENTAGE -> Pair(
@@ -54,7 +64,11 @@ fun getDiscountUnit(discount: CustomOfferDiscount): Pair<String, Int> {
 
 fun getDiscountType(discount: CustomOfferDiscount): Int {
     return if (discount.minimumNumberProduct > 1) {
-        R.string.custom_offers_discount_type_package
+        if (discount.isFreeBundle()) {
+            R.plurals.benefit_loyalty_card_unit_bundle_text
+        } else {
+            R.string.custom_offers_discount_type_package
+        }
     } else {
         when (discount.type) {
             CustomOfferType.IMMEDIATE -> R.string.custom_offers_discount_type_immediate

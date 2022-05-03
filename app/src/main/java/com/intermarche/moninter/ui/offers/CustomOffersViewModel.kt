@@ -202,5 +202,6 @@ data class CustomOfferUIData(
     val totalProducts: Int,
     val offerId: String,
     val favorite: Boolean,
+    val freeBundleQty: Int,
     val data: CustomOffer
 ) : Parcelable

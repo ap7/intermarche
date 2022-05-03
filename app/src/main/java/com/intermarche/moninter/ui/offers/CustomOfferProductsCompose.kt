@@ -214,8 +214,17 @@ fun CustomOfferExplanationDetail(
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Spacer(modifier = Modifier.height(24.dp))
+        val textValue = if (offer.freeBundleQty > 0) {
+            stringResource(
+                R.string.custom_offers_detail_discount_detail_bundle,
+                discount, offer.data.discount.minimumNumberProduct,
+                offer.endDate
+            )
+        } else {
+            stringResource(R.string.custom_offers_detail_discount_detail, discount, offer.endDate)
+        }
         TextContentSR(
-            stringResource(R.string.custom_offers_detail_discount_detail, discount, offer.endDate),
+            textValue,
             modifier = Modifier.padding(horizontal = 16.dp)
         )
         Spacer(modifier = Modifier.height(8.dp))

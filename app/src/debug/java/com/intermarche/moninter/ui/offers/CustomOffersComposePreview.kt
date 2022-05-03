@@ -32,6 +32,7 @@ val offerUiDataPreview = CustomOfferUIData(
     35,
     "1",
     false,
+    0,
     customOfferPreview
 )
 

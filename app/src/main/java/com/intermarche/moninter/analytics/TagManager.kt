@@ -1676,6 +1676,10 @@ class TagManager(
         )
     }
 
+    fun tagInteractionProspectusCardClick() {
+        tagEvent(INTERACTION_PROSPECTUS_CARD)
+    }
+
     companion object PDMData {
         const val PDM_FILE_NAME = "tag.json"
         const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
@@ -1767,6 +1771,8 @@ class TagManager(
             "interaction_account_completion_popup_form_quit"
         private const val INTERACTION_ACCOUNT_COMPLETION_POPUP_LAUNCHER =
             "interaction_account_completion_popup_launcher"
+
+        const val INTERACTION_PROSPECTUS_CARD = "interaction_prospectus_card_go_to_all_prospectus"
     }
 
     enum class GALLERIES_FROM_CALLED {

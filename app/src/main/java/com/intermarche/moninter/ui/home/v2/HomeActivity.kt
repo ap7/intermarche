@@ -228,6 +228,7 @@ class HomeActivity :
         }
 
         viewModel.onProspectusItemTitleClicked.observe(this) {
+            tagManager.tagInteractionProspectusCardClick()
             startActivity(ProspectusListActivity.createIntent(this))
         }
 

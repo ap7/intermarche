@@ -38,7 +38,7 @@
     <string name="understood">J’ai compris</string>
     <string name="send">Envoyer</string>
     <string name="optional">Facultatif</string>
-    <string name="not_disclosed">Non communiqué</string>
+    <string name="not_disclosed">Non communiqué(e)</string>
 
     <string name="error_ws">Une erreur est survenue</string>
     <string name="dialog_error_support_code">Code erreur : %s</string>

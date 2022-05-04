@@ -33,7 +33,7 @@ class FormTextInputLayout @JvmOverloads constructor(
                 setErrorTextAppearance(R.style.AppTheme_TextAppearance_Warning)
             }
         }
-        context.withStyledAttributes(attrs, R.styleable.TextInputLayout) {
+        context.withStyledAttributes(attrs, R.styleable.FormTextInputLayout) {
             isRequired = getBoolean(R.styleable.FormTextInputLayout_isRequired, false)
             addStarSuffix =
                 isRequired && getBoolean(

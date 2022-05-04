@@ -15440,6 +15440,54 @@
       }
     },
     {
+      "technicalName": "interaction_sort_by",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "recherche produit"
+          },
+          {
+            "key": "event_action",
+            "value": "utilisation tri"
+          },
+          {
+            "key": "event_label",
+            "value": "%type_de_tri%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_filters",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "recherche produit"
+          },
+          {
+            "key": "event_action",
+            "value": "utilisation filtre"
+          },
+          {
+            "key": "event_label",
+            "value": "%nom_du_filtre_1%::%nom_du_filtre_2%::%nom_du_filtre_3%::%nom_du_filtre_4%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
       "technicalName": "interaction_button_see_all_result_search",
       "value": {
         "type": "generic",

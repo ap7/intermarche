@@ -270,6 +270,8 @@ open class BaseViewModelProductList(
         currentQueryParams.sort = sort
         currentQueryParams.page = 1
         queryParams.accept(currentQueryParams)
+        // Track Interaction sort
+        tagManager.tagInteractionSort(sort)
     }
 
     override fun updateFilters(): Completable {

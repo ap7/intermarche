@@ -140,7 +140,11 @@ fun MainDesignSystemView(
                                 state = Query.FilterState.SELECTED
                             )
                             Spacer(Modifier.width(8.dp))
-                            Chips("Chips Enabled", onClick = {}, state = Query.FilterState.ENABLED)
+                            Chips(
+                                "Chips Enabled",
+                                onClick = {},
+                                state = Query.FilterState.ENABLED
+                            )
                             Spacer(Modifier.width(8.dp))
                             Chips(
                                 "Chips Disabled",

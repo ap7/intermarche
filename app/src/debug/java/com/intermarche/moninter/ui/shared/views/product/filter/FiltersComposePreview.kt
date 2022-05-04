@@ -99,7 +99,7 @@ object FixturesFiltersModel {
     val filterChips11 by lazy {
         FilterChipsModel(
             filter = QueryStubs.filter11,
-            label = "nom11 (110)",
+            label = "Pertinence",
             state = Query.FilterState.ENABLED
         )
     }
@@ -122,7 +122,7 @@ object FixturesFiltersModel {
 
     val chipsGroup1 by lazy {
         ChipsGroupModel(
-            label = "Catégories",
+            label = "Trier par",
             Query.Filter.Type.CATEGORY,
             expanded = true,
             filters = listOf(filterChips11, filterChips32)
@@ -166,7 +166,9 @@ object FixturesFiltersModel {
 @Preview
 @Composable
 private fun FiltersGroupCollapsed() {
-    FilterGroup(filterGroup = FixturesFiltersModel.chipsGroup1.copy(expanded = false), actions = {})
+    FilterGroup(
+        filterGroup = FixturesFiltersModel.chipsGroup1.copy(expanded = false), actions = {}
+    )
 }
 
 @Preview

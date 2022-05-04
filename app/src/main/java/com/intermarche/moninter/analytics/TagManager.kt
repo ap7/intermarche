@@ -44,6 +44,7 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.StickersBalance
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.product.details.ProductNutrition
 import com.intermarche.moninter.domain.product.getQuantity
 import com.intermarche.moninter.domain.product.search.Query.Filter
@@ -1685,6 +1686,9 @@ class TagManager(
         tagEvent(INTERACTION_PROSPECTUS_CARD)
     }
 
+    fun tagInteractionSort(sort: Sort) =
+        tagEvent(INTERACTION_SORT_BY, eventLabel = sort.name.toSlugify())
+
     companion object PDMData {
         const val PDM_FILE_NAME = "tag.json"
         const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
@@ -1779,6 +1783,7 @@ class TagManager(
 
         const val INTERACTION_PROSPECTUS_CARD = "interaction_prospectus_card_go_to_all_prospectus"
         const val INTERACTION_FILTER = "interaction_filters"
+        const val INTERACTION_SORT_BY = "interaction_sort_by"
     }
 
     enum class GALLERIES_FROM_CALLED {

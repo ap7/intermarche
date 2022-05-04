@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Icon
-import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Surface
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
@@ -25,13 +24,15 @@ import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 
 @Composable
 fun InfoCard(
     text: Any,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    iconRes: Int = R.drawable.ic_warning_closed_rayon,
 ) {
     Surface(
         modifier = modifier,
@@ -45,18 +46,12 @@ fun InfoCard(
                 .padding(vertical = 8.dp, horizontal = 16.dp)
         ) {
             Icon(
-                painterResource(
-                    id = R.drawable.ic_warning_closed_rayon
-                ),
+                painterResource(iconRes),
                 contentDescription = null,
                 tint = ItmColors.orange500,
                 modifier = Modifier.padding(end = 16.dp)
             )
-            Text(
-                toAnnotatedString(label = text),
-                style = MaterialTheme.typography.body1,
-                fontSize = 12.sp
-            )
+            TextContentSR(label = text, color = ItmColors.grey900)
         }
     }
 }

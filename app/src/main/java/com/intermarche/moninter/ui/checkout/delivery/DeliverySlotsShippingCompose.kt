@@ -1,11 +1,17 @@
 package com.intermarche.moninter.ui.checkout.delivery
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.Icon
+import androidx.compose.material.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.AddressAutoComplete
@@ -13,10 +19,10 @@ import com.intermarche.moninter.ui.designsystem.atoms.ItmDropdownOutlinedField
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 import com.intermarche.moninter.ui.designsystem.molecules.AutoCompleteOutlinedTextField
-import com.intermarche.moninter.ui.designsystem.molecules.InfoCard
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
@@ -65,12 +71,14 @@ private fun ShouldRectifyAddress(
             TextTitle2(
                 label = R.string.delivery_shipping_address_should_rectify_title,
                 color = ItmColors.grey900,
+                textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 32.dp)
             )
 
-            InfoCard(
+            OneLineInfoCard(
                 text = address,
-                modifier = Modifier.padding(top = 24.dp)
+                modifier = Modifier.padding(top = 24.dp),
+                iconRes = R.drawable.ic_location_warning
             )
 
             PrimaryButton(
@@ -106,10 +114,12 @@ internal fun RectifyAddress(
                 modifier = Modifier.padding(top = 32.dp)
             )
 
-            InfoCard(
+            OneLineInfoCard(
                 text = address,
-                modifier = Modifier.padding(top = 16.dp)
+                modifier = Modifier.padding(top = 24.dp),
+                iconRes = R.drawable.ic_location_warning
             )
+
             suggestions?.let {
                 ItmDropdownOutlinedField(
                     label = R.string.delivery_shipping_address_rectification_full_address,
@@ -141,6 +151,33 @@ internal fun RectifyAddress(
                 label = R.string.cancel,
                 onClick = onClickCancelRectifyAddress
             )
+        }
+    }
+}
+
+@Composable
+private fun OneLineInfoCard(
+    text: Any,
+    iconRes: Int = R.drawable.ic_location_warning,
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(8.dp),
+        color = ItmColors.orange50
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .padding(vertical = 8.dp, horizontal = 16.dp)
+        ) {
+            Icon(
+                painterResource(iconRes),
+                contentDescription = null,
+                tint = ItmColors.orange500,
+                modifier = Modifier.padding(end = 8.dp)
+            )
+            TextContentMR(label = text, color = ItmColors.grey900)
         }
     }
 }

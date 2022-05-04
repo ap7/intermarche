@@ -167,7 +167,7 @@ class DeliverySlotsShippingViewModel(
                 type = DeliverySlotsShippingUiState.Type.SHOULD_VERIFY,
                 isLoading = false,
                 invalidAddress = address,
-                address = address.asTwoLines(),
+                address = address.asOneLine(),
                 supplement = address.addressInfo.postBox,
                 suggestions = suggestions.map { it to it.asTwoLines() }
             )
@@ -223,7 +223,8 @@ class DeliverySlotsShippingViewModel(
         _state.update {
             it.copy(
                 type = DeliverySlotsShippingUiState.Type.SHOULD_VERIFY,
-                suggestions = null
+                selectedAddress = null,
+                supplement = it.invalidAddress?.addressInfo?.postBox,
             )
         }
     }
@@ -241,8 +242,9 @@ class DeliverySlotsShippingViewModel(
                     validAddress = suggestion,
                     supplement = _state.value.supplement
                 ).onSuccess {
-                    _state.update { it.copy(type = DeliverySlotsShippingUiState.Type.OK) }
+                    showAddressValid(it)
                 }.onFailure {
+                    _state.update { it.copy(isLoading = false) }
                     _singleEvent.emit(SingleEvent.ShowError(it))
                 }
             }

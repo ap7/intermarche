@@ -102,4 +102,12 @@ class EditShippingAddressActivity : BaseActivity(layoutId = R.layout.generic_com
             }
         }
     }
+
+    override fun onBackPressed() {
+        if (viewModel.state.value.showSearchView) {
+            viewModel.onClickCloseSuggestions()
+        } else {
+            super.onBackPressed()
+        }
+    }
 }

@@ -90,7 +90,7 @@ class EditShippingAddressUseCase(
         invalidAddress: UserAddress,
         validAddress: AddressAutoComplete,
         supplement: String?
-    ): Result<Unit> {
+    ): Result<UserAddress> {
         val userAddress = invalidAddress.copy(
             addressInfo = invalidAddress.addressInfo.copy(
                 mainAddress = validAddress.line3,
@@ -103,6 +103,7 @@ class EditShippingAddressUseCase(
 
         return kotlin.runCatching {
             userAddressesRepository.upsertAddress(userAddress).await()
+            userAddress
         }
     }
 

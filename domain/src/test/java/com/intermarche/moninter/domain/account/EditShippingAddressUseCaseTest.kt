@@ -208,6 +208,15 @@ class EditShippingAddressUseCaseTest {
 
         // Then
         assertTrue(res.isSuccess)
+        assertEquals(
+            invalidAddress.copy(
+                addressInfo = invalidAddress.addressInfo.copy(
+                    checksum = "#1234",
+                    postBox = "Complement"
+                )
+            ),
+            res.getOrNull()
+        )
     }
 
     @Test

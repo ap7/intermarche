@@ -1712,7 +1712,7 @@ déjà associé à mon compte</string>
     <string name="delivery_shipping_address_add_address">Ajouter une adresse</string>
     <string name="delivery_shipping_address_principal_not_served">Votre adresse principale n\'est pas desservie</string>
     <string name="delivery_shipping_address_choose_other">Choisir une autre adresse</string>
-    <string name="delivery_shipping_address_convert_billing_address_title">Vons n\'avez pas encore renseigné d\'adresse de livraison</string>
+    <string name="delivery_shipping_address_convert_billing_address_title">Vous n\'avez pas encore renseigné d\'adresse de livraison</string>
     <string name="delivery_shipping_address_convert_billing_address_action">Utiliser mon adresse de facturation</string>
     <string name="delivery_shipping_address_convert_billing_address_body">Nous vous proposons de compléter et d\'utiliser votre adresse de facturation ou bien d\'ajouter une nouvelle adresse</string>
     <string name="delivery_shipping_address_no_delivered_address_state">Aucune de vos adresses n\'est desservie</string>

@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.store.City
 import com.intermarche.moninter.domain.store.Data as StoreData
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.eq
@@ -22,7 +23,9 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.BDDMockito.given
+import org.mockito.BDDMockito.mock
 import org.mockito.Mock
+import org.mockito.Mockito
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
@@ -239,16 +242,9 @@ class CheckoutAddressesUseCaseTest {
             )
         )
 
-        val billingAddress = AccountData.billingAddress.toUserAddressTemplate()
-        given(userAddressesRepository.getBillingAddress()).willReturn(AccountData.billingAddress)
-
-        given(
-            userAddressesRepository.getShippedCities(
-                eq(storeId),
-                eq(listOf(AccountData.address, billingAddress))
-            )
-        )
-            .willReturn(Result.success(cities))
+        val shippingMethod: DeliveryMethod = Mockito.mock(DeliveryMethod::class.java)
+        given(shippingMethod.serviceStatus).willReturn(DeliveryMethod.ServiceStatus.ACTIVE)
+        given(checkoutData.getMethod(eq(Store.AccessMode.SHIPPING))).willReturn(shippingMethod)
 
         // When
         val res = useCase.getCandidatesShippingAddresses()

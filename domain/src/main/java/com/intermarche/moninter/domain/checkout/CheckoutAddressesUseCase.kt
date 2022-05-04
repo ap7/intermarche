@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.toUserAddressTemplate
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import io.reactivex.Single
 import kotlinx.coroutines.rx2.await
@@ -63,12 +64,19 @@ class CheckoutAddressesUseCase(
             IllegalStateException("A store id should be set at that point")
         )
 
-        val addresses = mutableListOf<UserAddress>()
-
         val shippingAddresses: List<UserAddress> = kotlin.runCatching {
             userAddressesRepository.getUserAddresses().await().shippingAddresses
         }.getOrElse { return Result.failure(it) }
 
+        if (data.getMethod(Store.AccessMode.SHIPPING)
+            ?.serviceStatus == DeliveryMethod.ServiceStatus.ACTIVE
+        ) {
+            shippingAddresses.find { it.isMainAddress }?.let {
+                return Result.success(CandidateShippingAddress.ActiveAddress(it))
+            }
+        }
+
+        val addresses = mutableListOf<UserAddress>()
         addresses.addAll(shippingAddresses)
 
         val billingAddress = kotlin.runCatching { getBillingAddress()!!.toUserAddressTemplate() }

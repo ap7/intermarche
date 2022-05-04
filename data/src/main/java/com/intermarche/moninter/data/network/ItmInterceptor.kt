@@ -38,7 +38,7 @@ class ItmInterceptor(
 
         val CODES_NEEDING_REAUTH = arrayOf(401, 403)
         const val MAX_TIME_BLOCKING = 3000
-        private const val BASE_AUTHORIZATION_DOMAIN = "api.intermarche.com"
+        private const val BASE_AUTHORIZATION_DOMAIN = "intermarche.com"
         private const val MIN_WAITING_TIME = 20L
     }
 

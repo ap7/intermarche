@@ -217,14 +217,6 @@ class PaymentActivity :
                 )
 
                 is SingleEvent.TagOrderSuccess -> {
-                    tagManager.sendOrderConfirmation(
-                        itmOrderId = it.itmOrderId,
-                        totalPrice = it.totalPrice,
-                        orderType = it.orderType,
-                        itmOrderValue = it.itmOrderValue,
-                        orderId = it.orderId,
-                        items = it.cartItmItems
-                    )
                     it.orderData?.orders?.filter { it.seller.id != ITM_SELLER_ID }
                         ?.map { order ->
                             val isSuccess = order.status == SENT_BO

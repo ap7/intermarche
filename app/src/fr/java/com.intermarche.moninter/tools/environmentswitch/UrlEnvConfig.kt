@@ -110,8 +110,8 @@ class UrlEnvConfig private constructor(
         )
 
         val HOMOLOGATION = wsConfig(
-            baseUrl = "https://homologation-api.intermarche.com",
-            appVersionApiBaseUrl = "https://homologation-api.intermarche.com/mobileversions/",
+            baseUrl = "https://hml-api.internal.intermarche.com",
+            appVersionApiBaseUrl = "https://hml-api.internal.intermarche.com/mobileversions/",
             appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
             itmConnectDiscoveryUrl = "https://homologation-itmconnect.intermarche.com/auth/" +
                 "realms/$REALM_ITM_CONNECT_HOMOLOGATION/.well-known/openid-configuration",

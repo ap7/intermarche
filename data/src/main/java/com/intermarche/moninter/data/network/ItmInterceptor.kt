@@ -34,7 +34,7 @@ class ItmInterceptor(
         const val ERROR = "X-Red-Error"
 
         val CODES_NEEDING_REAUTH = arrayOf(401, 403)
-        private const val BASE_AUTHORIZATION_DOMAIN = "api.intermarche.com"
+        private const val BASE_AUTHORIZATION_DOMAIN = "intermarche.com"
     }
 
     var trackingHeader: Tracking? = null

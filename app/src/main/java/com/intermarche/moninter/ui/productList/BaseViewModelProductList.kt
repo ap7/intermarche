@@ -276,10 +276,10 @@ open class BaseViewModelProductList(
         shouldResetRecyclerPosition = true
         resetListState.postValue(Unit)
         withSearchCache.set(false)
-
         val currentQueryParams = queryParams.value
+        val currentSelectedFilers = getCurrentSelectedFilters()
         currentQueryParams.page = 1
-        currentQueryParams.filters = getCurrentSelectedFilters()
+        currentQueryParams.filters = currentSelectedFilers
         queryParams.accept(currentQueryParams)
         return Completable.complete()
     }

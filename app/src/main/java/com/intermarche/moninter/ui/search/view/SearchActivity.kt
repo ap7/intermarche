@@ -509,7 +509,6 @@ class SearchActivity :
         autocompleteViewModel.listener = this
 
         tagContext.updatePageSort(viewModel.currentSort)
-        tagContext.updatePageFilter(viewModel.getCurrentSelectedFilters())
         tagManager.tagScreenView(screenName)
     }
 

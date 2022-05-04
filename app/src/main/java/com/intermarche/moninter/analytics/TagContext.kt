@@ -331,7 +331,7 @@ class TagContext(
         return screensVariables[SEARCH_KEYWORDS_KEY] as? String
     }
 
-    fun updatePageFilter(selectedFilters: List<Query.Filter>?) {
+    fun updatePageFilter(selectedFilters: Set<Query.Filter>?) {
         val filtersVar =
             selectedFilters?.groupBy { it.type }?.entries?.map { (filterType, filters) ->
                 "${filterType.tagName}::${filters.joinToString("::") { it.name.toSlugify() }}"

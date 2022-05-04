@@ -587,6 +587,7 @@ class TagManager(
     }
 
     fun sendFilterTypesUsage(usedTypes: Set<Filter>) {
+        tagContext.updatePageFilter(usedTypes)
         withBatch {
             usedTypes.forEach {
                 when (it.type) {
@@ -596,6 +597,10 @@ class TagManager(
                     CATEGORY -> filterCategory(it.name)
                 }
             }
+        }
+        if (usedTypes.isNotEmpty()) {
+            val eventLabel = usedTypes.joinToString("::") { it.name.toSlugify() }
+            tagEvent(INTERACTION_FILTER, eventLabel)
         }
     }
 
@@ -1773,6 +1778,7 @@ class TagManager(
             "interaction_account_completion_popup_launcher"
 
         const val INTERACTION_PROSPECTUS_CARD = "interaction_prospectus_card_go_to_all_prospectus"
+        const val INTERACTION_FILTER = "interaction_filters"
     }
 
     enum class GALLERIES_FROM_CALLED {

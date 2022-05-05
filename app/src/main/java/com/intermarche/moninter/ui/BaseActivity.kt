@@ -419,6 +419,10 @@ abstract class BaseActivity(
         openCustomTab(BuildConfig.LEGAL_MENTIONS_URL)
     }
 
+    fun goToRecallProducts() {
+        openCustomTab(BuildConfig.RECALL_PRODUCTS_URL)
+    }
+
     private fun showReviewDialog() {
         dialog?.dismiss()
         dialog = showAlertDialog {

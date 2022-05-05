@@ -164,6 +164,9 @@ class AccountActivity :
                 tagMoreMenuInteraction(MoreMenuItems.CGU)
                 goToCGU()
             }
+            MoreMenuItems.RECALL_PRODUCT.itemId -> {
+                goToRecallProducts()
+            }
             MoreMenuItems.PERSONAL_DATA.itemId -> {
                 tagMoreMenuInteraction(MoreMenuItems.PERSONAL_DATA)
                 goToCookies()
@@ -204,6 +207,7 @@ class AccountActivity :
     }
 
     enum class MoreMenuItems(val itemId: Int, val interactionLabel: String) {
+        RECALL_PRODUCT(R.id.account_menu_product_recall, "recall_product"),
         CGU(R.id.account_menu_legal_notice, "cgu"),
         PERSONAL_DATA(R.id.account_menu_personal_data, "données_personnelles"),
         CGV_ITM(R.id.account_menu_cgv_itm, "cgv_itm"),

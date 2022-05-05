@@ -398,6 +398,7 @@ private setupDefaultFRBuildConfig(variant) {
     variant.buildConfigField "String", "TOS_MKP_URL", "\"https://www.intermarche.com/informations-legales/conditions-generales-marketplace\""
 
     variant.buildConfigField "String", "LEGAL_MENTIONS_URL", "\"https://www.intermarche.com/informations-legales/mentions-legales\""
+    variant.buildConfigField "String", "RECALL_PRODUCTS_URL", "\"https://www.intermarche.com/rappel-produits\""
 
     variant.buildConfigField "String", "PERSONAL_DATA_URL", "\"https://www.intermarche.com/informations-legales/donnees-personnelles-et-cookies\""
 
@@ -451,6 +452,7 @@ private setupDefaultPTBuildConfig(variant) {
     variant.buildConfigField "String", "TOS_MKP_URL", "\"https://www.intermarche.com/informations-legales/conditions-generales-marketplace\""
 
     variant.buildConfigField "String", "LEGAL_MENTIONS_URL", "\"https://www.intermarche.com/informations-legales/mentions-legales\""
+    variant.buildConfigField "String", "RECALL_PRODUCTS_URL", "\"https://www.intermarche.com/rappel-produits\""
 
     variant.buildConfigField "String", "PERSONAL_DATA_URL", "\"https://www.intermarche.com/informations-legales/donnees-personnelles-et-cookies\""
 

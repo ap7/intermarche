@@ -419,6 +419,7 @@ open class ProductDetailsViewModel(
     /* ****************************************
      * Exposed events (user interactions)
      * ****************************************/
+    @Suppress("LongMethod")
     fun initViewModel() {
         bindBenefits(product.benefitList)
         price.set(product.decoratePrice(resources, countryLocale))
@@ -479,6 +480,38 @@ open class ProductDetailsViewModel(
         } else {
             setDetails(productDetails)
         }
+
+        scoreInnitViewModel.set(
+            Optional(
+                value = product.getScoreInnit()?.let {
+                    ScoreInnitViewModel(
+                        productScoreInnit = it,
+                        scoreInnitType = product.getScoreInnitType(),
+                        explanationInnitClicked = {
+                            scoreInnitExplanationClickedObservable.value =
+                                product.getScoreInnitType() == CUSTOM
+                        },
+                        explanationEcoscoreClicked = {
+                            ecoScoreExplanationClickedObservable.value = true
+                        },
+                        goToSmartConsoPreferences = {
+                            goToSmartConsoPreferencesObservable.value =
+                                R.string.interaction_score_innit_perso_score_product_detail
+                            needRefresh = true
+                        },
+                        onAdditiveClicked = { additiveClickedObservable.value = true },
+                        scoreLevelsRepository = scoreLevelsRepository,
+                        userSession = userSession,
+                        goToPreferencesNutritionInnit = {
+                            goToPreferencesNutritionInnitListingObservable.value = true
+                        },
+                        goToAdditivesExplanation = {
+                            goToAdditivesExplanationObservable.value = product.getScoreInnit()
+                        }
+                    )
+                }
+            )
+        )
     }
 
     fun addToCart() {
@@ -867,38 +900,6 @@ open class ProductDetailsViewModel(
             } else {
                 buildLocalProducerSectionInfo()
             }
-            scoreInnitViewModel.set(
-                Optional(
-                    value =
-                    ScoreInnitViewModel(
-                        productScoreInnit = productScoreInnit,
-                        scoreInnitType = productDetails.getScoreInnitType(),
-                        goToSmartConsoPreferences = {
-                            goToSmartConsoPreferencesObservable.value =
-                                R.string.interaction_score_innit_perso_score_product_detail
-                            needRefresh = true
-                        },
-                        explanationInnitClicked = {
-                            scoreInnitExplanationClickedObservable.value =
-                                productDetails.getScoreInnitType() == CUSTOM
-                        },
-                        explanationEcoscoreClicked = {
-                            ecoScoreExplanationClickedObservable.value = true
-                        },
-                        scoreLevelsRepository = scoreLevelsRepository,
-                        onAdditiveClicked = {
-                            additiveClickedObservable.value = true
-                        },
-                        goToPreferencesNutritionInnit = {
-                            goToPreferencesNutritionInnitListingObservable.value = true
-                        },
-                        goToAdditivesExplanation = {
-                            goToAdditivesExplanationObservable.value = productScoreInnit
-                        },
-                        userSession = userSession
-                    )
-                )
-            )
 
             hasScoreInnitNutrition.set(
                 productDetails.nutrition?.sections?.flatMap { productNutritionSection ->

@@ -65,6 +65,14 @@ fun AdvantagesGridTiles(type: AdvantageTileTypeUI, listenerFidelity: (FidelityAc
                 }
             )
         }
+        AdvantageTileTypeUI.Communities -> {
+            AccountAdvantageTile(
+                communitiesTile(),
+                Modifier.clickable {
+                    listenerFidelity.invoke(FidelityActions.SeeCommunitiesLink)
+                }
+            )
+        }
         is AdvantageTileTypeUI.DiscountCode ->
             AccountAdvantageTile(
                 discountTile(type),
@@ -221,6 +229,15 @@ private fun lowBudgetTile(): AccountTileData {
         stringResource(id = R.string.advantages_tile_low_budget),
         "",
         R.drawable.ic_tile_low_budget
+    )
+}
+
+@Composable
+private fun communitiesTile(): AccountTileData {
+    return AccountTileData(
+        stringResource(id = R.string.advantages_tile_communities),
+        "",
+        R.drawable.ic_community_family
     )
 }
 

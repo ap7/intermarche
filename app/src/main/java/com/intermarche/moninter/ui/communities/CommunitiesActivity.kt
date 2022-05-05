@@ -1,0 +1,55 @@
+package com.intermarche.moninter.ui.communities
+
+import android.content.Context
+import android.os.Bundle
+import android.view.MenuItem
+import androidx.activity.viewModels
+import androidx.compose.ui.platform.ComposeView
+import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import javax.inject.Inject
+
+class CommunitiesActivity :
+    NavigableActivity(R.layout.generic_activity_nocart_compose, Type.ACCOUNT) {
+
+    companion object {
+        fun createIntent(source: Context) = source.intentFor<CommunitiesActivity>()
+    }
+
+    @Inject
+    lateinit var viewModelFactory: CommunitiesViewModelFactory
+    private val viewModel by viewModels<CommunitiesViewModel> { viewModelFactory }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        injector.appComponent().inject(this)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        findViewById<ComposeView>(R.id.generic_compose_view).setContent {
+            MonInterTheme {
+                CommunitiesScreen(viewModel, listenerCommunitiesAction)
+            }
+        }
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == android.R.id.home) onBackPressed()
+        return super.onOptionsItemSelected(item)
+    }
+
+    private val listenerCommunitiesAction: (action: CommunitiesAction.SeeConditions) -> Unit = {
+        when (it) {
+            CommunitiesAction.SeeConditions -> {
+                goTo(LoyaltyTosActivity.createIntent(this, true))
+            }
+        }
+    }
+}
+
+sealed class CommunitiesAction {
+    object SeeConditions : CommunitiesAction()
+}

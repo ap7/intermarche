@@ -22,6 +22,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
+import com.intermarche.moninter.ui.communities.CommunitiesActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.offers.CustomOffersActivity
 import com.intermarche.moninter.ui.openCustomTab
@@ -204,7 +205,15 @@ sealed class FidelityActions(val eventLabel: String = "") {
 
     object SeeCommunityLowBudgetLink : FidelityActions("mes_avantages::l_avantage_petits_budgets") {
         override fun action(activity: Activity) {
-            activity.openCustomTab(Uri.parse(activity.getString(R.string.loyalty_low_budget_url)))
+            activity.openCustomTab(
+                Uri.parse(activity.getString(R.string.loyalty_low_budget_url))
+            )
+        }
+    }
+
+    object SeeCommunitiesLink : FidelityActions() {
+        override fun action(activity: Activity) {
+            activity.goTo(CommunitiesActivity.createIntent(activity))
         }
     }
 }

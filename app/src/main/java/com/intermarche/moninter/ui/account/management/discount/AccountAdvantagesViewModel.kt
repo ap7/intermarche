@@ -95,6 +95,11 @@ class AccountAdvantagesViewModel(
         ) {
             listTiles.add(AdvantageTileTypeUI.CommunityBudget)
         }
+        if (FeatureFlippingConfig.isCardCommunautesEnabled() &&
+            loyaltyStatus.value != LoyaltyStatus.Pro
+        ) {
+            listTiles.add(AdvantageTileTypeUI.Communities)
+        }
         if (FeatureFlippingConfig.isCardBaEnabled()) {
             listTiles.add(AdvantageTileTypeUI.Vouchers(tilesDataHolder.vouchers))
         }
@@ -361,6 +366,7 @@ data class CustomOffersInfosUIData(val nbOffers: Int)
 sealed class AdvantageTileTypeUI {
     class Stickers(var data: StickersInfosUIData? = null) : AdvantageTileTypeUI()
     object CommunityBudget : AdvantageTileTypeUI()
+    object Communities : AdvantageTileTypeUI()
     class Vouchers(var data: VouchersTileUIData? = null) : AdvantageTileTypeUI()
     class DiscountCode(var data: VouchersTileUIData? = null) : AdvantageTileTypeUI()
     class CustomOffers(var data: CustomOffersInfosUIData? = null) : AdvantageTileTypeUI()

@@ -604,6 +604,7 @@
         <item quantity="other">%d offres personnalisées</item>
     </plurals>
     <string name="advantages_tile_low_budget">L\'avantage petits budgets</string>
+    <string name="advantages_tile_communities">Les communautés</string>
     <string name="advantages_explanation_title">Tout savoir sur mes avantages fidélité</string>
     <string name="advantages_explanation_text1">Des euros à cumuler sur votre carte de fidélité</string>
     <string name="advantages_explanation_text2">Jusqu’à 10 % en avantage carte tous les jours sur les fruits et légumes</string>
@@ -678,6 +679,27 @@
     <string name="nav_bar_my_products">Mes listes</string>
     <string name="nav_bar_shelves">Rayons</string>
     <string name="nav_bar_store">Magasin</string>
+
+    <!-- Communities -->
+    <string name="communities_title">Les communautés</string>
+    <string name="communities_explanation">Une communauté vous intéresse ? Découvrez les avantages des communautés et les conditions d’inscription.</string>
+    <string name="communities_consentment">En cliquant sur « M’inscrire », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
+    <string name="communities_consentment_link">Voir les Conditions Générales d\'Utilisation</string>
+
+    <string name="communities_cta">M’inscrire</string>
+    <string name="communities_conditions">Conditions d\'inscription :</string>
+
+    <string name="communities_baby_title">Intermarché bébés</string>
+    <string name="communities_baby_desc">10 % en avantage carte tous les jours sur tous les produits pour bébés (1)</string>
+    <string name="communities_baby_conditions_1">Être futur parent ou s’occuper d’un enfant de moins de 2 ans</string>
+    <string name="communities_baby_explanation">(1) Offre réservée aux clients possédant la carte de fidélité Intermarché et inscrits à la communauté Intermarché bébés. Tous les jours, 10 % sur les rayons bébé : alimentation bébé (excepté le lait 1er âge), hygiène bébé, coton et couches, petite et grosse puériculture, chaussures pour bébé, layette bébé, crédités sur votre carte de fidélité dans la limite de 30 euros maximum par mois et par carte. Offre non cumulable avec toute autre offre promotionnelle ou avantage fidélité.</string>
+
+    <string name="communities_family_title">Intermarché familles nombreuses</string>
+    <string name="communities_family_desc">10 % en avantage carte sur les produits Pâturages, Chabrior et Paquito (2)</string>
+    <string name="communities_family_conditions_1">Avoir au moins 3 enfants dont un mineur</string>
+    <string name="communities_family_conditions_2">Fournir une copie du livret de famille, acte ou extrait de naissance</string>
+    <string name="communities_family_conditions_3">Fournir une attestation d’hébergement si le nom des enfants est diffèrent du titulaire de la carte de fidélité</string>
+    <string name="communities_family_explanation">(2) Offre réservée aux familles nombreuses (3 enfants et plus, dont au moins un enfant âgé de moins de 18 ans), possédant la carte de fidélité Intermarché et inscrites à la communauté Intermarché familles nombreuses. Tous les jours, 10 % du montant de vos achats sur les marques Pâturages, Chabrior et Paquito (hors fromages à poids variable vendus en libre-service) crédités sur votre carte de fidélité dans la limite de 20 euros maximum par mois et par carte. Offre non cumulable avec toute autre offre promotionnelle ou avantage fidélité.</string>
 
     <!-- Orders -->
     <string name="order_reminder_add_event">Ajouter au calendrier</string>

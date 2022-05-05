@@ -94,7 +94,7 @@ class AccountAdvantagesUseCase(
 
     fun getUserDisplayName(): Single<String> {
         return Single.fromCallable {
-            userProfile.getAccount()?.fullName ?: ""
+            userProfile.getAccount()?.firstName ?: ""
         }
     }
 

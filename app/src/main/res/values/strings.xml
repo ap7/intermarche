@@ -1428,7 +1428,7 @@
     <string name="account_profile_store_updated_dialog_msg">Votre magasin a été mis à jour</string>
     <string name="account_profile_store_updated_dialog_title">@string/information</string>
     <string name="account_profile_modification_alert_dialog_title">Modification de vos informations personnelles</string>
-    <string name="account_profile_modification_alert_dialog_message">Si vous souhaitez modifier vos nom ou prénom, vous devez contacter notre service client au <a href="tel:0805101115">0\u00a0805\u00a0101\u00a0115</a>.</string>
+    <string name="account_profile_modification_alert_dialog_message">Pour protéger vos données personnelles, vos nom, prénom et date de naissance ne sont pas modifiables en ligne. Si vous souhaitez les mettre à jour, contactez notre service client au <a href="tel:0805101115">0\u00a0805\u00a0101\u00a0115</a> (numéro vert), disponible du lundi au samedi de 8h à 20h.</string>
 
     <string name="account_info_credentials_title">Mes identifiants</string>
     <string name="account_info_change_mail_title">Changer mon e-mail</string>

@@ -1317,7 +1317,7 @@
     <string name="account_profile_store_updated_dialog_msg">A sua loja foi atualizada</string>
     <string name="account_profile_store_updated_dialog_title">@string/information</string>
     <string name="account_profile_modification_alert_dialog_title">Altere as suas informações pessoais</string>
-    <string name="account_profile_modification_alert_dialog_message">Se desejar alterar o seu primeiro ou ultimo nome, deve contactar o nosso serviço de apoio ao Cliente pelo telefone <a href="tel:0805101115">NNNNNNNNN</a>.</string> <!--TODO-->
+    <string name="account_profile_modification_alert_dialog_message">T_Pour protéger vos données personnelles, vos nom, prénom et date de naissance ne sont pas modifiables en ligne. Si vous souhaitez les mettre à jour, contactez notre service client au <a href="tel:0805101115">0\u00a0805\u00a0101\u00a0115</a> (numéro vert), disponible du lundi au samedi de 8h à 20h.</string>
 
     <string name="account_info_credentials_title">Meus identificadores</string>
     <string name="account_info_change_mail_title">Alterar meu e-mail</string>

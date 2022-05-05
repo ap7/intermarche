@@ -310,6 +310,7 @@ class CustomTabsLogoutHelper(
         customTabsOk = connectAndInitializeCustomTabs(activity)
     }
 
+    @Suppress("TooGenericExceptionCaught")
     private fun connectAndInitializeCustomTabs(context: Context): Boolean {
         val applicationContext = activity.applicationContext
         customTabsServiceConnection = object : CustomTabsServiceConnection() {
@@ -334,7 +335,7 @@ class CustomTabsLogoutHelper(
                 browserPackageName,
                 customTabsServiceConnection
             )
-        } catch (e: SecurityException) {
+        } catch (e: Exception) {
             Timber.e(e.stackTrace.toString())
             false
         }

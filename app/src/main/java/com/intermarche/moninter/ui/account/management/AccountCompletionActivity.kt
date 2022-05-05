@@ -17,6 +17,7 @@ class AccountCompletionActivity : BaseActivity(R.layout.full_form_activity) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
+        displayUpAsBack(true)
         supportFragmentManager.beginTransaction()
             .add(R.id.full_form_container, AccountCompletionFragment.newInstance())
             .commit()
@@ -27,7 +28,7 @@ class AccountCompletionActivity : BaseActivity(R.layout.full_form_activity) {
     }
 
     override fun onSupportNavigateUp(): Boolean {
-        finish()
+        onBackPressed()
         return true
     }
 

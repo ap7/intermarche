@@ -421,7 +421,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_20"
-                    android:onClick="@{() -> model.validateForm()}"
+                    android:onClick="@{() -> model.submitForm()}"
                     android:text="@{model.isCreation ? @string/full_form_cta : @string/account_completion_cta}"
                     tools:text="@string/full_form_cta" />
             </LinearLayout>

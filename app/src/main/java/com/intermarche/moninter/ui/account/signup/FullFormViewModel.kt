@@ -47,9 +47,13 @@ abstract class FullFormViewModel(
 
     val isLoading = ObservableBoolean()
 
-    fun validateForm() {
-        if (!form.validator.validateForm()) {
-            listener?.onMissingMandatoryInfoError()
+    private fun isFormValid(): Boolean = if (!form.validator.validateForm()) {
+        listener?.onMissingMandatoryInfoError()
+        false
+    } else true
+
+    fun submitForm() {
+        if (!isFormValid()) {
             return
         }
 

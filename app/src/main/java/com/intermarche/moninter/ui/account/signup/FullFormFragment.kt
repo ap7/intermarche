@@ -21,7 +21,7 @@ import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.displaySnackbar
 
-abstract class FullFormFragment :
+abstract class FullFormFragment(val isAccountCompletionFlow: Boolean = false) :
     BasePlacesFragment(),
     FullFormViewModel.Listener,
     OnConnectionFailedListener,
@@ -43,6 +43,19 @@ abstract class FullFormFragment :
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         viewModel.liveLinkClick.observe(viewLifecycleOwner, { requireActivity().openCustomTab(it) })
+        checkAccountCompletionViewConditions()
+    }
+
+    private fun checkAccountCompletionViewConditions() {
+        if (!isAccountCompletionFlow) {
+            return
+        }
+        if (!viewModel.form.firstName.isNullOrBlank()) {
+            binding.fullFormTextinputFirstname.isEnabled = false
+        }
+        if (!viewModel.form.lastName.isNullOrBlank()) {
+            binding.fullFormTextinputLastname.isEnabled = false
+        }
     }
 
     override fun sendScreenTag() {

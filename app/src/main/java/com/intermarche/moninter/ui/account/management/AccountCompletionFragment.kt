@@ -8,7 +8,7 @@ import com.intermarche.moninter.ui.account.signup.FullFormFragment
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
-class AccountCompletionFragment : FullFormFragment() {
+class AccountCompletionFragment : FullFormFragment(isAccountCompletionFlow = true) {
 
     companion object {
         fun newInstance() = AccountCompletionFragment()

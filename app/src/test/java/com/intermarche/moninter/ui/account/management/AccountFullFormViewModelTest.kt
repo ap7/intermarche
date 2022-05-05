@@ -15,7 +15,6 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Completable
-import io.reactivex.observers.TestObserver
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -60,8 +59,7 @@ class AccountFullFormViewModelTest {
     @Test
     fun should_complete_when_no_errors() {
         given(mockedAccountService.updateAccount(any(), any())).willReturn(Completable.complete())
-        val observer = TestObserver<Unit>()
-        viewModel.validateForm()
+        viewModel.submitForm()
     }
 
     @Test
@@ -71,7 +69,6 @@ class AccountFullFormViewModelTest {
                 Exception()
             )
         )
-        val observer = TestObserver<Unit>()
-        viewModel.validateForm()
+        viewModel.submitForm()
     }
 }

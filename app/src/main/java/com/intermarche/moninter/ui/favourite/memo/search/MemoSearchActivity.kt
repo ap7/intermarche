@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.favourite.memo.search
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.view.MenuItem
 import android.view.ViewGroup
 import androidx.activity.viewModels
 import androidx.viewpager.widget.ViewPager
@@ -90,6 +91,13 @@ class MemoSearchActivity :
         } else {
             null
         }
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return if (item.itemId == android.R.id.home) {
+            onBackPressed()
+            true
+        } else super.onOptionsItemSelected(item)
     }
 
     override fun handelBack() {

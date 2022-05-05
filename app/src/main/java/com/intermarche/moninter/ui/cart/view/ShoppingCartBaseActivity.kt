@@ -674,17 +674,13 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
                 mkpDeliveryMethods = mkpDeliveries,
                 defaultPaymentTypes = throwable.synchronizedItems.defaultPayments
             )
-            var unavailablePromoItems = emptyList<Product>()
-            if (it.servicePromoUnavailable) {
-                unavailablePromoItems = viewModel.getProductsItmWithDiscount()
-                viewModel.deliveries = deliveries
-            }
+            viewModel.deliveries = deliveries
 
             when {
                 (
                     it.invalidAdvantagesProducts.isEmpty() && it.unavailableProducts.isEmpty() &&
                         it.noStockProducts.isEmpty() && it.stockChanged.isEmpty() &&
-                        it.unsynchronizedItems.isEmpty() && unavailablePromoItems.isEmpty()
+                        it.unsynchronizedItems.isEmpty() && it.servicePromoUnavailable.isNullOrEmpty()
                     ) -> {
                     if (itmDeliveries != null || mkpDeliveries.keys.isEmpty()) {
                         resolveNextStep(deliveries, emptyList())
@@ -694,8 +690,8 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
                 }
                 it.unsynchronizedItems.isNotEmpty() ->
                     displayUnsynchronizedCartDialog { refreshData() }
-                unavailablePromoItems.isNotEmpty() ->
-                    viewModel.onServicePromoUnavailable(unavailablePromoItems)
+                !it.servicePromoUnavailable.isNullOrEmpty() ->
+                    viewModel.onServicePromoUnavailable(it.servicePromoUnavailable)
                 else -> {
                     goTo(
                         CheckoutConflictActivity.createIntent(

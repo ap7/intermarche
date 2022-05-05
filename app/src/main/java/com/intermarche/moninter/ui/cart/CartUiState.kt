@@ -1,12 +1,12 @@
 package com.intermarche.moninter.ui.cart
 
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.cart.ShoppingCart
 
 data class CartUiState(
-    val exceededItems: List<Product>? = null,
-    val unavailableServicePromoItems: List<Product>? = null,
-    val stockChangedItems: List<Product>? = null,
+    val exceededItems: List<ShoppingCart.Item>? = null,
+    val unavailableServicePromoItems: List<ShoppingCart.Item>? = null,
+    val stockChangedItems: List<ShoppingCart.Item>? = null,
     val totalProductsCount: Int = 0,
     val totalPrice: Double = 0.0,
     val savings: Double? = null,

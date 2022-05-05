@@ -132,7 +132,8 @@ class SynchronizeCartResponseJson {
 
         data class ServiceConflictJson(
             @SerializedName("service") val service: String?,
-            @SerializedName("catalog") val catalog: String?
+            @SerializedName("catalog") val catalog: String?,
+            @SerializedName("items") val items: List<String>?,
         )
 
         data class InvalidCartItemJson(

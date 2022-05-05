@@ -8,12 +8,22 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.organisms.DialogContentProductList
 import com.intermarche.moninter.ui.designsystem.organisms.DialogProductList
 import com.intermarche.moninter.ui.product.productcell.previewProduct1
 import com.intermarche.moninter.ui.product.productcell.previewProduct2
+
+private fun buildItem(product: Product) = ShoppingCart.Item(
+    product = product,
+    quantityIncrementCount = 1,
+    acceptsSubstitution = false,
+    isSynced = false,
+    price = 0.0
+)
 
 @Composable
 @Preview
@@ -27,8 +37,8 @@ fun PresentDialogProductList() {
             DialogProductList(
                 onDismissRequest = dismiss,
                 products = listOf(
-                    previewProduct1.copy(isAvailableInStore = false),
-                    previewProduct2.copy(isAvailableInStore = false)
+                    buildItem(previewProduct1.copy(isAvailableInStore = false)),
+                    buildItem(previewProduct2.copy(isAvailableInStore = false))
                 ),
 
                 title = "Lorem ipsum",
@@ -56,8 +66,8 @@ private fun DialogContentProductListPreview() {
         DialogContentProductList(
             message = "Lorem ipsum",
             products = listOf(
-                previewProduct1.copy(isAvailableInStore = false),
-                previewProduct2.copy(isAvailableInStore = false)
+                buildItem(previewProduct1.copy(isAvailableInStore = false)),
+                buildItem(previewProduct2.copy(isAvailableInStore = false))
             )
         )
     }

@@ -195,7 +195,7 @@ fun ShoppingCartJson.MetaDataJson.toCheckoutConflicts(): CheckoutConflicts = Che
     maxVolumeExceeded = invalid?.volumeConflict?.firstOrNull()
         ?.deliveryTypeAuthorizedVolume?.firstOrNull()?.authorizedVolume,
     exceededQuantities = invalid?.exceededQuantities?.map { it.toDomain() } ?: emptyList(),
-    servicePromoUnavailable = invalid?.services?.firstOrNull()?.isUnavailable() ?: false,
+    servicePromoUnavailable = invalid?.services?.firstOrNull()?.itemsWithUnavailablePromo(),
     unsynchronizedItems = unsynchronized?.unsynchronizedClientItems?.mapNotNull { it.itemId }
         ?: emptyList(),
 )
@@ -209,34 +209,43 @@ private fun ShoppingCartJson.CollectorJson.toCollector(): Collector {
     )
 }
 
-fun ShoppingCartJson.InvalidCartItemJson.toDomain(): Product = Product(
-    itemId = itemId,
-    imageUrl = images?.firstOrNull(),
-    imageUrls = images,
-    label = label ?: "",
-    brand = brand,
-    conditioning = conditioning,
-    itemParentId = parentItemId,
-    quantityIncrement = quantity ?: 0,
+fun ShoppingCartJson.InvalidCartItemJson.toDomain(): Item =
+    Item(
+        product = Product(
+            itemId = itemId,
+            imageUrl = images?.firstOrNull(),
+            imageUrls = images,
+            label = label ?: "",
+            brand = brand,
+            conditioning = conditioning,
+            itemParentId = parentItemId,
+            quantityIncrement = 1,
+            collector = null,
+            familyId = null,
+            firstQuantityIncrement = 0,
+            idProduit = "",
+            initialPrice = 0.0,
+            isAvailableInStore = false,
+            maxQuantityIncrementCount = maximumAllowedQuantity ?: 0,
+            pictograms = emptyList(),
+            pricePerUnit = 0.0,
+            priceUnitLabel = "",
+            privateData = null,
+            shelveId = null,
+            stock = availableStock ?: 0,
+            type = null,
+            universeId = null,
+            volume = 0
+        ),
 
-    collector = null,
-    familyId = null,
-    firstQuantityIncrement = 0,
-    idProduit = "",
-    initialPrice = 0.0,
-    isAvailableInStore = false,
-    maxQuantityIncrementCount = maximumAllowedQuantity ?: 0,
-    pictograms = emptyList(),
-    pricePerUnit = 0.0,
-    priceUnitLabel = "",
-    privateData = null,
-    shelveId = null,
-    stock = availableStock ?: 0,
-    type = null,
-    universeId = null,
-    volume = 0
-)
+        quantityIncrementCount = quantity ?: 1,
+        acceptsSubstitution = false,
+        isSynced = false,
+        price = 0.0
+    )
 
-fun ShoppingCartJson.ServiceConflictJson.isUnavailable(): Boolean {
-    return service == "PROMO" && catalog == "PDV"
+fun ShoppingCartJson.ServiceConflictJson.itemsWithUnavailablePromo(): List<String>? {
+    return if (service == "PROMO" && catalog == "PDV") {
+        items
+    } else null
 }

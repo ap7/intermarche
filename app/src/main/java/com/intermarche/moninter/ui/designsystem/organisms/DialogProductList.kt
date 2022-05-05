@@ -10,7 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.molecules.InfoHeader
 import com.intermarche.moninter.ui.designsystem.molecules.ItmDialogCustomContent
@@ -22,7 +22,7 @@ fun DialogProductList(
     onDismissRequest: () -> Unit,
     title: Any? = null,
     message: Any? = null,
-    products: List<Product>,
+    products: List<ShoppingCart.Item>,
     primaryActionLabel: Any? = R.string.ok,
     primaryAction: (() -> Unit)? = onDismissRequest,
     secondaryActionLabel: Any? = null,
@@ -52,7 +52,7 @@ private const val OtherComponentsHeightDp = 164
 @Composable
 internal fun DialogContentProductList(
     message: Any?,
-    products: List<Product>
+    products: List<ShoppingCart.Item>
 ) {
     Column(
         modifier = Modifier.heightIn(
@@ -65,7 +65,7 @@ internal fun DialogContentProductList(
         toNullableAnnotatedString(message)?.let { InfoHeader(it) }
         LazyColumn {
             itemsIndexed(products) { index, product ->
-                CellProductForDialogs(product = product)
+                CellProductForDialogs(product)
                 if (index < products.lastIndex) {
                     Divider(color = ItmColors.shadeBlack14)
                 }

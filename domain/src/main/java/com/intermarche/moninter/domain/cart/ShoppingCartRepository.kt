@@ -101,7 +101,7 @@ interface UserShoppingCartRepository {
     fun isStillEventsToProcess(): Single<Boolean>
 
     // Get and clean product that where deleted in a previous sync due to exceededquantities.
-    fun popExceededQuantities(): List<Product>
+    fun popExceededQuantities(): List<Item>
 }
 
 /**

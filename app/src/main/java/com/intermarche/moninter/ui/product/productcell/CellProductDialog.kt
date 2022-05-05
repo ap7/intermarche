@@ -15,17 +15,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.intermarche.moninter.core.formatQuantity
-import com.intermarche.moninter.domain.product.Product
-import java.util.Locale
+import com.intermarche.moninter.core.getQuantityLabel
+import com.intermarche.moninter.domain.cart.ShoppingCart
 
 @Composable
-fun CellProductForDialogs(product: Product) {
+fun CellProductForDialogs(item: ShoppingCart.Item) {
     CellProductForDialogs(
-        product.toCellProductModelV2(
+        item.product.toCellProductModelV2(
             cartRendering = CellProductCartRendering.QUANTITY_ERROR,
-            quantityLabel = product.formatQuantity(product.quantityIncrement, Locale.getDefault()),
-            quantity = product.quantityIncrement,
+            quantityLabel = item.getQuantityLabel(),
+            quantity = item.quantityIncrementCount,
             strikeThroughPrice = null
         )
     )

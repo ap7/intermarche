@@ -111,16 +111,16 @@ class LocalShoppingCartRepository(
     }
 
     // Store during session the error, to show it on cart screen.
-    private val productsSeenInExceededQuantities = mutableListOf<Product>()
+    private val productsSeenInExceededQuantities = mutableListOf<Item>()
 
-    private fun saveExceededQuantities(products: Collection<Product>) {
+    private fun saveExceededQuantities(products: Collection<Item>) {
         if (products.isNotEmpty()) {
-            val productsIds = productsSeenInExceededQuantities.map { it.itemId }.toSet()
-            productsSeenInExceededQuantities.addAll(products.filterNot { it.itemId in productsIds })
+            val productsIds = productsSeenInExceededQuantities.map { it.product.itemId }.toSet()
+            productsSeenInExceededQuantities.addAll(products.filterNot { it.product.itemId in productsIds })
         }
     }
 
-    override fun popExceededQuantities(): List<Product> {
+    override fun popExceededQuantities(): List<Item> {
         val res = productsSeenInExceededQuantities.toList()
         productsSeenInExceededQuantities.clear()
         return res

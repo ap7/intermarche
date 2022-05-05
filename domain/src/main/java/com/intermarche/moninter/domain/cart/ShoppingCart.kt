@@ -469,7 +469,7 @@ class ShoppingCart(
             }
     }
 
-    fun popExceededQuantities(): List<Product> = shoppingCartRepository.popExceededQuantities()
+    fun popExceededQuantities(): List<Item> = shoppingCartRepository.popExceededQuantities()
 
     operator fun get(idProduct: String, offerId: String? = null): Item? =
         shoppingCartRepository[idProduct, offerId]

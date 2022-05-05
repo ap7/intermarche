@@ -1,6 +1,6 @@
 import androidx.compose.runtime.Composable
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.ui.cart.CartUiState
 import com.intermarche.moninter.ui.designsystem.organisms.DialogProductList
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
@@ -42,7 +42,7 @@ fun ShoppingCartScreen(
 
 @Composable
 fun ExceededItemsDialog(
-    exceededItems: List<Product>,
+    exceededItems: List<ShoppingCart.Item>,
     dismiss: () -> Unit
 ) {
     DialogProductList(
@@ -60,7 +60,7 @@ fun ExceededItemsDialog(
 
 @Composable
 fun UnavailableServicePromoItemsDialog(
-    products: List<Product>,
+    products: List<ShoppingCart.Item>,
     primaryAction: () -> Unit,
     cancel: () -> Unit
 ) {
@@ -84,7 +84,7 @@ fun UnavailableServicePromoItemsDialog(
 
 @Composable
 fun StockChangedDialog(
-    products: List<Product>,
+    products: List<ShoppingCart.Item>,
     dismiss: () -> Unit
 ) {
     DialogProductList(

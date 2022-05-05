@@ -33,7 +33,6 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.getIdProduct
-import com.intermarche.moninter.domain.product.hasDiscount
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.recommendation.RecommendationScope.CART
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
@@ -383,11 +382,11 @@ class ShoppingCartViewModel(
 
     fun observeStore() = userStoresManager.observeStoreStatus()
 
-    private fun getStockChanged(): List<Product> {
+    private fun getStockChanged(): List<Item> {
         val productIds = onlinePreferences.getStockChanged()
         if (productIds.isEmpty()) return emptyList()
         return productIds.mapNotNull { ean13 ->
-            shoppingCart[ean13]?.product
+            shoppingCart[ean13]
         }
     }
 
@@ -458,14 +457,15 @@ class ShoppingCartViewModel(
         }
     }
 
-    fun getProductsItmWithDiscount(): List<Product> {
-        return shoppingCart.getItems(ITM).mapNotNull {
-            if (it.product.hasDiscount) it.product else null
+    fun onServicePromoUnavailable(servicePromoUnavailable: List<String>?) {
+        servicePromoUnavailable?.let { itemIds ->
+            _state.update {
+                it.copy(
+                    unavailableServicePromoItems = shoppingCart.getItems(ITM)
+                        .filter { it.product.itemId in itemIds }
+                )
+            }
         }
-    }
-
-    fun onServicePromoUnavailable(products: List<Product>) {
-        _state.update { it.copy(unavailableServicePromoItems = products) }
     }
 
     interface Listener : ShoppingCartAnimationsListener

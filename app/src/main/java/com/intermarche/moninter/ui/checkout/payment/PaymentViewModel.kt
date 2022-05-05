@@ -55,7 +55,6 @@ import com.intermarche.moninter.domain.order.UnavailableProductException
 import com.intermarche.moninter.domain.order.orderExceptionToSupportCode
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
-import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
@@ -105,7 +104,7 @@ class PaymentViewModel(
         val error: ErrorUI? = null,
         val isOnlineErrorWarningVisible: Boolean = false,
         val errorPaymentFallback: ErrorUI? = null,
-        val errorStockChangedItems: List<Product>? = null
+        val errorStockChangedItems: List<ShoppingCart.Item>? = null
     )
 
     sealed class SingleEvent {

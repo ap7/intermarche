@@ -135,6 +135,18 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
                 viewModel.downloadLastInvoice()
                 true
             }
+
+            R.id.mkp_order_detail_menu_vendor_page -> {
+                tagManager.tagOrderHistoryMoreMenuActionClicked(MoreMenuAction.VendorPage)
+                goTo(
+                    MkpSellerInfoActivity.createIntent(
+                        this,
+                        Seller(viewModel.order.seller.id, viewModel.order.seller.name)
+                    )
+                )
+                true
+            }
+
             else -> super.onOptionsItemSelected(item)
         }
 

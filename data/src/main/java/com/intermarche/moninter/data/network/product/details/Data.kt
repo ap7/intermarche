@@ -37,11 +37,11 @@ object Data {
             notice = "Sortez la barquette de l'étui, et pensez bien à ne pas manger le plastique " +
                 "avec, parce que c'est pas bon le plastique."
         ),
-        origin = ProductOriginJson(
-            raisedAt = "Melun",
-            killedAt = "Fleury Merogis",
-            specie = "Sauvage",
-            bornAt = "France"
+        origin = mutableMapOf<String, String>(
+            "raisedAt" to "Melun",
+            "killedAt" to "Fleury Merogis",
+            "specie" to "Sauvage",
+            "bornAt" to "France"
         ),
         vitaminsAndSalts = mapOf(
             "acide poiscaillique" to "25g",
@@ -54,7 +54,6 @@ object Data {
             "0", "label",
             ProductNutriscoreDetailsJson("ref", 5, "label")
         ),
-        origin = listOf(ProductOriginJson(" - ", "-", "specie", "espagne")),
         nutrition = ProductNutritionJson("label", "url", emptyList()),
 
         informations = ProductInformationsJson("label", "pictoUrl", emptyList()),
@@ -117,11 +116,11 @@ object Data {
                 notice = "Sortez la barquette de l'étui, et pensez bien à ne pas manger " +
                     "le plastique avec, parce que c'est pas bon le plastique."
             ),
-            origin = ProductOriginJson(
-                raisedAt = "Melun",
-                killedAt = "Fleury Merogis",
-                specie = "Sauvage",
-                bornAt = "France"
+            origin = mutableMapOf(
+                "raisedAt" to "Melun",
+                "killedAt" to "Fleury Merogis",
+                "specie" to "Sauvage",
+                "bornAt" to "France"
             ),
             vitaminsAndSalts = mapOf(
                 "acide poiscaillique" to "25g",

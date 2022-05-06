@@ -6,9 +6,6 @@ import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.Ratings
 import com.intermarche.moninter.domain.product.Seller
 import com.intermarche.moninter.domain.product.details.NutritionFacts
-import com.intermarche.moninter.domain.product.details.ORIGIN_INFO_KEY
-import com.intermarche.moninter.domain.product.details.OriginInfo
-import com.intermarche.moninter.domain.product.details.OriginInfosProductType
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductInfo
 import com.intermarche.moninter.domain.product.details.ProductInformations
@@ -62,12 +59,6 @@ class Data {
         val productDetails = ProductDetails(
             ProductInfo(
                 ingredients = "Du lait, des oeufs, du boeuf",
-                origin = OriginInfosProductType(
-                    listOf(
-                        OriginInfo(ORIGIN_INFO_KEY.ORIGIN, "France"),
-                        OriginInfo(ORIGIN_INFO_KEY.CALIBRE, "1/3")
-                    )
-                ),
                 packaging = "Cellophane",
                 producer = "M. Michu",
                 allergens = listOf("oeufs", "lait"),

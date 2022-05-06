@@ -89,7 +89,7 @@ data class ProductCategoriesJson(
     @SerializedName("valeursNutritionnelles") val nutritionFacts: ProductNutritionFactsJson?,
     @SerializedName("vitaminesEtSelsMineraux") val vitaminsAndSalts: Map<String, String?>?,
     @SerializedName("ingredients") val ingredients: ProductIngredientsJson?,
-    @SerializedName("origine") val origin: ProductOriginJson?
+    @SerializedName("origine") val origin: Map<String, String?>? = null
 )
 
 data class ProductUsefulInfoJson(
@@ -117,7 +117,6 @@ data class ProductDetailsExtensionJson(
     @SerializedName("informations") val informations: ProductInformationsJson?,
     @SerializedName("nutrition") val nutrition: ProductNutritionJson?,
     @SerializedName("nutriscore") val nutriscore: ProductNutriscoreJson?,
-    @SerializedName("origine") val origin: List<ProductOriginJson>?,
     @SerializedName("features") val features: ProductFeaturesJson?
 )
 
@@ -171,22 +170,6 @@ data class ProductNutritionSectionsValuesJson(
     @SerializedName("value") val value: String?,
     @SerializedName("rating") val rating: String? = null
 )
-
-data class ProductOriginJson(
-    @SerializedName("paysElevage") val raisedAt: String? = null,
-    @SerializedName("paysNaissance") val bornAt: String? = null,
-    @SerializedName("paysAbattage") val killedAt: String? = null,
-    @SerializedName("paysTransform") val transformedAt: String? = null,
-    @SerializedName("variete") val variety: String? = null,
-    @SerializedName("espece") val specie: String? = null,
-    @SerializedName("calibre") val calibre: String? = null,
-    @SerializedName("categorie") val category: String? = null,
-    @SerializedName("traitementChimique") val treatment: String? = null,
-    @SerializedName("zonePeche") val fishingZone: String? = null,
-    @SerializedName("sousZonePeche") val fishingSubZone: String? = null,
-    @SerializedName("origine") val origin: String? = null
-)
-
 @Parcelize
 data class ProductScoreInnitJson(
     @SerializedName("fit") val fit: Float?,

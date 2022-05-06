@@ -1765,21 +1765,12 @@ déjà associé à mon compte</string>
     <string name="product_details_advantages">Avantages</string>
     <string name="product_details_ingredients">Ingrédients</string>
     <string name="product_details_allergens">Allergènes</string>
-    <string name="product_details_specie">Espèce: %s</string>
-    <string name="product_details_origin_variety">Variété : %1$s</string>
+
     <string name="product_details_producer">Produit par :</string>
     <string name="product_details_useful">Renseignements pratiques</string>
     <string name="product_details_alcool_degree">Degré d\'alcool</string>
     <string name="product_details_alcohol">Taux d\'Alcool</string>
     <string name="product_details_origin_country">Pays d\'origine : %1$s</string>
-    <string name="product_details_fishing_zone">Zone de pêche: %s</string>
-    <string name="product_details_sub_fishing_zone">Sous-zone de pêche: %s</string>
-    <string name="product_details_treatement">Traitement chimique: %s</string>
-    <string name="product_details_category">Catégorie: %s</string>
-    <string name="product_details_calibre">Calibre: %s</string>
-    <string name="product_details_origin_killed_at">Pays d\'abattage: %s</string>
-    <string name="product_details_origin_raised_at">Pays d\'élevage: %s</string>
-    <string name="product_details_origin_borned_at">Pays de naissance: %s</string>
     <string name="product_details_benefits_header_title">Détails de la promotion</string>
     <string name="product_details_header_title">Détails du produit</string>
     <string name="products_heterogeneous_header_title">Ce lot est composé de</string>
@@ -1796,6 +1787,25 @@ déjà associé à mon compte</string>
     <string name="private_copy_tax_redirection">Voir la notice</string>
     <string name="product_details_private_copy_tax_message">Lorsque vous achetez un support de stockage (clé USB, carte mémoire, disque dur, téléphone, ordinateur, etc.), une partie de son prix correspond à la redevance pour copie privée. Elle vous permet de copier des contenus que vous avez légalement acquis pour votre usage privé, comme par exemple enregistrer votre musique sur votre téléphone.\n\nCette redevance est reversée aux auteurs, artistes-interprètes et producteurs des œuvres copiées.\n\nPour plus d’informations, consultez la notice explicative.</string>
 
+    <!--product trad info-->
+    <string name="product_details_origin_killed_at">Pays d\'abattage: %s</string>
+    <string name="product_details_origin_raised_at">Pays d\'élevage: %s</string>
+    <string name="product_details_origin_borned_at">Pays de naissance: %s</string>
+    <string name="product_details_origin_killed_age">Age d\'abattage: %s</string>
+    <string name="product_details_origin_volaille_cat">Catégorie de volaille: %s</string>
+    <string name="product_details_origin_destination_culinaire">Destination culinaire: %s</string>
+    <string name="product_details_origin_decongele">Produit Décongelé: %s</string>
+    <string name="product_details_sub_fishing_zone">Sous-zone de pêche: %s</string>
+    <string name="product_details_fisihing_methode">Méthode de capture: %s</string>
+    <string name="product_details_fisihing_machine">Engin de pêche: %s</string>
+    <string name="product_details_fishing_zone">Zone de pêche: %s</string>
+    <string name="product_details_treatement">Traitement chimique: %s</string>
+    <string name="product_details_category">Catégorie: %s</string>
+    <string name="product_details_calibre">Calibre: %s</string>
+    <string name="product_details_allergens_info">Allergène(s): %s</string>
+    <string name="product_details_specie">Espèce: %s</string>
+    <string name="product_details_origin_variety">Variété: %1$s</string>
+    <string name="product_details_origin_origin_info">Origine: %s</string>
 
     <!-- product details image views content desctription-->
     <string name="product_details_picto_image_content_description">image du pictogramme dans la fiche produit</string>

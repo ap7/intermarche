@@ -107,7 +107,6 @@ import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withStrikethrough
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.formatCDNImageUrl
-import com.intermarche.moninter.utils.now
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -1018,7 +1017,7 @@ open class ProductDetailsViewModel(
         productInfoSectionVisibility.set(
             productDetails.informations
                 ?.sections?.isNullOrEmpty() == false ||
-                productDetails.origin?.infos?.isEmpty() == false
+                !productDetails.origin.isNullOrEmpty()
         )
         if (isMarketPlace) {
             productDetails.product.marketPlace?.offers?.firstOrNull() {

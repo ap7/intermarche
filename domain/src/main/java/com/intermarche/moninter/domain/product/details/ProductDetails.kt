@@ -34,7 +34,7 @@ data class ProductDetails(
     val informations: ProductInformations?,
     val nutrition: ProductNutrition?,
     val nutriscore: ProductNutriscore?,
-    val origin: OriginInfosProductType?,
+    val origin: Map<String, String>?,
     val product: Product,
     val ecoparticipationDeee: Double?,
     val productBrandImage: String?,
@@ -67,7 +67,6 @@ data class ProductNutriscoreDetails(
 @Parcelize
 data class ProductInfo(
     val ingredients: String?,
-    val origin: OriginInfosProductType?,
     val packaging: String?,
     val advantages: String?,
     val notice: String?,
@@ -131,26 +130,6 @@ data class ProductNutritionSectionValue(
 ) : Parcelable
 
 @Parcelize
-data class OriginInfo(val originInfoKeys: ORIGIN_INFO_KEY, val value: String) : Parcelable
-
-@Parcelize
-class OriginInfosProductType(val infos: List<OriginInfo>) : Parcelable
-
-enum class ORIGIN_INFO_KEY(val isHighlighted: Boolean, val isMandatory: Boolean = false) {
-    FISHING_ZONE(isHighlighted = true, true),
-    FISHING_SUB_ZONE(isHighlighted = false, true),
-    ORIGIN(isHighlighted = true, true),
-    CATEGORY(isHighlighted = false, true),
-    CALIBRE(isHighlighted = false, true),
-    TREATMENT(isHighlighted = false),
-    VARIETY(isHighlighted = false, true),
-    KILLED_AT(isHighlighted = true, true),
-    BORN_AT(isHighlighted = false, true),
-    SPECIE(isHighlighted = false),
-    RAISED_AT(isHighlighted = false, true)
-}
-
-@Parcelize
 data class ProductScoreInnit(
     val score: Float,
     val keyRating: String,
@@ -201,8 +180,7 @@ data class Additive(val name: String, val rating: INNIT_ADDITIVE_RATING, val key
     Parcelable
 
 fun ProductInfo.isNull(): Boolean {
-    return origin == null &&
-        ingredients == null &&
+    return ingredients == null &&
         packaging == null &&
         advantages == null &&
         notice == null &&

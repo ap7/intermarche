@@ -11,8 +11,6 @@ import com.intermarche.moninter.data.network.product.details.NetworkProductDetai
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.PRIX
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.domain.product.Seller
-import com.intermarche.moninter.domain.product.details.ORIGIN_INFO_KEY
-import com.intermarche.moninter.domain.product.details.OriginInfo
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
@@ -90,14 +88,11 @@ class NetworkProductDetailsRepositoryTest {
                     it.get().nutriscore!!.details!!.percentage == detailsJson.extension!!
                     .nutriscore!!.details!!.percentage &&
                     // origin values assert
-                    it.get().origin!!.infos == listOf(
-                    OriginInfo(
-                        ORIGIN_INFO_KEY.KILLED_AT,
-                        "Fleury Merogis"
-                    ),
-                    OriginInfo(ORIGIN_INFO_KEY.BORN_AT, "France"),
-                    OriginInfo(ORIGIN_INFO_KEY.SPECIE, "Sauvage"),
-                    OriginInfo(ORIGIN_INFO_KEY.RAISED_AT, "Melun")
+                    it.get().origin!! == mutableMapOf(
+                    "raisedAt" to "Melun",
+                    "killedAt" to "Fleury Merogis",
+                    "specie" to "Sauvage",
+                    "bornAt" to "France"
                 )
                 // nutrition values assert
                 it.get().nutrition!!.label == detailsJson.extension!!.nutrition!!.label &&
@@ -114,122 +109,16 @@ class NetworkProductDetailsRepositoryTest {
     }
 
     @Test
-    fun should_drop_extra_info_in_fish_orgin() {
-        // Given
-        val productCategoriesJsonCopy = Data.productCategoriesJson.copy(
-            origin = ProductOriginJson(
-                fishingSubZone = "-",
-                fishingZone = "Mer",
-                origin = "France"
-            )
-        )
-        val productExtensionJsonCopy = Data.productExtensionJson.copy(
-            origin = listOf(
-                ProductOriginJson(
-                    fishingSubZone = "-",
-                    fishingZone = "Mer",
-                    origin = "France"
-                )
-            )
-        )
-        val detailsJson = Data.productDetailsJson.copy(categories = productCategoriesJsonCopy)
-        given(
-            api.productDetails(
-                eq("storeId"), eq("productId"),
-                eq(
-                    listOf(
-                        CATEGORISATION.toString(),
-                        INFORMATIONS.toString(),
-                        NUTRISCORE.toString(),
-                        NUTRITION.toString(),
-                        PRIX.toString(),
-                        ORIGINE.toString(),
-                        FEATURES.toString()
-                    )
-                ),
-                ArgumentMatchers.isNull(),
-                ArgumentMatchers.isNull()
-            )
-        ).willReturn(Single.just(detailsJson))
-        // When
-        val test = repository.getProductDetails("storeId", "productId").test()
-        // Then
-        test.assertNoErrors()
-            .assertComplete()
-            .assertValueCount(1)
-            .assertValueAt(0) {
-                it.get().origin?.infos == listOf<OriginInfo>(
-                    OriginInfo(
-                        ORIGIN_INFO_KEY.FISHING_ZONE,
-                        "Mer"
-                    ),
-                    OriginInfo(ORIGIN_INFO_KEY.FISHING_SUB_ZONE, "-")
-                )
-            }
-    }
-
-    @Test
-    fun should_parse_origin_in_categories_not_in_extension() {
-        val productCategoriesJsonCopy = Data.productCategoriesJson.copy(
-            origin = ProductOriginJson(
-                fishingSubZone = "-",
-                fishingZone = "Mer",
-                origin = "France"
-            )
-        )
-        val productExtensionJsonCopy = Data.productExtensionJson.copy(origin = null)
-        val detailsJson = Data.productDetailsJson.copy(
-            categories = productCategoriesJsonCopy,
-            extension = productExtensionJsonCopy
-        )
-        given(
-            api.productDetails(
-                eq("storeId"), eq("productId"),
-                eq(
-                    listOf(
-                        CATEGORISATION.toString(),
-                        INFORMATIONS.toString(),
-                        NUTRISCORE.toString(),
-                        NUTRITION.toString(),
-                        PRIX.toString(),
-                        ORIGINE.toString(),
-                        FEATURES.toString()
-                    )
-                ),
-                ArgumentMatchers.isNull(),
-                ArgumentMatchers.isNull()
-            )
-        )
-            .willReturn(Single.just(detailsJson))
-        val test = repository.getProductDetails("storeId", "productId").test()
-        test.assertNoErrors()
-            .assertComplete()
-            .assertValueCount(1)
-            .assertValueAt(0) {
-                it.get().origin != null
-                it.get().origin?.infos == listOf<OriginInfo>(
-                    OriginInfo(
-                        ORIGIN_INFO_KEY.FISHING_ZONE,
-                        "Mer"
-                    ),
-                    OriginInfo(ORIGIN_INFO_KEY.FISHING_SUB_ZONE, "-")
-                )
-            }
-    }
-
-    @Test
     fun should_drop_value_in_orgin_when_it_is_null() {
         val productCategoriesJsonCopy = Data.productCategoriesJson.copy(
-            origin = ProductOriginJson(
-                fishingSubZone = null,
-                fishingZone = "Mer",
-                origin = "France"
+            origin = mutableMapOf(
+                "fishingSubZone" to null,
+                "fishingZone" to "Mer",
+                "origin" to "France"
             )
         )
-        val productExtensionJsonCopy = Data.productExtensionJson.copy(origin = null)
         val detailsJson = Data.productDetailsJson.copy(
             categories = productCategoriesJsonCopy,
-            extension = productExtensionJsonCopy
         )
         given(
             api.productDetails(
@@ -256,11 +145,9 @@ class NetworkProductDetailsRepositoryTest {
             .assertValueCount(1)
             .assertValueAt(0) {
                 it.get().origin != null
-                it.get().origin?.infos == listOf<OriginInfo>(
-                    OriginInfo(
-                        ORIGIN_INFO_KEY.FISHING_ZONE,
-                        "Mer"
-                    )
+                it.get().origin == mutableMapOf(
+                    "fishingZone" to "Mer",
+                    "origin" to "France"
                 )
             }
     }

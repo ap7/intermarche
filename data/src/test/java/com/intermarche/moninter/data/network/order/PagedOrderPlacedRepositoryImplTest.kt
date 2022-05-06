@@ -94,6 +94,7 @@ class PagedOrderPlacedRepositoryImplTest {
         )
         Truth.assertThat(result.isFailure).isTrue()
         Truth.assertThat(result.exceptionOrNull()).isInstanceOf(UnexpectedException::class.java)
-        Truth.assertThat(result.exceptionOrNull()?.cause).isInstanceOf(java.lang.NullPointerException::class.java)
+        Truth.assertThat(result.exceptionOrNull()?.cause)
+            .isInstanceOf(java.lang.NullPointerException::class.java)
     }
 }

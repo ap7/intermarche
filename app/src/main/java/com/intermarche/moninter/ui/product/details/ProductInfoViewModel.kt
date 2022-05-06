@@ -5,9 +5,6 @@ import android.text.Spanned
 import androidx.databinding.ObservableArrayList
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.product.details.ORIGIN_INFO_KEY
-import com.intermarche.moninter.domain.product.details.OriginInfo
-import com.intermarche.moninter.domain.product.details.OriginInfosProductType
 import com.intermarche.moninter.domain.product.details.ProductInfoSection.Companion.ALLERGENE_ID
 import com.intermarche.moninter.domain.product.details.ProductInformations
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -19,14 +16,13 @@ import com.intermarche.moninter.utils.countryLocale
 
 class ProductInfoViewModel(
     private val productInfo: ProductInformations?,
-    val origin: OriginInfosProductType?,
+    val origin: Map<String, String>?,
     private val isPresentAlcoholProduct: Boolean? = false
 ) {
-    val hasOrigin = origin != null
     val sectionLabel = productInfo?.label
 
-    fun getOrigin(context: Context): String {
-        return origin?.infos?.joinToString("\n") { it.format(context) } ?: ""
+    private fun formatOriginItemList(origin: Map<String, String>, context: Context): String {
+        return origin.mapNotNull { it.formatOriginItem(context) }.joinToString("\n")
     }
 
     fun getItems(context: Context): List<AutobindedViewModel> {
@@ -40,11 +36,11 @@ class ProductInfoViewModel(
             }
         }
 
-        if (hasOrigin) {
+        if (origin != null) {
             sections.add(
                 ProductInfoItemView(
                     label = context.getString(R.string.product_details_origin),
-                    value = getOrigin(context).toHtmlSpanned()
+                    value = formatOriginItemList(origin = origin, context).toHtmlSpanned()
                 )
             )
         }
@@ -61,60 +57,92 @@ class ProductInfoViewModel(
     }
 }
 
-fun OriginInfo.format(context: Context): String {
-    return when (this.originInfoKeys) {
-        ORIGIN_INFO_KEY.FISHING_ZONE -> context.getString(
-            R.string.product_details_fishing_zone,
-            this.formatValue(context)
-        )
-        ORIGIN_INFO_KEY.FISHING_SUB_ZONE -> context.getString(
-            R.string.product_details_sub_fishing_zone,
-            this.formatValue(context)
-        )
-        ORIGIN_INFO_KEY.ORIGIN -> context.getString(
-            R.string.product_details_origin_country,
-            this.formatValue(context)
-        )
-        ORIGIN_INFO_KEY.CATEGORY -> context.getString(
-            R.string.product_details_category,
-            this.formatValue(context)
-        )
-        ORIGIN_INFO_KEY.CALIBRE -> context.getString(
-            R.string.product_details_calibre,
-            this.formatValue(context)
-        )
-        ORIGIN_INFO_KEY.TREATMENT -> context.getString(
-            R.string.product_details_treatement,
-            this.formatValue(context)
-        )
-        ORIGIN_INFO_KEY.VARIETY -> context.getString(
-            R.string.product_details_origin_variety,
-            this.formatValue(context)
-        )
-        ORIGIN_INFO_KEY.KILLED_AT -> context.getString(
-            R.string.product_details_origin_killed_at,
-            this.formatValue(context)
-        )
-        ORIGIN_INFO_KEY.BORN_AT -> context.getString(
+@Suppress("ComplexMethod", "LongMethod")
+internal fun Map.Entry<String, String>.formatOriginItem(context: Context): String? {
+    return when (this.key) {
+        "paysNaissance" -> context.getString(
             R.string.product_details_origin_borned_at,
-            this.formatValue(context)
+            this.value.formatOriginValue(context)
         )
-        ORIGIN_INFO_KEY.SPECIE -> context.getString(
-            R.string.product_details_specie,
-            this.formatValue(context)
+        "paysAbattage" -> context.getString(
+            R.string.product_details_origin_killed_at,
+            this.value.formatOriginValue(context, true)
         )
-        ORIGIN_INFO_KEY.RAISED_AT -> context.getString(
+        "paysElevage" -> context.getString(
             R.string.product_details_origin_raised_at,
-            this.formatValue(context)
+            this.value.formatOriginValue(context)
         )
+        "ageAbattage" -> context.getString(
+            R.string.product_details_origin_killed_age,
+            this.value.formatOriginValue(context)
+        )
+        "categorieVolaille" -> context.getString(
+            R.string.product_details_origin_volaille_cat,
+            this.value.formatOriginValue(context)
+        )
+        "destinationCulinaire" ->
+            context.getString(
+                R.string.product_details_origin_destination_culinaire,
+                this.value.formatOriginValue(context)
+            )
+        "decongele" -> context.getString(
+            R.string.product_details_origin_decongele,
+            this.value.formatOriginValue(context)
+        )
+        "zonePeche" -> context.getString(
+            R.string.product_details_fishing_zone,
+            this.value.formatOriginValue(context, true)
+        )
+        "sousZonePeche" -> context.getString(
+            R.string.product_details_sub_fishing_zone,
+            this.value.formatOriginValue(context)
+        )
+        "methodeCapture" -> context.getString(
+            R.string.product_details_fisihing_methode,
+            this.value.formatOriginValue(context)
+        )
+        "enginPeche" -> context.getString(
+            R.string.product_details_fisihing_methode,
+            this.value.formatOriginValue(context = context)
+        )
+        "categorie" -> context.getString(
+            R.string.product_details_category,
+            this.value.formatOriginValue(context = context)
+        )
+        "calibre" ->
+            context.getString(
+                R.string.product_details_calibre,
+                this.value.formatOriginValue(context = context)
+            )
+        "variete" -> context.getString(
+            R.string.product_details_origin_variety,
+            this.value.formatOriginValue(context = context)
+        )
+        "traitementChimique" -> context.getString(
+            R.string.product_details_treatement,
+            this.value.formatOriginValue(context = context)
+        )
+        "espece" -> context.getString(
+            R.string.product_details_specie,
+            this.value.formatOriginValue(context = context)
+        )
+        "allergene" -> context.getString(
+            R.string.product_details_allergens_info,
+            this.value.formatOriginValue(context = context)
+        )
+        "origine" -> context.getString(
+            R.string.product_details_origin_origin_info,
+            this.value.formatOriginValue(context = context, true)
+        )
+        else -> null
     }
 }
 
-fun OriginInfo.formatValue(context: Context): String {
+internal fun String.formatOriginValue(context: Context, isHighlighted: Boolean = false): String {
     val valueFormatted =
-        if (this.value == "-" && this.originInfoKeys.isMandatory) context.getString(R.string.not_disclosed)
-        else this.value.capitalized()
-    return if (this.originInfoKeys.isHighlighted) "<big>$valueFormatted</big>" else valueFormatted
+        if (this == "-") context.getString(R.string.not_disclosed)
+        else this.capitalized()
+    return if (isHighlighted) "<big>$valueFormatted</big>" else valueFormatted
 }
 
 class ProductInfoItemView(val label: String?, val value: Spanned?) : AutobindedViewModel {

@@ -9,9 +9,6 @@ import com.intermarche.moninter.domain.product.details.INNIT_ADDITIVE_RATING
 import com.intermarche.moninter.domain.product.details.INNIT_BIO_KEY
 import com.intermarche.moninter.domain.product.details.INNIT_NUTRITION_RATING
 import com.intermarche.moninter.domain.product.details.NutritionFacts
-import com.intermarche.moninter.domain.product.details.ORIGIN_INFO_KEY
-import com.intermarche.moninter.domain.product.details.OriginInfo
-import com.intermarche.moninter.domain.product.details.OriginInfosProductType
 import com.intermarche.moninter.domain.product.details.PRIVATE_COPY_TAX_ID
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductInfo
@@ -34,7 +31,7 @@ fun ProductDetailsJson.toDomain(scoreLevels: List<ScoreLevel>): ProductDetails {
         informations = extension?.informations?.toDomain(extension.features),
         nutrition = extension?.nutrition?.toDomain(),
         nutriscore = extension?.nutriscore?.toDomain(),
-        origin = categories?.origin?.toDomain(),
+        origin = mapOrigin(),
         product = toProductJson().toProduct(scoreLevels),
         ecoparticipationDeee = categories?.global?.ecoparticipationDeee,
         idTypeStockage = categories?.global?.idTypeStockage,
@@ -42,7 +39,6 @@ fun ProductDetailsJson.toDomain(scoreLevels: List<ScoreLevel>): ProductDetails {
         productInfo = ProductInfo(
             ingredients = categories?.ingredients?.ingredients,
             advantages = categories?.usefulInfo?.advantages,
-            origin = categories?.origin?.toDomain(),
             notice = categories?.ingredients?.notice,
             legal = categories?.ingredients?.legal,
             allergens = categories?.ingredients?.allergens?.toAllergens(),
@@ -66,6 +62,17 @@ fun ProductDetailsJson.toDomain(scoreLevels: List<ScoreLevel>): ProductDetails {
                 it.id == PRIVATE_COPY_TAX_ID
             }?.value?.toDoubleOrNull()
     )
+}
+
+fun ProductDetailsJson.mapOrigin(): Map<String, String>? {
+    val originInfoDto = categories?.origin?.entries ?: return null
+    val mutableMap: MutableMap<String, String> = mutableMapOf()
+
+    originInfoDto.forEach {
+        val originValue = it.value
+        if (originValue != null) mutableMap[it.key] = originValue
+    }
+    return if (mutableMap.isEmpty()) null else mutableMap.toMap()
 }
 
 private fun RepairIndexJson?.toDomain(): String? {
@@ -120,54 +127,6 @@ private fun List<ProductInfoSectionsJson>.toDomain(features: ProductFeaturesJson
         }
     }
     return listOfInformations.toList()
-}
-
-private fun toOriginInfo(key: ORIGIN_INFO_KEY, value: String?): OriginInfo? {
-    return value?.let {
-        OriginInfo(key, value.let { if (value.isBlank()) "-" else value })
-    }
-}
-
-private fun ProductOriginJson.toDomain(): OriginInfosProductType? {
-    return if (this.fishingZone != null) {
-        OriginInfosProductType(
-            listOfNotNull(
-                toOriginInfo(
-                    ORIGIN_INFO_KEY.FISHING_ZONE,
-                    this.fishingZone
-                ),
-                toOriginInfo(ORIGIN_INFO_KEY.FISHING_SUB_ZONE, fishingSubZone)
-            )
-        )
-    } else {
-        if (this.origin != null) {
-            OriginInfosProductType(
-                listOfNotNull(
-                    toOriginInfo(ORIGIN_INFO_KEY.ORIGIN, this.origin),
-                    toOriginInfo(ORIGIN_INFO_KEY.CATEGORY, category),
-                    toOriginInfo(ORIGIN_INFO_KEY.VARIETY, variety),
-                    toOriginInfo(ORIGIN_INFO_KEY.TREATMENT, treatment),
-                    toOriginInfo(ORIGIN_INFO_KEY.CALIBRE, calibre)
-                )
-            )
-        } else {
-            if (this.raisedAt != null || this.killedAt != null || this.bornAt != null) {
-                OriginInfosProductType(
-                    listOfNotNull(
-                        toOriginInfo(
-                            ORIGIN_INFO_KEY.KILLED_AT,
-                            killedAt
-                        ),
-                        toOriginInfo(ORIGIN_INFO_KEY.BORN_AT, bornAt),
-                        toOriginInfo(ORIGIN_INFO_KEY.SPECIE, specie),
-                        toOriginInfo(ORIGIN_INFO_KEY.RAISED_AT, raisedAt)
-                    )
-                )
-            } else {
-                null
-            }
-        }
-    }
 }
 
 fun ProductNutriscoreDetailsJson.toDomain() = ProductNutriscoreDetails(

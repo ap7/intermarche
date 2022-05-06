@@ -29,6 +29,20 @@ class DeliverySlotsShippingViewModel(
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
+    companion object {
+        private val dummyAddressNotFound = AddressAutoComplete(
+            label = "",
+            postalCode = "",
+            city = "",
+            streetNumber = "",
+            streetName = "",
+            country = "",
+            streetId = "",
+            longitude = null,
+            latitude = null,
+            checksum = "",
+        )
+    }
 
     private val _state: MutableStateFlow<DeliverySlotsShippingUiState> = MutableStateFlow(
         DeliverySlotsShippingUiState()
@@ -150,27 +164,26 @@ class DeliverySlotsShippingViewModel(
         ) {
             val address = candidate.userAddress
 
-            editShippingAddressesUseCase.addressAutoComplete(address.asOneLine())
-                .onSuccess { showShouldVerifyAddress(address, it) }
+            editShippingAddressesUseCase.addressAutoComplete(address.asAutocompleteInput())
+                .onSuccess { suggestions ->
+                    val list: List<Pair<AddressAutoComplete?, Any>> = suggestions.map {
+                        it to it.asTwoLines()
+                    } + Pair(dummyAddressNotFound, R.string.account_address_edit_no_address)
+
+                    _state.update {
+                        it.copy(
+                            type = DeliverySlotsShippingUiState.Type.SHOULD_VERIFY,
+                            isLoading = false,
+                            invalidAddress = address,
+                            address = address.asOneLine(),
+                            supplement = address.addressInfo.postBox,
+                            suggestions = list
+                        )
+                    }
+                }
                 .onFailure { showAddressValid(address) }
         } else {
             showAddressValid(candidate.userAddress)
-        }
-    }
-
-    private fun showShouldVerifyAddress(
-        address: UserAddress,
-        suggestions: List<AddressAutoComplete>
-    ) {
-        _state.update {
-            it.copy(
-                type = DeliverySlotsShippingUiState.Type.SHOULD_VERIFY,
-                isLoading = false,
-                invalidAddress = address,
-                address = address.asOneLine(),
-                supplement = address.addressInfo.postBox,
-                suggestions = suggestions.map { it to it.asTwoLines() }
-            )
         }
     }
 
@@ -189,30 +202,50 @@ class DeliverySlotsShippingViewModel(
     }
 
     fun onSelectSuggestion(suggestion: AddressAutoComplete?) = viewModelScope.launch(backgroundDispatcher) {
-        suggestion?.let {
-            _state.update {
+        when (suggestion) {
+            dummyAddressNotFound -> _state.update {
                 it.copy(
-                    address = suggestion.asTwoLines(),
-                    selectedAddress = suggestion,
-                    addressError = false,
+                    selectedAddress = null,
+                    showAddressNotFoundPopup = true
                 )
             }
 
-            _state.update {
-                it.copy(
-                    supplements = editShippingAddressesUseCase.addressSupplements(suggestion),
-                    supplement = null,
-                    isLoading = false,
-                    isValid = true,
-                )
-            }
-        } ?: run {
-            _state.update {
-                it.copy(
-                    selectedAddress = null,
-                )
+            null -> _state.update { it.copy(selectedAddress = null) }
+
+            else -> {
+                _state.update {
+                    it.copy(
+                        address = suggestion.asTwoLines(),
+                        selectedAddress = suggestion,
+                        addressError = false,
+                    )
+                }
+
+                _state.update {
+                    it.copy(
+                        supplements = editShippingAddressesUseCase.addressSupplements(suggestion),
+                        supplement = null,
+                        isLoading = false,
+                        isValid = true,
+                    )
+                }
             }
         }
+    }
+
+    fun onDismissAddressNotFoundPopup() {
+        _state.update { it.copy(showAddressNotFoundPopup = false) }
+    }
+
+    fun onClickEditAddress() {
+        emitSingleEvent(
+            SingleEvent.CreateAddress(
+                address = (
+                    candidateAddress as?
+                        CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress
+                    )?.userAddress
+            )
+        )
     }
 
     fun onSelectSupplement(supplement: String?) {

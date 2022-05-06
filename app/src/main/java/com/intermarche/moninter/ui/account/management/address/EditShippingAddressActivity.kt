@@ -96,7 +96,8 @@ class EditShippingAddressActivity : BaseActivity(layoutId = R.layout.generic_com
                         onValidate = ::onValidate,
                         onDelete = ::onDelete,
                         onClickAddressInput = ::onClickAddressInput,
-                        onClickCloseSuggestions = ::onClickCloseSuggestions
+                        onClickCloseSuggestions = ::onClickCloseSuggestions,
+                        onDismissAddressNotFoundPopup = ::onDismissAddressNotFoundPopup
                     )
                 }
             }

@@ -13,10 +13,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Divider
+import androidx.compose.material.Icon
 import androidx.compose.material.Scaffold
 import androidx.compose.material.SnackbarDuration
+import androidx.compose.material.Surface
 import androidx.compose.material.rememberScaffoldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -26,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.onFocusEvent
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
@@ -39,8 +43,11 @@ import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLR
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.molecules.AutoCompleteOutlinedTextField
+import com.intermarche.moninter.ui.designsystem.molecules.ItmDialogCustomContent
 import com.intermarche.moninter.ui.designsystem.molecules.ItmOutlinedTextField
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
@@ -59,8 +66,9 @@ fun EditShippingAddressCompose(
     onChangeLabel: (String) -> Unit,
     onClickAddressInput: () -> Unit,
     onAddressChanged: (String) -> Unit,
-    onSelectSuggestion: (AddressAutoComplete) -> Unit,
+    onSelectSuggestion: (AddressAutoComplete?) -> Unit,
     onClickCloseSuggestions: () -> Unit,
+    onDismissAddressNotFoundPopup: () -> Unit,
     onSelectFloorOption: (Floor?) -> Unit,
     onSelectIsFlat: (Boolean) -> Unit,
     onSelectHasElevator: (Boolean) -> Unit,
@@ -87,10 +95,12 @@ fun EditShippingAddressCompose(
             SearchScreen(
                 input = addressInput,
                 suggestions = suggestions,
+                isLoading = isLoadingSuggestions,
+                showAddressNotFoundPopup = showAddressNotFoundPopup,
                 onChangeInput = onAddressChanged,
                 onSelectSuggestion = onSelectSuggestion,
                 onClickBack = onClickCloseSuggestions,
-                isLoading = isLoadingSuggestions
+                onDismissAddressNotFoundPopup = onDismissAddressNotFoundPopup
             )
         } else Scaffold(
             scaffoldState = scaffoldState,
@@ -238,12 +248,21 @@ fun EditShippingAddressCompose(
 @Composable
 fun SearchScreen(
     input: String,
-    suggestions: List<AddressAutoComplete>,
+    suggestions: List<Pair<AddressAutoComplete?, Any>>,
     isLoading: Boolean,
+    showAddressNotFoundPopup: Boolean,
     onChangeInput: (String) -> Unit,
-    onSelectSuggestion: (AddressAutoComplete) -> Unit,
-    onClickBack: () -> Unit
+    onSelectSuggestion: (AddressAutoComplete?) -> Unit,
+    onClickBack: () -> Unit,
+    onDismissAddressNotFoundPopup: () -> Unit
 ) {
+
+    if (showAddressNotFoundPopup) {
+        AddressNotFoundPopup(
+            primaryAction = onDismissAddressNotFoundPopup,
+            secondaryAction = onDismissAddressNotFoundPopup
+        )
+    }
 
     val focusRequester = remember { FocusRequester() }
 
@@ -268,24 +287,20 @@ fun SearchScreen(
                 modifier = Modifier
                     .fillMaxSize()
             ) {
-                items(suggestions) { suggestion ->
+                items(suggestions) { (suggestion, label) ->
+                    if (suggestion == null) {
+                        Divider(
+                            color = ItmColors.grey200,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp)
+                        )
+                    }
                     TextContentSR(
-                        label = suggestion.asTwoLines(),
+                        label = label,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(16.dp)
                             .clickable { onSelectSuggestion(suggestion) }
-                    )
-                }
-                item {
-                    Divider(
-                        color = ItmColors.grey200,
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
-                    )
-                    TextContentSR(
-                        R.string.account_address_edit_no_address,
-                        modifier = Modifier
-                            .fillMaxWidth()
                             .padding(16.dp)
                     )
                 }
@@ -351,5 +366,60 @@ private fun FlatFields(
                     }
                 }
         )
+    }
+}
+
+@Composable
+fun AddressNotFoundPopup(
+    primaryAction: () -> Unit,
+    secondaryAction: () -> Unit
+) {
+    ItmDialogCustomContent(
+        onDismissRequest = secondaryAction,
+        title = R.string.account_address_edit_address_not_found_title,
+        primaryActionLabel = R.string.account_address_edit_address_not_found_cta,
+        primaryAction = primaryAction,
+        secondaryActionLabel = R.string.cancel,
+        secondaryAction = secondaryAction,
+        horizontalPadding = 24.dp
+    ) {
+        Column(
+            verticalArrangement = spacedBy(24.dp),
+            modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp)
+        ) {
+            TextContentMR(
+                R.string.account_address_edit_address_not_found_desc,
+                color = ItmColors.grey900
+            )
+            Surface(
+                shape = RoundedCornerShape(8.dp),
+                color = ItmColors.green50,
+            ) {
+                Column(
+                    verticalArrangement = spacedBy(8.dp),
+                    modifier = Modifier.padding(16.dp),
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = spacedBy(8.dp),
+                    ) {
+                        Icon(
+                            painterResource(id = R.drawable.ic_lightbulb),
+                            contentDescription = null,
+                            tint = ItmColors.green500,
+                        )
+                        TextContentMB(
+                            R.string.account_address_edit_address_not_found_advice,
+                            color = ItmColors.green500
+                        )
+                    }
+
+                    TextContentMR(
+                        label = R.string.account_address_edit_address_not_found_neighbor,
+                        color = ItmColors.green500
+                    )
+                }
+            }
+        }
     }
 }

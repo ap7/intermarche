@@ -15,6 +15,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.AddressAutoComplete
+import com.intermarche.moninter.ui.account.management.address.AddressNotFoundPopup
 import com.intermarche.moninter.ui.designsystem.atoms.ItmDropdownOutlinedField
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
@@ -35,6 +36,8 @@ fun DeliverySlotsShippingView(
     onSelectSupplement: (String?) -> Unit,
     onClickCancelRectifyAddress: () -> Unit,
     onClickValidateAddress: () -> Unit,
+    onClickEditAddress: () -> Unit,
+    onDismissAddressNotFoundPopup: () -> Unit,
 ) {
     when (state.type) {
         DeliverySlotsShippingUiState.Type.LOADING ->
@@ -52,7 +55,9 @@ fun DeliverySlotsShippingView(
                 onSelectSuggestion = onSelectSuggestion,
                 onSelectSupplement = onSelectSupplement,
                 onClickCancelRectifyAddress = onClickCancelRectifyAddress,
-                onClickValidateAddress = onClickValidateAddress
+                onClickValidateAddress = onClickValidateAddress,
+                onClickEditAddress = onClickEditAddress,
+                onDismissAddressNotFoundPopup = onDismissAddressNotFoundPopup
             )
     }
 }
@@ -102,8 +107,17 @@ internal fun RectifyAddress(
     onSelectSupplement: (String?) -> Unit,
     onClickCancelRectifyAddress: () -> Unit,
     onClickValidateAddress: () -> Unit,
+    onClickEditAddress: () -> Unit,
+    onDismissAddressNotFoundPopup: () -> Unit,
 ) {
     state.apply {
+        if (showAddressNotFoundPopup) {
+            AddressNotFoundPopup(
+                primaryAction = onClickEditAddress,
+                secondaryAction = onDismissAddressNotFoundPopup
+            )
+        }
+
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.padding(horizontal = 24.dp)
@@ -128,7 +142,9 @@ internal fun RectifyAddress(
                     onSelectOption = onSelectSuggestion,
                     isError = addressError,
                     errorMessage = R.string.signup_error_field_required,
-                    modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 16.dp),
                 )
             }
 
@@ -137,7 +153,9 @@ internal fun RectifyAddress(
                 suggestions = supplements,
                 value = supplement ?: "",
                 onValueChange = onSelectSupplement,
-                modifier = Modifier.fillMaxWidth().padding(top = 16.dp)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 16.dp)
             )
 
             PrimaryButton(

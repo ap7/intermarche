@@ -261,4 +261,18 @@ class EditShippingAddressViewModelTest {
         given(editShippingAddressUseCase.deleteAddress(eq(1))).willReturn(Result.success(Unit))
         verify(tagManager).sendDeleteShippingAddress()
     }
+
+    @Test
+    fun should_show_address_not_found_popup_when_click() = runBlockingTest {
+        // Given
+        initViewModel()
+
+        // When
+        viewModel.onSelectSuggestion(null)
+
+        // Then
+        viewModel.state.value.apply {
+            assertTrue(showAddressNotFoundPopup)
+        }
+    }
 }

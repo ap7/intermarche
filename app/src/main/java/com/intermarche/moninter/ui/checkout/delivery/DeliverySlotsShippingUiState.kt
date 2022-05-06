@@ -11,7 +11,8 @@ data class DeliverySlotsShippingUiState(
     val invalidAddress: UserAddress? = null,
     val isValid: Boolean = false,
     val address: String = "",
-    val suggestions: List<Pair<AddressAutoComplete?, String>>? = null,
+    val suggestions: List<Pair<AddressAutoComplete?, Any>>? = null,
+    val showAddressNotFoundPopup: Boolean = false,
     val selectedAddress: AddressAutoComplete? = null,
     val addressError: Boolean = false,
 

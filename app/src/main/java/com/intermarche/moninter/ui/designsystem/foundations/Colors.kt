@@ -83,7 +83,7 @@ object Palette {
     val green300 = Color(125, 181, 159)
     val green200 = Color(168, 206, 191)
     val green100 = Color(212, 230, 223)
-    val green50 = Color(233, 227, 239)
+    val green50 = Color(233, 243, 239)
 
     val conifer900 = Color(0, 51, 18)
     val conifer800 = Color(0, 77, 27)

@@ -133,7 +133,11 @@ class EditShippingAddressViewModel(
             launch {
                 suggestionsFlow.collect(
                     FlowCollector { suggestions ->
-                        _state.update { it.copy(suggestions = suggestions) }
+                        val list: List<Pair<AddressAutoComplete?, Any>> = suggestions.map {
+                            it to it.asTwoLines()
+                        } + Pair(null, R.string.account_address_edit_no_address)
+
+                        _state.update { it.copy(suggestions = list) }
                     }
                 )
             }
@@ -165,26 +169,35 @@ class EditShippingAddressViewModel(
         addressInputFlow.emit(input)
     }
 
-    fun onSelectSuggestion(suggestion: AddressAutoComplete) {
-        _state.update {
-            it.copy(
-                addressMainErrorMessage = null,
-                address = suggestion.asTwoLines(),
-                addressInput = suggestion.label,
-                selectedAddress = suggestion,
-                suggestions = null,
-                needRectification = false
-
-            )
-        }
+    fun onSelectSuggestion(suggestion: AddressAutoComplete?) =
         viewModelScope.launch(backgroundDispatcher) {
-            _state.update {
-                it.copy(
-                    supplements = editShippingAddressUseCase.addressSupplements(suggestion),
-                    supplement = null,
-                )
+
+            if (suggestion == null) {
+                _state.update { it.copy(showAddressNotFoundPopup = true) }
+            } else {
+                _state.update {
+                    it.copy(
+                        addressMainErrorMessage = null,
+                        address = suggestion.asTwoLines(),
+                        addressInput = suggestion.label,
+                        selectedAddress = suggestion,
+                        suggestions = null,
+                        needRectification = false
+
+                    )
+                }
+
+                _state.update {
+                    it.copy(
+                        supplements = editShippingAddressUseCase.addressSupplements(suggestion),
+                        supplement = null,
+                    )
+                }
             }
         }
+
+    fun onDismissAddressNotFoundPopup() {
+        _state.update { it.copy(showAddressNotFoundPopup = false) }
     }
 
     fun onSelectSupplement(supplement: String?) {

@@ -39,6 +39,7 @@ data class UserAddress(
 
     fun asTwoLines() = "${addressInfo.mainAddress}\n${addressInfo.zipCode} ${addressInfo.cityName}"
     fun asOneLine() = "${addressInfo.mainAddress} ${addressInfo.zipCode} ${addressInfo.cityName}"
+    fun asAutocompleteInput() = "${addressInfo.mainAddress} ${addressInfo.zipCode}"
 }
 
 @Parcelize

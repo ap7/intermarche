@@ -20,6 +20,7 @@ import androidx.compose.foundation.lazy.LazyVerticalGrid
 import androidx.compose.material.Card
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,12 +33,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.LoyaltyStatus
+import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.green50
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
+import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
+import com.intermarche.moninter.ui.designsystem.organisms.Loader
 
 @Composable
 fun AccountAdvantagesActivityCompose(
@@ -45,19 +49,32 @@ fun AccountAdvantagesActivityCompose(
     viewModel: AccountAdvantagesViewModel
 ) {
     val loyaltyState = viewModel.loyaltyStatus.observeAsState()
-    val loyaltyInfos = viewModel.loyaltyInfosData.observeAsState()
+    val loyaltyInfos = viewModel.loyaltyState.collectAsState()
     val visitInfos = viewModel.visitsInfosData.observeAsState()
     val vouchers = viewModel.voucherInfosData.observeAsState()
     val listTiles = viewModel.listAdvantagesTiles.observeAsState()
 
-    AccountAdvantagesCompose(
-        loyaltyState.value,
-        loyaltyInfos.value,
-        visitInfos.value,
-        vouchers.value,
-        listTiles.value,
-        listenerFidelity
-    )
+    when (val uiState = loyaltyInfos.value) {
+        is State.Success -> {
+            AccountAdvantagesCompose(
+                loyaltyState.value,
+                uiState.data,
+                visitInfos.value,
+                vouchers.value,
+                listTiles.value,
+                listenerFidelity
+            )
+        }
+        is State.Error -> {
+            ErrorState(
+                onClickPrimaryAction = { listenerFidelity.invoke(FidelityActions.Retry) },
+                throwable = uiState.throwable
+            )
+        }
+        is State.Loading -> {
+            Loader()
+        }
+    }
 }
 
 @OptIn(ExperimentalFoundationApi::class)

@@ -76,10 +76,16 @@ class AccountAdvantagesActivity :
             appellant = getString(R.string.interaction_sous_rubrique_mon_compte),
             eventLabel = it.eventLabel
         )
-        if (it is FidelityActions.SeeFidelityAdvantagesLink) {
-            openCustomTab(urlEnvConfig.loyaltyAdvantagesUrl)
-        } else {
-            it.action(this)
+        when (it) {
+            FidelityActions.Retry -> {
+                viewModel.prepareAccountAdvantagesInfos()
+            }
+            FidelityActions.SeeFidelityAdvantagesLink -> {
+                openCustomTab(urlEnvConfig.loyaltyAdvantagesUrl)
+            }
+            else -> {
+                it.action(this)
+            }
         }
     }
 
@@ -214,6 +220,12 @@ sealed class FidelityActions(val eventLabel: String = "") {
     object SeeCommunitiesLink : FidelityActions() {
         override fun action(activity: Activity) {
             activity.goTo(CommunitiesActivity.createIntent(activity))
+        }
+    }
+
+    object Retry : FidelityActions() {
+        override fun action(activity: Activity) {
+            Timber.d("Retry network calls")
         }
     }
 }

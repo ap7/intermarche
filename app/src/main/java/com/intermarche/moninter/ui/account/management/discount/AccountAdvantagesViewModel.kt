@@ -17,15 +17,19 @@ import com.intermarche.moninter.domain.stickers.StickersOperation
 import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.formatPrice
 import com.intermarche.moninter.utils.formatPriceFromDecimals
-import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.rx2.await
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
@@ -63,9 +67,11 @@ class AccountAdvantagesViewModel(
     val updateOptionsMenu = MutableLiveData<Boolean>()
     val signedOutRedirection = MutableLiveData<Boolean>()
 
+    private val _loyaltyState = MutableStateFlow<State<LoyaltyInfosUIData>>(loading())
+    val loyaltyState: StateFlow<State<LoyaltyInfosUIData>> = _loyaltyState
+
     val loyaltyStatus = MutableLiveData<LoyaltyStatus>()
 
-    val loyaltyInfosData = MutableLiveData(LoyaltyInfosUIData())
     val visitsInfosData = MutableLiveData(VisitDiscountUIData())
     val voucherInfosData = MutableLiveData(VoucherInfosUIData())
 
@@ -110,23 +116,23 @@ class AccountAdvantagesViewModel(
     }
 
     private fun getLoyaltyStatus() {
-        compositeDisposable += useCase.getLoyaltyStatus(true)
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe({ status ->
-                loyaltyStatus.value = status
-                updateOptionsMenu.value = true
+        viewModelScope.launch(backgroundDispatcher) {
+            kotlin.runCatching {
+                val status = useCase.getLoyaltyStatus(true).await()
+                loyaltyStatus.postValue(status)
+                updateOptionsMenu.postValue(true)
                 if (status is LoyaltyStatus.Card) {
                     getLoyaltyRelatedInfos(status)
                 } else {
-                    loyaltyInfosData.value = LoyaltyInfosUIData()
+                    _loyaltyState.emit(State.Success(LoyaltyInfosUIData()))
                 }
-                if (status == LoyaltyStatus.SignedOut) signedOutRedirection.value = true
+                if (status == LoyaltyStatus.SignedOut) signedOutRedirection.postValue(true)
                 updateTiles()
-            }, {
-                loyaltyStatus.value = LoyaltyStatus.None
+            }.onFailure {
+                _loyaltyState.emit(State.Error(it, null))
                 Timber.e("Error while fetching loyalty status")
-            })
+            }
+        }
     }
 
     private fun getLoyaltyRelatedInfos(status: LoyaltyStatus.Card) {
@@ -170,26 +176,21 @@ class AccountAdvantagesViewModel(
     }
 
     private fun getLoyaltyInfos(account: Account) {
-        compositeDisposable += Single.zip(
-            useCase.getLoyaltyInfos(account),
-            remoteParamsUseCase.getRemoteNumberVisitToBonus(),
-            useCase.getCurrentMonth()
-        ) { loyaltyInfos, visitsMax, currentMonth ->
-            val loyalty = formatLoyaltyInfos(loyaltyInfos.infos)
-            val visits = formatVisitsInfos(loyaltyInfos.infos, visitsMax, currentMonth)
-            Pair(loyalty, visits)
+        viewModelScope.launch(backgroundDispatcher) {
+            kotlin.runCatching {
+                val loyaltyInfos = useCase.getLoyaltyInfos(account).await()
+                val visitsMax = remoteParamsUseCase.getRemoteNumberVisitToBonus().await()
+                val currentMonth = useCase.getCurrentMonth().await()
+
+                val loyalty = formatLoyaltyInfos(loyaltyInfos.infos)
+                val visits = formatVisitsInfos(loyaltyInfos.infos, visitsMax, currentMonth)
+
+                _loyaltyState.emit(State.Success(loyalty))
+                visitsInfosData.postValue(visits)
+            }.onFailure {
+                Timber.e("Error while fetching loyalty infos")
+            }
         }
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe(
-                {
-                    loyaltyInfosData.value = it.first
-                    visitsInfosData.value = it.second
-                },
-                {
-                    Timber.e("Error while fetching loyalty infos")
-                }
-            )
     }
 
     private fun formatLoyaltyInfos(info: LoyaltyState.Infos?): LoyaltyInfosUIData {

@@ -2605,7 +2605,7 @@
     <string name="mkp_detail_title_three_section">Pagamento online</string>
     <string name="mkp_detail_title_four_section">Vendida e enviada por</string>
     <string name="mkp_detail_follow_parcel">T_Suivre le colis</string>
-    <string name="mkp_detail_vendor_page">T_Voir la Page du vendeur</string>
+    <string name="mkp_detail_vendor_page">T_Voir la page du vendeur</string>
     <string name="order_detail_download_invoice">T_Télécharger la facture</string>
     <string name="mkp_detail_delivery_fees">Dos quais taxa de entrega %1$s</string>
     <string name="mkp_detail_delivery_fees_free">Dos quais taxa de entrega gratuita</string>

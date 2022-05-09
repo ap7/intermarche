@@ -2756,7 +2756,7 @@ déjà associé à mon compte</string>
     <string name="mkp_detail_title_three_section">Paiement en ligne</string>
     <string name="mkp_detail_title_four_section">Vendue et expédiée par</string>
     <string name="mkp_detail_follow_parcel">Suivre le colis</string>
-    <string name="mkp_detail_vendor_page">Voir la Page du vendeur</string>
+    <string name="mkp_detail_vendor_page">Voir la page du vendeur</string>
     <string name="order_detail_download_invoice">Télécharger la facture</string>
     <string name="mkp_detail_delivery_fees">Dont frais de livraison %1$s</string>
     <string name="mkp_detail_delivery_fees_free">Dont frais de livraison gratuits</string>

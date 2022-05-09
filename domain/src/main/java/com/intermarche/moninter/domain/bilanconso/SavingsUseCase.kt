@@ -3,18 +3,32 @@ package com.intermarche.moninter.domain.bilanconso
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
+import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Single
 import java.util.Calendar
+import org.threeten.bp.Month
 
 class SavingsUseCase(
     val repository: BilanConsoSavingsRepository,
     val userProfile: UserProfile,
     val pdvsPilot: RemotePilotPdvRepo,
-    val onlinePreferences: OnlinePreferences
+    val onlinePreferences: OnlinePreferences,
+    val now: Now
 ) {
 
     fun getAccountId() = userProfile.getAuthProfile()?.accountId ?: ""
+
+    fun canRequestYearSavings(): Boolean {
+        return when (now.localDate().month) {
+            Month.JANUARY, Month.FEBRUARY, Month.MARCH -> false
+            else -> true
+        }
+    }
+
+    fun getSavingsForCurrentTime(): Single<BilanConsoSavings> {
+        return if (canRequestYearSavings()) getSavingsForYear() else getSavingsForTrimester()
+    }
 
     fun getSavingsForMonth(): Single<BilanConsoSavings> {
         return repository.getSavingsByMonths(getAccountId(), 1).subscribeOn(ItmSchedulers.io())

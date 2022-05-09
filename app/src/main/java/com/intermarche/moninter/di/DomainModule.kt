@@ -590,14 +590,14 @@ class DomainModule {
         GetDynamicUiUseCase(dynamicUiRepository)
 
     @Provides
-    @Singleton
     fun provideSavingsUseCase(
         repository: BilanConsoSavingsRepository,
         userProfile: UserProfile,
         pdvPiloteRepo: RemotePilotPdvRepo,
-        onlinePreferences: OnlinePreferences
+        onlinePreferences: OnlinePreferences,
+        now: Now
     ) =
-        SavingsUseCase(repository, userProfile, pdvPiloteRepo, onlinePreferences)
+        SavingsUseCase(repository, userProfile, pdvPiloteRepo, onlinePreferences, now)
 
     @Provides
     @Singleton

@@ -168,7 +168,7 @@ class AccountConnectedNewViewModel(
     }
 
     private fun observeSavedAmount() {
-        disposable += savingsUseCase.getSavingsForYear()
+        disposable += savingsUseCase.getSavingsForCurrentTime()
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .doOnSubscribe {

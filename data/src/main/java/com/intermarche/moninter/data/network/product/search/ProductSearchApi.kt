@@ -1,10 +1,10 @@
 package com.intermarche.moninter.data.network.product.search
 
+import com.intermarche.moninter.data.network.offers.ProductsResponseJson
 import com.intermarche.moninter.data.network.product.AdditiveDetailResponseJson
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.details.ProductDetailsJson
 import com.intermarche.moninter.data.network.product.recommendation.RecommendationRequestJson
-import com.intermarche.moninter.data.network.product.scan.ProductDetailsListJson
 import com.intermarche.moninter.data.network.product.scan.ProductsEansRequestJson
 import com.intermarche.moninter.data.network.product.shops.ShopGaleriesJson
 import com.intermarche.moninter.data.network.product.shops.ShopGalleryJson
@@ -102,8 +102,8 @@ interface ProductSearchApi {
     ): Single<List<ProductJson>>
 
     @POST("produits/v3/stores/{storeId}/products/byEans")
-    fun getProductsByEan(
+    fun getProductsByEans(
         @Path("storeId") storeId: String,
         @Body body: ProductsEansRequestJson
-    ): Single<ProductDetailsListJson>
+    ): Single<ProductsResponseJson>
 }

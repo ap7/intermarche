@@ -285,17 +285,22 @@ fun CellProduct(
                             .padding(bottom = DP_4, top = DP_8)
                     )
                     // PRODUCT CATEGORY
-                    Text(
-                        text = cellModel.category,
-                        modifier = Modifier
-                            .padding(bottom = DP_4)
-                            .constrainAs(catRef) {
-                                top.linkTo(image.bottom)
-                                start.linkTo(image.start)
-                                end.linkTo(image.end)
-                            },
-                        fontSize = 10.sp
-                    )
+                    if (cellModel.category.isNotBlank()) {
+                        Text(
+                            text = stringResource(
+                                R.string.product_cell_category,
+                                cellModel.category
+                            ),
+                            modifier = Modifier
+                                .padding(bottom = DP_4)
+                                .constrainAs(catRef) {
+                                    top.linkTo(image.bottom)
+                                    start.linkTo(image.start)
+                                    end.linkTo(image.end)
+                                },
+                            fontSize = 10.sp
+                        )
+                    }
                     // PRODUCT VOLUME
                     cellModel.volumeLabel?.let {
                         CreateVolumeContent(this, it, image)

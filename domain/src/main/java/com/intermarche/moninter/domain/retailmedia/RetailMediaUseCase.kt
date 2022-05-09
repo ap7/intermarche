@@ -77,14 +77,12 @@ class RetailMediaUseCase(
             retailMediaPlacement.productsRetailMedia.map { it.productIds }
                 .distinct().flatten()
         }.flatMap {
-            productSearchRepository.getProductsDetails(
+            productSearchRepository.getProductsByEans(
                 storeId,
                 it
             )
         }.flatMapObservable {
             Observable.fromIterable(it)
-        }.map {
-            it.product
         }.filter {
             it.isAvailable
         }.toList().flatMap { listProduct ->
@@ -113,13 +111,13 @@ class RetailMediaUseCase(
                 when (retailMediaAd.retailMediaPlacement.template) {
                     TEMPLATE_RETAIL_MEDIA.DIPTIQUE -> storesManager.getStoreOrError()
                         .flatMap { store ->
-                            productSearchRepository.getProductsDetails(
+                            productSearchRepository.getProductsByEans(
                                 store.id,
                                 retailMediaAd.retailMediaPlacement.productsRetailMedia.map { it.productIds }
                                     .flatten()
                             )
                                 .map { list ->
-                                    list.first { it.product.isAvailable }.product
+                                    list.first { it.isAvailable }
                                 }.zipWith(
                                     shouldShowShopRedirection(
                                         store.id,

@@ -19,7 +19,7 @@ interface CustomOffersApi {
     suspend fun getCustomOfferProducts(
         @Path("offerId") offerId: String,
         @Path("storeId") storeId: String
-    ): Response<CustomOfferProductsResponseJson>
+    ): Response<ProductsResponseJson>
 
     @POST("/avantages/v1/customers/{userId}/favorite_offer")
     suspend fun favOffer(

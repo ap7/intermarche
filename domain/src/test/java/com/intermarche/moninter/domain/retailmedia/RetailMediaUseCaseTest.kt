@@ -214,9 +214,9 @@ class RetailMediaUseCaseTest {
                     )
                 )
             )
-            given(productSearchRepository.getProductsDetails(any(), any()))
+            given(productSearchRepository.getProductsByEans(any(), any()))
                 .willReturn(Single.error(Throwable("fake throw")))
-            given(productSearchRepository.getProductsDetails(any(), any()))
+            given(productSearchRepository.getProductsByEans(any(), any()))
                 .willReturn(Single.error(Throwable("fake throw")))
 
             val quadriptiqueActual = useCase.fetchAdsQuadriptiqueHome(
@@ -252,7 +252,7 @@ class RetailMediaUseCaseTest {
                 )
             )
             given(
-                productSearchRepository.getProductsDetails(
+                productSearchRepository.getProductsByEans(
                     "1",
                     listOf("1", "2", "3", "5", "6", "7")
                 )
@@ -260,24 +260,12 @@ class RetailMediaUseCaseTest {
                 .willReturn(
                     Single.just(
                         listOf(
-                            data.productDetails.copy(
-                                product = data.product.copy(stock = 0, idProduit = "1")
-                            ),
-                            data.productDetails.copy(
-                                product = data.product.copy(stock = 12, idProduit = "2")
-                            ),
-                            data.productDetails.copy(
-                                product = data.product.copy(stock = 1, idProduit = "3")
-                            ),
-                            data.productDetails.copy(
-                                product = data.product.copy(stock = 0, idProduit = "5")
-                            ),
-                            data.productDetails.copy(
-                                product = data.product.copy(stock = 0, idProduit = "6")
-                            ),
-                            data.productDetails.copy(
-                                product = data.product.copy(stock = 1, idProduit = "7")
-                            )
+                            data.product.copy(stock = 0, idProduit = "1"),
+                            data.product.copy(stock = 12, idProduit = "2"),
+                            data.product.copy(stock = 1, idProduit = "3"),
+                            data.product.copy(stock = 0, idProduit = "5"),
+                            data.product.copy(stock = 0, idProduit = "6"),
+                            data.product.copy(stock = 1, idProduit = "7")
                         )
                     )
                 )
@@ -315,46 +303,34 @@ class RetailMediaUseCaseTest {
                     )
                 )
             )
-            given(productSearchRepository.getProductsDetails("1", listOf("1", "2", "3")))
+            given(productSearchRepository.getProductsByEans("1", listOf("1", "2", "3")))
                 .willReturn(
                     Single.just(
                         listOf(
-                            data.productDetails.copy(
-                                product = data.product.copy(stock = 0, idProduit = "1")
-                            ),
-                            data.productDetails.copy(
-                                product = data.product.copy(stock = 0, idProduit = "2")
-                            ),
-                            data.productDetails.copy(
-                                product = data.product.copy(
-                                    stock = 1,
-                                    isAvailableInStore = false,
-                                    idProduit = "3"
-                                )
+                            data.product.copy(stock = 0, idProduit = "1"),
+                            data.product.copy(stock = 12, idProduit = "2"),
+                            data.product.copy(
+                                stock = 1,
+                                isAvailableInStore = false,
+                                idProduit = "3"
                             )
                         )
                     )
                 )
-            given(productSearchRepository.getProductsDetails("1", listOf("5", "6", "7")))
+            given(productSearchRepository.getProductsByEans("1", listOf("5", "6", "7")))
                 .willReturn(
                     Single.just(
                         listOf(
-                            data.productDetails.copy(
-                                product = data.product.copy(
-                                    stock = 10,
-                                    isAvailableInStore = false, idProduit = "5"
-                                )
+                            data.product.copy(
+                                stock = 10,
+                                isAvailableInStore = false,
+                                idProduit = "5"
                             ),
-                            data.productDetails.copy(
-                                product = data.product.copy(stock = 0, idProduit = "6")
-                            ),
-                            data.productDetails.copy(
-                                product = data.product.copy(stock = 0, idProduit = "7")
-                            )
+                            data.product.copy(stock = 0, idProduit = "6"),
+                            data.product.copy(stock = 0, idProduit = "7")
                         )
                     )
                 )
-
             val quadriptiqueActual = useCase.fetchAdsQuadriptiqueHome(
                 RetailMediaRequest(placementID = 1),
                 "1"

@@ -8,7 +8,7 @@ import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.scan.ScanHistoryUseCase
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
@@ -56,7 +56,7 @@ class ScanHistoryViewModel(
 
     val listCellProductsScanned = MutableLiveData<List<CellProductModel>>()
     val loading = MutableLiveData(true)
-    var listProductDetails: ArrayList<ProductDetails>? = null
+    var listProductDetails: ArrayList<Product>? = null
 
     init {
         observeCartUpdates()
@@ -84,7 +84,7 @@ class ScanHistoryViewModel(
     fun isUserSignedIn() = userSession.isSignedIn()
 
     fun deleteEan(ean: String) {
-        listProductDetails?.firstOrNull { it.product.idProduit == ean }?.let {
+        listProductDetails?.firstOrNull { it.idProduit == ean }?.let {
             listProductDetails?.remove(it)
         }
         listCellProductsScanned.value =
@@ -118,8 +118,8 @@ class ScanHistoryViewModel(
 
     private fun mapProductsToCellModel(): List<CellProductModel> {
         return listProductDetails?.map { detail ->
-            detail.product.toCellModel(
-                shoppingCart[detail.product.getIdProduct()],
+            detail.toCellModel(
+                shoppingCart[detail.getIdProduct()],
                 countryLocale,
                 resources
             )

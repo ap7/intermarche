@@ -1,8 +1,8 @@
 package com.intermarche.moninter.domain.product.scan
 
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
-import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import io.reactivex.Single
@@ -15,7 +15,7 @@ class ScanHistoryUseCase(
     val userProfile: UserProfile
 ) {
 
-    fun getScannedProductsDetails(): Single<List<ProductDetails>>? {
+    fun getScannedProductsDetails(): Single<List<Product>>? {
         return storesManager.getStoreOrError()
             .flatMap { store ->
                 scanRepository.getScannedEan().flatMap { listEans ->

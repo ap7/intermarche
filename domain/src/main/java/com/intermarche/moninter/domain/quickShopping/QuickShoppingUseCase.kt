@@ -24,7 +24,7 @@ class QuickShoppingUseCase(
 ) {
 
     fun getProductsFromLastOrder(): Single<List<Product>> {
-        return ordersPlacedRepository.placedOrders(
+        val listProducts = ordersPlacedRepository.placedOrders(
             userProfile.getAuthProfile()?.accountId ?: "",
             withOnGoing = true,
             withFulfilled = true,
@@ -43,19 +43,13 @@ class QuickShoppingUseCase(
                     }
             }
             .map { listEans ->
-                productSearchRepository.getProductsDetails(
+                productSearchRepository.getProductsByEans(
                     storeId = userLocalStoreRepository.getLocalStore()?.id
                         ?: "",
                     listEans
                 )
-            }
-            .flatMap {
-                it.map { listProductDetails ->
-                    listProductDetails.map { productDetails ->
-                        productDetails.product
-                    }
-                }
-            }
+            }.flatMap { it }
+        return listProducts
     }
 
     fun getAvailableProductsFromList(

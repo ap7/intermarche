@@ -1,6 +1,6 @@
 package com.intermarche.moninter.domain.product.scan
 
-import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.domain.product.Product
 import io.reactivex.Single
 
 interface ScanHistoryRepository {
@@ -8,5 +8,5 @@ interface ScanHistoryRepository {
     fun saveNewEans(ean: String)
     fun resetEans()
     fun deleteEan(ean: String)
-    fun getProductsDetails(storeId: String, eanList: List<String>): Single<List<ProductDetails>>
+    fun getProductsDetails(storeId: String, eanList: List<String>): Single<List<Product>>
 }

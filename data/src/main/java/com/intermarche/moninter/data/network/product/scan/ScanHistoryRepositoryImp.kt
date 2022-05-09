@@ -1,10 +1,10 @@
 package com.intermarche.moninter.data.network.product.scan
 
-import com.intermarche.moninter.data.network.product.details.toDomain
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
+import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.data.scan.ScanHistoryDao
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
-import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.scan.ScanHistoryRepository
 import io.reactivex.Single
 
@@ -33,14 +33,14 @@ class ScanHistoryRepositoryImp(
     override fun getProductsDetails(
         storeId: String,
         eanList: List<String>
-    ): Single<List<ProductDetails>> {
+    ): Single<List<Product>> {
         return scoreLevelsRepository.getScoreLevels()
             .onErrorReturn { emptyList() }
             .flatMap { scoreLevels ->
-                api.getProductsByEan(storeId, ProductsEansRequestJson(eanList))
+                api.getProductsByEans(storeId, ProductsEansRequestJson(eanList))
                     .map {
                         it.products.map {
-                            it.toDomain(scoreLevels)
+                            it.toProduct(scoreLevels)
                         }
                     }
             }

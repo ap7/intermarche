@@ -1,7 +1,6 @@
 package com.intermarche.moninter.domain.product.search
 
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.shop.BaseProductListRepository
 import com.intermarche.moninter.utils.Optional
@@ -21,5 +20,5 @@ interface ProductSearchRepository : BaseProductListRepository {
     fun invalidateCacheUsualProducts(accountId: String, store: Optional<Store>): Observable<Unit>
     fun deleteUsualProducts(accountId: String, products: List<String>): Completable
     fun getProductsByIdsNtf(storeId: String, productsIds: IntArray): Single<List<Product>>
-    fun getProductsDetails(storeId: String, eanList: List<String>): Single<List<ProductDetails>>
+    fun getProductsByEans(storeId: String, eanList: List<String>): Single<List<Product>>
 }

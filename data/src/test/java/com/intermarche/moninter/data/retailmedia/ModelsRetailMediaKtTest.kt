@@ -102,7 +102,7 @@ class ModelsRetailMediaKtTest {
 
     @Test
     fun should_map_search_request() {
-        val test = RetailMediaRequest(searchKeyword = "soda", placementID = 1).prepareRequest()
+        val test = RetailMediaRequest(searchKeyword = "soda", placementID = 1).prepareRequest("")
         Truth.assertThat(test.tags[0].id).isEqualTo(1)
         Truth.assertThat(test.tags[0].keywords).isEqualTo(
             listOf(KeywordJson(key = SEARCH_KEY, listOf("soda")))
@@ -117,7 +117,7 @@ class ModelsRetailMediaKtTest {
             thirdCategoryId = "soda3",
             filterId = "sodaFilter",
             placementID = 2
-        ).prepareRequest()
+        ).prepareRequest("")
         Truth.assertThat(test.tags[0].id).isEqualTo(2)
         Truth.assertThat(test.tags[0].keywords)
             .isEqualTo(
@@ -130,6 +130,27 @@ class ModelsRetailMediaKtTest {
                     )
                 )
             )
+    }
+
+    @Test
+    fun should_map_device_id() {
+        val test =
+            RetailMediaRequest(searchKeyword = "soda", placementID = 1).prepareRequest("test")
+        Truth.assertThat(test.device.deviceId).isEqualTo(DeviceIdContainer("test"))
+    }
+
+    @Test
+    fun should_map_device_id_null_when_it_s_blank() {
+        val test =
+            RetailMediaRequest(searchKeyword = "soda", placementID = 1).prepareRequest("")
+        Truth.assertThat(test.device.deviceId).isNull()
+    }
+
+    @Test
+    fun should_map_device_id_null_when_it_s_empty() {
+        val test =
+            RetailMediaRequest(searchKeyword = "soda", placementID = 1).prepareRequest(" ")
+        Truth.assertThat(test.device.deviceId).isNull()
     }
 
     @Test

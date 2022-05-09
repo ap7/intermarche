@@ -175,7 +175,7 @@ class RetailMediaUseCase(
         orderAmount: Double,
         items: List<ShoppingCart.Item>
     ): Completable {
-        return uniqueIdGenerator.observeAdvertisingInfo()
+        return uniqueIdGenerator.getAdvertisingId()
             .flatMapCompletable {
                 repository.sendOrderTag(isDebug, orderId, orderAmount, items, it)
             }
@@ -184,7 +184,7 @@ class RetailMediaUseCase(
     fun sendUrlsTag(url: List<String?>): Completable {
         return Observable.fromIterable(url.filterNot { it.isNullOrBlank() })
             .flatMapCompletable {
-                uniqueIdGenerator.observeAdvertisingInfo()
+                uniqueIdGenerator.getAdvertisingId()
                     .onErrorReturn {
                         Timber.e(it.toString())
                         ""

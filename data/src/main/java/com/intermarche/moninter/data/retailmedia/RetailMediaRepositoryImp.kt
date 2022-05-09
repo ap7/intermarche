@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.retailmedia
 
 import com.google.gson.Gson
+import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
@@ -17,7 +18,8 @@ import timber.log.Timber
 class RetailMediaRepositoryImp(
     private val xanderApi: XanderApi,
     private val gson: Gson,
-    private val okHttpClient: OkHttpClient
+    private val okHttpClient: OkHttpClient,
+    private val uniqueIdGenerator: UniqueIdGenerator
 ) : RetailMediaRepository {
     companion object {
         const val TAG_SRC_DEBUG = "11442321"
@@ -26,40 +28,43 @@ class RetailMediaRepositoryImp(
     }
 
     override fun fetchAds(request: RetailMediaRequest): Single<Optional<RetailMediaAd>> {
-        return xanderApi.fetchAdds(request.prepareRequest(), request.userAgent ?: "")
-            .map { xanderAdsResponse ->
-                val tag = xanderAdsResponse.tags?.firstOrNull()
-                val auctionId = tag?.auctionId
-                val ads = tag?.ads?.firstOrNull()?.rtb?.native
-                ads?.nativeAdJson?.let { nativeAdJson ->
-                    if (nativeAdJson.isBlank()) {
-                        null
-                    } else {
-                        val clickTrackerLinks = mutableListOf<String>()
-                        ads.clickTrackersLinksJson?.mainLink?.let {
-                            if (it.isNotBlank()) clickTrackerLinks.add(it)
-                        }
-                        ads.clickTrackersLinksJson?.clicktrakersLinks?.filter { it.isNotBlank() }
-                            ?.forEach {
-                                clickTrackerLinks.add(it)
-                            }
-                        gson.fromJson(nativeAdJson, RetailMediaPlacementJson::class.java).toDomain()
-                            ?.let { retailMediaPlacement ->
-                                RetailMediaAd(
-                                    auctionId = auctionId,
-                                    brandImageUrl = ads.brandImage?.url,
-                                    bannerImageUrl = ads.mainImage?.url,
-                                    retailMediaPlacement = retailMediaPlacement,
-                                    impressionTrackers = ads.impressionTrackers,
-                                    clickTrackers =
-                                    if (clickTrackerLinks.isEmpty())
-                                        null else
-                                        clickTrackerLinks.toList(),
-                                )
-                            }
+        return uniqueIdGenerator.getAdvertisingId().onErrorReturn { "" }.map {
+            request.prepareRequest(it)
+        }.flatMap {
+            xanderApi.fetchAdds(it, request.userAgent ?: "")
+        }.map { xanderAdsResponse ->
+            val tag = xanderAdsResponse.tags?.firstOrNull()
+            val auctionId = tag?.auctionId
+            val ads = tag?.ads?.firstOrNull()?.rtb?.native
+            ads?.nativeAdJson?.let { nativeAdJson ->
+                if (nativeAdJson.isBlank()) {
+                    null
+                } else {
+                    val clickTrackerLinks = mutableListOf<String>()
+                    ads.clickTrackersLinksJson?.mainLink?.let {
+                        if (it.isNotBlank()) clickTrackerLinks.add(it)
                     }
+                    ads.clickTrackersLinksJson?.clicktrakersLinks?.filter { it.isNotBlank() }
+                        ?.forEach {
+                            clickTrackerLinks.add(it)
+                        }
+                    gson.fromJson(nativeAdJson, RetailMediaPlacementJson::class.java).toDomain()
+                        ?.let { retailMediaPlacement ->
+                            RetailMediaAd(
+                                auctionId = auctionId,
+                                brandImageUrl = ads.brandImage?.url,
+                                bannerImageUrl = ads.mainImage?.url,
+                                retailMediaPlacement = retailMediaPlacement,
+                                impressionTrackers = ads.impressionTrackers,
+                                clickTrackers =
+                                if (clickTrackerLinks.isEmpty())
+                                    null else
+                                    clickTrackerLinks.toList(),
+                            )
+                        }
                 }
             }
+        }
             .map {
                 Optional(it)
             }

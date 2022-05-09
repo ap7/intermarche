@@ -28,7 +28,7 @@ class UniqueIdGeneratorImp(private val context: Context) : UniqueIdGenerator() {
         return sessionId
     }
 
-    override fun observeAdvertisingInfo(): Single<String> {
+    override fun getAdvertisingId(): Single<String> {
         return Single.fromCallable {
             adIdClientSharedPref.getString(AD_CLIENT_ID, null)
                 ?: AdvertisingIdClient.getAdvertisingIdInfo(context).id

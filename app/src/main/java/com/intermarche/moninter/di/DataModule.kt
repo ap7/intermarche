@@ -150,6 +150,7 @@ import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.ResetAppDataManager
+import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.AccountIdentityRepository
@@ -1385,12 +1386,14 @@ class DataModule {
     fun provideRetailMediaRepository(
         xanderApi: XanderApi,
         gson: Gson,
-        okHttpClient: OkHttpClient
+        okHttpClient: OkHttpClient,
+        uniqueIdGenerator: UniqueIdGenerator
     ): RetailMediaRepository {
         return RetailMediaRepositoryImp(
             xanderApi = xanderApi,
             gson = gson,
-            okHttpClient = okHttpClient
+            okHttpClient = okHttpClient,
+            uniqueIdGenerator = uniqueIdGenerator
         )
     }
 

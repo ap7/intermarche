@@ -31,7 +31,7 @@ class DmpTagUseCase(
         }
         bundleToSend.putString("event", eventType)
         bundleToSend.putString("site", "inapp")
-        return uniqueIdGenerator.observeAdvertisingInfo()
+        return uniqueIdGenerator.getAdvertisingId()
             .flatMapCompletable {
                 dmpRepository.sendTag(it, bundleToSend.toJson().toString(), conset, grpd)
             }

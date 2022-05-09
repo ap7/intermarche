@@ -65,7 +65,7 @@ class PixieTagManager(
             .flatMap {
                 val accountId = it.safeGet()
                 return@flatMap if (accountId == null) {
-                    uniqueIdGenerator.observeAdvertisingInfo().toObservable()
+                    uniqueIdGenerator.getAdvertisingId().toObservable()
                         .map {
                             Pair(ANONYMOUS_USER_ID_PARAM_KEY, it)
                         }
@@ -119,7 +119,7 @@ class PixieTagManager(
             } ?: kotlin.run {
                 pixieParams.put(
                     ANONYMOUS_USER_ID_PARAM_KEY,
-                    uniqueIdGenerator.observeAdvertisingInfo().onErrorReturn { "" }.await()
+                    uniqueIdGenerator.getAdvertisingId().onErrorReturn { "" }.await()
                 )
             }
             pixieParams.put(

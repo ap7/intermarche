@@ -89,7 +89,7 @@ abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: 
         Messaging.setDoNotDisturbEnabled(true)
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
-        uniqueIdGenerator.observeAdvertisingInfo()
+        uniqueIdGenerator.getAdvertisingId()
             .subscribeOn(ItmSchedulers.io())
             .subscribe(
                 {

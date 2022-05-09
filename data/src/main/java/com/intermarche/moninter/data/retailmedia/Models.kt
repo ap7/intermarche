@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.retailmedia
 
+import android.os.Build
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.retailmedia.RetailMediaConst.CAT_1_KEY
 import com.intermarche.moninter.data.retailmedia.RetailMediaConst.CAT_2_KEY
@@ -21,7 +22,30 @@ object RetailMediaConst {
     const val SEARCH_KEY = "SEARCH"
 }
 
-data class XanderAdsRequestJson(@SerializedName("tags") val tags: List<XanderAdsTagJson>)
+data class XanderAdsRequestJson(
+    @SerializedName("tags") val tags: List<XanderAdsTagJson>,
+    @SerializedName("device") val device: XanderAdsDeviceRequestJson
+)
+
+data class XanderAdsDeviceRequestJson(
+    @SerializedName("model") val deviceModel: String? = getDeviceModelName(),
+    @SerializedName("make") val deviceBrand: String? = getDeviceBrandName(),
+    @SerializedName("useragent") val userAgent: String?,
+    @SerializedName("device_id") val deviceId: DeviceIdContainer? = null,
+    @SerializedName("os") val os: String = "android",
+    @SerializedName("limit_ad_tracking") val limitAdTracking: Boolean = false,
+    @SerializedName("devtime") val devTime: Long = System.currentTimeMillis()
+)
+
+data class DeviceIdContainer(@SerializedName("aaid") val deviceId: String)
+
+fun getDeviceBrandName(): String? {
+    return Build.MANUFACTURER
+}
+
+fun getDeviceModelName(): String? {
+    return Build.MODEL
+}
 
 data class XanderAdsTagJson(
     @SerializedName("id") val id: Int,
@@ -33,7 +57,7 @@ data class KeywordJson(
     @SerializedName("value") val value: List<String>
 )
 
-fun RetailMediaRequest.prepareRequest(): XanderAdsRequestJson {
+fun RetailMediaRequest.prepareRequest(idfa: String?): XanderAdsRequestJson {
     val requests = mutableListOf<KeywordJson>()
     searchKeyword?.let {
         requests.add(KeywordJson(SEARCH_KEY, listOf(it.toSlugify(false))))
@@ -56,6 +80,10 @@ fun RetailMediaRequest.prepareRequest(): XanderAdsRequestJson {
                 id = this.placementID,
                 keywords = requests
             )
+        ),
+        device = XanderAdsDeviceRequestJson(
+            userAgent = this.userAgent,
+            deviceId = if (idfa.isNullOrBlank()) null else DeviceIdContainer(idfa)
         )
     )
 }

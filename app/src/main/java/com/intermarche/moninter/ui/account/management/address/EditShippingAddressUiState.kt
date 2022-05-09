@@ -31,7 +31,8 @@ data class EditShippingAddressUiState(
     val checksum: String? = null,
     val needRectification: Boolean = false,
     val isLoading: Boolean = false,
-    val showAddressNotFoundPopup: Boolean = false
+    val showAddressNotFoundPopup: Boolean = false,
+    val errorAutocompleteAddress: AddressAutoComplete? = null
 ) {
     val showSearchView get() = suggestions != null
 }

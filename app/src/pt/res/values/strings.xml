@@ -1369,6 +1369,7 @@
   <string name="account_address_edit_address_not_found_neighbor">T_Choisissez une adresse près de chez vous (chez un voisin par exemple) et indiquez dans le commentaire au livreur comment accéder à votre logement à partir de cette adresse.</string>
   <string name="account_address_edit_address_not_found_cta">T_Modifier mon adresse</string>
 
+  <string name="account_address_edit_autocomplete_error_message">T_Le service de vérification d\'adresse est actuellement indisponible, ré-essayez plus tard ou renseignez votre adresse manuellement.</string>
   <string name="account_addresses_no_delivery_address_title">Ainda não tem morada de entrega</string>
     <string name="account_addresses_no_delivery_address_desc">Guarde a sua morada para avançar mais rapidamente após a sua primeira encomenda.</string>
     <string name="account_addresses_no_delivery_add_address">Adicionar uma morada de entrega</string>

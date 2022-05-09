@@ -22,7 +22,7 @@ class EditShippingAddressUseCase(
     suspend fun autoCompleteAddressFlow(
         input: Flow<String>,
         debounceDelay: Long = DEBOUNCE_DELAY
-    ): Pair<Flow<List<AddressAutoComplete>>, Flow<Boolean>> {
+    ): Pair<Flow<Result<List<AddressAutoComplete>>>, Flow<Boolean>> {
         var lastLoadingValue = ""
         val isLoading = MutableStateFlow(false)
         val suggestions = input.map {
@@ -30,7 +30,7 @@ class EditShippingAddressUseCase(
             isLoading.value = true
             it
         }.debounce(debounceDelay).map {
-            val res = addressAutoComplete(it).getOrDefault(emptyList())
+            val res = addressAutoComplete(it)
             if (it == lastLoadingValue) isLoading.value = false
             res
         }

@@ -132,12 +132,27 @@ class EditShippingAddressViewModel(
 
             launch {
                 suggestionsFlow.collect(
-                    FlowCollector { suggestions ->
-                        val list: List<Pair<AddressAutoComplete?, Any>> = suggestions.map {
-                            it to it.asTwoLines()
-                        } + Pair(null, R.string.account_address_edit_no_address)
+                    FlowCollector { result ->
+                        result.onSuccess { suggestions ->
+                            val list: List<Pair<AddressAutoComplete?, Any>> = suggestions.map {
+                                it to it.asTwoLines()
+                            } + Pair(null, R.string.account_address_edit_no_address)
 
-                        _state.update { it.copy(suggestions = list) }
+                            _state.update {
+                                it.copy(
+                                    suggestions = list,
+                                    errorAutocompleteAddress = null
+                                )
+                            }
+                        }.onFailure {
+                            _state.update {
+                                it.copy(
+                                    errorAutocompleteAddress = AddressAutoComplete(
+                                        streetName = it.addressInput
+                                    )
+                                )
+                            }
+                        }
                     }
                 )
             }
@@ -169,6 +184,24 @@ class EditShippingAddressViewModel(
         addressInputFlow.emit(input)
     }
 
+    fun onChangeAutocompleteErrorMainAddress(mainAddress: String) {
+        _state.value.errorAutocompleteAddress?.apply {
+            _state.update { it.copy(errorAutocompleteAddress = copy(streetName = mainAddress)) }
+        }
+    }
+
+    fun onChangeAutocompleteErrorZipcode(zipCode: String) {
+        _state.value.errorAutocompleteAddress?.apply {
+            _state.update { it.copy(errorAutocompleteAddress = copy(postalCode = zipCode)) }
+        }
+    }
+
+    fun onChangeAutocompleteErrorCity(city: String) {
+        _state.value.errorAutocompleteAddress?.apply {
+            _state.update { it.copy(errorAutocompleteAddress = copy(city = city)) }
+        }
+    }
+
     fun onSelectSuggestion(suggestion: AddressAutoComplete?) =
         viewModelScope.launch(backgroundDispatcher) {
 
@@ -178,6 +211,7 @@ class EditShippingAddressViewModel(
                 _state.update {
                     it.copy(
                         addressMainErrorMessage = null,
+                        errorAutocompleteAddress = null,
                         address = suggestion.asTwoLines(),
                         addressInput = suggestion.label,
                         selectedAddress = suggestion,

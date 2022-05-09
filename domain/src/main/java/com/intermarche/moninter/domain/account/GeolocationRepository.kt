@@ -8,16 +8,16 @@ interface GeolocationRepository {
 }
 
 data class AddressAutoComplete(
-    val label: String,
-    val postalCode: String,
-    val city: String,
-    val streetNumber: String,
-    val streetName: String,
-    val country: String,
-    val streetId: String,
-    val longitude: Double?,
-    val latitude: Double?,
-    val checksum: String,
+    val label: String = "",
+    val postalCode: String = "",
+    val city: String = "",
+    val streetNumber: String = "",
+    val streetName: String = "",
+    val country: String = "",
+    val streetId: String = "",
+    val longitude: Double? = null,
+    val latitude: Double? = null,
+    val checksum: String = ""
 ) {
     val line3 get() = if (streetNumber.isNotBlank()) "$streetNumber $streetName" else streetName
     fun asTwoLines() = "$line3\n$postalCode $city"

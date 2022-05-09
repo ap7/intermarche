@@ -1485,6 +1485,8 @@
     <string name="account_address_edit_address_not_found_neighbor">Choisissez une adresse près de chez vous (chez un voisin par exemple) et indiquez dans le commentaire au livreur comment accéder à votre logement à partir de cette adresse.</string>
     <string name="account_address_edit_address_not_found_cta">Modifier mon adresse</string>
 
+    <string name="account_address_edit_autocomplete_error_message">Le service de vérification d\'adresse est actuellement indisponible, ré-essayez plus tard ou renseignez votre adresse manuellement.</string>
+
     <string name="account_dashboard_entry_order_title">MES COMMANDES</string>
     <string name="account_dashboard_entry_order_default_desc">Commande en cours</string>
     <string name="account_dashboard_entry_order_desc">Commande en cours au %s</string>

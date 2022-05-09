@@ -47,6 +47,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.molecules.AutoCompleteOutlinedTextField
+import com.intermarche.moninter.ui.designsystem.molecules.InfoCard
 import com.intermarche.moninter.ui.designsystem.molecules.ItmDialogCustomContent
 import com.intermarche.moninter.ui.designsystem.molecules.ItmOutlinedTextField
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
@@ -69,6 +70,9 @@ fun EditShippingAddressCompose(
     onSelectSuggestion: (AddressAutoComplete?) -> Unit,
     onClickCloseSuggestions: () -> Unit,
     onDismissAddressNotFoundPopup: () -> Unit,
+    onChangeAutocompleteErrorMainAddress: (String) -> Unit,
+    onChangeAutocompleteErrorZipcode: (String) -> Unit,
+    onChangeAutocompleteErrorCity: (String) -> Unit,
     onSelectFloorOption: (Floor?) -> Unit,
     onSelectIsFlat: (Boolean) -> Unit,
     onSelectHasElevator: (Boolean) -> Unit,
@@ -96,10 +100,14 @@ fun EditShippingAddressCompose(
                 input = addressInput,
                 suggestions = suggestions,
                 isLoading = isLoadingSuggestions,
+                errorAutocompleteAddress = errorAutocompleteAddress,
                 showAddressNotFoundPopup = showAddressNotFoundPopup,
                 onChangeInput = onAddressChanged,
                 onSelectSuggestion = onSelectSuggestion,
                 onClickBack = onClickCloseSuggestions,
+                onChangeAutocompleteErrorMainAddress = onChangeAutocompleteErrorMainAddress,
+                onChangeAutocompleteErrorZipcode = onChangeAutocompleteErrorZipcode,
+                onChangeAutocompleteErrorCity = onChangeAutocompleteErrorCity,
                 onDismissAddressNotFoundPopup = onDismissAddressNotFoundPopup
             )
         } else Scaffold(
@@ -245,16 +253,21 @@ fun EditShippingAddressCompose(
     }
 }
 
+@Suppress("LongParameterList")
 @Composable
 fun SearchScreen(
     input: String,
     suggestions: List<Pair<AddressAutoComplete?, Any>>,
     isLoading: Boolean,
     showAddressNotFoundPopup: Boolean,
+    errorAutocompleteAddress: AddressAutoComplete?,
     onChangeInput: (String) -> Unit,
     onSelectSuggestion: (AddressAutoComplete?) -> Unit,
     onClickBack: () -> Unit,
-    onDismissAddressNotFoundPopup: () -> Unit
+    onDismissAddressNotFoundPopup: () -> Unit,
+    onChangeAutocompleteErrorMainAddress: (String) -> Unit,
+    onChangeAutocompleteErrorZipcode: (String) -> Unit,
+    onChangeAutocompleteErrorCity: (String) -> Unit,
 ) {
 
     if (showAddressNotFoundPopup) {
@@ -283,6 +296,13 @@ fun SearchScreen(
         when {
             input.isEmpty() -> {}
             suggestions.isEmpty() && isLoading -> Loader()
+            errorAutocompleteAddress != null -> AutocompleteErrorScreen(
+                errorAutocompleteAddress = errorAutocompleteAddress,
+                onChangeAutocompleteErrorMainAddress = onChangeAutocompleteErrorMainAddress,
+                onChangeAutocompleteErrorZipcode = onChangeAutocompleteErrorZipcode,
+                onChangeAutocompleteErrorCity = onChangeAutocompleteErrorCity,
+                onSelectSuggestion = onSelectSuggestion
+            )
             else -> LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
@@ -306,6 +326,57 @@ fun SearchScreen(
                 }
             }
         }
+    }
+}
+
+@Composable
+fun AutocompleteErrorScreen(
+    errorAutocompleteAddress: AddressAutoComplete,
+    onChangeAutocompleteErrorMainAddress: (String) -> Unit,
+    onChangeAutocompleteErrorZipcode: (String) -> Unit,
+    onChangeAutocompleteErrorCity: (String) -> Unit,
+    onSelectSuggestion: (AddressAutoComplete) -> Unit
+) {
+    Column(
+        verticalArrangement = spacedBy(16.dp),
+        modifier = Modifier
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp)
+    ) {
+        InfoCard(R.string.account_address_edit_autocomplete_error_message)
+
+        ItmOutlinedTextField(
+            value = errorAutocompleteAddress.line3,
+            onValueChange = onChangeAutocompleteErrorMainAddress,
+            label = R.string.account_address_edit_main,
+            imeAction = ImeAction.Next,
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        ItmOutlinedTextField(
+            value = errorAutocompleteAddress.postalCode,
+            onValueChange = onChangeAutocompleteErrorZipcode,
+            label = R.string.account_address_edit_zipcode,
+            imeAction = ImeAction.Next,
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        ItmOutlinedTextField(
+            value = errorAutocompleteAddress.city,
+            onValueChange = onChangeAutocompleteErrorCity,
+            label = R.string.account_address_edit_city,
+            imeAction = ImeAction.Done,
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        PrimaryButton(
+            label = R.string.validate,
+            modifier = Modifier.fillMaxWidth(),
+            onClick = { onSelectSuggestion(errorAutocompleteAddress) }
+        )
     }
 }
 

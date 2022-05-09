@@ -128,6 +128,12 @@
                         app:transitionName="@{@string/shared_elt_cart_button}"
                         tools:visibility="gone" />
 
+                    <View
+                        android:id="@+id/cart_height_placeholder"
+                        visible="@{model.isEditMode}"
+                        android:layout_width="1dp"
+                        android:layout_height="40dp" />
+
                 </FrameLayout>
 
                 <androidx.appcompat.widget.AppCompatCheckBox

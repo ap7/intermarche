@@ -61,6 +61,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
+import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
 import kotlin.math.min
 import kotlinx.coroutines.flow.StateFlow
 
@@ -481,10 +482,22 @@ fun DashboardEntryCompose(
                     is DashBoardEntryState.SUCCESS -> {
                         Text(
                             text = buildAnnotatedString {
-                                val desc = stringResource(
-                                    id = entryState.accountDashboardEntry.descRes,
-                                    entryState.lastUpdate
-                                )
+                                val desc = if (
+                                    entryState.accountDashboardEntry == AccountDashboardEntry.ORDERS
+                                ) {
+                                    val intValue = kotlin.runCatching { entryState.value.toInt() }
+                                        .getOrDefault(0)
+                                    quantityStringResource(
+                                        id = entryState.accountDashboardEntry.descRes,
+                                        quantity = intValue,
+                                        formatArgs = arrayOf(entryState.lastUpdate)
+                                    )
+                                } else {
+                                    stringResource(
+                                        id = entryState.accountDashboardEntry.descRes,
+                                        entryState.lastUpdate
+                                    )
+                                }
                                 val styledDesc = stringResource(
                                     id = R.string.account_dashboard_entry_time,
                                     entryState.lastUpdate

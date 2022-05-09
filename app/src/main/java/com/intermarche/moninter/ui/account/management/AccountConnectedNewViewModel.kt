@@ -82,21 +82,13 @@ class AccountConnectedNewViewModel(
                 )
             }
             .subscribe({
-                if (it.isEmpty()) {
-                    _ordersState.postValue(
-                        DashBoardEntryState.INIT(
-                            accountDashboardEntry = AccountDashboardEntry.ORDERS
-                        )
+                _ordersState.postValue(
+                    DashBoardEntryState.SUCCESS(
+                        accountDashboardEntry = AccountDashboardEntry.ORDERS,
+                        value = it.count().toString(),
+                        lastUpdate = now().toLabel(defaultZone)
                     )
-                } else {
-                    _ordersState.postValue(
-                        DashBoardEntryState.SUCCESS(
-                            accountDashboardEntry = AccountDashboardEntry.ORDERS,
-                            value = it.count().toString(),
-                            lastUpdate = now().toLabel(defaultZone)
-                        )
-                    )
-                }
+                )
             }, {
                 _ordersState.postValue(
                     DashBoardEntryState.ERROR(
@@ -248,7 +240,7 @@ class AccountConnectedNewViewModel(
             iconRes = R.drawable.ic_account_orders_entry,
             titleRes = R.string.account_dashboard_entry_order_title,
             defaultDescRes = R.string.account_dashboard_entry_order_default_desc,
-            descRes = R.string.account_dashboard_entry_order_desc,
+            descRes = R.plurals.account_dashboard_entry_order_desc,
             defaultValueRes = R.string.upper_dash,
             color = ItmColors.grey900,
             action = AccountDashboardActions.GoToOrders

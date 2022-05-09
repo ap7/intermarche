@@ -1369,6 +1369,25 @@
   <string name="account_address_edit_address_not_found_neighbor">T_Choisissez une adresse près de chez vous (chez un voisin par exemple) et indiquez dans le commentaire au livreur comment accéder à votre logement à partir de cette adresse.</string>
   <string name="account_address_edit_address_not_found_cta">T_Modifier mon adresse</string>
 
+    <string name="account_dashboard_entry_order_title">T_MES COMMANDES</string>
+    <string name="account_dashboard_entry_order_default_desc">T_Commandes en cours</string>
+    <plurals name="account_dashboard_entry_order_desc">
+        <item quantity="zero">T_Commande en cours au %s</item>
+        <item quantity="one">T_Commande en cours au %s</item>
+        <item quantity="other">T_Commandes en cours au %s</item>
+    </plurals>
+    <string name="account_dashboard_entry_loyalty_title">T_MES AVANTAGES</string>
+    <string name="account_dashboard_entry_loyalty_default_desc">T_Solde de fidélité et bien plus</string>
+    <string name="account_dashboard_entry_loyalty_pro_desc">T_Bons d’achat et codes de réduction</string>
+    <string name="account_dashboard_entry_loyalty_desc">T_Solde de fidélité au %s</string>
+    <string name="account_dashboard_entry_conso_title">T_CONSOMIEUX</string>
+    <string name="account_dashboard_entry_conso_default_desc">T_Suivi personnalisé</string>
+    <string name="account_dashboard_entry_conso_desc">T_€ économisés au %s</string>
+    <string name="account_dashboard_entry_time">T_au %s</string>
+    <string name="account_dashboard_entry_infos_title">T_Mes informations</string>
+    <string name="account_dashboard_entry_sav_title">T_Aide et contact</string>
+    <string name="account_dashboard_entry_legal_notice">T_Mentions légales</string>
+
   <string name="account_address_edit_autocomplete_error_message">T_Le service de vérification d\'adresse est actuellement indisponible, ré-essayez plus tard ou renseignez votre adresse manuellement.</string>
   <string name="account_addresses_no_delivery_address_title">Ainda não tem morada de entrega</string>
     <string name="account_addresses_no_delivery_address_desc">Guarde a sua morada para avançar mais rapidamente após a sua primeira encomenda.</string>

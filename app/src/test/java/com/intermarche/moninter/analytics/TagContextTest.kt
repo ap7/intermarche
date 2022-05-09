@@ -69,7 +69,7 @@ class TagContextTest {
         given(onlinePreferences.observeAccount()).willReturn(Observable.just(some(partAccount)))
 
         tagContext =
-            TagContext(productCategoryRepository, mock(), mock(), onlinePreferences, mock())
+            TagContext(productCategoryRepository, mock(), mock(), onlinePreferences, mock(), mock())
     }
 
     @Test

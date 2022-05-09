@@ -70,9 +70,12 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProv
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
+import com.intermarche.moninter.domain.store.eCommerceIsAvailable
+import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.ZONE_ID_UTC
@@ -81,6 +84,10 @@ import com.intermarche.moninter.utils.toDate
 import java.security.MessageDigest
 import java.util.Collections
 import kotlin.math.roundToInt
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.rx2.await
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
 
@@ -89,7 +96,8 @@ class TagContext(
     private val shoppingCartRepository: ShoppingCartRepository,
     private val dataLayerRepository: DataLayerRepository,
     private val onlinePreferences: OnlinePreferences,
-    private val batchTagSender: BatchTagSender
+    private val batchTagSender: BatchTagSender,
+    private val userStoresManager: UserStoresManager,
 ) {
 
     init {
@@ -119,6 +127,7 @@ class TagContext(
     val userProperties: MutableMap<String, Any?> = Collections.synchronizedMap(mutableMapOf())
     val nonNullKeys = listOf(SEARCH_RESULTS_NUMBER_KEY)
     var dataLayer: DataLayer? = null
+    private var isDataLayerFetched = false
 
     var pdvId: String? = null
         private set
@@ -133,18 +142,47 @@ class TagContext(
         screensVariables[PRODUCT_QUANTITY_KEY] = quantity.toString()
     }
 
-    fun getDataLayer() {
-        dataLayerRepository.getDataLayer()
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.computation())
-            .subscribe({
-                dataLayer = it
+    private suspend fun fetchDataLayer() {
+        val store = kotlin.runCatching {
+            userStoresManager.getStoreOrError().await()
+        }.getOrElse { return }
+        val account = onlinePreferences.getAccount()
+
+        dataLayerRepository.getDataLayer(store, account, onlinePreferences.getAuthProfile()?.accountId)
+            .onSuccess {
+                isDataLayerFetched = true
+            }.getOrDefault(
+                DataLayer(
+                    storeName = store.fullStoreName,
+                    storeIdITM = store.id,
+                    storeItmRegion = store.geoIdentity?.region,
+                    storePostalcode = store.address.postCode,
+                    storeVocation = store.modelLabel,
+                    storeOrderServices = store.eCommerceServices
+                        .joinToString("::") { services -> services.accessMode.value },
+                    storeEcommerceStatus = if (store.eCommerceIsAvailable()) 1 else 0,
+                    storeCity = store.address.townLabel,
+                    userLogin = if (account != null) "1" else "0",
+                    userId = onlinePreferences.getAuthProfile()?.accountId,
+                    userCardHolder = if (account?.loyaltyCard != null) 1 else 0,
+                    userEmail = account?.email,
+                    userBirthdate = account?.birthDate,
+                    userFirstname = account?.firstName
+                )
+            ).let {
+                dataLayer = dataLayer
                 updateProperties(it)
                 updateBatchUserProperties(it)
-            }, {
-                Timber.e("getDataLayer $it")
-            })
+            }
     }
+
+    suspend fun initDataLayer(): Boolean {
+        if (!isDataLayerFetched) fetchDataLayer()
+
+        return isDataLayerFetched
+    }
+
+    fun getDataLayer() = GlobalScope.launch(Dispatchers.IO) { fetchDataLayer() }
 
     private fun updateBatchUserProperties(dataLayer: DataLayer) {
         dataLayer.rucId?.let { rcuId ->

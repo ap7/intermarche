@@ -1,7 +1,12 @@
 package com.intermarche.moninter.domain.datalayer
 
-import io.reactivex.Single
+import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.store.Store
 
 interface DataLayerRepository {
-    fun getDataLayer(): Single<DataLayer>
+    suspend fun getDataLayer(
+        store: Store,
+        account: Account?,
+        accountId: String?
+    ): Result<DataLayer>
 }

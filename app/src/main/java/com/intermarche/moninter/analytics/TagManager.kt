@@ -75,6 +75,7 @@ import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.rx2.awaitFirst
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import timber.log.Timber
@@ -870,7 +871,7 @@ class TagManager(
         }
     }
 
-    private fun sendScreenNameTag(appellant: String, contentSquareScreenName: String?) {
+    private suspend fun sendScreenNameTag(appellant: String, contentSquareScreenName: String?) {
         Timber.e("appellant $appellant")
 
         // check for nonNull values before sending them
@@ -881,6 +882,9 @@ class TagManager(
                 tagContext.screensVariables[it] == null
             ) return
         }
+
+        tagContext.initDataLayer()
+
         val screenTAG = getScreenTAG(appellant)
         tagContext.updatePageName(pageName = getPageNameValue(screenTAG, appellant))
         tagContext.updateEventScreen(getPageNameValue(screenTAG, appellant))
@@ -926,15 +930,11 @@ class TagManager(
         appellant: String,
         contentSquareScreenName: String? = null
     ) {
-        tagContext.updateEventScreen(appellant)
-        if (!isPdmParsed) {
-            initPDMData()
-                .subscribe({
-                    sendScreenNameTag(appellant, contentSquareScreenName)
-                }, {
-                    Timber.e(it.toString())
-                })
-        } else {
+        GlobalScope.launch(Dispatchers.IO) {
+            tagContext.updateEventScreen(appellant)
+            if (!isPdmParsed) {
+                initPDMData().awaitFirst()
+            }
             sendScreenNameTag(appellant, contentSquareScreenName)
         }
     }

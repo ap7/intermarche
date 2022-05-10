@@ -59,13 +59,7 @@ class RetailMediaUseCaseTest {
         given(retailMediaRepository.fetchAds(any())).willReturn(
             Single.just(
                 Optional(
-                    RetailMediaAd(
-                        brandImageUrl = null,
-                        bannerImageUrl = null,
-                        clickTrackers = emptyList(),
-                        retailMediaPlacement = Data().expectedDisplay,
-                        impressionTrackers = emptyList()
-                    )
+                    Data().expectedDisplay.copy(brandImageUrl = null, bannerImageUrl = null)
                 )
             )
         )
@@ -88,15 +82,7 @@ class RetailMediaUseCaseTest {
         given(retailMediaRepository.fetchAds(any())).willReturn(
             Single.just(
                 Optional(
-                    RetailMediaAd(
-                        brandImageUrl = null,
-                        bannerImageUrl = "image",
-                        clickTrackers = emptyList(),
-                        retailMediaPlacement = Data().expectedDisplay.copy(
-                            callToAction = null
-                        ),
-                        impressionTrackers = emptyList()
-                    )
+                    Data().expectedDisplay.copy(callToAction = null)
                 )
             )
         )
@@ -121,13 +107,7 @@ class RetailMediaUseCaseTest {
             given(retailMediaRepository.fetchAds(any())).willReturn(
                 Single.just(
                     Optional(
-                        RetailMediaAd(
-                            brandImageUrl = null,
-                            bannerImageUrl = "banner",
-                            clickTrackers = emptyList(),
-                            retailMediaPlacement = Data().excetQuadriptique,
-                            impressionTrackers = emptyList()
-                        )
+                        Data().excetQuadriptique.copy(brandImageUrl = null)
                     )
                 )
             )
@@ -147,13 +127,7 @@ class RetailMediaUseCaseTest {
             given(retailMediaRepository.fetchAds(any())).willReturn(
                 Single.just(
                     Optional(
-                        RetailMediaAd(
-                            brandImageUrl = "",
-                            bannerImageUrl = "banner",
-                            clickTrackers = emptyList(),
-                            retailMediaPlacement = Data().excetQuadriptique,
-                            impressionTrackers = emptyList()
-                        )
+                        Data().excetQuadriptique.copy(brandImageUrl = "")
                     )
                 )
             )
@@ -173,15 +147,9 @@ class RetailMediaUseCaseTest {
             given(retailMediaRepository.fetchAds(any())).willReturn(
                 Single.just(
                     Optional(
-                        RetailMediaAd(
-                            brandImageUrl = "brand",
-                            bannerImageUrl = "banner",
-                            clickTrackers = emptyList(),
-                            retailMediaPlacement = Data().excetQuadriptique
-                                .copy(template = TEMPLATE_RETAIL_MEDIA.DIPTIQUE),
-                            impressionTrackers = emptyList()
-                        )
+                        Data().excetQuadriptique.copy(template = TEMPLATE_RETAIL_MEDIA.DIPTIQUE)
                     )
+
                 )
             )
 
@@ -200,16 +168,9 @@ class RetailMediaUseCaseTest {
             given(retailMediaRepository.fetchAds(any())).willReturn(
                 Single.just(
                     Optional(
-                        RetailMediaAd(
-                            brandImageUrl = "brand",
-                            bannerImageUrl = "banner",
-                            clickTrackers = emptyList(),
-                            retailMediaPlacement = Data().excetQuadriptique
-                                .copy(
-                                    template = TEMPLATE_RETAIL_MEDIA.QUADRIPTIQUE,
-                                    callToAction = null
-                                ),
-                            impressionTrackers = emptyList()
+                        Data().excetQuadriptique.copy(
+                            template = TEMPLATE_RETAIL_MEDIA.QUADRIPTIQUE,
+                            callToAction = null
                         )
                     )
                 )
@@ -237,17 +198,11 @@ class RetailMediaUseCaseTest {
             given(retailMediaRepository.fetchAds(any())).willReturn(
                 Single.just(
                     Optional(
-                        RetailMediaAd(
-                            brandImageUrl = "brand",
-                            bannerImageUrl = "banner",
-                            clickTrackers = emptyList(),
-                            retailMediaPlacement = Data().excetQuadriptique
-                                .copy(
-                                    template = TEMPLATE_RETAIL_MEDIA.QUADRIPTIQUE,
-                                    callToAction = null
-                                ),
-                            impressionTrackers = emptyList()
-                        )
+                        Data().excetQuadriptique
+                            .copy(
+                                template = TEMPLATE_RETAIL_MEDIA.QUADRIPTIQUE,
+                                callToAction = null
+                            )
                     )
                 )
             )
@@ -289,17 +244,11 @@ class RetailMediaUseCaseTest {
             given(retailMediaRepository.fetchAds(any())).willReturn(
                 Single.just(
                     Optional(
-                        RetailMediaAd(
-                            brandImageUrl = "brand",
-                            bannerImageUrl = "banner",
-                            clickTrackers = emptyList(),
-                            retailMediaPlacement = Data().excetQuadriptique
-                                .copy(
-                                    template = TEMPLATE_RETAIL_MEDIA.QUADRIPTIQUE,
-                                    callToAction = null
-                                ),
-                            impressionTrackers = emptyList()
-                        )
+                        Data().excetQuadriptique
+                            .copy(
+                                template = TEMPLATE_RETAIL_MEDIA.QUADRIPTIQUE,
+                                callToAction = null
+                            )
                     )
                 )
             )

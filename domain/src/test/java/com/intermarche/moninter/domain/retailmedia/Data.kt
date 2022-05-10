@@ -10,10 +10,10 @@ import com.intermarche.moninter.domain.product.details.ProductNutrition
 
 class Data {
     val expectedDisplay by lazy {
-        RetailMediaPlacement(
+        RetailMediaAd(
             template = TEMPLATE_RETAIL_MEDIA.DISPLAY,
             borderColor = "#f1f1f1",
-            CallToActionRetailMedia(
+            callToAction = CallToActionRetailMedia(
                 backgroundColor = "#f1f2f1",
                 backgroundHoverColor = "#f2f3f5",
                 text = "CTA",
@@ -22,15 +22,21 @@ class Data {
                 shopId = "3010",
                 textHoverColor = "#f6f3f5"
             ),
-            productsRetailMedia = emptyList()
+            productsRetailMedia = emptyList(),
+            brandImageUrl = null,
+            bannerImageUrl = "image",
+            clickTrackers = emptyList(),
+            title = "test",
+            auctionId = "123",
+            impressionTrackers = emptyList()
         )
     }
 
     val expectedDyptique by lazy {
-        RetailMediaPlacement(
+        RetailMediaAd(
             template = TEMPLATE_RETAIL_MEDIA.DIPTIQUE,
             borderColor = "#f1f1f1",
-            CallToActionRetailMedia(
+            callToAction = CallToActionRetailMedia(
                 backgroundColor = "#f1f2f1",
                 backgroundHoverColor = "#f2f3f5",
                 text = "CTA",
@@ -46,7 +52,13 @@ class Data {
                 ProductRetailMedia(
                     productIds = listOf("5", "6", "7"), callToAction = null
                 ),
-            )
+            ),
+            impressionTrackers = emptyList(),
+            auctionId = "123",
+            title = "test",
+            clickTrackers = emptyList(),
+            brandImageUrl = "brand",
+            bannerImageUrl = "banner"
         )
     }
     val excetQuadriptique by lazy {

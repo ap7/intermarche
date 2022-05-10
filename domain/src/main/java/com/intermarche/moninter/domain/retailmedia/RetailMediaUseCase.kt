@@ -40,7 +40,7 @@ class RetailMediaUseCase(
             val result = repository.fetchAds(retailMediaRequest).await()
             result.safeGet()
                 ?.takeIf {
-                    it.retailMediaPlacement.template == TEMPLATE_RETAIL_MEDIA.QUADRIPTIQUE &&
+                    it.template == TEMPLATE_RETAIL_MEDIA.QUADRIPTIQUE &&
                         !it.brandImageUrl.isNullOrBlank()
                 }
                 ?.let { retailMediaAd ->
@@ -48,12 +48,12 @@ class RetailMediaUseCase(
                     val shouldShowRedirectionJob = async {
                         shouldShowShopRedirection(
                             storeId,
-                            shopId = retailMediaAd.retailMediaPlacement.callToAction?.shopId
+                            shopId = retailMediaAd.callToAction?.shopId
                         ).await()
                     }
 
                     val listProduct = async(backgroundDispatcher) {
-                        fetchProductListFromAds(retailMediaAd.retailMediaPlacement, storeId).await()
+                        fetchProductListFromAds(retailMediaAd, storeId).await()
                     }.await()
 
                     val shouldShowRedirection = shouldShowRedirectionJob.await()
@@ -61,7 +61,7 @@ class RetailMediaUseCase(
                         Quadriptique(
                             retailMediaAd,
                             it,
-                            retailMediaAd.retailMediaPlacement.callToAction?.shopId,
+                            retailMediaAd.callToAction?.shopId,
                             shouldShowRedirection
                         )
                     }
@@ -70,11 +70,11 @@ class RetailMediaUseCase(
     }
 
     private fun fetchProductListFromAds(
-        retailMediaPlacement: RetailMediaPlacement,
+        retailMediaAd: RetailMediaAd,
         storeId: String
     ): Single<List<Product>> {
         return Single.fromCallable {
-            retailMediaPlacement.productsRetailMedia.map { it.productIds }
+            retailMediaAd.productsRetailMedia.map { it.productIds }
                 .distinct().flatten()
         }.flatMap {
             productSearchRepository.getProductsByEans(
@@ -88,7 +88,7 @@ class RetailMediaUseCase(
         }.toList().flatMap { listProduct ->
             val productQuadriptique = mutableListOf<Product>()
             val listsOfIds =
-                retailMediaPlacement.productsRetailMedia.map { it.productIds }
+                retailMediaAd.productsRetailMedia.map { it.productIds }
             for (list in listsOfIds) {
                 listProduct.firstOrNull { it.idProduit in list }?.let {
                     productQuadriptique.add(it)
@@ -108,12 +108,12 @@ class RetailMediaUseCase(
                 }.toObservable()
             }
             .flatMap { retailMediaAd ->
-                when (retailMediaAd.retailMediaPlacement.template) {
+                when (retailMediaAd.template) {
                     TEMPLATE_RETAIL_MEDIA.DIPTIQUE -> storesManager.getStoreOrError()
                         .flatMap { store ->
                             productSearchRepository.getProductsByEans(
                                 store.id,
-                                retailMediaAd.retailMediaPlacement.productsRetailMedia.map { it.productIds }
+                                retailMediaAd.productsRetailMedia.map { it.productIds }
                                     .flatten()
                             )
                                 .map { list ->
@@ -121,7 +121,7 @@ class RetailMediaUseCase(
                                 }.zipWith(
                                     shouldShowShopRedirection(
                                         store.id,
-                                        shopId = retailMediaAd.retailMediaPlacement.callToAction?.shopId
+                                        shopId = retailMediaAd.callToAction?.shopId
                                     )
                                 ) { product: Product, shouldShowShopRedirection ->
                                     Optional(
@@ -136,7 +136,7 @@ class RetailMediaUseCase(
                     TEMPLATE_RETAIL_MEDIA.DISPLAY -> {
                         return@flatMap Observable.just(
                             if (retailMediaAd.bannerImageUrl == null ||
-                                retailMediaAd.retailMediaPlacement.callToAction == null
+                                retailMediaAd.callToAction == null
                             )
                                 empty()
                             else Optional(

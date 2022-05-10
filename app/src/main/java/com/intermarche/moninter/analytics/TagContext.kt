@@ -64,7 +64,7 @@ import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.product.round
 import com.intermarche.moninter.domain.product.search.Query
-import com.intermarche.moninter.domain.retailmedia.RetailMediaPlacement
+import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
@@ -148,7 +148,11 @@ class TagContext(
         }.getOrElse { return }
         val account = onlinePreferences.getAccount()
 
-        dataLayerRepository.getDataLayer(store, account, onlinePreferences.getAuthProfile()?.accountId)
+        dataLayerRepository.getDataLayer(
+            store,
+            account,
+            onlinePreferences.getAuthProfile()?.accountId
+        )
             .onSuccess {
                 isDataLayerFetched = true
             }.getOrDefault(
@@ -839,10 +843,10 @@ fun HomeShop.toBundle(from: GALLERIES_FROM_CALLED): Bundle {
     return bundle
 }
 
-fun RetailMediaPlacement.toItemName(fromCalled: TagManager.RetailMediaFromCalled): String =
+fun RetailMediaAd.toItemName(fromCalled: TagManager.RetailMediaFromCalled): String =
     "${fromCalled.value}::${this.template.trackingValue}"
 
-fun RetailMediaPlacement.toBundle(fromCalled: TagManager.RetailMediaFromCalled): Bundle? {
+fun RetailMediaAd.toBundle(fromCalled: TagManager.RetailMediaFromCalled): Bundle? {
     val autoPromoName = this.toItemName(fromCalled)
     val shopId = this.callToAction?.shopId ?: return null
     return bundleOf(

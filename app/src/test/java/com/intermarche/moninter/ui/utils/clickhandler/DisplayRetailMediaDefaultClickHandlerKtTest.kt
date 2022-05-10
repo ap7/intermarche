@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.utils.clickhandler
 import android.content.Context
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
-import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
 import com.intermarche.moninter.ui.search.SearchViewModelTest.Companion.expectedDisplay
 import com.intermarche.moninter.utils.mock
 import org.junit.Test
@@ -17,12 +16,11 @@ class DisplayRetailMediaDefaultClickHandlerKtTest {
     @Test
     fun should_call_click_tags_when_the_banner_is_clicked() {
         val testFormat = DisplayFormat(
-            retailMediaAd = RetailMediaAd(
+            retailMediaAd = expectedDisplay.copy(
                 bannerImageUrl = "imageUrl2",
-                retailMediaPlacement = expectedDisplay,
-                impressionTrackers = emptyList(),
                 clickTrackers = listOf("url1", "url2"),
-                brandImageUrl = null
+                brandImageUrl = null,
+                impressionTrackers = emptyList()
             )
         )
         val tagManager = mock<TagManager>()

@@ -23,7 +23,6 @@ import com.intermarche.moninter.domain.retailmedia.DisplayFormat
 import com.intermarche.moninter.domain.retailmedia.Dyptique
 import com.intermarche.moninter.domain.retailmedia.ProductRetailMedia
 import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
-import com.intermarche.moninter.domain.retailmedia.RetailMediaPlacement
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
 import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
 import com.intermarche.moninter.domain.retailmedia.TEMPLATE_RETAIL_MEDIA
@@ -73,10 +72,10 @@ import org.robolectric.annotation.Config
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class SearchViewModelTest {
     companion object {
-        val expectedDisplay = RetailMediaPlacement(
+        val expectedDisplay = RetailMediaAd(
             template = TEMPLATE_RETAIL_MEDIA.DISPLAY,
             borderColor = "#f1f1f1",
-            CallToActionRetailMedia(
+            callToAction = CallToActionRetailMedia(
                 backgroundColor = "#f1f2f1",
                 backgroundHoverColor = "#f2f3f5",
                 text = "CTA",
@@ -85,7 +84,13 @@ class SearchViewModelTest {
                 shopId = "3010",
                 textHoverColor = "#f6f3f5"
             ),
-            productsRetailMedia = emptyList()
+            productsRetailMedia = emptyList(),
+            bannerImageUrl = "imageUrl2",
+            impressionTrackers = emptyList(),
+            clickTrackers = emptyList(),
+            auctionId = "123",
+            title = null,
+            brandImageUrl = "brand"
         )
     }
 
@@ -693,10 +698,14 @@ class SearchViewModelTest {
                 false
             )
         ).willReturn(true)
-        val expectedDyptique = RetailMediaPlacement(
+        val expectedDyptique = RetailMediaAd(
+            brandImageUrl = null,
+            bannerImageUrl = "imageUrl",
+            clickTrackers = emptyList(),
+            impressionTrackers = emptyList(),
             template = TEMPLATE_RETAIL_MEDIA.DIPTIQUE,
             borderColor = "#f1f1f1",
-            CallToActionRetailMedia(
+            callToAction = CallToActionRetailMedia(
                 backgroundColor = "#f1f2f1",
                 backgroundHoverColor = "#f2f3f5",
                 text = "CTA",
@@ -736,28 +745,10 @@ class SearchViewModelTest {
         ).willReturn(
             Observable.just(
                 Optional(
-                    Dyptique(
-                        retailMediaAd = RetailMediaAd(
-                            brandImageUrl = null,
-                            bannerImageUrl = "imageUrl",
-                            clickTrackers = emptyList(),
-                            impressionTrackers = emptyList(),
-                            retailMediaPlacement = expectedDyptique
-                        ),
-                        shouldShowShopRedirection = true,
-                        product = product
-                    )
+                    Dyptique(retailMediaAd = expectedDyptique, product = product, false)
                 ),
                 Optional(
-                    DisplayFormat(
-                        retailMediaAd = RetailMediaAd(
-                            bannerImageUrl = "imageUrl2",
-                            retailMediaPlacement = expectedDisplay,
-                            impressionTrackers = emptyList(),
-                            clickTrackers = emptyList(),
-                            brandImageUrl = null
-                        )
-                    )
+                    DisplayFormat(retailMediaAd = expectedDisplay)
                 )
             )
         )
@@ -791,10 +782,16 @@ class SearchViewModelTest {
                 false
             )
         ).willReturn(false)
-        val expectedDyptique = RetailMediaPlacement(
+        val expectedDyptique = RetailMediaAd(
             template = TEMPLATE_RETAIL_MEDIA.DIPTIQUE,
             borderColor = "#f1f1f1",
-            CallToActionRetailMedia(
+            bannerImageUrl = "banner",
+            brandImageUrl = null,
+            title = null,
+            auctionId = "123",
+            clickTrackers = emptyList<String>(),
+            impressionTrackers = emptyList<String>(),
+            callToAction = CallToActionRetailMedia(
                 backgroundColor = "#f1f2f1",
                 backgroundHoverColor = "#f2f3f5",
                 text = "CTA",
@@ -828,13 +825,7 @@ class SearchViewModelTest {
             Observable.just(
                 Optional(
                     Dyptique(
-                        retailMediaAd = RetailMediaAd(
-                            brandImageUrl = null,
-                            bannerImageUrl = "imageUrl",
-                            clickTrackers = emptyList(),
-                            impressionTrackers = emptyList(),
-                            retailMediaPlacement = expectedDyptique
-                        ),
+                        retailMediaAd = expectedDyptique,
                         shouldShowShopRedirection = true,
                         product = product
                     )

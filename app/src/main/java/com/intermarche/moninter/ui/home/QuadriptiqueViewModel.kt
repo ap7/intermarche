@@ -56,7 +56,7 @@ class QuadriptiqueViewModel(
 
     var productViewModels: ObservableArrayList<ProductItemViewModel> = ObservableArrayList()
 
-    val title = quadriptique.retailMediaAd.retailMediaPlacement.title
+    val title = quadriptique.retailMediaAd.title
     val redirectionVisibility = quadriptique.shouldShowShopRedirection
 
     init {

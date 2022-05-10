@@ -10,7 +10,6 @@ import com.intermarche.moninter.data.retailmedia.RetailMediaConst.SEARCH_KEY
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.retailmedia.CallToActionRetailMedia
 import com.intermarche.moninter.domain.retailmedia.ProductRetailMedia
-import com.intermarche.moninter.domain.retailmedia.RetailMediaPlacement
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
 import com.intermarche.moninter.domain.retailmedia.TEMPLATE_RETAIL_MEDIA
 
@@ -172,7 +171,16 @@ fun ProductRetailMediaJson.toDomain(): ProductRetailMedia? {
     }
 }
 
-fun RetailMediaPlacementJson.toDomain(): RetailMediaPlacement? {
+data class RetailMediaPlacement(
+    val template: TEMPLATE_RETAIL_MEDIA,
+    val borderColor: String?,
+    val callToAction: CallToActionRetailMedia?,
+    val productsRetailMedia: List<ProductRetailMedia>,
+    val title: String? = null
+)
+
+@Suppress("ReturnCount")
+fun RetailMediaPlacementJson.mapToModel(): RetailMediaPlacement? {
     if (template == null || content == null) return null
     val productRetailMediaList = this.content.productsRetailMedia?.mapNotNull { it.toDomain() }
     if (productRetailMediaList.isNullOrEmpty() && template == TEMPLATE_RETAIL_MEDIA.DIPTIQUE) return null

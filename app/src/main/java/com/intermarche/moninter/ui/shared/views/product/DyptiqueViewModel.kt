@@ -72,12 +72,12 @@ class DyptiqueViewModel(
     ) {
 
     val borderColor: ObservableField<Color?> =
-        ObservableField(dyptique.retailMediaAd.retailMediaPlacement.borderColor?.toColor())
+        ObservableField(dyptique.retailMediaAd.borderColor?.toColor())
 
     val productItemViewModel: ObservableField<ProductItemViewModel> = ObservableField()
     val redirectionVisiblty =
         dyptique.shouldShowShopRedirection &&
-            dyptique.retailMediaAd.retailMediaPlacement.callToAction != null
+            dyptique.retailMediaAd.callToAction != null
 
     init {
         compositeDisposable += mapWithSoppingCartAndAccount()

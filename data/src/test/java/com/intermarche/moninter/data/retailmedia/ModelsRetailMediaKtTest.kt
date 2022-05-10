@@ -8,7 +8,6 @@ import com.intermarche.moninter.data.retailmedia.RetailMediaConst.CAT_4_KEY
 import com.intermarche.moninter.data.retailmedia.RetailMediaConst.SEARCH_KEY
 import com.intermarche.moninter.domain.retailmedia.CallToActionRetailMedia
 import com.intermarche.moninter.domain.retailmedia.ProductRetailMedia
-import com.intermarche.moninter.domain.retailmedia.RetailMediaPlacement
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
 import com.intermarche.moninter.domain.retailmedia.TEMPLATE_RETAIL_MEDIA
 import org.junit.Test
@@ -43,7 +42,7 @@ class ModelsRetailMediaKtTest {
             content = retailMediaPlacementJsonDyp.content?.copy(
                 productsRetailMedia = null
             )
-        ).toDomain()
+        ).mapToModel()
 
         Truth.assertThat(test).isEqualTo(Data().expectedDisplay)
     }
@@ -53,12 +52,12 @@ class ModelsRetailMediaKtTest {
         val test = retailMediaPlacementJsonDyp.copy(
             template = TEMPLATE_RETAIL_MEDIA.DISPLAY,
             content = null
-        ).toDomain()
+        ).mapToModel()
         Truth.assertThat(test).isNull()
         val test2 = retailMediaPlacementJsonDyp.copy(
             template = TEMPLATE_RETAIL_MEDIA.DIPTIQUE,
             content = null
-        ).toDomain()
+        ).mapToModel()
         Truth.assertThat(test2).isNull()
     }
 
@@ -66,11 +65,11 @@ class ModelsRetailMediaKtTest {
     fun should_return_null_when_products_is_empty_dyptique() {
         val testEmpty = retailMediaPlacementJsonDyp.copy(
             content = retailMediaPlacementJsonDyp.content?.copy(productsRetailMedia = listOf())
-        ).toDomain()
+        ).mapToModel()
         Truth.assertThat(testEmpty).isNull()
         val testNull = retailMediaPlacementJsonDyp.copy(
             content = retailMediaPlacementJsonDyp.content?.copy(productsRetailMedia = listOf())
-        ).toDomain()
+        ).mapToModel()
         Truth.assertThat(testNull).isNull()
         val testNull2 = retailMediaPlacementJsonDyp.copy(
             content = retailMediaPlacementJsonDyp.content?.copy(
@@ -89,14 +88,14 @@ class ModelsRetailMediaKtTest {
                     )
                 )
             )
-        ).toDomain()
+        ).mapToModel()
 
         Truth.assertThat(testNull2).isNull()
     }
 
     @Test
     fun should_map_dyptique() {
-        val test = retailMediaPlacementJsonDyp.toDomain()
+        val test = retailMediaPlacementJsonDyp.mapToModel()
         Truth.assertThat(test).isEqualTo(Data().expectedDyptique)
     }
 
@@ -157,7 +156,7 @@ class ModelsRetailMediaKtTest {
     fun should_drop_blank_title() {
         val test = retailMediaPlacementJsonDyp.copy(
             content = retailMediaPlacementJsonDyp.content?.copy(title = "")
-        ).toDomain()
+        ).mapToModel()
         Truth.assertThat(test?.title).isNull()
     }
 
@@ -165,7 +164,7 @@ class ModelsRetailMediaKtTest {
     fun should_drop_empty_title() {
         val test = retailMediaPlacementJsonDyp.copy(
             content = retailMediaPlacementJsonDyp.content?.copy(title = " ")
-        ).toDomain()
+        ).mapToModel()
         Truth.assertThat(test?.title).isNull()
     }
 
@@ -173,7 +172,7 @@ class ModelsRetailMediaKtTest {
     fun should_map_title() {
         val test = retailMediaPlacementJsonDyp.copy(
             content = retailMediaPlacementJsonDyp.content?.copy(title = "quadriptique")
-        ).toDomain()
+        ).mapToModel()
         Truth.assertThat(test?.title).isEqualTo("quadriptique")
     }
 }

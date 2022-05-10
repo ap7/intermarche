@@ -27,7 +27,7 @@ fun DisplayRetailMediaCompose(
     if (displayFormat != null) {
         MonInterTheme {
             val context = LocalContext.current
-            val shopId = displayFormat.retailMediaAd.retailMediaPlacement.callToAction?.shopId
+            val shopId = displayFormat.retailMediaAd.callToAction?.shopId
             if (shopId != null) {
                 Box(
                     modifier = Modifier
@@ -47,7 +47,7 @@ fun DisplayRetailMediaCompose(
                         imageModel = displayFormat.retailMediaAd.bannerImageUrl,
                         modifier = Modifier.fillMaxWidth()
                     )
-                    displayFormat.retailMediaAd.retailMediaPlacement.callToAction?.let {
+                    displayFormat.retailMediaAd.callToAction?.let {
                         PrimaryButton(
                             label = it.text,
                             onClick = {

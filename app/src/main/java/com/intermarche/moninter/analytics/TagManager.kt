@@ -53,7 +53,6 @@ import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CATEGORY
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CRITERIA
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.PROMO
 import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
-import com.intermarche.moninter.domain.retailmedia.RetailMediaPlacement
 import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
@@ -373,7 +372,7 @@ class TagManager(
     ) {
         sendRetailMediaUrlTags(retailMediaAd.impressionTrackers)
         sendRetailMediaPrintEcom(
-            retailMediaPlacement = retailMediaAd.retailMediaPlacement,
+            retailMediaPlacement = retailMediaAd,
             from = from
         )
     }
@@ -384,11 +383,11 @@ class TagManager(
     ) {
         sendRetailMediaUrlTags(retailMediaAd.clickTrackers)
         sendRetailMediaClickEcom(
-            retailMediaPlacement = retailMediaAd.retailMediaPlacement,
+            retailMediaPlacement = retailMediaAd,
             from = from
         )
         sendRetailMediaClickInteraction(
-            retailMediaPlacement = retailMediaAd.retailMediaPlacement,
+            retailMediaPlacement = retailMediaAd,
             from = from
         )
     }
@@ -1250,7 +1249,7 @@ class TagManager(
     }
 
     private fun sendRetailMediaClickInteraction(
-        retailMediaPlacement: RetailMediaPlacement,
+        retailMediaPlacement: RetailMediaAd,
         from: RetailMediaFromCalled
     ) {
         retailMediaPlacement.callToAction?.shopId?.let {
@@ -1259,7 +1258,7 @@ class TagManager(
     }
 
     private fun sendRetailMediaPrintEcom(
-        retailMediaPlacement: RetailMediaPlacement,
+        retailMediaPlacement: RetailMediaAd,
         from: RetailMediaFromCalled
     ) {
         val bundle = retailMediaPlacement.toBundle(from)
@@ -1273,7 +1272,7 @@ class TagManager(
     }
 
     private fun sendRetailMediaClickEcom(
-        retailMediaPlacement: RetailMediaPlacement,
+        retailMediaPlacement: RetailMediaAd,
         from: RetailMediaFromCalled
     ) {
         val bundle = retailMediaPlacement.toBundle(from)

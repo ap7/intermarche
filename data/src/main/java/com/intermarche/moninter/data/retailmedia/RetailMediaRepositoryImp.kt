@@ -48,13 +48,18 @@ class RetailMediaRepositoryImp(
                         ?.forEach {
                             clickTrackerLinks.add(it)
                         }
-                    gson.fromJson(nativeAdJson, RetailMediaPlacementJson::class.java).toDomain()
+                    gson.fromJson(nativeAdJson, RetailMediaPlacementJson::class.java)
+                        .mapToModel()
                         ?.let { retailMediaPlacement ->
                             RetailMediaAd(
                                 auctionId = auctionId,
                                 brandImageUrl = ads.brandImage?.url,
                                 bannerImageUrl = ads.mainImage?.url,
-                                retailMediaPlacement = retailMediaPlacement,
+                                callToAction = retailMediaPlacement.callToAction,
+                                borderColor = retailMediaPlacement.borderColor,
+                                title = retailMediaPlacement.title,
+                                productsRetailMedia = retailMediaPlacement.productsRetailMedia,
+                                template = retailMediaPlacement.template,
                                 impressionTrackers = ads.impressionTrackers,
                                 clickTrackers =
                                 if (clickTrackerLinks.isEmpty())

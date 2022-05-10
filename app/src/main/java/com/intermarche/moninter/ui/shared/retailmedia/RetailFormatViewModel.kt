@@ -26,16 +26,16 @@ abstract class RetailFormatViewModel(
     val compositeDisposable = CompositeDisposable()
     val bannerBackground = retailMediaAdFormat.retailMediaAd.bannerImageUrl
     val brandImageUrl = retailMediaAdFormat.retailMediaAd.brandImageUrl
-    val redirectionText = retailMediaAdFormat.retailMediaAd.retailMediaPlacement.callToAction?.text
+    val redirectionText = retailMediaAdFormat.retailMediaAd.callToAction?.text
     val redirectionTextColor =
-        retailMediaAdFormat.retailMediaAd.retailMediaPlacement.callToAction?.textColor.toColor(
+        retailMediaAdFormat.retailMediaAd.callToAction?.textColor.toColor(
             android.graphics.Color.WHITE
         )
     val redirectionBackground =
-        retailMediaAdFormat.retailMediaAd.retailMediaPlacement.callToAction?.backgroundColor.toColor()
+        retailMediaAdFormat.retailMediaAd.callToAction?.backgroundColor.toColor()
 
     fun onRedirectionClicked() {
-        retailMediaAdFormat.retailMediaAd.retailMediaPlacement.callToAction?.shopId?.let {
+        retailMediaAdFormat.retailMediaAd.callToAction?.shopId?.let {
             tagManager.sendRetailMediaClick(
                 retailMediaAdFormat.retailMediaAd,
                 from = fromCalled

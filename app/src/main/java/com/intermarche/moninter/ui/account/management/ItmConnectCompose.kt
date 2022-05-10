@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account.management
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -30,6 +31,7 @@ fun ItmConnectScreen(
                 Column(
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                     modifier = Modifier
+                        .fillMaxWidth()
                         .padding(horizontal = 24.dp, vertical = 16.dp)
                         .verticalScroll(rememberScrollState())
                 ) {
@@ -38,7 +40,8 @@ fun ItmConnectScreen(
                         ItmOutlinedRadioButton(
                             isSelected = selectedLocalCartOption == option,
                             label = label,
-                            onSelected = { onSelectOption(option) }
+                            onSelected = { onSelectOption(option) },
+                            modifier = Modifier.fillMaxWidth()
                         )
                     }
                 }

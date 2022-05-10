@@ -12,6 +12,7 @@ import androidx.compose.material.RadioButton
 import androidx.compose.material.RadioButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -82,8 +83,8 @@ fun ItmOutlinedRadioButton(
                 onClick = onSelected,
                 role = Role.RadioButton
             )
-            .padding(16.dp)
             .defaultMinSize(minHeight = 56.dp)
+            .padding(16.dp)
     ) {
         RadioButton(
             selected = isSelected,
@@ -91,6 +92,10 @@ fun ItmOutlinedRadioButton(
             enabled = enabled,
             onClick = null // null recommended for accessibility with screenreaders
         )
-        TextContentLR(label, color = ItmColors.grey900)
+        TextContentLR(
+            label = label,
+            color = ItmColors.grey900,
+            modifier = Modifier.align(CenterVertically)
+        )
     }
 }

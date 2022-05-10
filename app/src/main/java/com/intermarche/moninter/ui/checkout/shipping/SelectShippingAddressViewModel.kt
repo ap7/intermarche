@@ -6,13 +6,13 @@ import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
+import androidx.lifecycle.viewModelScope
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.RecyclerView.ItemDecoration
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.account.CandidateUserAddress
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddress
-import com.intermarche.moninter.domain.account.UserAddressesRepository
+import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -22,15 +22,19 @@ import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressRedire
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 class SelectShippingAddressViewModelFactory(
-    private val userAddressesRepository: UserAddressesRepository,
+    private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
     private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor
 ) : Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return SelectShippingAddressViewModel(
-            userAddressesRepository,
+            checkoutAddressesUseCase,
             upsertShippingAddressInteractor
         ) as T
     }
@@ -40,8 +44,10 @@ class SelectShippingAddressViewModelFactory(
  * ViewModel that lists shipping addresses for the current [com.intermarche.moninter.domain.store.Store].
  */
 class SelectShippingAddressViewModel(
-    private val userAddressesRepository: UserAddressesRepository,
-    private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor
+    private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
+    private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+
 ) : ViewModel() {
 
     /* *********************************************
@@ -79,29 +85,30 @@ class SelectShippingAddressViewModel(
         fetchUserAddresses()
     }
 
-    internal fun fetchUserAddresses() {
+    internal fun fetchUserAddresses() = viewModelScope.launch {
         isLoading.set(true)
         error.set(null)
-        compositeDisposable += userAddressesRepository.getShippableAddressesForCurrentStore()
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .doOnEvent { _, _ -> isLoading.set(false) }
-            .subscribe(
-                { setAddresses(it) },
-                { throwable ->
-                    Timber.e(throwable)
-                    error.set(throwable.toCommonErrorStringRes())
-                }
-            )
+        val res = async(backgroundDispatcher) {
+            checkoutAddressesUseCase.getOtherShippingAddress()
+        }.await()
+
+        res.onFailure { throwable ->
+            Timber.e(throwable)
+            isLoading.set(false)
+            error.set(throwable.toCommonErrorStringRes())
+        }.onSuccess {
+            isLoading.set(false)
+            setAddresses(it.shippingAddressesToDeliverable)
+        }
     }
 
-    private fun setAddresses(userAddresses: List<CandidateUserAddress>) {
+    private fun setAddresses(userAddresses: List<Pair<UserAddress, Boolean>>) {
         addresses.clear()
         addresses.addAll(
-            userAddresses.map {
+            userAddresses.map { (userAddress, isDelivered) ->
                 SelectableShippingAddressViewModel(
-                    rawAddress = it.userAddress,
-                    isAvailable = it.isDelivered || !isRestrictedToCurrentStore,
+                    rawAddress = userAddress,
+                    isAvailable = isDelivered || !isRestrictedToCurrentStore,
                     parentViewModel = this
                 )
             }

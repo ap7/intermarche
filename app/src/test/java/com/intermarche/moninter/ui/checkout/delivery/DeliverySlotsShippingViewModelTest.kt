@@ -68,7 +68,7 @@ class DeliverySlotsShippingViewModelTest {
     @Test
     fun should_set_shipping_address_when_it_exists() = runBlockingTest {
         // Given
-        given(checkoutAddressesUseCase.getCandidatesShippingAddresses()).willReturn(
+        given(checkoutAddressesUseCase.fetchCandidatesShippingAddresses()).willReturn(
             Result.success(
                 CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress(Data.address)
             )
@@ -87,7 +87,7 @@ class DeliverySlotsShippingViewModelTest {
     @Test
     fun should_get_empty_state_when_no_address_exist_on_server_side() = runBlockingTest {
         // Given
-        given(checkoutAddressesUseCase.getCandidatesShippingAddresses()).willReturn(
+        given(checkoutAddressesUseCase.fetchCandidatesShippingAddresses()).willReturn(
             Result.success(
                 CheckoutAddressesUseCase.CandidateShippingAddress.None
             )
@@ -117,7 +117,7 @@ class DeliverySlotsShippingViewModelTest {
         runBlockingTest {
 
             // Given
-            given(checkoutAddressesUseCase.getCandidatesShippingAddresses()).willReturn(
+            given(checkoutAddressesUseCase.fetchCandidatesShippingAddresses()).willReturn(
                 Result.success(
                     CheckoutAddressesUseCase.CandidateShippingAddress.BillingAddress(Data.address)
                 )
@@ -153,7 +153,7 @@ class DeliverySlotsShippingViewModelTest {
     @Test
     fun should_not_be_loading_and_result_be_null_when_error_occurred() = runBlockingTest {
         // Given
-        given(checkoutAddressesUseCase.getCandidatesShippingAddresses()).willReturn(
+        given(checkoutAddressesUseCase.fetchCandidatesShippingAddresses()).willReturn(
             Result.failure(Exception())
         )
 
@@ -184,7 +184,7 @@ class DeliverySlotsShippingViewModelTest {
         ).willReturn(true)
 
         val userAddress = Data.address.let { it.copy(addressInfo = it.addressInfo.copy(isValid = false)) }
-        given(checkoutAddressesUseCase.getCandidatesShippingAddresses()).willReturn(
+        given(checkoutAddressesUseCase.fetchCandidatesShippingAddresses()).willReturn(
             Result.success(
                 CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress(userAddress)
             )
@@ -214,7 +214,7 @@ class DeliverySlotsShippingViewModelTest {
         ).willReturn(true)
 
         val userAddress = Data.address.let { it.copy(addressInfo = it.addressInfo.copy(isValid = false)) }
-        given(checkoutAddressesUseCase.getCandidatesShippingAddresses()).willReturn(
+        given(checkoutAddressesUseCase.fetchCandidatesShippingAddresses()).willReturn(
             Result.success(
                 CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress(userAddress)
             )
@@ -244,7 +244,7 @@ class DeliverySlotsShippingViewModelTest {
         ).willReturn(true)
 
         val userAddress = Data.address.let { it.copy(addressInfo = it.addressInfo.copy(isValid = false)) }
-        given(checkoutAddressesUseCase.getCandidatesShippingAddresses()).willReturn(
+        given(checkoutAddressesUseCase.fetchCandidatesShippingAddresses()).willReturn(
             Result.success(
                 CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress(userAddress)
             )

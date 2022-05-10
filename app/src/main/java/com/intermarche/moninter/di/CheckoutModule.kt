@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
+import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.bagmanagement.OwnBagsChoiceUseCase
@@ -56,6 +57,7 @@ import com.intermarche.moninter.ui.checkout.payment.PaymentValidationViewModelFa
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModelFactory
 import com.intermarche.moninter.ui.checkout.recap.RecapAddressViewModelFactory
 import com.intermarche.moninter.ui.checkout.recap.RecapDeliveryViewModelFactory
+import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModelFactory
 import dagger.Module
 import dagger.Provides
 
@@ -100,6 +102,18 @@ class CheckoutModule {
         tagManager = tagManager,
         tagContext = tagContext
     )
+
+    @Provides
+    @CheckoutScope
+    fun provideSelectShippingAddressesViewModelFactory(
+        checkoutAddressesUseCase: CheckoutAddressesUseCase,
+        upsertShippingAddressInteractor: UpsertShippingAddressInteractor
+    ): SelectShippingAddressViewModelFactory {
+        return SelectShippingAddressViewModelFactory(
+            checkoutAddressesUseCase,
+            upsertShippingAddressInteractor
+        )
+    }
 
     @Provides
     @CheckoutScope

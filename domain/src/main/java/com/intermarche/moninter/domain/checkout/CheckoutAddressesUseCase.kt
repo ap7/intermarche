@@ -5,12 +5,14 @@ import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.toUserAddressTemplate
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
+import com.intermarche.moninter.domain.store.City
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import io.reactivex.Single
 import kotlinx.coroutines.rx2.await
 
+@Suppress("TooManyFunctions")
 class CheckoutAddressesUseCase(
     private val checkoutInfosRepository: CheckoutInfosRepository,
     private val userAddressesRepository: UserAddressesRepository,
@@ -21,6 +23,9 @@ class CheckoutAddressesUseCase(
 
     // Local var to minimize loading duration.
     var pickedShippingAddress: UserAddress? = null
+
+    private var otherShippingAddress: CandidateShippingAddress.OtherShippingAddress? = null
+
     val isItmOnly = data.isItmOnly
 
     fun isShippingMode(): Boolean {
@@ -53,13 +58,18 @@ class CheckoutAddressesUseCase(
 
     sealed class CandidateShippingAddress {
         data class ActiveAddress(val userAddress: UserAddress) : CandidateShippingAddress()
-        data class OtherShippingAddress(val activeAddress: UserAddress?) : CandidateShippingAddress()
+        data class OtherShippingAddress(
+            val activeAddress: UserAddress?,
+            val shippingAddressesToDeliverable: List<Pair<UserAddress, Boolean>>
+        ) : CandidateShippingAddress()
         data class BillingAddress(val billingAddress: UserAddress) : CandidateShippingAddress()
         object None : CandidateShippingAddress()
     }
 
     @Suppress("ReturnCount")
-    suspend fun getCandidatesShippingAddresses(): Result<CandidateShippingAddress> {
+    suspend fun fetchCandidatesShippingAddresses(): Result<CandidateShippingAddress> {
+        otherShippingAddress = null
+
         val storeId = getStore()?.id ?: return Result.failure(
             IllegalStateException("A store id should be set at that point")
         )
@@ -86,28 +96,56 @@ class CheckoutAddressesUseCase(
         val cities = userAddressesRepository.getShippedCities(storeId, addresses)
             .getOrElse { return Result.failure(it) }
 
-        val isInCities = { userAddress: UserAddress ->
-            cities.any { city ->
-                userAddress.addressInfo.zipCode == city.postalCode &&
-                    city.city.equals(userAddress.addressInfo.cityName, ignoreCase = true)
+        return Result.success(
+            when {
+                shippingAddresses.any { isInCities(it, cities) } ->
+                    buildOtherShippingAddress(shippingAddresses, cities)
+
+                isInCities(billingAddress, cities) ->
+                    CandidateShippingAddress.BillingAddress(billingAddress)
+                else -> CandidateShippingAddress.None
             }
-        }
+        )
+    }
 
-        val activeAddress = shippingAddresses.find { it.isMainAddress && isInCities(it) }
-        if (activeAddress != null) {
-            return Result.success(CandidateShippingAddress.ActiveAddress(activeAddress))
+    private fun isInCities(userAddress: UserAddress, cities: List<City>): Boolean {
+        return cities.any { city ->
+            userAddress.addressInfo.zipCode == city.postalCode &&
+                city.city.equals(userAddress.addressInfo.cityName, ignoreCase = true)
         }
+    }
 
-        if (shippingAddresses.any { isInCities(it) }) {
-            return Result.success(
-                CandidateShippingAddress.OtherShippingAddress(shippingAddresses.find { it.isMainAddress })
-            )
-        }
+    private fun buildOtherShippingAddress(
+        shippingAddresses: List<UserAddress>,
+        cities: List<City>
+    ): CandidateShippingAddress.OtherShippingAddress {
+        val addresses = CandidateShippingAddress.OtherShippingAddress(
+            shippingAddresses.find { it.isMainAddress },
+            shippingAddresses.map { it to isInCities(it, cities) }
+        )
 
-        if (isInCities(billingAddress)) {
-            return Result.success(CandidateShippingAddress.BillingAddress(billingAddress))
-        }
-        return Result.success(CandidateShippingAddress.None)
+        otherShippingAddress = addresses
+        return addresses
+    }
+
+    suspend fun getOtherShippingAddress(): Result<CandidateShippingAddress.OtherShippingAddress> {
+        return otherShippingAddress?.let { Result.success(it) } ?: fetchOtherShippingAddress()
+    }
+
+    @Suppress("ReturnCount")
+    private suspend fun fetchOtherShippingAddress(): Result<CandidateShippingAddress.OtherShippingAddress> {
+        val storeId = getStore()?.id ?: return Result.failure(
+            IllegalStateException("A store id should be set at that point")
+        )
+
+        val shippingAddresses: List<UserAddress> = kotlin.runCatching {
+            userAddressesRepository.getUserAddresses().await().shippingAddresses
+        }.getOrElse { return Result.failure(it) }
+
+        val cities = userAddressesRepository.getShippedCities(storeId, shippingAddresses)
+            .getOrElse { return Result.failure(it) }
+
+        return Result.success(buildOtherShippingAddress(shippingAddresses, cities))
     }
 
     fun loadShippingAddress(): Single<UserAddress> {

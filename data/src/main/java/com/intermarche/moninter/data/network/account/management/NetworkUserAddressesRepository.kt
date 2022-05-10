@@ -11,7 +11,6 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.BillingAddress
-import com.intermarche.moninter.domain.account.CandidateUserAddress
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddresses
 import com.intermarche.moninter.domain.account.UserAddressesRepository
@@ -20,7 +19,6 @@ import io.reactivex.Completable
 import io.reactivex.Single
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.rx2.rxSingle
 import kotlinx.coroutines.withContext
 
 /**
@@ -79,30 +77,6 @@ class NetworkUserAddressesRepository(
             citiesJson.map { it.name }
         }
 
-    override fun getShippableAddressesForCurrentStore(): Single<List<CandidateUserAddress>> {
-        val storeId = onlinePreferences.getAccount()?.storeId
-            ?: return Single.error(IllegalStateException("A store id should be set at that point"))
-        return getUserAddresses()
-            .flatMap { (_, shippingAddresses) ->
-                if (shippingAddresses.isEmpty()) {
-                    Single.just(emptyList())
-                } else {
-                    rxSingle(backgroundDispatcher) {
-                        storeApi.getCitiesShippedByStore(
-                            storeId,
-                            GetCitiesShippedByStoreRequestJson(
-                                shippingAddresses.map {
-                                    ShippedCityJson(it.addressInfo.zipCode, it.addressInfo.cityName)
-                                }
-                            )
-                        )
-                    }.map {
-                        shippingAddresses.toShippableAddresses(it)
-                    }
-                }
-            }
-    }
-
     override fun getBillingAddress(): BillingAddress? = onlinePreferences.getAccount()?.address
 
     override suspend fun getShippedCities(storeId: String, addresses: List<UserAddress>): Result<List<City>> =
@@ -117,18 +91,5 @@ class NetworkUserAddressesRepository(
                     )
                 )
             }.mapCatching { it.map { it.toDomain() } }
-        }
-
-    private fun List<UserAddress>.toShippableAddresses(shippedCities: List<ShippedCityJson>): List<CandidateUserAddress> =
-        map { shippingAddress ->
-            CandidateUserAddress(
-                shippingAddress,
-                shippedCities.any {
-                    it.zipCode == shippingAddress.addressInfo.zipCode && it.city.equals(
-                        shippingAddress.addressInfo.cityName,
-                        ignoreCase = true
-                    )
-                }
-            )
         }
 }

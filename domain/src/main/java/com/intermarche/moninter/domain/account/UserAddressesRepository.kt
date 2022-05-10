@@ -29,11 +29,6 @@ interface UserAddressesRepository {
     fun isAvailableForCurrentStore(cityName: String, zipcode: String): Single<Boolean>
 
     /**
-     * Get user addresses compatible with current store
-     */
-    fun getShippableAddressesForCurrentStore(): Single<List<CandidateUserAddress>>
-
-    /**
      * Check if zipcode is valid and get city names for the given code
      */
     fun getCityNamesForZipcode(zipcode: String): Single<List<String>>

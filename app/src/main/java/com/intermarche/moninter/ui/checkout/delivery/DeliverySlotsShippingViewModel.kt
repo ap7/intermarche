@@ -67,7 +67,7 @@ class DeliverySlotsShippingViewModel(
                     isLoading = true
                 )
             }
-            checkoutAddressesUseCase.getCandidatesShippingAddresses().onSuccess { candidate ->
+            checkoutAddressesUseCase.fetchCandidatesShippingAddresses().onSuccess { candidate ->
                 candidateAddress = candidate
                 when (candidate) {
                     is CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress ->

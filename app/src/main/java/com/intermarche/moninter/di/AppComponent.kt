@@ -80,7 +80,6 @@ import com.intermarche.moninter.ui.cart.view.ProductReplacementLegacyFragment
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
-import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpSuccessActivity
 import com.intermarche.moninter.ui.communities.CommunitiesActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
@@ -218,7 +217,6 @@ interface AppComponent {
     fun inject(fragment: ProductFamilyFragment)
     fun inject(fragment: FiltersFragment)
     fun inject(activity: TimeSlotsActivity)
-    fun inject(activity: SelectShippingAddressActivity)
     fun inject(activity: OrderDetailActivity)
     fun inject(activity: MKPOrderDetailActivity)
     fun inject(activity: MkpSellerContactActivity)

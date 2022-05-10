@@ -23,7 +23,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.BDDMockito.given
-import org.mockito.BDDMockito.mock
 import org.mockito.Mock
 import org.mockito.Mockito
 import org.mockito.junit.MockitoJUnitRunner
@@ -247,7 +246,7 @@ class CheckoutAddressesUseCaseTest {
         given(checkoutData.getMethod(eq(Store.AccessMode.SHIPPING))).willReturn(shippingMethod)
 
         // When
-        val res = useCase.getCandidatesShippingAddresses()
+        val res = useCase.fetchCandidatesShippingAddresses()
 
         // Then
         res.onFailure { print(it) }
@@ -289,7 +288,7 @@ class CheckoutAddressesUseCaseTest {
             .willReturn(Result.success(cities))
 
         // When
-        val res = useCase.getCandidatesShippingAddresses()
+        val res = useCase.fetchCandidatesShippingAddresses()
 
         // Then
         assertTrue(res.isSuccess)
@@ -339,7 +338,7 @@ class CheckoutAddressesUseCaseTest {
             .willReturn(Result.success(cities))
 
         // When
-        val res = useCase.getCandidatesShippingAddresses()
+        val res = useCase.fetchCandidatesShippingAddresses()
 
         // Then
         assertTrue(res.isSuccess)
@@ -390,7 +389,7 @@ class CheckoutAddressesUseCaseTest {
             .willReturn(Result.success(cities))
 
         // When
-        val res = useCase.getCandidatesShippingAddresses()
+        val res = useCase.fetchCandidatesShippingAddresses()
 
         // Then
         assertTrue(res.isSuccess)

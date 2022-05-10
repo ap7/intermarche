@@ -11,8 +11,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.DeliveryShippingAddressesActivityBinding
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.address.EditShippingAddressActivity
+import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -21,7 +21,7 @@ import javax.inject.Inject
 /**
  * Activity that lets user select a shipping address
  */
-class SelectShippingAddressActivity : BaseActivity(R.layout.delivery_shipping_addresses_activity) {
+class SelectShippingAddressActivity : CheckoutFlowActivity(R.layout.delivery_shipping_addresses_activity) {
 
     companion object {
         const val EXTRA_CURRENT_CHOSEN_ADDRESS = "EXTRA_CURRENT_CHOSEN_ADDRESS"
@@ -49,15 +49,16 @@ class SelectShippingAddressActivity : BaseActivity(R.layout.delivery_shipping_ad
     private val viewModel by viewModels<SelectShippingAddressViewModel> { viewModelFactory }
     private val bindings by bind<DeliveryShippingAddressesActivityBinding>(R.id.delivery_shipping_addresses)
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        injector.appComponent().inject(this)
+    override var id: Int? = null
+    override var screenNamesList: List<String>? = listOf(javaClass.simpleName)
+
+    override fun injectAndInit(savedInstanceState: Bundle?) {
+        injector.checkoutComponent().inject(this)
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        if (savedInstanceState == null) {
-            viewModel.selectedAddress = intent.getParcelableExtra(EXTRA_CURRENT_CHOSEN_ADDRESS)
-        }
+        viewModel.selectedAddress = intent.getParcelableExtra(EXTRA_CURRENT_CHOSEN_ADDRESS)
+
         viewModel.isRestrictedToCurrentStore =
             intent.getBooleanExtra(EXTRA_RESTRICTED_TO_CURRENT_STORE, false)
 

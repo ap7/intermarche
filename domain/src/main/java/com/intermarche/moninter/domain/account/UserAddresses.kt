@@ -9,11 +9,6 @@ data class UserAddresses(
     val shippingAddresses: List<UserAddress>
 )
 
-/**
- * A user address that is (maybe) delivered in shipping by the current store.
- */
-data class CandidateUserAddress(val userAddress: UserAddress, val isDelivered: Boolean)
-
 @Parcelize
 data class BillingAddress(
     val address: String,

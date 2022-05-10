@@ -192,7 +192,6 @@ import com.intermarche.moninter.ui.account.sav.SendMessageViewModelFactory
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictViewModelFactory
-import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModelFactory
 import com.intermarche.moninter.ui.communities.CommunitiesViewModelFactory
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteListCreationDialogViewModelFactory
@@ -781,18 +780,6 @@ class AppModule(private val application: Application) {
         storesManager: UserStoresManager
     ): CheckoutAuthenticationViewModel {
         return CheckoutAuthenticationViewModel(shoppingCart, storesManager)
-    }
-
-    @Provides
-    @Singleton
-    fun provideDeliveryShippingAddressesViewModelFactory(
-        userAddressesRepository: UserAddressesRepository,
-        upsertShippingAddressInteractor: UpsertShippingAddressInteractor
-    ): SelectShippingAddressViewModelFactory {
-        return SelectShippingAddressViewModelFactory(
-            userAddressesRepository,
-            upsertShippingAddressInteractor
-        )
     }
 
     @Provides

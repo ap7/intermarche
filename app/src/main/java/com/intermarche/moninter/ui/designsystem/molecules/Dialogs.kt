@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Surface
 import androidx.compose.material.Text
@@ -128,6 +130,7 @@ fun ItmDialogCustomContent(
                 modifier = Modifier
                     .width(300.dp)
                     .padding(top = 24.dp, bottom = 8.dp)
+                    .verticalScroll(rememberScrollState())
             ) {
                 iconRes?.let {
                     Image(

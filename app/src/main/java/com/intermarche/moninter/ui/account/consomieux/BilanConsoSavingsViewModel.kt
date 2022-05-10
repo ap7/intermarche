@@ -36,7 +36,7 @@ class BilanConsoSavingsViewModel(
 ) : BilanConsoBaseViewModel(savingsUseCase, storesManager = storesManager) {
 
     init {
-        dateSelected.value = BilanConsoDateSelected.CURRENT_YEAR
+        dateSelected.value = getDefaultDateSelected()
     }
 
     val totalSaved = ObservableString("")

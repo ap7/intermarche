@@ -55,7 +55,7 @@ abstract class BilanConsoBaseViewModel(
         super.onCleared()
     }
 
-    private fun getDefaultDateSelected(): BilanConsoDateSelected {
+    protected fun getDefaultDateSelected(): BilanConsoDateSelected {
         return if (savingsUseCase?.canRequestYearSavings() == true)
             BilanConsoDateSelected.CURRENT_YEAR
         else BilanConsoDateSelected.LAST_THREE_MONTHS

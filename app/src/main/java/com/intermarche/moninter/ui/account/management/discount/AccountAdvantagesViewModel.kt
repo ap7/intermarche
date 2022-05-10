@@ -96,15 +96,15 @@ class AccountAdvantagesViewModel(
         ) {
             listTiles.add(AdvantageTileTypeUI.Stickers(tilesDataHolder.stickers))
         }
-        if (FeatureFlippingConfig.isCardAvantagesPetitsBudgetsEnabled() &&
-            loyaltyStatus.value != LoyaltyStatus.Pro
-        ) {
-            listTiles.add(AdvantageTileTypeUI.CommunityBudget)
-        }
         if (FeatureFlippingConfig.isCardCommunautesEnabled() &&
             loyaltyStatus.value != LoyaltyStatus.Pro
         ) {
             listTiles.add(AdvantageTileTypeUI.Communities)
+        }
+        if (FeatureFlippingConfig.isCardAvantagesPetitsBudgetsEnabled() &&
+            loyaltyStatus.value != LoyaltyStatus.Pro
+        ) {
+            listTiles.add(AdvantageTileTypeUI.CommunityBudget)
         }
         if (FeatureFlippingConfig.isCardBaEnabled()) {
             listTiles.add(AdvantageTileTypeUI.Vouchers(tilesDataHolder.vouchers))

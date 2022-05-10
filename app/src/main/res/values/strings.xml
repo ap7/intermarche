@@ -690,12 +690,12 @@
     <string name="communities_cta">M’inscrire</string>
     <string name="communities_conditions">Conditions d\'inscription :</string>
 
-    <string name="communities_baby_title">Intermarché bébés</string>
+    <string name="communities_baby_title">Intermarché\nbébés</string>
     <string name="communities_baby_desc">10 % en avantage carte tous les jours sur tous les produits pour bébés (1)</string>
     <string name="communities_baby_conditions_1">Être futur parent ou s’occuper d’un enfant de moins de 2 ans</string>
     <string name="communities_baby_explanation">(1) Offre réservée aux clients possédant la carte de fidélité Intermarché et inscrits à la communauté Intermarché bébés. Tous les jours, 10 % sur les rayons bébé : alimentation bébé (excepté le lait 1er âge), hygiène bébé, coton et couches, petite et grosse puériculture, chaussures pour bébé, layette bébé, crédités sur votre carte de fidélité dans la limite de 30 euros maximum par mois et par carte. Offre non cumulable avec toute autre offre promotionnelle ou avantage fidélité.</string>
 
-    <string name="communities_family_title">Intermarché familles nombreuses</string>
+    <string name="communities_family_title">Intermarché\nfamilles nombreuses</string>
     <string name="communities_family_desc">10 % en avantage carte sur les produits Pâturages, Chabrior et Paquito (2)</string>
     <string name="communities_family_conditions_1">Avoir au moins 3 enfants dont un mineur</string>
     <string name="communities_family_conditions_2">Fournir une copie du livret de famille, acte ou extrait de naissance</string>

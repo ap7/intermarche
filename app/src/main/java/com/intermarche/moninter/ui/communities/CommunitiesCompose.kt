@@ -71,12 +71,17 @@ fun Communities(
             Spacer(modifier = Modifier.height(8.dp))
             TextContentSR(R.string.communities_consentment)
             Spacer(modifier = Modifier.height(24.dp))
-            TextContentSB(
-                R.string.communities_consentment_link,
+            Box(
                 modifier = Modifier
-                    .padding(horizontal = 24.dp)
+                    .fillMaxWidth()
                     .clickable { listenerCommunitiesAction.invoke(CommunitiesAction.SeeConditions) }
-            )
+            ) {
+                TextContentSB(
+                    R.string.communities_consentment_link,
+                    modifier = Modifier
+                        .padding(horizontal = 24.dp, vertical = 8.dp)
+                )
+            }
             Spacer(modifier = Modifier.height(24.dp))
             Divider(
                 modifier = Modifier
@@ -124,13 +129,13 @@ fun CommunityCard(cardInfos: CommunitiesUIState) {
             cardInfos.conditionsID.forEach {
                 Spacer(modifier = Modifier.height(4.dp))
                 Row(
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalAlignment = Alignment.Top,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Icon(
                         painterResource(R.drawable.ic_check_checked),
                         null,
-                        modifier = Modifier.size(8.dp)
+                        modifier = Modifier.size(12.dp).padding(top = 4.dp)
                     )
                     Spacer(modifier = Modifier.width(12.dp))
                     TextContentSR(it)

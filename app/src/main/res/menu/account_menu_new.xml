@@ -4,7 +4,7 @@
 
     <item
         android:id="@+id/account_menu_product_recall"
-        android:orderInCategory="5"
+        android:orderInCategory="40"
         android:title="@string/account_menu_product_recall"
         app:showAsAction="never" />
 

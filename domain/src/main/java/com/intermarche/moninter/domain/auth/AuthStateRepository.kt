@@ -8,5 +8,4 @@ interface AuthStateRepository {
 
     fun isAuthorized(): Observable<Boolean>
     fun removeAuthState()
-    fun askForAFreshToken()
 }

@@ -52,12 +52,6 @@ class AuthStateManager(
         }
     }
 
-    override fun askForAFreshToken() {
-        lock.withLock {
-            currentState.needsTokenRefresh = true
-        }
-    }
-
     override fun removeAuthState() {
         lock.withLock {
             replace(AuthState(), writeSharedPref = false)

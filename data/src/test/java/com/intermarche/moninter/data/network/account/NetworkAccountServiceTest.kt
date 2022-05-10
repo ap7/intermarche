@@ -15,7 +15,6 @@ import com.intermarche.moninter.domain.UnexpectedException
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.UpdateAccountException
-import com.intermarche.moninter.domain.auth.AuthStateRepository
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
@@ -48,9 +47,6 @@ class NetworkAccountServiceTest {
     private lateinit var prefsStorage: PreferencesStorage
 
     @Mock
-    private lateinit var authStateManager: AuthStateRepository
-
-    @Mock
     private lateinit var saveLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor
 
     @Before
@@ -61,7 +57,6 @@ class NetworkAccountServiceTest {
         accountApi = httpApiFactory.createHttpAPi()
         accountService = NetworkAccountService(
             accountApi,
-            authStateManager,
             onLinePreferences,
             saveLoyaltyStoreInteractor,
             listOf(),
@@ -158,50 +153,6 @@ class NetworkAccountServiceTest {
         accountService.updateAccount("idAccount", AccountRequestBuilder.createAccountRequest { })
             .subscribe(observer)
         observer.assertError(Exception::class.java)
-    }
-
-    @Test
-    fun should_ask_for_fresh_token_when_updating_store() {
-        // given
-        mockServer.setDispatcher {
-            MockResponse().setResponseCode(200).setBody(
-                """
-                {
-                "civilite": "1",
-                "nom": "DUPONT",
-                "prenom": "Yop",
-                "dateN": "15/01/1982"
-                }
-            """
-            )
-        }
-        val accountRequest = AccountRequestBuilder.createAccountRequest { storeId = "aNewStore" }
-        // when
-        accountService.updateAccount("idAccount", accountRequest).test()
-        // then
-        verify(authStateManager, once()).askForAFreshToken()
-    }
-
-    @Test
-    fun should_not_ask_for_fresh_token_if_not_updating_store() {
-        // given
-        mockServer.setDispatcher {
-            MockResponse().setResponseCode(200).setBody(
-                """
-                {
-                "civilite": "1",
-                "nom": "DUPONT",
-                "prenom": "Yop",
-                "dateN": "15/01/1982"
-                }
-            """
-            )
-        }
-        val accountRequest = AccountRequestBuilder.createAccountRequest { storeId = null }
-        // when
-        accountService.updateAccount("idAccount", accountRequest).test()
-        // then
-        verify(authStateManager, never()).askForAFreshToken()
     }
 
     @Test
@@ -310,7 +261,6 @@ class NetworkAccountServiceTest {
         val onlinePreferences = mock<OnlinePreferences>()
         val service = NetworkAccountService(
             accountApi = api,
-            authStateRepository = mock(),
             onlinePreferences = onlinePreferences,
             saveLoyaltyStoreInteractor = saveLoyaltyStoreInteractor,
             genders = emptyList(),
@@ -366,7 +316,6 @@ class NetworkAccountServiceTest {
         val onlinePreferences = mock<OnlinePreferences>()
         val service = NetworkAccountService(
             accountApi = api,
-            authStateRepository = mock(),
             onlinePreferences = onlinePreferences,
             saveLoyaltyStoreInteractor = saveLoyaltyStoreInteractor,
             genders = emptyList(),

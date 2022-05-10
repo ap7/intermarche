@@ -17,7 +17,6 @@ import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.account.MeansOfPaymentResponse
 import com.intermarche.moninter.domain.account.UpdateAccountException
-import com.intermarche.moninter.domain.auth.AuthStateRepository
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import io.reactivex.Completable
 import io.reactivex.Single
@@ -25,7 +24,6 @@ import timber.log.Timber
 
 class NetworkAccountService(
     private val accountApi: AccountApi,
-    private val authStateRepository: AuthStateRepository,
     private val onlinePreferences: OnlinePreferences,
     private val saveLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor,
     private val genders: List<Gender>,
@@ -61,9 +59,6 @@ class NetworkAccountService(
             .andThen(
                 accountApi.getAccount(accountId)
                     .doOnSuccess { accountJson ->
-                        if (accountRequest.willInvalidateToken()) {
-                            authStateRepository.askForAFreshToken()
-                        }
                         onlinePreferences.saveAccount(accountJson.toAccount(genders, countries))
                     }
                     .ignoreElement()

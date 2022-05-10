@@ -58,7 +58,6 @@ import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteracto
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
-import com.intermarche.moninter.domain.auth.AuthStateRepository
 import com.intermarche.moninter.domain.bilanconso.AlternativesProductUseCase
 import com.intermarche.moninter.domain.bilanconso.ProductsByScoreUseCase
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
@@ -395,7 +394,6 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideAccountService(
         accountApi: AccountApi,
-        authStateRepository: AuthStateRepository,
         onlinePreferences: OnlinePreferences,
         userLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor,
         genders: List<Gender>,
@@ -404,7 +402,6 @@ class AppModule(private val application: Application) {
     ): AccountService {
         return NetworkAccountService(
             accountApi,
-            authStateRepository,
             onlinePreferences,
             userLoyaltyStoreInteractor,
             genders,

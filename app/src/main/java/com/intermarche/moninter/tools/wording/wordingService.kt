@@ -77,7 +77,7 @@ object WordingServiceImp : WordingService() {
 object PhilologyRepositoryImp : PhilologyRepository {
 
     override fun getText(key: String): CharSequence? {
-        if (getResId(key) == -1) return null
+        if (key.isBlank() || getResId(key) == -1) return null
         return WordingServiceImp.getStringByName(key)
     }
 

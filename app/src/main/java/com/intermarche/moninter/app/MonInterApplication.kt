@@ -59,6 +59,7 @@ import com.jcminarro.philology.PhilologyRepositoryFactory
 import com.usabilla.sdk.ubform.Usabilla
 import com.usabilla.sdk.ubform.UsabillaReadyCallback
 import io.didomi.sdk.Didomi
+import io.didomi.sdk.DidomiInitializeParameters
 import io.didomi.sdk.events.ConsentChangedEvent
 import io.didomi.sdk.events.EventListener
 import io.github.inflationx.viewpump.ViewPump
@@ -164,23 +165,23 @@ class MonInterApplication : BuildTypeApplication() {
     fun initApp() {
         appInitializer = AppInitializer()
         if (FeatureFlippingConfig.isDidomiEnabled()) {
-            try {
-                Didomi.getInstance().initialize(
-                    this,
-                    BuildConfig.Didomi_KEY,
-                    null,
-                    null,
-                    null,
-                    false
+            val didomi = Didomi.getInstance()
+            kotlin.runCatching {
+                val didomiParams = DidomiInitializeParameters(
+                    apiKey = BuildConfig.Didomi_KEY,
+                    disableDidomiRemoteConfig = false
                 )
-                Didomi.getInstance().onReady {
-                    if (Didomi.getInstance().shouldConsentBeCollected()) {
+                didomi.initialize(
+                    application = this, parameters = didomiParams
+                )
+                didomi.onReady {
+                    if (didomi.shouldConsentBeCollected()) {
                         addDidomiConsentListener()
                     }
                     loadVendorsAndPurposes()
                 }
-            } catch (e: Exception) {
-                Timber.e("Error while initializing the Didomi SDK ${e.message}")
+            }.onFailure {
+                Timber.e("Error while initializing the Didomi SDK ${it.message}")
                 enableVendorsInCaseDidomiOff()
             }
         } else {
@@ -301,10 +302,13 @@ class MonInterApplication : BuildTypeApplication() {
         isForPurpose: Boolean = false,
         initConsent: () -> Unit
     ) {
-        val status: Boolean? = if (isForPurpose) Didomi.getInstance()
-            .getUserConsentStatusForPurpose(idDidomi) else Didomi.getInstance()
-            .getUserConsentStatusForVendorAndRequiredPurposes(idDidomi)
-        if (status == true) {
+        val didomi = Didomi.getInstance()
+        val status: Boolean = if (isForPurpose) {
+            didomi.userStatus.purposes.consent.enabled.any { it == idDidomi }
+        } else {
+            didomi.userStatus.vendors.globalConsent.enabled.any { it == idDidomi }
+        }
+        if (status) {
             initConsent.invoke()
         }
     }

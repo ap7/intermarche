@@ -184,7 +184,7 @@ class ShoppingCartViewModel(
     }
 
     fun getCartItemsRecommendable(): List<String> {
-        return shoppingCart.getItems(ALL).mapNotNull { it.product.itemId }
+        return shoppingCart.getItems(ITM).mapNotNull { it.product.itemId }
     }
 
     @Suppress("LongMethod")
@@ -349,7 +349,21 @@ class ShoppingCartViewModel(
             }
         )
 
-        return ShoppingCartConflictFoundException(synchronizedItems = FilledSynchronizedItems(ZonedDateTime.now(), emptyList(), null, null, false, 0.0, null, conflict = conflict), errorBody = null, throwable = Throwable("build checkout conflicts"), message = "build checkout conflicts")
+        return ShoppingCartConflictFoundException(
+            synchronizedItems = FilledSynchronizedItems(
+                ZonedDateTime.now(),
+                emptyList(),
+                null,
+                null,
+                false,
+                0.0,
+                null,
+                conflict = conflict
+            ),
+            errorBody = null,
+            throwable = Throwable("build checkout conflicts"),
+            message = "build checkout conflicts"
+        )
     }
 
     private fun getBenefitsFromStatus(optPreOrder: Optional<PreOrderStatus>): UiCartBenefits? {
@@ -427,12 +441,17 @@ class ShoppingCartViewModel(
     }
 
     fun getCartRecommendation(): Single<List<Product>> {
-        return recommendationUseCase.getRecommendationByProduct(
-            getCartItemsRecommendable(),
-            CART,
-            DidomiFeatureFlipping.contentPersonalizedEnabled
-        )
-            .subscribeOn(ItmSchedulers.io())
+        return Single.fromCallable {
+            getCartItemsRecommendable()
+        }.flatMap {
+            if (it.isNotEmpty()) {
+                recommendationUseCase.getRecommendationByProduct(
+                    it,
+                    CART,
+                    DidomiFeatureFlipping.contentPersonalizedEnabled
+                )
+            } else Single.just(emptyList())
+        }.subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .onErrorReturn { emptyList() }
     }
@@ -444,9 +463,11 @@ class ShoppingCartViewModel(
     fun startLoading() {
         _state.update { it.copy(loading = true) }
     }
+
     fun stopLoading() {
         _state.update { it.copy(loading = false) }
     }
+
     fun setRecommendationFooterAction(recommendationScreen: Boolean) {
         _state.update {
             it.copy(

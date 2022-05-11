@@ -17,7 +17,9 @@ class RecommendationUseCase(
         scope: RecommendationScope,
         userConsent: Boolean
     ): Single<List<Product>> {
-        if (scope == RecommendationScope.CART && !recommendationParamsRepository.isShouldShowCartRecommendation()) return Single.just(
+        if (scope == RecommendationScope.CART &&
+            !recommendationParamsRepository.isShouldShowCartRecommendation()
+        ) return Single.just(
             emptyList()
         )
         return userStoresManager.getStoreOrError()

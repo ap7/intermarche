@@ -15,6 +15,7 @@ import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.isAvoidableScore
 import com.intermarche.moninter.domain.product.hasBenefit
+import com.intermarche.moninter.domain.product.isRecommendable
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
@@ -122,7 +123,7 @@ open class ProductItemViewModel(
     val isCategoryVisible = cellModel.product.category?.isNotBlank() ?: false
     val isSimilarProductsAvailable =
         !readOnly && !isAvailable && FeatureFlippingConfig.isPocEmerchEnabled() &&
-            showSimilarProducts && !mentionProspectusVisibility
+            showSimilarProducts && !mentionProspectusVisibility && cellModel.product.isRecommendable()
     val isSimilarProductsLabelVisible = FeatureFlippingConfig.isSimilarProductsButtonLabelEnabled()
     val readOnlyQuantityVisible = readOnly
 

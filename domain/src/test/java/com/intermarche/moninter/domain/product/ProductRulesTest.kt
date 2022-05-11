@@ -205,6 +205,7 @@ class ProductRulesTest {
             )
         assertThat(product.hasUnitDiscount).isTrue()
     }
+
     @Test
     fun should_hasUnitDiscount_be_true_when_we_dont_have_strikethroughPrice_and_benefits_zero() {
         val product3 =
@@ -232,5 +233,17 @@ class ProductRulesTest {
                 strikethroughPrice = null
             )
         assertThat(product2.hasUnitDiscount).isFalse()
+    }
+
+    @Test
+    fun should_product_not_be_recommendable_when_it_s_mkp() {
+        val product = data.puProduct.copy(isMarketPlace = true)
+        assertThat(product.isRecommendable()).isFalse()
+    }
+
+    @Test
+    fun should_product_be_recommendable_when_it_s_mkp() {
+        val product = data.puProduct.copy(isMarketPlace = false)
+        assertThat(product.isRecommendable()).isTrue()
     }
 }

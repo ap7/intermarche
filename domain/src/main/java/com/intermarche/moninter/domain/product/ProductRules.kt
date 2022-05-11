@@ -1,3 +1,4 @@
+@file:Suppress("TooManyFunctions")
 package com.intermarche.moninter.domain.product
 
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -21,6 +22,10 @@ fun Product.computePrice(quantity: Int): Double =
 
 fun Product.computeInitialPrice(quantity: Int, inCart: Boolean = false): Double =
     if (benefit is BundleDiscount) 0.0 else computeRawPrice(quantity, inCart).round()
+
+fun Product.isRecommendable(): Boolean {
+    return !this.isMarketPlace
+}
 
 @Suppress("NestedBlockDepth")
 private fun Product.computeRawPrice(quantityIncrementCount: Int, inCart: Boolean = false): Double =

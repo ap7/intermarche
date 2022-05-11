@@ -247,7 +247,7 @@ data class CellProductModelV2(
     val quantity: Int,
 
     val price: ProductPriceModel?,
-    val customOffer: Boolean
+    val customOffer: Boolean,
 )
 
 data class ProductPriceModel(

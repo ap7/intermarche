@@ -328,16 +328,13 @@ class CustomTabsLogoutHelper(
                 applicationContext.unbindService(this)
             }
         }
-        return try {
+        return kotlin.runCatching {
             CustomTabsClient.bindCustomTabsService(
                 applicationContext,
                 browserPackageName,
                 customTabsServiceConnection
             )
-        } catch (e: SecurityException) {
-            Timber.e(e.stackTrace.toString())
-            false
-        }
+        }.getOrElse { false }
     }
 
     @Suppress("TooGenericExceptionCaught")

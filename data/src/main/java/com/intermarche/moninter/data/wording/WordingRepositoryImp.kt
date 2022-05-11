@@ -21,13 +21,12 @@ class WordingRepositoryImp(
         const val RESID_PREFIX = "#"
     }
 
-    override fun getStringByName(name: String): String? {
-        return if (FeatureFlippingConfig.isDisplayWordingIdEnabled()) {
-            "$RESID_PREFIX$name"
-        } else {
-            cache.get(cacheKey)?.map?.get(name)
+    override fun getStringByName(name: String): String? =
+        when {
+            name.isBlank() -> null
+            FeatureFlippingConfig.isDisplayWordingIdEnabled() -> "$RESID_PREFIX$name"
+            else -> cache.get(cacheKey)?.map?.get(name)
         }
-    }
 
     @SuppressLint("CheckResult")
     override fun syncWording() {

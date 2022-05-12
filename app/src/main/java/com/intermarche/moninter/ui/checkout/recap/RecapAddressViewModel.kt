@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.RecapUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.checkout.orderrecap.toFormattedAddress
@@ -108,10 +109,10 @@ class RecapAddressViewModel(
     }
 
     private fun initShippingData() {
+        flagsAddressLoading()
         disposable += checkoutAddressesUseCase.loadShippingAddress()
-            .doOnSubscribe {
-                flagsAddressLoading()
-            }
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
             .subscribe({
                 manageDeliveryInstructions(it)
                 setupShippingAddress(it)

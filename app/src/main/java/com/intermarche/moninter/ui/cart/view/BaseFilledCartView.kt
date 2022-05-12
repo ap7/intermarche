@@ -60,8 +60,10 @@ abstract class BaseFilledCartView(
                     context = context,
                     isDismissable = { position -> getCartItem(position) is UiCartItem },
                     deleteItem = { position ->
-                        deleteItem((getCartItem(position) as UiCartItem).cartItem)
-                        removeCartItem(position)
+                        if (position > 0) {
+                            deleteItem((getCartItem(position) as UiCartItem).cartItem)
+                            removeCartItem(position)
+                        }
                     }
                 )
             ).attachToRecyclerView(this)

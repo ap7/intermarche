@@ -238,6 +238,7 @@ class DeliverySlotsShippingViewModel(
     }
 
     fun onClickEditAddress() {
+        _state.update { it.copy(showAddressNotFoundPopup = false) }
         emitSingleEvent(
             SingleEvent.CreateAddress(
                 address = (

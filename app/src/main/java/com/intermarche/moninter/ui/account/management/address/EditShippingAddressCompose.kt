@@ -272,8 +272,8 @@ fun SearchScreen(
 
     if (showAddressNotFoundPopup) {
         AddressNotFoundPopup(
-            primaryAction = onDismissAddressNotFoundPopup,
-            secondaryAction = onDismissAddressNotFoundPopup
+            onClickEditAddress = null,
+            onClickDismissPopup = onDismissAddressNotFoundPopup
         )
     }
 
@@ -442,16 +442,16 @@ private fun FlatFields(
 
 @Composable
 fun AddressNotFoundPopup(
-    primaryAction: () -> Unit,
-    secondaryAction: () -> Unit
+    onClickEditAddress: (() -> Unit)?,
+    onClickDismissPopup: () -> Unit
 ) {
     ItmDialogCustomContent(
-        onDismissRequest = secondaryAction,
+        onDismissRequest = onClickDismissPopup,
         title = R.string.account_address_edit_address_not_found_title,
         primaryActionLabel = R.string.account_address_edit_address_not_found_cta,
-        primaryAction = primaryAction,
+        primaryAction = onClickEditAddress ?: onClickDismissPopup,
         secondaryActionLabel = R.string.cancel,
-        secondaryAction = secondaryAction,
+        secondaryAction = if (onClickEditAddress != null) onClickDismissPopup else null,
         horizontalPadding = 24.dp
     ) {
         Column(

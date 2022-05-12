@@ -113,8 +113,8 @@ internal fun RectifyAddress(
     state.apply {
         if (showAddressNotFoundPopup) {
             AddressNotFoundPopup(
-                primaryAction = onClickEditAddress,
-                secondaryAction = onDismissAddressNotFoundPopup
+                onClickEditAddress = onClickEditAddress,
+                onClickDismissPopup = onDismissAddressNotFoundPopup
             )
         }
 

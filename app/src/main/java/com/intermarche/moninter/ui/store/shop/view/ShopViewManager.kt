@@ -49,8 +49,10 @@ class ShopViewManager(
                     }
 
                     override fun onPageSelected(position: Int) {
-                        tagManager
-                            .tagContext.updateBoutiquePageName(shop.categories[position].title)
+                        position.takeIf { it in 0 until shop.categories.size }?.let {
+                            val title = shop.categories[it].title
+                            tagManager.tagContext.updateBoutiquePageName(title)
+                        }
                     }
                 })
                 adapter = it

@@ -60,7 +60,7 @@ abstract class BaseFilledCartView(
                     context = context,
                     isDismissable = { position -> getCartItem(position) is UiCartItem },
                     deleteItem = { position ->
-                        if (position > 0) {
+                        if (position >= 0) {
                             deleteItem((getCartItem(position) as UiCartItem).cartItem)
                             removeCartItem(position)
                         }

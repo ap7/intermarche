@@ -14,6 +14,7 @@ import retrofit2.http.PUT
 import retrofit2.http.Path
 import retrofit2.http.Query
 import retrofit2.http.Streaming
+import retrofit2.http.Url
 
 interface OrdersPlacedApi {
 
@@ -71,5 +72,12 @@ interface OrdersPlacedApi {
         @Path("customerId") accountId: String,
         @Path("subOrderId") subOrderId: String,
         @Path("invoiceId") invoiceId: String
+    ): Response<ResponseBody>
+
+    @Headers("accept:application/pdf")
+    @Streaming
+    @GET
+    suspend fun downloadItmInvoice(
+        @Url invoiceUrl: String
     ): Response<ResponseBody>
 }

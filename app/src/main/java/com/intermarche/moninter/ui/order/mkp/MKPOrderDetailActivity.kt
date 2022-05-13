@@ -27,10 +27,10 @@ import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.CancelMkpOr
 import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.SnackbarType
+import com.intermarche.moninter.utils.displayPdfFileOrShowError
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.openPdfFile
 import io.reactivex.CompletableObserver
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
@@ -104,7 +104,7 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
                     ) { it.dismiss() }
 
                 is TypeEventMKPOrderDetail.ShareInvoiceFile -> {
-                    openPdfFile(event.uri)
+                    displayPdfFileOrShowError(event.uri)
                 }
                 is TypeEventMKPOrderDetail.NavigateToSellerInfo -> {
                     goTo(MkpSellerInfoActivity.createIntent(this, event.seller))

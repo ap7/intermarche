@@ -5,6 +5,7 @@ import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.order.ItmOrdersUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ui.order.itm.OrderDetailViewModel
+import com.intermarche.moninter.ui.order.local.LocalStorageDelegate
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -16,6 +17,7 @@ class OrderDetailViewModelTest {
 
     private lateinit var viewModel: OrderDetailViewModel
     private val itmOrdersUseCase: ItmOrdersUseCase = mock()
+    private val localStorageDelegate: LocalStorageDelegate = mock()
     private lateinit var userStoresManager: UserStoresManager
     private lateinit var quantityUpdateUseCase: QuantityUpdateUseCase
     private val orderWithNoAvailableProducts = Data().domain.orders[0]
@@ -28,7 +30,8 @@ class OrderDetailViewModelTest {
         viewModel = OrderDetailViewModel(
             itmOrdersUseCase,
             userStoresManager,
-            quantityUpdateUseCase
+            quantityUpdateUseCase,
+            localStorageDelegate
         )
     }
 

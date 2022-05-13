@@ -1,10 +1,12 @@
 package com.intermarche.moninter.data.network.order
 
 import com.intermarche.moninter.data.network.executeSafeApiCall
+import com.intermarche.moninter.data.network.executeSafeApiResponse
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import io.reactivex.Completable
 import io.reactivex.Single
+import java.io.InputStream
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -44,6 +46,13 @@ class NetworkOrdersPlacedRepository(
     override fun cancelOrder(accountId: String, orderNumber: String): Completable {
         return ordersPlacedApi.cancelOrder(accountId, orderNumber)
     }
+
+    override suspend fun downloadInvoice(invoiceUrl: String): Result<InputStream> =
+        executeSafeApiResponse {
+            ordersPlacedApi.downloadItmInvoice(invoiceUrl)
+        }.mapCatching {
+            it.byteStream()
+        }
 
     override suspend fun getItmOrderDetail(
         orderId: String,

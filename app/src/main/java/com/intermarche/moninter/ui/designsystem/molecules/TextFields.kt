@@ -28,7 +28,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
-import com.intermarche.moninter.ui.designsystem.foundations.TextContentSSB
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.utils.toNullableAnnotatedString
 
@@ -62,7 +61,7 @@ fun ItmOutlinedTextField(
         unfocusedIndicatorColor = ItmColors.grey200,
         disabledIndicatorColor = ItmColors.grey200,
         errorIndicatorColor = ItmColors.red600,
-        unfocusedLabelColor = ItmColors.grey900,
+        unfocusedLabelColor = ItmColors.grey600,
         focusedLabelColor = ItmColors.grey900,
         disabledLabelColor = ItmColors.grey400,
         errorLabelColor = ItmColors.red600,
@@ -102,7 +101,7 @@ fun ItmOutlinedTextField(
             onValueChange = onValueChange,
             enabled = enabled,
             readOnly = readOnly,
-            label = { toNullableAnnotatedString(label = label)?.let { TextContentSSB(it) } },
+            label = { toNullableAnnotatedString(label = label)?.let { Text(it) } },
             placeholder = { toNullableAnnotatedString(label = placeholder)?.let { Text(it) } },
             isError = isError || maxCountError,
             colors = colors,
@@ -169,7 +168,7 @@ fun ItmFilledTextField(
         unfocusedIndicatorColor = ItmColors.grey200,
         disabledIndicatorColor = ItmColors.grey200,
         errorIndicatorColor = ItmColors.red600,
-        unfocusedLabelColor = ItmColors.grey900,
+        unfocusedLabelColor = ItmColors.grey600,
         focusedLabelColor = ItmColors.grey900,
         disabledLabelColor = ItmColors.grey400,
         errorLabelColor = ItmColors.red600,
@@ -192,7 +191,7 @@ fun ItmFilledTextField(
             onValueChange = onValueChange,
             enabled = enabled,
             readOnly = readOnly,
-            label = { toNullableAnnotatedString(label = label)?.let { TextContentSSB(it) } },
+            label = { toNullableAnnotatedString(label = label)?.let { Text(it) } },
             placeholder = { toNullableAnnotatedString(label = placeholder)?.let { Text(it) } },
             isError = isError,
             colors = colors,

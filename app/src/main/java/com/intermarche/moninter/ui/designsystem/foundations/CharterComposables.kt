@@ -82,6 +82,21 @@ fun MonInterTheme(content: @Composable () -> Unit) {
                 fontFamily = opensansFont,
                 fontWeight = FontWeight.Bold,
                 fontSize = 13.sp
+            ),
+            // Used in TextField Label, when field empty.
+            // == ContentLR
+            subtitle1 = TextStyle(
+                fontFamily = opensansFont,
+                fontWeight = FontWeight.Normal,
+                fontSize = 16.sp,
+                lineHeight = 24.sp, // 150%
+            ),
+            // Used for label, on top of textFields. ContentSSB
+            caption = TextStyle(
+                fontFamily = opensansFont,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 12.sp,
+                lineHeight = 18.sp,
             )
         ),
         content = content

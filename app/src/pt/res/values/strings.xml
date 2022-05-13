@@ -41,7 +41,7 @@
     <string name="not_disclosed">T_Non communiqué</string>
 
 
-  <string name="error_ws">Ocorreu um erro</string>
+    <string name="error_ws">Ocorreu um erro</string>
 
     <string name="account_deletion_warning">Atenção\u00a0!</string>
     <string name="account_deletion_1">Está prestes a eliminar a sua conta\u00a0!</string>
@@ -272,13 +272,13 @@
     <string name="delivery_pickup_fragment_subtitle">A combinação certa</string>
     <string name="delivery_pickup_fragment_title">@string/delivery_access_mode_pickup</string>
     <string name="delivery_shipping_address_not_available">Esta morada não é abrangida pela loja</string>
-  <string name="delivery_shipping_address_should_rectify_title">T_Avant de continuer, assurez-vous que votre adresse est correcte.</string>
-  <string name="delivery_shipping_address_should_rectify_cta">T_Vérifier mon adresse</string>
-  <string name="delivery_shipping_address_should_rectify_subtitle">T_Cela vous prendra quelques secondes.</string>
-  <string name="delivery_shipping_address_rectification_title">T_Vérification d’adresse</string>
-  <string name="delivery_shipping_address_rectification_full_address">T_Adresse complète</string>
-  <string name="delivery_shipping_address_rectification_supplement">T_Bâtiment, résidence, immeuble…</string>
-  <string name="delivery_shipping_address_rectification_cta">T_Valider mon adresse</string>
+    <string name="delivery_shipping_address_should_rectify_title">T_Avant de continuer, assurez-vous que votre adresse est correcte.</string>
+    <string name="delivery_shipping_address_should_rectify_cta">T_Vérifier mon adresse</string>
+    <string name="delivery_shipping_address_should_rectify_subtitle">T_Cela vous prendra quelques secondes.</string>
+    <string name="delivery_shipping_address_rectification_title">T_Vérification d’adresse</string>
+    <string name="delivery_shipping_address_rectification_full_address">T_Adresse complète</string>
+    <string name="delivery_shipping_address_rectification_supplement">T_Bâtiment, résidence, immeuble…</string>
+    <string name="delivery_shipping_address_rectification_cta">T_Valider mon adresse</string>
     <string name="delivery_shipping_address_selected">Selecionada</string>
     <string name="delivery_shipping_fragment_desc_legacy">As suas compras quando quiser, onde quiser. Incluindo no 5.º andar.</string>
     <string name="delivery_shipping_fragment_desc">Aproveitar a entrega ao domicílio com o seu carrinho de %1$s.</string>
@@ -439,7 +439,8 @@
 
     <string name="home_no_loyalty_desc"><b>Profitez tout de suite des avantages fidélité en créant</b> ou introduzindo um cartão.</string>
     <string name="home_no_loyalty_desc_bold">_TProfitez tout de suite des avantages fidélité en créant</string>
-    <string name="home_no_loyalty_desc_regular">_Tou renseignant une carte.</string> <string name="home_deeplink_title">Página inicial</string>
+    <string name="home_no_loyalty_desc_regular">_Tou renseignant une carte.</string>
+    <string name="home_deeplink_title">Página inicial</string>
     <string name="home_gas_prices_title">Preço dos combustíveis</string>
     <string name="home_gas_prices_open_247">24h por dia - 7 dias por semana</string>
     <string name="home_gas_prices_update">Atualizado a %s</string>
@@ -568,8 +569,8 @@
         <item quantity="one">T_%d code de réduction à dépenser</item>
         <item quantity="other">T_%d codes de réduction à dépenser</item>
     </plurals>
-  <string name="custom_offers_tab_all">T_Toutes les offres (%1$s)</string>
-  <string name="custom_offers_tab_fav">T_Mes coups de coeur (%1$s)</string>
+    <string name="custom_offers_tab_all">T_Toutes les offres (%1$s)</string>
+    <string name="custom_offers_tab_fav">T_Mes coups de coeur (%1$s)</string>
     <string name="advantages_tiles_custom_offers_none">T_Mes offres personnalisées</string>
     <plurals name="advantages_tiles_custom_offers">
         <item quantity="one">T_%d offre personnalisée</item>
@@ -584,29 +585,29 @@
     <string name="advantages_explanation_text5">T_Des offres personnalisées rien que pour vous</string>
     <string name="advantages_explanation_cta">T_Voir mes avantages carte</string>
     <string name="advantages_current_store">T_Dans le magasin sélectionné</string>
-  <string name="custom_offers_fav_error">_Une erreur est survenue, veuillez réessayer</string>
-  <string name="custom_offers_fav">T_L\'offre a bien été ajoutée à vos coups de coeur.</string>
-  <string name="custom_offers_unfav">T_L\'offre a bien été retirée de vos coups de coeur.</string>
+    <string name="custom_offers_fav_error">_Une erreur est survenue, veuillez réessayer</string>
+    <string name="custom_offers_fav">T_L\'offre a bien été ajoutée à vos coups de coeur.</string>
+    <string name="custom_offers_unfav">T_L\'offre a bien été retirée de vos coups de coeur.</string>
 
-  <plurals name="custom_offers_days_remaining">
-    <item quantity="one">T_%d jour restant</item>
-    <item quantity="other">T_%d jours restant</item>
-  </plurals>
-  <string name="custom_offers_offers_remaining">T_Offre valable %d fois</string>
-  <plurals name="custom_offers_products_offers">
-    <item quantity="one">T_Voir le produit</item>
-    <item quantity="other">T_Voir les %d produits</item>
-  </plurals>
-  <string name="custom_offers_discount_value_percentage">T_%s\%%</string>
-  <string name="custom_offers_discount_value_currency">T_%s</string>
-  <string name="custom_offers_discount_type_immediate">T_de remise immédiate</string>
-  <string name="custom_offers_discount_type_loyalty">T_en avantage carte</string>
-  <string name="custom_offers_discount_type_package">T_sur le %dè acheté</string>
-  <string name="custom_offers_empty_title">T_Patience, vos avantages\nseront bientôt disponibles !</string>
-  <string name="custom_offers_empty_message">T_Pensez à revenir régulièrement pour faire le plein de nouvelles offres.</string>
-  <string name="custom_offers_empty_cta_message">T_Voir nos autres promotions</string>
+    <plurals name="custom_offers_days_remaining">
+        <item quantity="one">T_%d jour restant</item>
+        <item quantity="other">T_%d jours restant</item>
+    </plurals>
+    <string name="custom_offers_offers_remaining">T_Offre valable %d fois</string>
+    <plurals name="custom_offers_products_offers">
+        <item quantity="one">T_Voir le produit</item>
+        <item quantity="other">T_Voir les %d produits</item>
+    </plurals>
+    <string name="custom_offers_discount_value_percentage">T_%s\%%</string>
+    <string name="custom_offers_discount_value_currency">T_%s</string>
+    <string name="custom_offers_discount_type_immediate">T_de remise immédiate</string>
+    <string name="custom_offers_discount_type_loyalty">T_en avantage carte</string>
+    <string name="custom_offers_discount_type_package">T_sur le %dè acheté</string>
+    <string name="custom_offers_empty_title">T_Patience, vos avantages\nseront bientôt disponibles !</string>
+    <string name="custom_offers_empty_message">T_Pensez à revenir régulièrement pour faire le plein de nouvelles offres.</string>
+    <string name="custom_offers_empty_cta_message">T_Voir nos autres promotions</string>
 
-  <string name="loyalty_state_waiting_association_title">A associação do seu cartão está em curso</string>
+    <string name="loyalty_state_waiting_association_title">A associação do seu cartão está em curso</string>
     <string name="loyalty_state_waiting_association_message">Estamos a associar o seu cartão de fidelidade à conta Intermarché. Esta operação pode levar alguns minutos.</string>
 
     <string name="loyalty_exceed_error_dialog_message">O montante do saldo creditado no seu cartão de fidelidade não parece estar atualizado. Introduza novamente o montante do saldo que pretende utilizar.</string>
@@ -643,6 +644,7 @@
     <string name="order_details_cancel_button">T_Annuler la commande</string>
     <string name="order_details_mkp_cancel_button">T_Annuler la commande</string>
     <string name="order_details_cancellation_failed">Não foi possível cancelar a sua encomenda</string>
+    <string name="order_details_invoice_open_pdf_failed">T_Impossible d\'ouvrir le fichier. Pour visualiser votre facture, installez une application de lecture PDF.</string>
     <string name="order_details_non_cancelable_msg">Já estamos a preparar a sua encomenda. Já não a pode cancelar.</string>
     <string name="order_details_non_cancelable_title">@string/reminder</string>
     <string name="order_details_see_cart">Ver o carrinho</string>
@@ -1321,8 +1323,8 @@
 
     <string name="account_address_edit_building">Edifício, residência, imóvel</string>
     <string name="account_address_edit_city">Cidade</string>
-  <string name="account_address_edit_comment">T_Commentaire au livreur</string>
-  <string name="account_address_edit_comment_legacy">Comentário para a transportadora</string>
+    <string name="account_address_edit_comment">T_Commentaire au livreur</string>
+    <string name="account_address_edit_comment_legacy">Comentário para a transportadora</string>
 
     <string name="account_address_edit_comment_error_message">O comentário não pode ultrapassar os 256 carateres</string>
     <string name="account_address_edit_country">País</string>
@@ -1341,10 +1343,10 @@
     <string name="account_address_edit_zipcode">Código postal</string>
     <string name="account_address_edit_full_address">T_Adresse complète</string>
     <string name="account_address_edit_postcode">T_Code postal</string>
-  <string name="account_address_edit_no_address">T_Je ne trouve pas mon adresse …</string>
+    <string name="account_address_edit_no_address">T_Je ne trouve pas mon adresse …</string>
 
 
-  <string name="account_addresses_no_delivery_address_title">Ainda não tem morada de entrega</string>
+    <string name="account_addresses_no_delivery_address_title">Ainda não tem morada de entrega</string>
     <string name="account_addresses_no_delivery_address_desc">Guarde a sua morada para avançar mais rapidamente após a sua primeira encomenda.</string>
     <string name="account_addresses_no_delivery_add_address">Adicionar uma morada de entrega</string>
     <string name="account_addresses_billing_address">Morada de faturação</string>
@@ -1419,7 +1421,7 @@
     <string name="account_address_edit_need_rectification">T_Cette adresse a besoin de précisions. Cliquez dessus pour la vérifier.</string>
     <string name="account_address_edit_supplement">T_Complément d\'adresse</string>
 
-  <string name="account_credentials_password_title">Alterar a minha palavra-passe</string>
+    <string name="account_credentials_password_title">Alterar a minha palavra-passe</string>
     <string name="account_credentials_password_success">Boa, a alteração da sua palavra-passe foi registada com sucesso.</string>
     <string name="account_credentials_password_fail">Lamentamos, mas não foi possível atualizar a sua palavra-passe.</string>
     <string name="account_credentials_password_current">Palavra-passe atual</string>

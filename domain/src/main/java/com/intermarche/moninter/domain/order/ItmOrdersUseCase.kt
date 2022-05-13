@@ -8,6 +8,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.functions.BiFunction
+import java.io.InputStream
 
 class ItmOrdersUseCase(
     private val userProfile: UserProfile,
@@ -97,6 +98,9 @@ class ItmOrdersUseCase(
             )
         } ?: Completable.error(NoAccountFound())
     }
+
+    suspend fun downloadInvoice(invoiceUrl: String): Result<InputStream> =
+        ordersPlacedRepository.downloadInvoice(invoiceUrl)
 
     private fun getAccountId() = Single.fromCallable {
         val accountId = userProfile.getAuthProfile()?.accountId

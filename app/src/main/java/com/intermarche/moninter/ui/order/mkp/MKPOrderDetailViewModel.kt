@@ -31,7 +31,7 @@ import com.intermarche.moninter.domain.product.Seller
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.ObservableString
-import com.intermarche.moninter.ui.order.mkp.local.LocalStorageDelegate
+import com.intermarche.moninter.ui.order.local.LocalStorageDelegate
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.DateFormatter
@@ -75,7 +75,7 @@ class MKPOrderDetailViewModel(
     userSession: UserSession,
     override val tagContext: TagContext,
     val order: OrderPlacedV2Created,
-    private val orderPlacedPagUseCase: OrderPlacedPageUseCase,
+    private val orderPlacedPageUseCase: OrderPlacedPageUseCase,
     private val localStorageDelegate: LocalStorageDelegate,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
@@ -100,7 +100,7 @@ class MKPOrderDetailViewModel(
             )
         }
 
-        disposablesMkpOrderDetails += orderPlacedPagUseCase.getOrderMkpDetails(
+        disposablesMkpOrderDetails += orderPlacedPageUseCase.getOrderMkpDetails(
             order.id,
             resources.getString(R.string.days)
         )
@@ -197,7 +197,7 @@ class MKPOrderDetailViewModel(
     fun cancelMkpOrder() {
         isCancelOrderInProgress.set(true)
         viewModelScope.launch(backgroundDispatcher) {
-            orderPlacedPagUseCase.cancelMkpOrder(order).onSuccess {
+            orderPlacedPageUseCase.cancelMkpOrder(order).onSuccess {
                 _onEvent.postValue(TypeEventMKPOrderDetail.CancelMkpOrderSuccess)
             }.onFailure {
                 _onEvent.postValue(TypeEventMKPOrderDetail.CancelMkpOrderFail)
@@ -216,12 +216,12 @@ class MKPOrderDetailViewModel(
             order.invoices.maxByOrNull {
                 it.uploadDate
             }?.let { invoice ->
-                val response = orderPlacedPagUseCase.downloadInvoice(
+                val response = orderPlacedPageUseCase.downloadInvoice(
                     orderId = order.id,
                     invoiceId = invoice.id
                 )
                 response.mapCatching { input ->
-                    localStorageDelegate.saveInvoiceFile(invoice, input)
+                    localStorageDelegate.saveInvoiceFile(invoice.filename, input)
                 }.onSuccess {
                     lastInvoiceUri = it
                     _onEvent.postValue(TypeEventMKPOrderDetail.ShareInvoiceFile(it))

@@ -23,6 +23,8 @@ interface OrdersPlacedRepository {
 
     fun cancelOrder(accountId: String, orderNumber: String): Completable
 
+    suspend fun downloadInvoice(invoiceUrl: String): Result<InputStream>
+
     suspend fun getItmOrderDetail(
         orderId: String,
         accountId: String,

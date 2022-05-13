@@ -2,12 +2,14 @@ package com.intermarche.moninter.ui.order.itm
 
 import android.app.Activity
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
 import android.widget.ProgressBar
 import androidx.compose.ui.platform.ComposeView
+import androidx.core.view.isVisible
+import androidx.lifecycle.lifecycleScope
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.HISTORIC
@@ -20,21 +22,23 @@ import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.addEventToCalendar
 import com.intermarche.moninter.utils.android.toHtmlSpanned
+import com.intermarche.moninter.utils.displayPdfFileOrShowError
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.isLandscape
-import com.intermarche.moninter.utils.openPdfFile
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
@@ -67,6 +71,9 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
     private var orderId: String? = null
     private val loader: ProgressBar by lazy { findViewById(R.id.order_detail_loader) }
     private val emptyState: ComposeView by lazy { findViewById(R.id.order_detail_empty_state) }
+    private val loadingInvoiceView: View by lazy {
+        findViewById(R.id.order_detail_invoice_loading_view)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -132,6 +139,32 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
                     "${this::class.java.simpleName}.isEcommerceAvailable()"
                 )
             })
+
+        initDownloadView()
+    }
+
+    private fun initDownloadView() {
+        lifecycleScope.launchWhenResumed {
+            launch {
+                viewModel.loadingInvoiceState.collect {
+                    loadingInvoiceView.isVisible = it
+                }
+            }
+            launch {
+                viewModel.event.collect {
+                    when (it) {
+                        OrderDetailEventType.DownloadInvoiceError -> displaySnackbar(
+                            R.string.error_ws,
+                            R.string.ok,
+                            Snackbar.LENGTH_LONG,
+                            SnackbarType.ERROR
+                        ) { it.dismiss() }
+                        is OrderDetailEventType.ShareInvoiceFile ->
+                            displayPdfFileOrShowError(it.uri)
+                    }
+                }
+            }
+        }
     }
 
     override fun onResume() {
@@ -190,7 +223,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
         R.id.itm_order_detail_menu_download_invoices -> {
             viewManager.orderPlaced?.invoiceUrl?.let {
                 tagManager.tagOrderHistoryMoreMenuActionClicked(MoreMenuAction.DownloadInvoice)
-                openPdfFile(Uri.parse(it))
+                viewModel.downloadInvoice(it, orderId)
             }
             true
         }

@@ -50,7 +50,9 @@ import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.PublishSubject
 import java.text.SimpleDateFormat
 import java.util.Calendar
+import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.ConcurrentMap
 import java.util.concurrent.atomic.AtomicReference
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
@@ -70,7 +72,8 @@ class LocalShoppingCartRepository(
     private val compositeDisposable = CompositeDisposable()
 
     // <SellerId, Map<itemId, produit>>
-    private val cart: MutableMap<String, MutableMap<String, Item>> = ConcurrentHashMap()
+    private val cart: ConcurrentMap<String, MutableMap<String, Item>> =
+        ConcurrentHashMap()
 
     private val onChange = PublishSubject.create<Optional<SynchronizedItems>>()
     private var lastStateOfUser = isUserConnectedInit
@@ -443,7 +446,13 @@ class LocalShoppingCartRepository(
                 Timber.e(it)
             })
 
-        Item(product, units + currentCartItemQuantity, currentSubstitution, false, comment = currentComment).let {
+        Item(
+            product,
+            units + currentCartItemQuantity,
+            currentSubstitution,
+            false,
+            comment = currentComment
+        ).let {
             it.product.itemId?.let { itemId ->
                 cart.putElement(ITM_SELLER_ID, itemId, it.copy(seller = itmSeller))
             }
@@ -519,7 +528,15 @@ class LocalShoppingCartRepository(
             }
         }
 
-        Item(product, quantityDiff + currentCartItemQuantity, false, false, comment = "", offerId = offerId, price = price).let {
+        Item(
+            product,
+            quantityDiff + currentCartItemQuantity,
+            false,
+            false,
+            comment = "",
+            offerId = offerId,
+            price = price
+        ).let {
             chosenOffer?.seller?.id?.takeUnless { chosenOffer.itemId.isNullOrBlank() }
                 ?.let { sellerId ->
                     cart.putElement(
@@ -663,10 +680,17 @@ class LocalShoppingCartRepository(
     }
 
     override fun delete(productId: String, offerId: String?, onSuccess: (() -> Unit)?) {
-        val currentItem = getItemsWithCartType(ALL).firstOrNull { it.product.getIdProduct(offerId) == productId }
+        val currentItem =
+            getItemsWithCartType(ALL).firstOrNull { it.product.getIdProduct(offerId) == productId }
         currentItem?.let { item ->
             offerId?.let {
-                addMkpProductToCart(item.product, quantityDiff = -item.quantityIncrementCount, offerId = offerId, onSuccess = onSuccess, isUserConnected = isUserConnectedInit)
+                addMkpProductToCart(
+                    item.product,
+                    quantityDiff = -item.quantityIncrementCount,
+                    offerId = offerId,
+                    onSuccess = onSuccess,
+                    isUserConnected = isUserConnectedInit
+                )
             } ?: addProductToCart(item.product, -item.quantityIncrementCount, onSuccess)
         }
     }
@@ -954,9 +978,9 @@ private fun DaoCartEventType.toDao(): CartEventType = when (this) {
 
 private fun Product.toCatalogType() = if (isMarketPlace) CatalogType.MKP else CatalogType.PDV
 
-fun <A, B, C> MutableMap<A, MutableMap<B, C>>.putElement(key1: A, key2: B, element: C) {
+fun <A, B, C> ConcurrentMap<A, MutableMap<B, C>>.putElement(key1: A, key2: B, element: C) {
     if (!this.containsKey(key1)) {
-        this[key1] = mutableMapOf(key2 to element)
+        this[key1] = Collections.synchronizedMap(mutableMapOf(key2 to element))
     } else this[key1]?.set(key2, element)
 }
 

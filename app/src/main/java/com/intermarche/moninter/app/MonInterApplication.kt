@@ -116,7 +116,7 @@ class MonInterApplication : BuildTypeApplication() {
     val injector by unsafeLazy { DaggerComponentInjector(this) }
     lateinit var placesClient: PlacesClient
 
-    private lateinit var appInitializer: AppInitializer
+    private val appInitializer: AppInitializer by lazy { AppInitializer() }
     private val lifecycleInterceptor = LifeCycleInterceptor()
 
     var isUsabillaInitialized: Boolean = false
@@ -160,11 +160,11 @@ class MonInterApplication : BuildTypeApplication() {
             Batch.getBroadcastPermissionName(this), null
         )
         cacheFlutterEngine()
+        initDidomi()
     }
 
-    fun initApp() {
-        appInitializer = AppInitializer()
-        if (FeatureFlippingConfig.isDidomiEnabled()) {
+    private fun initDidomi() {
+        if (FeatureFlippingConfig.isDidomiEnabled() && !Didomi.getInstance().isInitialized) {
             val didomi = Didomi.getInstance()
             kotlin.runCatching {
                 val didomiParams = DidomiInitializeParameters(
@@ -187,6 +187,10 @@ class MonInterApplication : BuildTypeApplication() {
         } else {
             enableVendorsInCaseDidomiOff()
         }
+    }
+
+    fun initApp() {
+        appInitializer.initApp()
     }
 
     private fun initBatch() {
@@ -343,12 +347,18 @@ class MonInterApplication : BuildTypeApplication() {
         @Inject
         lateinit var remoteConfigContract: RemoteConfigContract
 
-        var adjustInitialized = false
+        private var isAppInitialized = false
+        private var adjustInitialized = false
         private val startAppWorkers = mutableListOf<StartAppWorker>()
 
         init {
             injector.appComponent().inject(this)
+        }
 
+        fun initApp() {
+            if (isAppInitialized) {
+                return
+            }
             startAppWorkers.apply {
                 add(productCategoryRefreshStrategy)
                 add(tagTasks)
@@ -374,8 +384,8 @@ class MonInterApplication : BuildTypeApplication() {
                 )
                 Usabilla.debugEnabled = BuildConfig.DEBUG
             }
-
             ABTest.init(remoteConfigContract, GlobalScope)
+            isAppInitialized = true
         }
 
         @Suppress("ConstantConditionIf")

@@ -88,6 +88,7 @@ abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: 
     override fun onCreate(savedInstanceState: Bundle?) {
         Messaging.setDoNotDisturbEnabled(true)
         injector.appComponent().inject(this)
+        shouldShowDidomi = false
         super.onCreate(savedInstanceState)
         uniqueIdGenerator.getAdvertisingId()
             .subscribeOn(ItmSchedulers.io())
@@ -106,7 +107,6 @@ abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: 
             return
         }
         monInterApplication.initApp()
-        shouldShowDidomi = true
         viewModel.deepLink?.let {
             val uriMapper = UriToIntentMapper(
                 this,

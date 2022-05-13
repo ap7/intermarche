@@ -172,7 +172,6 @@ abstract class BaseActivity(
     companion object {
         private const val SPLASH_DELAY: Long = 2
         const val USABILLA_FRAME_TAG = "usabilla_frame_tag"
-        var shouldShowDidomi: Boolean = false
         private val INTER_MARCHE_MESSENGER = Uri.parse("https://m.me/366230539391")
         private var wasBlockedStatusDialogDisplayed: Boolean = false
     }
@@ -182,6 +181,8 @@ abstract class BaseActivity(
     var isCheckVersionServiceEmitting: Boolean = false
 
     var dialog: Dialog? = null
+
+    var shouldShowDidomi: Boolean = true
 
     open fun shouldLockOrientation(): Boolean = true
 
@@ -295,9 +296,10 @@ abstract class BaseActivity(
         sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
         if (shouldLockOrientation()) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         if (layoutId > 0) setContentView(layoutId)
-        if (shouldShowDidomi && FeatureFlippingConfig.isDidomiEnabled()) {
+        if (shouldShowDidomi && FeatureFlippingConfig.isDidomiEnabled() &&
+            Didomi.getInstance().shouldConsentBeCollected()
+        ) {
             Didomi.getInstance().setupUI(this)
-            shouldShowDidomi = false
         }
         manageOnAddToCartAdditionalEvents()
     }

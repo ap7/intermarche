@@ -70,7 +70,8 @@ class NotificationsViewModel(
     fun initialize() {
         initOptOuts()
         refresh()
-        form.onUpdateListener = ::onDataChangedFromUI
+        form.onUpdateListener = ::onUserOptinsChangedFromUI
+        form.onNewsletterUpdateListener = ::onUserNewsLettersChangedFromUI
     }
 
     private fun initOptOuts() {
@@ -79,7 +80,7 @@ class NotificationsViewModel(
                 R.string.preferences_form_communication_optout_checkbox_text,
                 R.string.preferences_form_communication_optout_description,
                 onCheckedChanged = {
-                    onDataChangedFromUI()
+                    onUserOptinsChangedFromUI()
                 }
             )
         )
@@ -88,7 +89,7 @@ class NotificationsViewModel(
                 R.string.preferences_form_navigation_optout_checkbox_text,
                 R.string.preferences_form_navigation_optout_description,
                 onCheckedChanged = {
-                    onDataChangedFromUI()
+                    onUserOptinsChangedFromUI()
                 }
             )
         )
@@ -97,7 +98,7 @@ class NotificationsViewModel(
                 R.string.preferences_form_pub_optout_checkbox_text,
                 R.string.preferences_form_pub_optout_description,
                 onCheckedChanged = {
-                    onDataChangedFromUI()
+                    onUserOptinsChangedFromUI()
                 }
             )
         )
@@ -169,59 +170,69 @@ class NotificationsViewModel(
         }
     }
 
-    private fun onDataChangedFromUI() {
+    private fun onUserOptinsChangedFromUI() {
         compositeDisposable += updateOptInsUseCase
-            .set(
-                OptinStatus(
-                    accountOptins = Optins(
-                        email = form.optinEmail,
-                        mail = form.optinMail,
-                        sms = form.optinSms,
-                        shareDetails = form.optinShareDetails,
-                        groupement = form.optinGroupement,
-                        smsPartner = form.optinPartnerSms,
-                        emailPartner = form.optinPartnerEmail,
-                        emailItm = form.optinEmail,
-                        smsItm = form.optinSms
-                    ),
-                    accountOptOuts = OptOuts(
-                        communications = optOutCommunicationsModel.get()?.isChecked?.get()
-                            .inverseValue(),
-                        navigation = optOutNavigationModel.get()?.isChecked?.get().inverseValue(),
-                        cibling = optOutPubModel.get()?.isChecked?.get().inverseValue()
-                    ),
-                    newsletterOptions = NewsletterOptions(
-                        driveInfo = form.optinDriveInfo?.let {
-                            NewsletterOption(
-                                form.optinDriveInfoTitle
-                                    ?: "",
-                                form.optinDriveInfo ?: false
-                            )
-                        },
-                        promo = NewsletterOption(
-                            form.optinPromoTitle ?: "",
-                            form.optinPromo
-                                ?: false
-                        ),
-                        fid = NewsletterOption(
-                            form.optinFidTitle ?: "",
-                            form.optinFid
-                                ?: false
-                        ),
-                        storeNews = NewsletterOption(
-                            form.optinStoreNewsTitle ?: "",
-                            form.optinStoreNews
-                                ?: false
-                        )
-                    )
-                )
-            )
+            .updateUserOptins(prepareUserOptinsStatus())
             .doOnSubscribe { isLoading.set(true) }
             .doFinally { isLoading.set(false) }
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe(::onWriteSuccess, ::onError)
     }
+
+    private fun onUserNewsLettersChangedFromUI() {
+        compositeDisposable += updateOptInsUseCase
+            .updateUserNewsLetters(prepareUserOptinsStatus())
+            .doOnSubscribe { isLoading.set(true) }
+            .doFinally { isLoading.set(false) }
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe(::onWriteSuccess, ::onError)
+    }
+
+    private fun prepareUserOptinsStatus() = OptinStatus(
+        accountOptins = Optins(
+            email = form.optinEmail,
+            mail = form.optinMail,
+            sms = form.optinSms,
+            shareDetails = form.optinShareDetails,
+            groupement = form.optinGroupement,
+            smsPartner = form.optinPartnerSms,
+            emailPartner = form.optinPartnerEmail,
+            emailItm = form.optinEmail,
+            smsItm = form.optinSms
+        ),
+        accountOptOuts = OptOuts(
+            communications = optOutCommunicationsModel.get()?.isChecked?.get()
+                .inverseValue(),
+            navigation = optOutNavigationModel.get()?.isChecked?.get().inverseValue(),
+            cibling = optOutPubModel.get()?.isChecked?.get().inverseValue()
+        ),
+        newsletterOptions = NewsletterOptions(
+            driveInfo = form.optinDriveInfo?.let {
+                NewsletterOption(
+                    form.optinDriveInfoTitle
+                        ?: "",
+                    form.optinDriveInfo ?: false
+                )
+            },
+            promo = NewsletterOption(
+                form.optinPromoTitle ?: "",
+                form.optinPromo
+                    ?: false
+            ),
+            fid = NewsletterOption(
+                form.optinFidTitle ?: "",
+                form.optinFid
+                    ?: false
+            ),
+            storeNews = NewsletterOption(
+                form.optinStoreNewsTitle ?: "",
+                form.optinStoreNews
+                    ?: false
+            )
+        )
+    )
 
     private fun onWriteSuccess() {
         listener?.onUpdateSuccess()
@@ -264,6 +275,7 @@ class NotificationsFormModel(private val notificationManager: MobileNotification
     BaseObservable() {
 
     var onUpdateListener: (() -> Unit)? = null
+    var onNewsletterUpdateListener: (() -> Unit)? = null
 
     var mobileNotifications: Boolean
         @Bindable
@@ -279,34 +291,34 @@ class NotificationsFormModel(private val notificationManager: MobileNotification
         }
 
     @get:Bindable
-    var optinMail: Boolean? by bindable(null, BR.optinMail, ::onChange)
+    var optinMail: Boolean? by bindable(null, BR.optinMail, ::onOptinsChange)
 
     @get:Bindable
-    var optinSms: Boolean? by bindable(null, BR.optinSms, ::onChange)
+    var optinSms: Boolean? by bindable(null, BR.optinSms, ::onOptinsChange)
 
     @get:Bindable
-    var optinEmail: Boolean? by bindable(null, BR.optinEmail, ::onChange)
+    var optinEmail: Boolean? by bindable(null, BR.optinEmail, ::onOptinsChange)
 
     @get:Bindable
-    var optinDriveInfo: Boolean? by bindable(null, BR.optinDriveInfo, ::onChange)
+    var optinDriveInfo: Boolean? by bindable(null, BR.optinDriveInfo, ::onNewsLetterChange)
 
     @get:Bindable
-    var optinFid: Boolean? by bindable(null, BR.optinFid, ::onChange)
+    var optinFid: Boolean? by bindable(null, BR.optinFid, ::onNewsLetterChange)
 
     @get:Bindable
-    var optinPromo: Boolean? by bindable(null, BR.optinPromo, ::onChange)
+    var optinPromo: Boolean? by bindable(null, BR.optinPromo, ::onNewsLetterChange)
 
     @get:Bindable
-    var optinShareDetails: Boolean? by bindable(null, BR.optinShareDetails, ::onChange)
+    var optinShareDetails: Boolean? by bindable(null, BR.optinShareDetails, ::onOptinsChange)
 
     @get:Bindable
-    var optinGroupement: Boolean? by bindable(null, BR.optinGroupement, ::onChange)
+    var optinGroupement: Boolean? by bindable(null, BR.optinGroupement, ::onOptinsChange)
 
     @get:Bindable
-    var optinPartnerSms: Boolean? by bindable(null, BR.optinPartnerSms, ::onChange)
+    var optinPartnerSms: Boolean? by bindable(null, BR.optinPartnerSms, ::onOptinsChange)
 
     @get:Bindable
-    var optinPartnerEmail: Boolean? by bindable(null, BR.optinPartnerEmail, ::onChange)
+    var optinPartnerEmail: Boolean? by bindable(null, BR.optinPartnerEmail, ::onOptinsChange)
 
     @get:Bindable
     var optinFidTitle: String by bindable("", BR.optinFidTitle)
@@ -321,7 +333,7 @@ class NotificationsFormModel(private val notificationManager: MobileNotification
     var optinStoreNewsTitle: String by bindable("", BR.optinStoreNewsTitle)
 
     @get:Bindable
-    var optinStoreNews: Boolean? by bindable(null, BR.optinStoreNews, ::onChange)
+    var optinStoreNews: Boolean? by bindable(null, BR.optinStoreNews, ::onNewsLetterChange)
 
     private val isWriting = AtomicBoolean(false)
 
@@ -335,9 +347,15 @@ class NotificationsFormModel(private val notificationManager: MobileNotification
         notifyChange()
     }
 
-    private fun onChange(unused: Boolean?) {
+    private fun onOptinsChange(unused: Boolean?) {
         if (!isWriting.get()) {
             onUpdateListener?.invoke()
+        }
+    }
+
+    private fun onNewsLetterChange(unused: Boolean?) {
+        if (!isWriting.get()) {
+            onNewsletterUpdateListener?.invoke()
         }
     }
 }

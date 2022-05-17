@@ -59,7 +59,7 @@ class UpdateOptInsUseCaseTest {
         given(onlinePreferences.getAccount()).willReturn(account)
 
         // When
-        val test = useCase.set(OptinStatus(optins, optOuts, newsletterOptions)).test()
+        val test = useCase.updateUserOptins(OptinStatus(optins, optOuts, newsletterOptions)).test()
 
         // Then
         test.assertComplete()
@@ -101,7 +101,8 @@ class UpdateOptInsUseCaseTest {
         given(accountService.updateAccount(any(), any())).willReturn(Completable.complete())
 
         // When
-        val test = useCase.set(OptinStatus(toUpdate, optOuts, newsletterOptions)).test()
+        val test =
+            useCase.updateUserOptins(OptinStatus(toUpdate, optOuts, newsletterOptions)).test()
 
         // Then
         test.assertComplete()
@@ -137,11 +138,12 @@ class UpdateOptInsUseCaseTest {
         val newsletterOptions =
             NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher, storeNews = null)
         val optOuts = OptOuts()
-        given(onlinePreferences.getAccount()).willReturn(account)
-        given(newsletterService.updateNewsletterIfNecessary(any())).willReturn(Completable.complete())
+        given(newsletterService.updateNewsletterIfNecessary(any()))
+            .willReturn(Completable.complete())
 
         // When
-        val test = useCase.set(OptinStatus(optins, optOuts, newsletterOptions)).test()
+        val test = useCase.updateUserNewsLetters(OptinStatus(optins, optOuts, newsletterOptions))
+            .test()
 
         // Then
         test.assertComplete()
@@ -170,7 +172,7 @@ class UpdateOptInsUseCaseTest {
         val newsletterOptions = NewsletterOptions(null, null, null, null)
 
         // When
-        val test = useCase.set(OptinStatus(optins, optOuts, newsletterOptions)).test()
+        val test = useCase.updateUserOptins(OptinStatus(optins, optOuts, newsletterOptions)).test()
 
         // Then
         test.assertError(NoMobilePhoneNumberException::class.java)

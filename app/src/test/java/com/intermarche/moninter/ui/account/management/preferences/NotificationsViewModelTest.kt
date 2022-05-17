@@ -116,7 +116,7 @@ class NotificationsViewModelTest {
                 )
             )
         )
-        given(updateUseCase.set(any())).willReturn(Completable.complete())
+        given(updateUseCase.updateUserOptins(any())).willReturn(Completable.complete())
 
         // When
         viewModel.initialize()
@@ -124,7 +124,7 @@ class NotificationsViewModelTest {
         viewModel.form.optinShareDetails = false
 
         // Then
-        verify(updateUseCase, once()).set(argThat { it.accountOptins.shareDetails == false })
+        verify(updateUseCase, once()).updateUserOptins(argThat { it.accountOptins.shareDetails == false })
         assertThat(viewModel.isLoading.get()).isFalse()
     }
 
@@ -155,7 +155,7 @@ class NotificationsViewModelTest {
                 )
             )
         )
-        given(updateUseCase.set(any())).willReturn(Completable.create { /* Infinite loading */ })
+        given(updateUseCase.updateUserOptins(any())).willReturn(Completable.create { /* Infinite loading */ })
 
         // When
         viewModel.initialize()
@@ -190,7 +190,7 @@ class NotificationsViewModelTest {
                 )
             )
         )
-        given(updateUseCase.set(any())).willReturn(Completable.error(NoMobilePhoneNumberException()))
+        given(updateUseCase.updateUserOptins(any())).willReturn(Completable.error(NoMobilePhoneNumberException()))
 
         // When
         viewModel.initialize()

@@ -82,7 +82,8 @@ class UpdateOptInsUseCase(
     private val onlinePreferences: OnlinePreferences
 ) {
 
-    fun set(status: OptinStatus): Completable {
+    @Suppress("ReturnCount")
+    fun updateUserOptins(status: OptinStatus): Completable {
         val account = onlinePreferences.getAccount()
             ?: return Completable.error(IllegalStateException("An account should exist at that point !"))
 
@@ -90,45 +91,46 @@ class UpdateOptInsUseCase(
             return Completable.error(NoMobilePhoneNumberException())
         }
 
-        val accountCompletable =
-            if (status.accountOptins != account.optins || status.accountOptOuts != account.optOuts) {
-                val authProfile = onlinePreferences.getAuthProfile()
-                    ?: return Completable.error(IllegalStateException("Auth Profile should exist at that point !"))
-
-                accountService.updateAccount(
-                    authProfile.accountId,
-                    AccountRequestBuilder.createAccountRequest {
-                        optins {
-                            email = status.accountOptins.email
-                            mail = status.accountOptins.mail
-                            shareDetails = status.accountOptins.shareDetails
-                            sms = status.accountOptins.sms
-                            groupement = status.accountOptins.groupement
-                            emailPartner = status.accountOptins.emailPartner
-                            smsPartner = status.accountOptins.smsPartner
-                            emailItm = status.accountOptins.emailItm
-                            smsItm = status.accountOptins.smsItm
-                        }
-                        optouts {
-                            communication = status.accountOptOuts.communications
-                            navigation = status.accountOptOuts.navigation
-                            cibling = status.accountOptOuts.cibling
-                        }
-                    }
+        return if (status.accountOptins != account.optins ||
+            status.accountOptOuts != account.optOuts
+        ) {
+            val authProfile = onlinePreferences.getAuthProfile()
+                ?: return Completable.error(
+                    IllegalStateException("Auth Profile should exist at that point !")
                 )
-            } else {
-                Completable.complete()
-            }
 
-        val newsletterCompletable = if (status.accountOptins.email == true) {
+            accountService.updateAccount(
+                authProfile.accountId,
+                AccountRequestBuilder.createAccountRequest {
+                    optins {
+                        email = status.accountOptins.email
+                        mail = status.accountOptins.mail
+                        shareDetails = status.accountOptins.shareDetails
+                        sms = status.accountOptins.sms
+                        groupement = status.accountOptins.groupement
+                        emailPartner = status.accountOptins.emailPartner
+                        smsPartner = status.accountOptins.smsPartner
+                        emailItm = status.accountOptins.emailItm
+                        smsItm = status.accountOptins.smsItm
+                    }
+                    optouts {
+                        communication = status.accountOptOuts.communications
+                        navigation = status.accountOptOuts.navigation
+                        cibling = status.accountOptOuts.cibling
+                    }
+                }
+            )
+        } else {
+            Completable.complete()
+        }
+    }
+
+    fun updateUserNewsLetters(status: OptinStatus): Completable =
+        if (status.accountOptins.email == true) {
             newsletterService.updateNewsletterIfNecessary(status.newsletterOptions)
         } else {
             Completable.complete()
         }
-
-        return accountCompletable
-            .andThen(newsletterCompletable)
-    }
 
     private fun hasSmsIssue(status: OptinStatus, account: Account): Boolean = when {
         status.accountOptins.sms == account.optins?.sms -> false // SMS optin did not move => another channel missed the rule

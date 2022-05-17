@@ -12,7 +12,6 @@ import com.intermarche.moninter.domain.home.KeyHomeItems.GALLERIES
 import com.intermarche.moninter.domain.home.KeyHomeItems.GAS_PRICES
 import com.intermarche.moninter.domain.home.KeyHomeItems.LOYALTY
 import com.intermarche.moninter.domain.home.KeyHomeItems.PROMO_SHOPS
-import com.intermarche.moninter.domain.home.KeyHomeItems.RAYONS
 import com.intermarche.moninter.domain.home.KeyHomeItems.SHOPANIMATION
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
@@ -45,7 +44,6 @@ class HomeCustomisationViewModel(private val localPreferences: LocalPreferences)
 
     private fun getHomeCustomisationTitleItem(itemKey: KeyHomeItems): Int {
         return when (itemKey) {
-            RAYONS -> R.string.home_univers_title
             PROMO_SHOPS -> R.string.home_promo_shops_title
             GALLERIES -> R.string.home_gallerys_title
             SHOPANIMATION -> R.string.shop_animation_title

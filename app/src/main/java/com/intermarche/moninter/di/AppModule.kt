@@ -94,7 +94,6 @@ import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.marketplace.MkpSellerContactUseCases
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
-import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.GetUniversesWithPromoShopUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
@@ -206,7 +205,6 @@ import com.intermarche.moninter.ui.favourite.ocr.OCRViewModelFactory
 import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewModelFactory
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModelFactory
-import com.intermarche.moninter.ui.home.v2.HomeUniversesViewModel
 import com.intermarche.moninter.ui.mkpSellerInfo.MkpSellerEvaluationListViewModelFactoryBuilder
 import com.intermarche.moninter.ui.mkpSellerInfo.MkpSellerInfoViewModelFactory
 import com.intermarche.moninter.ui.mobileLanding.MobileLandingViewModelFactory
@@ -598,14 +596,6 @@ class AppModule(private val application: Application) {
             storesManager,
             localPreferences
         )
-    }
-
-    @Provides
-    fun provideHomeUniversesViewModelFactory(
-        usecase: GetUniversesUseCase,
-        getDynamicUiUseCase: GetDynamicUiUseCase
-    ): HomeUniversesViewModel {
-        return HomeUniversesViewModel(usecase, getDynamicUiUseCase)
     }
 
     @Provides
@@ -1528,7 +1518,6 @@ class AppModule(private val application: Application) {
         incidentsUseCase: IncidentsUseCase,
         productSearchRepository: ProductSearchRepository,
         tagManager: TagManager,
-        getUniversesUseCase: GetUniversesUseCase,
         retailMediaUseCase: RetailMediaUseCase
     ): HomeViewModel {
         return HomeViewModel(
@@ -1559,7 +1548,6 @@ class AppModule(private val application: Application) {
             incidentsUseCase = incidentsUseCase,
             productSearchRepository = productSearchRepository,
             tagManager = tagManager,
-            getUniversesUseCase = getUniversesUseCase,
             retailMediaUseCase = retailMediaUseCase,
         )
     }

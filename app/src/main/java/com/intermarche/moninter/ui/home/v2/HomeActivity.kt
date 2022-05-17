@@ -32,8 +32,6 @@ import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.ShortcutFactory
-import com.intermarche.moninter.system.event.EmptyEventObserver
-import com.intermarche.moninter.system.event.EventObserver
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.LuckyCartBannerCompose
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
@@ -46,7 +44,6 @@ import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
-import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.goToScanActivity
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
@@ -58,7 +55,6 @@ import com.intermarche.moninter.ui.prospectus.prosprectusList.ProspectusListActi
 import com.intermarche.moninter.ui.quickShopping.QuickShoppingActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
-import com.intermarche.moninter.ui.shared.views.onUniversesClicked
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
@@ -80,7 +76,9 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.Calendar
 import javax.inject.Inject
-import kotlinx.android.synthetic.main.home_activity.*
+import kotlinx.android.synthetic.main.home_activity.btnConfigureHome
+import kotlinx.android.synthetic.main.home_activity.placeholderParallax
+import kotlinx.android.synthetic.main.home_activity.toolbarSearchContainer
 import timber.log.Timber
 
 @Suppress("TooManyFunctions")
@@ -231,20 +229,6 @@ class HomeActivity :
             tagManager.tagInteractionProspectusCardClick()
             startActivity(ProspectusListActivity.createIntent(this))
         }
-
-        viewModel.homeUniversesViewModel.actionGoToPromoGallery.observe(
-            this,
-            EmptyEventObserver {
-                goTo(GalleriesActivity.createIntent(this@HomeActivity, isFromUniverses = false))
-            }
-        )
-
-        viewModel.homeUniversesViewModel.actionGoToUniverse.observe(
-            this,
-            EventObserver {
-                onUniversesClicked(it)
-            }
-        )
 
         btnConfigureHome.setOnClickListener {
             goTo(Intent(this, HomeCustomisationActivity::class.java))

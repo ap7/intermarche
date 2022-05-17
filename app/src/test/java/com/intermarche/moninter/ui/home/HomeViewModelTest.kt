@@ -206,7 +206,6 @@ class HomeViewModelTest {
             remoteParamsUseCase = remoteParamsUseCase,
             incidentsUseCase = incidentsUseCase,
             tagManager = mock(),
-            getUniversesUseCase = mock(),
             productSearchRepository = mock(),
             retailMediaUseCase = mock()
         )

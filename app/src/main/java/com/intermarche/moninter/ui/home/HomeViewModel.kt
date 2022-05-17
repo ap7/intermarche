@@ -48,7 +48,6 @@ import com.intermarche.moninter.domain.order.OrderPlaced.Status.DELIVERED
 import com.intermarche.moninter.domain.order.OrderPlaced.Status.DENIED
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.remoteActions.RemoteActionUseCase
 import com.intermarche.moninter.domain.remoteActions.RemoteActions
@@ -90,7 +89,6 @@ import com.intermarche.moninter.ui.home.v2.HomePromoShopsViewModel
 import com.intermarche.moninter.ui.home.v2.HomeRemoteBannerViewModel
 import com.intermarche.moninter.ui.home.v2.HomeRemoteCardViewModel
 import com.intermarche.moninter.ui.home.v2.HomeRemoteContainer
-import com.intermarche.moninter.ui.home.v2.HomeUniversesViewModel
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.home.view.HomeGasPricesViewModel
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
@@ -145,7 +143,6 @@ class HomeViewModel(
     private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
     private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
     private val getUserVoucherInteractor: GetUserVouchersInteractor,
-    private val getUniversesUseCase: GetUniversesUseCase,
     userSession: UserSession,
     private val syncAccountInteractor: SyncAccountInteractor,
     private val androidResources: AndroidResources,
@@ -216,12 +213,7 @@ class HomeViewModel(
             onProspectusItemTitleClicked.pushEvent(Unit)
         })
     }
-    val homeUniversesViewModel by lazy {
-        HomeUniversesViewModel(
-            getUniverses = getUniversesUseCase,
-            getDynamicUiUseCase = getDynamicUiUseCase
-        )
-    }
+
     val homeGalleries by lazy {
         HomeGalleryViewModel()
     }
@@ -616,7 +608,7 @@ class HomeViewModel(
             val localViewItems = mutableListOf(
                 gasPricesViewModel,
                 homePromoShopsViewModel,
-                homeUniversesViewModel,
+
                 homeGalleries
             )
             if (!FeatureFlippingConfig.isFidHomeVisitComposeEnabled()) {
@@ -677,7 +669,6 @@ class HomeViewModel(
             }
             setHomeShopsAndGalleries(false)
             homeUniversesDisposable.clear()
-            homeUniversesDisposable += homeUniversesViewModel.setHomeUniverse()
             homeShopAnimationDisposable.clear()
             homeShopAnimationDisposable += observeHomeShopAnimations()
                 .subscribeOn(ItmSchedulers.io())

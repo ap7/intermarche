@@ -291,15 +291,18 @@ abstract class BaseActivity(
             }
         }
 
+    @Suppress("ComplexCondition")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
         if (shouldLockOrientation()) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         if (layoutId > 0) setContentView(layoutId)
-        if (shouldShowDidomi && FeatureFlippingConfig.isDidomiEnabled() &&
-            Didomi.getInstance().shouldConsentBeCollected()
+        val didomiInstance = Didomi.getInstance()
+        val isDidomiReady = didomiInstance.isInitialized && didomiInstance.isReady
+        if (shouldShowDidomi && FeatureFlippingConfig.isDidomiEnabled() && isDidomiReady &&
+            didomiInstance.shouldConsentBeCollected()
         ) {
-            Didomi.getInstance().setupUI(this)
+            didomiInstance.setupUI(this)
         }
         manageOnAddToCartAdditionalEvents()
     }

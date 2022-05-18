@@ -21,10 +21,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.StoreState
 import com.intermarche.moninter.core.computeState
@@ -38,10 +36,9 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.fullStoreName
-import com.intermarche.moninter.ui.designsystem.foundations.BodyText
-import com.intermarche.moninter.ui.designsystem.foundations.H4
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
-import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.organisms.MoreMenu
 import com.intermarche.moninter.ui.designsystem.utils.annotatedStringResource
 import com.intermarche.moninter.ui.designsystem.utils.getContentDescriptionForAutomation
@@ -87,8 +84,8 @@ fun NextTimeSlotView(
                             .fillMaxWidth()
                             .padding(start = 52.dp, end = 16.dp)
                     ) {
-                        H4(R.string.home_next_timeslot_error_title)
-                        BodyText(R.string.home_next_timeslot_error_message)
+                        TextContentMB(R.string.home_next_timeslot_error_title)
+                        TextContentMR(R.string.home_next_timeslot_error_message)
                     }
                 }
             }
@@ -137,13 +134,13 @@ private fun StoreStateRow(
                 val storeNameContentDesc = getContentDescriptionForAutomation(
                     id = R.string.home_store_name_content_desc
                 )
-                H4(
+                TextContentMB(
                     store.fullStoreName, maxLines = 2, overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.semantics {
                         contentDescription = storeNameContentDesc ?: store.fullStoreName
                     }
                 )
-                BodyText(storeOpenUntilText(store = store))
+                TextContentMR(storeOpenUntilText(store = store))
                 StoreNextExceptionalDate(store = store)
             }
         }
@@ -173,12 +170,12 @@ private fun NextDriveTimeSlotRow(driveTimeSlot: NextTimeSlot) {
                 .weight(1f)
                 .padding(end = 16.dp)
         ) {
-            H4(
+            TextContentMB(
                 R.string.home_next_timeslot,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            BodyText(
+            TextContentMR(
                 driveTimeSlot.timeSlot.start.format(
                     DateTimeFormatter.ofPattern(
                         stringResource(R.string.home_next_timeslot_date_format),
@@ -265,12 +262,12 @@ private fun NextLADTimeSlotRow(ladTimeSlot: NextTimeSlot) {
                 .weight(1f)
                 .padding(end = 16.dp)
         ) {
-            H4(
+            TextContentMB(
                 R.string.home_next_lad_timeslot,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            BodyText(
+            TextContentMR(
                 ladTimeSlot.timeSlot.start.format(
                     DateTimeFormatter.ofPattern(
                         stringResource(R.string.home_next_timeslot_date_format), countryLocale
@@ -315,12 +312,9 @@ private fun FreeDelivery(timeSlot: NextTimeSlot?, modifier: Modifier = Modifier)
                     R.string.home_store_free_delivery
             }
 
-            Text(
+            TextContentMR(
                 annotatedStringResource(res, threshold),
                 modifier = modifier,
-                fontSize = 14.sp,
-                fontFamily = opensansFont,
-                fontWeight = FontWeight.Normal
             )
         }
     }

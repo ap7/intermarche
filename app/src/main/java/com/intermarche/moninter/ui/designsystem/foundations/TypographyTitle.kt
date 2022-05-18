@@ -10,13 +10,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
 import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 
 @Composable
 fun TextDisplay(
     label: Any,
     modifier: Modifier = Modifier,
-    color: Color = Color.Unspecified,
+    color: Color = grey900,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,
@@ -25,12 +26,9 @@ fun TextDisplay(
     onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
+        style = ItmTextStyles.display,
         text = toAnnotatedString(label),
         modifier = modifier,
-        fontFamily = intermarcheFont,
-        fontWeight = FontWeight.Bold,
-        fontSize = 24.sp,
-        lineHeight = 27.sp, // 120%
         color = color,
         textAlign = textAlign,
         overflow = overflow,
@@ -45,7 +43,7 @@ fun TextDisplay(
 fun TextTitle1(
     label: Any,
     modifier: Modifier = Modifier,
-    color: Color = Color.Unspecified,
+    color: Color = grey900,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,
@@ -54,6 +52,7 @@ fun TextTitle1(
     onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
+        style = ItmTextStyles.title1,
         fontFamily = intermarcheFont,
         fontWeight = FontWeight.Bold,
         fontSize = 20.sp,
@@ -74,7 +73,7 @@ fun TextTitle1(
 fun TextTitle2(
     label: Any,
     modifier: Modifier = Modifier,
-    color: Color = Color.Unspecified,
+    color: Color = grey900,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,
@@ -83,10 +82,7 @@ fun TextTitle2(
     onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
-        fontFamily = intermarcheFont,
-        fontWeight = FontWeight.Bold,
-        fontSize = 18.sp,
-        lineHeight = 22.sp, // 120%
+        style = ItmTextStyles.title2,
         text = toAnnotatedString(label),
         modifier = modifier,
         color = color,

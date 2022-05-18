@@ -17,12 +17,11 @@ import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
-import com.intermarche.moninter.ui.designsystem.foundations.BodyText
-import com.intermarche.moninter.ui.designsystem.foundations.H4
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
+import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.molecules.ItmDialogCustomContent
-import com.intermarche.moninter.ui.designsystem.utils.DP_16
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -45,15 +44,15 @@ fun PaymentFallbackDialog(
                     .fillMaxWidth()
                     .padding(horizontal = 24.dp)
             ) {
-                H4(
+                TextTitle2(
                     R.string.payment_online_error_fallback_title,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(top = DP_16)
+                    modifier = Modifier.padding(top = 16.dp)
                 )
-                BodyText(
+                TextContentMR(
                     R.string.payment_online_error_fallback_msg,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(top = DP_16)
+                    modifier = Modifier.padding(top = 16.dp)
                 )
                 PrimaryButton(
                     label = R.string.payment_online_error_fallback_cta,

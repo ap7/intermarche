@@ -22,10 +22,10 @@ import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
-import com.intermarche.moninter.ui.designsystem.foundations.H5
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
-import com.intermarche.moninter.ui.designsystem.foundations.Legend
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.product.productcell.CellProductReadOnly
 import com.intermarche.moninter.ui.product.productcell.previewProduct1
 import com.intermarche.moninter.ui.product.productcell.previewProduct2
@@ -85,15 +85,16 @@ private fun CumbersomeHeader(
                 .padding(16.dp)
                 .fillMaxWidth()
         ) {
-            H5(
+            TextContentSB(
                 R.string.delivery_drive24_cumbersome_list_header,
                 modifier = Modifier.align(Alignment.CenterStart)
             )
-            Legend(
+            TextContentSR(
                 stringResource(
                     id = R.string.delivery_drive24_cumbersome_list_header_count,
                     cumbersomeProductsCount, totalProductCount
                 ),
+                color = ItmColors.grey400,
                 modifier = Modifier.align(Alignment.CenterEnd)
             )
         }

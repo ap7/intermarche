@@ -21,14 +21,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
-import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.utils.toNullableAnnotatedString
 
 @OptIn(ExperimentalComposeUiApi::class)
@@ -105,12 +102,7 @@ fun ItmOutlinedTextField(
             placeholder = { toNullableAnnotatedString(label = placeholder)?.let { Text(it) } },
             isError = isError || maxCountError,
             colors = colors,
-            textStyle = TextStyle(
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Normal,
-                fontFamily = opensansFont,
-                lineHeight = 24.sp
-            ),
+            textStyle = ItmTextStyles.contentLR,
             trailingIcon = trailingIcon,
             interactionSource = interactionSource,
             keyboardOptions = KeyboardOptions.Default.copy(imeAction = imeAction),
@@ -195,12 +187,7 @@ fun ItmFilledTextField(
             placeholder = { toNullableAnnotatedString(label = placeholder)?.let { Text(it) } },
             isError = isError,
             colors = colors,
-            textStyle = TextStyle(
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Normal,
-                fontFamily = opensansFont,
-                lineHeight = 24.sp
-            ),
+            textStyle = ItmTextStyles.contentLR,
             modifier = Modifier.fillMaxWidth(),
             trailingIcon = trailingIcon,
         )

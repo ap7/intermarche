@@ -6,17 +6,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextLayoutResult
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.sp
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
 import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 
 @Composable
 fun TextContentLR(
     label: Any,
     modifier: Modifier = Modifier,
-    color: Color = Color.Unspecified,
+    color: Color = grey900,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,
@@ -25,10 +24,7 @@ fun TextContentLR(
     onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
-        fontFamily = opensansFont,
-        fontWeight = FontWeight.Normal,
-        fontSize = 16.sp,
-        lineHeight = 24.sp, // 150%
+        style = ItmTextStyles.contentLR,
         text = toAnnotatedString(label),
         modifier = modifier,
         color = color,
@@ -45,7 +41,7 @@ fun TextContentLR(
 fun TextContentLSB(
     label: Any,
     modifier: Modifier = Modifier,
-    color: Color = Color.Unspecified,
+    color: Color = grey900,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,
@@ -54,10 +50,7 @@ fun TextContentLSB(
     onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
-        fontFamily = opensansFont,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 16.sp,
-        lineHeight = 24.sp, // 150%
+        style = ItmTextStyles.contentLSB,
         text = toAnnotatedString(label),
         modifier = modifier,
         color = color,
@@ -74,7 +67,7 @@ fun TextContentLSB(
 fun TextContentLB(
     label: Any,
     modifier: Modifier = Modifier,
-    color: Color = Color.Unspecified,
+    color: Color = grey900,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,
@@ -83,10 +76,7 @@ fun TextContentLB(
     onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
-        fontFamily = opensansFont,
-        fontWeight = FontWeight.Bold,
-        fontSize = 16.sp,
-        lineHeight = 24.sp, // 150%
+        style = ItmTextStyles.contentLB,
         text = toAnnotatedString(label),
         modifier = modifier,
         color = color,
@@ -103,7 +93,7 @@ fun TextContentLB(
 fun TextContentMR(
     label: Any,
     modifier: Modifier = Modifier,
-    color: Color = Color.Unspecified,
+    color: Color = grey900,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,
@@ -112,10 +102,7 @@ fun TextContentMR(
     onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
-        fontFamily = opensansFont,
-        fontWeight = FontWeight.Normal,
-        fontSize = 14.sp,
-        lineHeight = 21.sp, // 150%
+        style = ItmTextStyles.contentMR,
         text = toAnnotatedString(label),
         modifier = modifier,
         color = color,
@@ -132,7 +119,7 @@ fun TextContentMR(
 fun TextContentMSB(
     label: Any,
     modifier: Modifier = Modifier,
-    color: Color = Color.Unspecified,
+    color: Color = grey900,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,
@@ -141,10 +128,7 @@ fun TextContentMSB(
     onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
-        fontFamily = opensansFont,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 14.sp,
-        lineHeight = 21.sp, // 150%
+        style = ItmTextStyles.contentMSB,
         text = toAnnotatedString(label),
         modifier = modifier,
         color = color,
@@ -161,7 +145,7 @@ fun TextContentMSB(
 fun TextContentMB(
     label: Any,
     modifier: Modifier = Modifier,
-    color: Color = Color.Unspecified,
+    color: Color = grey900,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,
@@ -170,10 +154,7 @@ fun TextContentMB(
     onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
-        fontFamily = opensansFont,
-        fontWeight = FontWeight.Bold,
-        fontSize = 14.sp,
-        lineHeight = 21.sp, // 150%
+        style = ItmTextStyles.contentMB,
         text = toAnnotatedString(label),
         modifier = modifier,
         color = color,
@@ -190,7 +171,7 @@ fun TextContentMB(
 fun TextContentSR(
     label: Any,
     modifier: Modifier = Modifier,
-    color: Color = Color.Unspecified,
+    color: Color = grey900,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,
@@ -199,10 +180,7 @@ fun TextContentSR(
     onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
-        fontFamily = opensansFont,
-        fontWeight = FontWeight.Normal,
-        fontSize = 12.sp,
-        lineHeight = 18.sp, // 150%
+        style = ItmTextStyles.contentSR,
         text = toAnnotatedString(label),
         modifier = modifier,
         color = color,
@@ -219,7 +197,7 @@ fun TextContentSR(
 fun TextContentSSB(
     label: Any,
     modifier: Modifier = Modifier,
-    color: Color = Color.Unspecified,
+    color: Color = grey900,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,
@@ -228,10 +206,7 @@ fun TextContentSSB(
     onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
-        fontFamily = opensansFont,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 12.sp,
-        lineHeight = 18.sp, // 150%
+        style = ItmTextStyles.contentSSB,
         text = toAnnotatedString(label),
         modifier = modifier,
         color = color,
@@ -248,7 +223,7 @@ fun TextContentSSB(
 fun TextContentSB(
     label: Any,
     modifier: Modifier = Modifier,
-    color: Color = Color.Unspecified,
+    color: Color = grey900,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,
@@ -257,10 +232,7 @@ fun TextContentSB(
     onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     Text(
-        fontFamily = opensansFont,
-        fontWeight = FontWeight.Bold,
-        fontSize = 12.sp,
-        lineHeight = 18.sp, // 150%
+        style = ItmTextStyles.contentSB,
         text = toAnnotatedString(label),
         modifier = modifier,
         color = color,

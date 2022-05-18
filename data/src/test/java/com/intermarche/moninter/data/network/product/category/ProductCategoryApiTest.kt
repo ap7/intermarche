@@ -37,7 +37,7 @@ class ProductCategoryApiTest {
             createDefaultMockResponse(
                 request = request,
                 fileName = "product_category_response.json",
-                pathMatcher = "/arborescence-produit/v1/pdvs/pdv/categories"
+                pathMatcher = "/arborescence-produit/v2/pdvs/pdv/categories"
             )
         }
         val observer = TestObserver<Response<ProductCategoryResponseJson>>()

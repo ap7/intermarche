@@ -10,7 +10,7 @@ import retrofit2.http.Query
 
 interface ProductCategoryApi {
 
-    @GET("arborescence-produit/v1/pdvs/{pdvId}/categories")
+    @GET("arborescence-produit/v2/pdvs/{pdvId}/categories")
     fun categories(
         @Header("If-None-Match") lastHash: String?,
         @Path("pdvId") storeId: String,

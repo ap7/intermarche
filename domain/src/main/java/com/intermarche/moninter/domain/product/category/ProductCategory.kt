@@ -21,3 +21,5 @@ data class SimplifiedProductCategory(
     val id: Int,
     val name: String
 ) : Parcelable
+
+const val PROMO_SHOP_ID = "1332"

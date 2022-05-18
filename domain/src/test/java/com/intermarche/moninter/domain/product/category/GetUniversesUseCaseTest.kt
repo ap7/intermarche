@@ -32,7 +32,7 @@ class GetUniversesUseCaseTest {
     private lateinit var storesManager: UserStoresManager
     private val eCommerceStore = StoreData.store.copy(eCommerceServices = listOf(mock()))
     private val notECommerceStore = StoreData.store.copy(eCommerceServices = emptyList())
-    private lateinit var useCase: GetUniversesWithPromoShopUseCase
+    private lateinit var useCase: GetUniversesUseCase
 
     @Before
     fun before() {
@@ -40,7 +40,7 @@ class GetUniversesUseCaseTest {
         shopRepository = mock()
         storesManager = mock()
         useCase =
-            GetUniversesWithPromoShopUseCase(categoryRepository, shopRepository, storesManager)
+            GetUniversesUseCase(categoryRepository, shopRepository, storesManager)
     }
 
     @Test
@@ -208,6 +208,33 @@ class GetUniversesUseCaseTest {
         // Then
         observer.assertValueCount(1)
             .assertValue { it is NoEcommerceStoreResult }
+    }
+
+    @Test
+    fun should_remove_promo_shop() {
+        given(categoryRepository.observeUniverses()).willReturn(
+            Observable.just(
+                listOf(
+                    category,
+                    category.copy(
+                        id = 1332,
+                        shopId = PROMO_SHOP_ID
+                    )
+                )
+            )
+        )
+        given(shopRepository.getShopGalleries(any(), any())).willReturn(Single.just(mock()))
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(
+                    eCommerceStore
+                )
+            )
+        )
+        useCase.execute().test()
+            .assertValue {
+                it is SuccessResult && it.productCategories.none { it.shopId == PROMO_SHOP_ID }
+            }
     }
 }
 

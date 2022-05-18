@@ -100,7 +100,6 @@ import com.intermarche.moninter.domain.order.marketplace.MkpSellerContactReposit
 import com.intermarche.moninter.domain.order.marketplace.MkpSellerContactUseCases
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
-import com.intermarche.moninter.domain.product.category.GetUniversesWithPromoShopUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
@@ -347,20 +346,12 @@ class DomainModule {
     }
 
     @Provides
-    fun provideGetUniversesUseCase(
-        categoryRepository: ProductCategoryRepository,
-        storesManager: UserStoresManager
-    ): GetUniversesUseCase {
-        return GetUniversesUseCase(categoryRepository, storesManager)
-    }
-
-    @Provides
     fun provideGetUniversesWithPromoShopUseCase(
         categoryRepository: ProductCategoryRepository,
         shopRepository: ShopRepository,
         storesManager: UserStoresManager
-    ): GetUniversesWithPromoShopUseCase {
-        return GetUniversesWithPromoShopUseCase(categoryRepository, shopRepository, storesManager)
+    ): GetUniversesUseCase {
+        return GetUniversesUseCase(categoryRepository, shopRepository, storesManager)
     }
 
     @Provides

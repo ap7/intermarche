@@ -5,9 +5,9 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_TYPE
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
+import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult.NoEcommerceStoreResult
-import com.intermarche.moninter.domain.product.category.GetUniversesWithPromoShopUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -33,7 +33,7 @@ import org.robolectric.annotation.Config
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class ProductUniversesViewModelTest {
 
-    private lateinit var useCase: GetUniversesWithPromoShopUseCase
+    private lateinit var useCase: GetUniversesUseCase
     private lateinit var viewModel: ProductUniversesViewModel
     private lateinit var productData: productData
     private lateinit var storeData: storeData

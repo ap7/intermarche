@@ -94,7 +94,7 @@ import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.marketplace.MkpSellerContactUseCases
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
-import com.intermarche.moninter.domain.product.category.GetUniversesWithPromoShopUseCase
+import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.scan.QuickViewUseCase
@@ -585,7 +585,7 @@ class AppModule(private val application: Application) {
     @Provides
     @Singleton
     fun provideUniversesViewModelFactory(
-        usecase: GetUniversesWithPromoShopUseCase,
+        usecase: GetUniversesUseCase,
         getDynamicUiUseCase: GetDynamicUiUseCase,
         storesManager: UserStoresManager,
         localPreferences: LocalPreferences

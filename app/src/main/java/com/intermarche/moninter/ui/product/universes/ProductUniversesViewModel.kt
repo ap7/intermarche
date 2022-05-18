@@ -13,10 +13,10 @@ import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_PROMO_ID
 import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_TYPE
 import com.intermarche.moninter.domain.dynamicui.DynamicUiItem
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
+import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult.NoEcommerceStoreResult
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult.StoreStatusExceptionResult
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCaseResult.SuccessResult
-import com.intermarche.moninter.domain.product.category.GetUniversesWithPromoShopUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.fullStoreName
@@ -40,7 +40,7 @@ import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
 class ProductUniversesViewModelFactory(
-    private val getUniverses: GetUniversesWithPromoShopUseCase,
+    private val getUniverses: GetUniversesUseCase,
     private val getDynamicUiUseCase: GetDynamicUiUseCase,
     private val storesManager: UserStoresManager,
     private val localPreferences: LocalPreferences,
@@ -56,7 +56,7 @@ class ProductUniversesViewModelFactory(
 }
 
 class ProductUniversesViewModel(
-    private val getUniverses: GetUniversesWithPromoShopUseCase,
+    private val getUniverses: GetUniversesUseCase,
     private val getDynamicUiUseCase: GetDynamicUiUseCase,
     storesManager: UserStoresManager,
     private val localPreferences: LocalPreferences,

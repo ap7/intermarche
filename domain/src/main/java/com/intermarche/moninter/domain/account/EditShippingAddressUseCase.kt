@@ -1,11 +1,13 @@
 package com.intermarche.moninter.domain.account
 
 import com.intermarche.moninter.domain.OnlinePreferences
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.rx2.await
 
 class EditShippingAddressUseCase(
@@ -15,23 +17,24 @@ class EditShippingAddressUseCase(
 ) {
     companion object {
         private const val DEBOUNCE_DELAY = 300L
+        private const val MIN_SUGGESTION_LENGTH = 3
     }
     val country = defaultCountry
 
-    @OptIn(FlowPreview::class)
+    @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
     suspend fun autoCompleteAddressFlow(
         input: Flow<String>,
         debounceDelay: Long = DEBOUNCE_DELAY
     ): Pair<Flow<Result<List<AddressAutoComplete>>>, Flow<Boolean>> {
-        var lastLoadingValue = ""
         val isLoading = MutableStateFlow(false)
-        val suggestions = input.map {
-            lastLoadingValue = it
+        val suggestions = input.map { search ->
             isLoading.value = true
-            it
-        }.debounce(debounceDelay).map {
-            val res = addressAutoComplete(it)
-            if (it == lastLoadingValue) isLoading.value = false
+            search
+        }.debounce(debounceDelay).mapLatest { search ->
+            val res = if (search.length < MIN_SUGGESTION_LENGTH) Result.success(emptyList())
+            else addressAutoComplete(search)
+
+            isLoading.value = false
             res
         }
 

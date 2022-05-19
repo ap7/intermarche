@@ -259,6 +259,7 @@ class DeliverySlotsShippingViewModel(
                 type = DeliverySlotsShippingUiState.Type.SHOULD_VERIFY,
                 selectedAddress = null,
                 supplement = it.invalidAddress?.addressInfo?.postBox,
+                addressError = false,
             )
         }
     }

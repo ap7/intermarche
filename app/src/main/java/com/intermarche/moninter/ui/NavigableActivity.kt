@@ -9,7 +9,9 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.material.Divider
 import androidx.compose.material.Icon
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
@@ -18,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -308,21 +311,31 @@ fun BottomBarTab(isSelected: Boolean, type: Type) {
     Column(
         Modifier
             .fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Icon(
-            painter = painterResource(type.drawable),
-            contentDescription = "",
-            modifier = Modifier.size(24.dp),
-            tint = if (isSelected) ItmColors.red500 else
-                ItmColors.grey400
-        )
-        Text(
-            text = stringResource(id = type.title),
-            fontSize = 10.sp,
-            fontFamily = intermarcheFont,
-            color = if (isSelected) ItmColors.red500 else ItmColors.grey400
-        )
+        if (isSelected) {
+            Divider(thickness = 2.dp, color = ItmColors.red500, modifier = Modifier.fillMaxWidth())
+        }
+        Column(
+            Modifier
+                .fillMaxSize(),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Icon(
+                painter = painterResource(type.drawable),
+                contentDescription = "",
+                modifier = Modifier.size(24.dp),
+                tint = if (isSelected) ItmColors.red500 else
+                    ItmColors.grey400
+            )
+            Text(
+                text = stringResource(id = type.title),
+                fontSize = 10.sp,
+                fontFamily = intermarcheFont,
+                color = if (isSelected) ItmColors.red500 else ItmColors.grey400,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
     }
 }

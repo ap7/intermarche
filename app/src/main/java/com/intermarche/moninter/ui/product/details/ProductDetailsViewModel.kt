@@ -95,6 +95,7 @@ import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.Companion.bindFlashSale
 import com.intermarche.moninter.ui.shared.views.product.STORE_MKP_CODE_PDV_DELIVERY_MODE
 import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
+import com.intermarche.moninter.ui.shared.views.product.formatOrigin
 import com.intermarche.moninter.ui.shared.views.product.getLabel
 import com.intermarche.moninter.ui.shared.views.product.lotProductToCellModel
 import com.intermarche.moninter.ui.shared.views.product.toDescription
@@ -409,6 +410,7 @@ open class ProductDetailsViewModel(
         }
     }
 
+    val productOrigin = product.productOrigin?.formatOrigin()
     private fun getBenefitUiList() =
         benefits.map { it.toUiBenefit(resources, countryLocale, currency) }
 

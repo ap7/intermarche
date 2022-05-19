@@ -159,6 +159,11 @@
         <item name="android:textStyle">bold</item>
     </style>
 
+    <style name="TextAppearance.ContentLR" parent="@style/TextAppearance.AppCompat">
+        <item name="android:textColor">@color/grey900</item>
+        <item name="android:fontFamily">@font/opensans</item>
+        <item name="android:textSize">16sp</item>
+    </style>
 
     <style name="AppTheme.TextAppearance.Grey">
         <item name="android:textColor">@color/grey700</item>

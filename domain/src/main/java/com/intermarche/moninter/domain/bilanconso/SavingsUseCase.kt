@@ -5,6 +5,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
 import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Single
 import java.util.Calendar
 import org.threeten.bp.Month
@@ -20,10 +21,13 @@ class SavingsUseCase(
     fun getAccountId() = userProfile.getAuthProfile()?.accountId ?: ""
 
     fun canRequestYearSavings(): Boolean {
-        return when (now.localDate().month) {
-            Month.JANUARY, Month.FEBRUARY, Month.MARCH -> false
-            else -> true
-        }
+        val currentMonth = now.localDate().month
+        return !(
+            !FeatureFlippingConfig.isConsomieuxPeriodeEnabled() ||
+                currentMonth == Month.JANUARY ||
+                currentMonth == Month.FEBRUARY ||
+                currentMonth == Month.MARCH
+            )
     }
 
     fun getSavingsForCurrentTime(): Single<BilanConsoSavings> {

@@ -111,7 +111,9 @@ class NotificationsViewModel(
             .doOnSubscribe { isLoading.set(true) }
             .doFinally { isLoading.set(false) }
             .subscribeOn(ItmSchedulers.io())
-            .subscribe(::fillForm, ::onError)
+            .subscribe(::fillForm) {
+                onError(ErrorType.Refresh(it))
+            }
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)
@@ -177,7 +179,9 @@ class NotificationsViewModel(
             .doFinally { isLoading.set(false) }
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
-            .subscribe(::onWriteSuccess, ::onError)
+            .subscribe(::onWriteSuccess) {
+                onError(ErrorType.OptinsUpdate(it))
+            }
     }
 
     private fun onUserNewsLettersChangedFromUI() {
@@ -187,7 +191,9 @@ class NotificationsViewModel(
             .doFinally { isLoading.set(false) }
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
-            .subscribe(::onWriteSuccess, ::onError)
+            .subscribe(::onWriteSuccess) {
+                onError(ErrorType.NewsLettersUpdate(it))
+            }
     }
 
     private fun prepareUserOptinsStatus() = OptinStatus(
@@ -235,21 +241,35 @@ class NotificationsViewModel(
     )
 
     private fun onWriteSuccess() {
+        error.set(null)
         listener?.onUpdateSuccess()
     }
 
-    private fun onError(throwable: Throwable) {
-        when (throwable) {
-            is NoMobilePhoneNumberException -> manageNoMobilePhone()
-            else -> error.set(
+    private fun onError(errorType: ErrorType) {
+        if (errorType.throwable is NoMobilePhoneNumberException) {
+            manageNoMobilePhone()
+        } else {
+            error.set(
                 EmptyStateViewModel(
-                    titleRes = throwable.toCommonErrorStringRes(),
+                    titleRes = errorType.throwable.toCommonErrorStringRes(),
                     actions = listOf(
-                        ActionViewModel(R.string.retry, { refresh(true) })
+                        ActionViewModel(R.string.retry, {
+                            when (errorType) {
+                                is ErrorType.Refresh -> refresh(true)
+                                is ErrorType.OptinsUpdate -> onUserOptinsChangedFromUI()
+                                is ErrorType.NewsLettersUpdate -> onUserNewsLettersChangedFromUI()
+                            }
+                        })
                     )
                 )
             )
         }
+    }
+
+    private sealed class ErrorType(open val throwable: Throwable) {
+        data class Refresh(override val throwable: Throwable) : ErrorType(throwable)
+        data class OptinsUpdate(override val throwable: Throwable) : ErrorType(throwable)
+        data class NewsLettersUpdate(override val throwable: Throwable) : ErrorType(throwable)
     }
 
     private fun manageNoMobilePhone() {

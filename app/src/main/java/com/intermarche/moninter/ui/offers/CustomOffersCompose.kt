@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.offers
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -19,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
 import androidx.compose.material.Scaffold
@@ -45,6 +45,7 @@ import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
 import com.google.accompanist.pager.ExperimentalPagerApi
 import com.google.accompanist.pager.HorizontalPager
+import com.google.accompanist.pager.PagerState
 import com.google.accompanist.pager.pagerTabIndicatorOffset
 import com.google.accompanist.pager.rememberPagerState
 import com.intermarche.moninter.R
@@ -62,8 +63,10 @@ import com.intermarche.moninter.ui.designsystem.molecules.CollectMessagesForGene
 import com.intermarche.moninter.ui.designsystem.molecules.ItmRetrySnackbarHost
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
+import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
+import com.intermarche.moninter.ui.mkpSellerInfo.OnBottomReached
 import kotlinx.coroutines.launch
 
 const val DashStrokeOffset = 10f
@@ -75,6 +78,7 @@ fun CustomOffersScreen(
     listenerTracking: (action: CustomOffersTracking) -> Unit
 ) {
     val customOffersState = viewModel.customOffers.collectAsState()
+    val favCustomOffersState = viewModel.customFavOffers.collectAsState()
 
     val scaffoldState = rememberScaffoldState()
 
@@ -84,50 +88,38 @@ fun CustomOffersScreen(
         snackbarHost = ItmRetrySnackbarHost()
     ) {
         CollectMessagesForGenericSnackbar(viewModel.wordingFeedback, scaffoldState)
-        when (val uiState = customOffersState.value) {
-            is State.Success -> CustomOffersPager(
-                uiState.data,
-                listenerCustomOffers,
-                listenerTracking
-            )
-            else -> Loader()
-        }
+        CustomOffersPager(
+            customOffersState.value,
+            favCustomOffersState.value,
+            listenerCustomOffers,
+            listenerTracking
+        )
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class, ExperimentalPagerApi::class)
+@OptIn(ExperimentalPagerApi::class)
 @Composable
 fun CustomOffersPager(
-    offers: CustomOffersUIData,
+    offers: State<CustomOffersUIData>,
+    favOffers: State<CustomOffersUIData>,
     listenerCustomOffers: (action: CustomOffersAction) -> Unit,
     listenerTracking: (action: CustomOffersTracking) -> Unit
 ) {
     val pages = arrayListOf(
-        stringResource(id = R.string.custom_offers_tab_all, offers.maxNbOffers),
-        stringResource(id = R.string.custom_offers_tab_fav, offers.listOffersFav.size)
+        stringResource(
+            id = R.string.custom_offers_tab_all,
+            (offers as? State.Success)?.data?.maxNbOffers ?: 0
+        ),
+        stringResource(
+            id = R.string.custom_offers_tab_fav,
+            (favOffers as? State.Success)?.data?.maxNbOffers ?: 0
+        )
     )
 
     val scope = rememberCoroutineScope()
     val pagerState = rememberPagerState()
 
-    LaunchedEffect(pagerState) {
-        snapshotFlow { pagerState.currentPage }.collect { page ->
-            val trackingType = if (page == 0) {
-                if (offers.listOffers.isNotEmpty()) {
-                    CustomOffersTracking.AllOffers
-                } else {
-                    CustomOffersTracking.NoOffers
-                }
-            } else {
-                if (offers.listOffersFav.isNotEmpty()) {
-                    CustomOffersTracking.FavOffers
-                } else {
-                    CustomOffersTracking.NoFavOffers
-                }
-            }
-            listenerTracking.invoke(trackingType)
-        }
-    }
+    TrackOffersContent(offers, favOffers, listenerTracking, pagerState)
     Column {
         TabRow(
             selectedTabIndex = pagerState.currentPage,
@@ -158,24 +150,77 @@ fun CustomOffersPager(
         ) { page ->
             when (page) {
                 0 -> {
-                    CustomOffersList(offers, listenerCustomOffers)
+                    when (offers) {
+                        is State.Success -> {
+                            CustomOffersList(offers.data, listenerCustomOffers)
+                        }
+                        is State.Loading -> Loader()
+                        is State.Error -> ErrorState(
+                            onClickPrimaryAction = { listenerCustomOffers.invoke(CustomOffersAction.RetryOffers) },
+                            throwable = offers.throwable
+                        )
+                    }
                 }
                 1 -> {
-                    CustomOffersFavoriteList(offers, listenerCustomOffers)
+                    when (favOffers) {
+                        is State.Success -> {
+                            CustomOffersFavoriteList(favOffers.data, listenerCustomOffers)
+                        }
+                        is State.Loading -> Loader()
+                        is State.Error -> ErrorState(
+                            onClickPrimaryAction = { listenerCustomOffers.invoke(CustomOffersAction.RetryFavOffers) },
+                            throwable = favOffers.throwable
+                        )
+                    }
                 }
             }
         }
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
+@OptIn(ExperimentalPagerApi::class)
+@Composable
+fun TrackOffersContent(
+    offers: State<CustomOffersUIData>,
+    favOffers: State<CustomOffersUIData>,
+    listenerTracking: (action: CustomOffersTracking) -> Unit,
+    pagerState: PagerState
+) {
+    LaunchedEffect(pagerState) {
+        snapshotFlow { pagerState.currentPage }.collect { page ->
+            val trackingType = if (page == 0) {
+                (offers as? State.Success)?.data?.listOffers?.let {
+                    if (it.isNotEmpty()) {
+                        CustomOffersTracking.AllOffers
+                    } else {
+                        CustomOffersTracking.NoOffers
+                    }
+                }
+            } else {
+                (favOffers as? State.Success)?.data?.listOffers?.let {
+                    if (it.isNotEmpty()) {
+                        CustomOffersTracking.FavOffers
+                    } else {
+                        CustomOffersTracking.NoFavOffers
+                    }
+                }
+            }
+            trackingType?.let {
+                listenerTracking.invoke(it)
+            }
+        }
+    }
+}
+
 @Composable
 fun CustomOffersList(
     offers: CustomOffersUIData,
     listenerCustomOffers: (action: CustomOffersAction) -> Unit
 ) {
+    val listState = rememberLazyListState()
     if (offers.listOffers.isNotEmpty()) {
         LazyColumn(
+            state = listState,
             modifier = Modifier
                 .fillMaxSize()
                 .background(grey50)
@@ -186,6 +231,9 @@ fun CustomOffersList(
             items(offers.listOffers) { item ->
                 CustomOfferCell(item, listenerCustomOffers)
             }
+        }
+        listState.OnBottomReached {
+            listenerCustomOffers.invoke(CustomOffersAction.SeenLastOffer)
         }
     } else {
         Box(modifier = Modifier.fillMaxSize()) {
@@ -204,14 +252,15 @@ fun CustomOffersList(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun CustomOffersFavoriteList(
     offers: CustomOffersUIData,
     listenerCustomOffers: (action: CustomOffersAction) -> Unit
 ) {
-    if (offers.listOffersFav.isNotEmpty()) {
+    val listState = rememberLazyListState()
+    if (offers.listOffers.isNotEmpty()) {
         LazyColumn(
+            state = listState,
             modifier = Modifier
                 .fillMaxSize()
                 .background(grey50)
@@ -219,9 +268,12 @@ fun CustomOffersFavoriteList(
             item {
                 HeaderCustomOffer()
             }
-            items(offers.listOffersFav) { item ->
+            items(offers.listOffers) { item ->
                 CustomOfferCell(item, listenerCustomOffers)
             }
+        }
+        listState.OnBottomReached {
+            listenerCustomOffers.invoke(CustomOffersAction.SeenLastFavOffer)
         }
     } else {
         Box(modifier = Modifier.fillMaxSize()) {

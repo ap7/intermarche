@@ -5,7 +5,12 @@ import com.intermarche.moninter.domain.product.ScoreLevel
 
 interface CustomOffersRepository {
 
-    suspend fun getCustomOffers(userId: String, cardId: String): Result<CustomOfferResponse>
+    suspend fun getCustomOffers(
+        userId: String,
+        cardId: String,
+        page: Long,
+        favorite: Boolean
+    ): Result<CustomOfferResponse>
 
     suspend fun getCustomOfferProducts(
         offerId: String,

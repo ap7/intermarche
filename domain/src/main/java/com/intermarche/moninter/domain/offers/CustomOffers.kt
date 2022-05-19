@@ -14,6 +14,9 @@ const val FREE_PRODUCT_PERCENTAGE = 100.0
 @Parcelize
 data class CustomOfferResponse(
     val offersTotalNumber: Long,
+    val currentPage: Long,
+    val numberOfElements: Long,
+    val totalPages: Long,
     val offers: List<CustomOffer>
 ) : Parcelable
 

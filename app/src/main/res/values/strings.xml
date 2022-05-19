@@ -599,6 +599,7 @@
     <string name="advantages_custom_offer_startup_message">Offre valable sur présentation de la carte de fidélité</string>
     <string name="custom_offers_tab_all">Toutes les offres (%1$s)</string>
     <string name="custom_offers_tab_fav">Mes coups de coeur (%1$s)</string>
+    <string name="custom_offers_pagination_error">Erreur lors du chargement des offres personnalisées</string>
     <string name="advantages_custom_offer_subtext">Offre personnalisée</string>
     <plurals name="advantages_tiles_custom_offers">
         <item quantity="one">%d offre personnalisée</item>

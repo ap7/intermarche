@@ -10,6 +10,7 @@ import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
 import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.domain.offers.CustomOffer
+import com.intermarche.moninter.domain.offers.CustomOfferResponse
 import com.intermarche.moninter.domain.offers.CustomOffersUseCase
 import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.system.AndroidResources
@@ -46,6 +47,7 @@ class CustomOffersViewModelFactory(
     }
 }
 
+@Suppress("TooManyFunctions")
 class CustomOffersViewModel(
     private val useCase: CustomOffersUseCase,
     private val advantagesUseCase: AccountAdvantagesUseCase,
@@ -58,56 +60,152 @@ class CustomOffersViewModel(
     private val _customOffers = MutableStateFlow<State<CustomOffersUIData>>(loading())
     val customOffers: StateFlow<State<CustomOffersUIData>> = _customOffers
 
+    private val _customFavOffers = MutableStateFlow<State<CustomOffersUIData>>(loading())
+    val customFavOffers: StateFlow<State<CustomOffersUIData>> = _customFavOffers
+
     private val _wordingFeedback = MutableSharedFlow<SnackBarComposeDataHolder>()
     val wordingFeedback: SharedFlow<SnackBarComposeDataHolder> = _wordingFeedback
 
     private var offersCountInteractionSent: Boolean = false
     var maxOffers: Long = 0
     private val rawOffers = ArrayList<CustomOffer>()
+    private val rawFavOffers = ArrayList<CustomOffer>()
 
     val trackingScreen = MutableLiveData<CustomOffersTracking>()
     var lastScreenView: String? = null
     val trackingInteraction = MutableLiveData<CustomOffersTrackingInteraction>()
 
+    var regularPageData: Pair<Long, Long> = Pair(0, 1)
+    var favPageData: Pair<Long, Long> = Pair(0, 1)
+
+    var userId: String = ""
+    var cardId: String = ""
+
     init {
-        getCustomOffersData()
+        initOffersData()
     }
 
-    private fun getCustomOffersData() {
+    fun initOffersData() {
         viewModelScope.launch(backgroundDispatcher) {
             val loyalty = advantagesUseCase.getLoyaltyStatus().await()
-            val onlineStore = useCase.isOnlineStore()
-
             if (loyalty is LoyaltyStatus.Card) {
-                val userId = useCase.getAccountID()
-                val cardId = loyalty.account.loyaltyCard?.cardNumber
+                userId = useCase.getAccountID() ?: ""
+                cardId = loyalty.account.loyaltyCard?.cardNumber ?: ""
+            }
+            getAllOffers()
+        }
+    }
 
-                if (userId != null && cardId != null) {
-                    val offersRawResponse = useCase.getCustomOffers(userId, cardId).map {
-                        maxOffers = it.offersTotalNumber
-                        rawOffers.addAll(
-                            it.offers.filter { offer ->
-                                offer.products.isNotEmpty()
-                            }
+    private suspend fun getAllOffers() {
+        val onlineStore = useCase.isOnlineStore()
+        loadMoreRegularOffers(0)?.let { result ->
+            result.getOrNull()?.let { response ->
+                rawOffers.clear()
+                rawOffers.addAll(response.offers)
+                maxOffers = response.offersTotalNumber
+                regularPageData =
+                    regularPageData.copy(first = response.currentPage, second = response.totalPages)
+                _customOffers.value = CustomOffersUIData(
+                    onlineStore,
+                    response.offersTotalNumber.toInt(),
+                    convertOfferResponseToListOffers(response)
+                ).toState()
+            } ?: kotlin.run {
+                trackingScreen.postValue(CustomOffersTracking.Error)
+                result.exceptionOrNull()?.let {
+                    _customOffers.value = it.toState()
+                }
+            }
+        }
+        loadMoreFavOffers(0)?.let { result ->
+            result.getOrNull()?.let { response ->
+                rawFavOffers.clear()
+                rawFavOffers.addAll(response.offers)
+                favPageData =
+                    favPageData.copy(first = response.currentPage, second = response.totalPages)
+                _customFavOffers.value = CustomOffersUIData(
+                    onlineStore,
+                    response.offersTotalNumber.toInt(),
+                    convertOfferResponseToListOffers(response)
+                ).toState()
+            } ?: kotlin.run {
+                trackingScreen.postValue(CustomOffersTracking.Error)
+                result.exceptionOrNull()?.let {
+                    _customFavOffers.value = it.toState()
+                }
+            }
+        }
+    }
+
+    private suspend fun loadMoreRegularOffers(increment: Int = 1): Result<CustomOfferResponse>? {
+        return if (
+            regularPageData.first + 1 <= regularPageData.second ||
+            increment == 0
+        ) {
+            useCase.getCustomOffers(userId, cardId, regularPageData.first + increment)
+        } else null
+    }
+
+    private suspend fun loadMoreFavOffers(increment: Int = 1): Result<CustomOfferResponse>? {
+        return if (
+            favPageData.first + 1 <= favPageData.second ||
+            increment == 0
+        ) {
+            useCase.getCustomFavOffers(userId, cardId, favPageData.first + increment)
+        } else null
+    }
+
+    private fun convertOfferResponseToListOffers(response: CustomOfferResponse): List<CustomOfferUIData> {
+        return response.offers.map {
+            it.createUIDataFromOffer(now)
+        }
+    }
+
+    fun loadMore() {
+        viewModelScope.launch(backgroundDispatcher) {
+            loadMoreRegularOffers()?.let { result ->
+                result.getOrNull()?.let { response ->
+                    (_customOffers.value as? State.Success)?.let {
+                        rawOffers.addAll(response.offers)
+                        regularPageData = regularPageData.copy(
+                            first = response.currentPage,
+                            second = response.totalPages
                         )
-                        Pair(
-                            it.offersTotalNumber.toInt(),
-                            rawOffers.map { offer ->
-                                offer.createUIDataFromOffer(now)
-                            }
+                        val listUiData = ArrayList(it.data.listOffers)
+                        listUiData.addAll(convertOfferResponseToListOffers(response))
+                        _customOffers.value = it.data.copy(listOffers = listUiData).toState()
+                    }
+                } ?: kotlin.run {
+                    _wordingFeedback.emit(
+                        SnackBarComposeDataHolder(
+                            resources.getString(R.string.custom_offers_pagination_error)
                         )
+                    )
+                }
+            }
+        }
+    }
+
+    fun loadMoreFav() {
+        viewModelScope.launch(backgroundDispatcher) {
+            loadMoreFavOffers()?.let { result ->
+                result.getOrNull()?.let { response ->
+                    (_customFavOffers.value as? State.Success)?.let {
+                        rawFavOffers.addAll(response.offers)
+                        favPageData = favPageData.copy(
+                            first = response.currentPage,
+                            second = response.totalPages
+                        )
+                        val listUiData = ArrayList(it.data.listOffers)
+                        listUiData.addAll(convertOfferResponseToListOffers(response))
+                        _customFavOffers.value = it.data.copy(listOffers = listUiData).toState()
                     }
-                    val offersResponse = offersRawResponse.getOrDefault(Pair(0, emptyList()))
-                    if (offersRawResponse.isFailure) {
-                        trackingScreen.postValue(CustomOffersTracking.Error)
-                    }
-                    val offers = offersResponse.second
-                    _customOffers.value = CustomOffersUIData(
-                        onlineStore,
-                        offersResponse.first,
-                        offers,
-                        offers.filter { it.favorite }
-                    ).toState()
+                } ?: kotlin.run {
+                    _wordingFeedback.emit(
+                        SnackBarComposeDataHolder(
+                            resources.getString(R.string.custom_offers_pagination_error)
+                        )
+                    )
                 }
             }
         }
@@ -156,14 +254,21 @@ class CustomOffersViewModel(
                     favorite = !favorite
                 }
                 val refreshedOffers = rawOffers.map { it.createUIDataFromOffer(now) }
-
-                _customOffers.value =
-                    CustomOffersUIData(
-                        uiData.data.onlineStore,
-                        uiData.data.maxNbOffers,
-                        refreshedOffers,
-                        refreshedOffers.filter { it.favorite }
-                    ).toState()
+                _customOffers.value = uiData.data.copy(listOffers = refreshedOffers).toState()
+            }
+            (_customFavOffers.value as? State.Success)?.let { uiData ->
+                rawFavOffers.firstOrNull {
+                    it.offerId == offer.offerId
+                }?.apply {
+                    favorite = !favorite
+                }
+                val refreshedOffers = rawFavOffers
+                    .filter { it.favorite }
+                    .map { it.createUIDataFromOffer(now) }
+                _customFavOffers.value = uiData.data.copy(
+                    maxNbOffers = refreshedOffers.size,
+                    listOffers = refreshedOffers
+                ).toState()
             }
         }
     }
@@ -185,8 +290,7 @@ class CustomOffersViewModel(
 data class CustomOffersUIData(
     val onlineStore: Boolean = false,
     val maxNbOffers: Int = 0,
-    val listOffers: List<CustomOfferUIData> = emptyList(),
-    val listOffersFav: List<CustomOfferUIData> = emptyList()
+    val listOffers: List<CustomOfferUIData> = emptyList()
 )
 
 @Parcelize

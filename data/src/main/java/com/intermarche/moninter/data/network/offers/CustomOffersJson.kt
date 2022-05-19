@@ -10,8 +10,17 @@ import com.intermarche.moninter.domain.offers.CustomOfferUnit
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.toZonedDateTime
 
+data class CustomOfferRequestJson(
+    @SerializedName("page") val page: Long,
+    @SerializedName("favorite") val favorite: Boolean? = null,
+    @SerializedName("size") val size: Long? = null,
+)
+
 data class CustomOfferResponseJson(
     @SerializedName("offersTotalNumber") val offersTotalNumber: Long,
+    @SerializedName("currentPage") val currentPage: Long,
+    @SerializedName("numberOfElements") val numberOfElements: Long,
+    @SerializedName("totalPages") val totalPages: Long,
     @SerializedName("offers") val offers: List<CustomOfferJson>
 )
 
@@ -54,7 +63,13 @@ fun CustomOfferJson.toDomain(): CustomOffer {
 }
 
 fun CustomOfferResponseJson.toDomain(): CustomOfferResponse {
-    return CustomOfferResponse(offersTotalNumber, offers.map { it.toDomain() })
+    return CustomOfferResponse(
+        offersTotalNumber,
+        currentPage,
+        numberOfElements,
+        totalPages,
+        offers.map { it.toDomain() }
+    )
 }
 
 fun CustomOfferDiscountJson.toDomain(): CustomOfferDiscount {
@@ -82,7 +97,13 @@ fun CustomOffer.toData(): CustomOfferJson {
 }
 
 fun CustomOfferResponse.toData(): CustomOfferResponseJson {
-    return CustomOfferResponseJson(offersTotalNumber, offers.map { it.toData() })
+    return CustomOfferResponseJson(
+        offersTotalNumber,
+        currentPage,
+        numberOfElements,
+        totalPages,
+        offers.map { it.toData() }
+    )
 }
 
 fun CustomOfferDiscount.toData(): CustomOfferDiscountJson {

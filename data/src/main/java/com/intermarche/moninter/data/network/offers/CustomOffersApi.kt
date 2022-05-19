@@ -9,10 +9,11 @@ import retrofit2.http.Path
 
 interface CustomOffersApi {
 
-    @GET("/avantages/v1/customers/{userId}/loyalty_card/{cardId}/offers")
+    @POST("/avantages/v1/customers/{userId}/loyalty_card/{cardId}/offers")
     suspend fun getCustomOffers(
         @Path("userId") userId: String,
-        @Path("cardId") cardId: String
+        @Path("cardId") cardId: String,
+        @Body body: CustomOfferRequestJson,
     ): Response<CustomOfferResponseJson>
 
     @GET("/avantages/v1/offers/{offerId}/store/{storeId}/products")

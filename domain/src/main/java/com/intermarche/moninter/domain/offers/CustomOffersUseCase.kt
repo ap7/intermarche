@@ -16,8 +16,12 @@ class CustomOffersUseCase(
     private val scoreLevelsRepository: ScoreLevelsRepository
 ) {
 
-    suspend fun getCustomOffers(userId: String, cardId: String): Result<CustomOfferResponse> {
-        return repo.getCustomOffers(userId, cardId)
+    suspend fun getCustomOffers(userId: String, cardId: String, page: Long = 0): Result<CustomOfferResponse> {
+        return repo.getCustomOffers(userId, cardId, page, false)
+    }
+
+    suspend fun getCustomFavOffers(userId: String, cardId: String, page: Long): Result<CustomOfferResponse> {
+        return repo.getCustomOffers(userId, cardId, page, true)
     }
 
     suspend fun getAccountID(): String? {

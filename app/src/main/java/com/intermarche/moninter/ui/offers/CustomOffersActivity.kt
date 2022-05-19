@@ -52,6 +52,15 @@ class CustomOffersActivity :
             is CustomOffersAction.ClickFavorite -> {
                 viewModel.favoriteOffer(it.offer)
             }
+            CustomOffersAction.SeenLastFavOffer -> {
+                viewModel.loadMoreFav()
+            }
+            CustomOffersAction.SeenLastOffer -> {
+                viewModel.loadMore()
+            }
+            CustomOffersAction.RetryFavOffers, CustomOffersAction.RetryOffers -> {
+                viewModel.initOffersData()
+            }
         }
     }
 
@@ -104,6 +113,10 @@ sealed class CustomOffersAction {
     class ClickOffer(val offer: CustomOfferUIData) : CustomOffersAction()
     class ClickFavorite(val offer: CustomOfferUIData) : CustomOffersAction()
     object SeePromotions : CustomOffersAction()
+    object SeenLastOffer : CustomOffersAction()
+    object SeenLastFavOffer : CustomOffersAction()
+    object RetryOffers : CustomOffersAction()
+    object RetryFavOffers : CustomOffersAction()
 }
 
 sealed class CustomOffersTracking(val key: String) {

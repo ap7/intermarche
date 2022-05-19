@@ -60,8 +60,8 @@
     <dimen name="default_expanded_text_size">11dp</dimen>
     <dimen name="width_home_category">120dp</dimen>
     <dimen name="height_home_category">110dp</dimen>
-    <dimen name="width_home_gallery">232dp</dimen>
-    <dimen name="height_home_gallery">232dp</dimen>
+    <dimen name="home_slider_card_width">206dp</dimen>
+    <dimen name="home_slider_card_height">270dp</dimen>
     <dimen name="toolbar_shopping_cart_summary">76dp</dimen>
     <!-- Swipe dismiss -->
     <dimen name="swipe_dismiss_trash_icon_height">29dp</dimen>
@@ -113,6 +113,7 @@
     <dimen name="dyptique_banner_height">120dp</dimen>
     <dimen name="dot_quadriptique_size">8dp</dimen>
     <dimen name="extra_padding_product_list">72dp</dimen>
+    <dimen name="home_slider_image_height">190dp</dimen>
 
 
 </resources>

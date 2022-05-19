@@ -7,7 +7,7 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 open class HomeShopItemViewHolder(
     val title: String,
     val imageUrl: String?,
-    override val layout: Int = R.layout.home_galleries_item,
+    override val layout: Int = R.layout.home_slider_item,
     override val variable: Int = BR.model,
     val onItemClick: (() -> Unit)? = null
 ) : AutobindedViewModel {

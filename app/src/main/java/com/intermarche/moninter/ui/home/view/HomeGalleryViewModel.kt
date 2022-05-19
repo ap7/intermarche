@@ -9,13 +9,13 @@ import com.intermarche.moninter.domain.home.KeyHomeItems.GALLERIES
 import com.intermarche.moninter.domain.store.shop.HomeGalleries
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ui.home.HomeItemViewModel
-import com.intermarche.moninter.ui.home.v2.BaseHomeShopsListViewModel
+import com.intermarche.moninter.ui.home.v2.BaseHomeSliderViewModel
 import timber.log.Timber
 
 class HomeGalleryViewModel(
     override val variable: Int = BR.model,
     override val keyCustomisation: KeyHomeItems = GALLERIES
-) : BaseHomeShopsListViewModel(
+) : BaseHomeSliderViewModel(
     title = R.string.home_gallerys_title
 ),
     HomeItemViewModel {

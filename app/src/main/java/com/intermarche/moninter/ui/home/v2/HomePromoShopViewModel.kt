@@ -15,8 +15,8 @@ import com.intermarche.moninter.ui.home.HomeItemViewModel
 import com.intermarche.moninter.ui.home.view.HomeShopItemViewHolder
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
-abstract class BaseHomeShopsListViewModel(
-    override val layout: Int = R.layout.home_shops,
+abstract class BaseHomeSliderViewModel(
+    override val layout: Int = R.layout.home_slider,
     @StringRes val title: Int,
     override val variable: Int = BR.model,
 ) : AutobindedViewModel {
@@ -33,7 +33,7 @@ class HomePromoShopsViewModel(
     val onShopRedirection: (HomeShop) -> Unit,
     val onProspectusRedirection: () -> Unit
 ) : HomeItemViewModel,
-    BaseHomeShopsListViewModel(title = R.string.home_promo_shops_title) {
+    BaseHomeSliderViewModel(title = R.string.home_promo_shops_title) {
     companion object {
         const val PROSPECTUS_ITEM_IMAGE_URL =
             BuildConfig.CDN_URL_BASE_URL + "visuels/visuel-prospectus-generique.png"

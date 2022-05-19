@@ -33,7 +33,7 @@ import kotlinx.android.synthetic.main.favourite_shopping_lists_activity.*
 class FavouriteShoppingListsActivity :
     NavigableShoppingCartToolbarActivity(
         R.layout.favourite_shopping_lists_activity,
-        Type.FAVOURITES
+        Type.QUICK_SHOPPING
     ),
     FavouriteListsViewModelCallback,
     GeneralFormDialogFragmentListener {

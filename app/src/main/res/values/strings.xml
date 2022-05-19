@@ -677,9 +677,10 @@
 
     <string name="nav_bar_account">Compte</string>
     <string name="nav_bar_loyalty">Fidélité</string>
-    <string name="nav_bar_my_products">Mes listes</string>
+    <string name="nav_bar_quick_shopping">Courses minute</string>
     <string name="nav_bar_shelves">Rayons</string>
-    <string name="nav_bar_store">Magasin</string>
+    <string name="nav_bar_promo">Promotions</string>
+    <string name="nav_bar_home_page">Accueil</string>
 
     <!-- Communities -->
     <string name="communities_title">Les communautés</string>

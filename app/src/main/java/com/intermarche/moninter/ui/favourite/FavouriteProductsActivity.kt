@@ -48,7 +48,7 @@ import com.intermarche.moninter.utils.retrieveSignInFragment
 import javax.inject.Inject
 
 class FavouriteProductsActivity :
-    NavigableShoppingCartToolbarActivity(R.layout.favourite_products_activity, Type.FAVOURITES),
+    NavigableShoppingCartToolbarActivity(R.layout.favourite_products_activity, Type.QUICK_SHOPPING),
     QuantityPickerDialog.OnDialogInteractionListener,
     SignInDialog.Callbacks,
     ChooseBetweenShoppingListsDialogFragmentCallback {

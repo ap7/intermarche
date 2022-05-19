@@ -5,11 +5,10 @@ import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.RAYON
-import com.intermarche.moninter.databinding.GenericActivityComposeBinding
+import com.intermarche.moninter.databinding.GenericRootActivityComposeBinding
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableActivity.Type.SHELVES
-import com.intermarche.moninter.ui.NavigableActivity.Type.STORE
+import com.intermarche.moninter.ui.NavigableActivity.Type.PROMO
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewModelFactory
@@ -21,23 +20,20 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class GalleriesActivity : NavigableShoppingCartToolbarActivity(
-    layoutId = R.layout.generic_activity_compose,
-    type = STORE,
-    isRootActivity = false
+    layoutId = R.layout.generic_root_activity_compose,
+    type = PROMO,
+    isRootActivity = true
 ) {
 
     @Inject
     lateinit var viewModelFactory: GalleriesViewModelFactory
     lateinit var viewModel: GalleriesViewModel
 
-    override val bindings by bind<GenericActivityComposeBinding>(R.id.generic_layout_compose)
+    override val bindings by bind<GenericRootActivityComposeBinding>(R.id.root_compose_activity)
 
     companion object {
-        const val EXTRAS_IS_FROM_UNIVERSES = "extra_is_from_universes"
-        fun createIntent(context: Context, isFromUniverses: Boolean = false): Intent =
-            context.intentFor<GalleriesActivity>().apply {
-                putExtra(EXTRAS_IS_FROM_UNIVERSES, isFromUniverses)
-            }
+        fun createIntent(context: Context): Intent =
+            context.intentFor<GalleriesActivity>()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -46,15 +42,6 @@ class GalleriesActivity : NavigableShoppingCartToolbarActivity(
 
         viewModel = getViewModel { viewModelFactory.supply() }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-
-        intent?.extras?.let {
-            val isFromUniverses = it.getBoolean(EXTRAS_IS_FROM_UNIVERSES, false)
-            if (isFromUniverses) {
-                updateType(SHELVES)
-                initBottomBar()
-            }
-        }
-
         bindings.genericComposeView.setContent {
             MonInterTheme {
                 ShopListScreen(viewModel, onItemShopClicked = { shopItemClicked: HomeShop ->
@@ -63,7 +50,8 @@ class GalleriesActivity : NavigableShoppingCartToolbarActivity(
                         ShopActivity.createIntent(
                             this@GalleriesActivity,
                             shopItemClicked.shopId,
-                            shopItemClicked.images.headerImageUrl
+                            shopItemClicked.images.headerImageUrl,
+                            contextType = PROMO
                         )
                     )
                 }, onRetry = {
@@ -88,6 +76,4 @@ class GalleriesActivity : NavigableShoppingCartToolbarActivity(
             tagManager.sendGalleriesECom(shops, RAYON)
         }
     }
-
-    override fun onSupportNavigateUp() = handleBack().let { true }
 }

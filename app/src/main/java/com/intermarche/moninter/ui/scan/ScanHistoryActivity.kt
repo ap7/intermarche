@@ -22,7 +22,7 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class ScanHistoryActivity :
-    NavigableShoppingCartToolbarActivity(R.layout.generic_activity_compose, Type.FAVOURITES),
+    NavigableShoppingCartToolbarActivity(R.layout.generic_activity_compose, Type.QUICK_SHOPPING),
     QuantityPickerDialog.OnDialogInteractionListener {
 
     companion object {

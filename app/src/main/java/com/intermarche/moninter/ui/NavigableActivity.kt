@@ -1,8 +1,25 @@
 package com.intermarche.moninter.ui
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.widget.FrameLayout
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.Icon
+import androidx.compose.material.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.material.tabs.TabLayout
@@ -13,12 +30,14 @@ import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.NavigableActivity.Type
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
+import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.findById
-import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.tint
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -35,10 +54,6 @@ abstract class NavigableActivity(
 ) : BaseActivity(R.layout.navigable_activity, remoteConfigFetchEnabled = remoteConfigFetchEnabled),
     OnTabSelectedListener {
 
-    companion object {
-        private const val LOYALTY_POSITION = 3
-    }
-
     private val bottomNavigationTab by bindView<TabLayout>(R.id.nav_bar_navigation_tab)
     protected val contentView by bindView<CoordinatorLayout>(R.id.navigable_coordinator_layout)
     protected val drawerLayout by bindView<DrawerLayout>(R.id.navigable_drawer_layout)
@@ -49,6 +64,7 @@ abstract class NavigableActivity(
     @Inject
     lateinit var notificationRepository: NotificationRepository
     val notifDisposable = CompositeDisposable()
+    var blockAutoRedirection: Boolean = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -69,9 +85,26 @@ abstract class NavigableActivity(
             .setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
         initToolbar()
         if (BottomNavBarHelper.isRubricageCompteEnabled) {
-            bottomNavigationTab.removeTabAt(LOYALTY_POSITION)
+            findTabByType(Type.LOYALTY)?.let {
+                bottomNavigationTab.removeTab(it)
+            }
         }
         initBottomBar()
+    }
+
+    private fun addBottomTabs() {
+        bottomNavigationTab.apply {
+            BottomNavBarHelper.tabList.forEach { currentType ->
+                val newTab = newTab()
+                newTab.tag = currentType
+                newTab.customView = ComposeView(context).also {
+                    it.setContent {
+                        BottomBarTab(isSelected = newTab.isSelected, type = currentType)
+                    }
+                }
+                addTab(newTab)
+            }
+        }
     }
 
     private fun notificationStatus() {
@@ -87,18 +120,22 @@ abstract class NavigableActivity(
 
     private fun checkAvailableNotifications() {
         val availableNotifications = notificationRepository.getAvailableNotifications()
-        bottomNavigationTab.getTabAt(bottomNavigationTab.tabCount - 1)?.let { tab ->
-
+        val accountTab = findTabByType(Type.ACCOUNT)
+        accountTab?.let { tab ->
             availableNotifications.firstOrNull { it.isUnread }?.let {
-                tab.setIcon(R.drawable.ic_account_notification)
-            } ?: if (tab.isSelected) {
-                tab.setIcon(R.drawable.ic_account)
-                tab.decorateWithSelectedDrawable()
-            } else {
-                tab.setIcon(R.drawable.ic_account)
-                tab.decorateWithUnselectedDrawable()
+                tab.orCreateBadge
+            } ?: kotlin.run {
+                tab.removeBadge()
             }
         }
+    }
+
+    private fun findTabByType(type: Type): Tab? {
+        for (index in 0 until bottomNavigationTab.tabCount) {
+            val tab = bottomNavigationTab.getTabAt(index)
+            if (tab?.tag == type) return tab
+        }
+        return null
     }
 
     override fun onPause() {
@@ -110,23 +147,28 @@ abstract class NavigableActivity(
         super.onResume()
         checkAvailableNotifications()
         notificationStatus()
-        bottomNavigationTab.selectTabView(type)
+        findTabByType(type)?.select()
     }
 
     override fun onTabSelected(tab: Tab) {
-        sendNavigationTag(tab.position)
-        if (BottomNavBarHelper.resolveIndexForType(type) != tab.position) {
+        sendNavigationTag(tab)
+        val typeTag = tab.tag
+        if (typeTag == Type.SHELVES) {
             if (Type.SHELVES == type) tagManager.sendCancelDisplayProductsByCategory()
+        }
+        if (!blockAutoRedirection || typeTag != type) {
             goToTab(tab)
+        } else {
+            blockAutoRedirection = false
         }
     }
 
     override fun onTabReselected(tab: Tab) {
-        sendNavigationTag(tab.position)
+        sendNavigationTag(tab)
     }
 
     override fun onTabUnselected(tab: Tab) {
-        tab.decorateWithUnselectedDrawable()
+        // Nothing to do
     }
 
     override fun onBackPressed() {
@@ -139,13 +181,13 @@ abstract class NavigableActivity(
         }
     }
 
-    fun initBottomBar() {
+    private fun initBottomBar() {
+        if (bottomNavigationTab.tabCount == 0) {
+            addBottomTabs()
+        }
         handleCustomContext(intent)
         bottomNavigationTab.apply {
             addOnTabSelectedListener(this@NavigableActivity)
-        }
-        BottomNavBarHelper.resolveIndexForType(type).takeUnless { it < 0 }?.let {
-            bottomNavigationTab.getTabAt(it)?.decorateWithSelectedDrawable()
         }
     }
 
@@ -166,61 +208,121 @@ abstract class NavigableActivity(
     }
 
     private fun goToTab(tab: Tab) {
-        NavigationBehaviour.changeTab(this, tab.position)
-        tab.decorateWithSelectedDrawable()
-    }
-
-    private fun Tab.decorateWithSelectedDrawable() = updateView(R.color.red500)
-
-    private fun TabLayout.selectTabView(currentType: Type) {
-        BottomNavBarHelper.tabList.forEachIndexed { index, type ->
-            getTabAt(index)?.apply {
-                if (currentType == type) {
-                    select()
-                    decorateWithSelectedDrawable()
-                } else {
-                    decorateWithUnselectedDrawable()
-                }
-            }
+        tab.tag?.let {
+            if (it is Type) it.actionSelection.invoke(this)
         }
-    }
-
-    private fun Tab.decorateWithUnselectedDrawable() = updateView(R.color.grey400)
-
-    private fun Tab.updateView(colorResId: Int) {
-        val color = getColorCompat(colorResId)
-        icon?.tint(color)
     }
 
     fun updateType(newType: Type) {
         type = newType
     }
 
-    private fun sendNavigationTag(position: Int) =
-        BottomNavBarHelper.resolveTypeForPosition(position)?.let {
-            when (it) {
-                Type.STORE -> tagManager.sendStoreBottomBarNavigationTag()
-                Type.SHELVES -> tagManager.sendShelvesBottomBarNavigationTag()
-                Type.FAVOURITES -> tagManager.sendFavouritesBottomBarNavigationTag()
-                Type.LOYALTY -> tagManager.sendLoyaltyBottomBarNavigationTag()
-                Type.ACCOUNT -> tagManager.sendAccountBottomBarNavigationTag()
+    private fun sendNavigationTag(tab: Tab) {
+        when (tab.tag) {
+            Type.HOME -> tagManager.sendStoreBottomBarNavigationTag()
+            Type.SHELVES -> tagManager.sendShelvesBottomBarNavigationTag()
+            Type.QUICK_SHOPPING -> tagManager.sendFavouritesBottomBarNavigationTag()
+            Type.LOYALTY -> tagManager.sendLoyaltyBottomBarNavigationTag()
+            Type.ACCOUNT -> tagManager.sendAccountBottomBarNavigationTag()
+            Type.PROMO -> {
             }
-        }
-
-    enum class Type { STORE, SHELVES, FAVOURITES, LOYALTY, ACCOUNT }
-}
-
-object BottomNavBarHelper {
-
-    val isRubricageCompteEnabled by lazy { FeatureFlippingConfig.isRubricageCompteEnabled() }
-    val tabList: List<Type> by lazy {
-        if (isRubricageCompteEnabled) {
-            listOf(Type.STORE, Type.SHELVES, Type.FAVOURITES, Type.ACCOUNT)
-        } else {
-            listOf(Type.STORE, Type.SHELVES, Type.FAVOURITES, Type.LOYALTY, Type.ACCOUNT)
         }
     }
 
-    fun resolveTypeForPosition(position: Int): Type? = tabList.getOrNull(position)
-    fun resolveIndexForType(type: Type): Int = tabList.indexOf(type)
+    enum class Type(
+        @StringRes val title: Int,
+        @DrawableRes val drawable: Int,
+        val actionSelection: (Activity) -> Unit,
+        val enabled: Boolean = true
+    ) {
+        HOME(
+            title = R.string.nav_bar_home_page,
+            drawable = R.drawable.ic_magasin,
+            actionSelection = {
+                it.goTo(HomeActivity.createIntent(it))
+            }
+        ),
+        SHELVES(
+            title = R.string.nav_bar_shelves,
+            drawable = R.drawable.ic_rayons, {
+                it.goTo(
+                    com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity.createIntent(
+                        it
+                    )
+                )
+            }
+        ),
+        PROMO(title = R.string.nav_bar_promo, drawable = R.drawable.ic_promos, {
+            it.goTo(
+                com.intermarche.moninter.ui.galleries.GalleriesActivity.createIntent(
+                    it
+                )
+            )
+        }),
+        QUICK_SHOPPING(
+            title = R.string.nav_bar_quick_shopping,
+            drawable = R.drawable.ic_courses_minute,
+            { source ->
+                source.goTo(
+                    com.intermarche.moninter.ui.favourite.FavouriteActivity.createIntent(
+                        source
+                    )
+                )
+            }
+        ),
+        LOYALTY(
+            enabled = !FeatureFlippingConfig.isRubricageCompteEnabled(),
+            title = R.string.nav_bar_loyalty,
+            drawable = R.drawable.ic_loyalty, actionSelection = { source ->
+                source.goTo(
+                    com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity.createIntent(
+                        source
+                    )
+                )
+            }
+        ),
+        ACCOUNT(
+            title = R.string.nav_bar_account,
+            drawable = R.drawable.ic_compte_client,
+            actionSelection = { source ->
+                source.goTo(
+                    com.intermarche.moninter.ui.account.management.AccountActivity.createIntent(
+                        source
+                    )
+                )
+            }
+        )
+    }
+}
+
+object BottomNavBarHelper {
+    val isRubricageCompteEnabled by lazy { FeatureFlippingConfig.isRubricageCompteEnabled() }
+
+    val tabList: List<Type> by lazy {
+        Type.values().sortedBy { it.ordinal }.filter { it.enabled }
+    }
+}
+
+@Composable
+fun BottomBarTab(isSelected: Boolean, type: Type) {
+    Column(
+        Modifier
+            .fillMaxSize(),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Icon(
+            painter = painterResource(type.drawable),
+            contentDescription = "",
+            modifier = Modifier.size(24.dp),
+            tint = if (isSelected) ItmColors.red500 else
+                ItmColors.grey400
+        )
+        Text(
+            text = stringResource(id = type.title),
+            fontSize = 10.sp,
+            fontFamily = intermarcheFont,
+            color = if (isSelected) ItmColors.red500 else ItmColors.grey400
+        )
+    }
 }

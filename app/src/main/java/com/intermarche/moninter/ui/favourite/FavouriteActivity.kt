@@ -28,7 +28,7 @@ import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
 class FavouriteActivity :
-    NavigableShoppingCartToolbarActivity(R.layout.favourite_activity, Type.FAVOURITES, true) {
+    NavigableShoppingCartToolbarActivity(R.layout.favourite_activity, Type.QUICK_SHOPPING, true) {
 
     @Inject
     lateinit var favouriteViewModelFactory: FavouriteViewModelFactory

@@ -110,7 +110,7 @@ class InterMarcheOrderListFragment : BaseFragment() {
         }
         accountOrderViewModel.onGoToPromoClick.observe(viewLifecycleOwner) {
             tagManager.tagGoToPromosFromEmptyOrderHistory()
-            goTo(GalleriesActivity.createIntent(requireContext(), isFromUniverses = false))
+            goTo(GalleriesActivity.createIntent(requireContext()))
         }
     }
 

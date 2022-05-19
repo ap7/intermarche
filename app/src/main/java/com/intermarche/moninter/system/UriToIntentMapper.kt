@@ -518,7 +518,7 @@ class UriToIntentMapper(
     }
 
     private fun galleriesIntent(emitter: SingleEmitter<Intent>) {
-        emitter.onSuccess(GalleriesActivity.createIntent(activity, isFromUniverses = false))
+        emitter.onSuccess(GalleriesActivity.createIntent(activity))
     }
 
     private fun getUniverseById(universeId: Int): Single<ProductCategory> {

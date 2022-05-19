@@ -18,7 +18,9 @@ import javax.inject.Inject
 abstract class BaseShoppingCartToolbarActivity(layoutId: Int) : BaseActivity(layoutId) {
     @Inject
     lateinit var shoppingCartToolbarViewModelFactory: ShoppingCartToolbarViewModelFactory
-    private val shoppingCartToolbarViewModel by viewModels<ShoppingCartToolbarViewModel> { shoppingCartToolbarViewModelFactory }
+    private val shoppingCartToolbarViewModel by viewModels<ShoppingCartToolbarViewModel> {
+        shoppingCartToolbarViewModelFactory
+    }
     abstract val bindings: ViewDataBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -58,7 +60,9 @@ abstract class NavigableShoppingCartToolbarActivity(
 
     @Inject
     lateinit var shoppingCartToolbarViewModelFactory: ShoppingCartToolbarViewModelFactory
-    private val shoppingCartToolbarViewModel by viewModels<ShoppingCartToolbarViewModel> { shoppingCartToolbarViewModelFactory }
+    private val shoppingCartToolbarViewModel by viewModels<ShoppingCartToolbarViewModel> {
+        shoppingCartToolbarViewModelFactory
+    }
     abstract val bindings: ViewDataBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {

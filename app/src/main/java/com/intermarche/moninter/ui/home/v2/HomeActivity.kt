@@ -85,7 +85,7 @@ import timber.log.Timber
 class HomeActivity :
     NavigableShoppingCartToolbarActivity(
         R.layout.home_activity,
-        Type.STORE,
+        Type.HOME,
         true,
         remoteConfigFetchEnabled = true
     ),

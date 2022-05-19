@@ -617,9 +617,9 @@
 
     <string name="nav_bar_account">Conta</string>
     <string name="nav_bar_loyalty">Fidelidade</string>
-    <string name="nav_bar_my_products">As minhas listas</string>
+    <string name="nav_bar_quick_shopping">As minhas listas</string>
     <string name="nav_bar_shelves">Secções</string>
-    <string name="nav_bar_store">Loja</string>
+    <string name="nav_bar_home_page">Loja</string>
 
   <!-- Communities -->
   <string name="communities_title">T_Les communautés</string>

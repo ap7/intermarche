@@ -48,7 +48,7 @@ class ProductUniversesActivity :
         viewModel.onGalleryClick.observe(
             this,
             Observer {
-                goTo(GalleriesActivity.createIntent(this, isFromUniverses = true))
+                goTo(GalleriesActivity.createIntent(this))
             }
         )
         viewModel.onFaildToRefresh.observe(

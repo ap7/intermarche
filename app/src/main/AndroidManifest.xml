@@ -712,6 +712,8 @@
         <activity
             android:name=".ui.galleries.GalleriesActivity"
             android:label="@string/home_shop_promotions"
+            android:launchMode="singleTask"
+            android:theme="@style/AppTheme.NavigableActivity"
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.offers.CustomOffersActivity"

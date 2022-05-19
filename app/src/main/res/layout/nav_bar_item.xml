@@ -9,6 +9,6 @@
     android:paddingBottom="10dp"
     android:paddingTop="6dp"
     android:rotationX="180"
-    android:text="@string/nav_bar_store"
+    android:text="@string/nav_bar_home_page"
     android:textSize="10sp" />
 

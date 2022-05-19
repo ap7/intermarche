@@ -21,7 +21,7 @@ import javax.inject.Inject
 
 class GroceryMemoActivity : NavigableShoppingCartToolbarActivity(
     layoutId = R.layout.activity_grocery_memo,
-    type = Type.FAVOURITES
+    type = Type.QUICK_SHOPPING
 ) {
     companion object {
         fun createIntent(source: Context) = source.intentFor<GroceryMemoActivity>()

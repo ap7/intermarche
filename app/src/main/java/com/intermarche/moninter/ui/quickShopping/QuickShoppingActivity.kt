@@ -29,7 +29,7 @@ import java.util.Currency
 import javax.inject.Inject
 
 class QuickShoppingActivity :
-    NavigableShoppingCartToolbarActivity(R.layout.quick_shopping_activity, Type.STORE),
+    NavigableShoppingCartToolbarActivity(R.layout.quick_shopping_activity, Type.QUICK_SHOPPING),
     QuantityPickerDialog.OnDialogInteractionListener,
     ShoppingListEditTextDialogFragment.GeneralFormDialogFragmentListener {
 

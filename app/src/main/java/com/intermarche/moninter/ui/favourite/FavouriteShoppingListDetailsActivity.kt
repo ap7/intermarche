@@ -46,7 +46,10 @@ import java.util.Currency
 import javax.inject.Inject
 
 class FavouriteShoppingListDetailsActivity :
-    NavigableShoppingCartToolbarActivity(R.layout.favourite_list_details_activity, Type.FAVOURITES),
+    NavigableShoppingCartToolbarActivity(
+        R.layout.favourite_list_details_activity,
+        Type.QUICK_SHOPPING
+    ),
     QuantityPickerDialog.OnDialogInteractionListener,
     FavouriteProductsListener,
     ListDetailsListener,

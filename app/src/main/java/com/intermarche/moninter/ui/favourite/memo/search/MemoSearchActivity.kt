@@ -23,7 +23,10 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class MemoSearchActivity :
-    BaseProductFamiliesActivity(layoutId = R.layout.activity_memo_search, type = Type.FAVOURITES) {
+    BaseProductFamiliesActivity(
+        layoutId = R.layout.activity_memo_search,
+        type = Type.QUICK_SHOPPING
+    ) {
     companion object {
         const val MEMO_LIST_EXTRA_KEY = "memo_key"
         fun createIntent(source: Context, memos: List<String>): Intent {

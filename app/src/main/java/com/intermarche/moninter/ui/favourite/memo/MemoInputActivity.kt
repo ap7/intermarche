@@ -16,7 +16,7 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class MemoInputActivity :
-    NavigableActivity(layoutId = R.layout.memo_input_activity, type = Type.FAVOURITES) {
+    NavigableActivity(layoutId = R.layout.memo_input_activity, type = Type.QUICK_SHOPPING) {
     val binding by bind<MemoInputActivityBinding>(R.id.memo_input_activity)
 
     @Inject

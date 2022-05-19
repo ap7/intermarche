@@ -72,7 +72,7 @@ class MarketPlaceOrdersListFragment : BaseFragment() {
                     tagManager.tagGoToPromosFromEmptyOrderHistory()
                     goTo(
                         GalleriesActivity.createIntent(
-                            requireContext(), isFromUniverses = false
+                            requireContext()
                         )
                     )
                 }

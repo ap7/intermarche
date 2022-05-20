@@ -219,6 +219,7 @@ class EditShippingAddressViewModelTest {
     fun should_save_and_quit() = runBlockingTest {
         // Given
         initViewModel()
+        given(editShippingAddressUseCase.addressSupplements(any())).willReturn(emptyList())
         viewModel.onValidate()
 
         // When

@@ -29,7 +29,7 @@ class LRUPersistentCache<T>(
             val lastClearTimeStamp = diskLruCache[getClearKey()]?.use {
                 it.getString(VALUE_INDEX)?.toLongOrNull()
             }
-            val timeStamp = snapshot.getString(TIME_STAMP_INDEX)?.toLong()
+            val timeStamp = snapshot.getString(TIME_STAMP_INDEX)?.toLongOrNull()
                 ?: System.currentTimeMillis()
             lastClearTimeStamp?.let {
                 if (timeStamp < it) {

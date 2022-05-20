@@ -213,10 +213,10 @@ import com.intermarche.moninter.ui.offers.CustomOfferProductsViewModelFactory
 import com.intermarche.moninter.ui.offers.CustomOffersViewModelFactory
 import com.intermarche.moninter.ui.onboarding.OnboardingViewModel
 import com.intermarche.moninter.ui.order.itm.OrderDetailViewModel
+import com.intermarche.moninter.ui.order.local.LocalStorageDelegate
+import com.intermarche.moninter.ui.order.local.LocalStorageDelegateImpl
 import com.intermarche.moninter.ui.order.mkp.MKPOrderDetailViewModelFactoryBuilder
 import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactFormViewModelFactory
-import com.intermarche.moninter.ui.order.mkp.local.LocalStorageDelegate
-import com.intermarche.moninter.ui.order.mkp.local.LocalStorageDelegateImpl
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModelFactory
 import com.intermarche.moninter.ui.product.GaugeExplanationViewModelFactory
 import com.intermarche.moninter.ui.product.InnitExplanationViewModelFactory
@@ -518,12 +518,14 @@ class AppModule(private val application: Application) {
     fun provideOrderDetailViewModel(
         itmOrdersUseCase: ItmOrdersUseCase,
         userStoresManager: UserStoresManager,
-        quantityUpdateUseCase: QuantityUpdateUseCase
+        quantityUpdateUseCase: QuantityUpdateUseCase,
+        localStorageDelegate: LocalStorageDelegate
     ): OrderDetailViewModel {
         return OrderDetailViewModel(
             itmOrdersUseCase = itmOrdersUseCase,
             userStoresManager = userStoresManager,
-            quantityUpdateUseCase = quantityUpdateUseCase
+            quantityUpdateUseCase = quantityUpdateUseCase,
+            localStorageDelegate = localStorageDelegate
         )
     }
 

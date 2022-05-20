@@ -1,5 +1,7 @@
 package com.intermarche.moninter.ui.order.itm
 
+import android.net.Uri
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -16,23 +18,31 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.order.local.LocalStorageDelegate
 import io.reactivex.Completable
 import io.reactivex.Observable
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
 class OrderDetailViewModel(
     private val itmOrdersUseCase: ItmOrdersUseCase,
     private val userStoresManager: UserStoresManager,
     val quantityUpdateUseCase: QuantityUpdateUseCase,
+    private val localStorageDelegate: LocalStorageDelegate,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
 
     private val _state = MutableLiveData<State<OrderPlaced>>()
-    var state = _state
-
+    val state: LiveData<State<OrderPlaced>> = _state
+    val loadingInvoiceState = MutableStateFlow(false)
+    val event = MutableSharedFlow<OrderDetailEventType>()
+    private var lastInvoiceUri: Uri? = null
     private var fullScreenWasShown = false
 
     fun cancelOrder(orderNumber: String): Completable = itmOrdersUseCase.cancelOrder(orderNumber)
@@ -108,4 +118,37 @@ class OrderDetailViewModel(
         }
         return ordersToAdd
     }
+
+    fun downloadInvoice(invoiceUrl: String, orderId: String?) {
+        viewModelScope.launch(backgroundDispatcher) {
+            loadingInvoiceState.emit(true)
+            lastInvoiceUri?.let {
+                localStorageDelegate.deleteFile(it)
+            }
+            itmOrdersUseCase.downloadInvoice(invoiceUrl).mapCatching { input ->
+                localStorageDelegate.saveInvoiceFile("order_$orderId.pdf", input)
+            }.onSuccess {
+                lastInvoiceUri = it
+                event.emit(OrderDetailEventType.ShareInvoiceFile(it))
+            }.onFailure {
+                event.emit(OrderDetailEventType.DownloadInvoiceError)
+            }
+            loadingInvoiceState.emit(false)
+        }
+    }
+
+    @DelicateCoroutinesApi
+    override fun onCleared() {
+        super.onCleared()
+        GlobalScope.launch(backgroundDispatcher) {
+            lastInvoiceUri?.let {
+                localStorageDelegate.deleteFile(it)
+            }
+        }
+    }
+}
+
+sealed class OrderDetailEventType {
+    object DownloadInvoiceError : OrderDetailEventType()
+    data class ShareInvoiceFile(val uri: Uri) : OrderDetailEventType()
 }

@@ -389,6 +389,12 @@
       "name": "Cartes Communautés",
       "description": "",
       "isEnabled": false
+    },
+    {
+      "id": "consomieux_periode",
+      "name": "Consomieux période",
+      "description": "",
+      "isEnabled": false
     }
   ]
 }

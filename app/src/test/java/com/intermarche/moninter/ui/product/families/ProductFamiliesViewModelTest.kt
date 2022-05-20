@@ -9,6 +9,8 @@ import com.intermarche.moninter.domain.product.category.ProductCategoryRepositor
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.ui.product.Data as productData
 import com.intermarche.moninter.ui.store.Data as storeData
 import com.intermarche.moninter.utils.any
@@ -39,6 +41,7 @@ class ProductFamiliesViewModelTest {
 
     @Before
     fun before() {
+        ItmSchedulers.initForTests()
         productData = productData()
         storeData = storeData()
         repository = mock()

@@ -182,6 +182,15 @@ fun Activity.displaySnackbar(
         }
 }
 
+fun Activity.displayPdfFileOrShowError(uri: Uri) {
+    if (!openPdfFile(uri)) {
+        displaySnackbar(
+            message = R.string.order_details_invoice_open_pdf_failed,
+            duration = Snackbar.LENGTH_LONG
+        )
+    }
+}
+
 enum class SnackbarType(
     val actionColorResId: Int,
     val backgroundColorRes: Int,
@@ -273,15 +282,17 @@ fun Context.shareText(text: String, shareTitle: String) {
 }
 
 const val PDF_FILE_TYPE = "application/pdf"
-fun Context.openPdfFile(uri: Uri) {
-    try {
+fun Context.openPdfFile(uri: Uri): Boolean {
+    return try {
         val intent = Intent(Intent.ACTION_VIEW)
         intent.setDataAndType(uri, PDF_FILE_TYPE)
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         intent.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)
         this.startActivity(intent)
+        true
     } catch (e: ActivityNotFoundException) {
         CrashlyticsExceptionReporter.reportNotFatalException(e, "open Pdf file $uri")
+        false
     }
 }
 

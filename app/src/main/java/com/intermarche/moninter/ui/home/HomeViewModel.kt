@@ -595,13 +595,16 @@ class HomeViewModel(
             if (it is StorePresent) observeTgt(it.store.id) else Observable.error(
                 StoreStatusException(it)
             )
-        }.subscribe({ tgtgLink ->
-            tgtgLink?.let {
-                homeTgTgViewModel.tgtgLink.set(it)
-            }
-        }, { error ->
-            homeTgTgViewModel.tgtgLink.set(null)
-        })
+        }
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({ tgtgLink ->
+                tgtgLink?.let {
+                    homeTgTgViewModel.tgtgLink.set(it)
+                }
+            }, { error ->
+                homeTgTgViewModel.tgtgLink.set(null)
+            })
 
         disposables += HomeCustomisation.onChange.subscribe({
             isRearranging = true

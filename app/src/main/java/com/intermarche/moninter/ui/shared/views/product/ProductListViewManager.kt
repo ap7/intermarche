@@ -161,7 +161,11 @@ class ProductListViewManager(
                     } ?: false
                 } ?: false
             }
+        val lastRecyclerViewState = recyclerView.layoutManager?.onSaveInstanceState()
         productsAdapter.updateData(filteredItems, containsAlcoholBanner)
+        lastRecyclerViewState?.let {
+            recyclerView.layoutManager?.onRestoreInstanceState(it)
+        }
         if (shouldResetRecyclerPosition) {
             recyclerView.scrollToPosition(0)
         }

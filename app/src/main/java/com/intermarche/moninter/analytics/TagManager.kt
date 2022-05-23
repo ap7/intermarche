@@ -62,6 +62,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate.ECOM
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate.INTERACTION
@@ -1685,6 +1686,19 @@ class TagManager(
         tagEvent(INTERACTION_PROSPECTUS_CARD)
     }
 
+    fun tagNavigationTab(type: NavigableActivity.Type) {
+        tagEvent(appellant = INTERACTION_NAVIGATION_TAB_BAR, eventLabel = type.tagName)
+        when (type) {
+            NavigableActivity.Type.HOME -> sendStoreBottomBarNavigationTag()
+            NavigableActivity.Type.SHELVES -> sendShelvesBottomBarNavigationTag()
+            NavigableActivity.Type.QUICK_SHOPPING -> sendFavouritesBottomBarNavigationTag()
+            NavigableActivity.Type.LOYALTY -> sendLoyaltyBottomBarNavigationTag()
+            NavigableActivity.Type.ACCOUNT -> sendAccountBottomBarNavigationTag()
+            NavigableActivity.Type.PROMO -> {
+            }
+        }
+    }
+
     fun tagInteractionSort(sort: Sort) =
         tagEvent(INTERACTION_SORT_BY, eventLabel = sort.name.toSlugify())
 
@@ -1783,6 +1797,7 @@ class TagManager(
         const val INTERACTION_PROSPECTUS_CARD = "interaction_prospectus_card_go_to_all_prospectus"
         const val INTERACTION_FILTER = "interaction_filters"
         const val INTERACTION_SORT_BY = "interaction_sort_by"
+        const val INTERACTION_NAVIGATION_TAB_BAR = "interaction_navigation_tab_bar"
     }
 
     enum class GALLERIES_FROM_CALLED {

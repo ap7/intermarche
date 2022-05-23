@@ -850,6 +850,10 @@
           {
             "key": "store_petrol_station",
             "value": "%store_petrol_station%"
+          },
+          {
+            "key": "page_ads",
+            "value": "%page_ads%"
           }
         ]
       }
@@ -1016,6 +1020,10 @@
           {
             "key": "store_petrol_station",
             "value": "%store_petrol_station%"
+          },
+          {
+            "key": "page_ads",
+            "value": "%page_ads%"
           }
         ]
       }
@@ -1413,6 +1421,10 @@
           {
             "key": "store_petrol_station",
             "value": "%store_petrol_station%"
+          },
+          {
+            "key": "page_ads",
+            "value": "%page_ads%"
           }
         ]
       }
@@ -1510,6 +1522,10 @@
           {
             "key": "store_petrol_station",
             "value": "%store_petrol_station%"
+          },
+          {
+            "key": "page_ads",
+            "value": "%page_ads%"
           }
         ]
       }
@@ -1603,6 +1619,10 @@
           {
             "key": "store_petrol_station",
             "value": "%store_petrol_station%"
+          },
+          {
+            "key": "page_ads",
+            "value": "%page_ads%"
           }
         ]
       }
@@ -1757,6 +1777,10 @@
           {
             "key": "store_petrol_station",
             "value": "%store_petrol_station%"
+          },
+          {
+            "key": "page_ads",
+            "value": "%page_ads%"
           }
         ]
       }
@@ -10080,6 +10104,10 @@
           {
             "key": "page_boutique_id",
             "value": "%page_boutique_id%"
+          },
+          {
+            "key": "page_ads",
+            "value": "%page_ads%"
           }
         ]
       }
@@ -10169,6 +10197,10 @@
           {
             "key": "store_petrol_station",
             "value": "%store_petrol_station%"
+          },
+          {
+            "key": "page_ads",
+            "value": "%page_ads%"
           }
         ]
       }
@@ -10351,6 +10383,10 @@
           {
             "key": "store_petrol_station",
             "value": "%store_petrol_station%"
+          },
+          {
+            "key": "page_ads",
+            "value": "%page_ads%"
           }
         ]
       }
@@ -10440,6 +10476,10 @@
           {
             "key": "store_petrol_station",
             "value": "%store_petrol_station%"
+          },
+          {
+            "key": "page_ads",
+            "value": "%page_ads%"
           }
         ]
       }
@@ -10529,6 +10569,10 @@
           {
             "key": "store_petrol_station",
             "value": "%store_petrol_station%"
+          },
+          {
+            "key": "page_ads",
+            "value": "%page_ads%"
           }
         ]
       }
@@ -15493,30 +15537,6 @@
       }
     },
     {
-      "technicalName": "interaction_filters",
-      "value": {
-        "type": "generic",
-        "params": [
-          {
-            "key": "event_category",
-            "value": "recherche produit"
-          },
-          {
-            "key": "event_action",
-            "value": "utilisation filtre"
-          },
-          {
-            "key": "event_label",
-            "value": "%nom_du_filtre_1%::%nom_du_filtre_2%::%nom_du_filtre_3%::%nom_du_filtre_4%"
-          },
-          {
-            "key": "event_screen",
-            "value": "%page_name%"
-          }
-        ]
-      }
-    },
-    {
       "technicalName": "interaction_sort_by",
       "value": {
         "type": "generic",
@@ -15724,6 +15744,30 @@
           {
             "key": "event_label",
             "value": "feuilleter_prospectus"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_navigation_tab_bar",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "menu"
+          },
+          {
+            "key": "event_action",
+            "value": "tabbar"
+          },
+          {
+            "key": "event_label",
+            "value": "%tabbar_menu%"
           },
           {
             "key": "event_screen",
@@ -16146,6 +16190,10 @@
               {
                 "key": "page_name",
                 "value": "%page_name%"
+              },
+              {
+                "key": "dimension137",
+                "value": "%product_category_id%"
               }
             ]
           }
@@ -16264,6 +16312,10 @@
               {
                 "key": "page_name",
                 "value": "%page_name%"
+              },
+              {
+                "key": "dimension137",
+                "value": "%product_category_id%"
               }
             ]
           }
@@ -16410,6 +16462,10 @@
               {
                 "key": "page_name",
                 "value": "%page_name%"
+              },
+              {
+                "key": "dimension137",
+                "value": "%product_category_id%"
               }
             ]
           }
@@ -16540,6 +16596,10 @@
               {
                 "key": "page_name",
                 "value": "%page_name%"
+              },
+              {
+                "key": "dimension137",
+                "value": "%product_category_id%"
               }
             ]
           }
@@ -16678,6 +16738,10 @@
               {
                 "key": "page_name",
                 "value": "%page_name%"
+              },
+              {
+                "key": "dimension137",
+                "value": "%product_category_id%"
               }
             ]
           }
@@ -16962,6 +17026,10 @@
               {
                 "key": "page_name",
                 "value": "%page_name%"
+              },
+              {
+                "key": "dimension137",
+                "value": "%product_category_id%"
               }
             ]
           }
@@ -17222,6 +17290,10 @@
               {
                 "key": "page_name",
                 "value": "%page_name%"
+              },
+              {
+                "key": "dimension137",
+                "value": "%product_category_id%"
               }
             ]
           }
@@ -17360,6 +17432,10 @@
               {
                 "key": "page_name",
                 "value": "%page_name%"
+              },
+              {
+                "key": "dimension137",
+                "value": "%product_category_id%"
               }
             ]
           }
@@ -17490,6 +17566,10 @@
               {
                 "key": "page_name",
                 "value": "%page_name%"
+              },
+              {
+                "key": "dimension137",
+                "value": "%product_category_id%"
               }
             ]
           }
@@ -17620,6 +17700,10 @@
               {
                 "key": "page_name",
                 "value": "%page_name%"
+              },
+              {
+                "key": "dimension137",
+                "value": "%product_category_id%"
               }
             ]
           }
@@ -17718,6 +17802,10 @@
               {
                 "key": "page_name",
                 "value": "%page_name%"
+              },
+              {
+                "key": "dimension137",
+                "value": "%product_category_id%"
               }
             ]
           }
@@ -17816,6 +17904,10 @@
               {
                 "key": "page_name",
                 "value": "%page_name%"
+              },
+              {
+                "key": "dimension137",
+                "value": "%product_category_id%"
               }
             ]
           }
@@ -17922,6 +18014,10 @@
               {
                 "key": "dimension136",
                 "value": "%order_mkp_total%"
+              },
+              {
+                "key": "dimension137",
+                "value": "%product_category_id%"
               }
             ]
           }
@@ -18064,6 +18160,10 @@
               {
                 "key": "page_name",
                 "value": "%page_name%"
+              },
+              {
+                "key": "dimension137",
+                "value": "%product_category_id%"
               }
             ]
           }
@@ -18206,6 +18306,10 @@
               {
                 "key": "page_name",
                 "value": "%page_name%"
+              },
+              {
+                "key": "dimension137",
+                "value": "%product_category_id%"
               }
             ]
           }
@@ -18499,6 +18603,10 @@
               {
                 "key": "page_name",
                 "value": "%page_name%"
+              },
+              {
+                "key": "dimension137",
+                "value": "%product_category_id%"
               }
             ]
           }
@@ -18617,6 +18725,10 @@
               {
                 "key": "page_name",
                 "value": "%page_name%"
+              },
+              {
+                "key": "dimension137",
+                "value": "%product_category_id%"
               }
             ]
           }
@@ -18763,6 +18875,10 @@
               {
                 "key": "page_name",
                 "value": "%page_name%"
+              },
+              {
+                "key": "dimension137",
+                "value": "%product_category_id%"
               }
             ]
           }
@@ -18901,6 +19017,10 @@
               {
                 "key": "page_name",
                 "value": "%page_name%"
+              },
+              {
+                "key": "dimension137",
+                "value": "%product_category_id%"
               }
             ]
           }

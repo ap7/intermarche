@@ -154,7 +154,6 @@ abstract class NavigableActivity(
     }
 
     override fun onTabSelected(tab: Tab) {
-        sendNavigationTag(tab)
         val typeTag = tab.tag
         if (typeTag == Type.SHELVES) {
             if (Type.SHELVES == type) tagManager.sendCancelDisplayProductsByCategory()
@@ -167,7 +166,7 @@ abstract class NavigableActivity(
     }
 
     override fun onTabReselected(tab: Tab) {
-        sendNavigationTag(tab)
+        // Nothing to do
     }
 
     override fun onTabUnselected(tab: Tab) {
@@ -211,6 +210,7 @@ abstract class NavigableActivity(
     }
 
     private fun goToTab(tab: Tab) {
+        sendNavigationTag(tab)
         tab.tag?.let {
             if (it is Type) it.actionSelection.invoke(this)
         }
@@ -221,14 +221,8 @@ abstract class NavigableActivity(
     }
 
     private fun sendNavigationTag(tab: Tab) {
-        when (tab.tag) {
-            Type.HOME -> tagManager.sendStoreBottomBarNavigationTag()
-            Type.SHELVES -> tagManager.sendShelvesBottomBarNavigationTag()
-            Type.QUICK_SHOPPING -> tagManager.sendFavouritesBottomBarNavigationTag()
-            Type.LOYALTY -> tagManager.sendLoyaltyBottomBarNavigationTag()
-            Type.ACCOUNT -> tagManager.sendAccountBottomBarNavigationTag()
-            Type.PROMO -> {
-            }
+        (tab.tag as? Type)?.let {
+            tagManager.tagNavigationTab(it)
         }
     }
 
@@ -236,14 +230,16 @@ abstract class NavigableActivity(
         @StringRes val title: Int,
         @DrawableRes val drawable: Int,
         val actionSelection: (Activity) -> Unit,
-        val enabled: Boolean = true
+        val enabled: Boolean = true,
+        val tagName: String
     ) {
         HOME(
             title = R.string.nav_bar_home_page,
             drawable = R.drawable.ic_magasin,
             actionSelection = {
                 it.goTo(HomeActivity.createIntent(it))
-            }
+            },
+            tagName = "accueil"
         ),
         SHELVES(
             title = R.string.nav_bar_shelves,
@@ -253,15 +249,21 @@ abstract class NavigableActivity(
                         it
                     )
                 )
-            }
+            },
+            tagName = "rayons"
         ),
-        PROMO(title = R.string.nav_bar_promo, drawable = R.drawable.ic_promos, {
-            it.goTo(
-                com.intermarche.moninter.ui.galleries.GalleriesActivity.createIntent(
-                    it
+        PROMO(
+            title = R.string.nav_bar_promo,
+            drawable = R.drawable.ic_promos,
+            actionSelection = {
+                it.goTo(
+                    com.intermarche.moninter.ui.galleries.GalleriesActivity.createIntent(
+                        it
+                    )
                 )
-            )
-        }),
+            },
+            tagName = "promotions"
+        ),
         QUICK_SHOPPING(
             title = R.string.nav_bar_quick_shopping,
             drawable = R.drawable.ic_courses_minute,
@@ -271,7 +273,8 @@ abstract class NavigableActivity(
                         source
                     )
                 )
-            }
+            },
+            tagName = "courses minute"
         ),
         LOYALTY(
             enabled = !FeatureFlippingConfig.isRubricageCompteEnabled(),
@@ -282,7 +285,8 @@ abstract class NavigableActivity(
                         source
                     )
                 )
-            }
+            },
+            tagName = "Fidelite"
         ),
         ACCOUNT(
             title = R.string.nav_bar_account,
@@ -293,7 +297,8 @@ abstract class NavigableActivity(
                         source
                     )
                 )
-            }
+            },
+            tagName = "compte"
         )
     }
 }

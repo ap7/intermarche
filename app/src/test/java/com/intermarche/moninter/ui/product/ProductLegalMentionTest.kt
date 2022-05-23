@@ -26,16 +26,16 @@ class ProductLegalMentionTest {
     }
 
     @Test
-    fun should_origin_be_capitalize() {
+    fun should_origin_be_upper_casr() {
         // GIVEN
-        val product = Data().domain.product.copy(productOrigin = "AFRIQUE DU SUD")
+        val product = Data().domain.product.copy(productOrigin = "afrique du sud")
         // when
         val cellModel = product.toCellModel(
             item = null,
             resources = androidResources,
             locale = Locale.getDefault()
         )
-        Truth.assertThat(cellModel.productOrigin).isEqualTo("Afrique Du Sud")
+        Truth.assertThat(cellModel.productOrigin).isEqualTo("AFRIQUE DU SUD")
     }
 
     @Test

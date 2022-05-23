@@ -166,4 +166,10 @@ class MappingTest {
         // Then
         Truth.assertThat(description).isEqualTo(expected)
     }
+
+    @Test
+    fun should_orgin_be_uppercase() {
+        val orgine = "France"
+        Truth.assertThat(orgine.formatOrigin()).isEqualTo("FRANCE")
+    }
 }

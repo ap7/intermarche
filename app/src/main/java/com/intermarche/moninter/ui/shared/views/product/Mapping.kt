@@ -33,7 +33,6 @@ import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
-import com.intermarche.moninter.utils.android.capitalized
 import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.Observable
 import io.reactivex.rxkotlin.Observables
@@ -201,7 +200,7 @@ fun String?.formatOrigin(): String {
         if (this == "-") {
             ""
         } else {
-            it.capitalized()
+            it.uppercase()
         }
     } ?: ""
 }

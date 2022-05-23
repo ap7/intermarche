@@ -51,9 +51,11 @@ class AccountAdvantagesUseCase(
         }.switchIfEmpty(Single.just(LoyaltyStatus.SignedOut))
     }
 
-    fun getLoyaltyInfos(account: Account): Single<LoyaltyState> {
-        return loyaltyRepository.getLoyaltyInfos(
-            loyaltyIdentifiers = account.toLoyaltyIdentifiers()!!,
+    fun getLoyaltyInfos(account: Account): Single<LoyaltyState> = Single.fromCallable {
+        account.toLoyaltyIdentifiers()
+    }.flatMap {
+        loyaltyRepository.getLoyaltyInfos(
+            loyaltyIdentifiers = it,
             dateTime = ZonedDateTime.now(),
             forceLoad = true
         )

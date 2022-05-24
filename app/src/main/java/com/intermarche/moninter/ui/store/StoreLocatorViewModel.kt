@@ -17,9 +17,8 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.ui.PlacesViewModel
-import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
-import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
+import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.utils.DistanceFormatter
 import com.intermarche.moninter.utils.Optional
 import com.jakewharton.rxrelay2.BehaviorRelay
@@ -57,16 +56,6 @@ class StoreLocatorViewModel(
         BehaviorRelay.createDefault<List<StoreService>>(listOf(StoreService.NONE))
     val errorsRelay = BehaviorRelay.create<Throwable>()
 
-    enum class StoreType(val value: Int) {
-        DRIVE(0),
-        LOYALTY(1);
-
-        companion object {
-            private val map = StoreType.values().associateBy(StoreType::value)
-            fun fromInt(type: Int) = map[type]
-        }
-    }
-
     fun filterStores(storeServices: List<StoreService>) {
         storeServiceFilterRelay.accept(storeServices)
     }
@@ -78,9 +67,9 @@ class StoreLocatorViewModel(
         minResults: Int
     ): Observable<Pair<StoreServiceFilter.Result, Boolean>> {
         val optionalStore: Observable<Optional<Store>> = when (userStoreType) {
-            DRIVE -> storesManager.observeStoreStatus()
+            StoreType.DRIVE -> storesManager.observeStoreStatus()
                 .map { storeStatus -> Optional((storeStatus as? StorePresent)?.store) }
-            LOYALTY -> Observable.just(Optional(userProfile.getLoyaltyStore()))
+            StoreType.LOYALTY -> Observable.just(Optional(userProfile.getLoyaltyStore()))
         }
 
         val getDeliverableStoreFromPosition: Observable<List<String>> =

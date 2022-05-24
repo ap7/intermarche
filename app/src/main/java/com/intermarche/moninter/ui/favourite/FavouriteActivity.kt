@@ -17,8 +17,9 @@ import com.intermarche.moninter.ui.favourite.FavouriteCallback.OnSignInClick
 import com.intermarche.moninter.ui.favourite.FavouriteCallback.OnSignUpClick
 import com.intermarche.moninter.ui.favourite.memo.GroceryMemoActivity
 import com.intermarche.moninter.ui.scan.ScanHistoryActivity
-import com.intermarche.moninter.ui.store.StoreLocatorActivity
+import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.handleStoreStatus
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -65,7 +66,12 @@ class FavouriteActivity :
                             this
                         )
                     )
-                    OnChangePdv -> goTo(StoreLocatorActivity.createIntent(this))
+                    OnChangePdv -> goTo(
+                        StoreLocatorActivityResultContract().createIntent(
+                            this,
+                            StoreType.DRIVE
+                        )
+                    )
                     OnSignInClick -> {
                         launchSignInFragment()
                     }

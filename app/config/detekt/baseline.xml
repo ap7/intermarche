@@ -290,7 +290,7 @@
     <ID>ImportOrdering:com.intermarche.moninter.ui.splash.BaseAppLauncherActivity.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.stickers.StickersViewModel.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.store.PlaceSearch.kt:3</ID>
-    <ID>ImportOrdering:com.intermarche.moninter.ui.store.StoreDetailViewModel.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.ui.store.details.StoreDetailViewModel.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.store.StoreLocatorActivity.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.store.StoreLocatorViewModelTest.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity.kt:3</ID>
@@ -972,7 +972,7 @@
     <ID>MaxLineLength:UriToIntentMapper.kt$UriToIntentMapper$it.startsWith(FEEDBACK_PATH, ignoreCase = true) -&gt; emitter.onSuccess(FeedbackActivity.createIntent(activity, uri.lastPathSegment))</ID>
     <ID>MaxLineLength:UriToIntentMapper.kt$UriToIntentMapper$it.startsWith(HOME_PATH, ignoreCase = true) -&gt; emitter.onSuccess(HomeActivity.createIntent(activity))</ID>
     <ID>MaxLineLength:UriToIntentMapper.kt$UriToIntentMapper$it.startsWith(SCAN_PATH, ignoreCase = true) -&gt; emitter.onSuccess(SearchBarCodeScannerActivity.createIntent(activity))</ID>
-    <ID>MaxLineLength:UriToIntentMapper.kt$UriToIntentMapper$it.startsWith(STORE_LOCATOR_PATH, ignoreCase = true) -&gt; emitter.onSuccess(StoreLocatorActivity.createIntent(activity))</ID>
+    <ID>MaxLineLength:UriToIntentMapper.kt$UriToIntentMapper$it.startsWith(STORE_LOCATOR_PATH, ignoreCase = true) -&gt; emitter.onSuccess(StoreLocatorLauncher.createIntent(activity))</ID>
     <ID>MaxLineLength:UriToIntentMapperTest.kt$UriToIntentMapperTest$thumbnailUrl = "https://www.intermarche.com/home/prospectus.html/proximite/uploads/catalog/3255/images/3/0.jpg"</ID>
     <ID>MaxLineLength:UriToIntentMapperTest.kt$UriToIntentMapperTest$verify(activity).startActivity(argThat { it.component?.className == AccountFAQActivity::class.java.canonicalName })</ID>
     <ID>MaxLineLength:UriToIntentMapperTest.kt$UriToIntentMapperTest$verify(activity).startActivity(argThat { it.component?.className == AccountHelpActivity::class.java.canonicalName })</ID>
@@ -1869,8 +1869,8 @@
     <ID>MaximumLineLength:com.intermarche.moninter.ui.store.PlaceSearch.kt:78</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.store.StoreCellLayout.kt:40</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.store.StoreCellLayout.kt:72</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.store.StoreDetailViewModel.kt:142</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.store.StoreDetailViewModel.kt:310</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.store.details.StoreDetailViewModel.kt:142</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.ui.store.details.StoreDetailViewModel.kt:310</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.store.StoreECommerceServicesViewModelTest.kt:38</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.store.StoreListLayoutManager.kt:114</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.store.StoreLocatorActivity.kt:269</ID>

@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.home.v2
 
-import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.graphics.Rect
@@ -57,12 +56,12 @@ import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.ui.store.StoreLocatorActivity
-import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
+import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.ui.store.details.StoreDetailActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.ui.utils.clickhandler.handleLuckyCartClick
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.bindView
@@ -111,7 +110,6 @@ class HomeActivity :
     companion object {
         private const val Home_SCREEN_NAME_TAG_NOT_ECOM = "home_magasin_non_ecommerce"
         private const val Home_SCREEN_NAME_TAG_ECOM = "home_magasin_ecommerce"
-        private const val REQUEST_CODE_LOCATOR = 3
         private const val SHOW_POP_UP_LOGOUT_EXTRA = "show_pop_up_extra"
         var redirectionNeeded: String? = null
         fun createIntent(source: Context, showLogoutPopup: Boolean = false) =
@@ -145,6 +143,13 @@ class HomeActivity :
     lateinit var homeCustomisationViewModelFactory: HomeCustomisationViewModelFactory
     private lateinit var homeCustomisationViewModel: HomeCustomisationViewModel
     override val bindings by bind<HomeActivityBinding>(R.id.cl_root_content)
+    private val storeLocatorActivityResultLauncher =
+        registerForActivityResult(StoreLocatorActivityResultContract()) { result ->
+            result?.let {
+                tagManager.sendUserChoseAStore()
+                viewModel.onStoreChanged()
+            }
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -297,12 +302,12 @@ class HomeActivity :
                         eventLabel = "$storeItm::$storeCity"
                     )
                     viewModel.state.value.store?.let {
-                        goTo(StoreDetailActivity.createIntent(this, it, DRIVE))
+                        goTo(StoreDetailActivity.createIntent(this, it, StoreType.DRIVE))
                     }
                 },
 
                 onClickChangeStore = {
-                    goTo(StoreLocatorActivity.createIntent(this), REQUEST_CODE_LOCATOR)
+                    storeLocatorActivityResultLauncher.launch(StoreType.DRIVE)
                 },
                 onClickTimeSlots = { goTo(TimeSlotsActivity.createIntent(this)) }
             )
@@ -390,16 +395,6 @@ class HomeActivity :
         }
         bindings.scanOnlyContainer.setOnClickListener {
             goToScanActivity(false)
-        }
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        when (requestCode) {
-            REQUEST_CODE_LOCATOR -> if (resultCode == Activity.RESULT_OK) {
-                tagManager.sendUserChoseAStore()
-                viewModel.onStoreChanged()
-            }
         }
     }
 

@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.store
 
 import android.Manifest.permission
 import android.app.Activity
-import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager.PERMISSION_DENIED
 import android.content.pm.PackageManager.PERMISSION_GRANTED
@@ -52,7 +51,9 @@ import com.intermarche.moninter.ui.store.StoreCellLayout.Model
 import com.intermarche.moninter.ui.store.StoreCellLayout.OnStoreClickListener
 import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFavoriteClickListener
 import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFilterClickListener
-import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
+import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant.EXTRA_STORE
+import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant.EXTRA_STORE_TYPE
+import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.details.StoreDetailActivity
 import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordDialogFragment
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
@@ -64,7 +65,6 @@ import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.monInterApplication
 import com.intermarche.moninter.utils.tint
 import com.intermarche.moninter.utils.unsafeLazy
@@ -82,8 +82,6 @@ class StoreLocatorActivity :
     PrivateStorePasswordDialogFragment.Callbacks {
 
     companion object {
-        const val EXTRA_STORE = "EXTRA_STORE"
-        const val EXTRA_STORE_TYPE = "EXTRA_STORE_TYPE"
         private const val DETAIL_REQUEST_CODE = 1001
         private const val LOCAL_ZOOM = 13f
         private const val DEFAULT_ZOOM = 5.2f
@@ -91,12 +89,6 @@ class StoreLocatorActivity :
             BuildConfig.DEFAULT_LATITUDE.toDouble(),
             BuildConfig.DEFAULT_LONGITUDE.toDouble()
         )
-
-        fun createIntent(source: Context, storeType: StoreType = StoreType.DRIVE): Intent {
-            return source.intentFor<StoreLocatorActivity>().apply {
-                putExtra(EXTRA_STORE_TYPE, storeType.value)
-            }
-        }
     }
 
     private val coordinatorView by bindView<View>(R.id.store_locator_coordinator)

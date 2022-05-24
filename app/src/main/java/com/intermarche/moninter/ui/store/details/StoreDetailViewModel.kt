@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.store
+package com.intermarche.moninter.ui.store.details
 
 import android.Manifest.permission
 import android.content.Context
@@ -38,16 +38,14 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
-import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
-import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
-import com.intermarche.moninter.ui.store.UIStoreType.BOTH
-import com.intermarche.moninter.ui.store.UIStoreType.ECOMMERCE
-import com.intermarche.moninter.ui.store.UIStoreType.PHYSICAL
-import com.intermarche.moninter.ui.store.details.GasStationViewModel
-import com.intermarche.moninter.ui.store.details.StoreFeedbackViewModel
-import com.intermarche.moninter.ui.store.details.StoreMessageViewModel
-import com.intermarche.moninter.ui.store.details.StoreOpeningViewModel
+import com.intermarche.moninter.ui.store.ChangeStoreManager
+import com.intermarche.moninter.ui.store.ChangeStoreManagerImp
+import com.intermarche.moninter.ui.store.StoreECommerceServicesViewModel
+import com.intermarche.moninter.ui.store.StoreServicesViewModel
+import com.intermarche.moninter.ui.store.data.StoreType
+import com.intermarche.moninter.ui.store.details.UIStoreType.BOTH
+import com.intermarche.moninter.ui.store.details.UIStoreType.ECOMMERCE
+import com.intermarche.moninter.ui.store.details.UIStoreType.PHYSICAL
 import com.intermarche.moninter.ui.widget.LoadingButton
 import io.reactivex.Maybe
 import io.reactivex.disposables.CompositeDisposable
@@ -148,7 +146,13 @@ class StoreDetailViewModel(
     private fun driveStoreChanged(userStoreId: String?) {
         val storeIsUserStore = userStoreId == store.id
         canChoose.set(!storeIsUserStore)
-        screenTitle.set(if (storeIsUserStore) R.string.store_detail_store_title else R.string.store_detail_choose_title)
+        screenTitle.set(
+            if (storeIsUserStore) {
+                R.string.store_detail_store_title
+            } else {
+                R.string.store_detail_choose_title
+            }
+        )
     }
 
     /* *********************************************
@@ -291,7 +295,7 @@ class StoreDetailViewModel(
 
     init {
         when (storeType) {
-            DRIVE -> {
+            StoreType.DRIVE -> {
                 compositeDisposables += storesManager.observeStoreStatus()
                     .subscribeOn(ItmSchedulers.computation())
                     .subscribe({ storeStatus ->
@@ -304,9 +308,15 @@ class StoreDetailViewModel(
                         )
                     })
             }
-            LOYALTY -> {
+            StoreType.LOYALTY -> {
                 canChoose.set(!isMyFidelityStore)
-                screenTitle.set(if (isMyFidelityStore) R.string.store_detail_store_title else R.string.store_detail_choose_title)
+                screenTitle.set(
+                    if (isMyFidelityStore) {
+                        R.string.store_detail_store_title
+                    } else {
+                        R.string.store_detail_choose_title
+                    }
+                )
             }
         }
     }

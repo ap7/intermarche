@@ -23,11 +23,9 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.ui.store.PlaceSearch.AutocompletePrediction
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
-import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
-import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
-import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.DRIVE24
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.FUEL
+import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
@@ -209,7 +207,7 @@ class StoreLocatorViewModelTest {
         given(shoppingCart.getItems(ITM)).willAnswer { emptyList<ShoppingCart.Item>() }
 
         // When
-        viewModel.saveStore(store, DRIVE)
+        viewModel.saveStore(store, StoreType.DRIVE)
             .test()
             .assertComplete()
 
@@ -363,7 +361,7 @@ class StoreLocatorViewModelTest {
         given(saveUserLoyalty.execute(eq(store))).willReturn(Completable.complete())
 
         // When
-        viewModel.saveStore(store, LOYALTY)
+        viewModel.saveStore(store, StoreType.LOYALTY)
             .test()
             .assertComplete()
 
@@ -386,9 +384,9 @@ class StoreLocatorViewModelTest {
 
     @Test
     fun should_notify_user_when_he_change_store_and_itm_cart_not_empty() {
-        val viewModel = viewModel(DRIVE)
+        val viewModel = viewModel(StoreType.DRIVE)
         given(shoppingCart.getItems(ITM)).willAnswer { listOf(mock<ShoppingCart.Item>()) }
-        viewModel.saveStore(store, storeType = DRIVE)
+        viewModel.saveStore(store, storeType = StoreType.DRIVE)
             .test()
             .assertError(SaveStoreITMCartNotEmptyException::class.java)
     }

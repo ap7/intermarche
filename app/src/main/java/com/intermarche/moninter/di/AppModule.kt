@@ -244,8 +244,8 @@ import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
 import com.intermarche.moninter.ui.store.GooglePlaceSearch
 import com.intermarche.moninter.ui.store.LocationProvider
-import com.intermarche.moninter.ui.store.StoreDetailViewModelFactory
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsViewModel
+import com.intermarche.moninter.ui.store.details.StoreDetailViewModelFactory
 import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordViewModelFactory
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelShopFactory
 import com.intermarche.moninter.ui.store.shop.ShopViewModel

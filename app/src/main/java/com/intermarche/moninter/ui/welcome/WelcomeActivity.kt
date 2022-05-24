@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.welcome
 
 import android.app.Activity
-import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import com.google.android.material.snackbar.Snackbar
@@ -12,7 +11,8 @@ import com.intermarche.moninter.ui.account.signin.SignInViewModel
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
-import com.intermarche.moninter.ui.store.StoreLocatorActivity
+import com.intermarche.moninter.ui.store.data.StoreType
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
@@ -25,7 +25,6 @@ import javax.inject.Inject
 class WelcomeActivity : BaseActivity(R.layout.welcome_activity), SignInDialog.Callbacks {
 
     companion object {
-        private const val STORE_LOCATOR_REQUEST_CODE = 350
         fun createIntent(source: Activity) = source.intentFor<WelcomeActivity>()
     }
 
@@ -37,6 +36,13 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity), SignInDialog.Ca
     private val signInButton by bindView<Button>(R.id.sign_in_button)
 
     private val disposable = CompositeDisposable()
+    private val storeLocatorActivityResultLauncher =
+        registerForActivityResult(StoreLocatorActivityResultContract()) { result ->
+            result?.let {
+                tagManager.sendSignInSuccess()
+                goToSignUpAndFinish()
+            }
+        }
 
     @Inject
     lateinit var viewModel: SignInViewModel
@@ -67,17 +73,6 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity), SignInDialog.Ca
 //            goTo(OnboardingActivity.createIntent(this@WelcomeActivity))
     }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        when (requestCode) {
-            STORE_LOCATOR_REQUEST_CODE ->
-                if (resultCode == RESULT_OK) {
-                    tagManager.sendSignInSuccess()
-                    goToSignUpAndFinish()
-                }
-            else -> super.onActivityResult(requestCode, resultCode, data)
-        }
-    }
-
     override fun onPause() {
         super.onPause()
         disposable.clear()
@@ -93,7 +88,7 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity), SignInDialog.Ca
             goTo(SignUpCredentialsActivity.createIntent(this))
             finish()
         } else {
-            goTo(StoreLocatorActivity.createIntent(this), STORE_LOCATOR_REQUEST_CODE)
+            storeLocatorActivityResultLauncher.launch(StoreType.DRIVE)
         }
     }
 

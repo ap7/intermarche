@@ -33,8 +33,9 @@ import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenS
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.splash.view.SignInDialog
-import com.intermarche.moninter.ui.store.StoreLocatorActivity
+import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.handleStoreStatus
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.bindView
@@ -223,7 +224,12 @@ class FavouriteProductsActivity :
         }
 
         override fun onSelectStoreClick() {
-            goTo(StoreLocatorActivity.createIntent(this@FavouriteProductsActivity))
+            goTo(
+                StoreLocatorActivityResultContract().createIntent(
+                    this@FavouriteProductsActivity,
+                    StoreType.DRIVE
+                )
+            )
         }
 
         override fun onShowDetails(

@@ -13,8 +13,9 @@ import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModelFactory
 import com.intermarche.moninter.ui.shared.views.onUniversesClicked
-import com.intermarche.moninter.ui.store.StoreLocatorActivity
+import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.handleStoreStatus
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -76,7 +77,9 @@ class ProductUniversesActivity :
         viewModel.changeStore.observe(
             this,
             Observer {
-                goTo(StoreLocatorActivity.createIntent(this))
+                goTo(
+                    StoreLocatorActivityResultContract().createIntent(this, StoreType.DRIVE)
+                )
             }
         )
     }

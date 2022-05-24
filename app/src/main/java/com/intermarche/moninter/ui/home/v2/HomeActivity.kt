@@ -76,9 +76,7 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.Calendar
 import javax.inject.Inject
-import kotlinx.android.synthetic.main.home_activity.btnConfigureHome
-import kotlinx.android.synthetic.main.home_activity.placeholderParallax
-import kotlinx.android.synthetic.main.home_activity.toolbarSearchContainer
+import kotlinx.android.synthetic.main.home_activity.*
 import timber.log.Timber
 
 @Suppress("TooManyFunctions")
@@ -461,6 +459,7 @@ class HomeActivity :
                 }, {
                 })
             lifeTimeDisposables += viewModel.observeRemoteActions()
+                .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
                     val remoteAction = it.first

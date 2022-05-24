@@ -16,7 +16,15 @@ interface AccountService {
 
 data class MeansOfPaymentResponse(@SerializedName("redirectURL") val redirectURL: String)
 
-class UpdateAccountException(val apiErrorMessage: String, cause: Throwable) : Exception(cause)
+class UpdateAccountException(
+    val apiErrorMessage: String,
+    val apiErrorCode: String,
+    cause: Throwable
+) : Exception(cause) {
+    companion object {
+        const val ERROR_LINKED = "erreur.synchro.compte.actif.impossible"
+    }
+}
 
 class InvalidEmailException : Exception() {
     companion object {

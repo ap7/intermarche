@@ -10,8 +10,9 @@ import android.os.SystemClock
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.commit
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
+import com.intermarche.moninter.domain.account.UpdateAccountException
+import com.intermarche.moninter.domain.account.UpdateAccountException.Companion.ERROR_LINKED
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
@@ -209,10 +210,21 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     private fun onErrorLinkingCard(throwable: Throwable) {
         Timber.e(throwable)
         if (throwable is UserNotConnectedException) leaveFlow()
+        val message = when {
+            throwable is UpdateAccountException && throwable.apiErrorCode == ERROR_LINKED -> {
+                R.string.loyalty_validate_error_already_linked
+            }
+            isLinkingOperation -> {
+                R.string.loyalty_linking_error_dialog_unkown_msg
+            }
+            else -> {
+                R.string.loyalty_form_error_dialog_unkown_msg
+            }
+        }
         alertDialog = showAlertDialog {
-            setTitle(string.loyalty_form_error_dialog_unkown_title)
-            setMessage(if (isLinkingOperation) string.loyalty_linking_error_dialog_unkown_msg else string.loyalty_form_error_dialog_unkown_msg)
-            setPositiveButton(string.ok) { dialog, _ -> dialog.dismiss() }
+            setTitle(R.string.loyalty_form_error_dialog_unkown_title)
+            setMessage(message)
+            setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
         }
     }
 

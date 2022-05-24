@@ -73,15 +73,21 @@ class NetworkAccountService(
                         errorBody,
                         AccountErrorJson::class.java
                     ).message?.let { apiMessage ->
-                        return Completable.error(UpdateAccountException(apiMessage, throwable))
+                        return Completable.error(UpdateAccountException(apiMessage, "", throwable))
                     }
                     // Have to do that because the structure of error is different depending error....... -_-"""
                     gson.fromJson(errorBody, AccountErrorWrapperJson::class.java)?.errors?.let {
                         return it.firstOrNull()?.let { errorJson ->
                             if (errorJson.code == InvalidEmailException.ERROR_CODE) {
                                 Completable.error(InvalidEmailException())
-                            } else errorJson.message?.let { message ->
-                                Completable.error(UpdateAccountException(message, throwable))
+                            } else errorJson.let { error ->
+                                Completable.error(
+                                    UpdateAccountException(
+                                        error.message ?: "",
+                                        error.code ?: "",
+                                        throwable
+                                    )
+                                )
                             }
                         } ?: Completable.error(throwable)
                     }

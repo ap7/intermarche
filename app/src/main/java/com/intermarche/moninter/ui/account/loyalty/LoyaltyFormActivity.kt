@@ -104,6 +104,10 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
             birthDate.date = viewModel.form.birthDate
             birthDate.onDateChanged = { viewModel.form.birthDate = it }
             birthDate.maxDate = legalSubscriptionBirthDate
+            val isFlowWithAccountCreation = viewModel.flowType.withAccountCreation
+            if (!isFlowWithAccountCreation) {
+                disableFirstNameAndLastName()
+            }
         } else {
             setTitle(R.string.loyalty_linking_title)
             button.setText(R.string.loyalty_form_link_cta)
@@ -112,8 +116,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
                 isFocusable = false
                 isFocusableInTouchMode = false
             }
-            firstNameInput.editText?.isEnabled = false
-            lastNameInput.editText?.isEnabled = false
+            disableFirstNameAndLastName()
         }
 
         nif.apply {
@@ -224,6 +227,15 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
         formValidator.getNextEmptyField()?.requestFocus()
         tosAgeTextView.go()
         button.setOnClickListener { attemptNext() }
+    }
+
+    private fun disableFirstNameAndLastName() {
+        if (!viewModel.form.firstName.isNullOrBlank()) {
+            firstNameInput.editText?.isEnabled = false
+        }
+        if (!viewModel.form.lastName.isNullOrBlank()) {
+            lastNameInput.editText?.isEnabled = false
+        }
     }
 
     private fun setupOptins() {

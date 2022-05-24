@@ -97,14 +97,14 @@ data class XanderTagResponseJson(
 data class AdJson(@SerializedName("rtb") val rtb: Rtb?) {
 
     data class Rtb(@SerializedName("native") val native: NativeAd?) {
-
         data class NativeAd(
             @SerializedName("title") val title: String?,
             @SerializedName("impression_trackers") val impressionTrackers: List<String>?,
-            @SerializedName("sponsored") val nativeAdJson: String?,
+            @SerializedName("sponsored") val nativeAdJsonPart1: String?,
             @SerializedName("icon") val brandImage: ImageJson?,
             @SerializedName("main_img") val mainImage: ImageJson?,
-            @SerializedName("link") val clickTrackersLinksJson: ClickTrackersJson?
+            @SerializedName("link") val clickTrackersLinksJson: ClickTrackersJson?,
+            @SerializedName("desc2") val nativeAdJsonPart2: String?
         ) {
 
             data class ImageJson(@SerializedName("url") val url: String?)

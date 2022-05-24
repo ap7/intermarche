@@ -36,38 +36,40 @@ class RetailMediaRepositoryImp(
             val tag = xanderAdsResponse.tags?.firstOrNull()
             val auctionId = tag?.auctionId
             val ads = tag?.ads?.firstOrNull()?.rtb?.native
-            ads?.nativeAdJson?.let { nativeAdJson ->
-                if (nativeAdJson.isBlank()) {
-                    null
-                } else {
-                    val clickTrackerLinks = mutableListOf<String>()
-                    ads.clickTrackersLinksJson?.mainLink?.let {
-                        if (it.isNotBlank()) clickTrackerLinks.add(it)
-                    }
-                    ads.clickTrackersLinksJson?.clicktrakersLinks?.filter { it.isNotBlank() }
-                        ?.forEach {
-                            clickTrackerLinks.add(it)
-                        }
-                    gson.fromJson(nativeAdJson, RetailMediaPlacementJson::class.java)
-                        .mapToModel()
-                        ?.let { retailMediaPlacement ->
-                            RetailMediaAd(
-                                auctionId = auctionId,
-                                brandImageUrl = ads.brandImage?.url,
-                                bannerImageUrl = ads.mainImage?.url,
-                                callToAction = retailMediaPlacement.callToAction,
-                                borderColor = retailMediaPlacement.borderColor,
-                                title = retailMediaPlacement.title,
-                                productsRetailMedia = retailMediaPlacement.productsRetailMedia,
-                                template = retailMediaPlacement.template,
-                                impressionTrackers = ads.impressionTrackers,
-                                clickTrackers =
-                                if (clickTrackerLinks.isEmpty())
-                                    null else
-                                    clickTrackerLinks.toList(),
-                            )
-                        }
+            val nativeAdJson = (
+                (ads?.nativeAdJsonPart1 ?: "") + (
+                    ads?.nativeAdJsonPart2
+                        ?: ""
+                    )
+                ).takeIf { it.isNotBlank() }
+            nativeAdJson?.let {
+                val clickTrackerLinks = mutableListOf<String>()
+                ads?.clickTrackersLinksJson?.mainLink?.let {
+                    if (it.isNotBlank()) clickTrackerLinks.add(it)
                 }
+                ads?.clickTrackersLinksJson?.clicktrakersLinks?.filter { it.isNotBlank() }
+                    ?.forEach {
+                        clickTrackerLinks.add(it)
+                    }
+                gson.fromJson(nativeAdJson, RetailMediaPlacementJson::class.java)
+                    .mapToModel()
+                    ?.let { retailMediaPlacement ->
+                        RetailMediaAd(
+                            auctionId = auctionId,
+                            brandImageUrl = ads?.brandImage?.url,
+                            bannerImageUrl = ads?.mainImage?.url,
+                            callToAction = retailMediaPlacement.callToAction,
+                            borderColor = retailMediaPlacement.borderColor,
+                            title = retailMediaPlacement.title,
+                            productsRetailMedia = retailMediaPlacement.productsRetailMedia,
+                            template = retailMediaPlacement.template,
+                            impressionTrackers = ads?.impressionTrackers,
+                            clickTrackers =
+                            if (clickTrackerLinks.isEmpty())
+                                null else
+                                clickTrackerLinks.toList(),
+                        )
+                    }
             }
         }
             .map {

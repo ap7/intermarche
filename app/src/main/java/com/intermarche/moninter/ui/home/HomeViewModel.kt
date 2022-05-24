@@ -296,44 +296,76 @@ class HomeViewModel(
     val state: StateFlow<HomeUiState> = _state
 
     fun refreshData(storeStatus: StoreStatus) {
-        disposables += loyaltyLastOrderZip.subscribe({ (uiLastOrder, loyaltyState, _) ->
-            loyaltyState?.infos?.stickersBalances?.let { stickersBalances ->
-                _singleEvent.tryEmit(SingleEvent.TagStickersBalance(stickersBalances))
-            }
-
-            if (uiLastOrder.isPresent) {
-                disposables += remoteParamsUseCase.getRemoteRedoOrderDaysNumber()
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribe { daysNumber, throwable ->
-                        _state.value = _state.value.copy(
-                            isRedoOrder = doShowRedoOrderSection(
-                                uiLastOrder.get().order,
-                                if (throwable == null) daysNumber else DaysInWeek
-                            ),
-                            isRedoOrderNewFeatureVisible = userProfile.isRedoOrderNewFeatureVisible(),
-                            orderInfo = uiLastOrder.get()
-                        )
-                    }
-            } else {
-                _state.value = _state.value.copy(
-                    isRedoOrder = null,
-                    orderInfo = null,
+        disposables += loyaltyLastOrderZip
+            .subscribe({ (lastOrder, loyaltyState, numberVisitToBonus) ->
+                updateFidAndLastOrderUi(lastOrder, loyaltyState, numberVisitToBonus)
+            }, {
+                Timber.e(it.toString())
+                CrashlyticsExceptionReporter.reportNotFatalException(
+                    it,
+                    "${HomeActivity::class.java.simpleName}OnResume"
                 )
-            }
-        }, {
-            Timber.e(it.toString())
-            CrashlyticsExceptionReporter.reportNotFatalException(
-                it,
-                "${HomeActivity::class.java.simpleName}OnResume"
-            )
-        })
+            })
 
         _state.value = _state.value.copy(
             store = (storeStatus as? StorePresent)?.store,
             storeMessage = storeStatus.getStoreMessageHome()
         )
         fetchNextTimeSlot()
+    }
+
+    private fun updateFidAndLastOrderUi(
+        lastOrder: Optional<UiLastOrder>,
+        loyaltyState: LoyaltyState?,
+        numberVisitToBonus: Int
+    ) {
+        loyaltyHomeViewModel.numberVisitToBonus = numberVisitToBonus
+        when {
+            FeatureFlippingConfig.isFidHomeVisitComposeEnabled() -> {
+                loyaltyVisitData.value = Pair(
+                    loyaltyState,
+                    formatVisitsInfos(
+                        loyaltyState?.infos,
+                        numberVisitToBonus,
+                        LocalDate.now().monthValue - 1
+                    )
+                )
+            }
+            FeatureFlippingConfig.isOptimFidEnabled() -> {
+                loyaltyHomeViewModel.handleLoyaltyStateOptimFidOn(loyaltyState)
+            }
+            else -> {
+                loyaltyHomeViewModel.handleLoyaltyStateLegacy(
+                    loyaltyState,
+                    userFirstName,
+                    !lastOrder.isPresent
+                )
+            }
+        }
+        loyaltyState?.infos?.stickersBalances?.let {
+            _singleEvent.tryEmit(SingleEvent.TagStickersBalance(it))
+        }
+
+        if (lastOrder.isPresent) {
+            disposables += remoteParamsUseCase.getRemoteRedoOrderDaysNumber()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe { daysNumber, throwable ->
+                    _state.value = _state.value.copy(
+                        isRedoOrder = doShowRedoOrderSection(
+                            lastOrder.get().order,
+                            if (throwable == null) daysNumber else DaysInWeek
+                        ),
+                        isRedoOrderNewFeatureVisible = userProfile.isRedoOrderNewFeatureVisible(),
+                        orderInfo = lastOrder.get()
+                    )
+                }
+        } else {
+            _state.value = _state.value.copy(
+                isRedoOrder = null,
+                orderInfo = null,
+            )
+        }
     }
 
     private fun fetchNextTimeSlot() {
@@ -399,41 +431,16 @@ class HomeViewModel(
             LoyaltyState(null, NOT_CONNECTED)
         }
 
-    val loyaltyLastOrderZip = Observable.zip(
+    private val loyaltyLastOrderZip = Observable.zip(
         lastOrderMaybe,
         loyaltyMaybe,
         remoteParamsUseCase.getRemoteNumberVisitToBonus().toObservable()
     ) { uiPendingOrder: Optional<UiLastOrder>, loyaltyState: LoyaltyState?, nbToBonus: Int ->
         Triple(uiPendingOrder, loyaltyState, nbToBonus)
-    }.doOnNext {
-        val lastOrder = it.first
-        val loyaltyState = it.second
-        loyaltyHomeViewModel.numberVisitToBonus = it.third
-        when {
-            FeatureFlippingConfig.isFidHomeVisitComposeEnabled() -> {
-                loyaltyVisitData.value = Pair(
-                    it.second,
-                    formatVisitsInfos(
-                        loyaltyState?.infos,
-                        it.third,
-                        LocalDate.now().monthValue - 1
-                    )
-                )
-            }
-            FeatureFlippingConfig.isOptimFidEnabled() -> {
-                loyaltyHomeViewModel.handleLoyaltyStateOptimFidOn(loyaltyState)
-            }
-            else -> {
-                loyaltyHomeViewModel.handleLoyaltyStateLegacy(
-                    loyaltyState,
-                    userFirstName,
-                    !lastOrder.isPresent
-                )
-            }
-        }
-    }
+    }.subscribeOn(ItmSchedulers.io())
+        .observeOn(ItmSchedulers.mainThread())
 
-    fun doShowRedoOrderSection(orderPlaced: OrderPlaced, numberOfDays: Long): Boolean {
+    private fun doShowRedoOrderSection(orderPlaced: OrderPlaced, numberOfDays: Long): Boolean {
         if (!FeatureFlippingConfig.isCoursesMinuteEnabled()) return false
 
         val nowDate = ZonedDateTime.now()
@@ -522,8 +529,7 @@ class HomeViewModel(
                         HomeRemoteCardViewModel(it, remoteAssetsRepo, { uri ->
                             if (it.removeOnClick) {
                                 viewModelItems.removeAll { viewModel ->
-                                    viewModel is
-                                    HomeRemoteCardViewModel &&
+                                    viewModel is HomeRemoteCardViewModel &&
                                         viewModel.remoteRowModel.id == it.id
                                 }
                                 hideHomeRemoteItem(id = it.id)
@@ -550,10 +556,12 @@ class HomeViewModel(
 
     fun loadHomeHeaderImage(): Observable<Uri> {
         return loadRemoteAsset("home/header.png")
+            .subscribeOn(ItmSchedulers.io())
     }
 
     fun loadRemoteAsset(path: String): Observable<Uri> {
         return remoteAssetsRepo.fetchRemoteAsset(path)
+            .subscribeOn(ItmSchedulers.io())
     }
 
     fun observeRemoteActions(): Single<Triple<RemoteActions, String, Boolean>> {
@@ -575,6 +583,7 @@ class HomeViewModel(
                         )
                     }
             }
+            .subscribeOn(ItmSchedulers.io())
     }
 
     fun observeIncidentPelClosed(): Maybe<Incident> {
@@ -606,136 +615,148 @@ class HomeViewModel(
                 homeTgTgViewModel.tgtgLink.set(null)
             })
 
-        disposables += HomeCustomisation.onChange.subscribe({
-            isRearranging = true
-            val localViewItems = mutableListOf(
-                gasPricesViewModel,
-                homePromoShopsViewModel,
+        disposables += HomeCustomisation.onChange
+            .map {
+                val localViewItems = mutableListOf(
+                    gasPricesViewModel,
+                    homePromoShopsViewModel,
 
-                homeGalleries
-            )
-            if (!FeatureFlippingConfig.isFidHomeVisitComposeEnabled()) {
-                localViewItems.add(0, loyaltyHomeViewModel)
-            }
-            val ordinateItems = mutableListOf<AutobindedViewModel>()
-
-            HomeCustomisation.items.forEach { item ->
-                localViewItems.firstOrNull { it.keyCustomisation == item }?.let {
-                    ordinateItems.add(it)
+                    homeGalleries
+                )
+                if (!FeatureFlippingConfig.isFidHomeVisitComposeEnabled()) {
+                    localViewItems.add(0, loyaltyHomeViewModel)
                 }
-            }
-            if (!viewModelItems.isEmpty()) viewModelItems.clear()
-            viewModelItems.addAll(ordinateItems)
-            if (FeatureFlippingConfig.isQuadriptiqueHelenaEnabled()) {
-                viewModelScope.launch {
-                    storesManager.observeStoreStatusSafe()
-                        .distinctUntilChanged()
-                        .asFlow()
-                        .flowOn(Dispatchers.IO)
-                        .conflate()
-                        .collect {
-                            val storeStatus = it.safeGet()
-                            if (storeStatus != null && storeStatus.store.eCommerceIsAvailable()) {
-                                val quadriptique = retailMediaUseCase.fetchAdsQuadriptiqueHome(
-                                    RetailMediaRequest(
-                                        placementID =
-                                        if (BuildConfig.DEBUG) BannerConfig.HOME_PLACEMENT_ID_DEBUG
-                                        else BannerConfig.HOME_PLACEMENT_ID_RELEASE
-                                    ),
-                                    storeStatus.store.id
-                                )
-                                quadriptique?.let {
-                                    quadriptiqueViewModel = QuadriptiqueViewModel(
-                                        quadriptique = quadriptique,
-                                        shoppingCart,
-                                        productListener = this@HomeViewModel,
-                                        onlinePreferences = onlinePreferences,
-                                        androidResources = androidResources,
-                                        tagManager = tagManager,
-                                        retailFormatInteractionListener = this@HomeViewModel
-                                    )
-                                    viewModelItems.removeAll { viewModel -> viewModel is QuadriptiqueViewModel }
-                                    if (viewModelItems.size >= QUADRIPTIQUE_HOME_POSITION + 1) {
-                                        viewModelItems.add(
-                                            QUADRIPTIQUE_HOME_POSITION,
-                                            quadriptiqueViewModel
-                                        )
-                                    } else {
-                                        viewModelItems.add(quadriptiqueViewModel)
-                                    }
-                                }
-                            } else {
-                                viewModelItems.removeAll { viewModel -> viewModel is QuadriptiqueViewModel }
-                            }
-                        }
-                }
-            }
-            setHomeShopsAndGalleries(false)
-            homeUniversesDisposable.clear()
-            homeShopAnimationDisposable.clear()
-            homeShopAnimationDisposable += observeHomeShopAnimations()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ animations ->
-                    if (animations.isEmpty()) {
-                        viewModelItems.removeAll { it is HomeShopAnimationsViewModel }
-                    } else {
-                        viewModelItems.add(
-                            HomeCustomisation.items.indexOf(SHOPANIMATION),
-                            HomeShopAnimationsViewModel(
-                                animations,
-                                object : HomeShopAnimationsListener {
-                                    override fun onGotoUrl(url: String) {
-                                        goToUrl.value = Pair(Uri.parse(url), null)
-                                    }
+                val ordinateItems = mutableListOf<AutobindedViewModel>()
 
-                                    override fun onGotoShop(shopId: String) {
-                                        goToShop.value = shopId
-                                    }
-                                }
-                            )
-                        )
+                HomeCustomisation.items.forEach { item ->
+                    localViewItems.firstOrNull { it.keyCustomisation == item }?.let {
+                        ordinateItems.add(it)
                     }
-                }, {
-                    viewModelItems.removeAll { it is HomeShopAnimationsViewModel }
-                })
+                }
+                ordinateItems
+            }
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread()).subscribe({
+                isRearranging = true
+                if (!viewModelItems.isEmpty()) viewModelItems.clear()
+                viewModelItems.addAll(it)
+                setupQuadriptique()
+                setHomeShopsAndGalleries(false)
+                homeUniversesDisposable.clear()
+                homeShopAnimationDisposable.clear()
+                homeShopAnimationDisposable += observeHomeShopAnimations()
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe({ animations ->
+                        if (animations.isEmpty()) {
+                            viewModelItems.removeAll { it is HomeShopAnimationsViewModel }
+                        } else {
+                            viewModelItems.add(
+                                HomeCustomisation.items.indexOf(SHOPANIMATION),
+                                HomeShopAnimationsViewModel(
+                                    animations,
+                                    object : HomeShopAnimationsListener {
+                                        override fun onGotoUrl(url: String) {
+                                            goToUrl.value = Pair(Uri.parse(url), null)
+                                        }
 
-            remoteEditoDisposables += addRemoteRows()
-        }, {
-            Timber.e(it.toString())
-        })
+                                        override fun onGotoShop(shopId: String) {
+                                            goToShop.value = shopId
+                                        }
+                                    }
+                                )
+                            )
+                        }
+                    }, {
+                        viewModelItems.removeAll { it is HomeShopAnimationsViewModel }
+                    })
+
+                remoteEditoDisposables += addRemoteRows()
+            }, {
+                Timber.e(it.toString())
+            })
+    }
+
+    private fun setupQuadriptique() {
+        if (FeatureFlippingConfig.isQuadriptiqueHelenaEnabled()) {
+            viewModelScope.launch {
+                storesManager.observeStoreStatusSafe()
+                    .distinctUntilChanged()
+                    .asFlow()
+                    .flowOn(Dispatchers.IO)
+                    .conflate()
+                    .collect {
+                        val storeStatus = it.safeGet()
+                        if (storeStatus != null && storeStatus.store.eCommerceIsAvailable()) {
+                            val quadriptique = retailMediaUseCase.fetchAdsQuadriptiqueHome(
+                                RetailMediaRequest(
+                                    placementID =
+                                    if (BuildConfig.DEBUG) BannerConfig.HOME_PLACEMENT_ID_DEBUG
+                                    else BannerConfig.HOME_PLACEMENT_ID_RELEASE
+                                ),
+                                storeStatus.store.id
+                            )
+                            quadriptique?.let {
+                                quadriptiqueViewModel = QuadriptiqueViewModel(
+                                    quadriptique = quadriptique,
+                                    shoppingCart,
+                                    productListener = this@HomeViewModel,
+                                    onlinePreferences = onlinePreferences,
+                                    androidResources = androidResources,
+                                    tagManager = tagManager,
+                                    retailFormatInteractionListener = this@HomeViewModel
+                                )
+                                viewModelItems.removeAll { viewModel -> viewModel is QuadriptiqueViewModel }
+                                if (viewModelItems.size >= QUADRIPTIQUE_HOME_POSITION + 1) {
+                                    viewModelItems.add(
+                                        QUADRIPTIQUE_HOME_POSITION,
+                                        quadriptiqueViewModel
+                                    )
+                                } else {
+                                    viewModelItems.add(quadriptiqueViewModel)
+                                }
+                            }
+                        } else {
+                            viewModelItems.removeAll { viewModel -> viewModel is QuadriptiqueViewModel }
+                        }
+                    }
+            }
+        }
     }
 
     private fun addRemoteRows(): Disposable {
         remoteEditoDisposables.clear()
-        return loadHomeRemoteItems().subscribe({ list ->
-            viewModelItems.removeAll { it is HomeRemoteContainer }
-            list.forEach {
-                val index = it.remoteRowModel.position.index
-                val gravity = it.remoteRowModel.position.from
-                val currentSize = viewModelItems.size
+        return loadHomeRemoteItems()
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({ list ->
+                viewModelItems.removeAll { it is HomeRemoteContainer }
+                list.forEach {
+                    val index = it.remoteRowModel.position.index
+                    val gravity = it.remoteRowModel.position.from
+                    val currentSize = viewModelItems.size
 
-                when (gravity) {
-                    FROM_GRAVITY_REMOTE.FROM_BOTTOM.key -> {
-                        if (currentSize - index > 0) {
-                            viewModelItems.add(index = currentSize - index, it)
-                        } else {
-                            viewModelItems.add(it)
+                    when (gravity) {
+                        FROM_GRAVITY_REMOTE.FROM_BOTTOM.key -> {
+                            if (currentSize - index > 0) {
+                                viewModelItems.add(index = currentSize - index, it)
+                            } else {
+                                viewModelItems.add(it)
+                            }
                         }
-                    }
-                    FROM_GRAVITY_REMOTE.FROM_TOP.key -> {
-                        if (index < currentSize) {
-                            viewModelItems.add(index = index, it)
-                        } else {
-                            viewModelItems.add(it)
+                        FROM_GRAVITY_REMOTE.FROM_TOP.key -> {
+                            if (index < currentSize) {
+                                viewModelItems.add(index = index, it)
+                            } else {
+                                viewModelItems.add(it)
+                            }
                         }
                     }
                 }
-            }
-            isRearranging = false
-        }, {
-            Timber.e(it.toString())
-        })
+                isRearranging = false
+            }, {
+                Timber.e(it.toString())
+            })
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)

@@ -23,14 +23,13 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.SaveStoreITMCartNotEmptyException
-import com.intermarche.moninter.ui.store.StoreDetailViewModel
-import com.intermarche.moninter.ui.store.StoreDetailViewModel.Listener
-import com.intermarche.moninter.ui.store.StoreDetailViewModelFactory
-import com.intermarche.moninter.ui.store.StoreLocatorActivity
-import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.StoreMapManager
 import com.intermarche.moninter.ui.store.TouchableMapFragment
+import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant.EXTRA_STORE
+import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant.EXTRA_STORE_TYPE
+import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
+import com.intermarche.moninter.ui.store.details.StoreDetailViewModel.Listener
 import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordDialogFragment
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
@@ -49,8 +48,6 @@ class StoreDetailActivity :
     Listener {
 
     companion object {
-        private const val EXTRA_STORE = "EXTRA_STORE"
-        private const val EXTRA_STORE_TYPE = "EXTRA_STORE_TYPE"
         const val SCREEN_NAME_CHOOSE_STORE = "StoreDetailActivity_choose"
         fun createIntent(source: Context, store: Store, storeType: StoreType): Intent {
             return source.intentFor<StoreDetailActivity>().apply {
@@ -89,7 +86,7 @@ class StoreDetailActivity :
         store = intent.getParcelableExtra(EXTRA_STORE) ?: return finish()
         storeType = StoreType.fromInt(
             intent.getIntExtra(
-                StoreLocatorActivity.EXTRA_STORE_TYPE,
+                EXTRA_STORE_TYPE,
                 StoreType.DRIVE.value
             )
         )!!

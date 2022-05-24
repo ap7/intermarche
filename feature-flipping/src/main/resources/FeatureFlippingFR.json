@@ -395,6 +395,12 @@
       "name": "Consomieux période",
       "description": "",
       "isEnabled": false
+    },
+    {
+      "id": "tech_store_locator",
+      "name": "new store locator",
+      "description": "",
+      "isEnabled": false
     }
   ]
 }

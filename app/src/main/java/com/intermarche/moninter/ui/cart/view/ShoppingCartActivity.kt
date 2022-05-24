@@ -19,7 +19,8 @@ import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_CART
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
-import com.intermarche.moninter.ui.store.StoreLocatorActivity
+import com.intermarche.moninter.ui.store.data.StoreType
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.displaySnackbar
@@ -27,8 +28,6 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.rxkotlin.plusAssign
-import kotlinx.android.synthetic.main.shopping_cart_activity_v2.shopping_cart_v2_snackbar_container
-import kotlinx.coroutines.flow.collect
 import timber.log.Timber
 
 class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_activity_v2) {
@@ -146,7 +145,11 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
                     }
                 ),
                 EmptyCartView(viewModel.isUserSignedIn, rootView) { manageEmptyCartButtonClick() },
-                NoEcommerceCartView(rootView) { goTo(StoreLocatorActivity.createIntent(this)) },
+                NoEcommerceCartView(rootView) {
+                    goTo(
+                        StoreLocatorActivityResultContract().createIntent(this, StoreType.DRIVE)
+                    )
+                },
                 findViewById(R.id.shopping_cart_v2_footer),
                 onStateChange = {
                     invalidateOptionsMenu()
@@ -156,7 +159,7 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
     }
 
     override fun getSnackBarContainer(): View {
-        return shopping_cart_v2_snackbar_container
+        return findViewById(R.id.shopping_cart_v2_snackbar_container)
     }
 
     /* ******************* */

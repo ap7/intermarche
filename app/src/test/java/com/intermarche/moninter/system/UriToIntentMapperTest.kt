@@ -38,7 +38,7 @@ import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.Data
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
-import com.intermarche.moninter.ui.store.StoreLocatorViewModel
+import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.details.StoreDetailActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.argThat
@@ -298,7 +298,7 @@ internal class UriToIntentMapperTest {
             argThat {
                 it.component?.className == StoreDetailActivity::class.java.canonicalName &&
                     it.extras?.get("EXTRA_STORE") == storeStatusPresent.store &&
-                    it.extras?.get("EXTRA_STORE_TYPE") == StoreLocatorViewModel.StoreType.DRIVE.value
+                    it.extras?.get("EXTRA_STORE_TYPE") == StoreType.DRIVE.value
             }
         )
     }

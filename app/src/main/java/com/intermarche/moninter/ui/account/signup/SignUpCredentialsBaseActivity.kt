@@ -31,7 +31,8 @@ import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.splash.view.SignInDialog
-import com.intermarche.moninter.ui.store.StoreLocatorActivity
+import com.intermarche.moninter.ui.store.data.StoreType
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.android.toHtmlSpanned
@@ -179,8 +180,8 @@ abstract class SignUpCredentialsBaseActivity :
             compoundDrawables[1].tint(getColorCompat(R.color.red500))
             setOnClickListener {
                 goTo(
-                    StoreLocatorActivity.createIntent(
-                        this@SignUpCredentialsBaseActivity
+                    StoreLocatorActivityResultContract().createIntent(
+                        this@SignUpCredentialsBaseActivity, StoreType.DRIVE
                     )
                 )
             }

@@ -35,9 +35,10 @@ import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersComponent
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
-import com.intermarche.moninter.ui.store.StoreLocatorActivity
+import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.shop.ShopViewModel
 import com.intermarche.moninter.ui.store.shop.ShopViewModelListener
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.bindView
@@ -94,7 +95,7 @@ class ShopActivity :
     }
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val noEcommerceViewHolder = NoEcommerceViewHolder {
-        goTo(StoreLocatorActivity.createIntent(this@ShopActivity))
+        goTo(StoreLocatorActivityResultContract().createIntent(this@ShopActivity, StoreType.DRIVE))
     }
 
     private var isEcomAvailable: Boolean = true

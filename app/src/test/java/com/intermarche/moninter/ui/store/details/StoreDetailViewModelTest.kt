@@ -25,12 +25,10 @@ import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.ui.account.Data
 import com.intermarche.moninter.ui.store.SaveStoreITMCartNotEmptyException
-import com.intermarche.moninter.ui.store.StoreDetailViewModel
-import com.intermarche.moninter.ui.store.StoreDetailViewModel.Listener
-import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
-import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
-import com.intermarche.moninter.ui.store.UIStoreType.BOTH
-import com.intermarche.moninter.ui.store.UIStoreType.PHYSICAL
+import com.intermarche.moninter.ui.store.data.StoreType
+import com.intermarche.moninter.ui.store.details.StoreDetailViewModel.Listener
+import com.intermarche.moninter.ui.store.details.UIStoreType.BOTH
+import com.intermarche.moninter.ui.store.details.UIStoreType.PHYSICAL
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
@@ -334,7 +332,7 @@ class StoreDetailViewModelTest {
     @Test
     fun should_notify_user_when_he_change_store_and_itm_cart_not_empty() {
         given(shoppingCart.getItems(ITM)).willAnswer { listOf(mock<ShoppingCart.Item>()) }
-        storeDetailViewModel().saveStore(store, storeType = DRIVE)
+        storeDetailViewModel().saveStore(store, storeType = StoreType.DRIVE)
             .test()
             .assertError(SaveStoreITMCartNotEmptyException::class.java)
     }
@@ -349,7 +347,7 @@ class StoreDetailViewModelTest {
         storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor = this.storeNextTimeSlotInteractor,
         gasStationUseCase: GasStationUseCase = this.gasStationUseCase,
         store: Store = this.store,
-        storeType: StoreType = DRIVE
+        storeType: StoreType = StoreType.DRIVE
     ) =
         StoreDetailViewModel(
             locationSource,

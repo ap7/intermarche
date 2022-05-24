@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.account.loyalty
 
 import android.app.Activity
 import android.app.AlertDialog
-import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import android.widget.Button
@@ -17,10 +16,9 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
-import com.intermarche.moninter.ui.store.StoreLocatorActivity
-import com.intermarche.moninter.ui.store.StoreLocatorActivity.Companion.EXTRA_STORE
-import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
+import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.handleStoreStatus
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.android.toHtmlSpanned
@@ -40,7 +38,6 @@ import timber.log.Timber
 class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity) {
 
     companion object {
-        private const val STORE_REQUEST_CODE = 1092
         const val FLOW_ACCOUNT_CREATION_ARG = "flowAccountCreation"
         fun createIntent(
             source: Activity,
@@ -73,6 +70,16 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
     private val nextButton by bindView<Button>(R.id.loyalty_store_next_button)
     private val changeStoreMsg by bindView<TextView>(R.id.change_store_msg)
     private var disposable = CompositeDisposable()
+    private val storeLocatorActivityResultLauncher =
+        registerForActivityResult(StoreLocatorActivityResultContract()) { result ->
+            result?.let {
+                if (viewModel.flowType is LS_CARD_FLOW) {
+                    lsStore = it
+                    viewModel.lsCardPdvId = it.id
+                }
+                showStore(it)
+            }
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
@@ -104,13 +111,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
                 getString(if (viewModel.flowType is LS_CARD_FLOW) R.string.ls_card else R.string.op_card)
             )
             setOnClickListener {
-                goTo(
-                    StoreLocatorActivity.createIntent(
-                        this@LoyaltyStoreActivity,
-                        StoreType.LOYALTY
-                    ),
-                    STORE_REQUEST_CODE
-                )
+                storeLocatorActivityResultLauncher.launch(StoreType.LOYALTY)
             }
         }
 
@@ -163,13 +164,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
             }
             findViewById<Button>(R.id.change_ls_loyalty_pdv_Button).setOnClickListener {
                 this.dismiss()
-                goTo(
-                    StoreLocatorActivity.createIntent(
-                        this@LoyaltyStoreActivity,
-                        StoreType.LOYALTY
-                    ),
-                    STORE_REQUEST_CODE
-                )
+                storeLocatorActivityResultLauncher.launch(StoreType.LOYALTY)
             }
         }
     }
@@ -190,20 +185,6 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
         storeInfoViewManager.bindStore(store)
     }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (resultCode == Activity.RESULT_OK) {
-            val chosenStore = data?.getParcelableExtra<Store>(EXTRA_STORE)
-            chosenStore?.let {
-                if (viewModel.flowType is LS_CARD_FLOW) {
-                    lsStore = it
-                    viewModel.lsCardPdvId = it.id
-                }
-                showStore(it)
-            }
-        }
-    }
-
     override fun onBackPressed() {
         super.onBackPressed()
         if (viewModel.flowType !is LS_CARD_FLOW) injector.releaseSignUpComponent()
@@ -217,7 +198,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
                         if (localStore.id != lsCardId) {
                             return@flatMap viewModel.getStoreInfos(storeId = lsCardId)
                                 .onErrorResumeNext {
-                                    Single.error<Store>(ShouldPassToTosActivityException())
+                                    Single.error(ShouldPassToTosActivityException())
                                 }
                         } else Single.just(localStore)
                     } ?: Single.just(localStore)

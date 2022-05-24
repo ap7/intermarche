@@ -9,9 +9,7 @@ import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
-import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
-import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
+import com.intermarche.moninter.ui.store.data.StoreType
 import io.reactivex.Completable
 import timber.log.Timber
 
@@ -29,7 +27,7 @@ class ChangeStoreManagerImp(
 ) : ChangeStoreManager {
     override fun saveStore(store: Store, storeType: StoreType, force: Boolean): Completable {
         return when (storeType) {
-            DRIVE -> {
+            StoreType.DRIVE -> {
                 val isITMCartEmpty = shoppingCart.getItems(ITM).isEmpty()
                 if (isITMCartEmpty || force) {
                     saveStoreDriveObservable(store)
@@ -37,7 +35,7 @@ class ChangeStoreManagerImp(
                     Completable.error(SaveStoreITMCartNotEmptyException())
                 }
             }
-            LOYALTY -> saveUserLoyaltyStoreInteractor.execute(store)
+            StoreType.LOYALTY -> saveUserLoyaltyStoreInteractor.execute(store)
         }
     }
 

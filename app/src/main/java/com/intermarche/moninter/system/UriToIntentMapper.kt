@@ -56,10 +56,10 @@ import com.intermarche.moninter.ui.prospectus.view.FlutterProspectusActivity
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
-import com.intermarche.moninter.ui.store.StoreLocatorActivity
-import com.intermarche.moninter.ui.store.StoreLocatorViewModel
+import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.details.StoreDetailActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -190,7 +190,7 @@ class UriToIntentMapper(
                         SearchBarCodeScannerActivity.createIntent(activity)
                     )
                     it.startsWith(STORE_LOCATOR_PATH, ignoreCase = true) -> emitter.onSuccess(
-                        StoreLocatorActivity.createIntent(activity)
+                        StoreLocatorActivityResultContract().createIntent(activity, StoreType.DRIVE)
                     )
                     it.startsWith(FEEDBACK_PATH, ignoreCase = true) -> emitter.onSuccess(
                         FeedbackActivity.createIntent(activity, uri.lastPathSegment)
@@ -703,7 +703,7 @@ class UriToIntentMapper(
                     is StorePresent -> emitter.onSuccess(
                         StoreDetailActivity.createIntent(
                             activity, storeStatus.store,
-                            StoreLocatorViewModel.StoreType.DRIVE
+                            StoreType.DRIVE
                         )
                     )
                     else -> emitter.onSuccess(splashScreenIntent)

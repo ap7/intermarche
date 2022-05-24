@@ -41,7 +41,13 @@ class GeolocationRepositoryTest {
         val search = "avenue"
         val country = Account.Country("FRA", "France métropolitaine")
         given(geolocationApi.getAddressesAutocomplete(eq(search), eq(country.code)))
-            .willReturn(listOf(Data.addressJsonInvalid, Data.addressJsonValid))
+            .willReturn(
+                listOf(
+                    Data.addressJsonInvalid,
+                    Data.addressJsonInvalid2,
+                    Data.addressJsonValid
+                )
+            )
 
         // When
         val res = repository.addressAutoComplete(search, country)

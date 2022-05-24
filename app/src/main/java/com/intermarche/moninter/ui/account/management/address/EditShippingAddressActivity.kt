@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
+import androidx.compose.material.SnackbarDuration
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.lifecycleScope
@@ -12,6 +13,7 @@ import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.molecules.SnackBarComposeDataHolder
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -67,12 +69,12 @@ class EditShippingAddressActivity : BaseActivity(layoutId = R.layout.generic_com
         }
 
         val snackbarMessages = viewModel.singleEvent.mapNotNull {
-            when (it) {
-                is EditShippingAddressViewModel.SingleEvent.ShowError -> {
-                    it.throwable.toCommonErrorString(resources, isWriteOperation = true)
-                }
-                else -> null
-            }
+            if (it is EditShippingAddressViewModel.SingleEvent.ShowError)
+                SnackBarComposeDataHolder(
+                    it.throwable.toCommonErrorString(resources, isWriteOperation = true),
+                    SnackbarDuration.Long
+                )
+            else null
         }
 
         findViewById<ComposeView>(R.id.compose_view).setContent {
@@ -81,7 +83,7 @@ class EditShippingAddressActivity : BaseActivity(layoutId = R.layout.generic_com
                     val state = state.collectAsState()
                     EditShippingAddressCompose(
                         state = state.value,
-                        snackBarMessage = snackbarMessages,
+                        snackbarData = snackbarMessages,
                         onClickBack = ::onClickBack,
                         onAddressChanged = ::onAddressChanged,
                         onChangeLabel = ::onChangeLabel,
@@ -100,7 +102,9 @@ class EditShippingAddressActivity : BaseActivity(layoutId = R.layout.generic_com
                         onDismissAddressNotFoundPopup = ::onDismissAddressNotFoundPopup,
                         onChangeAutocompleteErrorMainAddress = ::onChangeAutocompleteErrorMainAddress,
                         onChangeAutocompleteErrorZipcode = ::onChangeAutocompleteErrorZipcode,
-                        onChangeAutocompleteErrorCity = ::onChangeAutocompleteErrorCity
+                        onChangeAutocompleteErrorCity = ::onChangeAutocompleteErrorCity,
+                        onClickValidateAutocompleteErrorAddress =
+                        ::onClickValidateAutocompleteErrorAddress
                     )
                 }
             }

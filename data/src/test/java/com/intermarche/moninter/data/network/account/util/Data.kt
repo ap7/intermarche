@@ -15,7 +15,7 @@ object Data {
         longitude = null,
         latitude = null,
         checksum = "AZERTY=",
-        streetNumberList = listOf("1", "2", "123")
+        streetNumberList = listOf("1")
     )
 
     val addressJsonInvalid = AddressJson(
@@ -30,6 +30,21 @@ object Data {
         longitude = null,
         latitude = null,
         checksum = null,
+        streetNumberList = listOf("1", "2", "123")
+    )
+
+    val addressJsonInvalid2 = AddressJson(
+        postalCode = null,
+        city = "Châtillon",
+        streetNumber = "123",
+        streetName = "Avenue de la République",
+        label = "11123 Avenue de la République 92230 Châtillon",
+        country = "FRA",
+        validStreetNumber = false,
+        streetId = "1234",
+        longitude = null,
+        latitude = null,
+        checksum = "AZERTY=",
         streetNumberList = listOf("1", "2", "123")
     )
 

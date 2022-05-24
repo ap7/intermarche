@@ -59,6 +59,8 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment() {
                         onChooseAnotherAddress(it.activeAddress)
                     is DeliverySlotsShippingViewModel.SingleEvent.CreateAddress ->
                         onCreateAddress(it.address)
+                    is DeliverySlotsShippingViewModel.SingleEvent.ReloadSlots ->
+                        activityViewModel.retryStepOne()
                     is DeliverySlotsShippingViewModel.SingleEvent.ShowError ->
                         requireActivity().displaySnackbar(
                             it.throwable.toCommonErrorString(resources)
@@ -82,15 +84,14 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment() {
         }
 
         lifecycleScope.launchWhenStarted {
-            viewModel.state.map {
-                it.type == DeliverySlotsShippingUiState.Type.OK
-            }.collect { showTimeSlots ->
-                if (showTimeSlots) {
-                    viewManager?.showTimeSlots()
-                } else {
-                    viewManager?.showEmptyView()
+            viewModel.state.map { it.type == DeliverySlotsShippingUiState.Type.OK }
+                .collect { showTimeSlots ->
+                    if (showTimeSlots) {
+                        viewManager?.showTimeSlots()
+                    } else {
+                        viewManager?.showEmptyView()
+                    }
                 }
-            }
         }
 
         view.findViewById<ComposeView>(R.id.delivery_empty_view).setContent {
@@ -110,7 +111,6 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment() {
                 }
             }
         }
-
         viewModel.getCandidateShippingAddresses()
     }
 

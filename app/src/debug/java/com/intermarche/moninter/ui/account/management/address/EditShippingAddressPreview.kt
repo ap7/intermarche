@@ -11,7 +11,8 @@ fun EditShippingAddressPreview() {
     MonInterTheme {
         EditShippingAddressCompose(
             state = EditShippingAddressUiState(),
-            snackBarMessage = MutableSharedFlow<String>(),
+            snackbarData = MutableSharedFlow(),
+            {},
             {},
             {},
             {},

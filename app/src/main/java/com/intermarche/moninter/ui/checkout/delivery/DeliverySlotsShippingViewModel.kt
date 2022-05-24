@@ -52,6 +52,7 @@ class DeliverySlotsShippingViewModel(
     sealed class SingleEvent {
         data class ChooseAnotherAddress(val activeAddress: UserAddress?) : SingleEvent()
         data class CreateAddress(val address: UserAddress? = null) : SingleEvent()
+        object ReloadSlots : SingleEvent()
         data class ShowError(val throwable: Throwable) : SingleEvent()
     }
 
@@ -277,7 +278,7 @@ class DeliverySlotsShippingViewModel(
                     validAddress = suggestion,
                     supplement = _state.value.supplement
                 ).onSuccess {
-                    showAddressValid(it)
+                    _singleEvent.emit(SingleEvent.ReloadSlots)
                 }.onFailure {
                     _state.update { it.copy(isLoading = false) }
                     _singleEvent.emit(SingleEvent.ShowError(it))

@@ -49,7 +49,7 @@ class EditShippingAddressViewModelTest {
 
     private lateinit var viewModel: EditShippingAddressViewModel
 
-    private val completionOutputFlow = MutableSharedFlow<Result<List<AddressAutoComplete>>>()
+    private val completionOutputFlow = MutableSharedFlow<List<AddressAutoComplete>>()
     private val isSuggestionsLoadingFlow = MutableSharedFlow<Boolean>()
     @Before
     fun setup() {

@@ -14,7 +14,7 @@ data class EditShippingAddressUiState(
     val addressInput: String = "",
     val selectedAddress: AddressAutoComplete? = null,
     val country: String = "",
-    val supplements: List<String> = emptyList<String>(),
+    val supplements: List<String> = emptyList(),
     val supplement: String? = null,
     val isFlat: Boolean? = null,
     val isFlatError: Boolean = false,
@@ -32,7 +32,16 @@ data class EditShippingAddressUiState(
     val needRectification: Boolean = false,
     val isLoading: Boolean = false,
     val showAddressNotFoundPopup: Boolean = false,
-    val errorAutocompleteAddress: AddressAutoComplete? = null
+    val errorAutocompleteState: ErrorAutocompleteUiState? = null,
 ) {
     val showSearchView get() = suggestions != null
+
+    data class ErrorAutocompleteUiState(
+        val addressLine: String = "",
+        val errorAddressLine: Boolean = false,
+        val postalCode: String = "",
+        val errorPostalCode: Boolean = false,
+        val city: String = "",
+        val errorCity: Boolean = false,
+    )
 }

@@ -11,9 +11,11 @@ import com.intermarche.moninter.domain.account.AddressAutoComplete
 import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.account.Floor
 import com.intermarche.moninter.domain.account.UserAddress
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.InternalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.FlowCollector
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -80,9 +82,8 @@ class EditShippingAddressViewModel(
                         latitude = null,
                         checksum = "",
                     ) else null,
-                    address = "${addressInfo.mainAddress}\n${addressInfo.zipCode} ${addressInfo.cityName}",
-                    addressInput =
-                    "${addressInfo.mainAddress} ${addressInfo.zipCode} ${addressInfo.cityName}",
+                    address = asTwoLines(),
+                    addressInput = asOneLine(),
                     supplement = addressInfo.postBox,
                     isFlat = addressInfo.isFlat,
                     hasElevator = addressInfo.hasElevator,
@@ -119,8 +120,12 @@ class EditShippingAddressViewModel(
     }
 
     private val addressInputFlow = MutableSharedFlow<String>()
-    init {
-        viewModelScope.launch(backgroundDispatcher) {
+
+    private var autoCompleteJob: Job? = null
+
+    @Suppress("TooGenericExceptionCaught")
+    private fun startAutoComplete() {
+        autoCompleteJob = viewModelScope.launch(backgroundDispatcher) {
             val (suggestionsFlow, isLoadingFlow) = editShippingAddressUseCase
                 .autoCompleteAddressFlow(addressInputFlow)
 
@@ -131,9 +136,9 @@ class EditShippingAddressViewModel(
             }
 
             launch {
-                suggestionsFlow.collect(
-                    FlowCollector { result ->
-                        result.onSuccess { suggestions ->
+                try {
+                    suggestionsFlow.collect(
+                        FlowCollector { suggestions ->
                             val list: List<Pair<AddressAutoComplete?, Any>> = suggestions.map {
                                 it to it.asTwoLines()
                             } + Pair(null, R.string.account_address_edit_no_address)
@@ -141,34 +146,45 @@ class EditShippingAddressViewModel(
                             _state.update {
                                 it.copy(
                                     suggestions = list,
-                                    errorAutocompleteAddress = null
-                                )
-                            }
-                        }.onFailure {
-                            _state.update {
-                                it.copy(
-                                    errorAutocompleteAddress = AddressAutoComplete(
-                                        streetName = it.addressInput
-                                    )
+                                    errorAutocompleteState = null
                                 )
                             }
                         }
+                    )
+                } catch (e: Exception) {
+                    if (e !is CancellationException) {
+                        _state.update {
+                            it.copy(
+                                errorAutocompleteState = EditShippingAddressUiState.ErrorAutocompleteUiState(
+                                    addressLine = it.addressInput
+                                )
+                            )
+                        }
                     }
+                }
+            }
+
+            _state.update {
+                it.copy(
+                    suggestions = emptyList()
                 )
             }
+            onAddressChanged(_state.value.addressInput)
         }
+    }
+
+    private fun stopAutoCompleteJob() {
+        autoCompleteJob?.cancel()
+        autoCompleteJob = null
+        _state.update { it.copy(suggestions = null) }
     }
 
     fun onClickAddressInput() {
-        _state.update {
-            it.copy(
-                suggestions = emptyList()
-            )
-        }
-        onAddressChanged(_state.value.addressInput)
+        startAutoComplete()
     }
 
     fun onClickCloseSuggestions() {
+        stopAutoCompleteJob()
         _state.update { it.copy(suggestions = null) }
     }
 
@@ -185,20 +201,65 @@ class EditShippingAddressViewModel(
     }
 
     fun onChangeAutocompleteErrorMainAddress(mainAddress: String) {
-        _state.value.errorAutocompleteAddress?.apply {
-            _state.update { it.copy(errorAutocompleteAddress = copy(streetName = mainAddress)) }
+        _state.value.errorAutocompleteState?.apply {
+            _state.update {
+                it.copy(
+                    errorAutocompleteState = copy(
+                        addressLine = mainAddress,
+                        errorAddressLine = false
+                    )
+                )
+            }
         }
     }
 
     fun onChangeAutocompleteErrorZipcode(zipCode: String) {
-        _state.value.errorAutocompleteAddress?.apply {
-            _state.update { it.copy(errorAutocompleteAddress = copy(postalCode = zipCode)) }
+        _state.value.errorAutocompleteState?.apply {
+            _state.update {
+                it.copy(
+                    errorAutocompleteState = copy(
+                        postalCode = zipCode,
+                        errorPostalCode = false
+                    )
+                )
+            }
         }
     }
 
     fun onChangeAutocompleteErrorCity(city: String) {
-        _state.value.errorAutocompleteAddress?.apply {
-            _state.update { it.copy(errorAutocompleteAddress = copy(city = city)) }
+        _state.value.errorAutocompleteState?.apply {
+            _state.update {
+                it.copy(
+                    errorAutocompleteState = copy(
+                        city = city,
+                        errorCity = false
+                    )
+                )
+            }
+        }
+    }
+
+    fun onClickValidateAutocompleteErrorAddress() {
+        _state.value.errorAutocompleteState?.apply {
+            _state.update {
+                it.copy(
+                    errorAutocompleteState = copy(
+                        errorAddressLine = addressLine.isBlank(),
+                        errorPostalCode = postalCode.isBlank(),
+                        errorCity = city.isBlank(),
+                    )
+                )
+            }
+
+            if (!errorAddressLine && !errorPostalCode && !errorCity) {
+                onSelectSuggestion(
+                    AddressAutoComplete(
+                        streetName = addressLine,
+                        postalCode = postalCode,
+                        city = city
+                    )
+                )
+            }
         }
     }
 
@@ -208,16 +269,16 @@ class EditShippingAddressViewModel(
             if (suggestion == null) {
                 _state.update { it.copy(showAddressNotFoundPopup = true) }
             } else {
+                stopAutoCompleteJob()
                 _state.update {
                     it.copy(
                         addressMainErrorMessage = null,
-                        errorAutocompleteAddress = null,
+                        errorAutocompleteState = null,
                         address = suggestion.asTwoLines(),
                         addressInput = suggestion.label,
                         selectedAddress = suggestion,
                         suggestions = null,
                         needRectification = false
-
                     )
                 }
 

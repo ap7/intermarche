@@ -18,7 +18,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Divider
 import androidx.compose.material.Icon
 import androidx.compose.material.Scaffold
-import androidx.compose.material.SnackbarDuration
 import androidx.compose.material.Surface
 import androidx.compose.material.rememberScaffoldState
 import androidx.compose.runtime.Composable
@@ -47,9 +46,10 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.molecules.AutoCompleteOutlinedTextField
-import com.intermarche.moninter.ui.designsystem.molecules.InfoCard
+import com.intermarche.moninter.ui.designsystem.molecules.CollectMessagesForGenericSnackbar
 import com.intermarche.moninter.ui.designsystem.molecules.ItmDialogCustomContent
 import com.intermarche.moninter.ui.designsystem.molecules.ItmOutlinedTextField
+import com.intermarche.moninter.ui.designsystem.molecules.SnackBarComposeDataHolder
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarSearch
@@ -62,7 +62,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun EditShippingAddressCompose(
     state: EditShippingAddressUiState,
-    snackBarMessage: Flow<String>,
+    snackbarData: Flow<SnackBarComposeDataHolder>,
     onClickBack: () -> Unit,
     onChangeLabel: (String) -> Unit,
     onClickAddressInput: () -> Unit,
@@ -73,6 +73,7 @@ fun EditShippingAddressCompose(
     onChangeAutocompleteErrorMainAddress: (String) -> Unit,
     onChangeAutocompleteErrorZipcode: (String) -> Unit,
     onChangeAutocompleteErrorCity: (String) -> Unit,
+    onClickValidateAutocompleteErrorAddress: () -> Unit,
     onSelectFloorOption: (Floor?) -> Unit,
     onSelectIsFlat: (Boolean) -> Unit,
     onSelectHasElevator: (Boolean) -> Unit,
@@ -87,12 +88,7 @@ fun EditShippingAddressCompose(
     val scaffoldState = rememberScaffoldState()
     val bringCommentIntoViewRequester = remember { BringIntoViewRequester() }
 
-    LaunchedEffect(Unit) {
-        snackBarMessage.collect {
-            scaffoldState.snackbarHostState
-                .showSnackbar(it, null, SnackbarDuration.Long)
-        }
-    }
+    CollectMessagesForGenericSnackbar(snackbarData = snackbarData, scaffoldState = scaffoldState)
 
     state.apply {
         if (suggestions != null) {
@@ -100,7 +96,7 @@ fun EditShippingAddressCompose(
                 input = addressInput,
                 suggestions = suggestions,
                 isLoading = isLoadingSuggestions,
-                errorAutocompleteAddress = errorAutocompleteAddress,
+                errorAutocompleteState = errorAutocompleteState,
                 showAddressNotFoundPopup = showAddressNotFoundPopup,
                 onChangeInput = onAddressChanged,
                 onSelectSuggestion = onSelectSuggestion,
@@ -108,7 +104,9 @@ fun EditShippingAddressCompose(
                 onChangeAutocompleteErrorMainAddress = onChangeAutocompleteErrorMainAddress,
                 onChangeAutocompleteErrorZipcode = onChangeAutocompleteErrorZipcode,
                 onChangeAutocompleteErrorCity = onChangeAutocompleteErrorCity,
-                onDismissAddressNotFoundPopup = onDismissAddressNotFoundPopup
+                onDismissAddressNotFoundPopup = onDismissAddressNotFoundPopup,
+                onClickValidateAutocompleteErrorAddress =
+                onClickValidateAutocompleteErrorAddress
             )
         } else Scaffold(
             scaffoldState = scaffoldState,
@@ -260,7 +258,7 @@ fun SearchScreen(
     suggestions: List<Pair<AddressAutoComplete?, Any>>,
     isLoading: Boolean,
     showAddressNotFoundPopup: Boolean,
-    errorAutocompleteAddress: AddressAutoComplete?,
+    errorAutocompleteState: EditShippingAddressUiState.ErrorAutocompleteUiState?,
     onChangeInput: (String) -> Unit,
     onSelectSuggestion: (AddressAutoComplete?) -> Unit,
     onClickBack: () -> Unit,
@@ -268,6 +266,7 @@ fun SearchScreen(
     onChangeAutocompleteErrorMainAddress: (String) -> Unit,
     onChangeAutocompleteErrorZipcode: (String) -> Unit,
     onChangeAutocompleteErrorCity: (String) -> Unit,
+    onClickValidateAutocompleteErrorAddress: () -> Unit,
 ) {
 
     if (showAddressNotFoundPopup) {
@@ -296,12 +295,12 @@ fun SearchScreen(
         when {
             input.isEmpty() -> {}
             suggestions.isEmpty() && isLoading -> Loader()
-            errorAutocompleteAddress != null -> AutocompleteErrorScreen(
-                errorAutocompleteAddress = errorAutocompleteAddress,
+            errorAutocompleteState != null -> AutocompleteErrorScreen(
+                state = errorAutocompleteState,
                 onChangeAutocompleteErrorMainAddress = onChangeAutocompleteErrorMainAddress,
                 onChangeAutocompleteErrorZipcode = onChangeAutocompleteErrorZipcode,
                 onChangeAutocompleteErrorCity = onChangeAutocompleteErrorCity,
-                onSelectSuggestion = onSelectSuggestion
+                onClickValidate = onClickValidateAutocompleteErrorAddress
             )
             else -> LazyColumn(
                 modifier = Modifier
@@ -331,11 +330,11 @@ fun SearchScreen(
 
 @Composable
 fun AutocompleteErrorScreen(
-    errorAutocompleteAddress: AddressAutoComplete,
+    state: EditShippingAddressUiState.ErrorAutocompleteUiState,
     onChangeAutocompleteErrorMainAddress: (String) -> Unit,
     onChangeAutocompleteErrorZipcode: (String) -> Unit,
     onChangeAutocompleteErrorCity: (String) -> Unit,
-    onSelectSuggestion: (AddressAutoComplete) -> Unit
+    onClickValidate: () -> Unit
 ) {
     Column(
         verticalArrangement = spacedBy(16.dp),
@@ -343,39 +342,43 @@ fun AutocompleteErrorScreen(
             .verticalScroll(rememberScrollState())
             .padding(16.dp)
     ) {
-        InfoCard(R.string.account_address_edit_autocomplete_error_message)
-
         ItmOutlinedTextField(
-            value = errorAutocompleteAddress.line3,
+            value = state.addressLine,
             onValueChange = onChangeAutocompleteErrorMainAddress,
             label = R.string.account_address_edit_main,
             imeAction = ImeAction.Next,
             singleLine = true,
+            isError = state.errorAddressLine,
+            errorMessage = R.string.signup_error_field_required,
             modifier = Modifier.fillMaxWidth()
         )
 
         ItmOutlinedTextField(
-            value = errorAutocompleteAddress.postalCode,
+            value = state.postalCode,
             onValueChange = onChangeAutocompleteErrorZipcode,
             label = R.string.account_address_edit_zipcode,
             imeAction = ImeAction.Next,
             singleLine = true,
+            isError = state.errorPostalCode,
+            errorMessage = R.string.signup_error_field_required,
             modifier = Modifier.fillMaxWidth()
         )
 
         ItmOutlinedTextField(
-            value = errorAutocompleteAddress.city,
+            value = state.city,
             onValueChange = onChangeAutocompleteErrorCity,
             label = R.string.account_address_edit_city,
             imeAction = ImeAction.Done,
             singleLine = true,
+            isError = state.errorCity,
+            errorMessage = R.string.signup_error_field_required,
             modifier = Modifier.fillMaxWidth()
         )
 
         PrimaryButton(
             label = R.string.validate,
             modifier = Modifier.fillMaxWidth(),
-            onClick = { onSelectSuggestion(errorAutocompleteAddress) }
+            onClick = onClickValidate
         )
     }
 }

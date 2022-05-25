@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
@@ -10,34 +11,80 @@
             type="com.intermarche.moninter.ui.product.details.DeliveryModeItemViewModel" />
     </data>
 
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:layout_marginTop="@dimen/value_16dp"
-        android:orientation="horizontal">
+        android:paddingHorizontal="@dimen/value_16dp"
+        android:paddingVertical="@dimen/value_8dp">
 
         <ImageView
+            android:id="@+id/deliveryModeImageView"
             drawableRes="@{model.picto}"
-            android:layout_marginEnd="@dimen/value_16dp"
-            android:layout_marginStart="@dimen/value_16dp"
-            tools:src="@drawable/ic_delivery_house"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/labelDeliveryText"
+            app:layout_constraintBottom_toBottomOf="@id/labelDeliveryText"
+            tools:src="@drawable/ic_mode_de_livraison" />
 
         <TextView
+            android:id="@+id/labelDeliveryText"
+            style="@style/AppTheme.TextAppearance.ContentMR"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
+            android:layout_marginStart="8dp"
             android:text="@{model.mode.label}"
-            tools:text="Retrait en magazine" />
+            app:layout_constraintEnd_toStartOf="@+id/fragment_container_view_tag"
+            app:layout_constraintStart_toEndOf="@+id/deliveryModeImageView"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Retrait en magasin" />
 
         <TextView
-            style="@style/AppTheme.TextAppearance.Bold"
+            android:id="@+id/freeDeliveryThresholdAmountText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@{@string/product_details_delivery_free_text(model.freeDeliveryThresholdAmountFormatted)}"
+            android:textColor="@color/green500"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/labelDeliveryText"
+            app:layout_constraintTop_toBottomOf="@+id/labelDeliveryText"
+            tools:text="Gratuit à partir de 40 euros d’achat avec \nce partenaire" />
+
+
+        <FrameLayout
+            android:id="@+id/fragment_container_view_tag"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@{model.freeText}" />
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/tagStatusText"
+                style="@style/AppTheme.TextAppearance.Bold"
+                visible="@{model.isFree}"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/positive_tag_status"
+                android:paddingLeft="@dimen/value_16dp"
+                android:paddingTop="@dimen/value_2dp"
+                android:paddingRight="@dimen/value_16dp"
+                android:paddingBottom="@dimen/value_2dp"
+                android:text="@string/gratuit"
+                android:textColor="@color/white"
+                tools:text="Gratuit" />
+
+            <TextView
+                android:id="@+id/shippingPriceText"
+                style="@style/AppTheme.TextAppearance.Bold"
+                visible="@{!model.isFree}"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="@{model.shippingPriceFormatted}"
+                tools:text="7.77"
+                android:layout_gravity="end" />
+        </FrameLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-    </LinearLayout>
 </layout>

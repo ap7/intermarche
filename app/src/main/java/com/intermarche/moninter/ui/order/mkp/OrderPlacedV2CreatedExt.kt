@@ -179,5 +179,5 @@ fun OrderPlacedV2Created.getTitleForWhereToDeliver(): Int {
 fun OrderPlacedV2Created.getIconForDeliveryMode(): Int =
     when (this.shippingDetails?.shippingTypeEnum) {
         ShippingTypeEnum.RETPDV -> R.drawable.ic_drive
-        else -> R.drawable.ic_delivery_house
+        else -> R.drawable.ic_mode_de_livraison
     }

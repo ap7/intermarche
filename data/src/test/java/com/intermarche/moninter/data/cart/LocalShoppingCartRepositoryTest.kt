@@ -111,30 +111,35 @@ class LocalShoppingCartRepositoryTest {
                     isPriceFixed = null,
                     label = "Express",
                     code = "2",
+                    freeDeliveryThresholdAmount = null,
                     price = null
                 ),
                 Mode(
                     isPriceFixed = null,
                     label = "Livraison au pied du domicile",
                     code = "3",
+                    freeDeliveryThresholdAmount = null,
                     price = null
                 ),
                 Mode(
                     isPriceFixed = null,
                     label = "Livraison dans la pièce de votre choix",
                     code = "4",
+                    freeDeliveryThresholdAmount = null,
                     price = null
                 ),
                 Mode(
                     isPriceFixed = null,
                     label = "Standard",
                     code = "5",
+                    freeDeliveryThresholdAmount = null,
                     price = null
                 ),
                 Mode(
                     isPriceFixed = null,
                     label = "En magasin",
                     code = "RETPDV",
+                    freeDeliveryThresholdAmount = null,
                     price = null
                 )
             ),

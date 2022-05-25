@@ -179,6 +179,11 @@
         <item name="android:textStyle">bold</item>
     </style>
 
+    <style name="AppTheme.TextAppearance.ContentMR">
+        <item name="android:fontFamily">@font/opensans</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
     <style name="AppTheme.TextAppearance.ItemFilter">
         <item name="android:textColor">@color/grey900</item>
         <item name="android:fontFamily">@font/opensans</item>

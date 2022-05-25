@@ -1212,7 +1212,6 @@ open class ProductDetailsViewModel(
                 DeliveryModeItemViewModel(
                     it,
                     shippingPrice = delivery.shippingPrice,
-                    shippingMode = delivery.shippingMode,
                     androidResources = resources
                 )
             )
@@ -1224,7 +1223,6 @@ open class ProductDetailsViewModel(
                 DeliveryModeItemViewModel(
                     it,
                     shippingPrice = delivery.shippingPrice,
-                    shippingMode = delivery.shippingMode,
                     androidResources = resources
                 )
             )
@@ -1361,38 +1359,31 @@ class QualityPictogramItemViewModel(
 class DeliveryModeItemViewModel(
     val mode: Mode,
     val shippingPrice: Double?,
-    val shippingMode: String?,
     val androidResources: AndroidResources,
     override val layout: Int = R.layout.delivery_mode_item_layout,
+
     override val variable: Int = BR.model
 ) : AutobindedViewModel {
-    val freeText = getFreeTextLabel()
-    val picto =
+    var picto =
         if (mode.code == STORE_MKP_CODE_PDV_DELIVERY_MODE)
             R.drawable.ic_retait_pdv else
-            R.drawable.ic_delivery_house
+            R.drawable.ic_mode_de_livraison
 
-    private fun getFreeTextLabel(): Spanned? {
-        return if (shippingPrice != null && shippingMode != null) {
-            if (mode.code == shippingMode) {
-                if (shippingPrice == 0.0) {
-                    androidResources.getString(R.string.market_place_free_mode).toHtmlSpanned()
-                } else {
-                    androidResources.getString(
-                        R.string.market_place_from_price_mode,
-                        PriceFormatter.format(
-                            locale = countryLocale,
-                            price = shippingPrice
-                        )
-                    ).toHtmlSpanned()
-                }
-            } else {
-                null
-            }
-        } else {
-            null
-        }
+    val isFree: Boolean = shippingPrice == 0.0 || shippingPrice == null
+
+    val shippingPriceFormatted = shippingPrice?.let {
+        PriceFormatter.format(
+            locale = countryLocale,
+            price = it
+        ).toHtmlSpanned()
     }
+
+    val freeDeliveryThresholdAmountFormatted = mode.freeDeliveryThresholdAmount?.let {
+        PriceFormatter.format(
+            locale = countryLocale,
+            price = it
+        ).toHtmlSpanned()
+    } ?: ""
 }
 
 class SimilarOffersItemViewModel(

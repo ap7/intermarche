@@ -126,6 +126,7 @@ data class Mode(
     val isPriceFixed: Boolean? = true,
     val label: String?,
     val code: String?,
+    val freeDeliveryThresholdAmount: Double? = null,
     val price: Double?
 ) : Parcelable
 

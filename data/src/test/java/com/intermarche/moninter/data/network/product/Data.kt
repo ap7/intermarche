@@ -182,24 +182,39 @@ class Data {
                     shippingPrice = 0.0,
                     shippingMode = "5",
                     modes = listOf(
-                        Mode(isPriceFixed = null, label = "Express", code = "2", price = null),
+                        Mode(
+                            isPriceFixed = null,
+                            label = "Express",
+                            code = "2",
+                            freeDeliveryThresholdAmount = null,
+                            price = null
+                        ),
                         Mode(
                             isPriceFixed = null,
                             label = "Livraison au pied du domicile",
                             code = "3",
+                            freeDeliveryThresholdAmount = null,
                             price = null
                         ),
                         Mode(
                             isPriceFixed = null,
                             label = "Livraison dans la pièce de votre choix",
                             code = "4",
+                            freeDeliveryThresholdAmount = null,
                             price = null
                         ),
-                        Mode(isPriceFixed = null, label = "Standard", code = "5", price = null),
+                        Mode(
+                            isPriceFixed = null,
+                            label = "Standard",
+                            code = "5",
+                            freeDeliveryThresholdAmount = null,
+                            price = null
+                        ),
                         Mode(
                             isPriceFixed = null,
                             label = "En magasin",
                             code = "RETPDV",
+                            freeDeliveryThresholdAmount = null,
                             price = null
                         )
                     ),
@@ -220,30 +235,35 @@ class Data {
                                     isPriceFixed = null,
                                     label = "Express",
                                     code = "2",
+                                    freeDeliveryThresholdAmount = null,
                                     price = null
                                 ),
                                 Mode(
                                     isPriceFixed = null,
                                     label = "Livraison au pied du domicile",
                                     code = "3",
+                                    freeDeliveryThresholdAmount = null,
                                     price = null
                                 ),
                                 Mode(
                                     isPriceFixed = null,
                                     label = "Livraison dans la pièce de votre choix",
                                     code = "4",
+                                    freeDeliveryThresholdAmount = null,
                                     price = null
                                 ),
                                 Mode(
                                     isPriceFixed = null,
                                     label = "Standard",
                                     code = "5",
+                                    freeDeliveryThresholdAmount = null,
                                     price = null
                                 ),
                                 Mode(
                                     isPriceFixed = null,
                                     label = "En magasin",
                                     code = "RETPDV",
+                                    freeDeliveryThresholdAmount = null,
                                     price = null
                                 )
                             ),
@@ -278,30 +298,35 @@ class Data {
                                     isPriceFixed = null,
                                     label = "Express",
                                     code = "2",
+                                    freeDeliveryThresholdAmount = null,
                                     price = null
                                 ),
                                 Mode(
                                     isPriceFixed = null,
                                     label = "Livraison au pied du domicile",
                                     code = "3",
+                                    freeDeliveryThresholdAmount = null,
                                     price = null
                                 ),
                                 Mode(
                                     isPriceFixed = null,
                                     label = "Livraison dans la pièce de votre choix",
                                     code = "4",
+                                    freeDeliveryThresholdAmount = null,
                                     price = null
                                 ),
                                 Mode(
                                     isPriceFixed = null,
                                     label = "Standard",
                                     code = "5",
+                                    freeDeliveryThresholdAmount = null,
                                     price = null
                                 ),
                                 Mode(
                                     isPriceFixed = null,
                                     label = "En magasin",
                                     code = "RETPDV",
+                                    freeDeliveryThresholdAmount = null,
                                     price = null
                                 )
                             ),

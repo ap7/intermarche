@@ -1369,7 +1369,8 @@ class DeliveryModeItemViewModel(
             R.drawable.ic_retait_pdv else
             R.drawable.ic_mode_de_livraison
 
-    val isFree: Boolean = shippingPrice == 0.0 || shippingPrice == null
+    val isFree: Boolean = mode.freeDeliveryThresholdAmount == 0.0 ||
+        mode.freeDeliveryThresholdAmount == null
 
     val shippingPriceFormatted = shippingPrice?.let {
         PriceFormatter.format(

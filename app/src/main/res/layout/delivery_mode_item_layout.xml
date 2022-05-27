@@ -43,6 +43,7 @@
             android:id="@+id/freeDeliveryThresholdAmountText"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            visible="@{!model.isFree}"
             android:text="@{@string/product_details_delivery_free_text(model.freeDeliveryThresholdAmountFormatted)}"
             android:textColor="@color/green500"
             app:layout_constraintEnd_toEndOf="parent"

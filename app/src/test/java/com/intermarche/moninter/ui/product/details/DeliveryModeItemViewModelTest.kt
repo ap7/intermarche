@@ -16,7 +16,7 @@ class DeliveryModeItemViewModelTest {
             isPriceFixed = false,
             label = "fakeString",
             code = "777",
-            freeDeliveryThresholdAmount = 7777.777,
+            freeDeliveryThresholdAmount = 0.0,
             price = 77777.77777
         )
 
@@ -30,9 +30,9 @@ class DeliveryModeItemViewModelTest {
     }
 
     @Test
-    fun `ensure shipping price is equals to zero`() {
+    fun `ensure is free when delivery threshold amount is equals to zero`() {
         val viemModel = DeliveryModeItemViewModel(
-            mode = fakeMode,
+            mode = fakeMode.copy(freeDeliveryThresholdAmount = 0.0),
             shippingPrice = 0.0,
             androidResources = mock()
         )
@@ -40,17 +40,27 @@ class DeliveryModeItemViewModelTest {
     }
 
     @Test
-    fun `ensure shipping price is null`() {
+    fun `ensure is free when delivery threshold amount is null`() {
         val viemModel = DeliveryModeItemViewModel(
-            mode = fakeMode,
-            shippingPrice = null,
+            mode = fakeMode.copy(freeDeliveryThresholdAmount = null),
+            shippingPrice = 0.0,
             androidResources = mock()
         )
         Truth.assertThat(viemModel.isFree).isTrue()
     }
 
     @Test
-    fun `ensure mode code is RTPDV`() {
+    fun `ensure is free when delivery threshold amount is not null & not equal to zero`() {
+        val viemModel = DeliveryModeItemViewModel(
+            mode = fakeMode.copy(freeDeliveryThresholdAmount = 7.7),
+            shippingPrice = 0.0,
+            androidResources = mock()
+        )
+        Truth.assertThat(viemModel.isFree).isFalse()
+    }
+
+    @Test
+    fun `picto should be ic_retait_pdv when mode code is RTPDV`() {
         val viemModel = DeliveryModeItemViewModel(
             mode = fakeModePdv,
             shippingPrice = 0.0,
@@ -60,7 +70,7 @@ class DeliveryModeItemViewModelTest {
     }
 
     @Test
-    fun `ensure mode code is not RTPDV`() {
+    fun `picto should be ic_mode_de_livraison when mode code is not RTPDV`() {
         val viemModel = DeliveryModeItemViewModel(
             mode = fakeMode,
             shippingPrice = 0.0,

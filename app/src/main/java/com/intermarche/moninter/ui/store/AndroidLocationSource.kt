@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.utils.isPermissionGranted
 import io.reactivex.Maybe
+import io.reactivex.Single
 import timber.log.Timber
 
 class AndroidLocationSource(
@@ -32,18 +33,13 @@ class AndroidLocationSource(
     }
 
     override fun observeRawLocation(): Maybe<Location> {
-        return Maybe
-            .create<Boolean> { emitter ->
-                try {
-                    emitter.onSuccess(context.isPermissionGranted(permission.ACCESS_FINE_LOCATION))
-                } catch (e: Exception) {
-                    emitter.onError(e)
-                }
-            }
-            .flatMap { granted ->
+        return Single.fromCallable {
+            context.isPermissionGranted(permission.ACCESS_FINE_LOCATION)
+        }.onErrorReturnItem(false)
+            .flatMapMaybe { granted ->
                 when {
                     granted -> locationProvider.observeLastLocation()
-                    else -> Maybe.empty<Location>()
+                    else -> Maybe.empty()
                 }
             }
     }

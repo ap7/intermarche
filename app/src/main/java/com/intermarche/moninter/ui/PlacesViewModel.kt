@@ -16,7 +16,6 @@ import com.intermarche.moninter.utils.empty
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Maybe
 import io.reactivex.Observable
-import io.reactivex.functions.BiFunction
 import java.util.Locale
 import kotlin.properties.Delegates
 import timber.log.Timber
@@ -62,10 +61,10 @@ open class PlacesViewModel(
             .withLatestFrom(
                 observeLastKnownLocation()
                     .map { LatLonBounds.create(it, radiusInMeter = 100) }
+                    .onErrorComplete()
                     .defaultIfEmpty(DEFAULT_BOUNDARIES)
-                    .toObservable(),
-                BiFunction<String, LatLonBounds, Pair<String, LatLonBounds>> { query, bounds -> query to bounds }
-            )
+                    .toObservable()
+            ) { query, bounds -> query to bounds }
             .switchMap { (text, bounds) ->
                 placeSearch.autocompleteSingle(
                     text,

@@ -12,8 +12,8 @@ import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
+import org.threeten.bp.LocalDateTime
 import org.threeten.bp.Period
-import org.threeten.bp.ZonedDateTime
 
 fun CustomOffer.createUIDataFromOffer(now: Now): CustomOfferUIData {
     return CustomOfferUIData(
@@ -33,12 +33,12 @@ fun CustomOffer.createUIDataFromOffer(now: Now): CustomOfferUIData {
     )
 }
 
-fun getEndDays(endDate: ZonedDateTime, now: Now): Long {
+fun getEndDays(endDate: LocalDateTime, now: Now): Long {
     return Period.between(now.localDate(), endDate.toLocalDate()).days.toLong()
 }
 
-fun getFormattedEndDate(endDate: ZonedDateTime): String {
-    return DateFormatter.format(endDate)
+fun getFormattedEndDate(endDate: LocalDateTime): String {
+    return DateFormatter.format(endDate.toLocalDate())
 }
 
 fun getDiscountUnit(discount: CustomOfferDiscount): Pair<String, Int> {
@@ -51,7 +51,7 @@ fun getDiscountUnit(discount: CustomOfferDiscount): Pair<String, Int> {
     }
     val prefix = if (discount.minimumNumberProduct > 1) "-" else ""
     return when (discount.unit) {
-        CustomOfferUnit.PERCENTAGE -> Pair(
+        CustomOfferUnit.PERCENT -> Pair(
             prefix + discount.value.toInt().toString(),
             R.string.custom_offers_discount_value_percentage
         )

@@ -13,12 +13,13 @@ interface CustomOffersRepository {
     ): Result<CustomOfferResponse>
 
     suspend fun getCustomOfferProducts(
+        userId: String,
         offerId: String,
         storeId: String,
         scoreLevels: List<ScoreLevel>
     ): Result<List<Product>>
 
-    suspend fun favOffer(userId: String, body: CustomOffer): Result<Boolean>
+    suspend fun favOffer(userId: String, body: CustomOffer): Result<Unit>
 
-    suspend fun unfavOffer(userId: String, offerId: String): Result<Boolean>
+    suspend fun unfavOffer(userId: String, offerId: String): Result<Unit>
 }

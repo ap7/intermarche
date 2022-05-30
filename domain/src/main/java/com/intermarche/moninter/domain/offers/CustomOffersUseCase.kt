@@ -16,11 +16,19 @@ class CustomOffersUseCase(
     private val scoreLevelsRepository: ScoreLevelsRepository
 ) {
 
-    suspend fun getCustomOffers(userId: String, cardId: String, page: Long = 0): Result<CustomOfferResponse> {
+    suspend fun getCustomOffers(
+        userId: String,
+        cardId: String,
+        page: Long = 0
+    ): Result<CustomOfferResponse> {
         return repo.getCustomOffers(userId, cardId, page, false)
     }
 
-    suspend fun getCustomFavOffers(userId: String, cardId: String, page: Long): Result<CustomOfferResponse> {
+    suspend fun getCustomFavOffers(
+        userId: String,
+        cardId: String,
+        page: Long
+    ): Result<CustomOfferResponse> {
         return repo.getCustomOffers(userId, cardId, page, true)
     }
 
@@ -40,13 +48,18 @@ class CustomOffersUseCase(
     suspend fun getCustomOfferProducts(offerId: String): Result<List<Product>> {
         return try {
             val scores = scoreLevelsRepository.getScoreLevels().await() ?: emptyList()
-            repo.getCustomOfferProducts(offerId, storesManager.getStoreOrError().await().id, scores)
+            repo.getCustomOfferProducts(
+                getAccountID() ?: "",
+                offerId,
+                storesManager.getStoreOrError().await().id,
+                scores
+            )
         } catch (exception: StoreStatusException) {
             Result.failure(exception)
         }
     }
 
-    suspend fun handleFavoriteOffer(offer: CustomOffer): Result<Boolean> {
+    suspend fun handleFavoriteOffer(offer: CustomOffer): Result<Unit> {
         return getAccountID()?.let { accountId ->
             if (offer.favorite) {
                 repo.unfavOffer(accountId, offer.offerId)

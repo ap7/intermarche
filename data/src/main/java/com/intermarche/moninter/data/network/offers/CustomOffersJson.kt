@@ -7,13 +7,15 @@ import com.intermarche.moninter.domain.offers.CustomOfferProduct
 import com.intermarche.moninter.domain.offers.CustomOfferResponse
 import com.intermarche.moninter.domain.offers.CustomOfferType
 import com.intermarche.moninter.domain.offers.CustomOfferUnit
-import com.intermarche.moninter.utils.DateFormatter
-import com.intermarche.moninter.utils.toZonedDateTime
+import com.intermarche.moninter.utils.DateFormatter.helenaDateFormatter
+import com.intermarche.moninter.utils.toLocalDateTime
+
+const val CUSTOM_OFFERS_DEFAULT_SIZE = 20L
 
 data class CustomOfferRequestJson(
     @SerializedName("page") val page: Long,
-    @SerializedName("favorite") val favorite: Boolean? = null,
-    @SerializedName("size") val size: Long? = null,
+    @SerializedName("favorite") val favorite: Boolean = false,
+    @SerializedName("size") val size: Long = CUSTOM_OFFERS_DEFAULT_SIZE,
 )
 
 data class CustomOfferResponseJson(
@@ -35,6 +37,11 @@ data class CustomOfferJson(
     @SerializedName("favorite") val favorite: Boolean
 )
 
+data class CustomOfferFavJson(
+    @SerializedName("id") val offerId: String,
+    @SerializedName("endDate") val endDate: String
+)
+
 data class CustomOfferDiscountJson(
     @SerializedName("type") val type: String,
     @SerializedName("unit") val unit: String,
@@ -44,16 +51,16 @@ data class CustomOfferDiscountJson(
 
 data class CustomOfferProductJson(
     @SerializedName("ean") val ean: String,
-    @SerializedName("category") val category: String,
-    @SerializedName("brand") val brand: String,
-    @SerializedName("department") val department: String
+    @SerializedName("category") val category: String?,
+    @SerializedName("brand") val brand: String?,
+    @SerializedName("department") val department: String?
 )
 
 fun CustomOfferJson.toDomain(): CustomOffer {
     return CustomOffer(
         offerId,
         name,
-        endDate.toZonedDateTime(),
+        endDate.toLocalDateTime(),
         numberOfRemainingOffers,
         discount.toDomain(),
         products.map { it.toDomain() },
@@ -83,26 +90,10 @@ fun CustomOfferProductJson.toDomain(): CustomOfferProduct {
     return CustomOfferProduct(ean, category, brand, department)
 }
 
-fun CustomOffer.toData(): CustomOfferJson {
-    return CustomOfferJson(
+fun CustomOffer.toData(): CustomOfferFavJson {
+    return CustomOfferFavJson(
         offerId,
-        name,
-        DateFormatter.format(endDate),
-        numberOfRemainingOffers,
-        discount.toData(),
-        products.map { it.toData() },
-        image,
-        favorite
-    )
-}
-
-fun CustomOfferResponse.toData(): CustomOfferResponseJson {
-    return CustomOfferResponseJson(
-        offersTotalNumber,
-        currentPage,
-        numberOfElements,
-        totalPages,
-        offers.map { it.toData() }
+        endDate.format(helenaDateFormatter)
     )
 }
 

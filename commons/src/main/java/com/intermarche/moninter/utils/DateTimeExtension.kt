@@ -83,6 +83,9 @@ fun String.millisToZonedDateTime(): ZonedDateTime =
 fun String.toLocalDate(formatter: DateTimeFormatter = DateTimeFormatter.ISO_LOCAL_DATE): LocalDate =
     LocalDate.parse(this, formatter)
 
+fun String.toLocalDateTime(formatter: DateTimeFormatter = DateTimeFormatter.ISO_LOCAL_DATE_TIME): LocalDateTime =
+    LocalDateTime.parse(this, formatter)
+
 private val uiFormatter = DateTimeFormatter.ofPattern("HH:mm")
 fun LocalTime.uiFormat(): String = this.format(uiFormatter)
 fun ZonedDateTime.toCalendar(): Calendar {

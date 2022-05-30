@@ -16,8 +16,9 @@ interface CustomOffersApi {
         @Body body: CustomOfferRequestJson,
     ): Response<CustomOfferResponseJson>
 
-    @GET("/avantages/v1/offers/{offerId}/store/{storeId}/products")
+    @GET("/avantages/v1/customers/{userId}/offers/{offerId}/store/{storeId}/products")
     suspend fun getCustomOfferProducts(
+        @Path("userId") userId: String,
         @Path("offerId") offerId: String,
         @Path("storeId") storeId: String
     ): Response<ProductsResponseJson>
@@ -25,12 +26,12 @@ interface CustomOffersApi {
     @POST("/avantages/v1/customers/{userId}/favorite_offer")
     suspend fun favOffer(
         @Path("userId") userId: String,
-        @Body body: CustomOfferJson,
-    ): Response<CustomOfferFavResponseJson>
+        @Body body: CustomOfferFavJson,
+    ): Response<Unit>
 
     @DELETE("/avantages/v1/customers/{userId}/offers/{offerId}/favorite_offer")
     suspend fun unfavOffer(
         @Path("userId") userId: String,
         @Path("offerId") offerId: String
-    ): Response<CustomOfferFavResponseJson>
+    ): Response<Unit>
 }

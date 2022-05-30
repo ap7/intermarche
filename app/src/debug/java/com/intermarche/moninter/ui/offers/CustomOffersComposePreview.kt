@@ -7,14 +7,14 @@ import com.intermarche.moninter.domain.offers.CustomOffer
 import com.intermarche.moninter.domain.offers.CustomOfferDiscount
 import com.intermarche.moninter.domain.offers.CustomOfferType
 import com.intermarche.moninter.domain.offers.CustomOfferUnit
-import org.threeten.bp.ZonedDateTime
+import org.threeten.bp.LocalDateTime
 
 val customOfferPreview = CustomOffer(
     "",
     "",
-    ZonedDateTime.now(),
+    LocalDateTime.now(),
     0L,
-    CustomOfferDiscount(CustomOfferType.IMMEDIATE, CustomOfferUnit.PERCENTAGE, 0.0, 0L),
+    CustomOfferDiscount(CustomOfferType.IMMEDIATE, CustomOfferUnit.PERCENT, 0.0, 0L),
     emptyList(),
     "",
     false

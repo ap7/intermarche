@@ -7,7 +7,7 @@ import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import kotlinx.parcelize.Parcelize
-import org.threeten.bp.ZonedDateTime
+import org.threeten.bp.LocalDateTime
 
 const val FREE_PRODUCT_PERCENTAGE = 100.0
 
@@ -24,7 +24,7 @@ data class CustomOfferResponse(
 data class CustomOffer(
     val offerId: String,
     val name: String,
-    val endDate: ZonedDateTime,
+    val endDate: LocalDateTime,
     val numberOfRemainingOffers: Long,
     val discount: CustomOfferDiscount,
     val products: List<CustomOfferProduct>,
@@ -43,9 +43,9 @@ data class CustomOfferDiscount(
 @Parcelize
 data class CustomOfferProduct(
     val ean: String,
-    val category: String,
-    val brand: String,
-    val department: String
+    val category: String?,
+    val brand: String?,
+    val department: String?
 ) : Parcelable
 
 enum class CustomOfferType {
@@ -54,7 +54,7 @@ enum class CustomOfferType {
 }
 
 enum class CustomOfferUnit {
-    PERCENTAGE,
+    PERCENT,
     CURRENCY
 }
 
@@ -112,10 +112,10 @@ fun CustomOfferDiscount.toBenefit(): Benefit {
 }
 
 fun CustomOfferUnit.toBenefitType(): BenefitType {
-    return if (this == CustomOfferUnit.PERCENTAGE) BenefitType.PERCENTAGE else BenefitType.AMOUNT
+    return if (this == CustomOfferUnit.PERCENT) BenefitType.PERCENTAGE else BenefitType.AMOUNT
 }
 
 fun CustomOfferUnit.toBenefitBundleType(): BundleDiscount.Type {
-    return if (this == CustomOfferUnit.PERCENTAGE) BundleDiscount.Type.PERCENTAGE
+    return if (this == CustomOfferUnit.PERCENT) BundleDiscount.Type.PERCENTAGE
     else BundleDiscount.Type.AMOUNT
 }

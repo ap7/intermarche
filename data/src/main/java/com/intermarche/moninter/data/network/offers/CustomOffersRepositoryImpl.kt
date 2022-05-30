@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.offers
 
+import com.intermarche.moninter.data.network.executeNoBodyApiResponse
 import com.intermarche.moninter.data.network.executeSafeApiResponse
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.domain.offers.CustomOffer
@@ -27,12 +28,14 @@ class CustomOffersRepositoryImpl(private val api: CustomOffersApi) : CustomOffer
         }
 
     override suspend fun getCustomOfferProducts(
+        userId: String,
         offerId: String,
         storeId: String,
         scoreLevels: List<ScoreLevel>
     ): Result<List<Product>> =
         executeSafeApiResponse {
             api.getCustomOfferProducts(
+                userId,
                 offerId,
                 storeId
             )
@@ -42,23 +45,19 @@ class CustomOffersRepositoryImpl(private val api: CustomOffersApi) : CustomOffer
             }
         }
 
-    override suspend fun favOffer(userId: String, body: CustomOffer): Result<Boolean> =
-        executeSafeApiResponse {
+    override suspend fun favOffer(userId: String, body: CustomOffer): Result<Unit> =
+        executeNoBodyApiResponse {
             api.favOffer(
                 userId,
                 body.toData()
             )
-        }.mapCatching {
-            it.updated
         }
 
-    override suspend fun unfavOffer(userId: String, offerId: String): Result<Boolean> =
-        executeSafeApiResponse {
+    override suspend fun unfavOffer(userId: String, offerId: String): Result<Unit> =
+        executeNoBodyApiResponse {
             api.unfavOffer(
                 userId,
                 offerId
             )
-        }.mapCatching {
-            it.updated
         }
 }

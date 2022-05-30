@@ -261,6 +261,8 @@ class CustomOffersViewModel(
                     it.offerId == offer.offerId
                 }?.apply {
                     favorite = !favorite
+                } ?: kotlin.run {
+                    rawFavOffers.add(offer.data.copy(favorite = true))
                 }
                 val refreshedOffers = rawFavOffers
                     .filter { it.favorite }

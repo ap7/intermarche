@@ -27,3 +27,14 @@ suspend inline fun <T> executeSafeApiCall(crossinline apiCall: suspend () -> T):
     }.recoverSuspendCatching {
         throw GlobalNetworkErrorMapper.handleError(it)
     }
+
+@OptIn(ExperimentalContracts::class)
+suspend inline fun executeNoBodyApiResponse(crossinline apiResponse: suspend () -> Response<Unit>):
+    Result<Unit> = runSuspendCatching {
+    val response = apiResponse()
+    if (!response.isSuccessful) {
+        throw HttpException(response)
+    }
+}.recoverSuspendCatching {
+    throw GlobalNetworkErrorMapper.handleError(it)
+}

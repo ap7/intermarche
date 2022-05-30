@@ -210,20 +210,29 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     private fun onErrorLinkingCard(throwable: Throwable) {
         Timber.e(throwable)
         if (throwable is UserNotConnectedException) leaveFlow()
-        val message = when {
+        val wording = when {
             throwable is UpdateAccountException && throwable.apiErrorCode == ERROR_LINKED -> {
-                R.string.loyalty_validate_error_already_linked
+                Pair(
+                    R.string.loyalty_validate_error_already_linked_title,
+                    R.string.loyalty_validate_error_already_linked
+                )
             }
             isLinkingOperation -> {
-                R.string.loyalty_linking_error_dialog_unkown_msg
+                Pair(
+                    R.string.loyalty_form_error_dialog_unkown_title,
+                    R.string.loyalty_linking_error_dialog_unkown_msg
+                )
             }
             else -> {
-                R.string.loyalty_form_error_dialog_unkown_msg
+                Pair(
+                    R.string.loyalty_form_error_dialog_unkown_title,
+                    R.string.loyalty_form_error_dialog_unkown_msg
+                )
             }
         }
         alertDialog = showAlertDialog {
-            setTitle(R.string.loyalty_form_error_dialog_unkown_title)
-            setMessage(message)
+            setTitle(wording.first)
+            setMessage(wording.second)
             setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
         }
     }

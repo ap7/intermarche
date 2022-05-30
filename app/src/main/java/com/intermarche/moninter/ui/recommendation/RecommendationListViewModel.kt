@@ -11,7 +11,6 @@ import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ItemDecoration
-import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
@@ -107,9 +106,6 @@ class RecommendationListViewModel(
         if (scope == CART) recommendationUseCase.updateShouldShowCartRecommendation(false)
         this.productsList = productsList
         viewModels.clear()
-        if (recommendationScope == CART) {
-            viewModels.add(CartRecommendationHelpViewModel())
-        }
         if (productsList.isNotEmpty()) {
             viewModels.addAll(
                 productsList.map {
@@ -166,8 +162,3 @@ class RecommendationListViewModel(
         disposable.clear()
     }
 }
-
-data class CartRecommendationHelpViewModel(
-    override val layout: Int = R.layout.cart_recommendation_help_layout,
-    override val variable: Int = BR.model
-) : AutobindedViewModel

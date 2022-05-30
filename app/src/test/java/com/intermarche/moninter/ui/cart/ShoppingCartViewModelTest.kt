@@ -147,7 +147,8 @@ class ShoppingCartViewModelTest {
             tagContext = mock(),
             recommendationUseCase = mock(),
             localPreferences = localPreferences,
-            freeShippingConditionUseCase = mock()
+            freeShippingConditionUseCase = mock(),
+            tagManager = mock()
         )
     }
 
@@ -191,7 +192,8 @@ class ShoppingCartViewModelTest {
             tagContext = mock(),
             localPreferences = localPreferences,
             recommendationUseCase = mock(),
-            freeShippingConditionUseCase = mock()
+            freeShippingConditionUseCase = mock(),
+            tagManager = mock()
         )
         // then
         then(appLifecycleSyncer).should(never())
@@ -245,7 +247,8 @@ class ShoppingCartViewModelTest {
             tagContext = mock(),
             recommendationUseCase = mock(),
             localPreferences = localPreferences,
-            freeShippingConditionUseCase = mock()
+            freeShippingConditionUseCase = mock(),
+            tagManager = mock()
         )
         // when
         viewModel.observeAccount().test()

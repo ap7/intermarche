@@ -254,6 +254,12 @@
             android:screenOrientation="sensorPortrait"
             android:theme="@style/AppTheme.Modal.ShoppingCart" />
         <activity
+            android:name=".ui.cart.ShoppingCartComposeActivity"
+            android:label="@string/shopping_cart_title"
+            android:launchMode="singleTask"
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.Modal.ShoppingCart" />
+        <activity
             android:name=".ui.checkout.alcoholwarning.CheckoutAlcoholWarningActivity"
             android:label="@string/checkout_warning_title"
             android:screenOrientation="sensorPortrait" />

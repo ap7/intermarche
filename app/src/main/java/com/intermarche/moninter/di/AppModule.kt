@@ -496,7 +496,8 @@ class AppModule(private val application: Application) {
         tagContext: TagContext,
         recommendationUseCase: RecommendationUseCase,
         localPreferences: LocalPreferences,
-        freeShippingConditionUseCase: FreeShippingConditionUseCase
+        freeShippingConditionUseCase: FreeShippingConditionUseCase,
+        tagManager: TagManager
     ): ShoppingCartViewModel {
         return ShoppingCartViewModel(
             shoppingCart = shoppingCart,
@@ -510,7 +511,8 @@ class AppModule(private val application: Application) {
             tagContext = tagContext,
             recommendationUseCase = recommendationUseCase,
             localPreferences = localPreferences,
-            freeShippingConditionUseCase = freeShippingConditionUseCase
+            freeShippingConditionUseCase = freeShippingConditionUseCase,
+            tagManager = tagManager
         )
     }
 

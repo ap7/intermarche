@@ -15,12 +15,12 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.cart.CartUiState
 import com.intermarche.moninter.ui.cart.ConflictItemType
 import com.intermarche.moninter.ui.cart.ConflictItemType.INVALID_ADVANTAGE
 import com.intermarche.moninter.ui.cart.ConflictItemType.NO_STOCK
 import com.intermarche.moninter.ui.cart.ConflictItemType.STOCK_CHANGED
 import com.intermarche.moninter.ui.cart.ConflictItemType.UNAVAILABLE
+import com.intermarche.moninter.ui.cart.ShoppingCartUiState
 import com.intermarche.moninter.ui.cart.UiConflictCartHeaderItem
 import com.intermarche.moninter.ui.cart.UiConflictCartItem
 import com.intermarche.moninter.ui.cart.toUiConflictCartItem
@@ -56,8 +56,8 @@ class CheckoutConflictViewModel(
         val cartsCount: Int = 0
     )
 
-    private val _state = MutableStateFlow(CartUiState())
-    val state: StateFlow<CartUiState> = _state
+    private val _state = MutableStateFlow(ShoppingCartUiState())
+    val state: StateFlow<ShoppingCartUiState> = _state
 
     init {
         unavailableProductsList.value = ArrayList()

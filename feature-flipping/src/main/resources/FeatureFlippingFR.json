@@ -401,6 +401,12 @@
       "name": "new store locator",
       "description": "",
       "isEnabled": false
+    },
+    {
+      "id": "tech_new_ui_pdt_unavailables",
+      "name": "UI produits indispos",
+      "description": "",
+      "isEnabled": false
     }
   ]
 }

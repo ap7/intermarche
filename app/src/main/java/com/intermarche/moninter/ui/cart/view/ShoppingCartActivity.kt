@@ -1,7 +1,8 @@
 package com.intermarche.moninter.ui.cart.view
 
-import ShoppingCartScreen
+import ShoppingCartFooter
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -14,6 +15,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.CART
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.ui.cart.ShoppingCartComposeActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_CART
@@ -28,6 +31,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.rxkotlin.plusAssign
+import kotlinx.android.synthetic.main.shopping_cart_activity_v2.shopping_cart_v2_snackbar_container
 import timber.log.Timber
 
 class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_activity_v2) {
@@ -36,10 +40,13 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
         const val EXTRA_PAYMENT_ERROR = "extra-payment-error"
         const val ERROR_RES_UNAVAILABLE = -1
 
-        fun createIntent(source: Context, paymentErrorMsgRes: Int? = null) =
-            source.intentFor<ShoppingCartActivity>().apply {
-                putExtra(EXTRA_PAYMENT_ERROR, paymentErrorMsgRes)
-            }
+        fun createIntent(source: Context, paymentErrorMsgRes: Int? = null): Intent {
+            val intent = if (FeatureFlippingConfig.isNewUiPdtUnavailablesEnabled())
+                source.intentFor<ShoppingCartComposeActivity>()
+            else source.intentFor<ShoppingCartActivity>()
+            intent.putExtra(EXTRA_PAYMENT_ERROR, paymentErrorMsgRes)
+            return intent
+        }
     }
 
     /* ***************** */
@@ -92,7 +99,7 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
         findViewById<ComposeView>(R.id.shopping_cart_v2_footer).setContent {
             MonInterTheme {
                 val state = viewModel.state.collectAsState()
-                ShoppingCartScreen(
+                ShoppingCartFooter(
                     state = state.value,
                     footerAction = {
                         if (!viewModel.state.value.loading) {

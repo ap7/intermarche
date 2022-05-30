@@ -28,15 +28,31 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLR
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
+import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
+import com.intermarche.moninter.ui.designsystem.utils.toNullableString
 
 @Composable
 fun TopAppBarBack(
     onBack: () -> Unit,
-    title: String
+    title: Any,
+    actionIcon: Int? = null,
+    actionContentDescription: Any? = null,
+    onClickAction: (() -> Unit)? = null
 ) {
     TopAppBarBack(
         onBack = onBack,
-    ) { Text(title, overflow = TextOverflow.Ellipsis) }
+        actions = if (actionIcon != null && onClickAction != null) { ->
+            Icon(
+                painter = painterResource(actionIcon),
+                contentDescription = toNullableString(actionContentDescription),
+                modifier = Modifier
+                    .clickable(onClick = onClickAction)
+                    .fillMaxHeight()
+                    .padding(horizontal = 12.dp)
+            )
+        } else { -> },
+        content = { Text(toAnnotatedString(title), overflow = TextOverflow.Ellipsis) }
+    )
 }
 
 @Composable
@@ -76,7 +92,9 @@ fun TopAppBarSearch(
         actions = {
             if (isLoading) {
                 CircularProgressIndicator(
-                    modifier = Modifier.padding(horizontal = 12.dp).size(20.dp),
+                    modifier = Modifier
+                        .padding(horizontal = 12.dp)
+                        .size(20.dp),
                     color = ItmColors.red500,
                     strokeWidth = 2.dp
                 )

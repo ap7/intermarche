@@ -4,7 +4,10 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.CommonConflictFoundException
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -46,7 +49,9 @@ import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.ui.cart.view.ShoppingCartView
+import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
+import com.intermarche.moninter.ui.widget.CartHeaderViewModel
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.isNullOrEmpty
@@ -56,14 +61,18 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.Observables
+import io.reactivex.rxkotlin.plusAssign
 import java.util.Locale
 import kotlin.collections.set
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.rx2.await
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
@@ -80,7 +89,10 @@ class ShoppingCartViewModel(
     tagContext: TagContext,
     private val recommendationUseCase: RecommendationUseCase,
     private val localPreferences: LocalPreferences,
-    private val freeShippingConditionUseCase: FreeShippingConditionUseCase
+    private val freeShippingConditionUseCase: FreeShippingConditionUseCase,
+    private val tagManager: TagManager,
+    @BackgroundDispatcher
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : BaseShoppingCartViewModel(
     shoppingCart = shoppingCart,
     userStoresManager = userStoresManager,
@@ -90,13 +102,17 @@ class ShoppingCartViewModel(
     tagContext = tagContext
 ) {
 
-    private val _state = MutableStateFlow(CartUiState())
-    val state: StateFlow<CartUiState> = _state
+    private val _state = MutableStateFlow(ShoppingCartUiState())
+    val state: StateFlow<ShoppingCartUiState> = _state
 
     sealed class SingleEvent {
         object ToastOnlinePaymentOnly : SingleEvent()
         object ToastSubstitutionEnabled : SingleEvent()
         data class ToastAlmostFreeShipping(val remainingAmount: Double) : SingleEvent()
+        data class ToastCommonError(val throwable: Throwable) : SingleEvent()
+        object GoToStoreLocator : SingleEvent()
+        object GoToProductUniverses : SingleEvent()
+        object GoToFavourite : SingleEvent()
     }
 
     private val _singleEvent = MutableSharedFlow<SingleEvent>()
@@ -108,12 +124,20 @@ class ShoppingCartViewModel(
     var deliveries: Deliveries? = null
     fun isPresentAlcoholProduct(): Boolean = shoppingCart.isPresentAlcoholProduct()
 
-    fun syncCart(): Completable = userStoresManager.getStoreOrError().flatMapCompletable {
-        if (it.eCommerceIsAvailable()) {
-            shoppingCart.syncForCheckout()
-                .doOnComplete { updateStateOnSyncCart() }
-        } else {
-            Completable.error(NotECommerceStoreException)
+    fun syncCart(): Completable {
+        _state.update { it.copy(isRefreshing = true) }
+
+        return userStoresManager.getStoreOrError().flatMapCompletable {
+            if (it.eCommerceIsAvailable()) {
+                shoppingCart.syncForCheckout()
+                    .doOnComplete {
+                        updateStateOnSyncCart()
+                        _state.update { it.copy(isRefreshing = false) }
+                    }
+            } else {
+                _state.update { it.copy(isRefreshing = false) }
+                Completable.error(NotECommerceStoreException)
+            }
         }
     }
 
@@ -148,24 +172,154 @@ class ShoppingCartViewModel(
                 cartAcceptsSubstition
             )
 
-            _state.update { state ->
-                state.copy(
-                    exceededItems = shoppingCart.popExceededQuantities().ifEmpty {
-                        state.exceededItems
-                    },
-                    totalProductsCount = shoppingCart.getTotalItemsCount(),
-                    totalPrice = shoppingCart.getTotalCartsPrice(),
-                    savings = sellerCartDataList.sumOf { it.uiBenefit?.totalDiscountSource ?: 0.0 },
-                    cartsCount = shoppingCart.getSellerCount(),
-                    showNewLayout = ABTest.isOptimCTACheckoutEnabled,
-                    stockChangedItems = getStockChanged().ifEmpty { state.stockChangedItems }
-                )
-            }
+            mapToUiState(
+                sellerToItems,
+                universes,
+                eCommerceStatus,
+                synchronizedItems,
+                cartAcceptsSubstition,
+                sellerCartDataList
+            )
 
             Triple(
                 eCommerceStatus,
                 (synchronizedItems as? FilledSynchronizedItems)?.isPresentAlcoholProduct ?: false,
                 sellerCartDataList
+            )
+        }
+    }
+
+    @Suppress("LongMethod", "ComplexMethod")
+    private fun mapToUiState(
+        sellerToItems: MutableMap<CartSeller, List<Item>>,
+        universes: List<ProductCategory>,
+        eCommerceStatus: Boolean,
+        synchronizedItems: SynchronizedItems,
+        cartAcceptsSubstitution: Boolean,
+        sellerCartDataList: List<ShoppingCartView.SellerCartViewData>
+    ) {
+        val sellers = sellerToItems.keys.toMutableList()
+        sellers.find { it.id == ITM_SELLER_ID }?.let {
+            sellers.remove(it)
+            sellers.add(0, it)
+        }
+
+        var dataNotReady = false
+        val carts = sellers.mapIndexedNotNull { index, seller ->
+            val items = sellerToItems[seller]
+            val cart = (synchronizedItems as? FilledSynchronizedItems)?.carts
+                ?.find { seller.id == it.seller?.id }
+            val sellerCartView = sellerCartDataList.find { it.sellerId == seller.id }
+            if (items != null && cart != null && sellerCartView != null) {
+                items.partition { it.product.isAvailable }.let { (available, notAvailable) ->
+                    val itemsByUniverseId = available.groupBy { it.product.universeId }
+                    val itemsByCategory = (universes + null).mapNotNull { universe ->
+                        itemsByUniverseId[universe?.id]?.let { universe to it }
+                    }
+
+                    CartUiState(
+                        animationsViewModel = sellerCartView.animations,
+                        cartHeaderViewModel = CartHeaderViewModel(
+                            sellerId = seller.id,
+                            sellerName = seller.name ?: "",
+                            cartNumber = index + 1,
+                            cartsCount = sellerToItems.size,
+                            productCount = items.size,
+                            price = cart.amount,
+                            clearCart = { _, _ -> onClearCart(seller.id, seller.name) },
+                        ),
+                        uiBenefit = sellerCartView.uiBenefit,
+                        userAcceptsGlobalSubstitution = if (seller.id == ITM_SELLER_ID)
+                            cartAcceptsSubstitution else null,
+                        itemsByUniverse = itemsByCategory
+                    )
+                }
+            } else {
+                dataNotReady = true
+                null
+            }
+        }
+
+        val emptyState = when {
+            !eCommerceStatus -> EmptyStateModel(
+                title = R.string.shopping_cart_no_ecommerce_title,
+                desc = R.string.shopping_cart_no_ecommerce_message,
+                imageRef = R.drawable.img_cart,
+                primaryActionLabel = R.string.shopping_cart_no_ecommerce_action_label,
+                primaryAction = {
+                    viewModelScope.launch {
+                        _singleEvent.emit(SingleEvent.GoToStoreLocator)
+                    }
+                }
+            )
+            carts.isEmpty() && !dataNotReady -> EmptyStateModel(
+                title = R.string.shopping_cart_empty_title,
+                desc = if (isUserSignedIn) R.string.shopping_cart_empty_message
+                else R.string.shopping_cart_not_connected_empty_message,
+                primaryActionLabel = if (isUserSignedIn)
+                    R.string.shopping_cart_empty_action_label
+                else R.string.shopping_cart_empty_not_connected_action_label,
+                imageRef = R.drawable.img_cart,
+                primaryAction = {
+                    viewModelScope.launch {
+                        _singleEvent.emit(
+                            if (isUserSignedIn) SingleEvent.GoToFavourite
+                            else SingleEvent.GoToProductUniverses
+                        )
+                    }
+                }
+            )
+            else -> null
+        }
+        _state.update { state ->
+            state.copy(
+                exceededItems = shoppingCart.popExceededQuantities().ifEmpty {
+                    state.exceededItems
+                },
+                emptyState = emptyState,
+                totalProductsCount = shoppingCart.getTotalItemsCount(),
+                totalPrice = shoppingCart.getTotalCartsPrice(),
+                savings = sellerCartDataList.sumOf { it.uiBenefit?.totalDiscountSource ?: 0.0 },
+                cartsCount = shoppingCart.getSellerCount(),
+                showNewLayout = ABTest.isOptimCTACheckoutEnabled,
+                stockChangedItems = getStockChanged().ifEmpty { state.stockChangedItems },
+                carts = carts,
+                isAlcoholPresent = (
+                    synchronizedItems as? FilledSynchronizedItems
+                    )?.isPresentAlcoholProduct ?: false,
+                eCommerceAvailable = eCommerceStatus,
+                isUserConnected = isUserSignedIn,
+            )
+        }
+    }
+
+    private fun dismissDialog() {
+        _state.update { it.copy(dialogState = null) }
+    }
+
+    private fun onClearCart(sellerId: String, sellerName: String?) {
+        tagManager.tagScreenView(ShoppingCartComposeActivity.CLEAR_CART_DIALOG_SCREEN_TAG)
+        _state.update {
+            it.copy(
+                dialogState = DialogUiState(
+                    onDismissRequest = ::dismissDialog,
+                    title = getStringI18N(R.string.clear_cart_dialog_title, sellerName ?: ""),
+                    message = R.string.op_shopping_cart_dialog_empty_message,
+                    iconRes = R.drawable.img_delete,
+                    primaryActionLabel = R.string.shopping_cart_dialog_empty_action_delete,
+                    primaryAction = {
+                        viewModelScope.launch(backgroundDispatcher) {
+                            dismissDialog()
+                            kotlin.runCatching { clearShoppingCart(sellerId).await() }
+                                .onFailure {
+                                    Timber.e(it)
+                                    _singleEvent.emit(SingleEvent.ToastCommonError(it))
+                                }
+                        }
+                    },
+                    secondaryActionLabel = R.string.cancel,
+                    secondaryAction = ::dismissDialog
+                )
             )
         }
     }

@@ -1,13 +1,53 @@
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material.Divider
+import androidx.compose.material.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidViewBinding
+import com.google.accompanist.swiperefresh.SwipeRefresh
+import com.google.accompanist.swiperefresh.rememberSwipeRefreshState
+import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.databinding.CartHeaderBinding
+import com.intermarche.moninter.databinding.ShoppingCartAnimationsBinding
+import com.intermarche.moninter.databinding.ShoppingCartBenefitsRecyclerLayoutBinding
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ui.cart.CartUiState
+import com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModel
+import com.intermarche.moninter.ui.cart.ShoppingCartUiState
+import com.intermarche.moninter.ui.cart.view.CartFooter
+import com.intermarche.moninter.ui.cart.view.computeAvailableHeaderLabel
+import com.intermarche.moninter.ui.cart.view.generateGlobalBenefitsList
+import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
+import com.intermarche.moninter.ui.designsystem.molecules.ItmDialog
 import com.intermarche.moninter.ui.designsystem.organisms.DialogProductList
+import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
+import com.intermarche.moninter.ui.designsystem.organisms.Loader
+import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
 
 @Composable
-fun ShoppingCartScreen(
-    state: CartUiState,
+fun ShoppingCartFooter(
+    state: ShoppingCartUiState,
     footerAction: () -> Unit,
     onExceededItemsViewed: () -> Unit,
     onContinueWithoutServicePromo: () -> Unit,
@@ -15,7 +55,7 @@ fun ShoppingCartScreen(
     onStockChangedViewed: () -> Unit
 ) {
     state.apply {
-        com.intermarche.moninter.ui.cart.view.CartFooter(
+        CartFooter(
             price = totalPrice,
             cartsCount = cartsCount,
             productCount = totalProductsCount,
@@ -37,6 +77,252 @@ fun ShoppingCartScreen(
                     onUnavailableServicePromoItemsViewed
                 )
         }
+    }
+}
+
+@Suppress("LongParameterList")
+@Composable
+fun ShoppingCartScreen(
+    state: ShoppingCartUiState,
+    footerAction: () -> Unit,
+    onExceededItemsViewed: () -> Unit,
+    onContinueWithoutServicePromo: () -> Unit,
+    onUnavailableServicePromoItemsViewed: () -> Unit,
+    onStockChangedViewed: () -> Unit,
+
+    onClickGoToProductCategory: (ProductCategory) -> Unit,
+    onClickChangeSubstitution: () -> Unit,
+    onClickFidelityIncentive: () -> Unit,
+
+    onClickSearch: () -> Unit,
+    onClickBack: () -> Unit,
+    onRefresh: () -> Unit
+) {
+    state.apply {
+        Scaffold(
+            topBar = {
+                TopAppBarBack(
+                    title = R.string.shopping_cart_title,
+                    onBack = onClickBack,
+                    actionIcon = if (state.eCommerceAvailable) R.drawable.ic_search else null,
+                    actionContentDescription = R.string.search,
+                    onClickAction = onClickSearch
+                )
+            },
+            bottomBar = {
+                if (state.eCommerceAvailable && state.carts.isNotEmpty()) ShoppingCartFooter(
+                    state = state,
+                    footerAction = footerAction,
+                    onExceededItemsViewed = onExceededItemsViewed,
+                    onContinueWithoutServicePromo = onContinueWithoutServicePromo,
+                    onUnavailableServicePromoItemsViewed = onUnavailableServicePromoItemsViewed,
+                    onStockChangedViewed = onStockChangedViewed
+                )
+            },
+            modifier = Modifier.fillMaxSize()
+        ) {
+            val paddedModifier = Modifier.padding(paddingValues = it)
+            when {
+                state.emptyState != null -> EmptyStateFromModel(state.emptyState, modifier = paddedModifier)
+
+                state.carts.isNotEmpty() -> {
+                    FilledCartView(
+                        modifier = paddedModifier.fillMaxWidth(),
+                        carts = carts,
+                        isAlcoholPresent = isAlcoholPresent,
+                        isRefreshing = isRefreshing,
+                        onClickGoToProductCategory = onClickGoToProductCategory,
+                        onClickChangeSubstitution = onClickChangeSubstitution,
+                        onClickFidelityIncentive = onClickFidelityIncentive,
+                        onRefresh = onRefresh,
+                    )
+                }
+                else -> Loader(modifier = paddedModifier)
+            }
+        }
+
+        dialogState?.apply {
+            ItmDialog(
+                onDismissRequest = onDismissRequest,
+                title = title,
+                message = message,
+                iconRes = iconRes,
+                primaryActionLabel = primaryActionLabel,
+                primaryAction = primaryAction,
+                secondaryActionLabel = secondaryActionLabel,
+                secondaryAction = secondaryAction,
+            )
+        }
+    }
+}
+
+@Composable
+fun FilledCartView(
+    modifier: Modifier = Modifier,
+    carts: List<CartUiState>,
+    isAlcoholPresent: Boolean,
+    isRefreshing: Boolean,
+    onClickGoToProductCategory: (ProductCategory) -> Unit,
+    onClickChangeSubstitution: () -> Unit,
+    onClickFidelityIncentive: () -> Unit,
+    onRefresh: () -> Unit
+) {
+    SwipeRefresh(
+        state = rememberSwipeRefreshState(isRefreshing),
+        onRefresh = onRefresh
+    ) {
+        LazyColumn(modifier = modifier.background(ItmColors.grey50)) {
+            carts.forEach { cartUiState ->
+                cartUiState.apply {
+                    animationsViewModel?.let {
+                        item {
+                            AndroidViewBinding(
+                                factory = ShoppingCartAnimationsBinding::inflate,
+                                update = { setVariable(BR.model, it) }
+                            )
+                            ShoppingCartDivider()
+                        }
+                    }
+
+                    item {
+                        AndroidViewBinding(
+                            factory = CartHeaderBinding::inflate,
+                            update = { setVariable(BR.viewModel, cartHeaderViewModel) }
+                        )
+                    }
+
+                    uiBenefit?.let {
+                        item {
+                            val globalBenefitsList =
+                                generateGlobalBenefitsList(it, LocalContext.current)
+                            AndroidViewBinding(
+                                factory = ShoppingCartBenefitsRecyclerLayoutBinding::inflate,
+                                update = {
+                                    setVariable(
+                                        BR.model,
+                                        ShoppingCartBenefitsViewModel(
+                                            globalBenefitsList,
+                                            onClickFidelityIncentive
+                                        )
+                                    )
+                                }
+                            )
+                            ShoppingCartDivider()
+                        }
+                    }
+                    userAcceptsGlobalSubstitution?.let {
+                        item {
+                            SubstitutionView(
+                                acceptCartSubstitution = it,
+                                onClickChangeSubstitution = onClickChangeSubstitution
+                            )
+                            ShoppingCartDivider()
+                        }
+                    }
+
+                    itemsByUniverse.forEach { (universe, items) ->
+                        item {
+                            CategoryHeader(
+                                label = LocalContext.current.computeAvailableHeaderLabel(
+                                    universe?.name ?: stringResource(R.string.universe_unclassified),
+                                    items.size
+                                ),
+                                onClickGoToShelf = universe?.let { { onClickGoToProductCategory(it) } }
+                            )
+                            ShoppingCartDivider()
+                        }
+
+                        // TODO  :result.addAll(items)
+                    }
+                }
+            }
+            // Unavailable products : next US.
+
+            // alcohol banner
+            if (isAlcoholPresent) {
+                item {
+                    AlcoholBanner()
+                    ShoppingCartDivider()
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ShoppingCartDivider() {
+    Divider(color = ItmColors.stroke, thickness = 1.dp)
+}
+
+@Composable
+internal fun CategoryHeader(
+    label: String,
+    onClickGoToShelf: (() -> Unit)?
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        modifier = Modifier
+            .height(40.dp)
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+    ) {
+        TextContentSB(
+            label,
+            modifier = Modifier.weight(1f)
+        )
+        onClickGoToShelf?.let {
+            SecondaryButton(
+                label = R.string.go_to_rayon,
+                onClick = it
+            )
+        }
+    }
+}
+
+@Composable
+internal fun AlcoholBanner() {
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 12.dp, horizontal = 16.dp)
+    ) {
+        Image(painterResource(R.drawable.illu_alcohol_shelf), null)
+    }
+}
+
+@Composable
+internal fun SubstitutionView(
+    acceptCartSubstitution: Boolean,
+    onClickChangeSubstitution: () -> Unit
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(ItmColors.white)
+    ) {
+        Image(
+            painterResource(id = R.drawable.ic_substituion_cart),
+            null,
+            modifier = Modifier
+                .padding(start = 16.dp)
+                .size(32.dp)
+        )
+
+        TextContentSB(
+            if (acceptCartSubstitution) R.string.shopping_cart_list_accepts_substitution
+            else R.string.shopping_cart_list_refuses_substitution,
+            modifier = Modifier
+                .weight(1f)
+                .padding(16.dp)
+        )
+
+        SecondaryButton(
+            label = R.string.shopping_cart_list_update_substitution,
+            onClick = onClickChangeSubstitution
+        )
     }
 }
 

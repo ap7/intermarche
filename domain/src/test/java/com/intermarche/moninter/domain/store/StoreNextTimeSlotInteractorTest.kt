@@ -12,7 +12,7 @@ import com.intermarche.moninter.utils.given
 import io.reactivex.Observable
 import junit.framework.Assert.assertEquals
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.runBlockingTest
+import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -43,7 +43,7 @@ class StoreNextTimeSlotInteractorTest {
     }
 
     @Test
-    fun should_get_next_time_slot() = runBlockingTest {
+    fun should_get_next_time_slot() = runTest {
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(Data.store)))
         given(storeRepository.getNextTimeSlot(Data.store.id)).willReturn(Result.success(listOf(Data.timeSlot)))
 
@@ -53,7 +53,7 @@ class StoreNextTimeSlotInteractorTest {
     }
 
     @Test
-    fun should_return_empty_when_no_drive_store() = runBlockingTest {
+    fun should_return_empty_when_no_drive_store() = runTest {
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(UserShouldChoose))
 
         val res = interactor.getNextTimeSlots()
@@ -62,7 +62,7 @@ class StoreNextTimeSlotInteractorTest {
     }
 
     @Test
-    fun should_return_empty_when_error() = runBlockingTest {
+    fun should_return_empty_when_error() = runTest {
         // Given
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(Data.store)))
         given(storeRepository.getNextTimeSlot(any(), any()))

@@ -3,12 +3,14 @@ package com.intermarche.moninter.domain.cart
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.product.Data
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.mock
-import java.lang.RuntimeException
-import kotlinx.coroutines.test.runBlockingTest
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers.anyBoolean
@@ -33,6 +35,10 @@ class QuantityUpdateUseCaseTest {
 
     lateinit var useCase: QuantityUpdateUseCase
 
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @get:Rule
+    var coroutinesTestRule = CoroutinesTestRule()
+
     @Before
     fun setUp() {
         useCase = QuantityUpdateUseCase(shoppingCartRepository, userSession, syncer)
@@ -52,12 +58,12 @@ class QuantityUpdateUseCaseTest {
         `when`(shoppingCartRepository.addProductToCart(any(), anyInt(), any())).thenAnswer {
             assertEquals(product, it.getArgument<Product>(0))
             assertEquals(quantity, it.getArgument<Int>(1))
-            it.getArgument<()->Unit>(2).invoke()
+            it.getArgument<() -> Unit>(2).invoke()
             mock(ShoppingCart.Item::class.java)
         }
 
         // When
-        runBlockingTest {
+        runTest {
             useCase.addToCart(product, quantity)
         }
 
@@ -80,7 +86,7 @@ class QuantityUpdateUseCaseTest {
             .thenThrow(RuntimeException("Error in repository"))
 
         // When
-        runBlockingTest {
+        runTest {
             useCase.addToCart(product, quantity)
         }
     }
@@ -108,13 +114,13 @@ class QuantityUpdateUseCaseTest {
             assertEquals(product, it.getArgument<Product>(0))
             assertEquals(offerId, it.getArgument<Product>(1))
             assertEquals(quantity, it.getArgument<Int>(2))
-            it.getArgument<()->Unit>(3).invoke()
+            it.getArgument<() -> Unit>(3).invoke()
             assertEquals(true, it.getArgument<Int>(4))
             mock(ShoppingCart.Item::class.java)
         }
 
         // When
-        runBlockingTest {
+        runTest {
             useCase.addToCart(product, quantity)
         }
 
@@ -136,12 +142,12 @@ class QuantityUpdateUseCaseTest {
         `when`(shoppingCartRepository.addProductToCart(any(), anyInt(), any())).thenAnswer {
             assertEquals(product, it.getArgument<Product>(0))
             assertEquals(quantity, it.getArgument<Int>(1))
-            it.getArgument<()->Unit>(2).invoke()
+            it.getArgument<() -> Unit>(2).invoke()
             mock(ShoppingCart.Item::class.java)
         }
 
         // When
-        runBlockingTest {
+        runTest {
             useCase.addToCart(product, quantity)
         }
 
@@ -175,6 +181,7 @@ class QuantityUpdateUseCaseTest {
             )
         )
     )
+
     // Cas produits lot
     @Test
     fun should_addToCart_add_lot_PICNIC_products_and_sync() {
@@ -186,7 +193,7 @@ class QuantityUpdateUseCaseTest {
         val productsCount = mutableMapOf<String, Int>()
         `when`(shoppingCartRepository.addProductToCart(any(), anyInt(), any())).thenAnswer {
             productsCount[it.getArgument<Product>(0).itemId!!] = it.getArgument<Int>(1)
-            it.getArgument<()->Unit>(2).invoke()
+            it.getArgument<() -> Unit>(2).invoke()
             mock(ShoppingCart.Item::class.java)
         }
 
@@ -194,7 +201,7 @@ class QuantityUpdateUseCaseTest {
         given(shoppingCartRepository.lotListProducts).willReturn(lotListProducts)
 
         // When
-        runBlockingTest {
+        runTest {
             useCase.addToCart(product, quantity)
         }
 
@@ -227,7 +234,7 @@ class QuantityUpdateUseCaseTest {
         given(shoppingCartRepository.lotListProducts).willReturn(lotListProducts)
 
         // When // Then
-        runBlockingTest {
+        runTest {
             useCase.addToCart(product, quantity1)
             assertEquals(quantity1, lotListProducts[0].quantity)
 
@@ -259,12 +266,12 @@ class QuantityUpdateUseCaseTest {
 
         `when`(shoppingCartRepository.addProductToCart(any(), anyInt(), any())).thenAnswer {
             productsCount[it.getArgument<Product>(0).itemId!!] = it.getArgument<Int>(1)
-            it.getArgument<()->Unit>(2).invoke()
+            it.getArgument<() -> Unit>(2).invoke()
             mock(ShoppingCart.Item::class.java)
         }
 
         // When
-        runBlockingTest {
+        runTest {
             useCase.addAllToCart(allProducts)
         }
 

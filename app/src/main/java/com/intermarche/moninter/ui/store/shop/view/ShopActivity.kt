@@ -4,7 +4,6 @@ import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.ViewGroup
-import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ProductShopActivityBinding
@@ -107,7 +106,6 @@ class ShopActivity :
     /*     Life cycle    */
     /* ***************** */
 
-    @ExperimentalAnimationApi
     override fun onCreate(savedInstanceState: Bundle?) {
         // Set nav bar type before super.onCreate, which will actually select the right tab.
         (intent.getSerializableExtra(ARG_CONTEXT_TYPE) as? Type)?.let { type = it }

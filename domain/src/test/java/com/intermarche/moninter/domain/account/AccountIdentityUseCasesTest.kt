@@ -6,15 +6,17 @@ import com.intermarche.moninter.domain.EmailUnchangedError
 import com.intermarche.moninter.domain.NoAccountFound
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.then
 import io.reactivex.Completable
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.runBlockingTest
+import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
@@ -41,6 +43,9 @@ class AccountIdentityUseCasesTest {
     private val fakeCurrentPassword = "currentPassword"
     private val fakeNewPassword = "newPassword"
 
+    @get:Rule
+    val coroutinesTestRule = CoroutinesTestRule()
+
     @Before
     fun setUp() {
         usesCases = AccountIdentityUseCases(accountService, userProfile, identityRepository)
@@ -52,7 +57,7 @@ class AccountIdentityUseCasesTest {
     }
 
     @Test
-    fun updateEmailShouldReturnErrorWhenNoAccount() = runBlockingTest {
+    fun updateEmailShouldReturnErrorWhenNoAccount() = runTest {
         given(userProfile.getAuthProfile()).willReturn(null)
         val result = usesCases.updateEmail("newMail@gmail.com")
         then(userProfile).should().getAuthProfile()
@@ -62,7 +67,7 @@ class AccountIdentityUseCasesTest {
     }
 
     @Test
-    fun updateEmailShouldReturnErrorWhenAccountIdIsBlank() = runBlockingTest {
+    fun updateEmailShouldReturnErrorWhenAccountIdIsBlank() = runTest {
         given(userProfile.getAuthProfile()).willReturn(
             AuthProfile(
                 accessToken = "token",
@@ -77,7 +82,7 @@ class AccountIdentityUseCasesTest {
     }
 
     @Test
-    fun updateEmailShouldReturnErrorWhenMailUnchanged() = runBlockingTest {
+    fun updateEmailShouldReturnErrorWhenMailUnchanged() = runTest {
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "fakeAccountId"))
         given(userProfile.getAccount()).willReturn(Data.partAccount.copy(email = fakeMail))
 
@@ -90,7 +95,7 @@ class AccountIdentityUseCasesTest {
     }
 
     @Test
-    fun updateEmailShouldReturnErrorWhenRequestFail() = runBlockingTest {
+    fun updateEmailShouldReturnErrorWhenRequestFail() = runTest {
         given(userProfile.getAuthProfile()).willReturn(AuthProfile(fakeToken, fakeAccountId))
         given(userProfile.getAccount()).willReturn(Data.partAccount.copy(email = fakeMail))
         given(accountService.updateAccount(eq(fakeAccountId), any())).willReturn(
@@ -109,7 +114,7 @@ class AccountIdentityUseCasesTest {
     }
 
     @Test
-    fun updateEmailShouldReturnSuccessWhenRequestSuccess() = runBlockingTest {
+    fun updateEmailShouldReturnSuccessWhenRequestSuccess() = runTest {
         given(userProfile.getAuthProfile()).willReturn(AuthProfile(fakeToken, fakeAccountId))
         given(userProfile.getAccount()).willReturn(Data.partAccount.copy(email = fakeMail))
         given(accountService.updateAccount(eq(fakeAccountId), any())).willReturn(
@@ -126,7 +131,7 @@ class AccountIdentityUseCasesTest {
     }
 
     @Test
-    fun updatePasswordShouldReturnErrorWhenNoAccount() = runBlockingTest {
+    fun updatePasswordShouldReturnErrorWhenNoAccount() = runTest {
         given(userProfile.getAuthProfile()).willReturn(null)
         val result = usesCases.updatePassword(fakeCurrentPassword, fakeNewPassword)
 
@@ -136,7 +141,7 @@ class AccountIdentityUseCasesTest {
     }
 
     @Test
-    fun updatePasswordShouldReturnErrorWhenAccountIdIsBlank() = runBlockingTest {
+    fun updatePasswordShouldReturnErrorWhenAccountIdIsBlank() = runTest {
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "  "))
         val result = usesCases.updatePassword(fakeCurrentPassword, fakeNewPassword)
 
@@ -146,7 +151,7 @@ class AccountIdentityUseCasesTest {
     }
 
     @Test
-    fun updatePasswordShouldReturnErrorWhenRequestFail() = runBlockingTest {
+    fun updatePasswordShouldReturnErrorWhenRequestFail() = runTest {
         given(userProfile.getAuthProfile()).willReturn(AuthProfile(fakeToken, fakeAccountId))
         given(identityRepository.updateAccountPassword(eq(fakeAccountId), any(), any())).willReturn(
             Result.failure(NetworkErrorException())
@@ -161,7 +166,7 @@ class AccountIdentityUseCasesTest {
     }
 
     @Test
-    fun updatePasswordShouldReturnSuccessWhenRequestSuccess() = runBlockingTest {
+    fun updatePasswordShouldReturnSuccessWhenRequestSuccess() = runTest {
         given(userProfile.getAuthProfile()).willReturn(AuthProfile(fakeToken, fakeAccountId))
         given(identityRepository.updateAccountPassword(eq(fakeAccountId), any(), any())).willReturn(
             Result.success(Unit)

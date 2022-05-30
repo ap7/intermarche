@@ -37,7 +37,7 @@ import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import io.reactivex.Single
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.runBlockingTest
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -219,7 +219,7 @@ class PaymentViewModelTest {
 
     @Test
     fun should_propose_par_when_drive_and_error_online_not_recommended_on_order() =
-        runBlockingTest {
+        runTest {
             // Given
             given(paymentMethodUseCase.isPaymentFallbackAvailable).willReturn(true)
             given(paymentUseCase.placeOrderOnline(any())).willReturn(

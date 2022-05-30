@@ -14,7 +14,7 @@ class MkpSellerEvaluationListViewModelFactoryBuilder(
 ) {
     fun buildFactory(sellerId: String): ViewModelProvider.Factory {
         return object : ViewModelProvider.Factory {
-            override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+            override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 return MkpSellerEvaluationListViewModel(
                     sellerId,
                     getMkpSellerEvaluationsUseCase

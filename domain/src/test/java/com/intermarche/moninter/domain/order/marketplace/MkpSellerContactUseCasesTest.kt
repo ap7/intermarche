@@ -4,13 +4,15 @@ import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.NoAccountFound
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.then
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.runBlockingTest
+import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.InjectMocks
@@ -31,8 +33,11 @@ class MkpSellerContactUseCasesTest {
     @InjectMocks
     lateinit var useCases: MkpSellerContactUseCases
 
+    @get:Rule
+    var coroutinesTestRule = CoroutinesTestRule()
+
     @Before
-    fun setUp() = runBlockingTest {
+    fun setUp() = runTest {
         given(userProfile.getAuthProfile()).willReturn(
             AuthProfile(
                 accessToken = "accessToken",
@@ -54,7 +59,7 @@ class MkpSellerContactUseCasesTest {
 
     @Test
     fun fetchUserDiscussionForOrderWhenRepositorySuccessAndUserConnectedWillReturnThreadList() =
-        runBlockingTest {
+        runTest {
             val result = useCases.fetchUserDiscussionForOrder("orderId")
             then(repository).should().fetchUserDiscussionForCommand(
                 customerId = "accountId",
@@ -67,7 +72,7 @@ class MkpSellerContactUseCasesTest {
 
     @Test
     fun fetchUserDiscussionForOrderWhenUserNotConnectedWillReturnError() =
-        runBlockingTest {
+        runTest {
             given(userProfile.getAuthProfile()).willReturn(null)
             val result = useCases.fetchUserDiscussionForOrder("orderId")
             then(repository).shouldHaveNoInteractions()
@@ -78,7 +83,7 @@ class MkpSellerContactUseCasesTest {
 
     @Test
     fun fetchUserDiscussionForOrderWhenApiFailWillReturnError() =
-        runBlockingTest {
+        runTest {
             given(
                 repository.fetchUserDiscussionForCommand(
                     any(),

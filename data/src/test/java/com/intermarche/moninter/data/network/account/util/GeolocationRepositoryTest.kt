@@ -6,8 +6,8 @@ import com.intermarche.moninter.domain.account.GeolocationRepository
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.eq
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.TestCoroutineDispatcher
-import kotlinx.coroutines.test.runBlockingTest
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
@@ -23,7 +23,7 @@ class GeolocationRepositoryTest {
     @get:Rule
     val coroutinesTestRule = CoroutinesTestRule()
 
-    private val testDispatcher = TestCoroutineDispatcher()
+    private val testDispatcher = UnconfinedTestDispatcher()
 
     @Mock
     lateinit var geolocationApi: GeolocationApi
@@ -36,7 +36,7 @@ class GeolocationRepositoryTest {
     }
 
     @Test
-    fun should_fetch_address_autocomplte() = runBlockingTest {
+    fun should_fetch_address_autocomplte() = runTest(testDispatcher) {
         // Given
         val search = "avenue"
         val country = Account.Country("FRA", "France métropolitaine")
@@ -59,7 +59,7 @@ class GeolocationRepositoryTest {
     }
 
     @Test
-    fun should_fetch_address_supplements() = runBlockingTest {
+    fun should_fetch_address_supplements() = runTest(testDispatcher) {
         // Given
         val address = Data.addressAutoComplete
         val addressSupplementJson = AddressSupplementJson(

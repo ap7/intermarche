@@ -266,8 +266,11 @@ class TagContext(
         screensVariables[AUTOPROMO_POSITION_KEY] = postion
     }
 
+    @Suppress("UnusedPrivateMember")
     fun updateCheckoutStep(step: CHECKOUT_STEP) {
+/*
         screensVariables[FirebaseAnalytics.Param.CHECKOUT_STEP] = step.step
+        */
     }
 
     fun updateNextSlot(nextTimeSlot: NextTimeSlot?) {

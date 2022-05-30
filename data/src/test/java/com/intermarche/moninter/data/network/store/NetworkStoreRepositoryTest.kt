@@ -22,8 +22,9 @@ import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.TestCoroutineDispatcher
-import kotlinx.coroutines.test.runBlockingTest
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockResponse
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -54,7 +55,7 @@ class NetworkStoreRepositoryTest {
     private val accountApi = mock<AccountApi>()
     private val onlinePreferences = mock<OnlinePreferences>()
     private lateinit var repository: NetworkStoreRepository
-    private val testDispatcher = TestCoroutineDispatcher()
+    private val testDispatcher = UnconfinedTestDispatcher()
 
     @Before
     fun before() {
@@ -209,17 +210,19 @@ class NetworkStoreRepositoryTest {
     }
 
     @Test
-    fun should_get_cache_when_getting_nextSlots_and_cache_has_it() = runBlockingTest {
+    fun should_get_cache_when_getting_nextSlots_and_cache_has_it() = runTest(testDispatcher) {
         // Given
         given(nextSlotsCache.get("storeId")).willReturn(listOf(data.domain.nextSlot))
         // When
-        val res = networkStoreRepository.getNextTimeSlot("storeId")
+        launch {
+            val res = networkStoreRepository.getNextTimeSlot("storeId")
+            assertEquals(res.getOrNull(), listOf(data.domain.nextSlot))
+        }
         // Then
-        assertEquals(res.getOrNull(), listOf(data.domain.nextSlot))
     }
 
     @Test
-    fun should_put_into_cache_when_storeApi_had_a_result() = runBlockingTest {
+    fun should_put_into_cache_when_storeApi_had_a_result() = runTest(testDispatcher) {
         // Given
         given(storeApi.storeNextTimeSlots(eq("storeId"))).willReturn(
             listOf(data.json.nextSlotJson)
@@ -236,7 +239,7 @@ class NetworkStoreRepositoryTest {
     }
 
     @Test
-    fun should_not_read_from_cache_when_forceLoad_is_specified() = runBlockingTest {
+    fun should_not_read_from_cache_when_forceLoad_is_specified() = runTest(testDispatcher) {
         // Given
         given(storeApi.storeNextTimeSlots(eq("storeId"))).willReturn(
             listOf(data.json.nextSlotJson)

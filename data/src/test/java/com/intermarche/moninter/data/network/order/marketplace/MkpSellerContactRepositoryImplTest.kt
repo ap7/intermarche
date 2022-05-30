@@ -7,8 +7,8 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.then
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.TestCoroutineDispatcher
-import kotlinx.coroutines.test.runBlockingTest
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.After
 import org.junit.Before
@@ -33,10 +33,10 @@ class MkpSellerContactRepositoryImplTest {
 
     @Mock
     lateinit var mkpSellerContactApi: MkpSellerContactApi
-    private val testDispatcher = TestCoroutineDispatcher()
+    private val testDispatcher = UnconfinedTestDispatcher()
 
     @Before
-    fun setUp() = runBlockingTest {
+    fun setUp() = runTest(testDispatcher) {
         repository = MkpSellerContactRepositoryImpl(
             mkpSellerContactApi = mkpSellerContactApi,
             backgroundDispatcher = testDispatcher
@@ -52,7 +52,7 @@ class MkpSellerContactRepositoryImplTest {
     }
 
     @Test
-    fun fetchUserDiscussionForCommandWhenApiSuccess() = runBlockingTest {
+    fun fetchUserDiscussionForCommandWhenApiSuccess() = runTest(testDispatcher) {
         val result = repository.fetchUserDiscussionForCommand(
             customerId = CUSTOMER_ID,
             orderId = SUBORDER_ID
@@ -63,7 +63,7 @@ class MkpSellerContactRepositoryImplTest {
     }
 
     @Test
-    fun fetchUserDiscussionForCommandWhenApiFail() = runBlockingTest {
+    fun fetchUserDiscussionForCommandWhenApiFail() = runTest(testDispatcher) {
         val responseError = Response.error<MessageResponse>(400, "".toResponseBody())
         given(mkpSellerContactApi.getMkpSellerContactMessages(any(), any(), any())).willThrow(
             HttpException(responseError)

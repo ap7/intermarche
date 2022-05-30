@@ -4,7 +4,8 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.eq
 import io.reactivex.Completable
-import kotlinx.coroutines.test.runBlockingTest
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -16,14 +17,17 @@ import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
+@OptIn(ExperimentalCoroutinesApi::class)
 class EditShippingAddressUseCaseTest {
     @get:Rule
     val coroutinesTestRule = CoroutinesTestRule()
 
     @Mock
     lateinit var geolocationRepository: GeolocationRepository
+
     @Mock
     lateinit var userAddressesRepository: UserAddressesRepository
+
     @Mock
     lateinit var onlinePreferences: OnlinePreferences
 
@@ -39,7 +43,7 @@ class EditShippingAddressUseCaseTest {
     }
 
     @Test
-    fun should_fetch_suggestions() = runBlockingTest {
+    fun should_fetch_suggestions() = runTest {
         // Given
         val addressLine = "33 rue du chemin vert 75001 Paris"
         given(geolocationRepository.addressAutoComplete(eq(addressLine), eq(useCase.country)))
@@ -54,7 +58,7 @@ class EditShippingAddressUseCaseTest {
     }
 
     @Test
-    fun should_throw_error_on_suggestions_unavailable() = runBlockingTest {
+    fun should_throw_error_on_suggestions_unavailable() = runTest {
         // Given
         val addressLine = "33 rue du chemin vert 75001 Paris"
         given(geolocationRepository.addressAutoComplete(eq(addressLine), eq(useCase.country)))
@@ -68,7 +72,7 @@ class EditShippingAddressUseCaseTest {
     }
 
     @Test
-    fun should_fetch_supplements() = runBlockingTest {
+    fun should_fetch_supplements() = runTest {
         // Given
         val addressAutoComplete = Data.addressAutoComplete
         given(geolocationRepository.addressSupplements(eq(addressAutoComplete)))
@@ -82,7 +86,7 @@ class EditShippingAddressUseCaseTest {
     }
 
     @Test
-    fun should_return_empty_list_on_fetch_supplements_error() = runBlockingTest {
+    fun should_return_empty_list_on_fetch_supplements_error() = runTest {
         // Given
         val addressAutoComplete = Data.addressAutoComplete
         given(geolocationRepository.addressSupplements(eq(addressAutoComplete)))
@@ -96,7 +100,7 @@ class EditShippingAddressUseCaseTest {
     }
 
     @Test
-    fun should_map_fields_and_save_address() = runBlockingTest {
+    fun should_map_fields_and_save_address() = runTest {
         // Given
         val userAddress = UserAddress(
             id = 2,
@@ -160,7 +164,7 @@ class EditShippingAddressUseCaseTest {
     }
 
     @Test
-    fun should_rectify_address_with_suggestion() = runBlockingTest {
+    fun should_rectify_address_with_suggestion() = runTest {
         // Given
         val invalidAddress = UserAddress(
             id = 2,
@@ -220,7 +224,7 @@ class EditShippingAddressUseCaseTest {
     }
 
     @Test
-    fun should_delete_address() = runBlockingTest {
+    fun should_delete_address() = runTest {
         // Given
         given(onlinePreferences.getAuthProfile()).willReturn(Data.authProfile)
         given(userAddressesRepository.deleteShippingAddress(eq("accountId"), eq(2)))

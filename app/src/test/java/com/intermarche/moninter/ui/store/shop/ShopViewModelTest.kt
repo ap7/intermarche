@@ -17,7 +17,7 @@ import com.intermarche.moninter.utils.mock
 import io.reactivex.Single
 import java.util.Locale
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.runBlockingTest
+import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Test
 import org.mockito.ArgumentMatchers
@@ -52,7 +52,7 @@ class ShopViewModelTest {
     @Test
     fun should_observe_shop() {
         // Given
-        runBlockingTest {
+        runTest {
             given(localPreferences.getOnlyItmProductOptin()).willReturn(false)
             given(useCase.execute(any(), any())).willReturn(Single.create(mock()))
             // When

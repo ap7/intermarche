@@ -117,7 +117,7 @@ class MKPOrderDetailViewModel(
             )
     }
 
-    @DelicateCoroutinesApi
+    @OptIn(DelicateCoroutinesApi::class)
     override fun onCleared() {
         super.onCleared()
         disposablesMkpOrderDetails.clear()

@@ -21,7 +21,7 @@ import com.intermarche.moninter.utils.once
 import io.reactivex.Observable
 import java.util.Locale
 import kotlinx.coroutines.test.TestCoroutineDispatcher
-import kotlinx.coroutines.test.runBlockingTest
+import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -714,7 +714,7 @@ class SubstitutionViewModelTest {
     }
 
     @Test
-    fun should_saving_substitution_update_all_substitutable_states() = runBlockingTest {
+    fun should_saving_substitution_update_all_substitutable_states() = runTest {
         // given
         val product1 = product.copy(itemId = "1", isSubstitutable = true)
         val product2 = product.copy(itemId = "2", isSubstitutable = true)

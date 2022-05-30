@@ -14,7 +14,8 @@ import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.eq
 import io.reactivex.Single
-import kotlinx.coroutines.test.runBlockingTest
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -28,6 +29,7 @@ import org.mockito.Mockito
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
+@OptIn(ExperimentalCoroutinesApi::class)
 class CheckoutAddressesUseCaseTest {
     @get:Rule
     val coroutinesTestRule = CoroutinesTestRule()
@@ -226,7 +228,7 @@ class CheckoutAddressesUseCaseTest {
     }
 
     @Test
-    fun should_propose_valid_candidate_address() = runBlockingTest {
+    fun should_propose_valid_candidate_address() = runTest {
         // Given
         val storeId = StoreData.store.id
         val cities = listOf(City(city = "Paris", postalCode = "75001"))
@@ -260,7 +262,7 @@ class CheckoutAddressesUseCaseTest {
     }
 
     @Test
-    fun should_propose_billing_candidate_address() = runBlockingTest {
+    fun should_propose_billing_candidate_address() = runTest {
         // Given
         val storeId = StoreData.store.id
         val cities = listOf(City(city = "Paris", postalCode = "75011"))
@@ -300,7 +302,7 @@ class CheckoutAddressesUseCaseTest {
     }
 
     @Test
-    fun should_propose_other_candidate_address() = runBlockingTest {
+    fun should_propose_other_candidate_address() = runTest {
         // Given
         val storeId = StoreData.store.id
         val cities = listOf(City(city = "Paris", postalCode = "75016"))
@@ -351,7 +353,7 @@ class CheckoutAddressesUseCaseTest {
     }
 
     @Test
-    fun should_propose_no_candidate_address() = runBlockingTest {
+    fun should_propose_no_candidate_address() = runTest {
         // Given
         val storeId = StoreData.store.id
         val cities = emptyList<City>()

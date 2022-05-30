@@ -12,8 +12,9 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import io.reactivex.Single
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.TestCoroutineDispatcher
-import kotlinx.coroutines.test.runBlockingTest
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -48,11 +49,11 @@ class AccountLegalNoticeViewModelTest {
         distance = null,
         exceptionalDates = null
     )
-    private val testDispatcher = TestCoroutineDispatcher()
+    private val testDispatcher = StandardTestDispatcher()
 
     @ExperimentalCoroutinesApi
     @get:Rule
-    var coroutinesTestRule = CoroutinesTestRule()
+    var coroutinesTestRule = CoroutinesTestRule(testDispatcher)
     private lateinit var closeable: AutoCloseable
 
     @Before
@@ -60,18 +61,17 @@ class AccountLegalNoticeViewModelTest {
         closeable = MockitoAnnotations.openMocks(this)
         given(userStoreManager.getStoreOrError(any())).willReturn(Single.just(store))
         given(mapper.map(any(), any())).willReturn(emptyList())
-        testDispatcher.pauseDispatcher()
     }
 
     @Test
-    fun getUiStateShouldReturnLegalItem() = runBlockingTest {
+    fun getUiStateShouldReturnLegalItem() = runTest(testDispatcher) {
         viewModel = AccountLegalNoticeViewModel(
             userStoresManager = userStoreManager,
             mapper = mapper,
             backgroundDispatcher = testDispatcher
         )
         viewModel.uiState.test {
-            testDispatcher.resumeDispatcher()
+            advanceUntilIdle()
             Truth.assertThat(awaitItem()).isInstanceOf(State.Loading::class.java)
             val nextItem = awaitItem()
             Truth.assertThat(nextItem).isInstanceOf(State.Success::class.java)
@@ -83,7 +83,7 @@ class AccountLegalNoticeViewModelTest {
     }
 
     @Test
-    fun getUiStateWhenGetStoreFinishWithErrorShouldHandleError() = runBlockingTest {
+    fun getUiStateWhenGetStoreFinishWithErrorShouldHandleError() = runTest(testDispatcher) {
         given(userStoreManager.getStoreOrError(any())).willReturn(
             Single.error(NullPointerException())
         )
@@ -94,7 +94,7 @@ class AccountLegalNoticeViewModelTest {
         )
         viewModel.uiState.test {
             Truth.assertThat(awaitItem()).isInstanceOf(State.Loading::class.java)
-            testDispatcher.resumeDispatcher()
+            advanceUntilIdle()
             val nextItem = awaitItem()
             Truth.assertThat(nextItem).isInstanceOf(State.Success::class.java)
             Truth.assertThat((nextItem as State.Success).data).isEmpty()

@@ -67,7 +67,7 @@ class MkpSellerContactDiscussionsListFragment : BaseFragment() {
 
         val navOption = event.takeIf { it.isRoot }?.let {
             navOptions {
-                popUpTo(findNavController().graph.startDestination) {
+                popUpTo(findNavController().graph.startDestinationId) {
                     inclusive = true
                 }
             }

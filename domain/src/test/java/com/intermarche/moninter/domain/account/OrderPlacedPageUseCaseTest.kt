@@ -9,14 +9,16 @@ import com.intermarche.moninter.domain.account.Data.orderPlacedV2CreatedFixture
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.cart.CatalogType.MKP
 import com.intermarche.moninter.domain.order.PagedOrderPlacedRepository
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.never
 import io.reactivex.Single
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.runBlockingTest
+import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.InjectMocks
@@ -47,6 +49,9 @@ class OrderPlacedPageUseCaseTest {
     @InjectMocks
     private lateinit var useCase: OrderPlacedPageUseCase
     private lateinit var closeable: AutoCloseable
+
+    @get:Rule
+    var coroutinesTestRule = CoroutinesTestRule()
 
     @Before
     fun setUp() {
@@ -176,7 +181,7 @@ class OrderPlacedPageUseCaseTest {
     }
 
     @Test
-    fun testCancelMkpOrderSuccess() = runBlockingTest {
+    fun testCancelMkpOrderSuccess() = runTest {
         given(
             pagedOrderPlacedRepository.cancelMkpOrder(
                 any(),
@@ -194,7 +199,7 @@ class OrderPlacedPageUseCaseTest {
     }
 
     @Test
-    fun testCancelMkpOrderFail() = runBlockingTest {
+    fun testCancelMkpOrderFail() = runTest {
         given(
             pagedOrderPlacedRepository.cancelMkpOrder(
                 any(),

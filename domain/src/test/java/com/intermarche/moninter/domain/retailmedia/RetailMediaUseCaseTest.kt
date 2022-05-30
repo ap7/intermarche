@@ -11,8 +11,8 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import io.reactivex.Single
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.TestCoroutineDispatcher
-import kotlinx.coroutines.test.runBlockingTest
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -38,6 +38,10 @@ class RetailMediaUseCaseTest {
     lateinit var productSearchRepository: ProductSearchRepository
     lateinit var useCase: RetailMediaUseCase
 
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val backgroundDisptacher = UnconfinedTestDispatcher()
+
+    @OptIn(ExperimentalCoroutinesApi::class)
     @get:Rule
     var coroutinesTestRule = CoroutinesTestRule()
 
@@ -50,7 +54,7 @@ class RetailMediaUseCaseTest {
             storesManager,
             shopRepository,
             uniqueIdGenerator,
-            backgroundDispatcher = TestCoroutineDispatcher()
+            backgroundDispatcher = backgroundDisptacher
         )
     }
 
@@ -103,7 +107,7 @@ class RetailMediaUseCaseTest {
     @ExperimentalCoroutinesApi
     @Test
     fun should_drop_quadriptique_when_brand_image_is_null() {
-        runBlockingTest {
+        runTest(backgroundDisptacher) {
             given(retailMediaRepository.fetchAds(any())).willReturn(
                 Single.just(
                     Optional(
@@ -123,7 +127,7 @@ class RetailMediaUseCaseTest {
     @ExperimentalCoroutinesApi
     @Test
     fun should_drop_quadriptique_when_brand_image_is_blank() {
-        runBlockingTest {
+        runTest(backgroundDisptacher) {
             given(retailMediaRepository.fetchAds(any())).willReturn(
                 Single.just(
                     Optional(
@@ -143,7 +147,7 @@ class RetailMediaUseCaseTest {
     @ExperimentalCoroutinesApi
     @Test
     fun should_drop_quadriptique_when_template_is_not_good() {
-        runBlockingTest {
+        runTest(backgroundDisptacher) {
             given(retailMediaRepository.fetchAds(any())).willReturn(
                 Single.just(
                     Optional(
@@ -164,7 +168,7 @@ class RetailMediaUseCaseTest {
     @ExperimentalCoroutinesApi
     @Test
     fun should_quadriptique_is_null_when_throw_error() {
-        runBlockingTest {
+        runTest(backgroundDisptacher) {
             given(retailMediaRepository.fetchAds(any())).willReturn(
                 Single.just(
                     Optional(
@@ -193,7 +197,7 @@ class RetailMediaUseCaseTest {
     @Test
     @Suppress("LongMethod")
     fun should_get_quadriptique_with_right_products() {
-        runBlockingTest {
+        runTest(backgroundDisptacher) {
             val data = Data()
             given(retailMediaRepository.fetchAds(any())).willReturn(
                 Single.just(
@@ -239,7 +243,7 @@ class RetailMediaUseCaseTest {
     @Test
     @Suppress("LongMethod")
     fun should_quadriptique_null_when_all_products_no_available() {
-        runBlockingTest {
+        runTest(backgroundDisptacher) {
             val data = Data()
             given(retailMediaRepository.fetchAds(any())).willReturn(
                 Single.just(

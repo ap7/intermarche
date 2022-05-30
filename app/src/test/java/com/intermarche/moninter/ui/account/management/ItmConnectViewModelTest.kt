@@ -20,8 +20,8 @@ import com.intermarche.moninter.utils.once
 import io.reactivex.Completable
 import io.reactivex.Single
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.TestCoroutineDispatcher
-import kotlinx.coroutines.test.runBlockingTest
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
 import net.openid.appauth.AuthorizationResponse.EXTRA_RESPONSE
 import net.openid.appauth.AuthorizationService
 import net.openid.appauth.AuthorizationService.TokenResponseCallback
@@ -42,12 +42,14 @@ import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
+@OptIn(ExperimentalCoroutinesApi::class)
 class ItmConnectViewModelTest {
     @Rule
     @JvmField
     var instantTaskExecutorRule = InstantTaskExecutorRule()
 
-    private val testDispatcher = TestCoroutineDispatcher()
+    private val testDispatcher = UnconfinedTestDispatcher()
+
     @ExperimentalCoroutinesApi
     @get:Rule
     var coroutinesTestRule = CoroutinesTestRule()
@@ -89,28 +91,34 @@ class ItmConnectViewModelTest {
     }
 
     @Test
-    fun should_fetch_config_and_build_intent_when_start_dance() = runBlockingTest {
-        // Given
-        val config = mock<AuthorizationServiceConfiguration>()
-        given(manageAuthUseCase.updateServiceConfiguration()).willReturn(Single.just(config))
+    fun should_fetch_config_and_build_intent_when_start_dance() =
+        runTest(testDispatcher) {
+            // Given
+            val config = mock<AuthorizationServiceConfiguration>()
+            given(manageAuthUseCase.updateServiceConfiguration()).willReturn(Single.just(config))
 
-        val intent = Intent()
-        val builder = CustomTabsIntent.Builder()
-        given(authorizationService.createCustomTabsIntentBuilder()).willReturn(builder)
-        given(authorizationService.getAuthorizationRequestIntent(any(), any())).willReturn(intent)
+            val intent = Intent()
+            val builder = CustomTabsIntent.Builder()
+            given(authorizationService.createCustomTabsIntentBuilder()).willReturn(builder)
+            given(authorizationService.getAuthorizationRequestIntent(any(), any())).willReturn(
+                intent
+            )
 
-        given(checkCartBeforeAuthUseCase.isLocalCartEmpty()).willReturn(true)
+            given(checkCartBeforeAuthUseCase.isLocalCartEmpty()).willReturn(true)
 
-        // When
-        viewModel.checkLocalCart()
+            // When
+            viewModel.checkLocalCart()
 
-        // Then
-        assertTrue(viewModel.redirectionAction.getEventValue() is RequestCode)
-        assertEquals(intent, (viewModel.redirectionAction.getEventValue() as RequestCode).intent)
-    }
+            // Then
+            assertTrue(viewModel.redirectionAction.getEventValue() is RequestCode)
+            assertEquals(
+                intent,
+                (viewModel.redirectionAction.getEventValue() as RequestCode).intent
+            )
+        }
 
     @Test
-    fun should_show_check_local_cart() = runBlockingTest {
+    fun should_show_check_local_cart() = runTest(testDispatcher) {
         // Given
         given(checkCartBeforeAuthUseCase.isLocalCartEmpty()).willReturn(false)
 
@@ -122,7 +130,7 @@ class ItmConnectViewModelTest {
     }
 
     @Test
-    fun should_do_nothing_when_fusion_carts_selected() = runBlockingTest {
+    fun should_do_nothing_when_fusion_carts_selected() = runTest(testDispatcher) {
         // Given
         given(manageAuthUseCase.updateServiceConfiguration()).willReturn(Single.error(Exception()))
 
@@ -140,7 +148,7 @@ class ItmConnectViewModelTest {
     }
 
     @Test
-    fun should_clear_local_events_when_keep_remote_selected() = runBlockingTest {
+    fun should_clear_local_events_when_keep_remote_selected() = runTest(testDispatcher) {
         // Given
         given(manageAuthUseCase.updateServiceConfiguration()).willReturn(Single.error(Exception()))
 
@@ -160,7 +168,7 @@ class ItmConnectViewModelTest {
     }
 
     @Test
-    fun should_mark_remove_distant_when_keep_local_selected() = runBlockingTest {
+    fun should_mark_remove_distant_when_keep_local_selected() = runTest(testDispatcher) {
         // Given
         given(manageAuthUseCase.updateServiceConfiguration()).willReturn(Single.error(Exception()))
 

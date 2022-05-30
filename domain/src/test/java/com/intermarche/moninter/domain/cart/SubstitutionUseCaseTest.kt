@@ -2,12 +2,15 @@ package com.intermarche.moninter.domain.cart
 
 import com.intermarche.moninter.domain.product.Data
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.mock
-import kotlinx.coroutines.test.runBlockingTest
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers
@@ -20,6 +23,7 @@ import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
+@OptIn(ExperimentalCoroutinesApi::class)
 class SubstitutionUseCaseTest {
     @Mock
     lateinit var shoppingCartRepository: ShoppingCartRepository
@@ -29,13 +33,16 @@ class SubstitutionUseCaseTest {
 
     lateinit var useCase: SubstitutionUseCase
 
+    @get:Rule
+    var coroutinesTestRule = CoroutinesTestRule()
+
     @Before
     fun setup() {
         useCase = SubstitutionUseCase(shoppingCartRepository, syncer)
     }
 
     @Test
-    fun should_not_do_useless_update_cart_flag() = runBlockingTest {
+    fun should_not_do_useless_update_cart_flag() = runTest {
         // Given
         given(shoppingCartRepository.cartSubstitution).willReturn(true)
 
@@ -51,7 +58,7 @@ class SubstitutionUseCaseTest {
     }
 
     @Test
-    fun should_update_items_flags_after_cart_flag_change() = runBlockingTest {
+    fun should_update_items_flags_after_cart_flag_change() = runTest {
         // Given
         given(shoppingCartRepository.cartSubstitution).willReturn(false)
 
@@ -75,7 +82,7 @@ class SubstitutionUseCaseTest {
             )
         ).thenAnswer {
             assertTrue(it.getArgument<Boolean>(0))
-            it.getArgument<()->Unit>(1).invoke()
+            it.getArgument<() -> Unit>(1).invoke()
         }
 
         Mockito.`when`(
@@ -91,7 +98,7 @@ class SubstitutionUseCaseTest {
                 else -> assertTrue(false)
             }
             updated = true
-            it.getArgument<()->Unit>(2).invoke()
+            it.getArgument<() -> Unit>(2).invoke()
             mock(ShoppingCart.Item::class.java)
         }
 
@@ -104,7 +111,7 @@ class SubstitutionUseCaseTest {
     }
 
     @Test
-    fun should_update_items_flag_from_cart() = runBlockingTest {
+    fun should_update_items_flag_from_cart() = runTest {
         // Given
         given(shoppingCartRepository.cartSubstitution).willReturn(true)
 
@@ -146,7 +153,7 @@ class SubstitutionUseCaseTest {
                 else -> assertTrue(false)
             }
             updated = true
-            it.getArgument<()->Unit>(2).invoke()
+            it.getArgument<() -> Unit>(2).invoke()
             mock(ShoppingCart.Item::class.java)
         }
 

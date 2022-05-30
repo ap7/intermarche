@@ -43,7 +43,7 @@ import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.runBlockingTest
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -309,7 +309,7 @@ class ShoppingCartViewModelTest {
 
     @Test
     fun should_get_snack_bar_state_only_payment_online_when_2_condition_satisfied() =
-        runBlockingTest {
+        runTest {
 
             given(storesManager.getStoreOrError()).willReturn(
                 Single.just(
@@ -333,7 +333,7 @@ class ShoppingCartViewModelTest {
         }
 
     @Test
-    fun should_get_snack_bar_state_cart_susbstition() = runBlockingTest {
+    fun should_get_snack_bar_state_cart_susbstition() = runTest {
         given(storesManager.getStoreOrError()).willReturn(
             Single.just(
                 store.copy(
@@ -362,7 +362,7 @@ class ShoppingCartViewModelTest {
     }
 
     @Test
-    fun should_get_snack_bar_state_nothing() = runBlockingTest {
+    fun should_get_snack_bar_state_nothing() = runTest {
         given(storesManager.getStoreOrError()).willReturn(
             Single.just(
                 store.copy(

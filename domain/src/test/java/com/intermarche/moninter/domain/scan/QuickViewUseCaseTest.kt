@@ -6,10 +6,12 @@ import com.intermarche.moninter.domain.product.scan.QuickViewUseCase
 import com.intermarche.moninter.domain.product.scan.ScanInnitFeedbackRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.runBlockingTest
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.BDDMockito.given
@@ -31,6 +33,9 @@ class QuickViewUseCaseTest {
 
     lateinit var useCase: QuickViewUseCase
 
+    @get:Rule
+    var coroutinesTestRule = CoroutinesTestRule()
+
     @Before
     fun setup() {
         ItmSchedulers.initForTests()
@@ -38,7 +43,7 @@ class QuickViewUseCaseTest {
     }
 
     @Test
-    fun should_have_product_invalid() = runBlockingTest {
+    fun should_have_product_invalid() = runTest {
         // Given
         given(productDetails.getScoreInnit()).willReturn(null)
 
@@ -50,7 +55,7 @@ class QuickViewUseCaseTest {
     }
 
     @Test
-    fun should_have_product_invalid_scan_0() = runBlockingTest {
+    fun should_have_product_invalid_scan_0() = runTest {
         // Given
         given(productDetails.getScoreInnit()).willReturn(scoreInnit)
         given(repo.getScanNumber()).willReturn(0)
@@ -63,7 +68,7 @@ class QuickViewUseCaseTest {
     }
 
     @Test
-    fun should_have_product_invalid_scan_1() = runBlockingTest {
+    fun should_have_product_invalid_scan_1() = runTest {
         // Given
         given(productDetails.getScoreInnit()).willReturn(scoreInnit)
         given(repo.getScanNumber()).willReturn(1)
@@ -76,7 +81,7 @@ class QuickViewUseCaseTest {
     }
 
     @Test
-    fun should_have_product_valid_scan() = runBlockingTest {
+    fun should_have_product_valid_scan() = runTest {
         // Given
         given(productDetails.getScoreInnit()).willReturn(scoreInnit)
         given(repo.getScanNumber()).willReturn(2)

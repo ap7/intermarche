@@ -16,7 +16,7 @@ import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestCoroutineDispatcher
-import kotlinx.coroutines.test.runBlockingTest
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -66,7 +66,7 @@ class DeliverySlotsShippingViewModelTest {
     }
 
     @Test
-    fun should_set_shipping_address_when_it_exists() = runBlockingTest {
+    fun should_set_shipping_address_when_it_exists() = runTest {
         // Given
         given(checkoutAddressesUseCase.fetchCandidatesShippingAddresses()).willReturn(
             Result.success(
@@ -85,7 +85,7 @@ class DeliverySlotsShippingViewModelTest {
     }
 
     @Test
-    fun should_get_empty_state_when_no_address_exist_on_server_side() = runBlockingTest {
+    fun should_get_empty_state_when_no_address_exist_on_server_side() = runTest {
         // Given
         given(checkoutAddressesUseCase.fetchCandidatesShippingAddresses()).willReturn(
             Result.success(
@@ -114,7 +114,7 @@ class DeliverySlotsShippingViewModelTest {
 
     @Test
     fun should_check_billing_address_and_suggest_convert_it_when_no_other_address_is_served_and_billing_is_served() =
-        runBlockingTest {
+        runTest {
 
             // Given
             given(checkoutAddressesUseCase.fetchCandidatesShippingAddresses()).willReturn(
@@ -151,7 +151,7 @@ class DeliverySlotsShippingViewModelTest {
         }
 
     @Test
-    fun should_not_be_loading_and_result_be_null_when_error_occurred() = runBlockingTest {
+    fun should_not_be_loading_and_result_be_null_when_error_occurred() = runTest {
         // Given
         given(checkoutAddressesUseCase.fetchCandidatesShippingAddresses()).willReturn(
             Result.failure(Exception())
@@ -174,7 +174,7 @@ class DeliverySlotsShippingViewModelTest {
     }
 
     @Test
-    fun should_ask_verify_address() = runBlockingTest {
+    fun should_ask_verify_address() = runTest {
         // Given
         given(
             mockPrefs.getBoolean(
@@ -183,7 +183,8 @@ class DeliverySlotsShippingViewModelTest {
             )
         ).willReturn(true)
 
-        val userAddress = Data.address.let { it.copy(addressInfo = it.addressInfo.copy(isValid = false)) }
+        val userAddress =
+            Data.address.let { it.copy(addressInfo = it.addressInfo.copy(isValid = false)) }
         given(checkoutAddressesUseCase.fetchCandidatesShippingAddresses()).willReturn(
             Result.success(
                 CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress(userAddress)
@@ -204,7 +205,7 @@ class DeliverySlotsShippingViewModelTest {
     }
 
     @Test
-    fun should_not_verify_address_when_autocomplete_unavailable() = runBlockingTest {
+    fun should_not_verify_address_when_autocomplete_unavailable() = runTest {
         // Given
         given(
             mockPrefs.getBoolean(
@@ -213,7 +214,8 @@ class DeliverySlotsShippingViewModelTest {
             )
         ).willReturn(true)
 
-        val userAddress = Data.address.let { it.copy(addressInfo = it.addressInfo.copy(isValid = false)) }
+        val userAddress =
+            Data.address.let { it.copy(addressInfo = it.addressInfo.copy(isValid = false)) }
         given(checkoutAddressesUseCase.fetchCandidatesShippingAddresses()).willReturn(
             Result.success(
                 CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress(userAddress)
@@ -234,7 +236,7 @@ class DeliverySlotsShippingViewModelTest {
     }
 
     @Test
-    fun should_select_rectification_suggestion() = runBlockingTest {
+    fun should_select_rectification_suggestion() = runTest {
         // Given
         given(
             mockPrefs.getBoolean(
@@ -243,7 +245,8 @@ class DeliverySlotsShippingViewModelTest {
             )
         ).willReturn(true)
 
-        val userAddress = Data.address.let { it.copy(addressInfo = it.addressInfo.copy(isValid = false)) }
+        val userAddress =
+            Data.address.let { it.copy(addressInfo = it.addressInfo.copy(isValid = false)) }
         given(checkoutAddressesUseCase.fetchCandidatesShippingAddresses()).willReturn(
             Result.success(
                 CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress(userAddress)

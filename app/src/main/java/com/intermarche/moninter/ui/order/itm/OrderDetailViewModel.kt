@@ -137,7 +137,7 @@ class OrderDetailViewModel(
         }
     }
 
-    @DelicateCoroutinesApi
+    @OptIn(DelicateCoroutinesApi::class)
     override fun onCleared() {
         super.onCleared()
         GlobalScope.launch(backgroundDispatcher) {

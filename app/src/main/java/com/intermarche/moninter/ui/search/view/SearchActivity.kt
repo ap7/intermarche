@@ -7,7 +7,6 @@ import android.os.Parcelable
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.widget.SearchView.OnQueryTextListener
-import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.DefaultItemAnimator
 import androidx.recyclerview.widget.RecyclerView
@@ -164,7 +163,7 @@ class SearchActivity :
     /*     Life cycle    */
     /* ***************** */
 
-    @ExperimentalAnimationApi
+    @Suppress("LongMethod")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)

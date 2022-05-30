@@ -6,14 +6,17 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.eq
 import io.reactivex.Observable
-import kotlinx.coroutines.test.runBlockingTest
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.BDDMockito.given
@@ -21,12 +24,15 @@ import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
+@OptIn(ExperimentalCoroutinesApi::class)
 class FreeShippingConditionUseCaseTest {
 
     @Mock
     lateinit var shoppingCart: ShoppingCart
+
     @Mock
     lateinit var storeRepository: StoreRepository
+
     @Mock
     lateinit var storesManager: UserStoresManager
 
@@ -34,6 +40,9 @@ class FreeShippingConditionUseCaseTest {
     lateinit var remoteParamsRepository: RemoteParamsRepository
 
     lateinit var useCase: FreeShippingConditionUseCase
+
+    @get:Rule
+    var coroutinesTestRule = CoroutinesTestRule()
 
     @Before
     fun setup() {
@@ -43,7 +52,7 @@ class FreeShippingConditionUseCaseTest {
     }
 
     @Test
-    fun should_return_amount_when_remaining_below_30() = runBlockingTest {
+    fun should_return_amount_when_remaining_below_30() = runTest {
         // Given
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
@@ -71,7 +80,7 @@ class FreeShippingConditionUseCaseTest {
     }
 
     @Test
-    fun should_not_return_when_itm_cart_empty() = runBlockingTest {
+    fun should_not_return_when_itm_cart_empty() = runTest {
         given(shoppingCart.isItmSellerPresent()).willReturn(false)
 
         // When
@@ -82,7 +91,7 @@ class FreeShippingConditionUseCaseTest {
     }
 
     @Test
-    fun should_not_return_amount_when_remaining_above_30() = runBlockingTest {
+    fun should_not_return_amount_when_remaining_above_30() = runTest {
         // Given
         given(shoppingCart.isItmSellerPresent()).willReturn(true)
         given(storesManager.observeStoreStatus()).willReturn(
@@ -110,7 +119,7 @@ class FreeShippingConditionUseCaseTest {
     }
 
     @Test
-    fun should_not_return_amount_when_above_threshold() = runBlockingTest {
+    fun should_not_return_amount_when_above_threshold() = runTest {
         // Given
         given(shoppingCart.isItmSellerPresent()).willReturn(true)
         given(storesManager.observeStoreStatus()).willReturn(
@@ -138,7 +147,7 @@ class FreeShippingConditionUseCaseTest {
     }
 
     @Test
-    fun should_not_return_amount_when_no_threshold() = runBlockingTest {
+    fun should_not_return_amount_when_no_threshold() = runTest {
         // Given
         given(shoppingCart.isItmSellerPresent()).willReturn(true)
         given(storesManager.observeStoreStatus()).willReturn(
@@ -165,7 +174,7 @@ class FreeShippingConditionUseCaseTest {
     }
 
     @Test
-    fun should_show_offered_when_first_delivery_and_threshold() = runBlockingTest {
+    fun should_show_offered_when_first_delivery_and_threshold() = runTest {
         // Given
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
@@ -193,7 +202,7 @@ class FreeShippingConditionUseCaseTest {
     }
 
     @Test
-    fun should_not_show_offered_when_first_delivery_but_below_threshold() = runBlockingTest {
+    fun should_not_show_offered_when_first_delivery_but_below_threshold() = runTest {
         // Given
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
@@ -221,7 +230,7 @@ class FreeShippingConditionUseCaseTest {
     }
 
     @Test
-    fun should_not_show_offered_when_not_first_delivery() = runBlockingTest {
+    fun should_not_show_offered_when_not_first_delivery() = runTest {
         // Given
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
@@ -248,7 +257,7 @@ class FreeShippingConditionUseCaseTest {
     }
 
     @Test
-    fun should_use_remote_param_for_threshold() = runBlockingTest {
+    fun should_use_remote_param_for_threshold() = runTest {
         // Given
         given(remoteParamsRepository.getCartFreeDeliveryThresholdDiff()).willReturn(45.0)
         given(storesManager.observeStoreStatus()).willReturn(

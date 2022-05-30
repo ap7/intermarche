@@ -4,14 +4,16 @@ import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.network.account.AccountIdentityApi
 import com.intermarche.moninter.data.network.account.entity.UpdateEmailRequest
 import com.intermarche.moninter.data.network.account.entity.UpdatePasswordRequest
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.then
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.runBlockingTest
+import kotlinx.coroutines.test.runTest
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.After
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.InjectMocks
@@ -37,8 +39,11 @@ class AccountIdentityRepositoryImplTest {
     @InjectMocks
     lateinit var repository: AccountIdentityRepositoryImpl
 
+    @get:Rule
+    val coroutinesTestRule = CoroutinesTestRule()
+
     @Before
-    fun setUp() = runBlockingTest {
+    fun setUp() = runTest {
         given(accountIdentityApi.updateAccountEmail(any(), any())).willReturn(
             Response.success(Unit)
         )
@@ -53,7 +58,7 @@ class AccountIdentityRepositoryImplTest {
     }
 
     @Test
-    fun updateAccountEmailShouldSuccessWhenApiSuccess() = runBlockingTest {
+    fun updateAccountEmailShouldSuccessWhenApiSuccess() = runTest {
         val result = repository.updateAccountEmail(
             userId = USER_ID,
             newEmail = NEW_MAIL_ADDRESS
@@ -66,7 +71,7 @@ class AccountIdentityRepositoryImplTest {
     }
 
     @Test
-    fun updateAccountEmailShouldFailWhenApiFail() = runBlockingTest {
+    fun updateAccountEmailShouldFailWhenApiFail() = runTest {
 
         given(accountIdentityApi.updateAccountEmail(any(), any())).willReturn(
             Response.error(400, "".toResponseBody())
@@ -83,7 +88,7 @@ class AccountIdentityRepositoryImplTest {
     }
 
     @Test
-    fun updateAccountEmailShouldFailWhenException() = runBlockingTest {
+    fun updateAccountEmailShouldFailWhenException() = runTest {
 
         given(accountIdentityApi.updateAccountEmail(any(), any())).willThrow(
             NullPointerException()
@@ -101,7 +106,7 @@ class AccountIdentityRepositoryImplTest {
     }
 
     @Test
-    fun updateAccountPasswordShouldSuccessWhenApiSuccess() = runBlockingTest {
+    fun updateAccountPasswordShouldSuccessWhenApiSuccess() = runTest {
         val result = repository.updateAccountPassword(
             userId = USER_ID,
             oldPassword = OLD_PASSWORD,
@@ -118,7 +123,7 @@ class AccountIdentityRepositoryImplTest {
     }
 
     @Test
-    fun updateAccountPasswordShouldFailWhenApiFail() = runBlockingTest {
+    fun updateAccountPasswordShouldFailWhenApiFail() = runTest {
         given(accountIdentityApi.updateAccountPassword(any(), any())).willReturn(
             Response.error(400, "".toResponseBody())
         )
@@ -138,7 +143,7 @@ class AccountIdentityRepositoryImplTest {
     }
 
     @Test
-    fun updateAccountPasswordShouldFailWhenException() = runBlockingTest {
+    fun updateAccountPasswordShouldFailWhenException() = runTest {
         given(accountIdentityApi.updateAccountPassword(any(), any())).willThrow(
             NullPointerException()
         )

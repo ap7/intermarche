@@ -155,7 +155,8 @@ fun LoyaltyInfo(
             )
             Text(
                 text = getLoyaltyMessageByVisitRemaining(
-                    if (numberVisitToBonusValue - visitInProgressValue < 0) 0 else numberVisitToBonusValue - visitInProgressValue,
+                    if (numberVisitToBonusValue - visitInProgressValue < 0) 0 else
+                        numberVisitToBonusValue - visitInProgressValue,
                     color = ItmColors.conifer500
                 )
             )

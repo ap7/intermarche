@@ -4,13 +4,12 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingItemStyle
 import com.intermarche.moninter.domain.mobileLanding.SubText
-import kotlinx.coroutines.Dispatchers
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
-import kotlinx.coroutines.test.setMain
-import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.junit.MockitoJUnitRunner
@@ -18,11 +17,9 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class MobileLandingItemViewHolderTest {
 
-    @ExperimentalCoroutinesApi
-    @Before
-    fun setup() {
-        Dispatchers.setMain(StandardTestDispatcher())
-    }
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @get:Rule
+    var coroutinesTestRule = CoroutinesTestRule()
 
     @ExperimentalCoroutinesApi
     @Test
@@ -39,7 +36,7 @@ class MobileLandingItemViewHolderTest {
                         )
                     )
                 ),
-                backgroundDispatcher = StandardTestDispatcher()
+                backgroundDispatcher = UnconfinedTestDispatcher()
             )
             delay(100)
             Truth.assertThat(mobileLandingItemViewHolder.text.get())
@@ -65,7 +62,7 @@ class MobileLandingItemViewHolderTest {
                         )
                     )
                 ),
-                backgroundDispatcher = StandardTestDispatcher()
+                backgroundDispatcher = UnconfinedTestDispatcher()
             )
             delay(100)
             Truth.assertThat(mobileLandingItemViewHolder.text.get())
@@ -90,7 +87,7 @@ class MobileLandingItemViewHolderTest {
                         )
                     )
                 ),
-                backgroundDispatcher = StandardTestDispatcher()
+                backgroundDispatcher = UnconfinedTestDispatcher()
             )
             delay(100)
             Truth.assertThat(mobileLandingItemViewHolder.text.get())

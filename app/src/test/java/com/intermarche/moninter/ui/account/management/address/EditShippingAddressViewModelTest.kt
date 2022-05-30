@@ -14,8 +14,8 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.test.TestCoroutineDispatcher
-import kotlinx.coroutines.test.runBlockingTest
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -35,15 +35,18 @@ import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
+@OptIn(ExperimentalCoroutinesApi::class)
 class EditShippingAddressViewModelTest {
 
-    private val testDispatcher = TestCoroutineDispatcher()
+    private val testDispatcher = UnconfinedTestDispatcher()
+
     @ExperimentalCoroutinesApi
     @get:Rule
     var coroutinesTestRule = CoroutinesTestRule()
 
     @Mock
     lateinit var editShippingAddressUseCase: EditShippingAddressUseCase
+
     @Mock
     lateinit var tagManager: TagManager
 
@@ -51,6 +54,7 @@ class EditShippingAddressViewModelTest {
 
     private val completionOutputFlow = MutableSharedFlow<List<AddressAutoComplete>>()
     private val isSuggestionsLoadingFlow = MutableSharedFlow<Boolean>()
+
     @Before
     fun setup() {
         MockitoAnnotations.initMocks(this)
@@ -69,7 +73,7 @@ class EditShippingAddressViewModelTest {
     }
 
     @Test
-    fun should_prefill_with_old_address() = runBlockingTest {
+    fun should_prefill_with_old_address() = runTest(testDispatcher) {
         // Given
         initViewModel()
 
@@ -96,11 +100,12 @@ class EditShippingAddressViewModelTest {
     }
 
     @Test
-    fun should_prefill_with_old_valid_address() = runBlockingTest {
+    fun should_prefill_with_old_valid_address() = runTest(testDispatcher) {
         // Given
         initViewModel()
 
-        val testAddress = Data.address.copy(addressInfo = Data.address.addressInfo.copy(isValid = true))
+        val testAddress =
+            Data.address.copy(addressInfo = Data.address.addressInfo.copy(isValid = true))
 
         // When
         viewModel.setInitialState(testAddress, true)
@@ -138,7 +143,7 @@ class EditShippingAddressViewModelTest {
     }
 
     @Test
-    fun should_update_label() = runBlockingTest {
+    fun should_update_label() = runTest(testDispatcher) {
         // Given
         initViewModel()
 
@@ -147,7 +152,7 @@ class EditShippingAddressViewModelTest {
     }
 
     @Test
-    fun should_start_completion_on_click() = runBlockingTest {
+    fun should_start_completion_on_click() = runTest(testDispatcher) {
         // Given
         initViewModel()
 
@@ -161,7 +166,7 @@ class EditShippingAddressViewModelTest {
     }
 
     @Test
-    fun should_update_ui_on_select_suggestion() = runBlockingTest {
+    fun should_update_ui_on_select_suggestion() = runTest(testDispatcher) {
         // Given
         initViewModel()
 
@@ -184,7 +189,7 @@ class EditShippingAddressViewModelTest {
     }
 
     @Test
-    fun should_handle_close_suggestions() = runBlockingTest {
+    fun should_handle_close_suggestions() = runTest(testDispatcher) {
         // Given
         initViewModel()
         viewModel.onClickAddressInput()
@@ -199,7 +204,7 @@ class EditShippingAddressViewModelTest {
     }
 
     @Test
-    fun should_validate_fields() = runBlockingTest {
+    fun should_validate_fields() = runTest(testDispatcher) {
         // Given
         initViewModel()
 
@@ -216,7 +221,7 @@ class EditShippingAddressViewModelTest {
     }
 
     @Test
-    fun should_save_and_quit() = runBlockingTest {
+    fun should_save_and_quit() = runTest(testDispatcher) {
         // Given
         initViewModel()
         given(editShippingAddressUseCase.addressSupplements(any())).willReturn(emptyList())
@@ -249,7 +254,7 @@ class EditShippingAddressViewModelTest {
     }
 
     @Test
-    fun should_delete_and_quit() = runBlockingTest {
+    fun should_delete_and_quit() = runTest(testDispatcher) {
         // Given
         initViewModel()
         val testAddress = Data.address.copy(id = 1)
@@ -264,7 +269,7 @@ class EditShippingAddressViewModelTest {
     }
 
     @Test
-    fun should_show_address_not_found_popup_when_click() = runBlockingTest {
+    fun should_show_address_not_found_popup_when_click() = runTest(testDispatcher) {
         // Given
         initViewModel()
 

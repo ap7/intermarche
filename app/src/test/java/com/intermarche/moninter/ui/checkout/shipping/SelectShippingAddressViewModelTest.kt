@@ -19,7 +19,7 @@ import junit.framework.Assert.assertTrue
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.TestCoroutineDispatcher
-import kotlinx.coroutines.test.runBlockingTest
+import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -69,7 +69,7 @@ class SelectShippingAddressViewModelTest {
 
     @Test
     fun should_fetch_addresses_successfully_when_response_success_with_no_address() =
-        runBlockingTest {
+        runTest {
             // Given
             val shippingAddresses = CheckoutAddressesUseCase.CandidateShippingAddress
                 .OtherShippingAddress(null, emptyList())
@@ -85,7 +85,7 @@ class SelectShippingAddressViewModelTest {
         }
 
     @Test
-    fun should_show_1_result_when_response_success_with_1_address() = runBlockingTest {
+    fun should_show_1_result_when_response_success_with_1_address() = runTest {
         // Given
         val shippingAddresses = CheckoutAddressesUseCase.CandidateShippingAddress
             .OtherShippingAddress(null, listOf(address to true))
@@ -102,7 +102,7 @@ class SelectShippingAddressViewModelTest {
     }
 
     @Test
-    fun should_select_1_result_of_2_when_response_success_with_2_addresses() = runBlockingTest {
+    fun should_select_1_result_of_2_when_response_success_with_2_addresses() = runTest {
         // Given
         val address2 = address.copy(7897897)
         val shippingAddresses = CheckoutAddressesUseCase.CandidateShippingAddress
@@ -131,7 +131,7 @@ class SelectShippingAddressViewModelTest {
     }
 
     @Test
-    fun should_select_1_result_of_2_when_user_interacted() = runBlockingTest {
+    fun should_select_1_result_of_2_when_user_interacted() = runTest {
         // Given
         val address2 = address.copy(7897897)
         val shippingAddresses = CheckoutAddressesUseCase.CandidateShippingAddress
@@ -163,7 +163,7 @@ class SelectShippingAddressViewModelTest {
     }
 
     @Test
-    fun should_not_be_loading_when_result_error() = runBlockingTest {
+    fun should_not_be_loading_when_result_error() = runTest {
         // Given
         given(checkoutAddressesUseCase.getOtherShippingAddress())
             .willReturn(Result.failure(RuntimeException("Test error")))
@@ -176,7 +176,7 @@ class SelectShippingAddressViewModelTest {
     }
 
     @Test
-    fun should_not_be_loading_when_result_success() = runBlockingTest {
+    fun should_not_be_loading_when_result_success() = runTest {
         // Given
         val shippingAddresses = CheckoutAddressesUseCase.CandidateShippingAddress
             .OtherShippingAddress(null, emptyList())
@@ -191,7 +191,7 @@ class SelectShippingAddressViewModelTest {
     }
 
     @Test
-    fun should_upsert_user_address_with_favorite_set_when_select_an_address() = runBlockingTest {
+    fun should_upsert_user_address_with_favorite_set_when_select_an_address() = runTest {
         // Given
         val address2 = address.copy(7897897)
 

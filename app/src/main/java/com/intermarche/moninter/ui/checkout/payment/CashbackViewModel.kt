@@ -24,19 +24,20 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
 @OptIn(FlowPreview::class)
 class CashbackViewModel(
-    private val reductionsUseCase: UseItmReductionsUseCase,
-    private val viewModelScope: CoroutineScope
+    private val reductionsUseCase: UseItmReductionsUseCase
 ) :
     AutobindedViewModel {
+    val scope = CoroutineScope(Dispatchers.Main)
 
     companion object {
         @JvmStatic
@@ -115,7 +116,7 @@ class CashbackViewModel(
     private val changeUsedAmount = MutableSharedFlow<String>()
     private val debounceDelay = 300L
 
-    fun onActiveChanged(isChecked: Boolean) = viewModelScope.launch {
+    fun onActiveChanged(isChecked: Boolean) = scope.launch {
         if (isChecked) {
             updateHintDisposable?.dispose()
             updateHintDisposable = null
@@ -131,7 +132,7 @@ class CashbackViewModel(
         }
     }
 
-    fun onUsedAmountChanged(amount: CharSequence?) = viewModelScope.launch {
+    fun onUsedAmountChanged(amount: CharSequence?) = scope.launch {
         if (amount != null && isCashbackActive.get()) {
             changeUsedAmount.emit(amount.toString())
         }
@@ -180,8 +181,9 @@ class CashbackViewModel(
     private var updateHintDisposable: Disposable? = null
 
     init {
-        viewModelScope.launch {
-            changeUsedAmount.debounce(debounceDelay).collect { updateAmount(it) }
+        scope.launch {
+            changeUsedAmount.debounce(debounceDelay)
+                .collect { updateAmount(it) }
         }
         reset()
     }
@@ -226,6 +228,7 @@ class CashbackViewModel(
 
     override fun onCleared() {
         super.onCleared()
+        scope.cancel()
         compositeDisposable.clear()
     }
 }

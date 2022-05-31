@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.account.management.discount
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -77,7 +76,6 @@ fun AccountAdvantagesActivityCompose(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun AccountAdvantagesCompose(
     status: LoyaltyStatus?,
@@ -95,7 +93,7 @@ fun AccountAdvantagesCompose(
                 .background(blueGrey)
         ) {
             item(span = { GridItemSpan(VerticalGridMaxRow) }) {
-                if (status != LoyaltyStatus.Pro) {
+                if (status != null && status != LoyaltyStatus.Pro) {
                     LoyaltyAmount(status, loyaltyInfo, listenerFidelity)
                 } else {
                     Spacer(

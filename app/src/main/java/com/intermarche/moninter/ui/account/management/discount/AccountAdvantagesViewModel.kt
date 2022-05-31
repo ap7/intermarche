@@ -97,11 +97,13 @@ class AccountAdvantagesViewModel(
             listTiles.add(AdvantageTileTypeUI.Stickers(tilesDataHolder.stickers))
         }
         if (FeatureFlippingConfig.isCardCommunautesEnabled() &&
+            loyaltyStatus.value != null &&
             loyaltyStatus.value != LoyaltyStatus.Pro
         ) {
             listTiles.add(AdvantageTileTypeUI.Communities)
         }
         if (FeatureFlippingConfig.isCardAvantagesPetitsBudgetsEnabled() &&
+            loyaltyStatus.value != null &&
             loyaltyStatus.value != LoyaltyStatus.Pro
         ) {
             listTiles.add(AdvantageTileTypeUI.CommunityBudget)

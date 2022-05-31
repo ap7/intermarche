@@ -201,6 +201,10 @@ class OrderRecapViewModel(
 
         // benefit
         orderRecapViewHoldersList.add(orderRecapBenefitsViewHolder)
+
+        // Disclaimers ITM
+        orderRecapViewHoldersList.add(ItemSeparatorViewModel())
+        orderRecapViewHoldersList.add(OderRecapBottomInfoViewHolder())
     }
 
     private fun getGlobalOrderStatus(): CartOrdersStatus {

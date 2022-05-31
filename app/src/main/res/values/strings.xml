@@ -2578,7 +2578,7 @@ déjà associé à mon compte</string>
     <string name="interaction_error">erreur</string>
 
     <string name="menu_cgv_itm">Conditions générales de vente Intermarché</string>
-    <string name="menu_cgv_mkp">Conditions générales de vente ITM Shopping</string>
+    <string name="menu_cgv_mkp">Conditions générales marketplace</string>
     <string name="title_change_pdv_force">VOTRE MAGASIN %s EVOLUE</string>
     <string name="message_change_pdv_force"> Nous vous invitions à vous reconnecter et à sélectionner un nouveau magasin sur votre application</string>
     <string name="cta_change_pdv_force">@string/understood</string>

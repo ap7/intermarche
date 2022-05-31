@@ -5,10 +5,9 @@ import android.net.Uri
 import android.view.ViewGroup
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
@@ -163,7 +162,7 @@ class HomeViewModel(
     val tagManager: TagManager,
     val retailMediaUseCase: RetailMediaUseCase,
 ) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase),
-    LifecycleObserver,
+    DefaultLifecycleObserver,
     ProductRegularListener,
     QuadriptiqueListener {
 
@@ -597,9 +596,9 @@ class HomeViewModel(
         updateStoreDetails = true
     }
 
-    @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
     @Suppress("ComplexMethod", "LongMethod")
-    fun onCreate() {
+    override fun onCreate(owner: LifecycleOwner) {
+        super.onCreate(owner)
         disposables += observeStore().flatMap {
             if (it is StorePresent) observeTgt(it.store.id) else Observable.error(
                 StoreStatusException(it)
@@ -759,8 +758,8 @@ class HomeViewModel(
             })
     }
 
-    @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
-    fun onResume() {
+    override fun onResume(owner: LifecycleOwner) {
+        super.onResume(owner)
         gasPricesViewModel.onResume()
     }
 

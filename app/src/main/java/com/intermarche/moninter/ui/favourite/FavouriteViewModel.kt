@@ -2,12 +2,10 @@ package com.intermarche.moninter.ui.favourite
 
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
-import androidx.lifecycle.Lifecycle.Event.ON_RESUME
-import androidx.lifecycle.Lifecycle.Event.ON_STOP
-import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.drawable
@@ -34,7 +32,7 @@ import timber.log.Timber
 class FavouriteViewModel(
     private val storesManager: UserStoresManager,
     private val userSession: UserSession
-) : ViewModel(), LifecycleObserver {
+) : ViewModel(), DefaultLifecycleObserver {
 
     private val _callback: MutableLiveData<FavouriteCallback> = MutableLiveData()
 
@@ -62,8 +60,8 @@ class FavouriteViewModel(
 
     private var disposable = CompositeDisposable()
 
-    @OnLifecycleEvent(ON_RESUME)
-    fun onResume() {
+    override fun onResume(owner: LifecycleOwner) {
+        super.onResume(owner)
         if (!userSession.isSignedIn()) {
             showNotConnectedEmptyState()
         } else observeStoreState()
@@ -90,8 +88,8 @@ class FavouriteViewModel(
             })
     }
 
-    @OnLifecycleEvent(ON_STOP)
-    fun onStop() {
+    override fun onStop(owner: LifecycleOwner) {
+        super.onStop(owner)
         disposable.clear()
     }
 

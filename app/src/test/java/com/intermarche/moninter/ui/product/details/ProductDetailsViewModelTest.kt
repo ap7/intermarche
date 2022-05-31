@@ -118,7 +118,7 @@ class ProductDetailsViewModelTest {
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
 
         // When
-        viewModel.onResume()
+        viewModel.onResume(mock())
 
         // Then
         val shoppingCartContents = viewModel.shoppingCartInfo.get()
@@ -143,7 +143,7 @@ class ProductDetailsViewModelTest {
         given(shoppingCart.observeItems(ALL)).willReturn(Observable.just(shoppingCart()))
 
         // When
-        viewModel.onResume()
+        viewModel.onResume(mock())
         viewModel.onGotoShoppingCart()
 
         // Then
@@ -169,7 +169,7 @@ class ProductDetailsViewModelTest {
         )
 
         // When
-        viewModel.onResume()
+        viewModel.onResume(mock())
         viewModel.onGotoShoppingCart()
 
         // Then

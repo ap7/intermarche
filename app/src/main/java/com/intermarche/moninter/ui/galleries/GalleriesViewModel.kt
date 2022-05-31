@@ -1,9 +1,8 @@
 package com.intermarche.moninter.ui.galleries
 
-import androidx.lifecycle.Lifecycle.Event
-import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.OnLifecycleEvent
 import com.intermarche.moninter.domain.store.shop.Gallery
 import com.intermarche.moninter.domain.store.shop.GetGalleryInteractor
 import com.intermarche.moninter.domain.store.shop.GetGalleryInteractor.GalleryType.PROMOTIONS
@@ -15,7 +14,7 @@ import io.reactivex.rxkotlin.plusAssign
 
 class GalleriesViewModel(
     private val interactor: GetGalleryInteractor,
-) : ObservableViewModel(), LifecycleObserver {
+) : ObservableViewModel(), DefaultLifecycleObserver {
 
     val shopList: MutableLiveData<List<HomeShop>> = MutableLiveData()
     val loadingShoplist: MutableLiveData<Boolean> = MutableLiveData()
@@ -30,7 +29,12 @@ class GalleriesViewModel(
     private val disposables = CompositeDisposable()
 
     // fetch galleriesItems
-    @OnLifecycleEvent(Event.ON_CREATE)
+
+    override fun onCreate(owner: LifecycleOwner) {
+        super.onCreate(owner)
+        refreshData()
+    }
+
     fun refreshData() {
         disposables.clear()
         disposables += interactor.execute(PROMOTIONS, false)

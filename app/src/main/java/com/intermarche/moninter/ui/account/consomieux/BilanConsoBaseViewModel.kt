@@ -3,10 +3,9 @@ package com.intermarche.moninter.ui.account.consomieux
 import android.content.Context
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReports
 import com.intermarche.moninter.domain.bilanconso.BilanConsoSavings
@@ -28,7 +27,7 @@ abstract class BilanConsoBaseViewModel(
     private val savingsUseCase: SavingsUseCase? = null,
     private val reportsUseCase: ReportsUseCase? = null,
     private val storesManager: UserStoresManager? = null
-) : ViewModel(), LifecycleObserver {
+) : ViewModel(), DefaultLifecycleObserver {
 
     var disposable = CompositeDisposable()
 
@@ -47,7 +46,11 @@ abstract class BilanConsoBaseViewModel(
     val dateSelected = MutableLiveData(getDefaultDateSelected())
     var lastDateRequested: BilanConsoDateSelected? = null
 
-    @OnLifecycleEvent(Lifecycle.Event.ON_START)
+    override fun onStart(owner: LifecycleOwner) {
+        super.onStart(owner)
+        loadInfos()
+    }
+
     abstract fun loadInfos()
 
     override fun onCleared() {

@@ -4,9 +4,8 @@ import android.content.Context
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleObserver
-import androidx.lifecycle.OnLifecycleEvent
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.recyclerview.widget.GridLayoutManager
 import com.intermarche.moninter.R
@@ -36,7 +35,7 @@ class AccountSavContactFormThemesViewModel(
     private val savRepository: SavRepository,
     private val onSavContactFormThemeClick: (ContactFormTheme) -> Unit,
     val underThemesList: List<ContactFormTheme>?
-) : ViewModel(), LifecycleObserver {
+) : ViewModel(), DefaultLifecycleObserver {
 
     val savContactFormThemesList = ObservableArrayList<AutobindedViewModel>()
 
@@ -47,9 +46,12 @@ class AccountSavContactFormThemesViewModel(
     fun getLayoutManager(context: Context) = GridLayoutManager(context, 2)
 
     private var compositeDisposable = CompositeDisposable()
+    override fun onResume(owner: LifecycleOwner) {
+        super.onResume(owner)
+        refreshData()
+    }
 
-    @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
-    fun onResume() {
+    fun refreshData() {
         underThemesList?.let {
             onThemesSuccess(it)
         } ?: kotlin.run {
@@ -62,8 +64,8 @@ class AccountSavContactFormThemesViewModel(
         }
     }
 
-    @OnLifecycleEvent(Lifecycle.Event.ON_STOP)
-    fun clearDisposable() {
+    override fun onStop(owner: LifecycleOwner) {
+        super.onStop(owner)
         compositeDisposable.clear()
     }
 
@@ -88,7 +90,7 @@ class AccountSavContactFormThemesViewModel(
                 titleRes = throwable.toCommonErrorStringRes(),
                 imageRes = R.drawable.img_warning_connect,
                 actions = listOf(
-                    ActionViewModel(actionRes = R.string.retry, onClick = ::onResume)
+                    ActionViewModel(actionRes = R.string.retry, onClick = ::refreshData)
                 )
             )
         )

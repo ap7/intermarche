@@ -1,10 +1,8 @@
 package com.intermarche.moninter.ui.account.management
 
 import android.annotation.SuppressLint
-import androidx.lifecycle.Lifecycle.Event.ON_PAUSE
-import androidx.lifecycle.Lifecycle.Event.ON_RESUME
-import androidx.lifecycle.LifecycleObserver
-import androidx.lifecycle.OnLifecycleEvent
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ViewModel
 import com.dynatrace.android.agent.Dynatrace
 import com.intermarche.moninter.analytics.TagContext
@@ -25,14 +23,18 @@ open class SignOutViewModel(
     private val luckyCartUseCase: LuckyCartUseCase,
     private val tagManager: TagManager,
     private val tagContext: TagContext,
-) : ViewModel(), LifecycleObserver {
+) : ViewModel(), DefaultLifecycleObserver {
     protected val compositeDisposable = CompositeDisposable()
 
     val endSessionUrl get() = signOutUseCase.getEndSessionUrl()
 
     val actionShowLogoutTab = EmptyLiveEvent()
 
-    @OnLifecycleEvent(ON_RESUME)
+    override fun onResume(owner: LifecycleOwner) {
+        super.onResume(owner)
+        setNeedReloggingObservable()
+    }
+
     fun setNeedReloggingObservable() {
         compositeDisposable += signOutUseCase.shouldSignOut()
             .subscribe({
@@ -57,7 +59,11 @@ open class SignOutViewModel(
             })
     }
 
-    @OnLifecycleEvent(ON_PAUSE)
+    override fun onPause(owner: LifecycleOwner) {
+        super.onPause(owner)
+        clearNeedReloggingObservable()
+    }
+
     fun clearNeedReloggingObservable() {
         compositeDisposable.clear()
     }

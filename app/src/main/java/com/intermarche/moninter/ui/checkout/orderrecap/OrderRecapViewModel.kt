@@ -6,10 +6,9 @@ import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.library.baseAdapters.BR
-import androidx.lifecycle.Lifecycle.Event.ON_CREATE
-import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
 import com.intermarche.moninter.R
@@ -78,7 +77,7 @@ class OrderRecapViewModel(
     val checkoutAddressesUseCase: CheckoutAddressesUseCase,
     userProfile: UserProfile,
     recommendationUseCase: RecommendationUseCase
-) : ViewModel(), LifecycleObserver {
+) : ViewModel(), DefaultLifecycleObserver {
 
     private val disposables = CompositeDisposable()
     val orderRecapViewHoldersList = ObservableArrayList<AutobindedViewModel>()
@@ -223,8 +222,12 @@ class OrderRecapViewModel(
         } ?: emptyList()
     }
 
-    @OnLifecycleEvent(ON_CREATE)
-    fun deleteCacheAfterOrder() {
+    override fun onCreate(owner: LifecycleOwner) {
+        super.onCreate(owner)
+        deleteCacheAfterOrder()
+    }
+
+    private fun deleteCacheAfterOrder() {
         disposables.add(
             invalidateCacheAfterOrderUseCase.invalidateCacheAfterOrder()
                 .subscribeOn(ItmSchedulers.io())

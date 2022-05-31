@@ -9,10 +9,9 @@ import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableFloat
 import androidx.databinding.ObservableInt
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.OnLifecycleEvent
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
@@ -70,7 +69,7 @@ class SmartConsoOptinViewModelFactory(
     fun supplyOptinView() = SmartConsoOptinViewModel(accountService, userProfile, onlinePreferences)
 }
 
-@Suppress("LongParameterList")
+@Suppress("LongParameterList", "TooManyFunctions")
 class SmartConsoRecapViewModel(
     accountService: AccountService,
     userProfile: UserProfile,
@@ -85,7 +84,7 @@ class SmartConsoRecapViewModel(
     userProfile,
     onlinePreferences = onlinePreferences
 ),
-    LifecycleObserver {
+    DefaultLifecycleObserver {
 
     private var questionnaireId = 0
     val thumbAnimation: MutableLiveData<Float> = MutableLiveData()
@@ -208,7 +207,6 @@ class SmartConsoRecapViewModel(
                         return@onErrorReturn 0
                     }
                     .subscribe({
-                        val lastState = questionnaireState.get()
                         val newState = when (it) {
                             0 -> QUESTIONNAIRE_STATE.START_QUESTIONNAIRE
                             in 1 until numberOfMandatoryQuestion -> QUESTIONNAIRE_STATE.MANDATORY_STILL_UNANSWERED
@@ -280,7 +278,11 @@ class SmartConsoRecapViewModel(
         preferencesDeletedComplete.postValue(true)
     }
 
-    @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
+    override fun onResume(owner: LifecycleOwner) {
+        super.onResume(owner)
+        updateStatus()
+    }
+
     fun updateStatus() {
         getOptinData()
         getRemoteData()

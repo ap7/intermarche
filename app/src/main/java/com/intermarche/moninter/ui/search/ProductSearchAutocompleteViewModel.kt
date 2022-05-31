@@ -8,10 +8,9 @@ import androidx.annotation.VisibleForTesting
 import androidx.core.text.bold
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
@@ -60,6 +59,7 @@ import timber.log.Timber
 /**
  * A view model that will provide list of product autocompletions.
  */
+@Suppress("TooManyFunctions", "LongParameterList")
 class ProductSearchAutocompleteViewModel(
     private val productSearchRepository: ProductSearchRepository,
     private val storesManager: UserStoresManager,
@@ -70,7 +70,7 @@ class ProductSearchAutocompleteViewModel(
     private val androidResources: AndroidResources,
     private val shoppingCart: ShoppingCart,
     private val userSession: UserSession
-) : ViewModel(), LifecycleObserver {
+) : ViewModel(), DefaultLifecycleObserver {
 
     companion object {
         const val debounceAutoComplete = 500L
@@ -108,7 +108,10 @@ class ProductSearchAutocompleteViewModel(
     /* *********************************************
      * Lifecycle
      * *********************************************/
-    @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
+    override fun onCreate(owner: LifecycleOwner) {
+        init()
+    }
+
     fun init() {
         loadUserQueries()
         compositeDisposable += storesManager.observeStoreStatus()
@@ -183,15 +186,16 @@ class ProductSearchAutocompleteViewModel(
             })
     }
 
-    @OnLifecycleEvent(Lifecycle.Event.ON_STOP)
-    fun clearDataBase() {
+    override fun onStop(owner: LifecycleOwner) {
+        super.onStop(owner)
+        clearDataBase()
+    }
+
+    private fun clearDataBase() {
         if (idsToRemove.isNotEmpty()) {
             lastSearchQueriesRepository.removeQueries(idsToRemove)
         }
     }
-
-    @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)
-    fun clear() = onCleared()
 
     private fun loadUserQueries() {
         val accountId = onlinePreferences.getAuthProfile()?.accountId

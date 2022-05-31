@@ -4,10 +4,8 @@ import android.content.Context
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
-import androidx.lifecycle.Lifecycle.Event.ON_RESUME
-import androidx.lifecycle.Lifecycle.Event.ON_STOP
-import androidx.lifecycle.LifecycleObserver
-import androidx.lifecycle.OnLifecycleEvent
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.recyclerview.widget.GridLayoutManager
 import com.intermarche.moninter.R.drawable
@@ -32,7 +30,7 @@ class AccountSavThemesViewModel(
     private val savRepository: SavRepository,
     private val onSavThemeClick: (SavTheme) -> Unit,
     val openAppSavTheme: Boolean
-) : ViewModel(), LifecycleObserver {
+) : ViewModel(), DefaultLifecycleObserver {
 
     val savThemesList = ObservableArrayList<AutobindedViewModel>()
 
@@ -44,8 +42,12 @@ class AccountSavThemesViewModel(
 
     private lateinit var disposable: Disposable
 
-    @OnLifecycleEvent(ON_RESUME)
-    fun onResume() {
+    override fun onResume(owner: LifecycleOwner) {
+        super.onResume(owner)
+        refreshData()
+    }
+
+    fun refreshData() {
         disposable = savRepository.getThemesForSav()
             .observeOn(ItmSchedulers.mainThread())
             .subscribeOn(ItmSchedulers.io())
@@ -54,8 +56,12 @@ class AccountSavThemesViewModel(
             .subscribe(::onThemesSuccess, ::onErrorResponse)
     }
 
-    @OnLifecycleEvent(ON_STOP)
-    fun clearDisposable() = disposable.dispose()
+    override fun onStop(owner: LifecycleOwner) {
+        super.onStop(owner)
+        clearDisposable()
+    }
+
+    private fun clearDisposable() = disposable.dispose()
 
     private fun onThemesSuccess(themesList: List<SavTheme>) {
         if (openAppSavTheme) {
@@ -90,7 +96,7 @@ class AccountSavThemesViewModel(
                 titleRes = throwable.toCommonErrorStringRes(),
                 imageRes = drawable.img_warning_connect,
                 actions = listOf(
-                    ActionViewModel(actionRes = string.retry, onClick = ::onResume)
+                    ActionViewModel(actionRes = string.retry, onClick = ::refreshData)
                 )
             )
         )

@@ -2,9 +2,8 @@ package com.intermarche.moninter.ui.account.management
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
@@ -98,7 +97,11 @@ class AccountConnectedNewViewModel(
             })
     }
 
-    @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
+    override fun onResume(owner: LifecycleOwner) {
+        super.onResume(owner)
+        observeAdvantages()
+    }
+
     fun observeAdvantages() {
         compositeDisposable += Single.zip(
             advantagesUseCase.getUserDisplayName(),

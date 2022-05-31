@@ -2,9 +2,8 @@ package com.intermarche.moninter.ui.account.management.address
 
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleObserver
-import androidx.lifecycle.OnLifecycleEvent
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.drawable
@@ -41,7 +40,7 @@ class AccountAddressesViewModelFactory(
 class AccountAddressesViewModel(
     private val addressesRepository: UserAddressesRepository,
     private val onlinePreferences: OnlinePreferences
-) : ViewModel(), LifecycleObserver {
+) : ViewModel(), DefaultLifecycleObserver {
 
     /* *********************************************
      * Exposed
@@ -153,7 +152,11 @@ class AccountAddressesViewModel(
     /* *********************************************
      * Lifecycle
      * *********************************************/
-    @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
+    override fun onResume(owner: LifecycleOwner) {
+        super.onResume(owner)
+        fetchData()
+    }
+
     internal fun fetchData() {
         compositeDisposable.clear()
         compositeDisposable += addressesRepository.getUserAddresses()

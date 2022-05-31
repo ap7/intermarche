@@ -6,9 +6,8 @@ import androidx.databinding.BaseObservable
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleObserver
-import androidx.lifecycle.OnLifecycleEvent
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.recyclerview.widget.DividerItemDecoration
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
@@ -72,6 +71,7 @@ import io.reactivex.rxkotlin.plusAssign
 import java.util.Locale
 import timber.log.Timber
 
+@Suppress("TooManyFunctions", "LongParameterList")
 class FavouriteProductsViewModel(
     context: Context,
     userSession: UserSession,
@@ -90,7 +90,7 @@ class FavouriteProductsViewModel(
     userSession = userSession,
     tagContext = tagContext
 ),
-    LifecycleObserver {
+    DefaultLifecycleObserver {
 
     // ================================================
     // Listener
@@ -231,7 +231,11 @@ class FavouriteProductsViewModel(
         }
     }
 
-    @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
+    override fun onCreate(owner: LifecycleOwner) {
+        super.onCreate(owner)
+        initContent()
+    }
+
     fun initContent() {
         observeSearchAvailability()
         observeEcommAvailable()
@@ -245,7 +249,11 @@ class FavouriteProductsViewModel(
         }
     }
 
-    @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
+    override fun onResume(owner: LifecycleOwner) {
+        super.onResume(owner)
+        checkUserSession()
+    }
+
     fun checkUserSession() {
         visibilityPullToRefresh.set(userSession.isSignedIn())
         if (!userSession.isSignedIn()) {
@@ -776,7 +784,11 @@ class FavouriteProductsViewModel(
         productsViewModel.deleteIf { it is TutorialViewModel }
     }
 
-    @OnLifecycleEvent(Lifecycle.Event.ON_PAUSE)
+    override fun onPause(owner: LifecycleOwner) {
+        super.onPause(owner)
+        clearUsualProductsObserver()
+    }
+
     fun clearUsualProductsObserver() {
         productsDisposable.clear()
     }

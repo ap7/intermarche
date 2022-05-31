@@ -5,10 +5,8 @@ import android.view.View
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
-import androidx.lifecycle.Lifecycle.Event.ON_RESUME
-import androidx.lifecycle.Lifecycle.Event.ON_STOP
-import androidx.lifecycle.LifecycleObserver
-import androidx.lifecycle.OnLifecycleEvent
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.recyclerview.widget.DividerItemDecoration
 import com.intermarche.moninter.BR
@@ -26,8 +24,9 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
+@Suppress("TooManyFunctions")
 class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteListsRepository) :
-    ViewModel(), LifecycleObserver {
+    ViewModel(), DefaultLifecycleObserver {
 
     val isLoading = ObservableBoolean(false)
     var visibilityPullToRefresh = ObservableBoolean(true)
@@ -38,7 +37,11 @@ class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteLis
     fun getItemDecoration(context: Context) =
         listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
 
-    @OnLifecycleEvent(ON_RESUME)
+    override fun onResume(owner: LifecycleOwner) {
+        super.onResume(owner)
+        reloadLists()
+    }
+
     fun reloadLists() {
         refreshingLists(force = false)
     }
@@ -56,7 +59,11 @@ class FavouriteListsViewModel(private val favouriteListsRepository: FavouriteLis
             .subscribe({ onRefreshSuccess(it) }, { onRefreshFailure(it) })
     }
 
-    @OnLifecycleEvent(ON_STOP)
+    override fun onStop(owner: LifecycleOwner) {
+        super.onStop(owner)
+        disposable.clear()
+    }
+
     fun clear() {
         disposable.clear()
     }

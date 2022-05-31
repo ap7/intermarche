@@ -2,10 +2,9 @@ package com.intermarche.moninter.ui.checkout.delivery
 
 import android.app.Activity
 import android.content.Context
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
@@ -47,7 +46,7 @@ import timber.log.Timber
  * It manage lifecycle of the DeliveryMethodsViewModel, which is destroyed and re-created after
  * a retryStepOne
  */
-@Suppress("LongParameterList")
+@Suppress("LongParameterList", "TooManyFunctions")
 class DeliveryMethodsMainViewModel(
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
     private val removeItemsForDeliveryUseCase: RemoveItemsForDeliveryUseCase,
@@ -57,7 +56,7 @@ class DeliveryMethodsMainViewModel(
     private val freeShippingConditionUseCase: FreeShippingConditionUseCase,
     private val tagManager: TagManager,
     private val tagContext: TagContext
-) : ViewModel(), LifecycleObserver {
+) : ViewModel(), DefaultLifecycleObserver {
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -314,8 +313,8 @@ class DeliveryMethodsMainViewModel(
         actionNavigate.pushEvent(next)
     }
 
-    @OnLifecycleEvent(Lifecycle.Event.ON_START)
-    fun onStart() {
+    override fun onStart(owner: LifecycleOwner) {
+        super.onStart(owner)
         ownBagsUseCase.applySavedUserChoice()
     }
 

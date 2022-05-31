@@ -1,11 +1,9 @@
 package com.intermarche.moninter.ui
 
 import androidx.databinding.ObservableField
-import androidx.lifecycle.Lifecycle.Event.ON_PAUSE
-import androidx.lifecycle.Lifecycle.Event.ON_RESUME
-import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -31,7 +29,7 @@ class ShoppingCartToolbarViewModelFactory(
 class ShoppingCartToolbarViewModel(
     private val shoppingCart: ShoppingCart,
     private val storesManager: UserStoresManager
-) : ViewModel(), LifecycleObserver {
+) : ViewModel(), DefaultLifecycleObserver {
     private val disposables = CompositeDisposable()
     val shoppingCartToolbarModel = ObservableField<ToolbarShoppingCartSummary.Model>()
     val searchClicked = MutableLiveData<SearchType>()
@@ -44,7 +42,11 @@ class ShoppingCartToolbarViewModel(
         }
     }
 
-    @OnLifecycleEvent(ON_RESUME)
+    override fun onResume(owner: LifecycleOwner) {
+        super.onResume(owner)
+        updateToolbar()
+    }
+
     fun updateToolbar() {
         disposables += observeShoppingCart()
             .subscribeOn(ItmSchedulers.io())
@@ -69,8 +71,12 @@ class ShoppingCartToolbarViewModel(
             )
     }
 
-    @OnLifecycleEvent(ON_PAUSE)
-    fun clearDisposables() {
+    override fun onPause(owner: LifecycleOwner) {
+        super.onPause(owner)
+        clearDisposables()
+    }
+
+    private fun clearDisposables() {
         disposables.clear()
     }
 

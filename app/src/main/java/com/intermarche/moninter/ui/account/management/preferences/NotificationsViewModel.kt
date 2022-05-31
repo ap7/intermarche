@@ -4,10 +4,9 @@ import androidx.databinding.BaseObservable
 import androidx.databinding.Bindable
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
@@ -29,11 +28,12 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.concurrent.atomic.AtomicBoolean
 
+@Suppress("TooManyFunctions")
 class NotificationsViewModel(
     private val getOptInsUseCase: GetOptInsUseCase,
     private val updateOptInsUseCase: UpdateOptInsUseCase,
     val notificationManager: MobileNotificationsManager
-) : ViewModel(), LifecycleObserver {
+) : ViewModel(), DefaultLifecycleObserver {
 
     val onNotificationPrefsChanged: MutableLiveData<Boolean> = MutableLiveData()
 
@@ -66,7 +66,11 @@ class NotificationsViewModel(
         showCustomTabObserver.value = Unit
     }
 
-    @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
+    override fun onCreate(owner: LifecycleOwner) {
+        super.onCreate(owner)
+        initialize()
+    }
+
     fun initialize() {
         initOptOuts()
         refresh()
@@ -116,13 +120,13 @@ class NotificationsViewModel(
             }
     }
 
-    @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)
-    fun tearDown() {
+    override fun onCleared() {
+        super.onCleared()
         compositeDisposable.clear()
     }
 
-    @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
-    fun onResume() {
+    override fun onResume(owner: LifecycleOwner) {
+        super.onResume(owner)
         notificationManager.setNotificationOptin()
         form.notifyChange()
     }

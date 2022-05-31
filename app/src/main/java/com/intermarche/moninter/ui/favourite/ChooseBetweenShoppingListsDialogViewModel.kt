@@ -3,10 +3,8 @@ package com.intermarche.moninter.ui.favourite
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableInt
-import androidx.lifecycle.Lifecycle.Event.ON_RESUME
-import androidx.lifecycle.Lifecycle.Event.ON_STOP
-import androidx.lifecycle.LifecycleObserver
-import androidx.lifecycle.OnLifecycleEvent
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
@@ -29,7 +27,7 @@ class ChooseBetweenShoppingListsDialogViewModelFactory(
 class ChooseBetweenShoppingListsDialogViewModel(
     private val favouriteListsRepository: FavouriteListsRepository,
     val product: Product
-) : ViewModel(), LifecycleObserver {
+) : ViewModel(), DefaultLifecycleObserver {
 
     val isLoading = ObservableBoolean(false)
     val isButtonLoading = ObservableBoolean(false)
@@ -40,8 +38,12 @@ class ChooseBetweenShoppingListsDialogViewModel(
     var disposable = CompositeDisposable()
     val shoppingList = ObservableArrayList<ListItemViewModel>()
 
-    @OnLifecycleEvent(ON_RESUME)
-    fun refreshShoppingList() {
+    override fun onResume(owner: LifecycleOwner) {
+        super.onResume(owner)
+        refreshShoppingList()
+    }
+
+    private fun refreshShoppingList() {
         disposable += favouriteListsRepository.getFavouriteShoppingLists(force = false)
             .doOnSubscribe { isLoading.set(true) }
             .observeOn(ItmSchedulers.mainThread())
@@ -50,8 +52,12 @@ class ChooseBetweenShoppingListsDialogViewModel(
             .subscribe({ onSuccess(it) }, { onFailure(it) })
     }
 
-    @OnLifecycleEvent(ON_STOP)
-    fun clear() {
+    override fun onStop(owner: LifecycleOwner) {
+        super.onStop(owner)
+        clear()
+    }
+
+    private fun clear() {
         disposable.clear()
     }
 

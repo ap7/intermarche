@@ -5,11 +5,10 @@ import android.view.View
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.BuildConfig
@@ -89,6 +88,7 @@ abstract class LoyaltyInfoViewModel : ViewModel() {
     abstract val numberVisitToBonus: LiveData<Int>
 }
 
+@Suppress("TooManyFunctions")
 class LoyaltyViewModel(
     private val loyaltyRepository: LoyaltyRepository,
     private val userProfile: UserProfile,
@@ -99,7 +99,7 @@ class LoyaltyViewModel(
     private val stickersUseCase: StickersUseCase,
     private val storesManager: UserStoresManager,
     private val paramsUseCase: RemoteParamsUseCase
-) : LoyaltyInfoViewModel(), LifecycleObserver {
+) : LoyaltyInfoViewModel(), DefaultLifecycleObserver {
 
     /* *********************************************
      * Exposed
@@ -195,8 +195,11 @@ class LoyaltyViewModel(
      * *********************************************/
 
     private val compositeDisposable = CompositeDisposable()
+    override fun onResume(owner: LifecycleOwner) {
+        super.onResume(owner)
+        refresh()
+    }
 
-    @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
     fun refresh() {
         if (autoRefresh) {
             refreshData(force = userSession.isSignedIn())

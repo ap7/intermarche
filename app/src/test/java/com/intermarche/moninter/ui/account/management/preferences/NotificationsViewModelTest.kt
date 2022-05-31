@@ -71,10 +71,7 @@ class NotificationsViewModelTest {
                 )
             )
         )
-
-        // When
         viewModel.initialize()
-
         // Then
         assertThat(viewModel.form.optinMail).isTrue()
         assertThat(viewModel.form.optinSms).isTrue()
@@ -124,7 +121,10 @@ class NotificationsViewModelTest {
         viewModel.form.optinShareDetails = false
 
         // Then
-        verify(updateUseCase, once()).updateUserOptins(argThat { it.accountOptins.shareDetails == false })
+        verify(
+            updateUseCase,
+            once()
+        ).updateUserOptins(argThat { it.accountOptins.shareDetails == false })
         assertThat(viewModel.isLoading.get()).isFalse()
     }
 
@@ -156,10 +156,7 @@ class NotificationsViewModelTest {
             )
         )
         given(updateUseCase.updateUserOptins(any())).willReturn(Completable.create { /* Infinite loading */ })
-
-        // When
         viewModel.initialize()
-
         viewModel.form.optinShareDetails = false
 
         // Then
@@ -190,7 +187,11 @@ class NotificationsViewModelTest {
                 )
             )
         )
-        given(updateUseCase.updateUserOptins(any())).willReturn(Completable.error(NoMobilePhoneNumberException()))
+        given(updateUseCase.updateUserOptins(any())).willReturn(
+            Completable.error(
+                NoMobilePhoneNumberException()
+            )
+        )
 
         // When
         viewModel.initialize()

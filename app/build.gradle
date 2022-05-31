@@ -87,7 +87,7 @@ android {
         compose true
     }
     composeOptions {
-        kotlinCompilerExtensionVersion '1.1.1'
+        kotlinCompilerExtensionVersion '1.2.0-beta02'
     }
     kotlinOptions {
         jvmTarget = JavaVersion.VERSION_1_8.toString()

@@ -1,8 +1,7 @@
 package com.intermarche.moninter.ui.account.management.discount
 
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleObserver
-import androidx.lifecycle.OnLifecycleEvent
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
 import com.intermarche.moninter.domain.discount.BenefitCode
@@ -16,7 +15,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 class AccountDiscountsViewModel(
     val coupons: AccountCouponsViewModel,
     val codes: AccountDiscountCodesViewModel
-) : ViewModel(), LifecycleObserver {
+) : ViewModel(), DefaultLifecycleObserver {
 
     /* *********************************************
      * Interactions with listeners
@@ -35,9 +34,8 @@ class AccountDiscountsViewModel(
     /* *********************************************
      * Lifecycle
      * *********************************************/
-
-    @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
-    fun onCreate() {
+    override fun onCreate(owner: LifecycleOwner) {
+        super.onCreate(owner)
         loadData()
     }
 

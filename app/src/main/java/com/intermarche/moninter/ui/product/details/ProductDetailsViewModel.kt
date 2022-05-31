@@ -11,11 +11,9 @@ import android.view.ViewGroup
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
-import androidx.lifecycle.Lifecycle.Event.ON_PAUSE
-import androidx.lifecycle.Lifecycle.Event.ON_RESUME
-import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.OnLifecycleEvent
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
@@ -161,7 +159,7 @@ class ProductDetailsViewModelFactory(
     }
 }
 
-@Suppress("LongParameterList", "LargeClass")
+@Suppress("LongParameterList", "LargeClass", "TooManyFunctions")
 open class ProductDetailsViewModel(
     private val storesManager: UserStoresManager,
     override val shoppingCart: ShoppingCart,
@@ -181,7 +179,7 @@ open class ProductDetailsViewModel(
     private val customOffer: CustomOffer?,
     private val now: Now
 ) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase),
-    LifecycleObserver,
+    DefaultLifecycleObserver,
     TransitionListener {
 
     private val searchTextVisibility: ObservableBoolean = ObservableBoolean(false)
@@ -602,8 +600,8 @@ open class ProductDetailsViewModel(
     private val compositeDisposable = CompositeDisposable()
     private val shortTimeDisposable = CompositeDisposable()
 
-    @OnLifecycleEvent(ON_RESUME)
-    fun onResume() {
+    override fun onResume(owner: LifecycleOwner) {
+        super.onResume(owner)
         shortTimeDisposable += observeEcommerceAvailable(storesManager)
             .subscribe({ isEcommerce ->
                 // We refresh the visibility of the shopping list icon with the new status of the PDV
@@ -636,8 +634,8 @@ open class ProductDetailsViewModel(
         prepareTabsForNavigation()
     }
 
-    @OnLifecycleEvent(ON_PAUSE)
-    fun onPause() {
+    override fun onPause(owner: LifecycleOwner) {
+        super.onPause(owner)
         shortTimeDisposable.clear()
     }
 

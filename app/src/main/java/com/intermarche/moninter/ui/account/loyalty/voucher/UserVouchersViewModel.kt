@@ -5,9 +5,8 @@ import android.view.View
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
-import androidx.lifecycle.Lifecycle.Event
-import androidx.lifecycle.LifecycleObserver
-import androidx.lifecycle.OnLifecycleEvent
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.GridLayoutManager.SpanSizeLookup
@@ -42,11 +41,12 @@ import timber.log.Timber
  * count remaining, amounts, loaded VS available, etc...) => avoid all inconsistency because the model is a
  * unit-tested singleton.
  */
+@Suppress("TooManyFunctions")
 class UserVouchersViewModel(
     private val userVouchersInteractor: GetUserVouchersInteractor,
     private val voucherFilteringRules: VoucherFilteringRules,
     private val submitVouchersInteractor: SubmitUserVouchersInteractor
-) : ViewModel(), LifecycleObserver {
+) : ViewModel(), DefaultLifecycleObserver {
     private val compositeDisposable = CompositeDisposable()
 
     /* ****************************************
@@ -165,10 +165,13 @@ class UserVouchersViewModel(
      * Lifecycle
      * ****************************************/
 
-    @OnLifecycleEvent(Event.ON_CREATE)
+    override fun onCreate(owner: LifecycleOwner) {
+        super.onCreate(owner)
+        fetchUserVouchers()
+    }
+
     fun fetchUserVouchers() = refreshData(false)
 
-    @OnLifecycleEvent(Event.ON_DESTROY)
     override fun onCleared() {
         super.onCleared()
         compositeDisposable.clear()

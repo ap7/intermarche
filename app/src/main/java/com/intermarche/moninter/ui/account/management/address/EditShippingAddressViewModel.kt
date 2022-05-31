@@ -14,7 +14,6 @@ import com.intermarche.moninter.domain.account.UserAddress
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.InternalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.FlowCollector
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -25,7 +24,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 @Suppress("TooManyFunctions")
-@OptIn(InternalCoroutinesApi::class)
 class EditShippingAddressViewModel(
     private val editShippingAddressUseCase: EditShippingAddressUseCase,
     private val tagManager: TagManager,

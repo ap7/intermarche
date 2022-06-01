@@ -2726,7 +2726,7 @@ déjà associé à mon compte</string>
 
     <!--recommendation-->
     <string name="recommendation_label">Remplacer un produit</string>
-    <string name="recommendation_list_title">Produits similaires</string>
+    <string name="recommendation_list_title">Voici quelques suggestions de produits similaires</string>
 
     <!--Cart Recommendation-->
     <string name="cart_recommendation_cta">Continuer</string>

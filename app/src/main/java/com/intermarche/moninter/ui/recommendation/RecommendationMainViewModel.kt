@@ -65,7 +65,7 @@ open class RecommendationMainViewModel(
             resources = androidResources,
             isUserConnected = userSession.isSignedIn(),
             showSimilarProducts = false,
-            readOnly = isReplaceScope,
+            readOnly = false,
             listener = object : FavouriteProductsViewModel.ProductRegularListener {
                 override fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {
                 }

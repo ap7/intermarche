@@ -2576,7 +2576,7 @@
 
     <!--recommendation-->
     <string name="recommendation_label">Substituir um produto</string>
-    <string name="recommendation_list_title">Produtos semelhantes</string>
+    <string name="recommendation_list_title">T_Voici quelques suggestions de produits similaires</string>
 
     <!--Cart Recommendation-->
     <string name="cart_recommendation_cta">Continuar</string>

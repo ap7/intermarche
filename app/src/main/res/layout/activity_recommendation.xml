@@ -56,15 +56,17 @@
             model="@{model.toReplaceItemViewModel}" />
         <!-- TODO style -->
         <TextView
-            style="@style/AppTheme.TextAppearance.Title.Divider"
+            android:id="@+id/separator_recommendation"
+            style="@style/AppTheme.TextAppearance.Title.contentSR"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/grey50"
+            android:paddingTop="@dimen/value_12dp"
+            android:paddingBottom="@dimen/value_12dp"
             android:text="@string/recommendation_list_title"
-            android:textColor="@color/grey900"
+            android:textAlignment="center"
             android:textAllCaps="false"
-            android:id="@+id/separator_recommendation"
-            android:textSize="@dimen/value_16sp" />
+            android:textColor="@color/grey900" />
 
         <FrameLayout
             android:layout_width="match_parent"

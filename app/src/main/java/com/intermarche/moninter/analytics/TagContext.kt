@@ -23,6 +23,7 @@ import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_SLOT_TIME_K
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_TOTAL_VALUE_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_VOUCHER_CODE_VALUE_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_NAME_KEY
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_CATEGORY_ID
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_IS_RECOMMENDED
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_QUALIFICATION_INNIT
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_RECOMMENDATION_PROVIDER
@@ -642,6 +643,7 @@ class TagContext(
         const val PRODUCT_SEARCH_POSITION = "dimension123"
         const val INTERACTION_BUTTON_SEE_ALL_RESULT_SEARCH =
             "interaction_button_see_all_result_search"
+        const val PRODUCT_CATEGORY_ID = "product_category_id"
     }
 }
 
@@ -649,6 +651,7 @@ interface UpdateUserPropertiesListener {
     fun onUpdateUserProperties()
 }
 
+@Suppress("ComplexMethod", "UnusedPrivateMember")
 fun Product.toBundle(
     quantity: Int,
     index: Int? = null,
@@ -661,12 +664,16 @@ fun Product.toBundle(
     val bundle = Bundle()
     bundle.putString(FirebaseAnalytics.Param.ITEM_ID, idProduit)
     // bundle.putString(FirebaseAnalytics.Param.ITEM_NAME, label.toSlugify())
-    // bundle.putString(FirebaseAnalytics.Param.ITEM_CATEGORY, "${universeId.toString()}/${shelveId.toString()}/${familyId.toString()}")
+    // bundle.putString(FirebaseAnalytics.Param.ITEM_CATEGORY,
+    // "${universeId.toString()}/${shelveId.toString()}/${familyId.toString()}")
     // bundle.putString(FirebaseAnalytics.Param.ITEM_VARIANT, if (isMarketPlace) "marketplace" else "classique")
     // bundle.putString(FirebaseAnalytics.Param.ITEM_BRAND, brand?.toSlugify()
     //        ?: TagManager.UNDEFINED)
     bundle.putDouble(FirebaseAnalytics.Param.PRICE, price.round())
     bundle.putInt(FirebaseAnalytics.Param.QUANTITY, quantity)
+    this.familyId?.toString()?.let {
+        bundle.putString(PRODUCT_CATEGORY_ID, it)
+    }
     this.getScoreInnit()?.let { scoreInnit ->
         bundle.putString(PRODUCT_SCORE_INNIT_TYPE_DIMENSION, getScoreInnitType().typeTag)
         bundle.putInt(PRODUCT_SOCRE_INNIT_VALUE_DIMENSION, scoreInnit.score.roundToInt())

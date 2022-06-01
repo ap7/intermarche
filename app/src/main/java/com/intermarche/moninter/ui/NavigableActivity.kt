@@ -257,8 +257,10 @@ abstract class NavigableActivity(
             drawable = R.drawable.ic_promos,
             actionSelection = {
                 it.goTo(
-                    com.intermarche.moninter.ui.galleries.GalleriesActivity.createIntent(
-                        it
+                    com.intermarche.moninter.ui.store.shop.view.ShopActivity.createIntent(
+                        it,
+                        shopId = com.intermarche.moninter.domain.product.category.PROMO_SHOP_ID,
+                        contextType = PROMO
                     )
                 )
             },

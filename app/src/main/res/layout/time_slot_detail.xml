@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/time_slot_detail"
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/time_slot_detail"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:paddingTop="@dimen/value_16dp"
@@ -14,13 +14,11 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:contentDescription="@null"
-        android:paddingEnd="@dimen/value_24dp"
-        android:paddingStart="@dimen/value_24dp"
-        android:tint="@color/grey900"
+        app:tint="@color/grey900"
         app:layout_constraintEnd_toStartOf="@id/delivery_access_mode_title"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@id/delivery_access_mode_title"
-        app:srcCompat="@drawable/ic_pickup" />
+        app:srcCompat="@drawable/ic_drive_pieton" />
 
 
     <TextView

@@ -43,7 +43,7 @@ class StoreECommerceServicesViewModelTest {
         // Then
         assertThat(viewModel.isShown).isTrue()
         assertThat(viewModel.accessModes).hasSize(1)
-        assertThat(viewModel.accessModes[0].accessModeDrawable).isEqualTo(R.drawable.ic_shipping)
+        assertThat(viewModel.accessModes[0].accessModeDrawable).isEqualTo(R.drawable.ic_mode_de_livraison)
         assertThat(viewModel.accessModes[0].getAccessModeLabel(context)).isEqualTo("shippingLabel")
         assertThat(viewModel.accessModes[0].accessModeSlot).isEqualTo("nextSlot")
     }

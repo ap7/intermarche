@@ -1203,20 +1203,7 @@ open class ProductDetailsViewModel(
         )
         deliveryModesMarketPlaceViewModel.clear()
         deliveryModesMarketPlaceViewModel.add(ItemSeparatorViewModel(colorRes = R.color.grey100))
-        delivery?.modes?.filter {
-            it.code == delivery.shippingMode
-        }?.map {
-            deliveryModesMarketPlaceViewModel.add(
-                DeliveryModeItemViewModel(
-                    it,
-                    shippingPrice = delivery.shippingPrice,
-                    androidResources = resources
-                )
-            )
-        }
-        delivery?.modes?.filterNot {
-            it.code == delivery.shippingMode
-        }?.map {
+        delivery?.modes?.map {
             deliveryModesMarketPlaceViewModel.add(
                 DeliveryModeItemViewModel(
                     it,
@@ -1364,7 +1351,7 @@ class DeliveryModeItemViewModel(
 ) : AutobindedViewModel {
     var picto =
         if (mode.code == STORE_MKP_CODE_PDV_DELIVERY_MODE)
-            R.drawable.ic_retait_pdv else
+            R.drawable.ic_drive else
             R.drawable.ic_mode_de_livraison
 
     val isFree: Boolean = mode.freeDeliveryThresholdAmount == 0.0 ||

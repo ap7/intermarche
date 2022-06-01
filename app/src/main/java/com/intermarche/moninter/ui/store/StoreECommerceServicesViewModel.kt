@@ -43,8 +43,8 @@ class StoreAccessModeViewModel(
 
     val accessModeDrawable = when (ecService.accessMode) {
         AccessMode.DRIVE -> R.drawable.ic_drive
-        AccessMode.PICKUP -> R.drawable.ic_pickup
-        AccessMode.SHIPPING -> R.drawable.ic_shipping
+        AccessMode.PICKUP -> R.drawable.ic_drive_pieton
+        AccessMode.SHIPPING -> R.drawable.ic_mode_de_livraison
         AccessMode.DRIVE24 -> R.drawable.ic_drive_24
     }
 

@@ -60,13 +60,13 @@ class DeliveryModeItemViewModelTest {
     }
 
     @Test
-    fun `picto should be ic_retait_pdv when mode code is RTPDV`() {
+    fun `picto should be ic_drive when mode code is RTPDV`() {
         val viemModel = DeliveryModeItemViewModel(
             mode = fakeModePdv,
             shippingPrice = 0.0,
             androidResources = mock()
         )
-        Truth.assertThat(viemModel.picto).isEqualTo(R.drawable.ic_retait_pdv)
+        Truth.assertThat(viemModel.picto).isEqualTo(R.drawable.ic_drive)
     }
 
     @Test

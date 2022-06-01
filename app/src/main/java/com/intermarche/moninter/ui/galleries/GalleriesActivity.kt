@@ -21,7 +21,7 @@ import javax.inject.Inject
 
 class GalleriesActivity : NavigableShoppingCartToolbarActivity(
     layoutId = R.layout.generic_root_activity_compose,
-    type = PROMO,
+    type = Type.SHELVES,
     isRootActivity = true
 ) {
 

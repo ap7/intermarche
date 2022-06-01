@@ -99,7 +99,7 @@
                 android:gravity="center"
                 android:textAppearance="@style/AppTheme.TextAppearance.Subtitle"
                 android:visibility="invisible"
-                tools:drawableTop="@drawable/ic_pickup"
+                tools:drawableTop="@drawable/ic_drive_pieton"
                 tools:text="@string/store_access_mode_pickup"
                 tools:visibility="visible" />
 

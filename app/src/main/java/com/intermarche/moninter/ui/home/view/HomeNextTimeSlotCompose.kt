@@ -121,7 +121,7 @@ private fun StoreStateRow(
     onClickTimeSlots: () -> Unit
 ) {
     NextTimeSlotRow(
-        iconRes = R.drawable.ic_store,
+        iconRes = R.drawable.ic_magasin,
         contentDescription = getContentDescriptionForAutomation(
             id = R.string.home_store_image_content_desc
         )

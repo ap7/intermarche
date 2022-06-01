@@ -74,13 +74,13 @@ class AccountDiscountCodeViewModel(
 
     val deliveryModes: List<Int> = when (code.termsOfUse.accessMode) {
         ALL -> listOf(
-            R.drawable.ic_shipping,
-            R.drawable.ic_pickup,
+            R.drawable.ic_mode_de_livraison,
+            R.drawable.ic_drive_pieton,
             R.drawable.ic_drive,
             R.drawable.ic_drive_24
         )
-        SHIPPING -> listOf(R.drawable.ic_shipping)
-        PICKUP -> listOf(R.drawable.ic_pickup)
+        SHIPPING -> listOf(R.drawable.ic_mode_de_livraison)
+        PICKUP -> listOf(R.drawable.ic_drive_pieton)
         DRIVE, DRIVELIGHT, DRIVESOLO -> listOf(R.drawable.ic_drive)
         DRIVE24 -> listOf(R.drawable.ic_drive_24)
     }

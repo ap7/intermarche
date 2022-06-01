@@ -92,9 +92,8 @@
                         visible="@{model.hasMarketPlaceSeller}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:onClick="@{() -> model.onDetailSellerClick()}"
-                        android:paddingBottom="@dimen/value_16dp"
                         app:eventLabel="@{model.sellerName}"
+                        android:onClick="@{() -> model.onDetailSellerClick()}"
                         app:eventName="@string/interaction_seller_mkp">
 
                         <TextView
@@ -154,12 +153,13 @@
                         <LinearLayout
                             autobind="@{model.deliveryModesMarketPlaceViewModel}"
                             visible="@{model.hasModesDelivery}"
-                            android:layout_width="match_parent"
+                            android:layout_width="0dp"
                             android:layout_height="match_parent"
                             android:orientation="vertical"
-                            android:paddingStart="@dimen/value_16dp"
                             android:paddingTop="@dimen/value_24dp"
-                            android:paddingEnd="@dimen/value_16dp"
+                            app:layout_constraintStart_toStartOf="@id/seller_name"
+                            android:layout_marginEnd="@dimen/value_16dp"
+                            app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toBottomOf="@id/seller_name" />
                     </com.intermarche.moninter.ui.widget.GATagConstraintLayout>
 

@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.isPhysical
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.store.StoreCellLayout.Companion.ALPHA_ACCESS_MODE
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.GATagCardView
 import com.intermarche.moninter.utils.bindView
@@ -35,10 +36,14 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) :
     private val storeNameTextView by bindView<TextView>(R.id.store_locator_store_cell_name)
     private val storeDetail by bindView<TextView>(R.id.store_locator_store_cell_detail)
     private val storeAdress by bindView<TextView>(R.id.store_locator_store_cell_adress)
-    private val online_course by bindView<TextView>(R.id.online_course)
+    private val onlineCourse by bindView<TextView>(R.id.online_course)
     private val storeChoose by bindView<Button>(R.id.store_locator_store_cell_choose)
     private val storeLocatorStoreCellServices by bindView<LinearLayout>(R.id.store_locator_store_cell_services)
     private lateinit var accessModeViews: LinkedList<TextView>
+
+    companion object {
+        const val ALPHA_ACCESS_MODE = 70
+    }
 
     var onStoreClickListener: OnStoreClickListener? = null
 
@@ -53,7 +58,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) :
             )
         )
 
-        online_course.visibility = View.GONE
+        onlineCourse.visibility = View.GONE
 
         model.storeLabel.let {
             val storeName = it.toString()
@@ -96,14 +101,14 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) :
         }
 
         if (model.store.isEcommerceOnly) {
-            online_course.wording = resources.getString(R.string.store_locator_ecommerce_only)
-            online_course.setDrawableLeftRes(R.drawable.ic_course_enligne)
-            online_course.show()
+            onlineCourse.wording = resources.getString(R.string.store_locator_ecommerce_only)
+            onlineCourse.setDrawableLeftRes(R.drawable.ic_course_enligne)
+            onlineCourse.show()
         } else if (model.store.isPhysical() && !model.store.eCommerceIsAvailable()) {
-            online_course.wording =
+            onlineCourse.wording =
                 resources.getString(R.string.store_locator_ecommerce_not_available)
-            online_course.setDrawableLeftRes(R.drawable.ic_course_magasin)
-            online_course.show()
+            onlineCourse.setDrawableLeftRes(R.drawable.ic_course_magasin)
+            onlineCourse.show()
         }
     }
 
@@ -159,7 +164,7 @@ internal fun TextView.formatStoreAccessModeIcon(
     show()
     wording = accessMode.toLabel(AndroidResources(context))
     setDrawableTop(accessMode.toImageRes())
-    if (accessMode == SHIPPING && !storeCanBeDelivered) setDrawableTopAlpha(70)
+    if (accessMode == SHIPPING && !storeCanBeDelivered) setDrawableTopAlpha(ALPHA_ACCESS_MODE)
 }
 
 internal fun List<Store.ECommerceService>.displayAccessModeViews(

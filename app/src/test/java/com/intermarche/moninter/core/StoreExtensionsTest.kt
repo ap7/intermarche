@@ -217,12 +217,13 @@ class StoreExtensionsTest {
 
     @Test
     fun should_map_pickup_delivery_mode_image_res() {
-        Truth.assertThat(Store.AccessMode.PICKUP.toImageRes()).isEqualTo(R.drawable.ic_pickup)
+        Truth.assertThat(Store.AccessMode.PICKUP.toImageRes()).isEqualTo(R.drawable.ic_drive_pieton)
     }
 
     @Test
     fun should_map_shipping_delivery_mode_image_res() {
-        Truth.assertThat(Store.AccessMode.SHIPPING.toImageRes()).isEqualTo(R.drawable.ic_shipping)
+        Truth.assertThat(Store.AccessMode.SHIPPING.toImageRes())
+            .isEqualTo(R.drawable.ic_mode_de_livraison)
     }
 
     @Test

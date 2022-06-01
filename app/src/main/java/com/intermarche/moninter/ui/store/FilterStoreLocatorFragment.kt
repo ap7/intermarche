@@ -149,10 +149,10 @@ class FilterStoreLocatorFragment : BaseFragment(), OnClickListener {
         icnFilterDrive.setImageResource(R.drawable.ic_drive)
 
         txtDrivePieton.wording = resources.getString(R.string.store_locator_pickup)
-        icnFilterDrivePieton.setImageResource(R.drawable.ic_pickup)
+        icnFilterDrivePieton.setImageResource(R.drawable.ic_drive_pieton)
 
         labelDelivrey.wording = resources.getString(R.string.store_locator_shipping)
-        icnFilterDelivrey.setImageResource(R.drawable.ic_shipping)
+        icnFilterDelivrey.setImageResource(R.drawable.ic_mode_de_livraison)
 
         labelDrive24.wording = resources.getString(R.string.store_locator_drive_24)
         icnDrive24.setImageResource(R.drawable.ic_drive_24)

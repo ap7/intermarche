@@ -56,7 +56,7 @@ class UiLastOrderTest {
             order,
             title = "Bonjour Jean Michel",
             pickUpDateTime = "En livraison le 06/03 à 10:00",
-            accessModeImageRes = R.drawable.ic_shipping,
+            accessModeImageRes = R.drawable.ic_mode_de_livraison,
             status = "Confirmée",
             statusColorRes = androidResources.getColor(R.color.orange500)
         )

@@ -345,8 +345,8 @@ fun Store.AccessMode.toLabel(androidResources: AndroidResources): String = when 
 fun Store.AccessMode.toImageRes(): Int = when (this) {
     Store.AccessMode.DRIVE -> R.drawable.ic_drive
     Store.AccessMode.DRIVE24 -> R.drawable.ic_drive_24
-    Store.AccessMode.PICKUP -> R.drawable.ic_pickup
-    Store.AccessMode.SHIPPING -> R.drawable.ic_shipping
+    Store.AccessMode.PICKUP -> R.drawable.ic_drive_pieton
+    Store.AccessMode.SHIPPING -> R.drawable.ic_mode_de_livraison
 }
 
 fun Store.OpeningDay.getLabel() =
@@ -447,10 +447,10 @@ fun List<Store.ExceptionalDate>.currentWeekDaysList(): MutableList<DayOfWeek> {
 fun ShippingTypeEnum.toImageResource(): Int {
     return when (this) {
         RETPDV -> R.drawable.ic_drive
-        EXP -> R.drawable.ic_shipping
-        PDOM -> R.drawable.ic_shipping
-        ETG -> R.drawable.ic_shipping
-        STD -> R.drawable.ic_shipping
+        EXP -> R.drawable.ic_mode_de_livraison
+        PDOM -> R.drawable.ic_mode_de_livraison
+        ETG -> R.drawable.ic_mode_de_livraison
+        STD -> R.drawable.ic_mode_de_livraison
         else -> 0
     }
 }

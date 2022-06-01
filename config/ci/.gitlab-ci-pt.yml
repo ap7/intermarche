@@ -12,7 +12,7 @@ appdistrib_pt_auto:
     - .rules_pt_auto
     - .artifacts_appdistrib
   script:
-    - ./gradlew appDistributionUploadPtAuto --serviceCredentialsFile=app/dev-pt.json --groups=team-mobile,portugal > appdistrib.log
+    - ./gradlew appDistributionUploadPtAuto --serviceCredentialsFile=app/dev-pt.json --groups=team-mobile,portugal --appId=1:697324716954:android:4988193052606d10777023
 
 build_pt_rc:
   stage: build
@@ -28,4 +28,4 @@ appdistrib_pt_rc:
     - .rules_pt_rc
     - .artifacts_appdistrib
   script:
-    - ./gradlew appDistributionUploadPtRc --serviceCredentialsFile=app/recette-pt.json --groups=team-mobile,portugal > appdistrib.log
+    - ./gradlew appDistributionUploadPtRc --serviceCredentialsFile=app/recette-pt.json --groups=team-mobile,portugal --appId=1:548674544705:android:c160dbcbb74570200892c0

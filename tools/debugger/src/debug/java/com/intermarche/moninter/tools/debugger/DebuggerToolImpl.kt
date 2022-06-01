@@ -80,6 +80,7 @@ internal class DebuggerToolImpl(private val application: Application) : Debugger
                 VmPolicy.Builder()
                     .detectLeakedSqlLiteObjects()
                     .detectLeakedClosableObjects()
+                    .detectAll()
                     .penaltyLog()
                     // .penaltyDeath()
                     .build()

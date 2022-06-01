@@ -14,6 +14,7 @@ import android.net.ConnectivityManager
 import android.net.Uri
 import android.os.Build
 import android.provider.CalendarContract
+import android.provider.Settings
 import android.text.Spannable
 import android.util.DisplayMetrics
 import android.view.LayoutInflater
@@ -293,6 +294,21 @@ fun Context.openPdfFile(uri: Uri): Boolean {
     } catch (e: ActivityNotFoundException) {
         CrashlyticsExceptionReporter.reportNotFatalException(e, "open Pdf file $uri")
         false
+    }
+}
+
+fun Context.goToAppSettings() {
+    try {
+        startActivity(
+            Intent(
+                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                Uri.fromParts("package", packageName, null)
+            ).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+        )
+    } catch (e: ActivityNotFoundException) {
+        CrashlyticsExceptionReporter.reportNotFatalException(e, "goToAppSettings Failed")
     }
 }
 

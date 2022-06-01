@@ -21,7 +21,6 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.provider.Settings
 import android.view.Menu
 import android.view.View
 import android.view.ViewGroup.LayoutParams
@@ -97,6 +96,7 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getStringResourceId
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.goToAppSettings
 import com.usabilla.sdk.ubform.UbConstants
 import com.usabilla.sdk.ubform.Usabilla
 import com.usabilla.sdk.ubform.UsabillaFormCallback
@@ -975,15 +975,6 @@ abstract class BaseActivity(
 
     fun reloadDataLayer() {
         tagContext.getDataLayer()
-    }
-
-    fun goToAppSettings() {
-        startActivity(
-            Intent(
-                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                Uri.fromParts("package", packageName, null)
-            )
-        )
     }
 
     fun buildAppSettingsNotification() = showAlertDialog {

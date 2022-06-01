@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,12 +13,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
-import androidx.navigation.findNavController
+import androidx.navigation.fragment.findNavController
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorSearchAddressFragmentDirections.Companion.goToSearchResult
 import com.intermarche.moninter.ui.store.storeLocator.address.search.StoreLocatorSearchAddressScreenCompose
+import com.intermarche.moninter.ui.store.storeLocator.address.search.model.StoreLocatorQuery
 import com.intermarche.moninter.ui.utils.navigateBackWithNavControllerOrCloseHostActivity
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
@@ -36,9 +39,23 @@ class StoreLocatorSearchAddressFragment : BaseFragment() {
 
     @Inject
     lateinit var viewModelFactoryProvider: StoreLocatorAddressSearchViewModelFactoryProvider
+    private lateinit var locationPermissionDelegate: LocationPermissionDelegate
 
     private val viewModel: StoreLocatorAddressSearchViewModel by viewModels {
         viewModelFactoryProvider.create(searchDelegate)
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        locationPermissionDelegate = LocationPermissionDelegate(
+            hostActivity = requireActivity() as AppCompatActivity,
+            registry = requireActivity().activityResultRegistry,
+            onPermissionAlreadyGranted = {
+                saveQueryAndGoToSearchResult(StoreLocatorQuery.AroundMe)
+            }
+        ).also {
+            lifecycle.addObserver(it)
+        }
     }
 
     override fun onCreateView(
@@ -68,15 +85,25 @@ class StoreLocatorSearchAddressFragment : BaseFragment() {
                                 navigateBackWithNavControllerOrCloseHostActivity()
                             },
                             onQuerySelected = {
-                                viewModel.enqueueUserSearchQuery(it)
-                                findNavController().navigate(
-                                    StoreLocatorSearchAddressFragmentDirections.goToSearchResult()
-                                )
+                                when (it) {
+                                    StoreLocatorQuery.AroundMe -> {
+                                        locationPermissionDelegate.checkLocationPermission()
+                                    }
+
+                                    is StoreLocatorQuery.TextAddress -> {
+                                        saveQueryAndGoToSearchResult(it)
+                                    }
+                                }
                             },
                         )
                     }
                 }
             }
         }
+    }
+
+    private fun saveQueryAndGoToSearchResult(query: StoreLocatorQuery) {
+        viewModel.enqueueUserSearchQuery(query)
+        findNavController().navigate(goToSearchResult())
     }
 }

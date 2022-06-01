@@ -1208,6 +1208,9 @@
     </plurals>
     <string name="store_locator_menu_my_location">Ma position</string>
     <string name="store_locator_permission_rationale_msg">L\'application a besoin d\'accéder à votre position</string>
+    <string name="store_locator_permission_rationale_message">Autorisation refusée. Vous pouvez activer la géolocalisation.</string>
+    <string name="store_locator_permission_rationale_action_label">@string/modify</string>
+    <string name="store_locator_permission_go_to_param_action_label">Paramètres</string>
     <string name="store_locator_search_hint">Recherchez une adresse, un lieu</string>
     <string name="store_locator_search_address_hint">1 rue des Dames 75001 Paris</string>
     <string name="store_locator_services">SERVICES</string>

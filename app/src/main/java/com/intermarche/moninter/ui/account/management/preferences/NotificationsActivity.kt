@@ -16,10 +16,12 @@ import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.goToAppSettings
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
-import kotlinx.android.synthetic.main.account_preferences_notifications_activity.*
+import kotlinx.android.synthetic.main.account_preferences_notifications_activity.notifications
+import kotlinx.android.synthetic.main.account_preferences_notifications_activity.notifications_switch
 
 class NotificationsActivity :
     NavigableActivity(R.layout.account_preferences_notifications_activity, Type.ACCOUNT, false),

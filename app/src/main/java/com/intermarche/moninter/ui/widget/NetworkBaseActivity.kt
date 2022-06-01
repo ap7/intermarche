@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.widget
 
-import android.annotation.SuppressLint
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
@@ -15,7 +14,6 @@ import com.intermarche.moninter.utils.networkInfo
  * A base activity that acts as a network layer for connectivity detection
  * When the device is connected to a network "onNetworkResumed" will be called
  */
-@SuppressLint("Registered")
 abstract class NetworkBaseActivity : BuildTypeActivity() {
 
     companion object {
@@ -25,7 +23,7 @@ abstract class NetworkBaseActivity : BuildTypeActivity() {
     }
 
     private val connectivityManager: ConnectivityManager by lazy {
-        getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager
+        applicationContext.getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager
     }
 
     // The first time the "networkCallback" is registered one of the availability methods gets called

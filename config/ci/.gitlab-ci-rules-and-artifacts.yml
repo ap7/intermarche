@@ -51,10 +51,3 @@
     paths:
       - publish.log
     expire_in: 1 day
-
-.artifacts_appdistrib:
-  artifacts:
-    when: always
-    paths:
-      - appdistrib.log
-    expire_in: 1 day

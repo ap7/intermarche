@@ -10,7 +10,6 @@ appdistrib_fr_auto:
   stage: upload_app_distrib
   extends:
     - .rules_fr_auto
-    - .artifacts_appdistrib
   script:
     - ./gradlew appDistributionUploadFrAuto --serviceCredentialsFile=app/dev-fr.json --groups=team-mobile --appId=1:961318148718:android:86893a39c4a793e462247f
 
@@ -29,7 +28,6 @@ appdistrib_fr_rc:
   stage: upload_app_distrib
   extends:
     - .rules_fr_rc
-    - .artifacts_appdistrib
   script:
     - ./gradlew appDistributionUploadFrRc --serviceCredentialsFile=app/recette-fr.json --groups=team-mobile,homologateurs-tnr --appId=1:1053044486004:android:5655a240d7b07834078621
 
@@ -45,7 +43,6 @@ appdistrib_fr_ct:
   stage: upload_app_distrib
   extends:
     - .rules_fr_ct
-    - .artifacts_appdistrib
   script:
     - ./gradlew appDistributionUploadFrRc --serviceCredentialsFile=app/recette-fr.json --groups=tests-de-charge --appId=1:1053044486004:android:5655a240d7b07834078621
 

@@ -24,3 +24,15 @@ code_analysis:
   script:
     - ./gradlew detekt ktlinCheck --continue
 
+sonar:
+  stage: quality
+  extends:
+    - .rules_quality
+  script:
+    - |
+      version=$(./gradlew -q getAppVersionName)
+      ./gradlew sonarqube \
+      -Dsonar.projectKey=app-mobile-android \
+      -Dsonar.host.url=http://sonar.red.mousquetaires.com \
+      -Dsonar.login=ba03d9375fa091be27fc6ef264d4c27401cfec0e \
+      -Dsonar.projectVersion=${version}#$CI_PIPELINE_ID

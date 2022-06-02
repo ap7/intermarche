@@ -13,7 +13,7 @@ buildscript {
     ext.groovy_version = "2.4.15"
     ext.androidx_nav_version = "2.4.2"
     ext.play_publisher_version = "3.7.0"
-
+    ext.sonar_version = "3.3"
 
     repositories {
         google()
@@ -40,6 +40,7 @@ buildscript {
 plugins {
     id "io.gitlab.arturbosch.detekt" version "$detekt_version"
     id "org.jlleitschuh.gradle.ktlint" version "$ktlint_plugin_version" apply true
+    id "org.sonarqube" version "$sonar_version"
 }
 
 subprojects {

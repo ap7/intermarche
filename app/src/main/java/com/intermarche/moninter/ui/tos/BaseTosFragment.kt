@@ -67,6 +67,7 @@ abstract class BaseTosFragment<T : TosViewModel> : Fragment() {
                 return true
             }
         }
+        webView.settings.javaScriptEnabled = true
         loadTermsOfUse()
         errorLayout.setOnClickListener { loadTermsOfUse() }
     }

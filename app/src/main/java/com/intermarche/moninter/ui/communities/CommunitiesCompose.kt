@@ -37,7 +37,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 @Composable
 fun CommunitiesScreen(
     viewModel: CommunitiesViewModel,
-    listenerCommunitiesAction: (action: CommunitiesAction.SeeConditions) -> Unit
+    listenerCommunitiesAction: (action: CommunitiesAction) -> Unit
 ) {
     val baby = viewModel.communityBaby.collectAsState(CommunitiesUIState.BABY)
     val family = viewModel.communityFamily.collectAsState(CommunitiesUIState.FAMILY)
@@ -49,7 +49,7 @@ fun CommunitiesScreen(
 fun Communities(
     baby: CommunitiesUIState,
     family: CommunitiesUIState,
-    listenerCommunitiesAction: (action: CommunitiesAction.SeeConditions) -> Unit
+    listenerCommunitiesAction: (action: CommunitiesAction) -> Unit
 ) {
     Box(
         modifier = Modifier
@@ -66,8 +66,12 @@ fun Communities(
         ) {
             Spacer(modifier = Modifier.height(16.dp))
             TextContentSR(R.string.communities_explanation)
-            CommunityCard(baby)
-            CommunityCard(family)
+            CommunityCard(baby) {
+                // later
+            }
+            CommunityCard(family) {
+                listenerCommunitiesAction.invoke(CommunitiesAction.SubscribeFamily)
+            }
             Spacer(modifier = Modifier.height(8.dp))
             TextContentSR(R.string.communities_consentment)
             Spacer(modifier = Modifier.height(24.dp))
@@ -99,7 +103,10 @@ fun Communities(
 }
 
 @Composable
-fun CommunityCard(cardInfos: CommunitiesUIState) {
+fun CommunityCard(
+    cardInfos: CommunitiesUIState,
+    action: () -> Unit
+) {
     Card(
         shape = RoundedCornerShape(16.dp),
         modifier = Modifier.padding(vertical = 12.dp)
@@ -135,7 +142,9 @@ fun CommunityCard(cardInfos: CommunitiesUIState) {
                     Icon(
                         painterResource(R.drawable.ic_check_checked),
                         null,
-                        modifier = Modifier.size(12.dp).padding(top = 4.dp)
+                        modifier = Modifier
+                            .size(12.dp)
+                            .padding(top = 4.dp)
                     )
                     Spacer(modifier = Modifier.width(12.dp))
                     TextContentSR(it)
@@ -145,7 +154,7 @@ fun CommunityCard(cardInfos: CommunitiesUIState) {
             Spacer(modifier = Modifier.height(12.dp))
             PrimaryButton(
                 label = R.string.communities_cta, {
-                    // todo next us
+                    action.invoke()
                 },
                 modifier = Modifier.fillMaxWidth()
             )

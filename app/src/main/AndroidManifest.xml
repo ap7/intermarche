@@ -733,6 +733,10 @@
             android:name=".ui.communities.CommunitiesActivity"
             android:label="@string/communities_title"
             android:screenOrientation="sensorPortrait" />
+       <activity
+            android:name=".ui.communities.families.CommunityFamilyActivity"
+            android:label="@string/community_family_signup_title_screen"
+            android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.offers.CustomOfferProductsActivity"
             android:label="@string/custom_offers_title"

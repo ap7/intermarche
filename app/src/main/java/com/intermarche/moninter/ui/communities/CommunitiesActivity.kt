@@ -8,6 +8,7 @@ import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
+import com.intermarche.moninter.ui.communities.families.CommunityFamilyActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -41,10 +42,13 @@ class CommunitiesActivity :
         return super.onOptionsItemSelected(item)
     }
 
-    private val listenerCommunitiesAction: (action: CommunitiesAction.SeeConditions) -> Unit = {
+    private val listenerCommunitiesAction: (action: CommunitiesAction) -> Unit = {
         when (it) {
             CommunitiesAction.SeeConditions -> {
                 goTo(LoyaltyTosActivity.createIntent(this, true))
+            }
+            CommunitiesAction.SubscribeFamily -> {
+                goTo(CommunityFamilyActivity.createIntent(this))
             }
         }
     }
@@ -52,4 +56,5 @@ class CommunitiesActivity :
 
 sealed class CommunitiesAction {
     object SeeConditions : CommunitiesAction()
+    object SubscribeFamily : CommunitiesAction()
 }

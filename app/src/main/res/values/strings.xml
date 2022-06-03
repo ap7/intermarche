@@ -706,6 +706,17 @@
     <string name="communities_family_conditions_3">Fournir une attestation d’hébergement si le nom des enfants est diffèrent du titulaire de la carte de fidélité</string>
     <string name="communities_family_explanation">(2) Offre réservée aux familles nombreuses (3 enfants et plus, dont au moins un enfant âgé de moins de 18 ans), possédant la carte de fidélité Intermarché et inscrites à la communauté Intermarché familles nombreuses. Tous les jours, 10 % du montant de vos achats sur les marques Pâturages, Chabrior et Paquito (hors fromages à poids variable vendus en libre-service) crédités sur votre carte de fidélité dans la limite de 20 euros maximum par mois et par carte. Offre non cumulable avec toute autre offre promotionnelle ou avantage fidélité.</string>
 
+    <string name="community_family_signup_title_screen">Intermarché familles nombreuses</string>
+    <string name="community_family_signup_title">Inscription à la communauté familles nombreuses</string>
+    <string name="community_family_signup_subtitle">Identité des enfants :</string>
+    <string name="community_family_signup_minor">Au moins un des enfants doit être mineur.</string>
+    <string name="community_family_signup_add">Ajouter un enfant</string>
+    <string name="community_family_signup_continue">Continuer</string>
+
+    <string name="community_family_child_first">Premier enfant</string>
+    <string name="community_family_child_second">Deuxième enfant</string>
+    <string name="community_family_child_third">Troisième enfant</string>
+
     <!-- Orders -->
     <string name="order_reminder_add_event">Ajouter au calendrier</string>
     <string name="itm_order_reminder_event_title">Commande Drive Intermarché</string>

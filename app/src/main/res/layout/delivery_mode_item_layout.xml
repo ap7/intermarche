@@ -31,60 +31,45 @@
             style="@style/AppTheme.TextAppearance.ContentMR"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginHorizontal="@dimen/value_8dp"
             android:text="@{model.mode.label}"
-            app:layout_constraintEnd_toStartOf="@+id/fragment_container_view_tag"
             app:layout_constraintStart_toEndOf="@+id/deliveryModeImageView"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="Retrait en magasin" />
+            tools:text="Retrait en magasin"
+            app:layout_constraintEnd_toStartOf="@+id/tagStatusText" />
 
         <TextView
             android:id="@+id/freeDeliveryThresholdAmountText"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            visible="@{!model.isFree}"
+            visible="@{model.shouldShowFreeDeliveryThresholdAmount}"
             android:text="@{@string/product_details_delivery_free_text(model.freeDeliveryThresholdAmountFormatted)}"
             android:textColor="@color/green500"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="@+id/labelDeliveryText"
-            app:layout_constraintTop_toBottomOf="@+id/labelDeliveryText"
-            tools:text="Gratuit à partir de 40 euros d’achat avec \nce partenaire" />
+            app:layout_constraintTop_toBottomOf="@+id/deliveryModeImageView"
+            tools:text="Gratuit à partir de 40 euros d’achat avec \nce partenaire"
+            app:layout_constraintHorizontal_bias="0.0" />
 
-
-        <FrameLayout
-            android:id="@+id/fragment_container_view_tag"
+        <TextView
+            android:id="@+id/tagStatusText"
+            style="@style/AppTheme.TextAppearance.Bold"
+            visible="@{model.isFree}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:background="@drawable/positive_tag_status"
+            android:paddingLeft="@dimen/value_16dp"
+            android:paddingTop="@dimen/value_2dp"
+            android:paddingRight="@dimen/value_16dp"
+            android:paddingBottom="@dimen/value_2dp"
+            android:text="@string/gratuit"
+            android:visibility="gone"
+            android:textColor="@color/white"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+            app:layout_constraintTop_toTopOf="@+id/labelDeliveryText"
+            tools:visibility="visible"
+            tools:text="Gratuit" />
 
-            <TextView
-                android:id="@+id/tagStatusText"
-                style="@style/AppTheme.TextAppearance.Bold"
-                visible="@{model.isFree}"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/positive_tag_status"
-                android:paddingLeft="@dimen/value_16dp"
-                android:paddingTop="@dimen/value_2dp"
-                android:paddingRight="@dimen/value_16dp"
-                android:paddingBottom="@dimen/value_2dp"
-                android:text="@string/gratuit"
-                android:visibility="gone"
-                android:textColor="@color/white"
-                tools:text="Gratuit" />
-
-            <TextView
-                android:id="@+id/shippingPriceText"
-                style="@style/AppTheme.TextAppearance.Bold"
-                visible="@{!model.isFree}"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:text="@{model.shippingPriceFormatted}"
-                tools:text="7.77"
-                android:visibility="gone"
-                android:layout_gravity="end" />
-        </FrameLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

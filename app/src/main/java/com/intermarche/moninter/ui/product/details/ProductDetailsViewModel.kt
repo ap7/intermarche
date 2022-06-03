@@ -38,7 +38,6 @@ import com.intermarche.moninter.domain.offers.CustomOffer
 import com.intermarche.moninter.domain.offers.toBenefit
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.Delivery
-import com.intermarche.moninter.domain.product.Mode
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.Pictogram
 import com.intermarche.moninter.domain.product.Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER
@@ -91,7 +90,6 @@ import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.Companion.bindFlashSale
-import com.intermarche.moninter.ui.shared.views.product.STORE_MKP_CODE_PDV_DELIVERY_MODE
 import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
 import com.intermarche.moninter.ui.shared.views.product.formatOrigin
 import com.intermarche.moninter.ui.shared.views.product.getLabel
@@ -1207,7 +1205,6 @@ open class ProductDetailsViewModel(
             deliveryModesMarketPlaceViewModel.add(
                 DeliveryModeItemViewModel(
                     it,
-                    shippingPrice = delivery.shippingPrice,
                     androidResources = resources
                 )
             )
@@ -1339,37 +1336,6 @@ class QualityPictogramItemViewModel(
 ) : AutobindedViewModel {
     val imageUrl = picto.imageUrl
     val pictogramWeightValue = layoutWeight
-}
-
-class DeliveryModeItemViewModel(
-    val mode: Mode,
-    val shippingPrice: Double?,
-    val androidResources: AndroidResources,
-    override val layout: Int = R.layout.delivery_mode_item_layout,
-
-    override val variable: Int = BR.model
-) : AutobindedViewModel {
-    var picto =
-        if (mode.code == STORE_MKP_CODE_PDV_DELIVERY_MODE)
-            R.drawable.ic_drive else
-            R.drawable.ic_mode_de_livraison
-
-    val isFree: Boolean = mode.freeDeliveryThresholdAmount == 0.0 ||
-        mode.freeDeliveryThresholdAmount == null
-
-    val shippingPriceFormatted = shippingPrice?.let {
-        PriceFormatter.format(
-            locale = countryLocale,
-            price = it
-        ).toHtmlSpanned()
-    }
-
-    val freeDeliveryThresholdAmountFormatted = mode.freeDeliveryThresholdAmount?.let {
-        PriceFormatter.format(
-            locale = countryLocale,
-            price = it
-        ).toHtmlSpanned()
-    } ?: ""
 }
 
 class SimilarOffersItemViewModel(

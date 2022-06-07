@@ -9,11 +9,11 @@ import android.widget.ArrayAdapter
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
 import com.google.android.gms.location.LocationServices
-import com.google.android.libraries.places.api.model.TypeFilter.ADDRESS
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountAddressBillingEditActivityBinding
 import com.intermarche.moninter.domain.account.BillingAddress
+import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
@@ -30,7 +30,7 @@ import com.intermarche.moninter.utils.monInterApplication
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
-import kotlinx.android.synthetic.main.account_address_billing_edit_activity.*
+import kotlinx.android.synthetic.main.account_address_billing_edit_activity.address_billing_auto_complete
 import timber.log.Timber
 
 /**
@@ -102,7 +102,7 @@ class AccountEditBillingAddressActivity :
             }
         }
 
-        compositeDisposable += viewModel.observePlaceQuerysResutlDistinct(ADDRESS)
+        compositeDisposable += viewModel.observePlaceQuerysResutlDistinct(PlaceSearch.TypeFilter.ADDRESS)
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .doOnSubscribe {

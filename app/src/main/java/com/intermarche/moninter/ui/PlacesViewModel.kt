@@ -1,15 +1,13 @@
 package com.intermarche.moninter.ui
 
-import android.location.Address
 import androidx.lifecycle.ViewModel
-import com.google.android.libraries.places.api.model.TypeFilter
-import com.google.android.libraries.places.api.model.TypeFilter.ADDRESS
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
+import com.intermarche.moninter.domain.store.LatLonBounds.Companion.DEFAULT_RADIUS
+import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.domain.utils.LocationSource
-import com.intermarche.moninter.ui.store.PlaceSearch
-import com.intermarche.moninter.ui.store.PlaceSearch.AutocompletePrediction
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.empty
@@ -40,7 +38,7 @@ open class PlacesViewModel(
     val geocodeQueryRelay = PublishRelay.create<PlaceQuery>()
     var countryAutoCompleteFilter: String? = BuildConfig.AUTO_COMPLETE_FILTER
 
-    var countryFilterCode by Delegates.observable("") { property, oldValue, newValue ->
+    var countryFilterCode by Delegates.observable("") { _, _, newValue ->
         Locale.getISOCountries()
             .map {
                 return@map Locale("", it)
@@ -53,18 +51,21 @@ open class PlacesViewModel(
         return locationSource.observeCurrentLocation()
     }
 
-    fun observeAutoCompletePlaceResult(filter: TypeFilter? = null): Observable<List<AutocompletePrediction>> {
+    fun observeAutoCompletePlaceResult(filter: PlaceSearch.TypeFilter? = null):
+        Observable<List<PlaceSearch.AutocompletePrediction>> {
         return autocompleteQueryRelay
             .filter {
                 it.isNotBlank() && it.length >= 2
             }
             .withLatestFrom(
                 observeLastKnownLocation()
-                    .map { LatLonBounds.create(it, radiusInMeter = 100) }
+                    .map { LatLonBounds.create(it, radiusInMeter = DEFAULT_RADIUS) }
                     .onErrorComplete()
                     .defaultIfEmpty(DEFAULT_BOUNDARIES)
                     .toObservable()
-            ) { query, bounds -> query to bounds }
+            ) { query, bounds ->
+                query to bounds
+            }
             .switchMap { (text, bounds) ->
                 placeSearch.autocompleteSingle(
                     text,
@@ -75,7 +76,8 @@ open class PlacesViewModel(
             }
     }
 
-    fun observeAutoCompletePlaceResultRestrictedByCity(latLonBounds: LatLonBounds): Observable<List<AutocompletePrediction>> {
+    fun observeAutoCompletePlaceResultRestrictedByCity(latLonBounds: LatLonBounds):
+        Observable<List<PlaceSearch.AutocompletePrediction>> {
         return autocompleteQueryRelay
             .filter {
                 it.isNotEmpty()
@@ -85,12 +87,12 @@ open class PlacesViewModel(
                     it,
                     latLonBounds,
                     countryAutoCompleteFilter,
-                    filter = ADDRESS
+                    filter = PlaceSearch.TypeFilter.ADDRESS
                 )
             }
     }
 
-    fun observePlaceQuerysResutlDistinct(filter: TypeFilter?): Observable<PlaceQuery> {
+    fun observePlaceQuerysResutlDistinct(filter: PlaceSearch.TypeFilter?): Observable<PlaceQuery> {
         return observeAutoCompletePlaceResult(filter)
             .flatMap {
                 Observable.fromIterable(it)
@@ -99,16 +101,6 @@ open class PlacesViewModel(
                 PlaceQuery(it.placeId, it.fullText.toString(), it.primaryText.toString())
             }
             .distinct()
-    }
-
-    fun observePlaceQuerysResult(filter: TypeFilter?): Observable<PlaceQuery> {
-        return observeAutoCompletePlaceResult(filter)
-            .flatMap {
-                Observable.fromIterable(it)
-            }
-            .map {
-                PlaceQuery(it.placeId, it.fullText.toString(), it.primaryText.toString())
-            }
     }
 
     open fun newAutoCompleteQuery(text: String): Boolean {
@@ -121,14 +113,14 @@ open class PlacesViewModel(
         return false
     }
 
-    fun observePlaceSearchResult(): Observable<Optional<Address>> {
+    fun observePlaceSearchResult(): Observable<Optional<PlaceSearch.Address>> {
         return geocodeQueryRelay
-            .flatMap { (_, text) ->
-                placeSearch.getPlaceByTextSingle(text).map { Optional(it) }.toObservable()
+            .flatMapSingle { (_, text) ->
+                placeSearch.getPlaceByTextMaybe(text).map { Optional(it) }.toSingle(empty())
                     .onErrorReturn {
                         Timber.e(it.toString())
-                        empty<Address>()
+                        empty()
                     }
-            }
+            }.subscribeOn(ItmSchedulers.io())
     }
 }

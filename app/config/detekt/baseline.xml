@@ -289,7 +289,7 @@
     <ID>ImportOrdering:com.intermarche.moninter.ui.smartconso.SmartConsoRecapViewModelTest.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.splash.BaseAppLauncherActivity.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.stickers.StickersViewModel.kt:3</ID>
-    <ID>ImportOrdering:com.intermarche.moninter.ui.store.PlaceSearch.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.ui.store.GooglePlaceSearch.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.store.details.StoreDetailViewModel.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.store.StoreLocatorActivity.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.store.StoreLocatorViewModelTest.kt:3</ID>
@@ -579,28 +579,34 @@
     <ID>MagicNumber:NavigableActivity.kt$NavigableActivity.Type.ACCOUNT$4</ID>
     <ID>MagicNumber:NavigableActivity.kt$NavigableActivity.Type.LOYALTY$3</ID>
     <ID>MagicNumber:NavigationBehaviour.kt$NavigationBehaviour$3</ID>
-    <ID>MagicNumber:NavigationBehaviour.kt$NavigationBehaviour$4</ID>
-    <ID>MagicNumber:NetworkModule.kt$NetworkModule$10</ID>
-    <ID>MagicNumber:NetworkModule.kt$NetworkModule$1024</ID>
-    <ID>MagicNumber:NetworkModule.kt$NetworkModule$15</ID>
-    <ID>MagicNumber:NetworkModule.kt$NetworkModule$60</ID>
-    <ID>MagicNumber:NotificationsActivity.kt$NotificationsActivity$300</ID>
-    <ID>MagicNumber:OngoingVisitsView.kt$OngoingVisitsView$4</ID>
-    <ID>MagicNumber:OrderDetailsRecapView.kt$OrderDetailsRecapView$70</ID>
-    <ID>MagicNumber:OrderRecapViewModel.kt$OrderRecapViewModel$500</ID>
-    <ID>MagicNumber:PagingRecyclerAdapter.kt$PagingRecyclerAdapter$64</ID>
-    <ID>MagicNumber:PlaceSearch.kt$GooglePlaceSearch$225.0</ID>
-    <ID>MagicNumber:PlaceSearch.kt$GooglePlaceSearch$45.0</ID>
-    <ID>MagicNumber:ProductAdditiveViewHolder.kt$ProductAdditiveViewHolder$180f</ID>
-    <ID>MagicNumber:ProductCategoryRefreshStrategy.kt$ProductCategoryRefreshStrategy$4</ID>
-    <ID>MagicNumber:ProductDetailsFragment.kt$ProductDetailsFragment$4</ID>
-    <ID>MagicNumber:ProductDetailsFragment.kt$ProductDetailsFragment$48</ID>
-    <ID>MagicNumber:ProductDetailsImageFragment.kt$ProductDetailsImageFragment$0.5F</ID>
-    <ID>MagicNumber:ProductDetailsViewModel.kt$ProductDetailsViewModel$0.25F</ID>
-    <ID>MagicNumber:ProductDetailsViewModel.kt$ProductDetailsViewModel$4</ID>
-    <ID>MagicNumber:ProductExtensions.kt$1000</ID>
-    <ID>MagicNumber:ProductInnitQualificationViewModel.kt$ProductInnitExpendQualificationViewModel.&lt;no name provided&gt;$270F</ID>
-    <ID>MagicNumber:ProductInnitQualificationViewModel.kt$ProductInnitExpendQualificationViewModel.&lt;no name provided&gt;$90F</ID>
+      <ID>MagicNumber:NavigationBehaviour.kt$NavigationBehaviour$4</ID>
+      <ID>MagicNumber:NetworkModule.kt$NetworkModule$10</ID>
+      <ID>MagicNumber:NetworkModule.kt$NetworkModule$1024</ID>
+      <ID>MagicNumber:NetworkModule.kt$NetworkModule$15</ID>
+      <ID>MagicNumber:NetworkModule.kt$NetworkModule$60</ID>
+      <ID>MagicNumber:NotificationsActivity.kt$NotificationsActivity$300</ID>
+      <ID>MagicNumber:OngoingVisitsView.kt$OngoingVisitsView$4</ID>
+      <ID>MagicNumber:OrderDetailsRecapView.kt$OrderDetailsRecapView$70</ID>
+      <ID>MagicNumber:OrderRecapViewModel.kt$OrderRecapViewModel$500</ID>
+      <ID>MagicNumber:PagingRecyclerAdapter.kt$PagingRecyclerAdapter$64</ID>
+      <ID>MagicNumber:GooglePlaceSearch.kt$GooglePlaceSearch$225.0</ID>
+      <ID>MagicNumber:GooglePlaceSearch.kt$GooglePlaceSearch$45.0</ID>
+      <ID>MagicNumber:ProductAdditiveViewHolder.kt$ProductAdditiveViewHolder$180f</ID>
+      <ID>MagicNumber:ProductCategoryRefreshStrategy.kt$ProductCategoryRefreshStrategy$4</ID>
+      <ID>MagicNumber:ProductDetailsFragment.kt$ProductDetailsFragment$4</ID>
+      <ID>MagicNumber:ProductDetailsFragment.kt$ProductDetailsFragment$48</ID>
+      <ID>MagicNumber:ProductDetailsImageFragment.kt$ProductDetailsImageFragment$0.5F</ID>
+      <ID>MagicNumber:ProductDetailsViewModel.kt$ProductDetailsViewModel$0.25F</ID>
+      <ID>MagicNumber:ProductDetailsViewModel.kt$ProductDetailsViewModel$4</ID>
+      <ID>MagicNumber:ProductExtensions.kt$1000</ID>
+      <ID>
+          MagicNumber:ProductInnitQualificationViewModel.kt$ProductInnitExpendQualificationViewModel.&lt;no
+          name provided&gt;$270F
+      </ID>
+      <ID>
+          MagicNumber:ProductInnitQualificationViewModel.kt$ProductInnitExpendQualificationViewModel.&lt;no
+          name provided&gt;$90F
+      </ID>
     <ID>MagicNumber:ProductListAdapter.kt$ProductListAdapter$6</ID>
     <ID>MagicNumber:ProductListAdapter.kt$ProductListAdapter.ButterFlyViewHolder$0.25F</ID>
     <ID>MagicNumber:ProductListAdapter.kt$ProductListAdapter.ButterFlyViewHolder$0.5F</ID>
@@ -1866,7 +1872,7 @@
     <ID>MaximumLineLength:com.intermarche.moninter.ui.store.FilterDrawerManager.kt:72</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.store.FilterStoreLocatorFragment.kt:39</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.store.MapManager.kt:51</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.store.PlaceSearch.kt:78</ID>
+      <ID>MaximumLineLength:com.intermarche.moninter.ui.store.GooglePlaceSearch.kt:78</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.store.StoreCellLayout.kt:40</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.store.StoreCellLayout.kt:72</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.store.details.StoreDetailViewModel.kt:142</ID>
@@ -2066,7 +2072,7 @@
     <ID>TooGenericExceptionCaught:MobileLandingActivity.kt$MobileLandingActivity$exception: Exception</ID>
     <ID>TooGenericExceptionCaught:MonInterApplication.kt$MonInterApplication$e: Exception</ID>
     <ID>TooGenericExceptionCaught:PDMGeneratorViewModel.kt$PDMGeneratorViewModel$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:PlaceSearch.kt$PlaceSearch$e: Exception</ID>
+      <ID>TooGenericExceptionCaught:GooglePlaceSearch.kt$PlaceSearch$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ProductDetailsActivity.kt$ProductDetailsActivity.Companion$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ProductDetailsFragment.kt$ProductDetailsFragment$e: Exception</ID>
     <ID>TooGenericExceptionCaught:RecommendationProductListFragment.kt$RecommendationProductListFragment$e: Exception</ID>

@@ -84,8 +84,7 @@ fun TopAppBarSearch(
     onValueChange: (String) -> Unit,
     hint: Any? = null,
     focusRequester: FocusRequester? = null,
-    isLoading: Boolean = false,
-    modifier: Modifier = Modifier
+    isLoading: Boolean = false
 ) {
     TopAppBarBack(
         onBack = onBack,

@@ -1209,11 +1209,14 @@
     <string name="store_locator_menu_my_location">Ma position</string>
     <string name="store_locator_permission_rationale_msg">L\'application a besoin d\'accéder à votre position</string>
     <string name="store_locator_search_hint">Recherchez une adresse, un lieu</string>
+    <string name="store_locator_search_address_hint">1 rue des Dames 75001 Paris</string>
     <string name="store_locator_services">SERVICES</string>
     <string name="store_locator_store_update_toast">Vous avez bien changé de magasin</string>
     <string name="store_locator_header_favorite">Mes magasins</string>
     <string name="store_locator_ecommerce_only">Courses en ligne uniquement</string>
     <string name="store_locator_ecommerce_not_available">Courses en magasin uniquement</string>
+    <string name="store_locator_around_me">Autour de moi</string>
+    <string name="store_locator_no_suggestion_result">Aucun résultat trouvé</string>
     <!--change store dialog-->
     <string name="change_store_dialog_title">Changement de magasin</string>
     <string name="change_store_dialog_mesage">Vous êtes sur le point de changer de magasin. Votre panier peut être modifié en fonction de la disponibilité des produits et de leurs prix.</string>

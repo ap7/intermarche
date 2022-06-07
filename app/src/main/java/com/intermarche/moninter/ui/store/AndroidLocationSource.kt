@@ -1,37 +1,64 @@
 package com.intermarche.moninter.ui.store
 
 import android.Manifest.permission
+import android.annotation.SuppressLint
 import android.content.Context
+import android.content.pm.PackageManager
 import android.location.Location
-import android.provider.Settings.Secure
-import android.provider.Settings.SettingNotFoundException
+import android.location.LocationManager
+import androidx.core.location.LocationManagerCompat
+import com.intermarche.moninter.data.util.runSuspendCatching
+import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.utils.isPermissionGranted
 import io.reactivex.Maybe
 import io.reactivex.Single
-import timber.log.Timber
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 class AndroidLocationSource(
     private val context: Context,
-    private val locationProvider: LocationProvider
+    private val locationProvider: LocationProvider,
+    @BackgroundDispatcher
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : LocationSource {
 
     override fun isLocationEnabled(): Boolean {
-        val locationMode: Int
-        try {
-            locationMode = Secure.getInt(context.contentResolver, Secure.LOCATION_MODE)
-        } catch (e: SettingNotFoundException) {
-            Timber.e(e)
-            return false
+        val isLocationFeatureSupported =
+            context.packageManager.hasSystemFeature(PackageManager.FEATURE_LOCATION)
+        return if (isLocationFeatureSupported) {
+            val locationManager: LocationManager =
+                context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+            LocationManagerCompat.isLocationEnabled(locationManager)
+        } else {
+            false
         }
-        return locationMode != Secure.LOCATION_MODE_OFF
     }
+
+    @SuppressLint("MissingPermission")
+    override suspend fun getCurrentLocation(): Result<LatLon?> =
+        withContext(backgroundDispatcher) {
+            runSuspendCatching {
+                if (isLocationEnabled() &&
+                    (
+                        context.isPermissionGranted(permission.ACCESS_FINE_LOCATION) ||
+                            context.isPermissionGranted(permission.ACCESS_COARSE_LOCATION)
+                        )
+                ) {
+                    locationProvider.getLastLocation()?.let {
+                        LatLon(it.latitude, it.longitude)
+                    }
+                } else null
+            }
+        }
 
     override fun observeCurrentLocation(): Maybe<LatLon> {
         return observeRawLocation().map { LatLon(it.latitude, it.longitude) }
     }
 
+    @SuppressLint("MissingPermission")
     override fun observeRawLocation(): Maybe<Location> {
         return Single.fromCallable {
             context.isPermissionGranted(permission.ACCESS_FINE_LOCATION)

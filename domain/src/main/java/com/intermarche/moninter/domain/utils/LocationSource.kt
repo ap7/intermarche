@@ -8,4 +8,5 @@ interface LocationSource {
     fun observeCurrentLocation(): Maybe<LatLon>
     fun observeRawLocation(): Maybe<Location>
     fun isLocationEnabled(): Boolean
+    suspend fun getCurrentLocation(): Result<LatLon?>
 }

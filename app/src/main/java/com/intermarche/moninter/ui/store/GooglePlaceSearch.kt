@@ -6,6 +6,7 @@ import android.util.Log
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.LatLngBounds
 import com.google.android.gms.tasks.Task
+import com.google.android.libraries.places.api.model.AutocompletePrediction as GoogleApiModelAutocompletePrediction
 import com.google.android.libraries.places.api.model.AutocompleteSessionToken
 import com.google.android.libraries.places.api.model.RectangularBounds
 import com.google.android.libraries.places.api.model.TypeFilter
@@ -13,97 +14,14 @@ import com.google.android.libraries.places.api.net.FindAutocompletePredictionsRe
 import com.google.android.libraries.places.api.net.FindAutocompletePredictionsResponse
 import com.google.android.libraries.places.api.net.PlacesClient
 import com.google.maps.android.SphericalUtil
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
-import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import io.reactivex.Maybe
 import io.reactivex.Observable
-import io.reactivex.Single
 import java.io.IOException
+import kotlinx.coroutines.tasks.await
 import timber.log.Timber
-
-interface PlaceSearch {
-
-    data class AutocompletePrediction(
-        val placeId: String,
-        val fullText: CharSequence,
-        val primaryText: CharSequence,
-        val secondaryText: CharSequence
-    )
-
-    data class Address(
-        val name: String,
-        val zipCode: String? = null,
-        val city: String? = null,
-        val latLon: LatLon?
-    )
-
-    fun autocomplete(
-        query: String,
-        bounds: LatLonBounds,
-        country: String? = BuildConfig.AUTO_COMPLETE_FILTER,
-        filter: TypeFilter? = null
-    ): Task<FindAutocompletePredictionsResponse>
-
-    fun geocode(locationName: String, bounds: LatLonBounds): Address?
-    fun decodeAddressByText(text: String): android.location.Address
-    fun getCityZipCodeByLatLng(latLong: LatLon): Pair<String, String>?
-    fun getCityBounds(city: String): LatLonBounds?
-    fun autocompleteSingle(
-        query: String,
-        bounds: LatLonBounds,
-        country: String? = BuildConfig.AUTO_COMPLETE_FILTER,
-        filter: TypeFilter? = null
-    ): Observable<List<AutocompletePrediction>> {
-        return Observable.create { emitter ->
-            try {
-                autocomplete(query, bounds, country, filter).addOnSuccessListener {
-                    emitter.onNext(it.autocompletePredictions.map { it.toAutoCompletePrediction() })
-                }.addOnFailureListener {
-                    emitter.onNext(emptyList())
-                    Timber.e(it)
-                    CrashlyticsExceptionReporter.reportNotFatalException(
-                        it,
-                        "${this::class.java.simpleName}.autocomplete()"
-                    )
-                }
-            } catch (e: Exception) {
-                emitter.onError(e)
-            }
-        }
-    }
-
-    fun com.google.android.libraries.places.api.model.AutocompletePrediction.toAutoCompletePrediction() =
-        AutocompletePrediction(
-            placeId,
-            getFullText(null),
-            getPrimaryText(null),
-            getSecondaryText(null)
-        )
-
-    fun geocodeSingle(locationName: String, bounds: LatLonBounds): Maybe<Address> {
-        return Maybe.create { emitter ->
-            try {
-                geocode(locationName, bounds)?.let { emitter.onSuccess(it) } ?: emitter.onComplete()
-            } catch (e: Exception) {
-                emitter.onError(e)
-            }
-        }
-    }
-
-    fun getPlaceByTextSingle(text: String): Single<android.location.Address> {
-        return Single.fromCallable {
-            return@fromCallable decodeAddressByText(text)
-        }
-            .subscribeOn(ItmSchedulers.io())
-    }
-
-    fun getZipCodeAndCityFromLatlon(latLon: LatLon): Single<Pair<String, String>> {
-        return Single.just(getCityZipCodeByLatLng(latLon))
-    }
-}
 
 class GooglePlaceSearch(
     private val token: AutocompleteSessionToken = AutocompleteSessionToken.newInstance(),
@@ -120,7 +38,7 @@ class GooglePlaceSearch(
             .firstOrNull()?.toAddress()
     }
 
-    override fun autocomplete(
+    private fun autocompleteTask(
         query: String,
         bounds: LatLonBounds,
         country: String?,
@@ -133,20 +51,25 @@ class GooglePlaceSearch(
             .setSessionToken(token)
             .setQuery(query)
             .build()
-
         return client.findAutocompletePredictions(request)
     }
 
-    override fun decodeAddressByText(text: String): Address {
-        return geocoder.getFromLocationName(text, 1).first()
+    override fun decodeAddressByText(text: String): PlaceSearch.Address {
+        return geocoder.getFromLocationName(text, 1).first().toAddress()
+    }
+
+    override fun reverseAddressForLocation(latLong: LatLon): PlaceSearch.Address? {
+        return geocoder.getFromLocation(
+            latLong.latitude, latLong.longitude, 1
+        ).firstOrNull()?.toAddress()
     }
 
     override fun getCityZipCodeByLatLng(latLong: LatLon): Pair<String, String> {
         return try {
-            val address =
-                geocoder.getFromLocation(latLong.latitude, latLong.longitude, 1).firstOrNull()
+            val address = reverseAddressForLocation(latLong)
             if (address != null) {
-                address.locality.orEmpty() to address.postalCode.orEmpty()
+                address.city
+                address.city.orEmpty() to address.zipCode.orEmpty()
             } else {
                 "" to ""
             }
@@ -180,12 +103,72 @@ class GooglePlaceSearch(
             }.first()
     }
 
+    override fun autocompleteSingle(
+        query: String,
+        bounds: LatLonBounds,
+        country: String?,
+        filter: PlaceSearch.TypeFilter?
+    ): Observable<List<PlaceSearch.AutocompletePrediction>> {
+        return Observable.create { emitter ->
+            runCatching {
+                autocompleteTask(
+                    query,
+                    bounds,
+                    country,
+                    filter?.toGooglePlaceFilter()
+                ).addOnSuccessListener { it ->
+                    emitter.onNext(it.autocompletePredictions.map { it.toAutoCompletePrediction() })
+                }.addOnFailureListener {
+                    emitter.onNext(emptyList())
+                    Timber.e(it)
+                    CrashlyticsExceptionReporter.reportNotFatalException(
+                        it,
+                        "${this::class.java.simpleName}.autocomplete()"
+                    )
+                }
+            }.onFailure { emitter.onError(it) }
+        }
+    }
+
+    override suspend fun autocomplete(
+        query: String,
+        bounds: LatLonBounds,
+        country: String?,
+        filter: PlaceSearch.TypeFilter?
+    ): List<PlaceSearch.AutocompletePrediction> {
+        val task = autocompleteTask(
+            query,
+            bounds,
+            country,
+            filter?.toGooglePlaceFilter()
+        ).await()
+        return task.autocompletePredictions.map { it.toAutoCompletePrediction() }
+    }
+
+    private fun GoogleApiModelAutocompletePrediction.toAutoCompletePrediction() =
+        PlaceSearch.AutocompletePrediction(
+            placeId,
+            getFullText(null),
+            getPrimaryText(null),
+            getSecondaryText(null)
+        )
+
+    private fun PlaceSearch.TypeFilter.toGooglePlaceFilter(): TypeFilter =
+        when (this) {
+            PlaceSearch.TypeFilter.ADDRESS -> TypeFilter.ADDRESS
+            PlaceSearch.TypeFilter.CITIES -> TypeFilter.CITIES
+            PlaceSearch.TypeFilter.ESTABLISHMENT -> TypeFilter.ESTABLISHMENT
+            PlaceSearch.TypeFilter.GEOCODE -> TypeFilter.GEOCODE
+            PlaceSearch.TypeFilter.REGIONS -> TypeFilter.REGIONS
+        }
+
     private fun Address.toAddress(): PlaceSearch.Address {
         val address = (0..maxAddressLineIndex).fold(arrayListOf<String>()) { sb, index ->
             sb.apply { getAddressLine(index)?.let { if (it.isNotEmpty()) add(it) } }
         }.joinToString(", ")
         return PlaceSearch.Address(
-            address,
+            name = address,
+            shortName = getAddressLine(0).orEmpty(),
             zipCode = this.postalCode,
             city = this.locality,
             LatLon(latitude, longitude)

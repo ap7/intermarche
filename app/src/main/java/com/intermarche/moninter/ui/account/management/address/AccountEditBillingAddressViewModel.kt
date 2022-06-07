@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.Floor
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
+import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.NonNullObservableField
@@ -23,7 +24,6 @@ import com.intermarche.moninter.ui.shared.views.form.Field.CountryField
 import com.intermarche.moninter.ui.shared.views.form.Field.PostCodeField
 import com.intermarche.moninter.ui.shared.views.form.Field.SublocalityField
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
-import com.intermarche.moninter.ui.store.PlaceSearch
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
@@ -82,8 +82,8 @@ class AccountEditBillingAddressViewModel(
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({ optional ->
                 optional?.get()?.let {
-                    city.set(it.locality ?: "")
-                    zipCode.set(it.postalCode ?: "")
+                    city.set(it.city.orEmpty())
+                    zipCode.set(it.zipCode.orEmpty())
                 }
             }, {
                 Timber.e(it.toString())

@@ -99,7 +99,7 @@ enum class AccountInfoEntries(
         interactionLabel = "mes_informations::mon_profil"
     ),
     ADDRESS(
-        R.drawable.ic_adresse, R.string.account_info_item_address,
+        R.drawable.ic_address, R.string.account_info_item_address,
         interactionLabel = "mes_informations::mes_adresses"
     ),
     PAYMENT(

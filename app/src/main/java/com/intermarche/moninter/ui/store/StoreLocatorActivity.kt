@@ -439,14 +439,16 @@ class StoreLocatorActivity :
         compositeDisposable += viewModel.observePlaceSearchResult()
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({
-                it.value?.let {
+                it.value?.let { address ->
                     shouldCollapseStoresBottomSheet = true
-                    searchLayoutManager.setQuery(it.getAddressLine(0))
+                    searchLayoutManager.setQuery(address.shortName)
                     searchLayoutManager.clearFocus()
-                    storeMapManager.centerMap(
-                        latLon = LatLon(latitude = it.latitude, it.longitude),
-                        LOCAL_ZOOM
-                    )
+                    address.latLon?.let { loc ->
+                        storeMapManager.centerMap(
+                            latLon = loc,
+                            LOCAL_ZOOM
+                        )
+                    }
                 } ?: kotlin.run {
                     displaySnackbar(
                         R.string.error_unexpected,
@@ -630,8 +632,7 @@ class StoreLocatorActivity :
                             isWriteOperation = true
                         )
                     )
-                    setPositiveButton(getString(R.string.ok)) {
-                        dialogInterface, _ ->
+                    setPositiveButton(getString(R.string.ok)) { dialogInterface, _ ->
                         dialogInterface.dismiss()
                     }
                 }

@@ -27,6 +27,9 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.utils.toNullableAnnotatedString
+import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Suppress("ComplexMethod")
@@ -80,11 +83,11 @@ fun ItmOutlinedTextField(
     if (onClick != null) {
         interactionSource.also { interactionSource ->
             LaunchedEffect(interactionSource) {
-                interactionSource.interactions.collect {
+                interactionSource.interactions.conflate().onEach {
                     if (it is PressInteraction.Release) {
                         onClick()
                     }
-                }
+                }.launchIn(this)
             }
         }
     }

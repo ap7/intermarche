@@ -17,6 +17,7 @@ import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactFormViewModel.ContactFormAction
 import com.intermarche.moninter.ui.order.mkp.contact.ui.ContactFormScreen
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.utils.navigateBackWithNavControllerOrCloseHostActivity
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
@@ -110,7 +111,7 @@ class MkpSellerContactFormFragment : BaseFragment() {
                 )
             ) { dialog, _ ->
                 dialog.dismiss()
-                goBack()
+                navigateBackWithNavControllerOrCloseHostActivity()
             }
             setNegativeButton(
                 getString(
@@ -153,14 +154,8 @@ class MkpSellerContactFormFragment : BaseFragment() {
             if (shouldShowBackErrorDialog()) {
                 showBackPressErrorDialog()
             } else {
-                goBack()
+                navigateBackWithNavControllerOrCloseHostActivity()
             }
-        }
-    }
-
-    private fun goBack() {
-        if (findNavController().popBackStack().not()) {
-            requireActivity().finish()
         }
     }
 

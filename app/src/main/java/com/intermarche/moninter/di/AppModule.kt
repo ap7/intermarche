@@ -129,6 +129,8 @@ import com.intermarche.moninter.domain.store.shop.GetGalleryInteractor
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.shop.ShopRepository
+import com.intermarche.moninter.domain.store.storeLocator.GeoLocationUsesCase
+import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
@@ -251,6 +253,7 @@ import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordViewMode
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelShopFactory
 import com.intermarche.moninter.ui.store.shop.ShopViewModel
 import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogViewModelFactory
+import com.intermarche.moninter.ui.store.storeLocator.StoreSearchDelegateFactory
 import com.intermarche.moninter.ui.substitution.SubstitutionViewModelFactory
 import com.intermarche.moninter.ui.tagdebug.TagDebugDetailViewModelFactory
 import com.intermarche.moninter.ui.tagdebug.TagDebugViewModelFactory
@@ -354,8 +357,7 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideGooglePlaces(
         context: Context,
-        locationProvider: LocationProvider
-    ): GooglePlaceSearch = GooglePlaceSearch(
+    ): PlaceSearch = GooglePlaceSearch(
         geocoder = Geocoder(context, countryLocale),
         client = (application as MonInterApplication).placesClient
     )
@@ -1641,7 +1643,7 @@ class AppModule(private val application: Application) {
         savRepository: SavRepository,
         localStoreRepository: UserLocalStoreRepository,
         userProfile: UserProfile,
-        googlePlaceSearch: GooglePlaceSearch,
+        googlePlaceSearch: PlaceSearch,
         locationSource: LocationSource
     ): AccountContactFormDetailsViewModelFactory = AccountContactFormDetailsViewModelFactory(
         savRepository,
@@ -1946,4 +1948,8 @@ class AppModule(private val application: Application) {
             prospectusUseCase,
             storeManager
         )
+
+    @Provides
+    fun provideStoreSearchDelegateFactory(geoLocationUsesCase: GeoLocationUsesCase) =
+        StoreSearchDelegateFactory(geoLocationUsesCase)
 }

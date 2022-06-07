@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.account.signup
 
-import android.location.Address
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -13,6 +12,7 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FullFormLayoutBinding
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.ui.BasePlacesFragment
 import com.intermarche.moninter.ui.OnAddressResolved
 import com.intermarche.moninter.ui.openCustomTab
@@ -109,9 +109,9 @@ abstract class FullFormFragment(val isAccountCompletionFlow: Boolean = false) :
         addressSearchViewModel.countryFilterCode = country.code
     }
 
-    override fun onAddressResolved(address: Address) {
-        viewModel.form.postCode = address.postalCode ?: ""
-        viewModel.form.city = address.locality ?: ""
+    override fun onAddressResolved(address: PlaceSearch.Address) {
+        viewModel.form.postCode = address.zipCode.orEmpty()
+        viewModel.form.city = address.city.orEmpty()
     }
 
     override val onAddressResolvedListener: OnAddressResolved

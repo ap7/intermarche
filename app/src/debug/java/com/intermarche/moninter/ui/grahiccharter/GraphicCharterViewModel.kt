@@ -45,27 +45,31 @@ class GraphicCharterViewModel(private var context: Context?) {
         R.color.white_unavailable
     )
 
-    val otherColorItems: List<AutobindedViewModel> = context?.let { safeContext ->
-        otherColors.map {
-            GraphicCharterColorItem(
-                it, safeContext.resources.getResourceName(it).split("/").last(),
-                ContextCompat.getColor(safeContext, it)
-            )
-        }
-    } ?: emptyList()
+    val otherColorItems: List<AutobindedViewModel> by lazy {
+        context?.let { safeContext ->
+            otherColors.map {
+                GraphicCharterColorItem(
+                    it, safeContext.resources.getResourceName(it).split("/").last(),
+                    ContextCompat.getColor(safeContext, it)
+                )
+            }
+        } ?: emptyList()
+    }
 
     // iterate over all existing : https://stackoverflow.com/questions/3221603/retrieving-all-drawable-resources-from-resources-object
 
     val isButtonValid = ObservableBoolean(false)
     val isButtonLoading = ObservableBoolean(false)
 
-    val emptyStates: List<AutobindedViewModel> = listOf(
-        LoaderAutobindedViewModel(),
-        EmptyStateViewModel(
-            titleRes = R.string.error_no_network_title,
-            actions = listOf(ActionViewModel(string.retry, { }))
+    val emptyStates: List<AutobindedViewModel> by lazy {
+        listOf(
+            LoaderAutobindedViewModel(),
+            EmptyStateViewModel(
+                titleRes = R.string.error_no_network_title,
+                actions = listOf(ActionViewModel(string.retry, { }))
+            )
         )
-    )
+    }
 
     fun showTwoButtonsDialog(view: View) {
         view.context.showAlertDialog {

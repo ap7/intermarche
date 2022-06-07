@@ -10,9 +10,9 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.ViewModelProviders
-import com.google.android.libraries.places.api.model.TypeFilter.ADDRESS
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountAddressEditMainFragmentBinding
+import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch.TypeFilter.ADDRESS
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressViewModel.Listener
@@ -22,7 +22,7 @@ import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.plusAssign
-import kotlinx.android.synthetic.main.account_address_edit_main_fragment.view.*
+import kotlinx.android.synthetic.main.account_address_edit_main_fragment.view.auto_complete_shipping
 import timber.log.Timber
 
 class AccountEditShippingAddressMainFragment : BaseFragment(), Listener {

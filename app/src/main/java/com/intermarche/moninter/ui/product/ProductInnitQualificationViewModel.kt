@@ -28,7 +28,10 @@ class ProductInnitExpendQualificationViewModel(
         this.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
             override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
                 val arrowAnimation =
-                    ValueAnimator.ofFloat(rotationArrow.get(), if (this@apply.get()) 270F else 90F)
+                    ValueAnimator.ofFloat(
+                        rotationArrow.get(),
+                        if (this@apply.get()) ROTATION_270 else ROTATION_90
+                    )
                 arrowAnimation.addUpdateListener { valueAnimator ->
                     (valueAnimator.animatedValue as? Float)?.let {
                         rotationArrow.set(it)
@@ -46,3 +49,6 @@ class ProductInnitExpendQualificationViewModel(
         onClickListener.invoke(isExpend.get())
     }
 }
+
+private const val ROTATION_270 = 270F
+private const val ROTATION_90 = 90F

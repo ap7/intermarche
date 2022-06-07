@@ -16,12 +16,12 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.StoresFromSearchOrFavoritesInteractor
+import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.ui.store.PlaceSearch.AutocompletePrediction
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.DRIVE24
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.FUEL
@@ -114,8 +114,18 @@ class StoreLocatorViewModelTest {
     fun should_trigger_place_search_when_location_and_query() {
         val viewModel = viewModel(StoreType.DRIVE)
         val expected = listOf(
-            AutocompletePrediction("placeId1", "fullText1", "primaryText1", "secondaryText1"),
-            AutocompletePrediction("placeId2", "fullText2", "primaryText2", "secondaryText2")
+            PlaceSearch.AutocompletePrediction(
+                "placeId1",
+                "fullText1",
+                "primaryText1",
+                "secondaryText1"
+            ),
+            PlaceSearch.AutocompletePrediction(
+                "placeId2",
+                "fullText2",
+                "primaryText2",
+                "secondaryText2"
+            )
         )
 
         given(locationSource.observeCurrentLocation())
@@ -131,7 +141,7 @@ class StoreLocatorViewModelTest {
         )
             .willReturn(Observable.just(expected))
 
-        val testObserver = TestObserver<List<AutocompletePrediction>>()
+        val testObserver = TestObserver<List<PlaceSearch.AutocompletePrediction>>()
         viewModel.observeAutoCompletePlaceResult().subscribe(testObserver)
 
         viewModel.newAutoCompleteQuery("query")
@@ -144,8 +154,18 @@ class StoreLocatorViewModelTest {
     fun should_not_trigger_place_search_when_no_query() {
         val viewModel = viewModel(StoreType.DRIVE)
         val expected = listOf(
-            AutocompletePrediction("placeId1", "fullText1", "primaryText1", "secondaryText1"),
-            AutocompletePrediction("placeId2", "fullText2", "primaryText2", "secondaryText2")
+            PlaceSearch.AutocompletePrediction(
+                "placeId1",
+                "fullText1",
+                "primaryText1",
+                "secondaryText1"
+            ),
+            PlaceSearch.AutocompletePrediction(
+                "placeId2",
+                "fullText2",
+                "primaryText2",
+                "secondaryText2"
+            )
         )
 
         given(locationSource.observeCurrentLocation())
@@ -161,7 +181,7 @@ class StoreLocatorViewModelTest {
         )
             .willReturn(Observable.just(expected))
 
-        val testObserver = TestObserver<List<AutocompletePrediction>>()
+        val testObserver = TestObserver<List<PlaceSearch.AutocompletePrediction>>()
         viewModel.observeAutoCompletePlaceResult().subscribe(testObserver)
 
         testObserver.assertNoValues()
@@ -172,8 +192,18 @@ class StoreLocatorViewModelTest {
     fun should_trigger_place_search_when_no_location_and_query() {
         val viewModel = viewModel(StoreType.DRIVE)
         val expected = listOf(
-            AutocompletePrediction("placeId1", "fullText1", "primaryText1", "secondaryText1"),
-            AutocompletePrediction("placeId2", "fullText2", "primaryText2", "secondaryText2")
+            PlaceSearch.AutocompletePrediction(
+                "placeId1",
+                "fullText1",
+                "primaryText1",
+                "secondaryText1"
+            ),
+            PlaceSearch.AutocompletePrediction(
+                "placeId2",
+                "fullText2",
+                "primaryText2",
+                "secondaryText2"
+            )
         )
 
         given(locationSource.observeCurrentLocation())
@@ -189,7 +219,7 @@ class StoreLocatorViewModelTest {
         )
             .willReturn(Observable.just(expected))
 
-        val testObserver = TestObserver<List<AutocompletePrediction>>()
+        val testObserver = TestObserver<List<PlaceSearch.AutocompletePrediction>>()
         viewModel.observeAutoCompletePlaceResult().subscribe(testObserver)
 
         viewModel.newAutoCompleteQuery("query")
@@ -222,8 +252,8 @@ class StoreLocatorViewModelTest {
         val observable = viewModel.observePlaceSearchResult().test()
         val placeQuery = PlaceQuery("id", "fullText")
 
-        given(placeSearch.getPlaceByTextSingle(eq("fullText"))).willReturn(
-            Single.error(
+        given(placeSearch.getPlaceByTextMaybe(eq("fullText"))).willReturn(
+            Maybe.error(
                 RuntimeException("For tests")
             )
         )

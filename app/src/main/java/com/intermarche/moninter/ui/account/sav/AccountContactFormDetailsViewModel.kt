@@ -18,12 +18,11 @@ import com.intermarche.moninter.domain.sav.SavContactFormThemeType
 import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreAutocomplete
+import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.PlacesViewModel
-import com.intermarche.moninter.ui.store.GooglePlaceSearch
-import com.intermarche.moninter.ui.store.PlaceSearch
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.capitalize
 import com.jakewharton.rxrelay2.PublishRelay
@@ -39,7 +38,7 @@ class AccountContactFormDetailsViewModelFactory(
     private val savRepository: SavRepository,
     private val localStoreRepository: UserLocalStoreRepository,
     private val userProfile: UserProfile,
-    private val googlePlaceSearch: GooglePlaceSearch,
+    private val googlePlaceSearch: PlaceSearch,
     private val locationSource: LocationSource
 ) {
     fun supply(contactFormTypesList: List<ContactFormType>, theme: SavContactFormThemeType) =

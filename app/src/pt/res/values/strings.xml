@@ -1118,11 +1118,16 @@
     <string name="store_locator_menu_my_location">A minha localização</string>
     <string name="store_locator_permission_rationale_msg">A aplicação precisa de aceder à sua localização</string>
     <string name="store_locator_search_hint">Procure uma morada, um local</string>
+    <string name="store_locator_search_address_hint">T_1 rue des Dames 75001 Paris</string>
+
     <string name="store_locator_services">SERVIÇOS</string>
     <string name="store_locator_store_update_toast">Alteração de loja efetuada com sucesso</string>
     <string name="store_locator_header_favorite">As minhas lojas</string>
     <string name="store_locator_ecommerce_only">Apenas compras online</string>
     <string name="store_locator_ecommerce_not_available">Apenas compras na loja</string>
+    <string name="store_locator_around_me">T_Autour de moi</string>
+    <string name="store_locator_no_suggestion_result">T_Aucun résultat trouvé</string>
+
     <!--change store dialog-->
     <string name="change_store_dialog_title">Alteração de loja</string>
     <string name="change_store_dialog_mesage">Está prestes a alterar a loja. O seu carrinho pode ser alterado em função da disponibilidade dos produtos e respetivos preços.</string>

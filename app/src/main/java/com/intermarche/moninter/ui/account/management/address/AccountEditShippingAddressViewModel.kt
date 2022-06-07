@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.account.UserAddressInfo
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.defaultCountry
 import com.intermarche.moninter.domain.store.LatLonBounds
+import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.NonNullObservableField
@@ -27,11 +28,10 @@ import com.intermarche.moninter.ui.shared.views.form.Field.ControlledLengthField
 import com.intermarche.moninter.ui.shared.views.form.Field.DelegatedField
 import com.intermarche.moninter.ui.shared.views.form.Field.PostCodeField
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
-import com.intermarche.moninter.ui.store.PlaceSearch
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.nullIfEmpty
 import com.jakewharton.rxrelay2.PublishRelay
-import io.reactivex.Single
+import io.reactivex.Maybe
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -114,7 +114,7 @@ class AccountEditShippingAddressViewModel(
             override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
                 city.get()?.let {
                     if (restrictToStore) {
-                        disposables += Single.fromCallable {
+                        disposables += Maybe.fromCallable<LatLonBounds> {
                             placeSearch.getCityBounds(city = it)
                         }
                             .subscribeOn(ItmSchedulers.io())
@@ -139,8 +139,8 @@ class AccountEditShippingAddressViewModel(
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({ optional ->
                 optional.value?.let {
-                    cityViewModel.zipCode.set(it.postalCode ?: "")
-                    cityViewModel.city.set(it.locality ?: "")
+                    cityViewModel.zipCode.set(it.zipCode.orEmpty())
+                    cityViewModel.city.set(it.city.orEmpty())
                 }
             }, {
                 Timber.e(it.toString())

@@ -147,9 +147,14 @@ import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.shop.ShopRepository
+import com.intermarche.moninter.domain.store.storeLocator.GeoLocationUsesCase
+import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
+import com.intermarche.moninter.domain.store.storeLocator.SearchAddressSuggestionRepository
+import com.intermarche.moninter.domain.store.storeLocator.SearchAddressSuggestionUsesCase
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.DefaultNow
+import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
@@ -953,4 +958,12 @@ class DomainModule {
     ): GetMkpSellerEvaluationsUseCase {
         return GetMkpSellerEvaluationsUseCase(repository)
     }
+
+    @Provides
+    fun provideSearchAddressSuggestionUsesCase(repository: SearchAddressSuggestionRepository) =
+        SearchAddressSuggestionUsesCase(repository)
+
+    @Provides
+    fun provideReverseAddressUsesCase(placeSearch: PlaceSearch, locationSource: LocationSource) =
+        GeoLocationUsesCase(placeSearch = placeSearch, locationSource = locationSource)
 }

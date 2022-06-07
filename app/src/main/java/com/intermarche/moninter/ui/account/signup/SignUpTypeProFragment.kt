@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.account.signup
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.location.Address
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -15,6 +14,7 @@ import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListe
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.SignupIdentityFormProFragmentBinding
 import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.ui.BasePlacesFragment
 import com.intermarche.moninter.ui.OnAddressResolved
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
@@ -138,9 +138,9 @@ class SignUpTypeProFragment :
         addressSearchViewModel.countryFilterCode = country.code
     }
 
-    override fun onAddressResolved(address: Address) {
-        viewModel.form.postCode = address.postalCode ?: ""
-        viewModel.form.city = address.locality ?: ""
+    override fun onAddressResolved(address: PlaceSearch.Address) {
+        viewModel.form.postCode = address.zipCode.orEmpty()
+        viewModel.form.city = address.city.orEmpty()
     }
 
     override val onAddressResolvedListener: OnAddressResolved

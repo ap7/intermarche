@@ -293,6 +293,7 @@ dependencies {
     implementation "com.getkeepsafe.taptargetview:taptargetview:$taptargetview_version"
     implementation "com.github.bumptech.glide:glide:$glide_version"
     implementation "com.google.android.gms:play-services-location:$play_services_location_version"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-play-services:$coroutine_version"
     implementation "com.google.android.gms:play-services-maps:$play_services_maps_version"
     implementation "com.google.android.gms:play-services-tagmanager:$google_tag_manager_version"
     implementation "com.google.android.gms:play-services-vision:$play_services_vision_version"

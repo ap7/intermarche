@@ -232,8 +232,11 @@ import com.intermarche.moninter.domain.store.shop.Gallery
 import com.intermarche.moninter.domain.store.shop.HomeShops
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.domain.store.shop.ShopRepository
+import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
+import com.intermarche.moninter.domain.store.storeLocator.SearchAddressSuggestionRepository
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.domain.utils.buildGson
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.domain.versionstatus.VersionStatusRepo
@@ -247,6 +250,7 @@ import com.intermarche.moninter.tools.auth.NetworkSyncAccountService
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.ExceptionReporter
+import com.intermarche.moninter.ui.store.storeLocator.address.search.repository.SearchAddressSuggestionRepositoryImpl
 import com.jakewharton.disklrucache.DiskLruCache
 import dagger.Module
 import dagger.Provides
@@ -1419,4 +1423,13 @@ class DataModule {
     fun provideGeolocationRepository(
         geolocationApi: GeolocationApi
     ): GeolocationRepository = GeolocationRepositoryImpl(geolocationApi)
+
+    @Provides
+    fun provideSearchAddressSuggestionRepository(
+        placeSearch: PlaceSearch,
+        locationSource: LocationSource
+    ): SearchAddressSuggestionRepository = SearchAddressSuggestionRepositoryImpl(
+        placeSearch = placeSearch,
+        locationSource = locationSource
+    )
 }

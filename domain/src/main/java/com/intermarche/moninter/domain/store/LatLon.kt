@@ -14,6 +14,7 @@ data class LatLon(val latitude: Double, val longitude: Double) : Parcelable {
 data class LatLonBounds(val southWest: LatLon, val northEast: LatLon) {
     companion object {
         const val EARTH_RADIUS = 6371000.0
+        const val DEFAULT_RADIUS = 100
         fun create(lonLat: LatLon, radiusInMeter: Int): LatLonBounds {
             val x1 =
                 lonLat.longitude + toDegrees(

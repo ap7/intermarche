@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui
 
 import android.R.layout
-import android.location.Address
 import android.location.Geocoder
 import android.os.Bundle
 import android.text.Editable
@@ -11,7 +10,8 @@ import android.widget.AutoCompleteTextView
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
 import com.google.android.gms.location.LocationServices
-import com.google.android.libraries.places.api.model.TypeFilter.ADDRESS
+import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
+import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch.TypeFilter.ADDRESS
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
@@ -132,5 +132,5 @@ abstract class BasePlacesFragment : BaseFragment(), OnConnectionFailedListener {
 }
 
 interface OnAddressResolved {
-    fun onAddressResolved(address: Address)
+    fun onAddressResolved(address: PlaceSearch.Address)
 }

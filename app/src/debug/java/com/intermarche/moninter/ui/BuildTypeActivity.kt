@@ -304,9 +304,15 @@ abstract class BuildTypeActivity : AppCompatActivity() {
         return view
     }
 
+    var graphicCharterViewModel: GraphicCharterViewModel? = null
+
     private fun showGraphicCharterView(parentView: ViewGroup): View {
         val bindings = DebugGraphicCharterBinding.inflate(layoutInflater, parentView, false)
-        bindings.model = GraphicCharterViewModel(resources)
+        if (graphicCharterViewModel == null) graphicCharterViewModel = GraphicCharterViewModel(this)
+        graphicCharterViewModel?.let {
+            bindings.model = it
+        }
+        bindings.model = graphicCharterViewModel
         parentView.addView(bindings.root)
         bindings.root.findViewById<Toolbar>(R.id.toolbar).apply {
             setTitle(R.string.debug_graphical_charter_title)
@@ -316,5 +322,10 @@ abstract class BuildTypeActivity : AppCompatActivity() {
             }
         }
         return bindings.root
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        graphicCharterViewModel?.dispose()
     }
 }

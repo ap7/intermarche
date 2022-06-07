@@ -1,9 +1,10 @@
 package com.intermarche.moninter.ui.grahiccharter
 
 import android.app.Activity
-import android.content.res.Resources
+import android.content.Context
 import android.graphics.Color
 import android.view.View
+import androidx.core.content.ContextCompat
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.library.baseAdapters.BR
 import com.google.android.material.snackbar.Snackbar
@@ -16,7 +17,7 @@ import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.displaySnackbar
 
-class GraphicCharterViewModel(resources: Resources) {
+class GraphicCharterViewModel(private var context: Context?) {
     private val otherColors = listOf(
         R.color.red_innit_avoid,
         R.color.grey_init,
@@ -44,12 +45,14 @@ class GraphicCharterViewModel(resources: Resources) {
         R.color.white_unavailable
     )
 
-    val otherColorItems: List<AutobindedViewModel> = otherColors.map {
-        GraphicCharterColorItem(
-            it, resources.getResourceName(it).split("/").last(),
-            resources.getColor(it)
-        )
-    }
+    val otherColorItems: List<AutobindedViewModel> = context?.let { safeContext ->
+        otherColors.map {
+            GraphicCharterColorItem(
+                it, safeContext.resources.getResourceName(it).split("/").last(),
+                ContextCompat.getColor(safeContext, it)
+            )
+        }
+    } ?: emptyList()
 
     // iterate over all existing : https://stackoverflow.com/questions/3221603/retrieving-all-drawable-resources-from-resources-object
 
@@ -96,6 +99,10 @@ class GraphicCharterViewModel(resources: Resources) {
             message = "Un message d'erreur avec retry",
             actionLabel = R.string.retry
         ) {}
+    }
+
+    fun dispose() {
+        context = null
     }
 }
 

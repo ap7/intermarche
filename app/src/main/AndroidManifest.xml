@@ -15,7 +15,7 @@
         <activity
             android:name=".ui.store.storeLocator.StoreLocatorActivityV2"
             android:exported="false"
-            android:screenOrientation="sensorPortrait"/>
+            android:screenOrientation="sensorPortrait" />
 
         <meta-data
             android:name="firebase_analytics_collection_enabled"
@@ -69,7 +69,6 @@
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.account.management.credential.AccountCredentialsInfosActivity"
-            android:exported="false"
             android:label="@string/account_info_credentials_title"
             android:theme="@style/AppTheme.NavigableActivity"
             android:windowSoftInputMode="adjustResize"
@@ -77,7 +76,6 @@
 
         <activity
             android:name=".ui.account.management.credential.AccountChangeMailActivity"
-            android:exported="false"
             android:label="@string/account_info_change_mail_title"
             android:parentActivityName=".ui.account.management.credential.AccountCredentialsInfosActivity"
             android:theme="@style/AppTheme.NavigableActivity"
@@ -372,6 +370,7 @@
         <activity
             android:name=".ui.splash.view.SplashScreenActivity"
             android:screenOrientation="fullSensor"
+            android:exported="true"
             android:theme="@style/AppTheme.Launcher">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -445,6 +444,7 @@
         <activity
             android:name=".system.LinkDispatcherActivity"
             android:theme="@style/AppTheme.DeepLink"
+            android:exported="true"
             android:windowSoftInputMode="stateHidden|adjustResize"
             android:screenOrientation="sensorPortrait">
             <intent-filter android:label="@string/app_entry_deeplink_title">
@@ -621,7 +621,6 @@
             android:name=".ui.mobileLanding.MobileLandingActivity"
             android:label="@string/recap_address_title"
             android:screenOrientation="sensorPortrait"
-
             android:theme="@style/AppTheme.SmartConso" />
         <activity
             android:name=".ui.stickers.StickersActivity"
@@ -641,7 +640,6 @@
             android:name=".ui.account.consomieux.AccountConsoMieuxActivity"
             android:label="@string/account_item_score_title"
             android:screenOrientation="sensorPortrait"
-
             android:theme="@style/AppTheme.SmartConso" />
         <activity
             android:name=".ui.account.consomieux.BilanConsoSavingsActivity"
@@ -656,33 +654,28 @@
             android:name=".ui.account.consomieux.BilanConsoSpendableActivity"
             android:label="@string/conso_mieux_spendable"
             android:screenOrientation="sensorPortrait"
-
             android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.account.consomieux.BilanConsoReportsActivity"
             android:label="@string/conso_mieux_products"
             android:screenOrientation="sensorPortrait"
-
             android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.favourite.memo.GroceryMemoActivity"
             android:label="@string/memo_label_activity"
             android:parentActivityName=".ui.favourite.FavouriteActivity"
             android:screenOrientation="sensorPortrait"
-
             android:theme="@style/AppTheme" />
         <activity
             android:name=".ui.favourite.memo.MemoInputActivity"
             android:parentActivityName=".ui.favourite.memo.GroceryMemoActivity"
             android:screenOrientation="sensorPortrait"
-
             android:theme="@style/AppTheme" />
         <activity
             android:name=".ui.favourite.memo.search.MemoSearchActivity"
             android:label="@string/memo_search_label"
             android:parentActivityName=".ui.favourite.memo.GroceryMemoActivity"
             android:screenOrientation="sensorPortrait"
-
             android:theme="@style/AppTheme" />
         <activity
             android:name=".ui.favourite.ocr.OCRActivity"
@@ -722,7 +715,6 @@
         <activity
             android:name=".ui.galleries.GalleriesActivity"
             android:label="@string/home_shop_promotions"
-            android:launchMode="singleTask"
             android:theme="@style/AppTheme.NavigableActivity"
             android:screenOrientation="sensorPortrait" />
         <activity
@@ -747,14 +739,12 @@
         <activity
             android:name=".ui.mkpSellerInfo.MkpSellerEvaluationsListActivity"
             android:screenOrientation="sensorPortrait"
-            android:label="@string/mkp_seller_reviews_title"
-            android:exported="false" />
+            android:label="@string/mkp_seller_reviews_title" />
 
         <activity
             android:name=".ui.prospectus.prosprectusList.ProspectusListActivity"
             android:screenOrientation="sensorPortrait"
-            android:label="@string/prospectus_item_title"
-            android:exported="false" />
+            android:label="@string/prospectus_item_title" />
 
         <meta-data
             android:name="com.google.android.geo.API_KEY"

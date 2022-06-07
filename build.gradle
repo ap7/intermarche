@@ -76,7 +76,7 @@ subprojects {
 
 ext {
     min_sdk_version = 21
-    target_sdk_version = 30
+    target_sdk_version = 31
     compile_sdk_version = 31
 
     androidx_legacy_support = "1.0.0"

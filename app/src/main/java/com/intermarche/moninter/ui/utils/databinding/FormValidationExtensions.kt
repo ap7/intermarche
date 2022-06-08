@@ -64,3 +64,8 @@ fun setError(view: TextInputLayout, text: CharSequence?) {
         view.error = null
     }
 }
+
+@BindingAdapter("isRequired")
+fun setRequired(view: FormTextInputLayout, isRequired: Boolean) {
+    view.isRequired = isRequired
+}

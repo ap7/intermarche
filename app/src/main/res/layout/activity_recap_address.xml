@@ -241,6 +241,7 @@
                     android:text="@string/resource_tracking_phone_message" />
 
                 <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout fieldValidator="@{model.phoneField}"
+                    isRequired="@{model.isPhoneRequired}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/checkout_recap_tel_hint"

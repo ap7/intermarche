@@ -28,6 +28,7 @@ class RecapAddressViewModel(
     val phoneNumber = ObservableString(recapUseCase.phoneNumber ?: "")
 
     val phoneField = PhoneField(MOBILE) { Country(Country.FRANCE_CODE, "") }
+    val isPhoneRequired get() = isPrepareConfirmationOn.get() || !checkoutAddressesUseCase.isItmOnly
     val phoneNumberError = ObservableInt()
 
     val addressError = ObservableBoolean(false)
@@ -75,7 +76,7 @@ class RecapAddressViewModel(
     }
 
     fun checkPhoneField() {
-        if (isPrepareConfirmationOn.get() || !checkoutAddressesUseCase.isItmOnly) {
+        if (isPhoneRequired) {
             val validationPhoneValue = phoneField.validate(phoneNumber.get(), true)
             phoneValid = validationPhoneValue.value
             phoneNumberError.set(validationPhoneValue.message)

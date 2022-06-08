@@ -16,7 +16,7 @@ class FormTextInputLayout @JvmOverloads constructor(
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0
 ) : TextInputLayout(context, attrs, defStyleAttr), FormInputValidator {
-    private var isRequired: Boolean = false
+    var isRequired: Boolean = false
     private var addStarSuffix: Boolean = false
 
     var validator: (String, Boolean) -> Either<Boolean, Int> = RequiredField::validate

@@ -50,7 +50,6 @@ import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.PublishSubject
 import java.text.SimpleDateFormat
 import java.util.Calendar
-import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ConcurrentMap
 import java.util.concurrent.atomic.AtomicReference
@@ -72,7 +71,7 @@ class LocalShoppingCartRepository(
     private val compositeDisposable = CompositeDisposable()
 
     // <SellerId, Map<itemId, produit>>
-    private val cart: ConcurrentMap<String, MutableMap<String, Item>> =
+    private val cart: ConcurrentMap<String, ConcurrentMap<String, Item>> =
         ConcurrentHashMap()
 
     private val onChange = PublishSubject.create<Optional<SynchronizedItems>>()
@@ -978,10 +977,17 @@ private fun DaoCartEventType.toDao(): CartEventType = when (this) {
 
 private fun Product.toCatalogType() = if (isMarketPlace) CatalogType.MKP else CatalogType.PDV
 
-fun <A, B, C> ConcurrentMap<A, MutableMap<B, C>>.putElement(key1: A, key2: B, element: C) {
-    if (!this.containsKey(key1)) {
-        this[key1] = Collections.synchronizedMap(mutableMapOf(key2 to element))
-    } else this[key1]?.set(key2, element)
+fun <A : Any, B : Any, C : Any> ConcurrentMap<A, ConcurrentMap<B, C>>.putElement(
+    key1: A,
+    key2: B,
+    element: C
+) {
+    if (this.containsKey(key1)) this[key1]?.set(key2, element)
+    else {
+        this[key1] = ConcurrentHashMap<B, C>().apply {
+            put(key2, element)
+        }
+    }
 }
 
 private val itmSeller = CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME)

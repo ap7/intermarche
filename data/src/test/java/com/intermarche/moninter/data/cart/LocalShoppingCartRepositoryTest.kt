@@ -905,12 +905,17 @@ class LocalShoppingCartRepositoryTest {
         // When
         val allElements = repository.getAll(ITM).toList()
 
+        val item2 = allElements.find { it.product.itemId == "product2" }!!
+        val item1 = allElements.find { it.product.itemId == defaultProduct.itemId }!!
         // Then
         assertThat(allElements).hasSize(2)
-        assertThat(allElements[0].isSynced).isTrue()
-        assertThat(allElements[1].product).isEqualTo(product2)
-        assertThat(allElements[1].acceptsSubstitution).isFalse()
-        assertThat(allElements[1].isSynced).isFalse()
+        assertThat(item1).isNotNull()
+        assertThat(item2).isNotNull()
+
+        assertThat(item1.isSynced).isTrue()
+        assertThat(item2.product).isEqualTo(product2)
+        assertThat(item2.acceptsSubstitution).isFalse()
+        assertThat(item2.isSynced).isFalse()
     }
 
     @Test

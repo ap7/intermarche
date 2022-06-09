@@ -60,7 +60,7 @@ class StoreLocatorAddressSearchViewModel(
             _addressSearchState.update { it.copy(isInEditMode = true) }
         }.debounce(USER_INPUT_DEBOUNCE_DELAY)
             .mapLatest { input ->
-                if (input.isBlank() || input.trim().length <= MIN_SUGGESTION_LENGTH) {
+                if (input.isBlank() || input.length < MIN_SUGGESTION_LENGTH) {
                     emptyList()
                 } else {
                     _addressSearchState.update { it.copy(isAutoCompleteInProgress = true) }

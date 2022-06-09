@@ -14,8 +14,8 @@ data class SearchAutocompleteAddressUiState(
 
     fun hasNoSuggestionResult(): Boolean =
         searchSuggestions.isEmpty() && !isAutoCompleteInProgress && !isInEditMode &&
-            currentSearchInput.trim().isNotBlank() &&
-            currentSearchInput.trim().length > MIN_SUGGESTION_LENGTH
+            currentSearchInput.isNotBlank() &&
+            currentSearchInput.length >= MIN_SUGGESTION_LENGTH
 }
 
 sealed class StoreLocatorQuery {
@@ -36,5 +36,5 @@ sealed class StoreLocatorSearch {
 
 object StoreLocatorUiConstant {
     const val USER_INPUT_DEBOUNCE_DELAY = 300L
-    const val MIN_SUGGESTION_LENGTH = 2
+    const val MIN_SUGGESTION_LENGTH = 3
 }

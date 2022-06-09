@@ -167,7 +167,9 @@ class SearchActivity :
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-
+        viewModel.resetListState.observe(this) {
+            searchViewManager.productListViewManager.fullScrolled = false
+        }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         var initialQuery = intent.getStringExtra(ARG_QUERY) ?: ""
 
@@ -234,6 +236,7 @@ class SearchActivity :
         initEventTechnicalName()
         searchViewManager.setOnQueryTextListener(object : OnQueryTextListener {
             override fun onQueryTextSubmit(text: String): Boolean {
+                searchViewManager.productListViewManager.fullScrolled = false
                 tagManager.sendProductSearch()
                 tagContext.updateSearchKeyword(text)
                 tagContext.updateListName(text)

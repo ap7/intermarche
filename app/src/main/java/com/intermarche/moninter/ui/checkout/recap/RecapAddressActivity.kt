@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
 import com.intermarche.moninter.databinding.ActivityRecapAddressBinding
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.UserAddress
@@ -77,6 +78,11 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
                 )
             }
         }
+    }
+
+    override fun onResume() {
+        tagContext.updateCheckoutStep(CHECKOUT_STEP.RECAP)
+        super.onResume()
     }
 
     private fun setupActions() {

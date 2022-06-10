@@ -717,6 +717,15 @@
     <string name="community_family_child_second">Deuxième enfant</string>
     <string name="community_family_child_third">Troisième enfant</string>
 
+    <string name="community_family_child_title">Indiquez l\'identité du %s :</string>
+    <string name="community_family_child_name">Nom</string>
+    <string name="community_family_child_firstname">Prénom</string>
+    <string name="community_family_child_birthdate">Date de naissance</string>
+    <string name="community_family_child_mandatory">Champs obligatoire</string>
+    <string name="community_family_child_error">Veuillez renseigner ce champs</string>
+    <string name="community_family_child_validate">Valider</string>
+
+
     <!-- Orders -->
     <string name="order_reminder_add_event">Ajouter au calendrier</string>
     <string name="itm_order_reminder_event_title">Commande Drive Intermarché</string>

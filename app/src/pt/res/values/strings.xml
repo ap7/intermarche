@@ -655,7 +655,15 @@
   <string name="community_family_child_second">T_Deuxième enfant</string>
   <string name="community_family_child_third">T_Troisième enfant</string>
 
-    <!-- Orders -->
+  <string name="community_family_child_title">T_Indiquez l\'identité du %s :</string>
+  <string name="community_family_child_name">T_Nom*</string>
+  <string name="community_family_child_firstname">T_Prénom*</string>
+  <string name="community_family_child_birthdate">T_Date de naissance*</string>
+  <string name="community_family_child_mandatory">T_*Champs obligatoire</string>
+  <string name="community_family_child_error">T_Veuillez renseigner ce champs</string>
+  <string name="community_family_child_validate">T_Valider</string>
+
+  <!-- Orders -->
     <string name="order_reminder_add_event">T_Ajouter au calendrier</string>
     <string name="itm_order_reminder_event_title">Encomenda Drive Intermarché</string>
 

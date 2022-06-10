@@ -38,9 +38,14 @@ fun CommunityFamilyScreen(
     viewModel: CommunityFamilyViewModel,
     listenerCommunitiesAction: (action: CommunityFamilyAction) -> Unit
 ) {
-    val uiState = viewModel.communityFamily.collectAsState()
+    val uiStateFamily = viewModel.communityFamily.collectAsState()
+    val uiStateChild = viewModel.editingChild.collectAsState()
 
-    CommunityFamily(uiState.value, listenerCommunitiesAction)
+    uiStateChild.value?.let {
+        CommunityFamilyEdit(it, listenerCommunitiesAction)
+    } ?: run {
+        CommunityFamily(uiStateFamily.value, listenerCommunitiesAction)
+    }
 }
 
 @Composable
@@ -53,11 +58,11 @@ fun CommunityFamily(
             .background(blueGrey)
             .fillMaxWidth()
             .fillMaxHeight()
-            .padding(16.dp)
             .verticalScroll(rememberScrollState())
     ) {
         Card(
             shape = RoundedCornerShape(16.dp),
+            modifier = Modifier.padding(16.dp)
         ) {
             Column(
                 modifier = Modifier
@@ -135,7 +140,7 @@ fun CommunityChildrenDetail(
                             .padding(start = 32.dp)
                             .align(Alignment.CenterStart)
                     ) {
-                        TextContentSB(child.firstName + child.lastName)
+                        TextContentSB(child.firstName + " " + child.lastName)
                         TextContentSR(child.readableBirthdate)
                     }
                 }

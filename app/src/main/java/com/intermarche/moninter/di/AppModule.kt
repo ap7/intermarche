@@ -1423,8 +1423,10 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideCommunityFamilyViewModelFactory(): CommunityFamilyViewModelFactory {
-        return CommunityFamilyViewModelFactory()
+    fun provideCommunityFamilyViewModelFactory(
+        now: Now
+    ): CommunityFamilyViewModelFactory {
+        return CommunityFamilyViewModelFactory(now)
     }
 
     @Provides

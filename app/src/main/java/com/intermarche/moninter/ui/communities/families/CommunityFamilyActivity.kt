@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.communities.families
 
+import android.app.DatePickerDialog
 import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
@@ -10,8 +11,9 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.showDatePicker
+import com.intermarche.moninter.utils.toEpochMilli
 import javax.inject.Inject
-import timber.log.Timber
 
 class CommunityFamilyActivity :
     NavigableActivity(R.layout.generic_activity_nocart_compose, Type.ACCOUNT) {
@@ -23,6 +25,8 @@ class CommunityFamilyActivity :
     @Inject
     lateinit var viewModelFactory: CommunityFamilyViewModelFactory
     private val viewModel by viewModels<CommunityFamilyViewModel> { viewModelFactory }
+
+    private var datePickerDialog: DatePickerDialog? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,20 +40,59 @@ class CommunityFamilyActivity :
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == android.R.id.home) onBackPressed()
-        return super.onOptionsItemSelected(item)
+        return if (item.itemId == android.R.id.home) {
+            onBackPressed()
+            true
+        } else super.onOptionsItemSelected(item)
+    }
+
+    override fun onBackPressed() {
+        if (viewModel.isEditingChild()) {
+            viewModel.resetEditing()
+        } else {
+            super.onBackPressed()
+        }
     }
 
     private val listenerAction: (action: CommunityFamilyAction) -> Unit = {
         when (it) {
             is CommunityFamilyAction.EditChild -> {
-                Timber.d("Edit ${it.index} child")
-                // future us
+                viewModel.editChild(it.index)
+            }
+            is CommunityFamilyAction.DisplayDate -> {
+                datePickerDialog = showDatePicker(
+                    listener,
+                    hintDate = viewModel.maxDatePicker,
+                    maxDate = viewModel.maxDatePicker.toEpochMilli()
+                )
+            }
+            CommunityFamilyAction.ValidEditChild -> {
+                viewModel.validChildEdit()
+            }
+            is CommunityFamilyAction.UpdateChildFirstname -> {
+                viewModel.updateFirstName(it.value)
+            }
+            is CommunityFamilyAction.UpdateChildName -> {
+                viewModel.updateName(it.value)
             }
         }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        datePickerDialog?.dismiss()
+        datePickerDialog = null
+    }
+
+    val listener = DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
+        viewModel.updateBirthDate(year, monthOfYear, dayOfMonth)
     }
 }
 
 sealed class CommunityFamilyAction {
     class EditChild(val index: Int) : CommunityFamilyAction()
+    class UpdateChildName(val value: String) : CommunityFamilyAction()
+    class UpdateChildFirstname(val value: String) : CommunityFamilyAction()
+    object DisplayDate : CommunityFamilyAction()
+    object ValidEditChild : CommunityFamilyAction()
 }

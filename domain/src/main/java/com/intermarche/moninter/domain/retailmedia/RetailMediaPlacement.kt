@@ -53,12 +53,18 @@ data class CallToActionRetailMedia(
 )
 
 enum class TEMPLATE_RETAIL_MEDIA(val trackingValue: String) {
-    @SerializedName("NATIVE_ITM_DIPTYQUE")
+    @SerializedName("NATIVE_ITM_DIPTYQUE", alternate = arrayOf("NATIVE_ITM_DIPTYQUE_WEB_APP"))
     DIPTIQUE("dyptique"),
 
-    @SerializedName("NATIVE_ITM_TUILE_DISPLAY")
+    @SerializedName(
+        "NATIVE_ITM_TUILE_DISPLAY",
+        alternate = arrayOf("NATIVE_ITM_TUILE_DISPLAY_WEB_APP")
+    )
     DISPLAY("display"),
 
-    @SerializedName("NATIVE_ITM_QUADRIPTYQUE")
+    @SerializedName(
+        "NATIVE_ITM_QUADRIPTYQUE",
+        alternate = arrayOf("NATIVE_ITM_QUADRIPTYQUE_WEB_APP")
+    )
     QUADRIPTIQUE("quadryptique")
 }

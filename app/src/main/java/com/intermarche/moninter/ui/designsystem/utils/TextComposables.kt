@@ -15,6 +15,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
@@ -26,6 +27,8 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.sp
 import androidx.core.text.HtmlCompat
 
 @Composable
@@ -139,3 +142,17 @@ fun annotatedStringResource(@StringRes id: Int, vararg formatArgs: Any): Annotat
         }
     }
 }
+
+/**
+ * Return dp as textunit type. The given value is independant from the font scale chosen by the
+ * user in Android settings.
+ */
+@Composable
+fun Float.fixedTextUnit(): TextUnit {
+    return with(LocalDensity.current) {
+        (this@fixedTextUnit / fontScale).sp
+    }
+}
+
+@Composable
+fun Int.fixedTextUnit() = this.toFloat().fixedTextUnit()

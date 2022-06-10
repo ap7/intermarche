@@ -871,7 +871,15 @@
     </plurals>
     <string name="quantity_picker_title">Quantidade</string>
     <string name="quantity_picker_benefit_bundle_discount"><![CDATA[<font color="#fff35f">%s</font><br />DE DESCONTO]]></string>
-    <string name="scan_loyalty_card_title">Digitalizar o meu cartão</string>
+  <string name="benefit_bundle_discount_right1">T_SUR LE\n</string>
+  <string name="benefit_bundle_discount_right2">T_ÈME</string>
+
+  <plurals name="benefit_bundle_discount_unit_left">
+    <item quantity="one">T_OFFERT</item>
+    <item quantity="many">T_OFFERTS</item>
+  </plurals>
+
+  <string name="scan_loyalty_card_title">Digitalizar o meu cartão</string>
 
     <!-- Filters -->
     <string name="productsfilters_sort_title">Ordenar por</string>

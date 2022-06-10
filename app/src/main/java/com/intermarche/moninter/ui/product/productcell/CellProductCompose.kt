@@ -18,7 +18,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Card
 import androidx.compose.material.Divider
 import androidx.compose.material.DropdownMenu
 import androidx.compose.material.DropdownMenuItem
@@ -36,14 +35,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -59,24 +56,16 @@ import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Benefit
-import com.intermarche.moninter.domain.product.BenefitType
-import com.intermarche.moninter.domain.product.BundleDiscount
-import com.intermarche.moninter.domain.product.CurrentlyBenefit
-import com.intermarche.moninter.domain.product.ImmediateReduction
-import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.domain.product.details.isAvoidableScore
-import com.intermarche.moninter.domain.product.freeUnits
 import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.isAvailable
-import com.intermarche.moninter.domain.product.paidUnits
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.cart.decoratePriceBeforeDiscount
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.conifer500
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey400
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.red500
@@ -85,7 +74,6 @@ import com.intermarche.moninter.ui.designsystem.foundations.SmartConsoColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
-import com.intermarche.moninter.ui.designsystem.utils.AutoSizeText
 import com.intermarche.moninter.ui.designsystem.utils.DP_16
 import com.intermarche.moninter.ui.designsystem.utils.DP_24
 import com.intermarche.moninter.ui.designsystem.utils.DP_4
@@ -533,7 +521,7 @@ fun CreateBasicProductInfos(
             cellModel.benefit != null
         ) {
             // PRODUCT BENEFITS
-            CreateBenefits(cellModel.benefit)
+            BenefitCard(cellModel.benefit)
         }
         if (cellModel.customOffer) {
             Text(
@@ -635,146 +623,6 @@ fun CreatePictos(pictogramUrl: String?, isAvailable: Boolean) {
     } ?: run {
         Spacer(modifier = Modifier.height(DP_24))
     }
-}
-
-@Composable
-fun CreateBenefits(benefit: Benefit) {
-    Card(
-        backgroundColor = when (benefit) {
-            is ImmediateReduction -> red500
-            is LoyaltyCardBenefit -> conifer500
-            is BundleDiscount -> ItmColors.purple500
-            is CurrentlyBenefit -> ItmColors.shadeWhite75
-            else -> ItmColors.grey200
-        },
-        elevation = 0.dp
-    ) {
-        Row(
-            verticalAlignment = CenterVertically,
-            modifier = Modifier
-                .width(96.dp)
-                .height(40.dp)
-                .padding(horizontal = 4.dp)
-        ) {
-            when (benefit) {
-                is ImmediateReduction -> {
-                    AutoSizeText(
-                        text = FormatBenefitLefText(benefit.type, benefit.value ?: benefit.amount),
-                        color = ItmColors.white,
-                        fontFamily = intermarcheFont,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.weight(3f)
-                    )
-                    AutoSizeText(
-                        text = stringResource(id = R.string.benefit_immediate_reduction_text),
-                        color = ItmColors.white,
-                        fontFamily = intermarcheFont,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.weight(3f)
-                    )
-                }
-                is LoyaltyCardBenefit -> {
-                    AutoSizeText(
-                        text = FormatBenefitLefText(benefit.type, benefit.value ?: benefit.amount),
-                        color = ItmColors.white,
-                        fontFamily = intermarcheFont,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.weight(3f)
-                    )
-                    AutoSizeText(
-                        text = "en avantage\ncarte".uppercase(),
-                        color = ItmColors.white,
-                        fontFamily = intermarcheFont,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.weight(4f)
-                    )
-                }
-                is BundleDiscount -> {
-                    val bundleTextColor = ItmColors.yellow500
-                    val textamount = buildAnnotatedString {
-                        withStyle(style = SpanStyle(color = ItmColors.white)) {
-                            append("SUR LE\n")
-                        }
-                        withStyle(style = SpanStyle(color = bundleTextColor)) {
-                            append("${benefit.bundleSize}ÈME")
-                        }
-                    }
-
-                    when (benefit.type) {
-                        BundleDiscount.Type.AMOUNT -> {
-                            AutoSizeText(
-                                text = PriceFormatter.format(
-                                    countryLocale,
-                                    currency,
-                                    benefit.value ?: benefit.amount,
-                                    round = true
-                                ),
-                                color = ItmColors.white,
-                                fontFamily = intermarcheFont,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.weight(1f)
-                            )
-                            AutoSizeText(
-                                text = textamount,
-                                fontFamily = intermarcheFont,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
-                        BundleDiscount.Type.PERCENTAGE -> {
-                            AutoSizeText(
-                                text = "-${benefit.value ?: benefit.amount}%",
-                                color = ItmColors.white,
-                                fontFamily = intermarcheFont,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.weight(1f)
-                            )
-                            AutoSizeText(
-                                text = textamount,
-                                fontFamily = intermarcheFont,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
-                        BundleDiscount.Type.UNIT -> {
-                            val leftText = buildAnnotatedString {
-                                withStyle(style = SpanStyle(color = ItmColors.white)) {
-                                    append("${benefit.paidUnits}+")
-                                }
-                                withStyle(style = SpanStyle(color = bundleTextColor)) {
-                                    append(benefit.freeUnits.toString())
-                                }
-                            }
-                            AutoSizeText(
-                                text = leftText,
-                                fontFamily = intermarcheFont,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.weight(1f)
-                            )
-                            AutoSizeText(
-                                text = LocalContext.current.resources.getQuantityString(
-                                    R.plurals.benefit_loyalty_card_unit_bundle_text,
-                                    benefit.freeUnits
-                                ),
-                                color = bundleTextColor,
-                                fontFamily = intermarcheFont,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun FormatBenefitLefText(type: BenefitType, value: Double): String = when (type) {
-    BenefitType.PERCENTAGE -> stringResource(
-        id = R.string.benefit_percentage_format, "${value.toInt()}"
-    )
-    BenefitType.AMOUNT -> PriceFormatter.format(countryLocale, currency, value, round = true)
 }
 
 @Composable

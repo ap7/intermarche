@@ -1663,6 +1663,14 @@
     <string name="benefit_bundle_discount_unit_text"><![CDATA[<font color="#fff35f">OFFERT</font>]]></string>
     <string name="benefit_bundle_discount_unit_plurals_text"><![CDATA[<font color="#fff35f">OFFERTS</font>]]></string>
 
+    <string name="benefit_bundle_discount_right1">SUR LE\n</string>
+    <string name="benefit_bundle_discount_right2">ÈME</string>
+
+    <plurals name="benefit_bundle_discount_unit_left">
+        <item quantity="one">OFFERT</item>
+        <item quantity="many">OFFERTS</item>
+    </plurals>
+
     <string name="currently_benefit_description">Offre valable jusqu’au %s.</string>
     <string name="good_deal_benefit_description">Pour l’achat de ce produit jusqu’au %1$s. Le prix affiché tient compte de la réduction.</string>
     <string name="benefit_bundle_discount_percentage_description">Soit %1$s de remise pour l’achat de %2$d produits jusqu’au %3$s.</string>

@@ -46,6 +46,7 @@ import com.intermarche.moninter.ui.designsystem.organisms.PresentEmptyStates
 import com.intermarche.moninter.ui.designsystem.organisms.PresentMoreMenu
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.product.productcell.PresentAlternativeHistoryCellProduct
+import com.intermarche.moninter.ui.product.productcell.PresentBenefits
 import com.intermarche.moninter.ui.product.productcell.PresentCartCellProduct
 import com.intermarche.moninter.ui.product.productcell.PresentCumbersomeCellProduct
 
@@ -291,6 +292,13 @@ fun MainDesignSystemView(
                                 view = view
                             ) {
                                 PresentDialogProductList()
+                            }
+
+                            SecondaryDesignSystemView(
+                                title = "Badge Promotion",
+                                view = view
+                            ) {
+                                PresentBenefits()
                             }
                         }
                     }

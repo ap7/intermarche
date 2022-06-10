@@ -27,9 +27,9 @@ interface FiltrableProductListUseCase {
     var currentSort: Sort
 
     val isSortable: Boolean
-    val selectedFilters: MutableList<Query.Filter>
-    fun getCurrentSelectedFilters(): List<Query.Filter> = filters.filter {
-        it.state == Query.FilterState.SELECTED
+    val userSelectedFilters: MutableList<Query.Filter>
+    fun getCurrentSelectedFilters(): List<Query.Filter> = userSelectedFilters.filter {
+        it.state in arrayOf(Query.FilterState.SELECTED, Query.FilterState.ENABLED)
     }
 
     fun updateFilters(): Completable
@@ -45,7 +45,7 @@ interface FiltrableProductListUseCase {
             filter.copy(
                 state = when {
                     newFilter == null -> Query.FilterState.DISABLED
-                    filter in selectedFilters -> Query.FilterState.SELECTED
+                    filter in userSelectedFilters -> Query.FilterState.SELECTED
                     else -> Query.FilterState.ENABLED
                 },
                 productCount = newFilter?.productCount
@@ -54,10 +54,10 @@ interface FiltrableProductListUseCase {
     }
 
     fun toggleFilter(filter: Query.Filter): Completable {
-        if (filter.state != Query.FilterState.SELECTED && filter !in selectedFilters) {
-            selectedFilters.add(filter)
+        if (filter.state != Query.FilterState.SELECTED && filter !in userSelectedFilters) {
+            userSelectedFilters.add(filter)
         } else {
-            selectedFilters.remove(filter)
+            userSelectedFilters.remove(filter)
         }
         filters.find { it == filter }?.let {
             it.state = when (it.state) {
@@ -72,7 +72,7 @@ interface FiltrableProductListUseCase {
     fun resetFilterAndSort(): Completable {
         filters.forEach { it.state = Query.FilterState.ENABLED }
         currentSort = Sort.DEFAULT
-        selectedFilters.clear()
+        userSelectedFilters.clear()
         return clearFilterAndSort()
     }
 

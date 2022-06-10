@@ -98,7 +98,7 @@ open class BaseViewModelProductList(
     }
 
     override val isSortable: Boolean = true
-    override val selectedFilters: MutableList<Query.Filter> = mutableListOf()
+    override val userSelectedFilters: MutableList<Query.Filter> = mutableListOf()
 
     override var filters: List<Query.Filter> = emptyList()
     override var currentSort = Sort.DEFAULT
@@ -279,9 +279,8 @@ open class BaseViewModelProductList(
         resetListState.postValue(Unit)
         withSearchCache.set(false)
         val currentQueryParams = queryParams.value
-        val currentSelectedFilers = getCurrentSelectedFilters()
         currentQueryParams.page = 1
-        currentQueryParams.filters = currentSelectedFilers
+        currentQueryParams.filters = getCurrentSelectedFilters()
         queryParams.accept(currentQueryParams)
         return Completable.complete()
     }
@@ -290,7 +289,6 @@ open class BaseViewModelProductList(
         shouldResetRecyclerPosition = true
         resetListState.postValue(Unit)
         withSearchCache.set(false)
-
         val currentQueryParams = queryParams.value
         currentQueryParams.page = 1
         currentQueryParams.filters = emptyList()
@@ -308,7 +306,6 @@ open class BaseViewModelProductList(
             shouldResetRecyclerPosition = true
             resetListState.postValue(Unit)
             val currentQueryParams = queryParams.value
-            currentQueryParams.filters = emptyList()
             currentQueryParams.page = 1
             queryParams.accept(currentQueryParams)
         }

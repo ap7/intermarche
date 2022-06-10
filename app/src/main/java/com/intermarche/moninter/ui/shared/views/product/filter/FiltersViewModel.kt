@@ -231,7 +231,7 @@ class FiltersViewModel(
                         // override state of filter in case of enabled only
                         state = when (filter.state) {
                             Query.FilterState.ENABLED -> {
-                                if (filter in parentViewModel.selectedFilters)
+                                if (filter in parentViewModel.userSelectedFilters)
                                     Query.FilterState.SELECTED
                                 else filter.state
                             }

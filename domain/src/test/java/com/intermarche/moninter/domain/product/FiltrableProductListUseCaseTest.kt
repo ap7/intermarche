@@ -21,7 +21,7 @@ class FiltrableProductListUseCaseTest {
     fun setup() {
         updateFiltersCallCount = 0
         useCase = object : FiltrableProductListUseCase {
-            override val selectedFilters: MutableList<Query.Filter> = mutableListOf()
+            override val userSelectedFilters: MutableList<Query.Filter> = mutableListOf()
             override val filtersState: Observable<RequestState<ProductsFilters>>
                 get() = TODO("Not yet implemented")
             override var filters: List<Query.Filter> = emptyList()
@@ -208,7 +208,7 @@ class FiltrableProductListUseCaseTest {
 
         useCase.filters = filters
         useCase.toggleFilter(filter = filters[0])
-        Truth.assertThat(useCase.selectedFilters.toList()).isEqualTo(
+        Truth.assertThat(useCase.userSelectedFilters.toList()).isEqualTo(
             listOf(
                 data.filter11.copy(
                     type = Query.Filter.Type.CATEGORY, id = "1",
@@ -217,7 +217,7 @@ class FiltrableProductListUseCaseTest {
             )
         )
         useCase.toggleFilter(filter = filters[0].copy(state = Query.FilterState.SELECTED))
-        Truth.assertThat(useCase.selectedFilters).isEmpty()
+        Truth.assertThat(useCase.userSelectedFilters).isEmpty()
     }
 
     @Test
@@ -307,6 +307,6 @@ class FiltrableProductListUseCaseTest {
         useCase.toggleFilter(filter2)
         useCase.toggleFilter(filter3)
         useCase.resetFilterAndSort()
-        Truth.assertThat(useCase.selectedFilters).isEmpty()
+        Truth.assertThat(useCase.userSelectedFilters).isEmpty()
     }
 }

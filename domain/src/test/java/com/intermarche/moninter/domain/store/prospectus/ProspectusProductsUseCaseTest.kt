@@ -86,6 +86,7 @@ class ProspectusProductsUseCaseTest {
         )
     }
 
+    @Suppress("LongMethod")
     @Test
     fun should_filter_update_products_and_filters() {
         // Given
@@ -94,14 +95,32 @@ class ProspectusProductsUseCaseTest {
         val filter1 = searchData.filter11.copy(
             name = "Monique Ranou",
             type = Query.Filter.Type.BRAND,
-            state = Query.FilterState.SELECTED
         )
         val filter2 = searchData.filter11.copy(
             id = "1",
             type = Query.Filter.Type.UNIVERSE,
-            state = Query.FilterState.SELECTED
         )
-        useCase.filters = listOf(filter1, filter2)
+        useCase.filters = listOf(filter1.copy(state = Query.FilterState.ENABLED), filter2)
+
+        useCase.toggleFilter(filter = filter1)
+        useCase.toggleFilter(filter = filter2)
+
+        given(
+            prospectusRepository.getProspectusProductsAndFilters(
+                prospectusId = prospectusId,
+                storeId = storeId,
+                universes = emptyList(),
+                brands = listOf("Monique Ranou"),
+                forceLoad = true
+            )
+        ).willReturn(
+            Single.just(
+                ProspectusProducts(
+                    products = Data.prospectusProducts.products,
+                    filters = listOf(filter1, filter2)
+                )
+            )
+        )
 
         given(
             prospectusRepository.getProspectusProductsAndFilters(

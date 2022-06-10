@@ -55,7 +55,7 @@ class LocationPermissionDelegate(
             message = hostActivity.getString(R.string.store_locator_permission_rationale_message),
             actionLabel = actionLabel,
             duration = Snackbar.LENGTH_LONG,
-            snackbarType = SnackbarType.ERROR,
+            snackbarType = SnackbarType.NORMAL,
             action = {
                 positiveAction()
             }

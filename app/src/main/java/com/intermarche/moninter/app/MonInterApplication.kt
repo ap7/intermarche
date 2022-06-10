@@ -44,6 +44,7 @@ import com.intermarche.moninter.featureflipping.FEATURE_FLIPPING_KEY
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.tools.ABTest
+import com.intermarche.moninter.tools.NetworkStateMonitor
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
@@ -125,11 +126,10 @@ class MonInterApplication : BuildTypeApplication() {
     val purposes = enumValues<Purposes>()
 
     private val tokenReceiver = ITMTokenReceiver()
-
     override fun onCreate() {
         super.onCreate()
         MonInterApplication.resources = resources
-
+        NetworkStateMonitor.init(this)
         registerActivityLifecycleCallbacks(lifecycleInterceptor)
         initBatch()
         WordingServiceImp.init(injector)

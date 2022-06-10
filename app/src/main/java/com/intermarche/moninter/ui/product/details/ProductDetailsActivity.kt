@@ -5,6 +5,7 @@ import android.app.ActivityOptions
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.transition.Transition
 import android.view.MenuItem
 import android.view.View
 import android.view.View.VISIBLE
@@ -156,6 +157,7 @@ class ProductDetailsActivity :
     private var customOffer: CustomOffer? = null
     private var sendTag = false
     override val bindings by bind<ProductDetailsActivityBinding>(R.id.product_details_activity)
+    private var transition: Transition? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         this.window.applyDefaultTransitions()
@@ -186,12 +188,14 @@ class ProductDetailsActivity :
         }
         product = intent.getParcelableExtra(EXTRA_PRODUCT) ?: return finish()
         contentSquareScreenName = product.getScoreInnit()?.let {
-            if (product.getScoreInnitType() == STANDARD) INNIT_PRODUCT_DETAILS_SCREEN_NAME else INNIT_PRODUCT_DETAILS_CUSTOM_SCORE_SCREEN_NAME
+            if (product.getScoreInnitType() == STANDARD)
+                INNIT_PRODUCT_DETAILS_SCREEN_NAME else
+                INNIT_PRODUCT_DETAILS_CUSTOM_SCORE_SCREEN_NAME
         }
             ?: if (product.isMarketPlace) MKP_PRODUCT_DETAILS_SCREEN_NAME else ITM_PRODUCT_DETAILS_SCREEN_NAME
         tagContext.updatePageBrand(product.brand)
         val openedFrom: OpenedFrom? = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom?
-        val transition = window.sharedElementEnterTransition
+        transition = window.sharedElementEnterTransition
 
         viewModel = getViewModel {
             productDetailsViewModelFactory.supply(
@@ -208,7 +212,7 @@ class ProductDetailsActivity :
         if (openedFrom?.hasTransition != true) {
             viewModel.initViewModel()
         } else {
-            transition.addListener(viewModel)
+            transition?.addListener(viewModel)
         }
         bindings.model = viewModel
         when (openedFrom) {
@@ -223,6 +227,9 @@ class ProductDetailsActivity :
                 })
             }
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
+        }
+        viewModel.onTransitionEnd.observe(this) {
+            removeListenerTransition()
         }
     }
 
@@ -246,6 +253,18 @@ class ProductDetailsActivity :
     override fun onPause() {
         super.onPause()
         dialog?.dismiss()
+    }
+
+    override fun onDestroy() {
+        removeListenerTransition()
+        super.onDestroy()
+    }
+
+    private fun removeListenerTransition() {
+        if (transition != null) {
+            transition?.removeListener(viewModel)
+            transition = null
+        }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

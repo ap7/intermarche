@@ -6,6 +6,7 @@ import android.net.Network
 import android.net.NetworkRequest
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoSource
+import com.intermarche.moninter.tools.isNetworkAvailable
 import io.reactivex.ObservableEmitter
 
 class AndroidNetworkInfoSource(private val connectivityManager: ConnectivityManager) :
@@ -24,6 +25,6 @@ class AndroidNetworkInfoSource(private val connectivityManager: ConnectivityMana
     }
 
     private fun getNetworkInfo(): NetworkInfo {
-        return NetworkInfo(connectivityManager.activeNetworkInfo?.isConnected ?: false)
+        return NetworkInfo(connectivityManager.isNetworkAvailable())
     }
 }

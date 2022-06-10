@@ -246,8 +246,12 @@ open class ProductDetailsViewModel(
     val importantPictoViewModel: ImportantPictoViewModel? =
         product.chooseImportantPictoAsViewModel()
 
+    private val _onTransitionEnd: MutableLiveData<Unit> = MutableLiveData()
+    val onTransitionEnd = _onTransitionEnd
+
     override fun onTransitionEnd(transition: android.transition.Transition?) {
         initViewModel()
+        _onTransitionEnd.value = Unit
     }
 
     override fun onTransitionResume(transition: android.transition.Transition?) {

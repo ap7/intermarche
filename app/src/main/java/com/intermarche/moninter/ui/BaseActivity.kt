@@ -36,6 +36,8 @@ import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle.State.RESUMED
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.google.android.gms.safetynet.SafetyNet
 import com.google.android.material.snackbar.Snackbar
@@ -66,6 +68,7 @@ import com.intermarche.moninter.system.UriToIntentMapper
 import com.intermarche.moninter.system.UriToIntentMapperFactory
 import com.intermarche.moninter.system.UsabillaKeysUtils
 import com.intermarche.moninter.system.createIntent
+import com.intermarche.moninter.tools.NetworkStateMonitor
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.tools.wording.WordingServiceImp
@@ -87,7 +90,6 @@ import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.usabilla.UsabillaCta
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.welcome.WelcomeActivity
-import com.intermarche.moninter.ui.widget.NetworkBaseActivity
 import com.intermarche.moninter.utils.HighlightUtils
 import com.intermarche.moninter.utils.RxErrorHandlerManager
 import com.intermarche.moninter.utils.checkIsUrl
@@ -111,14 +113,16 @@ import io.reactivex.rxkotlin.subscribeBy
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
 import kotlin.math.abs
+import kotlinx.coroutines.launch
 import net.openid.appauth.browser.BrowserSelector
 import timber.log.Timber
 
+@Suppress("LargeClass", "TooManyFunctions")
 abstract class BaseActivity(
     private val layoutId: Int = 0,
     val needReWording: Boolean = true,
     val remoteConfigFetchEnabled: Boolean = false
-) : NetworkBaseActivity() {
+) : BuildTypeActivity() {
     @Inject
     lateinit var appVersionManager: AppVersionManager
 
@@ -165,6 +169,7 @@ abstract class BaseActivity(
     var dialogLoyaltyCanceled: AlertDialog? = null
 
     val baseCompositeDisposable = CompositeDisposable()
+    val checkVersionCompositeDisposable = CompositeDisposable()
     val uriToIntentMapper by lazy<UriToIntentMapper> {
         uriToIntentMapperFactory.supply(this, true)
     }
@@ -294,6 +299,14 @@ abstract class BaseActivity(
     @Suppress("ComplexCondition")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        lifecycleScope.launch {
+            repeatOnLifecycle(RESUMED) {
+                NetworkStateMonitor.onNetworkResumedFlow.collect {
+                    Timber.e("checkVersionApp")
+                    checkVersionApp()
+                }
+            }
+        }
         sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
         if (shouldLockOrientation()) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         if (layoutId > 0) setContentView(layoutId)
@@ -308,7 +321,7 @@ abstract class BaseActivity(
     }
 
     private fun manageOnAddToCartAdditionalEvents() {
-        OnAddToCartAdditionalEventHandler.addToCartEvents.observe(this, {
+        OnAddToCartAdditionalEventHandler.addToCartEvents.observe(this) {
             when (it) {
                 is PushUserToConnect -> displaySnackbar(string.alert_to_connect_add_to_cart)
                 is PushUserToCompleteAccount -> {
@@ -332,15 +345,16 @@ abstract class BaseActivity(
                     }
                 }
             }
-        })
+        }
     }
 
-    override fun onNetworkResumed() {
+    private fun checkVersionApp() {
         if (
             !wasBlockedStatusDialogDisplayed &&
             FeatureFlippingConfig.isAppVersionStatusCheckEnabled()
         ) {
-            baseCompositeDisposable += appVersionStatusManager.checkAppVersionStatus()
+            checkVersionCompositeDisposable.clear()
+            checkVersionCompositeDisposable += appVersionStatusManager.checkAppVersionStatus()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
@@ -525,6 +539,7 @@ abstract class BaseActivity(
             SensorManager.SENSOR_DELAY_NORMAL
         )
         super.onResume()
+        checkVersionApp()
         sendScreenTag()
         LocalBroadcastManager.getInstance(this).registerReceiver(
             ratingBroadcastReceiver,
@@ -588,6 +603,7 @@ abstract class BaseActivity(
     override fun onStop() {
         super.onStop()
         baseCompositeDisposable.clear()
+        checkVersionCompositeDisposable.clear()
 
         LocalBroadcastManager.getInstance(this).unregisterReceiver(usabillaReceiverClosePassive)
         LocalBroadcastManager.getInstance(this).unregisterReceiver(usabillaReceiverCloseCampaign)

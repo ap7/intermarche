@@ -5,7 +5,9 @@ import android.graphics.Typeface
 import android.text.Spannable
 import android.text.SpannableStringBuilder
 import android.text.style.StyleSpan
+import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
+import androidx.compose.ui.graphics.Color
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.resources
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
@@ -14,10 +16,14 @@ import com.intermarche.moninter.domain.cart.ShippingTypeEnum.EXP
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum.PDOM
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum.RETPDV
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum.STD
+import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.store.distance
+import com.intermarche.moninter.utils.DistanceFormatter
 import com.intermarche.moninter.utils.TimeFormatter
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.capitalize
@@ -26,6 +32,7 @@ import com.intermarche.moninter.utils.getLabel
 import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.toEpochMilli
 import com.intermarche.moninter.utils.uiFormat
+import java.util.Locale
 import kotlin.math.abs
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.Instant
@@ -230,7 +237,8 @@ private fun Store.nextOpenTimeSlot(currentTime: LocalDateTime): Pair<TimeSlot?, 
                     Store.OpeningDay(opening.dayOfWeek, exceptionalOpening.slots as List<TimeSlot>)
                 wordingResult = if (currentTime.plusDays(1)
                     .toLocalDate() == opening
-                ) resources.getString(R.string.tomorrow).lowercase() else nextOpeningDay.dayOfWeek.getLabel()
+                ) resources.getString(R.string.tomorrow)
+                    .lowercase() else nextOpeningDay.dayOfWeek.getLabel()
                 nextOpeningDay.slots.minByOrNull { it.from.toSecondOfDay() }
                     ?.let { nextTimeSlotResult = it }
             }
@@ -268,6 +276,54 @@ fun Store.computeOpenTillMessage(context: Context, now: Long, withFont: Boolean 
         )
         StoreState.UNDEFINED -> context.getString(R.string.home_next_timeslot_error_message)
     }
+}
+
+fun Store.computeOpenTillMessage(context: Context): StoreOpenTillMessageUi? {
+
+    val state = computeState(System.currentTimeMillis())
+
+    return when (state.first) {
+        StoreState.OPEN -> StoreOpenTillMessageUi(
+            StoreOpenTillMessageUi.StoreState.OPEN,
+            context.getString(
+                R.string.store_locator_list_item_store_state_till,
+                TimeFormatter.format(timeSlotCloseDate(state.second))
+            )
+        )
+        StoreState.CLOSED_WILL_OPEN_SAME_DAY -> StoreOpenTillMessageUi(
+            StoreOpenTillMessageUi.StoreState.ClOSED,
+            context.getString(
+                R.string.store_locator_list_item_store_state_will_open,
+                TimeFormatter.format(timeSlotCloseDate(state.second))
+            )
+        )
+        StoreState.CLOSED_WILL_OPEN_NEXT_DAYS -> StoreOpenTillMessageUi(
+            StoreOpenTillMessageUi.StoreState.ClOSED,
+            context.getString(
+                R.string.store_locator_list_item_store_state_will_open_next_date,
+                state.third,
+                TimeFormatter.format(
+                    timeSlotOpenDate(state.second)
+                )
+            )
+        )
+        StoreState.UNDEFINED -> null
+    }
+}
+
+data class StoreOpenTillMessageUi(
+    val state: StoreState,
+    val hourMessage: String
+) {
+    enum class StoreState(val state: Int, @ColorRes val colorRes: Color) {
+        ClOSED(R.string.store_locator_list_item_store_closed, ItmColors.orange500),
+        OPEN(R.string.store_locator_list_item_store_opened, ItmColors.green500)
+    }
+}
+
+fun Store.getDistanceToStore(locale: Locale, position: LatLon): String {
+    val distance = address.latLon.distance(position)
+    return DistanceFormatter.formatDistanceInKm(locale, distance)
 }
 
 fun Store.computeState(now: Long): Triple<StoreState, TimeSlot, String> {
@@ -395,7 +451,8 @@ fun Store.DateSlot.getLabel(forceShowYear: Boolean = false): String {
     return "$fromLabel ${
     this.getLabelFrom(showMonthForFromDate, false).lowercase()
     } ${resources.getString(R.string.to2)} ${
-    this.getLabelTo(true, forceShowYear).lowercase()}".replace("\\s+".toRegex(), " ")
+    this.getLabelTo(true, forceShowYear).lowercase()
+    }".replace("\\s+".toRegex(), " ")
 }
 
 fun Store.getExceptionalOpenings() = this.nextExceptionalDates()

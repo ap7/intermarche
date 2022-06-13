@@ -16,13 +16,14 @@ interface StoreApi {
 
     @GET("pdvs/v4/pdvs/zone")
     fun search(
-        @Query("nw_lat") latNW: Double,
-        @Query("nw_lon") lonNW: Double,
-        @Query("se_lat") latSE: Double,
-        @Query("se_lon") lonSE: Double,
-        @Query("min") minResult: Int,
-        @Query("lat") lat: Double,
-        @Query("lon") long: Double
+        @Query("nw_lat") latNW: Double?,
+        @Query("nw_lon") lonNW: Double?,
+        @Query("se_lat") latSE: Double?,
+        @Query("se_lon") lonSE: Double?,
+        @Query("min") minResult: Int?,
+        @Query("lat") lat: Double?,
+        @Query("lon") long: Double?,
+        @Query("r") radius: Int?
     ): Single<Response<StoresSearchResponseJson>>
 
     @GET("pdvs/v3/pdvs/{idStore}")

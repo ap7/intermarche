@@ -30,13 +30,14 @@ class NetworkStoreRepository(
 
     override fun searchStores(query: StoreRepository.Query): Single<List<Store>> {
         return storeApi.search(
-            query.zone.northEast.latitude,
-            query.zone.southWest.longitude,
-            query.zone.southWest.latitude,
-            query.zone.northEast.longitude,
+            query.zone?.northEast?.latitude,
+            query.zone?.southWest?.longitude,
+            query.zone?.southWest?.latitude,
+            query.zone?.northEast?.longitude,
             query.minResult,
-            query.latLon.latitude,
-            query.latLon.longitude
+            query.latLon?.latitude,
+            query.latLon?.longitude,
+            query.radius
         ).map { response ->
             response.body()?.let { it.results.map { it.toStore() } } ?: listOf()
         }

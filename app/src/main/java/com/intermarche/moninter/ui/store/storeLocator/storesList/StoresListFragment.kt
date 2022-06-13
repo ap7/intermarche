@@ -1,0 +1,96 @@
+package com.intermarche.moninter.ui.store.storeLocator.storesList
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.compose.ui.platform.ComposeView
+import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
+import androidx.navigation.fragment.navArgs
+import com.intermarche.moninter.ui.BaseFragment
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.store.details.StoreDetailActivity
+import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegate
+import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegateImpl
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityV2
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorSearchResultViewModel
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorSearchResultViewModelProvider
+import com.intermarche.moninter.ui.store.storeLocator.StoreSearchDelegateFactory
+import com.intermarche.moninter.ui.utils.navigateBackWithNavControllerOrCloseHostActivity
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import javax.inject.Inject
+
+class StoresListFragment : BaseFragment() {
+
+    private val args by navArgs<StoresListFragmentArgs>()
+
+    @Inject
+    lateinit var searchDelegateFactory: StoreSearchDelegateFactory
+    private val searchDelegate: SearchStoreDelegate by activityViewModels<SearchStoreDelegateImpl> {
+        searchDelegateFactory
+    }
+
+    @Inject
+    lateinit var viewModelFactoryProvider: StoreLocatorSearchResultViewModelProvider
+    private val viewModel: StoreLocatorSearchResultViewModel by viewModels {
+        viewModelFactoryProvider.create(searchDelegate)
+    }
+
+    private val storesListActionListener: (StoresListUiActions) -> Unit = {
+        val storeType = args.storeType
+        when (it) {
+            is StoresListUiActions.OpenStoreDetails -> {
+                goTo(
+                    StoreDetailActivity.createIntent(
+                        requireContext(), it.store,
+                        storeType
+                    )
+                )
+            }
+            is StoresListUiActions.ChooseStore -> {
+                (requireActivity() as StoreLocatorActivityV2).saveChosenStore(it.store, false)
+            }
+            is StoresListUiActions.RetryCall -> {
+                when (val error = it.errorType) {
+                    is ErrorType.StoresSearchApiError -> searchDelegate.searchStores(
+                        error.position
+                    )
+                    is ErrorType.ReverseAddressApiError -> searchDelegate.reverseAddress(
+                        error.query
+                    )
+                }
+            }
+        }
+    }
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        injector.appComponent().inject(this)
+        return ComposeView(requireContext()).apply {
+            setContent {
+                MonInterTheme {
+                    StoresListScreenCompose(
+                        storeListSearchResultState = viewModel.storesListUIState,
+                        currentSearchState = searchDelegate.currentUserSearch(),
+                        storesListActions = storesListActionListener,
+                        onBackPressed = { navigateBackWithNavControllerOrCloseHostActivity() },
+                        onSearchPressed = {
+                            findNavController()
+                                .navigate(
+                                    StoresListFragmentDirections.goToAddressSearch(
+                                        args.storeType
+                                    )
+                                )
+                        }
+                    )
+                }
+            }
+        }
+    }
+}

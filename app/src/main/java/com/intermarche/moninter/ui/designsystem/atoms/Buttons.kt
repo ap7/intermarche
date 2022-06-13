@@ -12,6 +12,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.utils.AutoSizeText
 import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 import com.intermarche.moninter.ui.designsystem.utils.toContentDescription
 
@@ -22,7 +23,8 @@ fun PrimaryButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     contentDesc: String = toContentDescription(label = label),
-    isLoading: Boolean = false
+    isLoading: Boolean = false,
+    withAutoSizeText: Boolean = false
 ) {
     Button(
         onClick = onClick ?: {},
@@ -37,7 +39,12 @@ fun PrimaryButton(
                 strokeWidth = 2.dp
             )
         } else {
-            Text(
+            if (withAutoSizeText) {
+                AutoSizeText(
+                    toAnnotatedString(label),
+                    modifier = Modifier.semantics { contentDescription = contentDesc }
+                )
+            } else Text(
                 toAnnotatedString(label),
                 modifier = Modifier.semantics { contentDescription = contentDesc }
             )

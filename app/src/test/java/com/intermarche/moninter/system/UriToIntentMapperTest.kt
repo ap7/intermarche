@@ -298,7 +298,7 @@ internal class UriToIntentMapperTest {
             argThat {
                 it.component?.className == StoreDetailActivity::class.java.canonicalName &&
                     it.extras?.get("EXTRA_STORE") == storeStatusPresent.store &&
-                    it.extras?.get("EXTRA_STORE_TYPE") == StoreType.DRIVE.value
+                    it.extras?.get("storeType") == StoreType.DRIVE.value
             }
         )
     }

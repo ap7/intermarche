@@ -1,31 +1,114 @@
 package com.intermarche.moninter.ui.store.storeLocator
 
 import android.os.Bundle
+import androidx.activity.viewModels
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.NavHostFragment
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.store.PrivateStoreException
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant
+import com.intermarche.moninter.ui.loadingDialog
+import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.store.SaveStoreITMCartNotEmptyException
+import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant.EXTRA_STORE_TYPE
 import com.intermarche.moninter.ui.store.data.StoreType
+import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordDialogFragment
+import com.intermarche.moninter.ui.store.storeLocator.storesList.SaveStoreState
+import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.injector
+import javax.inject.Inject
+import kotlinx.coroutines.DelicateCoroutinesApi
+import kotlinx.coroutines.launch
+import timber.log.Timber
 
-class StoreLocatorActivityV2 : BaseActivity(R.layout.activity_store_locator_v2) {
-
+class StoreLocatorActivityV2 :
+    BaseActivity(layoutId = R.layout.store_locator_flow_activity),
+    PrivateStorePasswordDialogFragment.Callbacks {
     lateinit var storeType: StoreType
 
+    @Inject
+    lateinit var searchDelegateFactory: StoreSearchDelegateFactory
+    private val searchDelegate: SearchStoreDelegate by viewModels<SearchStoreDelegateImpl> {
+        searchDelegateFactory
+    }
+
     private val navHostFragment: NavHostFragment by lazy {
-        supportFragmentManager.findFragmentById(R.id.navHostFragment) as NavHostFragment
+        supportFragmentManager.findFragmentById(R.id.store_locator_fragment_container)
+            as NavHostFragment
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        storeType = StoreType.fromInt(
-            intent.getIntExtra(
-                StoreLocatorNavConstant.EXTRA_STORE_TYPE,
-                StoreType.DRIVE.value
-            )
-        ) ?: StoreType.DRIVE
+        storeType = intent.getSerializableExtra(EXTRA_STORE_TYPE) as StoreType
         navHostFragment.navController
             .setGraph(R.navigation.store_locator_nav_graph, intent.extras)
+    }
+
+    @OptIn(DelicateCoroutinesApi::class)
+    fun saveChosenStore(store: Store, force: Boolean) {
+        lifecycleScope.launch {
+            val loader = loadingDialog()
+            searchDelegate.saveStore(store, storeType, force)
+                .collect { state ->
+                    when (state) {
+                        is SaveStoreState.Error -> {
+                            loader.dismiss()
+                            manageSaveStoreError(state.store, state.throwable)
+                        }
+                        SaveStoreState.Loading -> {
+                            loader.show()
+                        }
+                        SaveStoreState.Success -> {
+                            reloadDataLayer()
+                            loader.dismiss()
+                            finish()
+                        }
+                    }
+                }
+        }
+    }
+
+    private fun manageSaveStoreError(store: Store, throwable: Throwable) {
+        when (throwable) {
+            is SaveStoreITMCartNotEmptyException -> {
+                showAlertDialog {
+                    setTitle(getString(R.string.change_store_dialog_title))
+                    setMessage(getString(R.string.change_store_dialog_mesage))
+                    setNegativeButton(getString(R.string.change_store_dialog_stay)) { _, i ->
+                    }
+                    setPositiveButton(getString(R.string.change_store_dialog_change)) { _, _ ->
+                        saveChosenStore(
+                            store,
+                            true
+                        )
+                    }
+                }
+            }
+            is PrivateStoreException -> PrivateStorePasswordDialogFragment.newInstance(store)
+                .show(supportFragmentManager, "TAG_REQUEST_PASSWORD")
+
+            else -> {
+                Timber.e("Store failed to update: $throwable")
+                showAlertDialog {
+                    setTitle(getString(R.string.error_ws))
+                    setMessage(
+                        throwable.toCommonErrorString(
+                            resources = resources,
+                            isWriteOperation = true
+                        )
+                    )
+                    setPositiveButton(getString(R.string.ok)) { dialogInterface, _ ->
+                        dialogInterface.dismiss()
+                    }
+                }
+            }
+        }
+    }
+
+    override fun onStoreSaved(store: Store) {
+        reloadDataLayer()
+        finish()
     }
 }

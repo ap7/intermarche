@@ -1,0 +1,94 @@
+package com.intermarche.moninter.ui.store.storeLocator.storesList
+
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import com.intermarche.moninter.R
+import com.intermarche.moninter.core.StoreOpenTillMessageUi
+import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.eCommerceIsAvailable
+import com.intermarche.moninter.domain.store.isPhysical
+import com.intermarche.moninter.ui.store.storeLocator.address.search.model.StoreLocatorQuery
+
+data class UiStore(
+    val store: Store,
+    val addressUi: String,
+    val storeTypeUi: StoreTypeUi,
+    val openingHour: StoreOpenTillMessageUi? = null,
+    val distance: String? = null,
+    val servicesList: List<StoreServiceUi>,
+)
+
+sealed class StoresResultListState {
+    object Init : StoresResultListState()
+    object Loading : StoresResultListState()
+    data class Error(
+        val errorType: ErrorType
+    ) : StoresResultListState()
+
+    data class Success(
+        val storesList: List<Store>,
+        val centerPosition: LatLon
+    ) : StoresResultListState()
+}
+
+sealed class SaveStoreState {
+    object Loading : SaveStoreState()
+    object Success : SaveStoreState()
+    data class Error(val store: Store, val throwable: Throwable) : SaveStoreState()
+}
+
+sealed class ErrorType(open val throwable: Throwable) {
+    data class StoresSearchApiError(override val throwable: Throwable, val position: LatLon) :
+        ErrorType(throwable)
+
+    data class ReverseAddressApiError(
+        override val throwable: Throwable,
+        val query: StoreLocatorQuery
+    ) : ErrorType(throwable)
+}
+
+data class StoresListUiState(
+    val position: LatLon? = null,
+    val storesList: List<UiStore> = emptyList(),
+    val error: ErrorType? = null,
+    val isLoading: Boolean = false,
+)
+
+sealed class StoresListUiActions {
+    data class ChooseStore(val store: Store) : StoresListUiActions()
+    data class OpenStoreDetails(val store: Store) : StoresListUiActions()
+    data class RetryCall(val errorType: ErrorType) : StoresListUiActions()
+}
+
+fun Store.getStoreTypeUI(): StoreTypeUi {
+    return if (isPrivate) StoreTypeUi.PRIVATE
+    else if (isPhysical() && !eCommerceIsAvailable()) {
+        StoreTypeUi.IN_STORE_ONLY
+    } else if (isEcommerceOnly) {
+        StoreTypeUi.ECOMMERCE_ONLY
+    } else {
+        StoreTypeUi.OTHER
+    }
+}
+
+enum class StoreTypeUi(@StringRes val valueRes: Int? = null) {
+    PRIVATE(R.string.store_locator_list_item_store_state_label_private),
+    ECOMMERCE_ONLY(R.string.store_locator_ecommerce_only),
+    IN_STORE_ONLY(R.string.store_locator_ecommerce_not_available),
+    OTHER
+}
+
+enum class StoreServiceUi(@StringRes val text: Int, @DrawableRes val image: Int) {
+    DRIVE(R.string.store_locator_list_item_access_mode_drive, R.drawable.ic_drive),
+    DRIVE24(R.string.store_locator_list_item_access_mode_drive24, R.drawable.ic_drive_24),
+    PICKUP(R.string.store_locator_list_item_access_mode_pickup, R.drawable.ic_drive_pieton),
+    SHIPPING(R.string.store_locator_list_item_access_mode_shipping, R.drawable.ic_mode_de_livraison)
+}
+
+fun Store.AccessMode.toStoreServiceUi() = when (this) {
+    Store.AccessMode.DRIVE -> StoreServiceUi.DRIVE
+    Store.AccessMode.DRIVE24 -> StoreServiceUi.DRIVE24
+    Store.AccessMode.PICKUP -> StoreServiceUi.PICKUP
+    Store.AccessMode.SHIPPING -> StoreServiceUi.SHIPPING
+}

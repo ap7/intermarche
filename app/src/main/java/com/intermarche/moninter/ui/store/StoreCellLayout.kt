@@ -13,6 +13,7 @@ import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
+import com.intermarche.moninter.domain.store.formatPdvAddress
 import com.intermarche.moninter.domain.store.isPhysical
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.store.StoreCellLayout.Companion.ALPHA_ACCESS_MODE
@@ -73,9 +74,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) :
                 context.getString(R.string.store_locator_cell_detail, model.storeDetail, it)
             }
         }
-        val pdvAdress =
-            model.store.address.address + " " + model.store.address.postCode + " " + model.store.address.townLabel
-        storeAdress.wording = pdvAdress
+        storeAdress.wording = model.store.formatPdvAddress()
 
         setOnClickListener { onStoreClickListener?.onStoreClick(model) }
         if (!model.isUserStore) {

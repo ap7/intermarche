@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.store.data.StoreType
 import io.reactivex.Completable
@@ -50,6 +51,7 @@ class ChangeStoreManagerImp(
                         store = it
                     )
                 }
+                .subscribeOn(ItmSchedulers.io())
                 .subscribe({
                     Timber.e("Entry deleted")
                 }, {

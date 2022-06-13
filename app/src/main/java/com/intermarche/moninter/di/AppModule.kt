@@ -121,6 +121,7 @@ import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesUseCase
 import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
+import com.intermarche.moninter.domain.store.SearchStoresUseCase
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProductsUseCase
@@ -245,6 +246,8 @@ import com.intermarche.moninter.ui.stickers.ShareStickersViewModelFactoryBuilder
 import com.intermarche.moninter.ui.stickers.StickersViewModelFactoryBuilder
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
+import com.intermarche.moninter.ui.store.ChangeStoreManager
+import com.intermarche.moninter.ui.store.ChangeStoreManagerImp
 import com.intermarche.moninter.ui.store.GooglePlaceSearch
 import com.intermarche.moninter.ui.store.LocationProvider
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsViewModel
@@ -254,6 +257,8 @@ import com.intermarche.moninter.ui.store.shop.ProductListViewModelShopFactory
 import com.intermarche.moninter.ui.store.shop.ShopViewModel
 import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogViewModelFactory
 import com.intermarche.moninter.ui.store.storeLocator.StoreSearchDelegateFactory
+import com.intermarche.moninter.ui.store.storeLocator.storesList.StoreUiMapper
+import com.intermarche.moninter.ui.store.storeLocator.storesList.StoreUiMapperImp
 import com.intermarche.moninter.ui.substitution.SubstitutionViewModelFactory
 import com.intermarche.moninter.ui.tagdebug.TagDebugDetailViewModelFactory
 import com.intermarche.moninter.ui.tagdebug.TagDebugViewModelFactory
@@ -1952,6 +1957,34 @@ class AppModule(private val application: Application) {
         )
 
     @Provides
-    fun provideStoreSearchDelegateFactory(geoLocationUsesCase: GeoLocationUsesCase) =
-        StoreSearchDelegateFactory(geoLocationUsesCase)
+    fun provideStoreSearchDelegateFactory(
+        geoLocationUsesCase: GeoLocationUsesCase,
+        searchStoresUseCase: SearchStoresUseCase,
+        changeStoreManager: ChangeStoreManager
+    ) =
+        StoreSearchDelegateFactory(
+            geoLocationUsesCase,
+            searchStoresUseCase,
+            changeStoreManager
+        )
+
+    @Provides
+    fun provideStoreUiMapper(context: Context): StoreUiMapper = StoreUiMapperImp(context)
+
+    @Provides
+    fun provideChangeStoreManager(
+        userProfile: UserProfile,
+        storesManager: UserStoresManager,
+        shoppingCart: ShoppingCart,
+        saveUserLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor,
+        saveUserDriveStoreInteractor: SaveUserDriveStoreInteractor,
+        usualProductsRepository: ProductSearchRepository
+    ): ChangeStoreManager = ChangeStoreManagerImp(
+        userProfile = userProfile,
+        storesManager = storesManager,
+        shoppingCart = shoppingCart,
+        saveUserLoyaltyStoreInteractor = saveUserLoyaltyStoreInteractor,
+        saveUserDriveStoreInteractor = saveUserDriveStoreInteractor,
+        usualProductsRepository = usualProductsRepository
+    )
 }

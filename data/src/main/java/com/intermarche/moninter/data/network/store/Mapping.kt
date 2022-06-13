@@ -37,7 +37,7 @@ internal fun StoreJson.toStore(): Store {
         id = pos,
         storeCode = storeCode,
         tradeNameLabel = tradeNameLabel.firstWord().lowercase().capitalize(),
-        modelLabel = modelLabel?.firstWord()?.lowercase()?.capitalize() ?: "",
+        modelLabel = mapModelLabel(eCommerce?.isSatellite, modelLabel),
         address = this.extractAddress(),
         contact = contacts?.toContact(),
         services = eCommerce?.services?.map { it.toService() } ?: emptyList(),
@@ -55,9 +55,14 @@ internal fun StoreJson.toStore(): Store {
             )
         },
         exceptionalDates = exceptionalDates,
-        storeNewsList = mapStoreNews(eCommerce?.configurationStoreJson?.storeNewsJsons)
+        storeNewsList = mapStoreNews(eCommerce?.configurationStoreJson?.storeNewsJsons),
+        isSatellite = eCommerce?.isSatellite ?: false
     )
 }
+
+private fun mapModelLabel(isSatellite: Boolean?, modelLabel: String?) = if (isSatellite == true)
+    modelLabel?.lowercase()?.capitalize() ?: ""
+else modelLabel?.firstWord()?.lowercase()?.capitalize() ?: ""
 
 fun StoreAutocompleteJson.toStoreAutocomplete(): StoreAutocomplete {
     return StoreAutocomplete(

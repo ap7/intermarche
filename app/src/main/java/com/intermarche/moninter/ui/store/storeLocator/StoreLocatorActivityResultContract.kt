@@ -17,7 +17,7 @@ class StoreLocatorActivityResultContract : ActivityResultContract<StoreType, Sto
     override fun createIntent(context: Context, input: StoreType): Intent {
         return if (FeatureFlippingConfig.isStoreLocatorEnabled()) {
             context.intentFor<StoreLocatorActivityV2>().apply {
-                putExtra(EXTRA_STORE_TYPE, input.value)
+                putExtra(EXTRA_STORE_TYPE, input)
             }
         } else {
             context.intentFor<StoreLocatorActivity>().apply {

@@ -14,13 +14,14 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
+import androidx.navigation.fragment.navArgs
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorSearchAddressFragmentDirections.Companion.goToSearchResult
 import com.intermarche.moninter.ui.store.storeLocator.address.search.StoreLocatorSearchAddressScreenCompose
 import com.intermarche.moninter.ui.store.storeLocator.address.search.model.StoreLocatorQuery
+import com.intermarche.moninter.ui.store.storeLocator.storesList.StoresListFragmentArgs
 import com.intermarche.moninter.ui.utils.navigateBackWithNavControllerOrCloseHostActivity
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
@@ -30,6 +31,8 @@ class StoreLocatorSearchAddressFragment : BaseFragment() {
     companion object {
         fun newInstance() = StoreLocatorSearchAddressFragment()
     }
+
+    private val args by navArgs<StoresListFragmentArgs>()
 
     @Inject
     lateinit var searchDelegateFactory: StoreSearchDelegateFactory
@@ -104,6 +107,9 @@ class StoreLocatorSearchAddressFragment : BaseFragment() {
 
     private fun saveQueryAndGoToSearchResult(query: StoreLocatorQuery) {
         viewModel.enqueueUserSearchQuery(query)
-        findNavController().navigate(goToSearchResult())
+        findNavController().navigate(
+            StoreLocatorSearchAddressFragmentDirections
+                .goToSearchResult(args.storeType)
+        )
     }
 }

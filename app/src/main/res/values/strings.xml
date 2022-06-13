@@ -2904,5 +2904,22 @@ déjà associé à mon compte</string>
     <string name="add_to_cart_account_completion_title">Avant de continuer</string>
     <string name="add_to_cart_account_completion_message">Il semblerait que vos informations personnelles ne soient pas complètes. Prenez le temps de les vérifier et mettez-les à jour si nécessaire.</string>
     <string name="add_to_cart_account_completion_positive_CTA">Vérifier mes informations</string>
+
+    <!-- New Store locator -->
+    <string name="store_locator_list_item_distance_unit">km</string>
+    <string name="store_locator_list_item_store_opened">Ouvert</string>
+    <string name="store_locator_list_item_store_closed">Fermé</string>
+    <string name="store_locator_list_item_store_state_till">jusqu\'à %s</string>
+    <string name="store_locator_list_item_store_state_will_open">Ouvre à %s</string>
+    <string name="store_locator_list_item_store_state_will_open_next_date">Ouvre %s à %s</string>
+    <string name="store_locator_list_item_store_state_label_private">Magasin à accès restreint</string>
+    <string name="store_locator_list_item_access_mode_drive">Drive</string>
+    <string name="store_locator_list_item_access_mode_drive24">Drive\n24/24</string>
+    <string name="store_locator_list_item_access_mode_pickup">Drive\nPiéton</string>
+    <string name="store_locator_list_item_access_mode_shipping">Livraison</string>
+    <string name="store_locator_list_item_secondary_button_text">Plus d\'informations</string>
+    <string name="store_locator_list_item_primary_button_text">Choisir ce magasin</string>
+    <string name="store_locator_list_item_primary_button_text_private_store">Saisir le code d\'accès</string>
+    <string name="store_locator_flow_title">Changer de magasin</string>
 </resources>
 

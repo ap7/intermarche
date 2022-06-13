@@ -13,9 +13,15 @@ interface StoreRepository {
         storeId: String,
         forceLoad: Boolean = false
     ): Result<List<NextTimeSlot>>
+
     fun storeTimeSlots(storeId: String): Single<DeliveryMethods>
     fun getStoresIdDelivered(city: String, zipCode: String): Single<List<String>>
     fun getStoresHistoryForUser(): Single<List<Store>>
 
-    data class Query(val latLon: LatLon, val minResult: Int, val zone: LatLonBounds)
+    data class Query(
+        val latLon: LatLon? = null,
+        val minResult: Int? = null,
+        val zone: LatLonBounds? = null,
+        val radius: Int? = null
+    )
 }

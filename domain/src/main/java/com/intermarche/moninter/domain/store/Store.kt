@@ -23,7 +23,8 @@ data class Store(
     val isPrivate: Boolean = false,
     val isEcommerceOnly: Boolean = false,
     val geoIdentity: GeoIdentity? = null,
-    var storeNewsList: List<StoreNews>? = emptyList()
+    var storeNewsList: List<StoreNews>? = emptyList(),
+    val isSatellite: Boolean = false
 ) : Parcelable {
     @Parcelize
     enum class AccessMode(val value: String) : Parcelable {
@@ -144,3 +145,5 @@ data class City(
 )
 
 class StoreNotSelectedException : Exception()
+
+fun Store.formatPdvAddress() = address.address + " " + address.postCode + " " + address.townLabel

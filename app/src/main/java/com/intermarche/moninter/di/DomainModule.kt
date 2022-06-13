@@ -136,6 +136,7 @@ import com.intermarche.moninter.domain.stickers.StickersOperationsRepository
 import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
+import com.intermarche.moninter.domain.store.SearchStoresUseCase
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.StoresFromSearchOrFavoritesInteractor
@@ -966,4 +967,8 @@ class DomainModule {
     @Provides
     fun provideReverseAddressUsesCase(placeSearch: PlaceSearch, locationSource: LocationSource) =
         GeoLocationUsesCase(placeSearch = placeSearch, locationSource = locationSource)
+
+    @Provides
+    fun provideSearchStoresUseCase(storeRepository: StoreRepository) =
+        SearchStoresUseCase(storeRepository)
 }

@@ -2745,5 +2745,22 @@
     <string name="add_to_cart_account_completion_title">T_Avant de continuer</string>
     <string name="add_to_cart_account_completion_message">T_Il semblerait que vos informations personnelles ne soient pas complètes. Prenez le temps de les vérifier et mettez-les à jour si nécessaire.</string>
     <string name="add_to_cart_account_completion_positive_CTA">T_Vérifier mes informations</string>
+
+    <!-- New Store locator -->
+    <string name="store_locator_list_item_distance_unit">T_km</string>
+    <string name="store_locator_list_item_store_opened">T_Ouvert</string>
+    <string name="store_locator_list_item_store_closed">T_Fermé</string>
+    <string name="store_locator_list_item_store_state_till">T_jusqu\'à %s</string>
+    <string name="store_locator_list_item_store_state_will_open">T_Ouvre à %s</string>
+    <string name="store_locator_list_item_store_state_will_open_next_date">T_Ouvre %s à %s</string>
+    <string name="store_locator_list_item_store_state_label_private">T_Magasin à accès restreint</string>
+    <string name="store_locator_list_item_access_mode_drive">T_Drive</string>
+    <string name="store_locator_list_item_access_mode_drive24">T_Drive\n24/24</string>
+    <string name="store_locator_list_item_access_mode_pickup">T_Drive\nPiéton</string>
+    <string name="store_locator_list_item_access_mode_shipping">T_Livraison</string>
+    <string name="store_locator_list_item_secondary_button_text">T_Plus d\'informations</string>
+    <string name="store_locator_list_item_primary_button_text">T_Choisir ce magasin</string>
+    <string name="store_locator_list_item_primary_button_text_private_store">T_Saisir le code d\'accès</string>
+    <string name="store_locator_flow_title">T_Changer de magasin</string>
 </resources>
 

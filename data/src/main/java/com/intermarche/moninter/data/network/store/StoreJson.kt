@@ -50,7 +50,7 @@ data class StoreJson(
         @SerializedName("typeLivraisonOuvert") val deliveryModes: List<String>,
         @SerializedName("estPrive") val isPrivate: Boolean?,
         @SerializedName("services") val services: List<ServiceJson>,
-        @SerializedName("setSatellite") val isSatellite: Boolean,
+        @SerializedName("estSatellite") val isSatellite: Boolean?,
         @SerializedName("configuration") val configurationStoreJson: ConfigurationStoreJson? = null
     )
 

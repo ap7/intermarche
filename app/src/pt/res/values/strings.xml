@@ -654,6 +654,8 @@
   <string name="community_family_child_first">T_Premier enfant</string>
   <string name="community_family_child_second">T_Deuxième enfant</string>
   <string name="community_family_child_third">T_Troisième enfant</string>
+  <string name="community_family_child_fourth">T_Quatrième enfant</string>
+  <string name="community_family_child_fifth">T_Cinquième enfant</string>
 
   <string name="community_family_child_title">T_Indiquez l\'identité du %s :</string>
   <string name="community_family_child_name">T_Nom*</string>

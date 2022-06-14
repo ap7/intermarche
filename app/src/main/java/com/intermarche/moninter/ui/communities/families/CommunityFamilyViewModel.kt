@@ -20,15 +20,25 @@ class CommunityFamilyViewModelFactory(
 
 class CommunityFamilyViewModel(private val now: Now) : ViewModel() {
 
+    companion object {
+        const val MAX_CHILDREN_ALLOWED = 5
+        const val MIN_CHILDREN_NECESSARY = 3
+        const val MAX_AGE_ALLOWED = 18L
+    }
+
     val maxDatePicker: LocalDate = now.localDate().minusDays(1)
 
     private val _communityFamily = MutableStateFlow(
         CommunityFamilyUIState(
-            arrayListOf(
-                CommunityFamilyChildren.UnknownChildrenUiState(getOrdinalNameID(0)),
-                CommunityFamilyChildren.UnknownChildrenUiState(getOrdinalNameID(1)),
-                CommunityFamilyChildren.UnknownChildrenUiState(getOrdinalNameID(2))
-            )
+            arrayListOf<CommunityFamilyChildren>().apply {
+                for (i in 0 until MIN_CHILDREN_NECESSARY) {
+                    add(
+                        CommunityFamilyChildren.UnknownChildrenUiState(
+                            ChildrenData.getValueFromIndex(i)
+                        )
+                    )
+                }
+            }
         )
     )
     val communityFamily: StateFlow<CommunityFamilyUIState> = _communityFamily
@@ -42,7 +52,7 @@ class CommunityFamilyViewModel(private val now: Now) : ViewModel() {
     fun editChild(position: Int) {
         _communityFamily.value.children[position].let { child ->
             currentPos = position
-            val ordinalName = getOrdinalNameID(position)
+            val ordinalName = ChildrenData.getValueFromIndex(position)
             val data = when (child) {
                 is CommunityFamilyChildren.CommunityFamilyChildrenUIState -> {
                     birthDate = child.birthdate
@@ -61,16 +71,20 @@ class CommunityFamilyViewModel(private val now: Now) : ViewModel() {
         }
     }
 
-    private fun getOrdinalNameID(position: Int): Int {
-        return when (position) {
-            1 -> R.string.community_family_child_second
-            2 -> R.string.community_family_child_third
-            else -> R.string.community_family_child_first
-        }
-    }
-
     fun resetEditing() {
         _editingChild.value = null
+    }
+
+    fun addChild() {
+        if (_communityFamily.value.children.size < MAX_CHILDREN_ALLOWED) {
+            val newList = _communityFamily.value.children.toMutableList()
+            newList.add(
+                CommunityFamilyChildren.UnknownChildrenUiState(
+                    ChildrenData.getValueFromIndex(newList.size)
+                )
+            )
+            _communityFamily.value = CommunityFamilyUIState(newList, hasEnoughChildren(newList))
+        }
     }
 
     fun isEditingChild() = _editingChild.value != null
@@ -114,7 +128,11 @@ class CommunityFamilyViewModel(private val now: Now) : ViewModel() {
                         it.firstName, it.name, birthDate, it.birthDate
                     )
                 _communityFamily.update { uiState ->
-                    uiState.copy(children = mutableChildren)
+                    uiState.copy(
+                        children = mutableChildren,
+                        validButtonEnabled = hasEnoughChildren(mutableChildren),
+                        errorWording = null
+                    )
                 }
                 resetEditing()
             } else {
@@ -128,10 +146,30 @@ class CommunityFamilyViewModel(private val now: Now) : ViewModel() {
             }
         }
     }
+
+    private fun hasEnoughChildren(children: List<CommunityFamilyChildren>) =
+        children.filterIsInstance<CommunityFamilyChildren.CommunityFamilyChildrenUIState>()
+            .size >= MIN_CHILDREN_NECESSARY
+
+    fun hasErrors(): Boolean {
+        var hasMinorChild = false
+        _communityFamily.value.children.forEach {
+            if (it is CommunityFamilyChildren.CommunityFamilyChildrenUIState && !hasMinorChild) {
+                hasMinorChild =
+                    it.birthdate?.plusYears(MAX_AGE_ALLOWED)?.isAfter(now.localDate()) ?: false
+                _communityFamily.value = _communityFamily.value.copy(
+                    errorWording = R.string.community_family_no_minor
+                )
+            }
+        }
+        return !hasMinorChild
+    }
 }
 
 data class CommunityFamilyUIState(
-    val children: List<CommunityFamilyChildren>
+    val children: List<CommunityFamilyChildren>,
+    val validButtonEnabled: Boolean = false,
+    val errorWording: Int? = null
 )
 
 sealed class CommunityFamilyChildren {
@@ -156,3 +194,21 @@ data class CommunityChildUiState(
     var birthDate: String = "",
     var birthDateError: Boolean = false,
 )
+
+enum class ChildrenData(val stringId: Int) {
+    FIRST(R.string.community_family_child_first),
+    SECOND(R.string.community_family_child_second),
+    THIRD(R.string.community_family_child_third),
+    FOURTH(R.string.community_family_child_fourth),
+    FIFTH(R.string.community_family_child_fifth);
+
+    companion object {
+        fun getValueFromIndex(index: Int): Int {
+            return if (index < values().size) {
+                values()[index].stringId
+            } else {
+                R.string.community_family_child_first
+            }
+        }
+    }
+}

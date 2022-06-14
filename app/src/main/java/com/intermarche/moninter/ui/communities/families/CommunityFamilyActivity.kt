@@ -6,9 +6,11 @@ import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.showDatePicker
@@ -75,6 +77,14 @@ class CommunityFamilyActivity :
             is CommunityFamilyAction.UpdateChildName -> {
                 viewModel.updateName(it.value)
             }
+            is CommunityFamilyAction.AddChild -> {
+                viewModel.addChild()
+            }
+            CommunityFamilyAction.ValidChildren -> {
+                if (!viewModel.hasErrors()) {
+                    displaySnackbar("Go next screen future US", Snackbar.LENGTH_LONG)
+                }
+            }
         }
     }
 
@@ -90,7 +100,9 @@ class CommunityFamilyActivity :
 }
 
 sealed class CommunityFamilyAction {
+    object AddChild : CommunityFamilyAction()
     class EditChild(val index: Int) : CommunityFamilyAction()
+    object ValidChildren : CommunityFamilyAction()
     class UpdateChildName(val value: String) : CommunityFamilyAction()
     class UpdateChildFirstname(val value: String) : CommunityFamilyAction()
     object DisplayDate : CommunityFamilyAction()

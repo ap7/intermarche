@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.red600
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
@@ -93,14 +94,25 @@ fun CommunityFamily(
                 Spacer(modifier = Modifier.height(32.dp))
                 TextContentMB(
                     stringResource(id = R.string.community_family_signup_add),
-                    modifier = Modifier.padding(start = 24.dp)
+                    modifier = Modifier
+                        .padding(start = 24.dp)
+                        .clickable { listenerAction.invoke(CommunityFamilyAction.AddChild) }
                 )
-                Spacer(modifier = Modifier.height(32.dp))
+                uiState.errorWording?.let {
+                    Spacer(modifier = Modifier.height(32.dp))
+                    TextContentSR(
+                        stringResource(id = it),
+                        color = red600
+                    )
+                    Spacer(modifier = Modifier.height(16.dp))
+                } ?: kotlin.run {
+                    Spacer(modifier = Modifier.height(32.dp))
+                }
                 PrimaryButton(
                     label = stringResource(id = R.string.community_family_signup_continue), {
-                        // todo next us
+                        listenerAction.invoke(CommunityFamilyAction.ValidChildren)
                     },
-                    enabled = false,
+                    enabled = uiState.validButtonEnabled,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
@@ -179,7 +191,9 @@ fun PreviewFamily() {
                 ),
                 CommunityFamilyChildren.UnknownChildrenUiState(R.string.community_family_child_second),
                 CommunityFamilyChildren.UnknownChildrenUiState(R.string.community_family_child_third),
-            )
+            ),
+            true,
+            R.string.error_length_comment
         )
     ) {
         // Later

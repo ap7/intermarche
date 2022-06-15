@@ -335,6 +335,8 @@ class ShoppingCartComposeActivity :
                     Timber.e(it.toString())
                 }
             )
+
+        tagManager.sendCheckoutStepECom(viewModel.getItmItems())
     }
 
     internal fun refreshData() {

@@ -482,6 +482,10 @@ class ShoppingCartViewModel(
         shoppingCart.delete(items, observer)
     }
 
+    fun getItmItems(): List<ShoppingCart.Item> {
+        return shoppingCart.getItems(CartType.ITM).toList()
+    }
+
     fun addListOfProductToCart(productsQuantity: List<Pair<Product, Int>>) {
         productsQuantity.forEach {
             updateItemQuantity(product = it.first, newQuantity = it.second, withSync = false)

@@ -219,6 +219,8 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
                     Timber.e(it.toString())
                 }
             )
+
+        tagManager.sendCheckoutStepECom(viewModel.getItmItems())
     }
 
     override fun onPause() {

@@ -113,7 +113,6 @@
                     <View style="@style/separatorHorizontal" />
 
                     <LinearLayout
-                        visible="@{model.isSavingsAllowed}"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/value_48dp"
                         android:background="?android:attr/selectableItemBackground"
@@ -161,7 +160,6 @@
                     </LinearLayout>
 
                     <LinearLayout
-                        visible="@{model.isProductsAllowed}"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/value_48dp"
                         android:background="?android:attr/selectableItemBackground"

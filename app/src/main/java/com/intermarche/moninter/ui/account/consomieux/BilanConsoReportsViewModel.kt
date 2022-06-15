@@ -9,7 +9,6 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReports
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
@@ -114,14 +113,12 @@ class BilanConsoReportsViewModel(
             ReportsNavigationTabs.values().forEach { tabToCheck ->
                 report.reports.firstOrNull { it.type == tabToCheck.linkedTab }
                     ?.takeIf { it.reports.isNotEmpty() }?.let {
-                        if (FeatureFlippingConfig.isBilanConsoDetailsSectionsEnabled() || !FeatureFlippingConfig.isBilanConsoDetailsSectionsEnabled() && tabsAvailable.isEmpty()) {
-                            tabsAvailable.add(tabToCheck)
-                        }
+                        tabsAvailable.add(tabToCheck)
                     }
             }
 
             tabsToDisplay.value = tabsAvailable
-            tabsVisible.set(tabsAvailable.size > 1 && FeatureFlippingConfig.isBilanConsoDetailsSectionsEnabled())
+            tabsVisible.set(tabsAvailable.size > 1)
             if (tabsAvailable.isNotEmpty()) {
                 emptyState.set(null)
             } else {

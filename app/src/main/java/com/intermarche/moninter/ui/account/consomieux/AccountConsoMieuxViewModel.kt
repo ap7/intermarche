@@ -16,10 +16,8 @@ class AccountConsoMieuxViewModelFactory(val userProfile: UserProfile) : ViewMode
 class AccountConsoMieuxViewModel(private val userProfile: UserProfile) : ViewModel() {
 
     val redirectionLiveData: MutableLiveData<ConsoMieuxRedirection> = MutableLiveData()
-    val isSavingsAllowed = FeatureFlippingConfig.isConsomieuxSavedMoneyEnabled()
     val isSpendableAllowed = FeatureFlippingConfig.isConsomieuxSpendableMoneyEnabled() &&
         !BottomNavBarHelper.isRubricageCompteEnabled
-    val isProductsAllowed = FeatureFlippingConfig.isConsomieuxProductsDetailsEnabled()
 
     fun savingsClicked() {
         redirectionLiveData.value = ConsoMieuxRedirection.SAVINGS

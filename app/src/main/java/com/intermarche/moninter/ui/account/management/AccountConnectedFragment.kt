@@ -32,7 +32,6 @@ import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxActivity
 import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivity
 import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivityLegacy
-import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivityLegacy
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity
@@ -261,9 +260,7 @@ class AccountConnectedFragment : BaseFragment() {
             )
         }
         discountView.setOnClickListener {
-            if (FeatureFlippingConfig.isAdvantagesV2Enabled()) {
-                goTo(AccountAdvantagesActivity.createIntent(requireActivity()))
-            } else startActivity(AccountDiscountsActivityLegacy.createIntent(it.context))
+            startActivity(AccountDiscountsActivityLegacy.createIntent(it.context))
         }
         helpView.setOnClickListener { startActivity(AccountHelpActivity.createIntent(it.context)) }
         if (!FeatureFlippingConfig.isEntreeConsomieuxEnabled()) {

@@ -1,11 +1,6 @@
 {
   "features": [
-    {
-      "id": "advantages_v2",
-      "name": "Avantages V2",
-      "description": "",
-      "isEnabled": false
-    },
+
     {
       "id": "tech_address_rectification",
       "name": "Redressement d'adresse",
@@ -36,12 +31,7 @@
       "description": "",
       "isEnabled": true
     },
-    {
-      "id": "bilan_conso_details_sections",
-      "name": "Bilan Conso - Détails conso Sections",
-      "description": "",
-      "isEnabled": true
-    },
+
     {
       "id": "card_avantages_petits_budgets",
       "name": "Avantages petits budgets",
@@ -73,32 +63,8 @@
       "isEnabled": true
     },
     {
-      "id": "consomieux_account",
-      "name": "Conso Mieux v2",
-      "description": "",
-      "isEnabled": true
-    },
-    {
-      "id": "consomieux_products_details",
-      "name": "Consommation détaillée",
-      "description": "",
-      "isEnabled": true
-    },
-    {
-      "id": "consomieux_saved_money",
-      "name": "Euros économisés",
-      "description": "",
-      "isEnabled": true
-    },
-    {
       "id": "consomieux_spendable_money",
       "name": "Euros à dépenser",
-      "description": "",
-      "isEnabled": true
-    },
-    {
-      "id": "consomieux_temporality",
-      "name": "Mes économies historique",
       "description": "",
       "isEnabled": true
     },
@@ -186,12 +152,7 @@
       "description": "",
       "isEnabled": true
     },
-    {
-      "id": "liste_des_alternatifs_consomieux",
-      "name": "Liste des alternatifs ConsoMieux",
-      "description": "",
-      "isEnabled": true
-    },
+
     {
       "id": "lucky_cart_search",
       "name": "lucky Cart dans la recherche",
@@ -246,12 +207,7 @@
       "description": "",
       "isEnabled": false
     },
-    {
-      "id": "produits_categories_consomieux",
-      "name": "Produits Categories ConsoMieux",
-      "description": "",
-      "isEnabled": true
-    },
+
     {
       "id": "quadriptique_helena",
       "name": "Quadriptique Helena",
@@ -286,18 +242,6 @@
       "id": "rubricage_compte",
       "name": "rubricage compte",
       "description": "refonte rubricage compte",
-      "isEnabled": true
-    },
-    {
-      "id": "savings_last_year",
-      "name": "Economies Année - 1",
-      "description": "",
-      "isEnabled": true
-    },
-    {
-      "id": "scan_extended",
-      "name": "scan étendu",
-      "description": "",
       "isEnabled": true
     },
     {

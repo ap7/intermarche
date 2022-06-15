@@ -55,6 +55,8 @@ class SearchStoreDelegateImpl(
     private val _lastSearchResult =
         MutableStateFlow<StoresResultListState>(StoresResultListState.Init)
     private val _currentUserSearch = MutableStateFlow<StoreLocatorSearch>(StoreLocatorSearch.None)
+    private var lastSearchLatLon: LatLon? = null
+    private var lastSearchResult: StoresResultListState? = null
 
     init {
         handleNewUserQuery()
@@ -72,7 +74,9 @@ class SearchStoreDelegateImpl(
         viewModelScope.launch(backgroundDispatcher) {
             searchStoresUseCase.fetchStoresFromLocation(position)
                 .onSuccess { list ->
-                    _lastSearchResult.emit(StoresResultListState.Success(list, position))
+                    val successState = StoresResultListState.Success(list, position)
+                    lastSearchResult = successState
+                    _lastSearchResult.emit(successState)
                 }.onFailure { throwable ->
                     _lastSearchResult.emit(
                         StoresResultListState.Error(
@@ -131,7 +135,16 @@ class SearchStoreDelegateImpl(
                 null
             }
             nextSearch?.let {
-                _currentUserSearch.tryEmit(it)
+                if (lastSearchLatLon != null && lastSearchLatLon == it.position &&
+                    lastSearchResult != null
+                ) {
+                    lastSearchResult?.let { res ->
+                        _lastSearchResult.emit(res)
+                    }
+                } else {
+                    lastSearchLatLon = it.position
+                    _currentUserSearch.tryEmit(it)
+                }
             }
         }
     }

@@ -1,5 +1,7 @@
 package com.intermarche.moninter.ui.store.storeLocator
 
+import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.lifecycle.lifecycleScope
@@ -11,6 +13,7 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.loadingDialog
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.SaveStoreITMCartNotEmptyException
+import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant
 import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant.EXTRA_STORE_TYPE
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordDialogFragment
@@ -61,9 +64,8 @@ class StoreLocatorActivityV2 :
                             loader.show()
                         }
                         SaveStoreState.Success -> {
-                            reloadDataLayer()
                             loader.dismiss()
-                            finish()
+                            onStoreSavedSuccess(store)
                         }
                     }
                 }
@@ -108,7 +110,15 @@ class StoreLocatorActivityV2 :
     }
 
     override fun onStoreSaved(store: Store) {
+        onStoreSavedSuccess(store)
+    }
+
+    private fun onStoreSavedSuccess(store: Store) {
         reloadDataLayer()
+        setResult(
+            Activity.RESULT_OK,
+            Intent().apply { putExtra(StoreLocatorNavConstant.EXTRA_STORE, store) }
+        )
         finish()
     }
 }

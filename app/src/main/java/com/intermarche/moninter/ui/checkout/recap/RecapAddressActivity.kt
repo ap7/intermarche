@@ -121,6 +121,7 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
     private fun onNext() {
         if (formValidator.validateForm()) {
             tagManager.sendCheckoutNext(this::class.java.simpleName)
+            recapAddressViewModel.tagReadyForPayment()
             goTo(PaymentActivity.createIntent(this), PAYMENT_REQUEST_CODE)
         }
     }

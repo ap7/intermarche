@@ -156,9 +156,10 @@ class CheckoutModule {
     fun provideRecapAddressFactory(
         totalCommandUseCase: TotalCommandUseCase,
         checkoutAddressesUseCase: CheckoutAddressesUseCase,
-        recapUseCase: RecapUseCase
+        recapUseCase: RecapUseCase,
+        tagManager: TagManager
     ) = RecapAddressViewModelFactory(
-        totalCommandUseCase, checkoutAddressesUseCase, recapUseCase
+        totalCommandUseCase, checkoutAddressesUseCase, recapUseCase, tagManager
     )
 
     @Provides

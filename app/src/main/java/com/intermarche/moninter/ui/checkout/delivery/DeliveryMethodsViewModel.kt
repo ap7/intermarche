@@ -7,6 +7,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
@@ -290,7 +291,7 @@ class DeliveryMethodsMainViewModel(
     }
 
     fun getOwnBagsDialogViewModel(): OwnBagsDialogViewModel {
-        return OwnBagsDialogViewModel(this, ownBagsUseCase)
+        return OwnBagsDialogViewModel(this, ownBagsUseCase, tagManager, viewModelScope)
     }
 
     fun goToNextScreen() {

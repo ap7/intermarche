@@ -537,7 +537,8 @@ class ShoppingCartViewModel(
         return shoppingCart.clearSellerCart(sellerId)
     }
 
-    fun addOrUpdateComment(product: Product, comment: String) {
+    fun addOrUpdateComment(product: Product, comment: String) = viewModelScope.launch(backgroundDispatcher) {
+        tagManager.tagAddCartCommentProduct(product.itemId)
         shoppingCart.addOrUpdateComment(product = product, comment = comment)
     }
 

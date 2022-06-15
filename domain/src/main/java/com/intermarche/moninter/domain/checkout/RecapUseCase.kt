@@ -38,4 +38,15 @@ class RecapUseCase(
         }
 
     val account = userProfile.getAccount()
+
+    fun getMkpSellerNames(): List<String> {
+        return checkoutInfosRepository.checkoutData.pickedPackages.keys
+            .mapNotNull { it.name }
+    }
+
+    fun getMkpDeliverOptions(): List<String> {
+        return checkoutInfosRepository.checkoutData.pickedPackages.values
+            .map { packages -> packages.mapNotNull { it.pickedShippingType?.name } }
+            .flatten()
+    }
 }

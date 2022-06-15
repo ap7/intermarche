@@ -4328,7 +4328,7 @@
     },
     {
       "name": "commandes_mon_panier",
-      "technicalName": "ShoppingCartActivity",
+      "technicalName": "commandes_mon_panier",
       "value": {
         "type": "screen",
         "params": [
@@ -4399,6 +4399,152 @@
           {
             "key": "basket_type",
             "value": "%basket_type%"
+          }
+        ]
+      }
+    },
+    {
+      "name": "commandes_mon_panier_vide",
+      "technicalName": "commandes_mon_panier_vide",
+      "value": {
+        "type": "screen",
+        "params": [
+          {
+            "key": "basket_id",
+            "value": "%basket_id%"
+          },
+          {
+            "key": "store_id_ntf",
+            "value": "%store_id_ntf%"
+          },
+          {
+            "key": "store_name",
+            "value": "%store_name%"
+          },
+          {
+            "key": "store_vocation",
+            "value": "%store_vocation%"
+          },
+          {
+            "key": "store_itm_region",
+            "value": "%store_itm_region%"
+          },
+          {
+            "key": "store_postalcode",
+            "value": "%store_postalcode%"
+          },
+          {
+            "key": "store_city",
+            "value": "%store_city%"
+          },
+          {
+            "key": "store_ecommerce_status",
+            "value": "%store_ecommerce_status%"
+          },
+          {
+            "key": "store_order_services",
+            "value": "%store_order_services%"
+          },
+          {
+            "key": "store_next_slots",
+            "value": "%store_next_slots%"
+          },
+          {
+            "key": "store_minimum_order_values",
+            "value": "%store_minimum_order_values%"
+          },
+          {
+            "key": "store_online_payment_services",
+            "value": "%store_online_payment_services%"
+          },
+          {
+            "key": "store_critizr_global_score",
+            "value": "%store_critizr_global_score%"
+          },
+          {
+            "key": "store_critizr_ecommerce_score",
+            "value": "%store_critizr_ecommerce_score%"
+          },
+          {
+            "key": "page_name",
+            "value": "commandes_mon_panier_vide"
+          },
+          {
+            "key": "page_type",
+            "value": "panier"
+          }
+        ]
+      }
+    },
+    {
+      "name": "commandes_mon_panier_magasin_non_ecommerce",
+      "technicalName": "commandes_mon_panier_magasin_non_ecommerce",
+      "value": {
+        "type": "screen",
+        "params": [
+          {
+            "key": "basket_id",
+            "value": "%basket_id%"
+          },
+          {
+            "key": "store_id_ntf",
+            "value": "%store_id_ntf%"
+          },
+          {
+            "key": "store_name",
+            "value": "%store_name%"
+          },
+          {
+            "key": "store_vocation",
+            "value": "%store_vocation%"
+          },
+          {
+            "key": "store_itm_region",
+            "value": "%store_itm_region%"
+          },
+          {
+            "key": "store_postalcode",
+            "value": "%store_postalcode%"
+          },
+          {
+            "key": "store_city",
+            "value": "%store_city%"
+          },
+          {
+            "key": "store_ecommerce_status",
+            "value": "%store_ecommerce_status%"
+          },
+          {
+            "key": "store_order_services",
+            "value": "%store_order_services%"
+          },
+          {
+            "key": "store_next_slots",
+            "value": "%store_next_slots%"
+          },
+          {
+            "key": "store_minimum_order_values",
+            "value": "%store_minimum_order_values%"
+          },
+          {
+            "key": "store_online_payment_services",
+            "value": "%store_online_payment_services%"
+          },
+          {
+            "key": "store_critizr_global_score",
+            "value": "%store_critizr_global_score%"
+          },
+          {
+            "key": "store_critizr_ecommerce_score",
+            "value": "%store_critizr_ecommerce_score%"
+          },
+          {
+            "key": "page_name",
+            "value": "commandes_mon_panier_magasin_non_ecommerce"
+          },
+          {
+            "key": "page_type",
+            "value": "panier"
           }
         ]
       }
@@ -13093,6 +13239,30 @@
       }
     },
     {
+      "technicalName": "interaction_cart_replace_product",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "checkout"
+          },
+          {
+            "key": "event_action",
+            "value": "remplacement produits"
+          },
+          {
+            "key": "event_label",
+            "value": "%product_id%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
       "technicalName": "interaction_cart_unavailable_replace",
       "value": {
         "type": "generic",
@@ -13381,6 +13551,30 @@
       }
     },
     {
+      "technicalName": "interaction_choose_partner_click",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "checkout"
+          },
+          {
+            "key": "event_action",
+            "value": "choix prestataire livraison"
+          },
+          {
+            "key": "event_label",
+            "value": "%checkout_delivery_partner%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
       "technicalName": "interaction_shelfs_closed",
       "value": {
         "type": "generic",
@@ -13420,6 +13614,54 @@
           {
             "key": "event_label",
             "value": "avantages expires"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_cart_unavailable_products",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "checkout"
+          },
+          {
+            "key": "event_action",
+            "value": "affichage popin"
+          },
+          {
+            "key": "event_label",
+            "value": "produits indisponibles"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_product_cumbersome",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "checkout"
+          },
+          {
+            "key": "event_action",
+            "value": "affichage popin"
+          },
+          {
+            "key": "event_label",
+            "value": "produits encombrants"
           },
           {
             "key": "event_screen",
@@ -14293,6 +14535,30 @@
       }
     },
     {
+      "technicalName": "interaction_checkout_leave",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "checkout"
+          },
+          {
+            "key": "event_action",
+            "value": "retour panier"
+          },
+          {
+            "key": "event_label",
+            "value": "%basket_type%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
       "technicalName": "interaction_cart_validate_mkp",
       "value": {
         "type": "generic",
@@ -14308,6 +14574,30 @@
           {
             "key": "event_label",
             "value": "%seller_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_mkp_delivery_option",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "checkout"
+          },
+          {
+            "key": "event_action",
+            "value": "livraison partenaire"
+          },
+          {
+            "key": "event_label",
+            "value": "%delivery_option%"
           },
           {
             "key": "event_screen",

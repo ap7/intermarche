@@ -54,11 +54,9 @@
     <string name="interaction_checkout_voucher_used">interaction_checkout_voucher_used</string>
     <string name="interaction_checkout_discount_code_used">interaction_checkout_discount_code_used</string>
     <string name="interaction_cart_replace_products_deselect_all">interaction_cart_replace_products_deselect_all</string>
-    <string name="interaction_checkout_inform_sms">interaction_checkout_inform_sms</string>
     <string name="interaction_seller_other_offre_product">interaction_seller_other_offre_product</string>
     <string name="interaction_show_rayon">interaction_show_rayon</string>
     <string name="interaction_show_rayon_details">interaction_show_rayon_details</string>
-    <string name="interaction_cart_validate_mkp">interaction_cart_validate_mkp</string>
     <string name="interaction_create_shopping_list">interaction_create_shopping_list</string>
     <string name="interaction_cancel_order">interaction_cancel_order</string>
     <string name="interaction_show_lad_partner_info_popup">interaction_show_lad_partner_info_popup</string>
@@ -99,8 +97,6 @@
     <string name="interaction_consentement_sms_partenaires">interaction_consentement_sms_partenaires</string>
     <string name="screen_optout_ses">mon_score_innit_optout</string>
     <string name="screen_reset_ses">mon_score_innit_reset</string>
-    <string name="interaction_drive_move_for_planet_yes">interaction_drive_move_for_planet_yes</string>
-    <string name="interaction_drive_move_for_planet_no">interaction_drive_move_for_planet_no</string>
     <string name="interaction_more_info_innit">interaction_more_info_innit</string>
     <string name="interaction_search_product_product_item">interaction_search_product_product_item</string>
     <string name="interaction_search_product_shelf_item">interaction_search_product_shelf_item</string>

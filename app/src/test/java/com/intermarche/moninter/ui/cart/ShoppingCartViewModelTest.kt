@@ -43,6 +43,7 @@ import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -148,7 +149,8 @@ class ShoppingCartViewModelTest {
             recommendationUseCase = mock(),
             localPreferences = localPreferences,
             freeShippingConditionUseCase = mock(),
-            tagManager = mock()
+            tagManager = mock(),
+            backgroundDispatcher = UnconfinedTestDispatcher()
         )
     }
 
@@ -259,7 +261,7 @@ class ShoppingCartViewModelTest {
     }
 
     @Test
-    fun should_update_comment() {
+    fun should_update_comment() = runTest {
         // Given
         val product = Data().domain.product.copy(
             idProduit = "newProductId",

@@ -735,6 +735,7 @@ class ShoppingCartComposeActivity :
                 !it.servicePromoUnavailable.isNullOrEmpty() ->
                     viewModel.onServicePromoUnavailable(it.servicePromoUnavailable)
                 else -> {
+                    tagManager.tagCartUnavailableProducts()
                     goTo(
                         CheckoutConflictActivity.createIntent(
                             this,

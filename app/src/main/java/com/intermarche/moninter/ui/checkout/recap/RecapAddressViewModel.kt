@@ -4,6 +4,8 @@ import androidx.databinding.Observable
 import androidx.databinding.Observable.OnPropertyChangedCallback
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableInt
+import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
@@ -17,11 +19,16 @@ import com.intermarche.moninter.ui.checkout.recap.RecapAddressRedirections.Finis
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneField
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.MOBILE
 import io.reactivex.rxkotlin.plusAssign
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class RecapAddressViewModel(
     totalCommandUseCase: TotalCommandUseCase,
     private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
-    private val recapUseCase: RecapUseCase
+    private val recapUseCase: RecapUseCase,
+    private val tagManager: TagManager,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : RecapBaseViewModel(totalCommandUseCase) {
     val actionRedirection = LiveEvent<RecapAddressRedirections>()
 
@@ -230,6 +237,14 @@ class RecapAddressViewModel(
             }
         }
     }
+
+    fun tagReadyForPayment() = viewModelScope.launch(backgroundDispatcher) {
+        tagManager.tagReadyForPayment(
+            isPrepareConfirmationOn = isPrepareConfirmationOn.get(),
+            mkpSellerNames = recapUseCase.getMkpSellerNames(),
+            mkpDeliveryOptions = recapUseCase.getMkpDeliverOptions()
+        )
+    }
 }
 
 sealed class RecapAddressRedirections {
@@ -239,12 +254,15 @@ sealed class RecapAddressRedirections {
 class RecapAddressViewModelFactory(
     private val totalCommandUseCase: TotalCommandUseCase,
     private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
-    private val recapUseCase: RecapUseCase
+    private val recapUseCase: RecapUseCase,
+    private val tagManager: TagManager
 ) {
     fun supply(): RecapAddressViewModel {
         return RecapAddressViewModel(
             totalCommandUseCase,
-            checkoutAddressesUseCase, recapUseCase
+            checkoutAddressesUseCase,
+            recapUseCase,
+            tagManager
         )
     }
 }

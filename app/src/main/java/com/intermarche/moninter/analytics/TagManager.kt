@@ -654,6 +654,7 @@ class TagManager(
     }
 
     fun sendCumbersomeNotAvailableForDrive24() {
+        tagEvent(INTERACTION_PRODUCT_CUMBERSOME)
     }
 
     fun sendLoyaltyHomeScreenWhenUserIsPro() {
@@ -693,6 +694,7 @@ class TagManager(
     }
 
     fun sendAbortCheckout() {
+        tagEvent(INTERACTION_CHECKOUT_LEAVE)
         withDynatrace {
             cancelCheckoutRecap()
             cancelCheckoutPayment()
@@ -1702,6 +1704,33 @@ class TagManager(
     fun tagInteractionSort(sort: Sort) =
         tagEvent(INTERACTION_SORT_BY, eventLabel = sort.name.toSlugify())
 
+    fun tagAddCartCommentProduct(productId: String?) {
+        tagEvent(INTERACTION_ADD_CART_COMMENT_PRODUCT, eventLabel = productId)
+    }
+
+    fun tagUseOwnBags(userOwnBags: Boolean) {
+        tagEvent(if (userOwnBags) INTERACTION_USE_OWN_BAGS_OPTIN else INTERACTION_USE_OWN_BAGS_OPTOUT)
+    }
+
+    fun tagReadyForPayment(
+        isPrepareConfirmationOn: Boolean,
+        mkpSellerNames: List<String>,
+        mkpDeliveryOptions: List<String>
+    ) {
+        tagEvent(INTERACTION_CHECKOUT_PREPARE_SMS, eventLabel = isPrepareConfirmationOn.toString())
+        mkpSellerNames.forEach { sellerName ->
+            tagEvent(INTERACTION_MKP_CART_VALIDATE, eventLabel = sellerName)
+        }
+
+        mkpDeliveryOptions.forEach { deliveryOption ->
+            tagEvent(INTERACTION_MKP_DELIVERY_OPTION, eventLabel = deliveryOption)
+        }
+    }
+
+    fun tagCartUnavailableProducts() {
+        tagEvent(INTERACTION_CART_UNAVAILABLE_PRODUCT)
+    }
+
     companion object PDMData {
         const val PDM_FILE_NAME = "tag.json"
         const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
@@ -1798,6 +1827,16 @@ class TagManager(
         const val INTERACTION_FILTER = "interaction_filters"
         const val INTERACTION_SORT_BY = "interaction_sort_by"
         const val INTERACTION_NAVIGATION_TAB_BAR = "interaction_navigation_tab_bar"
+
+        const val INTERACTION_ADD_CART_COMMENT_PRODUCT = "interaction_cart_add_comment_product"
+        const val INTERACTION_PRODUCT_CUMBERSOME = "interaction_product_cumbersome"
+        const val INTERACTION_CHECKOUT_LEAVE = "interaction_checkout_leave"
+        const val INTERACTION_USE_OWN_BAGS_OPTIN = "interaction_drive_move_for_planet_yes"
+        const val INTERACTION_USE_OWN_BAGS_OPTOUT = "interaction_drive_move_for_planet_no"
+        const val INTERACTION_MKP_CART_VALIDATE = "interaction_cart_validate_mkp"
+        const val INTERACTION_MKP_DELIVERY_OPTION = "interaction_mkp_delivery_option"
+        const val INTERACTION_CHECKOUT_PREPARE_SMS = "interaction_checkout_inform_sms"
+        const val INTERACTION_CART_UNAVAILABLE_PRODUCT = "interaction_cart_unavailable_products"
     }
 
     enum class GALLERIES_FROM_CALLED {

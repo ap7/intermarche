@@ -163,7 +163,7 @@ fun Product.toCellModel(
         productOrigin = productOrigin.formatOrigin(),
         marketPlaceSeller = marketPlace?.seller?.name,
         offerId = marketPlace?.offerId,
-        marketPlaceDelivery = getDeliveryLabel(resources)
+        marketPlaceDelivery = getDeliveryLabel()
     )
 }
 
@@ -191,7 +191,7 @@ fun Product.toHistoryCellModel(
         productOrigin = productOrigin.formatOrigin(),
         marketPlaceSeller = marketPlace?.seller?.name,
         offerId = marketPlace?.offerId,
-        marketPlaceDelivery = getDeliveryLabel(resources)
+        marketPlaceDelivery = getDeliveryLabel()
     )
 }
 
@@ -237,25 +237,25 @@ fun lotProductToCellModel(
     )
 }
 
-fun Delivery.getLabel(resources: AndroidResources): String? {
+fun Delivery.getLabel(): String? {
     return shippingPrice?.let {
-        return if (it == 0.0) {
-            resources.getString(if (this.shippingMode == STORE_MKP_CODE_PDV_DELIVERY_MODE) R.string.market_place_free_delivery_store else R.string.market_place_free_delivery_house)
-        } else {
-            resources.getString(
-                R.string.market_place_delivery,
-                PriceFormatter.format(countryLocale, currency, it)
-            )
-        }
+        return if (it == 0.0) getStringI18N(
+            if (this.shippingMode == STORE_MKP_CODE_PDV_DELIVERY_MODE)
+                R.string.market_place_free_delivery_store
+            else R.string.market_place_free_delivery_house
+        )
+        else getStringI18N(
+            R.string.market_place_delivery,
+            PriceFormatter.format(countryLocale, currency, it)
+        )
     }
 }
 
 fun Product.getDeliveryLabel(
-    resources: AndroidResources,
     offerId: String? = marketPlace?.offerId
 ): String? {
-    return marketPlace?.offers?.firstOrNull { it.offerId == offerId }?.delivery?.getLabel(resources)
-        ?: marketPlace?.delivery?.getLabel(resources)
+    return marketPlace?.offers?.firstOrNull { it.offerId == offerId }?.delivery?.getLabel()
+        ?: marketPlace?.delivery?.getLabel()
 }
 
 fun Product.chooseImportantPictoAsViewModel(): ImportantPictoViewModel? {

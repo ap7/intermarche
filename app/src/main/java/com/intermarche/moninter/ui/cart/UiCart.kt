@@ -249,7 +249,7 @@ fun Item.toUiCartItem(
                 product.marketPlace?.seller?.name
             }
     } else null,
-    marketPlaceDelivery = product.getDeliveryLabel(resources, offerId)
+    marketPlaceDelivery = product.getDeliveryLabel(offerId)
 )
 
 fun ShoppingCart.Item.decoratePrice(

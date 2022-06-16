@@ -9,352 +9,251 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Divider
-import androidx.compose.material.DropdownMenu
-import androidx.compose.material.DropdownMenuItem
+import androidx.compose.material.Icon
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.ColorMatrix
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.constraintlayout.compose.ConstrainedLayoutReference
-import androidx.constraintlayout.compose.ConstraintLayout
-import androidx.constraintlayout.compose.ConstraintLayoutScope
-import androidx.constraintlayout.compose.Dimension
 import com.intermarche.moninter.R
-import com.intermarche.moninter.core.currency
-import com.intermarche.moninter.core.getQuantityLabel
-import com.intermarche.moninter.core.toPricePerUnitLabel
-import com.intermarche.moninter.core.toVolumeLabel
-import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.domain.product.details.isAvoidableScore
-import com.intermarche.moninter.domain.product.hasBenefit
-import com.intermarche.moninter.domain.product.isAvailable
-import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.ui.LoadImage
-import com.intermarche.moninter.ui.cart.decoratePriceBeforeDiscount
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey400
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.red500
-import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.SmartConsoColors
-import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
-import com.intermarche.moninter.ui.designsystem.utils.DP_16
-import com.intermarche.moninter.ui.designsystem.utils.DP_24
-import com.intermarche.moninter.ui.designsystem.utils.DP_4
-import com.intermarche.moninter.ui.designsystem.utils.DP_8
+import com.intermarche.moninter.ui.designsystem.organisms.MoreMenu
 import com.intermarche.moninter.ui.product.formattedScore
 import com.intermarche.moninter.ui.product.getScoreColor
-import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.ui.shared.views.product.formatOrigin
-import com.intermarche.moninter.utils.PriceFormatter
-import com.intermarche.moninter.utils.countryLocale
-
-@Preview
-@Composable
-fun PreviewLists() {
-    ListCellProducts(
-        listProducts = listPreviewCells,
-        isUserConnected = true,
-        listener = listenerCell
-    )
-}
-
-@Preview
-@Composable
-private fun PreviewRenderings() {
-
-    val buildCellProductModel = { renderingMode: CellProductCartRendering ->
-        previewProduct1.toCellProductModelV2(
-            cartRendering = renderingMode,
-            quantity = 1,
-            quantityLabel = "1",
-            strikeThroughPrice = null
-        )
-    }
-
-    MonInterTheme {
-        LazyColumn {
-            items(CellProductCartRendering.values()) {
-                CellProduct(buildCellProductModel(it), { _, _ -> })
-            }
-        }
-    }
-}
-
-@Composable
-fun ListCellProducts(
-    listProducts: List<CellProductModel>,
-    isUserConnected: Boolean,
-    listener: (CellProductActions, CellProductModel) -> Unit
-) {
-    LazyColumn {
-        items(listProducts) { product ->
-            CellProduct(
-                cellModel = product,
-                isUserConnected = isUserConnected,
-                listener = listener
-            )
-            Divider(color = ItmColors.grey50)
-        }
-    }
-}
 
 @Composable
 fun CellProduct(
-    cellModel: CellProductModel,
-    isUserConnected: Boolean,
-    listener: (CellProductActions, CellProductModel) -> Unit,
-    listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf(),
-    cartRendering: CellProductCartRendering = CellProductCartRendering.CART,
-    showPromos: Boolean = true,
-    customOffer: Boolean = false
-) {
-    CellProduct(
-        cellModel = cellModel.product.toCellProductModelV2(
-            cartRendering = cartRendering,
-            quantityLabel = cellModel.quantityLabel,
-            quantity = cellModel.quantity,
-            isUserConnected = isUserConnected,
-            strikeThroughPrice = cellModel.priceOrigin?.toString(),
-            customOffer = customOffer
-        ),
-        listener = { action, _ -> listener(action, cellModel) },
-        listActionsOverflow = listActionsOverflow
-    )
-}
-
-@Composable
-fun CellProductReadOnly(
-    item: ShoppingCart.Item,
-    cartRendering: CellProductCartRendering = CellProductCartRendering.CUMBERSOME
-) {
-    CellProduct(
-        cellModel = item.product.toCellProductModelV2(
-            cartRendering = cartRendering,
-            quantityLabel = item.getQuantityLabel(countryLocale),
-            quantity = item.quantityIncrementCount,
-            strikeThroughPrice = item.decoratePriceBeforeDiscount(countryLocale, currency)
-                ?.toString()
-        ),
-        listener = { _, _ -> }
-    )
-}
-
-fun Product.toCellProductModelV2(
-    cartRendering: CellProductCartRendering,
-    quantityLabel: String,
-    quantity: Int,
-    strikeThroughPrice: String?,
-    isUserConnected: Boolean = false,
-    customOffer: Boolean = false
-): CellProductModelV2 {
-    return CellProductModelV2(
-        renderingMode = cartRendering,
-        imageUrl = imageUrl,
-        isAvailable = isAvailable,
-        category = category ?: "",
-        volumeLabel = toVolumeLabel(),
-        scoreInnit = getScoreInnit(),
-        brand = brand,
-        label = label,
-        conditioning = conditioning,
-        productOrigin = productOrigin.formatOrigin(),
-        pictogramUrl = pictograms.firstOrNull {
-            it.idCategory == Product.Pictogram.CategoryType.QUALITY.id
-        }?.imageUrl,
-        benefit = benefit,
-        isUserConnected = isUserConnected,
-        isMarketPlace = isMarketPlace,
-        hasAlternatives = hasAlternatives ?: false,
-        quantityLabel = quantityLabel,
-        quantity = quantity,
-        price = ProductPriceModel(
-            hasBenefit = hasBenefit,
-            price = PriceFormatter.format(price = price),
-            strikeThroughPrice = strikeThroughPrice,
-            pricePerUnit = toPricePerUnitLabel(countryLocale)
-        ),
-        customOffer = customOffer
-    )
-}
-
-data class CellProductModelV2(
-    val renderingMode: CellProductCartRendering,
-    val imageUrl: String?,
-    val isAvailable: Boolean,
-    val category: String,
-    val volumeLabel: String?,
-    val scoreInnit: ProductScoreInnit?,
-    val brand: String?,
-    val label: String,
-    val conditioning: String?,
-    val productOrigin: String,
-    val pictogramUrl: String?,
-
-    val benefit: Benefit?,
-    val isMarketPlace: Boolean,
-    val hasAlternatives: Boolean,
-    val quantityLabel: String,
-    val isUserConnected: Boolean,
-    val quantity: Int,
-
-    val price: ProductPriceModel?,
-    val customOffer: Boolean,
-)
-
-data class ProductPriceModel(
-    val hasBenefit: Boolean,
-    val price: String,
-    val strikeThroughPrice: String?,
-    val pricePerUnit: String?
-)
-
-@Composable
-fun CellProduct(
-    cellModel: CellProductModelV2,
-    listener: (CellProductActions, CellProductModelV2) -> Unit,
+    state: CellProductUiState,
+    listener: (CellProductActions, CellProductUiState) -> Unit,
     listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf(),
 ) {
     Row(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
         modifier = Modifier
             .background(ItmColors.white)
             .fillMaxWidth()
-            .clickable { listener.invoke(CellProductActions.PRODUCT, cellModel) }
-    ) {
-        Box {
-            Row {
-                ConstraintLayout(modifier = Modifier.width(128.dp)) {
-                    val (image, catRef) = createRefs()
-                    // PRODUCT IMAGE
-                    ProductImage(
-                        imageUrl = cellModel.imageUrl,
-                        isAvailable = cellModel.isAvailable,
-                        modifier = Modifier
-                            .constrainAs(image) {
-                                top.linkTo(parent.top, margin = 32.dp)
-                                start.linkTo(parent.start, margin = DP_16)
-                            }
-                            .padding(bottom = DP_4, top = DP_8)
-                    )
-                    // PRODUCT CATEGORY
-                    if (cellModel.category.isNotBlank()) {
-                        Text(
-                            text = stringResource(
-                                R.string.product_cell_category,
-                                cellModel.category
-                            ),
-                            modifier = Modifier
-                                .padding(bottom = DP_4)
-                                .constrainAs(catRef) {
-                                    top.linkTo(image.bottom)
-                                    start.linkTo(image.start)
-                                    end.linkTo(image.end)
-                                },
-                            fontSize = 10.sp
-                        )
-                    }
-                    // PRODUCT VOLUME
-                    cellModel.volumeLabel?.let {
-                        CreateVolumeContent(this, it, image)
-                    }
-                    // PRODUCT SCORE INNIT
-                    cellModel.scoreInnit?.let {
-                        CreateInnitContent(scope = this, it)
-                    }
-                }
-                CreateBasicProductInfos(cellModel)
+            .wrapContentHeight()
+            .clickable { listener.invoke(CellProductActions.PRODUCT, state) }
+            .run {
+                if (state.scoreColor != null &&
+                    state.renderingMode != CellProductCartRendering.CART
+                )
+                    this.leftRectBorder(4.dp, SolidColor(state.scoreColor))
+                else this
             }
-            Row(
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(8.dp),
-                verticalAlignment = Alignment.Top
-            ) {
-                // OVERFLOW WITH SHOPPING LIST AND ITEM DELETION
-                CreateOverflowContent(
-                    cellModel,
-                    listener,
-                    listActionsOverflow,
+    ) {
+        ProductCellLeftColumn(state = state, modifier = Modifier.fillMaxHeight())
+        ProductCellRightColumn(
+            state = state,
+            listener = listener,
+            listActionsOverflow = listActionsOverflow,
+            modifier = Modifier.fillMaxSize()
+        )
+    }
+}
+
+@Composable
+fun ProductCellLeftColumn(
+    state: CellProductUiState,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = Modifier
+            .width(100.dp)
+            .padding(bottom = 8.dp, top = 4.dp, start = 8.dp)
+            .then(modifier),
+        verticalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        state.apply {
+            if (scoreInnit != null && state.renderingMode != CellProductCartRendering.CART) {
+                ProductInnitScoreBadge(scoreInnit = scoreInnit)
+            }
+
+            ProductImage(
+                imageUrl = imageUrl,
+                isAvailable = isAvailable,
+                volumeLabel = volumeLabel,
+                modifier = Modifier.padding(top = 4.dp)
+            )
+
+            category?.let {
+                Text(
+                    text = stringResource(R.string.product_cell_category, it),
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center,
+                    fontSize = 10.sp
                 )
             }
-            Row(
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(12.dp),
-                verticalAlignment = Alignment.Bottom
-            ) {
-                // BASE PRICE, ACTUAL PRICE, UNIT PRICE
-                if (cellModel.shouldDisplayPrice()) {
-                    cellModel.price?.let {
-                        CreatePriceContent(it)
-                    }
-                }
-                Spacer(modifier = Modifier.width(12.dp))
-                // CART MANAGER
-                CreateCartContent(cellModel, listener)
+
+            if (francoScoreUrl != null && state.renderingMode != CellProductCartRendering.CART) {
+                LoadImage(
+                    imageUrl = francoScoreUrl,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp),
+                )
             }
         }
     }
 }
 
 @Composable
-fun CreateVolumeContent(
-    constraintLayoutScope: ConstraintLayoutScope,
-    volume: String,
-    image: ConstrainedLayoutReference
+fun ProductCellRightColumn(
+    state: CellProductUiState,
+    listener: (CellProductActions, CellProductUiState) -> Unit,
+    modifier: Modifier = Modifier,
+    listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf()
 ) {
-    constraintLayoutScope.apply {
-        val volumeRef = createRef()
-        Text(
-            text = volume,
-            textAlign = TextAlign.Center,
-            fontFamily = intermarcheFont,
-            fontWeight = FontWeight.Normal,
-            fontSize = 10.sp,
-            modifier = Modifier
-                .constrainAs(volumeRef) {
-                    start.linkTo(image.start)
-                    bottom.linkTo(image.bottom, margin = 8.dp)
+    Column {
+        state.apply {
+            Row {
+                Description(
+                    brand = brand,
+                    label = label,
+                    conditioning = conditioning,
+                    isAvailable = isAvailable,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(top = 8.dp)
+                )
+                if (renderingMode == CellProductCartRendering.CART && hasComment && !isMarketPlace) {
+                    Icon(
+                        painterResource(id = R.drawable.ic_product_comment),
+                        contentDescription = null,
+                        modifier = Modifier.padding(top = 12.dp, start = 8.dp)
+                    )
                 }
-                .width(40.dp)
-                .border(1.dp, color = grey900, RoundedCornerShape(4.dp))
-                .padding(vertical = 2.dp)
+
+                Actions(state, listener, listActionsOverflow.toList())
+            }
+
+            if (productOrigin.isNotBlank()) {
+                Origin(
+                    productOrigin = productOrigin,
+                    modifier = Modifier.padding(end = 8.dp),
+                    isAvailable = isAvailable
+                )
+            }
+
+            marketPlaceSeller?.let {
+                MarketPlaceSeller(it, Modifier.padding(top = 12.dp))
+            }
+
+            marketPlaceDelivery?.let {
+                MarketPlaceDelivery(text = it)
+            }
+
+            Spacer(
+                modifier = Modifier
+                    .padding(8.dp)
+                    .weight(1f)
+            )
+            Pictos(
+                state = state,
+                modifier = Modifier.padding(top = 8.dp, end = 8.dp)
+            )
+
+            // Benefit and price
+            BenefitAndPrice(
+                state = state,
+                listener = listener,
+                modifier = Modifier.padding(top = 8.dp, end = 8.dp, bottom = 4.dp)
+            )
+
+            if (state.customOffer) {
+                Text(
+                    text = stringResource(R.string.advantages_custom_offer_subtext),
+                    color = grey900,
+                    fontFamily = opensansFont,
+                    fontWeight = FontWeight.Normal,
+                    fontSize = 10.sp
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+            }
+
+            if (unitsPerWeight != null && renderingMode == CellProductCartRendering.CART) {
+                Text(
+                    text = unitsPerWeight,
+                    color = ItmColors.red500,
+                    fontFamily = intermarcheFont,
+                    fontWeight = FontWeight.Normal,
+                    fontSize = 10.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        .padding(end = 8.dp)
+                        .align(Alignment.End)
+                )
+            }
+            Spacer(modifier = Modifier.height(4.dp))
+        }
+    }
+}
+
+@Composable
+private fun BenefitAndPrice(
+    state: CellProductUiState,
+    listener: (CellProductActions, CellProductUiState) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        verticalAlignment = Alignment.Bottom,
+        modifier = modifier.fillMaxWidth()
+    ) {
+        if (state.renderingMode != CellProductCartRendering.ALTERNATIVES_HISTORY) {
+            state.benefit?.let {
+                BenefitCard(benefit = it)
+            }
+        }
+
+        Spacer(modifier = Modifier.weight(1f))
+        if (state.shouldDisplayPrice()) {
+            state.price?.let { Price(it) }
+        }
+
+        Quantity(
+            model = state,
+            listener = listener,
+            modifier = Modifier.padding(start = 8.dp)
         )
     }
 }
@@ -362,9 +261,10 @@ fun CreateVolumeContent(
 @Composable
 fun ProductImage(
     imageUrl: String?,
+    modifier: Modifier = Modifier,
     isAvailable: Boolean = true,
-    size: Dp = 100.dp,
-    modifier: Modifier = Modifier
+    volumeLabel: String? = null,
+    size: Dp = 100.dp
 ) {
     Box(
         contentAlignment = Alignment.Center,
@@ -392,146 +292,83 @@ fun ProductImage(
                     .padding(4.dp)
             )
         }
+
+        volumeLabel?.let {
+            Text(
+                text = it,
+                textAlign = TextAlign.Center,
+                fontFamily = intermarcheFont,
+                fontWeight = FontWeight.Normal,
+                fontSize = 10.sp,
+                modifier = Modifier
+                    .width(40.dp)
+                    .align(Alignment.BottomStart)
+                    .border(1.dp, color = ItmColors.grey900, RoundedCornerShape(4.dp))
+                    .background(color = Color.White)
+                    .padding(vertical = 2.dp)
+            )
+        }
     }
 }
 
 @Composable
-fun CreateInnitContent(
-    scope: ConstraintLayoutScope,
+fun ProductInnitScoreBadge(
     scoreInnit: ProductScoreInnit,
+    modifier: Modifier = Modifier
 ) {
-    val innitColor = scoreInnit.getScoreColor()?.let {
-        Color(it)
-    } ?: SmartConsoColors.redInnitAvoid()
-
-    scope.apply {
-        val (colorCircle, verticalBar, chip) = createRefs()
-        Divider(
-            color = innitColor,
+    Box(
+        modifier = modifier
+            .width(60.dp)
+            .height(24.dp)
+    ) {
+        Box(
             modifier = Modifier
-                .width(DP_4)
-                .constrainAs(verticalBar) {
-                    top.linkTo(parent.top)
-                    start.linkTo(parent.start)
-                    bottom.linkTo(parent.bottom)
-                    height = Dimension.fillToConstraints
-                }
-        )
-
-        Row(
-            horizontalArrangement = Arrangement.End,
-            modifier = Modifier
-                .width(60.dp)
-                .height(24.dp)
+                .fillMaxSize()
                 .clip(RoundedCornerShape(16.dp))
                 .border(
                     1.dp,
                     color = ItmColors.grey200,
                     RoundedCornerShape(16.dp)
                 )
-                .background(ItmColors.white)
-                .padding(end = 8.dp)
-                .constrainAs(chip) {
-                    top.linkTo(colorCircle.top)
-                    start.linkTo(colorCircle.start)
-                }
+                .background(Color.White)
         ) {
             Image(
                 painter = painterResource(id = R.drawable.ic_innit),
                 contentDescription = "",
                 modifier = Modifier
-                    .width(DP_24)
-                    .height(DP_24)
+                    .padding(start = 4.dp, end = 8.dp)
+                    .size(24.dp)
+                    .align(Alignment.CenterEnd)
             )
         }
-
         if (scoreInnit.isAvoidableScore()) {
-            Box(
+            Image(
+                painter = painterResource(id = R.drawable.ic_avoid),
+                contentScale = ContentScale.Inside,
                 modifier = Modifier
                     .size(24.dp)
                     .clip(CircleShape)
-                    .background(SmartConsoColors.redInnitAvoid())
-                    .constrainAs(colorCircle) {
-                        top.linkTo(parent.top, margin = DP_8)
-                        start.linkTo(parent.start, margin = DP_8)
-                    }
-            ) {
-                Image(
-                    painter = painterResource(id = R.drawable.ic_avoid),
-                    contentDescription = null,
-                    modifier = Modifier.align(Alignment.Center)
-                )
-            }
-        } else {
-            Box(
-                modifier = Modifier
-                    .size(24.dp)
-                    .clip(CircleShape)
-                    .background(innitColor)
-                    .constrainAs(colorCircle) {
-                        top.linkTo(parent.top, margin = DP_8)
-                        start.linkTo(parent.start, margin = DP_8)
-                    }
-            ) {
-                Text(
-                    text = scoreInnit.formattedScore(),
-                    fontFamily = opensansFont,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 12.sp,
-                    color = ItmColors.white,
-                    modifier = Modifier.align(Alignment.Center)
-                )
-            }
-        }
-    }
-}
-
-@Composable
-fun CreateBasicProductInfos(
-    cellModel: CellProductModelV2,
-) {
-    val colorText = if (cellModel.isAvailable) grey900 else grey400
-
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = 8.dp, end = 24.dp)
-    ) {
-        Description(
-            brand = cellModel.brand,
-            label = cellModel.label,
-            conditioning = cellModel.conditioning,
-            isAvailable = cellModel.isAvailable
-        )
-
-        Text(
-            text = cellModel.productOrigin,
-            color = colorText,
-            fontFamily = opensansFont,
-            fontWeight = FontWeight.Normal,
-            fontSize = 18.sp
-        )
-        Spacer(modifier = Modifier.height(DP_4))
-
-        // PRODUCTS QUALITY PICTOS
-        CreatePictos(cellModel.pictogramUrl, cellModel.isAvailable)
-        Spacer(modifier = Modifier.height(DP_8))
-
-        if (cellModel.renderingMode != CellProductCartRendering.ALTERNATIVES_HISTORY &&
-            cellModel.benefit != null
-        ) {
-            // PRODUCT BENEFITS
-            BenefitCard(cellModel.benefit)
-        }
-        if (cellModel.customOffer) {
-            Text(
-                text = stringResource(R.string.advantages_custom_offer_subtext),
-                color = grey900,
-                fontFamily = opensansFont,
-                fontWeight = FontWeight.Normal,
-                fontSize = 10.sp
+                    .background(SmartConsoColors.redInnitAvoid()),
+                contentDescription = null
             )
-            Spacer(modifier = Modifier.height(12.dp))
+        } else {
+            Text(
+                text = scoreInnit.formattedScore(),
+                fontFamily = opensansFont,
+                fontWeight = FontWeight.Bold,
+                fontSize = 12.sp,
+                color = ItmColors.white,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .background(
+                        scoreInnit
+                            .getScoreColor()
+                            ?.let { Color(it) } ?: ItmColors.white,
+                        shape = CircleShape
+                    )
+                    .size(24.dp)
+                    .wrapContentHeight()
+            )
         }
     }
 }
@@ -560,7 +397,10 @@ fun Description(
                 text = it,
                 color = grey400,
                 fontFamily = opensansFont,
-                fontWeight = FontWeight.Normal
+                fontWeight = FontWeight.Normal,
+                fontSize = 14.sp,
+                overflow = TextOverflow.Ellipsis,
+                maxLines = 1
             )
         }
     }
@@ -581,7 +421,6 @@ private fun BrandAndLabel(
             append(it)
             addStyle(
                 SpanStyle(
-                    color = colorText,
                     fontFamily = opensansFont,
                     fontWeight = FontWeight.Bold
                 ),
@@ -593,7 +432,10 @@ private fun BrandAndLabel(
         }
         append(label)
         addStyle(
-            SpanStyle(color = colorText, fontFamily = opensansFont, fontWeight = FontWeight.Normal),
+            SpanStyle(
+                fontFamily = opensansFont,
+                fontWeight = FontWeight.Normal
+            ),
             start = regularFontInitialPos,
             end = this.length
         )
@@ -601,282 +443,188 @@ private fun BrandAndLabel(
     Text(
         text = brandAndLabel,
         color = colorText,
+        overflow = TextOverflow.Ellipsis,
+        maxLines = 2,
+        fontSize = 14.sp,
+        lineHeight = 12.sp,
         modifier = modifier
     )
 }
 
 @Composable
-fun CreatePictos(pictogramUrl: String?, isAvailable: Boolean) {
-    val colorFilter = if (!isAvailable) ColorFilter.colorMatrix(grayScaleMatrix) else null
-    pictogramUrl?.let {
-        val modifierPicto = Modifier
-            .width(32.dp)
-            .height(DP_24)
-        LoadImage(
-            imageUrl = it,
-            modifier = modifierPicto,
-            placeHolder = R.drawable.ic_qualification_placeholder,
-            colorFilter = colorFilter,
-            error = R.drawable.ic_product_error,
-            previewPlaceHolder = R.drawable.ic_qualification_placeholder
-        )
-    } ?: run {
-        Spacer(modifier = Modifier.height(DP_24))
-    }
-}
-
-@Composable
-fun CreateCartContent(
-    cellModel: CellProductModelV2,
-    listener: (CellProductActions, CellProductModelV2) -> Unit
-) {
-    Row(
-        modifier = Modifier,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        val modifierCart = Modifier
-            .size(44.dp)
-            .clip(RoundedCornerShape(6.dp))
-
-        // QUANTITY ORDERED
-        if (shouldDisplayHistory(cellModel.renderingMode)) {
-            QuantityOrdered(cellModel.quantityLabel)
-        }
-
-        when (cellModel.renderingMode) {
-            CellProductCartRendering.CART -> {
-                if (cellModel.isAvailable) {
-                    if (cellModel.quantity > 0) {
-                        // Quantity picker case
-                        Row(
-                            horizontalArrangement = Arrangement.SpaceEvenly,
-                            verticalAlignment = CenterVertically,
-                            modifier = modifierCart
-                                .background(ItmColors.white)
-                                .clickable {
-                                    listener.invoke(
-                                        CellProductActions.ADD_CART_QUANTITY,
-                                        cellModel
-                                    )
-                                }
-                                .border(
-                                    2.dp,
-                                    color = red500,
-                                    RoundedCornerShape(6.dp)
-                                )
-                                .padding(end = 2.dp)
-                        ) {
-                            TextContentSB(
-                                label = cellModel.quantityLabel.filter { !it.isWhitespace() },
-                                color = red500,
-                                textAlign = TextAlign.End
-                            )
-                            Image(
-                                painter = painterResource(id = R.drawable.ic_up_down),
-                                contentDescription = "",
-                                modifier = Modifier
-                                    .width(10.dp)
-                                    .height(25.dp)
-                            )
-                        }
-                    } else {
-                        // Regular add to cart
-                        Row(
-                            horizontalArrangement = Arrangement.SpaceEvenly,
-                            verticalAlignment = CenterVertically,
-                            modifier = modifierCart
-                                .clickable {
-                                    listener.invoke(
-                                        CellProductActions.ADD_CART,
-                                        cellModel
-                                    )
-                                }
-                                .background(red500)
-                        ) {
-                            Image(
-                                painter = painterResource(id = R.drawable.ic_cart_add),
-                                contentDescription = "",
-                                modifier = Modifier
-                                    .size(25.dp)
-                            )
-                        }
-                    }
-                } else {
-                    Row(
-                        horizontalArrangement = Arrangement.SpaceEvenly,
-                        verticalAlignment = CenterVertically,
-                        modifier = modifierCart
-                            .clickable {
-                                listener.invoke(
-                                    CellProductActions.ALTERNATIVES,
-                                    cellModel
-                                )
-                            }
-                            .background(red500)
-                    ) {
-                        Image(
-                            painter = painterResource(id = R.drawable.ic_substitution),
-                            contentDescription = "",
-                            modifier = Modifier
-                                .size(24.dp)
-                        )
-                    }
-                }
-            }
-            CellProductCartRendering.ALTERNATIVES_HISTORY,
-            CellProductCartRendering.ALTERNATIVES -> {
-                if (cellModel.hasAlternatives) {
-                    Row(
-                        horizontalArrangement = Arrangement.SpaceEvenly,
-                        verticalAlignment = CenterVertically,
-                        modifier = modifierCart
-                            .clickable {
-                                listener.invoke(
-                                    CellProductActions.ALTERNATIVES,
-                                    cellModel
-                                )
-                            }
-                            .alpha(if (cellModel.hasAlternatives) 1.0f else 0.0f)
-                            .background(red500)
-                    ) {
-                        Image(
-                            painter = painterResource(id = R.drawable.ic_alternatives),
-                            contentDescription = "",
-                            modifier = Modifier
-                                .size(25.dp)
-                        )
-                    }
-                }
-            }
-            else -> {
-                // Nothing
-            }
-        }
-    }
-}
-
-@Composable
-fun QuantityOrdered(
-    quantityLabel: String,
+private fun Actions(
+    state: CellProductUiState,
+    listener: (CellProductActions, CellProductUiState) -> Unit,
+    listActionsOverflow: List<Pair<String, () -> Unit>>,
     modifier: Modifier = Modifier
 ) {
-    Column(
-        verticalArrangement = Arrangement.Center,
+    state.apply {
+        when {
+            renderingMode == CellProductCartRendering.SHELF &&
+                !isMarketPlace &&
+                isUserConnected &&
+                idProduit.isNotBlank() ->
+                Image(
+                    painter = painterResource(id = R.drawable.ic_add_to_list),
+                    contentDescription = stringResource(
+                        R.string.product_details_add_to_list_image_content_description
+                    ),
+                    modifier = modifier
+                        .size(48.dp)
+                        .clickable {
+                            listener.invoke(CellProductActions.SHOPPING_LIST, state)
+                        }
+                        .padding(start = 10.dp, end = 8.dp, top = 8.dp, bottom = 10.dp)
+                )
+
+            listActionsOverflow.isEmpty() ||
+                renderingMode == CellProductCartRendering.CART && isMarketPlace ->
+                Spacer(modifier = modifier.width(8.dp))
+            else ->
+                MoreMenu(actions = listActionsOverflow.toList(), modifier = modifier)
+        }
+    }
+}
+
+@Composable
+private fun Origin(
+    productOrigin: String,
+    modifier: Modifier = Modifier,
+    isAvailable: Boolean = true
+) {
+    Text(
+        text = productOrigin,
+        color = if (isAvailable) ItmColors.grey900 else ItmColors.grey400,
+        fontFamily = opensansFont,
+        fontWeight = FontWeight.Normal,
+        fontSize = 18.sp,
         modifier = modifier
-            .size(40.dp)
-            .background(ItmColors.grey50)
+    )
+}
+
+@Composable
+private fun MarketPlaceSeller(
+    seller: String,
+    modifier: Modifier = Modifier
+) {
+    Text(
+        text = buildAnnotatedString {
+            withStyle(style = SpanStyle(color = ItmColors.grey900)) {
+                append(stringResource(R.string.product_cell_mkp_seller_prefix))
+                // Trailing space are trimed from xml.
+                append(" ")
+            }
+
+            withStyle(style = SpanStyle(color = ItmColors.red500)) {
+                append(seller)
+            }
+        },
+        fontSize = 12.sp,
+        fontFamily = opensansFont,
+        fontWeight = FontWeight.Normal,
+        modifier = modifier
+    )
+}
+
+@Composable
+private fun MarketPlaceDelivery(
+    text: String,
+    modifier: Modifier = Modifier
+) {
+    Text(
+        text = text,
+        fontSize = 12.sp,
+        color = ItmColors.grey900,
+        fontFamily = opensansFont,
+        fontWeight = FontWeight.Normal,
+        modifier = modifier
+    )
+}
+
+@Composable
+private fun Pictos(
+    state: CellProductUiState,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = modifier
+    ) {
+        listOf(state.pictoUrl1, state.pictoUrl2).forEach { url ->
+            url?.let {
+                LoadImage(
+                    imageUrl = it,
+                    previewPlaceHolder = R.drawable.ic_qualification_placeholder,
+                    modifier = Modifier
+                        .width(32.dp)
+                        .height(24.dp)
+                )
+            }
+        }
+
+        state.collector?.let { PictoCollector(it) }
+    }
+}
+
+@Composable
+private fun PictoCollector(collector: Product.Collector, modifier: Modifier = Modifier) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        modifier = modifier
+            .height(20.dp)
+            .semantics {
+                contentDescription = "${collector.collectorPoint} ${collector.collectorLabel}"
+            }
             .border(
                 1.dp,
-                color = ItmColors.grey200,
-                RoundedCornerShape(6.dp)
+                color = ItmColors.grey900,
+                RoundedCornerShape(4.dp)
             )
+            .padding(vertical = 1.dp, horizontal = 8.dp)
     ) {
-        Text(
-            text = quantityLabel,
-            textAlign = TextAlign.Center,
-            fontFamily = opensansFont, fontWeight = FontWeight.Bold,
-            fontSize = 14.sp,
-            modifier = Modifier.fillMaxWidth()
-        )
-    }
-}
 
-@Composable
-fun CreatePriceContent(
-    priceModel: ProductPriceModel,
-) {
-    Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.Bottom) {
-        if (priceModel.strikeThroughPrice != null) {
-            ConstraintLayout {
-                val (oldPrice, strike) = createRefs()
-                Text(
-                    text = priceModel.strikeThroughPrice,
-                    fontSize = 12.sp,
-                    textAlign = TextAlign.End,
-                    fontFamily = intermarcheFont, fontWeight = FontWeight.Normal,
-                    modifier = Modifier.constrainAs(oldPrice) { }
-                )
-                Divider(
-                    color = grey900,
-                    modifier = Modifier.constrainAs(strike) {
-                        start.linkTo(oldPrice.start)
-                        end.linkTo(oldPrice.end)
-                        top.linkTo(oldPrice.top)
-                        bottom.linkTo(oldPrice.bottom)
-                        width = Dimension.fillToConstraints
-                    }
-                )
-            }
-        }
-
-        val colorPrice = if (priceModel.hasBenefit) red500 else grey900
-        Text(
-            text = priceModel.price,
-            fontSize = 18.sp,
-            color = colorPrice,
-            fontFamily = intermarcheFont, fontWeight = FontWeight.Bold
-        )
-
-        val alpha = if (priceModel.pricePerUnit != null) {
-            1.0f
-        } else {
-            0.0f
-        }
-        Text(
-            text = priceModel.pricePerUnit ?: "",
-            fontSize = 10.sp,
-            fontFamily = intermarcheFont, fontWeight = FontWeight.Normal,
-            modifier = Modifier.alpha(alpha)
-        )
-    }
-}
-
-@Composable
-fun CreateOverflowContent(
-    cellModel: CellProductModelV2,
-    listener: (CellProductActions, CellProductModelV2) -> Unit,
-    listActionsOverflow: ArrayList<Pair<String, () -> Unit>>,
-) {
-    var showMenu by remember { mutableStateOf(false) }
-
-    val overflowActions = arrayListOf<Pair<String, () -> Unit>>()
-    if (!cellModel.isMarketPlace && cellModel.isUserConnected) {
-        overflowActions.add(
-            0,
-            Pair(
-                stringResource(id = R.string.scan_history_add_list)
-            ) { listener.invoke(CellProductActions.SHOPPING_LIST, cellModel) }
-        )
-    }
-    overflowActions.addAll(listActionsOverflow)
-
-    if (overflowActions.isNotEmpty()) {
-        Image(
-            painter = painterResource(id = R.drawable.ic_more),
-            contentDescription = "",
+        LoadImage(
+            imageUrl = collector.collectorIcon,
             modifier = Modifier
-                .width(DP_24)
-                .height(DP_24)
-                .clickable {
-                    showMenu = true
-                }
+                .width(32.dp)
+                .height(24.dp)
         )
 
-        DropdownMenu(
-            expanded = showMenu,
-            onDismissRequest = { showMenu = false }
-        ) {
-            overflowActions.forEach { item ->
-                DropdownMenuItem(onClick = {
-                    showMenu = false
-                    item.second.invoke()
-                }) {
-                    Text(text = item.first)
-                }
-            }
-        }
+        Text(
+            text = "+${collector.collectorPoint}",
+            fontFamily = intermarcheFont,
+            fontWeight = FontWeight.Bold,
+            color = ItmColors.grey900,
+            fontSize = 18.sp,
+        )
+
+        Text(
+            text = collector.collectorLabel.uppercase(),
+            fontFamily = intermarcheFont,
+            fontWeight = FontWeight.Bold,
+            color = ItmColors.grey900,
+            fontSize = 9.sp
+        )
     }
 }
+
+@Suppress("UnnecessaryComposedModifier")
+private fun Modifier.leftRectBorder(
+    sizeStroke: Dp,
+    brush: Brush = SolidColor(Color.Black)
+): Modifier = composed(
+    factory = {
+        this.then(
+            Modifier.drawWithCache {
+                onDrawWithContent {
+                    drawContent()
+                    drawLine(brush, Offset.Zero, Offset(0f, size.height), sizeStroke.toPx())
+                }
+            }
+        )
+    }
+)
 
 fun shouldDisplayHistory(cartRendering: CellProductCartRendering): Boolean {
     return cartRendering == CellProductCartRendering.HISTORY ||
@@ -884,19 +632,21 @@ fun shouldDisplayHistory(cartRendering: CellProductCartRendering): Boolean {
         cartRendering == CellProductCartRendering.CUMBERSOME
 }
 
-fun CellProductModelV2.shouldDisplayPrice(): Boolean {
+fun CellProductUiState.shouldDisplayPrice(): Boolean {
     val renderingModeValid = renderingMode != CellProductCartRendering.ALTERNATIVES_HISTORY
     return isAvailable && renderingModeValid && price != null
 }
 
 enum class CellProductCartRendering {
     NONE,
+    SHELF,
     CART,
     ALTERNATIVES,
     ALTERNATIVES_HISTORY,
     HISTORY,
     CUMBERSOME,
-    QUANTITY_ERROR
+    QUANTITY_ERROR,
+    SCAN_HISTORY
 }
 
 enum class CellProductActions {
@@ -905,14 +655,6 @@ enum class CellProductActions {
     ADD_CART,
     ADD_CART_QUANTITY,
     ALTERNATIVES,
-    DELETE
+    DELETE,
+    COMMENT
 }
-
-val grayScaleMatrix = ColorMatrix(
-    floatArrayOf(
-        0.88f, 0.88f, 0.88f, 0f, 0f,
-        0.88f, 0.88f, 0.88f, 0f, 0f,
-        0.88f, 0.88f, 0.88f, 0f, 0f,
-        0f, 0f, 0f, 1f, 0f
-    )
-)

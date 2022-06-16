@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.Divider
 import androidx.compose.material.Scaffold
 import androidx.compose.runtime.Composable
@@ -44,6 +45,8 @@ import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
+import com.intermarche.moninter.ui.product.productcell.CellProduct
+import com.intermarche.moninter.ui.product.productcell.CellProductActions
 
 @Composable
 fun ShoppingCartFooter(
@@ -96,7 +99,8 @@ fun ShoppingCartScreen(
 
     onClickSearch: () -> Unit,
     onClickBack: () -> Unit,
-    onRefresh: () -> Unit
+    onRefresh: () -> Unit,
+    listener: (CellProductActions, ShoppingCart.Item) -> Unit,
 ) {
     state.apply {
         Scaffold(
@@ -135,6 +139,7 @@ fun ShoppingCartScreen(
                         onClickChangeSubstitution = onClickChangeSubstitution,
                         onClickFidelityIncentive = onClickFidelityIncentive,
                         onRefresh = onRefresh,
+                        listener = listener
                     )
                 }
                 else -> Loader(modifier = paddedModifier)
@@ -165,7 +170,8 @@ fun FilledCartView(
     onClickGoToProductCategory: (ProductCategory) -> Unit,
     onClickChangeSubstitution: () -> Unit,
     onClickFidelityIncentive: () -> Unit,
-    onRefresh: () -> Unit
+    onRefresh: () -> Unit,
+    listener: (CellProductActions, ShoppingCart.Item) -> Unit,
 ) {
     SwipeRefresh(
         state = rememberSwipeRefreshState(isRefreshing),
@@ -224,7 +230,8 @@ fun FilledCartView(
                         item {
                             CategoryHeader(
                                 label = LocalContext.current.computeAvailableHeaderLabel(
-                                    universe?.name ?: stringResource(R.string.universe_unclassified),
+                                    universe?.name
+                                        ?: stringResource(R.string.universe_unclassified),
                                     items.size
                                 ),
                                 onClickGoToShelf = universe?.let { { onClickGoToProductCategory(it) } }
@@ -232,17 +239,22 @@ fun FilledCartView(
                             ShoppingCartDivider()
                         }
 
-                        // TODO  :result.addAll(items)
+                        items(items = items) { item ->
+                            CellProduct(
+                                item = item,
+                                listener = listener
+                            )
+                            ShoppingCartDivider()
+                        }
                     }
-                }
-            }
-            // Unavailable products : next US.
+                    // Unavailable products : next US.
 
-            // alcohol banner
-            if (isAlcoholPresent) {
-                item {
-                    AlcoholBanner()
-                    ShoppingCartDivider()
+                    if (isAlcoholPresent) {
+                        item {
+                            AlcoholBanner()
+                            ShoppingCartDivider()
+                        }
+                    }
                 }
             }
         }

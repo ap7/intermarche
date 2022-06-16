@@ -1,10 +1,17 @@
 package com.intermarche.moninter.ui.product.productcell
 
 import android.graphics.Color
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.Divider
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
 import com.intermarche.moninter.domain.AddToCartRules
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.utils.android.toSpannable
@@ -291,3 +298,53 @@ val listPreviewCells =
 
 val listenerCell: (actions: CellProductActions, cellProductModel: CellProductModel?) -> Unit =
     { action, cell -> }
+
+@Composable
+fun ListCellProducts(
+    listProducts: List<CellProductModel>,
+    isUserConnected: Boolean,
+    listener: (CellProductActions, CellProductModel) -> Unit
+) {
+    LazyColumn {
+        items(listProducts) { product ->
+            CellProduct(
+                cellModel = product,
+                isUserConnected = isUserConnected,
+                listener = listener
+            )
+            Divider(color = ItmColors.grey50)
+        }
+    }
+}
+
+@Preview
+@Composable
+fun PreviewLists() {
+    ListCellProducts(
+        listProducts = listPreviewCells,
+        isUserConnected = true,
+        listener = listenerCell
+    )
+}
+
+@Preview
+@Composable
+private fun PreviewRenderings() {
+    val buildCellProductModel = { renderingMode: CellProductCartRendering ->
+        previewProduct1.toCellProductUiState(
+            cartRendering = renderingMode,
+            quantity = 1,
+            quantityLabel = "1",
+            strikeThroughPrice = null,
+            price = "7,43 €"
+        )
+    }
+
+    MonInterTheme {
+        LazyColumn {
+            items(CellProductCartRendering.values()) {
+                CellProduct(buildCellProductModel(it), { _, _ -> })
+            }
+        }
+    }
+}

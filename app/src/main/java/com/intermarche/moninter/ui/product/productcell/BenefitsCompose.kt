@@ -181,7 +181,7 @@ private fun BenefitTwoParts(
 @Composable
 private fun percentageOrAmountLeftText(isAmount: Boolean, value: Double, prefix: String? = null): AnnotatedString {
     return buildAnnotatedString {
-        withStyle(SpanStyle(fontSize = if (isAmount) 11.fixedTextUnit() else 17.fixedTextUnit())) {
+        withStyle(SpanStyle(fontSize = if (isAmount) 12.fixedTextUnit() else 17.fixedTextUnit())) {
             prefix?.let { append(prefix) }
             append(
                 if (isAmount) PriceFormatter.format(
@@ -189,7 +189,7 @@ private fun percentageOrAmountLeftText(isAmount: Boolean, value: Double, prefix:
                     currency = currency,
                     price = value,
                     round = true
-                ) else "$value %"
+                ) else "${value.toInt()}%"
             )
         }
     }

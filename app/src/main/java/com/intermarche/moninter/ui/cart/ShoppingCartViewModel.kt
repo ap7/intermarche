@@ -198,12 +198,12 @@ class ShoppingCartViewModel(
         cartAcceptsSubstitution: Boolean,
         sellerCartDataList: List<ShoppingCartView.SellerCartViewData>
     ) {
+
         val sellers = sellerToItems.keys.toMutableList()
         sellers.find { it.id == ITM_SELLER_ID }?.let {
             sellers.remove(it)
             sellers.add(0, it)
         }
-
         var dataNotReady = false
         val carts = sellers.mapIndexedNotNull { index, seller ->
             val items = sellerToItems[seller]
@@ -283,7 +283,7 @@ class ShoppingCartViewModel(
                 cartsCount = shoppingCart.getSellerCount(),
                 showNewLayout = ABTest.isOptimCTACheckoutEnabled,
                 stockChangedItems = getStockChanged().ifEmpty { state.stockChangedItems },
-                carts = carts,
+                carts = if (dataNotReady) state.carts else carts,
                 isAlcoholPresent = (
                     synchronizedItems as? FilledSynchronizedItems
                     )?.isPresentAlcoholProduct ?: false,

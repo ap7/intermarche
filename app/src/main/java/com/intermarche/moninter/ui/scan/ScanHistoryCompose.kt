@@ -30,6 +30,7 @@ import com.intermarche.moninter.ui.designsystem.utils.DP_12
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
 import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
+import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering
 import com.intermarche.moninter.ui.product.productcell.listPreviewCells
 import com.intermarche.moninter.ui.product.productcell.listenerCell
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
@@ -89,7 +90,8 @@ fun ScanHistoryList(
                             cellModel = product,
                             isUserConnected = isUserConnected,
                             listener = listener,
-                            listActionsOverflow = listItemsMenu
+                            listActionsOverflow = listItemsMenu,
+                            cartRendering = CellProductCartRendering.SCAN_HISTORY
                         )
                         Divider(color = ItmColors.grey50)
                     }

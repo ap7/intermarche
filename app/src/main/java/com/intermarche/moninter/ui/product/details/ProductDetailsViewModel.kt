@@ -1365,7 +1365,7 @@ class SimilarOffersItemViewModel(
         )
     } ?: ""
 
-    var deliveryMention = similarOffer.delivery?.getLabel(resources = androidResources) ?: ""
+    var deliveryMention = similarOffer.delivery?.getLabel() ?: ""
 
     fun onClick() {
         onSimilarOfferClicked.invoke(similarOffer)

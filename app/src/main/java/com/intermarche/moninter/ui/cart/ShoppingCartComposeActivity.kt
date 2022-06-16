@@ -6,7 +6,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import android.widget.FrameLayout
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.Observer
@@ -54,6 +53,9 @@ import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.product.details.OpenedFrom
+import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
+import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
@@ -91,7 +93,7 @@ import timber.log.Timber
 
 @Suppress("LargeClass", "TooManyFunctions", "MaxLineLength")
 class ShoppingCartComposeActivity :
-    BaseActivity(R.layout.generic_compose_view),
+    BaseActivity(R.layout.shopping_cart_compose_activity),
     QuantityPickerDialog.OnDialogInteractionListener,
     ShoppingCartViewModel.Listener,
     ShouldLogoutListener,
@@ -129,7 +131,7 @@ class ShoppingCartComposeActivity :
     internal var isEcommerceAvailable: Boolean = false
     internal val disposables = CompositeDisposable()
     internal var retryStepOne = false
-    private var recommendationContainer: FrameLayout? = null
+    private var recommendationContainer: View? = null
     var recommendationsSet = false
     internal var reCallStep1AfterRecommendation = false
 
@@ -575,7 +577,7 @@ class ShoppingCartComposeActivity :
             viewModel.stopLoading()
             supportFragmentManager.beginTransaction()
                 .replace(
-                    R.id.recommendation_container,
+                    R.id.recommendation_fragment_container,
                     RecommendationProductListFragment.newInstance(
                         recommendations,
                         RecommendationScope.CART,
@@ -849,10 +851,39 @@ class ShoppingCartComposeActivity :
                     onClickSearch = { goTo(SearchActivity.createIntent(this@ShoppingCartComposeActivity)) },
                     onClickBack = ::onBackPressed,
                     onRefresh = ::refreshData,
+                    listener = listenerCellActions
                 )
             }
         }
     }
+
+    private val listenerCellActions: (
+        actions: CellProductActions,
+        item: ShoppingCart.Item
+    ) -> Unit =
+        { action, item ->
+            when (action) {
+                CellProductActions.PRODUCT -> {
+                    if (recommendationsSet) {
+                        reCallStep1AfterRecommendation = true
+                    }
+                    goTo(
+                        ProductDetailsActivity.createIntent(
+                            this,
+                            product = item.product,
+                            from = OpenedFrom.FROM_CART
+                        )
+                    )
+                }
+                CellProductActions.ADD_CART,
+                CellProductActions.ADD_CART_QUANTITY -> showQuantityPicker(item)
+                CellProductActions.DELETE -> onDeleteProduct(item)
+                CellProductActions.COMMENT -> onCommentClicked(item)
+
+                CellProductActions.SHOPPING_LIST,
+                CellProductActions.ALTERNATIVES -> {}
+            }
+        }
 
     fun getSnackBarContainer(): View {
         return findViewById(R.id.compose_view)

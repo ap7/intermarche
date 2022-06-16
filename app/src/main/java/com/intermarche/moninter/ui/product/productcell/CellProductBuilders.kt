@@ -1,0 +1,162 @@
+package com.intermarche.moninter.ui.product.productcell
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import com.intermarche.moninter.R
+import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.core.getQuantityLabel
+import com.intermarche.moninter.core.getUnitsPerWeight
+import com.intermarche.moninter.core.pictosToQuickView
+import com.intermarche.moninter.core.toPricePerUnitLabel
+import com.intermarche.moninter.core.toVolumeLabel
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.benefit
+import com.intermarche.moninter.domain.product.getQuantity
+import com.intermarche.moninter.domain.product.hasBenefit
+import com.intermarche.moninter.domain.product.isAvailable
+import com.intermarche.moninter.domain.product.price
+import com.intermarche.moninter.ui.cart.decoratePriceBeforeDiscount
+import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel
+import com.intermarche.moninter.ui.product.getScoreColor
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
+import com.intermarche.moninter.ui.shared.views.product.formatOrigin
+import com.intermarche.moninter.ui.shared.views.product.getDeliveryLabel
+import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.countryLocale
+import com.intermarche.moninter.utils.formatCDNImageUrl
+
+@Composable
+fun CellProduct(
+    cellModel: CellProductModel,
+    isUserConnected: Boolean,
+    listener: (CellProductActions, CellProductModel) -> Unit,
+    listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf(),
+    cartRendering: CellProductCartRendering = CellProductCartRendering.SHELF,
+    customOffer: Boolean = false
+) {
+    val overflowActions = arrayListOf<Pair<String, () -> Unit>>()
+    if (!cellModel.product.isMarketPlace && isUserConnected) {
+        overflowActions.add(
+            0,
+            Pair(
+                stringResource(id = R.string.scan_history_add_list)
+            ) { listener.invoke(CellProductActions.SHOPPING_LIST, cellModel) }
+        )
+    }
+    overflowActions.addAll(listActionsOverflow)
+
+    CellProduct(
+        state = cellModel.product.toCellProductUiState(
+            cartRendering = cartRendering,
+            quantityLabel = cellModel.quantityLabel,
+            quantity = cellModel.quantity,
+            isUserConnected = isUserConnected,
+            strikeThroughPrice = cellModel.priceOrigin?.toString(),
+            price = cellModel.price.toString(),
+            customOffer = customOffer,
+
+        ),
+        listener = { action, _ -> listener(action, cellModel) },
+        listActionsOverflow = overflowActions
+    )
+}
+
+@Composable
+fun CellProduct(
+    item: ShoppingCart.Item,
+    listener: (CellProductActions, ShoppingCart.Item) -> Unit,
+) {
+    CellProduct(
+        state = item.product.toCellProductUiState(
+            cartRendering = CellProductCartRendering.CART,
+            quantityLabel = item.getQuantityLabel(),
+            quantity = item.quantityIncrementCount,
+            strikeThroughPrice = item
+                .decoratePriceBeforeDiscount(countryLocale, currency)?.toString(),
+            price = PriceFormatter.itmPriceFormat(price = item.price),
+            hasComment = !item.comment.isNullOrBlank()
+            // isUserConnected: Boolean = false,
+            // customOffer: Boolean = false
+        ),
+        listener = { action, _ -> listener(action, item) },
+        listActionsOverflow = arrayListOf(
+            stringResource(R.string.add_comment_to_picker)
+                to { listener(CellProductActions.COMMENT, item) },
+            stringResource(R.string.remove_cart_item)
+                to { listener(CellProductActions.DELETE, item) }
+        )
+    )
+}
+
+@Composable
+fun CellProductReadOnly(
+    item: ShoppingCart.Item,
+    cartRendering: CellProductCartRendering = CellProductCartRendering.CUMBERSOME
+) {
+    CellProduct(
+        state = item.product.toCellProductUiState(
+            cartRendering = cartRendering,
+            quantityLabel = item.getQuantityLabel(countryLocale),
+            quantity = item.quantityIncrementCount,
+            strikeThroughPrice = item.decoratePriceBeforeDiscount(countryLocale, currency)
+                ?.toString(),
+            price = PriceFormatter.itmPriceFormat(price = item.price)
+        ),
+        listener = { _, _ -> }
+    )
+}
+
+fun Product.toCellProductUiState(
+    cartRendering: CellProductCartRendering,
+    quantityLabel: String,
+    quantity: Int,
+    strikeThroughPrice: String?,
+    price: String,
+    isUserConnected: Boolean = false,
+    customOffer: Boolean = false,
+    hasComment: Boolean = false
+): CellProductUiState {
+    val pictos = pictosToQuickView().map { it.imageUrl }
+    return CellProductUiState(
+        renderingMode = cartRendering,
+        idProduit = idProduit,
+        imageUrl = imageUrl,
+        isAvailable = isAvailable,
+        category = category,
+        volumeLabel = toVolumeLabel(),
+        scoreInnit = getScoreInnit(),
+        scoreColor = getScoreInnit().getScoreColor()?.let { Color(it) },
+        brand = brand,
+        label = label,
+        conditioning = conditioning,
+        productOrigin = productOrigin.formatOrigin(),
+        pictoUrl1 = pictos.getOrNull(0),
+        pictoUrl2 = pictos.getOrNull(1),
+        benefit = benefit,
+        isUserConnected = isUserConnected,
+        isMarketPlace = isMarketPlace,
+        hasAlternatives = hasAlternatives ?: false,
+        quantityLabel = quantityLabel,
+        quantity = quantity,
+        price = ProductPriceModel(
+            hasBenefit = hasBenefit,
+            price = price,
+            strikeThroughPrice = strikeThroughPrice,
+            pricePerUnit = toPricePerUnitLabel(countryLocale)
+        ),
+        customOffer = customOffer,
+        francoScoreUrl = francoScore?.let {
+            formatCDNImageUrl(
+                ProductDetailsViewModel.FRANCO_SCORE_REPO,
+                "${ProductDetailsViewModel.FRANCO_SCORE_IMAGE_URL_PATH}$it"
+            )
+        },
+        marketPlaceSeller = marketPlace?.seller?.name,
+        marketPlaceDelivery = getDeliveryLabel(),
+        collector = collector,
+        unitsPerWeight = getUnitsPerWeight(getQuantity(quantity)),
+        hasComment = hasComment
+    )
+}

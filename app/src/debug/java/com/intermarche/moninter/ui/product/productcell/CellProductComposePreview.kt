@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.product.productcell
 
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.Divider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
@@ -11,24 +12,29 @@ import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.CurrentlyBenefit
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.details.FlashSale
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 
-val cellProductFixtureEmpty = CellProductModelV2(
+val cellProductFixtureEmpty = CellProductUiState(
     renderingMode = CellProductCartRendering.NONE,
+    idProduit = "",
     imageUrl = null,
     isAvailable = false,
-    category = "",
+    category = null,
     volumeLabel = null,
     scoreInnit = null,
+    scoreColor = null,
     brand = null,
     label = "",
     conditioning = null,
     productOrigin = "",
-    pictogramUrl = null,
+    pictoUrl1 = null,
+    pictoUrl2 = null,
     benefit = null,
     isMarketPlace = false,
     hasAlternatives = false,
@@ -36,24 +42,21 @@ val cellProductFixtureEmpty = CellProductModelV2(
     isUserConnected = false,
     quantity = 0,
     price = null,
-    customOffer = false
-
-    // TODO 20220105 : these fields will be required
-    // localProducerPictoUrl = null,
-    // collector = null,
-    // francoscoreUrl = null,
-    // idProduit = "",
-    // marketPlaceDelivery = null,
-    // marketPlaceSeller = null
+    customOffer = false,
+    francoScoreUrl = null,
+    marketPlaceDelivery = null,
+    marketPlaceSeller = null,
+    collector = null,
+    unitsPerWeight = null,
 )
 
-fun CellProductModelV2.fixtureBasic() = copy(
+fun CellProductUiState.fixtureBasic() = copy(
     imageUrl = "https://driveimg1.intermarche.com/fr/Content/images/boitmal/produit/zoom/4012579E5B6D43A5471FDD156DA15200.jpg", // PlaceHolder 256x256
     isUserConnected = true,
     isAvailable = true
 )
 
-fun CellProductModelV2.fixtureQuantityPU() = copy(
+fun CellProductUiState.fixtureQuantityPU() = copy(
     label = "$label, Quantité 2 (PU)",
     quantityLabel = "2",
     quantity = 0
@@ -62,11 +65,12 @@ fun CellProductModelV2.fixtureQuantityPU() = copy(
 // TODO : Quantity PVI.
 
 // - trad (origine, catégorie, picker) (décliner plusieurs poids)
-fun CellProductModelV2.fixtureTrad() = copy(
+fun CellProductUiState.fixtureTrad() = copy(
     label = "$label, produit Trad",
     // conditioning = "en vrac - à partir de 120g environ (soit 1 tomate)",
     productOrigin = "FRANCE",
-    category = "CAT. 1",
+    category = "1",
+    unitsPerWeight = "1 banane(s)",
 //    price = ProductPriceModel(
 //        hasBenefit = false,
 //        price = "0,60 €",
@@ -75,9 +79,11 @@ fun CellProductModelV2.fixtureTrad() = copy(
 //    )
 )
 
-fun CellProductModelV2.fixturePU() = copy(
+fun CellProductUiState.fixturePU(quantity: Int = 0) = copy(
     label = "$label, Prix Unitaire",
     conditioning = "la boite de 480 g net égoutté",
+    quantity = 0,
+    quantityLabel = "$quantity",
     price = ProductPriceModel(
         hasBenefit = false,
         price = "1,08 €",
@@ -86,7 +92,7 @@ fun CellProductModelV2.fixturePU() = copy(
     )
 )
 
-fun CellProductModelV2.fixturePVI() = copy(
+fun CellProductUiState.fixturePVI() = copy(
     label = "$label, Prix Variable Intervales",
     conditioning = "en vrac - à partir de 120g environ (soit 1 tomate)",
     price = ProductPriceModel(
@@ -97,7 +103,7 @@ fun CellProductModelV2.fixturePVI() = copy(
     )
 )
 
-fun CellProductModelV2.fixturePUP() = copy(
+fun CellProductUiState.fixturePUP() = copy(
     label = "$label, Prix Unitaire Poids",
     conditioning = "la barquette de 500g environ",
     price = ProductPriceModel(
@@ -108,18 +114,19 @@ fun CellProductModelV2.fixturePUP() = copy(
     )
 )
 
-fun CellProductModelV2.fixturePUV() = copy(
+fun CellProductUiState.fixturePUV() = copy(
     label = "$label, Prix Unitaire Volume",
     conditioning = "la brique de 75cl",
+    volumeLabel = "75cl",
     price = ProductPriceModel(
         hasBenefit = false,
         price = "2,00 €",
         strikeThroughPrice = null,
-        pricePerUnit = "2,67 €/Kg??"
+        pricePerUnit = "2,67 €/L"
     )
 )
 
-fun CellProductModelV2.fixturePPV() = copy(
+fun CellProductUiState.fixturePPV() = copy(
     label = "$label, Prix Poids Variable",
     conditioning = "à la coupe, à partir de 600g environ ",
     price = ProductPriceModel(
@@ -130,7 +137,7 @@ fun CellProductModelV2.fixturePPV() = copy(
     )
 )
 
-fun CellProductModelV2.fixturePriceMax() = copy(
+fun CellProductUiState.fixturePriceMax() = copy(
     label = "$label, Prix Max",
     conditioning = "à la coupe, à partir de 600g environ ",
     price = ProductPriceModel(
@@ -142,17 +149,25 @@ fun CellProductModelV2.fixturePriceMax() = copy(
 )
 
 // - Score Innit produit à l'unité
-fun CellProductModelV2.fixtureScoreInnit() = copy(
+fun CellProductUiState.fixtureScoreInnit() = copy(
     label = "$label, Score Innit",
     scoreInnit = ProductScoreInnit(
         score = 23f,
-        "bad"
+        keyRating = "bad",
+        scoreLevel = ScoreLevel(
+            color = "#CC0000",
+            labelHeader = null,
+            labelDescription = null,
+            key = null,
+            min = null,
+            max = null
+        )
     )
 )
 
 // - Score Innit produit à éviter
 // -X% sur le 2eme (LotVirtuel PourCenTage)
-fun CellProductModelV2.fixtureLvPct() = copy(
+fun CellProductUiState.fixtureLvPct() = copy(
     label = "$label, -X% sur le 2eme (LotVirtuel PourCenTage)",
     benefit = BundleDiscount(
         type = BundleDiscount.Type.PERCENTAGE,
@@ -168,7 +183,7 @@ fun CellProductModelV2.fixtureLvPct() = copy(
 )
 
 // -X€ sur le 2eme
-fun CellProductModelV2.fixtureLvDevise() = copy(
+fun CellProductUiState.fixtureLvDevise() = copy(
     label = "$label, -X€ sur le 2eme (LotVirtuel Devise)",
     benefit = BundleDiscount(
         type = BundleDiscount.Type.AMOUNT,
@@ -184,7 +199,7 @@ fun CellProductModelV2.fixtureLvDevise() = copy(
 )
 
 // - lot 2+1 LotVirtuelsUnite
-fun CellProductModelV2.fixtureLvUnite() = copy(
+fun CellProductUiState.fixtureLvUnite() = copy(
     label = "$label, lot 2+1 LotVirtuelsUnite",
     benefit = BundleDiscount(
         type = BundleDiscount.Type.AMOUNT,
@@ -200,7 +215,7 @@ fun CellProductModelV2.fixtureLvUnite() = copy(
 )
 
 // - RI € RemiseImmediate
-fun CellProductModelV2.fixtureRiDevise() = copy(
+fun CellProductUiState.fixtureRiDevise() = copy(
     label = "$label, RI € (Remise Immediate Devise)",
     benefit = ImmediateReduction(
         type = BenefitType.AMOUNT,
@@ -218,7 +233,7 @@ fun CellProductModelV2.fixtureRiDevise() = copy(
 )
 
 // - RI % Remise Immediate PourCenTage
-fun CellProductModelV2.fixtureRiPct() = copy(
+fun CellProductUiState.fixtureRiPct() = copy(
     label = "$label, RI % (Remise Immediate PourCentage)",
     benefit = ImmediateReduction(
         type = BenefitType.PERCENTAGE,
@@ -237,7 +252,7 @@ fun CellProductModelV2.fixtureRiPct() = copy(
 
 // - vente flash
 // - RI % Remise Immediate PourCenTage
-fun CellProductModelV2.fixtureFlash() = copy(
+fun CellProductUiState.fixtureFlash() = copy(
     label = "$label, RI % + Vente Flash",
     benefit = ImmediateReduction(
         type = BenefitType.PERCENTAGE,
@@ -261,7 +276,7 @@ fun CellProductModelV2.fixtureFlash() = copy(
 )
 
 // - en ce moment
-fun CellProductModelV2.fixtureNow() = copy(
+fun CellProductUiState.fixtureNow() = copy(
     label = "$label, en ce moment",
     benefit = CurrentlyBenefit(
         maxAllowedCount = 99,
@@ -271,7 +286,7 @@ fun CellProductModelV2.fixtureNow() = copy(
 )
 
 // - AC %
-fun CellProductModelV2.fixtureAcPct() = copy(
+fun CellProductUiState.fixtureAcPct() = copy(
     label = "$label, AC % (Avantage Client  Pourcentage",
     benefit = LoyaltyCardBenefit(
         type = BenefitType.PERCENTAGE,
@@ -284,7 +299,7 @@ fun CellProductModelV2.fixtureAcPct() = copy(
 )
 
 // - AC €
-fun CellProductModelV2.fixtureAcAmount() = copy(
+fun CellProductUiState.fixtureAcAmount() = copy(
     label = "$label, AC € (Avantage Client Devise",
     benefit = LoyaltyCardBenefit(
         type = BenefitType.AMOUNT,
@@ -298,49 +313,51 @@ fun CellProductModelV2.fixtureAcAmount() = copy(
 
 // TODO : - lot hétérogène
 
-// TODO : - vignette
-// fun CellProductModelV2.fixtureCollector() = copy(
-//    label = "$label, Vignette",
-//    collector = Product.Collector(
-//        collectorLabel = "Pyrex",
-//        collectorIcon = "https://ecorct5-img1.intermarche.com/fr/Ressources/images/publication/27189.png",
-//        collectorPoint = 3
-//    )
-// )
+// - vignette
+fun CellProductUiState.fixtureCollector() = copy(
+    label = "$label, Vignette",
+    collector = Product.Collector(
+        collectorLabel = "Pyrex",
+        collectorIcon = "https://ecorct5-img1.intermarche.com/fr/Ressources/images/publication/27189.png",
+        collectorPoint = 3
+    )
+)
 
-// TODO: FrancoScore
-// francoScore = 5
+fun CellProductUiState.fixtureFrancoScore() = copy(
+    francoScoreUrl = "https://ecorct5-img1.intermarche.com/fr/Ressources/images/Labels-Francoscore/FRANCOSCORE_32.png"
+)
 
-// TODO - label qualité (1 et 2)
-fun CellProductModelV2.fixtureBio() = copy(
+fun CellProductUiState.fixtureBio() = copy(
     label = "$label, label Bio",
-    pictogramUrl = "https://ecorct5-img1.intermarche.com/fr/Ressources/images/publication/27189.png"
+    pictoUrl1 = "https://ecorct5-img1.intermarche.com/fr/Ressources/images/publication/27189.png"
     // PLaceHolder 100x100
 )
 
-// TODO - vignette + labels qualité (2)
-
-// TODO
-// fun CellProductModelV2.fixtureQuali2() = copy(
-//    label = "$label, labels bio et producteur d'ici",
-//    pictogramUrl = "https://ecorct5-img1.intermarche.com/fr/Ressources/images/publication/27189.png",
-//    localProducerPictoUrl = "https://ecorct5-img1.intermarche.com/fr/Ressources/images/publication/27189.png"
-//    // PLaceHolder 100x100
-// )
+fun CellProductUiState.fixtureQuali2() = copy(
+    label = "$label, labels bio et producteur d'ici",
+    pictoUrl1 = "https://ecorct5-img1.intermarche.com/fr/Ressources/images/publication/27189.png",
+    pictoUrl2 = "https://ecorct5-img1.intermarche.com/fr/Ressources/images/publication/27189.png"
+    // PLaceHolder 100x100
+)
 
 // - produit indispo
-fun CellProductModelV2.fixtureIndispo() = copy(
+fun CellProductUiState.fixtureIndispo() = copy(
     label = "$label, indisponible",
     isAvailable = false
 )
 
-// TODO - MKP
-fun CellProductModelV2.fixtureMkp() = copy(
+// - MKP
+fun CellProductUiState.fixtureMkp() = copy(
     label = "$label, Produit Marketplace",
-    isMarketPlace = true
+    isMarketPlace = true,
+    marketPlaceSeller = "Boutique de test",
+    marketPlaceDelivery = "Livraison gratuite à domicile"
 )
 
-// TODO - MKP avec RI
+fun CellProductUiState.fixtureComment() = copy(
+    label = "$label, Commentaire",
+    hasComment = true
+)
 
 // - itm sans promo ni picto qualité sans prix barré
 var cellProductFixtureMin = cellProductFixtureEmpty
@@ -350,41 +367,55 @@ var cellProductFixtureMin = cellProductFixtureEmpty
 // - cas max réaliste (picto quali x 2, vignettes, promo, Innit, prix max 99 999,99)
 val cellProductFixtureMax = cellProductFixtureEmpty
     .fixtureBasic()
-    .fixtureBio() // TODO
+    .fixturePUV()
+    .fixtureQuali2()
+    .fixtureFrancoScore()
     .fixtureFlash()
     .fixtureScoreInnit()
     .fixturePriceMax()
     .fixtureTrad()
+    .fixtureComment()
+    .fixtureCollector()
+    .fixtureRiPct()
+// .fixtureLvDevise()
+
+val cellProductFixtureMkp = cellProductFixtureEmpty
+    .fixtureBasic()
+    .fixtureMkp()
+    .fixturePU()
 
 // - cas max fake (picto quali x 2, vignettes, promo, Innit, prix max 99 999,99, origine, catégorie, MKP)
 val cellProductFixtureToMuch = cellProductFixtureMax.fixtureMkp()
 
 private val typicalProducts = listOf(
-    cellProductFixtureMax,
     cellProductFixtureToMuch,
-    cellProductFixtureMin
+    cellProductFixtureMax,
+    cellProductFixtureMkp,
+    cellProductFixtureMin,
 )
 
 @Composable
 private fun CellProductList(
     renderingMode: CellProductCartRendering,
-    models: List<CellProductModelV2> = typicalProducts
+    models: List<CellProductUiState> = typicalProducts
 ) {
 
     MonInterTheme {
-        Column() {
-            models.map {
-                it.copy(
-                    renderingMode = renderingMode,
-                    brand = renderingMode.name
-                )
-            }.forEach { model ->
+        LazyColumn {
+            items(
+                models.map {
+                    it.copy(
+                        renderingMode = renderingMode,
+                        brand = renderingMode.name
+                    )
+                }
+            ) { model ->
                 CellProduct(
-                    cellModel = model,
+                    state = model,
                     listener = { _, _ -> },
                     listActionsOverflow = arrayListOf(Pair(stringResource(id = R.string.delete), {}))
                 )
-                Divider(color = ItmColors.shadeBlack14)
+                Divider(color = ItmColors.stroke)
             }
         }
     }
@@ -403,8 +434,38 @@ private fun CellProductList(
 
 @Composable
 @Preview
+fun PresentShelfCellProduct() {
+    CellProductList(CellProductCartRendering.SHELF)
+}
+
+@Composable
+@Preview
 fun PresentCartCellProduct() {
-    CellProductList(CellProductCartRendering.CART)
+
+    val fixtures = listOf(
+        cellProductFixtureToMuch,
+        cellProductFixtureMax,
+
+        cellProductFixtureEmpty
+            .fixtureBasic()
+            .fixturePU(), // No volume label on image
+        // No CAT. label
+        cellProductFixtureEmpty
+            .fixtureBasic()
+            .fixturePUV() // Volume label on image
+            .fixtureTrad() // CAT. 1 label
+            .fixtureQuali2() // Bio + Producteur ici
+            .fixtureCollector()
+            // .fixtureLvDevise()
+            .fixturePriceMax()
+            .fixtureComment(),
+        cellProductFixtureEmpty
+            .fixtureBasic()
+            .fixtureMkp()
+
+    )
+    // mkp
+    CellProductList(CellProductCartRendering.CART, fixtures)
 }
 
 @Composable

@@ -338,7 +338,7 @@ class FavouriteProductsItemViewModelTest {
 
         // then
         assertThat(viewModel.urlPicto1).isEqualTo(qualityPictogram.imageUrl)
-        assertThat(viewModel.urlPicto2).isEqualTo(qualityPictogram2.imageUrl)
+        assertThat(viewModel.urlPicto2).isEqualTo("")
         assertThat(viewModel.urlPicto3).isEqualTo("")
     }
 
@@ -402,8 +402,8 @@ class FavouriteProductsItemViewModelTest {
 
         // then
         assertThat(viewModel.urlPicto1).isEqualTo(qualityPictogram.imageUrl)
-        assertThat(viewModel.urlPicto2).isEqualTo(qualityPictogram2.imageUrl)
-        assertThat(viewModel.urlPicto3).isEqualTo(qualityPictogram3.imageUrl)
+        assertThat(viewModel.urlPicto2).isEqualTo("")
+        assertThat(viewModel.urlPicto3).isEqualTo("")
     }
 
     @Test
@@ -466,7 +466,7 @@ class FavouriteProductsItemViewModelTest {
 
         // then
         assertThat(viewModel.urlPicto1).isEqualTo(qualityPictogram.imageUrl)
-        assertThat(viewModel.urlPicto2).isEqualTo(qualityPictogram2.imageUrl)
-        assertThat(viewModel.urlPicto3).isEqualTo(qualityPictogram3.imageUrl)
+        assertThat(viewModel.urlPicto2).isEqualTo("")
+        assertThat(viewModel.urlPicto3).isEqualTo("")
     }
 }

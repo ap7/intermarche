@@ -17,21 +17,23 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.utils.PriceFormatter
 
 @Composable
 fun CellProductForDialogs(item: ShoppingCart.Item) {
     CellProductForDialogs(
-        item.product.toCellProductModelV2(
+        item.product.toCellProductUiState(
             cartRendering = CellProductCartRendering.QUANTITY_ERROR,
             quantityLabel = item.getQuantityLabel(),
             quantity = item.quantityIncrementCount,
-            strikeThroughPrice = null
+            strikeThroughPrice = null,
+            price = PriceFormatter.itmPriceFormat(price = item.price)
         )
     )
 }
 
 @Composable
-fun CellProductForDialogs(model: CellProductModelV2) {
+fun CellProductForDialogs(model: CellProductUiState) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),

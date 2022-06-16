@@ -1798,6 +1798,7 @@ déjà associé à mon compte</string>
     <string name="product_cell_origine">Origine :%1$s%2$s</string>
     <string name="product_cell_category">CAT. %1$s</string>
     <string name="product_cell_similar_products">Produits similaires</string>
+    <string name="product_cell_mkp_seller_prefix">Vendu par</string>
 
     <string name="product_details_delivery_free_text">Gratuit à partir de %s d’achat avec ce partenaire</string>
     <string name="product_details_section_infos">Informations</string>

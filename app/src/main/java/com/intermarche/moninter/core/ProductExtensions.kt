@@ -23,7 +23,6 @@ import java.text.DecimalFormatSymbols
 import java.util.Currency
 import java.util.Locale
 
-private const val NBR_PICTO_SHOWN = 3
 val Product.measureUnit: String?
     get() = type?.toMeasureUnit()
 
@@ -166,6 +165,20 @@ private fun Product.decorateDiscountPrice(
     }
 }
 
-fun Product.pictosToQuickView(): List<Product.Pictogram> =
-    pictograms.filter { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id }
-        .take(NBR_PICTO_SHOWN) // Can display Only 3 images (layout
+fun Product.pictosToQuickView(): List<Product.Pictogram> {
+    val result = mutableListOf<Product.Pictogram>()
+    this.pictograms.firstOrNull {
+        it.idCategory ==
+            Product.Pictogram.CategoryType.QUALITY.id
+    }?.let {
+        result.add(it)
+    }
+    this.pictograms.firstOrNull {
+        it.idCategory ==
+            Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER.id
+    }
+        ?.let {
+            result.add(it)
+        }
+    return result.toList()
+}

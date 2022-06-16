@@ -43,6 +43,7 @@ fun LoadImage(
     contentScale: ContentScale = ContentScale.Fit,
     modifier: Modifier,
     colorFilter: ColorFilter? = null,
+    @DrawableRes previewPlaceHolder: Int = R.drawable.bg_product_placeholder,
     circularReveal: CircularReveal? = null,
 ) {
     GlideImage(
@@ -52,6 +53,7 @@ fun LoadImage(
         contentScale = contentScale,
         colorFilter = colorFilter,
         circularReveal = circularReveal,
-        modifier = modifier
+        modifier = modifier,
+        previewPlaceholder = previewPlaceHolder,
     )
 }

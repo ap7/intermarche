@@ -88,8 +88,7 @@ fun ProductsByScoreList(
                             cellModel = product,
                             isUserConnected = isUserConnected,
                             listener = listener,
-                            cartRendering = CellProductCartRendering.ALTERNATIVES_HISTORY,
-                            showPromos = false
+                            cartRendering = CellProductCartRendering.ALTERNATIVES_HISTORY
                         )
                         Divider(color = ItmColors.grey50)
                     }

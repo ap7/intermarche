@@ -15,7 +15,7 @@ data class UiStore(
     val addressUi: String,
     val storeTypeUi: StoreTypeUi,
     val openingHour: StoreOpenTillMessageUi? = null,
-    val distance: String? = null,
+    val distanceUi: String?,
     val servicesList: List<StoreServiceUi>,
 )
 

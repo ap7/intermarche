@@ -2910,6 +2910,7 @@ déjà associé à mon compte</string>
 
     <!-- New Store locator -->
     <string name="store_locator_list_item_distance_unit">km</string>
+    <string name="store_locator_list_item_distance">%s km</string>
     <string name="store_locator_list_item_store_opened">Ouvert</string>
     <string name="store_locator_list_item_store_closed">Fermé</string>
     <string name="store_locator_list_item_store_state_till">jusqu\'à %s</string>

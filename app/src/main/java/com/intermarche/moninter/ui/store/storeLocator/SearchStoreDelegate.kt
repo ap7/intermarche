@@ -74,7 +74,8 @@ class SearchStoreDelegateImpl(
         viewModelScope.launch(backgroundDispatcher) {
             searchStoresUseCase.fetchStoresFromLocation(position)
                 .onSuccess { list ->
-                    val successState = StoresResultListState.Success(list, position)
+                    val sortedList = list.sortedBy { it.distance }
+                    val successState = StoresResultListState.Success(sortedList, position)
                     lastSearchResult = successState
                     _lastSearchResult.emit(successState)
                 }.onFailure { throwable ->

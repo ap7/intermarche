@@ -29,11 +29,16 @@ import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
@@ -41,6 +46,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
+import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
@@ -163,12 +169,18 @@ fun StoreListItemCompose(
             }
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.End,
                 verticalAlignment = CenterVertically
             ) {
-                StoreNameCompose(store = uiStore.store)
-                uiStore.distance?.let {
-                    DistanceInformationCompose(it)
+                StoreNameCompose(
+                    store = uiStore.store,
+                    modifier = Modifier.weight(1F)
+                )
+                Spacer(modifier = Modifier.width(32.dp))
+                uiStore.distanceUi?.let {
+                    DistanceInformationCompose(
+                        it
+                    )
                 }
             }
             Spacer(modifier = Modifier.height(8.dp))
@@ -227,41 +239,23 @@ fun StoreListItemCompose(
 }
 
 @Composable
-fun StoreNameCompose(store: Store) {
-    val isPdvSatellite = store.isSatellite
-    val storeAddress = store.address.townLabel
-    if (isPdvSatellite) {
-        Column(Modifier.width(192.dp)) {
-            TextTitle2(
-                label = store.modelLabel,
-                color = ItmColors.red500
+fun StoreNameCompose(store: Store, modifier: Modifier = Modifier) {
+    TextTitle2(
+        label = buildAnnotatedString {
+            val vocation = store.modelLabel
+            val storeName = store.fullStoreName
+            append(storeName)
+            addStyle(
+                SpanStyle(color = ItmColors.red500),
+                start = storeName.indexOf(vocation),
+                end = storeName.indexOf(vocation) + vocation.length
             )
-            if (!storeAddress.isNullOrBlank()) {
-                Spacer(modifier = Modifier.height(8.dp))
-                TextTitle2(
-                    label = storeAddress,
-                    color = ItmColors.grey900,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-        }
-    } else Row(Modifier.width(192.dp)) {
-        TextTitle2(
-            label = store.modelLabel,
-            color = ItmColors.red500
-        )
-        if (!storeAddress.isNullOrBlank()) {
-            Spacer(modifier = Modifier.width(4.dp))
-            TextTitle2(
-                label = storeAddress,
-                color = ItmColors.grey900,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(end = 16.dp)
-            )
-        }
-    }
+        },
+        modifier = modifier,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis,
+        color = ItmColors.grey900
+    )
 }
 
 @Composable
@@ -283,8 +277,7 @@ fun DistanceInformationCompose(distance: String) {
     Card(
         shape = RoundedCornerShape(8.dp),
         modifier = Modifier
-            .width(88.dp)
-            .height(32.dp),
+            .defaultMinSize(minWidth = 88.dp),
         border = BorderStroke(1.dp, ItmColors.grey200)
     ) {
         Row(
@@ -293,9 +286,28 @@ fun DistanceInformationCompose(distance: String) {
             verticalAlignment = CenterVertically
         ) {
             TextContentSB(
-                label = distance
+                label = buildAnnotatedString {
+                    val text = stringResource(
+                        id = R.string.store_locator_list_item_distance,
+                        distance
+                    )
+
+                    val styledText = stringResource(
+                        id = R.string.store_locator_list_item_distance_unit
+                    )
+                    append(text)
+                    addStyle(
+                        SpanStyle(
+                            fontFamily = opensansFont,
+                            fontWeight = FontWeight.Normal,
+                            fontSize = 9.sp
+                        ),
+                        start = text.indexOf(styledText),
+                        end = text.indexOf(styledText) + styledText.length
+                    )
+                },
+                modifier = Modifier.defaultMinSize(minWidth = 48.dp)
             )
-            Spacer(modifier = Modifier.width(8.dp))
             Image(
                 painter = painterResource(id = R.drawable.ic_itineraires),
                 contentDescription = "",
@@ -309,7 +321,7 @@ fun DistanceInformationCompose(distance: String) {
 fun StoreServiceItemCompose(storeServiceUi: StoreServiceUi) {
     Row(
         modifier = Modifier
-            .defaultMinSize(minHeight = 40.dp),
+            .height(56.dp),
         verticalAlignment = CenterVertically
     ) {
         Box(
@@ -320,7 +332,9 @@ fun StoreServiceItemCompose(storeServiceUi: StoreServiceUi) {
             Image(
                 painter = painterResource(id = storeServiceUi.image),
                 contentDescription = "",
-                modifier = Modifier.align(Alignment.Center)
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .fillMaxSize()
             )
         }
         TextContentSR(
@@ -350,6 +364,6 @@ fun StoreServiceListCompose(storeServicesUi: List<StoreServiceUi>) {
 @Composable
 fun PreviewDistanceInformationCompose() {
     Box(modifier = Modifier.padding(8.dp)) {
-        DistanceInformationCompose(distance = "13,4 km")
+        DistanceInformationCompose(distance = "132.35")
     }
 }

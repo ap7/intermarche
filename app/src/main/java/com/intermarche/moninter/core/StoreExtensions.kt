@@ -16,14 +16,11 @@ import com.intermarche.moninter.domain.cart.ShippingTypeEnum.EXP
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum.PDOM
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum.RETPDV
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum.STD
-import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
-import com.intermarche.moninter.ui.store.distance
-import com.intermarche.moninter.utils.DistanceFormatter
 import com.intermarche.moninter.utils.TimeFormatter
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.capitalize
@@ -32,7 +29,6 @@ import com.intermarche.moninter.utils.getLabel
 import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.toEpochMilli
 import com.intermarche.moninter.utils.uiFormat
-import java.util.Locale
 import kotlin.math.abs
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.Instant
@@ -319,11 +315,6 @@ data class StoreOpenTillMessageUi(
         ClOSED(R.string.store_locator_list_item_store_closed, ItmColors.orange500),
         OPEN(R.string.store_locator_list_item_store_opened, ItmColors.green500)
     }
-}
-
-fun Store.getDistanceToStore(locale: Locale, position: LatLon): String {
-    val distance = address.latLon.distance(position)
-    return DistanceFormatter.formatDistanceInKm(locale, distance)
 }
 
 fun Store.computeState(now: Long): Triple<StoreState, TimeSlot, String> {

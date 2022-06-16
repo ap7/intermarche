@@ -29,12 +29,9 @@ object DistanceFormatter {
 
     fun formatDistanceInKm(locale: Locale, distance: Int): String {
         if (locale != currentLocale) numberFormat = DecimalFormat.getInstance(locale)
-        return "${
-        numberFormat.apply {
+        return numberFormat.apply {
             maximumFractionDigits = 2
             roundingMode = HALF_UP
-        }
-            .format(distance.toDouble() / 1000)
-        } km"
+        }.format(distance.toDouble() / 1000)
     }
 }

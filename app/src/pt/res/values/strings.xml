@@ -2750,6 +2750,7 @@
 
     <!-- New Store locator -->
     <string name="store_locator_list_item_distance_unit">T_km</string>
+    <string name="store_locator_list_item_distance">T_%s km</string>
     <string name="store_locator_list_item_store_opened">T_Ouvert</string>
     <string name="store_locator_list_item_store_closed">T_Fermé</string>
     <string name="store_locator_list_item_store_state_till">T_jusqu\'à %s</string>

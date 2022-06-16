@@ -70,7 +70,7 @@ fun SearchAppBar(
             .fillMaxWidth()
             .background(ItmColors.white)
             .wrapContentHeight()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(16.dp),
         elevation = AppBarDefaults.TopAppBarElevation,
         color = ItmColors.white,
         shape = RoundedCornerShape(ROUND_CORNER_PERCENT),
@@ -162,7 +162,7 @@ fun RoundSearchView(onClick: () -> Unit = {}, content: @Composable () -> Unit = 
             .background(ItmColors.white)
             .defaultMinSize(minHeight = 56.dp)
             .wrapContentHeight()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(16.dp),
         elevation = AppBarDefaults.TopAppBarElevation,
         color = ItmColors.white,
         shape = RoundedCornerShape(ROUND_CORNER_PERCENT),

@@ -112,7 +112,8 @@ class NetworkSyncAccountServiceTest {
             cartSyncer = cartSyncer,
             userCacheService = mock(),
             userSession = userSession,
-            batchTagSender = batchTagSender
+            batchTagSender = batchTagSender,
+            reporter = mock()
         )
     }
 

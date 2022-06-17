@@ -62,7 +62,7 @@ fun Chips(
                 },
                 enabled = state != Query.FilterState.DISABLED
             )
-            .height(32.dp)
+            .height(36.dp)
     ) {
         Text(
             label,

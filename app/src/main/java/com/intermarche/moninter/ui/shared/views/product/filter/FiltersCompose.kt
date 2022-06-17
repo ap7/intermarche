@@ -129,7 +129,7 @@ fun FiltersView(
                                 label = item.label
                             )
                         }
-                        Divider(color = ItmColors.grey300)
+                        Divider(color = ItmColors.grey200)
                     }
                 }
                 when (state) {

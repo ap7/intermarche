@@ -20,13 +20,20 @@ import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 
 fun Query.FilterState.toColor(switchMode: Boolean = false) =
     when (this) {
-        Query.FilterState.SELECTED -> if (switchMode) ItmColors.grey900 else ItmColors.red500
-        Query.FilterState.ENABLED -> ItmColors.grey900
-        Query.FilterState.DISABLED -> ItmColors.grey100
+        Query.FilterState.SELECTED -> {
+            if (switchMode) ItmColors.grey200 else ItmColors.red500
+        }
+        Query.FilterState.ENABLED -> {
+            ItmColors.grey200
+        }
+        Query.FilterState.DISABLED -> {
+            ItmColors.grey100
+        }
     }
 
 @Composable
@@ -37,10 +44,17 @@ fun Chips(
     state: Query.FilterState
 ) {
     val color = state.toColor()
-
+    val strokeWidth = if (state == Query.FilterState.SELECTED) { 2.dp } else 1.dp
+    val colorText = when (state) {
+        Query.FilterState.SELECTED -> { ItmColors.red500 }
+        Query.FilterState.DISABLED -> { ItmColors.grey100 }
+        else -> {
+            ItmColors.grey900
+        }
+    }
     Surface(
-        shape = RoundedCornerShape(8.dp),
-        border = BorderStroke(1.dp, color),
+        shape = RoundedCornerShape(4.dp),
+        border = BorderStroke(strokeWidth, color = color),
         modifier = Modifier
             .clickable(
                 onClick = {
@@ -52,10 +66,10 @@ fun Chips(
     ) {
         Text(
             label,
-            fontFamily = opensansFont,
-            fontWeight = FontWeight.Bold,
-            fontSize = 12.sp,
-            color = color,
+            fontFamily = intermarcheFont,
+            fontWeight = FontWeight.Normal,
+            fontSize = 14.sp,
+            color = colorText,
             modifier = Modifier
                 .padding(8.dp)
                 .semantics { contentDescription = contentDesc }

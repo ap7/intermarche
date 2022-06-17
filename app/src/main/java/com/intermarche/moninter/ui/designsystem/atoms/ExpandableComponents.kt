@@ -20,9 +20,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
-import com.intermarche.moninter.ui.designsystem.utils.DP_8
+import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
+import com.intermarche.moninter.ui.designsystem.utils.DP_24
 
 @Composable
 fun ToggleSection(
@@ -34,13 +35,13 @@ fun ToggleSection(
 ) {
     Column(
         modifier = modifier
-            .padding(bottom = DP_8)
+            .padding(top = DP_24, bottom = DP_24)
             .animateContentSize()
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
-                .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp)
+                .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp)
                 .clickable(
                     enabled = true,
                     onClickLabel = null,
@@ -52,15 +53,16 @@ fun ToggleSection(
         ) {
             Text(
                 label,
-                fontFamily = opensansFont,
+                fontFamily = intermarcheFont,
                 fontWeight = FontWeight.Bold,
-                fontSize = 14.sp,
-                modifier = Modifier.weight(1f)
+                fontSize = 16.sp,
+                modifier = Modifier.weight(1f),
+                color = ItmColors.shadeBlack90
             )
             Icon(
                 painterResource(
-                    if (expanded) R.drawable.ic_keyboard_arrow_up
-                    else R.drawable.ic_keyboard_arrow_down
+                    if (expanded) R.drawable.ic_arrow_up
+                    else R.drawable.ic_arrow_down
                 ),
                 contentDescription = null,
                 modifier = Modifier
@@ -79,7 +81,7 @@ fun ToggleSection(
 private fun display() {
     MonInterTheme {
         Column {
-            ToggleSection(label = "ToggleSection", expanded = false, onExpand = {}, content = {})
+            ToggleSection(label = "Trier par", expanded = false, onExpand = {}, content = {})
         }
     }
 }

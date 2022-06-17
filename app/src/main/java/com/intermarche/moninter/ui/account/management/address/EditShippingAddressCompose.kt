@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
@@ -69,7 +69,7 @@ fun EditShippingAddressCompose(
     onChangeLabel: (String) -> Unit,
     onClickAddressInput: () -> Unit,
     onAddressChanged: (String) -> Unit,
-    onSelectSuggestion: (AddressAutoComplete?) -> Unit,
+    onSelectSuggestion: (AddressAutoComplete) -> Unit,
     onClickCloseSuggestions: () -> Unit,
     onDismissAddressNotFoundPopup: () -> Unit,
     onChangeAutocompleteErrorMainAddress: (String) -> Unit,
@@ -257,12 +257,12 @@ fun EditShippingAddressCompose(
 @Composable
 fun SearchScreen(
     input: String,
-    suggestions: List<Pair<AddressAutoComplete?, Any>>,
+    suggestions: List<Pair<AddressAutoComplete, Any>>,
     isLoading: Boolean,
     showAddressNotFoundPopup: Boolean,
     errorAutocompleteState: EditShippingAddressUiState.ErrorAutocompleteUiState?,
     onChangeInput: (String) -> Unit,
-    onSelectSuggestion: (AddressAutoComplete?) -> Unit,
+    onSelectSuggestion: (AddressAutoComplete) -> Unit,
     onClickBack: () -> Unit,
     onDismissAddressNotFoundPopup: () -> Unit,
     onChangeAutocompleteErrorMainAddress: (String) -> Unit,
@@ -308,8 +308,8 @@ fun SearchScreen(
                 modifier = Modifier
                     .fillMaxSize()
             ) {
-                items(suggestions) { (suggestion, label) ->
-                    if (suggestion == null) {
+                itemsIndexed(suggestions) { index, (suggestion, label) ->
+                    if (index == suggestions.size - 1) {
                         Divider(
                             color = ItmColors.grey200,
                             modifier = Modifier

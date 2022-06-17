@@ -119,7 +119,6 @@ class EditShippingAddressViewModelTest {
             assertEquals("BP 467", supplement)
             assertEquals(
                 AddressAutoComplete(
-                    label = "33 rue du chemin vert 75001 Paris",
                     postalCode = "75001",
                     city = "Paris",
                     streetNumber = "",
@@ -185,6 +184,34 @@ class EditShippingAddressViewModelTest {
             assertEquals("123 Avenue de la République\n92230 Châtillon", address)
             assertNull(addressMainErrorMessage)
             assertEquals("123 Avenue de la République 92230 Châtillon", addressInput)
+        }
+    }
+
+    @Test
+    fun should_propose_street_numbers_when_many() = runTest(testDispatcher) {
+        // Given
+        initViewModel()
+
+        val suggestion = Data.addressAutoComplete.copy(
+            streetNumber = "",
+            streetNumberList = listOf("1", "2", "3")
+        )
+
+        given(editShippingAddressUseCase.expandStreetNumbers(eq(suggestion))).willReturn(
+            listOf(
+                Data.addressAutoComplete.copy(streetNumber = "1", streetNumberList = listOf("1")),
+                Data.addressAutoComplete.copy(streetNumber = "2", streetNumberList = listOf("2")),
+                Data.addressAutoComplete.copy(streetNumber = "3", streetNumberList = listOf("3")),
+            )
+        )
+
+        // When
+        viewModel.onSelectSuggestion(suggestion)
+
+        // Then
+        viewModel.state.value.apply {
+            assertEquals(4, suggestions?.size)
+            assertNull(errorAutocompleteState)
         }
     }
 
@@ -274,7 +301,7 @@ class EditShippingAddressViewModelTest {
         initViewModel()
 
         // When
-        viewModel.onSelectSuggestion(null)
+        viewModel.onSelectSuggestion(EditShippingAddressViewModel.dummyAddressNotFound)
 
         // Then
         viewModel.state.value.apply {

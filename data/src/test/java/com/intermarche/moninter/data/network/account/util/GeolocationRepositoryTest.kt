@@ -43,6 +43,7 @@ class GeolocationRepositoryTest {
         given(geolocationApi.getAddressesAutocomplete(eq(search), eq(country.code)))
             .willReturn(
                 listOf(
+                    Data.addressJsonManyStreetNumbers,
                     Data.addressJsonInvalid,
                     Data.addressJsonInvalid2,
                     Data.addressJsonValid
@@ -54,8 +55,8 @@ class GeolocationRepositoryTest {
 
         // Then
         assertTrue(res.isSuccess)
-        assertEquals(1, res.getOrNull()?.size)
-        assertEquals(Data.addressJsonValid.checksum, res.getOrNull()?.get(0)?.checksum)
+        assertEquals(2, res.getOrNull()?.size)
+        assertEquals(Data.addressJsonValid.checksum, res.getOrNull()?.get(1)?.checksum)
     }
 
     @Test

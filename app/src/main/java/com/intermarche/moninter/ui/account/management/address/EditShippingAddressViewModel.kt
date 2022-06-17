@@ -30,6 +30,26 @@ class EditShippingAddressViewModel(
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
+    companion object {
+        val dummyAddressNotFound = AddressAutoComplete(
+            postalCode = "",
+            city = "",
+            streetNumber = "",
+            streetName = "",
+            country = "",
+            streetId = "",
+            longitude = null,
+            latitude = null,
+            checksum = "",
+        )
+
+        fun buildSuggestionsList(suggestions: List<AddressAutoComplete>): List<Pair<AddressAutoComplete, Any>> {
+            return suggestions.map {
+                it to it.asTwoLines()
+            } + Pair(dummyAddressNotFound, R.string.account_address_edit_no_address)
+        }
+    }
+
     private val floorOptions = listOf(
         null to R.string.account_address_edit_floor,
         Floor.GROUND to R.string.ground_floor,
@@ -69,7 +89,6 @@ class EditShippingAddressViewModel(
                     isActiveAddress = isActiveAddress || initialAddress.isMainAddress,
                     label = label,
                     selectedAddress = if (addressInfo.isValid) AddressAutoComplete(
-                        label = "${addressInfo.mainAddress} ${addressInfo.zipCode} ${addressInfo.cityName}",
                         postalCode = addressInfo.zipCode,
                         city = addressInfo.cityName,
                         streetNumber = "",
@@ -135,20 +154,7 @@ class EditShippingAddressViewModel(
 
             launch {
                 try {
-                    suggestionsFlow.collect(
-                        FlowCollector { suggestions ->
-                            val list: List<Pair<AddressAutoComplete?, Any>> = suggestions.map {
-                                it to it.asTwoLines()
-                            } + Pair(null, R.string.account_address_edit_no_address)
-
-                            _state.update {
-                                it.copy(
-                                    suggestions = list,
-                                    errorAutocompleteState = null
-                                )
-                            }
-                        }
-                    )
+                    suggestionsFlow.collect(::setSuggestions)
                 } catch (e: Exception) {
                     if (e !is CancellationException) {
                         _state.update {
@@ -168,6 +174,15 @@ class EditShippingAddressViewModel(
                 )
             }
             onAddressChanged(_state.value.addressInput)
+        }
+    }
+
+    private fun setSuggestions(suggestions: List<AddressAutoComplete>) {
+        _state.update {
+            it.copy(
+                suggestions = buildSuggestionsList(suggestions),
+                errorAutocompleteState = null
+            )
         }
     }
 
@@ -261,11 +276,12 @@ class EditShippingAddressViewModel(
         }
     }
 
-    fun onSelectSuggestion(suggestion: AddressAutoComplete?) =
+    fun onSelectSuggestion(suggestion: AddressAutoComplete) =
         viewModelScope.launch(backgroundDispatcher) {
-
-            if (suggestion == null) {
+            if (suggestion == dummyAddressNotFound) {
                 _state.update { it.copy(showAddressNotFoundPopup = true) }
+            } else if (suggestion.hasManyStreetNumbers()) {
+                setSuggestions(editShippingAddressUseCase.expandStreetNumbers(suggestion))
             } else {
                 stopAutoCompleteJob()
                 _state.update {
@@ -273,7 +289,7 @@ class EditShippingAddressViewModel(
                         addressMainErrorMessage = null,
                         errorAutocompleteState = null,
                         address = suggestion.asTwoLines(),
-                        addressInput = suggestion.label,
+                        addressInput = suggestion.asOneLine(),
                         selectedAddress = suggestion,
                         suggestions = null,
                         needRectification = false

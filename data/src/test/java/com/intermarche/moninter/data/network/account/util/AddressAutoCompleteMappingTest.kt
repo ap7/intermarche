@@ -18,7 +18,6 @@ class AddressAutoCompleteMappingTest {
         // Then
         assertNotNull(domain)
         domain?.let { domain ->
-            assertEquals(json.label, domain.label)
             assertEquals(json.postalCode, domain.postalCode)
             assertEquals(json.city, domain.city)
             assertEquals(json.streetNumber, domain.streetNumber)
@@ -28,6 +27,31 @@ class AddressAutoCompleteMappingTest {
             assertEquals(json.longitude, domain.longitude)
             assertEquals(json.latitude, domain.latitude)
             assertEquals(json.checksum, domain.checksum)
+            assertEquals(json.streetNumberList, domain.streetNumberList)
+        }
+    }
+
+    @Test
+    fun should_map_wellformat_address_with_streetnumbers() {
+        // Given
+        val json = Data.addressJsonManyStreetNumbers
+
+        // When
+        val domain = json.toAddressAutoComplete()
+
+        // Then
+        assertNotNull(domain)
+        domain?.let { domain ->
+            assertEquals(json.postalCode, domain.postalCode)
+            assertEquals(json.city, domain.city)
+            assertEquals(json.streetNumber, domain.streetNumber)
+            assertEquals(json.streetName, domain.streetName)
+            assertEquals(json.country, domain.country)
+            assertEquals(json.streetId, domain.streetId)
+            assertEquals(json.longitude, domain.longitude)
+            assertEquals(json.latitude, domain.latitude)
+            assertEquals(json.checksum, domain.checksum)
+            assertEquals(json.streetNumberList, domain.streetNumberList)
         }
     }
 
@@ -35,6 +59,18 @@ class AddressAutoCompleteMappingTest {
     fun should_ignore_badformated_address() {
         // Given
         val json = Data.addressJsonInvalid
+
+        // When
+        val domain = json.toAddressAutoComplete()
+
+        // Then
+        assertNull(domain)
+    }
+
+    @Test
+    fun should_ignore_invalid_street_number() {
+        // Given
+        val json = Data.addressJsonInvalid2
 
         // When
         val domain = json.toAddressAutoComplete()

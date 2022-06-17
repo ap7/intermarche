@@ -143,11 +143,11 @@ object Data {
         city = "Châtillon",
         streetNumber = "123",
         streetName = "Avenue de la République",
-        label = "123 Avenue de la République 92230 Châtillon",
         country = "FRA",
         streetId = "1234",
         longitude = null,
         latitude = null,
-        checksum = "AZERTY="
+        checksum = "AZERTY=",
+        streetNumberList = listOf("123")
     )
 }

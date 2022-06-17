@@ -7,6 +7,7 @@ import io.reactivex.Completable
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -69,6 +70,29 @@ class EditShippingAddressUseCaseTest {
 
         // Then
         assertTrue(res.isFailure)
+    }
+
+    @Test
+    fun should_build_suggestions_list_with_street_numbers() {
+        // Given
+        val suggestion = Data.addressAutoComplete.copy(
+            streetNumber = "",
+            streetNumberList = listOf("1", "2", "3")
+        )
+
+        // When
+        val suggestions = useCase.expandStreetNumbers(suggestion)
+
+        // Then
+        assertEquals(3, suggestions.size)
+        assertEquals("1", suggestions[0].streetNumber)
+        assertEquals("2", suggestions[1].streetNumber)
+        assertEquals("3", suggestions[2].streetNumber)
+
+        suggestions.forEach {
+            assertEquals(suggestion.streetName, it.streetName)
+            assertFalse(it.hasManyStreetNumbers())
+        }
     }
 
     @Test

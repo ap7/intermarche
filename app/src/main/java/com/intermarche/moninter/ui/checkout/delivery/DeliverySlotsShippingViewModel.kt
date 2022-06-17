@@ -11,7 +11,10 @@ import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isAddressRectificationEnabled
+import com.intermarche.moninter.ui.account.management.address.EditShippingAddressViewModel.Companion.buildSuggestionsList
+import com.intermarche.moninter.ui.account.management.address.EditShippingAddressViewModel.Companion.dummyAddressNotFound
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
+import com.intermarche.moninter.utils.isLessThan
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -29,21 +32,6 @@ class DeliverySlotsShippingViewModel(
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
-    companion object {
-        private val dummyAddressNotFound = AddressAutoComplete(
-            label = "",
-            postalCode = "",
-            city = "",
-            streetNumber = "",
-            streetName = "",
-            country = "",
-            streetId = "",
-            longitude = null,
-            latitude = null,
-            checksum = "",
-        )
-    }
-
     private val _state: MutableStateFlow<DeliverySlotsShippingUiState> = MutableStateFlow(
         DeliverySlotsShippingUiState()
     )
@@ -59,6 +47,7 @@ class DeliverySlotsShippingViewModel(
     private val _singleEvent = MutableSharedFlow<SingleEvent>()
     val singleEvent: SharedFlow<SingleEvent> = _singleEvent
     private var candidateAddress: CheckoutAddressesUseCase.CandidateShippingAddress? = null
+    private var verifyAddressSuggestions: List<AddressAutoComplete>? = null
 
     fun getCandidateShippingAddresses() {
         viewModelScope.launch(backgroundDispatcher) {
@@ -167,10 +156,7 @@ class DeliverySlotsShippingViewModel(
 
             editShippingAddressesUseCase.addressAutoComplete(address.asAutocompleteInput())
                 .onSuccess { suggestions ->
-                    val list: List<Pair<AddressAutoComplete?, Any>> = suggestions.map {
-                        it to it.asTwoLines()
-                    } + Pair(dummyAddressNotFound, R.string.account_address_edit_no_address)
-
+                    verifyAddressSuggestions = suggestions
                     _state.update {
                         it.copy(
                             type = DeliverySlotsShippingUiState.Type.SHOULD_VERIFY,
@@ -178,7 +164,7 @@ class DeliverySlotsShippingViewModel(
                             invalidAddress = address,
                             address = address.asOneLine(),
                             supplement = address.addressInfo.postBox,
-                            suggestions = list
+                            suggestions = buildSuggestionsList(suggestions)
                         )
                     }
                 }
@@ -199,7 +185,21 @@ class DeliverySlotsShippingViewModel(
     }
 
     fun onClickVerifyAddress() = viewModelScope.launch(backgroundDispatcher) {
-        _state.update { it.copy(type = DeliverySlotsShippingUiState.Type.VERIFY) }
+        if (_state.value.suggestions?.size.isLessThan(2)) {
+            emitSingleEvent(
+                SingleEvent.CreateAddress(
+                    address = (
+                        candidateAddress as? CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress
+                        )?.userAddress
+                )
+            )
+        } else {
+            _state.update { it.copy(type = DeliverySlotsShippingUiState.Type.VERIFY) }
+        }
+    }
+
+    fun onClickExpandSuggestions(expand: Boolean) {
+        _state.update { it.copy(isSuggestionsExpanded = expand) }
     }
 
     fun onSelectSuggestion(suggestion: AddressAutoComplete?) = viewModelScope.launch(backgroundDispatcher) {
@@ -213,12 +213,20 @@ class DeliverySlotsShippingViewModel(
 
             null -> _state.update { it.copy(selectedAddress = null) }
 
-            else -> {
+            else -> if (suggestion.hasManyStreetNumbers()) {
                 _state.update {
                     it.copy(
-                        address = suggestion.asTwoLines(),
+                        suggestions = buildSuggestionsList(
+                            editShippingAddressesUseCase.expandStreetNumbers(suggestion)
+                        )
+                    )
+                }
+            } else {
+                _state.update {
+                    it.copy(
                         selectedAddress = suggestion,
                         addressError = false,
+                        isSuggestionsExpanded = false
                     )
                 }
 
@@ -259,6 +267,7 @@ class DeliverySlotsShippingViewModel(
             it.copy(
                 type = DeliverySlotsShippingUiState.Type.SHOULD_VERIFY,
                 selectedAddress = null,
+                suggestions = verifyAddressSuggestions?.let { buildSuggestionsList(it) },
                 supplement = it.invalidAddress?.addressInfo?.postBox,
                 addressError = false,
             )

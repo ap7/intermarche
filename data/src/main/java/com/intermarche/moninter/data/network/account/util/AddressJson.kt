@@ -19,9 +19,8 @@ data class AddressJson(
 )
 
 fun AddressJson.toAddressAutoComplete() = kotlin.runCatching {
-    if (validStreetNumber && streetNumberList?.size ?: 0 <= 1) {
+    if (validStreetNumber) {
         AddressAutoComplete(
-            label = label!!,
             postalCode = postalCode!!,
             city = city!!,
             streetNumber = streetNumber!!,
@@ -30,7 +29,8 @@ fun AddressJson.toAddressAutoComplete() = kotlin.runCatching {
             streetId = streetId!!,
             longitude = longitude,
             latitude = latitude,
-            checksum = checksum!!
+            checksum = checksum!!,
+            streetNumberList = streetNumberList ?: emptyList()
         )
     } else null
 }.getOrNull()

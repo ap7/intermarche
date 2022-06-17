@@ -15,7 +15,7 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.TestCoroutineDispatcher
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -25,6 +25,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.BDDMockito
 import org.mockito.Mock
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
@@ -34,7 +35,7 @@ import org.robolectric.annotation.Config
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class DeliverySlotsShippingViewModelTest {
 
-    private val testDispatcher = TestCoroutineDispatcher()
+    private val testDispatcher = UnconfinedTestDispatcher()
 
     @ExperimentalCoroutinesApi
     @get:Rule
@@ -252,9 +253,104 @@ class DeliverySlotsShippingViewModelTest {
                 CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress(userAddress)
             )
         )
+        val suggestion = com.intermarche.moninter.ui.account.Data.addressAutoComplete
+        given(editShippingAddressesUseCase.addressAutoComplete(any()))
+            .willReturn(Result.success(listOf(suggestion)))
+
+        BDDMockito.given(editShippingAddressesUseCase.addressSupplements(eq(suggestion)))
+            .willReturn(listOf("Bat A"))
+
+        viewModel.getCandidateShippingAddresses()
+        viewModel.onClickVerifyAddress()
+
+        // When
+        viewModel.onSelectSuggestion(suggestion)
+
+        // Then
+        viewModel.state.value.apply {
+            assertEquals(DeliverySlotsShippingUiState.Type.VERIFY, type)
+            assertFalse(addressError)
+            assertEquals(suggestion, selectedAddress)
+            assertEquals(listOf("Bat A"), supplements)
+            assertFalse(isSuggestionsExpanded)
+            assertFalse(isLoading)
+        }
+    }
+
+    @Test
+    fun should_propose_street_numbers_when_many() = runTest { // Given
+        given(
+            mockPrefs.getBoolean(
+                eq(FeatureFlippingConfig.getAddressRectificationId()),
+                any()
+            )
+        ).willReturn(true)
+
+        val userAddress =
+            Data.address.let { it.copy(addressInfo = it.addressInfo.copy(isValid = false)) }
+        given(checkoutAddressesUseCase.fetchCandidatesShippingAddresses()).willReturn(
+            Result.success(
+                CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress(userAddress)
+            )
+        )
+
+        val suggestion = com.intermarche.moninter.ui.account.Data.addressAutoComplete.copy(
+            streetNumber = "",
+            streetNumberList = listOf("1", "2", "3")
+        )
+        given(editShippingAddressesUseCase.addressAutoComplete(any()))
+            .willReturn(Result.success(listOf(suggestion)))
+
+        given(editShippingAddressesUseCase.expandStreetNumbers(eq(suggestion))).willReturn(
+            listOf(
+                com.intermarche.moninter.ui.account.Data.addressAutoComplete
+                    .copy(streetNumber = "1", streetNumberList = listOf("1")),
+                com.intermarche.moninter.ui.account.Data.addressAutoComplete
+                    .copy(streetNumber = "2", streetNumberList = listOf("2")),
+                com.intermarche.moninter.ui.account.Data.addressAutoComplete
+                    .copy(streetNumber = "3", streetNumberList = listOf("3")),
+            )
+        )
+
+        viewModel.getCandidateShippingAddresses()
+        viewModel.onClickVerifyAddress()
+
+        // When
+        viewModel.onSelectSuggestion(suggestion)
+
+        // Then
+        viewModel.state.value.apply {
+            assertEquals(DeliverySlotsShippingUiState.Type.VERIFY, type)
+            assertEquals(4, suggestions?.size)
+        }
+    }
+
+    @Test
+    fun should_show_error_when_no_suggestion_selected() = runTest {
+        // Given
+        given(
+            mockPrefs.getBoolean(
+                eq(FeatureFlippingConfig.getAddressRectificationId()),
+                any()
+            )
+        ).willReturn(true)
+
+        val userAddress =
+            Data.address.let { it.copy(addressInfo = it.addressInfo.copy(isValid = false)) }
+        given(checkoutAddressesUseCase.fetchCandidatesShippingAddresses()).willReturn(
+            Result.success(
+                CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress(userAddress)
+            )
+        )
 
         given(editShippingAddressesUseCase.addressAutoComplete(any()))
-            .willReturn(Result.success(emptyList()))
+            .willReturn(
+                Result.success(
+                    listOf(
+                        com.intermarche.moninter.ui.account.Data.addressAutoComplete
+                    )
+                )
+            )
 
         viewModel.getCandidateShippingAddresses()
         viewModel.onClickVerifyAddress()

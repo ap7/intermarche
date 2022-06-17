@@ -27,12 +27,12 @@ fun <E> ItmDropdownOutlinedField(
     modifier: Modifier = Modifier,
     isError: Boolean = false,
     errorMessage: Any? = null,
+    isExpanded: Boolean = false,
+    onClickExpand: (Boolean) -> Unit,
 ) {
-    var expanded by remember { mutableStateOf(false) }
-
     ExposedDropdownMenuBox(
-        expanded = expanded,
-        onExpandedChange = { expanded = !expanded },
+        expanded = isExpanded,
+        onExpandedChange = onClickExpand,
         modifier = modifier
     ) {
         ItmOutlinedTextField(
@@ -43,16 +43,18 @@ fun <E> ItmDropdownOutlinedField(
             readOnly = true,
             onValueChange = {},
             trailingIcon = {
-                ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
+                ExposedDropdownMenuDefaults.TrailingIcon(
+                    expanded = isExpanded,
+                    onIconClick = { onClickExpand(!isExpanded) }
+                )
             },
             isError = isError,
             errorMessage = errorMessage,
             modifier = Modifier.fillMaxWidth()
         )
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        ExposedDropdownMenu(expanded = isExpanded, onDismissRequest = { onClickExpand(false) }) {
             options.forEach { (key, label) ->
                 DropdownMenuItem(onClick = {
-                    expanded = false
                     onSelectOption(key)
                 }) {
                     TextContentMR(label)
@@ -60,6 +62,34 @@ fun <E> ItmDropdownOutlinedField(
             }
         }
     }
+}
+
+/**
+ * ItmDropdownOutlinedField with expand state handled internaly by the component.
+ */
+@OptIn(ExperimentalMaterialApi::class)
+@Composable
+fun <E> ItmDropdownOutlinedField(
+    options: List<Pair<E, Any>>,
+    selectedOption: E?,
+    onSelectOption: (E) -> Unit,
+    label: Any? = null,
+    modifier: Modifier = Modifier,
+    isError: Boolean = false,
+    errorMessage: Any? = null,
+) {
+    var expanded by remember { mutableStateOf(false) }
+    ItmDropdownOutlinedField(
+        options = options,
+        selectedOption = selectedOption,
+        onSelectOption = { expanded = false; onSelectOption(it) },
+        label = label,
+        modifier = modifier,
+        isError = isError,
+        errorMessage = errorMessage,
+        isExpanded = expanded,
+        onClickExpand = { expanded = it }
+    )
 }
 
 @OptIn(ExperimentalMaterialApi::class)

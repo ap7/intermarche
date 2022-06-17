@@ -18,14 +18,29 @@ object Data {
         streetNumberList = listOf("1")
     )
 
+    val addressJsonManyStreetNumbers = AddressJson(
+        postalCode = "92230",
+        city = "Châtillon",
+        streetNumber = "",
+        streetName = "Avenue de la République",
+        label = "Avenue de la République 92230 Châtillon",
+        country = "FRA",
+        validStreetNumber = true,
+        streetId = "1234",
+        longitude = null,
+        latitude = null,
+        checksum = "AZERTY=",
+        streetNumberList = listOf("1", "2", "123")
+    )
+
     val addressJsonInvalid = AddressJson(
         postalCode = null,
         city = "Châtillon",
         streetNumber = "123",
         streetName = "Avenue de la République",
-        label = "123 Avenue de la République 92230 Châtillon",
+        label = "11123 Avenue de la République 92230 Châtillon",
         country = "FRA",
-        validStreetNumber = true,
+        validStreetNumber = false,
         streetId = "1234",
         longitude = null,
         latitude = null,
@@ -34,9 +49,9 @@ object Data {
     )
 
     val addressJsonInvalid2 = AddressJson(
-        postalCode = null,
+        postalCode = "92230",
         city = "Châtillon",
-        streetNumber = "123",
+        streetNumber = "11123",
         streetName = "Avenue de la République",
         label = "11123 Avenue de la République 92230 Châtillon",
         country = "FRA",
@@ -53,7 +68,6 @@ object Data {
         city = "Châtillon",
         streetNumber = "123",
         streetName = "Avenue de la République",
-        label = "123 Avenue de la République 92230 Châtillon",
         country = "FRA",
         streetId = "1234",
         longitude = null,

@@ -86,11 +86,8 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment() {
         lifecycleScope.launchWhenStarted {
             viewModel.state.map { it.type == DeliverySlotsShippingUiState.Type.OK }
                 .collect { showTimeSlots ->
-                    if (showTimeSlots) {
-                        viewManager?.showTimeSlots()
-                    } else {
-                        viewManager?.showEmptyView()
-                    }
+                    if (showTimeSlots) viewManager?.showTimeSlots()
+                    else viewManager?.showEmptyView()
                 }
         }
 
@@ -102,6 +99,7 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment() {
                         state = state.value,
                         onClickVerifyAddress = ::onClickVerifyAddress,
                         onSelectSuggestion = ::onSelectSuggestion,
+                        onClickExpandSuggestions = ::onClickExpandSuggestions,
                         onSelectSupplement = ::onSelectSupplement,
                         onClickCancelRectifyAddress = ::onClickCancelRectifyAddress,
                         onClickValidateAddress = ::onClickValidateAddress,

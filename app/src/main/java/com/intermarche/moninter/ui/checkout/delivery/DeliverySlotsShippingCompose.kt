@@ -8,6 +8,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Icon
 import androidx.compose.material.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -33,6 +35,7 @@ fun DeliverySlotsShippingView(
     state: DeliverySlotsShippingUiState,
     onClickVerifyAddress: () -> Unit,
     onSelectSuggestion: (AddressAutoComplete?) -> Unit,
+    onClickExpandSuggestions: (Boolean) -> Unit,
     onSelectSupplement: (String?) -> Unit,
     onClickCancelRectifyAddress: () -> Unit,
     onClickValidateAddress: () -> Unit,
@@ -53,6 +56,7 @@ fun DeliverySlotsShippingView(
             RectifyAddress(
                 state = state,
                 onSelectSuggestion = onSelectSuggestion,
+                onClickExpandSuggestions = onClickExpandSuggestions,
                 onSelectSupplement = onSelectSupplement,
                 onClickCancelRectifyAddress = onClickCancelRectifyAddress,
                 onClickValidateAddress = onClickValidateAddress,
@@ -104,6 +108,7 @@ private fun ShouldRectifyAddress(
 internal fun RectifyAddress(
     state: DeliverySlotsShippingUiState,
     onSelectSuggestion: (AddressAutoComplete?) -> Unit,
+    onClickExpandSuggestions: (Boolean) -> Unit,
     onSelectSupplement: (String?) -> Unit,
     onClickCancelRectifyAddress: () -> Unit,
     onClickValidateAddress: () -> Unit,
@@ -145,6 +150,9 @@ internal fun RectifyAddress(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 16.dp),
+                    isExpanded = isSuggestionsExpanded,
+                    onClickExpand = onClickExpandSuggestions,
+
                 )
             }
 

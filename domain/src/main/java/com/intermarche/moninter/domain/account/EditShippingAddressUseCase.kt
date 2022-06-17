@@ -45,6 +45,15 @@ class EditShippingAddressUseCase(
         return geolocationRepository.addressAutoComplete(search, defaultCountry)
     }
 
+    fun expandStreetNumbers(suggestion: AddressAutoComplete): List<AddressAutoComplete> {
+        return suggestion.streetNumberList.map { streetNumber ->
+            suggestion.copy(
+                streetNumber = streetNumber,
+                streetNumberList = listOf(streetNumber)
+            )
+        }
+    }
+
     suspend fun addressSupplements(addressAutoComplete: AddressAutoComplete): List<String> {
         return geolocationRepository.addressSupplements(addressAutoComplete).getOrDefault(emptyList())
     }

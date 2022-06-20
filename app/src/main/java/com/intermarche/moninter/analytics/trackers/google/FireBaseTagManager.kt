@@ -17,6 +17,7 @@ import com.intermarche.moninter.domain.dmp.DmpTagUseCase
 import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.didomi.sdk.Didomi
+import java.util.Collections
 import timber.log.Timber
 
 class FireBaseTagManager(
@@ -30,7 +31,7 @@ class FireBaseTagManager(
 
     private val consentValue =
         PreferenceManager.getDefaultSharedPreferences(context).getString(CONSENT_KEY, null)
-    private var userProperties = mapOf<String, Any?>()
+    private var userProperties = Collections.synchronizedMap(mutableMapOf<String, Any?>())
 
     private val screenDebug = object : TagDebug<Pair<String, Bundle>>() {
         override val debugger: String = "screen"
@@ -78,6 +79,35 @@ class FireBaseTagManager(
         }
     }
 
+    init {
+        fireBaseAnalytics.setAnalyticsCollectionEnabled(false)
+        DidomiFeatureFlipping.googleAnalyticsEnableListener = {
+            fireBaseAnalytics.setAnalyticsCollectionEnabled(it)
+            if (it) {
+                if (queueTag.isNotEmpty()) {
+                    queueTag.forEachIndexed { index, eventTrace ->
+                        fireBaseAnalytics.logEvent(eventTrace.name, eventTrace.bundle)
+                        sendDmpTag(eventTrace.name, eventTrace.bundle)
+                    }
+                    queueTag.clear()
+                }
+                userPropertiesTrace.forEach { entry ->
+                    fireBaseAnalytics.setUserProperty(entry.key, entry.value)
+                }
+                userPropertiesTrace = mutableMapOf()
+            }
+        }
+
+        DidomiFeatureFlipping.dmpEnabledListener = { isEnabled ->
+            if (isEnabled) {
+                dmpTagQueue.forEach {
+                    sendDmpTag(it.name, it.bundle)
+                }
+                dmpTagQueue.clear()
+            }
+        }
+    }
+
     fun getScreenDebug() = screenDebug
 
     fun getUserDebug() = userDebug
@@ -113,74 +143,50 @@ class FireBaseTagManager(
     fun sendDmpTag(eventType: String, bundle: Bundle) {
         if (FeatureFlippingConfig.isWeboramaEnabled()) {
             if (DidomiFeatureFlipping.dmpEnabled) {
-                dmpTagUseCase.sendTag(
-                    consentValue,
-                    Didomi.getInstance().isConsentRequired,
-                    bundle,
-                    userIdRcuSha256 = userProperties[USER_ID_RCU_SHA256] as? String,
-                    userIdSha256 = userProperties[USER_ID_SHA256_KEY] as? String,
-                    eventType = eventType
-                )
-                    .subscribe({
-                    }, {
-                        Timber.e(it.toString())
-                    })
+                synchronized(userProperties) {
+                    dmpTagUseCase.sendTag(
+                        consentValue,
+                        Didomi.getInstance().isConsentRequired,
+                        bundle,
+                        userIdRcuSha256 = userProperties[USER_ID_RCU_SHA256] as? String,
+                        userIdSha256 = userProperties[USER_ID_SHA256_KEY] as? String,
+                        eventType = eventType
+                    )
+                        .subscribe({
+                        }, {
+                            Timber.e(it.toString())
+                        })
+                }
             } else {
                 dmpTagQueue.add(EventTrace(eventType, bundle))
             }
         }
     }
 
-    fun sendUserPropriety(userProperties: MutableMap<String, Any?>) {
-        this.userProperties = userProperties
-        userProperties.forEach {
-            val value = it.value
-            if (DidomiFeatureFlipping.googleAnalyticsEnabled) {
-                if (it.key == USER_ID_KEY) {
-                    fireBaseAnalytics.setUserId(it.value.toString())
-                    fireBaseAnalytics.setUserProperty("user_id_itm", it.value.toString())
-                    userDebug.addTag("user_id_itm" to it.value.toString())
-                } else {
-                    fireBaseAnalytics.setUserProperty(
-                        it.key,
-                        value?.toString()
-                            ?: UNDEFINED_VALUE
-                    )
-                    userDebug.addTag(it.key to (value?.toString() ?: UNDEFINED_VALUE))
-                }
-            } else {
-                userPropertiesTrace[it.key] = value?.toString()
-                    ?: UNDEFINED_VALUE
-                userDebug.addTag("trace ${it.key}" to (value?.toString() ?: UNDEFINED_VALUE))
-            }
-        }
-    }
-
-    init {
-        fireBaseAnalytics.setAnalyticsCollectionEnabled(false)
-        DidomiFeatureFlipping.googleAnalyticsEnableListener = {
-            fireBaseAnalytics.setAnalyticsCollectionEnabled(it)
-            if (it) {
-                if (queueTag.isNotEmpty()) {
-                    queueTag.forEachIndexed { index, eventTrace ->
-                        fireBaseAnalytics.logEvent(eventTrace.name, eventTrace.bundle)
-                        sendDmpTag(eventTrace.name, eventTrace.bundle)
+    fun sendUserPropriety(newUserProperties: MutableMap<String, Any?>) {
+        synchronized(userProperties) {
+            userProperties.clear()
+            userProperties.putAll(newUserProperties)
+            userProperties.forEach {
+                val value = it.value
+                if (DidomiFeatureFlipping.googleAnalyticsEnabled) {
+                    if (it.key == USER_ID_KEY) {
+                        fireBaseAnalytics.setUserId(it.value.toString())
+                        fireBaseAnalytics.setUserProperty("user_id_itm", it.value.toString())
+                        userDebug.addTag("user_id_itm" to it.value.toString())
+                    } else {
+                        fireBaseAnalytics.setUserProperty(
+                            it.key,
+                            value?.toString()
+                                ?: UNDEFINED_VALUE
+                        )
+                        userDebug.addTag(it.key to (value?.toString() ?: UNDEFINED_VALUE))
                     }
-                    queueTag.clear()
+                } else {
+                    userPropertiesTrace[it.key] = value?.toString()
+                        ?: UNDEFINED_VALUE
+                    userDebug.addTag("trace ${it.key}" to (value?.toString() ?: UNDEFINED_VALUE))
                 }
-                userPropertiesTrace.forEach { entry ->
-                    fireBaseAnalytics.setUserProperty(entry.key, entry.value)
-                }
-                userPropertiesTrace = mutableMapOf()
-            }
-        }
-
-        DidomiFeatureFlipping.dmpEnabledListener = { isEnabled ->
-            if (isEnabled) {
-                dmpTagQueue.forEach {
-                    sendDmpTag(it.name, it.bundle)
-                }
-                dmpTagQueue.clear()
             }
         }
     }

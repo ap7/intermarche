@@ -4,7 +4,9 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.product.Tracking
 import com.intermarche.moninter.tools.log.ExceptionReporter
+import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import java.net.HttpURLConnection
+import okhttp3.HttpUrl
 import okhttp3.Interceptor
 import okhttp3.Interceptor.Chain
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
@@ -12,6 +14,8 @@ import okhttp3.Protocol
 import okhttp3.Request
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
+import org.threeten.bp.ZonedDateTime
+import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
 
 class ItmInterceptor(
@@ -82,7 +86,9 @@ class ItmInterceptor(
             shouldReturnResponse = false
             return firstResponse
         }
+
         val traceId = firstResponse.header(TRACE_ID)
+        logServiceUnauthorizedError(traceId, firstToken, ongoingRequest.url, firstResponse.code)
         val newToken = tokenProvider.getRefreshToken(
             forceRefresh = true, traceId = traceId,
             rcId = onlinePreferences.getAuthProfile()?.accountId
@@ -91,6 +97,22 @@ class ItmInterceptor(
             val newRequest = addHeaders(baseRequest, newToken)
             chain.proceed(newRequest)
         } ?: firstResponse
+    }
+
+    private fun logServiceUnauthorizedError(
+        traceId: String?,
+        firstToken: String,
+        url: HttpUrl,
+        code: Int
+    ) {
+        runCatching {
+            val eventTime =
+                ZonedDateTime.now(ZONE_ID_PARIS).format(DateTimeFormatter.ISO_ZONED_DATE_TIME)
+            val logMessage =
+                "UnauthorizedError: date: $eventTime |traceId: $traceId| code: $code |" +
+                    " url: $url | token: $firstToken "
+            reporter.reportException(ITMServiceUnauthorizedError(logMessage))
+        }
     }
 
     private fun addHeaders(request: Request, accessToken: String?): Request =
@@ -135,3 +157,4 @@ class ItmInterceptor(
 }
 
 class ITMConnectAccessTokenIsNull(message: String) : Throwable(message)
+class ITMServiceUnauthorizedError(message: String) : Throwable(message)

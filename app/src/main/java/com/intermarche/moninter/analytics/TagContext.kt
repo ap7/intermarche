@@ -42,6 +42,7 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.EVENT_LABEL_KEY
 import com.intermarche.moninter.analytics.TagManager.PDMData.PREFIX_GA
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
 import com.intermarche.moninter.data.tag.BatchTagSender
+import com.intermarche.moninter.data.util.runSuspendCatching
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -143,18 +144,16 @@ class TagContext(
         screensVariables[PRODUCT_QUANTITY_KEY] = quantity.toString()
     }
 
-    private suspend fun fetchDataLayer() {
-        val store = kotlin.runCatching {
+    private suspend fun fetchDataLayer() = runSuspendCatching {
+        runSuspendCatching {
             userStoresManager.getStoreOrError().await()
-        }.getOrElse { return }
-        val account = onlinePreferences.getAccount()
-
-        dataLayerRepository.getDataLayer(
-            store,
-            account,
-            onlinePreferences.getAuthProfile()?.accountId
-        )
-            .onSuccess {
+        }.getOrNull()?.let { store ->
+            val account = onlinePreferences.getAccount()
+            dataLayerRepository.getDataLayer(
+                store,
+                account,
+                onlinePreferences.getAuthProfile()?.accountId
+            ).onSuccess {
                 isDataLayerFetched = true
             }.getOrDefault(
                 DataLayer(
@@ -175,10 +174,11 @@ class TagContext(
                     userFirstname = account?.firstName
                 )
             ).let {
-                dataLayer = dataLayer
+                dataLayer = it
                 updateProperties(it)
                 updateBatchUserProperties(it)
             }
+        }
     }
 
     suspend fun initDataLayer(): Boolean {

@@ -31,7 +31,9 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.rxkotlin.plusAssign
-import kotlinx.android.synthetic.main.shopping_cart_activity_v2.shopping_cart_v2_snackbar_container
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_activity_v2) {
@@ -229,5 +231,14 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
         viewModel.listener = null
         viewModel.updateValorizationNeeds(false)
         super.onPause()
+    }
+
+    override fun sendScreenTag() {
+        lifecycleScope.launch(Dispatchers.IO) {
+            viewModel.state.first { it.tagScreenName != null }.tagScreenName?.let {
+                screenName = it
+                super.sendScreenTag()
+            }
+        }
     }
 }

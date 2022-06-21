@@ -1828,6 +1828,10 @@ class TagManager(
         const val INTERACTION_SORT_BY = "interaction_sort_by"
         const val INTERACTION_NAVIGATION_TAB_BAR = "interaction_navigation_tab_bar"
 
+        const val SCREEN_CART_NO_ECOM = "commandes_mon_panier_magasin_non_ecommerce"
+        const val SCREEN_CART_EMPTY = "commandes_mon_panier_vide"
+        const val SCREEN_CART = "commandes_mon_panier"
+
         const val INTERACTION_ADD_CART_COMMENT_PRODUCT = "interaction_cart_add_comment_product"
         const val INTERACTION_PRODUCT_CUMBERSOME = "interaction_product_cumbersome"
         const val INTERACTION_CHECKOUT_LEAVE = "interaction_checkout_leave"

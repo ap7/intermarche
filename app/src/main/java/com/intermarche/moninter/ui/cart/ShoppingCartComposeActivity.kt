@@ -89,6 +89,9 @@ import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.Locale
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 @Suppress("LargeClass", "TooManyFunctions", "MaxLineLength")
@@ -816,6 +819,15 @@ class ShoppingCartComposeActivity :
         viewModel.listener = null
         viewModel.updateValorizationNeeds(false)
         super.onPause()
+    }
+
+    override fun sendScreenTag() {
+        lifecycleScope.launch(Dispatchers.IO) {
+            viewModel.state.first { it.tagScreenName != null }.tagScreenName?.let {
+                screenName = it
+                super.sendScreenTag()
+            }
+        }
     }
 
     override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {

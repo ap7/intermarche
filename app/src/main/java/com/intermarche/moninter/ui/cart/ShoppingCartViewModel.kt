@@ -198,12 +198,13 @@ class ShoppingCartViewModel(
         cartAcceptsSubstitution: Boolean,
         sellerCartDataList: List<ShoppingCartView.SellerCartViewData>
     ) {
-
         val sellers = sellerToItems.keys.toMutableList()
         sellers.find { it.id == ITM_SELLER_ID }?.let {
             sellers.remove(it)
             sellers.add(0, it)
         }
+
+        var screenName: String? = null
         var dataNotReady = false
         val carts = sellers.mapIndexedNotNull { index, seller ->
             val items = sellerToItems[seller]
@@ -241,34 +242,44 @@ class ShoppingCartViewModel(
         }
 
         val emptyState = when {
-            !eCommerceStatus -> EmptyStateModel(
-                title = R.string.shopping_cart_no_ecommerce_title,
-                desc = R.string.shopping_cart_no_ecommerce_message,
-                imageRef = R.drawable.img_cart,
-                primaryActionLabel = R.string.shopping_cart_no_ecommerce_action_label,
-                primaryAction = {
-                    viewModelScope.launch {
-                        _singleEvent.emit(SingleEvent.GoToStoreLocator)
+            !eCommerceStatus -> {
+                screenName = TagManager.SCREEN_CART_NO_ECOM
+                EmptyStateModel(
+                    title = R.string.shopping_cart_no_ecommerce_title,
+                    desc = R.string.shopping_cart_no_ecommerce_message,
+                    imageRef = R.drawable.img_cart,
+                    primaryActionLabel = R.string.shopping_cart_no_ecommerce_action_label,
+                    primaryAction = {
+                        viewModelScope.launch {
+                            _singleEvent.emit(SingleEvent.GoToStoreLocator)
+                        }
                     }
-                }
-            )
-            carts.isEmpty() && !dataNotReady -> EmptyStateModel(
-                title = R.string.shopping_cart_empty_title,
-                desc = if (isUserSignedIn) R.string.shopping_cart_empty_message
-                else R.string.shopping_cart_not_connected_empty_message,
-                primaryActionLabel = if (isUserSignedIn)
-                    R.string.shopping_cart_empty_action_label
-                else R.string.shopping_cart_empty_not_connected_action_label,
-                imageRef = R.drawable.img_cart,
-                primaryAction = {
-                    viewModelScope.launch {
-                        _singleEvent.emit(
-                            if (isUserSignedIn) SingleEvent.GoToFavourite
-                            else SingleEvent.GoToProductUniverses
-                        )
+                )
+            }
+            carts.isEmpty() && !dataNotReady -> {
+                screenName = TagManager.SCREEN_CART_EMPTY
+                EmptyStateModel(
+                    title = R.string.shopping_cart_empty_title,
+                    desc = if (isUserSignedIn) R.string.shopping_cart_empty_message
+                    else R.string.shopping_cart_not_connected_empty_message,
+                    primaryActionLabel = if (isUserSignedIn)
+                        R.string.shopping_cart_empty_action_label
+                    else R.string.shopping_cart_empty_not_connected_action_label,
+                    imageRef = R.drawable.img_cart,
+                    primaryAction = {
+                        viewModelScope.launch {
+                            _singleEvent.emit(
+                                if (isUserSignedIn) SingleEvent.GoToFavourite
+                                else SingleEvent.GoToProductUniverses
+                            )
+                        }
                     }
-                }
-            )
+                )
+            }
+            !dataNotReady -> {
+                screenName = TagManager.SCREEN_CART
+                null
+            }
             else -> null
         }
         _state.update { state ->
@@ -289,6 +300,7 @@ class ShoppingCartViewModel(
                     )?.isPresentAlcoholProduct ?: false,
                 eCommerceAvailable = eCommerceStatus,
                 isUserConnected = isUserSignedIn,
+                tagScreenName = screenName
             )
         }
     }

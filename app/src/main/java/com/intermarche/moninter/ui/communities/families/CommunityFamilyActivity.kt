@@ -6,11 +6,11 @@ import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
-import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.communities.families.attachment.CommunityFamilyAttachmentActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.showDatePicker
@@ -82,7 +82,10 @@ class CommunityFamilyActivity :
             }
             CommunityFamilyAction.ValidChildren -> {
                 if (!viewModel.hasErrors()) {
-                    displaySnackbar("Go next screen future US", Snackbar.LENGTH_LONG)
+                    goTo(
+                        CommunityFamilyAttachmentActivity
+                            .createIntent(this, viewModel.getDataForAttachment())
+                    )
                 }
             }
         }

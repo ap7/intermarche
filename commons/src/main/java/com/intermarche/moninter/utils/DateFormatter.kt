@@ -19,6 +19,7 @@ object DateFormatter {
     private const val DATE_ITEM_PATTERN_FR = "dd/MM 'à' HH:mm"
     private const val DATE_MKP_SELLER_PATTERN = "yyyy-MM-dd'T'HH:mm:ss.SSS"
     private const val DATE_HELENA_PATTERN = "yyyy-MM-dd'T'HH:mm:ss"
+    private const val DATE_COMMUNITY_PATTERN = "yyyy-MM-dd"
 
     private val formatter = DateTimeFormatter.ofPattern(DATE_PATTERN)
     private val formatterDayName = DateTimeFormatter.ofPattern(DATE_DAY_PATTERN)
@@ -28,6 +29,7 @@ object DateFormatter {
     private val formatStingToDate = DateTimeFormatter.ofPattern(YEAR_MONTH_DAY_PATTERN)
     val mkpSellerDateFomatter = DateTimeFormatter.ofPattern(DATE_MKP_SELLER_PATTERN)
     val helenaDateFormatter = DateTimeFormatter.ofPattern(DATE_HELENA_PATTERN)
+    val communityDateFormatter = DateTimeFormatter.ofPattern(DATE_COMMUNITY_PATTERN)
 
     fun format(year: Int, month: Month, dayOfMonth: Int, locale: Locale): String {
         return format(LocalDate.of(year, month, dayOfMonth))

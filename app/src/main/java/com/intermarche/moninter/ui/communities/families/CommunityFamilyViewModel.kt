@@ -3,8 +3,10 @@ package com.intermarche.moninter.ui.communities.families
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.community.CommunityFamilyChild
 import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.utils.DateFormatter
+import com.intermarche.moninter.utils.DateFormatter.communityDateFormatter
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -146,12 +148,11 @@ class CommunityFamilyViewModel(private val now: Now) : ViewModel() {
         }
     }
 
-    private fun hasEnoughChildren(children: List<CommunityFamilyChildren>) =
-        children.filterIsInstance<CommunityFamilyChildren.CommunityFamilyChildrenUIState>()
-            .size >= MIN_CHILDREN_NECESSARY
-
     fun hasErrors(): Boolean {
-        val hasInvalidChildrenData = if (!hasEnoughChildren(_communityFamily.value.children)) {
+        val hasInvalidChildrenData = if (_communityFamily.value.children
+            .filterIsInstance<CommunityFamilyChildren.CommunityFamilyChildrenUIState>()
+            .size < MIN_CHILDREN_NECESSARY
+        ) {
             _communityFamily.update {
                 it.copy(errorWording = R.string.community_family_not_enough_children)
             }
@@ -173,6 +174,18 @@ class CommunityFamilyViewModel(private val now: Now) : ViewModel() {
             }
         }
         return hasInvalidChildrenData
+    }
+
+    fun getDataForAttachment(): List<CommunityFamilyChild> {
+        return _communityFamily.value.children
+            .filterIsInstance<CommunityFamilyChildren.CommunityFamilyChildrenUIState>()
+            .map {
+                CommunityFamilyChild(
+                    it.firstName,
+                    it.lastName,
+                    it.birthdate?.format(communityDateFormatter) ?: ""
+                )
+            }
     }
 }
 

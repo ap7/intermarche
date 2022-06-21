@@ -84,6 +84,7 @@ import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpSuccessActivity
 import com.intermarche.moninter.ui.communities.CommunitiesActivity
 import com.intermarche.moninter.ui.communities.families.CommunityFamilyActivity
+import com.intermarche.moninter.ui.communities.families.attachment.CommunityFamilyAttachmentActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.favourite.FavouriteProductsActivity
@@ -299,6 +300,7 @@ interface AppComponent {
     fun inject(activity: AccountAdvantagesActivity)
     fun inject(activity: CommunitiesActivity)
     fun inject(activity: CommunityFamilyActivity)
+    fun inject(activity: CommunityFamilyAttachmentActivity)
     fun inject(activity: CustomOffersActivity)
     fun inject(activity: CustomOfferProductsActivity)
     fun inject(navigableActivity: BaseShoppingCartToolbarActivity)

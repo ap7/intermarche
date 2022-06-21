@@ -195,6 +195,7 @@ import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictViewModelFactory
 import com.intermarche.moninter.ui.communities.CommunitiesViewModelFactory
 import com.intermarche.moninter.ui.communities.families.CommunityFamilyViewModelFactory
+import com.intermarche.moninter.ui.communities.families.attachment.CommunityFamilyAttachmentViewModelFactory
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteListCreationDialogViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteListRenamingDialogViewModelFactory
@@ -1432,6 +1433,11 @@ class AppModule(private val application: Application) {
         now: Now
     ): CommunityFamilyViewModelFactory {
         return CommunityFamilyViewModelFactory(now)
+    }
+
+    @Provides
+    fun provideCommunityAttachmentViewModelFactory(): CommunityFamilyAttachmentViewModelFactory {
+        return CommunityFamilyAttachmentViewModelFactory()
     }
 
     @Provides

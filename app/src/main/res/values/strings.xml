@@ -731,6 +731,19 @@
     <string name="community_family_child_error">Veuillez renseigner ce champs</string>
     <string name="community_family_child_validate">Valider</string>
 
+    <string name="community_family_attachment_title">Transmettez-nous vos pièces justificatives :</string>
+    <string name="community_family_attachment_text1">•\t\t\tLivret de famille ou actes de naissance</string>
+    <string name="community_family_attachment_text2">•\t\t\tAttestation d’hébergement\n(si le nom des enfants est différent du titulaire de la carte de fidélité)</string>
+    <string name="community_family_attachment_model">Télécharger un modèle d’attestation</string>
+    <string name="community_family_attachment_upload_cta">Choisir un fichier</string>
+    <string name="community_family_attachment_upload_allowed">Formats acceptés : PDF, PNG, JPG.\nTaille de fichiers : 2 Mo maximum.</string>
+    <string name="community_family_attachment_upload_error_type">Ce format de fichier n’est pas accepté.</string>
+    <string name="community_family_attachment_upload_error_size">Votre fichier dépasse la limite autorisée de 2 Mo.</string>
+    <string name="community_family_attachment_valid_cta">M’inscrire</string>
+    <string name="community_family_attachment_valid_cta_conditions">En cliquant sur « M’inscrire », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
+    <string name="community_family_attachment_valid_cta_conditions_link">Voir les Conditions Générales d\'Utilisation</string>
+
+
     <!-- Orders -->
     <string name="order_reminder_add_event">Ajouter au calendrier</string>
     <string name="itm_order_reminder_event_title">Commande Drive Intermarché</string>

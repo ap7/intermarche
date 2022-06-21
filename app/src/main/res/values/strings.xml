@@ -719,6 +719,7 @@
     <string name="community_family_child_fourth">Quatrième enfant</string>
     <string name="community_family_child_fifth">Cinquième enfant</string>
 
+    <string name="community_family_not_enough_children">Vous devez renseigner l’identité d’au moins 3 enfants pour vous inscrire.</string>
     <string name="community_family_no_minor">Au moins un des enfant doit être mineur.</string>
 
     <string name="community_family_child_title">Indiquez l\'identité du %s :</string>

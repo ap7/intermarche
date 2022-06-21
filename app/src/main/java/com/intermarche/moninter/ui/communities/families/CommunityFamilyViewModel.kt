@@ -83,7 +83,7 @@ class CommunityFamilyViewModel(private val now: Now) : ViewModel() {
                     ChildrenData.getValueFromIndex(newList.size)
                 )
             )
-            _communityFamily.value = CommunityFamilyUIState(newList, hasEnoughChildren(newList))
+            _communityFamily.value = CommunityFamilyUIState(newList)
         }
     }
 
@@ -130,7 +130,6 @@ class CommunityFamilyViewModel(private val now: Now) : ViewModel() {
                 _communityFamily.update { uiState ->
                     uiState.copy(
                         children = mutableChildren,
-                        validButtonEnabled = hasEnoughChildren(mutableChildren),
                         errorWording = null
                     )
                 }
@@ -152,23 +151,33 @@ class CommunityFamilyViewModel(private val now: Now) : ViewModel() {
             .size >= MIN_CHILDREN_NECESSARY
 
     fun hasErrors(): Boolean {
-        var hasMinorChild = false
-        _communityFamily.value.children.forEach {
-            if (it is CommunityFamilyChildren.CommunityFamilyChildrenUIState && !hasMinorChild) {
-                hasMinorChild =
-                    it.birthdate?.plusYears(MAX_AGE_ALLOWED)?.isAfter(now.localDate()) ?: false
-                _communityFamily.value = _communityFamily.value.copy(
-                    errorWording = R.string.community_family_no_minor
-                )
+        val hasInvalidChildrenData = if (!hasEnoughChildren(_communityFamily.value.children)) {
+            _communityFamily.update {
+                it.copy(errorWording = R.string.community_family_not_enough_children)
+            }
+            true
+        } else {
+            val minorChildren =
+                _communityFamily.value.children
+                    .filterIsInstance<CommunityFamilyChildren.CommunityFamilyChildrenUIState>()
+                    .any {
+                        it.birthdate?.plusYears(MAX_AGE_ALLOWED)?.isAfter(now.localDate()) ?: false
+                    }
+            if (!minorChildren) {
+                _communityFamily.update {
+                    it.copy(errorWording = R.string.community_family_no_minor)
+                }
+                true
+            } else {
+                false
             }
         }
-        return !hasMinorChild
+        return hasInvalidChildrenData
     }
 }
 
 data class CommunityFamilyUIState(
     val children: List<CommunityFamilyChildren>,
-    val validButtonEnabled: Boolean = false,
     val errorWording: Int? = null
 )
 

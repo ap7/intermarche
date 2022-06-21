@@ -112,7 +112,6 @@ fun CommunityFamily(
                     label = stringResource(id = R.string.community_family_signup_continue), {
                         listenerAction.invoke(CommunityFamilyAction.ValidChildren)
                     },
-                    enabled = uiState.validButtonEnabled,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
@@ -192,7 +191,6 @@ fun PreviewFamily() {
                 CommunityFamilyChildren.UnknownChildrenUiState(R.string.community_family_child_second),
                 CommunityFamilyChildren.UnknownChildrenUiState(R.string.community_family_child_third),
             ),
-            true,
             R.string.error_length_comment
         )
     ) {

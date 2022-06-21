@@ -69,6 +69,7 @@ class CartItemView(
     private val marketPlaceDeliveryView = view.findViewById<TextView>(R.id.market_place_delivery)
     private val unitsPerWeightView = view.findViewById<TextView>(R.id.cart_item_units_per_weight)
     private val productCategoryTextView = view.findViewById<TextView>(R.id.cart_product_category)
+    private val tagUnavailableStatusText = view.findViewById<TextView>(R.id.tag_unavailable_status_text)
     override fun bindItem(item: UiCartItem) {
 
         item.apply {
@@ -251,6 +252,12 @@ class CartItemView(
                     show()
                     text = it
                 } ?: go()
+            }
+
+            tagUnavailableStatusText.apply {
+                if (!isAvailable) {
+                    show()
+                } else hide()
             }
         }
     }

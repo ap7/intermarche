@@ -110,9 +110,8 @@ fun ProductCellLeftColumn(
 
             ProductImage(
                 imageUrl = imageUrl,
-                isAvailable = isAvailable,
-                volumeLabel = volumeLabel,
-                modifier = Modifier.padding(top = 4.dp)
+                modifier = Modifier.padding(top = 4.dp),
+                volumeLabel = volumeLabel
             )
 
             category?.let {
@@ -262,7 +261,6 @@ private fun BenefitAndPrice(
 fun ProductImage(
     imageUrl: String?,
     modifier: Modifier = Modifier,
-    isAvailable: Boolean = true,
     volumeLabel: String? = null,
     size: Dp = 100.dp
 ) {
@@ -277,21 +275,6 @@ fun ProductImage(
             modifier = Modifier.size(size),
             previewPlaceHolder = R.drawable.ic_product_no_visual
         )
-
-        if (!isAvailable) {
-            Text(
-                text = stringResource(id = R.string.delivery_slot_picker_list_header_unavailable),
-                fontFamily = opensansFont,
-                fontWeight = FontWeight.Normal,
-                fontSize = 12.sp,
-                modifier = Modifier
-                    .background(
-                        color = ItmColors.shadeWhite75,
-                        RoundedCornerShape(4.dp)
-                    )
-                    .padding(4.dp)
-            )
-        }
 
         volumeLabel?.let {
             Text(
@@ -402,6 +385,11 @@ fun Description(
                 overflow = TextOverflow.Ellipsis,
                 maxLines = 1
             )
+        }
+
+        // tag status product unavailable
+        if (!isAvailable) {
+            ChipUnavailable()
         }
     }
 }

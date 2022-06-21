@@ -25,7 +25,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:visibility="gone"
-        app:constraint_referenced_ids="cart_item_unavailable_replace,cart_unavailable_text,cart_item_quantity_unavailable"
+        app:constraint_referenced_ids="cart_item_unavailable_replace,cart_item_quantity_unavailable"
         tools:visibility="gone" />
 
     <!-- Used to position initial price -->
@@ -57,17 +57,6 @@
         app:layout_constraintStart_toStartOf="@+id/cart_item_image"
         app:layout_constraintTop_toBottomOf="@+id/cart_item_image"
         tools:text="Cat. 2" />
-
-    <TextView
-        android:id="@+id/cart_unavailable_text"
-        android:layout_width="@dimen/value_0dp"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="@+id/cart_item_image"
-        app:layout_constraintTop_toTopOf="@+id/cart_item_image"
-        app:layout_constraintEnd_toEndOf="@id/cart_item_image"
-        app:layout_constraintStart_toStartOf="@id/cart_item_image"
-        style="@style/unavailable_text_style" />
-
 
     <Space
         android:id="@+id/space"
@@ -135,8 +124,8 @@
 
     <ImageView
         android:id="@+id/more_menu_cart_item"
-        android:layout_width="29dp"
-        android:layout_height="21dp"
+        android:layout_width="@dimen/value_24dp"
+        android:layout_height="@dimen/value_24dp"
         android:layout_marginStart="@dimen/value_4dp"
         android:importantForAccessibility="no"
         android:src="@drawable/ic_more"
@@ -156,19 +145,37 @@
         app:layout_constraintTop_toBottomOf="@id/cart_item_description"
         tools:text="La barquette de 100g" />
 
+    <TextView
+        android:id="@+id/tag_unavailable_status_text"
+        style="@style/AppTheme.TextAppearance.Bold"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/unavailable_tag_status"
+        android:paddingLeft="@dimen/value_16dp"
+        android:paddingTop="@dimen/value_2dp"
+        android:paddingRight="@dimen/value_16dp"
+        android:paddingBottom="@dimen/value_2dp"
+        android:text="@string/unavailable"
+        android:textColor="@color/shade_black_40"
+        app:layout_constraintBottom_toTopOf="@+id/market_place_seller"
+        app:layout_constraintStart_toStartOf="@+id/cart_item_description"
+        app:layout_constraintTop_toBottomOf="@+id/cart_item_product_origin"
+        tools:text="Indisponible" />
+
 
     <TextView
         android:id="@+id/market_place_seller"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="8dp"
         android:textColor="@color/grey900"
         android:textSize="12sp"
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="@id/cart_item_description"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="@id/cart_item_description"
-        app:layout_constraintTop_toBottomOf="@id/cart_item_product_origin"
+        app:layout_constraintTop_toBottomOf="@id/tag_unavailable_status_text"
         tools:text="Robert"
         tools:visibility="visible" />
 
@@ -223,7 +230,6 @@
             tools:visibility="visible" />
     </LinearLayout>
 
-
     <!-- Benefit -->
 
     <include
@@ -232,7 +238,6 @@
         layout="@layout/benefit_view"
         android:layout_width="@dimen/value_96dp"
         android:layout_height="@dimen/value_40dp"
-        android:layout_marginTop="@dimen/value_8dp"
         android:visibility="visible"
         app:layout_constraintStart_toStartOf="@id/cart_item_description"
         app:layout_constraintTop_toBottomOf="@id/cart_item_pictos_container"

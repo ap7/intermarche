@@ -48,6 +48,9 @@ interface CheckoutComponent {
         @BindsInstance
         fun setCartSummary(cartSummary: ShoppingCartSummary): Builder
 
+        @BindsInstance
+        fun setCommercialGameIds(commercialGameIds: List<Int>): Builder
+
         fun checkoutModule(module: CheckoutModule): Builder
         fun build(): CheckoutComponent
     }

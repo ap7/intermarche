@@ -35,12 +35,14 @@ class DaggerComponentInjector(private val application: MonInterApplication) {
 
     fun initializeCheckoutComponent(
         deliveries: GetDeliveriesUseCase.Deliveries,
-        cartSummary: ShoppingCartSummary
+        cartSummary: ShoppingCartSummary,
+        commercialGameIds: List<Int>
     ): CheckoutComponent {
         return application.component.checkoutComponentBuilder()
             .checkoutModule(CheckoutModule())
             .setDeliveries(deliveries)
             .setCartSummary(cartSummary)
+            .setCommercialGameIds(commercialGameIds)
             .build().apply { checkoutComponent = this }
     }
 

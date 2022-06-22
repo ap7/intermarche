@@ -283,9 +283,10 @@ class CheckoutModule {
     @CheckoutScope
     fun provideCheckoutInfosRepository(
         deliveries: Deliveries,
-        shoppingCartSummary: ShoppingCartSummary
+        shoppingCartSummary: ShoppingCartSummary,
+        commercialGameIds: List<Int>
     ): CheckoutInfosRepository {
-        return CheckoutInfosLocalRepository(deliveries, shoppingCartSummary = shoppingCartSummary)
+        return CheckoutInfosLocalRepository(deliveries, shoppingCartSummary = shoppingCartSummary, commercialGameIds)
     }
 
     @Provides

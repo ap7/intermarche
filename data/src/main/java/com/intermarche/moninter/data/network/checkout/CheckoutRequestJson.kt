@@ -271,7 +271,7 @@ private fun createItmDeliveryModel(checkoutData: CheckoutData): ItmDeliveryJson?
     return ItmDeliveryJson(
         acceptSubstitution = true,
         catalog = CatalogType.PDV,
-        commercialGameId = checkoutData.animationIds,
+        commercialGameId = checkoutData.commercialGameIds,
         deliveryProviderId = checkoutData.chosenDeliveryProviderId,
         deliveryTimeSlotEndDateTime = checkoutData.getSlot()?.end,
         deliveryTimeSlotStartDateTime = checkoutData.getSlot()?.start,

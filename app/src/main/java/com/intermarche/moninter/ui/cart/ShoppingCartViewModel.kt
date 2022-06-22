@@ -122,6 +122,9 @@ class ShoppingCartViewModel(
     var clearLiveData = MutableLiveData<List<Item>>()
 
     var deliveries: Deliveries? = null
+
+    private val commercialGameIds = mutableSetOf<Int>()
+
     fun isPresentAlcoholProduct(): Boolean = shoppingCart.isPresentAlcoholProduct()
 
     fun syncCart(): Completable {
@@ -399,6 +402,7 @@ class ShoppingCartViewModel(
                     val consentChecked =
                         onlinePreferences.isAnimationConsentAccepted(animationId = shopAnimation.id)
                     shopAnimation.consentChecked = consentChecked
+                    setCommercialGameIdConsent(shopAnimation.id, consentChecked)
                     animationsList.add(shopAnimation)
                 }
                 regularAnimations?.map {
@@ -415,6 +419,7 @@ class ShoppingCartViewModel(
                 object : ShoppingCartAnimationsListener {
                     override fun onJackpotChecked(checked: Boolean, animation: ShopAnimation) {
                         Timber.e("onJackpotChecked viewModel $checked")
+                        setCommercialGameIdConsent(animation.id, checked)
                         onlinePreferences.saveConsentAnimation(
                             animationId = animation.id,
                             accepted = checked
@@ -664,6 +669,12 @@ class ShoppingCartViewModel(
             }
         }
     }
+
+    private fun setCommercialGameIdConsent(gameId: Int, consent: Boolean) {
+        if (consent) commercialGameIds.add(gameId) else commercialGameIds.remove(gameId)
+    }
+
+    fun getCommercialGameIds(): List<Int> = commercialGameIds.toList()
 
     interface Listener : ShoppingCartAnimationsListener
 }

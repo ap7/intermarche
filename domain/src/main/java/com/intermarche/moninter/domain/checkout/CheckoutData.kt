@@ -41,7 +41,7 @@ data class CheckoutData(
     var paymentType: Type? = null,
     var paymentCard: PaymentCard? = null,
     var usedDiscount: PaymentBenefit? = null,
-    var animationIds: List<Int>? = null,
+    var commercialGameIds: List<Int>? = null,
     // TODO: looks unused ?
     var pickedShippingAddress: UserAddress? = null,
     var orderRecap: OrderData? = null,

@@ -596,7 +596,7 @@ class ShoppingCartComposeActivity :
             viewModel.setRecommendationFooterAction(true)
         } else {
             val cartSummary = viewModel.getCartSummary(CartType.ALL)
-            injector.initializeCheckoutComponent(deliveries, cartSummary)
+            injector.initializeCheckoutComponent(deliveries, cartSummary, viewModel.getCommercialGameIds())
             viewModel.saveStartCheckoutTime()
             val itmDeliveries = deliveries.itmDeliveryMethods
             val mkpDeliveries = deliveries.mkpDeliveryMethods

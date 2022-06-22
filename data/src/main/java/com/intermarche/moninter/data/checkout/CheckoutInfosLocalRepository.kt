@@ -9,11 +9,18 @@ import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
 
 class CheckoutInfosLocalRepository(
-    private val deliveries: GetDeliveriesUseCase.Deliveries,
-    private val shoppingCartSummary: ShoppingCartSummary
+    deliveries: GetDeliveriesUseCase.Deliveries,
+    shoppingCartSummary: ShoppingCartSummary,
+    commercialGameIds: List<Int>
 ) : CheckoutInfosRepository {
     private val data: BehaviorSubject<CheckoutData> =
-        BehaviorSubject.createDefault(CheckoutData(deliveries, shoppingCartSummary))
+        BehaviorSubject.createDefault(
+            CheckoutData(
+                deliveries = deliveries,
+                shoppingCartSummary = shoppingCartSummary,
+                commercialGameIds = commercialGameIds
+            )
+        )
 
     override val checkoutDataObservable: Observable<CheckoutData> = data
     override val checkoutData: CheckoutData get() = data.value!!
@@ -32,6 +39,12 @@ class CheckoutInfosLocalRepository(
     }
 
     override fun reset() {
-        data.onNext(CheckoutData(checkoutData.deliveries, checkoutData.shoppingCartSummary))
+        data.onNext(
+            CheckoutData(
+                deliveries = checkoutData.deliveries,
+                shoppingCartSummary = checkoutData.shoppingCartSummary,
+                commercialGameIds = checkoutData.commercialGameIds
+            )
+        )
     }
 }

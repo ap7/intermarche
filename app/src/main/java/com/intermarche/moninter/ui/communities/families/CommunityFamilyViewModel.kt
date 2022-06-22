@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.community.CommunityFamilyChild
 import com.intermarche.moninter.domain.utils.Now
+import com.intermarche.moninter.ui.communities.families.CommunityFamilyViewModel.Companion.MIN_CHILDREN_NECESSARY
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.DateFormatter.communityDateFormatter
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,10 +21,10 @@ class CommunityFamilyViewModelFactory(
     }
 }
 
+@Suppress("TooManyFunctions")
 class CommunityFamilyViewModel(private val now: Now) : ViewModel() {
 
     companion object {
-        const val MAX_CHILDREN_ALLOWED = 5
         const val MIN_CHILDREN_NECESSARY = 3
         const val MAX_AGE_ALLOWED = 18L
     }
@@ -36,7 +37,8 @@ class CommunityFamilyViewModel(private val now: Now) : ViewModel() {
                 for (i in 0 until MIN_CHILDREN_NECESSARY) {
                     add(
                         CommunityFamilyChildren.UnknownChildrenUiState(
-                            ChildrenData.getValueFromIndex(i)
+                            ChildrenData.getValueFromIndex(i),
+                            ChildrenData.isOptionalChild(i)
                         )
                     )
                 }
@@ -60,16 +62,24 @@ class CommunityFamilyViewModel(private val now: Now) : ViewModel() {
                     birthDate = child.birthdate
                     CommunityChildUiState(
                         ordinalName,
+                        ChildrenData.isOptionalChild(position),
                         firstName = child.firstName,
                         name = child.lastName,
                         birthDate = child.readableBirthdate
                     )
                 }
                 is CommunityFamilyChildren.UnknownChildrenUiState -> {
-                    CommunityChildUiState(ordinalName)
+                    CommunityChildUiState(ordinalName, ChildrenData.isOptionalChild(position))
                 }
             }
             _editingChild.value = data
+        }
+    }
+
+    fun deleteChild(index: Int) {
+        _communityFamily.value.children.toMutableList().apply {
+            removeAt(index)
+            _communityFamily.update { it.copy(children = this) }
         }
     }
 
@@ -78,15 +88,14 @@ class CommunityFamilyViewModel(private val now: Now) : ViewModel() {
     }
 
     fun addChild() {
-        if (_communityFamily.value.children.size < MAX_CHILDREN_ALLOWED) {
-            val newList = _communityFamily.value.children.toMutableList()
-            newList.add(
-                CommunityFamilyChildren.UnknownChildrenUiState(
-                    ChildrenData.getValueFromIndex(newList.size)
-                )
+        val newList = _communityFamily.value.children.toMutableList()
+        newList.add(
+            CommunityFamilyChildren.UnknownChildrenUiState(
+                ChildrenData.getValueFromIndex(newList.size),
+                ChildrenData.isOptionalChild(newList.size)
             )
-            _communityFamily.value = CommunityFamilyUIState(newList)
-        }
+        )
+        _communityFamily.value = CommunityFamilyUIState(newList)
     }
 
     fun isEditingChild() = _editingChild.value != null
@@ -121,13 +130,24 @@ class CommunityFamilyViewModel(private val now: Now) : ViewModel() {
         }
     }
 
+    fun getHintDateForDialog(): LocalDate {
+        val birthDate = if (currentPos > -1) {
+            val childEdited = _communityFamily.value.children[currentPos]
+            if (childEdited is CommunityFamilyChildren.CommunityFamilyChildrenUIState) {
+                childEdited.birthdate
+            } else null
+        } else null
+        return birthDate ?: maxDatePicker
+    }
+
     fun validChildEdit() {
         _editingChild.value?.let {
             if (it.name.isNotBlank() && it.firstName.isNotBlank() && it.birthDate.isNotBlank()) {
                 val mutableChildren = _communityFamily.value.children.toMutableList()
                 mutableChildren[currentPos] =
                     CommunityFamilyChildren.CommunityFamilyChildrenUIState(
-                        it.firstName, it.name, birthDate, it.birthDate
+                        it.firstName, it.name, birthDate, it.birthDate,
+                        currentPos >= MIN_CHILDREN_NECESSARY
                     )
                 _communityFamily.update { uiState ->
                     uiState.copy(
@@ -194,21 +214,24 @@ data class CommunityFamilyUIState(
     val errorWording: Int? = null
 )
 
-sealed class CommunityFamilyChildren {
+sealed class CommunityFamilyChildren(val optional: Boolean = false) {
     data class UnknownChildrenUiState(
-        val labelID: Int
-    ) : CommunityFamilyChildren()
+        val labelID: Int,
+        val optionalChild: Boolean = false
+    ) : CommunityFamilyChildren(optionalChild)
 
     data class CommunityFamilyChildrenUIState(
         val firstName: String,
         val lastName: String,
         val birthdate: LocalDate?,
         val readableBirthdate: String,
-    ) : CommunityFamilyChildren()
+        val optionalChild: Boolean = false
+    ) : CommunityFamilyChildren(optionalChild)
 }
 
 data class CommunityChildUiState(
     val readableNameID: Int,
+    val optionalChild: Boolean = false,
     var name: String = "",
     var nameError: Boolean = false,
     var firstName: String = "",
@@ -220,17 +243,17 @@ data class CommunityChildUiState(
 enum class ChildrenData(val stringId: Int) {
     FIRST(R.string.community_family_child_first),
     SECOND(R.string.community_family_child_second),
-    THIRD(R.string.community_family_child_third),
-    FOURTH(R.string.community_family_child_fourth),
-    FIFTH(R.string.community_family_child_fifth);
+    THIRD(R.string.community_family_child_third);
 
     companion object {
         fun getValueFromIndex(index: Int): Int {
-            return if (index < values().size) {
+            return if (index < MIN_CHILDREN_NECESSARY && index < values().size) {
                 values()[index].stringId
             } else {
-                R.string.community_family_child_first
+                R.string.community_family_child_other
             }
         }
+
+        fun isOptionalChild(index: Int) = index >= MIN_CHILDREN_NECESSARY
     }
 }

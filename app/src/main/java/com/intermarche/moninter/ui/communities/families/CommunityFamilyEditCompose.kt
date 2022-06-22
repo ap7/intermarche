@@ -72,12 +72,18 @@ fun CommunityFamilyEdit(
                     modifier = Modifier.fillMaxWidth()
                 )
                 Spacer(modifier = Modifier.height(24.dp))
-                TextContentMB(
-                    stringResource(
-                        id = R.string.community_family_child_title,
-                        stringResource(uiState.readableNameID).lowercase()
+                if (uiState.optionalChild) {
+                    TextContentMB(
+                        stringResource(id = R.string.community_family_child_title_alternate)
                     )
-                )
+                } else {
+                    TextContentMB(
+                        stringResource(
+                            id = R.string.community_family_child_title,
+                            stringResource(uiState.readableNameID).lowercase()
+                        )
+                    )
+                }
                 Spacer(modifier = Modifier.height(24.dp))
                 TextContentSR(label = R.string.community_family_child_mandatory)
                 Spacer(modifier = Modifier.height(24.dp))
@@ -141,6 +147,7 @@ fun PreviewEditChild() {
     CommunityFamilyEdit(
         CommunityChildUiState(
             R.string.community_family_child_first,
+            false,
             "Lamure",
             false,
             "",

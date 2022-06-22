@@ -655,13 +655,14 @@
   <string name="community_family_child_first">T_Premier enfant</string>
   <string name="community_family_child_second">T_Deuxième enfant</string>
   <string name="community_family_child_third">T_Troisième enfant</string>
-  <string name="community_family_child_fourth">T_Quatrième enfant</string>
-  <string name="community_family_child_fifth">T_Cinquième enfant</string>
+  <string name="community_family_child_other">T_Enfant supplémentaire</string>
+  <string name="community_family_child_other_subtitle">T_Enfant supplémentaire</string>
 
   <string name="community_family_not_enough_children">T_Vous devez renseigner l’identité d’au moins 3 enfants pour vous inscrire.</string>
   <string name="community_family_no_minor">T_Au moins un des enfant doit être mineur.</string>
 
   <string name="community_family_child_title">T_Indiquez l\'identité du %s :</string>
+  <string name="community_family_child_title_alternate">T_Indiquez l\'identité de l\'enfant :</string>
   <string name="community_family_child_name">T_Nom*</string>
   <string name="community_family_child_firstname">T_Prénom*</string>
   <string name="community_family_child_birthdate">T_Date de naissance*</string>

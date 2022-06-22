@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -164,14 +165,30 @@ fun CommunityChildrenDetail(
                     )
                 }
             }
-            Image(
-                painter = painterResource(id = R.drawable.ic_community_edit),
-                contentDescription = null,
+            Row(
                 modifier = Modifier
-                    .padding(end = 8.dp)
                     .align(Alignment.CenterEnd)
-                    .clickable { listenerAction.invoke(CommunityFamilyAction.EditChild(index)) }
-            )
+            ) {
+                if (child.optional) {
+                    Image(
+                        painter = painterResource(id = R.drawable.ic_community_child_delete),
+                        contentDescription = null,
+                        modifier = Modifier
+                            .padding(end = 8.dp)
+                            .clickable {
+                                listenerAction.invoke(CommunityFamilyAction.DeleteChild(index))
+                            }
+                    )
+                    Spacer(modifier = Modifier.width(16.dp))
+                }
+                Image(
+                    painter = painterResource(id = R.drawable.ic_community_edit),
+                    contentDescription = null,
+                    modifier = Modifier
+                        .padding(end = 8.dp)
+                        .clickable { listenerAction.invoke(CommunityFamilyAction.EditChild(index)) }
+                )
+            }
         }
     }
 }
@@ -190,6 +207,7 @@ fun PreviewFamily() {
                 ),
                 CommunityFamilyChildren.UnknownChildrenUiState(R.string.community_family_child_second),
                 CommunityFamilyChildren.UnknownChildrenUiState(R.string.community_family_child_third),
+                CommunityFamilyChildren.UnknownChildrenUiState(R.string.community_family_child_other, true),
             ),
             R.string.error_length_comment
         )

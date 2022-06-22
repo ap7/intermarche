@@ -64,7 +64,7 @@ class CommunityFamilyActivity :
             is CommunityFamilyAction.DisplayDate -> {
                 datePickerDialog = showDatePicker(
                     listener,
-                    hintDate = viewModel.maxDatePicker,
+                    hintDate = viewModel.getHintDateForDialog(),
                     maxDate = viewModel.maxDatePicker.toEpochMilli()
                 )
             }
@@ -88,6 +88,9 @@ class CommunityFamilyActivity :
                     )
                 }
             }
+            is CommunityFamilyAction.DeleteChild -> {
+                viewModel.deleteChild(it.index)
+            }
         }
     }
 
@@ -105,6 +108,7 @@ class CommunityFamilyActivity :
 sealed class CommunityFamilyAction {
     object AddChild : CommunityFamilyAction()
     class EditChild(val index: Int) : CommunityFamilyAction()
+    class DeleteChild(val index: Int) : CommunityFamilyAction()
     object ValidChildren : CommunityFamilyAction()
     class UpdateChildName(val value: String) : CommunityFamilyAction()
     class UpdateChildFirstname(val value: String) : CommunityFamilyAction()

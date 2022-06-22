@@ -4,7 +4,9 @@ import com.intermarche.moninter.domain.product.Data
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.mock
+import io.reactivex.Single
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertFalse
@@ -45,6 +47,7 @@ class SubstitutionUseCaseTest {
     fun should_not_do_useless_update_cart_flag() = runTest {
         // Given
         given(shoppingCartRepository.cartSubstitution).willReturn(true)
+        given(syncer.forceSyncNow(eq(false))).willReturn(Single.just(SynchronizedItems.Empty))
 
         // When
         useCase.updateSubstitutionStatuses(true, emptyMap())
@@ -54,13 +57,13 @@ class SubstitutionUseCaseTest {
             .updateCartSubstitution(anyBoolean(), any())
         verify(shoppingCartRepository, times(0))
             .updateSubstitution(any(), anyBoolean(), any())
-        verify(syncer).notifyChange()
     }
 
     @Test
     fun should_update_items_flags_after_cart_flag_change() = runTest {
         // Given
         given(shoppingCartRepository.cartSubstitution).willReturn(false)
+        given(syncer.forceSyncNow(eq(false))).willReturn(Single.just(SynchronizedItems.Empty))
 
         val product = Data().puProduct
         val product1 = product.copy(idProduit = "1")
@@ -106,7 +109,6 @@ class SubstitutionUseCaseTest {
         useCase.updateSubstitutionStatuses(true, items)
 
         // Then
-        verify(syncer).notifyChange()
         assertTrue(updated)
     }
 
@@ -114,6 +116,7 @@ class SubstitutionUseCaseTest {
     fun should_update_items_flag_from_cart() = runTest {
         // Given
         given(shoppingCartRepository.cartSubstitution).willReturn(true)
+        given(syncer.forceSyncNow(eq(false))).willReturn(Single.just(SynchronizedItems.Empty))
 
         val product = Data().puProduct
         val product1 = product.copy(idProduit = "1")
@@ -161,7 +164,6 @@ class SubstitutionUseCaseTest {
         useCase.updateSubstitutionStatuses(true, items)
 
         // Then
-        verify(syncer).notifyChange()
         assertTrue(updated)
     }
 }

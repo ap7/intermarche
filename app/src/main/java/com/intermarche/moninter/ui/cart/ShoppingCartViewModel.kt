@@ -206,6 +206,8 @@ class ShoppingCartViewModel(
 
         var screenName: String? = null
         var dataNotReady = false
+        var animationsViewModel: ShoppingCartAnimationsViewModel? = null
+
         val carts = sellers.mapIndexedNotNull { index, seller ->
             val items = sellerToItems[seller]
             val cart = (synchronizedItems as? FilledSynchronizedItems)?.carts
@@ -217,9 +219,11 @@ class ShoppingCartViewModel(
                     val itemsByCategory = (universes + null).mapNotNull { universe ->
                         itemsByUniverseId[universe?.id]?.let { universe to it }
                     }
+                    if (seller.id == ITM_SELLER_ID) {
+                        sellerCartView.animations?.let { animationsViewModel = it }
+                    }
 
                     CartUiState(
-                        animationsViewModel = sellerCartView.animations,
                         cartHeaderViewModel = CartHeaderViewModel(
                             sellerId = seller.id,
                             sellerName = seller.name ?: "",
@@ -295,6 +299,7 @@ class ShoppingCartViewModel(
                 showNewLayout = ABTest.isOptimCTACheckoutEnabled,
                 stockChangedItems = getStockChanged().ifEmpty { state.stockChangedItems },
                 carts = if (dataNotReady) state.carts else carts,
+                animationsViewModel = animationsViewModel,
                 isAlcoholPresent = (
                     synchronizedItems as? FilledSynchronizedItems
                     )?.isPresentAlcoholProduct ?: false,

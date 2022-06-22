@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.cart
 
 import com.intermarche.moninter.domain.product.Product
 import kotlin.coroutines.resume
+import kotlinx.coroutines.rx2.await
 import kotlinx.coroutines.suspendCancellableCoroutine
 
 class SubstitutionUseCase(
@@ -29,7 +30,7 @@ class SubstitutionUseCase(
             internalUpdateSubstitution(product, substitutable)
         }
 
-        syncer.notifyChange()
+        syncer.forceSyncNow(false).await()
     }
 
     private suspend fun internalUpdateCartSubstitution(substitutable: Boolean) {

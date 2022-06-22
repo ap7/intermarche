@@ -21,6 +21,7 @@ data class ShoppingCartUiState(
     val footerActionLabel: Int = R.string.op_cart_footer_validate,
     val showNewLayout: Boolean = false,
     val carts: List<CartUiState> = emptyList(),
+    val animationsViewModel: ShoppingCartAnimationsViewModel? = null,
     val isAlcoholPresent: Boolean = false,
     val eCommerceAvailable: Boolean = false,
     val isUserConnected: Boolean = false,
@@ -29,7 +30,6 @@ data class ShoppingCartUiState(
 )
 
 data class CartUiState(
-    val animationsViewModel: ShoppingCartAnimationsViewModel? = null,
     val cartHeaderViewModel: CartHeaderViewModel,
     val uiBenefit: UiCartBenefits? = null,
     val userAcceptsGlobalSubstitution: Boolean? = null,

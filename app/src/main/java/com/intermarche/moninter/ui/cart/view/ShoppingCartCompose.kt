@@ -31,6 +31,7 @@ import com.intermarche.moninter.databinding.ShoppingCartBenefitsRecyclerLayoutBi
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ui.cart.CartUiState
+import com.intermarche.moninter.ui.cart.ShoppingCartAnimationsViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartUiState
 import com.intermarche.moninter.ui.cart.view.CartFooter
@@ -133,6 +134,7 @@ fun ShoppingCartScreen(
                     FilledCartView(
                         modifier = paddedModifier.fillMaxWidth(),
                         carts = carts,
+                        animationsViewModel = animationsViewModel,
                         isAlcoholPresent = isAlcoholPresent,
                         isRefreshing = isRefreshing,
                         onClickGoToProductCategory = onClickGoToProductCategory,
@@ -165,6 +167,7 @@ fun ShoppingCartScreen(
 fun FilledCartView(
     modifier: Modifier = Modifier,
     carts: List<CartUiState>,
+    animationsViewModel: ShoppingCartAnimationsViewModel?,
     isAlcoholPresent: Boolean,
     isRefreshing: Boolean,
     onClickGoToProductCategory: (ProductCategory) -> Unit,
@@ -178,17 +181,18 @@ fun FilledCartView(
         onRefresh = onRefresh
     ) {
         LazyColumn(modifier = modifier.background(ItmColors.grey50)) {
+            animationsViewModel?.let {
+                item {
+                    AndroidViewBinding(
+                        factory = ShoppingCartAnimationsBinding::inflate,
+                        update = { setVariable(BR.model, it) }
+                    )
+                    ShoppingCartDivider()
+                }
+            }
+
             carts.forEach { cartUiState ->
                 cartUiState.apply {
-                    animationsViewModel?.let {
-                        item {
-                            AndroidViewBinding(
-                                factory = ShoppingCartAnimationsBinding::inflate,
-                                update = { setVariable(BR.model, it) }
-                            )
-                            ShoppingCartDivider()
-                        }
-                    }
 
                     item {
                         AndroidViewBinding(
@@ -248,13 +252,12 @@ fun FilledCartView(
                         }
                     }
                     // Unavailable products : next US.
-
-                    if (isAlcoholPresent) {
-                        item {
-                            AlcoholBanner()
-                            ShoppingCartDivider()
-                        }
-                    }
+                }
+            }
+            if (isAlcoholPresent) {
+                item {
+                    AlcoholBanner()
+                    ShoppingCartDivider()
                 }
             }
         }

@@ -84,25 +84,6 @@
             app:layout_constraintVertical_chainStyle="packed"
             tools:text="Boursin Roulé de jambon fumé échalotte &amp; ciboulette" />
 
-        <TextView
-            android:id="@+id/tag_unavailable_status_text"
-            style="@style/AppTheme.TextAppearance.Bold"
-            visible="@{model.productInfoUnavailableType!=null}"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/unavailable_tag_status"
-            android:paddingLeft="@dimen/value_16dp"
-            android:paddingTop="@dimen/value_2dp"
-            android:paddingRight="@dimen/value_16dp"
-            android:paddingBottom="@dimen/value_2dp"
-            android:text="@string/unavailable"
-            android:textColor="@color/shade_black_40"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/search_result_cell_description"
-            app:layout_constraintVertical_chainStyle="packed"
-            tools:text="Indisponible" />
-
 
         <TextView
             android:id="@+id/search_result_cell_origin_price"
@@ -150,7 +131,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_8dp"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tag_unavailable_status_text">
+            app:layout_constraintTop_toBottomOf="@+id/search_result_cell_description">
 
             <Button
                 android:id="@+id/search_result_cell_quantity"

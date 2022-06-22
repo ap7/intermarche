@@ -153,20 +153,21 @@
 
 
                 <ImageView
+                    android:id="@+id/search_result_cell_image"
                     imageUrl="@{model.imageUrl}"
                     onError="@{@drawable/ic_product_error}"
                     placeholder="@{@drawable/bg_product_placeholder}"
-                    android:contentDescription="@null"
-                    android:id="@+id/search_result_cell_image"
+                    android:layout_width="100dp"
                     android:layout_height="100dp"
                     android:layout_marginStart="@dimen/value_8dp"
                     android:layout_marginTop="@dimen/value_8dp"
-                    android:layout_width="100dp"
-                    app:layout_constraintVertical_bias="0"
+                    android:layout_marginEnd="8dp"
+                    android:contentDescription="@null"
+                    app:layout_constraintEnd_toStartOf="@+id/search_result_product_origin"
                     app:layout_constraintStart_toEndOf="@id/check_deleteFromList"
                     app:layout_constraintTop_toBottomOf="@+id/score_container"
-                    tools:src="@drawable/ic_product_error"
-                    bind:transitionName="@{model.transitionName(@string/shared_elt_product_image)}" />
+                    bind:transitionName="@{model.transitionName(@string/shared_elt_product_image)}"
+                    tools:src="@drawable/ic_product_error" />
 
                 <Space
                     visible="@{!model.isCategoryVisible}"
@@ -178,15 +179,14 @@
                     app:layout_constraintTop_toBottomOf="@+id/search_result_cell_image" />
 
                 <TextView
-                    android:id="@+id/search_result_product_origin"
                     style="@style/AppTheme.TextAppearence.ProductCell.ProductOrigin"
                     visible="@{model.origin !=null}"
-                    android:layout_width="0dp"
+                    android:id="@+id/search_result_product_origin"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
+                    android:layout_width="0dp"
                     android:text="@{model.origin}"
+                    app:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
                     app:layout_constraintTop_toBottomOf="@+id/search_result_cell_conditioning"
                     tools:text="FRANCE" />
 
@@ -218,6 +218,25 @@
                     tools:text="6x50cl"
                     app:transitionName="@{@string/shared_elt_volume}" />
 
+                <TextView
+                    android:id="@+id/search_result_cell_unavailable_text"
+                    style="@style/AppTheme.TextAppearance.Bold"
+                    visible="@{model.productInfoUnavailableType!=null}"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/unavailable_tag_status"
+                    android:paddingLeft="@dimen/value_8dp"
+                    android:paddingTop="@dimen/value_4dp"
+                    android:paddingRight="@dimen/value_8dp"
+                    android:paddingBottom="@dimen/value_4dp"
+                    android:text="@string/unavailable"
+                    android:textColor="@color/grey700"
+                    app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image"
+                    app:layout_constraintEnd_toEndOf="@id/search_result_cell_image"
+                    app:layout_constraintStart_toStartOf="@id/search_result_cell_image"
+                    app:layout_constraintTop_toTopOf="@+id/search_result_cell_image" />
+
+
                 <ImageView
                     android:id="@+id/add_product_to_list_button"
                     android:layout_width="wrap_content"
@@ -239,10 +258,11 @@
                     android:id="@+id/pictos"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/value_8dp"
                     android:orientation="horizontal"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
-                    app:layout_constraintTop_toBottomOf="@+id/search_result_product_origin">
+                    app:layout_constraintTop_toBottomOf="@+id/market_place_delivery">
 
                     <ImageView
                         android:id="@+id/cart_item_product_quality_picto"
@@ -272,8 +292,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:visibility="gone"
-                        bind:model="@{model.cellModel.importantPictoViewModel}"
                         bind:visible="@{model.numberOfRegularPictoGrams &lt; 2}"
+                        bind:model="@{model.cellModel.importantPictoViewModel}"
                         tools:visibility="visible" />
                 </LinearLayout>
 
@@ -317,27 +337,10 @@
                     app:transitionName="@{@string/shared_elt_conditioning}"
                     tools:text="La barquette de 100g" />
 
-                <TextView
-                    android:id="@+id/tag_unavailable_status_text"
-                    style="@style/AppTheme.TextAppearance.Bold"
-                    visible="@{model.productInfoUnavailableType!=null}"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/unavailable_tag_status"
-                    android:paddingLeft="@dimen/value_16dp"
-                    android:paddingTop="@dimen/value_2dp"
-                    android:paddingRight="@dimen/value_16dp"
-                    android:paddingBottom="@dimen/value_2dp"
-                    android:text="@string/unavailable"
-                    android:textColor="@color/shade_black_40"
-                    app:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
-                    app:layout_constraintTop_toBottomOf="@+id/search_result_cell_conditioning"
-                    tools:text="Indisponible" />
 
                 <TextView
                     android:id="@+id/market_place_seller"
                     visible="@{model.mkpSellerVisibility}"
-                    textHtml="@{@string/solde_by(model.mkpSeller)}"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_16dp"
@@ -346,27 +349,24 @@
                     android:visibility="gone"
                     app:layout_constraintEnd_toEndOf="@id/search_result_cell_description"
                     app:layout_constraintStart_toStartOf="@id/search_result_cell_description"
-                    app:layout_constraintTop_toBottomOf="@+id/pictos"
-                    tools:text="Mon magasin"
-                    tools:visibility="visible" />
+                    app:layout_constraintTop_toBottomOf="@id/search_result_product_origin"
+                    tools:visibility="gone"
+                    textHtml="@{@string/solde_by(model.mkpSeller)}" />
 
 
                 <TextView
                     android:id="@+id/market_place_delivery"
-                    textHtml="@{model.mkpDelivery}"
                     visible="@{model.deliveryVisibility}"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
                     android:textColor="@color/grey900"
                     android:textSize="12sp"
                     android:visibility="gone"
-                    app:layout_constraintBottom_toTopOf="@+id/search_result_cell_benefit"
                     app:layout_constraintEnd_toEndOf="@id/search_result_cell_description"
                     app:layout_constraintStart_toStartOf="@id/search_result_cell_description"
                     app:layout_constraintTop_toBottomOf="@id/market_place_seller"
-                    tools:text="Livraison à partir de 5,90"
-                    tools:visibility="visible" />
+                    tools:visibility="gone"
+                    textHtml="@{model.mkpDelivery}" />
 
 
                 <TextView
@@ -500,12 +500,12 @@
                     style="@style/AppTheme.Benefit"
                     layout="@layout/benefit_view"
                     android:visibility="gone"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"
-                    app:layout_constraintTop_toBottomOf="@+id/market_place_delivery"
-                    app:layout_constraintVertical_bias="1"
                     bind:benefitView="@{model.benefit}"
                     bind:hasBenefit="@{model.hasBenefit}"
+                    app:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"
+                    app:layout_constraintTop_toBottomOf="@id/pictos"
+                    app:layout_constraintVertical_bias="1"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     bind:transitionName="@{model.transitionName(@string/shared_elt_benefit)}"
                     tools:visibility="visible" />
 

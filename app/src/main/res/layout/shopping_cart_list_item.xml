@@ -58,9 +58,27 @@
         app:layout_constraintTop_toBottomOf="@+id/cart_item_image"
         tools:text="Cat. 2" />
 
+    <TextView
+        android:id="@+id/tag_unavailable_status_text"
+        style="@style/AppTheme.TextAppearance.Bold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/unavailable_tag_status"
+        android:paddingLeft="@dimen/value_8dp"
+        android:paddingTop="@dimen/value_2dp"
+        android:paddingRight="@dimen/value_8dp"
+        android:paddingBottom="@dimen/value_2dp"
+        android:text="@string/unavailable"
+        android:textColor="@color/grey700"
+        app:layout_constraintBottom_toBottomOf="@+id/cart_item_image"
+        app:layout_constraintEnd_toEndOf="@id/cart_item_image"
+        app:layout_constraintStart_toStartOf="@id/cart_item_image"
+        app:layout_constraintTop_toTopOf="@+id/cart_item_image" />
+
+
     <Space
         android:id="@+id/space"
-        android:layout_width="0dp"
+        android:layout_width="wrap_content"
         android:layout_height="0dp"
         android:layout_marginBottom="@dimen/value_16dp"
         app:layout_constraintBottom_toBottomOf="@+id/cart_item_image"
@@ -145,37 +163,19 @@
         app:layout_constraintTop_toBottomOf="@id/cart_item_description"
         tools:text="La barquette de 100g" />
 
-    <TextView
-        android:id="@+id/tag_unavailable_status_text"
-        style="@style/AppTheme.TextAppearance.Bold"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
-        android:background="@drawable/unavailable_tag_status"
-        android:paddingLeft="@dimen/value_16dp"
-        android:paddingTop="@dimen/value_2dp"
-        android:paddingRight="@dimen/value_16dp"
-        android:paddingBottom="@dimen/value_2dp"
-        android:text="@string/unavailable"
-        android:textColor="@color/shade_black_40"
-        app:layout_constraintBottom_toTopOf="@+id/market_place_seller"
-        app:layout_constraintStart_toStartOf="@+id/cart_item_description"
-        app:layout_constraintTop_toBottomOf="@+id/cart_item_product_origin"
-        tools:text="Indisponible" />
-
 
     <TextView
         android:id="@+id/market_place_seller"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="12dp"
         android:textColor="@color/grey900"
         android:textSize="12sp"
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="@id/cart_item_description"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="@id/cart_item_description"
-        app:layout_constraintTop_toBottomOf="@id/tag_unavailable_status_text"
+        app:layout_constraintTop_toBottomOf="@id/cart_item_product_origin"
         tools:text="Robert"
         tools:visibility="visible" />
 
@@ -230,6 +230,7 @@
             tools:visibility="visible" />
     </LinearLayout>
 
+
     <!-- Benefit -->
 
     <include
@@ -238,6 +239,7 @@
         layout="@layout/benefit_view"
         android:layout_width="@dimen/value_96dp"
         android:layout_height="@dimen/value_40dp"
+        android:layout_marginTop="@dimen/value_8dp"
         android:visibility="visible"
         app:layout_constraintStart_toStartOf="@id/cart_item_description"
         app:layout_constraintTop_toBottomOf="@id/cart_item_pictos_container"

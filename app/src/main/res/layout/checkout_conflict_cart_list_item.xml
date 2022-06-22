@@ -33,7 +33,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:visibility="gone"
-            app:constraint_referenced_ids="cart_item_unavailable_replace,
+            app:constraint_referenced_ids="cart_item_unavailable_replace,cart_unavailable_text,
          cart_item_quantity_unavailable"
             tools:visibility="invisible" />
 
@@ -126,23 +126,6 @@
             app:layout_constraintTop_toBottomOf="@id/cart_item_description"
             tools:text="La barquette de 100g" />
 
-        <TextView
-            android:id="@+id/tag_unavailable_status_text"
-            style="@style/AppTheme.TextAppearance.Bold"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:background="@drawable/unavailable_tag_status"
-            android:paddingLeft="@dimen/value_16dp"
-            android:paddingTop="@dimen/value_2dp"
-            android:paddingRight="@dimen/value_16dp"
-            android:paddingBottom="@dimen/value_2dp"
-            android:text="@string/unavailable"
-            android:textColor="@color/shade_black_40"
-            app:layout_constraintBottom_toTopOf="@+id/cart_item_unavailable_replace"
-            app:layout_constraintStart_toStartOf="@+id/cart_item_description"
-            app:layout_constraintTop_toBottomOf="@+id/cart_item_conditioning"
-            tools:text="Indisponible" />
 
         <!-- Price -->
         <TextView
@@ -207,6 +190,23 @@
             app:layout_constraintEnd_toEndOf="parent"
             android:layout_marginBottom="@dimen/value_8dp"
             tools:text="10" />
+
+        <TextView
+            android:id="@+id/tag_unavailable_status_text"
+            style="@style/AppTheme.TextAppearance.Bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/unavailable_tag_status"
+            android:paddingLeft="@dimen/value_8dp"
+            android:paddingTop="@dimen/value_2dp"
+            android:paddingRight="@dimen/value_8dp"
+            android:paddingBottom="@dimen/value_2dp"
+            android:text="@string/unavailable"
+            android:textColor="@color/grey700"
+            app:layout_constraintBottom_toBottomOf="@+id/cart_item_image"
+            app:layout_constraintTop_toTopOf="@+id/cart_item_image"
+            app:layout_constraintEnd_toEndOf="@id/cart_item_image"
+            app:layout_constraintStart_toStartOf="@id/cart_item_image" />
 
         <com.intermarche.moninter.ui.widget.GATagButtonView
             android:id="@+id/cart_item_unavailable_replace"

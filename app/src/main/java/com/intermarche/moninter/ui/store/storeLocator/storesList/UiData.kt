@@ -4,8 +4,10 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.StoreOpenTillMessageUi
+import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.isPhysical
 import com.intermarche.moninter.ui.store.storeLocator.address.search.model.StoreLocatorQuery
@@ -52,7 +54,12 @@ data class StoresListUiState(
     val position: LatLon? = null,
     val storesList: List<UiStore> = emptyList(),
     val error: ErrorType? = null,
-    val isLoading: Boolean = false,
+    val isLoading: Boolean = false
+)
+
+data class UiStoreFilter(
+    val filter: StoreRepository.StoreFilter,
+    var state: Query.FilterState = Query.FilterState.ENABLED
 )
 
 sealed class StoresListUiActions {

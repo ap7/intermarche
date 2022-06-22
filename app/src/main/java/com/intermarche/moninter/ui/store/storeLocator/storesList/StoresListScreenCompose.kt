@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
@@ -37,8 +38,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.fullStoreName
+import com.intermarche.moninter.ui.designsystem.atoms.Chips
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
@@ -53,16 +56,20 @@ import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.store.storeLocator.address.search.RoundSearchView
 import com.intermarche.moninter.ui.store.storeLocator.address.search.model.StoreLocatorSearch
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 
-@Suppress("TooManyFunctions")
 @Composable
 fun StoresListScreenCompose(
     storeListSearchResultState: StateFlow<StoresListUiState>,
     currentSearchState: StateFlow<StoreLocatorSearch>,
+    currentFiltersState: StateFlow<List<UiStoreFilter>>,
     storesListActions: (StoresListUiActions) -> Unit,
     onBackPressed: () -> Unit,
-    onSearchPressed: () -> Unit
+    onSearchPressed: () -> Unit,
+    onFilterSelected: (UiStoreFilter) -> Unit
 ) {
     Scaffold(
         topBar = {
@@ -77,6 +84,9 @@ fun StoresListScreenCompose(
             SearchBarCompose(currentSearchState) {
                 onSearchPressed()
             }
+            QuickFiltersCompose(currentFiltersState, onFilterSelected = {
+                onFilterSelected(it)
+            })
             StoresListCompose(storeListSearchResultState) {
                 storesListActions(it)
             }
@@ -119,32 +129,41 @@ fun StoresListCompose(
 ) {
     val storeListState = storeListSearchResultState.collectAsState()
     val listRes = storeListState.value
-    if (listRes.error != null) {
-        EmptyState(
-            title = listRes.error.throwable.toCommonErrorStringRes(),
-            desc = null,
-            primaryActionLabel = R.string.retry,
-            primaryAction = {
-                action(StoresListUiActions.RetryCall(listRes.error))
-            }
-        )
-    } else if (listRes.isLoading) {
-        Loader()
-    } else if (listRes.storesList.isNotEmpty()) {
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(ItmColors.blueGrey)
-        ) {
-            items(listRes.storesList, key = {
-                it.store.id
-            }) { item ->
-                StoreListItemCompose(
-                    item,
-                    action = {
-                        action(it)
-                    }
-                )
+    when {
+        listRes.error != null -> {
+            EmptyState(
+                title = listRes.error.throwable.toCommonErrorStringRes(),
+                desc = null,
+                primaryActionLabel = R.string.retry,
+                primaryAction = {
+                    action(StoresListUiActions.RetryCall(listRes.error))
+                }
+            )
+        }
+        listRes.isLoading -> {
+            Loader()
+        }
+        listRes.storesList.isNotEmpty() -> {
+            val listState = rememberLazyListState()
+            LazyColumn(
+                state = listState,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(ItmColors.blueGrey)
+            ) {
+                items(listRes.storesList, key = {
+                    it.store.id
+                }) { item ->
+                    StoreListItemCompose(
+                        item,
+                        action = {
+                            action(it)
+                        }
+                    )
+                }
+                CoroutineScope(Dispatchers.Main).launch {
+                    listState.scrollToItem(0)
+                }
             }
         }
     }
@@ -358,6 +377,56 @@ fun StoreServiceListCompose(storeServicesUi: List<StoreServiceUi>) {
             }
         }
     }
+}
+
+@Composable
+fun QuickFiltersCompose(
+    currentFiltersState: StateFlow<List<UiStoreFilter>>,
+    onFilterSelected: (UiStoreFilter) -> Unit
+) {
+    val filtersState = currentFiltersState.collectAsState()
+    val driveFilter = filtersState.value.firstOrNull {
+        it.filter.id == Store.AccessMode.DRIVE.value
+    }
+    val deliveryFilter = filtersState.value.firstOrNull {
+        it.filter.id == Store.AccessMode.SHIPPING.value
+    }
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp)
+    ) {
+        deliveryFilter?.let { filter ->
+            FilterChips(filter = filter, onFilterSelected = {
+                onFilterSelected(it)
+            })
+            Spacer(modifier = Modifier.width(16.dp))
+        }
+        driveFilter?.let { filter ->
+            FilterChips(filter = filter, onFilterSelected = {
+                onFilterSelected(it)
+            })
+        }
+    }
+}
+
+@Composable
+fun FilterChips(
+    filter: UiStoreFilter,
+    onFilterSelected: (UiStoreFilter) -> Unit
+) {
+    Chips(
+        label = filter.filter.name,
+        state = filter.state,
+        onClick = {
+            onFilterSelected(
+                filter.copy(
+                    state =
+                    if (it) Query.FilterState.SELECTED else Query.FilterState.ENABLED
+                )
+            )
+        }
+    )
 }
 
 @Preview

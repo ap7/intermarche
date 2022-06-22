@@ -28,10 +28,10 @@ data class Store(
 ) : Parcelable {
     @Parcelize
     enum class AccessMode(val value: String) : Parcelable {
-        DRIVE("drive"),
-        DRIVE24("drive24"),
-        PICKUP("pickup"),
-        SHIPPING("shipping");
+        DRIVE("DRIVE"),
+        DRIVE24("CONSIGNE"),
+        PICKUP("DRIVE_PIETON"),
+        SHIPPING("A_DOMICILE");
     }
 
     @Parcelize

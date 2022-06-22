@@ -98,6 +98,7 @@ class StoresFromSearchOrFavoritesInteractor(private val storeRepository: StoreRe
         return when {
             isStoreSearch && searchQuery == null -> Single.error(Throwable("searchQuery can't be null when searching"))
             isStoreSearch && searchQuery != null -> storeRepository.searchStores(searchQuery)
+                .map { it.storesList }
             else -> storeRepository.getStoresHistoryForUser()
         }
     }

@@ -78,6 +78,7 @@ class StoresListFragment : BaseFragment() {
                     StoresListScreenCompose(
                         storeListSearchResultState = viewModel.storesListUIState,
                         currentSearchState = searchDelegate.currentUserSearch(),
+                        currentFiltersState = searchDelegate.currentFilters(),
                         storesListActions = storesListActionListener,
                         onBackPressed = { navigateBackWithNavControllerOrCloseHostActivity() },
                         onSearchPressed = {
@@ -87,6 +88,9 @@ class StoresListFragment : BaseFragment() {
                                         args.storeType
                                     )
                                 )
+                        },
+                        onFilterSelected = {
+                            searchDelegate.updateFilter(it)
                         }
                     )
                 }

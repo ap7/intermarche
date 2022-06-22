@@ -30,7 +30,9 @@ class StoresFromSearchOrFavoritesInteractorTest {
     fun should_return_search_store_when_is_search_store_is_true_and_query_not_null() {
         // Given
         val query = Query(LatLon(2.23, 45.54), 20, LatLonBounds.create(LatLon(2.23, 45.54), 1000))
-        given(storeRepository.searchStores(any())).willReturn(Single.just(listOf(Data.store)))
+        given(storeRepository.searchStores(any())).willReturn(
+            Single.just(StoreRepository.StoresSearchResult((listOf(Data.store))))
+        )
 
         // When
         val test = interactor.execute(true, query).test()

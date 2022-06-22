@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UnauthorizedException
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
+import com.intermarche.moninter.domain.store.StoreRepository.StoresSearchResult
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import io.reactivex.Single
@@ -28,7 +29,7 @@ class NetworkStoreRepository(
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : StoreRepository {
 
-    override fun searchStores(query: StoreRepository.Query): Single<List<Store>> {
+    override fun searchStores(query: StoreRepository.Query): Single<StoresSearchResult> {
         return storeApi.search(
             query.zone?.northEast?.latitude,
             query.zone?.southWest?.longitude,
@@ -39,7 +40,8 @@ class NetworkStoreRepository(
             query.latLon?.longitude,
             query.radius
         ).map { response ->
-            response.body()?.let { it.results.map { it.toStore() } } ?: listOf()
+            val resultList = response.body()?.let { it.results.map { it.toStore() } } ?: listOf()
+            StoresSearchResult(storesList = resultList)
         }
     }
 

@@ -11,7 +11,7 @@ import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.domain.store.StoreRepository.Query
+import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
@@ -86,9 +86,9 @@ class NetworkStoreRepositoryTest {
         mockServer.setDispatcher {
             MockResponse().setResponseCode(204)
         }
-        val observer = TestObserver<List<Store>>()
+        val observer = TestObserver<StoreRepository.StoresSearchResult>()
         networkStoreRepository.searchStores(
-            Query(
+            StoreRepository.Query(
                 LatLon(2.23, 45.54), 20,
                 LatLonBounds.create(LatLon(2.23, 45.54), 1000)
             )
@@ -101,9 +101,9 @@ class NetworkStoreRepositoryTest {
         mockServer.setDispatcher {
             createMockResponseFromTestResource("storesearch.json")
         }
-        val observer = TestObserver<List<Store>>()
+        val observer = TestObserver<StoreRepository.StoresSearchResult>()
         networkStoreRepository.searchStores(
-            Query(
+            StoreRepository.Query(
                 LatLon(2.23, 45.54), 20,
                 LatLonBounds.create(LatLon(2.23, 45.54), 1000)
             )

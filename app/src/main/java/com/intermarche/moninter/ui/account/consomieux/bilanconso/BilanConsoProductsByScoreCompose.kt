@@ -16,7 +16,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
@@ -29,8 +28,6 @@ import com.intermarche.moninter.ui.designsystem.utils.DP_12
 import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering
-import com.intermarche.moninter.ui.product.productcell.listPreviewCells
-import com.intermarche.moninter.ui.product.productcell.listenerCell
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 
 @Composable
@@ -133,46 +130,4 @@ fun CreateProductsByScoreHeader(
                 }
         )
     }
-}
-
-@Preview
-@Composable
-fun previewProductScoreLoadingHeader() {
-    ProductsByScoreList(true, true, null, true, {}, {}, listener = listenerCell)
-}
-
-@Preview
-@Composable
-fun previewProductScoreLoadingNoHeader() {
-    ProductsByScoreList(true, false, null, true, {}, {}, listener = listenerCell)
-}
-
-@Preview
-@Composable
-fun previewProductScoreError() {
-    ProductsByScoreList(false, false, null, true, {}, {}, listener = listenerCell)
-}
-
-@Preview
-@Composable
-fun previewProductScoreLoadedProductsHeader() {
-    ProductsByScoreList(false, true, listPreviewCells, true, {}, {}, listener = listenerCell)
-}
-
-@Preview
-@Composable
-fun previewProductScoreLoadedProductsNoHeader() {
-    ProductsByScoreList(false, false, listPreviewCells, true, {}, {}, listener = listenerCell)
-}
-
-@Preview
-@Composable
-fun previewProductScoreLoadedNoProductsNoHeader() {
-    ProductsByScoreList(false, false, arrayListOf(), true, {}, {}, listener = listenerCell)
-}
-
-@Preview
-@Composable
-fun previewProductScoreLoadedNoProductsHeader() {
-    ProductsByScoreList(false, true, arrayListOf(), true, {}, {}, listener = listenerCell)
 }

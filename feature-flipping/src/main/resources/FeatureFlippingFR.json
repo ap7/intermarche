@@ -334,7 +334,7 @@
       "id": "consomieux_periode",
       "name": "Consomieux période",
       "description": "",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "wording_avantages_carte",

@@ -18,7 +18,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
@@ -31,8 +30,6 @@ import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
 import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering
-import com.intermarche.moninter.ui.product.productcell.listPreviewCells
-import com.intermarche.moninter.ui.product.productcell.listenerCell
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 
 @Composable
@@ -150,22 +147,4 @@ fun CreateScanHistoryHeader(
                 }
         )
     }
-}
-
-@Preview
-@Composable
-fun PreviewLoading() {
-    ScanHistoryList(listProducts = null, false, true, {}, listenerCell)
-}
-
-@Preview
-@Composable
-fun PreviewEmpty() {
-    ScanHistoryList(listProducts = arrayListOf(), false, false, {}, listenerCell)
-}
-
-@Preview
-@Composable
-fun PreviewProductTiles() {
-    ScanHistoryList(listProducts = listPreviewCells, false, false, {}, listenerCell)
 }

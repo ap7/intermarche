@@ -17,7 +17,6 @@ import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
@@ -28,9 +27,6 @@ import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 import com.intermarche.moninter.ui.designsystem.organisms.HorizontalLoadingBar
 import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
-import com.intermarche.moninter.ui.product.productcell.listPreviewCells
-import com.intermarche.moninter.ui.product.productcell.listenerCell
-import com.intermarche.moninter.ui.product.productcell.previewCell1
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 
 @Composable
@@ -124,52 +120,4 @@ private fun HeaderAlternatives() {
             modifier = Modifier.padding(6.dp)
         )
     }
-}
-
-@Preview
-@Composable
-fun previewComposeAlternatesLoading() {
-    AlternativesCellProductList(
-        mainProduct = previewCell1,
-        listProducts = null,
-        loading = true,
-        listenerRetry = {},
-        listener = listenerCell
-    )
-}
-
-@Preview
-@Composable
-fun previewComposeAlternatesError() {
-    AlternativesCellProductList(
-        mainProduct = previewCell1,
-        listProducts = null,
-        loading = false,
-        listenerRetry = {},
-        listener = listenerCell
-    )
-}
-
-@Preview
-@Composable
-fun previewComposeAlternatesLoaded() {
-    AlternativesCellProductList(
-        mainProduct = previewCell1,
-        listProducts = listPreviewCells,
-        loading = false,
-        listenerRetry = {},
-        listener = listenerCell
-    )
-}
-
-@Preview
-@Composable
-fun previewComposeAlternatesEmpty() {
-    AlternativesCellProductList(
-        mainProduct = previewCell1,
-        listProducts = arrayListOf(),
-        loading = true,
-        listenerRetry = {},
-        listener = listenerCell
-    )
 }

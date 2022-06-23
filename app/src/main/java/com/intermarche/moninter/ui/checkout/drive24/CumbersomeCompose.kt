@@ -17,19 +17,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
-import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.product.productcell.CellProductReadOnly
-import com.intermarche.moninter.ui.product.productcell.previewProduct1
-import com.intermarche.moninter.ui.product.productcell.previewProduct2
-import com.intermarche.moninter.ui.product.productcell.previewProduct3
 
 @Composable
 fun CumbersomeView(
@@ -101,33 +96,3 @@ private fun CumbersomeHeader(
         Divider(color = ItmColors.grey50)
     }
 }
-
-@Preview
-@Composable
-private fun CumbersomePreview() {
-    MonInterTheme {
-        CumbersomeView(cartItems, 5) {}
-    }
-}
-
-// Fixtures
-private val cartItems = listOf(
-    ShoppingCart.Item(
-        product = previewProduct1,
-        quantityIncrementCount = 2,
-        acceptsSubstitution = false,
-        isSynced = true
-    ),
-    ShoppingCart.Item(
-        product = previewProduct2,
-        quantityIncrementCount = 2,
-        acceptsSubstitution = false,
-        isSynced = true
-    ),
-    ShoppingCart.Item(
-        product = previewProduct3,
-        quantityIncrementCount = 1,
-        acceptsSubstitution = false,
-        isSynced = true
-    )
-)

@@ -1,6 +1,5 @@
 {
   "features": [
-
     {
       "id": "tech_address_rectification",
       "name": "Redressement d'adresse",
@@ -31,7 +30,6 @@
       "description": "",
       "isEnabled": true
     },
-
     {
       "id": "card_avantages_petits_budgets",
       "name": "Avantages petits budgets",
@@ -152,7 +150,6 @@
       "description": "",
       "isEnabled": true
     },
-
     {
       "id": "lucky_cart_search",
       "name": "lucky Cart dans la recherche",
@@ -207,7 +204,6 @@
       "description": "",
       "isEnabled": false
     },
-
     {
       "id": "quadriptique_helena",
       "name": "Quadriptique Helena",
@@ -339,6 +335,12 @@
       "name": "Consomieux période",
       "description": "",
       "isEnabled": false
+    },
+    {
+      "id": "wording_avantages_carte",
+      "name": "Wording avantages carte",
+      "description": "",
+      "isEnabled": true
     },
     {
       "id": "tech_store_locator",

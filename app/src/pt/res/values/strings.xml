@@ -587,7 +587,33 @@
     <string name="advantages_explanation_text5">T_Des offres personnalisées rien que pour vous</string>
     <string name="advantages_explanation_cta">T_Voir mes avantages carte</string>
     <string name="advantages_current_store">T_Dans le magasin sélectionné</string>
-    <string name="custom_offers_fav_error">_Une erreur est survenue, veuillez réessayer</string>
+
+  <plurals name="advantages_v2_explanation_remaining_visits">
+    <item quantity="one">T_Plus qu\'</item>
+    <item quantity="other">T_Encore</item>
+  </plurals>
+  <plurals name="advantages_v2_explanation_remaining_visits_nb">
+    <item quantity="one">T_une visite</item>
+    <item quantity="other">T_%d visites</item>
+  </plurals>
+  <plurals name="advantages_v2_explanation_remaining_visits_formatter">
+    <item quantity="one">T_%1$s%2$s</item>
+    <item quantity="other">T_%1$s %2$s</item>
+  </plurals>
+  <string name="advantages_v2_explanation_benefit_goal">T_pour bénéficier de </string>
+  <string name="advantages_v2_explanation_benefit_before">T_Bravo ! Vous allez bénéficier jusqu\'à la fin du mois de</string>
+  <string name="advantages_v2_explanation_benefit_achieved">T_Bravo ! Vous bénéficiez jusqu\'à la fin du mois de</string>
+  <string name="advantages_v2_explanation_benefit_brands">T_%1$d\%% sur tous les produits de nos marques Pâturages, Monique Ranou, Paquito et Chabrior</string>
+  <string name="advantages_v2_explanation_benefit_brand_suffix">T_dès 3 produits achetés en magasin.</string>
+  <string name="advantages_v2_explanation_generic">T_%1$s %2$s</string>
+
+  <string name="advantages_explanation_text1_v2">T_Des euros à cumuler sur votre carte de fidélité</string>
+  <string name="advantages_explanation_text2_v2">T_Jusqu’à 10 % en avantage carte tous les jours sur les fruits et légumes</string>
+  <string name="advantages_explanation_text3_v2">T_10 % en avantage carte tous les jours avec les communautés bébés et familles nombreuses</string>
+  <string name="advantages_explanation_text4_v2">T_5 % en avantage carte tous les jours sur toutes vos courses avec l’avantage petits budgets</string>
+  <string name="advantages_explanation_text5_v2">T_Des offres personnalisées rien que pour vous</string>
+
+    <string name="custom_offers_fav_error">T_Une erreur est survenue, veuillez réessayer</string>
     <string name="custom_offers_fav">T_L\'offre a bien été ajoutée à vos coups de coeur.</string>
     <string name="custom_offers_unfav">T_L\'offre a bien été retirée de vos coups de coeur.</string>
 

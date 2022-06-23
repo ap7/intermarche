@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.LoyaltyStatus
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
@@ -171,13 +172,25 @@ fun AccountAdvantagesCompose(
                                 top = 16.dp, bottom = 8.dp
                             )
                         )
-                        listOf(
-                            R.string.advantages_explanation_text1,
-                            R.string.advantages_explanation_text2,
-                            R.string.advantages_explanation_text3,
-                            R.string.advantages_explanation_text4,
-                            R.string.advantages_explanation_text5
-                        ).forEach {
+                        val listAdvantages = if (FeatureFlippingConfig.isWordingAvantagesCarteEnabled()) {
+                            listOf(
+                                R.string.advantages_explanation_text1_v2,
+                                R.string.advantages_explanation_text2_v2,
+                                R.string.advantages_explanation_text3_v2,
+                                R.string.advantages_explanation_text4_v2,
+                                R.string.advantages_explanation_text5_v2
+                            )
+                        } else {
+                            listOf(
+                                R.string.advantages_explanation_text1,
+                                R.string.advantages_explanation_text2,
+                                R.string.advantages_explanation_text3,
+                                R.string.advantages_explanation_text4,
+                                R.string.advantages_explanation_text5
+                            )
+                        }
+
+                        listAdvantages.forEach {
                             AdvantagesExplanationText(it)
                         }
                         Text(

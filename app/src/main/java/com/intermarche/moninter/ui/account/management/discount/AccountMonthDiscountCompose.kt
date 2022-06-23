@@ -35,6 +35,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.conifer500
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
@@ -87,6 +88,89 @@ fun CreateMonthDiscount(visitData: VisitDiscountUIData) {
 
 @Composable
 fun VisitLoyaltyMessage(visitInfo: VisitDiscountUIData): AnnotatedString {
+    return if (FeatureFlippingConfig.isWordingAvantagesCarteEnabled()) {
+        LoyaltyMessageV2(visitInfo)
+    } else {
+        LoyaltyMessageLegacy(visitInfo)
+    }
+}
+
+@Composable
+fun LoyaltyMessageV2(visitInfo: VisitDiscountUIData): AnnotatedString {
+    val visitsRemaining = visitInfo.remainingVisitStore
+    val textBrandBold =
+        stringResource(R.string.advantages_v2_explanation_benefit_brands, visitInfo.maxVisitBonus)
+    var remainingVisitsBold: String? = null
+
+    val baseString = when {
+        (visitsRemaining <= 0) -> {
+            stringResource(R.string.advantages_v2_explanation_benefit_achieved)
+        }
+        (visitsRemaining == 1) -> {
+            stringResource(R.string.advantages_v2_explanation_benefit_before)
+        }
+        else -> {
+            val offsetVisit = visitsRemaining - 1
+            remainingVisitsBold = quantityStringResource(
+                R.plurals.advantages_v2_explanation_remaining_visits_nb,
+                offsetVisit,
+                offsetVisit
+            )
+            stringResource(
+                R.string.advantages_v2_explanation_generic,
+                quantityStringResource(
+                    R.plurals.advantages_v2_explanation_remaining_visits_formatter,
+                    offsetVisit,
+                    quantityStringResource(
+                        R.plurals.advantages_v2_explanation_remaining_visits,
+                        offsetVisit,
+                        offsetVisit
+                    ),
+                    remainingVisitsBold
+                ),
+                stringResource(R.string.advantages_v2_explanation_benefit_goal)
+            )
+        }
+    }
+    val finalString = stringResource(
+        R.string.advantages_v2_explanation_generic,
+        baseString,
+        stringResource(
+            R.string.advantages_v2_explanation_generic,
+            textBrandBold,
+            stringResource(R.string.advantages_v2_explanation_benefit_brand_suffix)
+        )
+    )
+    return buildAnnotatedString {
+        val style = SpanStyle(
+            color = conifer500,
+            fontFamily = opensansFont,
+            fontWeight = FontWeight.Bold
+        )
+        append(finalString)
+        remainingVisitsBold?.let {
+            val indexVisit = finalString.indexOf(it)
+            if (indexVisit != -1) {
+                addStyle(
+                    style,
+                    start = indexVisit,
+                    end = indexVisit + it.length
+                )
+            }
+        }
+        val indexOnline = finalString.indexOf(textBrandBold)
+        if (indexOnline != -1) {
+            addStyle(
+                style,
+                start = indexOnline,
+                end = indexOnline + textBrandBold.length
+            )
+        }
+    }
+}
+
+@Composable
+fun LoyaltyMessageLegacy(visitInfo: VisitDiscountUIData): AnnotatedString {
     val textOnline = quantityStringResource(
         R.plurals.advantages_discount_visit_online,
         visitInfo.remainingOrderOnline,

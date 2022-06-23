@@ -632,6 +632,30 @@
     <string name="advantages_discount_visit_regular">Encore %1$s ou %2$s, pour bénéficier de %3$s</string>
     <string name="advantages_discount_visit_full">Félicitations, vous bénéficiez de %1$s jusqu’à la fin du mois.</string>
 
+    <plurals name="advantages_v2_explanation_remaining_visits">
+        <item quantity="one">Plus qu\'</item>
+        <item quantity="other">Encore</item>
+    </plurals>
+    <plurals name="advantages_v2_explanation_remaining_visits_nb">
+        <item quantity="one">une visite</item>
+        <item quantity="other">%d visites</item>
+    </plurals>
+    <plurals name="advantages_v2_explanation_remaining_visits_formatter">
+        <item quantity="one">%1$s%2$s</item>
+        <item quantity="other">%1$s %2$s</item>
+    </plurals>
+    <string name="advantages_v2_explanation_benefit_goal">pour bénéficier de </string>
+    <string name="advantages_v2_explanation_benefit_before">Bravo ! Vous allez bénéficier jusqu\'à la fin du mois de</string>
+    <string name="advantages_v2_explanation_benefit_achieved">Bravo ! Vous bénéficiez jusqu\'à la fin du mois de</string>
+    <string name="advantages_v2_explanation_benefit_brands">%1$d\%% sur tous les produits de nos marques Pâturages, Monique Ranou, Paquito et Chabrior</string>
+    <string name="advantages_v2_explanation_benefit_brand_suffix">dès 3 produits achetés en magasin.</string>
+    <string name="advantages_v2_explanation_generic">%1$s %2$s</string>
+
+    <string name="advantages_explanation_text1_v2">Des euros à cumuler sur votre carte de fidélité</string>
+    <string name="advantages_explanation_text2_v2">Jusqu’à 10% en avantage carte tous les jours sur tous les produits Pâturages, Monique Ranou, Paquito et Chabrior dès 3 produits achetés en magasin</string>
+    <string name="advantages_explanation_text3_v2">10% en avantage carte tous les jours avec la communauté bébés</string>
+    <string name="advantages_explanation_text4_v2">10% en avantage carte tous les jours avec la communauté familles nombreuses</string>
+    <string name="advantages_explanation_text5_v2">5% en avantage carte tous les jours sur toutes vos courses avec l’avantage petits budgets</string>
 
     <string name="custom_offers_fav_error">Une erreur est survenue, veuillez réessayer</string>
     <string name="custom_offers_fav">L\'offre a bien été ajoutée à vos coups de coeur.</string>

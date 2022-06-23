@@ -231,7 +231,7 @@ abstract class NavigableActivity(
         @DrawableRes val drawable: Int,
         val actionSelection: (Activity) -> Unit,
         val enabled: Boolean = true,
-        val tagName: String
+        val tagName: String,
     ) {
         HOME(
             title = R.string.nav_bar_home_page,
@@ -260,7 +260,8 @@ abstract class NavigableActivity(
                     com.intermarche.moninter.ui.store.shop.view.ShopActivity.createIntent(
                         it,
                         shopId = com.intermarche.moninter.domain.product.category.PROMO_SHOP_ID,
-                        contextType = PROMO
+                        contextType = PROMO,
+                        displayHome = true
                     )
                 )
             },

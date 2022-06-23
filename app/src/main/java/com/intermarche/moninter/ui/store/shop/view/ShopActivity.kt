@@ -67,18 +67,21 @@ class ShopActivity :
         private const val ARG_SHOP_IMAGE_URL = "x-image_url"
         private const val ARG_CONTEXT_TYPE = "x-context-type"
         private const val ARG_AUCTION_ID = "x-auction-id"
+        private const val DISPLAY_HOME = "showHomeAsUp"
 
         fun createIntent(
             source: Context,
             shopId: String,
             imageUrl: String? = null,
             contextType: Type = Type.SHELVES,
-            auctionId: String? = null
+            auctionId: String? = null,
+            displayHome: Boolean? = null
         ) = source.intentFor<ShopActivity>().apply {
             putExtra(ARG_SHOP_ID, shopId)
             putExtra(ARG_CONTEXT_TYPE, contextType)
             putExtra(ARG_AUCTION_ID, auctionId)
             imageUrl?.let { putExtra(ARG_SHOP_IMAGE_URL, it) }
+            putExtra(DISPLAY_HOME, displayHome)
         }
     }
 
@@ -102,6 +105,7 @@ class ShopActivity :
     private val disposables = CompositeDisposable()
     private lateinit var shopId: String
     private var shopImageUrl: String? = null
+    private var showHomeAsUp: Boolean? = null
     /* ***************** */
     /*     Life cycle    */
     /* ***************** */
@@ -113,10 +117,19 @@ class ShopActivity :
         injector.appComponent().inject(this)
         shopId = intent.extras?.getString(ARG_SHOP_ID) ?: ""
         shopImageUrl = intent.extras?.getString(ARG_SHOP_IMAGE_URL)
+        showHomeAsUp = intent.extras?.getBoolean(DISPLAY_HOME)
         viewModel.listener = this
         bindings.model = viewModel
         bindings.noEcommerceViewHolder = noEcommerceViewHolder
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
+        when (showHomeAsUp) {
+            true -> {
+                setDisplayHomeAsUpEnabled(false)
+            }
+            else -> {
+                setDisplayHomeAsUpEnabled(true)
+            }
+        }
 
         bindings.fabFilter.setContent {
             FABFiltersComponent(state = viewModel.filtersFabState) {
@@ -137,6 +150,9 @@ class ShopActivity :
             }
         )
     }
+
+    fun setDisplayHomeAsUpEnabled(booleanValue: Boolean) =
+        supportActionBar?.setDisplayHomeAsUpEnabled(booleanValue)
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home) onBackPressed()

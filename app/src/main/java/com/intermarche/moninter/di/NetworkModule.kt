@@ -24,6 +24,7 @@ import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoApi
 import com.intermarche.moninter.data.network.cart.CartApi
 import com.intermarche.moninter.data.network.checkout.CheckoutTunnelApi
+import com.intermarche.moninter.data.network.community.CommunityApi
 import com.intermarche.moninter.data.network.datalayer.DataLayerApi
 import com.intermarche.moninter.data.network.discount.DiscountCodeApi
 import com.intermarche.moninter.data.network.dmp.DmpApi
@@ -290,6 +291,19 @@ class NetworkModule {
             baseUrl = urlEnvConfig.accountApiBaseUrl,
             gsonConverterFactory = gsonConverterFactory
         ).create(CustomOffersApi::class.java)
+    }
+
+    @Provides
+    fun provideCommunityApi(
+        okHttpClient: OkHttpClient,
+        gsonConverterFactory: GsonConverterFactory,
+        urlEnvConfig: UrlEnvConfig
+    ): CommunityApi {
+        return buildRetrofit(
+            okHttpClient = okHttpClient,
+            baseUrl = urlEnvConfig.accountApiBaseUrl,
+            gsonConverterFactory = gsonConverterFactory
+        ).create(CommunityApi::class.java)
     }
 
     @Provides

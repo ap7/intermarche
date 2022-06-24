@@ -7,10 +7,14 @@ import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
+import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.community.CommunityFamilyChild
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.communities.CommunitiesActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
@@ -46,6 +50,21 @@ class CommunityFamilyAttachmentActivity :
                 CommunityFamilyAttachmentActivity(viewModel, listenerAction)
             }
         }
+        viewModel.storeChildren(
+            intent.getParcelableArrayListExtra<CommunityFamilyChild>(
+                INTENT_KEY_CHILDREN
+            )
+        )
+
+        lifecycleScope.launchWhenStarted {
+            viewModel.singleEvent.collect {
+                if (it is SubscriptionEvent.SubscriptionFailure) {
+                    displaySnackbar(it.errorMessage)
+                } else {
+                    goTo(CommunitiesActivity.createIntent(this@CommunityFamilyAttachmentActivity))
+                }
+            }
+        }
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -67,7 +86,7 @@ class CommunityFamilyAttachmentActivity :
                 openFile(viewModel.getAttachment(it.pos))
             }
             CommunityFamilyAttachmentAction.ValidateAttachments -> {
-                // TODO next US
+                viewModel.validateSubscription()
             }
             CommunityFamilyAttachmentAction.DownloadExample -> {
             }
@@ -101,7 +120,8 @@ class CommunityFamilyAttachmentActivity :
             resultData?.data?.let { uri ->
                 viewModel.addAttachment(
                     uri,
-                    contentResolver.query(uri, null, null, null, null, null)
+                    contentResolver.query(uri, null, null, null, null, null),
+                    contentResolver.openInputStream(uri)
                 )
             }
         }

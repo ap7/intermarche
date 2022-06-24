@@ -69,6 +69,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.SubstitutionUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
+import com.intermarche.moninter.domain.community.CommunityFamilyUseCase
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
 import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
@@ -1436,8 +1437,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideCommunityAttachmentViewModelFactory(): CommunityFamilyAttachmentViewModelFactory {
-        return CommunityFamilyAttachmentViewModelFactory()
+    fun provideCommunityAttachmentViewModelFactory(useCase: CommunityFamilyUseCase): CommunityFamilyAttachmentViewModelFactory {
+        return CommunityFamilyAttachmentViewModelFactory(useCase)
     }
 
     @Provides

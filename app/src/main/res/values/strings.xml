@@ -763,7 +763,9 @@
     <string name="community_family_attachment_upload_cta">Choisir un fichier</string>
     <string name="community_family_attachment_upload_allowed">Formats acceptés : PDF, PNG, JPG.\nTaille de fichiers : 2 Mo maximum.</string>
     <string name="community_family_attachment_upload_error_type">Ce format de fichier n’est pas accepté.</string>
-    <string name="community_family_attachment_upload_error_size">Votre fichier dépasse la limite autorisée de 2 Mo.</string>
+    <string name="community_family_attachment_upload_error_size">Votre fichier dépasse la limite autorisée de 10 Mo.</string>
+    <string name="community_family_attachment_upload_error_already_added">Un fichier avec le même nom existe déjà</string>
+    <string name="community_family_attachment_upload_error_generic">Une erreur est survenue, veuillez réessayer</string>
     <string name="community_family_attachment_valid_cta">M’inscrire</string>
     <string name="community_family_attachment_valid_cta_conditions">En cliquant sur « M’inscrire », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
     <string name="community_family_attachment_valid_cta_conditions_link">Voir les Conditions Générales d\'Utilisation</string>

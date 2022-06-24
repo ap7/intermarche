@@ -39,6 +39,9 @@ class RecapUseCase(
 
     val account = userProfile.getAccount()
 
+    val chosenDeliveryProviderId: String?
+        get() = checkoutInfosRepository.checkoutData.chosenDeliveryProviderId
+
     fun getMkpSellerNames(): List<String> {
         return checkoutInfosRepository.checkoutData.pickedPackages.keys
             .mapNotNull { it.name }

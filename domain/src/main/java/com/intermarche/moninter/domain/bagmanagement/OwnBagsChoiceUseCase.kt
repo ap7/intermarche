@@ -41,13 +41,15 @@ class OwnBagsChoiceUseCase(
         }
     }
 
-    fun getUserChoice(): Boolean? {
+    fun getSavedUserChoice(): Boolean? {
         return if (localPreferences.isUseOwnBagsChoiceSaved()) {
             localPreferences.isUseOwnBags()
         } else {
             null
         }
     }
+
+    fun getUserChoice(): Boolean? = checkoutInfosRepository.checkoutData.needBag
 
     fun userHasToChoose(): Boolean {
         val chosenDeliveryMethod = checkoutInfosRepository.checkoutData.getMethod()

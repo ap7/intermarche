@@ -14,7 +14,7 @@ class OwnBagsItemViewModel(
     val visible get() = ownBagsChoiceUseCase.userCanChangeChoice(accessMode)
 
     @Bindable
-    fun getUseOwnBags() = ownBagsChoiceUseCase.getUserChoice() ?: false
+    fun getUseOwnBags() = ownBagsChoiceUseCase.getSavedUserChoice() ?: false
     fun setUseOwnBags(value: Boolean) {
         ownBagsChoiceUseCase.setUseOwnBags(value)
     }

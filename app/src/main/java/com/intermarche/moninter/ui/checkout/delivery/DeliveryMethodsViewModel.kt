@@ -291,7 +291,7 @@ class DeliveryMethodsMainViewModel(
     }
 
     fun getOwnBagsDialogViewModel(): OwnBagsDialogViewModel {
-        return OwnBagsDialogViewModel(this, ownBagsUseCase, tagManager, viewModelScope)
+        return OwnBagsDialogViewModel(this, ownBagsUseCase, viewModelScope)
     }
 
     fun goToNextScreen() {
@@ -311,6 +311,7 @@ class DeliveryMethodsMainViewModel(
         }
 
         tagManager.sendCheckoutNext(TagManager.SCREEN_EVENT_CHECKOUT_DRIVE_STEP)
+        ownBagsUseCase.getUserChoice()?.let { tagManager.tagUseOwnBags(it) }
         actionNavigate.pushEvent(next)
     }
 

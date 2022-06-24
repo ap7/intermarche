@@ -13287,6 +13287,30 @@
       }
     },
     {
+      "technicalName": "interaction_checkout_inform_sms_lad",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "checkout"
+          },
+          {
+            "key": "event_action",
+            "value": "suivi livraison"
+          },
+          {
+            "key": "event_label",
+            "value": "%checkout_delivery_partner%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
       "technicalName": "interaction_checkout_loyalty_used",
       "value": {
         "type": "generic",

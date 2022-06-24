@@ -1714,10 +1714,23 @@ class TagManager(
 
     fun tagReadyForPayment(
         isPrepareConfirmationOn: Boolean,
+        isDriveMode: Boolean,
+        idDeliveryPartner: String?,
         mkpSellerNames: List<String>,
         mkpDeliveryOptions: List<String>
     ) {
-        tagEvent(INTERACTION_CHECKOUT_PREPARE_SMS, eventLabel = isPrepareConfirmationOn.toString())
+        if (isDriveMode) {
+            tagEvent(
+                INTERACTION_CHECKOUT_PREPARE_SMS,
+                eventLabel = isPrepareConfirmationOn.toString()
+            )
+        } else if (isPrepareConfirmationOn) {
+            tagEvent(
+                INTERACTION_CHECKOUT_INFORM_LAD,
+                eventLabel = idDeliveryPartner
+            )
+        }
+
         mkpSellerNames.forEach { sellerName ->
             tagEvent(INTERACTION_MKP_CART_VALIDATE, eventLabel = sellerName)
         }
@@ -1840,6 +1853,7 @@ class TagManager(
         const val INTERACTION_MKP_CART_VALIDATE = "interaction_cart_validate_mkp"
         const val INTERACTION_MKP_DELIVERY_OPTION = "interaction_mkp_delivery_option"
         const val INTERACTION_CHECKOUT_PREPARE_SMS = "interaction_checkout_inform_sms"
+        const val INTERACTION_CHECKOUT_INFORM_LAD = "interaction_checkout_inform_sms_lad"
         const val INTERACTION_CART_UNAVAILABLE_PRODUCT = "interaction_cart_unavailable_products"
     }
 

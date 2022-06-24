@@ -895,7 +895,11 @@
     <string name="payment_min_amount_dialog_error_msg">O montante do seu carrinho não atinge o mínimo autorizado de %s. Por favor, complete a sua encomenda</string>
     <string name="payment_online_error_fallback_title">Não foi possível concluir o seu pagamento</string>
     <string name="payment_online_error_fallback_msg">Devido a um problema no pagamento online, o seu pagamento não pôde ser concluído. Recomendamos:</string>
-    <string name="payment_online_error_fallback_cta">Escolha o pagamento na receção</string>
+  <string name="payment_online_error_fallback_store_msg">T_Si vous le souhaitez, vous pouvez choisir de régler exceptionnellement en magasin (%s) lorsque vous viendrez récupérer votre commande.\nSinon, réessayez.</string>
+  <string name="payment_method_check">T_chèque</string>
+  <string name="payment_method_card">T_CB</string>
+  <string name="payment_online_error_fallback_store_cta">T_Payer directement en magasin</string>
+
     <string name="payment_online_error_fallback_retry_cta">Tente o pagamento Online novamente</string>
     <string name="payment_online_error_fallback_warning">Devido a um problema no pagamento online, recomendamos o pagamento na receção.</string>
 

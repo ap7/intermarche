@@ -39,18 +39,17 @@ import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
-import com.intermarche.moninter.ui.shared.entities.ErrorUI
-import com.intermarche.moninter.ui.shared.entities.IntentUI
+import com.intermarche.moninter.ui.shared.entities.DialogUIState
 
 @Composable
-fun ItmDialog(error: ErrorUI, intentConsumer: (IntentUI) -> Unit) {
+fun ItmDialog(error: DialogUIState) {
     ItmDialog(
-        onDismissRequest = {},
+        onDismissRequest = error.onDismissRequest,
         title = error.title,
         message = error.message,
         supportErrorCode = error.formatSupportErrorCode(),
         primaryActionLabel = error.primaryLabel,
-        primaryAction = { intentConsumer(error.primaryAction) }
+        primaryAction = error.primaryAction
     )
 }
 

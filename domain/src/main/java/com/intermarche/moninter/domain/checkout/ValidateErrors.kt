@@ -21,6 +21,7 @@ enum class ValidationErrorCode {
     INVALID_PAYMENT_CARD,
     INVALID_ORDER_SNAPSHOT,
     ONLINE_PAYMENT_NOT_RECOMMENDED,
+    EXCEPTIONAL_PAYMENT_RECOMMENDED,
     DUPLICATED_PAYMENT,
     UNEXPECTED;
 
@@ -40,6 +41,7 @@ enum class ValidationErrorCode {
         INVALID_ORDER_SNAPSHOT -> "E147"
         DUPLICATED_PAYMENT -> "E150"
         ONLINE_PAYMENT_NOT_RECOMMENDED -> "E149"
+        EXCEPTIONAL_PAYMENT_RECOMMENDED -> "E151"
         else -> "E000"
     }
 
@@ -71,12 +73,32 @@ class ValidationBadRequestException(throwable: BadRequestException) : Exception(
     val traceId: String? get() = (cause as? BadRequestException)?.traceId
 }
 
-class ValidationOnlinePaymentNotRecommendedException(
+open class ValidationOnlinePaymentNotRecommendedException(
     throwable: ValidationBadRequestException,
 ) : Exception(throwable) {
-    val errorCode = ValidationErrorCode.ONLINE_PAYMENT_NOT_RECOMMENDED
+
+    constructor(throwable: BadRequestException, errorMessage: String?) : this(
+        ValidationBadRequestException(
+            BadRequestException(
+                errorBody = throwable.errorBody,
+                throwable = throwable,
+                message = throwable.message ?: "",
+                code = errorMessage?.let { ErrorMapper.getErrorTextValues(it) }?.get(ROOT_CAUSE_KEY),
+                traceId = throwable.traceId
+            )
+        )
+    )
+
+    open val errorCode = ValidationErrorCode.ONLINE_PAYMENT_NOT_RECOMMENDED
     val traceId: String? = throwable.traceId
     companion object {
-        const val ROOT_CAUSE_KEY = "cause"
+        private const val ROOT_CAUSE_KEY = "cause"
     }
+}
+
+class ValidationExceptionalPaymentRecommended(
+    throwable: BadRequestException,
+    errorMessage: String?
+) : ValidationOnlinePaymentNotRecommendedException(throwable, errorMessage) {
+    override val errorCode = ValidationErrorCode.EXCEPTIONAL_PAYMENT_RECOMMENDED
 }

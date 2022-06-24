@@ -36,6 +36,7 @@ enum class OrderErrorCode {
     ONLINE_PAYMENT_UNAVAILABLE,
     REFUSED_PAYMENT,
     ONLINE_PAYMENT_NOT_RECOMMENDED,
+    EXCEPTIONAL_PAYMENT_RECOMMENDED,
     UNEXPECTED;
 
     @Suppress("ComplexMethod")
@@ -67,6 +68,7 @@ enum class OrderErrorCode {
         ONLINE_PAYMENT_UNAVAILABLE -> "E127"
         REFUSED_PAYMENT -> "E128"
         ONLINE_PAYMENT_NOT_RECOMMENDED -> "E129"
+        EXCEPTIONAL_PAYMENT_RECOMMENDED -> "E99"
         else -> "E000"
     }
 
@@ -108,14 +110,33 @@ open class OrderBadRequestException(throwable: BadRequestException) : Exception(
     val traceId: String? get() = (cause as? BadRequestException)?.traceId
 }
 
-class OrderOnlinePaymentNotRecommendedException(
+open class OrderOnlinePaymentNotRecommendedException(
     throwable: OrderBadRequestException,
 ) : Exception(throwable) {
-    val errorCode = OrderErrorCode.ONLINE_PAYMENT_NOT_RECOMMENDED
+    constructor(throwable: BadRequestException, errorMessage: String?) : this(
+        OrderBadRequestException(
+            BadRequestException(
+                errorBody = throwable.errorBody,
+                throwable = throwable,
+                message = throwable.message ?: "",
+                code = errorMessage?.let { getErrorTextValues(it) }?.get(ROOT_CAUSE_KEY),
+                traceId = throwable.traceId
+            )
+        )
+    )
+
+    open val errorCode = OrderErrorCode.ONLINE_PAYMENT_NOT_RECOMMENDED
     val traceId: String? = throwable.traceId
     companion object {
-        const val ROOT_CAUSE_KEY = "cause"
+        private const val ROOT_CAUSE_KEY = "cause"
     }
+}
+
+class OrderExceptionalPaymentRecommended(
+    throwable: BadRequestException,
+    errorMessage: String?
+) : OrderOnlinePaymentNotRecommendedException(throwable, errorMessage) {
+    override val errorCode = OrderErrorCode.EXCEPTIONAL_PAYMENT_RECOMMENDED
 }
 
 class MaxAmountExceededException(

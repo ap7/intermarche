@@ -25,7 +25,6 @@
             android:text="@string/payment_method_title"
             android:textAppearance="@style/AppTheme.TextAppearance.Title.Bold" />
 
-
         <androidx.compose.ui.platform.ComposeView
             android:id="@+id/payment_method_warning_online"
             android:layout_width="0dp"

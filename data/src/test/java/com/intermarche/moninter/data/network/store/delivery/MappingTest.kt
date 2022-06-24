@@ -12,7 +12,6 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
@@ -128,6 +127,7 @@ class MappingTest {
             volumeExtraCost = null,
             daysList = null,
             paymentsList = null,
+            exceptionalPaymentTypes = null,
             hasMobileParking = null,
             isMovingForThePlanet = false
         )
@@ -265,28 +265,27 @@ class MappingTest {
     }
 
     @Test
-    fun should_map_payment_option_with_null_values() {
+    fun should_map_payment_options() {
         // Given
-        val json = data.json.payment1.copy(
-            isBlockingOrderAmount = null,
-            maxOrderAmount = null,
-            isBlockingFirstOrderAmount = null,
-            maxFirstOrderAmount = null,
-            isBlockingAlcoholOrderAmount = null,
-            maxAlcoholOrderAmount = null,
-            paymentCardsList = null
+        val json = listOf(
+            data.json.payment1,
+            data.json.payment2,
+            data.json.payment2.copy(paymentMethod = "CB"),
         )
-        val expected = data.domain.payment.copy(
-            isBlockingOrderAmount = false,
-            maxOrderAmount = 0.0,
-            isBlockingFirstOrderAmount = false,
-            maxFirstOrderAmount = 0.0,
-            isBlockingAlcoholOrderAmount = false,
-            maxAlcoholOrderAmount = 0.0,
-            paymentCardsList = listOf()
+
+        val expected = listOf(
+            data.domain.payment,
+            data.domain.payment.copy(
+                type = DeliveryMethod.PaymentOption.Type.PICKUP,
+                methods = listOf(
+                    DeliveryMethod.PaymentOption.Method.CHECK,
+                    DeliveryMethod.PaymentOption.Method.CARD
+                )
+            )
         )
+
         // Then
-        Truth.assertThat(json.toPaymentOption()).isEqualTo(expected)
+        assertEquals(expected, json.toPaymentOptions())
     }
 
     @Test
@@ -344,31 +343,6 @@ class MappingTest {
     fun should_map_payment_exotic_method_to_cb() {
         Truth.assertThat("Caradoc".toPaymentMethod())
             .isEqualTo(DeliveryMethod.PaymentOption.Method.CARD)
-    }
-
-    @Test
-    fun should_map_payment_cards() {
-        // Given
-        val json = data.json.payment1.copy(
-            paymentCardsList = listOf(
-                "CB",
-                "AMEX",
-                "VISA",
-                "EUROCARD_MASTERCARD"
-            )
-        )
-        val expected = data.domain.payment.copy(
-            paymentCardsList = listOf(
-                PaymentCard.CB,
-                PaymentCard.AMEX,
-                PaymentCard.VISA,
-                PaymentCard.MASTERCARD
-            )
-        )
-
-        // Then
-        Truth.assertThat(json.toPaymentOption().paymentCardsList)
-            .isEqualTo(expected.paymentCardsList)
     }
 
     @Test

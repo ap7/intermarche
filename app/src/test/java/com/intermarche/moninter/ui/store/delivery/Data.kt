@@ -5,7 +5,6 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.DeliveryCost
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
 import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
@@ -35,23 +34,9 @@ class Data {
         )
 
         val payment = DeliveryMethod.PaymentOption(
-            method = DeliveryMethod.PaymentOption.Method.CARD,
-            type = DeliveryMethod.PaymentOption.Type.ONLINE,
-            isBlockingOrderAmount = false,
-            maxOrderAmount = 9999.0,
-            isBlockingFirstOrderAmount = false,
-            maxFirstOrderAmount = 9999.0,
-            isBlockingAlcoholOrderAmount = false,
-            maxAlcoholOrderAmount = 9999.0,
-            paymentCardsList = listOf(
-                PaymentCard.CB,
-                PaymentCard.VISA,
-                PaymentCard.MASTERCARD
-            )
+            methods = listOf(DeliveryMethod.PaymentOption.Method.CARD),
+            type = DeliveryMethod.PaymentOption.Type.ONLINE
         )
-
-        fun onlinePaymentWithMaxOrder(maxOrder: Double) =
-            payment.copy(isBlockingOrderAmount = true, maxOrderAmount = maxOrder)
 
         private val day1 by lazy {
             DeliveryMethod.Day(

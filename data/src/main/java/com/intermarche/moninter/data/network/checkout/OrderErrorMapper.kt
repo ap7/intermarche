@@ -7,14 +7,13 @@ import com.intermarche.moninter.domain.CommonConflictFoundException
 import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.UnavailableServiceException
 import com.intermarche.moninter.domain.checkout.ErrorMapper
-import com.intermarche.moninter.domain.checkout.ErrorMapper.Companion.getErrorTextValues
 import com.intermarche.moninter.domain.order.MaxAmountExceededException
 import com.intermarche.moninter.domain.order.MaxItemsNumberExceededException
 import com.intermarche.moninter.domain.order.MaxVolumeExceededException
 import com.intermarche.moninter.domain.order.MinAmountNotReachedException
 import com.intermarche.moninter.domain.order.OrderBadRequestException
+import com.intermarche.moninter.domain.order.OrderExceptionalPaymentRecommended
 import com.intermarche.moninter.domain.order.OrderOnlinePaymentNotRecommendedException
-import com.intermarche.moninter.domain.order.OrderOnlinePaymentNotRecommendedException.Companion.ROOT_CAUSE_KEY
 import com.intermarche.moninter.domain.order.StockChangedProductsCheckout
 import com.intermarche.moninter.domain.order.UnavailableProductException
 
@@ -68,32 +67,22 @@ class OrderErrorMapper : ErrorMapper {
         errorCode: String?,
         errorMessage: String?,
         throwable: BadRequestException
-    ): Throwable {
-        return when (errorCode) {
-            "ONLINE_PAYMENT_NOT_RECOMMENDED" -> {
-                val cause = errorMessage?.let { getErrorTextValues(it) }?.get(ROOT_CAUSE_KEY)
-                OrderOnlinePaymentNotRecommendedException(
-                    OrderBadRequestException(
-                        BadRequestException(
-                            errorBody = throwable.errorBody,
-                            throwable = throwable,
-                            message = throwable.message ?: "",
-                            code = cause,
-                            traceId = throwable.traceId
-                        )
-                    )
-                )
-            }
-            "MAX_VOLUME_EXCEEDED" -> MaxVolumeExceededException.create(throwable, errorMessage)
+    ): Throwable = when (errorCode) {
+        "ONLINE_PAYMENT_NOT_RECOMMENDED" ->
+            OrderOnlinePaymentNotRecommendedException(throwable, errorMessage)
 
-            "MAX_AMOUNT_EXCEEDED" -> MaxAmountExceededException.create(throwable, errorMessage)
+        "EXCEPTIONAL_PAYMENT_RECOMMENDED" ->
+            OrderExceptionalPaymentRecommended(throwable, errorMessage)
 
-            "MIN_AMOUNT_NOT_REACHED" -> MinAmountNotReachedException.create(throwable, errorMessage)
+        "MAX_VOLUME_EXCEEDED" -> MaxVolumeExceededException.create(throwable, errorMessage)
 
-            "MAX_ITEMS_NUMBER_EXCEEDED" ->
-                MaxItemsNumberExceededException.create(throwable, errorMessage)
+        "MAX_AMOUNT_EXCEEDED" -> MaxAmountExceededException.create(throwable, errorMessage)
 
-            else -> OrderBadRequestException(throwable)
-        }
+        "MIN_AMOUNT_NOT_REACHED" -> MinAmountNotReachedException.create(throwable, errorMessage)
+
+        "MAX_ITEMS_NUMBER_EXCEEDED" ->
+            MaxItemsNumberExceededException.create(throwable, errorMessage)
+
+        else -> OrderBadRequestException(throwable)
     }
 }

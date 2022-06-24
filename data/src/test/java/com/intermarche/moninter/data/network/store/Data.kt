@@ -219,6 +219,7 @@ class Data {
                 volumeExtraCost = 20,
                 daysList = listOf(day1, day2),
                 paymentsList = listOf(payment1),
+                exceptionalPaymentTypes = null,
                 hasMobileParking = false,
                 isMovingForThePlanet = false
             )
@@ -251,6 +252,7 @@ class Data {
                 volumeExtraCost = 20,
                 daysList = listOf(day3, day4),
                 paymentsList = listOf(payment1),
+                exceptionalPaymentTypes = null,
                 hasMobileParking = null,
                 isMovingForThePlanet = false
             )
@@ -359,7 +361,8 @@ class Data {
                     "CB",
                     "VISA",
                     "MASTERCARD"
-                )
+                ),
+                exceptionalPayment = false
             )
         }
 

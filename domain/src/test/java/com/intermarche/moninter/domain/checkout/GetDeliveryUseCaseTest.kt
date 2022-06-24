@@ -123,15 +123,8 @@ class GetDeliveryUseCaseTest {
         daysList = listOf(),
         paymentsList = if (maxOrderAmount == null) emptyList() else listOf(
             DeliveryMethod.PaymentOption(
-                method = DeliveryMethod.PaymentOption.Method.CARD,
-                type = DeliveryMethod.PaymentOption.Type.ONLINE,
-                isBlockingOrderAmount = true,
-                maxOrderAmount = maxOrderAmount,
-                isBlockingFirstOrderAmount = false,
-                maxFirstOrderAmount = 0.0,
-                isBlockingAlcoholOrderAmount = false,
-                maxAlcoholOrderAmount = 0.0,
-                paymentCardsList = emptyList()
+                methods = listOf(DeliveryMethod.PaymentOption.Method.CARD),
+                type = DeliveryMethod.PaymentOption.Type.ONLINE
             )
         ),
         hasMobileParking = false,

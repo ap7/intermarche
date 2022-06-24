@@ -193,6 +193,8 @@ data class DeliveryMethodJson(
         "paiementsDisponibles",
         alternate = ["availablePaymentTypes"]
     ) val paymentsList: List<PaymentOptionJson>?,
+    @SerializedName("exceptionalPaymentTypes")
+    val exceptionalPaymentTypes: List<PaymentOptionJson>?,
     @SerializedName("parkingMobileActif") val hasMobileParking: Boolean?,
     @SerializedName("isMovingForThePlanet") val isMovingForThePlanet: Boolean?,
     @SerializedName(
@@ -202,8 +204,8 @@ data class DeliveryMethodJson(
 ) {
 
     data class PaymentOptionJson(
-        @SerializedName("moyenDePaiement", alternate = ["paymentMethod"]) val paymentMethod: String,
-        @SerializedName("typeDePaiement", alternate = ["paymentType"]) val type: String,
+        @SerializedName("moyenDePaiement", alternate = ["paymentMethod"]) val paymentMethod: String?,
+        @SerializedName("typeDePaiement", alternate = ["paymentType"]) val type: String?,
         @SerializedName(
             "blocageMontantCommandeActif",
             alternate = ["blockingOnOrderAmountEnabled"]
@@ -231,7 +233,8 @@ data class DeliveryMethodJson(
         @SerializedName(
             "cartesDisponibles",
             alternate = ["availableCards"]
-        ) val paymentCardsList: List<String>?
+        ) val paymentCardsList: List<String>?,
+        @SerializedName("exceptionalPayment") val exceptionalPayment: Boolean
     )
 
     data class DayJson(

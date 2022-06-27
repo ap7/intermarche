@@ -6,7 +6,6 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.viewpager.widget.ViewPager
-import androidx.viewpager.widget.ViewPager.OnPageChangeListener
 import com.google.android.material.tabs.TabLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
@@ -32,31 +31,11 @@ class ShopViewManager(
 
     fun setShop(shop: Shop) {
         tagManager.sendShopVisited(shop.title)
-        tagManager.tagContext.updateBoutiquePageName(shop.categories[0].title)
+        tagManager.tagContext.updateBoutiquePageName(shop.title)
         if (shop == adapter?.shop) return // Do not reload pager when nothing changed
         PagerAdapter(view.context, supportFragmentManager, shop).let {
             adapter = it
-            viewPager.apply {
-                addOnPageChangeListener(object : OnPageChangeListener {
-                    override fun onPageScrollStateChanged(state: Int) {
-                    }
-
-                    override fun onPageScrolled(
-                        position: Int,
-                        positionOffset: Float,
-                        positionOffsetPixels: Int
-                    ) {
-                    }
-
-                    override fun onPageSelected(position: Int) {
-                        position.takeIf { it in 0 until shop.categories.size }?.let {
-                            val title = shop.categories[it].title
-                            tagManager.tagContext.updateBoutiquePageName(title)
-                        }
-                    }
-                })
-                adapter = it
-            }
+            viewPager.adapter = it
         }
     }
 

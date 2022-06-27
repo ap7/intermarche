@@ -411,8 +411,9 @@ class TagContext(
         }
     }
 
-    fun updateBoutiquePageName(pageName: String) {
-        screensVariables[PAGE_BOUTIQUE_NAME_KEY] = pageName
+    fun updateBoutiquePageName(pageName: String?) {
+        if (pageName != null) screensVariables[PAGE_BOUTIQUE_NAME_KEY] = pageName else
+            screensVariables.remove(PAGE_BOUTIQUE_NAME_KEY)
     }
 
     fun getUniversName() = screensVariables[PAGE_CATEGORY_KEY]

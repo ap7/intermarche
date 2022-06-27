@@ -34,6 +34,7 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
 import kotlinx.coroutines.withContext
@@ -50,6 +51,7 @@ interface SearchStoreDelegate {
     fun searchStores(position: LatLon)
     fun reverseAddress(query: StoreLocatorQuery)
     fun updateFilter(filter: UiStoreFilter)
+    fun resetFilters()
 }
 
 class SearchStoreDelegateImpl(
@@ -86,7 +88,7 @@ class SearchStoreDelegateImpl(
                     val filters = result.filtersList.map {
                         UiStoreFilter(it)
                     }
-                    _currentFilters.emit(filters)
+                    _currentFilters.update { filters }
                     // emit stores list
                     val sortedList = result.storesList.sortedBy { it.distance }
                     val successState = StoresResultListState.Success(sortedList, position)
@@ -177,9 +179,20 @@ class SearchStoreDelegateImpl(
                     } else it
                 }
             }
-            _currentFilters.emit(
+            _currentFilters.update {
                 result
-            )
+            }
+        }
+    }
+
+    override fun resetFilters() {
+        viewModelScope.launch(backgroundDispatcher) {
+            val list = _currentFilters.value
+            val filters = list.map {
+                it.state = Query.FilterState.ENABLED
+                it
+            }
+            _currentFilters.emit(filters)
         }
     }
 

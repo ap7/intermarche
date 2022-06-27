@@ -88,6 +88,7 @@ class StoreLocatorSearchAddressFragment : BaseFragment() {
                                 navigateBackWithNavControllerOrCloseHostActivity()
                             },
                             onQuerySelected = {
+                                searchDelegate.resetFilters()
                                 when (it) {
                                     StoreLocatorQuery.AroundMe -> {
                                         locationPermissionDelegate.checkLocationPermission()

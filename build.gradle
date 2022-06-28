@@ -160,6 +160,7 @@ ext {
     constraintlayout_compose_version = "1.0.1"
     safetynet_version = "18.0.1"
     mlkit_version = "16.0.0-beta1"
+    datadome_version = "1.6.11"
 
     // Test
     androidx_arch_test_version = "2.1.0"

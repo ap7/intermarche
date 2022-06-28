@@ -11,6 +11,7 @@ import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.community.CommunityFamilyChild
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.communities.CommunitiesActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.utils.displaySnackbar
@@ -25,6 +26,7 @@ class CommunityFamilyAttachmentActivity :
     companion object {
         const val MIME_ACCEPTED_JPG = "image/jpg"
         const val MIME_ACCEPTED_JPEG = "image/jpeg"
+        const val MIME_ACCEPTED_GIF = "image/gif"
         const val MIME_ACCEPTED_PNG = "image/png"
         const val MIME_ACCEPTED_PDF = "application/pdf"
         const val TYPE_ACCEPTED_ALL = "*/*"
@@ -91,13 +93,17 @@ class CommunityFamilyAttachmentActivity :
             CommunityFamilyAttachmentAction.DownloadExample -> {
             }
             CommunityFamilyAttachmentAction.SeeCGU -> {
+                goTo(LoyaltyTosActivity.createIntent(this, true))
             }
         }
     }
 
     private fun addAttachment() {
         val mimeTypes =
-            arrayOf(MIME_ACCEPTED_JPG, MIME_ACCEPTED_JPEG, MIME_ACCEPTED_PNG, MIME_ACCEPTED_PDF)
+            arrayOf(
+                MIME_ACCEPTED_JPG, MIME_ACCEPTED_GIF, MIME_ACCEPTED_JPEG,
+                MIME_ACCEPTED_PNG, MIME_ACCEPTED_PDF
+            )
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
             addCategory(Intent.CATEGORY_OPENABLE)
             type = TYPE_ACCEPTED_ALL

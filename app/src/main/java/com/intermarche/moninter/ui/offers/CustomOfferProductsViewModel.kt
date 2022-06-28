@@ -54,7 +54,6 @@ class CustomOfferProductsViewModel(
     val wordingFeedback: SharedFlow<SnackBarComposeDataHolder> = _wordingFeedback
 
     val customOffer = MutableLiveData<CustomOfferUIData>()
-    val isOnlineStore = MutableLiveData(false)
 
     override fun onCleared() {
         super.onCleared()
@@ -67,7 +66,6 @@ class CustomOfferProductsViewModel(
         }
         customOffer.value?.let { customOffer ->
             viewModelScope.launch(backgroundDispatcher) {
-                isOnlineStore.postValue(useCase.isOnlineStore())
                 val products = useCase.getCustomOfferProducts(customOffer.offerId)
                 val overriddenBenefits = arrayListOf(customOffer.data.discount.toBenefit())
                 // We override the benefits and the cart rules to force custom offer benefits

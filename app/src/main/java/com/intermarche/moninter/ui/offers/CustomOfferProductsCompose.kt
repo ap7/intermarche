@@ -58,7 +58,6 @@ fun CustomOffersProductsScreen(
 ) {
     val customOffer = viewModel.customOffer.observeAsState()
     val products = viewModel.customOfferProducts.collectAsState()
-    val allowShoppingList = viewModel.isOnlineStore.observeAsState(false)
 
     val scaffoldState = rememberScaffoldState()
 
@@ -72,7 +71,6 @@ fun CustomOffersProductsScreen(
             is State.Success -> CustomOffersProductsList(
                 customOffer.value,
                 productList.data,
-                allowShoppingList.value,
                 listenerActions,
                 listenerCell
             )
@@ -89,7 +87,6 @@ fun CustomOffersProductsScreen(
 fun CustomOffersProductsList(
     offer: CustomOfferUIData?,
     listProducts: List<CellProductModel>,
-    allowShoppingList: Boolean,
     listenerActions: (CustomOfferProductsAction) -> Unit,
     listenerCell: (CellProductActions, CellProductModel) -> Unit
 ) {
@@ -102,7 +99,7 @@ fun CustomOffersProductsList(
         items(listProducts) { product ->
             CellProduct(
                 cellModel = product,
-                isUserConnected = allowShoppingList,
+                isUserConnected = false,
                 listener = listenerCell,
                 cartRendering = CellProductCartRendering.NONE,
                 customOffer = true

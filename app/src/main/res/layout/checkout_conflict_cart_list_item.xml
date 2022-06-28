@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout style="@style/AppTheme.Liftable"
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    style="@style/AppTheme.Liftable"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:minHeight="@dimen/product_cell_min_height">
@@ -186,10 +186,10 @@
             style="@style/AppTheme.TextAppearence.ProductCell.Quantity.ReadOnly"
             android:layout_width="@dimen/cart_item_quantity_unavailable_conflict"
             android:layout_height="@dimen/value_40dp"
-            app:layout_constraintBottom_toBottomOf="@id/cart_item_quantity"
+            app:layout_constraintBottom_toBottomOf="@+id/cart_item_unavailable_replace"
             app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginBottom="@dimen/value_8dp"
-            tools:text="10" />
+            tools:text="10"
+            app:layout_constraintTop_toTopOf="@+id/cart_item_unavailable_replace" />
 
         <TextView
             android:id="@+id/tag_unavailable_status_text"
@@ -203,21 +203,21 @@
             android:paddingBottom="@dimen/value_2dp"
             android:text="@string/unavailable"
             android:textColor="@color/grey700"
-            app:layout_constraintBottom_toBottomOf="@+id/cart_item_image"
-            app:layout_constraintTop_toTopOf="@+id/cart_item_image"
-            app:layout_constraintEnd_toEndOf="@id/cart_item_image"
-            app:layout_constraintStart_toStartOf="@id/cart_item_image" />
+            android:layout_marginTop="@dimen/value_4dp"
+            app:layout_constraintStart_toStartOf="@+id/cart_item_description"
+            app:layout_constraintTop_toBottomOf="@+id/cart_item_conditioning" />
 
         <com.intermarche.moninter.ui.widget.GATagButtonView
             android:id="@+id/cart_item_unavailable_replace"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             style="@style/ReplaceButton"
-            app:layout_constraintBottom_toBottomOf="@id/cart_item_quantity_unavailable"
-            app:layout_constraintTop_toTopOf="@id/cart_item_quantity_unavailable"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/cart_item_quantity_unavailable"
+            android:layout_marginTop="@dimen/value_8dp"
             app:layout_constraintStart_toStartOf="@id/cart_item_description"
-            tools:visibility="visible" />
+            tools:visibility="visible"
+            app:layout_constraintTop_toBottomOf="@+id/tag_unavailable_status_text" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

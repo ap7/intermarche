@@ -69,11 +69,10 @@
         android:paddingRight="@dimen/value_8dp"
         android:paddingBottom="@dimen/value_2dp"
         android:text="@string/unavailable"
+        android:layout_marginTop="@dimen/value_4dp"
         android:textColor="@color/grey700"
-        app:layout_constraintBottom_toBottomOf="@+id/cart_item_image"
-        app:layout_constraintEnd_toEndOf="@id/cart_item_image"
-        app:layout_constraintStart_toStartOf="@id/cart_item_image"
-        app:layout_constraintTop_toTopOf="@+id/cart_item_image" />
+        app:layout_constraintStart_toStartOf="@+id/cart_item_description"
+        app:layout_constraintTop_toBottomOf="@+id/cart_item_conditioning" />
 
 
     <Space
@@ -94,9 +93,9 @@
         android:layout_height="wrap_content"
         android:layout_width="0dp"
         android:paddingTop="@dimen/value_4dp"
-        app:layout_constraintEnd_toEndOf="@+id/cart_item_conditioning"
-        app:layout_constraintStart_toStartOf="@+id/cart_item_conditioning"
-        app:layout_constraintTop_toBottomOf="@+id/cart_item_conditioning"
+        app:layout_constraintEnd_toEndOf="@+id/cart_item_description"
+        app:layout_constraintStart_toStartOf="@+id/cart_item_description"
+        app:layout_constraintTop_toBottomOf="@+id/tag_unavailable_status_text"
         tools:text="UNION EUROPEENNE" />
 
 

@@ -85,8 +85,7 @@ fun CellProduct(
         ProductCellRightColumn(
             state = state,
             listener = listener,
-            listActionsOverflow = listActionsOverflow,
-            modifier = Modifier.fillMaxSize()
+            listActionsOverflow = listActionsOverflow
         )
     }
 }
@@ -110,7 +109,6 @@ fun ProductCellLeftColumn(
 
             ProductImage(
                 imageUrl = imageUrl,
-                isAvailable = isAvailable,
                 volumeLabel = volumeLabel,
                 modifier = Modifier.padding(top = 4.dp)
 
@@ -141,10 +139,9 @@ fun ProductCellLeftColumn(
 fun ProductCellRightColumn(
     state: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
-    modifier: Modifier = Modifier,
     listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf()
 ) {
-    Column {
+    Column(Modifier.fillMaxSize()) {
         state.apply {
             Row {
                 Description(
@@ -166,7 +163,10 @@ fun ProductCellRightColumn(
 
                 Actions(state, listener, listActionsOverflow.toList())
             }
-
+            if (!isAvailable) {
+                Spacer(modifier = Modifier.height(4.dp))
+                UnavailableProductText()
+            }
             if (productOrigin.isNotBlank()) {
                 Origin(
                     productOrigin = productOrigin,
@@ -260,10 +260,26 @@ private fun BenefitAndPrice(
 }
 
 @Composable
+fun UnavailableProductText() {
+    Text(
+        text = stringResource(id = R.string.unavailable),
+        fontFamily = intermarcheFont,
+        color = ItmColors.grey700,
+        fontWeight = FontWeight.Bold,
+        fontSize = 12.sp,
+        modifier = Modifier
+            .background(
+                color = ItmColors.grey200,
+                RoundedCornerShape(100.dp)
+            )
+            .padding(4.dp)
+    )
+}
+
+@Composable
 fun ProductImage(
     imageUrl: String?,
     modifier: Modifier = Modifier,
-    isAvailable: Boolean = true,
     volumeLabel: String? = null,
     size: Dp = 100.dp
 ) {
@@ -278,23 +294,6 @@ fun ProductImage(
             modifier = Modifier.size(size),
             previewPlaceHolder = R.drawable.ic_product_no_visual
         )
-
-        if (!isAvailable) {
-            Text(
-                text = stringResource(id = R.string.delivery_slot_picker_list_header_unavailable),
-                fontFamily = intermarcheFont,
-                color = ItmColors.grey700,
-                fontWeight = FontWeight.Bold,
-                fontSize = 12.sp,
-                modifier = Modifier
-                    .background(
-                        color = ItmColors.grey200,
-                        RoundedCornerShape(100.dp)
-                    )
-                    .padding(4.dp)
-            )
-        }
-
         volumeLabel?.let {
             Text(
                 text = it,

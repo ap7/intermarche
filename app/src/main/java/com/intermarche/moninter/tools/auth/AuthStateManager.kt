@@ -8,16 +8,17 @@ import io.reactivex.subjects.BehaviorSubject
 import java.util.concurrent.atomic.AtomicReference
 import java.util.concurrent.locks.ReentrantLock
 import kotlin.concurrent.withLock
-import net.openid.appauth.AuthState
-import net.openid.appauth.AuthorizationException
-import net.openid.appauth.AuthorizationResponse
-import net.openid.appauth.TokenResponse
+import net.openid.appauth.*
 import timber.log.Timber
 
 class AuthStateManager(
     private val preferencesStorage: PreferencesStorage,
     private val exceptionReporter: ExceptionReporter
 ) : AuthStateRepository {
+
+    companion object {
+        private const val OLD_ITM_DOMAIN = "mousquetaires.com"
+    }
 
     private val lock = ReentrantLock()
     private var currentAuthState: AtomicReference<AuthState> = AtomicReference()
@@ -84,6 +85,12 @@ class AuthStateManager(
             return try {
                 authStateJson?.let {
                     AuthState.jsonDeserialize(authStateJson)
+                }?.takeIf {
+                    val isValid = isSavedStateValid(it)
+                    if (!isValid) {
+                        removeAuthState()
+                    }
+                    isValid
                 } ?: AuthState()
             } catch (e: Exception) {
                 Timber.w(TAG, "Failed to deserialize stored auth state - discarding")
@@ -95,6 +102,13 @@ class AuthStateManager(
                 AuthState()
             }
         }
+    }
+
+    private fun isSavedStateValid(lastSavedState: AuthState): Boolean {
+        val lastConf: AuthorizationServiceConfiguration? =
+            lastSavedState.authorizationServiceConfiguration
+        return lastConf?.authorizationEndpoint.toString()
+            .contains(OLD_ITM_DOMAIN, true).not()
     }
 
     private fun removeState() {

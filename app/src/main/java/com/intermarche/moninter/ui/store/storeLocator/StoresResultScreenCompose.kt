@@ -1,0 +1,95 @@
+package com.intermarche.moninter.ui.store.storeLocator
+
+import android.annotation.SuppressLint
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.Scaffold
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
+import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
+import com.intermarche.moninter.ui.store.storeLocator.address.search.RoundSearchView
+import com.intermarche.moninter.ui.store.storeLocator.address.search.model.StoreLocatorSearch
+import com.intermarche.moninter.ui.store.storeLocator.storesList.QuickFiltersCompose
+import com.intermarche.moninter.ui.store.storeLocator.storesList.UiStoreFilter
+import kotlinx.coroutines.flow.StateFlow
+
+@SuppressLint("UnusedMaterialScaffoldPaddingParameter")
+@Suppress("TooManyFunctions")
+@Composable
+fun StoresResultScreenCompose(
+    currentSearchState: StateFlow<StoreLocatorSearch>,
+    currentFiltersState: StateFlow<List<UiStoreFilter>>,
+    onBackPressed: () -> Unit,
+    onSearchPressed: () -> Unit,
+    onFilterSelected: (UiStoreFilter) -> Unit,
+    floatingActionButton: @Composable () -> Unit,
+    content: @Composable () -> Unit,
+) {
+    Scaffold(
+        topBar = {
+            TopAppBarBack(
+                title = stringResource(R.string.store_locator_flow_title),
+                onBack = { onBackPressed() }
+            )
+        },
+        modifier = Modifier.fillMaxSize()
+    ) { _ ->
+        Box {
+            Column(modifier = Modifier.fillMaxSize()) {
+                SearchBarCompose(currentSearchState) {
+                    onSearchPressed()
+                }
+                QuickFiltersCompose(currentFiltersState, onFilterSelected = {
+                    onFilterSelected(it)
+                })
+                content()
+            }
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+            ) {
+                floatingActionButton()
+            }
+        }
+    }
+}
+
+@Composable
+fun SearchBarCompose(
+    currentSearchState: StateFlow<StoreLocatorSearch>,
+    onSearchPressed: () -> Unit
+) {
+    val searchState = currentSearchState.collectAsState()
+    RoundSearchView(onClick = {
+        onSearchPressed()
+    }, content = {
+        val textParameters = when (val query = searchState.value) {
+            StoreLocatorSearch.None -> stringResource(
+                id = R.string.store_locator_search_address_hint
+            ) to ItmColors.grey500
+            is StoreLocatorSearch.Search ->
+                query.address to ItmColors.grey900
+        }
+        TextContentMR(
+            label = textParameters.first,
+            color = textParameters.second,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 24.dp),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+    })
+}

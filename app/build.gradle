@@ -295,6 +295,12 @@ dependencies {
     implementation "com.google.android.gms:play-services-location:$play_services_location_version"
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-play-services:$coroutine_version"
     implementation "com.google.android.gms:play-services-maps:$play_services_maps_version"
+    implementation "com.google.maps.android:android-maps-utils:$android_maps_utils_version"
+    // KTX for the Maps SDK for Android library
+    implementation "com.google.maps.android:maps-ktx:$android_maps_ktx"
+    // KTX for the Maps SDK for Android Utility Library
+    implementation "com.google.maps.android:maps-utils-ktx:$android_maps_ktx"
+
     implementation "com.google.android.gms:play-services-tagmanager:$google_tag_manager_version"
     implementation "com.google.android.gms:play-services-vision:$play_services_vision_version"
     implementation "com.google.android.libraries.places:places:$google_places_version"
@@ -304,7 +310,6 @@ dependencies {
     implementation "com.google.firebase:firebase-core:$firebase_core_version"
     implementation "com.google.firebase:firebase-crashlytics:$firebase_crashlytics"
     implementation "com.google.firebase:firebase-messaging:$firebase_messaging_version"
-    implementation "com.google.maps.android:android-maps-utils:$android_maps_utils_version"
     implementation "com.google.zxing:core:$zxing_version"
     implementation "com.jakewharton.rxrelay2:rxrelay:$rxrelay_version"
     implementation "com.jcminarro:Philology:$philology_version"

@@ -160,7 +160,8 @@ import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopCategoryFragment
 import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogFragment
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityV2
-import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorSearchAddressFragment
+import com.intermarche.moninter.ui.store.storeLocator.address.search.StoreLocatorSearchAddressFragment
+import com.intermarche.moninter.ui.store.storeLocator.map.StoresMapFragment
 import com.intermarche.moninter.ui.store.storeLocator.storesList.StoresListFragment
 import com.intermarche.moninter.ui.substitution.SubstitutionActivity
 import com.intermarche.moninter.ui.tagdebug.TagDebugActivity
@@ -193,6 +194,7 @@ interface AppComponent {
     fun inject(activity: StoreLocatorActivityV2)
     fun inject(fragment: StoreLocatorSearchAddressFragment)
     fun inject(fragment: StoresListFragment)
+    fun inject(fragment: StoresMapFragment)
     fun inject(activity: SearchActivity)
     fun inject(activity: LoyaltyActivity)
     fun inject(activity: LoyaltyAuthenticationActivity)

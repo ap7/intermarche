@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.store.storeLocator.storesList
 
+import android.annotation.SuppressLint
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -17,13 +18,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
-import androidx.compose.material.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterVertically
@@ -45,87 +47,67 @@ import com.intermarche.moninter.ui.designsystem.atoms.Chips
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
-import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
-import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
-import com.intermarche.moninter.ui.store.storeLocator.address.search.RoundSearchView
+import com.intermarche.moninter.ui.designsystem.utils.isScrollingUp
+import com.intermarche.moninter.ui.shared.views.product.filter.FabMiddleScreenButton
+import com.intermarche.moninter.ui.store.storeLocator.StoresResultScreenCompose
 import com.intermarche.moninter.ui.store.storeLocator.address.search.model.StoreLocatorSearch
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.launch
 
+@SuppressLint("CoroutineCreationDuringComposition")
 @Composable
 fun StoresListScreenCompose(
     storeListSearchResultState: StateFlow<StoresListUiState>,
     currentSearchState: StateFlow<StoreLocatorSearch>,
     currentFiltersState: StateFlow<List<UiStoreFilter>>,
-    storesListActions: (StoresListUiActions) -> Unit,
+    storesListActions: (StoresResultUiActions) -> Unit,
     onBackPressed: () -> Unit,
     onSearchPressed: () -> Unit,
-    onFilterSelected: (UiStoreFilter) -> Unit
+    onFilterSelected: (UiStoreFilter) -> Unit,
+    onFabClicked: () -> Unit,
 ) {
-    Scaffold(
-        topBar = {
-            TopAppBarBack(
-                title = stringResource(R.string.store_locator_flow_title),
-                onBack = { onBackPressed() }
-            )
-        },
-        modifier = Modifier.fillMaxSize()
-    ) {
-        Column {
-            SearchBarCompose(currentSearchState) {
-                onSearchPressed()
+    val listState = rememberLazyListState()
+    StoresResultScreenCompose(
+        currentSearchState = currentSearchState,
+        currentFiltersState = currentFiltersState,
+        onBackPressed = onBackPressed,
+        onSearchPressed = onSearchPressed,
+        onFilterSelected = onFilterSelected,
+        floatingActionButton = {
+            FabMiddleScreenButton(
+                expanded = listState.isScrollingUp(),
+                label = stringResource(id = R.string.store_locator_change_view_mode_map),
+                icon = R.drawable.ic_map_mode
+            ) {
+                onFabClicked()
             }
-            QuickFiltersCompose(currentFiltersState, onFilterSelected = {
-                onFilterSelected(it)
-            })
-            StoresListCompose(storeListSearchResultState) {
-                storesListActions(it)
+        }
+    ) {
+
+        StoresResultBaseContentCompose(storeListSearchResultState, storesListActions) {
+
+            StoreLocatorResultListContentCompose(it.storesList, listState, storesListActions)
+            LaunchedEffect(
+                key1 = storeListSearchResultState.collectAsState().value,
+                key2 = currentFiltersState.collectAsState().value
+            ) {
+                listState.scrollToItem(0)
             }
         }
     }
 }
 
 @Composable
-fun SearchBarCompose(
-    currentSearchState: StateFlow<StoreLocatorSearch>,
-    onSearchPressed: () -> Unit
-) {
-    val searchState = currentSearchState.collectAsState()
-    RoundSearchView(onClick = {
-        onSearchPressed()
-    }, content = {
-        val textParameters = when (val query = searchState.value) {
-            StoreLocatorSearch.None -> stringResource(
-                id = R.string.store_locator_search_address_hint
-            ) to ItmColors.grey500
-            is StoreLocatorSearch.Search ->
-                query.address to ItmColors.grey900
-        }
-        TextContentMR(
-            label = textParameters.first,
-            color = textParameters.second,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(start = 24.dp),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-    })
-}
-
-@Composable
-fun StoresListCompose(
+fun StoresResultBaseContentCompose(
     storeListSearchResultState: StateFlow<StoresListUiState>,
-    action: (StoresListUiActions) -> Unit
+    action: (StoresResultUiActions) -> Unit,
+    content: @Composable (StoresListUiState) -> Unit,
 ) {
     val storeListState = storeListSearchResultState.collectAsState()
     val listRes = storeListState.value
@@ -136,7 +118,7 @@ fun StoresListCompose(
                 desc = null,
                 primaryActionLabel = R.string.retry,
                 primaryAction = {
-                    action(StoresListUiActions.RetryCall(listRes.error))
+                    action(StoresResultUiActions.RetryCall(listRes.error))
                 }
             )
         }
@@ -144,27 +126,32 @@ fun StoresListCompose(
             Loader()
         }
         listRes.storesList.isNotEmpty() -> {
-            val listState = rememberLazyListState()
-            LazyColumn(
-                state = listState,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(ItmColors.blueGrey)
-            ) {
-                items(listRes.storesList, key = {
-                    it.store.id
-                }) { item ->
-                    StoreListItemCompose(
-                        item,
-                        action = {
-                            action(it)
-                        }
-                    )
+            content(listRes)
+        }
+    }
+}
+
+@Composable
+fun StoreLocatorResultListContentCompose(
+    storesList: List<UiStore>,
+    listState: LazyListState,
+    action: (StoresResultUiActions) -> Unit
+) {
+    LazyColumn(
+        state = listState,
+        modifier = Modifier
+            .fillMaxSize()
+            .background(ItmColors.blueGrey)
+    ) {
+        items(storesList, key = {
+            it.store.id
+        }) { item ->
+            StoreListItemCompose(
+                item,
+                action = {
+                    action(it)
                 }
-                CoroutineScope(Dispatchers.Main).launch {
-                    listState.scrollToItem(0)
-                }
-            }
+            )
         }
     }
 }
@@ -172,7 +159,7 @@ fun StoresListCompose(
 @Composable
 fun StoreListItemCompose(
     uiStore: UiStore,
-    action: (StoresListUiActions) -> Unit
+    action: (StoresResultUiActions) -> Unit
 ) {
     Card(
         shape = RoundedCornerShape(16.dp),
@@ -240,7 +227,7 @@ fun StoreListItemCompose(
                         id = R.string.store_locator_list_item_secondary_button_text
                     ),
                     onClick = {
-                        action.invoke(StoresListUiActions.OpenStoreDetails(store = uiStore.store))
+                        action.invoke(StoresResultUiActions.OpenStoreDetails(store = uiStore.store))
                     }
                 )
                 PrimaryButton(
@@ -249,7 +236,7 @@ fun StoreListItemCompose(
                     } else R.string.store_locator_list_item_primary_button_text,
                     withAutoSizeText = true,
                     onClick = {
-                        action.invoke(StoresListUiActions.ChooseStore(store = uiStore.store))
+                        action.invoke(StoresResultUiActions.ChooseStore(store = uiStore.store))
                     }
                 )
             }

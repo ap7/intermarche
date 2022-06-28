@@ -1276,6 +1276,8 @@
     <string name="store_locator_ecommerce_only">Courses en ligne uniquement</string>
     <string name="store_locator_ecommerce_not_available">Courses en magasin uniquement</string>
     <string name="store_locator_around_me">Autour de moi</string>
+    <string name="store_locator_change_view_mode_liste">Liste</string>
+    <string name="store_locator_change_view_mode_map">Carte</string>
     <string name="store_locator_no_suggestion_result">Aucun résultat trouvé</string>
     <!--change store dialog-->
     <string name="change_store_dialog_title">Changement de magasin</string>

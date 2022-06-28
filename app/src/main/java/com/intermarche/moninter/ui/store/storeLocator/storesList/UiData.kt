@@ -62,17 +62,17 @@ data class UiStoreFilter(
     var state: Query.FilterState = Query.FilterState.ENABLED
 )
 
-sealed class StoresListUiActions {
-    data class ChooseStore(val store: Store) : StoresListUiActions()
-    data class OpenStoreDetails(val store: Store) : StoresListUiActions()
-    data class RetryCall(val errorType: ErrorType) : StoresListUiActions()
+sealed class StoresResultUiActions {
+    data class ChooseStore(val store: Store) : StoresResultUiActions()
+    data class OpenStoreDetails(val store: Store) : StoresResultUiActions()
+    data class RetryCall(val errorType: ErrorType) : StoresResultUiActions()
 }
 
 fun Store.getStoreTypeUI(): StoreTypeUi {
     return if (isPrivate) StoreTypeUi.PRIVATE
     else if (isPhysical() && !eCommerceIsAvailable()) {
         StoreTypeUi.IN_STORE_ONLY
-    } else if (isEcommerceOnly) {
+    } else if (isEcommerceOnly && eCommerceIsAvailable()) {
         StoreTypeUi.ECOMMERCE_ONLY
     } else {
         StoreTypeUi.OTHER

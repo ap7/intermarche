@@ -1196,6 +1196,8 @@
     <string name="store_locator_ecommerce_only">Apenas compras online</string>
     <string name="store_locator_ecommerce_not_available">Apenas compras na loja</string>
     <string name="store_locator_around_me">T_Autour de moi</string>
+    <string name="store_locator_change_view_mode_liste">T_Liste</string>
+    <string name="store_locator_change_view_mode_map">T_Carte</string>
     <string name="store_locator_no_suggestion_result">T_Aucun résultat trouvé</string>
 
     <!--change store dialog-->

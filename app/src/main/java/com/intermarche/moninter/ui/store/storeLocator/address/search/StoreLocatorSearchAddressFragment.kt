@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.store.storeLocator
+package com.intermarche.moninter.ui.store.storeLocator.address.search
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -19,9 +19,11 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.store.storeLocator.address.search.StoreLocatorSearchAddressScreenCompose
+import com.intermarche.moninter.ui.store.storeLocator.LocationPermissionDelegate
+import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegate
+import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegateImpl
+import com.intermarche.moninter.ui.store.storeLocator.StoreSearchDelegateFactory
 import com.intermarche.moninter.ui.store.storeLocator.address.search.model.StoreLocatorQuery
-import com.intermarche.moninter.ui.store.storeLocator.storesList.StoresListFragmentArgs
 import com.intermarche.moninter.ui.utils.navigateBackWithNavControllerOrCloseHostActivity
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
@@ -32,7 +34,7 @@ class StoreLocatorSearchAddressFragment : BaseFragment() {
         fun newInstance() = StoreLocatorSearchAddressFragment()
     }
 
-    private val args by navArgs<StoresListFragmentArgs>()
+    private val args by navArgs<StoreLocatorSearchAddressFragmentArgs>()
 
     @Inject
     lateinit var searchDelegateFactory: StoreSearchDelegateFactory
@@ -108,9 +110,13 @@ class StoreLocatorSearchAddressFragment : BaseFragment() {
 
     private fun saveQueryAndGoToSearchResult(query: StoreLocatorQuery) {
         viewModel.enqueueUserSearchQuery(query)
-        findNavController().navigate(
+        val directions = if (args.goToMap) {
+            StoreLocatorSearchAddressFragmentDirections
+                .goToSearchMapResult(args.storeType)
+        } else {
             StoreLocatorSearchAddressFragmentDirections
                 .goToSearchResult(args.storeType)
-        )
+        }
+        findNavController().navigate(directions)
     }
 }

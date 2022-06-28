@@ -65,8 +65,8 @@ import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
+import com.intermarche.moninter.ui.designsystem.utils.OnBottomReached
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
-import com.intermarche.moninter.ui.mkpSellerInfo.OnBottomReached
 import kotlinx.coroutines.launch
 
 const val DashStrokeOffset = 10f

@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.product.search
 
 import com.intermarche.moninter.data.network.product.Data as productData
 import com.intermarche.moninter.domain.cart.CatalogType
+import com.intermarche.moninter.domain.product.search.FilterType
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
 
@@ -36,7 +37,7 @@ class Data {
     }
 
     class Domain(productData: productData) {
-        val filter = Query.Filter("3", Query.Filter.Type.BRAND, "name", 2)
+        val filter = Query.Filter("3", FilterType.BRAND, "name", 2)
         val productList = ProductList(
             1,
             3,

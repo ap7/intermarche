@@ -8,6 +8,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.product.FiltrableProductListUseCase
 import com.intermarche.moninter.domain.product.Sort
+import com.intermarche.moninter.domain.product.search.FilterType
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.utils.RequestState
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -22,7 +23,7 @@ class FiltersViewModel(
     private val parentViewModel: FiltrableProductListUseCase,
     private val modeFilter: Mode
 ) : ViewModel() {
-    private var expandedGroups = mutableMapOf<Query.Filter.Type?, Boolean>()
+    private var expandedGroups = mutableMapOf<FilterType?, Boolean>()
 
     companion object {
         const val FRANCE_ORIGIN_FILTER_ID = "513"
@@ -70,8 +71,7 @@ class FiltersViewModel(
         if (userAction is Action.Back) {
             singleEvent.pushEvent(SingleEvent.Close)
         }
-        val currentState = state.value
-        when (currentState) {
+        when (val currentState = state.value) {
             is State.Init -> when (userAction) {
                 is Action.Init -> {
                     compositeDisposable += actionInit()
@@ -100,7 +100,7 @@ class FiltersViewModel(
                                     parentViewModel.setSort(item.sort)
                                 }
                             }
-                            is FilterType -> toggleFilter(item)
+                            is FilterTypeDisplay -> toggleFilter(item)
                         }
                     }
                     is Action.ExpandGroup -> {
@@ -176,7 +176,7 @@ class FiltersViewModel(
     private fun buildOriginFranceFilter(filters: List<Query.Filter>): FilterSwitchViewModel? {
         return if (FeatureFlippingConfig.isOriginFranceEnabled()) filters.firstOrNull {
             it.id == FRANCE_ORIGIN_FILTER_ID &&
-                it.type == Query.Filter.Type.CRITERIA
+                it.type == FilterType.CRITERIA
         }?.let {
             FilterSwitchViewModel(
                 filter = it,
@@ -241,7 +241,7 @@ class FiltersViewModel(
                 }.sortedBy { filterViewModel -> filterViewModel.state.order }
 
                 ChipsGroupModel(
-                    label = getStringI18N(entry.key.toName(modeFilter)),
+                    label = entry.key.toName(modeFilter),
                     expanded = expandedGroups[entry.key] ?: false,
                     filters = filtersModels,
                     type = entry.key
@@ -265,7 +265,7 @@ class FiltersViewModel(
         return mutableListFilterGroupViewModel.toList()
     }
 
-    private fun toggleFilter(item: FilterType) {
+    private fun toggleFilter(item: FilterTypeDisplay) {
         compositeDisposable += parentViewModel.toggleFilter(item.filter)
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
@@ -290,12 +290,12 @@ interface BaseFilterSortListItem
 
 data class ChipsGroupModel(
     val label: String,
-    val type: Query.Filter.Type?,
+    val type: FilterType?,
     val expanded: Boolean,
     val filters: List<ChipsModel>
 ) : BaseFilterSortListItem
 
-sealed class FilterType(
+sealed class FilterTypeDisplay(
     open val filter: Query.Filter,
     label: String,
     state: Query.FilterState = filter.state
@@ -305,7 +305,7 @@ data class FilterSwitchViewModel(
     override val filter: Query.Filter,
     override val label: String,
     override val state: Query.FilterState = filter.state
-) : BaseFilterSortListItem, FilterType(label = label, state = state, filter = filter)
+) : BaseFilterSortListItem, FilterTypeDisplay(label = label, state = state, filter = filter)
 
 data class OptinFilterViewModel(
     val label: String,
@@ -319,7 +319,7 @@ data class FilterChipsModel(
     override val filter: Query.Filter,
     override val label: String,
     override val state: Query.FilterState = filter.state
-) : FilterType(label = label, state = state, filter = filter)
+) : FilterTypeDisplay(label = label, state = state, filter = filter)
 
 data class SortChipsModel(
     val sort: Sort,

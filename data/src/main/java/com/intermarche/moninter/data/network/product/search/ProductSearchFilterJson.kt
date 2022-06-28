@@ -9,8 +9,14 @@ data class ProductSearchFilterJson(
     @SerializedName("id") val id: Int,
     @SerializedName("type") val type: Int,
     @SerializedName("libelle") val name: String,
-    @SerializedName("nbProduits") val productCount: Int
+    @SerializedName("nbProduits") val productCount: Int,
+    @SerializedName("category") val category: FilterCategoryJson? = null,
 ) : Parcelable {
+    @Parcelize
+    class FilterCategoryJson(
+        @SerializedName("id") val categoryId: Int?,
+        @SerializedName("libelle") val categoryName: String?
+    ) : Parcelable
 
     fun isEqualsTo(other: Any?): Boolean {
         if (this === other) return true

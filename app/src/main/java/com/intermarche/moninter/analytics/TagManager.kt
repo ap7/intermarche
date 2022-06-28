@@ -47,11 +47,8 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.product.details.ProductNutrition
 import com.intermarche.moninter.domain.product.getQuantity
+import com.intermarche.moninter.domain.product.search.FilterType
 import com.intermarche.moninter.domain.product.search.Query.Filter
-import com.intermarche.moninter.domain.product.search.Query.Filter.Type.BRAND
-import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CATEGORY
-import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CRITERIA
-import com.intermarche.moninter.domain.product.search.Query.Filter.Type.PROMO
 import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
 import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
 import com.intermarche.moninter.domain.store.Store
@@ -593,10 +590,10 @@ class TagManager(
         withBatch {
             usedTypes.forEach {
                 when (it.type) {
-                    BRAND -> filterBrand(it.name)
-                    CRITERIA -> filterCriteria(it.name)
-                    PROMO -> filterPromo(it.name)
-                    CATEGORY -> filterCategory(it.name)
+                    FilterType.BRAND -> filterBrand(it.name)
+                    FilterType.CRITERIA -> filterCriteria(it.name)
+                    FilterType.PROMO -> filterPromo(it.name)
+                    FilterType.CATEGORY -> filterCategory(it.name)
                 }
             }
         }

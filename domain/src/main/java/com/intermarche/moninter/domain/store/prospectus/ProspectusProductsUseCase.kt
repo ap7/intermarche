@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.store.prospectus
 import com.intermarche.moninter.domain.product.FiltrableProductListUseCase
 import com.intermarche.moninter.domain.product.ProductsFilters
 import com.intermarche.moninter.domain.product.Sort
+import com.intermarche.moninter.domain.product.search.FilterType
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.StoreNotSelectedException
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
@@ -79,11 +80,11 @@ class ProspectusProductsUseCase(
 
     override fun updateFilters(): Completable {
         val brands = getCurrentSelectedFilters()
-            .filter { it.type == Query.Filter.Type.BRAND }
+            .filter { it.type == FilterType.BRAND }
             .map { it.name }.toList()
 
         val universes = getCurrentSelectedFilters()
-            .filter { it.type == Query.Filter.Type.UNIVERSE }
+            .filter { it.type == FilterType.UNIVERSE }
             .map { it.id.toInt() }.toList()
 
         return getStoreIdProspectus().flatMap {

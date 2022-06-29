@@ -987,7 +987,7 @@
 
     <string name="payment_max_volume_cta">Voir mon panier</string>
 
-    <string name="payment_online_error_fallback_title">Le paiement en ligne a échoué</string>
+    <string name="payment_online_error_fallback_title">Le paiement a échoué</string>
     <string name="payment_online_error_fallback_msg">Pour vous simplifier les choses, nous vous recommandons de régler directement en magasin en choisissant le paiement à la réception.</string>
     <string name="payment_online_error_fallback_retry_cta">Réessayer le paiement en ligne</string>
     <string name="payment_online_error_fallback_warning">En raison d’un problème sur le paiement en ligne, nous vous recommandons le paiement à la réception.</string>

@@ -207,7 +207,7 @@ fun FilterGroup(
                 FlowLayout(
                     horizontalSpacing = DP_8,
                     verticalSpacing = DP_8,
-                    modifier = Modifier.padding(horizontal = DP_16)
+                    modifier = Modifier.padding(start = DP_16, top = DP_16, bottom = 24.dp)
                 ) {
                     filterGroup.filters.forEach { filterViewModel ->
                         Chips(
@@ -222,7 +222,7 @@ fun FilterGroup(
                 LazyRow(
                     horizontalArrangement = Arrangement.spacedBy(DP_8),
                     contentPadding = PaddingValues(horizontal = 16.dp),
-                    modifier = Modifier.padding(bottom = DP_8)
+                    modifier = Modifier.padding(top = DP_16, bottom = 24.dp)
                 ) {
                     items(filterGroup.filters) { filterViewModel ->
                         Chips(

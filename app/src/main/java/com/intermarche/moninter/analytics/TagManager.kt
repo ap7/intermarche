@@ -1187,7 +1187,7 @@ class TagManager(
                 product,
                 quantityToRemove = oldQuantity - newQuantity,
                 appellant = if (form == AUTO_COMPLETE) {
-                    "ecom_add_to_cart_completion"
+                    ECOM_REMOVE_FROM_CART_COMPLETION
                 } else {
                     "ecom_remove_from_cart"
                 }
@@ -1852,6 +1852,8 @@ class TagManager(
         const val INTERACTION_CHECKOUT_PREPARE_SMS = "interaction_checkout_inform_sms"
         const val INTERACTION_CHECKOUT_INFORM_LAD = "interaction_checkout_inform_sms_lad"
         const val INTERACTION_CART_UNAVAILABLE_PRODUCT = "interaction_cart_unavailable_products"
+
+        const val ECOM_REMOVE_FROM_CART_COMPLETION = "ecom_remove_from_cart_completion"
     }
 
     enum class GALLERIES_FROM_CALLED {

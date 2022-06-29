@@ -1339,9 +1339,14 @@ class DataModule {
     @Provides
     fun provideAuthStateManager(
         preferencesStorage: PreferencesStorage,
-        exceptionReporter: ExceptionReporter
+        exceptionReporter: ExceptionReporter,
+        urlEnvConfig: UrlEnvConfig
     ): AuthStateManager {
-        return AuthStateManager(preferencesStorage, exceptionReporter)
+        return AuthStateManager(
+            preferencesStorage,
+            exceptionReporter,
+            urlEnvConfig.itmConnectBaseUrl
+        )
     }
 
     @Singleton

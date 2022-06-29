@@ -19,7 +19,7 @@ class UrlEnvConfig private constructor(
     val animationsApiBaseUrl: String,
     val appVersionApiBaseUrl: String,
     val appProspectusApiBaseUrl: String,
-    val itmConnectDiscoveryUrl: String,
+    val itmConnectBaseUrl: String,
     val loyaltyAdvantagesUrl: String,
     val termsOfServiceUrl: String,
     val couponApiBaseUrl: String,
@@ -47,8 +47,8 @@ class UrlEnvConfig private constructor(
             baseUrl = "https://qa-api.intermarche.com",
             appVersionApiBaseUrl = "https://qa-api.intermarche.com/mobileversions/develop/",
             appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
-            itmConnectDiscoveryUrl = "https://qa-itmconnect.intermarche.com/auth/" +
-                "realms/$REALM_ITM_CONNECT_POST_PROD/.well-known/openid-configuration",
+            itmConnectBaseUrl = "https://qa-itmconnect.intermarche.com/auth/" +
+                "realms/$REALM_ITM_CONNECT_POST_PROD",
             loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/" +
                 "la-carte/programme-fidelite.adaptative.html",
             termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
@@ -69,8 +69,8 @@ class UrlEnvConfig private constructor(
             baseUrl = "https://int-api.intermarche.com",
             appVersionApiBaseUrl = "https://int-api.intermarche.com/mobileversions/develop/",
             appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
-            itmConnectDiscoveryUrl = "https://int-itmconnect.intermarche.com/auth/" +
-                "realms/$REALM_ITM_CONNECT_DEFAULT/.well-known/openid-configuration",
+            itmConnectBaseUrl = "https://int-itmconnect.intermarche.com/auth/" +
+                "realms/$REALM_ITM_CONNECT_DEFAULT",
             loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/" +
                 "la-carte/programme-fidelite.adaptative.html",
             termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
@@ -91,8 +91,8 @@ class UrlEnvConfig private constructor(
             baseUrl = "https://ppr-api.intermarche.com",
             appVersionApiBaseUrl = "https://ppr-api.intermarche.com/mobileversions/",
             appProspectusApiBaseUrl = "https://api-out-preprod-intermarche.e-catalogues.pro/",
-            itmConnectDiscoveryUrl = "https://ppr-itmconnect.intermarche.com/auth/" +
-                "realms/$REALM_ITM_CONNECT_DEFAULT/.well-known/openid-configuration",
+            itmConnectBaseUrl = "https://ppr-itmconnect.intermarche.com/auth/" +
+                "realms/$REALM_ITM_CONNECT_DEFAULT",
             loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/" +
                 "la-carte/programme-fidelite.adaptative.html",
             termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
@@ -113,8 +113,8 @@ class UrlEnvConfig private constructor(
             baseUrl = "https://hml-api.internal.intermarche.com",
             appVersionApiBaseUrl = "https://hml-api.internal.intermarche.com/mobileversions/",
             appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
-            itmConnectDiscoveryUrl = "https://homologation-itmconnect.intermarche.com/auth/" +
-                "realms/$REALM_ITM_CONNECT_HOMOLOGATION/.well-known/openid-configuration",
+            itmConnectBaseUrl = "https://homologation-itmconnect.intermarche.com/auth/" +
+                "realms/$REALM_ITM_CONNECT_HOMOLOGATION",
             loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/" +
                 "la-carte/programme-fidelite.adaptative.html",
             termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
@@ -134,8 +134,8 @@ class UrlEnvConfig private constructor(
             baseUrl = "https://postprod-api.intermarche.com",
             appVersionApiBaseUrl = "https://postprod-api.intermarche.com/mobileversions/",
             appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
-            itmConnectDiscoveryUrl = "https://postprod-itmconnect.intermarche.com/auth/" +
-                "realms/$REALM_ITM_CONNECT_DEFAULT/.well-known/openid-configuration",
+            itmConnectBaseUrl = "https://postprod-itmconnect.intermarche.com/auth/" +
+                "realms/$REALM_ITM_CONNECT_DEFAULT",
             loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/" +
                 "la-carte/programme-fidelite.adaptative.html",
             termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
@@ -156,8 +156,8 @@ class UrlEnvConfig private constructor(
             baseUrl = "https://api.intermarche.com",
             appVersionApiBaseUrl = "https://api.intermarche.com/mobileversions/",
             appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
-            itmConnectDiscoveryUrl = "https://itmconnect.intermarche.com/auth/" +
-                "realms/$REALM_ITM_CONNECT_DEFAULT/.well-known/openid-configuration",
+            itmConnectBaseUrl = "https://itmconnect.intermarche.com/auth/" +
+                "realms/$REALM_ITM_CONNECT_DEFAULT",
             loyaltyAdvantagesUrl = "https://www.intermarche.com/contents/" +
                 "la-carte/programme-fidelite.adaptative.html",
             termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
@@ -178,7 +178,7 @@ class UrlEnvConfig private constructor(
             baseUrl: String,
             appVersionApiBaseUrl: String,
             appProspectusApiBaseUrl: String,
-            itmConnectDiscoveryUrl: String,
+            itmConnectBaseUrl: String,
             loyaltyBasePathLegacy: String,
             loyaltyBasePath: String,
             loyaltyAdvantagesUrl: String,
@@ -209,7 +209,7 @@ class UrlEnvConfig private constructor(
             animationsApiBaseUrl = baseUrl,
             appVersionApiBaseUrl = appVersionApiBaseUrl,
             appProspectusApiBaseUrl = appProspectusApiBaseUrl,
-            itmConnectDiscoveryUrl = itmConnectDiscoveryUrl,
+            itmConnectBaseUrl = itmConnectBaseUrl,
             loyaltyAdvantagesUrl = loyaltyAdvantagesUrl,
             termsOfServiceUrl = termsOfServiceUrl,
             couponApiBaseUrl = baseUrl,

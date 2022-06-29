@@ -744,7 +744,7 @@ class DomainModule {
         return ManageAuthUseCase(
             authStateManager,
             syncAccountService,
-            urlEnvConfig.itmConnectDiscoveryUrl,
+            urlEnvConfig.itmConnectBaseUrl,
             cartSyncer
         )
     }

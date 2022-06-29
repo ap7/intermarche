@@ -2,18 +2,24 @@ package com.intermarche.moninter.tools.auth
 
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.auth.AuthStateRepository
+import com.intermarche.moninter.tools.auth.ManageAuthUseCase.Companion.END_SESSION_ENDPOINT
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
 import java.util.concurrent.atomic.AtomicReference
 import java.util.concurrent.locks.ReentrantLock
 import kotlin.concurrent.withLock
-import net.openid.appauth.*
+import net.openid.appauth.AuthState
+import net.openid.appauth.AuthorizationException
+import net.openid.appauth.AuthorizationResponse
+import net.openid.appauth.AuthorizationServiceConfiguration
+import net.openid.appauth.TokenResponse
 import timber.log.Timber
 
 class AuthStateManager(
     private val preferencesStorage: PreferencesStorage,
-    private val exceptionReporter: ExceptionReporter
+    private val exceptionReporter: ExceptionReporter,
+    private val itmConnectBaseUrl: String,
 ) : AuthStateRepository {
 
     companion object {
@@ -59,6 +65,8 @@ class AuthStateManager(
             removeState()
         }
     }
+
+    override fun getEndSessionUrl(): String = itmConnectBaseUrl + END_SESSION_ENDPOINT
 
     fun updateAfterAuthorization(
         response: AuthorizationResponse?,
@@ -113,6 +121,9 @@ class AuthStateManager(
 
     private fun removeState() {
         lock.withLock {
+            if (preferencesStorage.contains(END_SESSION_URL)) {
+                preferencesStorage.remove(END_SESSION_URL)
+            }
             return preferencesStorage.remove(KEY_STATE)
         }
     }
@@ -126,18 +137,6 @@ class AuthStateManager(
     fun containsState(): Boolean {
         lock.withLock {
             return preferencesStorage.contains(KEY_STATE)
-        }
-    }
-
-    fun saveEndSessionUrl(url: String) {
-        lock.withLock {
-            preferencesStorage.save(END_SESSION_URL, url)
-        }
-    }
-
-    override fun getEndSessionUrl(): String? {
-        lock.withLock {
-            return preferencesStorage.get(END_SESSION_URL)
         }
     }
 

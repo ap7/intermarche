@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.util
 
+import android.app.Application
 import android.os.Build
 import android.os.Parcel
 import android.os.Parcelable
@@ -13,7 +14,7 @@ import org.robolectric.annotation.Config
 import org.threeten.bp.ZonedDateTime
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [Build.VERSION_CODES.P])
+@Config(application = Application::class, sdk = [Build.VERSION_CODES.P])
 class ZonedDateTimeParcelerTest {
 
     @Parcelize

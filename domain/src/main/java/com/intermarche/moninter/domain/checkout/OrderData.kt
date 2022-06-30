@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.checkout.OrderResponse.Order
 import com.intermarche.moninter.domain.checkout.OrderResponse.OrderStatus.SENT_BO
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
@@ -20,8 +21,15 @@ data class OrderData(
     val shippingAddress: UserAddress?,
     val smsInfos: SmsInfos?,
     val valuations: Valorization?,
-    val paymentType: String
-) : Parcelable
+    val paymentOption: DeliveryMethod.PaymentOption
+) : Parcelable {
+    val hasMkpCart: Boolean get() = orders?.any { it.seller.id != ITM_SELLER_ID } == true
+
+    val itmOrder: Order? get() = orders?.first { it.seller.id == ITM_SELLER_ID }
+
+    val isPaymentOnline: Boolean
+        get() = paymentOption.type == DeliveryMethod.PaymentOption.Type.ONLINE
+}
 
 fun OrderData.getItmOrder() = this.orders?.firstOrNull { it.seller.id == ITM_SELLER_ID }
 

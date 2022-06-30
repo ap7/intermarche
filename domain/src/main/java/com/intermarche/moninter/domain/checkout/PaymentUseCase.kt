@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.checkout
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.CartSnapshot
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import kotlinx.coroutines.rx2.await
 
@@ -56,6 +57,14 @@ class PaymentUseCase(
     private fun setOrderRecap(orderResponse: OrderResponse) {
         val orderData: OrderData
         orderResponse.apply {
+            val paymentOption = checkoutInfosRepository.checkoutData.getMethod()?.let {
+                deliveryMethod ->
+                deliveryMethod.paymentsList.find { it.type == paymentType }
+                    ?: deliveryMethod.exceptionalPayments?.find { it.type == paymentType }
+            } ?: DeliveryMethod.PaymentOption(
+                type = DeliveryMethod.PaymentOption.Type.ONLINE, methods = emptyList()
+            )
+
             orderData = OrderData(
                 amount = amount,
                 billingAddress = billingAddress,
@@ -64,7 +73,7 @@ class PaymentUseCase(
                 shippingAddress = shippingAddress,
                 smsInfos = smsInfos,
                 valuations = valuations,
-                paymentType = paymentType.name
+                paymentOption = paymentOption
             )
         }
         checkoutInfosRepository.setOrderRecap(orderData)

@@ -837,7 +837,7 @@ private fun ValidationErrorCode.toActionLabel() = when (this) {
     else -> R.string.retry
 }
 
-private fun DeliveryMethod.PaymentOption.Method.toLabel() = getStringI18N(
+fun DeliveryMethod.PaymentOption.Method.toLabel() = getStringI18N(
     when (this) {
         DeliveryMethod.PaymentOption.Method.CHECK -> R.string.payment_method_check
         DeliveryMethod.PaymentOption.Method.CARD -> R.string.payment_method_card

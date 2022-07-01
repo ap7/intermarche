@@ -71,6 +71,24 @@ subprojects {
             html.outputLocation.set(file("build/reports/detekt.html"))
         }
     }
+
+    afterEvaluate { project ->
+        if (project.hasProperty("android")) {
+            android {
+                testOptions.unitTests.all {
+                    // Stubbing with Mockito fails in presence of some external jar classes
+                    jvmArgs '-noverify'
+
+                    if (isCiBuild) {
+                        systemProperty 'robolectric.dependency.repo.url', 'http://nexus.red.mousquetaires.com/repository/red-public/'
+                        systemProperty 'robolectric.dependency.repo.id', 'redpublic'
+                        systemProperty 'robolectric.dependency.repo.username', nexusUsername
+                        systemProperty 'robolectric.dependency.repo.password', nexusPassword
+                    }
+                }
+            }
+        }
+    }
 }
 
 
@@ -181,6 +199,14 @@ ext {
     // androidTest
     androidx_junit_version = "1.1.2"
 
+    def nexusUsernameLocal = getLocalVariable('NEXUS_CREDENTIALS_USR')
+    def nexusPasswordLocal = getLocalVariable('NEXUS_CREDENTIALS_PSW')
+    def nexusUsernameEnv = getEnvVariable('NEXUS_CREDENTIALS_USR')
+    def nexusPasswordEnv = getEnvVariable('NEXUS_CREDENTIALS_PSW')
+    isCiBuild = nexusUsernameEnv != null
+    nexusUsername = isCiBuild ? nexusUsernameEnv : nexusUsernameLocal
+    nexusPassword = isCiBuild ? nexusPasswordEnv : nexusPasswordLocal
+
 }
 
 allprojects {
@@ -191,11 +217,27 @@ allprojects {
 
         maven { url "https://acdn.adnxs.com/mobile/pixiesdk/android/maven/" }
 
-        def nexusUsernameLocal = getLocalVariable('NEXUS_CREDENTIALS_USR')
-        def nexusPasswordLocal = getLocalVariable('NEXUS_CREDENTIALS_PSW')
-        def nexusUsernameEnv = getEnvVariable('NEXUS_CREDENTIALS_USR')
-        def nexusPasswordEnv = getEnvVariable('NEXUS_CREDENTIALS_PSW')
-        if (nexusUsernameLocal != null && nexusPasswordLocal != null) {
+        if (nexusUsername == null | nexusPassword == null) {
+            throw new GradleException('Please define NEXUS_CREDENTIALS_USR and ' +
+                    'NEXUS_CREDENTIALS_PSW in local.properties if building locally or as ' +
+                    'environment variables if building in the CI server')
+        } else if (isCiBuild) {
+            maven {
+                url "http://nexus.red.mousquetaires.com/repository/red-public/"
+                allowInsecureProtocol = true
+                credentials {
+                    username = nexusUsername
+                    password = nexusPassword
+                }
+            }
+            maven {
+                url "https://registry-red.mousquetaires.com/repository/flutter_release/"
+                credentials {
+                    username = nexusUsername
+                    password = nexusPassword
+                }
+            }
+        } else {
             google()
             mavenCentral()
             jcenter()
@@ -203,30 +245,10 @@ allprojects {
             maven {
                 url "https://registry-red.mousquetaires.com/repository/flutter_release/"
                 credentials {
-                    username = nexusUsernameLocal
-                    password = nexusPasswordLocal
+                    username = nexusUsername
+                    password = nexusPassword
                 }
             }
-        } else if (nexusUsernameEnv != null && nexusPasswordEnv != null) {
-            maven {
-                url "http://nexus.red.mousquetaires.com/repository/red-public/"
-                allowInsecureProtocol = true
-                credentials {
-                    username = nexusUsernameEnv
-                    password = nexusPasswordEnv
-                }
-            }
-            maven {
-                url "https://registry-red.mousquetaires.com/repository/flutter_release/"
-                credentials {
-                    username = nexusUsernameEnv
-                    password = nexusPasswordEnv
-                }
-            }
-        } else {
-            throw new GradleException('Please define NEXUS_CREDENTIALS_USR and ' +
-                    'NEXUS_CREDENTIALS_PSW in local.properties if building locally or as ' +
-                    'environment variables if building in the CI server')
         }
 
         flatDir {

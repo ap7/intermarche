@@ -211,10 +211,6 @@ android {
             includeAndroidResources = true
             unitTests.returnDefaultValues = true
         }
-        unitTests.all {
-            // Stubbing with Mockito fails in presence of some external jar classes
-            jvmArgs '-noverify'
-        }
     }
 
     buildFeatures {

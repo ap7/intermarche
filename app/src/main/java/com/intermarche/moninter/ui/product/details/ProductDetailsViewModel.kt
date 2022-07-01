@@ -687,6 +687,7 @@ open class ProductDetailsViewModel(
     private fun handleCustomOfferData(details: ProductDetails): ProductDetails {
         return customOffer?.let { customData ->
             hasCustomOffer.set(true)
+            isAddToListVisible.set(false)
             customOfferData.value = Pair(
                 customData.createUIDataFromOffer(now),
                 PriceFormatter.format(

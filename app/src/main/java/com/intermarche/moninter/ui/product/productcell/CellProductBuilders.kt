@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.product.productcell
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import com.intermarche.moninter.R
@@ -16,7 +17,6 @@ import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.getQuantity
 import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.isAvailable
-import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.ui.cart.decoratePriceBeforeDiscount
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel
 import com.intermarche.moninter.ui.product.getScoreColor
@@ -67,6 +67,7 @@ fun CellProduct(
 fun CellProduct(
     item: ShoppingCart.Item,
     listener: (CellProductActions, ShoppingCart.Item) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     CellProduct(
         state = item.product.toCellProductUiState(
@@ -86,7 +87,8 @@ fun CellProduct(
                 to { listener(CellProductActions.COMMENT, item) },
             stringResource(R.string.remove_cart_item)
                 to { listener(CellProductActions.DELETE, item) }
-        )
+        ),
+        modifier = modifier
     )
 }
 

@@ -859,6 +859,7 @@ class ShoppingCartComposeActivity :
                     onClickGoToProductCategory = ::showProductCategory,
                     onClickChangeSubstitution = ::onSubstitutionClicked,
                     onClickFidelityIncentive = ::showFidelityIncentiveDialog,
+                    onClickDeleteAllUnavailableItems = ::onDeleteUnavailableItems,
 
                     onClickSearch = { goTo(SearchActivity.createIntent(this@ShoppingCartComposeActivity)) },
                     onClickBack = ::onBackPressed,
@@ -891,9 +892,8 @@ class ShoppingCartComposeActivity :
                 CellProductActions.ADD_CART_QUANTITY -> showQuantityPicker(item)
                 CellProductActions.DELETE -> onDeleteProduct(item)
                 CellProductActions.COMMENT -> onCommentClicked(item)
-
-                CellProductActions.SHOPPING_LIST,
-                CellProductActions.ALTERNATIVES -> {}
+                CellProductActions.ALTERNATIVES -> replaceProduct(item)
+                CellProductActions.SHOPPING_LIST -> {}
             }
         }
 

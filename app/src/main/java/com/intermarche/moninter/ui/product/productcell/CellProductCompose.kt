@@ -65,10 +65,11 @@ fun CellProduct(
     state: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
     listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf(),
+    modifier: Modifier = Modifier
 ) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier
+        modifier = modifier
             .background(ItmColors.white)
             .fillMaxWidth()
             .wrapContentHeight()
@@ -143,26 +144,12 @@ fun ProductCellRightColumn(
 ) {
     Column(Modifier.fillMaxSize()) {
         state.apply {
-            Row {
-                Description(
-                    brand = brand,
-                    label = label,
-                    conditioning = conditioning,
-                    isAvailable = isAvailable,
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(top = 8.dp)
-                )
-                if (renderingMode == CellProductCartRendering.CART && hasComment && !isMarketPlace) {
-                    Icon(
-                        painterResource(id = R.drawable.ic_product_comment),
-                        contentDescription = null,
-                        modifier = Modifier.padding(top = 12.dp, start = 8.dp)
-                    )
-                }
+            DescriptionRow(
+                state = state,
+                listener = listener,
+                listActionsOverflow = listActionsOverflow
+            )
 
-                Actions(state, listener, listActionsOverflow.toList())
-            }
             if (!isAvailable) {
                 Spacer(modifier = Modifier.height(4.dp))
                 UnavailableProductText()
@@ -370,6 +357,41 @@ fun ProductInnitScoreBadge(
                     .size(24.dp)
                     .wrapContentHeight()
             )
+        }
+    }
+}
+
+@Composable
+fun DescriptionRow(
+    state: CellProductUiState,
+    listener: (CellProductActions, CellProductUiState) -> Unit,
+    listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf()
+) {
+    state.apply {
+        Row {
+            Description(
+                brand = brand,
+                label = label,
+                conditioning = conditioning,
+                isAvailable = isAvailable,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(top = 8.dp)
+            )
+            @Suppress("ComplexCondition")
+            if (renderingMode == CellProductCartRendering.CART && isAvailable &&
+                hasComment && !isMarketPlace
+            ) {
+                Icon(
+                    painterResource(id = R.drawable.ic_product_comment),
+                    contentDescription = null,
+                    modifier = Modifier.padding(top = 12.dp, start = 8.dp)
+                )
+            }
+
+            if (!(renderingMode == CellProductCartRendering.CART && !isAvailable)) {
+                Actions(state, listener, listActionsOverflow.toList())
+            }
         }
     }
 }
@@ -627,12 +649,6 @@ private fun Modifier.leftRectBorder(
     }
 )
 
-fun shouldDisplayHistory(cartRendering: CellProductCartRendering): Boolean {
-    return cartRendering == CellProductCartRendering.HISTORY ||
-        cartRendering == CellProductCartRendering.ALTERNATIVES_HISTORY ||
-        cartRendering == CellProductCartRendering.CUMBERSOME
-}
-
 fun CellProductUiState.shouldDisplayPrice(): Boolean {
     val renderingModeValid = renderingMode != CellProductCartRendering.ALTERNATIVES_HISTORY
     return isAvailable && renderingModeValid && price != null
@@ -646,7 +662,6 @@ enum class CellProductCartRendering {
     ALTERNATIVES_HISTORY,
     HISTORY,
     CUMBERSOME,
-    QUANTITY_ERROR,
     SCAN_HISTORY
 }
 

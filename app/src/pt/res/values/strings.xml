@@ -294,6 +294,12 @@
     <string name="delivery_slot_picker_list_header_count">(%1$d/%2$d)</string>
     <string name="delivery_slot_picker_list_header_full">Cheio</string>
     <string name="delivery_slot_picker_list_header_unavailable">Indisponível</string>
+    <plurals name="shopping_cart_unavailable_products_title">
+      <item quantity="one">T_%s produit indisponible</item>
+      <item quantity="other">T_%s produits indisponibles</item>
+    </plurals>
+    <string name="shopping_cart_unavailable_products_message">T_Les produits suivants sont indisponibles. Si vous le souhaitez, remplacez-les par des produits similaires.</string>
+    <string name="shopping_cart_unavailable_product_delete_all_cta">@string/delete_all</string>
 
     <string name="delivery_slot_picker_loyalty_warning">Atenção</string>
     <plurals name="delivery_slot_picker_loyalty_warning_info">

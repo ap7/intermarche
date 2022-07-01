@@ -1,8 +1,12 @@
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,13 +15,17 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Divider
+import androidx.compose.material.Icon
 import androidx.compose.material.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidViewBinding
@@ -39,7 +47,9 @@ import com.intermarche.moninter.ui.cart.view.computeAvailableHeaderLabel
 import com.intermarche.moninter.ui.cart.view.generateGlobalBenefitsList
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.molecules.ItmDialog
 import com.intermarche.moninter.ui.designsystem.organisms.DialogProductList
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
@@ -97,6 +107,7 @@ fun ShoppingCartScreen(
     onClickGoToProductCategory: (ProductCategory) -> Unit,
     onClickChangeSubstitution: () -> Unit,
     onClickFidelityIncentive: () -> Unit,
+    onClickDeleteAllUnavailableItems: () -> Unit,
 
     onClickSearch: () -> Unit,
     onClickBack: () -> Unit,
@@ -140,6 +151,7 @@ fun ShoppingCartScreen(
                         onClickGoToProductCategory = onClickGoToProductCategory,
                         onClickChangeSubstitution = onClickChangeSubstitution,
                         onClickFidelityIncentive = onClickFidelityIncentive,
+                        onClickDeleteAllUnavailableItems = onClickDeleteAllUnavailableItems,
                         onRefresh = onRefresh,
                         listener = listener
                     )
@@ -163,6 +175,7 @@ fun ShoppingCartScreen(
     }
 }
 
+@Suppress("LongParameterList")
 @Composable
 fun FilledCartView(
     modifier: Modifier = Modifier,
@@ -173,6 +186,7 @@ fun FilledCartView(
     onClickGoToProductCategory: (ProductCategory) -> Unit,
     onClickChangeSubstitution: () -> Unit,
     onClickFidelityIncentive: () -> Unit,
+    onClickDeleteAllUnavailableItems: () -> Unit,
     onRefresh: () -> Unit,
     listener: (CellProductActions, ShoppingCart.Item) -> Unit,
 ) {
@@ -220,6 +234,18 @@ fun FilledCartView(
                             ShoppingCartDivider()
                         }
                     }
+
+                    // Unavailables products
+                    unavailableItems?.let { items ->
+                        item {
+                            UnavailableItems(
+                                items = items,
+                                onClickDeleteAllUnavailableItems = onClickDeleteAllUnavailableItems,
+                                listener = listener
+                            )
+                        }
+                    }
+
                     userAcceptsGlobalSubstitution?.let {
                         item {
                             SubstitutionView(
@@ -251,7 +277,6 @@ fun FilledCartView(
                             ShoppingCartDivider()
                         }
                     }
-                    // Unavailable products : next US.
                 }
             }
             if (isAlcoholPresent) {
@@ -267,6 +292,15 @@ fun FilledCartView(
 @Composable
 private fun ShoppingCartDivider() {
     Divider(color = ItmColors.stroke, thickness = 1.dp)
+}
+
+@Composable
+private fun UnavailableItemsDivider() {
+    Divider(
+        color = ItmColors.stroke,
+        thickness = 1.dp,
+        modifier = Modifier.padding(horizontal = 8.dp)
+    )
 }
 
 @Composable
@@ -337,6 +371,66 @@ internal fun SubstitutionView(
         SecondaryButton(
             label = R.string.shopping_cart_list_update_substitution,
             onClick = onClickChangeSubstitution
+        )
+    }
+}
+
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+internal fun UnavailableItems(
+    items: List<ShoppingCart.Item>,
+    onClickDeleteAllUnavailableItems: () -> Unit,
+    listener: (CellProductActions, ShoppingCart.Item) -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .padding(8.dp)
+            .border(
+                border = BorderStroke(2.dp, ItmColors.orange500),
+                shape = RoundedCornerShape(8.dp)
+            )
+            .background(color = ItmColors.white)
+            .padding(top = 16.dp)
+    ) {
+        Row(
+            horizontalArrangement = spacedBy(8.dp),
+            modifier = Modifier.padding(bottom = 8.dp).padding(horizontal = 16.dp)
+        ) {
+            Icon(
+                painterResource(R.drawable.ic_warning_filled),
+                null,
+                tint = ItmColors.orange500
+            )
+
+            TextContentMB(
+                pluralStringResource(
+                    R.plurals.shopping_cart_unavailable_products_title, items.size, items.size
+                )
+            )
+        }
+
+        TextContentSR(
+            label = R.string.shopping_cart_unavailable_products_message,
+            color = ItmColors.grey600,
+            modifier = Modifier.padding(horizontal = 16.dp)
+        )
+
+        items.forEachIndexed { index, item ->
+            CellProduct(
+                item = item,
+                listener = listener,
+                modifier = Modifier.padding(vertical = 8.dp)
+            )
+
+            if (index < items.lastIndex) {
+                UnavailableItemsDivider()
+            }
+        }
+
+        SecondaryButton(
+            label = R.string.shopping_cart_unavailable_product_delete_all_cta,
+            onClick = onClickDeleteAllUnavailableItems,
+            modifier = Modifier.align(Alignment.End).padding(end = 8.dp)
         )
     }
 }

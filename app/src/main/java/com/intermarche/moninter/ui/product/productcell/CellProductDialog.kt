@@ -23,7 +23,7 @@ import com.intermarche.moninter.utils.PriceFormatter
 fun CellProductForDialogs(item: ShoppingCart.Item) {
     CellProductForDialogs(
         item.product.toCellProductUiState(
-            cartRendering = CellProductCartRendering.QUANTITY_ERROR,
+            cartRendering = CellProductCartRendering.NONE,
             quantityLabel = item.getQuantityLabel(),
             quantity = item.quantityIncrementCount,
             strikeThroughPrice = null,

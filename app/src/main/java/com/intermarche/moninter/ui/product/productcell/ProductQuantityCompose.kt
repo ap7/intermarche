@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.Icon
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -36,34 +37,81 @@ fun Quantity(
     listener: (CellProductActions, CellProductUiState) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    when (model.renderingMode) {
-        CellProductCartRendering.SHELF,
-        CellProductCartRendering.CART,
-        CellProductCartRendering.SCAN_HISTORY -> when {
-            model.isAvailable && model.quantity > 0 ->
-                QuantityPicker(model = model, listener = listener, modifier = modifier)
+    model.apply {
+        when (renderingMode) {
+            CellProductCartRendering.SHELF,
+            CellProductCartRendering.SCAN_HISTORY ->
+                ShelfQuantity(model = model, listener = listener, modifier = modifier)
 
-            model.isAvailable ->
+            CellProductCartRendering.CART ->
+                CartQuantity(model = model, listener = listener, modifier = modifier)
+
+            CellProductCartRendering.ALTERNATIVES ->
+                AlternativesQuantity(model = model, listener = listener, modifier = modifier)
+
+            CellProductCartRendering.ALTERNATIVES_HISTORY ->
+                Row(modifier = modifier, horizontalArrangement = spacedBy(8.dp)) {
+                    QuantityOrdered(quantityLabel = model.quantityLabel)
+                    Alternatives(model = model, listener = listener)
+                }
+
+            CellProductCartRendering.HISTORY,
+            CellProductCartRendering.CUMBERSOME ->
+                QuantityOrdered(quantityLabel = model.quantityLabel, modifier = modifier)
+
+            CellProductCartRendering.NONE -> {}
+        }
+    }
+}
+
+@Composable
+private fun ShelfQuantity(
+    model: CellProductUiState,
+    listener: (CellProductActions, CellProductUiState) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    model.apply {
+        when {
+            isAvailable && quantity > 0 ->
+                QuantityPicker(model = model, listener = listener, modifier = modifier)
+            isAvailable ->
                 AddToCart(model = model, listener = listener, modifier = modifier)
-            else -> // !model.isAvailable
+            else ->
                 Alternatives(model = model, listener = listener, modifier = modifier)
         }
+    }
+}
 
-        CellProductCartRendering.ALTERNATIVES -> if (model.hasAlternatives) {
-            Alternatives(model = model, listener = listener, modifier = modifier)
+@Composable
+private fun CartQuantity(
+    model: CellProductUiState,
+    listener: (CellProductActions, CellProductUiState) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    model.apply {
+        when {
+            isAvailable && quantity > 0 ->
+                QuantityPicker(model = model, listener = listener, modifier = modifier)
+            isAvailable ->
+                AddToCart(model = model, listener = listener, modifier = modifier)
+            else ->
+                Row(modifier = modifier, horizontalArrangement = spacedBy(16.dp)) {
+                    Alternatives(model = model, listener = listener)
+                    QuantityOrdered(quantityLabel = model.quantityLabel)
+                    IconDeleteItem(model = model, listener = listener)
+                }
         }
+    }
+}
 
-        CellProductCartRendering.HISTORY,
-        CellProductCartRendering.CUMBERSOME ->
-            QuantityOrdered(quantityLabel = model.quantityLabel, modifier = modifier)
-
-        CellProductCartRendering.ALTERNATIVES_HISTORY ->
-            Row(modifier = Modifier, horizontalArrangement = spacedBy(8.dp)) {
-                QuantityOrdered(quantityLabel = model.quantityLabel)
-                Alternatives(model = model, listener = listener)
-            }
-
-        else -> {}
+@Composable
+private fun AlternativesQuantity(
+    model: CellProductUiState,
+    listener: (CellProductActions, CellProductUiState) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    if (model.hasAlternatives) {
+        Alternatives(model = model, listener = listener, modifier = modifier)
     }
 }
 
@@ -188,6 +236,27 @@ fun QuantityPicker(
         Image(
             painter = painterResource(id = R.drawable.ic_up_down),
             contentDescription = null
+        )
+    }
+}
+
+@Composable
+fun IconDeleteItem(
+    model: CellProductUiState,
+    listener: (CellProductActions, CellProductUiState) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier
+            .height(40.dp)
+            .width(44.dp)
+            .clickable { listener.invoke(CellProductActions.DELETE, model) }
+    ) {
+        Icon(
+            painterResource(id = R.drawable.ic_poubelle),
+            null,
+            modifier = Modifier.size(24.dp)
         )
     }
 }

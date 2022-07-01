@@ -239,7 +239,8 @@ class ShoppingCartViewModel(
                         uiBenefit = sellerCartView.uiBenefit,
                         userAcceptsGlobalSubstitution = if (seller.id == ITM_SELLER_ID)
                             cartAcceptsSubstitution else null,
-                        itemsByUniverse = itemsByCategory
+                        itemsByUniverse = itemsByCategory,
+                        unavailableItems = notAvailable.ifEmpty { null }
                     )
                 }
             } else {
@@ -289,6 +290,7 @@ class ShoppingCartViewModel(
             }
             else -> null
         }
+
         _state.update { state ->
             state.copy(
                 exceededItems = shoppingCart.popExceededQuantities().ifEmpty {
@@ -302,7 +304,7 @@ class ShoppingCartViewModel(
                 showNewLayout = ABTest.isOptimCTACheckoutEnabled,
                 stockChangedItems = getStockChanged().ifEmpty { state.stockChangedItems },
                 carts = if (dataNotReady) state.carts else carts,
-                animationsViewModel = animationsViewModel,
+                animationsViewModel = if (dataNotReady) state.animationsViewModel else animationsViewModel,
                 isAlcoholPresent = (
                     synchronizedItems as? FilledSynchronizedItems
                     )?.isPresentAlcoholProduct ?: false,

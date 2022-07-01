@@ -470,6 +470,13 @@ fun PresentCartCellProduct() {
 
 @Composable
 @Preview
+fun PresentCartUnvailableProduct() {
+    val products = typicalProducts.map { it.copy(isAvailable = false) }
+    CellProductList(CellProductCartRendering.CART, products)
+}
+
+@Composable
+@Preview
 fun PresentAlternativeHistoryCellProduct() {
     CellProductList(
         CellProductCartRendering.ALTERNATIVES_HISTORY,

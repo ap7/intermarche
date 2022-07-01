@@ -1,26 +1,31 @@
 package com.intermarche.moninter.ui.product.universes.view
 
-import com.intermarche.moninter.BR
-import com.intermarche.moninter.R
+import androidx.annotation.DrawableRes
+import androidx.compose.ui.graphics.Color
 import com.intermarche.moninter.domain.dynamicui.DynamicUiItem
 import com.intermarche.moninter.domain.product.category.ProductCategory
-import com.intermarche.moninter.ui.home.view.DynamicUiItemViewHolder
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 
-class UniverseItemViewHolder(
+data class UniverseItemViewHolder(
     val name: String,
     val imageUrl: String? = null,
-    val gridImageUrl: String? = null,
-    val imagePlaceHolder: Int,
-    val imageGridPlaceHolder: Int,
-    val onClick: (productCategory: ProductCategory?) -> Unit,
+    @DrawableRes val imageRes: Int? = null,
     val productCategory: ProductCategory?,
-    dynamicUiItem: DynamicUiItem? = null,
+    private val dynamicUiItem: DynamicUiItem? = null,
     val dynamicUiId: String,
-    var isGrid: Boolean = true,
-    override var layout: Int = if (isGrid) R.layout.product_universes_grid_item else R.layout.product_universes_item,
-    override val variable: Int = BR.model
-) : DynamicUiItemViewHolder(dynamicUiItem = dynamicUiItem) {
-    fun onItemClick() {
-        onClick.invoke(productCategory)
+    private val isBold: Boolean = false,
+    private val textColor: Color = ItmColors.grey900
+) {
+    fun isTextBold(): Boolean {
+        return dynamicUiItem?.isBold ?: isBold
     }
+
+    fun resolveTextColor(): Color {
+        return dynamicUiItem?.textColor?.let {
+            Color(it)
+        } ?: textColor
+    }
+
+    val textAlignment = dynamicUiItem?.textAlignment
+    val textSize = dynamicUiItem?.fontSize
 }

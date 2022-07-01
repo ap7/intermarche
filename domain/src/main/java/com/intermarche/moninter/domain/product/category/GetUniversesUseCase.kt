@@ -27,9 +27,9 @@ class GetUniversesUseCase(
     ): Observable<GetUniversesUseCaseResult> {
         return storesManager.observeStoreStatus()
             .distinctUntilChanged()
-            .flatMap {
-                if (it is StorePresent) {
-                    val store = it.store
+            .flatMap { storeStatus ->
+                if (storeStatus is StorePresent) {
+                    val store = storeStatus.store
                     if (!store.eCommerceIsAvailable()) {
                         Observable.just(NoEcommerceStoreResult)
                     } else {
@@ -61,7 +61,7 @@ class GetUniversesUseCase(
                     Observable.just(
                         StoreStatusExceptionResult(
                             storeStatusException = StoreStatusException(
-                                it
+                                storeStatus
                             )
                         )
                     )

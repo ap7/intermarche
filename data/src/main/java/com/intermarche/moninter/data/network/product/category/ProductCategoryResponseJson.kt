@@ -29,5 +29,9 @@ enum class ProductCategoryImageFormat {
     PORTRAIT,
 
     @SerializedName("Carré")
-    GRID
+    SQUARE
+}
+
+fun ProductCategoryJson.getImageSquareUrl(): String? {
+    return images?.firstOrNull { it.format == ProductCategoryImageFormat.SQUARE }?.url
 }

@@ -1,8 +1,7 @@
 package com.intermarche.moninter.data.local.product.category
 
 import com.intermarche.moninter.data.network.product.category.ProductCategoryJson
-import com.intermarche.moninter.data.network.product.category.getImageGridUrl
-import com.intermarche.moninter.data.network.product.category.getImageHomeUrl
+import com.intermarche.moninter.data.network.product.category.getImageSquareUrl
 import com.intermarche.moninter.domain.product.category.ProductCategory
 
 fun ProductCategoryEntity.toCategory() = ProductCategory(
@@ -11,9 +10,8 @@ fun ProductCategoryEntity.toCategory() = ProductCategory(
     imageUrl,
     productCount,
     hasChildren,
-    imageHomeUrl,
     isPresentAlcoholProduct,
-    imageGridUrl,
+    imageSquareUrl = imageSquareUrl,
     shopId = shopId
 )
 
@@ -22,13 +20,12 @@ internal fun ProductCategoryJson.toEntity(order: Int, parentId: Int? = null) =
         categoryId = categoryId!!,
         name = name!!,
         imageUrl = imageUrl,
-        imageHomeUrl = getImageHomeUrl(),
         productCount = productCount ?: 0,
         hasChildren = categories?.isNotEmpty() ?: false,
         parentCategoryId = parentId,
         order = order,
         isPresentAlcoholProduct = isPresentAlcoholProduct ?: false,
-        imageGridUrl = getImageGridUrl(),
+        imageSquareUrl = getImageSquareUrl(),
         shopId = shopId
     )
 

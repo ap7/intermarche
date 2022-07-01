@@ -601,14 +601,10 @@ class AppModule(private val application: Application) {
     fun provideUniversesViewModelFactory(
         usecase: GetUniversesUseCase,
         getDynamicUiUseCase: GetDynamicUiUseCase,
-        storesManager: UserStoresManager,
-        localPreferences: LocalPreferences
     ): ProductUniversesViewModelFactory {
         return ProductUniversesViewModelFactory(
             usecase,
-            getDynamicUiUseCase,
-            storesManager,
-            localPreferences
+            getDynamicUiUseCase
         )
     }
 

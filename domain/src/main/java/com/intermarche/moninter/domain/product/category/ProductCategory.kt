@@ -10,10 +10,9 @@ data class ProductCategory(
     val imageUrl: String?,
     val productCount: Int,
     val hasSubCategories: Boolean,
-    val imageHome: String? = null,
     val isPresentAlcoholProduct: Boolean? = null,
-    val gridImageUrl: String? = null,
-    val shopId: String? = null
+    val shopId: String? = null,
+    val imageSquareUrl: String? = null
 ) : Parcelable
 
 @Parcelize
@@ -23,3 +22,5 @@ data class SimplifiedProductCategory(
 ) : Parcelable
 
 const val PROMO_SHOP_ID = "1332"
+
+val NEWS_SHOP_IDS = listOf("11961", "11805")

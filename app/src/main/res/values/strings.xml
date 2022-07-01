@@ -1680,6 +1680,9 @@
 
     <!--  Universes -->
     <string name="universes_empty">Aucun Résultat</string>
+    <string name="universes_unmissables_items_header">Immanquables</string>
+    <string name="universes_items_header">Rayons</string>
+
 
     <!--  No ecommerce store -->
     <string name="not_an_ecommerce_explain">Rendez-vous dans votre Intermarché, ou sélectionnez un magasin qui propose ce service.</string>

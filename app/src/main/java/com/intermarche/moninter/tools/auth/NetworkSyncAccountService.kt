@@ -41,8 +41,8 @@ class NetworkSyncAccountService(
                 authState.accessToken?.let { Maybe.just(authTokenJson) } ?: Maybe.empty()
             }
             .distinctUntilChanged()
-            .flatMap { (accountId, storeId) ->
-                if (onlinePreferences.containsAuthProfile() && (accountId != onlinePreferences.getAuthProfile()?.accountId || storeId != onlinePreferences.getAccount()?.storeId)) {
+            .flatMap { (accountId) ->
+                if (onlinePreferences.containsAuthProfile() && (accountId != onlinePreferences.getAuthProfile()?.accountId)) {
                     syncUserInfo(squashDataOnFailure = false)
                         .subscribeOn(ItmSchedulers.io())
                         .onErrorComplete()
@@ -70,10 +70,7 @@ class NetworkSyncAccountService(
                 // Save local data
                 onlinePreferences.saveAccount(account)
                 onlinePreferences.saveAuthProfile(
-                    AuthProfile(
-                        authStateManager.currentState.accessToken!!,
-                        accountId
-                    )
+                    AuthProfile(accountId = accountId)
                 )
                 cartSyncer.notifyChange()
             }

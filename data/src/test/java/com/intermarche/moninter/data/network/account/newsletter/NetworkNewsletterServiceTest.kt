@@ -37,7 +37,7 @@ class NetworkNewsletterServiceTest {
         NetworkNewsletterService(onlinePreferences, accountApi, localStorage)
     }
 
-    private val authProfile = AuthProfile("accessToken", "accountId")
+    private val authProfile = AuthProfile("accountId")
 
     /* *********************************************
      * READ tests
@@ -47,10 +47,7 @@ class NetworkNewsletterServiceTest {
     fun should_get_empty_optins_when_service_answers_empty_and_local_has_nothing() {
         // Given
         given(onlinePreferences.getAuthProfile()).willReturn(
-            AuthProfile(
-                "accessToken",
-                "accountId"
-            )
+            AuthProfile("accountId")
         )
         given(accountApi.getNewsletterOptions(eq("accountId"))).willReturn(
             Single.just(

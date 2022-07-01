@@ -6,10 +6,6 @@ import com.google.common.truth.Truth.assertThat
 import com.google.gson.Gson
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.auth.AuthProfile
-import com.intermarche.moninter.domain.store.LatLon
-import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -46,13 +42,6 @@ class IntermarcheOnlinePreferencesTest {
         loyaltyCard = null,
         nif = null
     )
-
-    private val authProfile = AuthProfile(
-        accessToken = "fakeAccessToken",
-        accountId = "fakeAccountId"
-    )
-
-    private val loyaltyStore = mockedStore("fakeId")
 
     private fun failingStorage(): PreferencesStorage {
         return mock<PreferencesStorage>().apply {
@@ -127,27 +116,6 @@ class IntermarcheOnlinePreferencesTest {
         val onlinePreferences = IntermarcheOnlinePreferences(alwaysFailStorage, Gson())
         Truth.assertThat(onlinePreferences.getLoyaltyStore()).isNull()
     }
-
-    private fun mockedStore(id: String) = Store(
-        id = id,
-        storeCode = "storeCode",
-        address = Address(
-            address = "",
-            additionalAddress = null,
-            latLon = LatLon(0.0, 0.0),
-            postCode = null,
-            region = null,
-            townLabel = ""
-        ),
-        contact = null,
-        distance = 1234,
-        eCommerceServices = emptyList(),
-        modelLabel = "",
-        openingDays = emptyList(),
-        services = emptyList(),
-        tradeNameLabel = "",
-        exceptionalDates = null
-    )
 
     open class MemoryPreferenceStorage : PreferencesStorage {
         override fun save(key: String, value: Boolean) {

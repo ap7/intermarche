@@ -129,7 +129,7 @@ class FavouriteProductsViewModelTest {
                 )
             }
 
-        given(userProfile.getAuthProfile()).willReturn(AuthProfile("access_token", "account_id"))
+        given(userProfile.getAuthProfile()).willReturn(AuthProfile("account_id"))
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(storeStatusPresent))
         given(userSession.isSignedIn()).willReturn(true)

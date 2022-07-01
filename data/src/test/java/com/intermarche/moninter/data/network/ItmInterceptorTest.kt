@@ -3,7 +3,6 @@ package com.intermarche.moninter.data.network
 import com.intermarche.moninter.data.network.ItmInterceptor.Config
 import com.intermarche.moninter.data.utils.MockServer
 import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -84,14 +83,14 @@ class ItmInterceptorTest {
 
     @Test
     fun should_add_header_authorization_to_request() {
-        given(tokenProvider.getRefreshToken(any(), any(), any())).willAnswer { "fakeAccessToken" }
-        val mockAuthProfile = AuthProfile("fakeAccessToken", "fakeAccountId")
+        val fakeAccessToken = "fakeAccessToken"
+        given(tokenProvider.getRefreshToken(any(), any(), any())).willAnswer { fakeAccessToken }
         val baseRequest = Request.Builder().url("${mockServer.baseUrl}/bonachat").build()
         okHttpClient.newCall(baseRequest).execute()
 
         val request = mockServer.takeRequest()
 
-        assertEquals("Bearer ${mockAuthProfile.accessToken}", request.getHeader("Authorization"))
+        assertEquals("Bearer $fakeAccessToken", request.getHeader("Authorization"))
     }
 
     @Test

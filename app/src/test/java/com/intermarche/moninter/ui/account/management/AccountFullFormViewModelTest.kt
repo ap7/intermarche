@@ -53,7 +53,7 @@ class AccountFullFormViewModelTest {
             userProfile,
             form = FullFormModel(null, listOf(), listOf())
         )
-        given(userProfile.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
+        given(userProfile.getAuthProfile()).willReturn(AuthProfile("accountId"))
     }
 
     @Test

@@ -110,7 +110,7 @@ class LoyaltyFlowViewModelTest {
             loyaltyRepository = loyaltyRepository,
             localPreferences = localPreferences
         )
-        given(userProfile.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
+        given(userProfile.getAuthProfile()).willReturn(AuthProfile("accountId"))
     }
 
     @Test

@@ -39,7 +39,6 @@ class AccountIdentityUseCasesTest {
     private lateinit var usesCases: AccountIdentityUseCases
     private val fakeMail = "part@part.fr"
     private val fakeAccountId = "fakeAccountId"
-    private val fakeToken = "token"
     private val fakeCurrentPassword = "currentPassword"
     private val fakeNewPassword = "newPassword"
 
@@ -69,10 +68,7 @@ class AccountIdentityUseCasesTest {
     @Test
     fun updateEmailShouldReturnErrorWhenAccountIdIsBlank() = runTest {
         given(userProfile.getAuthProfile()).willReturn(
-            AuthProfile(
-                accessToken = "token",
-                accountId = "  "
-            )
+            AuthProfile(accountId = "  ")
         )
         val result = usesCases.updateEmail("newMail@gmail.com")
         then(userProfile).should().getAuthProfile()
@@ -83,7 +79,7 @@ class AccountIdentityUseCasesTest {
 
     @Test
     fun updateEmailShouldReturnErrorWhenMailUnchanged() = runTest {
-        given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "fakeAccountId"))
+        given(userProfile.getAuthProfile()).willReturn(AuthProfile("fakeAccountId"))
         given(userProfile.getAccount()).willReturn(Data.partAccount.copy(email = fakeMail))
 
         val result = usesCases.updateEmail(fakeMail.uppercase())
@@ -96,7 +92,7 @@ class AccountIdentityUseCasesTest {
 
     @Test
     fun updateEmailShouldReturnErrorWhenRequestFail() = runTest {
-        given(userProfile.getAuthProfile()).willReturn(AuthProfile(fakeToken, fakeAccountId))
+        given(userProfile.getAuthProfile()).willReturn(AuthProfile(fakeAccountId))
         given(userProfile.getAccount()).willReturn(Data.partAccount.copy(email = fakeMail))
         given(accountService.updateAccount(eq(fakeAccountId), any())).willReturn(
             Completable.error(
@@ -115,7 +111,7 @@ class AccountIdentityUseCasesTest {
 
     @Test
     fun updateEmailShouldReturnSuccessWhenRequestSuccess() = runTest {
-        given(userProfile.getAuthProfile()).willReturn(AuthProfile(fakeToken, fakeAccountId))
+        given(userProfile.getAuthProfile()).willReturn(AuthProfile(fakeAccountId))
         given(userProfile.getAccount()).willReturn(Data.partAccount.copy(email = fakeMail))
         given(accountService.updateAccount(eq(fakeAccountId), any())).willReturn(
             Completable.complete()
@@ -142,7 +138,7 @@ class AccountIdentityUseCasesTest {
 
     @Test
     fun updatePasswordShouldReturnErrorWhenAccountIdIsBlank() = runTest {
-        given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "  "))
+        given(userProfile.getAuthProfile()).willReturn(AuthProfile("  "))
         val result = usesCases.updatePassword(fakeCurrentPassword, fakeNewPassword)
 
         then(userProfile).should().getAuthProfile()
@@ -152,7 +148,7 @@ class AccountIdentityUseCasesTest {
 
     @Test
     fun updatePasswordShouldReturnErrorWhenRequestFail() = runTest {
-        given(userProfile.getAuthProfile()).willReturn(AuthProfile(fakeToken, fakeAccountId))
+        given(userProfile.getAuthProfile()).willReturn(AuthProfile(fakeAccountId))
         given(identityRepository.updateAccountPassword(eq(fakeAccountId), any(), any())).willReturn(
             Result.failure(NetworkErrorException())
         )
@@ -167,7 +163,7 @@ class AccountIdentityUseCasesTest {
 
     @Test
     fun updatePasswordShouldReturnSuccessWhenRequestSuccess() = runTest {
-        given(userProfile.getAuthProfile()).willReturn(AuthProfile(fakeToken, fakeAccountId))
+        given(userProfile.getAuthProfile()).willReturn(AuthProfile(fakeAccountId))
         given(identityRepository.updateAccountPassword(eq(fakeAccountId), any(), any())).willReturn(
             Result.success(Unit)
         )

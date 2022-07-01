@@ -231,7 +231,7 @@ class UseItmReductionsUseCaseTest {
                 chosenAccessMode = accessMode
             )
         )
-        given(userProfile.getAuthProfile()).willReturn(AuthProfile("accessToken", accountId))
+        given(userProfile.getAuthProfile()).willReturn(AuthProfile(accountId))
         given(userProfile.getAccount()).willReturn(
             com.intermarche.moninter.domain.account.Data.partAccount.copy(storeId = storeId)
         )

@@ -33,7 +33,7 @@ class LuckyCartRepositoryTest {
     @Test
     fun should_update_emplacement_after_change_store() {
         val repository = LuckyCartRepositoryImpl(adsApi, gameApi, preferences)
-        given(preferences.getAuthProfile()).willReturn(AuthProfile("accesToken", "accountId"))
+        given(preferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
         val adsEmplacementsStore1 = AdsEmplacements(
             homepage = emptyList(),
             boutiques = emptyList(),
@@ -88,7 +88,7 @@ class LuckyCartRepositoryTest {
     @Test
     fun should_get_emplacement_for_category() {
         val repository = LuckyCartRepositoryImpl(adsApi, gameApi, preferences)
-        given(preferences.getAuthProfile()).willReturn(AuthProfile("accesToken", "accountId"))
+        given(preferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
         val adsEmplacementsStore = AdsEmplacements(
             homepage = listOf("home"),
             boutiques = emptyList(),
@@ -123,7 +123,7 @@ class LuckyCartRepositoryTest {
     @Test
     fun should_get_emplacement_for_shop() {
         val repository = LuckyCartRepositoryImpl(adsApi, gameApi, preferences)
-        given(preferences.getAuthProfile()).willReturn(AuthProfile("accesToken", "accountId"))
+        given(preferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
         val adsEmplacementsStore = AdsEmplacements(
             homepage = listOf("home"),
             categories = listOf("banner_1235"),
@@ -158,7 +158,7 @@ class LuckyCartRepositoryTest {
     @Test
     fun should_get_emplacement_for_discount() {
         val repository = LuckyCartRepositoryImpl(adsApi, gameApi, preferences)
-        given(preferences.getAuthProfile()).willReturn(AuthProfile("accesToken", "accountId"))
+        given(preferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
         val adsEmplacementsStore = AdsEmplacements(
             homepage = listOf("home"),
             boutiques = emptyList(),

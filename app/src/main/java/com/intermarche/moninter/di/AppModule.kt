@@ -24,9 +24,6 @@ import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.account.management.CouponApi
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService
 import com.intermarche.moninter.data.network.account.management.NetworkUserAddressesRepository
-import com.intermarche.moninter.data.network.account.signin.DirectAccessSignInService
-import com.intermarche.moninter.data.network.account.signin.LegacySignInService
-import com.intermarche.moninter.data.network.account.signin.SignInApi
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.coupon.NetworkCouponRepository
 import com.intermarche.moninter.data.network.store.StoreApi
@@ -578,22 +575,6 @@ class AppModule(private val application: Application) {
     fun provideAccountSavThemesViewModelFactory(savRepository: SavRepository):
         AccountSavThemesViewModelFactory =
         AccountSavThemesViewModelFactory(savRepository)
-
-    @Provides
-    fun provideSignInService(
-        onlinePreferences: OnlinePreferences,
-        gson: Gson,
-        signInApi: SignInApi,
-        accountService: AccountService
-    ): LegacySignInService {
-
-        return DirectAccessSignInService(
-            signInApi = signInApi,
-            accountService = accountService,
-            onlinePreferences = onlinePreferences,
-            gson = gson
-        )
-    }
 
     @Provides
     @Singleton

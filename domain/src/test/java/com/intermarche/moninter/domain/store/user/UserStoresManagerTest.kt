@@ -261,7 +261,7 @@ class UserStoresManagerTest {
                 )
         )
         given(userLocalStoreRepository.getLocalStore()).willReturn(localStore)
-        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("abcd", "accountId"))
+        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
         given(
             accountService.updateAccount(
                 eq("accountId"),
@@ -285,7 +285,7 @@ class UserStoresManagerTest {
         // Given
         given(userLocalStoreRepository.getLocalStore()).willReturn(store.copy(id = "anotherId"))
         given(storeRepository.getStoreDetails("driveStoreId")).willReturn(Single.just(store))
-        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("abcd", "accountId"))
+        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
         given(onlinePreferences.getAccount()).willReturn(partAccount.copy(storeId = "driveStoreId"))
         given(
             accountService.updateAccount(
@@ -315,10 +315,7 @@ class UserStoresManagerTest {
     fun should_write_store_to_storage_and_save_it_to_RCU_when_saveStore() {
         // Given
         given(onlinePreferences.getAuthProfile()).willReturn(
-            AuthProfile(
-                "accessToken",
-                "accountId"
-            )
+            AuthProfile("accountId")
         )
         given(onlinePreferences.getAccount()).willReturn(partAccount)
         given(
@@ -347,10 +344,7 @@ class UserStoresManagerTest {
     fun should_not_write_store_to_local_storage_when_RCU_update_failed() {
         // Given
         given(onlinePreferences.getAuthProfile()).willReturn(
-            AuthProfile(
-                "accessToken",
-                "accountId"
-            )
+            AuthProfile("accountId")
         )
         given(onlinePreferences.getAccount()).willReturn(partAccount)
         given(accountService.updateAccount(eq("accountId"), any())).willReturn(
@@ -375,10 +369,7 @@ class UserStoresManagerTest {
         val myStore = store.copy(id = "myStoreId")
 
         given(onlinePreferences.getAuthProfile()).willReturn(
-            AuthProfile(
-                accessToken = "accessToken",
-                accountId = "accountId"
-            )
+            AuthProfile(accountId = "accountId")
         )
         given(onlinePreferences.getAccount()).willReturn(partAccount.copy(storeId = "myStoreId"))
         given(userLocalStoreRepository.getLocalStore()).willReturn(myStore)
@@ -411,7 +402,7 @@ class UserStoresManagerTest {
     @Test
     fun should_write_store_in_favStore_and_driveStore_in_account_and_driveStore_in_local_when_store_is_ecommerce() {
         // Given
-        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("abcd", "accountId"))
+        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
         given(onlinePreferences.getAccount()).willReturn(partAccount.copy(storeId = "myStoreId"))
         given(
             accountService.updateAccount(
@@ -435,7 +426,7 @@ class UserStoresManagerTest {
     @Test
     fun should_write_store_in_favStore_and_driveStore_in_account_and_favStore_in_local_when_store_is_ecommerce() {
         // Given
-        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("abcd", "accountId"))
+        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
         given(onlinePreferences.getAccount()).willReturn(partAccount.copy(storeId = "myStoreId"))
         given(
             accountService.updateAccount(
@@ -459,7 +450,7 @@ class UserStoresManagerTest {
     @Test
     fun should_write_store_in_favStore_in_account_when_account_stores_are_absents_store_is_not_ecommerce() {
         // Given
-        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("abcd", "accountId"))
+        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
         given(onlinePreferences.getAccount()).willReturn(partAccount.copy(storeId = null))
         given(
             accountService.updateAccount(
@@ -481,7 +472,7 @@ class UserStoresManagerTest {
     @Test
     fun should_write_store_in_favStore_driveStore_in_account_when_store_is_ecommerce_and_favStore_driveStore_are_absent_in_account() {
         // Given
-        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("abcd", "accountId"))
+        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
         given(onlinePreferences.getAccount()).willReturn(partAccount.copy(storeId = null))
         given(
             accountService.updateAccount(

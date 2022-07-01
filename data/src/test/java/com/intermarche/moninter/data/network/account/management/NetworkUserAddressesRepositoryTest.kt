@@ -219,4 +219,4 @@ class NetworkUserAddressesRepositoryTest {
     }
 }
 
-private val authProfile = AuthProfile("accessToken", "accountId")
+private val authProfile = AuthProfile("accountId")

@@ -73,7 +73,7 @@ class NetworkSyncAccountServiceTest {
 
     private lateinit var itmConnectService: NetworkSyncAccountService
 
-    private val authProfile = AuthProfile(ACCESS_TOKEN, EXPECTED_TOKEN_ID)
+    private val authProfile = AuthProfile(EXPECTED_TOKEN_ID)
 
     private val account = Account(
         isPro = false,
@@ -404,7 +404,24 @@ private const val ACCESS_TOKEN =
 private const val EXPECTED_TOKEN_ID = "0fff7a7c-2200-4b34-8435-60ea9807ed2f"
 
 /**
- * Same token as [ACCESS_TOKEN] with storeId = "12345"
+ * Token with another userId
  */
-private val ALTERNATE_TOKEN =
-    "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCIsImtpZCI6IlJQVDZkXzZCYnp5YnpiSzQ4RkFYdm54MVhiTzNtWUxpNk1Ld00xU2EySjQifQ.eyJqdGkiOiI3NzY2NDdlYi1hZTBjLTQ5NDUtYmE5ZC1jYWNmMWQ1OGJiOGEiLCJleHAiOjE1MTY3MjAyNTQsIm5iZiI6MCwiaWF0IjoxNTE2NzE5OTU0LCJpc3MiOiJodHRwczovL3VhdC1pdG1jb25uZWN0Lm1vdXNxdWV0YWlyZXMuY29tL2F1dGgvcmVhbG1zL3JlZC1tb2JpbGUiLCJhdWQiOiJyZWQtbW9iaWxlIiwic3ViIjoiZjo2NjQ2OWI1Mi04YzM0LTRmOGYtOGYyZi02ODhjMWRhNTI0NjU6c3lsdmFpbkB5b3BtYWlsLmNvbSIsInR5cCI6IkJlYXJlciIsImF6cCI6InJlZC1tb2JpbGUiLCJhdXRoX3RpbWUiOjE1MTY3MTk5NDgsInNlc3Npb25fc3RhdGUiOiIyZDc1Y2Q1OS0wMzhiLTRjMTQtOTA4OS01N2NmM2ZhYjk1ODMiLCJhY3IiOiIxIiwiYWxsb3dlZC1vcmlnaW5zIjpbIioiXSwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwidW1hX2F1dGhvcml6YXRpb24iXX0sInJlc291cmNlX2FjY2VzcyI6eyJhY2NvdW50Ijp7InJvbGVzIjpbIm1hbmFnZS1hY2NvdW50IiwibWFuYWdlLWFjY291bnQtbGlua3MiLCJ2aWV3LXByb2ZpbGUiXX19LCJyY1Rva2VuIjoiNGEyMDY1YmMtOGMxMS00Zjc0LWI0ZjQtZGJiYTAwYmU0OTYwIiwicmVxdWFsaWYiOiJmYWxzZSIsInBkdiI6IjEyMzQ1IiwiZWNvbVRva2VuIjoiNWJjNDI2MzEtYjViMS00NjAzLWI3ODQtMGEwZjRmN2ZmY2ZhIiwibmFtZSI6IlN5bHZhaW4gUkVEIiwicmNJZCI6IjBmZmY3YTdjLTIyMDAtNGIzNC04NDM1LTYwZWE5ODA3ZWQyZiIsInByZWZlcnJlZF91c2VybmFtZSI6InN5bHZhaW5AeW9wbWFpbC5jb20iLCJnaXZlbl9uYW1lIjoiU3lsdmFpbiIsImZhbWlseV9uYW1lIjoiUkVEIiwiaXNQcm8iOnRydWUsImVtYWlsIjoic3lsdmFpbkB5b3BtYWlsLmNvbSIsImNpdmlsaXRlIjoiMSJ9.UVMrZP28gjO9PDBauNSYIouSr8L0gGA8tEVVXp-gpZmv8W1OqP6VqvzqMFRfC_UcegFFt_ndtNn-sQNpfQzqng"
+private val ALTERNATE_TOKEN by lazy {
+    "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCIsImtpZCI6IlJQVDZkXzZCYnp5YnpiSzQ4RkFYdm54MVhiTzNtWUxpNk1" +
+        "Ld00xU2EySjQifQ.eyJqdGkiOiI3NzY2NDdlYi1hZTBjLTQ5NDUtYmE5ZC1jYWNmMWQ1OGJiOGEiLCJleHAi" +
+        "OjE1MTY3MjAyNTQsIm5iZiI6MCwiaWF0IjoxNTE2NzE5OTU0LCJpc3MiOiJodHRwczovL3VhdC1pdG1jb25u" +
+        "ZWN0Lm1vdXNxdWV0YWlyZXMuY29tL2F1dGgvcmVhbG1zL3JlZC1tb2JpbGUiLCJhdWQiOiJyZWQtbW9iaWx" +
+        "lIiwic3ViIjoiZjo2NjQ2OWI1Mi04YzM0LTRmOGYtOGYyZi02ODhjMWRhNTI0NjU6c3lsdmFpbkB5b3BtYW" +
+        "lsLmNvbSIsInR5cCI6IkJlYXJlciIsImF6cCI6InJlZC1tb2JpbGUiLCJhdXRoX3RpbWUiOjE1MTY3MTk" +
+        "5NDgsInNlc3Npb25fc3RhdGUiOiIyZDc1Y2Q1OS0wMzhiLTRjMTQtOTA4OS01N2NmM2ZhYjk1ODMiLC" +
+        "JhY3IiOiIxIiwiYWxsb3dlZC1vcmlnaW5zIjpbIioiXSwicmVhbG1fYWNjZXNzIjp7InJvbGVzIj" +
+        "pbIm9mZmxpbmVfYWNjZXNzIiwidW1hX2F1dGhvcml6YXRpb24iXX0sInJlc291cmNlX2FjY2VzcyI6" +
+        "eyJhY2NvdW50Ijp7InJvbGVzIjpbIm1hbmFnZS1hY2NvdW50IiwibWFuYWdlLWFjY291bnQtbGlua3MiL" +
+        "CJ2aWV3LXByb2ZpbGUiXX19LCJyY1Rva2VuIjoiNGEyMDY1YmMtOGMxMS00Zjc0LWI0ZjQtZGJiYTAw" +
+        "YmU0OTYwIiwicmVxdWFsaWYiOiJmYWxzZSIsImVjb21Ub2tlbiI6IjViYzQyNjMxLWI1YjEtNDYwMy1" +
+        "iNzg0LTBhMGY0ZjdmZmNmYSIsIm5hbWUiOiJTeWx2YWluIFJFRCIsInJjSWQiOiIwZmZmN2E3Yy0yM" +
+        "jAwLTRiMzQtODQzNS02MGVhOTgwN0FiY2RlZiIsInByZWZlcnJlZF91c2VybmFtZSI6InN5bHZhaW5Ae" +
+        "W9wbWFpbC5jb20iLCJnaXZlbl9uYW1lIjoiU3lsdmFpbiIsImZhbWlseV9uYW1lIjoiUkVEIiwiaXN" +
+        "Qcm8iOnRydWUsImVtYWlsIjoic3lsdmFpbkB5b3BtYWlsLmNvbSIsImNpdmlsaXRlIjoiMSJ9.hCu" +
+        "vJdBjGGlD2QFlnw8rDCzoXh5HVT2CpwYMqpmiy-lZTro2Pf--eBWKnmVDlvyOtk-rgovl52JeOsU9n1mb1A"
+}

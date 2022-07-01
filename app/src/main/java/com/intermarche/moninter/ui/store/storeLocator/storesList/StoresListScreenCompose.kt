@@ -215,6 +215,7 @@ fun StoreListItemCompose(
                     }
                 }
             }
+            StoreGasStationInfoCompose(gasStationUiState = uiStore.gasStationInfo)
             Spacer(modifier = Modifier.height(8.dp))
             StoreServiceListCompose(storeServicesUi = uiStore.servicesList)
             Spacer(modifier = Modifier.height(8.dp))
@@ -238,6 +239,31 @@ fun StoreListItemCompose(
                     onClick = {
                         action.invoke(StoresResultUiActions.ChooseStore(store = uiStore.store))
                     }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun StoreGasStationInfoCompose(gasStationUiState: StoreGasStationUiState) {
+    when (gasStationUiState) {
+        StoreGasStationUiState.NONE -> Unit
+        StoreGasStationUiState.GAS -> {
+            Spacer(modifier = Modifier.height(8.dp))
+            TextContentSR(label = R.string.store_locator_list_item_gas_station)
+        }
+        StoreGasStationUiState.GAS_24 -> {
+            Spacer(modifier = Modifier.height(8.dp))
+            Row(
+                Modifier.fillMaxWidth(),
+                Arrangement.SpaceBetween
+            ) {
+                TextContentSR(
+                    label = R.string.store_locator_list_item_gas_station
+                )
+                TextContentSB(
+                    label = R.string.store_locator_list_item_gas_station_type
                 )
             }
         }

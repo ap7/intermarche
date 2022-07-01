@@ -8,7 +8,9 @@ import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
+import com.intermarche.moninter.domain.store.containsGasStationServices
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
+import com.intermarche.moninter.domain.store.hasGasStation24
 import com.intermarche.moninter.domain.store.isPhysical
 import com.intermarche.moninter.ui.store.storeLocator.address.search.model.StoreLocatorQuery
 
@@ -19,6 +21,12 @@ data class UiStore(
     val openingHour: StoreOpenTillMessageUi? = null,
     val distanceUi: String?,
     val servicesList: List<StoreServiceUi>,
+    val gasStationInfo: StoreGasStationUiState
+)
+
+data class GasStationInfoStoreUi(
+    val isServiceTextVisible: Boolean? = false,
+    val isServiceType: Boolean? = false
 )
 
 sealed class StoresResultListState {
@@ -77,6 +85,18 @@ fun Store.getStoreTypeUI(): StoreTypeUi {
     } else {
         StoreTypeUi.OTHER
     }
+}
+
+fun Store.getGasStationUiState() = when {
+    !containsGasStationServices() -> StoreGasStationUiState.NONE
+    hasGasStation24() -> StoreGasStationUiState.GAS_24
+    else -> StoreGasStationUiState.GAS
+}
+
+enum class StoreGasStationUiState {
+    NONE,
+    GAS,
+    GAS_24
 }
 
 enum class StoreTypeUi(@StringRes val valueRes: Int? = null) {

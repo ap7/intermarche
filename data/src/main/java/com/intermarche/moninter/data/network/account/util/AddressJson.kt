@@ -24,7 +24,8 @@ fun AddressJson.toAddressAutoComplete() = kotlin.runCatching {
         AddressAutoComplete(
             postalCode = postalCode!!,
             city = city!!,
-            streetNumber = streetNumber!!,
+            streetNumber = if (streetNumber.isNullOrBlank() && streetNumberList?.size == 1)
+                streetNumberList.first() else streetNumber!!,
             streetName = streetName!!,
             country = country!!,
             streetId = streetId!!,

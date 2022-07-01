@@ -30,7 +30,7 @@ class AccountDeletionViewModelTest {
     @Before
     fun before() {
         MockitoAnnotations.initMocks(this)
-        given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
+        given(userProfile.getAuthProfile()).willReturn(AuthProfile("accountId"))
         viewModel = AccountDeletionViewModel(
             accountRepository = accountRepository,
             userProfile = userProfile,

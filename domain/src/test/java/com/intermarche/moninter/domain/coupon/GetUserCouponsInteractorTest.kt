@@ -53,7 +53,7 @@ class GetUserCouponsInteractorTest {
     @Test
     fun should_get_coupons_when_userProfile_is_filled_correctly() {
         // Given
-        given(userProfile.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
+        given(userProfile.getAuthProfile()).willReturn(AuthProfile("accountId"))
 
         val coupons = StoreCoupons(
             "storeId", "storeName", "cityName", "vocation",

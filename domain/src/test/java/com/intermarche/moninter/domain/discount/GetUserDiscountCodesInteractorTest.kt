@@ -47,7 +47,7 @@ class GetUserDiscountCodesInteractorTest {
     @Test
     fun should_fetch_codes_from_WS_when_it_exist() {
         // Given
-        given(userProfile.getAuthProfile()).willReturn(AuthProfile("access", "accountId"))
+        given(userProfile.getAuthProfile()).willReturn(AuthProfile("accountId"))
         given(repository.getCodes(eq("accountId"))).willReturn(
             Single.just(
                 listOf(

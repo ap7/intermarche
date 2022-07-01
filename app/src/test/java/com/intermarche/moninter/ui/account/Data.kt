@@ -95,7 +95,7 @@ object Data {
         nif = null
     )
 
-    val authProfile = AuthProfile("accessToken", "accountId")
+    val authProfile = AuthProfile("accountId")
 
     val cancelledLoyaltyState = LoyaltyState(
         infos = null,

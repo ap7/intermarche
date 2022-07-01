@@ -14,7 +14,7 @@ import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 
 object Data {
-    val authProfile = AuthProfile("accessToken", "accountId")
+    val authProfile = AuthProfile("accountId")
     val address = UserAddress(
         label = "Principal",
         isMainAddress = true,

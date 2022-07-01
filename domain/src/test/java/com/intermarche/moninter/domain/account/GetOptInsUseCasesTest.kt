@@ -124,7 +124,7 @@ class GetOptInsUseCasesTest {
         val voucher = NewsletterOption("voucher", true)
         val newsletterOptions =
             NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher, storeNews = null)
-        given(userPreferences.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
+        given(userPreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
         given(newsletterService.getNewsletterOptions(eq(true))).willReturn(
             Single.just(
                 newsletterOptions

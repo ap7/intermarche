@@ -69,7 +69,7 @@ class SmartConsoRecapViewModelTest {
     lateinit var tagContext: TagContext
 
     lateinit var viewModel: SmartConsoRecapViewModel
-    val authProfile = AuthProfile(accessToken = "test", accountId = "1234")
+    val authProfile = AuthProfile(accountId = "1234")
     val account = Data.baseAccount
 
     @JvmField

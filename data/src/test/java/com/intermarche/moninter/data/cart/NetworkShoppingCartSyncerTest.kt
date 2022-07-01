@@ -130,7 +130,7 @@ class NetworkShoppingCartSyncerTest {
                 shoppingCartData.responseCart1
             )
         )
-        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("access", "account"))
+        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("account"))
 
         // When
         syncer.notifyChange()
@@ -245,10 +245,7 @@ class NetworkShoppingCartSyncerTest {
             )
         )
         given(onlinePreferences.getAuthProfile()).willReturn(
-            AuthProfile(
-                "accessToken",
-                "accountId"
-            )
+            AuthProfile("accountId")
         )
         given(shoppingCartRepository.getElementsForSync(true)).willReturn(
             Single.just(ElementsForSync(cartSnapshot, events))
@@ -399,10 +396,7 @@ class NetworkShoppingCartSyncerTest {
             )
         )
         given(onlinePreferences.getAuthProfile()).willReturn(
-            AuthProfile(
-                "accessToken",
-                "accountId"
-            )
+            AuthProfile("accountId")
         )
         given(shoppingCartRepository.getElementsForSync(true)).willReturn(
             // First call
@@ -497,7 +491,7 @@ class NetworkShoppingCartSyncerTest {
                 itemId = "itemId2"
             )
         )
-        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("access", "account"))
+        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("account"))
         given(shoppingCartRepository.getElementsForSync(true)).willReturn(
             Single.just(ElementsForSync(cartSnapshot, events))
         )
@@ -568,10 +562,7 @@ class NetworkShoppingCartSyncerTest {
             )
         )
         given(onlinePreferences.getAuthProfile()).willReturn(
-            AuthProfile(
-                "accessToken",
-                "accountId"
-            )
+            AuthProfile("accountId")
         )
         given(shoppingCartRepository.getElementsForSync(true)).willReturn(
             Single.just(ElementsForSync(cartSnapshot, events))
@@ -659,10 +650,7 @@ class NetworkShoppingCartSyncerTest {
     fun should_send_an_event_without_quantity_when_it_is_substitution() {
         // Given
         given(onlinePreferences.getAuthProfile()).willReturn(
-            AuthProfile(
-                "accessToken",
-                "accountId"
-            )
+            AuthProfile("accountId")
         )
         given(shoppingCartRepository.getElementsForSync(true)).willReturn(
             Single.just(

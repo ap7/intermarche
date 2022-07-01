@@ -92,10 +92,7 @@ class UpdateOptInsUseCaseTest {
         val optOuts = OptOuts()
         given(onlinePreferences.getAccount()).willReturn(account)
         given(onlinePreferences.getAuthProfile()).willReturn(
-            AuthProfile(
-                "accessToken",
-                "accountId"
-            )
+            AuthProfile("accountId")
         )
         val toUpdate = optins.copy(mail = false)
         given(accountService.updateAccount(any(), any())).willReturn(Completable.complete())

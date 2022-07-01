@@ -39,10 +39,7 @@ class MkpSellerContactUseCasesTest {
     @Before
     fun setUp() = runTest {
         given(userProfile.getAuthProfile()).willReturn(
-            AuthProfile(
-                accessToken = "accessToken",
-                accountId = "accountId"
-            )
+            AuthProfile(accountId = "accountId")
         )
         given(
             repository.fetchUserDiscussionForCommand(

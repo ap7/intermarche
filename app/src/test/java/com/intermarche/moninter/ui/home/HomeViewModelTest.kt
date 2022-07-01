@@ -256,7 +256,7 @@ class HomeViewModelTest {
         // Given
         FeatureFlippingLocal.init(mockPrefs)
         given(userSession.isSignedIn()).willReturn(true)
-        given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
+        given(userProfile.getAuthProfile()).willReturn(AuthProfile("accountId"))
         given(
             orderPlacedRepository.placedOrders(
                 any(),
@@ -283,7 +283,7 @@ class HomeViewModelTest {
     fun should_complete_observe_pending_orders_when_not_signed() {
         // Given
         given(userSession.isSignedIn()).willReturn(false)
-        given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
+        given(userProfile.getAuthProfile()).willReturn(AuthProfile("accountId"))
         given(
             orderPlacedRepository.placedOrders(
                 any(),
@@ -309,7 +309,7 @@ class HomeViewModelTest {
     fun should_complete_observe_pending_orders_when_none() {
         // Given
         given(userSession.isSignedIn()).willReturn(true)
-        given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
+        given(userProfile.getAuthProfile()).willReturn(AuthProfile("accountId"))
         given(
             orderPlacedRepository.placedOrders(
                 any(),
@@ -336,7 +336,7 @@ class HomeViewModelTest {
         // Given
         FeatureFlippingLocal.init(mockPrefs)
         given(userSession.isSignedIn()).willReturn(true)
-        given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
+        given(userProfile.getAuthProfile()).willReturn(AuthProfile("accountId"))
         given(
             orderPlacedRepository.placedOrders(
                 any(),

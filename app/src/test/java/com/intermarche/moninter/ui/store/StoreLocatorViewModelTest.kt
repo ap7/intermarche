@@ -232,7 +232,7 @@ class StoreLocatorViewModelTest {
     fun should_save_drive_store() {
         // Given
         val viewModel = viewModel(StoreType.DRIVE)
-        given(userProfilePref.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
+        given(userProfilePref.getAuthProfile()).willReturn(AuthProfile("accountId"))
         given(saveUserDrive.execute(eq(store), any())).willReturn(Completable.complete())
         given(shoppingCart.getItems(ITM)).willAnswer { emptyList<ShoppingCart.Item>() }
 
@@ -387,7 +387,7 @@ class StoreLocatorViewModelTest {
     fun should_save_loyalty_store() {
         // Given
         val viewModel = viewModel(StoreType.LOYALTY)
-        given(userProfilePref.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
+        given(userProfilePref.getAuthProfile()).willReturn(AuthProfile("accountId"))
         given(saveUserLoyalty.execute(eq(store))).willReturn(Completable.complete())
 
         // When

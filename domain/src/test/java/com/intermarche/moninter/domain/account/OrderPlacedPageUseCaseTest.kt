@@ -34,7 +34,6 @@ import org.robolectric.RobolectricTestRunner
 class OrderPlacedPageUseCaseTest {
 
     companion object {
-        private const val ACCESS_TOKEN = "token"
         private const val ACCOUNT_ID = "accountId"
         private const val SUBORDER_ID = "subOrderId"
         private const val DAYS = "DAYS"
@@ -56,9 +55,7 @@ class OrderPlacedPageUseCaseTest {
     @Before
     fun setUp() {
         closeable = MockitoAnnotations.openMocks(this)
-        given(userProfile.getAuthProfile()).willReturn(
-            AuthProfile(ACCESS_TOKEN, ACCOUNT_ID)
-        )
+        given(userProfile.getAuthProfile()).willReturn(AuthProfile(ACCOUNT_ID))
         given(
             pagedOrderPlacedRepository.getNextPage(
                 accountId = any(),

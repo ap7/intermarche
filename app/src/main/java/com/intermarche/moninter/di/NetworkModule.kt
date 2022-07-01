@@ -19,7 +19,6 @@ import com.intermarche.moninter.data.network.account.AccountIdentityApi
 import com.intermarche.moninter.data.network.account.management.CouponApi
 import com.intermarche.moninter.data.network.account.sav.SavApi
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao
-import com.intermarche.moninter.data.network.account.signin.SignInApi
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoApi
 import com.intermarche.moninter.data.network.cart.CartApi
@@ -235,20 +234,6 @@ class NetworkModule {
     @Nullable
     fun provideDynatraceConfig(): DynatraceEnvConfig? {
         return LocalEnvironmentSwitch.selectedEnvironment().dynatraceEnvConfig
-    }
-
-    @Provides
-    @Singleton
-    fun provideSignInApi(
-        okHttpClient: OkHttpClient,
-        gsonConverterFactory: GsonConverterFactory,
-        urlEnvConfig: UrlEnvConfig
-    ): SignInApi {
-        return buildRetrofit(
-            okHttpClient = okHttpClient,
-            baseUrl = urlEnvConfig.signInApiBaseUrl,
-            gsonConverterFactory = gsonConverterFactory
-        ).create(SignInApi::class.java)
     }
 
     @Provides

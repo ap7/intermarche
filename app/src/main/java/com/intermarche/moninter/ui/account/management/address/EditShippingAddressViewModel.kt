@@ -45,7 +45,7 @@ class EditShippingAddressViewModel(
 
         fun buildSuggestionsList(suggestions: List<AddressAutoComplete>): List<Pair<AddressAutoComplete, Any>> {
             return suggestions.map {
-                it to it.asTwoLines()
+                it to it.asSuggestionTwoLines()
             } + Pair(dummyAddressNotFound, R.string.account_address_edit_no_address)
         }
     }
@@ -423,6 +423,9 @@ class EditShippingAddressViewModel(
         }
     }
 }
+
+private fun AddressAutoComplete.asSuggestionTwoLines() =
+    "$line3\n$postalCode $city ${if (locality.isNullOrBlank()) "" else "($locality)"}"
 
 class EditShippingAddressViewModelFactory(
     private val editShippingAddressUseCase: EditShippingAddressUseCase,

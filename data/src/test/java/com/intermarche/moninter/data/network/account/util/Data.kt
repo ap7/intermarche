@@ -15,7 +15,8 @@ object Data {
         longitude = null,
         latitude = null,
         checksum = "AZERTY=",
-        streetNumberList = listOf("1")
+        streetNumberList = listOf("1"),
+        locality = null
     )
 
     val addressJsonManyStreetNumbers = AddressJson(
@@ -30,7 +31,8 @@ object Data {
         longitude = null,
         latitude = null,
         checksum = "AZERTY=",
-        streetNumberList = listOf("1", "2", "123")
+        streetNumberList = listOf("1", "2", "123"),
+        locality = null
     )
 
     val addressJsonInvalid = AddressJson(
@@ -45,7 +47,8 @@ object Data {
         longitude = null,
         latitude = null,
         checksum = null,
-        streetNumberList = listOf("1", "2", "123")
+        streetNumberList = listOf("1", "2", "123"),
+        locality = null
     )
 
     val addressJsonInvalid2 = AddressJson(
@@ -60,7 +63,8 @@ object Data {
         longitude = null,
         latitude = null,
         checksum = "AZERTY=",
-        streetNumberList = listOf("1", "2", "123")
+        streetNumberList = listOf("1", "2", "123"),
+        locality = null
     )
 
     val addressAutoComplete = AddressAutoComplete(

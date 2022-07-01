@@ -13,7 +13,9 @@ import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.hasGasStation24
 import com.intermarche.moninter.domain.store.isPhysical
 import com.intermarche.moninter.ui.store.storeLocator.address.search.model.StoreLocatorQuery
+import javax.annotation.concurrent.Immutable
 
+@Immutable
 data class UiStore(
     val store: Store,
     val addressUi: String,
@@ -30,12 +32,18 @@ data class GasStationInfoStoreUi(
 )
 
 sealed class StoresResultListState {
+    @Immutable
     object Init : StoresResultListState()
+
+    @Immutable
     object Loading : StoresResultListState()
+
+    @Immutable
     data class Error(
         val errorType: ErrorType
     ) : StoresResultListState()
 
+    @Immutable
     data class Success(
         val storesList: List<Store>,
         val centerPosition: LatLon
@@ -43,27 +51,37 @@ sealed class StoresResultListState {
 }
 
 sealed class SaveStoreState {
+    @Immutable
     object Loading : SaveStoreState()
+
+    @Immutable
     object Success : SaveStoreState()
+
+    @Immutable
     data class Error(val store: Store, val throwable: Throwable) : SaveStoreState()
 }
 
 sealed class ErrorType(open val throwable: Throwable) {
+    @Immutable
     data class StoresSearchApiError(override val throwable: Throwable, val position: LatLon) :
         ErrorType(throwable)
 
+    @Immutable
     data class ReverseAddressApiError(
         override val throwable: Throwable,
         val query: StoreLocatorQuery
     ) : ErrorType(throwable)
 }
 
+@Immutable
 data class StoresListUiState(
     val position: LatLon? = null,
     val storesList: List<UiStore> = emptyList(),
     val error: ErrorType? = null,
     val isLoading: Boolean = false
-)
+) {
+    fun showFab(): Boolean = error == null && !isLoading && storesList.isNotEmpty()
+}
 
 data class UiStoreFilter(
     val filter: StoreRepository.StoreFilter,
@@ -99,6 +117,7 @@ enum class StoreGasStationUiState {
     GAS_24
 }
 
+@Immutable
 enum class StoreTypeUi(@StringRes val valueRes: Int? = null) {
     PRIVATE(R.string.store_locator_list_item_store_state_label_private),
     ECOMMERCE_ONLY(R.string.store_locator_ecommerce_only),
@@ -106,6 +125,7 @@ enum class StoreTypeUi(@StringRes val valueRes: Int? = null) {
     OTHER
 }
 
+@Immutable
 enum class StoreServiceUi(@StringRes val text: Int, @DrawableRes val image: Int) {
     DRIVE(R.string.store_locator_list_item_access_mode_drive, R.drawable.ic_drive),
     DRIVE24(R.string.store_locator_list_item_access_mode_drive24, R.drawable.ic_drive_24),

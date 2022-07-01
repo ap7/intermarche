@@ -1,6 +1,10 @@
 package com.intermarche.moninter.ui.store.storeLocator.map
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.views.product.filter.FabMiddleScreenButton
@@ -25,6 +29,10 @@ fun StoresMapScreenCompose(
     onFilterSelected: (UiStoreFilter) -> Unit,
     onFabClicked: () -> Unit,
 ) {
+    val storeListState = storeListSearchResultState.collectAsState()
+    val showFab by remember {
+        derivedStateOf { storeListState.value.showFab() }
+    }
     StoresResultScreenCompose(
         currentSearchState = currentSearchState,
         currentFiltersState = currentFiltersState,
@@ -32,15 +40,17 @@ fun StoresMapScreenCompose(
         onSearchPressed = onSearchPressed,
         onFilterSelected = onFilterSelected,
         floatingActionButton = {
-            FabMiddleScreenButton(
-                label = stringResource(id = R.string.store_locator_change_view_mode_liste),
-                icon = R.drawable.ic_liste_mode
-            ) {
-                onFabClicked()
+            if (showFab) {
+                FabMiddleScreenButton(
+                    label = stringResource(id = R.string.store_locator_change_view_mode_liste),
+                    icon = R.drawable.ic_liste_mode
+                ) {
+                    onFabClicked()
+                }
             }
         }
     ) {
-        StoresResultBaseContentCompose(storeListSearchResultState, actions) { uiData ->
+        StoresResultBaseContentCompose(storeListState.value, actions) { uiData ->
             uiData.position?.let {
                 // The MapView lifecycle is handled by this composable. As the MapView also needs to be updated
                 // with input from Compose UI, those updates are encapsulated into the MapViewContainer

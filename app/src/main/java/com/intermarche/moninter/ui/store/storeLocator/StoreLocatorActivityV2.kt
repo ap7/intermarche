@@ -21,7 +21,6 @@ import com.intermarche.moninter.ui.store.storeLocator.storesList.SaveStoreState
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
-import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
@@ -49,7 +48,6 @@ class StoreLocatorActivityV2 :
             .setGraph(R.navigation.store_locator_nav_graph, intent.extras)
     }
 
-    @OptIn(DelicateCoroutinesApi::class)
     fun saveChosenStore(store: Store, force: Boolean) {
         lifecycleScope.launch {
             val loader = loadingDialog()

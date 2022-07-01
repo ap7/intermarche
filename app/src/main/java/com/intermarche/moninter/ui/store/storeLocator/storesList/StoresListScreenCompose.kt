@@ -27,6 +27,9 @@ import androidx.compose.material.Card
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
@@ -72,7 +75,12 @@ fun StoresListScreenCompose(
     onFilterSelected: (UiStoreFilter) -> Unit,
     onFabClicked: () -> Unit,
 ) {
+    val storeListState = storeListSearchResultState.collectAsState()
     val listState = rememberLazyListState()
+    val showFab by remember {
+        derivedStateOf { storeListState.value.showFab() }
+    }
+
     StoresResultScreenCompose(
         currentSearchState = currentSearchState,
         currentFiltersState = currentFiltersState,
@@ -80,17 +88,18 @@ fun StoresListScreenCompose(
         onSearchPressed = onSearchPressed,
         onFilterSelected = onFilterSelected,
         floatingActionButton = {
-            FabMiddleScreenButton(
-                expanded = listState.isScrollingUp(),
-                label = stringResource(id = R.string.store_locator_change_view_mode_map),
-                icon = R.drawable.ic_map_mode
-            ) {
-                onFabClicked()
+            if (showFab) {
+                FabMiddleScreenButton(
+                    expanded = listState.isScrollingUp(),
+                    label = stringResource(id = R.string.store_locator_change_view_mode_map),
+                    icon = R.drawable.ic_map_mode
+                ) {
+                    onFabClicked()
+                }
             }
         }
     ) {
-
-        StoresResultBaseContentCompose(storeListSearchResultState, storesListActions) {
+        StoresResultBaseContentCompose(storeListState.value, storesListActions) {
 
             StoreLocatorResultListContentCompose(it.storesList, listState, storesListActions)
             LaunchedEffect(
@@ -105,28 +114,26 @@ fun StoresListScreenCompose(
 
 @Composable
 fun StoresResultBaseContentCompose(
-    storeListSearchResultState: StateFlow<StoresListUiState>,
+    storeListState: StoresListUiState,
     action: (StoresResultUiActions) -> Unit,
     content: @Composable (StoresListUiState) -> Unit,
 ) {
-    val storeListState = storeListSearchResultState.collectAsState()
-    val listRes = storeListState.value
     when {
-        listRes.error != null -> {
+        storeListState.error != null -> {
             EmptyState(
-                title = listRes.error.throwable.toCommonErrorStringRes(),
+                title = storeListState.error.throwable.toCommonErrorStringRes(),
                 desc = null,
                 primaryActionLabel = R.string.retry,
                 primaryAction = {
-                    action(StoresResultUiActions.RetryCall(listRes.error))
+                    action(StoresResultUiActions.RetryCall(storeListState.error))
                 }
             )
         }
-        listRes.isLoading -> {
+        storeListState.isLoading -> {
             Loader()
         }
-        listRes.storesList.isNotEmpty() -> {
-            content(listRes)
+        storeListState.storesList.isNotEmpty() -> {
+            content(storeListState)
         }
     }
 }

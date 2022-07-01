@@ -321,6 +321,23 @@
                     tools:text="Boursin Roulé de jambon fumé échalotte &amp; ciboulette" />
 
                 <TextView
+                    android:id="@+id/search_result_cell_brand"
+                    style="@style/AppTheme.TextAppearence.ProductCell.Brand"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/value_8dp"
+                    android:layout_marginEnd="@dimen/value_8dp"
+                    android:text="@{model.brand}"
+                    visible="@{model.brand !=null}"
+                    app:textColorRes="@{model.textColorRes}"
+                    app:layout_constraintEnd_toStartOf="@+id/add_product_to_list_button"
+                    app:layout_constraintStart_toEndOf="@id/search_result_cell_image"
+                    app:layout_constraintTop_toBottomOf="@id/search_result_cell_description"
+                    app:layout_constraintVertical_chainStyle="packed"
+                    app:transitionName="@{@string/shared_elt_description}"
+                    tools:text="Marque Produit" />
+
+                <TextView
                     android:id="@+id/search_result_cell_conditioning"
                     style="@style/AppTheme.TextAppearence.ProductCell.Description"
                     android:layout_width="0dp"
@@ -329,9 +346,9 @@
                     visible="@{!model.conditioning.toString().empty}"
                     android:text="@{model.conditioning}"
                     app:textColorRes="@{model.textColorRes}"
-                    app:layout_constraintEnd_toEndOf="@id/search_result_cell_description"
-                    app:layout_constraintStart_toStartOf="@id/search_result_cell_description"
-                    app:layout_constraintTop_toBottomOf="@id/search_result_cell_description"
+                    app:layout_constraintEnd_toEndOf="@id/search_result_cell_brand"
+                    app:layout_constraintStart_toStartOf="@id/search_result_cell_brand"
+                    app:layout_constraintTop_toBottomOf="@id/search_result_cell_brand"
                     app:transitionName="@{@string/shared_elt_conditioning}"
                     tools:text="La barquette de 100g" />
 

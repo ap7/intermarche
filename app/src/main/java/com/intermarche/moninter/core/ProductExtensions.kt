@@ -39,11 +39,11 @@ internal fun decorateLabel(label: String, brand: String?): CharSequence {
     return if (brand.isNullOrBlank()) {
         label
     } else {
-        "$brand - $label".toSpannable().apply {
+        "$label - $brand".toSpannable().apply {
             setSpan(
                 StyleSpan(Typeface.BOLD),
                 0,
-                brand.length + 2,
+                label.length + 2,
                 Spannable.SPAN_INCLUSIVE_EXCLUSIVE
             )
         }

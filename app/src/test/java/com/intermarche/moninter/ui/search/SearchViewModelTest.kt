@@ -288,7 +288,6 @@ class SearchViewModelTest {
     @Test
     fun should_format_search_results() {
         val product = productData.domain.product.copy(
-            brand = "labeyrie",
             label = "Saumon fumé BIO",
             initialPrice = 7.43,
             priceUnitLabel = "€/Kilo",
@@ -319,7 +318,7 @@ class SearchViewModelTest {
             .assertValueAt(0) { it.loading }
             .assertValueAt(1) {
                 it.asSuccess().data.products[0].run {
-                    description.toString() == "labeyrie - Saumon fumé BIO" &&
+                    description.toString() == "Saumon fumé BIO" &&
                         price.toString() == "7,43 €" &&
                         pricePerUnit == "7,43 €/Kilo"
                 }

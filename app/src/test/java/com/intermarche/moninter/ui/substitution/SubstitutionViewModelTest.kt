@@ -132,7 +132,7 @@ class SubstitutionViewModelTest {
         assertThat(
             (viewModel.viewModels[2] as SubstitutableProductViewModel).description.toString()
         ).isEqualTo(
-            "labeyrie - Saumon fumé BIO"
+            "Saumon fumé BIO"
         )
         assertThat(
             (viewModel.viewModels[2] as SubstitutableProductViewModel).price.toString()

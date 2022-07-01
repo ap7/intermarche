@@ -110,6 +110,7 @@
         tools:text="6x50cl" />
 
     <!-- Description -->
+
     <TextView
         android:id="@+id/cart_item_description"
         style="@style/AppTheme.TextAppearence.Cart.Item.Description"

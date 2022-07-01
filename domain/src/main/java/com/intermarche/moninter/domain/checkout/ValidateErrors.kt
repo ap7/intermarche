@@ -72,33 +72,3 @@ class ValidationBadRequestException(throwable: BadRequestException) : Exception(
     val errorCode: ValidationErrorCode = ValidationErrorCode.fromCode(throwable.code)
     val traceId: String? get() = (cause as? BadRequestException)?.traceId
 }
-
-open class ValidationOnlinePaymentNotRecommendedException(
-    throwable: ValidationBadRequestException,
-) : Exception(throwable) {
-
-    constructor(throwable: BadRequestException, errorMessage: String?) : this(
-        ValidationBadRequestException(
-            BadRequestException(
-                errorBody = throwable.errorBody,
-                throwable = throwable,
-                message = throwable.message ?: "",
-                code = errorMessage?.let { ErrorMapper.getErrorTextValues(it) }?.get(ROOT_CAUSE_KEY),
-                traceId = throwable.traceId
-            )
-        )
-    )
-
-    open val errorCode = ValidationErrorCode.ONLINE_PAYMENT_NOT_RECOMMENDED
-    val traceId: String? = throwable.traceId
-    companion object {
-        private const val ROOT_CAUSE_KEY = "cause"
-    }
-}
-
-class ValidationExceptionalPaymentRecommended(
-    throwable: BadRequestException,
-    errorMessage: String?
-) : ValidationOnlinePaymentNotRecommendedException(throwable, errorMessage) {
-    override val errorCode = ValidationErrorCode.EXCEPTIONAL_PAYMENT_RECOMMENDED
-}

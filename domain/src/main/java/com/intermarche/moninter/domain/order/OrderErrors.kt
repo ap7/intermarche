@@ -110,34 +110,11 @@ open class OrderBadRequestException(throwable: BadRequestException) : Exception(
     val traceId: String? get() = (cause as? BadRequestException)?.traceId
 }
 
-open class OrderOnlinePaymentNotRecommendedException(
-    throwable: OrderBadRequestException,
-) : Exception(throwable) {
-    constructor(throwable: BadRequestException, errorMessage: String?) : this(
-        OrderBadRequestException(
-            BadRequestException(
-                errorBody = throwable.errorBody,
-                throwable = throwable,
-                message = throwable.message ?: "",
-                code = errorMessage?.let { getErrorTextValues(it) }?.get(ROOT_CAUSE_KEY),
-                traceId = throwable.traceId
-            )
-        )
-    )
+open class OrderOnlinePaymentNotRecommendedException(throwable: BadRequestException) :
+    OrderBadRequestException(throwable)
 
-    open val errorCode = OrderErrorCode.ONLINE_PAYMENT_NOT_RECOMMENDED
-    val traceId: String? = throwable.traceId
-    companion object {
-        private const val ROOT_CAUSE_KEY = "cause"
-    }
-}
-
-class OrderExceptionalPaymentRecommended(
-    throwable: BadRequestException,
-    errorMessage: String?
-) : OrderOnlinePaymentNotRecommendedException(throwable, errorMessage) {
-    override val errorCode = OrderErrorCode.EXCEPTIONAL_PAYMENT_RECOMMENDED
-}
+class OrderExceptionalPaymentRecommended(throwable: BadRequestException) :
+    OrderBadRequestException(throwable)
 
 class MaxAmountExceededException(
     throwable: BadRequestException,

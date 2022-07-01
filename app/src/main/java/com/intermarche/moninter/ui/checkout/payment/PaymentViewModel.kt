@@ -35,8 +35,6 @@ import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
 import com.intermarche.moninter.domain.checkout.ValidationBadRequestException
 import com.intermarche.moninter.domain.checkout.ValidationErrorCode
-import com.intermarche.moninter.domain.checkout.ValidationExceptionalPaymentRecommended
-import com.intermarche.moninter.domain.checkout.ValidationOnlinePaymentNotRecommendedException
 import com.intermarche.moninter.domain.checkout.validateExceptionToSupportCode
 import com.intermarche.moninter.domain.incidents.IncidentsType.PEL
 import com.intermarche.moninter.domain.incidents.IncidentsUseCase
@@ -339,14 +337,14 @@ class PaymentViewModel(
                     showRetryPaymentElements(
                         throwable.traceId, throwable.errorCode.toSupportCode(), it
                     )
-                } ?: handleOrderError(throwable.cause)
+                } ?: handleOrderError(Exception("no fallback payment type"))
 
             is OrderOnlinePaymentNotRecommendedException ->
                 paymentMethodUseCase.fallbackPaymentOption?.let {
                     showRetryPaymentElements(
                         throwable.traceId, throwable.errorCode.toSupportCode(), it
                     )
-                } ?: handleOrderError(throwable.cause)
+                } ?: handleOrderError(Exception("no fallback payment type"))
 
             is OrderBadRequestException -> showError(
                 DialogUIState(
@@ -393,33 +391,34 @@ class PaymentViewModel(
         paymentAttemptDone = true
         paymentMethodViewModel.selectedPaymentType = paymentMethodUseCase.selectedPaymentType
 
-        when (throwable) {
-            is ValidationExceptionalPaymentRecommended ->
-                paymentMethodUseCase.exceptionalFallbackPaymentOption?.let {
-                    showRetryPaymentElements(
-                        throwable.traceId, throwable.errorCode.toSupportCode(), it
-                    )
-                } ?: handlePaymentError(throwable.cause)
+        if (throwable is ValidationBadRequestException) {
+            when (throwable.errorCode) {
+                ValidationErrorCode.EXCEPTIONAL_PAYMENT_RECOMMENDED ->
+                    paymentMethodUseCase.exceptionalFallbackPaymentOption?.let {
+                        showRetryPaymentElements(
+                            throwable.traceId, throwable.errorCode.toSupportCode(), it
+                        )
+                    } ?: handlePaymentError(Exception("no fallback payment type"))
+                ValidationErrorCode.ONLINE_PAYMENT_NOT_RECOMMENDED ->
+                    paymentMethodUseCase.fallbackPaymentOption?.let {
+                        showRetryPaymentElements(
+                            throwable.traceId, throwable.errorCode.toSupportCode(), it
+                        )
+                    } ?: handlePaymentError(Exception("no fallback payment type"))
 
-            is ValidationOnlinePaymentNotRecommendedException ->
-                paymentMethodUseCase.fallbackPaymentOption?.let {
-                    showRetryPaymentElements(
-                        throwable.traceId, throwable.errorCode.toSupportCode(), it
+                else -> showError(
+                    DialogUIState(
+                        title = throwable.errorCode.toTitle(),
+                        message = throwable.errorCode.toMessage(),
+                        primaryLabel = throwable.errorCode.toActionLabel(),
+                        primaryAction = throwable.errorCode.toAction(),
+                        supportCode = throwable.errorCode.toSupportCode(),
+                        traceId = throwable.traceId
                     )
-                } ?: handlePaymentError(throwable.cause)
-
-            is ValidationBadRequestException -> showError(
-                DialogUIState(
-                    title = throwable.errorCode.toTitle(),
-                    message = throwable.errorCode.toMessage(),
-                    primaryLabel = throwable.errorCode.toActionLabel(),
-                    primaryAction = throwable.errorCode.toAction(),
-                    supportCode = throwable.errorCode.toSupportCode(),
-                    traceId = throwable.traceId
                 )
-            )
-
-            else -> showError(
+            }
+        } else {
+            showError(
                 DialogUIState(
                     title = R.string.payment_error_payment_refused_title,
                     message = R.string.payment_error_payment_refused_message,
@@ -433,47 +432,41 @@ class PaymentViewModel(
     }
 
     fun handlePayboxPaymentError(status: CBPaymentStatus?) {
-        paymentMethodUseCase.fallbackPaymentOption?.let {
-            showRetryPaymentElements(null, null, it)
-        } ?: paymentMethodUseCase.exceptionalFallbackPaymentOption?.let {
-            showRetryPaymentElements(null, null, it)
-        } ?: run {
-            val title = when (status) {
-                CBPaymentStatus.FAIL_SECURITY,
-                CBPaymentStatus.FAIL ->
-                    R.string.payment_error_payment_refused_check_card_title
+        val title = when (status) {
+            CBPaymentStatus.FAIL_SECURITY,
+            CBPaymentStatus.FAIL ->
+                R.string.payment_error_payment_refused_check_card_title
 
-                CBPaymentStatus.TIMEOUT ->
-                    R.string.payment_error_session_expired_title
+            CBPaymentStatus.TIMEOUT ->
+                R.string.payment_error_session_expired_title
 
-                // CBPaymentStatus.ERROR ->
-                else ->
-                    R.string.payment_error_payment_refused_title
-            }
-            val message = when (status) {
-                CBPaymentStatus.FAIL_SECURITY,
-                CBPaymentStatus.FAIL ->
-                    R.string.payment_error_payment_refused_check_card_message
-
-                CBPaymentStatus.TIMEOUT ->
-                    R.string.payment_error_session_expired_message
-
-                // CBPaymentStatus.ERROR ->
-                else ->
-                    R.string.payment_error_payment_refused_message
-            }
-
-            showError(
-                DialogUIState(
-                    title = title,
-                    message = message,
-                    primaryLabel = R.string.retry,
-                    primaryAction = ::dismissError,
-                    traceId = null,
-                    supportCode = null
-                )
-            )
+            // CBPaymentStatus.ERROR ->
+            else ->
+                R.string.payment_error_payment_refused_title
         }
+        val message = when (status) {
+            CBPaymentStatus.FAIL_SECURITY,
+            CBPaymentStatus.FAIL ->
+                R.string.payment_error_payment_refused_check_card_message
+
+            CBPaymentStatus.TIMEOUT ->
+                R.string.payment_error_session_expired_message
+
+            // CBPaymentStatus.ERROR ->
+            else ->
+                R.string.payment_error_payment_refused_message
+        }
+
+        showError(
+            DialogUIState(
+                title = title,
+                message = message,
+                primaryLabel = R.string.retry,
+                primaryAction = ::dismissError,
+                traceId = null,
+                supportCode = null
+            )
+        )
     }
 
     private fun showRetryPaymentElements(

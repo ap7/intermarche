@@ -68,11 +68,9 @@ class OrderErrorMapper : ErrorMapper {
         errorMessage: String?,
         throwable: BadRequestException
     ): Throwable = when (errorCode) {
-        "ONLINE_PAYMENT_NOT_RECOMMENDED" ->
-            OrderOnlinePaymentNotRecommendedException(throwable, errorMessage)
+        "ONLINE_PAYMENT_NOT_RECOMMENDED" -> OrderOnlinePaymentNotRecommendedException(throwable)
 
-        "EXCEPTIONAL_PAYMENT_RECOMMENDED" ->
-            OrderExceptionalPaymentRecommended(throwable, errorMessage)
+        "EXCEPTIONAL_PAYMENT_RECOMMENDED" -> OrderExceptionalPaymentRecommended(throwable)
 
         "MAX_VOLUME_EXCEEDED" -> MaxVolumeExceededException.create(throwable, errorMessage)
 

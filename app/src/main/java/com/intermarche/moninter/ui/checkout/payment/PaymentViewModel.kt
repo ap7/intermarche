@@ -7,6 +7,7 @@ import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.ApiException
@@ -22,8 +23,6 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.GetCheckoutStockChangedUseCase
-import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
-import com.intermarche.moninter.domain.checkout.OnlineOrderResponse
 import com.intermarche.moninter.domain.checkout.OrderData
 import com.intermarche.moninter.domain.checkout.OrderRecapUseCase
 import com.intermarche.moninter.domain.checkout.OrderResponse
@@ -50,7 +49,6 @@ import com.intermarche.moninter.domain.order.OrderBadRequestException
 import com.intermarche.moninter.domain.order.OrderErrorCode
 import com.intermarche.moninter.domain.order.OrderExceptionalPaymentRecommended
 import com.intermarche.moninter.domain.order.OrderOnlinePaymentNotRecommendedException
-import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.StockChangedProductsCheckout
 import com.intermarche.moninter.domain.order.UnavailableProductException
 import com.intermarche.moninter.domain.order.orderExceptionToSupportCode
@@ -63,7 +61,6 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.event.LiveEvent
-import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.checkout.orderrecap.OrderRecapAddressesViewHolder
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity.Companion.PAYLINE_TOKEN_PARAMETER_NAME
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
@@ -76,10 +73,13 @@ import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.toLiveData
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.security.InvalidParameterException
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 
 @Suppress("LongParameterList")
@@ -90,7 +90,6 @@ class PaymentViewModel(
     val totalCommandUseCase: TotalCommandUseCase,
     private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
     private val paymentUseCase: PaymentUseCase,
-    private val getOrderValidationUseCase: GetOrderValidationUseCase,
     private val resources: AndroidResources,
     val formValidator: FormValidator = FormValidator(),
     private val getCheckoutStockChangedUseCase: GetCheckoutStockChangedUseCase,
@@ -99,7 +98,8 @@ class PaymentViewModel(
     private val recapUseCase: RecapUseCase,
     val orderRecapUseCase: OrderRecapUseCase,
     private val shoppingCart: ShoppingCart,
-    private val incidentsUseCase: IncidentsUseCase
+    private val incidentsUseCase: IncidentsUseCase,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel(), LifecycleObserver {
     data class PaymentUIState(
         val error: DialogUIState? = null,
@@ -297,45 +297,36 @@ class PaymentViewModel(
         }
         singleEvent.pushEvent(SingleEvent.TagPlaceOrder)
 
-        val observable = if (paymentMethodUseCase.isOnlinePayment) {
-            paymentUseCase.placeOrderOnline(isRetry = paymentAttemptDone)
-        } else {
-            paymentUseCase.placeOrderOffline(isFallback = isFallback)
-        }
-
-        compositeDisposable += observable
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .doFinally { isLoading.value = false }
-            .subscribe({
-                if (paymentMethodUseCase.isOnlinePayment) {
-                    val url = when (it) {
-                        is OnlineOrderResponse -> it.url
-                        else -> throw(InvalidParameterException("No redirection url"))
-                    }
+        viewModelScope.launch(backgroundDispatcher) {
+            val res = if (paymentMethodUseCase.isOnlinePayment) {
+                paymentUseCase.placeOrderOnline(isRetry = paymentAttemptDone).onSuccess { url ->
                     paymentRedirectionUrl = url
-                    singleEvent.pushEvent(
-                        if (url.contains(PAYLINE_TOKEN_PARAMETER_NAME))
-                            SingleEvent.GotoPaylineWebview(
-                                url,
-                                isCashbackUsed(),
-                                paymentAttemptDone
-                            )
-                        else SingleEvent.GotoPayboxWebview(url, isCashbackUsed())
-                    )
-                } else {
-                    singleEvent.pushEvent(SingleEvent.GotoOrderRecap)
+                    withContext(Dispatchers.Main) {
+                        singleEvent.pushEvent(
+                            if (url.contains(PAYLINE_TOKEN_PARAMETER_NAME))
+                                SingleEvent.GotoPaylineWebview(
+                                    url,
+                                    isCashbackUsed(),
+                                    paymentAttemptDone
+                                )
+                            else SingleEvent.GotoPayboxWebview(url, isCashbackUsed())
+                        )
+                    }
                 }
-                // Tags
-                if (!paymentMethodUseCase.isOnlinePayment) {
-                    tagOrderSuccess()
-                }
-            }, {
-                handleOrderError(it)
-                if (!paymentMethodUseCase.isOnlinePayment) {
-                    tagOrderFailure(it)
-                }
-            })
+            } else {
+                paymentUseCase.placeOrderOffline(isFallback = isFallback)
+                    .onSuccess {
+                        withContext(Dispatchers.Main) {
+                            tagOrderSuccess()
+                            singleEvent.pushEvent(SingleEvent.GotoOrderRecap)
+                        }
+                    }.onFailure { withContext(Dispatchers.Main) { tagOrderFailure(it) } }
+            }
+
+            res.onFailure { withContext(Dispatchers.Main) { handleOrderError(it) } }
+
+            isLoading.postValue(false)
+        }
     }
 
     private fun handleOrderError(throwable: Throwable?) {
@@ -518,15 +509,15 @@ class PaymentViewModel(
     }
 
     // Paybox case.
-    fun onPayboxPaymentDone(orderId: String?) {
+    fun onPayboxPaymentDone(orderId: String?) = viewModelScope.launch(backgroundDispatcher) {
         if (orderId == null) {
-            return
+            return@launch
         }
 
-        val orderRecap = OrderData(
+        val orderRecap = OrderResponse(
             id = orderId,
             amount = totalCommandUseCase.totalPayableValue,
-            paymentType = OrderPlaced.PaymentOption.Type.ONLINE.name,
+            paymentType = ONLINE,
             // only one ITM order in this case.
             orders = listOf(
                 OrderResponse.Order(
@@ -557,21 +548,10 @@ class PaymentViewModel(
             )
         )
 
-        compositeDisposable += getOrderValidationUseCase.orderWasPaid(orderRecap, orderId)
-            .subscribeOn(ItmSchedulers.computation())
-            .observeOn(ItmSchedulers.mainThread())
-            .doOnError(Timber::e)
-            .subscribe({
-                onlinePaymentDone()
-            }, {
-                isOnlinePaymentRequested = false
-                Timber.e(it)
-                CrashlyticsExceptionReporter.reportNotFatalException(
-                    it,
-                    "${this::class.java.simpleName}.orderWasPaid()"
-                )
-                tagOrderFailure(it)
-            })
+        paymentUseCase.orderWasPaid(orderRecap)
+        withContext(Dispatchers.Main) {
+            onlinePaymentDone()
+        }
     }
 
     fun onlinePaymentDone() {
@@ -864,6 +844,7 @@ private fun DeliveryMethod.PaymentOption.Method.toLabel() = getStringI18N(
     }
 )
 
+@Suppress("LongParameterList")
 class PaymentViewModelFactory(
     private val userProfile: UserProfile,
     private val itmReductionsUseCase: UseItmReductionsUseCase,
@@ -871,7 +852,6 @@ class PaymentViewModelFactory(
     private val totalCommandUseCase: TotalCommandUseCase,
     private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
     private val paymentUseCase: PaymentUseCase,
-    private val getOrderValidationUseCase: GetOrderValidationUseCase,
     private val getCheckoutStockChangedUseCase: GetCheckoutStockChangedUseCase,
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
     private val shoppingCartSummary: ShoppingCartSummary,
@@ -888,7 +868,6 @@ class PaymentViewModelFactory(
         totalCommandUseCase,
         checkoutAddressesUseCase,
         paymentUseCase,
-        getOrderValidationUseCase,
         resources,
         getCheckoutStockChangedUseCase = getCheckoutStockChangedUseCase,
         chooseDeliveryUseCase = chooseDeliveryUseCase,

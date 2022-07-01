@@ -7,9 +7,13 @@ import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.Sh
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.store.delivery.DeliveryType
 
-data class OrderResponseJson(
+data class OnlineOrderResponseJson(
     @SerializedName("paymentType") val paymentType: String,
-    // --------> payment offline
+    @SerializedName("url") val url: String?
+)
+
+data class OfflineOrderResponseJson(
+    @SerializedName("paymentType") val paymentType: String,
     @SerializedName("id") val id: String?,
     @SerializedName("amount") val amount: Double?,
     @SerializedName("smsInfos") val smsInfos: SmsInfosJson?,
@@ -17,9 +21,6 @@ data class OrderResponseJson(
     @SerializedName("shippingAddress") val shippingAddress: UserAddressJson?,
     @SerializedName("billingAddress") val billingAddress: UserAddressJson?,
     @SerializedName("orders") val orders: List<OrderJson>?,
-    // <--------
-    @SerializedName("url") val url: String?
-    // --------> payment online
 ) {
 
     data class OrderJson(
@@ -93,5 +94,5 @@ data class OrderValidationJson(
     @SerializedName("valuations") val valuations: ValorizationJson?,
     @SerializedName("shippingAddress") val shippingAddress: UserAddressJson?,
     @SerializedName("billingAddress") val billingAddress: UserAddressJson?,
-    @SerializedName("orders") val orders: List<OrderResponseJson.OrderJson>?
+    @SerializedName("orders") val orders: List<OfflineOrderResponseJson.OrderJson>?
 )

@@ -8,13 +8,13 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Valorization
 import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class SmsInfos(val optin: Boolean, val phoneNumber: String?) : Parcelable
 
 data class OrderResponse(
-    // --------> payment offline
     val amount: Double?,
     val billingAddress: BillingAddress?,
     val id: String?,
@@ -22,19 +22,8 @@ data class OrderResponse(
     val shippingAddress: UserAddress?,
     val smsInfos: SmsInfos?,
     val valuations: Valorization?,
-    // <--------
-    val url: String?,
-    val paymentType: String
-    // --------> payment online
+    val paymentType: DeliveryMethod.PaymentOption.Type
 ) {
-    fun isValidOnline(): Boolean {
-        return url != null
-    }
-
-    fun isValidOffline(): Boolean {
-        return url == null && id != null
-    }
-
     @Parcelize
     data class Order(
         val amount: Double?,

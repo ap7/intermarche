@@ -6,9 +6,9 @@ import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
-import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.domain.checkout.PaymentUseCase
 import com.intermarche.moninter.system.CART_PATH
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.ui.checkout.payment.PaymentValidationViewModel.SingleEvent.BackToCart
@@ -16,10 +16,14 @@ import com.intermarche.moninter.ui.checkout.payment.PaymentValidationViewModel.S
 import com.intermarche.moninter.ui.checkout.payment.PaymentValidationViewModel.SingleEvent.FinishSuccess
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
-class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrderValidationUseCase) :
-    ViewModel() {
-
+class PaymentValidationViewModel(
+    private val paymentUseCase: PaymentUseCase,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+) : ViewModel() {
     companion object {
         private const val PAYMENT_VALIDATION = "/paiement/validation"
     }
@@ -54,18 +58,23 @@ class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrder
         }
     }
 
-    private fun validatePayment(token: String) {
+    private fun validatePayment(token: String) = viewModelScope.launch {
         isLoading.set(true)
-        disposable += getOrderValidationUseCase.validateOrder(token, isRetry)
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe({
-                singleEvent.pushEvent(FinishSuccess)
-                isLoading.set(false)
-            }, {
-                singleEvent.pushEvent(FinishError(it))
-                isLoading.set(false)
-            })
+
+        launch(backgroundDispatcher) {
+            paymentUseCase.validateOrder(token, isRetry)
+                .onSuccess {
+                    launch(Dispatchers.Main) {
+                        singleEvent.pushEvent(FinishSuccess)
+                        isLoading.set(false)
+                    }
+                }.onFailure {
+                    launch(Dispatchers.Main) {
+                        singleEvent.pushEvent(FinishError(it))
+                        isLoading.set(false)
+                    }
+                }
+        }
     }
 
     override fun onCleared() {
@@ -77,9 +86,9 @@ class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrder
 class MissingTokenException() : Exception()
 
 class PaymentValidationViewModelFactory(
-    private val getOrderValidationUseCase: GetOrderValidationUseCase
+    private val paymentUseCase: PaymentUseCase
 ) : Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return PaymentValidationViewModel(getOrderValidationUseCase) as T
+        return PaymentValidationViewModel(paymentUseCase) as T
     }
 }

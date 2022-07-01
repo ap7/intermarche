@@ -11,7 +11,6 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
-import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
 import com.intermarche.moninter.domain.checkout.PaymentMethodUseCase
 import com.intermarche.moninter.domain.checkout.PaymentUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
@@ -39,6 +38,7 @@ import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import io.reactivex.Single
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -61,6 +61,8 @@ class PaymentViewModelTest {
     @JvmField
     var instantTaskExecutorRule = InstantTaskExecutorRule()
 
+    private val testDispatcher = UnconfinedTestDispatcher()
+
     @ExperimentalCoroutinesApi
     @get:Rule
     var coroutinesTestRule = CoroutinesTestRule()
@@ -82,9 +84,6 @@ class PaymentViewModelTest {
 
     @Mock
     private lateinit var paymentUseCase: PaymentUseCase
-
-    @Mock
-    private lateinit var getOrderValidationUseCase: GetOrderValidationUseCase
 
     @Mock
     lateinit var sharedPreferences: SharedPreferences
@@ -123,8 +122,12 @@ class PaymentViewModelTest {
         given(itmReductionsUseCase.getVouchersAvailableAmount()).willReturn(Single.just(0.0))
 
         viewModel = PaymentViewModel(
-            userProfile, itmReductionsUseCase, paymentMethodUseCase = paymentMethodUseCase,
-            totalCommandUseCase = totalCommandUseCase, checkoutAddressesUseCase = checkoutAddressesUseCase, paymentUseCase = paymentUseCase, getOrderValidationUseCase = getOrderValidationUseCase,
+            userProfile,
+            itmReductionsUseCase,
+            paymentMethodUseCase = paymentMethodUseCase,
+            totalCommandUseCase = totalCommandUseCase,
+            checkoutAddressesUseCase = checkoutAddressesUseCase,
+            paymentUseCase = paymentUseCase,
             resources = AndroidResources(RuntimeEnvironment.application),
             getCheckoutStockChangedUseCase = mock(), formValidator = validator,
             chooseDeliveryUseCase = mock(),
@@ -132,7 +135,8 @@ class PaymentViewModelTest {
             recapUseCase = mock(),
             orderRecapUseCase = mock(),
             shoppingCart = mock(),
-            incidentsUseCase = incidentsUseCase
+            incidentsUseCase = incidentsUseCase,
+            backgroundDispatcher = testDispatcher
         )
     }
 
@@ -220,11 +224,11 @@ class PaymentViewModelTest {
     }
 
     @Test
-    fun should_propose_par_when_drive_and_error_online_not_recommended_on_order() = runTest {
+    fun should_propose_par_when_drive_and_error_online_not_recommended_on_order() = runTest(testDispatcher) {
         // Given
         given(paymentMethodUseCase.fallbackPaymentOption).willReturn(Data.paymentOption)
         given(paymentUseCase.placeOrderOnline(any())).willReturn(
-            Single.error(
+            Result.failure(
                 OrderOnlinePaymentNotRecommendedException(
                     OrderBadRequestException(
                         BadRequestException(
@@ -250,15 +254,16 @@ class PaymentViewModelTest {
         // Then
         val error = viewModel.state.value.errorPaymentFallback
         assertNotNull(error)
+        println(error)
         assertEquals("abcd123", error?.traceId)
     }
 
     @Test
-    fun should_not_propose_par_when_no_fallback_and_error_online_not_recommended_on_order() {
+    fun should_not_propose_par_when_no_fallback_and_error_online_not_recommended_on_order() = runTest(testDispatcher) {
         // Given
         given(paymentMethodUseCase.fallbackPaymentOption).willReturn(null)
         given(paymentUseCase.placeOrderOnline(any())).willReturn(
-            Single.error(
+            Result.failure(
                 OrderOnlinePaymentNotRecommendedException(
                     OrderBadRequestException(
                         BadRequestException(
@@ -293,12 +298,12 @@ class PaymentViewModelTest {
 
     @Test
     fun should_propose_exceptional_par_when_drive_and_error_exceptional_recommended_on_order() =
-        runTest {
+        runTest(testDispatcher) {
             // Given
             given(paymentMethodUseCase.exceptionalFallbackPaymentOption)
                 .willReturn(Data.paymentOption)
             given(paymentUseCase.placeOrderOnline(any())).willReturn(
-                Single.error(
+                Result.failure(
                     OrderExceptionalPaymentRecommended(
                         BadRequestException(
                             errorBody = "",

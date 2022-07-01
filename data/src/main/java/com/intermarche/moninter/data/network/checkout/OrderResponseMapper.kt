@@ -5,56 +5,55 @@ import com.intermarche.moninter.data.network.account.management.toBillingAddress
 import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.ShoppingCartJson.CartSellerJson
 import com.intermarche.moninter.data.network.cart.shippingTypeToEnum
 import com.intermarche.moninter.data.network.cart.toDomain
-import com.intermarche.moninter.data.network.checkout.OrderResponseJson.OrderJson
-import com.intermarche.moninter.data.network.checkout.OrderResponseJson.OrderStatusJson
-import com.intermarche.moninter.data.network.checkout.OrderResponseJson.OrderStatusJson.CANCELED
-import com.intermarche.moninter.data.network.checkout.OrderResponseJson.OrderStatusJson.CONTACT_STORE
-import com.intermarche.moninter.data.network.checkout.OrderResponseJson.OrderStatusJson.DELIVERED
-import com.intermarche.moninter.data.network.checkout.OrderResponseJson.OrderStatusJson.DELIVERY_IN_PROGRESS
-import com.intermarche.moninter.data.network.checkout.OrderResponseJson.OrderStatusJson.INITIALIZED
-import com.intermarche.moninter.data.network.checkout.OrderResponseJson.OrderStatusJson.PENDING
-import com.intermarche.moninter.data.network.checkout.OrderResponseJson.OrderStatusJson.PREPARATION_IN_PROGRESS
-import com.intermarche.moninter.data.network.checkout.OrderResponseJson.OrderStatusJson.PREPARED
-import com.intermarche.moninter.data.network.checkout.OrderResponseJson.OrderStatusJson.REFUSED
-import com.intermarche.moninter.data.network.checkout.OrderResponseJson.OrderStatusJson.SENT_BO
-import com.intermarche.moninter.data.network.checkout.OrderResponseJson.OrderStatusJson.SENT_BO_FAILED
-import com.intermarche.moninter.data.network.checkout.OrderResponseJson.OrderStatusJson.SENT_BO_TIMEOUT
-import com.intermarche.moninter.data.network.checkout.OrderResponseJson.OrderStatusJson.VALIDATED
+import com.intermarche.moninter.data.network.checkout.OfflineOrderResponseJson.OrderJson
+import com.intermarche.moninter.data.network.checkout.OfflineOrderResponseJson.OrderStatusJson
+import com.intermarche.moninter.data.network.checkout.OfflineOrderResponseJson.OrderStatusJson.CANCELED
+import com.intermarche.moninter.data.network.checkout.OfflineOrderResponseJson.OrderStatusJson.CONTACT_STORE
+import com.intermarche.moninter.data.network.checkout.OfflineOrderResponseJson.OrderStatusJson.DELIVERED
+import com.intermarche.moninter.data.network.checkout.OfflineOrderResponseJson.OrderStatusJson.DELIVERY_IN_PROGRESS
+import com.intermarche.moninter.data.network.checkout.OfflineOrderResponseJson.OrderStatusJson.INITIALIZED
+import com.intermarche.moninter.data.network.checkout.OfflineOrderResponseJson.OrderStatusJson.PENDING
+import com.intermarche.moninter.data.network.checkout.OfflineOrderResponseJson.OrderStatusJson.PREPARATION_IN_PROGRESS
+import com.intermarche.moninter.data.network.checkout.OfflineOrderResponseJson.OrderStatusJson.PREPARED
+import com.intermarche.moninter.data.network.checkout.OfflineOrderResponseJson.OrderStatusJson.REFUSED
+import com.intermarche.moninter.data.network.checkout.OfflineOrderResponseJson.OrderStatusJson.SENT_BO
+import com.intermarche.moninter.data.network.checkout.OfflineOrderResponseJson.OrderStatusJson.SENT_BO_FAILED
+import com.intermarche.moninter.data.network.checkout.OfflineOrderResponseJson.OrderStatusJson.SENT_BO_TIMEOUT
+import com.intermarche.moninter.data.network.checkout.OfflineOrderResponseJson.OrderStatusJson.VALIDATED
+import com.intermarche.moninter.data.network.store.delivery.toPaymentType
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package.ShippingType
-import com.intermarche.moninter.domain.checkout.OrderData
 import com.intermarche.moninter.domain.checkout.OrderResponse
 import com.intermarche.moninter.domain.checkout.OrderResponse.Order
 import com.intermarche.moninter.domain.checkout.OrderResponse.OrderStatus
 import com.intermarche.moninter.domain.checkout.SmsInfos
-import com.intermarche.moninter.domain.order.OrderPlaced
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 
-fun OrderResponseJson.toOrderResponse(countries: List<Country>): OrderResponse {
+fun OfflineOrderResponseJson.toOrderResponse(countries: List<Country>): OrderResponse {
     return OrderResponse(
-        amount,
-        billingAddress?.toBillingAddress(countries.associateBy { it.code }),
-        id,
-        orders?.map { it.toOrder() },
-        shippingAddress?.asUserAddress(countries.associateBy { it.code }),
-        smsInfos?.toSmsInfo(),
-        valuations?.toDomain(),
-        url,
-        paymentType
+        amount = amount,
+        billingAddress = billingAddress?.toBillingAddress(countries.associateBy { it.code }),
+        id = id,
+        orders = orders?.map { it.toOrder() },
+        shippingAddress = shippingAddress?.asUserAddress(countries.associateBy { it.code }),
+        smsInfos = smsInfos?.toSmsInfo(),
+        valuations = valuations?.toDomain(),
+        paymentType = paymentType.toPaymentType()
     )
 }
 
-fun OrderValidationJson.toOrderRecap(countries: List<Country>): OrderData {
-    return OrderData(
-        amount,
-        billingAddress?.toBillingAddress(countries.associateBy { it.code }),
-        id,
-        orders?.map { it.toOrder() },
-        shippingAddress?.asUserAddress(countries.associateBy { it.code }),
-        smsInfos?.toSmsInfo(),
-        valuations?.toDomain(),
-        OrderPlaced.PaymentOption.Type.ONLINE.name
+fun OrderValidationJson.toOrderResponse(countries: List<Country>): OrderResponse {
+    return OrderResponse(
+        amount = amount,
+        billingAddress = billingAddress?.toBillingAddress(countries.associateBy { it.code }),
+        id = id,
+        orders = orders?.map { it.toOrder() },
+        shippingAddress = shippingAddress?.asUserAddress(countries.associateBy { it.code }),
+        smsInfos = smsInfos?.toSmsInfo(),
+        valuations = valuations?.toDomain(),
+        paymentType = DeliveryMethod.PaymentOption.Type.ONLINE
     )
 }
 

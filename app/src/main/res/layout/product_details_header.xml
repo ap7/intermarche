@@ -261,7 +261,7 @@
             android:layout_marginHorizontal="@dimen/value_16dp"
             android:layout_marginTop="@dimen/value_16dp"
             android:text="@{model.brand}"
-            android:transitionName="@string/shared_elt_description"
+            android:transitionName="@string/shared_elt_brand"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/no_alimentary_legal_mention_container"

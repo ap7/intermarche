@@ -84,10 +84,10 @@ internal fun ProductsSearchResponseJson.toProductList(
             ?.maxByOrNull { it.productCount!! }?.categoryId
     )
 
-fun ProductSearchFilterJson.resolveFilterType(): FilterType? {
-    val categoryName: String? = category?.categoryName
+fun ProductSearchFilterJson.resolveFilterType(parentLabel: String): FilterType? {
+    val categoryName: String = category?.categoryName ?: parentLabel
     val categoryId: Int? = category?.categoryId
-    return if (categoryId != null && categoryName != null) {
+    return if (categoryId != null) {
         FilterType.CustomType(categoryName, type, categoryId)
     } else {
         return type.toFilterType()
@@ -95,6 +95,6 @@ fun ProductSearchFilterJson.resolveFilterType(): FilterType? {
 }
 
 fun ProductSearchFilterJson.toFilter(): Query.Filter? {
-    val type = resolveFilterType()
+    val type = resolveFilterType(this.name)
     return if (type != null) Query.Filter(id.toString(), type, name, productCount) else null
 }

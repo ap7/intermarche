@@ -1,9 +1,11 @@
 package com.intermarche.moninter.ui.shared.views.product.filter
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.product.FiltrableProductListUseCase
@@ -18,15 +20,20 @@ import com.intermarche.moninter.ui.productList.BaseViewModelProductList
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class FiltersViewModel(
     private val parentViewModel: FiltrableProductListUseCase,
-    private val modeFilter: Mode
+    private val modeFilter: Mode,
+    private val backgroundDispatech: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
     private var expandedGroups = mutableMapOf<FilterType?, Boolean>()
 
     companion object {
         const val FRANCE_ORIGIN_FILTER_ID = "513"
+        const val LOCAL_PRODUCER_FILTER_ID = 34
     }
 
     sealed class Action {
@@ -37,6 +44,7 @@ class FiltersViewModel(
         data class ToggleFilter(val item: ChipsModel) : Action()
         data class ExpandGroup(val group: ChipsGroupModel) : Action()
         object Retry : Action()
+        data class FilterInfoAction(val filterInfo: FilterInfoViewModel) : Action()
     }
 
     sealed class State(
@@ -60,6 +68,7 @@ class FiltersViewModel(
     sealed class SingleEvent {
         object Close : SingleEvent()
         object TagSendFilterButtonPressed : SingleEvent()
+        data class FilterInfoEvent(val filterInfo: FilterInfoViewModel) : SingleEvent()
     }
 
     private val _state = MutableLiveData<State>(State.Init)
@@ -105,8 +114,11 @@ class FiltersViewModel(
                     }
                     is Action.ExpandGroup -> {
                         toggleExpanded(userAction.group)
-                        _state.value =
-                            currentState.copy(filters = buildFilters(parentViewModel.filters))
+                        viewModelScope.launch(backgroundDispatech) {
+                            _state.postValue(
+                                currentState.copy(filters = buildFilters(parentViewModel.filters))
+                            )
+                        }
                     }
 
                     is Action.ClearFilters -> {
@@ -121,6 +133,9 @@ class FiltersViewModel(
                     is Action.ShowProducts -> {
                         singleEvent.pushEvent(SingleEvent.TagSendFilterButtonPressed)
                         singleEvent.pushEvent(SingleEvent.Close)
+                    }
+                    is Action.FilterInfoAction -> {
+                        singleEvent.pushEvent(SingleEvent.FilterInfoEvent(userAction.filterInfo))
                     }
 
                     else -> {
@@ -186,6 +201,21 @@ class FiltersViewModel(
         } else null
     }
 
+    private fun buildLocalProducerFilter(filters: List<Query.Filter>): FilterSwitchViewModel? {
+        return filters.firstOrNull()?.let {
+            FilterSwitchViewModel(
+                filter = it,
+                state = it.state,
+                label = getStringI18N(R.string.productsfilters_local_producer),
+                filterInfo = FilterInfoViewModel(
+                    ctaTitle = R.string.productsfilters_local_producer_cta,
+                    titleInfo = R.string.productsfilters_local_producer_title_info,
+                    descriptionText = R.string.productsfilters_local_producer_desription_info
+                )
+            )
+        }
+    }
+
     @Suppress("LongMethod")
     private fun buildFilters(filters: List<Query.Filter>): List<BaseFilterSortListItem> {
         val mutableListFilterGroupViewModel = mutableListOf<BaseFilterSortListItem>()
@@ -215,37 +245,42 @@ class FiltersViewModel(
                 it.id == FRANCE_ORIGIN_FILTER_ID
             } else filters
         val filtersGroup = filtersWithoutOriginFrance.groupBy { it.type }
-            .map { entry ->
-                val filtersModels = entry.value.map { filter ->
-                    FilterChipsModel(
-                        filter,
-                        if (filter.state == Query.FilterState.DISABLED) filter.name
-                        else {
-                            val filterProductCount = filter.productCount
-                            if (filterProductCount != null) getStringI18N(
-                                R.string.productsfilters_filter_label,
-                                filter.name,
-                                filterProductCount
-                            ) else filter.name
-                        },
-                        // override state of filter in case of enabled only
-                        state = when (filter.state) {
-                            Query.FilterState.ENABLED -> {
-                                if (filter in parentViewModel.userSelectedFilters)
-                                    Query.FilterState.SELECTED
-                                else filter.state
+            .mapNotNull { entry ->
+                val entryKey = entry.key
+                if (entryKey.isLocalProducer()) {
+                    buildLocalProducerFilter(entry.value)
+                } else {
+                    val filtersModels = entry.value.map { filter ->
+                        FilterChipsModel(
+                            filter,
+                            if (filter.state == Query.FilterState.DISABLED) filter.name
+                            else {
+                                val filterProductCount = filter.productCount
+                                if (filterProductCount != null) getStringI18N(
+                                    R.string.productsfilters_filter_label,
+                                    filter.name,
+                                    filterProductCount
+                                ) else filter.name
+                            },
+                            // override state of filter in case of enabled only
+                            state = when (filter.state) {
+                                Query.FilterState.ENABLED -> {
+                                    if (filter in parentViewModel.userSelectedFilters)
+                                        Query.FilterState.SELECTED
+                                    else filter.state
+                                }
+                                else -> filter.state
                             }
-                            else -> filter.state
-                        }
-                    )
-                }.sortedBy { filterViewModel -> filterViewModel.state.order }
+                        )
+                    }.sortedBy { filterViewModel -> filterViewModel.state.order }
 
-                ChipsGroupModel(
-                    label = entry.key.toName(modeFilter),
-                    expanded = expandedGroups[entry.key] ?: false,
-                    filters = filtersModels,
-                    type = entry.key
-                )
+                    ChipsGroupModel(
+                        label = entry.key.toName(modeFilter),
+                        expanded = expandedGroups[entry.key] ?: false,
+                        filters = filtersModels,
+                        type = entry.key
+                    )
+                }
             }
         mutableListFilterGroupViewModel.addAll(filtersGroup)
         if (originFranceFilter != null) {
@@ -277,6 +312,12 @@ class FiltersViewModel(
     }
 }
 
+fun FilterType.isLocalProducer(): Boolean {
+    return this is FilterType.CustomType &&
+        this.id == FiltersViewModel.LOCAL_PRODUCER_FILTER_ID &&
+        this.parentType == 2
+}
+
 class FiltersViewModelFactory(
     private val filtrableProductListUseCase: FiltrableProductListUseCase,
     private val mode: Mode
@@ -304,8 +345,15 @@ sealed class FilterTypeDisplay(
 data class FilterSwitchViewModel(
     override val filter: Query.Filter,
     override val label: String,
-    override val state: Query.FilterState = filter.state
+    override val state: Query.FilterState = filter.state,
+    val filterInfo: FilterInfoViewModel? = null
 ) : BaseFilterSortListItem, FilterTypeDisplay(label = label, state = state, filter = filter)
+
+data class FilterInfoViewModel(
+    @StringRes val ctaTitle: Int,
+    @StringRes val titleInfo: Int,
+    @StringRes val descriptionText: Int
+)
 
 data class OptinFilterViewModel(
     val label: String,

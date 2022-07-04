@@ -12,6 +12,7 @@ import androidx.fragment.app.viewModels
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
@@ -64,6 +65,16 @@ class FiltersFragment(
                 FiltersViewModel.SingleEvent.Close -> dismiss()
                 FiltersViewModel.SingleEvent.TagSendFilterButtonPressed ->
                     tagManager.sendFilterButtonPressed()
+                is FiltersViewModel.SingleEvent.FilterInfoEvent -> {
+                    activity?.apply {
+                        showAlertDialog {
+                            setTitle(it.filterInfo.titleInfo)
+                            setMessage(it.filterInfo.descriptionText)
+                            setPositiveButton(R.string.close_dialog) { _, _ ->
+                            }
+                        }
+                    }
+                }
             }
         }
         viewModel.submitAction(FiltersViewModel.Action.Init)

@@ -17,9 +17,14 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.shared.views.product.filter.FixturesFiltersModel.originFranceFilterViewModel
 import com.intermarche.moninter.ui.shared.views.product.filter.FixturesFiltersModel.originFranceFilterViewModelFFOff
+import com.intermarche.moninter.ui.shared.views.product.filter.ProductsFiltersFixtures.localProducerFilter
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -40,6 +45,13 @@ class FiltersViewModelTest {
     @JvmField
     var instantTaskExecutorRule = InstantTaskExecutorRule()
 
+    @ExperimentalCoroutinesApi
+    val testDispatcher = UnconfinedTestDispatcher()
+
+    @ExperimentalCoroutinesApi
+    @get:Rule
+    var coroutinesTestRule = CoroutinesTestRule(testDispatcher)
+
     @Mock
     lateinit var filtrableProductListUseCase: FiltrableProductListUseCase
 
@@ -56,7 +68,7 @@ class FiltersViewModelTest {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
         WordingServiceImp.wordingRepository = wordingRepository
-        viewModel = FiltersViewModel(filtrableProductListUseCase, Mode.CATEGORY)
+        viewModel = FiltersViewModel(filtrableProductListUseCase, Mode.CATEGORY, testDispatcher)
         given(filtrableProductListUseCase.currentSort).willReturn(Sort.DEFAULT)
         FeatureFlippingLocal.init(mockPref)
     }
@@ -203,39 +215,42 @@ class FiltersViewModelTest {
         )
     }
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     @Test
     fun should_action_expand_group_toggle_expanded() {
-        // Given
-        given(filtrableProductListUseCase.filtersState).willReturn(
-            Observable.just(
-                RequestState.Success(
-                    ProductsFiltersFixtures.productsFilter1
+        runTest {
+            // Given
+            given(filtrableProductListUseCase.filtersState).willReturn(
+                Observable.just(
+                    RequestState.Success(
+                        ProductsFiltersFixtures.productsFilter1
+                    )
                 )
             )
-        )
-        viewModel.submitAction(FiltersViewModel.Action.Init)
-        given(filtrableProductListUseCase.filters)
-            .willReturn(ProductsFiltersFixtures.productsFilter1.filters)
+            viewModel.submitAction(FiltersViewModel.Action.Init)
+            given(filtrableProductListUseCase.filters)
+                .willReturn(ProductsFiltersFixtures.productsFilter1.filters)
 
-        // When
-        val state1 = viewModel.state.value
-        viewModel.submitAction(
-            FiltersViewModel.Action.ExpandGroup(
-                state1!!.filters[1] as ChipsGroupModel
+            // When
+            val state1 = viewModel.state.value
+            viewModel.submitAction(
+                FiltersViewModel.Action.ExpandGroup(
+                    state1!!.filters[1] as ChipsGroupModel
+                )
             )
-        )
 
-        val state2 = viewModel.state.value
-        val chipsGroups = state1.filters as List<ChipsGroupModel>
-        val chipsGroups2 = state2!!.filters as List<ChipsGroupModel>
-        // Then
-        assertFalse(chipsGroups[0].expanded)
-        assertFalse(chipsGroups[1].expanded)
-        assertFalse(chipsGroups[2].expanded)
+            val state2 = viewModel.state.value
+            val chipsGroups = state1.filters as List<ChipsGroupModel>
+            val chipsGroups2 = state2!!.filters as List<ChipsGroupModel>
+            // Then
+            assertFalse(chipsGroups[0].expanded)
+            assertFalse(chipsGroups[1].expanded)
+            assertFalse(chipsGroups[2].expanded)
 
-        assertFalse(chipsGroups2[0].expanded)
-        assertTrue(chipsGroups2[1].expanded)
-        assertFalse(chipsGroups2[2].expanded)
+            assertFalse(chipsGroups2[0].expanded)
+            assertTrue(chipsGroups2[1].expanded)
+            assertFalse(chipsGroups2[2].expanded)
+        }
     }
 
     @Test
@@ -263,7 +278,6 @@ class FiltersViewModelTest {
             )
         ).willReturn(true)
 
-        FeatureFlippingConfig
         val requestState1 =
             RequestState.Success(data = ProductsFiltersFixtures.productsFilterWithOriginFrance)
         viewModel.submitAction(FiltersViewModel.Action.Init)
@@ -282,8 +296,6 @@ class FiltersViewModelTest {
                 false
             )
         ).willReturn(false)
-
-        FeatureFlippingConfig
         val requestState1 =
             RequestState.Success(data = ProductsFiltersFixtures.productsFilterWithOriginFrance)
         viewModel.submitAction(FiltersViewModel.Action.Init)
@@ -296,5 +308,26 @@ class FiltersViewModelTest {
                 .flatMap { it.filters }.contains(originFranceFilterViewModelFFOff)
         )
             .isTrue()
+    }
+
+    @Test
+    fun should_have_local_producer_filter() {
+        val filterStateObservable = BehaviorSubject.create<RequestState<ProductsFilters>>()
+        given(filtrableProductListUseCase.filtersState).willReturn(filterStateObservable)
+        given(
+            mockPref.getBoolean(
+                FeatureFlippingConfig.getOriginFranceId(),
+                false
+            )
+        ).willReturn(true)
+
+        val requestState1 =
+            RequestState.Success(data = ProductsFiltersFixtures.localProducerFilterFixture)
+        viewModel.submitAction(FiltersViewModel.Action.Init)
+        filterStateObservable.onNext(requestState1)
+        val state = viewModel.state.value
+        Truth.assertThat(state!!.filters[3]).isInstanceOf(FilterSwitchViewModel::class.java)
+        Truth.assertThat((state.filters[3] as FilterSwitchViewModel).filter)
+            .isEqualTo(localProducerFilter)
     }
 }

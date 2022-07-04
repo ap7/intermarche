@@ -3,8 +3,10 @@ package com.intermarche.moninter.ui.shared.views.product.filter
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -16,7 +18,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.BottomAppBar
 import androidx.compose.material.Divider
 import androidx.compose.material.Scaffold
-import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
@@ -24,20 +25,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.designsystem.atoms.Chips
 import com.intermarche.moninter.ui.designsystem.atoms.ItmSwitch
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
+import com.intermarche.moninter.ui.designsystem.atoms.TextButtonS
 import com.intermarche.moninter.ui.designsystem.atoms.ToggleSection
-import com.intermarche.moninter.ui.designsystem.atoms.toColor
+import com.intermarche.moninter.ui.designsystem.atoms.toTextColor
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
+import com.intermarche.moninter.ui.designsystem.foundations.SubtitleB
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
@@ -45,6 +45,7 @@ import com.intermarche.moninter.ui.designsystem.utils.DP_16
 import com.intermarche.moninter.ui.designsystem.utils.DP_8
 import com.intermarche.moninter.ui.designsystem.utils.FlowLayout
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResourceWithZero
+import timber.log.Timber
 
 @Composable
 fun FiltersScreen(viewModel: FiltersViewModel) {
@@ -116,10 +117,14 @@ fun FiltersView(
                             is FilterSwitchViewModel -> SwitchFilter(
                                 checked = item.filter.state == Query.FilterState.SELECTED,
                                 label = item.label,
-                                color = item.filter.state.toColor(true),
-                                actions = { FiltersViewModel.Action.ToggleFilter(item = item) },
+                                color = item.filter.state.toTextColor(true),
+                                actions = { actions(FiltersViewModel.Action.ToggleFilter(item = item)) },
                                 enabled = item.filter.state != Query.FilterState.DISABLED &&
-                                    state !is FiltersViewModel.State.Loading
+                                    state !is FiltersViewModel.State.Loading,
+                                filterInfoViewModel = item.filterInfo,
+                                filterInfoAction = {
+                                    actions(FiltersViewModel.Action.FilterInfoAction(it))
+                                }
                             )
                             is OptinFilterViewModel -> SwitchFilter(
                                 checked = item.checked,
@@ -153,8 +158,11 @@ fun SwitchFilter(
     label: String,
     color: Color = ItmColors.grey900,
     enabled: Boolean = true,
-    actions: (Boolean) -> Unit
+    filterInfoViewModel: FilterInfoViewModel? = null,
+    actions: (Boolean) -> Unit,
+    filterInfoAction: (FilterInfoViewModel) -> Unit = {},
 ) {
+    Timber.e("filter $label enabled $enabled")
     Row(
         Modifier
             .fillMaxWidth()
@@ -170,15 +178,32 @@ fun SwitchFilter(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            text = label,
-            color = color,
-            fontFamily = intermarcheFont,
-            fontWeight = FontWeight.Bold,
-            fontSize = 16.sp,
-            modifier = Modifier
-                .weight(1.0F)
-        )
+        if (filterInfoViewModel != null) {
+            Column(Modifier.weight(1.0F)) {
+                FilterSwitchLabelText(
+                    label,
+                    modifier = Modifier
+                        .fillMaxWidth(),
+                    color
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                TextButtonS(
+                    label = filterInfoViewModel.ctaTitle,
+                    textColor = ItmColors.shadeBlack55,
+                    contentPadding = PaddingValues(4.dp),
+                    onClick = {
+                        filterInfoAction(filterInfoViewModel)
+                    },
+                )
+            }
+        } else {
+            FilterSwitchLabelText(
+                label,
+                modifier = Modifier
+                    .weight(1.0F),
+                color
+            )
+        }
         ItmSwitch(
             checked = checked,
             enabled = enabled,
@@ -187,6 +212,15 @@ fun SwitchFilter(
             }
         )
     }
+}
+
+@Composable
+fun FilterSwitchLabelText(label: String, modifier: Modifier, color: Color) {
+    SubtitleB(
+        label = label,
+        color = color,
+        modifier = modifier
+    )
 }
 
 @Composable

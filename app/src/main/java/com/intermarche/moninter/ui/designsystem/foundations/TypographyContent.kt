@@ -244,3 +244,29 @@ fun TextContentSB(
         onTextLayout = onTextLayout
     )
 }
+
+@Composable
+fun SubtitleB(
+    label: Any,
+    modifier: Modifier = Modifier,
+    color: Color = grey900,
+    textAlign: TextAlign? = null,
+    overflow: TextOverflow = TextOverflow.Clip,
+    softWrap: Boolean = true,
+    maxLines: Int = Int.MAX_VALUE,
+    inlineContent: Map<String, InlineTextContent> = mapOf(),
+    onTextLayout: (TextLayoutResult) -> Unit = {},
+) {
+    Text(
+        style = ItmTextStyles.subtitleB,
+        text = toAnnotatedString(label),
+        modifier = modifier,
+        color = color,
+        textAlign = textAlign,
+        overflow = overflow,
+        softWrap = softWrap,
+        maxLines = maxLines,
+        inlineContent = inlineContent,
+        onTextLayout = onTextLayout
+    )
+}

@@ -1,17 +1,22 @@
 package com.intermarche.moninter.ui.designsystem.atoms
 
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.Button
+import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.CircularProgressIndicator
+import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.Text
 import androidx.compose.material.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
 import com.intermarche.moninter.ui.designsystem.utils.AutoSizeText
 import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 import com.intermarche.moninter.ui.designsystem.utils.toContentDescription
@@ -69,6 +74,34 @@ fun SecondaryButton(
         Text(
             toAnnotatedString(label = label),
             modifier = Modifier.semantics { contentDescription = contentDesc }
+        )
+    }
+}
+@Suppress("MagicNumber")
+@OptIn(ExperimentalMaterialApi::class)
+@Composable
+fun TextButtonS(
+    label: Any,
+    modifier: Modifier = Modifier,
+    textColor: Color = ItmColors.grey900,
+    onClick: () -> Unit,
+    contentPadding: PaddingValues = ButtonDefaults.TextButtonContentPadding,
+    enabled: Boolean = true
+) {
+    TextButton(
+        modifier = modifier.then(Modifier.alpha(if (enabled) 1F else 0.5F)),
+        onClick = onClick,
+        contentPadding = contentPadding,
+        enabled = enabled,
+        colors = ButtonDefaults.textButtonColors(
+            contentColor = Color.Transparent
+        )
+
+    ) {
+        Text(
+            style = ItmTextStyles.buttonS,
+            text = toAnnotatedString(label),
+            color = textColor,
         )
     }
 }

@@ -92,6 +92,22 @@ object ProductsFiltersFixtures {
         ),
         totalProductCount = 12
     )
+
+    val localProducerFilter = QueryFixtures.filter.copy(
+        type = FilterType.CustomType("producteur d'ici", 2, 34),
+        id = "34",
+        name = "producteur d'ici"
+    )
+
+    val localProducerFilterFixture = ProductsFilters(
+        filters = listOf(
+            QueryFixtures.filter11,
+            QueryFixtures.filter12,
+            localProducerFilter,
+            QueryFixtures.filter32
+        ),
+        totalProductCount = 12
+    )
 }
 
 object FixturesFiltersModel {

@@ -28,6 +28,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.threeten.bp.DayOfWeek.TUESDAY
+import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
 
 @RunWith(RobolectricTestRunner::class)
@@ -259,8 +260,8 @@ class StoreExtensionsTest {
         val exceptionalDate20days = ExceptionalDate(
             EXCEPTIONAL_OPENING,
             date = DateSlot(
-                from = now().plusDays(20).plusHours(-1).toLocalDate(),
-                to = now().plusDays(20).plusHours(1).toLocalDate()
+                from = LocalDate.now().plusDays(20),
+                to = LocalDate.now().plusDays(20)
             ),
             isRecurring = false,
             slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45))
@@ -268,8 +269,8 @@ class StoreExtensionsTest {
         val exceptionalDate10days = ExceptionalDate(
             EXCEPTIONAL_OPENING,
             date = DateSlot(
-                from = now().plusDays(10).plusHours(-1).toLocalDate(),
-                to = now().plusDays(10).plusHours(1).toLocalDate()
+                from = LocalDate.now().plusDays(10),
+                to = LocalDate.now().plusDays(10)
             ),
             isRecurring = false,
             slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45))
@@ -277,8 +278,8 @@ class StoreExtensionsTest {
         val exceptionalDate1days = ExceptionalDate(
             EXCEPTIONAL_OPENING,
             date = DateSlot(
-                from = now().plusDays(1).plusHours(-1).toLocalDate(),
-                to = now().plusDays(1).plusHours(1).toLocalDate()
+                from = LocalDate.now().plusDays(1),
+                to = LocalDate.now().plusDays(1)
             ),
             isRecurring = false,
             slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45))

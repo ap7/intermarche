@@ -84,12 +84,18 @@ class AccountAdvantagesViewModel(
         getDiscountCodes()
     }
 
+    @Suppress("ComplexMethod")
     private fun updateTiles() {
         val listTiles = arrayListOf<AdvantageTileTypeUI>()
         if (FeatureFlippingConfig.isCardMesOffresPersonnaliseesEnabled() &&
             loyaltyStatus.value is LoyaltyStatus.Card
         ) {
             listTiles.add(AdvantageTileTypeUI.CustomOffers(tilesDataHolder.customOffers))
+        }
+        if (FeatureFlippingConfig.isMatEnVacancesEnabled() &&
+            loyaltyStatus.value is LoyaltyStatus.Card
+        ) {
+            listTiles.add(AdvantageTileTypeUI.CustomOffersPlaceholder(tilesDataHolder.customOffers))
         }
         if (FeatureFlippingConfig.isCardVignettesEnabled() &&
             loyaltyStatus.value is LoyaltyStatus.Card
@@ -373,6 +379,7 @@ sealed class AdvantageTileTypeUI {
     class Vouchers(var data: VouchersTileUIData? = null) : AdvantageTileTypeUI()
     class DiscountCode(var data: VouchersTileUIData? = null) : AdvantageTileTypeUI()
     class CustomOffers(var data: CustomOffersInfosUIData? = null) : AdvantageTileTypeUI()
+    class CustomOffersPlaceholder(var data: CustomOffersInfosUIData? = null) : AdvantageTileTypeUI()
 }
 
 data class AdvantageTiles(

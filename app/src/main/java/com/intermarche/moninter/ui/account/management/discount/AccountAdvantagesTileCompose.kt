@@ -80,6 +80,14 @@ fun AdvantagesGridTiles(type: AdvantageTileTypeUI, listenerFidelity: (FidelityAc
                     listenerFidelity.invoke(FidelityActions.DiscountLink)
                 }
             )
+        is AdvantageTileTypeUI.CustomOffersPlaceholder -> {
+            AccountAdvantageTile(
+                customOffersTile(AdvantageTileTypeUI.CustomOffers()),
+                Modifier.clickable {
+                    listenerFidelity.invoke(FidelityActions.CustomOffersPlaceholderLink)
+                }
+            )
+        }
     }
 }
 

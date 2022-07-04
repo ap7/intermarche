@@ -40,8 +40,21 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.green50
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
+import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
+
+@Composable
+fun AccountAdvantagesPlaceholderActivityCompose(listenerCta: () -> Unit) {
+    EmptyState(
+        R.string.custom_offers_holidays_empty_title,
+        R.string.custom_offers_holidays_empty_message,
+        R.drawable.img_loyalty,
+        R.string.custom_offers_holidays_empty_message_cta,
+        { listenerCta.invoke() },
+        modifier = Modifier.fillMaxSize()
+    )
+}
 
 @Composable
 fun AccountAdvantagesActivityCompose(

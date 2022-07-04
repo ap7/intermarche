@@ -25,6 +25,7 @@ import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.communities.CommunitiesActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.offers.CustomOffersActivity
+import com.intermarche.moninter.ui.offers.CustomOffersPlaceholderActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.splash.view.SplashFidHelperActivity
 import com.intermarche.moninter.ui.stickers.StickersActivity
@@ -199,6 +200,13 @@ sealed class FidelityActions(val eventLabel: String = "") {
                 activity.goTo(CustomOffersActivity.createIntent(activity))
             } else {
                 activity.goTo(DownloadableVouchersActivity.createIntent(activity, false))
+            }
+        }
+    }
+    object CustomOffersPlaceholderLink : FidelityActions("mes_avantages::mes_offres_personnalisees") {
+        override fun action(activity: Activity) {
+            if (FeatureFlippingConfig.isMatEnVacancesEnabled()) {
+                activity.goTo(CustomOffersPlaceholderActivity.createIntent(activity))
             }
         }
     }

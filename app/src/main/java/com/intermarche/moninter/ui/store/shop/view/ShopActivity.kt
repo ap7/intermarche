@@ -268,6 +268,7 @@ class ShopActivity :
 
     override fun onDestroy() {
         tagContext.updateBoutiquePageName(null)
+        tagContext.updateBoutiquePageCategory(null)
         super.onDestroy()
     }
 

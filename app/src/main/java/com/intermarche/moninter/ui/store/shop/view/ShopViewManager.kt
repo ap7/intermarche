@@ -29,13 +29,34 @@ class ShopViewManager(
     val currentFragment: ShopCategoryFragment?
         get() = adapter?.currentFragment
 
+    @Suppress("EmptyFunctionBlock")
     fun setShop(shop: Shop) {
         tagManager.sendShopVisited(shop.title)
         tagManager.tagContext.updateBoutiquePageName(shop.title)
+        tagManager.tagContext.updateBoutiquePageCategory(shop.categories[0].title)
         if (shop == adapter?.shop) return // Do not reload pager when nothing changed
         PagerAdapter(view.context, supportFragmentManager, shop).let {
             adapter = it
-            viewPager.adapter = it
+            viewPager.apply {
+                addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
+                    override fun onPageScrolled(
+                        position: Int,
+                        positionOffset: Float,
+                        positionOffsetPixels: Int
+                    ) {}
+
+                    override fun onPageSelected(position: Int) {
+                        position.takeIf { it in 0 until shop.categories.size }?.let {
+                            tagManager
+                                .tagContext
+                                .updateBoutiquePageCategory(shop.categories[it].title)
+                        }
+                    }
+
+                    override fun onPageScrollStateChanged(state: Int) {}
+                })
+                adapter = it
+            }
         }
     }
 

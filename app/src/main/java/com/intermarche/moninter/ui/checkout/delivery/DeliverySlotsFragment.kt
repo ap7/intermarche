@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
@@ -19,6 +20,7 @@ import com.intermarche.moninter.ui.store.delivery.toTitle
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.PagerAware
 import com.intermarche.moninter.utils.injector
+import kotlinx.coroutines.launch
 
 open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
 
@@ -133,6 +135,9 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
             )
         }
         viewManager?.onResume()
+        lifecycleScope.launch {
+            activityViewModel.isCartFooterVisible.emit(!isInEmptyState)
+        }
     }
 
     override fun inject() {

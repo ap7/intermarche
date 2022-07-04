@@ -38,6 +38,7 @@ import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.toLiveData
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import kotlinx.coroutines.flow.MutableStateFlow
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
@@ -86,6 +87,8 @@ class DeliveryMethodsMainViewModel(
 
     private val count = MutableLiveData<Int>()
     private val savings = MutableLiveData<Double>()
+
+    val isCartFooterVisible = MutableStateFlow<Boolean>(false)
 
     var cartFooterViewModel: CartFooterViewModel = CartFooterViewModel(
         price = totalCommandUseCase.totalPayable.toLiveData(),

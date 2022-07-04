@@ -8,7 +8,6 @@ import androidx.lifecycle.Observer
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.gson.Gson
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.databinding.FlutterProspectusActivityBinding
@@ -33,6 +32,7 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogIn
 import com.intermarche.moninter.ui.shared.views.benefit.toFlutter
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
+import com.intermarche.moninter.utils.cacheFlutterEngine
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.getFlutterEngine
 import com.intermarche.moninter.utils.getViewModel
@@ -68,7 +68,11 @@ class FlutterProspectusActivity :
     // ================================================
 
     @SuppressLint("CheckResult")
+    @Suppress("LongMethod")
     override fun onCreate(savedInstanceState: Bundle?) {
+        if (!FlutterEngineCache.getInstance().contains(MonInterApplication.PROSPECTUS_ENGINE)) {
+            cacheFlutterEngine(MonInterApplication.PROSPECTUS_ENGINE)
+        }
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         val prospectusId = intent.getIntExtra(PROSPECTUS_ID_EXTRA, -1)
@@ -157,6 +161,7 @@ class FlutterProspectusActivity :
 
     override fun onSupportNavigateUp() = handleBack().let { true }
 
+    @Suppress("ComplexMethod", "LongMethod")
     private fun configureFlutterEngine() {
         getFlutterEngine()?.let { flutterEngine ->
             prospectusChannel =

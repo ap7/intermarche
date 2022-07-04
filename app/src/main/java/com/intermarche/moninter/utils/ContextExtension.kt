@@ -348,22 +348,22 @@ fun Context.getXanderUserAgent(): String? {
     }
 }
 
-fun Context.cacheFlutterEngine() {
+fun Context.cacheFlutterEngine(engineId: String = MonInterApplication.PROSPECTUS_ENGINE) {
     // Flutter
     val flutterEngine = FlutterEngine(this) // Instantiate a FlutterEngine.
     flutterEngine.dartExecutor.executeDartEntrypoint(
         DartExecutor.DartEntrypoint.createDefault()
     ) // Start executing Dart code to pre-warm the FlutterEngine.
     FlutterEngineCache.getInstance().put(
-        MonInterApplication.PROSPECTUS_ENGINE,
+        engineId,
         flutterEngine
     ) // Cache the FlutterEngine to be used by FlutterActivity.
 }
 
-fun Context.getFlutterEngine(): FlutterEngine? {
+fun Context.getFlutterEngine(engineId: String = MonInterApplication.PROSPECTUS_ENGINE): FlutterEngine? {
     val flutterEngineCache = FlutterEngineCache.getInstance()
-    if (!flutterEngineCache.contains(MonInterApplication.PROSPECTUS_ENGINE)) {
-        cacheFlutterEngine()
+    if (!flutterEngineCache.contains(engineId)) {
+        cacheFlutterEngine(engineId)
     }
     return flutterEngineCache.get(MonInterApplication.PROSPECTUS_ENGINE)
 }

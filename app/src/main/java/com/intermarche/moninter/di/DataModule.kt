@@ -284,9 +284,7 @@ class DataModule {
         accountService: AccountService,
         authStateManager: AuthStateManager,
         userCacheService: UserCacheService,
-        userSession: UserSession,
-        batchTagSender: BatchTagSender,
-        reporter: ExceptionReporter
+        batchTagSender: BatchTagSender
     ): SyncAccountService {
 
         return NetworkSyncAccountService(
@@ -296,9 +294,7 @@ class DataModule {
             authStateManager = authStateManager,
             cartSyncer = cartSyncer,
             userCacheService = userCacheService,
-            userSession = userSession,
-            batchTagSender = batchTagSender,
-            reporter = reporter
+            batchTagSender = batchTagSender
         )
     }
 

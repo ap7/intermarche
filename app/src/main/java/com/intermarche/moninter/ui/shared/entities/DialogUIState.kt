@@ -5,8 +5,8 @@ import com.intermarche.moninter.R
 data class DialogUIState(
     val title: Any?,
     val message: Any,
-    val traceId: String?,
-    val supportCode: String?,
+    val traceId: String? = null,
+    val supportCode: String? = null,
     val primaryLabel: Any = R.string.ok,
     val primaryAction: () -> Unit,
     val secondaryLabel: Any? = null,

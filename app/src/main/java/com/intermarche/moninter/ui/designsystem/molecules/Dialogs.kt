@@ -49,7 +49,9 @@ fun ItmDialog(error: DialogUIState) {
         message = error.message,
         supportErrorCode = error.formatSupportErrorCode(),
         primaryActionLabel = error.primaryLabel,
-        primaryAction = error.primaryAction
+        primaryAction = error.primaryAction,
+        secondaryActionLabel = error.secondaryLabel,
+        secondaryAction = error.secondaryAction
     )
 }
 

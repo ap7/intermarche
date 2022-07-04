@@ -253,6 +253,7 @@ class StoreDetailViewModelTest {
         // Given
         val viewModel = storeDetailViewModel(
             store = store.copy(
+                isPhysical = true,
                 eCommerceServices = listOf(
                     ECommerceService(DRIVE24)
                 )

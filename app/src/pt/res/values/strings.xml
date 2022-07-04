@@ -325,6 +325,8 @@
     <string name="error_no_network">Ligação perdida!\n Tente novamente mais tarde.</string>
     <string name="error_no_network_title">Ligação perdida!</string>
     <string name="error_no_network_message">Não se preocupe, vai encontrá-la…</string>
+    <string name="error_title">T_Une erreur s’est produite.</string>
+    <string name="error_tech_message">T_Veuillez réessayer. Si le problème persiste, nous vous invitons à revenir plus tard.</string>
     <string name="error_operation_failed_title">Ai! Ai! Ai!</string>
     <string name="error_not_authorized">Ups! Parece não ter uma sessão iniciada, tente voltar a iniciar sessão</string>
     <string name="error_pel_not_configured">Os meios de pagamento que registou não estão disponíveis nesta loja.</string>

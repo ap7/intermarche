@@ -46,6 +46,7 @@ internal fun StoreJson.toStore(): Store {
         distance = distance,
         isPrivate = eCommerce?.isPrivate ?: false,
         isEcommerceOnly = isPhysical?.not() ?: false,
+        isPhysical = isPhysical ?: false,
         geoIdentity = geoIdentity?.let {
             GeoIdentity(
                 region = it.region,

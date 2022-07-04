@@ -22,6 +22,7 @@ data class Store(
     val distance: Int?,
     val isPrivate: Boolean = false,
     val isEcommerceOnly: Boolean = false,
+    val isPhysical: Boolean = false,
     val geoIdentity: GeoIdentity? = null,
     var storeNewsList: List<StoreNews>? = emptyList(),
     val isSatellite: Boolean = false

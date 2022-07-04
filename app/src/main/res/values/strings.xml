@@ -332,6 +332,8 @@
     <string name="error_operation_failed">Nous sommes désolés, nous n\'avons pas pu effectuer l\'opération</string>
     <string name="error_no_network">Connexion perdue !\n Veuillez réessayer plus tard.</string>
     <string name="error_no_network_title">Connexion perdue !</string>
+    <string name="error_title">Une erreur s’est produite.</string>
+    <string name="error_tech_message">Veuillez réessayer. Si le problème persiste, nous vous invitons à revenir plus tard.</string>
     <string name="error_no_network_message">Pas de panique, vous allez la retrouver…</string>
     <string name="error_operation_failed_title">Aie !Aie !Aie !</string>
     <string name="error_not_authorized">Oups! Il semblerait que vous soyez déconnecté, essayez de vous reconnecter</string>
@@ -951,9 +953,9 @@
     <string name="payment_error_cta_return_home">Revenir à l’accueil</string>
     <string name="payment_error_cta_check">Vérifier</string>
     <string name="payment_error_cta_choose_timeslot">Choisir un autre créneau</string>
-    <string name="payment_error_default_title">Une erreur s’est produite.</string>
+    <string name="payment_error_default_title">@string/error_title</string>
     <string name="payment_error_default_message">Veuillez réessayer. Si le problème persiste, nous vous invitons à revenir plus tard pour finaliser votre commande.</string>
-    <string name="payment_error_default_cart_title">@string/payment_error_default_title</string>
+    <string name="payment_error_default_cart_title">@string/error_title</string>
     <string name="payment_error_default_cart_message">@string/payment_error_default_message</string>
     <string name="payment_error_cart_amount_title">Le montant de votre panier est inférieur au minimum autorisé.</string>
     <string name="payment_error_cart_amount_message">Le minimum pour un panier Intermarché est de 1 € après application des avantages.</string>
@@ -969,7 +971,7 @@
     <string name="payment_error_max_amount_message">Veuillez retirer des produits de votre panier pour passer commande.</string>
     <string name="payment_error_min_amount_title">Le montant minimum pour une commande est de %s.</string>
     <string name="payment_error_min_amount_message">Veuillez ajouter des produits à votre panier pour passer commande.</string>
-    <string name="payment_error_unknown_status_title">@string/payment_error_default_title</string>
+    <string name="payment_error_unknown_status_title">@string/error_title</string>
     <string name="payment_error_unknown_status_message">Vérifiez si votre commande a bien été enregistrée. Si c’est le cas, vous devez recevoir un e-mail de confirmation. Dans le cas contraire, nous vous invitons à revenir plus tard pour finaliser votre commande.</string>
     <string name="payment_error_restriction_title">Votre panier dépasse le volume maximum autorisé de %s.</string>
     <string name="payment_error_restriction_message">Veuillez retirer des produits de votre panier pour passer commande.</string>

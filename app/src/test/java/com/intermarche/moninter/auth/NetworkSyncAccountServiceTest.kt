@@ -111,9 +111,7 @@ class NetworkSyncAccountServiceTest {
             authStateManager = authStateManager,
             cartSyncer = cartSyncer,
             userCacheService = mock(),
-            userSession = userSession,
-            batchTagSender = batchTagSender,
-            reporter = mock()
+            batchTagSender = batchTagSender
         )
     }
 
@@ -208,20 +206,6 @@ class NetworkSyncAccountServiceTest {
         itmConnectService.syncUserInfo().test()
             .assertNotComplete()
             .assertError(throwable)
-    }
-
-    @Test
-    fun should_call_signOut_when_sign_in_fail() {
-        given(authStateManager.currentState).willReturn(currentState)
-        given(currentState.accessToken).willReturn(ACCESS_TOKEN)
-        val throwable = Throwable("")
-        given(accountService.fetchAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
-
-        itmConnectService.syncUserInfo(true).test()
-            .assertNotComplete()
-            .assertError(throwable)
-
-        Mockito.verify(userSession, once()).signOut()
     }
 
     @Test

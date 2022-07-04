@@ -32,7 +32,6 @@ import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.fullStoreName
-import com.intermarche.moninter.domain.store.isPhysical
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
@@ -193,7 +192,7 @@ class StoreDetailViewModel(
 
     val storeCategory = when {
         store.isEcommerceOnly -> ECOMMERCE
-        store.isPhysical() && store.eCommerceIsAvailable() -> BOTH
+        store.isPhysical && store.eCommerceIsAvailable() -> BOTH
         else -> PHYSICAL
     }
 

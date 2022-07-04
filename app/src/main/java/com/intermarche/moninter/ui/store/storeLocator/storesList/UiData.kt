@@ -9,9 +9,7 @@ import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.containsGasStationServices
-import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.hasGasStation24
-import com.intermarche.moninter.domain.store.isPhysical
 import com.intermarche.moninter.ui.store.storeLocator.address.search.model.StoreLocatorQuery
 import javax.annotation.concurrent.Immutable
 
@@ -95,13 +93,17 @@ sealed class StoresResultUiActions {
 }
 
 fun Store.getStoreTypeUI(): StoreTypeUi {
-    return if (isPrivate) StoreTypeUi.PRIVATE
-    else if (isPhysical() && !eCommerceIsAvailable()) {
-        StoreTypeUi.IN_STORE_ONLY
-    } else if (isEcommerceOnly && eCommerceIsAvailable()) {
-        StoreTypeUi.ECOMMERCE_ONLY
-    } else {
-        StoreTypeUi.OTHER
+    return when {
+        isPrivate -> StoreTypeUi.PRIVATE
+        isPhysical -> {
+            StoreTypeUi.IN_STORE_ONLY
+        }
+        isEcommerceOnly -> {
+            StoreTypeUi.ECOMMERCE_ONLY
+        }
+        else -> {
+            StoreTypeUi.OTHER
+        }
     }
 }
 

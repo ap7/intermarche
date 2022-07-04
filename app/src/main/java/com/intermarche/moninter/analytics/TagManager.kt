@@ -225,8 +225,6 @@ class TagManager(
 
     fun sendAccountAuthenticationViewTag() = {}
 
-    fun sendAuthenticationViewTag() = {}
-
     fun sendAccountAuthenticationTouchTag() = {}
     fun sendAccountAddressesViewTag() = {}
     fun sendAccountCredentialsViewTag() = {}

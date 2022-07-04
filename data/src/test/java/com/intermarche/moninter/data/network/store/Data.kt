@@ -471,6 +471,7 @@ class Data {
             storeCode = "07655",
             tradeNameLabel = "Intermarche",
             modelLabel = "Contact",
+            isPhysical = true,
             address = Store.Address(
                 address = "Avenue de Lorraine",
                 additionalAddress = "Le Reperoux",

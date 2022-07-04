@@ -10,7 +10,9 @@ import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.designsystem.atoms.ItmOutlinedRadioButton
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
+import com.intermarche.moninter.ui.designsystem.molecules.ItmDialog
 import com.intermarche.moninter.ui.designsystem.molecules.ItmDialogCustomContent
+import com.intermarche.moninter.ui.designsystem.organisms.Loader
 
 @Composable
 fun ItmConnectScreen(
@@ -43,6 +45,12 @@ fun ItmConnectScreen(
                     }
                 }
             }
+        }
+        if (isLoading) {
+            Loader()
+        }
+        error?.let { errorState ->
+            ItmDialog(error = errorState)
         }
     }
 }

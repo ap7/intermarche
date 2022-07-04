@@ -14,7 +14,6 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.formatPdvAddress
-import com.intermarche.moninter.domain.store.isPhysical
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.store.StoreCellLayout.Companion.ALPHA_ACCESS_MODE
 import com.intermarche.moninter.ui.utils.databinding.wording
@@ -103,7 +102,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) :
             onlineCourse.wording = resources.getString(R.string.store_locator_ecommerce_only)
             onlineCourse.setDrawableLeftRes(R.drawable.ic_course_enligne)
             onlineCourse.show()
-        } else if (model.store.isPhysical() && !model.store.eCommerceIsAvailable()) {
+        } else if (model.store.isPhysical && !model.store.eCommerceIsAvailable()) {
             onlineCourse.wording =
                 resources.getString(R.string.store_locator_ecommerce_not_available)
             onlineCourse.setDrawableLeftRes(R.drawable.ic_course_magasin)

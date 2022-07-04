@@ -8,10 +8,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.Finish
-import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.RequestCode
-import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.SignOut
+import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.LaunchChromeCustomTabFromIntent
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -60,22 +59,17 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
         viewModel.redirectionAction.observe(this, ::onRedirection)
 
         viewModel.checkLocalCart()
-        tagManager.sendAuthenticationViewTag()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         if (requestCode == AUTH_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
-            viewModel.handleItmConnectResponse(data!!)
+            data?.let {
+                viewModel.handleItmConnectResponse(it)
+            } ?: showGlobalTechnicalError()
         } else {
-            finishWithResult(Activity.RESULT_CANCELED)
+            showGlobalTechnicalError()
         }
-
         super.onActivityResult(requestCode, resultCode, data)
-    }
-
-    // on case of error when loading user info
-    override fun onSignOut() {
-        finishWithResult(FAIL_RESULT_CODE)
     }
 
     override fun shouldLockOrientation(): Boolean {
@@ -88,14 +82,35 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
 
     private fun onRedirection(redirection: ItmConnectRedirections) {
         when (redirection) {
-            is RequestCode -> goTo(redirection.intent, AUTH_REQUEST_CODE)
-            is Finish -> finishWithResult(redirection.resultCode)
-            is SignOut -> showCustomTabSignOut()
+            is LaunchChromeCustomTabFromIntent -> goTo(redirection.intent, AUTH_REQUEST_CODE)
+            is ItmConnectRedirections.FinishWithSuccess -> {
+                tagManager.tagEvent(
+                    appellant = getString(R.string.interaction_signin_sign_in),
+                    eventLabel = getString(R.string.event_label_succes)
+                )
+                setResult(RESULT_OK)
+                finish()
+            }
+            is ItmConnectRedirections.FinishWithFailure -> {
+                tagManager.tagEvent(
+                    appellant = getString(R.string.interaction_signin_sign_in),
+                    eventLabel = getString(R.string.event_label_fail)
+                )
+                finish()
+            }
         }
     }
 
-    private fun finishWithResult(resultCode: Int) {
-        setResult(resultCode)
-        finish()
+    private fun showGlobalTechnicalError() {
+        showAlertDialog {
+            setTitle(R.string.error_title)
+            setMessage(
+                R.string.error_tech_message
+            )
+            setCancelable(false)
+            setPositiveButton(R.string.quitter) { _, _ ->
+                onRedirection(ItmConnectRedirections.FinishWithFailure)
+            }
+        }
     }
 }

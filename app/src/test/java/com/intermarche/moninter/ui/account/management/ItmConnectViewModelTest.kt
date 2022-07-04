@@ -11,7 +11,7 @@ import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.tools.log.ExceptionReporter
-import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.RequestCode
+import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.LaunchChromeCustomTabFromIntent
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
@@ -110,10 +110,10 @@ class ItmConnectViewModelTest {
             viewModel.checkLocalCart()
 
             // Then
-            assertTrue(viewModel.redirectionAction.getEventValue() is RequestCode)
+            assertTrue(viewModel.redirectionAction.getEventValue() is LaunchChromeCustomTabFromIntent)
             assertEquals(
                 intent,
-                (viewModel.redirectionAction.getEventValue() as RequestCode).intent
+                (viewModel.redirectionAction.getEventValue() as LaunchChromeCustomTabFromIntent).intent
             )
         }
 

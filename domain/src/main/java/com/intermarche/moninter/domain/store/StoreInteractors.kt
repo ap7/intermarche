@@ -60,7 +60,7 @@ class SaveUserLoyaltyStoreInteractor(
     fun execute(loyaltyStoreId: String): Completable {
         return storeRepository.getStoreDetails(loyaltyStoreId)
             .doOnSuccess { loyaltyStore -> userProfile.saveLoyaltyStore(loyaltyStore) }
-            .toCompletable()
+            .ignoreElement()
     }
 }
 

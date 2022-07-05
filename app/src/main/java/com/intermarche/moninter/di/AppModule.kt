@@ -192,6 +192,7 @@ import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictViewModelFactory
 import com.intermarche.moninter.ui.communities.CommunitiesViewModelFactory
+import com.intermarche.moninter.ui.communities.babies.CommunityBabyViewModelFactory
 import com.intermarche.moninter.ui.communities.families.CommunityFamilyViewModelFactory
 import com.intermarche.moninter.ui.communities.families.attachment.CommunityFamilyAttachmentViewModelFactory
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogViewModelFactory
@@ -1416,6 +1417,14 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideCommunityAttachmentViewModelFactory(useCase: CommunityFamilyUseCase): CommunityFamilyAttachmentViewModelFactory {
         return CommunityFamilyAttachmentViewModelFactory(useCase)
+    }
+
+    @Provides
+    fun provideCommunityBabyViewModelFactory(
+        now: Now,
+        useCase: CommunityFamilyUseCase
+    ): CommunityBabyViewModelFactory {
+        return CommunityBabyViewModelFactory(now, useCase)
     }
 
     @Provides

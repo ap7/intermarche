@@ -9,6 +9,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
+import com.intermarche.moninter.ui.communities.babies.CommunityBabyActivity
 import com.intermarche.moninter.ui.communities.families.CommunityFamilyActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.utils.goTo
@@ -55,6 +56,9 @@ class CommunitiesActivity :
                     getString(R.string.community_family_signup_title_screen).toSlugify()
                 )
             }
+            CommunitiesAction.SubscribeBaby -> {
+                goTo(CommunityBabyActivity.createIntent(this))
+            }
         }
     }
 }
@@ -62,4 +66,5 @@ class CommunitiesActivity :
 sealed class CommunitiesAction {
     object SeeConditions : CommunitiesAction()
     object SubscribeFamily : CommunitiesAction()
+    object SubscribeBaby : CommunitiesAction()
 }

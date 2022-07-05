@@ -1,19 +1,26 @@
 package com.intermarche.moninter.data.network.community
 
 import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.domain.community.CommunityBaby
 import com.intermarche.moninter.domain.community.CommunityFamilyChild
-import com.intermarche.moninter.domain.community.CommunityFamilyRequest
-import com.intermarche.moninter.domain.community.CommunityFamilyResponse
+import com.intermarche.moninter.domain.community.CommunityRequest
+import com.intermarche.moninter.domain.community.CommunityResponse
 
 data class CommunityFamilyRequestJson(
     @SerializedName("communityType") val communityType: String,
     @SerializedName("type") val type: String,
-    @SerializedName("children") val children: List<CommunityFamilyChildJson>,
+    @SerializedName("children") val children: List<CommunityFamilyChildJson>?,
+    @SerializedName("infant") val infant: CommunityBabyJson?,
 )
 
 data class CommunityFamilyChildJson(
     @SerializedName("firstname") val firstName: String,
     @SerializedName("lastname") val lastName: String,
+    @SerializedName("birthDate") val birthDate: String,
+)
+data class CommunityBabyJson(
+    @SerializedName("firstname") val firstName: String,
+    @SerializedName("dueDate") val dueDate: String,
     @SerializedName("birthDate") val birthDate: String,
 )
 
@@ -32,15 +39,23 @@ fun CommunityFamilyChild.toData(): CommunityFamilyChildJson {
         birthDate,
     )
 }
-
-fun CommunityFamilyRequest.toData(): CommunityFamilyRequestJson {
-    return CommunityFamilyRequestJson(
-        communityType,
-        type,
-        children.map { it.toData() },
+fun CommunityBaby.toData(): CommunityBabyJson {
+    return CommunityBabyJson(
+        firstName,
+        dueDate,
+        birthDate,
     )
 }
 
-fun CommunityFamilyResponseJson.toDomain(): CommunityFamilyResponse {
-    return CommunityFamilyResponse(customerId, loyaltyCardId, status, communityType, type)
+fun CommunityRequest.toData(): CommunityFamilyRequestJson {
+    return CommunityFamilyRequestJson(
+        communityType,
+        type,
+        children?.map { it.toData() },
+        infant?.toData(),
+    )
+}
+
+fun CommunityFamilyResponseJson.toDomain(): CommunityResponse {
+    return CommunityResponse(customerId, loyaltyCardId, status, communityType, type)
 }

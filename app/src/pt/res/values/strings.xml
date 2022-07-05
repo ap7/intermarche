@@ -718,6 +718,21 @@
   <string name="community_family_attachment_valid_cta_conditions">En cliquant sur « M’inscrire », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
   <string name="community_family_attachment_valid_cta_conditions_link">Voir les Conditions Générales d\'Utilisation</string>
 
+  <string name="community_baby_activity_title">T_Intermarché bébés</string>
+  <string name="community_baby_title">T_Inscription à la communauté bébé</string>
+  <string name="community_baby_mandatory">T_Tous les champs sont obligatoires.</string>
+  <string name="community_baby_optional">T_Facultatif</string>
+  <string name="community_baby_error">T_Veuillez renseigner ce champ.</string>
+  <string name="community_baby_pregnancy_check">T_C’est une grossesse en cours.</string>
+  <string name="community_baby_baby_hint">T_Prénom de l’enfant</string>
+  <string name="community_baby_birth_date">T_Date de naissance</string>
+  <string name="community_baby_pregnancy_date">T_Date du terme</string>
+  <string name="community_baby_cgu">T_En cliquant sur « M’inscrire », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
+  <string name="community_baby_cgu_cta">T_Voir les Conditions Générales d\'Utilisation</string>
+  <string name="communities_baby_error_birth">T_La date de naissance doit être de moins de 2 ans et de plus d\'un jour</string>
+  <string name="communities_baby_error_pregnancy">T_La date de terme doit être d\'au moins un jour et de neuf mois maximum</string>
+
+
   <!-- Orders -->
     <string name="order_reminder_add_event">T_Ajouter au calendrier</string>
     <string name="itm_order_reminder_event_title">Encomenda Drive Intermarché</string>

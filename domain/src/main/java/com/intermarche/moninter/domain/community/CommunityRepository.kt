@@ -6,7 +6,12 @@ interface CommunityRepository {
 
     suspend fun sendFamilyAdhesion(
         userId: String,
-        body: CommunityFamilyRequest,
+        body: CommunityRequest,
         files: List<Pair<InputStream, String>>,
-    ): Result<CommunityFamilyResponse>
+    ): Result<CommunityResponse>
+
+    suspend fun sendBabyAdhesion(
+        userId: String,
+        body: CommunityRequest
+    ): Result<CommunityResponse>
 }

@@ -1,9 +1,9 @@
 package com.intermarche.moninter.data.network.community
 
 import com.intermarche.moninter.data.network.executeSafeApiResponse
-import com.intermarche.moninter.domain.community.CommunityFamilyRequest
-import com.intermarche.moninter.domain.community.CommunityFamilyResponse
 import com.intermarche.moninter.domain.community.CommunityRepository
+import com.intermarche.moninter.domain.community.CommunityRequest
+import com.intermarche.moninter.domain.community.CommunityResponse
 import java.io.InputStream
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
@@ -13,14 +13,29 @@ class CommunityFamilyRepositoryImpl(private val api: CommunityApi) : CommunityRe
 
     override suspend fun sendFamilyAdhesion(
         userId: String,
-        body: CommunityFamilyRequest,
+        body: CommunityRequest,
         files: List<Pair<InputStream, String>>
-    ): Result<CommunityFamilyResponse> {
+    ): Result<CommunityResponse> {
         return executeSafeApiResponse {
             api.sendFamilyAdhesion(
                 userId,
                 body.toData(),
                 convertInputStreamToPart(files)
+            )
+        }.mapCatching {
+            it.toDomain()
+        }
+    }
+
+    override suspend fun sendBabyAdhesion(
+        userId: String,
+        body: CommunityRequest
+    ): Result<CommunityResponse> {
+        return executeSafeApiResponse {
+            api.sendFamilyAdhesion(
+                userId,
+                body.toData(),
+                null
             )
         }.mapCatching {
             it.toDomain()

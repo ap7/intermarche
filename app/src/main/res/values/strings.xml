@@ -725,6 +725,8 @@
     <string name="communities_baby_desc">10 % en avantage carte tous les jours sur tous les produits pour bébés (1)</string>
     <string name="communities_baby_conditions_1">Être futur parent ou s’occuper d’un enfant de moins de 2 ans</string>
     <string name="communities_baby_explanation">(1) Offre réservée aux clients possédant la carte de fidélité Intermarché et inscrits à la communauté Intermarché bébés. Tous les jours, 10 % sur les rayons bébé : alimentation bébé (excepté le lait 1er âge), hygiène bébé, coton et couches, petite et grosse puériculture, chaussures pour bébé, layette bébé, crédités sur votre carte de fidélité dans la limite de 30 euros maximum par mois et par carte. Offre non cumulable avec toute autre offre promotionnelle ou avantage fidélité.</string>
+    <string name="communities_baby_error_birth">La date de naissance doit être de moins de 2 ans et de plus d\'un jour</string>
+    <string name="communities_baby_error_pregnancy">La date de terme doit être d\'au moins un jour et de neuf mois maximum</string>
 
     <string name="communities_family_title">Intermarché\nfamilles nombreuses</string>
     <string name="communities_family_desc">10 % en avantage carte sur les produits Pâturages, Chabrior et Paquito (2)</string>
@@ -771,6 +773,18 @@
     <string name="community_family_attachment_valid_cta">M’inscrire</string>
     <string name="community_family_attachment_valid_cta_conditions">En cliquant sur « M’inscrire », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
     <string name="community_family_attachment_valid_cta_conditions_link">Voir les Conditions Générales d\'Utilisation</string>
+
+    <string name="community_baby_activity_title">Intermarché bébés</string>
+    <string name="community_baby_title">Inscription à la communauté bébé</string>
+    <string name="community_baby_mandatory">Tous les champs sont obligatoires.</string>
+    <string name="community_baby_optional">Facultatif</string>
+    <string name="community_baby_error">Veuillez renseigner ce champ.</string>
+    <string name="community_baby_pregnancy_check">C’est une grossesse en cours.</string>
+    <string name="community_baby_baby_hint">Prénom de l’enfant</string>
+    <string name="community_baby_birth_date">Date de naissance</string>
+    <string name="community_baby_pregnancy_date">Date du terme</string>
+    <string name="community_baby_cgu">En cliquant sur « M’inscrire », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
+    <string name="community_baby_cgu_cta">Voir les Conditions Générales d\'Utilisation</string>
 
 
     <!-- Orders -->

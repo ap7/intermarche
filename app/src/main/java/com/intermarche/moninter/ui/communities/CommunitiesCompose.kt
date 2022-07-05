@@ -67,7 +67,7 @@ fun Communities(
             Spacer(modifier = Modifier.height(16.dp))
             TextContentSR(R.string.communities_explanation)
             CommunityCard(baby) {
-                // later
+                listenerCommunitiesAction.invoke(CommunitiesAction.SubscribeBaby)
             }
             CommunityCard(family) {
                 listenerCommunitiesAction.invoke(CommunitiesAction.SubscribeFamily)

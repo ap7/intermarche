@@ -230,7 +230,8 @@ fun Context.showDatePicker(
     listener: DatePickerDialog.OnDateSetListener,
     hintDate: LocalDate? = null,
     titleRes: Int = R.string.full_form_field_birthdate,
-    maxDate: Long = legalSubscriptionBirthDate.toEpochMilli()
+    maxDate: Long = legalSubscriptionBirthDate.toEpochMilli(),
+    minDate: Long? = null
 ): DatePickerDialog {
     return (hintDate ?: hintSubscriptionBirthDate).let { date ->
         DatePickerDialog(
@@ -243,6 +244,9 @@ fun Context.showDatePicker(
         ).apply {
             setTitle(titleRes)
             datePicker.maxDate = maxDate
+            minDate?.let {
+                datePicker.minDate = minDate
+            }
             show()
         }
     }

@@ -14,7 +14,9 @@ import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.AUTO_COMPL
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.CLASSIC
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.HISTORIC
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.POP_DISCOUNT
+import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.REGULAR_PRODUCTS
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
+import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST_ALL
 import com.intermarche.moninter.analytics.data.OrderHistoryAnalyticsKeys.INTERACTION_MORE_MENU_MON_COMPTE
 import com.intermarche.moninter.analytics.data.OrderHistoryAnalyticsKeys.MoreMenuAction
 import com.intermarche.moninter.analytics.trackers.adjust.AdjustTagManager
@@ -1173,6 +1175,8 @@ class TagManager(
                     HISTORIC -> "ecom_add_to_cart_from_order"
                     POP_DISCOUNT -> "ecom_add_to_cart_from_promo_popin"
                     SHOPPING_LIST -> "ecom_add_to_cart_from_shopping_list"
+                    SHOPPING_LIST_ALL -> "ecom_add_to_cart_from_shopping_list_total"
+                    REGULAR_PRODUCTS -> "ecom_add_to_cart_regular_products"
                     AUTO_COMPLETE -> "ecom_add_to_cart_completion"
                     ADD_TO_CART_FROM.RECOMMENDATION_UNAVAILABLE -> "ecom_add_to_cart_recommandation_unavailable"
                     ADD_TO_CART_FROM.RECOMMENDATION_STEP_1 -> "ecom_add_to_cart_recommandation_step_1"
@@ -1866,6 +1870,8 @@ class TagManager(
         CLASSIC,
         HISTORIC, POP_DISCOUNT,
         SHOPPING_LIST,
+        SHOPPING_LIST_ALL,
+        REGULAR_PRODUCTS,
         AUTO_COMPLETE,
         RECOMMENDATION_UNAVAILABLE,
         RECOMMENDATION_STEP_1

@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.FavouriteProductsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
@@ -213,7 +214,8 @@ class FavouriteProductsActivity :
                 },
                 isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
                     listOf(model.product)
-                )
+                ),
+                from = TagManager.ADD_TO_CART_FROM.REGULAR_PRODUCTS
             )
             tagManager.sendAddToCartFromFavourites(model.product)
         }

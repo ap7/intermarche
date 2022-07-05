@@ -7,6 +7,7 @@ import android.view.MenuItem
 import android.view.ViewGroup
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.FavouriteListDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -143,6 +144,7 @@ class FavouriteShoppingListDetailsActivity :
                 viewModel.updateItemQuantity(model.product, quantity)
                 tagManager.sendAddToCartFromShoppingList(model.product)
             },
+            from = TagManager.ADD_TO_CART_FROM.SHOPPING_LIST,
             isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product))
         )
     }
@@ -205,9 +207,7 @@ class FavouriteShoppingListDetailsActivity :
                 )
                 setPositiveButton(if (filteredProductsPair.second) R.string.add_all_items_popup_button_add else R.string.ok) { dialog, _ ->
                     dialog.dismiss()
-                    filteredProducts.forEach {
-                        viewModel.updateItemQuantity(it, 1)
-                    }
+                    viewModel.addAllProductsToCart(filteredProducts)
                 }
                 setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
             }

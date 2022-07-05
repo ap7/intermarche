@@ -854,6 +854,7 @@ class AppModule(private val application: Application) {
         )
     }
 
+    @Suppress("LongParameterList")
     @Provides
     fun provideFavouriteProductsViewModelFactory(
         resources: AndroidResources,
@@ -866,7 +867,9 @@ class AppModule(private val application: Application) {
         usualProductsRepository: ProductSearchRepository,
         productLocalPreferences: ProductLocalPreferences,
         favouriteListsRepository: FavouriteListsRepository,
-        tagContext: TagContext
+        tagContext: TagContext,
+        tagManager: TagManager,
+        quantityUpdateUseCase: QuantityUpdateUseCase
     ): FavouriteProductsViewModelFactory {
         return FavouriteProductsViewModelFactory(
             resources = resources,
@@ -875,11 +878,13 @@ class AppModule(private val application: Application) {
             userSession = userSession,
             storesManager = storesManager,
             shoppingCart = shoppingCart,
+            quantityUpdateUseCase = quantityUpdateUseCase,
             productCategoryRepository = productCategoryRepository,
             usualProductsRepository = usualProductsRepository,
             productLocalPreferences = productLocalPreferences,
             favouriteListsRepository = favouriteListsRepository,
-            tagContext = tagContext
+            tagContext = tagContext,
+            tagManager = tagManager
         )
     }
 

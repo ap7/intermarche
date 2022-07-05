@@ -13336,6 +13336,30 @@
       }
     },
     {
+      "technicalName": "interaction_community_subscribe",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "fid"
+          },
+          {
+            "key": "event_action",
+            "value": "inscription communautes"
+          },
+          {
+            "key": "event_label",
+            "value": "%community_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
       "technicalName": "interaction_cart_replace_product",
       "value": {
         "type": "generic",
@@ -14143,6 +14167,30 @@
           {
             "key": "event_label",
             "value": "%card_fid_type%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_loyalty_pdv_popup",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "fid"
+          },
+          {
+            "key": "event_action",
+            "value": "affichage popin"
+          },
+          {
+            "key": "event_label",
+            "value": "changement pdv carte fid"
           },
           {
             "key": "event_screen",

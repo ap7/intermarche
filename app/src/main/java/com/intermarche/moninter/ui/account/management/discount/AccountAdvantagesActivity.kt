@@ -8,6 +8,7 @@ import android.view.Menu
 import android.view.MenuItem
 import androidx.activity.viewModels
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.GenericActivityNocartComposeBinding
 import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -72,10 +73,9 @@ class AccountAdvantagesActivity :
     }
 
     private val listenerFidelity: (FidelityActions) -> Unit = {
-        tagManager.tagEvent(
-            appellant = getString(R.string.interaction_sous_rubrique_mon_compte),
-            eventLabel = it.eventLabel
-        )
+        if (it.trackingNeeded) {
+            it.tracking(this, tagManager)
+        }
         when (it) {
             FidelityActions.Retry -> {
                 viewModel.prepareAccountAdvantagesInfos()
@@ -140,9 +140,10 @@ class AccountAdvantagesActivity :
     }
 }
 
-sealed class FidelityActions(val eventLabel: String = "") {
+sealed class FidelityActions(val trackingNeeded: Boolean = false) {
 
     abstract fun action(activity: Activity)
+    abstract fun tracking(activity: Activity, tagManager: TagManager)
 
     object CardRedirect : FidelityActions() {
         override fun action(activity: Activity) {
@@ -151,27 +152,54 @@ sealed class FidelityActions(val eventLabel: String = "") {
                 SplashFidHelperActivity.LOYALTY_CLOSED
             )
         }
+
+        override fun tracking(activity: Activity, tagManager: TagManager) {
+            // Nothing to track
+        }
     }
 
-    object CardCreate : FidelityActions() {
+    object CardCreate : FidelityActions(true) {
         override fun action(activity: Activity) {
             activity.goTo(LoyaltyStoreActivity.createIntent(activity))
         }
+
+        override fun tracking(activity: Activity, tagManager: TagManager) {
+            tagManager.tagEvent(
+                activity.getString(R.string.interaction_loyalty_new_card),
+                activity.getString(R.string.op_card),
+                eventPageName = activity.getString(R.string.screen_sscard_has_card_choice)
+            )
+        }
     }
 
-    object CardLink : FidelityActions() {
+    object CardLink : FidelityActions(true) {
         override fun action(activity: Activity) {
             activity.goTo(LoyaltyLinkingActivity.createIntent(activity))
         }
-    }
 
-    object StickersLink : FidelityActions("mes_avantages::mes_vignettes") {
-        override fun action(activity: Activity) {
-            activity.goTo(StickersActivity.createIntent(activity))
+        override fun tracking(activity: Activity, tagManager: TagManager) {
+            tagManager.tagEvent(
+                activity.getString(R.string.interaction_loyalty_keep_card),
+                activity.getString(R.string.op_card),
+                eventPageName = activity.getString(R.string.screen_sscard_has_card_choice)
+            )
         }
     }
 
-    object VouchersLink : FidelityActions("mes_avantages::mes_bons_d_achat") {
+    object StickersLink : FidelityActions(true) {
+        override fun action(activity: Activity) {
+            activity.goTo(StickersActivity.createIntent(activity))
+        }
+
+        override fun tracking(activity: Activity, tagManager: TagManager) {
+            tagManager.tagEvent(
+                appellant = activity.getString(R.string.interaction_sous_rubrique_mon_compte),
+                eventLabel = "mes_avantages::mes_vignettes"
+            )
+        }
+    }
+
+    object VouchersLink : FidelityActions(true) {
         override fun action(activity: Activity) {
             activity.goTo(
                 AccountDiscountsActivityLegacy.createIntent(
@@ -180,9 +208,16 @@ sealed class FidelityActions(val eventLabel: String = "") {
                 )
             )
         }
+
+        override fun tracking(activity: Activity, tagManager: TagManager) {
+            tagManager.tagEvent(
+                appellant = activity.getString(R.string.interaction_sous_rubrique_mon_compte),
+                eventLabel = "mes_avantages::mes_bons_d_achat"
+            )
+        }
     }
 
-    object DiscountLink : FidelityActions("mes_avantages::mes_codes_de_reduction") {
+    object DiscountLink : FidelityActions(true) {
         override fun action(activity: Activity) {
             activity.goTo(
                 AccountDiscountsActivityLegacy.createIntent(
@@ -191,9 +226,16 @@ sealed class FidelityActions(val eventLabel: String = "") {
                 )
             )
         }
+
+        override fun tracking(activity: Activity, tagManager: TagManager) {
+            tagManager.tagEvent(
+                appellant = activity.getString(R.string.interaction_sous_rubrique_mon_compte),
+                eventLabel = "mes_avantages::mes_codes_de_reduction"
+            )
+        }
     }
 
-    object CustomOffersLink : FidelityActions("mes_avantages::mes_offres_personnalisees") {
+    object CustomOffersLink : FidelityActions(true) {
         override fun action(activity: Activity) {
             if (FeatureFlippingConfig.isOffresPersonnaliseesEnabled()) {
                 activity.goTo(CustomOffersActivity.createIntent(activity))
@@ -201,18 +243,36 @@ sealed class FidelityActions(val eventLabel: String = "") {
                 activity.goTo(DownloadableVouchersActivity.createIntent(activity, false))
             }
         }
+
+        override fun tracking(activity: Activity, tagManager: TagManager) {
+            tagManager.tagEvent(
+                appellant = activity.getString(R.string.interaction_sous_rubrique_mon_compte),
+                eventLabel = "mes_avantages::mes_offres_personnalisees"
+            )
+        }
     }
 
     object SeeFidelityAdvantagesLink : FidelityActions() {
         override fun action(activity: Activity) {
             Timber.d("Custom tabs for fidelity explanations opening")
         }
+
+        override fun tracking(activity: Activity, tagManager: TagManager) {
+            // Nothing to track
+        }
     }
 
-    object SeeCommunityLowBudgetLink : FidelityActions("mes_avantages::l_avantage_petits_budgets") {
+    object SeeCommunityLowBudgetLink : FidelityActions(true) {
         override fun action(activity: Activity) {
             activity.openCustomTab(
                 Uri.parse(activity.getString(R.string.loyalty_low_budget_url))
+            )
+        }
+
+        override fun tracking(activity: Activity, tagManager: TagManager) {
+            tagManager.tagEvent(
+                appellant = activity.getString(R.string.interaction_sous_rubrique_mon_compte),
+                eventLabel = "mes_avantages::l_avantage_petits_budgets"
             )
         }
     }
@@ -221,11 +281,19 @@ sealed class FidelityActions(val eventLabel: String = "") {
         override fun action(activity: Activity) {
             activity.goTo(CommunitiesActivity.createIntent(activity))
         }
+
+        override fun tracking(activity: Activity, tagManager: TagManager) {
+            // Nothing to track
+        }
     }
 
     object Retry : FidelityActions() {
         override fun action(activity: Activity) {
             Timber.d("Retry network calls")
+        }
+
+        override fun tracking(activity: Activity, tagManager: TagManager) {
+            // Nothing to track
         }
     }
 }

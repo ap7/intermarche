@@ -26,6 +26,7 @@
     <string name="interaction_loyalty_link_validate">interaction_loyalty_link_validate</string>
     <string name="interaction_advantages_expired">interaction_advantages_expired</string>
     <string name="interaction_loyalty_show_card">interaction_loyalty_show_card</string>
+    <string name="interaction_community_subscribe">interaction_community_subscribe</string>
     <string name="interaction_shelfs_closed">interaction_shelfs_closed</string>
     <string name="interaction_loyalty_show_card_paysage">paysage</string>
     <string name="interaction_loyalty_show_card_click">clic</string>

@@ -6,6 +6,7 @@ import android.view.MenuItem
 import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.communities.families.CommunityFamilyActivity
@@ -49,6 +50,10 @@ class CommunitiesActivity :
             }
             CommunitiesAction.SubscribeFamily -> {
                 goTo(CommunityFamilyActivity.createIntent(this))
+                tagManager.tagEvent(
+                    getString(R.string.interaction_community_subscribe),
+                    getString(R.string.community_family_signup_title_screen).toSlugify()
+                )
             }
         }
     }

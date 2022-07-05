@@ -114,7 +114,7 @@ class ItmConnectViewModel(
                         isLoading = false,
                         error = prepareErrorDialogUiState(
                             message = throwable.toCommonErrorStringRes(
-                                isWriteOperation = true
+                                specificMessageRes = R.string.error_tech_message
                             )
                         )
                     )
@@ -227,7 +227,7 @@ class ItmConnectViewModel(
                         isLoading = false,
                         error = prepareErrorDialogUiState(
                             message = throwable.toCommonErrorStringRes(
-                                isWriteOperation = true
+                                specificMessageRes = R.string.error_tech_message
                             ),
                             onRetry = {
                                 fetchAccount()

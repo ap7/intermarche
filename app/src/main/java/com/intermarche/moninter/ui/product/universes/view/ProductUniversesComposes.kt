@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.Divider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -100,18 +100,25 @@ fun UniversesListViewComposable(
                     Modifier.padding(top = if (index > 0) 48.dp else 0.dp, bottom = 12.dp)
                 )
             }
-            items(entry.value, key = { model: UniverseItemViewHolder ->
-                model.name
-            }) {
+            itemsIndexed(items = entry.value, key = { _: Int, item: UniverseItemViewHolder ->
+                item.name
+            }) { index: Int, item ->
                 Divider(
                     color = ItmColors.stroke,
                     thickness = 1.dp,
                     modifier = Modifier.fillMaxWidth()
                 )
                 UniversesItemCompose(
-                    universeItemViewHolder = it,
+                    universeItemViewHolder = item,
                     onUniversesItemClicked = onUniversesItemClicked
                 )
+                if (index == entry.value.lastIndex) {
+                    Divider(
+                        color = ItmColors.stroke,
+                        thickness = 1.dp,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
             }
         }
     }

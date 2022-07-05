@@ -151,7 +151,7 @@ class ItmConnectViewModel(
         }
     }
 
-    fun fetchFirstTokenAfterLogin(authorizationResponse: AuthorizationResponse) {
+    private fun fetchFirstTokenAfterLogin(authorizationResponse: AuthorizationResponse) {
         _state.update {
             it.copy(
                 isLoading = true,
@@ -199,7 +199,7 @@ class ItmConnectViewModel(
         }
     }
 
-    fun fetchAccount() {
+    private fun fetchAccount() {
         _state.update {
             it.copy(
                 isLoading = true,
@@ -236,6 +236,16 @@ class ItmConnectViewModel(
                     )
                 }
             })
+    }
+
+    fun showGlobalTechnicalError() {
+        _state.update {
+            it.copy(
+                error = prepareErrorDialogUiState(
+                    message = TechnicalException().toCommonErrorStringRes()
+                )
+            )
+        }
     }
 
     // ================================================
@@ -299,6 +309,7 @@ sealed class ItmConnectRedirections {
     class LaunchChromeCustomTabFromIntent(val intent: Intent) : ItmConnectRedirections()
     object FinishWithSuccess : ItmConnectRedirections()
     object FinishWithFailure : ItmConnectRedirections()
+    object FinishWithCanceled : ItmConnectRedirections()
 }
 
 data class ItmConnectUiState(

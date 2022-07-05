@@ -10,7 +10,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.LaunchChromeCustomTabFromIntent
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -65,9 +64,9 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
         if (requestCode == AUTH_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
             data?.let {
                 viewModel.handleItmConnectResponse(it)
-            } ?: showGlobalTechnicalError()
+            } ?: viewModel.showGlobalTechnicalError()
         } else {
-            showGlobalTechnicalError()
+            onRedirection(ItmConnectRedirections.FinishWithCanceled)
         }
         super.onActivityResult(requestCode, resultCode, data)
     }
@@ -98,18 +97,9 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
                 )
                 finish()
             }
-        }
-    }
-
-    private fun showGlobalTechnicalError() {
-        showAlertDialog {
-            setTitle(R.string.error_title)
-            setMessage(
-                R.string.error_tech_message
-            )
-            setCancelable(false)
-            setPositiveButton(R.string.quitter) { _, _ ->
-                onRedirection(ItmConnectRedirections.FinishWithFailure)
+            is ItmConnectRedirections.FinishWithCanceled -> {
+                setResult(RESULT_CANCELED)
+                finish()
             }
         }
     }

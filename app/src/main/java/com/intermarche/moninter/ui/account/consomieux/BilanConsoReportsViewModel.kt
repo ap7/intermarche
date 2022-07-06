@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReports
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -143,9 +144,11 @@ class BilanConsoReportsViewModel(
         }
     }
 
-    fun tabChanged(newTab: ReportsNavigationTabs?) {
+    fun tabChanged(newTab: ReportsNavigationTabs?, tracking: String) {
         newTab?.let {
             if (newTab != currentTab) {
+                trackingInteraction.value =
+                    Pair(R.string.interaction_details_conso_axe, tracking.toSlugify())
                 if (scorePerso.get()) {
                     trackingScreen.value = TagManager.SCREEN_REPORTS_CUSTOM
                 } else {

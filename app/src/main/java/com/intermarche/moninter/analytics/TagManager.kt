@@ -690,8 +690,8 @@ class TagManager(
         }
     }
 
-    fun sendAbortCheckout() {
-        tagEvent(INTERACTION_CHECKOUT_LEAVE)
+    fun sendAbortCheckout(basketType: BasketType) {
+        tagEvent(INTERACTION_CHECKOUT_LEAVE, eventLabel = basketType.value)
         withDynatrace {
             cancelCheckoutRecap()
             cancelCheckoutPayment()
@@ -1875,6 +1875,10 @@ class TagManager(
         AUTO_COMPLETE,
         RECOMMENDATION_UNAVAILABLE,
         RECOMMENDATION_STEP_1
+    }
+
+    enum class BasketType(val value: String) {
+        ITM("0"), MIXTE("1"), MKP("2")
     }
 }
 

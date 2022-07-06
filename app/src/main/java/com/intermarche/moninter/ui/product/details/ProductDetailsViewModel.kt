@@ -369,7 +369,8 @@ open class ProductDetailsViewModel(
     var isAddToListVisible = ObservableBoolean(
         !product.isMarketPlace &&
             userSession.isSignedIn() &&
-            product.idProduit.isNotBlank()
+            product.idProduit.isNotBlank() &&
+            customOffer == null
     )
 
     // Shopping cart (for toolbar)
@@ -607,7 +608,7 @@ open class ProductDetailsViewModel(
         shortTimeDisposable += observeEcommerceAvailable(storesManager)
             .subscribe({ isEcommerce ->
                 // We refresh the visibility of the shopping list icon with the new status of the PDV
-                isAddToListVisible.set(isEcommerce && isAddToListVisible.get())
+                isAddToListVisible.set(isEcommerce && isAddToListVisible.get() && customOffer == null)
             }, {
                 Timber.e(it)
             })

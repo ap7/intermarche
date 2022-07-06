@@ -16,8 +16,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.BottomAppBar
 import androidx.compose.material.Divider
 import androidx.compose.material.Scaffold
-import androidx.compose.material.Switch
-import androidx.compose.material.SwitchDefaults
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.livedata.observeAsState
@@ -32,6 +30,7 @@ import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.designsystem.atoms.Chips
+import com.intermarche.moninter.ui.designsystem.atoms.ItmSwitch
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
 import com.intermarche.moninter.ui.designsystem.atoms.ToggleSection
@@ -180,12 +179,9 @@ fun SwitchFilter(
             modifier = Modifier
                 .weight(1.0F)
         )
-        Switch(
+        ItmSwitch(
             checked = checked,
             enabled = enabled,
-            colors = SwitchDefaults.colors(
-                uncheckedThumbColor = ItmColors.shadeBlack90
-            ),
             onCheckedChange = {
                 actions(it)
             }

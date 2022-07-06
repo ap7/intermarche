@@ -17,10 +17,13 @@ class ProductImageZoomActivity : BaseActivity(layoutId = R.layout.product_detail
         private const val EXTRA_IMAGE_URLS = "EXTRA_IMAGE_URLS"
         private const val EXTRA_POSITION = "EXTRA_POSITION"
 
-        fun createIntent(source: FragmentActivity, imageUrls: Array<String>, position: Int) =
-            source.intentFor<ProductImageZoomActivity>()
-                .putExtra(EXTRA_IMAGE_URLS, imageUrls)
-                .putExtra(EXTRA_POSITION, position)
+        fun createIntent(
+            source: FragmentActivity,
+            imageUrls: Array<String>,
+            position: Int,
+        ) = source.intentFor<ProductImageZoomActivity>()
+            .putExtra(EXTRA_IMAGE_URLS, imageUrls)
+            .putExtra(EXTRA_POSITION, position)
     }
 
     private val pagerIndicator by bindView<InkPageIndicator>(R.id.product_image_pager_indicator)

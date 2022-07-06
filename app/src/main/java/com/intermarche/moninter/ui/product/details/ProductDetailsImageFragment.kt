@@ -59,6 +59,7 @@ class ProductDetailsImageFragment : BaseFragment() {
             )
             if (viewModel.isClickable) {
                 view.setOnClickListener {
+                    tagManager.tagImageProductClick()
                     this.activity?.let { it1 ->
                         ProductImageZoomActivity.createIntent(
                             it1,

@@ -58,6 +58,10 @@ class CommunitiesActivity :
             }
             CommunitiesAction.SubscribeBaby -> {
                 goTo(CommunityBabyActivity.createIntent(this))
+                tagManager.tagEvent(
+                    getString(R.string.interaction_community_subscribe),
+                    getString(R.string.community_baby_activity_title).toSlugify()
+                )
             }
         }
     }

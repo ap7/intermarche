@@ -37,6 +37,7 @@ import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.green50
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
@@ -300,6 +301,7 @@ private fun CreateCardIncentive(
                         fontFamily = opensansFont,
                         fontWeight = FontWeight.Bold,
                         fontSize = size,
+                        color = grey900,
                         modifier = Modifier
                             .padding(top = 8.dp)
                             .clickable {

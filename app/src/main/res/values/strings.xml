@@ -728,6 +728,16 @@
     <string name="communities_baby_error_birth">La date de naissance doit être de moins de 2 ans et de plus d\'un jour</string>
     <string name="communities_baby_error_pregnancy">La date de terme doit être d\'au moins un jour et de neuf mois maximum</string>
 
+    <string name="communities_budget_title">L\'avantage petits budgets</string>
+    <string name="communities_budget_desc">5% en avantage carte tous les jours sur toutes vos courses en magasin et en ligne hors boissons alcoolisées</string>
+    <string name="communities_budget_title_subscription">Inscription à l\'avantage petits budgets</string>
+    <string name="communities_budget_title_check">Je confirme les informations suivantes</string>
+    <string name="communities_budget_title_check_condition_1">Le montant de mon quotient familial est inférieur ou égal à 850 €.</string>
+    <string name="communities_budget_title_check_condition_2">Mon attestation de quotient familial CAF ou MSA date de moins d\'un mois.</string>
+    <string name="communities_budget_title_check_condition_3">Mon nom est bien mentionné sur l\'attestation du quotient familial CAF ou MSA fournie et identique à celui renseigné sur ma carte de fidélité.</string>
+    <string name="communities_budget_title_check_condition_error">Merci de bien vouloir confirmer ces informations</string>
+    <string name="communities_budget_title_check_condition_next">Suivant</string>
+
     <string name="communities_family_title">Intermarché\nfamilles nombreuses</string>
     <string name="communities_family_desc">10 % en avantage carte sur les produits Pâturages, Chabrior et Paquito (2)</string>
     <string name="communities_family_conditions_1">Avoir au moins 3 enfants dont un mineur</string>

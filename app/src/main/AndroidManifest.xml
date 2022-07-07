@@ -740,6 +740,10 @@
             android:label="@string/community_baby_activity_title"
             android:screenOrientation="sensorPortrait" />
         <activity
+            android:name=".ui.communities.budget.CommunityBudgetActivity"
+            android:label="@string/communities_budget_title"
+            android:screenOrientation="sensorPortrait" />
+        <activity
             android:name=".ui.offers.CustomOfferProductsActivity"
             android:label="@string/custom_offers_title"
             android:screenOrientation="sensorPortrait" />

@@ -1372,7 +1372,10 @@
         <item quantity="one">%s produit indisponible</item>
         <item quantity="other">%s produits indisponibles</item>
     </plurals>
-    <string name="shopping_cart_unavailable_products_message">Les produits suivants sont indisponibles. Si vous le souhaitez, remplacez-les par des produits similaires.</string>
+    <plurals name="shopping_cart_unavailable_products_message">
+        <item quantity="one">Le produit suivant est indisponible. Si vous le souhaitez, remplacez-le par un produit similaire.</item>
+        <item quantity="other">Les produits suivants sont indisponibles. Si vous le souhaitez, remplacez-les par des produits similaires.</item>
+    </plurals>
     <string name="shopping_cart_unavailable_product_delete_all_cta">@string/delete_all</string>
     <string name="shopping_cart_list_accepts_substitution">Vous bénéficiez par défaut de notre service de remplacement de produits.</string>
     <string name="shopping_cart_list_refuses_substitution">Vous avez désactivé le service de remplacement de produits.\nVous conservez toutefois la possibilité d’autoriser le remplacement au cas par cas.</string>

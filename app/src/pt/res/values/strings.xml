@@ -298,7 +298,10 @@
       <item quantity="one">T_%s produit indisponible</item>
       <item quantity="other">T_%s produits indisponibles</item>
     </plurals>
-    <string name="shopping_cart_unavailable_products_message">T_Les produits suivants sont indisponibles. Si vous le souhaitez, remplacez-les par des produits similaires.</string>
+  <plurals name="shopping_cart_unavailable_products_message">
+    <item quantity="one">T_Le produit suivant est indisponible. Si vous le souhaitez, remplacez-le par un produit similaire.</item>
+    <item quantity="other">T_Les produits suivants sont indisponibles. Si vous le souhaitez, remplacez-les par des produits similaires.</item>
+  </plurals>
     <string name="shopping_cart_unavailable_product_delete_all_cta">@string/delete_all</string>
 
     <string name="delivery_slot_picker_loyalty_warning">Atenção</string>

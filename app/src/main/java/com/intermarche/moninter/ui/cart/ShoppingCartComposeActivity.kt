@@ -24,6 +24,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.getMkpPackages
 import com.intermarche.moninter.domain.cart.getTimeSlots
+import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -42,6 +43,7 @@ import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.cart.view.CartItemCommentActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.cart.view.ShoppingCartBaseActivity
 import com.intermarche.moninter.ui.checkout.alcoholwarning.CheckoutAlcoholWarningActivity
 import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
@@ -737,23 +739,30 @@ class ShoppingCartComposeActivity :
                 }
                 it.unsynchronizedItems.isNotEmpty() ->
                     displayUnsynchronizedCartDialog { refreshData() }
+                it.unavailableProducts.isNotEmpty() ->
+                    goToCheckoutConflictActivity(deliveries, it)
                 !it.servicePromoUnavailable.isNullOrEmpty() ->
                     viewModel.onServicePromoUnavailable(it.servicePromoUnavailable)
-                else -> {
-                    tagManager.tagCartUnavailableProducts()
-                    goTo(
-                        CheckoutConflictActivity.createIntent(
-                            this,
-                            deliveries = deliveries,
-                            conflicts = throwable.synchronizedItems.conflict
-                        ),
-                        COMPLETE_CONFLICT_DELETION_CODE
-                    )
-                }
+                else -> goToCheckoutConflictActivity(deliveries, it)
             }
         } ?: kotlin.run {
             displayCommonError(throwable)
         }
+    }
+
+    private fun goToCheckoutConflictActivity(
+        deliveries: GetDeliveriesUseCase.Deliveries,
+        conflicts: CheckoutConflicts
+    ) {
+        tagManager.tagCartUnavailableProducts()
+        goTo(
+            CheckoutConflictActivity.createIntent(
+                this,
+                deliveries = deliveries,
+                conflicts = conflicts
+            ),
+            ShoppingCartBaseActivity.COMPLETE_CONFLICT_DELETION_CODE
+        )
     }
 
     private fun displayCommonError(throwable: Throwable) {

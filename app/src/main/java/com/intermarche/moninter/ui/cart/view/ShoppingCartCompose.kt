@@ -410,7 +410,9 @@ internal fun UnavailableItems(
         }
 
         TextContentSR(
-            label = R.string.shopping_cart_unavailable_products_message,
+            label = pluralStringResource(
+                R.plurals.shopping_cart_unavailable_products_message, items.size
+            ),
             color = ItmColors.grey600,
             modifier = Modifier.padding(horizontal = 16.dp)
         )

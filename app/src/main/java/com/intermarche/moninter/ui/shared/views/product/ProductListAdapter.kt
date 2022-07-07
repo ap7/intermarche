@@ -246,7 +246,8 @@ class ProductListAdapter(
 
     fun updateData(
         models: List<CellProductModel>,
-        containsAlcohol: Boolean = false
+        containsAlcohol: Boolean = false,
+        forceUpdate: Boolean = false
     ) {
         val oldModels = this.models.toList()
         this.models = models.toJavaArrayList()
@@ -283,13 +284,18 @@ class ProductListAdapter(
                 this.models.add(it, itemListModel)
             }
         }
-        DiffUtil.calculateDiff(
-            DiffUtilCallBack(
-                newItems = this.models.toList(),
-                oldItems = oldModels
+
+        if (forceUpdate) {
+            notifyDataSetChanged()
+        } else {
+            DiffUtil.calculateDiff(
+                DiffUtilCallBack(
+                    newItems = this.models.toList(),
+                    oldItems = oldModels
+                )
             )
-        )
-            .dispatchUpdatesTo(this)
+                .dispatchUpdatesTo(this)
+        }
     }
 
     fun getAlcoholBannerPositions(size: Int): Int {
@@ -466,12 +472,8 @@ class ProductListAdapter(
             val oldItem = oldItems[oldItemPosition]
             val newItem = newItems[newItemPosition]
             return if (newItem is CellProductModel && oldItem is CellProductModel)
-                newItem.quantity == oldItem.quantity
+                newItem.quantity == oldItem.quantity && oldItem.product == newItem.product
             else oldItem == newItem
-        }
-
-        override fun getChangePayload(oldItemPosition: Int, newItemPosition: Int): Any {
-            return newItems[newItemPosition]
         }
     }
 

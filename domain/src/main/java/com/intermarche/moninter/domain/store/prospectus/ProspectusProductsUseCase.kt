@@ -20,6 +20,7 @@ class ProspectusProductsUseCase(
 
     override var currentSort: Sort = Sort.DEFAULT
     override val userSelectedFilters: MutableList<Query.Filter> = mutableListOf()
+    override var forceUpdate: Boolean = false
 
     override var filters: List<Query.Filter> = emptyList()
     private val stateSubject =

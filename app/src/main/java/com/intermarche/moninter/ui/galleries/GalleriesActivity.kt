@@ -8,7 +8,6 @@ import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.RAYON
 import com.intermarche.moninter.databinding.GenericRootActivityComposeBinding
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableActivity.Type.PROMO
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewModelFactory
@@ -50,8 +49,7 @@ class GalleriesActivity : NavigableShoppingCartToolbarActivity(
                         ShopActivity.createIntent(
                             this@GalleriesActivity,
                             shopItemClicked.shopId,
-                            shopItemClicked.images.headerImageUrl,
-                            contextType = PROMO
+                            shopItemClicked.images.headerImageUrl
                         )
                     )
                 }, onRetry = {

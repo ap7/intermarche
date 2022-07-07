@@ -14,13 +14,13 @@ class PaymentUseCase(
     private val shoppingCartRepository: ShoppingCartRepository,
     private val onlinePreferences: OnlinePreferences
 ) {
-    suspend fun placeOrderOffline(isFallback: Boolean = false): Result<Unit> {
+    suspend fun placeOrderOffline(isExceptionalFallback: Boolean? = null): Result<Unit> {
         return getElementToInfoRequest()?.let { (cartSnapshot, customerInfo) ->
             orderRepository.offlineOrder(
                 customerInfo,
                 checkoutInfosRepository.checkoutData,
                 cartSnapshot,
-                isFallback
+                isExceptionalFallback
             ).mapCatching { response ->
                 setOrderRecap(response)
                 deleteLocalSellerCarts()

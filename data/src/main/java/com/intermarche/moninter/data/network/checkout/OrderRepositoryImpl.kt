@@ -27,13 +27,14 @@ class OrderRepositoryImpl(
         customerInfo: CustomerInfo,
         checkoutData: CheckoutData,
         cartSnapshot: CartSnapshot,
-        isFallback: Boolean
+        isExceptionalFallback: Boolean?
     ): Result<OrderResponse> = withContext(backgroundDispatcher) {
         executeSafeApiCall {
             checkoutTunnelApi.offlineOrder(
-                customerInfo.customerId,
-                cartSnapshot.toJson(customerInfo.storeId, gson, customerInfo, checkoutData),
-                isFallback
+                customerId = customerInfo.customerId,
+                request = cartSnapshot.toJson(customerInfo.storeId, gson, customerInfo, checkoutData),
+                isFallback = isExceptionalFallback == false,
+                isExceptionalFallback = isExceptionalFallback == true
             )
         }.mapCatching { orderJson -> orderJson.toOrderResponse(countries) }
             .recoverCatching { throw orderErrorMapper.getErrorFromException(it) }

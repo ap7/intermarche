@@ -266,9 +266,12 @@ class PaymentViewModel(
         scrollToChild.set(R.id.payment_cashback)
     }
 
-    private fun retryPayment(paymentType: DeliveryMethod.PaymentOption.Type) {
+    private fun retryPayment(
+        paymentType: DeliveryMethod.PaymentOption.Type,
+        exceptional: Boolean? = null
+    ) {
         paymentMethodUseCase.setPayment(paymentType)
-        order(isFallback = true)
+        order(isExceptionalFallback = exceptional)
     }
 
     private fun dismissError() {
@@ -283,7 +286,7 @@ class PaymentViewModel(
         _state.update { it.copy(errorStockChangedItems = null) }
     }
 
-    fun order(isFallback: Boolean = false) {
+    internal fun order(isExceptionalFallback: Boolean? = null) {
         if (isLoading.value == true) {
             return
         }
@@ -312,7 +315,7 @@ class PaymentViewModel(
                     }
                 }
             } else {
-                paymentUseCase.placeOrderOffline(isFallback = isFallback)
+                paymentUseCase.placeOrderOffline(isExceptionalFallback = isExceptionalFallback)
                     .onSuccess {
                         withContext(Dispatchers.Main) {
                             tagOrderSuccess()
@@ -333,18 +336,14 @@ class PaymentViewModel(
 
         when (throwable) {
             is OrderExceptionalPaymentRecommended ->
-                paymentMethodUseCase.exceptionalFallbackPaymentOption?.let {
-                    showRetryPaymentElements(
-                        throwable.traceId, throwable.errorCode.toSupportCode(), it
-                    )
-                } ?: handleOrderError(Exception("no fallback payment type"))
+                showRetryPaymentElements(
+                    throwable.traceId, throwable.errorCode.toSupportCode(), true
+                )
 
             is OrderOnlinePaymentNotRecommendedException ->
-                paymentMethodUseCase.fallbackPaymentOption?.let {
-                    showRetryPaymentElements(
-                        throwable.traceId, throwable.errorCode.toSupportCode(), it
-                    )
-                } ?: handleOrderError(Exception("no fallback payment type"))
+                showRetryPaymentElements(
+                    throwable.traceId, throwable.errorCode.toSupportCode(), false
+                )
 
             is OrderBadRequestException -> showError(
                 DialogUIState(
@@ -394,17 +393,13 @@ class PaymentViewModel(
         if (throwable is ValidationBadRequestException) {
             when (throwable.errorCode) {
                 ValidationErrorCode.EXCEPTIONAL_PAYMENT_RECOMMENDED ->
-                    paymentMethodUseCase.exceptionalFallbackPaymentOption?.let {
-                        showRetryPaymentElements(
-                            throwable.traceId, throwable.errorCode.toSupportCode(), it
-                        )
-                    } ?: handlePaymentError(Exception("no fallback payment type"))
+                    showRetryPaymentElements(
+                        throwable.traceId, throwable.errorCode.toSupportCode(), true
+                    )
                 ValidationErrorCode.ONLINE_PAYMENT_NOT_RECOMMENDED ->
-                    paymentMethodUseCase.fallbackPaymentOption?.let {
-                        showRetryPaymentElements(
-                            throwable.traceId, throwable.errorCode.toSupportCode(), it
-                        )
-                    } ?: handlePaymentError(Exception("no fallback payment type"))
+                    showRetryPaymentElements(
+                        throwable.traceId, throwable.errorCode.toSupportCode(), false
+                    )
 
                 else -> showError(
                     DialogUIState(
@@ -472,33 +467,35 @@ class PaymentViewModel(
     private fun showRetryPaymentElements(
         traceId: String?,
         supportCode: String?,
-        paymentOption: DeliveryMethod.PaymentOption
+        exceptional: Boolean
     ) {
-        _state.update {
-            it.copy(
-                errorPaymentFallback = DialogUIState(
-                    title = null,
-                    message = if (paymentOption.isExceptional)
-                        getStringI18N(
-                            R.string.payment_online_error_fallback_store_msg,
-                            paymentOption.methods.joinToString(", ") { it.toLabel() }
-                        )
-                    else R.string.payment_online_error_fallback_msg,
-                    primaryLabel = R.string.payment_online_error_fallback_store_cta,
-                    primaryAction = {
-                        _state.update { it.copy(errorPaymentFallback = null) }
-                        retryPayment(paymentOption.type)
-                    },
-                    secondaryLabel = R.string.payment_online_error_fallback_retry_cta,
-                    secondaryAction = {
-                        _state.update { it.copy(errorPaymentFallback = null) }
-                        retryPayment(ONLINE)
-                    },
-                    traceId = traceId,
-                    supportCode = supportCode
+        paymentMethodUseCase.fallbackPaymentOption?.let { paymentOption ->
+            _state.update {
+                it.copy(
+                    errorPaymentFallback = DialogUIState(
+                        title = null,
+                        message = if (paymentOption.isExceptional)
+                            getStringI18N(
+                                R.string.payment_online_error_fallback_store_msg,
+                                paymentOption.methods.joinToString(", ") { it.toLabel() }
+                            )
+                        else R.string.payment_online_error_fallback_msg,
+                        primaryLabel = R.string.payment_online_error_fallback_store_cta,
+                        primaryAction = {
+                            _state.update { it.copy(errorPaymentFallback = null) }
+                            retryPayment(paymentOption.type, exceptional)
+                        },
+                        secondaryLabel = R.string.payment_online_error_fallback_retry_cta,
+                        secondaryAction = {
+                            _state.update { it.copy(errorPaymentFallback = null) }
+                            retryPayment(ONLINE)
+                        },
+                        traceId = traceId,
+                        supportCode = supportCode
+                    )
                 )
-            )
-        }
+            }
+        } ?: run { handleOrderError(Exception("no fallback payment type")) }
     }
 
     // Paybox case.

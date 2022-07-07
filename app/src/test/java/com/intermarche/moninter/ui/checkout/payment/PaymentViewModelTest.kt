@@ -293,7 +293,7 @@ class PaymentViewModelTest {
     fun should_propose_exceptional_par_when_drive_and_error_exceptional_recommended_on_order() =
         runTest(testDispatcher) {
             // Given
-            given(paymentMethodUseCase.exceptionalFallbackPaymentOption)
+            given(paymentMethodUseCase.fallbackPaymentOption)
                 .willReturn(Data.paymentOption)
             given(paymentUseCase.placeOrderOnline(any())).willReturn(
                 Result.failure(
@@ -375,7 +375,7 @@ class PaymentViewModelTest {
     @Test
     fun should_propose_exceptional_par_when_drive_and_error_exceptional_recommended_on_validate() {
         // Given
-        given(paymentMethodUseCase.exceptionalFallbackPaymentOption).willReturn(Data.paymentOption)
+        given(paymentMethodUseCase.fallbackPaymentOption).willReturn(Data.paymentOption)
 
         // When
         viewModel.handlePaymentError(

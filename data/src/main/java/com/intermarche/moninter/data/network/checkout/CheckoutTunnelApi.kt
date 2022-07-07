@@ -23,6 +23,7 @@ interface CheckoutTunnelApi {
         @Path("customerId") customerId: String,
         @Body request: CheckoutRequestJson,
         @Query("fallback") isFallback: Boolean,
+        @Query("exceptionalFallback") isExceptionalFallback: Boolean,
     ): OfflineOrderResponseJson
 
     @POST("tunnelachat/v1/tunnels/{customerId}/order")

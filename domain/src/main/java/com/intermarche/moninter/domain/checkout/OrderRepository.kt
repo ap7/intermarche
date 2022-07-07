@@ -7,7 +7,7 @@ interface OrderRepository {
         customerInfo: CustomerInfo,
         checkoutData: CheckoutData,
         cartSnapshot: CartSnapshot,
-        isFallback: Boolean = false
+        isExceptionalFallback: Boolean? = null
     ): Result<OrderResponse>
 
     suspend fun onlineOrder(

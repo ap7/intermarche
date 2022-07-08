@@ -825,24 +825,16 @@
     <string name="order_details_see_cart">Voir panier</string>
 
     <!-- Order Placement -->
-    <string name="order_recap_title">Félicitations\u00a0!</string>
-    <string name="order_recap_msg">Votre commande est validée.</string>
-    <string name="order_recap_title_validation_bold">Votre commande a été validée,</string>
-    <string name="order_recap_title_validation_regular">vous allez recevoir un email de confirmation. Nos préparateurs sont dans les starting blocks !</string>
     <string name="order_recap_number">N°%s</string>
     <string name="order_recap_footer">*La préparation des produits frais à la coupe ainsi que les substitutions (si vous les avez acceptées) peuvent faire varier le montant final de votre commande ainsi que le montant déduit de vos avantages fidélité.\n\nUn email récapitulatif avec le montant réellement débité vous sera envoyé dès la fin de la préparations par nos équipes.</string>
-    <string name="order_recap_total_commande">Total commande* : %s</string>
-    <string name="order_recap_remaining_cart_validation_title">Terminez vos courses en validant votre deuxième panier.</string>
-    <string name="order_recap_see_remaining_cart">Voir mon panier</string>
-    <string name="order_recap_remaining_cart_details">%s produits : <b>%s</b></string>
     <string name="order_recap_delivery_comment">Commentaire pour la livraison</string>
     <string name="order_recap_delivery_phone_bloc_title">Numéro de téléphone​</string>
     <string name="order_recap_delivery_phone_bloc_desc">Ce numéro pourra être utilisé pour vous envoyer des informations sur votre commande.</string>
     <!-- Order recap V2 -->
-    <string name="order_recap_status_title_all_success">VOTRE COMMANDE EST ENREGISTRÉE !</string>
-    <string name="order_recap_status_title_partial_fail">VOTRE COMMANDE A ÉTÉ PARTIELLEMENT ENREGISTRÉE.</string>
-    <string name="order_recap_status_title_time_out">VOTRE COMMANDE A ÉTÉ PARTIELLEMENT ENREGISTRÉE.</string>
-    <string name="order_recap_status_title_all_ko">VOTRE COMMANDE N\'A PU ABOUTIR</string>
+    <string name="order_recap_status_title_all_success">Votre commande est confirmée.</string>
+    <string name="order_recap_status_title_partial_fail">Votre commande a été partiellement enregistrée.</string>
+    <string name="order_recap_status_title_time_out">Votre commande a été partiellement enregistrée.</string>
+    <string name="order_recap_status_title_all_ko">Votre commande n\'a pu aboutir.</string>
     <string name="order_recap_status_desc_success_drive_online">Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Celle-ci sera débitée lorsque vous viendrez la récupérer en Drive.</string>
     <string name="order_recap_status_desc_success_drive_mkp">Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Celle-ci sera débitée lorsque vous viendrez la récupérer en Drive.\n\nPour les produits achetés auprès de nos vendeurs partenaires, vous allez recevoir un e-mail de confirmation de la part de chaque vendeur. Une fois validée, chaque commande fera l’objet d’un débit séparé.</string>
     <string name="order_recap_status_desc_success_drive_terminal">Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Vous règlerez directement en magasin lorsque vous viendrez récupérer votre commande.\n\nLors du retrait de votre commande, voici les moyens de paiement qui seront acceptés : %s.</string>

@@ -764,16 +764,8 @@
     <string name="order_details_see_cart">Ver o carrinho</string>
 
     <!-- Order Placement -->
-    <string name="order_recap_title">Parabéns\u00a0!</string>
-    <string name="order_recap_msg">A sua encomenda está validada.</string>
-    <string name="order_recap_title_validation_bold">A sua encomenda foi validada,</string>
-    <string name="order_recap_title_validation_regular">irá receber um e-mail de confirmação. Os nossos preparadores estão prontos!</string>
     <string name="order_recap_number">N.º %s</string>
     <string name="order_recap_footer">* A preparação de produtos frescos ao corte e as substituições (caso tenham sido aceites) podem fazer com que o montante final da sua encomenda varie bem como o montante de desconto em cartão deduzido.\n\nSer-lhe-á enviado um e-mail de resumo com o montante real a debitar assim que as nossas equipas terminem a preparação.</string>
-    <string name="order_recap_total_commande">Total da encomenda*: %s</string>
-    <string name="order_recap_remaining_cart_validation_title">Termine as suas compras validando o segundo carinho.</string>
-    <string name="order_recap_see_remaining_cart">Ver o meu carrinho</string>
-    <string name="order_recap_remaining_cart_details">%s produtos: <b>%s</b></string>
     <string name="order_recap_delivery_comment">Comentários sobre a entrega</string>
     <string name="order_recap_delivery_phone_bloc_title">Número de telefone</string>
     <string name="order_recap_delivery_phone_bloc_desc">Este número poderá ser utilizado para lhe enviar informações sobre a sua encomenda.</string>

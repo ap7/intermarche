@@ -37,7 +37,9 @@ class PaymentMethodUseCase(
         get() = checkoutInfosRepository.checkoutData.getMethod()?.let { deliveryMethod ->
             deliveryMethod.paymentsList.find {
                 it.type == Type.TERMINAL || it.type == Type.PICKUP
-            } ?: deliveryMethod.exceptionalPayments?.find { it.type == Type.PICKUP }
+            } ?: deliveryMethod.exceptionalPayments?.find {
+                it.type == Type.TERMINAL || it.type == Type.PICKUP
+            }
         }
 
     val isOnlinePayment: Boolean get() = selectedPaymentType == Type.ONLINE

@@ -34,6 +34,7 @@ class ShopViewManager(
         tagManager.sendShopVisited(shop.title)
         tagManager.tagContext.updateBoutiquePageName(shop.title)
         tagManager.tagContext.updateBoutiquePageCategory(shop.categories[0].title)
+        tagManager.tagContext.updateBoutiquePageId(shop.shopId)
         if (shop == adapter?.shop) return // Do not reload pager when nothing changed
         PagerAdapter(view.context, supportFragmentManager, shop).let {
             adapter = it

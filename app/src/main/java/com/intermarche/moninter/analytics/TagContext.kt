@@ -421,6 +421,11 @@ class TagContext(
             categoryName else screensVariables.remove(PAGE_BOUTIQUE_CATEGORY_NAME_KEY)
     }
 
+    fun updateBoutiquePageId(id: String?) {
+        if (id != null) screensVariables[PAGE_BOUTIQUE_ID_KEY] =
+            id else screensVariables.remove(PAGE_BOUTIQUE_ID_KEY)
+    }
+
     fun getUniversName() = screensVariables[PAGE_CATEGORY_KEY]
     fun getShelfName() = screensVariables[PAGE_SUB_CATEGORY_KEY]
     fun getFamilyName() = screensVariables[PAGE_SUB_SUB_CATEGORY_KEY]
@@ -588,6 +593,7 @@ class TagContext(
         const val PAGE_TYPE_KEY = "page_type"
         const val PAGE_PROSPECTUS_NAME_KEY = "page_prospectus_name"
         const val PAGE_BOUTIQUE_NAME_KEY = "page_boutique_name"
+        const val PAGE_BOUTIQUE_ID_KEY = "page_boutique_id"
         const val PAGE_BOUTIQUE_CATEGORY_NAME_KEY = "page_boutique_category"
         const val PAGE_ARTICLE_NAME_KEY = "page_article_name"
         const val SEARCH_KEYWORDS_KEY = "search_keywords"

@@ -17,7 +17,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Card
-import androidx.compose.material.Checkbox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
@@ -29,6 +28,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.designsystem.atoms.ItmCheckBox
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey600
@@ -96,9 +96,12 @@ fun CommunityBabyScreen(
                         listenerAction.invoke(CommunityBabyAction.UpdatePregnancy)
                     }
                 ) {
-                    Checkbox(checked = uiState.ongoingPregnancy, onCheckedChange = {
-                        listenerAction.invoke(CommunityBabyAction.UpdatePregnancy)
-                    })
+                    ItmCheckBox(
+                        checked = uiState.ongoingPregnancy,
+                        onCheckedChange = {
+                            listenerAction.invoke(CommunityBabyAction.UpdatePregnancy)
+                        }
+                    )
                     TextContentLR(
                         stringResource(id = R.string.community_baby_pregnancy_check)
                     )

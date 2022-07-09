@@ -60,7 +60,7 @@ class CommunityBabyViewModel(
         _editingBaby.update {
             it.copy(
                 ongoingPregnancy = !it.ongoingPregnancy,
-                nameError = it.babyName.isBlank() && !it.ongoingPregnancy,
+                nameError = false,
                 dateErrorMessage = birthDateErrorExplanation(!it.ongoingPregnancy)
             )
         }

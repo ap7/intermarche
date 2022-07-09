@@ -17,7 +17,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Card
-import androidx.compose.material.Checkbox
 import androidx.compose.material.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -28,6 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.designsystem.atoms.ItmCheckBox
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
@@ -86,9 +86,12 @@ fun CommunityBudgetScreen(
                         listenerAction.invoke(CommunityBudgetAction.UpdateConditionCheckbox)
                     }
                 ) {
-                    Checkbox(checked = uiState.conditionsChecked, onCheckedChange = {
-                        listenerAction.invoke(CommunityBudgetAction.UpdateConditionCheckbox)
-                    })
+                    ItmCheckBox(
+                        checked = uiState.conditionsChecked,
+                        onCheckedChange = {
+                            listenerAction.invoke(CommunityBudgetAction.UpdateConditionCheckbox)
+                        }
+                    )
                     TextContentLR(
                         stringResource(id = R.string.communities_budget_title_check)
                     )

@@ -60,7 +60,7 @@ fun ProspectusItem(
                 imageUrl = uiHomeProspectus.thumbnailUrl,
                 placeHolder = R.drawable.bg_product_placeholder,
                 error = R.drawable.ic_product_error,
-                contentScale = ContentScale.Crop,
+                contentScale = ContentScale.Fit,
                 circularReveal = CircularReveal(duration = 800),
                 previewPlaceHolder = R.drawable.ic_product_error
             )

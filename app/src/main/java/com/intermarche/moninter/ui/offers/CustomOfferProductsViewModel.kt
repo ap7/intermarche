@@ -4,9 +4,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.intermarche.moninter.R
 import com.intermarche.moninter.di.BackgroundDispatcher
-import com.intermarche.moninter.domain.AddToCartRules
 import com.intermarche.moninter.domain.offers.CustomOffersUseCase
 import com.intermarche.moninter.domain.offers.toBenefit
 import com.intermarche.moninter.system.AndroidResources
@@ -54,7 +52,6 @@ class CustomOfferProductsViewModel(
     val wordingFeedback: SharedFlow<SnackBarComposeDataHolder> = _wordingFeedback
 
     val customOffer = MutableLiveData<CustomOfferUIData>()
-    val isOnlineStore = MutableLiveData(false)
 
     override fun onCleared() {
         super.onCleared()
@@ -67,24 +64,15 @@ class CustomOfferProductsViewModel(
         }
         customOffer.value?.let { customOffer ->
             viewModelScope.launch(backgroundDispatcher) {
-                isOnlineStore.postValue(useCase.isOnlineStore())
                 val products = useCase.getCustomOfferProducts(customOffer.offerId)
                 val overriddenBenefits = arrayListOf(customOffer.data.discount.toBenefit())
                 // We override the benefits and the cart rules to force custom offer benefits
                 // and hide the addToCart icon
                 products.getOrNull()?.map {
-                    it.copy(
-                        benefits = overriddenBenefits,
-                        addToCartRules = AddToCartRules(false, false, false, false, false)
-                    )
+                    it.copy(benefits = overriddenBenefits)
                         .toCellModel(resources = resources, locale = countryLocale)
                 }?.let {
                     _customOfferProducts.value = it.toState()
-                    _wordingFeedback.emit(
-                        SnackBarComposeDataHolder(
-                            resources.getString(R.string.advantages_custom_offer_startup_message)
-                        )
-                    )
                 } ?: kotlin.run {
                     _customOfferProducts.value =
                         State.Error(Throwable("Error while fetching products"))

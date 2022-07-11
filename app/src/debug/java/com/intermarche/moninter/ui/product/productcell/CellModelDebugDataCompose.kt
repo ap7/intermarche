@@ -309,7 +309,7 @@ fun ListCellProducts(
         items(listProducts) { product ->
             CellProduct(
                 cellModel = product,
-                isUserConnected = isUserConnected,
+                shoppingListAllowed = isUserConnected,
                 listener = listener
             )
             Divider(color = ItmColors.grey50)

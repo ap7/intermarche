@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.offers
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -44,7 +45,6 @@ import com.intermarche.moninter.ui.designsystem.molecules.CollectMessagesForGene
 import com.intermarche.moninter.ui.designsystem.molecules.ItmRetrySnackbarHost
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
-import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
 import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering
@@ -58,7 +58,6 @@ fun CustomOffersProductsScreen(
 ) {
     val customOffer = viewModel.customOffer.observeAsState()
     val products = viewModel.customOfferProducts.collectAsState()
-    val allowShoppingList = viewModel.isOnlineStore.observeAsState(false)
 
     val scaffoldState = rememberScaffoldState()
 
@@ -72,7 +71,6 @@ fun CustomOffersProductsScreen(
             is State.Success -> CustomOffersProductsList(
                 customOffer.value,
                 productList.data,
-                allowShoppingList.value,
                 listenerActions,
                 listenerCell
             )
@@ -85,15 +83,18 @@ fun CustomOffersProductsScreen(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun CustomOffersProductsList(
     offer: CustomOfferUIData?,
     listProducts: List<CellProductModel>,
-    allowShoppingList: Boolean,
     listenerActions: (CustomOfferProductsAction) -> Unit,
     listenerCell: (CellProductActions, CellProductModel) -> Unit
 ) {
     LazyColumn {
+        stickyHeader {
+            HeaderCustomOffer()
+        }
         offer?.let {
             item {
                 CustomOfferDetail(it, listener = listenerActions)
@@ -102,7 +103,7 @@ fun CustomOffersProductsList(
         items(listProducts) { product ->
             CellProduct(
                 cellModel = product,
-                isUserConnected = allowShoppingList,
+                shoppingListAllowed = false,
                 listener = listenerCell,
                 cartRendering = CellProductCartRendering.NONE,
                 customOffer = true
@@ -127,30 +128,6 @@ fun CustomOfferDetail(
             Row(modifier = Modifier.fillMaxWidth()) {
                 Row(
                     horizontalArrangement = Arrangement.Start,
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.weight(1f)
-                ) {
-                    val colorInfos = offer.getRemainingDaysUIInfos()
-                    Image(
-                        painter = painterResource(id = colorInfos.second),
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Text(
-                        text = quantityStringResource(
-                            id = R.plurals.custom_offers_days_remaining,
-                            offer.daysRemaining.toInt(),
-                            offer.daysRemaining
-                        ),
-                        color = colorInfos.first,
-                        fontFamily = opensansFont,
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 13.sp,
-                        modifier = Modifier.padding(start = 8.dp)
-                    )
-                }
-                Row(
-                    horizontalArrangement = Arrangement.End,
                     modifier = Modifier.weight(1f)
                 ) {
                     Image(
@@ -160,7 +137,7 @@ fun CustomOfferDetail(
                     )
                     Text(
                         text = stringResource(
-                            id = R.string.custom_offers_offers_remaining,
+                            id = R.string.custom_offers_offers_remaining_uses,
                             offer.offersRemaining
                         ),
                         fontFamily = opensansFont,
@@ -220,14 +197,16 @@ fun CustomOfferExplanationDetail(
                 discount, offer.data.discount.minimumNumberProduct,
                 offer.endDate
             )
-        } else {
-            stringResource(R.string.custom_offers_detail_discount_detail, discount, offer.endDate)
+        } else if (discount.isNotBlank()) {
+            stringResource(R.string.custom_offers_detail_discount_detail, discount)
+        } else null
+        textValue?.let {
+            TextContentSR(
+                it,
+                modifier = Modifier.padding(horizontal = 16.dp)
+            )
+            Spacer(modifier = Modifier.height(8.dp))
         }
-        TextContentSR(
-            textValue,
-            modifier = Modifier.padding(horizontal = 16.dp)
-        )
-        Spacer(modifier = Modifier.height(8.dp))
         TextContentSR(
             R.string.custom_offers_detail_discount_conditions,
             modifier = Modifier.padding(horizontal = 16.dp)

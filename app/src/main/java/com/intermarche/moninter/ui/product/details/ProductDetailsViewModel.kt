@@ -14,6 +14,7 @@ import androidx.databinding.ObservableField
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
@@ -28,6 +29,7 @@ import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.DynamicPositionsRepository
+import com.intermarche.moninter.domain.NetworkBaseException
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
@@ -111,6 +113,10 @@ import java.util.concurrent.TimeUnit.DAYS
 import java.util.concurrent.TimeUnit.HOURS
 import java.util.concurrent.TimeUnit.MINUTES
 import java.util.concurrent.TimeUnit.SECONDS
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.rx2.await
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 
 @Suppress("LongParameterList")
@@ -216,7 +222,7 @@ open class ProductDetailsViewModel(
     val mentionProspectusVisibility = (product.addToCartRules?.addToCart == false)
     val customOfferData: MutableLiveData<Pair<CustomOfferUIData, String>> = MutableLiveData()
     val addToCartVisibility: ObservableBoolean = ObservableBoolean(
-        if (product.idProduit.isBlank()) {
+        if (product.idProduit.isBlank() || customOffer != null) {
             false
         } else {
             product.addToCartRules?.addToCart ?: true
@@ -369,7 +375,8 @@ open class ProductDetailsViewModel(
     var isAddToListVisible = ObservableBoolean(
         !product.isMarketPlace &&
             userSession.isSignedIn() &&
-            product.idProduit.isNotBlank()
+            product.idProduit.isNotBlank() &&
+            customOffer == null
     )
 
     // Shopping cart (for toolbar)
@@ -607,7 +614,7 @@ open class ProductDetailsViewModel(
         shortTimeDisposable += observeEcommerceAvailable(storesManager)
             .subscribe({ isEcommerce ->
                 // We refresh the visibility of the shopping list icon with the new status of the PDV
-                isAddToListVisible.set(isEcommerce && isAddToListVisible.get())
+                isAddToListVisible.set(isEcommerce && isAddToListVisible.get() && customOffer == null)
             }, {
                 Timber.e(it)
             })
@@ -657,6 +664,18 @@ open class ProductDetailsViewModel(
         if (product.idProduit.isBlank()) {
             return
         }
+        // In case of custom offer
+        if (customOffer != null) {
+            hasCustomOffer.set(true)
+            val discount = product.discountAmount
+            customOfferData.postValue(
+                Pair(
+                    customOffer.createUIDataFromOffer(now),
+                    if (discount != null) PriceFormatter.format(countryLocale, price = discount)
+                    else ""
+                )
+            )
+        }
         compositeDisposable += productDetailsInteractor.get(product)
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
@@ -672,11 +691,48 @@ open class ProductDetailsViewModel(
                 }
             }, { error ->
                 handler.post {
-                    detailsLoadedObservable.postValue(null)
-                    Timber.w(error)
-                    isLoading.set(false)
+                    // If we have a custom offer and a 404 on the product,
+                    // we switch to Catalog 0 endpoint to fetch details of the product
+                    if (customOffer != null) {
+                        loadProductFromCatalogZero(product.idProduit)
+                    } else {
+                        detailsLoadedObservable.postValue(null)
+                        Timber.w(error)
+                        isLoading.set(false)
+                    }
                 }
             })
+    }
+
+    private fun loadProductFromCatalogZero(idProduct: String) {
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                val detailProduct = productDetailsInteractor.getProductById(
+                    idProduct, fromScan = true
+                ).await()
+                detailProduct.value?.let {
+                    withContext(Dispatchers.Main) {
+                        setDetails(handleCustomOfferData(it))
+                        isLoading.set(false)
+                        priceVisibility.set(false)
+                    }
+                }
+            } catch (exception: NetworkBaseException) {
+                // In some cases, even cat 0 is not enough, so we just load the basic
+                // infos from the custom offer details to display the product
+                handler.post {
+                    setDetails(
+                        ProductDetails(
+                            null, null, null, null,
+                            null, null, product, null, null, null, standardProductScoreInnit = null
+                        )
+                    )
+                    Timber.e(exception)
+                    isLoading.set(false)
+                    priceVisibility.set(false)
+                }
+            }
+        }
     }
 
     /**
@@ -686,16 +742,15 @@ open class ProductDetailsViewModel(
      */
     private fun handleCustomOfferData(details: ProductDetails): ProductDetails {
         return customOffer?.let { customData ->
-            hasCustomOffer.set(true)
-            customOfferData.value = Pair(
-                customData.createUIDataFromOffer(now),
-                PriceFormatter.format(
-                    locale = countryLocale,
-                    price = product.discountAmount ?: 0.0
+            details.copy(
+                product = details.product.copy(
+                    benefits = arrayListOf(customData.discount.toBenefit()),
+                    initialPrice = product.initialPrice,
+                    pricePerUnit = product.pricePerUnit,
+                    strikethroughPrice = product.strikethroughPrice,
+                    addToCartRules = product.addToCartRules,
                 )
             )
-            val overridenBenefits = arrayListOf(customData.discount.toBenefit())
-            details.copy(product = details.product.copy(benefits = overridenBenefits))
         } ?: kotlin.run {
             details
         }

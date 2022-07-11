@@ -21,7 +21,7 @@
         android:paddingTop="@dimen/value_8dp"
         android:paddingEnd="@dimen/value_8dp"
         android:paddingBottom="@dimen/value_8dp"
-        visible="@{model.productInfoUnavailableType==null}"
+        visible="@{model.productInfoUnavailableType==null || model.hasCustomOffer}"
         android:transitionGroup="false">
 
         <!-- Shopping Cart Button -->

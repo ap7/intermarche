@@ -723,10 +723,6 @@
             android:name=".ui.offers.CustomOffersActivity"
             android:label="@string/custom_offers_title"
             android:screenOrientation="sensorPortrait" />
-         <activity
-            android:name=".ui.offers.CustomOffersPlaceholderActivity"
-            android:label="@string/custom_offers_title"
-            android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.communities.CommunitiesActivity"
             android:label="@string/communities_title"

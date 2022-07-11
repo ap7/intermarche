@@ -68,7 +68,7 @@ fun AlternativesCellProductList(
                     item {
                         CellProduct(
                             cellModel = it,
-                            isUserConnected = isUserConnected,
+                            shoppingListAllowed = isUserConnected,
                             listener = listener
                         )
                     }
@@ -86,7 +86,7 @@ fun AlternativesCellProductList(
                     items(listProducts) { product ->
                         CellProduct(
                             cellModel = product,
-                            isUserConnected = isUserConnected,
+                            shoppingListAllowed = isUserConnected,
                             listener = listener
                         )
                         Divider(color = ItmColors.grey50)

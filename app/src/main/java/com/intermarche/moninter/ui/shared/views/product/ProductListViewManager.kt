@@ -149,7 +149,8 @@ class ProductListViewManager(
         selectedFilters: List<Query.Filter>,
         items: List<CellProductModel>,
         containsAlcoholBanner: Boolean,
-        shouldResetRecyclerPosition: Boolean = false
+        shouldResetRecyclerPosition: Boolean = false,
+        forceUpdate: Boolean = false
     ) {
         loading = false
         error = false
@@ -162,7 +163,8 @@ class ProductListViewManager(
                 } ?: false
             }
         val lastRecyclerViewState = recyclerView.layoutManager?.onSaveInstanceState()
-        productsAdapter.updateData(filteredItems, containsAlcoholBanner)
+
+        productsAdapter.updateData(filteredItems, containsAlcoholBanner, forceUpdate)
         lastRecyclerViewState?.let {
             recyclerView.layoutManager?.onRestoreInstanceState(it)
         }

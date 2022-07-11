@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.shared.views.product.filter
 
 import android.content.Context
+import android.content.DialogInterface
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -62,7 +63,10 @@ class FiltersFragment(
         super.onViewCreated(view, savedInstanceState)
         viewModel.singleEvent.observe(this) {
             when (it) {
-                FiltersViewModel.SingleEvent.Close -> dismiss()
+                FiltersViewModel.SingleEvent.Close -> {
+                    dismiss()
+                    onCloseFilterFragment()
+                }
                 FiltersViewModel.SingleEvent.TagSendFilterButtonPressed ->
                     tagManager.sendFilterButtonPressed()
                 is FiltersViewModel.SingleEvent.FilterInfoEvent -> {
@@ -79,4 +83,17 @@ class FiltersFragment(
         }
         viewModel.submitAction(FiltersViewModel.Action.Init)
     }
+
+    private fun onCloseFilterFragment() {
+        (activity as? FiltersFragmentListener)?.onDismiss()
+    }
+
+    override fun onDismiss(dialog: DialogInterface) {
+        super.onDismiss(dialog)
+        onCloseFilterFragment()
+    }
+}
+
+interface FiltersFragmentListener {
+    fun onDismiss()
 }

@@ -686,6 +686,9 @@
     <string name="custom_offers_discount_type_package">sur le %dè acheté</string>
     <string name="custom_offers_empty_title">Patience, vos avantages\nseront bientôt disponibles !</string>
     <string name="custom_offers_empty_message">Pensez à revenir régulièrement pour faire le plein de nouvelles offres.</string>
+    <string name="custom_offers_holidays_empty_title">Vos offres personnalisées sont en vacances !</string>
+    <string name="custom_offers_holidays_empty_message">Retrouvez-les prochainement dans un nouveau format. En attendant, allez faire un tour du côté de nos promotions.</string>
+    <string name="custom_offers_holidays_empty_message_cta">Voir les promotions</string>
     <string name="custom_offers_empty_cta_message">Voir nos autres promotions</string>
     <string name="custom_offers_fav_empty_title">Vous n\’avez pas encore trouvé votre bonheur ?</string>
     <string name="custom_offers_fav_empty_message">Ajoutez une offre à vos coups de coeur pour la retrouver en un clin d\'oeil.</string>

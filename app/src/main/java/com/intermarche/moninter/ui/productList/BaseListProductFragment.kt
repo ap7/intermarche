@@ -97,6 +97,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
 
         view.findViewById<ComposeView>(R.id.fab_filter)?.setContent {
             FABFiltersComponent(state = viewModel.filtersFabState) {
+                disposables.clear()
                 FiltersFragment.show(
                     viewModel.getFiltersViewModelFactory(),
                     parentFragmentManager
@@ -150,6 +151,11 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
 
     override fun onResume() {
         super.onResume()
+        setCategory()
+        initDisposables()
+    }
+
+    fun initDisposables() {
         disposables += viewModel.productList
             .distinctUntilChanged()
             .subscribeOn(ItmSchedulers.io())
@@ -170,7 +176,6 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
                 )
             })
 
-        setCategory()
         if (shouldAddLuckyCart()) setupBanner()
     }
 
@@ -194,8 +199,12 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
             selectedFilters = selectedFilters,
             items = productListResult.products,
             containsAlcoholBanner = productListResult.containsAlcohol,
-            shouldResetRecyclerPosition = shouldResetRecyclerViewPosition
+            shouldResetRecyclerPosition = shouldResetRecyclerViewPosition,
+            forceUpdate = viewModel.forceUpdate
         )
+        if (viewModel.forceUpdate) {
+            viewModel.forceUpdate = false
+        }
         if (productListResult.lastPageIndex == productListResult.totPageCount) {
             productListViewManager.fullScrolled = true
         }

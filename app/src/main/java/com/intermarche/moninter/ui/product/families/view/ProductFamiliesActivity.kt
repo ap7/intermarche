@@ -16,6 +16,7 @@ import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
+import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragmentListener
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -27,7 +28,8 @@ import javax.inject.Inject
 import timber.log.Timber
 
 class ProductFamiliesActivity :
-    BaseProductFamiliesActivity(R.layout.product_families_activity, Type.SHELVES) {
+    BaseProductFamiliesActivity(R.layout.product_families_activity, Type.SHELVES),
+    FiltersFragmentListener {
 
     companion object {
         private val ARG_SHELF_CATEGORY = "x-shelf-category"
@@ -173,5 +175,9 @@ class ProductFamiliesActivity :
             ),
             activityOptions.toBundle()
         )
+    }
+
+    override fun onDismiss() {
+        getCurrentFragment()?.initDisposables()
     }
 }

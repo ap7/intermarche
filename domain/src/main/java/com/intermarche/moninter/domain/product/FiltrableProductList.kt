@@ -32,6 +32,8 @@ interface FiltrableProductListUseCase {
         it.state in arrayOf(Query.FilterState.SELECTED, Query.FilterState.ENABLED)
     }
 
+    var forceUpdate: Boolean
+
     fun updateFilters(): Completable
     fun setSort(sort: Sort)
     fun clearFilterAndSort(): Completable

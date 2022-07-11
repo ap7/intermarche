@@ -644,7 +644,10 @@
     <string name="custom_offers_discount_type_package">T_sur le %dè acheté</string>
     <string name="custom_offers_empty_title">T_Patience, vos avantages\nseront bientôt disponibles !</string>
     <string name="custom_offers_empty_message">T_Pensez à revenir régulièrement pour faire le plein de nouvelles offres.</string>
-    <string name="custom_offers_empty_cta_message">T_Voir nos autres promotions</string>
+  <string name="custom_offers_holidays_empty_title">T_Patience, vos avantages\nseront bientôt disponibles !</string>
+  <string name="custom_offers_holidays_empty_message">T_Retrouvez-les prochainement dans un nouveau format. En attendant, allez faire un tour du côté de nos promotions.</string>
+  <string name="custom_offers_holidays_empty_message_cta">T_Voir les promotions</string>
+  <string name="custom_offers_empty_cta_message">T_Voir nos autres promotions</string>
 
     <string name="loyalty_state_waiting_association_title">A associação do seu cartão está em curso</string>
     <string name="loyalty_state_waiting_association_message">Estamos a associar o seu cartão de fidelidade à conta Intermarché. Esta operação pode levar alguns minutos.</string>

@@ -83,6 +83,7 @@ class FiltersViewModel(
         when (val currentState = state.value) {
             is State.Init -> when (userAction) {
                 is Action.Init -> {
+                    parentViewModel.forceUpdate = false
                     compositeDisposable += actionInit()
                         .subscribeOn(ItmSchedulers.io())
                         .observeOn(ItmSchedulers.mainThread())
@@ -103,6 +104,7 @@ class FiltersViewModel(
             is State.Ready -> {
                 when (userAction) {
                     is Action.ToggleFilter -> {
+                        parentViewModel.forceUpdate = true
                         when (val item = userAction.item) {
                             is SortChipsModel -> {
                                 if (item.state != Query.FilterState.SELECTED) {
@@ -122,6 +124,7 @@ class FiltersViewModel(
                     }
 
                     is Action.ClearFilters -> {
+                        parentViewModel.forceUpdate = !parentViewModel.forceUpdate
                         compositeDisposable += parentViewModel.resetFilterAndSort()
                             .subscribeOn(ItmSchedulers.io())
                             .observeOn(ItmSchedulers.mainThread())

@@ -353,6 +353,12 @@
       "name": "UI produits indispos",
       "description": "",
       "isEnabled": false
+    },
+    {
+      "id": "mat_en_vacances",
+      "name": "MAT Vacances",
+      "description": "",
+      "isEnabled": true
     }
   ]
 }

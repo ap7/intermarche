@@ -23,6 +23,7 @@ class FiltrableProductListUseCaseTest {
         updateFiltersCallCount = 0
         useCase = object : FiltrableProductListUseCase {
             override val userSelectedFilters: MutableList<Query.Filter> = mutableListOf()
+            override var forceUpdate: Boolean = false
             override val filtersState: Observable<RequestState<ProductsFilters>>
                 get() = TODO("Not yet implemented")
             override var filters: List<Query.Filter> = emptyList()

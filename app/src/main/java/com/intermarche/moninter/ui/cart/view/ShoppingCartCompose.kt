@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -20,6 +21,8 @@ import androidx.compose.material.Divider
 import androidx.compose.material.Icon
 import androidx.compose.material.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -38,6 +41,7 @@ import com.intermarche.moninter.databinding.ShoppingCartAnimationsBinding
 import com.intermarche.moninter.databinding.ShoppingCartBenefitsRecyclerLayoutBinding
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.cart.CartUiState
 import com.intermarche.moninter.ui.cart.ShoppingCartAnimationsViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModel
@@ -46,7 +50,9 @@ import com.intermarche.moninter.ui.cart.view.CartFooter
 import com.intermarche.moninter.ui.cart.view.computeAvailableHeaderLabel
 import com.intermarche.moninter.ui.cart.view.generateGlobalBenefitsList
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
+import com.intermarche.moninter.ui.designsystem.atoms.SecondaryOutlinedIconButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentLR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
@@ -58,6 +64,7 @@ import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
 import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
+import kotlin.math.min
 
 @Composable
 fun ShoppingCartFooter(
@@ -240,7 +247,9 @@ fun FilledCartView(
                         item {
                             UnavailableItems(
                                 items = items,
+                                expanded = unavailableItemsExpanded,
                                 onClickDeleteAllUnavailableItems = onClickDeleteAllUnavailableItems,
+                                onClickExpand = onClickExpandUnvailableItems,
                                 listener = listener
                             )
                         }
@@ -379,7 +388,9 @@ internal fun SubstitutionView(
 @Composable
 internal fun UnavailableItems(
     items: List<ShoppingCart.Item>,
+    expanded: Boolean,
     onClickDeleteAllUnavailableItems: () -> Unit,
+    onClickExpand: (Boolean) -> Unit,
     listener: (CellProductActions, ShoppingCart.Item) -> Unit,
 ) {
     Column(
@@ -389,12 +400,15 @@ internal fun UnavailableItems(
                 border = BorderStroke(2.dp, ItmColors.orange500),
                 shape = RoundedCornerShape(8.dp)
             )
+            // .animateContentSize()
             .background(color = ItmColors.white)
             .padding(top = 16.dp)
     ) {
         Row(
             horizontalArrangement = spacedBy(8.dp),
-            modifier = Modifier.padding(bottom = 8.dp).padding(horizontal = 16.dp)
+            modifier = Modifier
+                .padding(bottom = 8.dp)
+                .padding(horizontal = 16.dp)
         ) {
             Icon(
                 painterResource(R.drawable.ic_warning_filled),
@@ -414,25 +428,82 @@ internal fun UnavailableItems(
                 R.plurals.shopping_cart_unavailable_products_message, items.size
             ),
             color = ItmColors.grey600,
-            modifier = Modifier.padding(horizontal = 16.dp)
+            modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = 8.dp)
         )
 
-        items.forEachIndexed { index, item ->
-            CellProduct(
-                item = item,
-                listener = listener,
-                modifier = Modifier.padding(vertical = 8.dp)
+        if (!expanded) {
+            CollapsedUnavailableItems(
+                items = items,
+                onClickExpand = onClickExpand,
+                modifier = Modifier
+                    .padding(horizontal = 16.dp)
+                    .padding(bottom = 16.dp)
             )
+        } else {
+            items.forEachIndexed { index, item ->
+                CellProduct(
+                    item = item,
+                    listener = listener,
+                    modifier = Modifier.padding(vertical = 8.dp)
+                )
 
-            if (index < items.lastIndex) {
-                UnavailableItemsDivider()
+                if (index < items.lastIndex) {
+                    UnavailableItemsDivider()
+                }
+            }
+
+            if (items.size > 1) {
+                SecondaryButton(
+                    label = R.string.shopping_cart_unavailable_product_delete_all_cta,
+                    onClick = onClickDeleteAllUnavailableItems,
+                    modifier = Modifier
+                        .align(Alignment.End)
+                        .padding(end = 8.dp)
+                )
             }
         }
+    }
+}
 
-        SecondaryButton(
-            label = R.string.shopping_cart_unavailable_product_delete_all_cta,
-            onClick = onClickDeleteAllUnavailableItems,
-            modifier = Modifier.align(Alignment.End).padding(end = 8.dp)
+private const val MAX_UNVAILABLE_THUMBNAILS = 4
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+internal fun CollapsedUnavailableItems(
+    items: List<ShoppingCart.Item>,
+    onClickExpand: (Boolean) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val productsImages = items.subList(0, min(MAX_UNVAILABLE_THUMBNAILS, items.size))
+        .map { it.product.imageUrl }
+    val countRemaining = items.size - productsImages.size
+    Row(
+        horizontalArrangement = spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier
+    ) {
+        productsImages.forEach { imageUrl ->
+            LoadImage(
+                imageUrl = imageUrl,
+                placeHolder = R.drawable.bg_product_placeholder,
+                error = R.drawable.ic_product_no_visual,
+                modifier = Modifier.size(48.dp),
+                previewPlaceHolder = R.drawable.ic_product_no_visual
+            )
+        }
+
+        if (countRemaining > 0) {
+            TextContentLR(
+                label = "+$countRemaining",
+                color = ItmColors.grey400,
+                modifier = Modifier.padding(8.dp)
+            )
+        }
+
+        Spacer(modifier = Modifier.weight(1f))
+
+        SecondaryOutlinedIconButton(
+            iconRes = R.drawable.ic_arrow_down,
+            onClick = { onClickExpand(true) }
         )
     }
 }

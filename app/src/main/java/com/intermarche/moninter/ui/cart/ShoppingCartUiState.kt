@@ -35,6 +35,8 @@ data class CartUiState(
     val userAcceptsGlobalSubstitution: Boolean? = null,
     val itemsByUniverse: List<Pair<ProductCategory?, List<ShoppingCart.Item>>> = emptyList(),
     val unavailableItems: List<ShoppingCart.Item>? = null,
+    val unavailableItemsExpanded: Boolean = false,
+    val onClickExpandUnvailableItems: (Boolean) -> Unit
 )
 
 data class DialogUiState(

@@ -21,7 +21,9 @@ fun UnavailableCartPreview() {
     MonInterTheme {
         UnavailableItems(
             items = listOf(itemFixture, itemFixture, itemFixture),
+            expanded = true,
             onClickDeleteAllUnavailableItems = {},
+            onClickExpand = { _ -> },
             listener = { _, _ -> }
         )
     }

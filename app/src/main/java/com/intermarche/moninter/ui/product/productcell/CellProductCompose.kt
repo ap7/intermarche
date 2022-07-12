@@ -197,21 +197,6 @@ fun ProductCellRightColumn(
                 )
                 Spacer(modifier = Modifier.height(12.dp))
             }
-
-            if (unitsPerWeight != null && renderingMode == CellProductCartRendering.CART) {
-                Text(
-                    text = unitsPerWeight,
-                    color = ItmColors.red500,
-                    fontFamily = intermarcheFont,
-                    fontWeight = FontWeight.Normal,
-                    fontSize = 10.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier
-                        .padding(end = 8.dp)
-                        .align(Alignment.End)
-                )
-            }
             Spacer(modifier = Modifier.height(4.dp))
         }
     }
@@ -227,7 +212,7 @@ private fun BenefitAndPrice(
         verticalAlignment = Alignment.Bottom,
         modifier = modifier.fillMaxWidth()
     ) {
-        if (state.renderingMode != CellProductCartRendering.ALTERNATIVES_HISTORY) {
+        if (state.shouldDisplayPrice()) {
             state.benefit?.let {
                 BenefitCard(benefit = it)
             }
@@ -585,7 +570,9 @@ private fun Pictos(
             }
         }
 
-        state.collector?.let { PictoCollector(it) }
+        if (state.isAvailable) {
+            state.collector?.let { PictoCollector(it) }
+        }
     }
 }
 

@@ -135,6 +135,7 @@ class ShoppingCartViewModel(
                 shoppingCart.syncForCheckout()
                     .doOnComplete {
                         updateStateOnSyncCart()
+                    }.doFinally {
                         _state.update { it.copy(isRefreshing = false) }
                     }
             } else {
@@ -192,7 +193,7 @@ class ShoppingCartViewModel(
         }
     }
 
-    @Suppress("LongMethod", "ComplexMethod")
+    @Suppress("ComplexCondition")
     private fun mapToUiState(
         sellerToItems: MutableMap<CartSeller, List<Item>>,
         universes: List<ProductCategory>,
@@ -207,7 +208,6 @@ class ShoppingCartViewModel(
             sellers.add(0, it)
         }
 
-        var screenName: String? = null
         var dataNotReady = false
         var animationsViewModel: ShoppingCartAnimationsViewModel? = null
 
@@ -216,80 +216,30 @@ class ShoppingCartViewModel(
             val cart = (synchronizedItems as? FilledSynchronizedItems)?.carts
                 ?.find { seller.id == it.seller?.id }
             val sellerCartView = sellerCartDataList.find { it.sellerId == seller.id }
-            if (items != null && cart != null && sellerCartView != null) {
-                items.partition { it.product.isAvailable }.let { (available, notAvailable) ->
-                    val itemsByUniverseId = available.groupBy { it.product.universeId }
-                    val itemsByCategory = (universes + null).mapNotNull { universe ->
-                        itemsByUniverseId[universe?.id]?.let { universe to it }
-                    }
-                    if (seller.id == ITM_SELLER_ID) {
-                        sellerCartView.animations?.let { animationsViewModel = it }
-                    }
-
-                    CartUiState(
-                        cartHeaderViewModel = CartHeaderViewModel(
-                            sellerId = seller.id,
-                            sellerName = seller.name ?: "",
-                            cartNumber = index + 1,
-                            cartsCount = sellerToItems.size,
-                            productCount = items.size,
-                            price = cart.amount,
-                            clearCart = { _, _ -> onClearCart(seller.id, seller.name) },
-                        ),
-                        uiBenefit = sellerCartView.uiBenefit,
-                        userAcceptsGlobalSubstitution = if (seller.id == ITM_SELLER_ID)
-                            cartAcceptsSubstitution else null,
-                        itemsByUniverse = itemsByCategory,
-                        unavailableItems = notAvailable.ifEmpty { null }
-                    )
+            if (
+                items != null && sellerCartView != null &&
+                (cart != null || _state.value.carts.isEmpty())
+            ) {
+                if (seller.id == ITM_SELLER_ID) {
+                    sellerCartView.animations?.let { animationsViewModel = it }
                 }
+
+                mapCartUiState(
+                    seller = seller,
+                    items = items,
+                    universes = universes,
+                    sellerCartView = sellerCartView,
+                    cartAcceptsSubstitution = cartAcceptsSubstitution,
+                    cartNumber = index + 1,
+                    cartsCount = sellerToItems.size
+                )
             } else {
                 dataNotReady = true
                 null
             }
         }
 
-        val emptyState = when {
-            !eCommerceStatus -> {
-                screenName = TagManager.SCREEN_CART_NO_ECOM
-                EmptyStateModel(
-                    title = R.string.shopping_cart_no_ecommerce_title,
-                    desc = R.string.shopping_cart_no_ecommerce_message,
-                    imageRef = R.drawable.img_cart,
-                    primaryActionLabel = R.string.shopping_cart_no_ecommerce_action_label,
-                    primaryAction = {
-                        viewModelScope.launch {
-                            _singleEvent.emit(SingleEvent.GoToStoreLocator)
-                        }
-                    }
-                )
-            }
-            carts.isEmpty() && !dataNotReady -> {
-                screenName = TagManager.SCREEN_CART_EMPTY
-                EmptyStateModel(
-                    title = R.string.shopping_cart_empty_title,
-                    desc = if (isUserSignedIn) R.string.shopping_cart_empty_message
-                    else R.string.shopping_cart_not_connected_empty_message,
-                    primaryActionLabel = if (isUserSignedIn)
-                        R.string.shopping_cart_empty_action_label
-                    else R.string.shopping_cart_empty_not_connected_action_label,
-                    imageRef = R.drawable.img_cart,
-                    primaryAction = {
-                        viewModelScope.launch {
-                            _singleEvent.emit(
-                                if (isUserSignedIn) SingleEvent.GoToFavourite
-                                else SingleEvent.GoToProductUniverses
-                            )
-                        }
-                    }
-                )
-            }
-            !dataNotReady -> {
-                screenName = TagManager.SCREEN_CART
-                null
-            }
-            else -> null
-        }
+        val (emptyState, screenName) = mapEmptyState(eCommerceStatus, carts.isEmpty(), dataNotReady)
 
         _state.update { state ->
             state.copy(
@@ -312,6 +262,106 @@ class ShoppingCartViewModel(
                 isUserConnected = isUserSignedIn,
                 tagScreenName = screenName
             )
+        }
+    }
+
+    private fun mapCartUiState(
+        seller: CartSeller,
+        items: List<Item>,
+        universes: List<ProductCategory>,
+        sellerCartView: ShoppingCartView.SellerCartViewData,
+        cartAcceptsSubstitution: Boolean,
+        cartNumber: Int,
+        cartsCount: Int
+    ): CartUiState {
+        return items.partition { it.product.isAvailable }.let { (available, notAvailable) ->
+            val itemsByUniverseId = available.groupBy { it.product.universeId }
+            val uncategorizedItems = mutableListOf<Item>()
+            val itemsByCategory = itemsByUniverseId.mapNotNull { (universeId, items) ->
+                universes.find { it.id == universeId }?.let {
+                    it to items
+                } ?: run {
+                    uncategorizedItems.addAll(items)
+                    null
+                }
+            } + (null to uncategorizedItems)
+
+            CartUiState(
+                cartHeaderViewModel = CartHeaderViewModel(
+                    sellerId = seller.id,
+                    sellerName = seller.name ?: "",
+                    cartNumber = cartNumber,
+                    cartsCount = cartsCount,
+                    productCount = items.size,
+                    price = sellerCartView.uiShoppingCart.totalPrice,
+                    clearCart = { _, _ -> onClearCart(seller.id, seller.name) },
+                ),
+                uiBenefit = sellerCartView.uiBenefit,
+                userAcceptsGlobalSubstitution = if (seller.id == ITM_SELLER_ID)
+                    cartAcceptsSubstitution else null,
+                itemsByUniverse = itemsByCategory,
+                unavailableItems = notAvailable.ifEmpty { null },
+                unavailableItemsExpanded = if (notAvailable.size == 1) true
+                else _state.value.carts
+                    .find { cartUiState -> cartUiState.cartHeaderViewModel.sellerId == seller.id }
+                    ?.unavailableItemsExpanded ?: false,
+                onClickExpandUnvailableItems = { expanded ->
+                    _state.update { uiState ->
+                        uiState.copy(
+                            carts = uiState.carts.map { cartUiState ->
+                                if (cartUiState.cartHeaderViewModel.sellerId == seller.id) {
+                                    cartUiState.copy(unavailableItemsExpanded = expanded)
+                                } else cartUiState
+                            }
+                        )
+                    }
+                }
+            )
+        }
+    }
+
+    private fun mapEmptyState(
+        eCommerceStatus: Boolean,
+        isCartsEmpty: Boolean,
+        isDataNotReady: Boolean
+    ): Pair<EmptyStateModel?, String?> {
+        return when {
+            !eCommerceStatus -> {
+                EmptyStateModel(
+                    title = R.string.shopping_cart_no_ecommerce_title,
+                    desc = R.string.shopping_cart_no_ecommerce_message,
+                    imageRef = R.drawable.img_cart,
+                    primaryActionLabel = R.string.shopping_cart_no_ecommerce_action_label,
+                    primaryAction = {
+                        viewModelScope.launch {
+                            _singleEvent.emit(SingleEvent.GoToStoreLocator)
+                        }
+                    }
+                ) to TagManager.SCREEN_CART_NO_ECOM
+            }
+            isCartsEmpty && !isDataNotReady -> {
+                EmptyStateModel(
+                    title = R.string.shopping_cart_empty_title,
+                    desc = if (isUserSignedIn) R.string.shopping_cart_empty_message
+                    else R.string.shopping_cart_not_connected_empty_message,
+                    primaryActionLabel = if (isUserSignedIn)
+                        R.string.shopping_cart_empty_action_label
+                    else R.string.shopping_cart_empty_not_connected_action_label,
+                    imageRef = R.drawable.img_cart,
+                    primaryAction = {
+                        viewModelScope.launch {
+                            _singleEvent.emit(
+                                if (isUserSignedIn) SingleEvent.GoToFavourite
+                                else SingleEvent.GoToProductUniverses
+                            )
+                        }
+                    }
+                ) to TagManager.SCREEN_CART_EMPTY
+            }
+            !isDataNotReady -> {
+                null to TagManager.SCREEN_CART
+            }
+            else -> null to null
         }
     }
 

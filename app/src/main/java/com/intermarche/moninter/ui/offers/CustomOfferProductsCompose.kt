@@ -194,8 +194,7 @@ fun CustomOfferExplanationDetail(
         val textValue = if (offer.freeBundleQty > 0) {
             stringResource(
                 R.string.custom_offers_detail_discount_detail_bundle,
-                discount, offer.data.discount.minimumNumberProduct,
-                offer.endDate
+                discount, offer.data.discount.minimumNumberProduct
             )
         } else if (discount.isNotBlank()) {
             stringResource(R.string.custom_offers_detail_discount_detail, discount)

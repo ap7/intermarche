@@ -666,6 +666,7 @@ open class ProductDetailsViewModel(
         }
         // In case of custom offer
         if (customOffer != null) {
+            priceVisibility.set(product.initialPrice != 0.0)
             hasCustomOffer.set(true)
             val discount = product.discountAmount
             customOfferData.postValue(

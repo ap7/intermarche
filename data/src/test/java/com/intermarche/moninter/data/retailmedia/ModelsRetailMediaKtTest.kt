@@ -9,13 +9,13 @@ import com.intermarche.moninter.data.retailmedia.RetailMediaConst.SEARCH_KEY
 import com.intermarche.moninter.domain.retailmedia.CallToActionRetailMedia
 import com.intermarche.moninter.domain.retailmedia.ProductRetailMedia
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
-import com.intermarche.moninter.domain.retailmedia.TEMPLATE_RETAIL_MEDIA
+import com.intermarche.moninter.domain.retailmedia.TemplateRetailMediaFormat
 import org.junit.Test
 
 class ModelsRetailMediaKtTest {
     companion object {
         val retailMediaPlacementJsonDyp = RetailMediaPlacementJson(
-            template = TEMPLATE_RETAIL_MEDIA.DIPTIQUE,
+            template = TemplateRetailMediaFormat.DIPTIQUEV1,
             content = RetailMediaContentPlacementJson(
                 borderColor = "#f1f1f1",
                 CallToActionRetailMediaJson(
@@ -38,7 +38,7 @@ class ModelsRetailMediaKtTest {
     @Test
     fun should_map_display() {
         val test = retailMediaPlacementJsonDyp.copy(
-            template = TEMPLATE_RETAIL_MEDIA.DISPLAY,
+            template = TemplateRetailMediaFormat.DISPLAY,
             content = retailMediaPlacementJsonDyp.content?.copy(
                 productsRetailMedia = null
             )
@@ -50,19 +50,19 @@ class ModelsRetailMediaKtTest {
     @Test
     fun should_return_null_when_content_is_null() {
         val test = retailMediaPlacementJsonDyp.copy(
-            template = TEMPLATE_RETAIL_MEDIA.DISPLAY,
+            template = TemplateRetailMediaFormat.DISPLAY,
             content = null
         ).mapToModel()
         Truth.assertThat(test).isNull()
         val test2 = retailMediaPlacementJsonDyp.copy(
-            template = TEMPLATE_RETAIL_MEDIA.DIPTIQUE,
+            template = TemplateRetailMediaFormat.DIPTIQUEV1,
             content = null
         ).mapToModel()
         Truth.assertThat(test2).isNull()
     }
 
     @Test
-    fun should_return_null_when_products_is_empty_dyptique() {
+    fun should_return_null_when_products_is_empty_diptyque() {
         val testEmpty = retailMediaPlacementJsonDyp.copy(
             content = retailMediaPlacementJsonDyp.content?.copy(productsRetailMedia = listOf())
         ).mapToModel()
@@ -94,9 +94,9 @@ class ModelsRetailMediaKtTest {
     }
 
     @Test
-    fun should_map_dyptique() {
+    fun should_map_diptyque() {
         val test = retailMediaPlacementJsonDyp.mapToModel()
-        Truth.assertThat(test).isEqualTo(Data().expectedDyptique)
+        Truth.assertThat(test).isEqualTo(Data().expectedDiptyque)
     }
 
     @Test
@@ -180,7 +180,7 @@ class ModelsRetailMediaKtTest {
 class Data {
     val expectedDisplay by lazy {
         RetailMediaPlacement(
-            template = TEMPLATE_RETAIL_MEDIA.DISPLAY,
+            template = TemplateRetailMediaFormat.DISPLAY,
             borderColor = "#f1f1f1",
             CallToActionRetailMedia(
                 backgroundColor = "#f1f2f1",
@@ -196,9 +196,9 @@ class Data {
         )
     }
 
-    val expectedDyptique by lazy {
+    val expectedDiptyque by lazy {
         RetailMediaPlacement(
-            template = TEMPLATE_RETAIL_MEDIA.DIPTIQUE,
+            template = TemplateRetailMediaFormat.DIPTIQUEV1,
             borderColor = "#f1f1f1",
             CallToActionRetailMedia(
                 backgroundColor = "#f1f2f1",

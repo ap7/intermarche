@@ -1,0 +1,12 @@
+package com.intermarche.moninter.ui.utils.databinding
+
+import androidx.databinding.BindingAdapter
+import androidx.viewpager2.widget.ViewPager2
+import com.google.android.material.tabs.TabLayout
+import com.google.android.material.tabs.TabLayoutMediator
+
+@BindingAdapter("indicator")
+fun bindIndicator(viewPager: ViewPager2, tabLayout: TabLayout) {
+    TabLayoutMediator(tabLayout, viewPager) { _, _ ->
+    }.attach()
+}

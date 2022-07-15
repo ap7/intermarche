@@ -7,7 +7,7 @@
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.shared.views.product.DyptiqueViewModel" />
+            type="com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV1ViewModel" />
     </data>
 
     <FrameLayout
@@ -28,7 +28,7 @@
                 imageUrl="@{model.bannerBackground}"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:maxHeight="@dimen/dyptique_banner_height"
+                android:maxHeight="@dimen/diptyque_banner_height"
                 android:adjustViewBounds="true"
                 android:scaleType="fitXY"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -46,7 +46,8 @@
                 app:layout_constraintBottom_toBottomOf="@id/banner"
                 app:layout_constraintTop_toTopOf="@id/banner"
                 tools:visibility="gone"
-                tools:src="@drawable/ic_logo_intermarche" tools:ignore="MissingConstraints" />
+                tools:src="@drawable/ic_logo_intermarche"
+                tools:ignore="MissingConstraints" />
 
             <Button
                 android:id="@+id/button_redirection"

@@ -1,0 +1,31 @@
+package com.intermarche.moninter.ui.shared.retailmedia
+
+import com.intermarche.moninter.BR
+import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.retailmedia.DiptyqueV2
+import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+
+class DiptyqueV2ViewModel(
+    diptyqueV2: DiptyqueV2,
+    shoppingCart: ShoppingCart,
+    onlinePreferences: OnlinePreferences,
+    androidResources: AndroidResources,
+    tagManager: TagManager,
+    productListener: FavouriteProductsViewModel.ProductRegularListener?,
+    override val layout: Int = R.layout.diptyque_v2_layout,
+    override val variable: Int = BR.model,
+) : AutobindedViewModel, DiptyqueViewModel, SliderProductsRetailMedia(
+    format = diptyqueV2,
+    retailFormatInteractionListener = null,
+    onlinePreferences = onlinePreferences,
+    shoppingCart = shoppingCart,
+    productListener = productListener,
+    tagManager = tagManager,
+    fromCalled = TagManager.RetailMediaFromCalled.HOME,
+    androidResources = androidResources
+)

@@ -1795,29 +1795,50 @@
     <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.form.Field.kt:17</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.form.FormPasswordLayout.kt:41</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.form.FormPasswordLayout.kt:42</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.form.FormPasswordLayout.kt:44</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.form.FormPasswordLayout.kt:87</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.filter.FiltersComposePreview.kt:185</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.filter.FiltersComposePreview.kt:36</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.filter.FiltersComposePreview.kt:38</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.filter.FiltersComposePreview.kt:63</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.filter.FiltersComposePreview.kt:64</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.filter.FiltersComposePreview.kt:65</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.filter.FiltersComposePreview.kt:66</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.filter.FiltersComposePreview.kt:67</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.DyptiqueViewModel.kt:48</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.DyptiqueViewModel.kt:52</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.DyptiqueViewModel.kt:54</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.Mapping.kt:244</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.Mapping.kt:59</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.MappingTest.kt:33</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.MappingTest.kt:34</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.MappingTest.kt:36</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.MappingTest.kt:37</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.MappingTest.kt:39</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.MappingTest.kt:42</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.MappingTest.kt:45</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.MappingTest.kt:48</ID>
+      <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.form.FormPasswordLayout.kt:44
+      </ID>
+      <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.form.FormPasswordLayout.kt:87
+      </ID>
+      <ID>
+          MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.filter.FiltersComposePreview.kt:185
+      </ID>
+      <ID>
+          MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.filter.FiltersComposePreview.kt:36
+      </ID>
+      <ID>
+          MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.filter.FiltersComposePreview.kt:38
+      </ID>
+      <ID>
+          MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.filter.FiltersComposePreview.kt:63
+      </ID>
+      <ID>
+          MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.filter.FiltersComposePreview.kt:64
+      </ID>
+      <ID>
+          MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.filter.FiltersComposePreview.kt:65
+      </ID>
+      <ID>
+          MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.filter.FiltersComposePreview.kt:66
+      </ID>
+      <ID>
+          MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.filter.FiltersComposePreview.kt:67
+      </ID>
+      <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.retailmedia.DyptiqueViewModel.kt:48
+      </ID>
+      <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.retailmedia.DyptiqueViewModel.kt:52
+      </ID>
+      <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.retailmedia.DyptiqueViewModel.kt:54
+      </ID>
+      <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.Mapping.kt:244</ID>
+      <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.Mapping.kt:59</ID>
+      <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.MappingTest.kt:33</ID>
+      <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.MappingTest.kt:34</ID>
+      <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.MappingTest.kt:36</ID>
+      <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.MappingTest.kt:37</ID>
+      <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.MappingTest.kt:39</ID>
+      <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.MappingTest.kt:42</ID>
+      <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.MappingTest.kt:45</ID>
+      <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.MappingTest.kt:48</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.MappingTest.kt:51</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.MappingTest.kt:64</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.product.MappingTest.kt:79</ID>

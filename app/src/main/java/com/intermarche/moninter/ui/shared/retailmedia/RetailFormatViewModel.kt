@@ -7,7 +7,6 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.retailmedia.RetailMediaAdFormat
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
-import com.intermarche.moninter.ui.shared.views.product.RetailFormatInteractionListener
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.toColor
 import io.reactivex.Observable

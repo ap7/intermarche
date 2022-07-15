@@ -9,7 +9,7 @@ import com.intermarche.moninter.domain.retailmedia.CallToActionRetailMedia
 import com.intermarche.moninter.domain.retailmedia.ProductRetailMedia
 import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
-import com.intermarche.moninter.domain.retailmedia.TEMPLATE_RETAIL_MEDIA
+import com.intermarche.moninter.domain.retailmedia.TemplateRetailMediaFormat
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Single
@@ -67,17 +67,19 @@ class RetailMediaRepositoryTest {
         }
         repositoryImp
             .fetchAds(
-                request = RetailMediaRequest(
-                    searchKeyword = "soda",
-                    placementID = 1
+                requests = listOf(
+                    RetailMediaRequest(
+                        searchKeyword = "soda",
+                        placementID = 1
+                    )
                 )
             ).test()
             .assertOf {
                 it.assertValue { retailMediaAdOp ->
-                    retailMediaAdOp.get() == RetailMediaAd(
+                    retailMediaAdOp.get(0) == RetailMediaAd(
                         borderColor = "#f5a623",
                         productsRetailMedia = emptyList(),
-                        template = TEMPLATE_RETAIL_MEDIA.DISPLAY,
+                        template = TemplateRetailMediaFormat.DISPLAY,
                         callToAction = CallToActionRetailMedia(
                             text = "Voir les produits",
                             shopId = "3919",
@@ -117,17 +119,19 @@ class RetailMediaRepositoryTest {
         }
         repositoryImp
             .fetchAds(
-                request = RetailMediaRequest(
-                    searchKeyword = "soda",
-                    placementID = 1
+                requests = listOf(
+                    RetailMediaRequest(
+                        searchKeyword = "soda",
+                        placementID = 1
+                    )
                 )
             ).test()
             .assertOf {
                 it.assertValue { retailMediaAdOp ->
-                    retailMediaAdOp.get() == RetailMediaAd(
+                    retailMediaAdOp.get(0) == RetailMediaAd(
                         borderColor = "#f5a623",
                         productsRetailMedia = emptyList(),
-                        template = TEMPLATE_RETAIL_MEDIA.DISPLAY,
+                        template = TemplateRetailMediaFormat.DISPLAY,
                         callToAction = CallToActionRetailMedia(
                             text = "Voir les produits",
                             shopId = "3919",
@@ -156,24 +160,26 @@ class RetailMediaRepositoryTest {
 
     @Suppress("MaxLineLength")
     @Test
-    fun should_parse_dyptique() {
+    fun should_parse_diptyque() {
         mockServer.setDispatcher {
             MockResponse().setResponseCode(200)
                 .setBody(
                     readStringContentFile(
-                        "retail_media_dyptique.json"
+                        "retail_media_diptyque.json"
                     )
                 )
         }
         repositoryImp.fetchAds(
-            request = RetailMediaRequest(
-                searchKeyword = "soda",
-                placementID = 1
+            requests = listOf(
+                RetailMediaRequest(
+                    searchKeyword = "soda",
+                    placementID = 1
+                )
             )
         ).test()
             .assertOf {
                 it.assertValue { retailMediaAdOp ->
-                    retailMediaAdOp.get() == RetailMediaAd(
+                    retailMediaAdOp.get(0) == RetailMediaAd(
                         borderColor = "#000000",
                         productsRetailMedia = listOf(
                             ProductRetailMedia(
@@ -187,7 +193,7 @@ class RetailMediaRepositoryTest {
                                 callToAction = null
                             )
                         ),
-                        template = TEMPLATE_RETAIL_MEDIA.DIPTIQUE,
+                        template = TemplateRetailMediaFormat.DIPTIQUEV1,
                         callToAction = CallToActionRetailMedia(
                             text = "CTA NAME REDIRECT",
                             shopId = "3919",
@@ -217,24 +223,26 @@ class RetailMediaRepositoryTest {
 
     @Suppress("MaxLineLength")
     @Test
-    fun should_parse_dyptique_with_template_alternate() {
+    fun should_parse_diptyque_with_template_alternate() {
         mockServer.setDispatcher {
             MockResponse().setResponseCode(200)
                 .setBody(
                     readStringContentFile(
-                        "retail_dyptique_template_app_web.json"
+                        "retail_diptyque_template_app_web.json"
                     )
                 )
         }
         repositoryImp.fetchAds(
-            request = RetailMediaRequest(
-                searchKeyword = "soda",
-                placementID = 1
+            requests = listOf(
+                RetailMediaRequest(
+                    searchKeyword = "soda",
+                    placementID = 1
+                )
             )
         ).test()
             .assertOf {
                 it.assertValue { retailMediaAdOp ->
-                    retailMediaAdOp.get() == RetailMediaAd(
+                    retailMediaAdOp.get(0) == RetailMediaAd(
                         borderColor = "#000000",
                         productsRetailMedia = listOf(
                             ProductRetailMedia(
@@ -248,7 +256,7 @@ class RetailMediaRepositoryTest {
                                 callToAction = null
                             )
                         ),
-                        template = TEMPLATE_RETAIL_MEDIA.DIPTIQUE,
+                        template = TemplateRetailMediaFormat.DIPTIQUEV1,
                         callToAction = CallToActionRetailMedia(
                             text = "CTA NAME REDIRECT",
                             shopId = "3919",
@@ -278,7 +286,7 @@ class RetailMediaRepositoryTest {
 
     @Suppress("MaxLineLength")
     @Test
-    fun should_parse_dyptique_with_desc2_not_empty() {
+    fun should_parse_diptyque_with_desc2_not_empty() {
         mockServer.setDispatcher {
             MockResponse().setResponseCode(200)
                 .setBody(
@@ -288,14 +296,16 @@ class RetailMediaRepositoryTest {
                 )
         }
         repositoryImp.fetchAds(
-            request = RetailMediaRequest(
-                searchKeyword = "soda",
-                placementID = 1
+            requests = listOf(
+                RetailMediaRequest(
+                    searchKeyword = "soda",
+                    placementID = 1
+                )
             )
         ).test()
             .assertOf {
                 it.assertValue { retailMediaAdOp ->
-                    retailMediaAdOp.get() == RetailMediaAd(
+                    retailMediaAdOp.get(0) == RetailMediaAd(
                         borderColor = "#000000",
                         productsRetailMedia = listOf(
                             ProductRetailMedia(
@@ -309,7 +319,7 @@ class RetailMediaRepositoryTest {
                                 callToAction = null
                             )
                         ),
-                        template = TEMPLATE_RETAIL_MEDIA.DIPTIQUE,
+                        template = TemplateRetailMediaFormat.DIPTIQUEV1,
                         callToAction = CallToActionRetailMedia(
                             text = "CTA NAME REDIRECT",
                             shopId = "3919",
@@ -337,27 +347,29 @@ class RetailMediaRepositoryTest {
             }
     }
 
-    @Suppress("MaxLineLength")
+    @Suppress("MaxLineLength", "LongMethod")
     @Test
     fun should_parse_retail_media_even_when_aaid_failed() {
         mockServer.setDispatcher {
             MockResponse().setResponseCode(200)
                 .setBody(
                     readStringContentFile(
-                        "retail_media_dyptique.json"
+                        "retail_media_diptyque.json"
                     )
                 )
         }
         given(uniqueIdGenerator.getAdvertisingId()).willReturn(Single.error(Throwable("No aaid")))
         repositoryImp.fetchAds(
-            request = RetailMediaRequest(
-                searchKeyword = "soda",
-                placementID = 1
+            requests = listOf(
+                RetailMediaRequest(
+                    searchKeyword = "soda",
+                    placementID = 1
+                )
             )
         ).test()
             .assertOf {
                 it.assertValue { retailMediaAdOp ->
-                    retailMediaAdOp.get() == RetailMediaAd(
+                    retailMediaAdOp.get(0) == RetailMediaAd(
 
                         borderColor = "#000000",
                         productsRetailMedia = listOf(
@@ -372,7 +384,7 @@ class RetailMediaRepositoryTest {
                                 callToAction = null
                             )
                         ),
-                        template = TEMPLATE_RETAIL_MEDIA.DIPTIQUE,
+                        template = TemplateRetailMediaFormat.DIPTIQUEV1,
                         callToAction = CallToActionRetailMedia(
                             text = "CTA NAME REDIRECT",
                             shopId = "3919",
@@ -407,19 +419,21 @@ class RetailMediaRepositoryTest {
         mockServer.setDispatcher {
             MockResponse().setResponseCode(200)
                 .setBody(
-                    readStringContentFile("retail_media_dyptique_null_click_tracker.json")
+                    readStringContentFile("retail_media_diptyque_null_click_tracker.json")
                 )
         }
         repositoryImp
             .fetchAds(
-                request = RetailMediaRequest(
-                    searchKeyword = "soda",
-                    placementID = 1
+                requests = listOf(
+                    RetailMediaRequest(
+                        searchKeyword = "soda",
+                        placementID = 1
+                    )
                 )
             ).test()
             .assertOf {
                 it.assertValue { retailMediaAdOp ->
-                    retailMediaAdOp.get() == RetailMediaAd(
+                    retailMediaAdOp.get(0) == RetailMediaAd(
                         borderColor = "#000000",
                         productsRetailMedia = listOf(
                             ProductRetailMedia(
@@ -433,7 +447,7 @@ class RetailMediaRepositoryTest {
                                 callToAction = null
                             )
                         ),
-                        template = TEMPLATE_RETAIL_MEDIA.DIPTIQUE,
+                        template = TemplateRetailMediaFormat.DIPTIQUEV1,
                         callToAction = CallToActionRetailMedia(
                             text = "CTA NAME REDIRECT",
                             shopId = "3919",
@@ -454,6 +468,58 @@ class RetailMediaRepositoryTest {
                         auctionId = "auction_id"
                     )
                 }
+            }
+    }
+
+    @Test
+    fun should_parse_2_format() {
+        mockServer.setDispatcher {
+            MockResponse().setResponseCode(200)
+                .setBody(
+                    readStringContentFile("retail_media_2_format.json")
+                )
+        }
+        repositoryImp.fetchAds(
+            listOf(
+                RetailMediaRequest(
+                    searchKeyword = "soda",
+                    placementID = 1
+                ),
+                RetailMediaRequest(
+                    searchKeyword = "soda",
+                    placementID = 2
+                )
+            )
+        ).test()
+            .assertValue {
+                it.size == 2 &&
+                    (it[0] as? RetailMediaAd)?.template == TemplateRetailMediaFormat.DIPTIQUEV1 &&
+                    (it[1] as? RetailMediaAd)?.template == TemplateRetailMediaFormat.DISPLAY
+            }
+    }
+
+    @Test
+    fun should_drop_mal_formed_json() {
+        mockServer.setDispatcher {
+            MockResponse().setResponseCode(200)
+                .setBody(
+                    readStringContentFile("retail_media_mis_formatted_json.json")
+                )
+        }
+        repositoryImp.fetchAds(
+            listOf(
+                RetailMediaRequest(
+                    searchKeyword = "soda",
+                    placementID = 1
+                ),
+                RetailMediaRequest(
+                    searchKeyword = "soda",
+                    placementID = 2
+                )
+            )
+        ).test()
+            .assertValue {
+                it.size == 1 && (it[0] as? RetailMediaAd)?.template == TemplateRetailMediaFormat.DIPTIQUEV1
             }
     }
 }

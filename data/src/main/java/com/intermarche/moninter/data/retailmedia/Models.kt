@@ -11,7 +11,7 @@ import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.retailmedia.CallToActionRetailMedia
 import com.intermarche.moninter.domain.retailmedia.ProductRetailMedia
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
-import com.intermarche.moninter.domain.retailmedia.TEMPLATE_RETAIL_MEDIA
+import com.intermarche.moninter.domain.retailmedia.TemplateRetailMediaFormat
 
 object RetailMediaConst {
     const val CAT_1_KEY = "ID_CAT_LEVEL1"
@@ -55,6 +55,39 @@ data class KeywordJson(
     @SerializedName("key") val key: String,
     @SerializedName("value") val value: List<String>
 )
+
+fun RetailMediaRequest.toXanderAdsTagJson(): XanderAdsTagJson {
+    val requests = mutableListOf<KeywordJson>()
+    searchKeyword?.let {
+        requests.add(KeywordJson(SEARCH_KEY, listOf(it.toSlugify(false))))
+    }
+    firstCategoryId?.let {
+        requests.add(KeywordJson(CAT_1_KEY, listOf(it)))
+    }
+    secondCategoryId?.let {
+        requests.add(KeywordJson(CAT_2_KEY, listOf(it)))
+    }
+    thirdCategoryId?.let {
+        requests.add(KeywordJson(CAT_3_KEY, listOf(it)))
+    }
+    filterId?.let {
+        requests.add(KeywordJson(CAT_4_KEY, listOf(it)))
+    }
+    return XanderAdsTagJson(
+        id = this.placementID,
+        keywords = requests
+    )
+}
+
+fun List<RetailMediaRequest>.toXanderAdsRequestJson(idfa: String?): XanderAdsRequestJson {
+    return XanderAdsRequestJson(
+        tags = this.map { it.toXanderAdsTagJson() },
+        device = XanderAdsDeviceRequestJson(
+            userAgent = this.first().userAgent,
+            deviceId = if (idfa.isNullOrBlank()) null else DeviceIdContainer(idfa)
+        )
+    )
+}
 
 fun RetailMediaRequest.prepareRequest(idfa: String?): XanderAdsRequestJson {
     val requests = mutableListOf<KeywordJson>()
@@ -118,7 +151,7 @@ data class ClickTrackersJson(
 )
 
 data class RetailMediaPlacementJson(
-    @SerializedName("template") val template: TEMPLATE_RETAIL_MEDIA?,
+    @SerializedName("template") val template: TemplateRetailMediaFormat?,
     @SerializedName("content") val content: RetailMediaContentPlacementJson?,
 )
 
@@ -172,7 +205,7 @@ fun ProductRetailMediaJson.toDomain(): ProductRetailMedia? {
 }
 
 data class RetailMediaPlacement(
-    val template: TEMPLATE_RETAIL_MEDIA,
+    val template: TemplateRetailMediaFormat,
     val borderColor: String?,
     val callToAction: CallToActionRetailMedia?,
     val productsRetailMedia: List<ProductRetailMedia>,
@@ -183,7 +216,7 @@ data class RetailMediaPlacement(
 fun RetailMediaPlacementJson.mapToModel(): RetailMediaPlacement? {
     if (template == null || content == null) return null
     val productRetailMediaList = this.content.productsRetailMedia?.mapNotNull { it.toDomain() }
-    if (productRetailMediaList.isNullOrEmpty() && template == TEMPLATE_RETAIL_MEDIA.DIPTIQUE) return null
+    if (productRetailMediaList.isNullOrEmpty() && template == TemplateRetailMediaFormat.DIPTIQUEV1) return null
     return RetailMediaPlacement(
         template = template,
         productsRetailMedia = productRetailMediaList ?: emptyList(),

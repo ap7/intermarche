@@ -11,7 +11,7 @@ import com.intermarche.moninter.domain.product.details.ProductNutrition
 class Data {
     val expectedDisplay by lazy {
         RetailMediaAd(
-            template = TEMPLATE_RETAIL_MEDIA.DISPLAY,
+            template = TemplateRetailMediaFormat.DISPLAY,
             borderColor = "#f1f1f1",
             callToAction = CallToActionRetailMedia(
                 backgroundColor = "#f1f2f1",
@@ -31,10 +31,39 @@ class Data {
             impressionTrackers = emptyList()
         )
     }
-
-    val expectedDyptique by lazy {
+    val expectedDiptyqueV2 by lazy {
         RetailMediaAd(
-            template = TEMPLATE_RETAIL_MEDIA.DIPTIQUE,
+            template = TemplateRetailMediaFormat.DIPTYQUEV2,
+            borderColor = "#f1f1f1",
+            callToAction = CallToActionRetailMedia(
+                backgroundColor = "#f1f2f1",
+                backgroundHoverColor = "#f2f3f5",
+                text = "CTA",
+                textColor = "#f4f3f5",
+                redirectionUrl = "redirectionUrl",
+                shopId = "3010",
+                textHoverColor = "#f6f3f5"
+            ),
+            productsRetailMedia = listOf(
+                ProductRetailMedia(
+                    productIds = listOf("1", "2", "3"), callToAction = null
+                ),
+                ProductRetailMedia(
+                    productIds = listOf("5", "6", "7"), callToAction = null
+                ),
+            ),
+            impressionTrackers = emptyList(),
+            auctionId = "123",
+            title = "test",
+            clickTrackers = emptyList(),
+            brandImageUrl = "brand",
+            bannerImageUrl = "banner"
+        )
+    }
+
+    val expectedDiptyque by lazy {
+        RetailMediaAd(
+            template = TemplateRetailMediaFormat.DIPTIQUEV1,
             borderColor = "#f1f1f1",
             callToAction = CallToActionRetailMedia(
                 backgroundColor = "#f1f2f1",
@@ -62,7 +91,7 @@ class Data {
         )
     }
     val excetQuadriptique by lazy {
-        expectedDyptique.copy(template = TEMPLATE_RETAIL_MEDIA.QUADRIPTIQUE)
+        expectedDiptyque.copy(template = TemplateRetailMediaFormat.QUADRIPTIQUE)
     }
     val product = Product(
         idProduit = "1",

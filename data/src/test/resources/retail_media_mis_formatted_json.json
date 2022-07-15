@@ -1,0 +1,83 @@
+{
+  "version": "3.0.0",
+  "tags": [
+    {
+      "tag_id": 23807583,
+      "auction_id": "2368203013547103347",
+      "nobid": false,
+      "timeout_ms": 0,
+      "ad_profile_id": 1082275,
+      "rtb_video_fallback": false,
+      "ads": [
+        {
+          "cpm": 0.100000,
+          "cpm_publisher_currency": 0.100000,
+          "publisher_currency_code": "$",
+          "content_source": "rtb",
+          "ad_type": "native",
+          "buyer_member_id": 8464,
+          "creative_id": 341013618,
+          "media_type_id": 12,
+          "media_subtype_id": 65,
+          "brand_category_id": 0,
+          "brand_id": 1,
+          "client_initiated_ad_counting": true,
+          "rtb": {
+            "native": {
+              "sponsored": "{\"content\":{\"borderColor\":\"#000000\",\"callToAction\":{\"backgroundColor\":\"#f5a623\",\"backgroundHoverColor\":\"#d0021b\",\"redirectionUrl\":\"/boutique/3919\",\"redirectionUrlApp\":\"monintermarche://intermarche.com/boutique/3919\",\"shopId\":\"3919\",\"text\":\"CTA NAME REDIRECT\",\"textColor\":\"#ffffff\",\"textHoverColor\":\"#ffffff\"},\"products\":[{\"callToAction\":{\"backgroundColor\":\"#000000\",\"backgroundHoverColor\":\"#000000\",\"text\":\"CTA NAME PRODUCT1\",\"textColor\":\"#000000\",\"textHoverColor\":\"#000000\"},\"productIds\":[\"5449000283870\",\"5449000138514\",\"5000112611878\",\"5449000137517\",\"5449000242136\"]}]},\"template\":\"NATIVE_ITM_DIPTYQUE\"}",
+              "main_img": {
+                "url": "https://crcdn01.adnxs-simple.com/creative/p/8464/2022/1/19/31070177/141fc119-b851-4d4d-9c17-b9fef5db5b0c.jpg",
+                "width": 1242,
+                "height": 300,
+                "prevent_crop": false
+              },
+              "link": {
+                "url": "https://ad.doubleclick.net/ddm/clk/520528110;328452441;s?http://intermarche.com/boutique/10197",
+                "click_trackers": [
+                  "test"
+                ]
+              },
+              "impression_trackers": [
+                "test2"
+              ],
+              "id": 341013618
+            }
+          }
+        }
+      ]
+    },
+    {
+      "tag_id": 23956711,
+      "auction_id": "7761824033174731509",
+      "nobid": false,
+      "ads": [
+        {
+          "cpm": 0.100000,
+          "cpm_publisher_currency": 0.100000,
+          "publisher_currency_code": "$",
+          "content_source": "rtb",
+          "ad_type": "native",
+          "buyer_member_id": 8464,
+          "creative_id": 329028500,
+          "media_type_id": 12,
+          "media_subtype_id": 65,
+          "brand_category_id": 0,
+          "brand_id": 1,
+          "client_initiated_ad_counting": true,
+          "rtb": {
+            "native": {
+              "sponsored": "{\"content\":{\"borderColor\":\"#f5a623\",\"callToAction\":{\"redirectionUrlWeb\":\"https://www.intermarche.com/boutique/4870\",\"text\":\"Voir les produits\",\"shopId\":\"4870\"}},,\"template\":\"NATIVE_ITM_TUILE_DISPLAY\"}",
+              "link": {
+                "url": "https://ad.doubleclick.net/ddm/clk/520957222;328650894;o?https://www.intermarche.com/boutique/4870"
+              },
+              "impression_trackers": [
+                "test"
+              ],
+              "id": 329028500
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

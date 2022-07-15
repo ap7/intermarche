@@ -1,10 +1,6 @@
-package com.intermarche.moninter.ui.shared.views.product
+package com.intermarche.moninter.ui.shared.retailmedia
 
-import android.graphics.drawable.GradientDrawable
-import android.os.Build
-import android.view.View
 import android.view.ViewGroup
-import androidx.databinding.BindingAdapter
 import androidx.databinding.ObservableField
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
@@ -13,56 +9,38 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
-import com.intermarche.moninter.domain.retailmedia.Dyptique
+import com.intermarche.moninter.domain.retailmedia.DiptyqueV1
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
-import com.intermarche.moninter.ui.shared.retailmedia.RetailFormatViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
+import com.intermarche.moninter.ui.shared.views.product.ItemListModels
+import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.ui.utils.Color
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.toColor
-import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-@BindingAdapter("borderColor")
-fun setBorderColorDyptique(view: View, borderColor: Color?) {
-    borderColor?.let {
-        val foreground = GradientDrawable().apply {
-            shape = GradientDrawable.RECTANGLE
-            setStroke(
-                view.context?.convertDpToPixel(2)
-                    ?: 2,
-                borderColor
-            )
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            view.foreground = foreground
-        }
-    }
-}
-
-interface RetailFormatInteractionListener {
-    fun onRedirectionClicked(shopId: String)
-}
+interface DiptyqueViewModel : ItemListModels
 
 @Suppress("LongParameterList")
-class DyptiqueViewModel(
-    private val dyptique: Dyptique,
+class DiptyqueV1ViewModel(
+    private val diptyque: DiptyqueV1,
     shoppingCart: ShoppingCart,
     androidResources: AndroidResources,
     tagManager: TagManager,
     productListener: FavouriteProductsViewModel.ProductRegularListener?,
     retailFormatInteractionListener: RetailFormatInteractionListener?,
     onlinePreferences: OnlinePreferences,
-    override val layout: Int = R.layout.dyptique_layout,
+    override val layout: Int = R.layout.diptyque_layout,
     override val variable: Int = BR.model,
     fromCalled: TagManager.RetailMediaFromCalled
 ) : AutobindedViewModel,
-    ItemListModels,
+    DiptyqueViewModel,
     RetailFormatViewModel(
-        retailMediaAdFormat = dyptique,
+        retailMediaAdFormat = diptyque,
         tagManager = tagManager,
         retailFormatInteractionListener = retailFormatInteractionListener,
         onlinePreferences = onlinePreferences,
@@ -72,19 +50,19 @@ class DyptiqueViewModel(
     ) {
 
     val borderColor: ObservableField<Color?> =
-        ObservableField(dyptique.retailMediaAd.borderColor?.toColor())
+        ObservableField(diptyque.retailMediaAd.borderColor?.toColor())
 
     val productItemViewModel: ObservableField<ProductItemViewModel> = ObservableField()
     val redirectionVisiblty =
-        dyptique.shouldShowShopRedirection &&
-            dyptique.retailMediaAd.callToAction != null
+        diptyque.shouldShowShopRedirection &&
+            diptyque.retailMediaAd.callToAction != null
 
     init {
         compositeDisposable += mapWithSoppingCartAndAccount()
             .map {
                 ProductItemViewModel(
-                    dyptique.product.toCellModel(
-                        item = shoppingCart[dyptique.product.getIdProduct()],
+                    diptyque.product.toCellModel(
+                        item = shoppingCart[diptyque.product.getIdProduct()],
                         locale = countryLocale,
                         resources = androidResources
                     ),
@@ -97,7 +75,7 @@ class DyptiqueViewModel(
                         ) {
                             productListener?.onShoppingCartClick(
                                 model,
-                                dyptique.retailMediaAd.auctionId
+                                diptyque.retailMediaAd.auctionId
                             )
                         }
 
@@ -107,7 +85,7 @@ class DyptiqueViewModel(
                         ) {
                             productListener?.onShoppingCartQuantityClick(
                                 model,
-                                dyptique.retailMediaAd.auctionId
+                                diptyque.retailMediaAd.auctionId
                             )
                         }
 
@@ -120,6 +98,7 @@ class DyptiqueViewModel(
                         }
 
                         override fun onRecommendationClick(product: Product) {
+                            // NOTHING TO DO
                         }
 
                         override fun onShowDetails(

@@ -7,13 +7,10 @@ import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRepository
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
-import com.intermarche.moninter.utils.Optional
-import com.intermarche.moninter.utils.empty
 import io.reactivex.Completable
 import io.reactivex.Single
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import timber.log.Timber
 
 class RetailMediaRepositoryImp(
     private val xanderApi: XanderApi,
@@ -27,58 +24,53 @@ class RetailMediaRepositoryImp(
         const val SEPARATOR_TAG = "|"
     }
 
-    override fun fetchAds(request: RetailMediaRequest): Single<Optional<RetailMediaAd>> {
+    override fun fetchAds(requests: List<RetailMediaRequest>): Single<List<RetailMediaAd>> {
         return uniqueIdGenerator.getAdvertisingId().onErrorReturn { "" }.map {
-            request.prepareRequest(it)
+            requests.toXanderAdsRequestJson(it)
         }.flatMap {
-            xanderApi.fetchAdds(it, request.userAgent ?: "")
-        }.map { xanderAdsResponse ->
-            val tag = xanderAdsResponse.tags?.firstOrNull()
-            val auctionId = tag?.auctionId
-            val ads = tag?.ads?.firstOrNull()?.rtb?.native
-            val nativeAdJson = (
-                (ads?.nativeAdJsonPart1 ?: "") + (
-                    ads?.nativeAdJsonPart2
-                        ?: ""
-                    )
-                ).takeIf { it.isNotBlank() }
-            nativeAdJson?.let {
-                val clickTrackerLinks = mutableListOf<String>()
-                ads?.clickTrackersLinksJson?.mainLink?.let {
-                    if (it.isNotBlank()) clickTrackerLinks.add(it)
+            xanderApi.fetchAdds(it, requests.firstOrNull()?.userAgent ?: "")
+        }.map { adsResponse ->
+            (adsResponse.tags ?: emptyList()).mapNotNull { tag ->
+                val auctionId = tag.auctionId
+                tag.ads?.firstOrNull()?.rtb?.native?.let { ads ->
+                    (
+                        (ads.nativeAdJsonPart1 ?: "") + (
+                            ads.nativeAdJsonPart2
+                                ?: ""
+                            )
+                        ).takeIf { it.isNotBlank() }?.let { nativeAdJson ->
+                        val clickTrackerLinks = mutableListOf<String>()
+                        ads.clickTrackersLinksJson?.mainLink?.let {
+                            if (nativeAdJson.isNotBlank()) clickTrackerLinks.add(it)
+                        }
+                        ads.clickTrackersLinksJson?.clicktrakersLinks?.filter { it.isNotBlank() }
+                            ?.forEach {
+                                clickTrackerLinks.add(it)
+                            }
+                        return@mapNotNull kotlin.runCatching {
+                            gson.fromJson(nativeAdJson, RetailMediaPlacementJson::class.java)
+                        }.getOrNull()?.mapToModel()
+                            ?.let { retailMediaPlacement ->
+                                RetailMediaAd(
+                                    auctionId = auctionId,
+                                    brandImageUrl = ads.brandImage?.url,
+                                    bannerImageUrl = ads.mainImage?.url,
+                                    callToAction = retailMediaPlacement.callToAction,
+                                    borderColor = retailMediaPlacement.borderColor,
+                                    title = retailMediaPlacement.title,
+                                    productsRetailMedia = retailMediaPlacement.productsRetailMedia,
+                                    template = retailMediaPlacement.template,
+                                    impressionTrackers = ads.impressionTrackers,
+                                    clickTrackers =
+                                    if (clickTrackerLinks.isEmpty())
+                                        null else
+                                        clickTrackerLinks.toList(),
+                                )
+                            }
+                    }
                 }
-                ads?.clickTrackersLinksJson?.clicktrakersLinks?.filter { it.isNotBlank() }
-                    ?.forEach {
-                        clickTrackerLinks.add(it)
-                    }
-                gson.fromJson(nativeAdJson, RetailMediaPlacementJson::class.java)
-                    .mapToModel()
-                    ?.let { retailMediaPlacement ->
-                        RetailMediaAd(
-                            auctionId = auctionId,
-                            brandImageUrl = ads?.brandImage?.url,
-                            bannerImageUrl = ads?.mainImage?.url,
-                            callToAction = retailMediaPlacement.callToAction,
-                            borderColor = retailMediaPlacement.borderColor,
-                            title = retailMediaPlacement.title,
-                            productsRetailMedia = retailMediaPlacement.productsRetailMedia,
-                            template = retailMediaPlacement.template,
-                            impressionTrackers = ads?.impressionTrackers,
-                            clickTrackers =
-                            if (clickTrackerLinks.isEmpty())
-                                null else
-                                clickTrackerLinks.toList(),
-                        )
-                    }
             }
         }
-            .map {
-                Optional(it)
-            }
-            .onErrorReturn {
-                Timber.e(it)
-                empty()
-            }
     }
 
     @Suppress("MaxLineLength")

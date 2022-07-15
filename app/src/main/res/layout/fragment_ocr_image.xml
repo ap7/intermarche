@@ -30,38 +30,48 @@
 
         <Button
             android:id="@+id/captureButton"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            style="@style/AppTheme.Button.Primary.Small"
             android:text="@string/capture_image"
-            android:textSize="@dimen/apptentive_text_medium"
             visible="@{model.imageResult == null}"
             android:onClick="@{()->model.onImageCaptureClick()}"
             whenNotVisible='@{"invisible"}'
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
+            android:layout_marginBottom="@dimen/value_8dp"
+            android:layout_marginTop="@dimen/value_8dp"
+            app:layout_constraintTop_toBottomOf="@id/imageView"
+            app:layout_constraintStart_toEndOf="@+id/retakeButton"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintEnd_toStartOf="@+id/useButton" />
 
         <Button
             android:id="@+id/retakeButton"
+            style="@style/AppTheme.Button.Primary.Small"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/retake_picture"
-            android:textSize="@dimen/apptentive_text_medium"
             visible="@{model.imageResult !=null}"
             android:onClick="@{()-> model.onRetakeImageClicked()}"
             app:layout_constraintBottom_toBottomOf="@+id/captureButton"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintEnd_toStartOf="@+id/captureButton"
+            app:layout_constraintTop_toTopOf="@+id/captureButton" />
 
         <Button
             android:id="@+id/useButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/use_picture"
-            android:textSize="@dimen/apptentive_text_medium"
+            style="@style/AppTheme.Button.Primary.Small"
             visible="@{model.imageResult !=null}"
             android:onClick="@{()-> model.onImageUsedCaptureClick()}"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            app:layout_constraintBottom_toBottomOf="@+id/captureButton"
+            app:layout_constraintStart_toEndOf="@+id/captureButton"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/captureButton" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

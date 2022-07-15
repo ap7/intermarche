@@ -539,6 +539,7 @@ abstract class BaseActivity(
             SensorManager.SENSOR_DELAY_NORMAL
         )
         super.onResume()
+        overridePendingTransition(0, 0)
         checkVersionApp()
         sendScreenTag()
         LocalBroadcastManager.getInstance(this).registerReceiver(

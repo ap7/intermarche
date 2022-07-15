@@ -303,7 +303,7 @@
 
         <ImageButton
             android:id="@+id/market_place_states_info"
-            style="@style/Apptentive.Widget.Button.Borderless"
+            style="@style/AppTheme.Button.Borderless"
             visible="@{model.isMarketPlace}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

@@ -59,7 +59,7 @@
 
         <ImageView
             android:id="@+id/arrow"
-            style="@style/Apptentive.Widget.Button.Borderless"
+            style="@style/AppTheme.Button.Borderless"
             android:layout_width="10dp"
             android:layout_height="10dp"
             android:scaleType="center"

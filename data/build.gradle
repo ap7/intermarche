@@ -81,7 +81,6 @@ dependencies {
     kapt "com.google.dagger:dagger-compiler:$dagger_version"
 
     api "androidx.room:room-runtime:$androidx_room_version"
-    api "com.apptentive:apptentive-android:$apptentive_version"
     api "com.batch.android:batch-sdk:$batch_version"
     api "com.jakewharton:disklrucache:$disklrucache"
 

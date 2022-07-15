@@ -499,10 +499,6 @@ private setupDebugFRBuildConfig(variant, defaultEnvironment) {
     variant.buildConfigField "String", "DATA_DOME_API_KEY", "\"${ext.data_dome_dev_api_key}\""
     variant.buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "false"
 
-    variant.buildConfigField "String", "APPTENTIVE_KEY", "\"ANDROID-ANDROID-ITM-AI\""
-    variant.buildConfigField "String", "APPTENTIVE_SIGNATURE", "\"3e437e8ac1ddcc9bfb28ba3fa3e49a14\""
-    variant.buildConfigField "String", "APPTENTIVE_JWT_SECRET", "\"a32c45ab86b9c723b10aa9e0bc224cae\""
-
     variant.buildConfigField "Integer", "AT_SITE_ID", "591721"
     variant.buildConfigField "String", "AT_LOG", "\"logc187\""
     variant.buildConfigField "String", "AT_SECURED_LOG", "\"logs1187\""
@@ -532,10 +528,6 @@ private setupDebugPTBuildConfig(variant, defaultEnvironment) {
     variant.buildConfigField "String", "BATCH_API_KEY", "\"${ext.batch_dev_api_key}\""
     variant.buildConfigField "String", "DATA_DOME_API_KEY", "\"${ext.data_dome_dev_api_key}\""
     variant.buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "false"
-
-    variant.buildConfigField "String", "APPTENTIVE_KEY", "\"ANDROID-ANDROID-ITM-AI\""
-    variant.buildConfigField "String", "APPTENTIVE_SIGNATURE", "\"3e437e8ac1ddcc9bfb28ba3fa3e49a14\""
-    variant.buildConfigField "String", "APPTENTIVE_JWT_SECRET", "\"a32c45ab86b9c723b10aa9e0bc224cae\""
 
     variant.buildConfigField "Integer", "AT_SITE_ID", "591721"
     variant.buildConfigField "String", "AT_LOG", "\"logc187\""

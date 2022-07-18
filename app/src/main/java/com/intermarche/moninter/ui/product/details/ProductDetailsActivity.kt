@@ -209,7 +209,7 @@ class ProductDetailsActivity :
                 customOffer = customOffer
             )
         }
-        if (openedFrom?.hasTransition != true) {
+        if (openedFrom?.hasTransition != true || savedInstanceState != null) {
             viewModel.initViewModel()
         } else {
             transition?.addListener(viewModel)

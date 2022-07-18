@@ -78,7 +78,7 @@
                     android:layout_marginTop="@dimen/value_8dp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/pictos"
+                    app:layout_constraintTop_toBottomOf="@id/pictos_container"
                     app:layout_constraintVertical_bias="1"
                     visible="@{model.addToCartVisibility}"
                     tools:visibility="visible">
@@ -252,7 +252,7 @@
                     app:layout_constraintTop_toTopOf="@+id/search_result_cell_description" />
 
                 <LinearLayout
-                    android:id="@+id/pictos"
+                    android:id="@+id/pictos_container"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_8dp"
@@ -391,7 +391,7 @@
                     android:text="@{model.priceOrigin}"
                     visible="@{model.priceOrigin != null &amp;&amp; (model.isAvailable || model.priceVisibility)}"
                     app:layout_constraintVertical_bias="1"
-                    app:layout_constraintTop_toBottomOf="@+id/pictos"
+                    app:layout_constraintTop_toBottomOf="@+id/pictos_container"
                     app:layout_constraintBottom_toBottomOf="@+id/origin_price_space"
                     app:layout_constraintEnd_toEndOf="@+id/search_result_cell_price"
                     app:transitionName="@{@string/shared_elt_origin_price}"
@@ -517,7 +517,7 @@
                     bind:benefitView="@{model.benefit}"
                     bind:hasBenefit="@{model.hasBenefit}"
                     app:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
-                    app:layout_constraintTop_toBottomOf="@id/pictos"
+                    app:layout_constraintTop_toBottomOf="@id/pictos_container"
                     app:layout_constraintVertical_bias="1"
                     app:layout_constraintBottom_toBottomOf="parent"
                     bind:transitionName="@{model.transitionName(@string/shared_elt_benefit)}"
@@ -542,7 +542,7 @@
                     app:layout_constraintVertical_bias="1"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/pictos"
+                    app:layout_constraintTop_toBottomOf="@+id/pictos_container"
                     android:background="@drawable/cart_button_shape"
                     android:foreground="?attr/selectableItemBackground"
                     onClickDebounced="@{()->model.onRecommendationClick()}">

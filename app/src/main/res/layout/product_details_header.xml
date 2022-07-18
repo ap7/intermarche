@@ -326,7 +326,7 @@
             android:orientation="horizontal"
             android:paddingTop="@dimen/value_8dp"
             android:paddingBottom="@dimen/value_8dp"
-            android:id="@+id/pictos"
+            android:id="@+id/quality_pictos"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/market_place_state"
@@ -342,7 +342,7 @@
             visible="@{!model.productOrigin.empty}"
             android:layout_marginTop="@dimen/value_8dp"
             app:layout_constraintEnd_toEndOf="@+id/product_details_brand"
-            app:layout_constraintTop_toBottomOf="@id/pictos"
+            app:layout_constraintTop_toBottomOf="@id/quality_pictos"
             app:layout_constraintStart_toStartOf="@+id/product_details_brand" />
 
 

@@ -52,9 +52,12 @@ class RetailMediaUseCase(
                         ).await()
                     }
 
-                    val listProduct = async(backgroundDispatcher) {
-                        fetchProductListFromAds(retailMediaAd, storeId).await()
-                    }.await()
+                    val listProduct = withContext(backgroundDispatcher) {
+                        fetchProductListFromAds(
+                            retailMediaAd,
+                            storeId
+                        ).onErrorReturnItem(emptyList()).await()
+                    }
 
                     val shouldShowRedirection = shouldShowRedirectionJob.await()
                     listProduct.distinct().toList().takeIf { it.isNotEmpty() }?.let {
@@ -152,16 +155,15 @@ class RetailMediaUseCase(
     }
 
     private fun shouldShowShopRedirection(storeId: String, shopId: String?): Single<Boolean> {
-        return shopId?.let {
+        return shopId?.let { idShop ->
             shopRepository.getShop(
                 storeId = storeId,
-                shopId = it,
+                shopId = idShop,
                 imageUrl = null,
                 forceLoad = false
             )
                 .map { shop ->
-                    shop.defaultCategoryProducts.filter { it.isAvailable }
-                        .count() >= MIN_PRODUCT_AVAILABLE_IN_SHOP
+                    shop.defaultCategoryProducts.count { it.isAvailable } >= MIN_PRODUCT_AVAILABLE_IN_SHOP
                 }
                 .onErrorReturn {
                     false

@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.util.runSuspendCatching
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
 import com.intermarche.moninter.domain.account.LoyaltyStatus
@@ -87,12 +88,14 @@ class CustomOffersViewModel(
 
     fun initOffersData() {
         viewModelScope.launch(backgroundDispatcher) {
-            val loyalty = advantagesUseCase.getLoyaltyStatus().await()
-            if (loyalty is LoyaltyStatus.Card) {
-                userId = useCase.getAccountID() ?: ""
-                cardId = loyalty.account.loyaltyCard?.cardNumber ?: ""
+            runSuspendCatching {
+                val loyalty = advantagesUseCase.getLoyaltyStatus().await()
+                if (loyalty is LoyaltyStatus.Card) {
+                    userId = useCase.getAccountID() ?: ""
+                    cardId = loyalty.account.loyaltyCard?.cardNumber ?: ""
+                }
+                getAllOffers()
             }
-            getAllOffers()
         }
     }
 

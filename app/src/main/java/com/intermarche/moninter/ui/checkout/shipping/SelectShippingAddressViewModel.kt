@@ -24,8 +24,8 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 
 class SelectShippingAddressViewModelFactory(
@@ -88,9 +88,9 @@ class SelectShippingAddressViewModel(
     internal fun fetchUserAddresses() = viewModelScope.launch {
         isLoading.set(true)
         error.set(null)
-        val res = async(backgroundDispatcher) {
+        val res = withContext(backgroundDispatcher) {
             checkoutAddressesUseCase.getOtherShippingAddress()
-        }.await()
+        }
 
         res.onFailure { throwable ->
             Timber.e(throwable)

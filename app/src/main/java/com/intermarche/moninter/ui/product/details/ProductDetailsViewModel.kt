@@ -28,6 +28,7 @@ import com.intermarche.moninter.core.formatQuantity
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
+import com.intermarche.moninter.data.util.runSuspendCatching
 import com.intermarche.moninter.domain.DynamicPositionsRepository
 import com.intermarche.moninter.domain.NetworkBaseException
 import com.intermarche.moninter.domain.UserSession
@@ -707,7 +708,7 @@ open class ProductDetailsViewModel(
 
     private fun loadProductFromCatalogZero(idProduct: String) {
         viewModelScope.launch(Dispatchers.IO) {
-            try {
+            runSuspendCatching {
                 val detailProduct = productDetailsInteractor.getProductById(
                     idProduct, fromScan = true
                 ).await()
@@ -718,19 +719,30 @@ open class ProductDetailsViewModel(
                         priceVisibility.set(false)
                     }
                 }
-            } catch (exception: NetworkBaseException) {
-                // In some cases, even cat 0 is not enough, so we just load the basic
-                // infos from the custom offer details to display the product
-                handler.post {
-                    setDetails(
-                        ProductDetails(
-                            null, null, null, null,
-                            null, null, product, null, null, null, standardProductScoreInnit = null
+            }.onFailure {
+                if (it is NetworkBaseException) {
+                    // In some cases, even cat 0 is not enough, so we just load the basic
+                    // infos from the custom offer details to display the product
+                    handler.post {
+                        setDetails(
+                            ProductDetails(
+                                null,
+                                null,
+                                null,
+                                null,
+                                null,
+                                null,
+                                product,
+                                null,
+                                null,
+                                null,
+                                standardProductScoreInnit = null
+                            )
                         )
-                    )
-                    Timber.e(exception)
-                    isLoading.set(false)
-                    priceVisibility.set(false)
+                        Timber.e(it)
+                        isLoading.set(false)
+                        priceVisibility.set(false)
+                    }
                 }
             }
         }

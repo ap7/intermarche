@@ -202,6 +202,29 @@ class RetailMediaUseCaseTest {
 
     @ExperimentalCoroutinesApi
     @Test
+    fun should_quadriptique_is_null_when_throw_error_repo() {
+        runTest(backgroundDisptacher) {
+            given(retailMediaRepository.fetchAds(any())).willReturn(
+                Single.error(
+                    Throwable("fake throw1")
+                )
+            )
+            given(productSearchRepository.getProductsByEans(any(), any()))
+                .willReturn(Single.error(Throwable("fake throw")))
+            given(productSearchRepository.getProductsByEans(any(), any()))
+                .willReturn(Single.error(Throwable("fake throw")))
+
+            val quadriptiqueActual = useCase.fetchAdsQuadriptiqueHome(
+                RetailMediaRequest(placementID = 1),
+                "1"
+            )
+
+            Truth.assertThat(quadriptiqueActual).isNull()
+        }
+    }
+
+    @ExperimentalCoroutinesApi
+    @Test
     @Suppress("LongMethod")
     fun should_get_quadriptique_with_right_products() {
         runTest(backgroundDisptacher) {

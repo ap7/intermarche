@@ -522,4 +522,28 @@ class RetailMediaRepositoryTest {
                 it.size == 1 && (it[0] as? RetailMediaAd)?.template == TemplateRetailMediaFormat.DIPTIQUEV1
             }
     }
+
+    @Test
+    fun should_return_empty_list_when_retail_media_api_return_error() {
+        mockServer.setDispatcher {
+            MockResponse().setResponseCode(400)
+                .setBody(
+                    "Bad request"
+                )
+        }
+        repositoryImp.fetchAds(
+            listOf(
+                RetailMediaRequest(
+                    searchKeyword = "soda",
+                    placementID = 1
+                ),
+                RetailMediaRequest(
+                    searchKeyword = "soda",
+                    placementID = 2
+                )
+            )
+        ).test()
+            .assertNoErrors()
+            .assertValue { it.isEmpty() }
+    }
 }

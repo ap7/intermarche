@@ -70,6 +70,8 @@ class RetailMediaRepositoryImp(
                     }
                 }
             }
+        }.onErrorReturn {
+            emptyList<RetailMediaAd>()
         }
     }
 

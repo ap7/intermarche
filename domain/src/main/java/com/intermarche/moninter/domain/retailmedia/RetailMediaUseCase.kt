@@ -37,34 +37,36 @@ class RetailMediaUseCase(
         storeId: String
     ): Quadriptique? {
         return withContext(backgroundDispatcher) {
-            val result = repository.fetchAds(listOf(retailMediaRequest)).await().firstOrNull()
-            result?.takeIf {
-                it.template == TemplateRetailMediaFormat.QUADRIPTIQUE &&
-                    !it.brandImageUrl.isNullOrBlank()
-            }
-                ?.let { retailMediaAd ->
-                    Timber.e(retailMediaAd.toString())
-                    val shouldShowRedirectionJob = async {
-                        shouldShowShopRedirection(
-                            storeId,
-                            shopId = retailMediaAd.callToAction?.shopId
-                        ).await()
-                    }
-
-                    val listProduct = async(backgroundDispatcher) {
-                        fetchProductListFromAds(retailMediaAd, storeId).await()
-                    }.await()
-
-                    val shouldShowRedirection = shouldShowRedirectionJob.await()
-                    listProduct.distinct().toList().takeIf { it.isNotEmpty() }?.let {
-                        Quadriptique(
-                            retailMediaAd,
-                            it,
-                            retailMediaAd.callToAction?.shopId,
-                            shouldShowRedirection
-                        )
-                    }
+            kotlin.runCatching {
+                val result = repository.fetchAds(listOf(retailMediaRequest)).await().firstOrNull()
+                result?.takeIf {
+                    it.template == TemplateRetailMediaFormat.QUADRIPTIQUE &&
+                        !it.brandImageUrl.isNullOrBlank()
                 }
+                    ?.let { retailMediaAd ->
+                        Timber.e(retailMediaAd.toString())
+                        val shouldShowRedirectionJob = async {
+                            shouldShowShopRedirection(
+                                storeId,
+                                shopId = retailMediaAd.callToAction?.shopId
+                            ).await()
+                        }
+
+                        val listProduct = async(backgroundDispatcher) {
+                            fetchProductListFromAds(retailMediaAd, storeId).await()
+                        }.await()
+
+                        val shouldShowRedirection = shouldShowRedirectionJob.await()
+                        listProduct.distinct().toList().takeIf { it.isNotEmpty() }?.let {
+                            Quadriptique(
+                                retailMediaAd,
+                                it,
+                                retailMediaAd.callToAction?.shopId,
+                                shouldShowRedirection
+                            )
+                        }
+                    }
+            }.getOrNull()
         }
     }
 

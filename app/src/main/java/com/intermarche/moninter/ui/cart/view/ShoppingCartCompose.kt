@@ -46,8 +46,8 @@ import com.intermarche.moninter.ui.cart.CartUiState
 import com.intermarche.moninter.ui.cart.ShoppingCartAnimationsViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartUiState
+import com.intermarche.moninter.ui.cart.uncategorized
 import com.intermarche.moninter.ui.cart.view.CartFooter
-import com.intermarche.moninter.ui.cart.view.computeAvailableHeaderLabel
 import com.intermarche.moninter.ui.cart.view.generateGlobalBenefitsList
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryOutlinedIconButton
@@ -268,12 +268,15 @@ fun FilledCartView(
                     itemsByUniverse.forEach { (universe, items) ->
                         item {
                             CategoryHeader(
-                                label = LocalContext.current.computeAvailableHeaderLabel(
-                                    universe?.name
-                                        ?: stringResource(R.string.universe_unclassified),
+                                label = stringResource(
+                                    R.string.shopping_cart_list_header_available,
+                                    if (universe == uncategorized) stringResource(R.string.universe_unclassified)
+                                    else universe.name,
                                     items.size
                                 ),
-                                onClickGoToShelf = universe?.let { { onClickGoToProductCategory(it) } }
+                                onClickGoToShelf = if (universe != uncategorized)
+                                    ({ onClickGoToProductCategory(universe) })
+                                else null
                             )
                             ShoppingCartDivider()
                         }
@@ -400,7 +403,6 @@ internal fun UnavailableItems(
                 border = BorderStroke(2.dp, ItmColors.orange500),
                 shape = RoundedCornerShape(8.dp)
             )
-            // .animateContentSize()
             .background(color = ItmColors.white)
             .padding(top = 16.dp)
     ) {
@@ -428,7 +430,9 @@ internal fun UnavailableItems(
                 R.plurals.shopping_cart_unavailable_products_message, items.size
             ),
             color = ItmColors.grey600,
-            modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = 8.dp)
+            modifier = Modifier
+                .padding(horizontal = 16.dp)
+                .padding(bottom = 8.dp)
         )
 
         if (!expanded) {

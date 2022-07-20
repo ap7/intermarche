@@ -33,10 +33,18 @@ data class CartUiState(
     val cartHeaderViewModel: CartHeaderViewModel,
     val uiBenefit: UiCartBenefits? = null,
     val userAcceptsGlobalSubstitution: Boolean? = null,
-    val itemsByUniverse: List<Pair<ProductCategory?, List<ShoppingCart.Item>>> = emptyList(),
+    val itemsByUniverse: List<Pair<ProductCategory, List<ShoppingCart.Item>>> = emptyList(),
     val unavailableItems: List<ShoppingCart.Item>? = null,
     val unavailableItemsExpanded: Boolean = false,
     val onClickExpandUnvailableItems: (Boolean) -> Unit
+)
+
+val uncategorized = ProductCategory(
+    id = -1,
+    name = "",
+    imageUrl = null,
+    productCount = 0,
+    hasSubCategories = false
 )
 
 data class DialogUiState(

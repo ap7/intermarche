@@ -284,8 +284,10 @@ class ShoppingCartViewModel(
                     uncategorizedItems.addAll(items)
                     null
                 }
-            } + (null to uncategorizedItems)
-
+            }.let {
+                if (uncategorizedItems.isNotEmpty()) it + (uncategorized to uncategorizedItems)
+                else it
+            }
             CartUiState(
                 cartHeaderViewModel = CartHeaderViewModel(
                     sellerId = seller.id,
@@ -362,6 +364,18 @@ class ShoppingCartViewModel(
                 null to TagManager.SCREEN_CART
             }
             else -> null to null
+        }
+    }
+
+    fun resetUnavailableItemsExpanded() = viewModelScope.launch(Dispatchers.IO) {
+        _state.update { s ->
+            s.copy(
+                carts = s.carts.map {
+                    it.copy(
+                        unavailableItemsExpanded = it.unavailableItems?.size == 1
+                    )
+                }
+            )
         }
     }
 

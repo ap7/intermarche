@@ -304,6 +304,11 @@ class ShoppingCartComposeActivity :
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        viewModel.resetUnavailableItemsExpanded()
+    }
+
     override fun onResume() {
         tagContext.updateCheckoutStep(CHECKOUT_STEP.CART)
 

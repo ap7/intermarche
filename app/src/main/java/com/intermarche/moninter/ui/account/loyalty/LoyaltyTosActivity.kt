@@ -179,7 +179,11 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
             this,
             100,
             Intent().apply { action = ACTION_ACTIVATION_COLLAPSED },
-            0
+            (
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+                    PendingIntent.FLAG_IMMUTABLE
+                } else 0
+                ).or(PendingIntent.FLAG_UPDATE_CURRENT)
         )
         alarmManager.set(
             AlarmManager.ELAPSED_REALTIME,

@@ -95,6 +95,11 @@ abstract class NavigableActivity(
         initBottomBar()
     }
 
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        initBottomBar()
+    }
+
     private fun addBottomTabs() {
         bottomNavigationTab.apply {
             BottomNavBarHelper.tabList.forEach { currentType ->

@@ -12,7 +12,7 @@ apply plugin: 'com.github.triplet.play'
 
 ext.versionMajor = 8
 ext.versionMinor = 4
-ext.versionPatch = 0
+ext.versionPatch = 1
 ext.versionClassifier = ""
 
 

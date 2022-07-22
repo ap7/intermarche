@@ -22,6 +22,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.cart.getMkpPackages
 import com.intermarche.moninter.domain.cart.getTimeSlots
+import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.MinimumOrderAmountNotReachedException
@@ -693,23 +694,29 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) :
                 }
                 it.unsynchronizedItems.isNotEmpty() ->
                     displayUnsynchronizedCartDialog { refreshData() }
+
+                it.unavailableProducts.isNotEmpty() ->
+                    goToCheckoutConflictActivity(deliveries, it)
+
                 !it.servicePromoUnavailable.isNullOrEmpty() ->
                     viewModel.onServicePromoUnavailable(it.servicePromoUnavailable)
-                else -> {
-                    tagManager.tagCartUnavailableProducts()
-                    goTo(
-                        CheckoutConflictActivity.createIntent(
-                            this,
-                            deliveries = deliveries,
-                            conflicts = throwable.synchronizedItems.conflict
-                        ),
-                        COMPLETE_CONFLICT_DELETION_CODE
-                    )
-                }
+                else -> goToCheckoutConflictActivity(deliveries, it)
             }
         } ?: kotlin.run {
             displayCommonError(throwable)
         }
+    }
+
+    private fun goToCheckoutConflictActivity(deliveries: Deliveries, conflicts: CheckoutConflicts) {
+        tagManager.tagCartUnavailableProducts()
+        goTo(
+            CheckoutConflictActivity.createIntent(
+                this,
+                deliveries = deliveries,
+                conflicts = conflicts
+            ),
+            COMPLETE_CONFLICT_DELETION_CODE
+        )
     }
 
     private fun displayCommonError(throwable: Throwable) {

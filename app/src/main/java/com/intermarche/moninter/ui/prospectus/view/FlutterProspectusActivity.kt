@@ -8,13 +8,34 @@ import androidx.lifecycle.Observer
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.gson.Gson
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.databinding.FlutterProspectusActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
+import com.intermarche.moninter.flutter.FlutterConfig.ADD_TO_CART_METHOD
+import com.intermarche.moninter.flutter.FlutterConfig.ADD_TO_SHOPPING_LIST
+import com.intermarche.moninter.flutter.FlutterConfig.ARGUMENT_EAN13
+import com.intermarche.moninter.flutter.FlutterConfig.ARGUMENT_ID
+import com.intermarche.moninter.flutter.FlutterConfig.ARGUMENT_ZOOMID
+import com.intermarche.moninter.flutter.FlutterConfig.CART_CHANGED_METHOD
+import com.intermarche.moninter.flutter.FlutterConfig.CHANNEL_ANALYTICS
+import com.intermarche.moninter.flutter.FlutterConfig.CHANNEL_CART
+import com.intermarche.moninter.flutter.FlutterConfig.CHANNEL_CONFIG
+import com.intermarche.moninter.flutter.FlutterConfig.CHANNEL_PROSPECTUS
+import com.intermarche.moninter.flutter.FlutterConfig.CHANNEL_USER_SESSION
+import com.intermarche.moninter.flutter.FlutterConfig.CLICK_FILTER_METHOD
+import com.intermarche.moninter.flutter.FlutterConfig.CLICK_PRODUCT_METHOD
+import com.intermarche.moninter.flutter.FlutterConfig.CLICK_ZOOM_METHOD
+import com.intermarche.moninter.flutter.FlutterConfig.CLOSE_METHOD
+import com.intermarche.moninter.flutter.FlutterConfig.GET_WORDINGS_METHOD
+import com.intermarche.moninter.flutter.FlutterConfig.IS_USER_SIGN_IN_METHOD
+import com.intermarche.moninter.flutter.FlutterConfig.RESET_DATA_METHOD
+import com.intermarche.moninter.flutter.FlutterConfig.SCREEN_NAME_ARG
+import com.intermarche.moninter.flutter.FlutterConfig.SET_DATA_METHOD
+import com.intermarche.moninter.flutter.FlutterConfig.TAG_SCREEN_METHOD
+import com.intermarche.moninter.flutter.FlutterConfig.UP_DATE_LIST
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
@@ -62,6 +83,7 @@ class FlutterProspectusActivity :
     private lateinit var cartChannel: MethodChannel
     private lateinit var userSessionChannel: MethodChannel
     private lateinit var configChannel: MethodChannel
+    private lateinit var analyticsChannel: MethodChannel
 
     // ================================================
     // Lifecycle
@@ -73,6 +95,7 @@ class FlutterProspectusActivity :
         injector.appComponent().inject(this)
         val prospectusId = intent.getIntExtra(PROSPECTUS_ID_EXTRA, -1)
         val prospectusName = intent.getStringExtra(PROSPECTUS_NAME_EXTRA) ?: return finish()
+        tagContext.updatePageProspectusName(prospectusName)
         homeProspectus = intent.getParcelableExtra(HOME_PROSPECTUS_EXTRA) ?: return finish()
         tagContext.updatePageProspectusName(homeProspectus.name)
         viewModel = getViewModel { viewModelFactory.supply(prospectusName, prospectusId) }
@@ -159,6 +182,8 @@ class FlutterProspectusActivity :
 
     private fun configureFlutterEngine() {
         getFlutterEngine()?.let { flutterEngine ->
+            analyticsChannel =
+                MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_ANALYTICS)
             prospectusChannel =
                 MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_PROSPECTUS)
             cartChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_CART)
@@ -168,6 +193,15 @@ class FlutterProspectusActivity :
                 MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_CONFIG)
 
             prospectusChannel.invokeMethod(RESET_DATA_METHOD, "")
+            analyticsChannel.setMethodCallHandler { call, result ->
+                when (call.method) {
+                    TAG_SCREEN_METHOD -> {
+                        call.argument<String>(SCREEN_NAME_ARG)?.let { screenName ->
+                            tagManager.tagProspectusScreenMode(screenName)
+                        }
+                    }
+                }
+            }
             prospectusChannel.setMethodCallHandler { call, result ->
                 when (call.method) {
                     CLICK_PRODUCT_METHOD -> {
@@ -185,6 +219,7 @@ class FlutterProspectusActivity :
                     }
                     CLICK_ZOOM_METHOD -> {
                         call.argument<Number>(ARGUMENT_ZOOMID)?.let {
+                            tagManager.tagProspectusZoom()
                             showQuickView(it.toLong())
                         }
                     }
@@ -257,6 +292,9 @@ class FlutterProspectusActivity :
     }
 
     companion object {
+        const val PROSPECTUS_NAME_EXTRA = "PROSPECTUS_NAME"
+        const val PROSPECTUS_ID_EXTRA = "PROSPECTUS_ID"
+        const val HOME_PROSPECTUS_EXTRA = "HOME_PROSPECTUS_EXTRA"
 
         fun createIntent(
             source: Activity,
@@ -271,30 +309,7 @@ class FlutterProspectusActivity :
             }
         }
 
-        const val CHANNEL_PROSPECTUS = "com.intermarche.fluttermodule/prospectus"
-        const val CHANNEL_CART = "com.intermarche.fluttermodule/cart"
-        const val CHANNEL_USER_SESSION = "com.intermarche.fluttermodule/userSession"
-        const val CHANNEL_CONFIG = "com.intermarche.fluttermodule/config"
-        const val SET_DATA_METHOD = "setData"
-        const val UP_DATE_LIST = "updateList"
-        const val RESET_DATA_METHOD = "resetData"
-        const val CLICK_PRODUCT_METHOD = "clickProduct"
-        const val CLICK_ZOOM_METHOD = "clickZoom"
-        const val CLICK_FILTER_METHOD = "clickFilter"
-        const val ADD_TO_SHOPPING_LIST = "addToShoppingList"
-        const val IS_USER_SIGN_IN_METHOD = "isUserSignIn"
-        const val ADD_TO_CART_METHOD = "addToCart"
-        const val CART_CHANGED_METHOD = "onCartChanged"
-        const val CLOSE_METHOD = "close"
-        const val GET_WORDINGS_METHOD = "getWordings"
-        const val PROSPECTUS_NAME_EXTRA = "PROSPECTUS_NAME"
-        const val PROSPECTUS_ID_EXTRA = "PROSPECTUS_ID"
-        const val HOME_PROSPECTUS_EXTRA = "HOME_PROSPECTUS_EXTRA"
         const val TAG_FLUTTER_FRAGMENT = "tag_flutter_fragment"
-
-        const val ARGUMENT_ID = "id"
-        const val ARGUMENT_ZOOMID = "zoomId"
-        const val ARGUMENT_EAN13 = "ean13"
     }
 
     @SuppressLint("CheckResult")

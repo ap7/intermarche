@@ -170,7 +170,6 @@ class HomeViewModel(
     val disposables = CompositeDisposable()
     val homeShopsDisposables = CompositeDisposable()
     val remoteEditoDisposables = CompositeDisposable()
-    val homeUniversesDisposable = CompositeDisposable()
     val homeShopAnimationDisposable = CompositeDisposable()
 
     val onAddToShoppingCart: MutableLiveData<Triple<CellProductModel, Boolean, String?>> =
@@ -296,6 +295,7 @@ class HomeViewModel(
 
     fun refreshData(storeStatus: StoreStatus) {
         disposables += loyaltyLastOrderZip
+            .distinctUntilChanged()
             .subscribe({ (lastOrder, loyaltyState, numberVisitToBonus) ->
                 updateFidAndLastOrderUi(lastOrder, loyaltyState, numberVisitToBonus)
             }, {
@@ -416,7 +416,6 @@ class HomeViewModel(
 
     private val lastOrderMaybe = observeLastOrder()
         .subscribeOn(ItmSchedulers.io())
-        .observeOn(ItmSchedulers.mainThread())
         .onErrorReturn {
             Timber.e(it)
             empty()
@@ -424,7 +423,6 @@ class HomeViewModel(
 
     val loyaltyMaybe = observeLoyalty()
         .subscribeOn(ItmSchedulers.io())
-        .observeOn(ItmSchedulers.mainThread())
         .onErrorReturn {
             Timber.e(it)
             LoyaltyState(null, NOT_CONNECTED)
@@ -619,11 +617,11 @@ class HomeViewModel(
                 val localViewItems = mutableListOf(
                     gasPricesViewModel,
                     homePromoShopsViewModel,
-
                     homeGalleries
                 )
                 if (!FeatureFlippingConfig.isFidHomeVisitComposeEnabled()) {
                     localViewItems.add(0, loyaltyHomeViewModel)
+                    loyaltyVisitData.postValue(Pair(null, null))
                 }
                 val ordinateItems = mutableListOf<AutobindedViewModel>()
 
@@ -641,7 +639,6 @@ class HomeViewModel(
                 viewModelItems.addAll(it)
                 setupQuadriptique()
                 setHomeShopsAndGalleries(false)
-                homeUniversesDisposable.clear()
                 homeShopAnimationDisposable.clear()
                 homeShopAnimationDisposable += observeHomeShopAnimations()
                     .subscribeOn(ItmSchedulers.io())
@@ -789,7 +786,6 @@ class HomeViewModel(
         disposables.clear()
         remoteEditoDisposables.clear()
         luckyCartCompositeDisposable.clear()
-        homeUniversesDisposable.clear()
         homeShopsDisposables.clear()
         homeShopAnimationDisposable.clear()
         quadriptiqueViewModel?.dispose()

@@ -68,7 +68,7 @@ class HomeCustomisationViewModel(private val localPreferences: LocalPreferences)
 
     fun reinitParams() {
         homeCustomisationItemViewModels.clear()
-        HomeCustomisation.firstSate()
+        HomeCustomisation.firstState()
         HomeCustomisation.items.forEach {
             homeCustomisationItemViewModels.add(
                 HomeCustomisationItemViewModel(

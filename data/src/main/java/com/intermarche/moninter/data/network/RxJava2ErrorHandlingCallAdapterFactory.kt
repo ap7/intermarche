@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network
 
+import androidx.annotation.Keep
 import com.intermarche.moninter.data.network.utils.GlobalNetworkErrorMapper.handleError
 import io.reactivex.Completable
 import io.reactivex.Flowable
@@ -11,6 +12,7 @@ import retrofit2.CallAdapter
 import retrofit2.Retrofit
 import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 
+@Keep
 class RxJava2ErrorHandlingCallAdapterFactory private constructor(
     private val original: RxJava2CallAdapterFactory
 ) :

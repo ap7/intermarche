@@ -1,11 +1,13 @@
 package com.intermarche.moninter.data.network.bilanconso
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReportEntry
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReportProduct
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReportType
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReports
 
+@Keep
 data class BilanConsoReportsJson(
     @SerializedName("score") val score: List<BilanConsoReportEntryJson>,
     @SerializedName("originFrance") val originFrance: List<BilanConsoReportEntryJson>?,
@@ -19,6 +21,7 @@ data class BilanConsoReportsJson(
     @SerializedName("bcUpdatedDate") val bcUpdatedDate: Long?
 )
 
+@Keep
 data class BilanConsoReportEntryJson(
     @SerializedName("id") val id: String,
     @SerializedName("value") val value: Double,

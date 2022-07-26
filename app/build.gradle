@@ -152,10 +152,20 @@ android {
             firebaseAppDistribution {
                 releaseNotes = releaseCommits()
             }
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile(
+                    'proguard-android-optimize.txt'),
+                    'proguard-rules.pro'
         }
 
         rc {
             initWith(buildTypes.debug)
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile(
+                    'proguard-android-optimize.txt'),
+                    'proguard-rules.pro'
             versionNameSuffix = checkVersionNumber(rcName, buildNumber)
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
             matchingFallbacks = ['profile', 'debug']
@@ -163,11 +173,15 @@ android {
             firebaseAppDistribution {
                 releaseNotes = releaseCommits()
             }
+
         }
 
         release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile(
+                    'proguard-android-optimize.txt'),
+                    'proguard-rules.pro'
 
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher"]
 

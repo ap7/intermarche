@@ -349,12 +349,6 @@
       "isEnabled": false
     },
     {
-      "id": "tech_ui_pdt_unavailables",
-      "name": "UI produits indispos",
-      "description": "",
-      "isEnabled": false
-    },
-    {
       "id": "mat_en_vacances",
       "name": "MAT Vacances",
       "description": "",

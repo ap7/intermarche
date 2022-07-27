@@ -75,7 +75,6 @@ import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
 import com.intermarche.moninter.ui.account.sav.OrdersListSavActivity
 import com.intermarche.moninter.ui.account.sav.SendMessageSavActivity
 import com.intermarche.moninter.ui.account.signup.SignUpSuccessActivity
-import com.intermarche.moninter.ui.cart.ShoppingCartComposeActivity
 import com.intermarche.moninter.ui.cart.view.CartItemCommentActivity
 import com.intermarche.moninter.ui.cart.view.ProductReplacementLegacyFragment
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
@@ -211,7 +210,6 @@ interface AppComponent {
     fun inject(activity: AccountInfoActivityLegacy)
     fun inject(activity: ItmConnectActivity)
     fun inject(activity: ShoppingCartActivity)
-    fun inject(activity: ShoppingCartComposeActivity)
     fun inject(activity: ScanHistoryActivity)
     fun inject(activity: AlternativesProductActivity)
     fun inject(activity: BilanConsoProductByScoreActivity)

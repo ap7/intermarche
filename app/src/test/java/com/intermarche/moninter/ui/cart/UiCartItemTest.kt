@@ -8,14 +8,9 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.Discount
-import com.intermarche.moninter.domain.product.ImmediateReduction
-import com.intermarche.moninter.domain.wording.WordingRepository
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.product.Data as ProductData
-import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import java.util.Currency
@@ -25,7 +20,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import org.threeten.bp.ZonedDateTime
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -43,106 +37,6 @@ class UiCartItemTest {
     )
 
     private val currency = Currency.getInstance("EUR")
-
-    @Test
-    fun should_dont_get_the_intial_price_when_no_discount() {
-        // given
-        val item = shoppingCartItem.copy(
-            product = productData.domain.product.copy(
-                strikethroughPrice = null,
-                benefits = emptyList()
-            )
-        )
-        // Then
-        Truth.assertThat(
-            item.toUiCartItem(
-                Locale.getDefault(),
-                currency = currency,
-                resources,
-                true
-            ).totalInitialPrice
-        ).isNull()
-
-        // given
-        val item2 = shoppingCartItem.copy(
-            product = productData.domain.product.copy(
-                strikethroughPrice = 1.0,
-                benefits = emptyList()
-            )
-        )
-        Truth.assertThat(
-            item2.toUiCartItem(
-                Locale.getDefault(),
-                currency = currency,
-                resources,
-                true
-            ).totalInitialPrice
-        ).isNull()
-    }
-
-    @Test
-    fun should_get_the_intial_price_when_there_is_discount() {
-        val wordingRepository = mock<WordingRepository>()
-        WordingServiceImp.wordingRepository = wordingRepository
-        given(wordingRepository.getStringByName(any())).willReturn("")
-        val item = shoppingCartItem.copy(
-            quantityIncrementCount = 1,
-            product = productData.domain.product.copy(
-                strikethroughPrice = null,
-                benefits = listOf(
-                    ImmediateReduction(
-                        type = BenefitType.AMOUNT,
-                        value = 1.0,
-                        maxAllowedCount = 100,
-                        amount = 1.0,
-                        startDate = ZonedDateTime.now().minusDays(1),
-                        expirationDate = ZonedDateTime.now().plusYears(1),
-                        flashSale = null
-                    )
-                )
-            )
-        )
-        Truth.assertThat(
-            item.toUiCartItem(
-                Locale.FRANCE,
-                currency = currency,
-                resources,
-                true
-            ).totalInitialPrice.toString()
-        ).isEqualTo("7,43 €")
-    }
-
-    @Test
-    fun should_initial_price_follow_product_quantity() {
-        val wordingRepository = mock<WordingRepository>()
-        WordingServiceImp.wordingRepository = wordingRepository
-        given(wordingRepository.getStringByName(any())).willReturn("")
-        val item2 = shoppingCartItem.copy(
-            quantityIncrementCount = 5,
-            product = productData.domain.product.copy(
-                strikethroughPrice = 5.4,
-                benefits = listOf(
-                    ImmediateReduction(
-                        type = BenefitType.AMOUNT,
-                        value = 1.0,
-                        maxAllowedCount = 100,
-                        amount = 1.0,
-                        startDate = ZonedDateTime.now().minusDays(1),
-                        expirationDate = ZonedDateTime.now().plusYears(1),
-                        flashSale = null
-                    )
-                )
-            )
-        )
-        Truth.assertThat(
-            item2.toUiCartItem(
-                Locale.FRANCE,
-                currency = currency,
-                resources,
-                true
-            ).totalInitialPrice.toString()
-        ).isEqualTo("37,15 €")
-    }
 
     @Test
     fun should_format_price() {

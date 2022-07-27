@@ -69,6 +69,7 @@ import com.intermarche.moninter.ui.shared.views.product.RetailFormatInteractionL
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersComponent
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
+import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragmentListener
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
@@ -91,7 +92,7 @@ import javax.inject.Inject
 import kotlinx.android.parcel.Parcelize
 import timber.log.Timber
 
-@Suppress("LargeClass")
+@Suppress("LargeClass", "TooManyFunctions")
 class SearchActivity :
     NavigableActivity(
         R.layout.search_activity, Type.SHELVES,
@@ -101,7 +102,8 @@ class SearchActivity :
     OnDialogInteractionListener,
     Listener,
     ChooseBetweenShoppingListsDialogFragmentCallback,
-    HomeGalleryViewModel.Listener {
+    HomeGalleryViewModel.Listener,
+    FiltersFragmentListener {
 
     companion object {
         fun createIntent(source: Activity, query: String? = null, startScan: Boolean = false) =
@@ -180,6 +182,7 @@ class SearchActivity :
 
         bindings.fabFilter.setContent {
             FABFiltersComponent(state = viewModel.filtersFabState) {
+                disposables.clear()
                 FiltersFragment.show(viewModel.getFiltersViewModelFactory(), supportFragmentManager)
             }
         }
@@ -430,27 +433,7 @@ class SearchActivity :
         }
     }
 
-    override fun onResume() {
-        super.onResume()
-        disposables += viewModel.observeNetworkInfo()
-            .filter { !it.isConnected }
-            .subscribe({
-                snackbars += displaySnackbar(
-                    view = contentView,
-                    message = R.string.search_snackbar_no_network,
-                    actionLabel = R.string.search_snackbar_cta_ok,
-                    duration = Snackbar.LENGTH_INDEFINITE,
-                    action = { snackbar ->
-                        snackbar.dismiss()
-                    }
-                )
-            }, {
-                Timber.e(it)
-                CrashlyticsExceptionReporter.reportNotFatalException(
-                    it,
-                    "${this::class.java.simpleName}.observeNetworkInfo()"
-                )
-            })
+    private fun setupProductListDisposables() {
         if (!blockReload) {
             disposables += viewModel.productList
                 .observeOn(ItmSchedulers.mainThread())
@@ -479,7 +462,8 @@ class SearchActivity :
                                     selectedFilters = selectedFilters,
                                     items = productList.products,
                                     containsAlcoholBanner = false,
-                                    shouldResetRecyclerViewPosition = shouldResetRecyclerViewPosition
+                                    shouldResetRecyclerViewPosition = shouldResetRecyclerViewPosition,
+                                    forceUpdate = viewModel.forceUpdate
                                 )
                                 tagManager.sendFinishDisplayProductsBySearch()
                                 tagManager.tagScreenView(screenName)
@@ -507,6 +491,30 @@ class SearchActivity :
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe(searchViewManager::updateCartView, Timber::w)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        disposables += viewModel.observeNetworkInfo()
+            .filter { !it.isConnected }
+            .subscribe({
+                snackbars += displaySnackbar(
+                    view = contentView,
+                    message = R.string.search_snackbar_no_network,
+                    actionLabel = R.string.search_snackbar_cta_ok,
+                    duration = Snackbar.LENGTH_INDEFINITE,
+                    action = { snackbar ->
+                        snackbar.dismiss()
+                    }
+                )
+            }, {
+                Timber.e(it)
+                CrashlyticsExceptionReporter.reportNotFatalException(
+                    it,
+                    "${this::class.java.simpleName}.observeNetworkInfo()"
+                )
+            })
+        setupProductListDisposables()
 
         autocompleteViewModel.listener = this
 
@@ -943,5 +951,9 @@ class SearchActivity :
                 this, homeShop.shopId, homeShop.images.headerImageUrl
             )
         )
+    }
+
+    override fun onDismiss() {
+        setupProductListDisposables()
     }
 }

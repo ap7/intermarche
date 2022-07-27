@@ -17,6 +17,7 @@ import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.view.BaseProductFamiliesActivity
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
+import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragmentListener
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -26,7 +27,8 @@ class MemoSearchActivity :
     BaseProductFamiliesActivity(
         layoutId = R.layout.activity_memo_search,
         type = Type.QUICK_SHOPPING
-    ) {
+    ),
+    FiltersFragmentListener {
     companion object {
         const val MEMO_LIST_EXTRA_KEY = "memo_key"
         fun createIntent(source: Context, memos: List<String>): Intent {
@@ -105,5 +107,9 @@ class MemoSearchActivity :
 
     override fun handelBack() {
         finish()
+    }
+
+    override fun onDismiss() {
+        getCurrentFragment()?.initDisposables()
     }
 }

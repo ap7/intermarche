@@ -143,13 +143,15 @@ class SearchViewManager(
         selectedFilters: List<Query.Filter>,
         items: List<CellProductModel>,
         containsAlcoholBanner: Boolean,
-        shouldResetRecyclerViewPosition: Boolean = false
+        shouldResetRecyclerViewPosition: Boolean = false,
+        forceUpdate: Boolean = false
     ) {
         productListViewManager.setData(
             selectedFilters = selectedFilters,
             items = items,
             containsAlcoholBanner = containsAlcoholBanner,
-            shouldResetRecyclerViewPosition
+            shouldResetRecyclerViewPosition,
+            forceUpdate = forceUpdate
         )
     }
 

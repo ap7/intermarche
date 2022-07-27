@@ -31,10 +31,8 @@ class ShopViewManager(
 
     @Suppress("EmptyFunctionBlock")
     fun setShop(shop: Shop) {
-        tagManager.sendShopVisited(shop.title)
-        tagManager.tagContext.updateBoutiquePageName(shop.title)
+        tagManager.sendShopVisited(shop)
         tagManager.tagContext.updateBoutiquePageCategory(shop.categories[0].title)
-        tagManager.tagContext.updateBoutiquePageId(shop.shopId)
         if (shop == adapter?.shop) return // Do not reload pager when nothing changed
         PagerAdapter(view.context, supportFragmentManager, shop).let {
             adapter = it
@@ -44,7 +42,8 @@ class ShopViewManager(
                         position: Int,
                         positionOffset: Float,
                         positionOffsetPixels: Int
-                    ) {}
+                    ) {
+                    }
 
                     override fun onPageSelected(position: Int) {
                         position.takeIf { it in 0 until shop.categories.size }?.let {

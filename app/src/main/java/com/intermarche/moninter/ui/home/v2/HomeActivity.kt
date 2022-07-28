@@ -408,7 +408,6 @@ class HomeActivity :
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({
                 bindStore(it)
-                viewModel.refreshData(it)
             }, {
                 if (it is StoreStatusException) {
                     handleStoreStatus(it.storeStatus)
@@ -525,7 +524,6 @@ class HomeActivity :
                 }
                 BatchTagSender.saveAttribute(BATCH_ECOM_ATTRIBUTE_NAME, isStoreEcom)
                 tagManager.tagScreenView(screenName, contentSquareScreenName)
-                viewModel.loadLuckyCartBanner()
             }
             else -> {
             }
@@ -599,11 +597,11 @@ class HomeActivity :
 
     private fun onRefreshAll() {
         viewModel.apply {
-            retryProspectusesLoad()
             retryLoyalty()
             retryPendingOrders()
             retryShopAnimationsLoad()
             retryGalleries()
+            retryNextSlot()
             storeDisposable += forceRefreshStore()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())

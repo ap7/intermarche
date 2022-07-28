@@ -233,10 +233,9 @@ class DomainModule {
     @Provides
     @Singleton
     fun provideStoreNextTimeSlotInteractor(
-        storesManager: UserStoresManager,
         storeRepository: StoreRepository
     ): StoreNextTimeSlotInteractor {
-        return StoreNextTimeSlotInteractor(storeRepository, storesManager)
+        return StoreNextTimeSlotInteractor(storeRepository)
     }
 
     @Provides

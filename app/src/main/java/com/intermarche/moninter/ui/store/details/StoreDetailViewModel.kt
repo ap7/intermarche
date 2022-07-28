@@ -279,7 +279,7 @@ class StoreDetailViewModel(
     @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
     fun initNextTimeSlot() {
         viewModelScope.launch(backgroundDispatcher) {
-            val nextTimeSlots = storeNextTimeSlotInteractor.getNextTimeSlots()
+            val nextTimeSlots = storeNextTimeSlotInteractor.getNextTimeSlots(store.id)
             withContext(Dispatchers.Main) {
                 tagContext.updateNextSlot(nextTimeSlots.firstOrNull())
                 eCommerceViewModel.set(

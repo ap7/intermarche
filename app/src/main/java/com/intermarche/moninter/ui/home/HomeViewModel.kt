@@ -68,10 +68,10 @@ import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
-import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.store.user.getStoreMessageHome
+import com.intermarche.moninter.domain.store.user.toStore
 import com.intermarche.moninter.domain.store.user.toStoreOrException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.replayWhen
@@ -123,6 +123,7 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.asFlow
 import org.threeten.bp.LocalDate
@@ -168,10 +169,13 @@ class HomeViewModel(
 
     val viewModelItems: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
     val disposables = CompositeDisposable()
-    val homeShopsDisposables = CompositeDisposable()
-    val remoteEditoDisposables = CompositeDisposable()
-    val homeShopAnimationDisposable = CompositeDisposable()
-
+    private val loyaltyLastOrderDisposable = CompositeDisposable()
+    private val homeShopsDisposables = CompositeDisposable()
+    private val remoteEditoDisposables = CompositeDisposable()
+    private val homeShopAnimationDisposable = CompositeDisposable()
+    private val luckyCartCompositeDisposable = CompositeDisposable()
+    private val storeCompositeDisposable = CompositeDisposable()
+    private val tgtgCompositeDisposable = CompositeDisposable()
     val onAddToShoppingCart: MutableLiveData<Triple<CellProductModel, Boolean, String?>> =
         MutableLiveData()
     val onShowProductDetails: MutableLiveData<ProductItemViewModel> =
@@ -183,12 +187,11 @@ class HomeViewModel(
     val loyaltyVisitData: MutableLiveData<Pair<LoyaltyState?, VisitDiscountUIData?>> =
         MutableLiveData()
     val sendQuadriptiqueImpression: LiveEvent<RetailMediaAd> = LiveEvent()
-    private val luckyCartCompositeDisposable = CompositeDisposable()
 
-    private val prospectusesRetry = PublishSubject.create<Unit>()
     private val loyaltyRetry = BehaviorSubject.create<Boolean>()
     private val lastOrderRetry = BehaviorSubject.createDefault(Unit)
     private val shopAnimationRetry = PublishSubject.create<Unit>()
+    private val nextSlotRetry = PublishSubject.create<Unit>()
     private var updateStoreDetails: Boolean = true
 
     var isRearranging = false
@@ -204,7 +207,7 @@ class HomeViewModel(
         LoyaltyDownloadableVouchersViewModel(getUserVoucherInteractor)
     }
 
-    val homePromoShopsViewModel by lazy {
+    private val homePromoShopsViewModel by lazy {
         HomePromoShopsViewModel(onShopRedirection = { homeShop ->
             goToShop.value = homeShop.shopId
         }, onProspectusRedirection = {
@@ -222,6 +225,86 @@ class HomeViewModel(
     }
 
     val gasPricesViewModel = HomeGasPricesViewModel(gasStationUseCase, getDynamicUiUseCase)
+
+    override fun onCreate(owner: LifecycleOwner) {
+        super.onCreate(owner)
+        disposables += HomeCustomisation.onChange
+            .map {
+                val localViewItems = mutableListOf(
+                    gasPricesViewModel,
+                    homePromoShopsViewModel,
+                    homeGalleries
+                )
+                if (!FeatureFlippingConfig.isFidHomeVisitComposeEnabled()) {
+                    localViewItems.add(0, loyaltyHomeViewModel)
+                    loyaltyVisitData.postValue(Pair(null, null))
+                }
+                val ordinateItems = mutableListOf<AutobindedViewModel>()
+
+                HomeCustomisation.items.forEach { item ->
+                    localViewItems.firstOrNull { it.keyCustomisation == item }?.let {
+                        ordinateItems.add(it)
+                    }
+                }
+                ordinateItems
+            }
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread()).subscribe({
+                isRearranging = true
+                if (!viewModelItems.isEmpty()) viewModelItems.clear()
+                viewModelItems.addAll(it)
+                setupQuadriptique()
+                setHomeShopsAndGalleries(false)
+                setShopAnimation()
+                remoteEditoDisposables += addRemoteRows()
+            }, {
+                Timber.e(it.toString())
+            })
+    }
+
+    override fun onResume(owner: LifecycleOwner) {
+        super.onResume(owner)
+        gasPricesViewModel.onResume()
+        storeCompositeDisposable += observeStore()
+            .replayWhen(nextSlotRetry)
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({
+                refreshStoreData(it.first, it.second)
+            }, {
+                Timber.e(it)
+            })
+        luckyCartCompositeDisposable += loadLuckyCartBanner().subscribe({
+            luckyCartAd.value = it.safeGet()
+        }, {
+            luckyCartAd.value = null
+        })
+        loyaltyLastOrderDisposable += loyaltyLastOrderZip
+            .distinctUntilChanged()
+            .subscribe({ (lastOrder, loyaltyState, numberVisitToBonus) ->
+                updateFidAndLastOrderUi(
+                    lastOrder.first,
+                    loyaltyState,
+                    numberVisitToBonus,
+                    lastOrder.second
+                )
+            }, {
+                Timber.e(it.toString())
+                CrashlyticsExceptionReporter.reportNotFatalException(
+                    it,
+                    "${HomeActivity::class.java.simpleName}OnResume"
+                )
+            })
+        tgtgCompositeDisposable += tgtgDisposable()
+    }
+
+    override fun onPause(owner: LifecycleOwner) {
+        super.onPause(owner)
+        loyaltyLastOrderDisposable.clear()
+        luckyCartCompositeDisposable.clear()
+        storeCompositeDisposable.clear()
+        tgtgCompositeDisposable.clear()
+    }
 
     fun shopAnimations(animations: List<ShopAnimation>, listener: HomeShopAnimationsListener) =
         HomeShopAnimationsViewModel(animations, listener)
@@ -293,30 +376,11 @@ class HomeViewModel(
     private val _state = MutableStateFlow(HomeUiState())
     val state: StateFlow<HomeUiState> = _state
 
-    fun refreshData(storeStatus: StoreStatus) {
-        disposables += loyaltyLastOrderZip
-            .distinctUntilChanged()
-            .subscribe({ (lastOrder, loyaltyState, numberVisitToBonus) ->
-                updateFidAndLastOrderUi(lastOrder, loyaltyState, numberVisitToBonus)
-            }, {
-                Timber.e(it.toString())
-                CrashlyticsExceptionReporter.reportNotFatalException(
-                    it,
-                    "${HomeActivity::class.java.simpleName}OnResume"
-                )
-            })
-
-        _state.value = _state.value.copy(
-            store = (storeStatus as? StorePresent)?.store,
-            storeMessage = storeStatus.getStoreMessageHome()
-        )
-        fetchNextTimeSlot()
-    }
-
     private fun updateFidAndLastOrderUi(
         lastOrder: Optional<UiLastOrder>,
         loyaltyState: LoyaltyState?,
-        numberVisitToBonus: Int
+        numberVisitToBonus: Int,
+        redoOrderDaysNumber: Long?
     ) {
         loyaltyHomeViewModel.numberVisitToBonus = numberVisitToBonus
         when {
@@ -344,40 +408,42 @@ class HomeViewModel(
         loyaltyState?.infos?.stickersBalances?.let {
             _singleEvent.tryEmit(SingleEvent.TagStickersBalance(it))
         }
+        _state.update {
+            if (lastOrder.isPresent) {
+                it.copy(
+                    isRedoOrder = doShowRedoOrderSection(
+                        lastOrder.get().order,
+                        redoOrderDaysNumber ?: DaysInWeek
 
-        if (lastOrder.isPresent) {
-            disposables += remoteParamsUseCase.getRemoteRedoOrderDaysNumber()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe { daysNumber, throwable ->
-                    _state.value = _state.value.copy(
-                        isRedoOrder = doShowRedoOrderSection(
-                            lastOrder.get().order,
-                            if (throwable == null) daysNumber else DaysInWeek
-                        ),
-                        isRedoOrderNewFeatureVisible = userProfile.isRedoOrderNewFeatureVisible(),
-                        orderInfo = lastOrder.get()
-                    )
-                }
-        } else {
-            _state.value = _state.value.copy(
-                isRedoOrder = null,
-                orderInfo = null,
-            )
+                    ),
+                    isRedoOrderNewFeatureVisible = userProfile.isRedoOrderNewFeatureVisible(),
+                    orderInfo = lastOrder.get()
+                )
+            } else {
+                it.copy(
+                    isRedoOrder = null,
+                    orderInfo = null,
+                )
+            }
         }
     }
 
-    private fun fetchNextTimeSlot() {
+    private fun refreshStoreData(storeStatus: StoreStatus, forceReload: Boolean) {
         viewModelScope.launch(Dispatchers.IO) {
-            val nextTimeSlots = storeNextTimeSlotInteractor.getNextTimeSlots()
-            _state.value = _state.value.copy(
-                driveTimeSlot = nextTimeSlots.firstOrNull {
-                    it.accessMode != Store.AccessMode.SHIPPING
-                },
-                ladTimeSlot = nextTimeSlots.firstOrNull {
-                    it.accessMode == Store.AccessMode.SHIPPING
-                }
-            )
+            val store = storeStatus.toStore()
+            val nextTimeSlots = storeNextTimeSlotInteractor.getNextTimeSlots(store?.id, forceReload)
+            _state.update {
+                it.copy(
+                    store = store,
+                    storeMessage = storeStatus.getStoreMessageHome(),
+                    driveTimeSlot = nextTimeSlots.firstOrNull {
+                        it.accessMode != Store.AccessMode.SHIPPING
+                    },
+                    ladTimeSlot = nextTimeSlots.firstOrNull {
+                        it.accessMode == Store.AccessMode.SHIPPING
+                    }
+                )
+            }
         }
     }
 
@@ -415,10 +481,16 @@ class HomeViewModel(
     }
 
     private val lastOrderMaybe = observeLastOrder()
+        .flatMapSingle { optional: Optional<UiLastOrder> ->
+            remoteParamsUseCase.getRemoteRedoOrderDaysNumber()
+                .map {
+                    Pair(optional, it)
+                }
+        }
         .subscribeOn(ItmSchedulers.io())
         .onErrorReturn {
             Timber.e(it)
-            empty()
+            Pair(empty(), 0)
         }
 
     val loyaltyMaybe = observeLoyalty()
@@ -432,7 +504,7 @@ class HomeViewModel(
         lastOrderMaybe,
         loyaltyMaybe,
         remoteParamsUseCase.getRemoteNumberVisitToBonus().toObservable()
-    ) { uiPendingOrder: Optional<UiLastOrder>, loyaltyState: LoyaltyState?, nbToBonus: Int ->
+    ) { uiPendingOrder: Pair<Optional<UiLastOrder>, Long>, loyaltyState: LoyaltyState?, nbToBonus: Int ->
         Triple(uiPendingOrder, loyaltyState, nbToBonus)
     }.subscribeOn(ItmSchedulers.io())
         .observeOn(ItmSchedulers.mainThread())
@@ -493,26 +565,26 @@ class HomeViewModel(
 
     fun requestAccountSync(): Completable = syncAccountInteractor.doSync()
 
-    fun retryProspectusesLoad(): Unit = prospectusesRetry.onNext(Unit)
     fun retryLoyalty(): Unit = loyaltyRetry.onNext(true)
     fun retryPendingOrders(): Unit = lastOrderRetry.onNext(Unit)
     fun retryShopAnimationsLoad(): Unit = shopAnimationRetry.onNext(Unit)
+    fun retryNextSlot(): Unit = nextSlotRetry.onNext(Unit)
     fun retryGalleries(): Unit =
         setHomeShopsAndGalleries(true)
 
-    fun loadLuckyCartBanner() {
-        luckyCartCompositeDisposable.clear()
-        luckyCartCompositeDisposable += luckyCartUseCase.getLuckyCartAd(PAGE_HOME, null)
-            .subscribeOn(ItmSchedulers.io())
+    private fun loadLuckyCartBanner(): Observable<Optional<LuckyCartAd>> {
+        return observeStore()
+            .flatMapSingle {
+                luckyCartUseCase.getLuckyCartAd(PAGE_HOME, null)
+            }.map {
+                Optional(it)
+            }.onErrorReturn {
+                empty()
+            }.subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
-            .subscribe({
-                luckyCartAd.value = it
-            }, {
-                luckyCartAd.value = null
-            })
     }
 
-    fun observeTgt(pdv: String): Observable<TGTGLink> {
+    private fun observeTGTG(pdv: String): Observable<TGTGLink> {
         return tgtgRepository.getTGTGLinks(pdv)
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
@@ -547,7 +619,7 @@ class HomeViewModel(
             .observeOn(ItmSchedulers.mainThread())
     }
 
-    fun hideHomeRemoteItem(id: Int) {
+    private fun hideHomeRemoteItem(id: Int) {
         onlinePreferences.hideHomeRemoteRow(id)
     }
 
@@ -556,7 +628,7 @@ class HomeViewModel(
             .subscribeOn(ItmSchedulers.io())
     }
 
-    fun loadRemoteAsset(path: String): Observable<Uri> {
+    private fun loadRemoteAsset(path: String): Observable<Uri> {
         return remoteAssetsRepo.fetchRemoteAsset(path)
             .subscribeOn(ItmSchedulers.io())
     }
@@ -594,13 +666,11 @@ class HomeViewModel(
         updateStoreDetails = true
     }
 
-    @Suppress("ComplexMethod", "LongMethod")
-    override fun onCreate(owner: LifecycleOwner) {
-        super.onCreate(owner)
-        disposables += observeStore().flatMap {
-            if (it is StorePresent) observeTgt(it.store.id) else Observable.error(
-                StoreStatusException(it)
-            )
+    private fun tgtgDisposable(): Disposable {
+        return observeStore().filter {
+            it is StorePresent
+        }.flatMap {
+            observeTGTG((it as StorePresent).store.id)
         }
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
@@ -611,65 +681,35 @@ class HomeViewModel(
             }, { error ->
                 homeTgTgViewModel.tgtgLink.set(null)
             })
+    }
 
-        disposables += HomeCustomisation.onChange
-            .map {
-                val localViewItems = mutableListOf(
-                    gasPricesViewModel,
-                    homePromoShopsViewModel,
-                    homeGalleries
-                )
-                if (!FeatureFlippingConfig.isFidHomeVisitComposeEnabled()) {
-                    localViewItems.add(0, loyaltyHomeViewModel)
-                    loyaltyVisitData.postValue(Pair(null, null))
-                }
-                val ordinateItems = mutableListOf<AutobindedViewModel>()
-
-                HomeCustomisation.items.forEach { item ->
-                    localViewItems.firstOrNull { it.keyCustomisation == item }?.let {
-                        ordinateItems.add(it)
-                    }
-                }
-                ordinateItems
-            }
+    private fun setShopAnimation() {
+        homeShopAnimationDisposable.clear()
+        homeShopAnimationDisposable += observeHomeShopAnimations()
             .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread()).subscribe({
-                isRearranging = true
-                if (!viewModelItems.isEmpty()) viewModelItems.clear()
-                viewModelItems.addAll(it)
-                setupQuadriptique()
-                setHomeShopsAndGalleries(false)
-                homeShopAnimationDisposable.clear()
-                homeShopAnimationDisposable += observeHomeShopAnimations()
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribe({ animations ->
-                        if (animations.isEmpty()) {
-                            viewModelItems.removeAll { it is HomeShopAnimationsViewModel }
-                        } else {
-                            viewModelItems.add(
-                                HomeCustomisation.items.indexOf(SHOPANIMATION),
-                                HomeShopAnimationsViewModel(
-                                    animations,
-                                    object : HomeShopAnimationsListener {
-                                        override fun onGotoUrl(url: String) {
-                                            goToUrl.value = Pair(Uri.parse(url), null)
-                                        }
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({ animations ->
+                if (animations.isEmpty()) {
+                    viewModelItems.removeAll { it is HomeShopAnimationsViewModel }
+                } else {
+                    viewModelItems.add(
+                        HomeCustomisation.items.indexOf(SHOPANIMATION),
+                        HomeShopAnimationsViewModel(
+                            animations,
+                            object : HomeShopAnimationsListener {
+                                override fun onGotoUrl(url: String) {
+                                    goToUrl.value = Pair(Uri.parse(url), null)
+                                }
 
-                                        override fun onGotoShop(shopId: String) {
-                                            goToShop.value = shopId
-                                        }
-                                    }
-                                )
-                            )
-                        }
-                    }, {
-                        viewModelItems.removeAll { it is HomeShopAnimationsViewModel }
-                    })
-
-                remoteEditoDisposables += addRemoteRows()
+                                override fun onGotoShop(shopId: String) {
+                                    goToShop.value = shopId
+                                }
+                            }
+                        )
+                    )
+                }
             }, {
-                Timber.e(it.toString())
+                viewModelItems.removeAll { it is HomeShopAnimationsViewModel }
             })
     }
 
@@ -753,11 +793,6 @@ class HomeViewModel(
             }, {
                 Timber.e(it.toString())
             })
-    }
-
-    override fun onResume(owner: LifecycleOwner) {
-        super.onResume(owner)
-        gasPricesViewModel.onResume()
     }
 
     private fun setHomeShopsAndGalleries(force: Boolean) {

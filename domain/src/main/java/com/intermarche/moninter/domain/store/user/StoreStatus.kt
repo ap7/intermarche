@@ -36,6 +36,8 @@ class StoreStatusUnknown(val throwable: Throwable) : StoreStatus()
 fun StoreStatus.toStoreOrException(): Store = (this as? StorePresent)?.store
     ?: throw StoreStatusException(this)
 
+fun StoreStatus.toStore(): Store? = (this as? StorePresent)?.store
+
 /* *********************************************
  * Exception wrapper
  * *********************************************/

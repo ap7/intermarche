@@ -1,15 +1,11 @@
 package com.intermarche.moninter.domain.store
 
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
-import com.intermarche.moninter.domain.store.user.StorePresent
-import com.intermarche.moninter.domain.store.user.UserShouldChoose
-import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
-import io.reactivex.Observable
 import junit.framework.Assert.assertEquals
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
@@ -23,10 +19,6 @@ import org.mockito.junit.MockitoJUnitRunner
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(MockitoJUnitRunner::class)
 class StoreNextTimeSlotInteractorTest {
-
-    @Mock
-    lateinit var storesManager: UserStoresManager
-
     @Mock
     lateinit var storeRepository: StoreRepository
 
@@ -39,24 +31,21 @@ class StoreNextTimeSlotInteractorTest {
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
-        interactor = StoreNextTimeSlotInteractor(storeRepository, storesManager)
+        interactor = StoreNextTimeSlotInteractor(storeRepository)
     }
 
     @Test
     fun should_get_next_time_slot() = runTest {
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(Data.store)))
         given(storeRepository.getNextTimeSlot(Data.store.id)).willReturn(Result.success(listOf(Data.timeSlot)))
 
-        val res = interactor.getNextTimeSlots()
+        val res = interactor.getNextTimeSlots(storeId = Data.store.id)
 
         assertEquals(listOf(Data.timeSlot), res)
     }
 
     @Test
     fun should_return_empty_when_no_drive_store() = runTest {
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(UserShouldChoose))
-
-        val res = interactor.getNextTimeSlots()
+        val res = interactor.getNextTimeSlots(null)
 
         assertEquals(emptyList<NextTimeSlot>(), res)
     }
@@ -64,12 +53,11 @@ class StoreNextTimeSlotInteractorTest {
     @Test
     fun should_return_empty_when_error() = runTest {
         // Given
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(Data.store)))
         given(storeRepository.getNextTimeSlot(any(), any()))
             .willReturn(Result.failure(RuntimeException("Test error")))
 
         // When
-        val res = interactor.getNextTimeSlots()
+        val res = interactor.getNextTimeSlots(Data.store.id)
 
         // Then
         assertEquals(emptyList<NextTimeSlot>(), res)

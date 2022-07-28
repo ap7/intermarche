@@ -98,7 +98,7 @@ fun MkpSellerEvaluationListScreen(
     val state = viewModel.state.observeAsState()
     when (val value = state.value) {
         MkpSellerEvaluationListState.EmptyState -> {
-            EmptyState()
+            EmptyState(titleRes = R.string.error_unexpected)
         }
         is MkpSellerEvaluationListState.Error -> {
             ErrorState(onClickPrimaryAction = { loadMore() }, throwable = value.throwable)
@@ -142,7 +142,7 @@ fun MkpSellerReviewsList(
                 ) {
                     Rating(rating = globalReview)
                     TextContentLR(
-                        label = "($globalReview/5)",
+                        labelString = "($globalReview/5)",
                     )
                 }
             }
@@ -181,20 +181,20 @@ fun MkpSellerReviewComposable(evaluation: MkpSellerEvaluation, modifier: Modifie
         ) {
             Rating(evaluation.rating.toFloat())
             TextContentMB(
-                label = evaluation.name,
+                labelString = evaluation.name,
                 color = Color.Black
             )
         }
         evaluation.date?.let {
             TextContentMR(
-                label = stringResource(id = R.string.mkp_seller_date_posted, it),
+                labelString = stringResource(id = R.string.mkp_seller_date_posted, it),
                 color = ItmColors.shadeBlack62,
             )
         }
         evaluation.comment?.let {
             Spacer(modifier = Modifier.height(8.dp))
             TextContentMR(
-                label = it,
+                labelString = it,
                 color = ItmColors.grey900,
                 modifier = Modifier.fillMaxWidth()
             )

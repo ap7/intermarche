@@ -110,7 +110,8 @@ fun CommunityFamily(
                     Spacer(modifier = Modifier.height(32.dp))
                 }
                 PrimaryButton(
-                    label = stringResource(id = R.string.community_family_signup_continue), {
+                    labelRes = R.string.community_family_signup_continue,
+                    onClick = {
                         listenerAction.invoke(CommunityFamilyAction.ValidChildren)
                     },
                     modifier = Modifier.fillMaxWidth()
@@ -158,7 +159,7 @@ fun CommunityChildrenDetail(
                 }
                 is CommunityFamilyChildren.UnknownChildrenUiState -> {
                     TextContentSB(
-                        child.labelID,
+                        labelRes = child.labelID,
                         modifier = Modifier
                             .padding(start = 40.dp)
                             .align(Alignment.CenterStart)

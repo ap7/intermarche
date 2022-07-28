@@ -39,7 +39,7 @@ fun StoresResultScreenCompose(
     Scaffold(
         topBar = {
             TopAppBarBack(
-                title = stringResource(R.string.store_locator_flow_title),
+                titleRes = R.string.store_locator_flow_title,
                 onBack = { onBackPressed() }
             )
         },
@@ -83,7 +83,7 @@ fun SearchBarCompose(
                 query.address to ItmColors.grey900
         }
         TextContentMR(
-            label = textParameters.first,
+            labelString = textParameters.first,
             color = textParameters.second,
             modifier = Modifier
                 .fillMaxWidth()

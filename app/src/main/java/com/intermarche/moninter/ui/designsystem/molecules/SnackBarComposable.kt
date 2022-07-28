@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.designsystem.molecules
 
+import androidx.annotation.StringRes
 import androidx.compose.material.ScaffoldState
 import androidx.compose.material.Snackbar
 import androidx.compose.material.SnackbarDuration
@@ -16,13 +17,13 @@ import kotlinx.coroutines.flow.Flow
 @Composable
 fun ShowGenericErrorSnackBar(
     scaffoldState: ScaffoldState,
-    messageLabel: Any = R.string.error_ws,
-    actionLabel: Any = R.string.retry,
+    @StringRes messageLabel: Int = R.string.error_ws,
+    @StringRes actionLabel: Int = R.string.retry,
     onDismiss: () -> Unit,
     onRetry: () -> Unit
 ) {
-    val message = toAnnotatedString(messageLabel)
-    val action = toAnnotatedString(actionLabel)
+    val message = toAnnotatedString(labelRes = messageLabel)
+    val action = toAnnotatedString(labelRes = actionLabel)
     LaunchedEffect(scaffoldState.snackbarHostState) {
         val snackbarResult = scaffoldState.snackbarHostState.showSnackbar(
             message = message.toString(),

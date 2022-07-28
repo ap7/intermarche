@@ -23,9 +23,8 @@ fun MkpSellerInfoScreen(
             }
             mkpSellerInfoState.value?.error != null -> {
                 EmptyState(
-                    title = mkpSellerInfoState.value?.error ?: 0,
-                    desc = null,
-                    primaryActionLabel = R.string.retry,
+                    titleRes = mkpSellerInfoState.value?.error ?: 0,
+                    primaryActionLabelRes = R.string.retry,
                     primaryAction = { onRetry() }
                 )
             }

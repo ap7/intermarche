@@ -40,8 +40,8 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.organisms.MoreMenu
-import com.intermarche.moninter.ui.designsystem.utils.annotatedStringResource
 import com.intermarche.moninter.ui.designsystem.utils.getContentDescriptionForAutomation
+import com.intermarche.moninter.ui.designsystem.utils.htmlStringResource
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.TimeFormatter
 import com.intermarche.moninter.utils.capitalize
@@ -84,8 +84,8 @@ fun NextTimeSlotView(
                             .fillMaxWidth()
                             .padding(start = 52.dp, end = 16.dp)
                     ) {
-                        TextContentMB(R.string.home_next_timeslot_error_title)
-                        TextContentMR(R.string.home_next_timeslot_error_message)
+                        TextContentMB(labelRes = R.string.home_next_timeslot_error_title)
+                        TextContentMR(labelRes = R.string.home_next_timeslot_error_message)
                     }
                 }
             }
@@ -140,7 +140,7 @@ private fun StoreStateRow(
                         contentDescription = storeNameContentDesc ?: store.fullStoreName
                     }
                 )
-                TextContentMR(storeOpenUntilText(store = store))
+                TextContentMR(labelAnnotatedString = storeOpenUntilText(store = store))
                 StoreNextExceptionalDate(store = store)
             }
         }
@@ -171,7 +171,7 @@ private fun NextDriveTimeSlotRow(driveTimeSlot: NextTimeSlot) {
                 .padding(end = 16.dp)
         ) {
             TextContentMB(
-                R.string.home_next_timeslot,
+                labelRes = R.string.home_next_timeslot,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -195,13 +195,13 @@ private fun storeOpenUntilText(store: Store): AnnotatedString {
     val closureTimeLabel = TimeFormatter.format(timeSlotCloseDate(timeSlot))
     val openingTimeLabel = TimeFormatter.format(timeSlotOpenDate(timeSlot))
     return when (state) {
-        StoreState.OPEN -> annotatedStringResource(
+        StoreState.OPEN -> htmlStringResource(
             R.string.store_locator_cell_open_till_msg_with_font, closureTimeLabel
         )
-        StoreState.CLOSED_WILL_OPEN_SAME_DAY -> annotatedStringResource(
+        StoreState.CLOSED_WILL_OPEN_SAME_DAY -> htmlStringResource(
             R.string.store_locator_cell_closed_will_open_same_day_msg_with_font, openingTimeLabel
         )
-        StoreState.CLOSED_WILL_OPEN_NEXT_DAYS -> annotatedStringResource(
+        StoreState.CLOSED_WILL_OPEN_NEXT_DAYS -> htmlStringResource(
             R.string.store_locator_cell_closed_will_open_next_days_msg_with_font,
             wording, openingTimeLabel
         )
@@ -233,13 +233,13 @@ private fun StoreNextExceptionalDate(store: Store) {
 
         Text(
             if (it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING) {
-                annotatedStringResource(
+                htmlStringResource(
                     id = R.string.store_detail_exceptional_opening,
                     dateLabel,
                     slotLabel
                 )
             } else {
-                annotatedStringResource(
+                htmlStringResource(
                     R.string.store_detail_exceptional_closing,
                     dateLabel,
                     slotLabel
@@ -263,7 +263,7 @@ private fun NextLADTimeSlotRow(ladTimeSlot: NextTimeSlot) {
                 .padding(end = 16.dp)
         ) {
             TextContentMB(
-                R.string.home_next_lad_timeslot,
+                labelRes = R.string.home_next_lad_timeslot,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -313,7 +313,7 @@ private fun FreeDelivery(timeSlot: NextTimeSlot?, modifier: Modifier = Modifier)
             }
 
             TextContentMR(
-                annotatedStringResource(res, threshold),
+                labelAnnotatedString = htmlStringResource(res, threshold),
                 modifier = modifier,
             )
         }

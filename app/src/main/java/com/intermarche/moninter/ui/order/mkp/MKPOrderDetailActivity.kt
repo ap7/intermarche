@@ -79,7 +79,7 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
                 AskToMakeTheSameOrderAgain -> showRelaunchOrderDialog()
                 AskToCancelMkpOrder -> showCancelOrderConfirmationDialog()
                 CancelMkpOrderFail -> displaySnackbar(
-                    message = R.string.order_details_cancellation_failed,
+                    messageRes = R.string.order_details_cancellation_failed,
                     duration = Snackbar.LENGTH_LONG
                 )
                 CancelMkpOrderSuccess -> addResultAndFinish(
@@ -97,10 +97,10 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
                 }
                 TypeEventMKPOrderDetail.DownloadInvoiceError ->
                     displaySnackbar(
-                        R.string.error_ws,
-                        R.string.ok,
-                        Snackbar.LENGTH_LONG,
-                        SnackbarType.ERROR
+                        messageRes = R.string.error_ws,
+                        actionLabelRes = R.string.ok,
+                        duration = Snackbar.LENGTH_LONG,
+                        snackbarType = SnackbarType.ERROR
                     ) { it.dismiss() }
 
                 is TypeEventMKPOrderDetail.ShareInvoiceFile -> {

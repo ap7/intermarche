@@ -182,8 +182,8 @@ class ProductDetailsActivity :
         if (intent.hasExtra(CUSTOM_OFFER)) {
             customOffer = intent.getParcelableExtra(CUSTOM_OFFER)
             displaySnackbar(
-                R.string.advantages_custom_offer_startup_message,
-                Snackbar.LENGTH_LONG
+                messageRes = R.string.advantages_custom_offer_startup_message,
+                duration = Snackbar.LENGTH_LONG
             )
         }
         product = intent.getParcelableExtra(EXTRA_PRODUCT) ?: return finish()

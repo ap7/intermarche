@@ -52,8 +52,8 @@ class LocationPermissionDelegate(
 
     private fun showPermissionSnackBar(actionLabel: String, positiveAction: () -> Unit) {
         hostActivity.displaySnackbar(
-            message = hostActivity.getString(R.string.store_locator_permission_rationale_message),
-            actionLabel = actionLabel,
+            messageString = hostActivity.getString(R.string.store_locator_permission_rationale_message),
+            actionLabelString = actionLabel,
             duration = Snackbar.LENGTH_LONG,
             snackbarType = SnackbarType.NORMAL,
             action = {

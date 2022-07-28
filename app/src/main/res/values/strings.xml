@@ -840,10 +840,10 @@
     <string name="order_recap_status_title_all_ko">Votre commande n\'a pu aboutir.</string>
     <string name="order_recap_status_desc_success_drive_online">Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Celle-ci sera débitée lorsque vous viendrez la récupérer en Drive.</string>
     <string name="order_recap_status_desc_success_drive_mkp">Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Celle-ci sera débitée lorsque vous viendrez la récupérer en Drive.\n\nPour les produits achetés auprès de nos vendeurs partenaires, vous allez recevoir un e-mail de confirmation de la part de chaque vendeur. Une fois validée, chaque commande fera l’objet d’un débit séparé.</string>
-    <string name="order_recap_status_desc_success_drive_terminal">Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Vous règlerez directement en magasin lorsque vous viendrez récupérer votre commande.\n\nLors du retrait de votre commande, voici les moyens de paiement qui seront acceptés : %s.</string>
+    <string name="order_recap_status_desc_success_drive_terminal"><![CDATA[Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Vous règlerez directement en magasin lorsque vous viendrez récupérer votre commande.\n\nLors du retrait de votre commande, voici les moyens de paiement qui seront acceptés : <b>%s</b>.]]></string>
     <string name="order_recap_status_desc_success_lad_online">Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Celle-ci sera débitée au moment de la livraison.</string>
     <string name="order_recap_status_desc_success_lad_mkp">Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Celle-ci sera débitée au moment de la livraison.\n\nPour les produits achetés auprès de nos vendeurs partenaires, vous allez recevoir un e-mail de confirmation de la part de chaque vendeur. Une fois validée, chaque commande fera l’objet d’un débit séparé.</string>
-    <string name="order_recap_status_desc_success_lad_delivery">Vous allez recevoir un e-mail avec le récapitulatif de votre commande.\n\nVous réglerez directement le vendeur par %s à la réception de votre commande.</string>
+    <string name="order_recap_status_desc_success_lad_delivery"><![CDATA[Vous allez recevoir un e-mail avec le récapitulatif de votre commande.\n\nVous réglerez directement le vendeur par <b>%s à la réception de votre commande.</b>]]></string>
     <string name="order_recap_status_desc_success_lad_delivery_separator"> ou </string>
     <string name="order_recap_status_desc_success_mkp">Vous allez recevoir un e-mail de confirmation de la part de chaque vendeur partenaire. Une fois validée, chaque commande fera l’objet d’un débit séparé.</string>
 
@@ -1019,7 +1019,7 @@
     <string name="payment_online_error_fallback_msg">Pour vous simplifier les choses, nous vous recommandons de régler directement en magasin en choisissant le paiement à la réception.</string>
     <string name="payment_online_error_fallback_retry_cta">Réessayer le paiement en ligne</string>
     <string name="payment_online_error_fallback_warning">En raison d’un problème sur le paiement en ligne, nous vous recommandons le paiement à la réception.</string>
-    <string name="payment_online_error_fallback_store_msg">Si vous le souhaitez, vous pouvez choisir de régler exceptionnellement en magasin (%s) lorsque vous viendrez récupérer votre commande.\nSinon, réessayez.</string>
+    <string name="payment_online_error_fallback_store_msg"><![CDATA[Si vous le souhaitez, vous pouvez choisir de régler exceptionnellement en magasin (<b>%s</b>) lorsque vous viendrez récupérer votre commande.\nSinon, réessayez]]>.</string>
     <string name="payment_method_check">chèque</string>
     <string name="payment_method_card">CB</string>
     <string name="payment_online_error_fallback_store_cta">Payer directement en magasin</string>

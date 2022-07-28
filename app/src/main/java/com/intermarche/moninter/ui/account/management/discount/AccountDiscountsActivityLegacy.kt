@@ -149,7 +149,7 @@ class AccountDiscountsActivityLegacy :
 
     override fun onGlobalError(throwable: Throwable) {
         displaySnackbar(
-            message = throwable.toCommonErrorString(resources, true),
+            messageString = throwable.toCommonErrorString(resources, true),
             duration = Snackbar.LENGTH_LONG,
             view = findViewById(R.id.coordinator)
         )

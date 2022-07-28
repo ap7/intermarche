@@ -48,11 +48,11 @@ import com.intermarche.moninter.ui.designsystem.organisms.Loader
 @Composable
 fun AccountAdvantagesPlaceholderActivityCompose(listenerCta: () -> Unit) {
     EmptyState(
-        R.string.custom_offers_holidays_empty_title,
-        R.string.custom_offers_holidays_empty_message,
-        R.drawable.img_loyalty,
-        R.string.custom_offers_holidays_empty_message_cta,
-        { listenerCta.invoke() },
+        titleRes = R.string.custom_offers_holidays_empty_title,
+        descRes = R.string.custom_offers_holidays_empty_message,
+        imageRef = R.drawable.img_loyalty,
+        primaryActionLabelRes = R.string.custom_offers_holidays_empty_message_cta,
+        primaryAction = { listenerCta.invoke() },
         modifier = Modifier.fillMaxSize()
     )
 }
@@ -300,8 +300,8 @@ private fun CreateCardIncentive(
                         )
                         if (status != LoyaltyStatus.Activating) {
                             PrimaryButton(
-                                R.string.loyalty_create_card,
-                                { listenerFidelity.invoke(FidelityActions.CardCreate) }
+                                labelRes = R.string.loyalty_create_card,
+                                onClick = { listenerFidelity.invoke(FidelityActions.CardCreate) }
                             )
                         }
                     }

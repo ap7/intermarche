@@ -88,7 +88,7 @@ class ShareStickersActivity : BaseActivity(R.layout.stickers_share_activity) {
                         getString(R.string.event_label_fail)
                     )
                 }
-                displaySnackbar(getString(stringRes, arg))
+                displaySnackbar(messageString = getString(stringRes, arg))
             }
         )
     }

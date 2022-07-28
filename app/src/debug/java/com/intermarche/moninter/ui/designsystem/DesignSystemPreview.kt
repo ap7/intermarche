@@ -94,7 +94,7 @@ fun MainDesignSystemView(
                     expanded = expandFoundations,
                     onExpand = { expandFoundations = !expandFoundations }
                 ) {
-                    if (!it) TextContentLR(label = "Colors, Typography")
+                    if (!it) TextContentLR(labelString = "Colors, Typography")
                     else Column(
                         verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
@@ -129,11 +129,11 @@ fun MainDesignSystemView(
                     onExpand = { expandAtoms = !expandAtoms }
                 ) {
                     if (!it)
-                        TextContentLR(label = "Badges, Buttons, Radio buttons, Switches, Text Fields")
+                        TextContentLR(labelString = "Badges, Buttons, Radio buttons, Switches, Text Fields")
                     else Column(
                         verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
-                        TextTitle2(label = "Badges")
+                        TextTitle2(labelString = "Badges")
                         Row {
                             Chips(
                                 "Chips Selected",
@@ -158,14 +158,14 @@ fun MainDesignSystemView(
 
                         TextTitle2("Buttons")
 
-                        PrimaryButton(onClick = {}, label = "Primary")
-                        SecondaryButton(onClick = {}, label = "Secondary disabled", enabled = false)
-                        SecondaryButton(onClick = {}, label = "Secondary", enabled = true)
+                        PrimaryButton(onClick = {}, labelString = "Primary")
+                        SecondaryButton(onClick = {}, labelString = "Secondary disabled", enabled = false)
+                        SecondaryButton(onClick = {}, labelString = "Secondary", enabled = true)
 
                         val checkedState = remember { mutableStateOf(true) }
                         Row {
                             TextContentMR(
-                                label = "Switch",
+                                labelString = "Switch",
                                 modifier = Modifier.weight(1f)
                             )
                             ItmSwitch(
@@ -176,7 +176,7 @@ fun MainDesignSystemView(
 
                         Row {
                             TextContentMR(
-                                label = "Switch disabled",
+                                labelString = "Switch disabled",
                                 modifier = Modifier.weight(1f)
                             )
                             ItmSwitch(
@@ -188,20 +188,20 @@ fun MainDesignSystemView(
 
                         ItmRadioButton(
                             isSelected = checkedState.value,
-                            label = "Radio button",
+                            labelString = "Radio button",
                             onSelected = { checkedState.value = true }
                         )
 
                         ItmRadioButton(
                             isSelected = checkedState.value,
-                            label = "Radio button disabled",
+                            labelString = "Radio button disabled",
                             enabled = false,
                             onSelected = { checkedState.value = true }
                         )
 
                         ItmOutlinedRadioButton(
                             isSelected = checkedState.value,
-                            label = "Radio button disabled",
+                            labelString = "Radio button disabled",
                             enabled = false,
                             onSelected = { checkedState.value = true }
                         )
@@ -237,7 +237,7 @@ fun MainDesignSystemView(
                         onExpand = { expandMolecules = !expandMolecules }
                     ) {
                         if (!it)
-                            TextContentLR(label = "Dialogs, Toast")
+                            TextContentLR(labelString = "Dialogs, Toast")
                         else Column(
                             verticalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
@@ -255,7 +255,7 @@ fun MainDesignSystemView(
                         onExpand = { expandOrganismes = !expandOrganismes }
                     ) {
                         if (!it)
-                            TextContentLR(label = "Product Cell, Bars, Empty states, More Menu, Dialog products list")
+                            TextContentLR(labelString = "Product Cell, Bars, Empty states, More Menu, Dialog products list")
                         else Column(
                             verticalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
@@ -278,7 +278,7 @@ fun MainDesignSystemView(
                                 PresentCumbersomeCellProduct()
                             }
 
-                            TopAppBarBack(onBack = {}, title = "TopAppBarBack")
+                            TopAppBarBack(onBack = {}, titleString = "TopAppBarBack")
 
                             SecondaryDesignSystemView(
                                 title = "Empty states",
@@ -305,7 +305,7 @@ fun MainDesignSystemView(
                 }
 
                 SecondaryButton(
-                    R.string.debug_graphical_charter_title,
+                    labelRes = R.string.debug_graphical_charter_title,
                     onClick = onClickOldGraphicCharter,
                     modifier = Modifier.padding(16.dp)
                 )
@@ -321,7 +321,7 @@ private fun SecondaryDesignSystemView(
     content: @Composable () -> Unit
 ) {
     SecondaryButton(
-        label = title,
+        labelString = title,
         onClick = {
             view.setContent {
                 MonInterTheme {

@@ -62,6 +62,8 @@ import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.ui.checkout.orderrecap.OrderRecapAddressesViewHolder
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity.Companion.PAYLINE_TOKEN_PARAMETER_NAME
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
+import com.intermarche.moninter.ui.designsystem.utils.htmlRes
+import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.shared.entities.DialogUIState
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -347,9 +349,9 @@ class PaymentViewModel(
 
             is OrderBadRequestException -> showError(
                 DialogUIState(
-                    title = throwable.errorCode.toTitle(throwable),
-                    message = throwable.errorCode.toMessage(),
-                    primaryLabel = throwable.errorCode.toActionLabel(),
+                    titleResData = throwable.errorCode.toTitle(throwable),
+                    messageRes = throwable.errorCode.toMessage(),
+                    primaryActionLabelRes = throwable.errorCode.toActionLabel(),
                     primaryAction = throwable.errorCode.toAction(),
                     supportCode = throwable.errorCode.toSupportCode(),
                     traceId = throwable.traceId
@@ -358,9 +360,9 @@ class PaymentViewModel(
 
             is UnavailableProductException -> showError(
                 DialogUIState(
-                    title = R.string.checkout_conflict_dialog_tunel2_title,
-                    message = R.string.checkout_conflict_dialog_tunel2_msg,
-                    primaryLabel = R.string.checkout_conflict_dialog_tunel2_cta,
+                    titleRes = R.string.checkout_conflict_dialog_tunel2_title,
+                    messageRes = R.string.checkout_conflict_dialog_tunel2_msg,
+                    primaryActionLabelRes = R.string.checkout_conflict_dialog_tunel2_cta,
                     primaryAction = { dismissErrorRedirectTo(SingleEvent.BackToCart) },
                     supportCode = null,
                     traceId = throwable.traceId
@@ -375,9 +377,9 @@ class PaymentViewModel(
 
             else -> showError(
                 DialogUIState(
-                    title = R.string.payment_error_default_cart_title,
-                    message = R.string.payment_error_default_cart_message,
-                    primaryLabel = R.string.retry,
+                    titleRes = R.string.payment_error_default_cart_title,
+                    messageRes = R.string.payment_error_default_cart_message,
+                    primaryActionLabelRes = R.string.retry,
                     primaryAction = ::dismissError,
                     supportCode = orderExceptionToSupportCode(throwable),
                     traceId = (throwable as? ApiException)?.traceId
@@ -403,9 +405,9 @@ class PaymentViewModel(
 
                 else -> showError(
                     DialogUIState(
-                        title = throwable.errorCode.toTitle(),
-                        message = throwable.errorCode.toMessage(),
-                        primaryLabel = throwable.errorCode.toActionLabel(),
+                        titleRes = throwable.errorCode.toTitle(),
+                        messageRes = throwable.errorCode.toMessage(),
+                        primaryActionLabelRes = throwable.errorCode.toActionLabel(),
                         primaryAction = throwable.errorCode.toAction(),
                         supportCode = throwable.errorCode.toSupportCode(),
                         traceId = throwable.traceId
@@ -415,9 +417,9 @@ class PaymentViewModel(
         } else {
             showError(
                 DialogUIState(
-                    title = R.string.payment_error_payment_refused_title,
-                    message = R.string.payment_error_payment_refused_message,
-                    primaryLabel = R.string.retry,
+                    titleRes = R.string.payment_error_payment_refused_title,
+                    messageRes = R.string.payment_error_payment_refused_message,
+                    primaryActionLabelRes = R.string.retry,
                     primaryAction = ::dismissError,
                     supportCode = validateExceptionToSupportCode(throwable),
                     traceId = (throwable as? ApiException)?.traceId
@@ -454,9 +456,9 @@ class PaymentViewModel(
 
         showError(
             DialogUIState(
-                title = title,
-                message = message,
-                primaryLabel = R.string.retry,
+                titleRes = title,
+                messageRes = message,
+                primaryActionLabelRes = R.string.retry,
                 primaryAction = ::dismissError,
                 traceId = null,
                 supportCode = null
@@ -473,19 +475,17 @@ class PaymentViewModel(
             _state.update {
                 it.copy(
                     errorPaymentFallback = DialogUIState(
-                        title = null,
-                        message = if (paymentOption.isExceptional)
-                            getStringI18N(
-                                R.string.payment_online_error_fallback_store_msg,
-                                paymentOption.methods.joinToString(", ") { it.toLabel() }
-                            )
-                        else R.string.payment_online_error_fallback_msg,
-                        primaryLabel = R.string.payment_online_error_fallback_store_cta,
+                        titleRes = null,
+                        messageResData = if (paymentOption.isExceptional) htmlRes(
+                            R.string.payment_online_error_fallback_store_msg,
+                            paymentOption.methods.joinToString(", ") { it.toLabel() }
+                        ) else stringRes(R.string.payment_online_error_fallback_msg),
+                        primaryActionLabelRes = R.string.payment_online_error_fallback_store_cta,
                         primaryAction = {
                             _state.update { it.copy(errorPaymentFallback = null) }
                             retryPayment(paymentOption.type, exceptional)
                         },
-                        secondaryLabel = R.string.payment_online_error_fallback_retry_cta,
+                        secondaryActionLabelRes = R.string.payment_online_error_fallback_retry_cta,
                         secondaryAction = {
                             _state.update { it.copy(errorPaymentFallback = null) }
                             retryPayment(ONLINE)
@@ -601,9 +601,9 @@ class PaymentViewModel(
                     }
                     showError(
                         DialogUIState(
-                            title = title,
-                            message = message,
-                            primaryLabel = R.string.close_dialog,
+                            titleRes = title,
+                            messageRes = message,
+                            primaryActionLabelRes = R.string.close_dialog,
                             primaryAction = ::dismissError,
                             traceId = null,
                             supportCode = null
@@ -709,45 +709,45 @@ class PaymentViewModel(
 
 @Suppress("ComplexMethod")
 private fun OrderErrorCode.toTitle(throwable: Throwable) = when (this) {
-    OrderErrorCode.EMPTY_CART -> R.string.payment_error_empty_cart_title
+    OrderErrorCode.EMPTY_CART -> stringRes(R.string.payment_error_empty_cart_title)
     OrderErrorCode.FULL_SLOT,
     OrderErrorCode.UNAVAILABLE_SLOT,
     OrderErrorCode.UNAVAILABLE_DELIVERY_SLOT,
-    OrderErrorCode.SLOT_NOT_FOUND -> R.string.payment_error_timeslot_full_title
-    OrderErrorCode.LOYALTY_BALANCE_EXCEEDED -> R.string.payment_error_loyalty_balance_title
-    OrderErrorCode.INVALID_ORDER_AMOUNT -> R.string.payment_error_cart_amount_title
-    OrderErrorCode.BASKET_NOT_SYNC -> R.string.payment_error_cart_changed_title
+    OrderErrorCode.SLOT_NOT_FOUND -> stringRes(R.string.payment_error_timeslot_full_title)
+    OrderErrorCode.LOYALTY_BALANCE_EXCEEDED -> stringRes(R.string.payment_error_loyalty_balance_title)
+    OrderErrorCode.INVALID_ORDER_AMOUNT -> stringRes(R.string.payment_error_cart_amount_title)
+    OrderErrorCode.BASKET_NOT_SYNC -> stringRes(R.string.payment_error_cart_changed_title)
 
     else -> when {
         this == OrderErrorCode.MAX_AMOUNT_EXCEEDED && throwable is MaxAmountExceededException ->
-            getStringI18N(
+            stringRes(
                 R.string.payment_error_max_amount_title,
                 PriceFormatter.format(price = throwable.maxAmount)
             )
         this == OrderErrorCode.MAX_VOLUME_EXCEEDED && throwable is MaxVolumeExceededException ->
-            getStringI18N(
+            stringRes(
                 R.string.payment_error_restriction_title,
                 throwable.formatMaxVolume()
             )
         this == OrderErrorCode.MIN_AMOUNT_NOT_REACHED &&
             throwable is MinAmountNotReachedException ->
-            getStringI18N(
+            stringRes(
                 R.string.payment_error_min_amount_title,
                 PriceFormatter.format(price = throwable.minAmount)
             )
 
         this == OrderErrorCode.MAX_ITEMS_NUMBER_EXCEEDED &&
             throwable is MaxItemsNumberExceededException ->
-            getStringI18N(
+            stringRes(
                 R.string.payment_error_cart_big_title,
                 throwable.maxItems
             )
 
-        else -> R.string.payment_error_default_cart_title
+        else -> stringRes(R.string.payment_error_default_cart_title)
     }
 }
 
-private fun OrderErrorCode.toMessage() = when (this) {
+private fun OrderErrorCode.toMessage(): Int = when (this) {
     OrderErrorCode.EMPTY_CART -> R.string.payment_error_empty_cart_message
     OrderErrorCode.FULL_SLOT,
     OrderErrorCode.UNAVAILABLE_SLOT,
@@ -763,7 +763,7 @@ private fun OrderErrorCode.toMessage() = when (this) {
     else -> R.string.payment_error_default_cart_message
 }
 
-private fun OrderErrorCode.toActionLabel() = when (this) {
+private fun OrderErrorCode.toActionLabel(): Int = when (this) {
     OrderErrorCode.EMPTY_CART,
     OrderErrorCode.MAX_VOLUME_EXCEEDED,
     OrderErrorCode.MAX_AMOUNT_EXCEEDED,
@@ -783,7 +783,7 @@ private fun OrderErrorCode.toActionLabel() = when (this) {
     else -> R.string.retry
 }
 
-private fun ValidationErrorCode.toTitle() = when (this) {
+private fun ValidationErrorCode.toTitle(): Int = when (this) {
     ValidationErrorCode.ORDER_ALREADY_CREATED,
     ValidationErrorCode.DUPLICATED_PAYMENT ->
         R.string.payment_error_unknown_status_title
@@ -801,7 +801,7 @@ private fun ValidationErrorCode.toTitle() = when (this) {
     else -> R.string.payment_error_payment_refused_title
 }
 
-private fun ValidationErrorCode.toMessage() = when (this) {
+private fun ValidationErrorCode.toMessage(): Int = when (this) {
     ValidationErrorCode.ORDER_ALREADY_CREATED,
     ValidationErrorCode.DUPLICATED_PAYMENT ->
         R.string.payment_error_unknown_status_message
@@ -820,7 +820,7 @@ private fun ValidationErrorCode.toMessage() = when (this) {
     else -> R.string.payment_error_payment_refused_message
 }
 
-private fun ValidationErrorCode.toActionLabel() = when (this) {
+private fun ValidationErrorCode.toActionLabel(): Int = when (this) {
     ValidationErrorCode.ORDER_ALREADY_CREATED,
     ValidationErrorCode.DUPLICATED_PAYMENT -> R.string.payment_error_cta_return_home
 

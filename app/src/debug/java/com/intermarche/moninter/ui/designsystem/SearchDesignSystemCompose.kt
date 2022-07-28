@@ -68,7 +68,7 @@ private fun PresentIcon(drawableRes: Int, name: String) {
             modifier = Modifier.align(Alignment.Center)
         ) {
             Image(painterResource(id = drawableRes), null)
-            TextContentMR(label = name)
+            TextContentMR(labelString = name)
         }
     }
 }
@@ -100,7 +100,7 @@ fun SearchDesignSystemScreen(
             .fillMaxSize()
     ) {
         TopAppBarSearch(
-            hint = "Enter  icon name from Figma",
+            hint = R.string.hint_editext_comment,
             onBack = onBack,
             value = input.value,
             onValueChange = {
@@ -128,7 +128,7 @@ fun SearchDesignSystemScreen(
             ) {
                 items(suggestions.value) { suggestion ->
                     TextContentSR(
-                        label = suggestion.second,
+                        labelString = suggestion.second,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(16.dp)

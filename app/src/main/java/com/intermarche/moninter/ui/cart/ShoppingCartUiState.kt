@@ -1,14 +1,14 @@
 package com.intermarche.moninter.ui.cart
 
-import androidx.annotation.DrawableRes
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
+import com.intermarche.moninter.ui.shared.entities.DialogUIState
 import com.intermarche.moninter.ui.widget.CartHeaderViewModel
 
 data class ShoppingCartUiState(
-    val dialogState: DialogUiState? = null,
+    val dialogState: DialogUIState? = null,
     val exceededItems: List<ShoppingCart.Item>? = null,
     val unavailableServicePromoItems: List<ShoppingCart.Item>? = null,
     val stockChangedItems: List<ShoppingCart.Item>? = null,
@@ -45,15 +45,4 @@ val uncategorized = ProductCategory(
     imageUrl = null,
     productCount = 0,
     hasSubCategories = false
-)
-
-data class DialogUiState(
-    val onDismissRequest: () -> Unit,
-    val title: Any?,
-    val message: Any,
-    @DrawableRes val iconRes: Int? = null,
-    val primaryActionLabel: Any = R.string.ok,
-    val primaryAction: (() -> Unit) = onDismissRequest,
-    val secondaryActionLabel: Any? = null,
-    val secondaryAction: (() -> Unit)? = null,
 )

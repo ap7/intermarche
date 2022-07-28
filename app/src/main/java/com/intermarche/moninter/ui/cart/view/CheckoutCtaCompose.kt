@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -79,7 +80,7 @@ fun CheckoutFooter(
 ) {
     if (showNewLayout) {
         CartFooterNew(
-            label = actionLabelNew,
+            label = toAnnotatedString(labelRes = actionLabelNew),
             onClick = onClick,
             isLoading = isLoading,
             enabled = enabled,
@@ -114,9 +115,11 @@ fun CartFooter(
 ) {
     if (showNewLayout) {
         CartFooterNew(
-            label = quantityStringResource(
-                R.plurals.shopping_cart_validate_cta, cartsCount,
-                PriceFormatter.itmPriceFormat(price = price)
+            label = AnnotatedString(
+                quantityStringResource(
+                    R.plurals.shopping_cart_validate_cta, cartsCount,
+                    PriceFormatter.itmPriceFormat(price = price)
+                )
             ),
             isLoading = isLoading,
             enabled = enabled,
@@ -260,7 +263,7 @@ fun CartFooterLegacy(
 
 @Composable
 fun CartFooterNew(
-    label: Any,
+    label: AnnotatedString,
     isLoading: Boolean,
     enabled: Boolean,
     onClick: () -> Unit,
@@ -274,7 +277,7 @@ fun CartFooterNew(
             .padding(horizontal = 16.dp)
     ) {
         PrimaryButton(
-            label = toAnnotatedString(label = label),
+            labelAnnotatedString = label,
             onClick = onClick,
             isLoading = isLoading,
             enabled = enabled,

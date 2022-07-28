@@ -227,7 +227,10 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
         if (throwable is ShouldPassToTosActivityException) {
             nextStep(true)
         }
-        displaySnackbar(throwable.toCommonErrorString(resources), Snackbar.LENGTH_LONG)
+        displaySnackbar(
+            messageString = throwable.toCommonErrorString(resources),
+            duration = Snackbar.LENGTH_LONG
+        )
     }
 
     override fun onPause() {

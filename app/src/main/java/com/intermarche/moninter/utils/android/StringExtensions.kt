@@ -10,6 +10,7 @@ import android.text.Spanned
 import android.text.style.ForegroundColorSpan
 import android.text.style.StrikethroughSpan
 import android.text.style.TextAppearanceSpan
+import androidx.annotation.StringRes
 import androidx.annotation.StyleRes
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
@@ -69,11 +70,15 @@ fun String.isEmailValid(): Either<Boolean, Int> {
     }
 }
 
-fun buildCharSequence(label: Any): CharSequence {
-    return when (label) {
-        is Int -> getStringI18N(label)
-        is String -> label
-        is CharSequence -> label
-        else -> label.toString()
+fun buildCharSequence(
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelCharSequence: CharSequence? = null
+): CharSequence {
+    return when {
+        labelString != null -> labelString
+        labelRes != null -> getStringI18N(labelRes)
+        labelCharSequence != null -> labelCharSequence
+        else -> ""
     }
 }

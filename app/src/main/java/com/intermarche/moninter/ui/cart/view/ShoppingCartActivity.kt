@@ -157,16 +157,16 @@ class ShoppingCartActivity :
                 when (it) {
                     ShoppingCartViewModel.SingleEvent.ToastOnlinePaymentOnly ->
                         displaySnackbar(
-                            message = R.string.shopping_cart_payment_online_message,
-                            actionLabel = R.string.ok,
+                            messageRes = R.string.shopping_cart_payment_online_message,
+                            actionLabelRes = R.string.ok,
                             duration = Snackbar.LENGTH_INDEFINITE,
                             snackbarType = SnackbarType.NORMAL,
                             view = getSnackBarContainer()
                         ) {}
                     ShoppingCartViewModel.SingleEvent.ToastSubstitutionEnabled -> {
                         displaySnackbar(
-                            message = R.string.shopping_cart_substion_enable_message,
-                            actionLabel = R.string.modify,
+                            messageRes = R.string.shopping_cart_substion_enable_message,
+                            actionLabelRes = R.string.modify,
                             duration = 3000,
                             snackbarType = SnackbarType.ERROR,
                             view = getSnackBarContainer()
@@ -175,7 +175,7 @@ class ShoppingCartActivity :
                     }
                     is ShoppingCartViewModel.SingleEvent.ToastAlmostFreeShipping ->
                         displaySnackbar(
-                            message = MonInterApplication.getStringI18N(
+                            messageString = MonInterApplication.getStringI18N(
                                 R.string.shopping_cart_freeshipping_message,
                                 PriceFormatter.itmPriceFormat(price = it.remainingAmount)
                             ),
@@ -211,7 +211,7 @@ class ShoppingCartActivity :
         intent?.getIntExtra(EXTRA_PAYMENT_ERROR, ShoppingCartActivity.ERROR_RES_UNAVAILABLE)?.let {
             if (it != ShoppingCartActivity.ERROR_RES_UNAVAILABLE) {
                 displaySnackbar(
-                    message = it,
+                    messageRes = it,
                     duration = Snackbar.LENGTH_LONG,
                     view = getSnackBarContainer()
                 )
@@ -269,7 +269,7 @@ class ShoppingCartActivity :
 //                    ?.let { newProduct -> shoppingCartView.scrollToProduct(newProduct.idProduit) }
 
                 displaySnackbar(
-                    message = R.string.product_replace_success,
+                    messageRes = R.string.product_replace_success,
                     duration = Snackbar.LENGTH_LONG,
                     view = getSnackBarContainer()
                 )
@@ -361,7 +361,7 @@ class ShoppingCartActivity :
                     is NotECommerceStoreException -> {}
                     else -> {
                         Timber.e(it)
-                        displaySnackbar(it.toCommonErrorString(resources))
+                        displaySnackbar(messageString = it.toCommonErrorString(resources))
                     }
                 }
             })
@@ -395,8 +395,8 @@ class ShoppingCartActivity :
     private fun showAccountCompletionFailedSnackBar() {
         displaySnackbar(
             view = getSnackBarContainer(),
-            message = R.string.shopping_cart_account_completion_failed,
-            actionLabel = R.string.retry,
+            messageRes = R.string.shopping_cart_account_completion_failed,
+            actionLabelRes = R.string.retry,
             duration = Snackbar.LENGTH_LONG
         ) { startAccountCompletionFlow() }
     }
@@ -404,7 +404,7 @@ class ShoppingCartActivity :
     private fun showCumbersomeSnackbar() {
         displaySnackbar(
             view = getSnackBarContainer(),
-            message = R.string.shopping_cart_cumbersome_products_deleted,
+            messageRes = R.string.shopping_cart_cumbersome_products_deleted,
             duration = Snackbar.LENGTH_LONG
         )
     }
@@ -466,8 +466,8 @@ class ShoppingCartActivity :
         viewModel.updateItemQuantity(product, 0, oldQuantity, offerId = offerId)
         displaySnackbar(
             view = getSnackBarContainer(),
-            message = R.string.shopping_cart_cancel_deletion_message,
-            actionLabel = R.string.shopping_cart_cancel_deletion_action,
+            messageRes = R.string.shopping_cart_cancel_deletion_message,
+            actionLabelRes = R.string.shopping_cart_cancel_deletion_action,
             duration = Snackbar.LENGTH_LONG
         ) {
             viewModel.updateItemQuantity(product, oldQuantity, offerId = offerId)
@@ -667,10 +667,10 @@ class ShoppingCartActivity :
         viewModel.deleteUnavailableItems(onDeleted = { undoRemove ->
             displaySnackbar(
                 view = getSnackBarContainer(),
-                message = if (undoRemove.size > 1)
+                messageRes = if (undoRemove.size > 1)
                     R.string.shopping_cart_cancel_deletion_message_list
                 else R.string.shopping_cart_cancel_deletion_message,
-                actionLabel = R.string.shopping_cart_cancel_deletion_action,
+                actionLabelRes = R.string.shopping_cart_cancel_deletion_action,
                 duration = Snackbar.LENGTH_LONG
             ) {
                 viewModel.addListOfProductToCart(undoRemove)
@@ -775,7 +775,7 @@ class ShoppingCartActivity :
         val message = throwable.toCommonErrorString(resources)
         displaySnackbar(
             view = getSnackBarContainer(),
-            message = message,
+            messageString = message,
             duration = Snackbar.LENGTH_SHORT
         )
     }

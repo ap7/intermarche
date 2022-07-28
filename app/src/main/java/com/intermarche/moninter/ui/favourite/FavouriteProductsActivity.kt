@@ -140,7 +140,10 @@ class FavouriteProductsActivity :
 
     override fun onSignInFailure() {
         retrieveSignInFragment?.dismiss()
-        displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
+        displaySnackbar(
+            messageRes = R.string.signin_email_error_dialog_unknown_msg,
+            duration = Snackbar.LENGTH_LONG
+        )
     }
 
     /* *********************************************
@@ -164,8 +167,10 @@ class FavouriteProductsActivity :
 
         override fun onDeleteProductsError() {
             displaySnackbar(
-                R.string.ws_error_delete_usual_product,
-                R.string.retry, Snackbar.LENGTH_LONG, SnackbarType.ERROR
+                messageRes = R.string.ws_error_delete_usual_product,
+                actionLabelRes = R.string.retry,
+                duration = Snackbar.LENGTH_LONG,
+                snackbarType = SnackbarType.ERROR
             ) { viewModel.headerListViewModel.get()?.onRemoveClicked() }
         }
 

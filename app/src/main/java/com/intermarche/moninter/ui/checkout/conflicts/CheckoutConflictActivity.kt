@@ -89,8 +89,8 @@ class CheckoutConflictActivity :
         viewModel.updateItemQuantity(product, 0, oldQuantity)
         displaySnackbar(
             view = bindings.shoppingCartSnackbarContainer,
-            message = R.string.shopping_cart_cancel_deletion_message,
-            actionLabel = R.string.shopping_cart_cancel_deletion_action,
+            messageRes = R.string.shopping_cart_cancel_deletion_message,
+            actionLabelRes = R.string.shopping_cart_cancel_deletion_action,
             duration = Snackbar.LENGTH_LONG
         ) {
             viewModel.updateItemQuantity(product, oldQuantity)
@@ -200,9 +200,9 @@ class CheckoutConflictActivity :
         val undoRemove = viewModel.deleteUnavailableItems()
         displaySnackbar(
             view = bindings.shoppingCartSnackbarContainer,
-            message = if (undoRemove.size > 1) R.string.shopping_cart_cancel_deletion_message_list
+            messageRes = if (undoRemove.size > 1) R.string.shopping_cart_cancel_deletion_message_list
             else R.string.shopping_cart_cancel_deletion_message,
-            actionLabel = R.string.shopping_cart_cancel_deletion_action,
+            actionLabelRes = R.string.shopping_cart_cancel_deletion_action,
             duration = Snackbar.LENGTH_LONG
         ) {
             viewModel.addListOfProductToCart(undoRemove)
@@ -271,7 +271,7 @@ class CheckoutConflictActivity :
                 if (resultCode != Activity.RESULT_OK) return
                 viewModel.updateData()
                 displaySnackbar(
-                    message = R.string.product_replace_success,
+                    messageRes = R.string.product_replace_success,
                     duration = Snackbar.LENGTH_LONG,
                     view = bindings.shoppingCartSnackbarContainer
                 )

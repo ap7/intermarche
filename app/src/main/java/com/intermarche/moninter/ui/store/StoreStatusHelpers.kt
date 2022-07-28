@@ -60,7 +60,7 @@ private fun AppCompatActivity.showErrorSnackbar(
     storeStatus: StoreStatusUnknown
 ) {
     displaySnackbar(
-        message = storeStatus.throwable.toCommonErrorString(resources),
+        messageString = storeStatus.throwable.toCommonErrorString(resources),
         duration = com.google.android.material.snackbar.Snackbar.LENGTH_LONG,
         view = snackbarLocation
     )

@@ -71,10 +71,10 @@ class LoyaltyDeleteActivity : BaseActivity(R.layout.loyalty_delete_activity) {
                         )
                         button.revertAnimation()
                         displaySnackbar(
-                            R.string.error_ws,
-                            R.string.ok,
-                            Snackbar.LENGTH_INDEFINITE,
-                            SnackbarType.ERROR
+                            messageRes = R.string.error_ws,
+                            actionLabelRes = R.string.ok,
+                            duration = Snackbar.LENGTH_INDEFINITE,
+                            snackbarType = SnackbarType.ERROR
                         ) { it.dismiss() }
                     }
                 }

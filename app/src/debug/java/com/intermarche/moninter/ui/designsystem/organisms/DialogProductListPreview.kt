@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -41,18 +42,18 @@ fun PresentDialogProductList() {
                     buildItem(previewProduct2.copy(isAvailableInStore = false))
                 ),
 
-                title = "Lorem ipsum",
-                message = "dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod " +
+                titleString = "Lorem ipsum",
+                messageString = "dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod " +
                     "tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.",
-                primaryActionLabel = "OK",
+                primaryActionLabelString = "OK",
                 primaryAction = dismiss,
-                secondaryActionLabel = "Cancel",
+                secondaryActionLabelString = "Cancel",
                 secondaryAction = dismiss
             )
         }
         Column(Modifier.padding(16.dp)) {
             PrimaryButton(
-                label = "Choix sur liste de produits",
+                labelString = "Choix sur liste de produits",
                 onClick = { dialog1Visible.value = true }
             )
         }
@@ -64,7 +65,7 @@ fun PresentDialogProductList() {
 private fun DialogContentProductListPreview() {
     MonInterTheme {
         DialogContentProductList(
-            message = "Lorem ipsum",
+            message = AnnotatedString("Lorem ipsum"),
             products = listOf(
                 buildItem(previewProduct1.copy(isAvailableInStore = false)),
                 buildItem(previewProduct2.copy(isAvailableInStore = false))

@@ -241,11 +241,11 @@ fun CustomOffersList(
                 if (offers.onlineStore) R.string.custom_offers_empty_cta_message else null
             EmptyStateFromModel(
                 EmptyStateModel(
-                    title = R.string.custom_offers_empty_title,
-                    desc = R.string.custom_offers_empty_message,
+                    titleRes = R.string.custom_offers_empty_title,
+                    descRes = R.string.custom_offers_empty_message,
                     imageRef = R.drawable.ic_custom_offers_empty,
-                    primaryActionLabel = redirectWording,
-                    { listenerCustomOffers.invoke(CustomOffersAction.SeePromotions) }
+                    primaryActionLabelRes = redirectWording,
+                    primaryAction = { listenerCustomOffers.invoke(CustomOffersAction.SeePromotions) }
                 )
             )
         }
@@ -279,10 +279,8 @@ fun CustomOffersFavoriteList(
         Box(modifier = Modifier.fillMaxSize()) {
             EmptyStateFromModel(
                 EmptyStateModel(
-                    title = stringResource(
-                        R.string.custom_offers_fav_empty_title
-                    ),
-                    desc = R.string.custom_offers_fav_empty_message,
+                    titleRes = R.string.custom_offers_fav_empty_title,
+                    descRes = R.string.custom_offers_fav_empty_message,
                     imageRef = R.drawable.ic_custom_offers_empty,
                 )
             )
@@ -299,7 +297,7 @@ fun HeaderCustomOffer() {
             .padding(vertical = 8.dp)
     ) {
         TextContentSB(
-            label = stringResource(R.string.custom_offers_store_warning),
+            labelString = stringResource(R.string.custom_offers_store_warning),
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth()
         )

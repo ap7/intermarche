@@ -24,7 +24,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
-import com.intermarche.moninter.utils.android.toHtmlSpanned
+import com.intermarche.moninter.ui.designsystem.utils.htmlString
 
 @Composable
 fun MkpDiscussionSubjectItemCompose(subject: String) {
@@ -38,7 +38,7 @@ fun MkpDiscussionSubjectItemCompose(subject: String) {
             color = ItmColors.grey900
         )
         TextContentMR(
-            label = subject.toHtmlSpanned(),
+            labelAnnotatedString = htmlString(subject),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(start = 8.dp),
@@ -66,7 +66,7 @@ fun MkpDiscussionMessageItemCompose(message: UiMessage) {
         ) {
             TextContentMB(message.senderLabel, color = ItmColors.grey900)
             TextContentMR(
-                label = ": " + message.date,
+                labelString = ": " + message.date,
                 modifier = Modifier
                     .weight(1f)
                     .padding(start = 8.dp),
@@ -74,9 +74,9 @@ fun MkpDiscussionMessageItemCompose(message: UiMessage) {
             )
         }
         TextContentMR(
-            message.message.toHtmlSpanned(),
-            Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp),
-            color = ItmColors.grey900
+            labelAnnotatedString = htmlString(message.message),
+            color = ItmColors.grey900,
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp)
         )
     }
 }
@@ -125,9 +125,9 @@ fun MkpMessageContentCompose(
             }
             Divider(color = ItmColors.grey200)
             PrimaryButton(
-                label = stringResource(R.string.order_mkp_contact_seller_new_message),
+                labelRes = R.string.order_mkp_contact_seller_new_message,
                 onClick = { onNewMessage(discussion.id) },
-                Modifier
+                modifier = Modifier
                     .align(Alignment.End)
                     .padding(16.dp)
             )

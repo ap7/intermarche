@@ -115,7 +115,7 @@ fun CommunityBudgetScreen(
                                     .padding(top = 4.dp)
                             )
                             Spacer(modifier = Modifier.width(12.dp))
-                            TextContentSR(it)
+                            TextContentSR(labelRes = it)
                         }
                         Spacer(modifier = Modifier.height(4.dp))
                     }
@@ -131,8 +131,8 @@ fun CommunityBudgetScreen(
                     Spacer(modifier = Modifier.height(32.dp))
                 }
                 PrimaryButton(
-                    label = stringResource(id = R.string.communities_budget_title_check_condition_next),
-                    {
+                    labelRes = R.string.communities_budget_title_check_condition_next,
+                    onClick = {
                         listenerAction.invoke(CommunityBudgetAction.ValidConditions)
                     },
                     modifier = Modifier.fillMaxWidth()

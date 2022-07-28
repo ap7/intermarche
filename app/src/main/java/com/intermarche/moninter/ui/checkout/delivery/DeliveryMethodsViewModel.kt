@@ -11,7 +11,6 @@ import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.UnauthorizedException
 import com.intermarche.moninter.domain.bagmanagement.OwnBagsChoiceUseCase
@@ -31,6 +30,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.ui.checkout.shipping.OwnBagsDialogViewModel
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
+import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.store.delivery.toTitle
 import com.intermarche.moninter.ui.widget.CartFooterViewModel
 import com.intermarche.moninter.ui.widget.CartHeaderViewModel
@@ -249,7 +249,7 @@ class DeliveryMethodsMainViewModel(
         return chooseDeliveryUseCase.getMethod(accessMode)?.let { deliveryMethod ->
             if (deliveryMethod.minAmount > getCartPrice()) {
                 EmptyStateModel(
-                    title = getStringI18N(
+                    titleResData = stringRes(
                         R.string.delivery_error_min_command_title,
                         PriceFormatter.format(
                             price = deliveryMethod.minAmount,
@@ -258,27 +258,27 @@ class DeliveryMethodsMainViewModel(
                         )
                     ),
                     imageRef = imageRef,
-                    desc = R.string.delivery_error_min_command_msg
+                    descRes = R.string.delivery_error_min_command_msg
                 )
             } else deliveryMethod.errors.firstOrNull()?.let {
                 EmptyStateModel(
-                    title = R.string.information,
-                    desc = when (it) {
+                    titleRes = R.string.information,
+                    descResData = when (it) {
                         is DeliveryMethod.Error.VolumeConflict ->
-                            getStringI18N(
+                            stringRes(
                                 R.string.payment_max_volume_error_empty_state,
                                 it.authorizedVolume.toString()
                             )
                         is DeliveryMethod.Error.AuthorizedPaymentTypes ->
-                            R.string.delivery_method_error_authorized_payment
+                            stringRes(R.string.delivery_method_error_authorized_payment)
                     },
                     imageRef = imageRef,
-                    primaryActionLabel = R.string.payment_max_volume_cta,
+                    primaryActionLabelRes = R.string.payment_max_volume_cta,
                     primaryAction = { actionNavigate.pushEvent(DeliveryMethodsRedirections.BackToCart) }
                 )
             } ?: if (deliveryMethod.daysList.isEmpty()) {
                 EmptyStateModel(
-                    title = R.string.delivery_error_empty_title,
+                    titleRes = R.string.delivery_error_empty_title,
                     imageRef = imageRef
                 )
             } else null

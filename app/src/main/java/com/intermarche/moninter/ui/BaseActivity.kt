@@ -290,8 +290,8 @@ abstract class BaseActivity(
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             when (it.resultCode) {
                 RESULT_OK -> displaySnackbar(
-                    string.full_form_submit_success_message,
-                    Snackbar.LENGTH_LONG
+                    messageRes = string.full_form_submit_success_message,
+                    duration = Snackbar.LENGTH_LONG
                 )
             }
         }

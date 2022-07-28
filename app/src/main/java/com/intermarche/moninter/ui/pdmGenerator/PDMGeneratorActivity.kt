@@ -42,7 +42,10 @@ class PDMGeneratorActivity : BaseActivity(layoutId = R.layout.pdm_generator_layo
         viewModel.failedFileCreation.observe(
             this,
             Observer {
-                displaySnackbar(it.toCommonErrorString(resources = resources), Snackbar.LENGTH_LONG)
+                displaySnackbar(
+                    messageString = it.toCommonErrorString(resources = resources),
+                    duration = Snackbar.LENGTH_LONG
+                )
             }
         )
     }

@@ -65,7 +65,7 @@ fun Communities(
                 .padding(horizontal = 16.dp)
         ) {
             Spacer(modifier = Modifier.height(16.dp))
-            TextContentSR(R.string.communities_explanation)
+            TextContentSR(labelRes = R.string.communities_explanation)
             CommunityCard(baby) {
                 listenerCommunitiesAction.invoke(CommunitiesAction.SubscribeBaby)
             }
@@ -73,7 +73,7 @@ fun Communities(
                 listenerCommunitiesAction.invoke(CommunitiesAction.SubscribeFamily)
             }
             Spacer(modifier = Modifier.height(8.dp))
-            TextContentSR(R.string.communities_consentment)
+            TextContentSR(labelRes = R.string.communities_consentment)
             Spacer(modifier = Modifier.height(24.dp))
             Box(
                 modifier = Modifier
@@ -81,7 +81,7 @@ fun Communities(
                     .clickable { listenerCommunitiesAction.invoke(CommunitiesAction.SeeConditions) }
             ) {
                 TextContentSB(
-                    R.string.communities_consentment_link,
+                    labelRes = R.string.communities_consentment_link,
                     modifier = Modifier
                         .padding(horizontal = 24.dp, vertical = 8.dp)
                 )
@@ -95,8 +95,8 @@ fun Communities(
                     .padding(16.dp)
             )
             Spacer(modifier = Modifier.height(16.dp))
-            TextContentSR(baby.explanationID)
-            TextContentSR(family.explanationID)
+            TextContentSR(labelRes = baby.explanationID)
+            TextContentSR(labelRes = family.explanationID)
             Spacer(modifier = Modifier.height(16.dp))
         }
     }
@@ -126,12 +126,12 @@ fun CommunityCard(
                     modifier = Modifier.size(40.dp)
                 )
                 Spacer(modifier = Modifier.width(16.dp))
-                TextTitle2(cardInfos.titleID)
+                TextTitle2(labelRes = cardInfos.titleID)
             }
             Spacer(modifier = Modifier.height(16.dp))
-            TextContentMB(cardInfos.descID)
+            TextContentMB(labelRes = cardInfos.descID)
             Spacer(modifier = Modifier.height(16.dp))
-            TextContentSR(R.string.communities_conditions)
+            TextContentSR(labelRes = R.string.communities_conditions)
             Spacer(modifier = Modifier.height(12.dp))
             cardInfos.conditionsID.forEach {
                 Spacer(modifier = Modifier.height(4.dp))
@@ -147,13 +147,13 @@ fun CommunityCard(
                             .padding(top = 4.dp)
                     )
                     Spacer(modifier = Modifier.width(12.dp))
-                    TextContentSR(it)
+                    TextContentSR(labelRes = it)
                 }
                 Spacer(modifier = Modifier.height(4.dp))
             }
             Spacer(modifier = Modifier.height(12.dp))
             PrimaryButton(
-                label = R.string.communities_cta, {
+                labelRes = R.string.communities_cta, onClick = {
                     action.invoke()
                 },
                 modifier = Modifier.fillMaxWidth()

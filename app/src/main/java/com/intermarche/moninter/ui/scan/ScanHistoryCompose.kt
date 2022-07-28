@@ -95,8 +95,8 @@ fun ScanHistoryList(
                 }
             } else {
                 EmptyState(
-                    R.string.scan_history_empty_title,
-                    buildAnnotatedString {
+                    titleRes = R.string.scan_history_empty_title,
+                    descAnnotatedString = buildAnnotatedString {
                         val wording = stringResource(id = R.string.scan_history_empty_message)
                         val boldWording =
                             stringResource(id = R.string.scan_history_empty_message_bold)

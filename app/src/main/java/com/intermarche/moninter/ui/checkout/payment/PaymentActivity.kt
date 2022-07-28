@@ -114,7 +114,7 @@ class PaymentActivity :
                 MonInterTheme {
                     if (isOnlineErrorWarningVisible) {
                         InfoCard(
-                            R.string.payment_online_error_fallback_warning,
+                            labelRes = R.string.payment_online_error_fallback_warning,
                             modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
                         )
                     }
@@ -211,7 +211,10 @@ class PaymentActivity :
 
         when (requestCode) {
             EDIT_ADDRESS_REQUEST_CODE -> {
-                displaySnackbar(R.string.full_form_submit_success_message, Snackbar.LENGTH_LONG)
+                displaySnackbar(
+                    messageRes = R.string.full_form_submit_success_message,
+                    duration = Snackbar.LENGTH_LONG
+                )
             }
         }
     }

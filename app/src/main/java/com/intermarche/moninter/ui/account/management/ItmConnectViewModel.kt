@@ -272,13 +272,13 @@ class ItmConnectViewModel(
         DialogUIState {
         return onRetry?.let {
             DialogUIState(
-                title = R.string.error_title,
-                message = message,
-                primaryLabel = R.string.retry,
+                titleRes = R.string.error_title,
+                messageRes = message,
+                primaryActionLabelRes = R.string.retry,
                 primaryAction = {
                     it.invoke()
                 },
-                secondaryLabel = R.string.quitter,
+                secondaryActionLabelRes = R.string.quitter,
                 secondaryAction = {
                     _redirectionAction.pushEvent(
                         ItmConnectRedirections.FinishWithFailure
@@ -286,9 +286,9 @@ class ItmConnectViewModel(
                 }
             )
         } ?: DialogUIState(
-            title = R.string.error_title,
-            message = message,
-            primaryLabel = R.string.quitter,
+            titleRes = R.string.error_title,
+            messageRes = message,
+            primaryActionLabelRes = R.string.quitter,
             primaryAction = {
                 _redirectionAction.pushEvent(
                     ItmConnectRedirections.FinishWithFailure

@@ -104,11 +104,11 @@ class DeliverySlotsShippingViewModelTest {
             assertNotNull(emptyStateModel)
             assertEquals(
                 R.string.delivery_shipping_address_no_delivered_address_state,
-                emptyStateModel?.title
+                emptyStateModel?.titleRes
             )
             assertEquals(
                 R.string.delivery_shipping_address_add_address,
-                emptyStateModel?.primaryActionLabel
+                emptyStateModel?.primaryActionLabelRes
             )
         }
     }
@@ -134,19 +134,19 @@ class DeliverySlotsShippingViewModelTest {
                 assertNotNull(emptyStateModel)
                 assertEquals(
                     R.string.delivery_shipping_address_convert_billing_address_title,
-                    emptyStateModel?.title
+                    emptyStateModel?.titleRes
                 )
                 assertEquals(
                     R.string.delivery_shipping_address_convert_billing_address_body,
-                    emptyStateModel?.desc
+                    emptyStateModel?.descRes
                 )
                 assertEquals(
                     R.string.delivery_shipping_address_convert_billing_address_action,
-                    emptyStateModel?.primaryActionLabel
+                    emptyStateModel?.primaryActionLabelRes
                 )
                 assertEquals(
                     R.string.delivery_shipping_address_add_address,
-                    emptyStateModel?.secondaryActionLabel
+                    emptyStateModel?.secondaryActionLabelRes
                 )
             }
         }
@@ -169,7 +169,7 @@ class DeliverySlotsShippingViewModelTest {
             assertNotNull(emptyStateModel)
             assertEquals(
                 R.string.retry,
-                emptyStateModel?.secondaryActionLabel
+                emptyStateModel?.secondaryActionLabelRes
             )
         }
     }

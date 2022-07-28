@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.designsystem.organisms
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -33,6 +34,7 @@ import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
 import com.intermarche.moninter.ui.designsystem.atoms.ToggleSection
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 import com.intermarche.moninter.ui.designsystem.utils.toNullableAnnotatedString
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
@@ -42,19 +44,32 @@ fun EmptyStateFromModel(
     emptyStateModel: EmptyStateModel = EmptyStateModel(),
     modifier: Modifier = Modifier
 ) {
-    val title = when {
-        emptyStateModel.errorThrowable != null -> AnnotatedString(stringResource(emptyStateModel.errorThrowable.toCommonErrorStringRes()))
-        emptyStateModel.title != null -> toAnnotatedString(label = emptyStateModel.title)
-        else -> AnnotatedString(stringResource(R.string.error_unexpected))
-    }
+    val title = if (emptyStateModel.errorThrowable != null)
+        AnnotatedString(stringResource(emptyStateModel.errorThrowable.toCommonErrorStringRes()))
+    else
+        toNullableAnnotatedString(
+            emptyStateModel.titleString,
+            emptyStateModel.titleRes,
+            emptyStateModel.titleAnnotatedString,
+            emptyStateModel.titleResData
+        ) ?: AnnotatedString(stringResource(R.string.error_unexpected))
 
     EmptyState(
-        title = title,
-        desc = emptyStateModel.desc,
+        titleAnnotatedString = title,
+        descString = emptyStateModel.descString,
+        descRes = emptyStateModel.descRes,
+        descAnnotatedString = emptyStateModel.descAnnotatedString,
+        descResData = emptyStateModel.descResData,
         imageRef = emptyStateModel.imageRef,
-        primaryActionLabel = emptyStateModel.primaryActionLabel,
+        primaryActionLabelString = emptyStateModel.primaryActionLabelString,
+        primaryActionLabelRes = emptyStateModel.primaryActionLabelRes,
+        primaryActionLabelAnnotatedString = emptyStateModel.primaryActionLabelAnnotatedString,
+        primaryActionLabelResData = emptyStateModel.primaryActionLabelResData,
         primaryAction = emptyStateModel.primaryAction,
-        secondaryActionLabel = emptyStateModel.secondaryActionLabel,
+        secondaryActionLabelString = emptyStateModel.secondaryActionLabelString,
+        secondaryActionLabelRes = emptyStateModel.secondaryActionLabelRes,
+        secondaryActionLabelAnnotatedString = emptyStateModel.secondaryActionLabelAnnotatedString,
+        secondaryActionLabelResData = emptyStateModel.secondaryActionLabelResData,
         secondaryAction = emptyStateModel.secondaryAction,
         modifier = modifier
     )
@@ -62,23 +77,46 @@ fun EmptyStateFromModel(
 
 @Composable
 fun EmptyState(
-    title: Any = R.string.error_unexpected,
-    desc: Any? = null,
+    titleString: String? = null,
+    @StringRes titleRes: Int? = null,
+    titleAnnotatedString: AnnotatedString? = null,
+    titleResData: LabelHolder? = null,
+    descString: String? = null,
+    @StringRes descRes: Int? = null,
+    descAnnotatedString: AnnotatedString? = null,
+    descResData: LabelHolder? = null,
     imageRef: Int = R.drawable.img_no_product,
-    primaryActionLabel: Any? = null,
+    primaryActionLabelString: String? = null,
+    @StringRes primaryActionLabelRes: Int? = null,
+    primaryActionLabelAnnotatedString: AnnotatedString? = null,
+    primaryActionLabelResData: LabelHolder? = null,
     primaryAction: (() -> Unit)? = null,
-    secondaryActionLabel: Any? = null,
+    secondaryActionLabelString: String? = null,
+    @StringRes secondaryActionLabelRes: Int? = null,
+    secondaryActionLabelAnnotatedString: AnnotatedString? = null,
+    secondaryActionLabelResData: LabelHolder? = null,
     secondaryAction: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
 
     EmptyStateView(
-        title = toAnnotatedString(label = title),
-        desc = toNullableAnnotatedString(label = desc),
+        title = toAnnotatedString(titleString, titleRes, titleAnnotatedString, titleResData),
+        desc = toNullableAnnotatedString(descString, descRes, descAnnotatedString, descResData),
         imageRef = imageRef,
-        primaryActionLabel = toNullableAnnotatedString(label = primaryActionLabel),
+
+        primaryActionLabel = toNullableAnnotatedString(
+            primaryActionLabelString,
+            primaryActionLabelRes,
+            primaryActionLabelAnnotatedString,
+            primaryActionLabelResData
+        ),
         onClickPrimaryAction = primaryAction,
-        secondaryActionLabel = toNullableAnnotatedString(label = secondaryActionLabel),
+        secondaryActionLabel = toNullableAnnotatedString(
+            secondaryActionLabelString,
+            secondaryActionLabelRes,
+            secondaryActionLabelAnnotatedString,
+            secondaryActionLabelResData
+        ),
         onClickSecondaryAction = secondaryAction,
         modifier = modifier
     )
@@ -87,7 +125,7 @@ fun EmptyState(
 @Composable
 private fun EmptyStateView(
     title: AnnotatedString,
-    desc: AnnotatedString? = null,
+    desc: AnnotatedString?,
     imageRef: Int,
     primaryActionLabel: AnnotatedString?,
     onClickPrimaryAction: (() -> Unit)?,
@@ -123,7 +161,7 @@ private fun EmptyStateView(
         }
         primaryActionLabel?.let {
             PrimaryButton(
-                label = it,
+                labelAnnotatedString = it,
                 onClick = onClickPrimaryAction,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -133,7 +171,7 @@ private fun EmptyStateView(
         }
         secondaryActionLabel?.let {
             SecondaryButton(
-                label = it,
+                labelAnnotatedString = it,
                 onClick = onClickSecondaryAction ?: {},
                 modifier = Modifier
                     .fillMaxWidth()
@@ -154,9 +192,9 @@ fun ErrorState(
 ) {
     EmptyStateFromModel(
         EmptyStateModel(
-            title = titleRef,
-            desc = descRef,
-            primaryActionLabel = primaryActionLabelRef,
+            titleRes = titleRef,
+            descRes = descRef,
+            primaryActionLabelRes = primaryActionLabelRef,
             imageRef = imageRef,
             primaryAction = onClickPrimaryAction,
             errorThrowable = throwable
@@ -195,12 +233,24 @@ fun Loader(
 }
 
 data class EmptyStateModel(
-    val title: Any? = null,
-    val desc: Any? = null,
+    val titleString: String? = null,
+    @StringRes val titleRes: Int? = null,
+    val titleAnnotatedString: AnnotatedString? = null,
+    val titleResData: LabelHolder? = null,
+    val descString: String? = null,
+    @StringRes val descRes: Int? = null,
+    val descAnnotatedString: AnnotatedString? = null,
+    val descResData: LabelHolder? = null,
     val imageRef: Int = R.drawable.img_no_product,
-    val primaryActionLabel: Any? = null,
+    val primaryActionLabelString: String? = null,
+    @StringRes val primaryActionLabelRes: Int? = null,
+    val primaryActionLabelAnnotatedString: AnnotatedString? = null,
+    val primaryActionLabelResData: LabelHolder? = null,
     val primaryAction: (() -> Unit)? = null,
-    val secondaryActionLabel: Any? = null,
+    val secondaryActionLabelString: String? = null,
+    @StringRes val secondaryActionLabelRes: Int? = null,
+    val secondaryActionLabelAnnotatedString: AnnotatedString? = null,
+    val secondaryActionLabelResData: LabelHolder? = null,
     val secondaryAction: (() -> Unit)? = null,
     val errorThrowable: Throwable? = null
 )
@@ -211,7 +261,7 @@ private fun display() {
     MonInterTheme {
         Column {
             ToggleSection(label = "ToggleSection", expanded = false, onExpand = {}, content = {})
-            EmptyState()
+            EmptyState(titleRes = R.string.error_unexpected)
             Spacer(Modifier.height(16.dp))
             HorizontalLoadingBar()
             Spacer(Modifier.height(16.dp))
@@ -242,7 +292,7 @@ private fun displayError() {
 fun PresentEmptyStates() {
     MonInterTheme {
         Column {
-            EmptyState()
+            EmptyState(titleRes = R.string.error_unexpected)
             ErrorState(
                 descRef = null,
                 onClickPrimaryAction = {},

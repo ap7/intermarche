@@ -5,7 +5,6 @@ import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.CommonConflictFoundException
 import com.intermarche.moninter.domain.LocalPreferences
@@ -47,7 +46,9 @@ import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
+import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
+import com.intermarche.moninter.ui.shared.entities.DialogUIState
 import com.intermarche.moninter.ui.widget.CartHeaderViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
@@ -306,10 +307,10 @@ class ShoppingCartViewModel(
         return when {
             !eCommerceStatus -> {
                 EmptyStateModel(
-                    title = R.string.shopping_cart_no_ecommerce_title,
-                    desc = R.string.shopping_cart_no_ecommerce_message,
+                    titleRes = R.string.shopping_cart_no_ecommerce_title,
+                    descRes = R.string.shopping_cart_no_ecommerce_message,
                     imageRef = R.drawable.img_cart,
-                    primaryActionLabel = R.string.shopping_cart_no_ecommerce_action_label,
+                    primaryActionLabelRes = R.string.shopping_cart_no_ecommerce_action_label,
                     primaryAction = {
                         viewModelScope.launch {
                             _singleEvent.emit(SingleEvent.GoToStoreLocator)
@@ -319,10 +320,10 @@ class ShoppingCartViewModel(
             }
             isCartsEmpty && !isDataNotReady -> {
                 EmptyStateModel(
-                    title = R.string.shopping_cart_empty_title,
-                    desc = if (isUserSignedIn) R.string.shopping_cart_empty_message
+                    titleRes = R.string.shopping_cart_empty_title,
+                    descRes = if (isUserSignedIn) R.string.shopping_cart_empty_message
                     else R.string.shopping_cart_not_connected_empty_message,
-                    primaryActionLabel = if (isUserSignedIn)
+                    primaryActionLabelRes = if (isUserSignedIn)
                         R.string.shopping_cart_empty_action_label
                     else R.string.shopping_cart_empty_not_connected_action_label,
                     imageRef = R.drawable.img_cart,
@@ -363,12 +364,12 @@ class ShoppingCartViewModel(
         tagManager.tagScreenView(ShoppingCartActivity.CLEAR_CART_DIALOG_SCREEN_TAG)
         _state.update {
             it.copy(
-                dialogState = DialogUiState(
+                dialogState = DialogUIState(
                     onDismissRequest = ::dismissDialog,
-                    title = getStringI18N(R.string.clear_cart_dialog_title, sellerName ?: ""),
-                    message = R.string.op_shopping_cart_dialog_empty_message,
+                    titleResData = stringRes(R.string.clear_cart_dialog_title, sellerName ?: ""),
+                    messageRes = R.string.op_shopping_cart_dialog_empty_message,
                     iconRes = R.drawable.img_delete,
-                    primaryActionLabel = R.string.shopping_cart_dialog_empty_action_delete,
+                    primaryActionLabelRes = R.string.shopping_cart_dialog_empty_action_delete,
                     primaryAction = {
                         viewModelScope.launch(backgroundDispatcher) {
                             dismissDialog()
@@ -379,7 +380,7 @@ class ShoppingCartViewModel(
                                 }
                         }
                     },
-                    secondaryActionLabel = R.string.cancel,
+                    secondaryActionLabelRes = R.string.cancel,
                     secondaryAction = ::dismissDialog
                 )
             )

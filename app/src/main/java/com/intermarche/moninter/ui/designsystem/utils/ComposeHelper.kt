@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.designsystem.utils
 import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
@@ -49,46 +48,133 @@ fun getContentDescriptionForAutomation(
     null
 }
 
+fun stringRes(@StringRes resId: Int, vararg args: Any) =
+    LabelHolder.StringResData(resId = resId, formatArgs = args.asList())
+
+fun quantityStringRes(@PluralsRes resId: Int, quantity: Int, vararg args: Any) =
+    LabelHolder.QuantityStringResData(
+        resId = resId,
+        quantity = quantity,
+        formatArgs = args.asList()
+    )
+
+fun htmlRes(@StringRes resId: Int, vararg args: Any) =
+    LabelHolder.HtmlStringResData(resId = resId, formatArgs = args.asList())
+
+sealed class LabelHolder {
+    data class StringData(val string: String) : LabelHolder()
+    data class AnnotatedStringData(val annotatedString: AnnotatedString) : LabelHolder()
+    data class StringResData(
+        @StringRes val resId: Int,
+        val formatArgs: List<Any>
+    ) : LabelHolder()
+    data class QuantityStringResData(
+        @PluralsRes val resId: Int,
+        val quantity: Int,
+        val formatArgs: List<Any>
+    ) : LabelHolder()
+    data class HtmlStringResData(
+        @StringRes val resId: Int,
+        val formatArgs: List<Any>
+    ) : LabelHolder()
+}
+
+@Suppress("SpreadOperator")
 @Composable
-@ReadOnlyComposable
-fun toAnnotatedString(label: Any): AnnotatedString {
-    return when (label) {
-        is Int -> AnnotatedString(stringResource(label))
-        is String -> AnnotatedString(label)
-        is AnnotatedString -> label
-        else -> AnnotatedString(label.toString())
+fun toAnnotatedString(
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
+): AnnotatedString {
+    return when {
+        labelString != null -> AnnotatedString(labelString)
+        labelRes != null -> AnnotatedString(stringResource(labelRes))
+        labelAnnotatedString != null -> labelAnnotatedString
+        labelResData != null -> when (labelResData) {
+            is LabelHolder.StringData -> AnnotatedString(labelResData.string)
+            is LabelHolder.AnnotatedStringData -> labelResData.annotatedString
+            is LabelHolder.StringResData ->
+                AnnotatedString(
+                    stringResource(
+                        labelResData.resId,
+                        *labelResData.formatArgs.toTypedArray()
+                    )
+                )
+            is LabelHolder.QuantityStringResData ->
+                AnnotatedString(
+                    quantityStringResource(
+                        labelResData.resId,
+                        labelResData.quantity,
+                        *labelResData.formatArgs.toTypedArray()
+                    )
+                )
+            is LabelHolder.HtmlStringResData ->
+                htmlStringResource(labelResData.resId, *labelResData.formatArgs.toTypedArray())
+        }
+        else -> AnnotatedString("")
+    }
+}
+@Suppress("ComplexCondition")
+@Composable
+fun toNullableAnnotatedString(
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
+): AnnotatedString? {
+    return if (labelString == null &&
+        labelRes == null &&
+        labelAnnotatedString == null &&
+        labelResData == null
+    ) null else toAnnotatedString(labelString, labelRes, labelAnnotatedString, labelResData)
+}
+
+@Suppress("SpreadOperator")
+@Composable
+fun toString(
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null
+): String {
+    return when {
+        labelString != null -> labelString
+        labelRes != null -> stringResource(labelRes)
+        labelAnnotatedString != null -> labelAnnotatedString.toString()
+        labelResData != null -> when (labelResData) {
+            is LabelHolder.StringData -> labelResData.string
+            is LabelHolder.AnnotatedStringData -> labelResData.annotatedString.toString()
+            is LabelHolder.StringResData ->
+                stringResource(
+                    labelResData.resId,
+                    *labelResData.formatArgs.toTypedArray()
+                )
+            is LabelHolder.QuantityStringResData ->
+                quantityStringResource(
+                    labelResData.resId,
+                    labelResData.quantity,
+                    *labelResData.formatArgs.toTypedArray()
+                )
+            is LabelHolder.HtmlStringResData ->
+                htmlStringResource(labelResData.resId, *labelResData.formatArgs.toTypedArray())
+                    .toString()
+        }
+        else -> ""
     }
 }
 
+@Suppress("ComplexCondition")
 @Composable
-@ReadOnlyComposable
-fun toNullableAnnotatedString(label: Any?): AnnotatedString? {
-    return if (label == null) null
-    else when (label) {
-        is Int -> AnnotatedString(stringResource(label))
-        is String -> AnnotatedString(label)
-        is AnnotatedString -> label
-        else -> AnnotatedString(label.toString())
-    }
-}
-
-@Composable
-@ReadOnlyComposable
-fun toNullableString(label: Any?): String? {
-    return if (label == null) null
-    else when (label) {
-        is Int -> stringResource(label)
-        is String -> label
-        else -> label.toString()
-    }
-}
-
-@Composable
-@ReadOnlyComposable
-fun toContentDescription(label: Any): String {
-    return when (label) {
-        is Int -> stringResource(label)
-        is String -> label
-        else -> label.toString()
-    }
+fun toNullableString(
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null
+): String? {
+    return if (labelString == null &&
+        labelRes == null &&
+        labelAnnotatedString == null &&
+        labelResData == null
+    ) null else toString(labelString, labelRes, labelAnnotatedString, labelResData)
 }

@@ -121,9 +121,8 @@ fun StoresResultBaseContentCompose(
     when {
         storeListState.error != null -> {
             EmptyState(
-                title = storeListState.error.throwable.toCommonErrorStringRes(),
-                desc = null,
-                primaryActionLabel = R.string.retry,
+                titleRes = storeListState.error.throwable.toCommonErrorStringRes(),
+                primaryActionLabelRes = R.string.retry,
                 primaryAction = {
                     action(StoresResultUiActions.RetryCall(storeListState.error))
                 }
@@ -202,7 +201,7 @@ fun StoreListItemCompose(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 TextContentSR(
-                    label = uiStore.addressUi,
+                    labelString = uiStore.addressUi,
                     modifier = Modifier.width(176.dp),
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis
@@ -211,11 +210,11 @@ fun StoreListItemCompose(
                 storeState?.let { state ->
                     Column(horizontalAlignment = Alignment.End) {
                         TextContentSB(
-                            label = stringResource(id = state.state.state),
+                            labelString = stringResource(id = state.state.state),
                             color = state.state.colorRes
                         )
                         TextContentSR(
-                            label = state.hourMessage,
+                            labelString = state.hourMessage,
                             maxLines = 3,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -231,15 +230,13 @@ fun StoreListItemCompose(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 SecondaryButton(
-                    label = stringResource(
-                        id = R.string.store_locator_list_item_secondary_button_text
-                    ),
+                    labelRes = R.string.store_locator_list_item_secondary_button_text,
                     onClick = {
                         action.invoke(StoresResultUiActions.OpenStoreDetails(store = uiStore.store))
                     }
                 )
                 PrimaryButton(
-                    label = if (uiStore.store.isPrivate) {
+                    labelRes = if (uiStore.store.isPrivate) {
                         R.string.store_locator_list_item_primary_button_text_private_store
                     } else R.string.store_locator_list_item_primary_button_text,
                     withAutoSizeText = true,
@@ -258,7 +255,7 @@ fun StoreGasStationInfoCompose(gasStationUiState: StoreGasStationUiState) {
         StoreGasStationUiState.NONE -> Unit
         StoreGasStationUiState.GAS -> {
             Spacer(modifier = Modifier.height(8.dp))
-            TextContentSR(label = R.string.store_locator_list_item_gas_station)
+            TextContentSR(labelRes = R.string.store_locator_list_item_gas_station)
         }
         StoreGasStationUiState.GAS_24 -> {
             Spacer(modifier = Modifier.height(8.dp))
@@ -267,10 +264,10 @@ fun StoreGasStationInfoCompose(gasStationUiState: StoreGasStationUiState) {
                 Arrangement.SpaceBetween
             ) {
                 TextContentSR(
-                    label = R.string.store_locator_list_item_gas_station
+                    labelRes = R.string.store_locator_list_item_gas_station
                 )
                 TextContentSB(
-                    label = R.string.store_locator_list_item_gas_station_type
+                    labelRes = R.string.store_locator_list_item_gas_station_type
                 )
             }
         }
@@ -280,7 +277,7 @@ fun StoreGasStationInfoCompose(gasStationUiState: StoreGasStationUiState) {
 @Composable
 fun StoreNameCompose(store: Store, modifier: Modifier = Modifier) {
     TextTitle2(
-        label = buildAnnotatedString {
+        labelAnnotatedString = buildAnnotatedString {
             val vocation = store.modelLabel
             val storeName = store.fullStoreName
             append(storeName)
@@ -304,7 +301,7 @@ fun StoreSpecialTypeLabelCompose(@StringRes textRes: Int) {
         backgroundColor = ItmColors.orange500
     ) {
         TextContentSB(
-            label = stringResource(id = textRes),
+            labelString = stringResource(id = textRes),
             color = ItmColors.white,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp)
         )
@@ -325,7 +322,7 @@ fun DistanceInformationCompose(distance: String) {
             verticalAlignment = CenterVertically
         ) {
             TextContentSB(
-                label = buildAnnotatedString {
+                labelAnnotatedString = buildAnnotatedString {
                     val text = stringResource(
                         id = R.string.store_locator_list_item_distance,
                         distance
@@ -377,7 +374,7 @@ fun StoreServiceItemCompose(storeServiceUi: StoreServiceUi) {
             )
         }
         TextContentSR(
-            label = storeServiceUi.text,
+            labelRes = storeServiceUi.text,
             modifier = Modifier.padding(8.dp)
         )
     }

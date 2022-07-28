@@ -96,7 +96,8 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
         emptyState.setContent {
             MonInterTheme {
                 EmptyState(
-                    primaryActionLabel = R.string.retry,
+                    titleRes = R.string.error_unexpected,
+                    primaryActionLabelRes = R.string.retry,
                     primaryAction = {
                         orderId?.let {
                             viewModel.fetchOrderDetails(it)
@@ -154,10 +155,10 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
                 viewModel.event.collect {
                     when (it) {
                         OrderDetailEventType.DownloadInvoiceError -> displaySnackbar(
-                            R.string.error_ws,
-                            R.string.ok,
-                            Snackbar.LENGTH_LONG,
-                            SnackbarType.ERROR
+                            messageRes = R.string.error_ws,
+                            actionLabelRes = R.string.ok,
+                            duration = Snackbar.LENGTH_LONG,
+                            snackbarType = SnackbarType.ERROR
                         ) { it.dismiss() }
                         is OrderDetailEventType.ShareInvoiceFile ->
                             displayPdfFileOrShowError(it.uri)
@@ -254,7 +255,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
 
     private fun showCancellationFailedSnackBar() {
         displaySnackbar(
-            message = R.string.order_details_cancellation_failed,
+            messageRes = R.string.order_details_cancellation_failed,
             duration = Snackbar.LENGTH_LONG
         )
     }

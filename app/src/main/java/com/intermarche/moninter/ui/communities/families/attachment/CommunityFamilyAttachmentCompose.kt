@@ -85,7 +85,7 @@ fun CommunityFamilyAttachementScreen(
                 }
                 Spacer(modifier = Modifier.height(16.dp))
                 TextTitle2(
-                    label = R.string.community_family_attachment_title,
+                    labelRes = R.string.community_family_attachment_title,
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 TextContentMR(
@@ -137,7 +137,7 @@ fun CommunityFamilyAttachementScreen(
                         )
                         Spacer(modifier = Modifier.width(16.dp))
                         TextContentMB(
-                            label = stringResource(
+                            labelString = stringResource(
                                 id = R.string.community_family_attachment_upload_cta
                             )
                         )
@@ -217,8 +217,8 @@ fun CommunityFamilyAttachementScreen(
                 Divider(color = grey200, modifier = Modifier.fillMaxWidth())
                 Spacer(modifier = Modifier.height(24.dp))
                 PrimaryButton(
-                    label = stringResource(id = R.string.community_family_attachment_valid_cta),
-                    { listenerAction.invoke(CommunityFamilyAttachmentAction.ValidateAttachments) },
+                    labelRes = R.string.community_family_attachment_valid_cta,
+                    onClick = { listenerAction.invoke(CommunityFamilyAttachmentAction.ValidateAttachments) },
                     modifier = Modifier.fillMaxWidth(),
                     enabled = uiState.validateEnabled
                 )

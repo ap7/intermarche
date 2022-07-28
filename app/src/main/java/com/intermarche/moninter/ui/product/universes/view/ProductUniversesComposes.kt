@@ -19,7 +19,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.google.accompanist.swiperefresh.SwipeRefresh
@@ -59,8 +58,8 @@ fun UniversesScreen(
                     if (universesItemMap.isEmpty()) {
                         Box(Modifier.fillMaxSize()) {
                             TextTitle1(
-                                label = stringResource(id = R.string.universes_empty),
-                                Modifier.align(
+                                labelRes = R.string.universes_empty,
+                                modifier = Modifier.align(
                                     Alignment.Center
                                 )
                             )
@@ -74,10 +73,10 @@ fun UniversesScreen(
 
         UniversesListViewState.NoEcommerce -> {
             EmptyState(
-                title = stringResource(id = R.string.not_an_ecommerce_store),
-                desc = stringResource(id = R.string.not_an_ecommerce_explain),
+                titleRes = R.string.not_an_ecommerce_store,
+                descRes = R.string.not_an_ecommerce_explain,
                 imageRef = R.drawable.img_cart,
-                primaryActionLabel = R.string.not_an_ecommerce_action,
+                primaryActionLabelRes = R.string.not_an_ecommerce_action,
                 primaryAction = onChangeStore
             )
         }
@@ -96,8 +95,8 @@ fun UniversesListViewComposable(
         models.entries.forEachIndexed { index, entry ->
             item(key = entry.key) {
                 TextTitle1(
-                    label = stringResource(id = entry.key.title),
-                    Modifier.padding(top = if (index > 0) 48.dp else 0.dp, bottom = 12.dp)
+                    labelRes = entry.key.title,
+                    modifier = Modifier.padding(top = if (index > 0) 48.dp else 0.dp, bottom = 12.dp)
                 )
             }
             itemsIndexed(items = entry.value, key = { _: Int, item: UniverseItemViewHolder ->
@@ -158,12 +157,12 @@ fun UniversesItemCompose(
         Spacer(modifier = Modifier.width(16.dp))
         if (universeItemViewHolder.isTextBold()) {
             TextContentLB(
-                label = universeItemViewHolder.name,
+                labelString = universeItemViewHolder.name,
                 color = universeItemViewHolder.resolveTextColor()
             )
         } else {
             TextContentLSB(
-                label = universeItemViewHolder.name,
+                labelString = universeItemViewHolder.name,
                 color = universeItemViewHolder.resolveTextColor()
             )
         }

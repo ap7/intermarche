@@ -181,7 +181,7 @@ class AccountChangePasswordActivity :
                     tagPasswordChangeStatus(true)
                     clearPasswordInputs()
                     displaySnackbar(
-                        message = R.string.account_credentials_password_success,
+                        messageRes = R.string.account_credentials_password_success,
                         duration = Snackbar.LENGTH_LONG
                     )
                     setResult(Activity.RESULT_OK)

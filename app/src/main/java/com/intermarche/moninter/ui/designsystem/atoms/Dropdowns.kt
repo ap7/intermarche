@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.designsystem.atoms
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.DropdownMenuItem
 import androidx.compose.material.ExperimentalMaterialApi
@@ -11,22 +12,30 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.AnnotatedString
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.molecules.ItmFilledTextField
 import com.intermarche.moninter.ui.designsystem.molecules.ItmOutlinedTextField
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.toNullableAnnotatedString
 import com.intermarche.moninter.ui.designsystem.utils.toNullableString
 
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
 fun <E> ItmDropdownOutlinedField(
-    options: List<Pair<E, Any>>,
+    options: List<Pair<E, LabelHolder>>,
     selectedOption: E?,
     onSelectOption: (E) -> Unit,
-    label: Any? = null,
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
     isError: Boolean = false,
-    errorMessage: Any? = null,
+    errorMessageString: String? = null,
+    @StringRes errorMessageRes: Int? = null,
+    errorMessageAnnotatedString: AnnotatedString? = null,
+    errorMessageResData: LabelHolder? = null,
     isExpanded: Boolean = false,
     onClickExpand: (Boolean) -> Unit,
 ) {
@@ -36,9 +45,12 @@ fun <E> ItmDropdownOutlinedField(
         modifier = modifier
     ) {
         ItmOutlinedTextField(
-            label = label,
+            labelString = labelString,
+            labelRes = labelRes,
+            labelAnnotatedString = labelAnnotatedString,
+            labelResData = labelResData,
             value = toNullableString(
-                label = options.find { it.first == selectedOption }?.second
+                labelResData = options.find { it.first == selectedOption }?.second
             ) ?: "",
             readOnly = true,
             onValueChange = {},
@@ -49,7 +61,10 @@ fun <E> ItmDropdownOutlinedField(
                 )
             },
             isError = isError,
-            errorMessage = errorMessage,
+            errorMessageString = errorMessageString,
+            errorMessageRes = errorMessageRes,
+            errorMessageAnnotatedString = errorMessageAnnotatedString,
+            errorMessageResData = errorMessageResData,
             modifier = Modifier.fillMaxWidth()
         )
         ExposedDropdownMenu(expanded = isExpanded, onDismissRequest = { onClickExpand(false) }) {
@@ -57,7 +72,7 @@ fun <E> ItmDropdownOutlinedField(
                 DropdownMenuItem(onClick = {
                     onSelectOption(key)
                 }) {
-                    TextContentMR(label)
+                    TextContentMR(labelResData = labelResData)
                 }
             }
         }
@@ -70,24 +85,35 @@ fun <E> ItmDropdownOutlinedField(
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
 fun <E> ItmDropdownOutlinedField(
-    options: List<Pair<E, Any>>,
+    options: List<Pair<E, LabelHolder>>,
     selectedOption: E?,
     onSelectOption: (E) -> Unit,
-    label: Any? = null,
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
     isError: Boolean = false,
-    errorMessage: Any? = null,
+    errorMessageString: String? = null,
+    @StringRes errorMessageRes: Int? = null,
+    errorMessageAnnotatedString: AnnotatedString? = null,
+    errorMessageResData: LabelHolder? = null,
 ) {
     var expanded by remember { mutableStateOf(false) }
     ItmDropdownOutlinedField(
         options = options,
         selectedOption = selectedOption,
         onSelectOption = { expanded = false; onSelectOption(it) },
-        label = label,
+        labelString = labelString,
+        labelRes = labelRes,
+        labelAnnotatedString = labelAnnotatedString,
+        labelResData = labelResData,
         modifier = modifier,
         isError = isError,
-        errorMessage = errorMessage,
-        isExpanded = expanded,
+        errorMessageString = errorMessageString,
+        errorMessageRes = errorMessageRes,
+        errorMessageAnnotatedString = errorMessageAnnotatedString,
+        errorMessageResData = errorMessageResData, isExpanded = expanded,
         onClickExpand = { expanded = it }
     )
 }
@@ -95,13 +121,19 @@ fun <E> ItmDropdownOutlinedField(
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
 fun <E> ItmDropdownFilledField(
-    options: List<Pair<E, Any>>,
+    options: List<Pair<E, LabelHolder>>,
     selectedOption: E?,
     onSelectOption: (E) -> Unit,
-    label: Any? = null,
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
     isError: Boolean = false,
-    errorMessage: Any? = null,
+    errorMessageString: String? = null,
+    @StringRes errorMessageRes: Int? = null,
+    errorMessageAnnotatedString: AnnotatedString? = null,
+    errorMessageResData: LabelHolder? = null,
 ) {
     var expanded by remember { mutableStateOf(false) }
 
@@ -111,9 +143,12 @@ fun <E> ItmDropdownFilledField(
         modifier = modifier
     ) {
         ItmFilledTextField(
-            label = label,
+            labelString = labelString,
+            labelRes = labelRes,
+            labelAnnotatedString = labelAnnotatedString,
+            labelResData = labelResData,
             value = toNullableAnnotatedString(
-                label = options.find { it.first == selectedOption }?.second
+                labelResData = options.find { it.first == selectedOption }?.second
             ).toString(),
             readOnly = true,
             onValueChange = {},
@@ -121,7 +156,10 @@ fun <E> ItmDropdownFilledField(
                 ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
             },
             isError = isError,
-            errorMessage = errorMessage
+            errorMessageString = errorMessageString,
+            errorMessageRes = errorMessageRes,
+            errorMessageAnnotatedString = errorMessageAnnotatedString,
+            errorMessageResData = errorMessageResData
         )
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             options.forEach { (key, label) ->
@@ -129,7 +167,7 @@ fun <E> ItmDropdownFilledField(
                     expanded = false
                     onSelectOption(key)
                 }) {
-                    TextContentMR(label)
+                    TextContentMR(labelResData = label)
                 }
             }
         }

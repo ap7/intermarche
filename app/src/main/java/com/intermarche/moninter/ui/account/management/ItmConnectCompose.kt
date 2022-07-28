@@ -24,8 +24,8 @@ fun ItmConnectScreen(
         if (checkLocalCart) {
             ItmDialogCustomContent(
                 onDismissRequest = {},
-                title = R.string.delete_local_cart_before_auth_dialog_title,
-                primaryActionLabel = R.string.validate,
+                titleRes = R.string.delete_local_cart_before_auth_dialog_title,
+                primaryActionLabelRes = R.string.validate,
                 primaryAction = onValidateLocalCartChoice,
             ) {
                 Column(
@@ -34,11 +34,11 @@ fun ItmConnectScreen(
                         .fillMaxWidth()
                         .padding(horizontal = 24.dp, vertical = 16.dp)
                 ) {
-                    TextContentMR(R.string.delete_local_cart_before_auth_dialog_msg)
+                    TextContentMR(labelRes = R.string.delete_local_cart_before_auth_dialog_msg)
                     options.forEach { (option, label) ->
                         ItmOutlinedRadioButton(
                             isSelected = selectedLocalCartOption == option,
-                            label = label,
+                            labelRes = label,
                             onSelected = { onSelectOption(option) },
                             modifier = Modifier.fillMaxWidth()
                         )

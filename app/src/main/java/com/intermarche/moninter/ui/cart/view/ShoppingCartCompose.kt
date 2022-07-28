@@ -123,7 +123,7 @@ fun ShoppingCartScreen(
         Scaffold(
             topBar = {
                 TopAppBarBack(
-                    title = R.string.shopping_cart_title,
+                    titleRes = R.string.shopping_cart_title,
                     onBack = onClickBack,
                     actionIcon = if (state.eCommerceAvailable) R.drawable.ic_search else null,
                     actionContentDescription = R.string.search,
@@ -165,18 +165,7 @@ fun ShoppingCartScreen(
             }
         }
 
-        dialogState?.apply {
-            ItmDialog(
-                onDismissRequest = onDismissRequest,
-                title = title,
-                message = message,
-                iconRes = iconRes,
-                primaryActionLabel = primaryActionLabel,
-                primaryAction = primaryAction,
-                secondaryActionLabel = secondaryActionLabel,
-                secondaryAction = secondaryAction,
-            )
-        }
+        dialogState?.let { ItmDialog(error = it) }
     }
 }
 
@@ -332,7 +321,7 @@ internal fun CategoryHeader(
         )
         onClickGoToShelf?.let {
             SecondaryButton(
-                label = R.string.go_to_rayon,
+                labelRes = R.string.go_to_rayon,
                 onClick = it
             )
         }
@@ -371,6 +360,7 @@ internal fun SubstitutionView(
         )
 
         TextContentSB(
+            labelRes =
             if (acceptCartSubstitution) R.string.shopping_cart_list_accepts_substitution
             else R.string.shopping_cart_list_refuses_substitution,
             modifier = Modifier
@@ -379,7 +369,7 @@ internal fun SubstitutionView(
         )
 
         SecondaryButton(
-            label = R.string.shopping_cart_list_update_substitution,
+            labelRes = R.string.shopping_cart_list_update_substitution,
             onClick = onClickChangeSubstitution
         )
     }
@@ -424,7 +414,7 @@ internal fun UnavailableItems(
         }
 
         TextContentSR(
-            label = pluralStringResource(
+            labelString = pluralStringResource(
                 R.plurals.shopping_cart_unavailable_products_message, items.size
             ),
             color = ItmColors.grey600,
@@ -456,7 +446,7 @@ internal fun UnavailableItems(
 
             if (items.size > 1) {
                 SecondaryButton(
-                    label = R.string.shopping_cart_unavailable_product_delete_all_cta,
+                    labelRes = R.string.shopping_cart_unavailable_product_delete_all_cta,
                     onClick = onClickDeleteAllUnavailableItems,
                     modifier = Modifier
                         .align(Alignment.End)
@@ -495,7 +485,7 @@ internal fun CollapsedUnavailableItems(
 
         if (countRemaining > 0) {
             TextContentLR(
-                label = "+$countRemaining",
+                labelString = "+$countRemaining",
                 color = ItmColors.grey400,
                 modifier = Modifier.padding(8.dp)
             )
@@ -517,14 +507,14 @@ fun ExceededItemsDialog(
 ) {
     DialogProductList(
         onDismissRequest = dismiss,
-        title = quantityStringResource(
+        titleString = quantityStringResource(
             R.plurals.exceededitems_products_count,
             exceededItems.size,
             exceededItems.size
         ),
-        message = quantityStringResource(R.plurals.exceededitems_message, exceededItems.size),
+        messageString = quantityStringResource(R.plurals.exceededitems_message, exceededItems.size),
         products = exceededItems,
-        primaryActionLabel = R.string.understood
+        primaryActionLabelRes = R.string.understood
     )
 }
 
@@ -536,18 +526,18 @@ fun UnavailableServicePromoItemsDialog(
 ) {
     DialogProductList(
         onDismissRequest = cancel,
-        title = R.string.shopping_cart_unavailable_service_promo_title,
-        message = quantityStringResource(
+        titleRes = R.string.shopping_cart_unavailable_service_promo_title,
+        messageString = quantityStringResource(
             R.plurals.shopping_cart_unavailable_service_promo_message,
             products.size
         ),
         products = products,
-        primaryActionLabel = quantityStringResource(
+        primaryActionLabelString = quantityStringResource(
             R.plurals.shopping_cart_unavailable_service_promo_cta,
             products.size
         ),
         primaryAction = primaryAction,
-        secondaryActionLabel = R.string.shopping_cart_unavailable_service_promo_cancel,
+        secondaryActionLabelRes = R.string.shopping_cart_unavailable_service_promo_cancel,
         secondaryAction = cancel
     )
 }
@@ -559,9 +549,9 @@ fun StockChangedDialog(
 ) {
     DialogProductList(
         onDismissRequest = dismiss,
-        title = quantityStringResource(R.plurals.stock_changed_dialog_title, products.size),
-        message = quantityStringResource(R.plurals.stock_changed_dialog_message, products.size),
+        titleString = quantityStringResource(R.plurals.stock_changed_dialog_title, products.size),
+        messageString = quantityStringResource(R.plurals.stock_changed_dialog_message, products.size),
         products = products,
-        primaryActionLabel = R.string.stock_changed_dialog_button
+        primaryActionLabelRes = R.string.stock_changed_dialog_button
     )
 }

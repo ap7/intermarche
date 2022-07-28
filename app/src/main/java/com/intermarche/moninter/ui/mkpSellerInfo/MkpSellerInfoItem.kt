@@ -166,7 +166,7 @@ fun MkpSellerInfoItem(
                     mkpSellerInfo.evaluationsCount?.let {
                         if (it > 1) {
                             SecondaryButton(
-                                label = stringResource(
+                                labelString = stringResource(
                                     R.string.see_all_review_mkp_seller,
                                     it.toString()
                                 ),

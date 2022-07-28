@@ -8,6 +8,7 @@ import androidx.annotation.StringRes
 import androidx.compose.material.LocalTextStyle
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -105,39 +106,42 @@ fun AutoSizeText(
  * @param formatArgs the format arguments
  * @return the string data associated with the resource
  */
+@ReadOnlyComposable
 @Composable
-fun annotatedStringResource(@StringRes id: Int, vararg formatArgs: Any): AnnotatedString {
+fun htmlStringResource(@StringRes id: Int, vararg formatArgs: Any): AnnotatedString {
     val text = stringResource(id, *formatArgs)
-    val spanned = remember(text) {
-        HtmlCompat.fromHtml(text, HtmlCompat.FROM_HTML_MODE_LEGACY)
-    }
-    return remember(spanned) {
-        buildAnnotatedString {
-            append(spanned.toString())
-            spanned.getSpans(0, spanned.length, Any::class.java).forEach { span ->
-                val start = spanned.getSpanStart(span)
-                val end = spanned.getSpanEnd(span)
-                when (span) {
-                    is StyleSpan -> when (span.style) {
-                        Typeface.BOLD ->
-                            addStyle(SpanStyle(fontWeight = FontWeight.Bold), start, end)
-                        Typeface.ITALIC ->
-                            addStyle(SpanStyle(fontStyle = FontStyle.Italic), start, end)
-                        Typeface.BOLD_ITALIC ->
-                            addStyle(
-                                SpanStyle(
-                                    fontWeight = FontWeight.Bold,
-                                    fontStyle = FontStyle.Italic,
-                                ),
-                                start,
-                                end,
-                            )
-                    }
-                    is UnderlineSpan ->
-                        addStyle(SpanStyle(textDecoration = TextDecoration.Underline), start, end)
-                    is ForegroundColorSpan ->
-                        addStyle(SpanStyle(color = Color(span.foregroundColor)), start, end)
+    return htmlString(htmlString = text)
+}
+
+@ReadOnlyComposable
+@Composable
+fun htmlString(htmlString: String): AnnotatedString {
+    val spanned = HtmlCompat.fromHtml(htmlString, HtmlCompat.FROM_HTML_MODE_LEGACY)
+    return buildAnnotatedString {
+        append(spanned.toString())
+        spanned.getSpans(0, spanned.length, Any::class.java).forEach { span ->
+            val start = spanned.getSpanStart(span)
+            val end = spanned.getSpanEnd(span)
+            when (span) {
+                is StyleSpan -> when (span.style) {
+                    Typeface.BOLD ->
+                        addStyle(SpanStyle(fontWeight = FontWeight.Bold), start, end)
+                    Typeface.ITALIC ->
+                        addStyle(SpanStyle(fontStyle = FontStyle.Italic), start, end)
+                    Typeface.BOLD_ITALIC ->
+                        addStyle(
+                            SpanStyle(
+                                fontWeight = FontWeight.Bold,
+                                fontStyle = FontStyle.Italic,
+                            ),
+                            start,
+                            end,
+                        )
                 }
+                is UnderlineSpan ->
+                    addStyle(SpanStyle(textDecoration = TextDecoration.Underline), start, end)
+                is ForegroundColorSpan ->
+                    addStyle(SpanStyle(color = Color(span.foregroundColor)), start, end)
             }
         }
     }

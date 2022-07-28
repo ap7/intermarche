@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.designsystem.organisms
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.RowScope
@@ -18,6 +19,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -28,15 +30,19 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLR
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 import com.intermarche.moninter.ui.designsystem.utils.toNullableString
 
 @Composable
 fun TopAppBarBack(
     onBack: () -> Unit,
-    title: Any,
+    titleString: String? = null,
+    @StringRes titleRes: Int? = null,
+    titleAnnotatedString: AnnotatedString? = null,
+    titleResData: LabelHolder? = null,
     actionIcon: Int? = null,
-    actionContentDescription: Any? = null,
+    actionContentDescription: Int? = null,
     onClickAction: (() -> Unit)? = null
 ) {
     TopAppBarBack(
@@ -44,14 +50,19 @@ fun TopAppBarBack(
         actions = if (actionIcon != null && onClickAction != null) { ->
             Icon(
                 painter = painterResource(actionIcon),
-                contentDescription = toNullableString(actionContentDescription),
+                contentDescription = toNullableString(labelRes = actionContentDescription),
                 modifier = Modifier
                     .clickable(onClick = onClickAction)
                     .fillMaxHeight()
                     .padding(horizontal = 12.dp)
             )
         } else { -> },
-        content = { Text(toAnnotatedString(title), overflow = TextOverflow.Ellipsis) }
+        content = {
+            Text(
+                toAnnotatedString(titleString, titleRes, titleAnnotatedString, titleResData),
+                overflow = TextOverflow.Ellipsis
+            )
+        }
     )
 }
 
@@ -82,7 +93,7 @@ fun TopAppBarSearch(
     onBack: () -> Unit,
     value: String,
     onValueChange: (String) -> Unit,
-    hint: Any? = null,
+    hint: Int? = null,
     focusRequester: FocusRequester? = null,
     isLoading: Boolean = false
 ) {
@@ -125,7 +136,7 @@ fun TopAppBarSearch(
                 modifier = focusRequester?.let { Modifier.focusRequester(it) } ?: Modifier
             )
             if (value.isEmpty() && hint != null) {
-                TextContentLR(hint, color = ItmColors.grey600)
+                TextContentLR(labelRes = hint, color = ItmColors.grey600)
             }
         }
     }

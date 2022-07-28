@@ -74,7 +74,7 @@ class SmartConsoOptinActivity : BaseSmartConsoActivity(R.layout.smart_conso_opti
                 Observer { throwable ->
                     throwable?.let {
                         displaySnackbar(
-                            message = it.toCommonErrorString(
+                            messageString = it.toCommonErrorString(
                                 resources,
                                 true,
                                 showServiceMessage = true

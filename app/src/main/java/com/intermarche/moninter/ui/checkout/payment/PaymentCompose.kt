@@ -25,6 +25,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.molecules.ItmDialog
 import com.intermarche.moninter.ui.designsystem.molecules.ItmDialogCustomContent
+import com.intermarche.moninter.ui.designsystem.utils.toNullableAnnotatedString
 import com.intermarche.moninter.ui.shared.entities.DialogUIState
 import com.intermarche.moninter.ui.widget.CartFooterViewModel
 
@@ -60,7 +61,6 @@ fun PaymentFallbackDialog(
         ItmDialogCustomContent(
             onDismissRequest = onDismissRequest,
             iconRes = R.drawable.img_warning_connect,
-            primaryActionLabel = null,
             primaryAction = null,
             content = {
                 Column(
@@ -71,25 +71,37 @@ fun PaymentFallbackDialog(
                         .padding(horizontal = 24.dp)
                 ) {
                     TextTitle2(
-                        R.string.payment_online_error_fallback_title,
+                        labelRes = R.string.payment_online_error_fallback_title,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.padding(top = 16.dp)
                     )
                     TextContentMR(
-                        error.message,
+                        labelString = error.messageString,
+                        labelRes = error.messageRes,
+                        labelAnnotatedString = error.messageAnnotatedString,
+                        labelResData = error.messageResData,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.padding(top = 16.dp)
                     )
                     PrimaryButton(
-                        label = primaryLabel,
+                        labelString = primaryActionLabelString,
+                        labelRes = primaryActionLabelRes,
+                        labelAnnotatedString = primaryActionLabelAnnotatedString,
+                        labelResData = primaryActionLabelResData,
                         onClick = primaryAction,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = 24.dp)
                     )
+                    val secondaryLabel = toNullableAnnotatedString(
+                        secondaryActionLabelString,
+                        secondaryActionLabelRes,
+                        secondaryActionLabelAnnotatedString,
+                        secondaryActionLabelResData
+                    )
                     if (secondaryLabel != null && secondaryAction != null) {
                         SecondaryButton(
-                            label = secondaryLabel,
+                            labelAnnotatedString = secondaryLabel,
                             onClick = secondaryAction,
                             modifier = Modifier
                                 .fillMaxWidth()

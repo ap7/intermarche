@@ -30,7 +30,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.onFocusEvent
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
@@ -54,6 +53,7 @@ import com.intermarche.moninter.ui.designsystem.molecules.SnackBarComposeDataHol
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarSearch
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
@@ -114,7 +114,7 @@ fun EditShippingAddressCompose(
             scaffoldState = scaffoldState,
             topBar = {
                 TopAppBarBack(
-                    title = stringResource(R.string.productsfilters_title),
+                    titleRes = R.string.productsfilters_title,
                     onBack = onClickBack
                 )
             },
@@ -129,11 +129,11 @@ fun EditShippingAddressCompose(
                 ItmOutlinedTextField(
                     value = label,
                     onValueChange = onChangeLabel,
-                    label = R.string.account_address_edit_label,
+                    labelRes = R.string.account_address_edit_label,
                     modifier = Modifier.fillMaxWidth(),
                     maxChars = labelMaxLength,
                     isError = labelError,
-                    errorMessage = R.string.signup_error_field_required,
+                    errorMessageRes = R.string.signup_error_field_required,
                     imeAction = ImeAction.Next
                 )
 
@@ -141,15 +141,15 @@ fun EditShippingAddressCompose(
                     value = address,
                     onValueChange = { onClickAddressInput() },
                     onClick = onClickAddressInput,
-                    label = R.string.account_address_edit_full_address,
+                    labelRes = R.string.account_address_edit_full_address,
                     isError = addressMainErrorMessage != null,
-                    errorMessage = addressMainErrorMessage,
+                    errorMessageRes = addressMainErrorMessage,
                     modifier = Modifier.fillMaxWidth(),
                     imeAction = ImeAction.Next
                 )
 
                 AutoCompleteOutlinedTextField(
-                    label = R.string.account_address_edit_supplement,
+                    labelRes = R.string.account_address_edit_supplement,
                     suggestions = supplements,
                     value = supplement ?: "",
                     onValueChange = onSelectSupplement,
@@ -161,7 +161,7 @@ fun EditShippingAddressCompose(
                     value = country,
                     enabled = false,
                     onValueChange = {},
-                    label = R.string.account_address_edit_country,
+                    labelRes = R.string.account_address_edit_country,
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -169,18 +169,18 @@ fun EditShippingAddressCompose(
                     Row(horizontalArrangement = spacedBy(24.dp)) {
                         ItmRadioButton(
                             isSelected = isFlat == true,
-                            label = R.string.account_address_edit_flat,
+                            labelRes = R.string.account_address_edit_flat,
                             onSelected = { onSelectIsFlat(true) }
                         )
                         ItmRadioButton(
                             isSelected = isFlat == false,
-                            label = R.string.account_address_edit_house,
+                            labelRes = R.string.account_address_edit_house,
                             onSelected = { onSelectIsFlat(false) }
                         )
                     }
                     if (isFlatError) {
                         TextContentSR(
-                            R.string.signup_error_field_required,
+                            labelRes = R.string.signup_error_field_required,
                             color = ItmColors.red600
                         )
                     }
@@ -203,9 +203,9 @@ fun EditShippingAddressCompose(
                 ItmOutlinedTextField(
                     value = comment ?: "",
                     onValueChange = onChangeComment,
-                    label = R.string.account_address_edit_comment_legacy,
+                    labelRes = R.string.account_address_edit_comment_legacy,
                     maxChars = commentMaxLength,
-                    helpText = R.string.optional,
+                    helpTextRes = R.string.optional,
                     imeAction = ImeAction.Done,
                     singleLine = true,
                     modifier = Modifier
@@ -224,7 +224,7 @@ fun EditShippingAddressCompose(
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         TextContentLR(
-                            label = R.string.account_address_edit_favorite,
+                            labelRes = R.string.account_address_edit_favorite,
                             modifier = Modifier.weight(1f)
                         )
                         ItmSwitch(
@@ -235,7 +235,7 @@ fun EditShippingAddressCompose(
                 }
 
                 PrimaryButton(
-                    label = R.string.validate,
+                    labelRes = R.string.validate,
                     onClick = onValidate,
                     modifier = Modifier.fillMaxWidth(),
                     isLoading = isLoading
@@ -243,7 +243,7 @@ fun EditShippingAddressCompose(
 
                 if (id != null && !isActiveAddress) {
                     SecondaryButton(
-                        label = R.string.delete,
+                        labelRes = R.string.delete,
                         onClick = onDelete,
                         modifier = Modifier.fillMaxWidth()
                     )
@@ -257,7 +257,7 @@ fun EditShippingAddressCompose(
 @Composable
 fun SearchScreen(
     input: String,
-    suggestions: List<Pair<AddressAutoComplete, Any>>,
+    suggestions: List<Pair<AddressAutoComplete, LabelHolder>>,
     isLoading: Boolean,
     showAddressNotFoundPopup: Boolean,
     errorAutocompleteState: EditShippingAddressUiState.ErrorAutocompleteUiState?,
@@ -318,7 +318,7 @@ fun SearchScreen(
                         )
                     }
                     TextContentSR(
-                        label = label,
+                        labelResData = label,
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable { onSelectSuggestion(suggestion) }
@@ -347,38 +347,38 @@ fun AutocompleteErrorScreen(
         ItmOutlinedTextField(
             value = state.addressLine,
             onValueChange = onChangeAutocompleteErrorMainAddress,
-            label = R.string.account_address_edit_main,
+            labelRes = R.string.account_address_edit_main,
             imeAction = ImeAction.Next,
             singleLine = true,
             isError = state.errorAddressLine,
-            errorMessage = R.string.signup_error_field_required,
+            errorMessageRes = R.string.signup_error_field_required,
             modifier = Modifier.fillMaxWidth()
         )
 
         ItmOutlinedTextField(
             value = state.postalCode,
             onValueChange = onChangeAutocompleteErrorZipcode,
-            label = R.string.account_address_edit_zipcode,
+            labelRes = R.string.account_address_edit_zipcode,
             imeAction = ImeAction.Next,
             singleLine = true,
             isError = state.errorPostalCode,
-            errorMessage = R.string.signup_error_field_required,
+            errorMessageRes = R.string.signup_error_field_required,
             modifier = Modifier.fillMaxWidth()
         )
 
         ItmOutlinedTextField(
             value = state.city,
             onValueChange = onChangeAutocompleteErrorCity,
-            label = R.string.account_address_edit_city,
+            labelRes = R.string.account_address_edit_city,
             imeAction = ImeAction.Done,
             singleLine = true,
             isError = state.errorCity,
-            errorMessage = R.string.signup_error_field_required,
+            errorMessageRes = R.string.signup_error_field_required,
             modifier = Modifier.fillMaxWidth()
         )
 
         PrimaryButton(
-            label = R.string.validate,
+            labelRes = R.string.validate,
             modifier = Modifier.fillMaxWidth(),
             onClick = onClickValidate
         )
@@ -389,7 +389,7 @@ fun AutocompleteErrorScreen(
 @Composable
 private fun FlatFields(
     hasElevator: Boolean,
-    floorOptions: List<Pair<Floor?, Int>>,
+    floorOptions: List<Pair<Floor?, LabelHolder>>,
     floorSelectedOption: Floor?,
     floorError: Boolean,
     digiCode: String?,
@@ -406,7 +406,7 @@ private fun FlatFields(
             .fillMaxWidth()
     ) {
         TextContentLR(
-            label = R.string.account_address_edit_elevator,
+            labelRes = R.string.account_address_edit_elevator,
             modifier = Modifier.weight(1f)
         )
         ItmSwitch(checked = hasElevator, onCheckedChange = onSelectHasElevator)
@@ -424,14 +424,14 @@ private fun FlatFields(
             onSelectOption = onSelectFloorOption,
             modifier = Modifier.weight(1f),
             isError = floorError,
-            errorMessage = R.string.signup_error_field_required
+            errorMessageRes = R.string.signup_error_field_required
         )
 
         ItmOutlinedTextField(
             value = digiCode ?: "",
             onValueChange = onChangeDigiCode,
-            label = R.string.account_address_edit_digicode,
-            helpText = R.string.optional,
+            labelRes = R.string.account_address_edit_digicode,
+            helpTextRes = R.string.optional,
             imeAction = ImeAction.Done,
             singleLine = true,
             modifier = Modifier
@@ -452,10 +452,10 @@ fun AddressNotFoundPopup(
 ) {
     ItmDialogCustomContent(
         onDismissRequest = onClickDismissPopup,
-        title = R.string.account_address_edit_address_not_found_title,
-        primaryActionLabel = R.string.account_address_edit_address_not_found_cta,
+        titleRes = R.string.account_address_edit_address_not_found_title,
+        primaryActionLabelRes = R.string.account_address_edit_address_not_found_cta,
         primaryAction = onClickEditAddress ?: onClickDismissPopup,
-        secondaryActionLabel = R.string.cancel,
+        secondaryActionLabelRes = R.string.cancel,
         secondaryAction = if (onClickEditAddress != null) onClickDismissPopup else null,
         horizontalPadding = 24.dp
     ) {
@@ -464,7 +464,7 @@ fun AddressNotFoundPopup(
             modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp)
         ) {
             TextContentMR(
-                R.string.account_address_edit_address_not_found_desc,
+                labelRes = R.string.account_address_edit_address_not_found_desc,
                 color = ItmColors.grey900
             )
             Surface(
@@ -485,13 +485,13 @@ fun AddressNotFoundPopup(
                             tint = ItmColors.green500,
                         )
                         TextContentMB(
-                            R.string.account_address_edit_address_not_found_advice,
+                            labelRes = R.string.account_address_edit_address_not_found_advice,
                             color = ItmColors.green500
                         )
                     }
 
                     TextContentMR(
-                        label = R.string.account_address_edit_address_not_found_neighbor,
+                        labelRes = R.string.account_address_edit_address_not_found_neighbor,
                         color = ItmColors.green500
                     )
                 }

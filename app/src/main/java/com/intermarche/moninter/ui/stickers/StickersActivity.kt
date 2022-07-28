@@ -158,7 +158,7 @@ class StickersActivity : NavigableActivity(
                         RESULT_OK,
                         RESULT_CANCELED -> {
                             viewModel.refreshBalances()
-                            displaySnackbar(message)
+                            displaySnackbar(messageString = message)
                         }
                         else -> {
                         }

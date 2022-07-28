@@ -112,10 +112,10 @@ fun CommunityBabyScreen(
                     onValueChange = {
                         listenerAction.invoke(CommunityBabyAction.UpdateBabyName(it))
                     },
-                    label = R.string.community_baby_baby_hint,
+                    labelRes = R.string.community_baby_baby_hint,
                     modifier = Modifier.fillMaxWidth(),
                     isError = uiState.nameError,
-                    errorMessage = R.string.community_baby_error,
+                    errorMessageRes = R.string.community_baby_error,
                     imeAction = ImeAction.Done
                 )
                 if (uiState.ongoingPregnancy) {
@@ -132,10 +132,10 @@ fun CommunityBabyScreen(
                     ItmOutlinedTextField(
                         value = uiState.babyBirthDate,
                         onValueChange = {},
-                        label = hint,
+                        labelRes = hint,
                         modifier = Modifier.fillMaxWidth(),
                         isError = uiState.dateErrorMessage != null,
-                        errorMessage = uiState.dateErrorMessage
+                        errorMessageRes = uiState.dateErrorMessage
                             ?: R.string.community_family_child_error,
                     )
                     Spacer(
@@ -149,7 +149,8 @@ fun CommunityBabyScreen(
                 }
                 Spacer(modifier = Modifier.height(44.dp))
                 PrimaryButton(
-                    label = stringResource(id = R.string.community_family_attachment_valid_cta), {
+                    labelRes = R.string.community_family_attachment_valid_cta,
+                    onClick = {
                         listenerAction.invoke(CommunityBabyAction.ValidBaby)
                     },
                     modifier = Modifier.fillMaxWidth()

@@ -90,7 +90,11 @@ class AccountInfoActivity : NavigableActivity(R.layout.account_info_activity, Ty
                 } else {
                     it.toCommonErrorString(resources)
                 }
-                displaySnackbar(message, Snackbar.LENGTH_LONG, view = contentView)
+                displaySnackbar(
+                    messageString = message,
+                    duration = Snackbar.LENGTH_LONG,
+                    view = contentView
+                )
             })
     }
 
@@ -98,7 +102,7 @@ class AccountInfoActivity : NavigableActivity(R.layout.account_info_activity, Ty
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             when (result.resultCode) {
                 RESULT_OK -> displaySnackbar(
-                    message = R.string.account_profile_update_success,
+                    messageRes = R.string.account_profile_update_success,
                     duration = Snackbar.LENGTH_LONG,
                     view = contentView
                 )

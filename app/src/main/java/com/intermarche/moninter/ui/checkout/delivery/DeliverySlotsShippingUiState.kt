@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.checkout.delivery
 import com.intermarche.moninter.domain.account.AddressAutoComplete
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 
 data class DeliverySlotsShippingUiState(
     val type: Type = Type.LOADING,
@@ -11,7 +12,7 @@ data class DeliverySlotsShippingUiState(
     val invalidAddress: UserAddress? = null,
     val isValid: Boolean = false,
     val address: String = "",
-    val suggestions: List<Pair<AddressAutoComplete, Any>>? = null,
+    val suggestions: List<Pair<AddressAutoComplete, LabelHolder>>? = null,
     val isSuggestionsExpanded: Boolean = false,
     val showAddressNotFoundPopup: Boolean = false,
     val selectedAddress: AddressAutoComplete? = null,

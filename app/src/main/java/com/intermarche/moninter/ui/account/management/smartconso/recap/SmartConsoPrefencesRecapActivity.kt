@@ -166,7 +166,7 @@ class SmartConsoPrefencesRecapActivity :
         viewModel.preferencesDeletedComplete.observe(
             this,
             Observer {
-                displaySnackbar(getString(string.smart_conso_delete_ok))
+                displaySnackbar(messageRes = string.smart_conso_delete_ok)
             }
         )
         viewModel.preferencesDeletedFailed.observe(
@@ -200,12 +200,12 @@ class SmartConsoPrefencesRecapActivity :
                     ?: false
                 optinSwitchCompat.isChecked = !currentCheck
                 this.displaySnackbar(
-                    it.toCommonErrorString(
+                    messageString = it.toCommonErrorString(
                         resources = resources,
                         isWriteOperation = true,
                         showServiceMessage = true
                     ),
-                    actionLabel = R.string.retry,
+                    actionLabelRes = R.string.retry,
                     action = {
                         optinSwitchCompat.isChecked = currentCheck
                         updateOptin(currentCheck)

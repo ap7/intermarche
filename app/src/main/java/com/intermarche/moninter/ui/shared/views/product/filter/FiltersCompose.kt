@@ -65,7 +65,7 @@ fun FiltersView(
         Scaffold(
             topBar = {
                 TopAppBarBack(
-                    title = stringResource(R.string.productsfilters_title),
+                    titleRes = R.string.productsfilters_title,
                     onBack = { actions(FiltersViewModel.Action.Back) }
                 )
             },
@@ -82,12 +82,12 @@ fun FiltersView(
                             .padding(16.dp)
                     ) {
                         SecondaryButton(
-                            label = stringResource(R.string.productsfilters_footer_clear),
+                            labelRes = R.string.productsfilters_footer_clear,
                             onClick = { actions(FiltersViewModel.Action.ClearFilters) },
                             enabled = state.hasSelectedFilter
                         )
                         PrimaryButton(
-                            label = quantityStringResourceWithZero(
+                            labelString = quantityStringResourceWithZero(
                                 id = R.plurals.productsfilters_footer_ok,
                                 quantity = if (state is FiltersViewModel.State.Ready) state.productCount else 2,
                                 zeroId = R.string.productsfilters_footer_ok_zero,
@@ -140,8 +140,8 @@ fun FiltersView(
                     is FiltersViewModel.State.Init, is FiltersViewModel.State.Loading -> Loader()
                     is FiltersViewModel.State.Error -> EmptyState(
                         imageRef = R.drawable.img_warning_connect,
-                        title = R.string.error_no_network_title,
-                        primaryActionLabel = R.string.retry,
+                        titleRes = R.string.error_no_network_title,
+                        primaryActionLabelRes = R.string.retry,
                         primaryAction = { actions(FiltersViewModel.Action.Retry) }
                     )
                     else -> {
@@ -188,7 +188,7 @@ fun SwitchFilter(
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 TextButtonS(
-                    label = filterInfoViewModel.ctaTitle,
+                    labelRes = filterInfoViewModel.ctaTitle,
                     textColor = ItmColors.shadeBlack55,
                     contentPadding = PaddingValues(4.dp),
                     onClick = {
@@ -217,7 +217,7 @@ fun SwitchFilter(
 @Composable
 fun FilterSwitchLabelText(label: String, modifier: Modifier, color: Color) {
     SubtitleB(
-        label = label,
+        labelString = label,
         color = color,
         modifier = modifier
     )

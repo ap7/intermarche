@@ -451,9 +451,9 @@ class StoreLocatorActivity :
                     }
                 } ?: kotlin.run {
                     displaySnackbar(
-                        R.string.error_unexpected,
-                        R.string.search_snackbar_cta_ok,
-                        Snackbar.LENGTH_INDEFINITE
+                        messageRes = R.string.error_unexpected,
+                        actionLabelRes = R.string.search_snackbar_cta_ok,
+                        duration = Snackbar.LENGTH_INDEFINITE
                     ) { snackbar -> snackbar.dismiss() }
                 }
             }, {
@@ -481,9 +481,9 @@ class StoreLocatorActivity :
             Timber.e(error, "error happened during communication with server ")
             val message = error.toCommonErrorString(resources)
             displaySnackbar(
-                message,
-                R.string.search_snackbar_cta_ok,
-                Snackbar.LENGTH_INDEFINITE
+                messageString = message,
+                actionLabelRes = R.string.search_snackbar_cta_ok,
+                duration = Snackbar.LENGTH_INDEFINITE
             ) { snackbar -> snackbar.dismiss() }
         }, {
             Timber.e(it)

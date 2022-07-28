@@ -29,8 +29,9 @@ class SubstitutionUseCase(
         toUpdate.forEach { (product, substitutable) ->
             internalUpdateSubstitution(product, substitutable)
         }
-
-        syncer.forceSyncNow(false).await()
+        kotlin.runCatching {
+            syncer.forceSyncNow(false).ignoreElement().onErrorComplete().await()
+        }
     }
 
     private suspend fun internalUpdateCartSubstitution(substitutable: Boolean) {

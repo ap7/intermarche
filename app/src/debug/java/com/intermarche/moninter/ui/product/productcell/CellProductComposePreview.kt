@@ -39,7 +39,7 @@ val cellProductFixtureEmpty = CellProductUiState(
     isMarketPlace = false,
     hasAlternatives = false,
     quantityLabel = "",
-    isUserConnected = false,
+    shoppingListAllowed = false,
     quantity = 0,
     price = null,
     customOffer = false,
@@ -52,7 +52,7 @@ val cellProductFixtureEmpty = CellProductUiState(
 
 fun CellProductUiState.fixtureBasic() = copy(
     imageUrl = "https://driveimg1.intermarche.com/fr/Content/images/boitmal/produit/zoom/4012579E5B6D43A5471FDD156DA15200.jpg", // PlaceHolder 256x256
-    isUserConnected = true,
+    shoppingListAllowed = true,
     isAvailable = true
 )
 

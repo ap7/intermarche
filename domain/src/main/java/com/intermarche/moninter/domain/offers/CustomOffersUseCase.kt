@@ -4,10 +4,8 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
-import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import kotlinx.coroutines.rx2.await
-import timber.log.Timber
 
 class CustomOffersUseCase(
     private val repo: CustomOffersRepository,
@@ -36,27 +34,28 @@ class CustomOffersUseCase(
         return userProfile.getAuthProfile()?.accountId
     }
 
-    suspend fun isOnlineStore(): Boolean {
-        return try {
-            storesManager.getStoreOrError().await().eCommerceIsAvailable()
-        } catch (exception: StoreStatusException) {
-            Timber.e(exception)
-            false
-        }
-    }
+    suspend fun isOnlineStore(): Boolean = storesManager.getStoreOrError().map {
+        it.eCommerceIsAvailable()
+    }.onErrorReturnItem(false).await()
 
     suspend fun getCustomOfferProducts(offerId: String): Result<List<Product>> {
-        return try {
-            val scores = scoreLevelsRepository.getScoreLevels().await() ?: emptyList()
+        val data = kotlin.runCatching {
+            val scores =
+                scoreLevelsRepository.getScoreLevels().onErrorReturnItem(emptyList()).await()
+                    ?: emptyList()
+            val store = storesManager.getStoreOrError().await()
+            scores to store
+        }
+        return data.fold(onSuccess = {
             repo.getCustomOfferProducts(
                 getAccountID() ?: "",
                 offerId,
-                storesManager.getStoreOrError().await().id,
-                scores
+                it.second.id,
+                it.first
             )
-        } catch (exception: StoreStatusException) {
-            Result.failure(exception)
-        }
+        }, onFailure = {
+            Result.failure(it)
+        })
     }
 
     suspend fun handleFavoriteOffer(offer: CustomOffer): Result<Unit> {

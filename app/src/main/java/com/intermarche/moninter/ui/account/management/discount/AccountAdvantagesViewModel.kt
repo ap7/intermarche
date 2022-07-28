@@ -70,12 +70,15 @@ class AccountAdvantagesViewModel(
     private val _loyaltyState = MutableStateFlow<State<LoyaltyInfosUIData>>(loading())
     val loyaltyState: StateFlow<State<LoyaltyInfosUIData>> = _loyaltyState
 
-    val loyaltyStatus = MutableLiveData<LoyaltyStatus>()
+    private val _loyaltyStatus = MutableStateFlow<LoyaltyStatus>(LoyaltyStatus.None)
+    val loyaltyStatus: StateFlow<LoyaltyStatus> = _loyaltyStatus
 
     val visitsInfosData = MutableLiveData(VisitDiscountUIData())
     val voucherInfosData = MutableLiveData(VoucherInfosUIData())
 
-    val listAdvantagesTiles = MutableLiveData(listOf<AdvantageTileTypeUI>())
+    private val _listAdvantagesTiles = MutableStateFlow<List<AdvantageTileTypeUI>>(emptyList())
+    val listAdvantagesTiles: StateFlow<List<AdvantageTileTypeUI>> = _listAdvantagesTiles
+
     private val tilesDataHolder = AdvantageTiles()
 
     fun prepareAccountAdvantagesInfos() {
@@ -84,50 +87,53 @@ class AccountAdvantagesViewModel(
         getDiscountCodes()
     }
 
+    /**
+     * Each card has a mandatory Feature Flipping condition
+     * and sometimes another one that depends on the fidelity status of the user
+     */
     @Suppress("ComplexMethod")
     private fun updateTiles() {
-        val listTiles = arrayListOf<AdvantageTileTypeUI>()
-        if (FeatureFlippingConfig.isCardMesOffresPersonnaliseesEnabled() &&
-            loyaltyStatus.value is LoyaltyStatus.Card
-        ) {
-            listTiles.add(AdvantageTileTypeUI.CustomOffers(tilesDataHolder.customOffers))
+        viewModelScope.launch(backgroundDispatcher) {
+            val listTiles = arrayListOf<AdvantageTileTypeUI>()
+            if (loyaltyStatus.value is LoyaltyStatus.Card) {
+                if (FeatureFlippingConfig.isCardMesOffresPersonnaliseesEnabled()) {
+                    listTiles.add(AdvantageTileTypeUI.CustomOffers(tilesDataHolder.customOffers))
+                }
+                if (FeatureFlippingConfig.isMatEnVacancesEnabled() &&
+                    loyaltyStatus.value is LoyaltyStatus.Card
+                ) {
+                    listTiles.add(AdvantageTileTypeUI.CustomOffersPlaceholder(tilesDataHolder.customOffers))
+                }
+                if (FeatureFlippingConfig.isCardVignettesEnabled()) {
+                    listTiles.add(AdvantageTileTypeUI.Stickers(tilesDataHolder.stickers))
+                }
+            }
+            if (loyaltyStatus.value != LoyaltyStatus.None &&
+                loyaltyStatus.value != LoyaltyStatus.Pro
+            ) {
+                if (FeatureFlippingConfig.isCardCommunautesEnabled()) {
+                    listTiles.add(AdvantageTileTypeUI.Communities)
+                }
+                if (FeatureFlippingConfig.isCardAvantagesPetitsBudgetsEnabled()) {
+                    listTiles.add(AdvantageTileTypeUI.CommunityBudget)
+                }
+            }
+            if (FeatureFlippingConfig.isCardBaEnabled()) {
+                listTiles.add(AdvantageTileTypeUI.Vouchers(tilesDataHolder.vouchers))
+            }
+            if (FeatureFlippingConfig.isCardCodeDeReductionEnabled()) {
+                listTiles.add(AdvantageTileTypeUI.DiscountCode(tilesDataHolder.discountCode))
+            }
+            _listAdvantagesTiles.emit(listTiles.toList())
         }
-        if (FeatureFlippingConfig.isMatEnVacancesEnabled() &&
-            loyaltyStatus.value is LoyaltyStatus.Card
-        ) {
-            listTiles.add(AdvantageTileTypeUI.CustomOffersPlaceholder(tilesDataHolder.customOffers))
-        }
-        if (FeatureFlippingConfig.isCardVignettesEnabled() &&
-            loyaltyStatus.value is LoyaltyStatus.Card
-        ) {
-            listTiles.add(AdvantageTileTypeUI.Stickers(tilesDataHolder.stickers))
-        }
-        if (FeatureFlippingConfig.isCardCommunautesEnabled() &&
-            loyaltyStatus.value != null &&
-            loyaltyStatus.value != LoyaltyStatus.Pro
-        ) {
-            listTiles.add(AdvantageTileTypeUI.Communities)
-        }
-        if (FeatureFlippingConfig.isCardAvantagesPetitsBudgetsEnabled() &&
-            loyaltyStatus.value != null &&
-            loyaltyStatus.value != LoyaltyStatus.Pro
-        ) {
-            listTiles.add(AdvantageTileTypeUI.CommunityBudget)
-        }
-        if (FeatureFlippingConfig.isCardBaEnabled()) {
-            listTiles.add(AdvantageTileTypeUI.Vouchers(tilesDataHolder.vouchers))
-        }
-        if (FeatureFlippingConfig.isCardCodeDeReductionEnabled()) {
-            listTiles.add(AdvantageTileTypeUI.DiscountCode(tilesDataHolder.discountCode))
-        }
-        listAdvantagesTiles.postValue(listTiles.toList())
     }
 
     private fun getLoyaltyStatus() {
         viewModelScope.launch(backgroundDispatcher) {
             kotlin.runCatching {
                 val status = useCase.getLoyaltyStatus(true).await()
-                loyaltyStatus.postValue(status)
+                _loyaltyStatus.emit(status)
+                updateTiles()
                 updateOptionsMenu.postValue(true)
                 if (status is LoyaltyStatus.Card) {
                     getLoyaltyRelatedInfos(status)
@@ -135,7 +141,6 @@ class AccountAdvantagesViewModel(
                     _loyaltyState.emit(State.Success(LoyaltyInfosUIData()))
                 }
                 if (status == LoyaltyStatus.SignedOut) signedOutRedirection.postValue(true)
-                updateTiles()
             }.onFailure {
                 _loyaltyState.emit(State.Error(it, null))
                 Timber.e("Error while fetching loyalty status")

@@ -80,6 +80,7 @@ fun Chips(
             fontSize = 14.sp,
             color = state.toTextColor(),
             textAlign = TextAlign.Center,
+            textAlign = TextAlign.Center,
             modifier = Modifier
                 .padding(8.dp)
                 .wrapContentHeight()

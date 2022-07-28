@@ -62,11 +62,11 @@ fun AccountAdvantagesActivityCompose(
     listenerFidelity: (FidelityActions) -> Unit,
     viewModel: AccountAdvantagesViewModel
 ) {
-    val loyaltyState = viewModel.loyaltyStatus.observeAsState()
+    val loyaltyState = viewModel.loyaltyStatus.collectAsState()
     val loyaltyInfos = viewModel.loyaltyState.collectAsState()
     val visitInfos = viewModel.visitsInfosData.observeAsState()
     val vouchers = viewModel.voucherInfosData.observeAsState()
-    val listTiles = viewModel.listAdvantagesTiles.observeAsState()
+    val listTiles = viewModel.listAdvantagesTiles.collectAsState()
 
     when (val uiState = loyaltyInfos.value) {
         is State.Success -> {
@@ -186,23 +186,24 @@ fun AccountAdvantagesCompose(
                                 top = 16.dp, bottom = 8.dp
                             )
                         )
-                        val listAdvantages = if (FeatureFlippingConfig.isWordingAvantagesCarteEnabled()) {
-                            listOf(
-                                R.string.advantages_explanation_text1_v2,
-                                R.string.advantages_explanation_text2_v2,
-                                R.string.advantages_explanation_text3_v2,
-                                R.string.advantages_explanation_text4_v2,
-                                R.string.advantages_explanation_text5_v2
-                            )
-                        } else {
-                            listOf(
-                                R.string.advantages_explanation_text1,
-                                R.string.advantages_explanation_text2,
-                                R.string.advantages_explanation_text3,
-                                R.string.advantages_explanation_text4,
-                                R.string.advantages_explanation_text5
-                            )
-                        }
+                        val listAdvantages =
+                            if (FeatureFlippingConfig.isWordingAvantagesCarteEnabled()) {
+                                listOf(
+                                    R.string.advantages_explanation_text1_v2,
+                                    R.string.advantages_explanation_text2_v2,
+                                    R.string.advantages_explanation_text3_v2,
+                                    R.string.advantages_explanation_text4_v2,
+                                    R.string.advantages_explanation_text5_v2
+                                )
+                            } else {
+                                listOf(
+                                    R.string.advantages_explanation_text1,
+                                    R.string.advantages_explanation_text2,
+                                    R.string.advantages_explanation_text3,
+                                    R.string.advantages_explanation_text4,
+                                    R.string.advantages_explanation_text5
+                                )
+                            }
 
                         listAdvantages.forEach {
                             AdvantagesExplanationText(it)

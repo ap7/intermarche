@@ -30,14 +30,14 @@ import com.intermarche.moninter.utils.formatCDNImageUrl
 @Composable
 fun CellProduct(
     cellModel: CellProductModel,
-    isUserConnected: Boolean,
+    shoppingListAllowed: Boolean,
     listener: (CellProductActions, CellProductModel) -> Unit,
     listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf(),
     cartRendering: CellProductCartRendering = CellProductCartRendering.SHELF,
     customOffer: Boolean = false
 ) {
     val overflowActions = arrayListOf<Pair<String, () -> Unit>>()
-    if (!cellModel.product.isMarketPlace && isUserConnected) {
+    if (!cellModel.product.isMarketPlace && shoppingListAllowed) {
         overflowActions.add(
             0,
             Pair(
@@ -52,7 +52,7 @@ fun CellProduct(
             cartRendering = cartRendering,
             quantityLabel = cellModel.quantityLabel,
             quantity = cellModel.quantity,
-            isUserConnected = isUserConnected,
+            shoppingListAllowed = shoppingListAllowed,
             strikeThroughPrice = cellModel.priceOrigin?.toString(),
             price = cellModel.price.toString(),
             customOffer = customOffer,
@@ -116,7 +116,7 @@ fun Product.toCellProductUiState(
     quantity: Int,
     strikeThroughPrice: String?,
     price: String,
-    isUserConnected: Boolean = false,
+    shoppingListAllowed: Boolean = false,
     customOffer: Boolean = false,
     hasComment: Boolean = false
 ): CellProductUiState {
@@ -137,7 +137,7 @@ fun Product.toCellProductUiState(
         pictoUrl1 = pictos.getOrNull(0),
         pictoUrl2 = pictos.getOrNull(1),
         benefit = benefit,
-        isUserConnected = isUserConnected,
+        shoppingListAllowed = shoppingListAllowed,
         isMarketPlace = isMarketPlace,
         hasAlternatives = hasAlternatives ?: false,
         quantityLabel = quantityLabel,

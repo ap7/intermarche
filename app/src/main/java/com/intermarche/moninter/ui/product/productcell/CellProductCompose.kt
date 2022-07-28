@@ -470,7 +470,7 @@ private fun Actions(
         when {
             renderingMode == CellProductCartRendering.SHELF &&
                 !isMarketPlace &&
-                isUserConnected &&
+                shoppingListAllowed &&
                 idProduit.isNotBlank() ->
                 Image(
                     painter = painterResource(id = R.drawable.ic_add_to_list),

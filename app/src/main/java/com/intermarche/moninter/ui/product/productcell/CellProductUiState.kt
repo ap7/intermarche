@@ -25,7 +25,7 @@ data class CellProductUiState(
     val isMarketPlace: Boolean,
     val hasAlternatives: Boolean,
     val quantityLabel: String,
-    val isUserConnected: Boolean,
+    val shoppingListAllowed: Boolean,
     val quantity: Int,
 
     val price: ProductPriceModel?,

@@ -83,7 +83,7 @@ fun ProductsByScoreList(
                     items(listProducts) { product ->
                         CellProduct(
                             cellModel = product,
-                            isUserConnected = isUserConnected,
+                            shoppingListAllowed = isUserConnected,
                             listener = listener,
                             cartRendering = CellProductCartRendering.ALTERNATIVES_HISTORY
                         )

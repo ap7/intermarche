@@ -85,7 +85,7 @@ fun ScanHistoryList(
 
                         CellProduct(
                             cellModel = product,
-                            isUserConnected = isUserConnected,
+                            shoppingListAllowed = isUserConnected,
                             listener = listener,
                             listActionsOverflow = listItemsMenu,
                             cartRendering = CellProductCartRendering.SCAN_HISTORY

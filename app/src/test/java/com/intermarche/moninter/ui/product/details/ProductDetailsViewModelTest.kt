@@ -102,7 +102,7 @@ class ProductDetailsViewModelTest {
         openedFrom = openedFrom,
         remoteParamsUseCase = mock(),
         mobileLandingUseCase = mock(),
-        customOffer = mock(),
+        customOffer = null,
         now = mock()
     )
 

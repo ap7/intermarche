@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.offers
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -49,8 +50,10 @@ import com.google.accompanist.pager.PagerState
 import com.google.accompanist.pager.pagerTabIndicatorOffset
 import com.google.accompanist.pager.rememberPagerState
 import com.intermarche.moninter.R
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesPlaceholderActivityCompose
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey50
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.red500
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.shadeBlack90
@@ -212,6 +215,7 @@ fun TrackOffersContent(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun CustomOffersList(
     offers: CustomOffersUIData,
@@ -225,8 +229,8 @@ fun CustomOffersList(
                 .fillMaxSize()
                 .background(grey50)
         ) {
-            item {
-                HeaderCustomOffer()
+            stickyHeader {
+                HeaderCustomOffer(true)
             }
             items(offers.listOffers) { item ->
                 CustomOfferCell(item, listenerCustomOffers)
@@ -236,22 +240,29 @@ fun CustomOffersList(
             listenerCustomOffers.invoke(CustomOffersAction.SeenLastOffer)
         }
     } else {
-        Box(modifier = Modifier.fillMaxSize()) {
-            val redirectWording =
-                if (offers.onlineStore) R.string.custom_offers_empty_cta_message else null
-            EmptyStateFromModel(
-                EmptyStateModel(
-                    titleRes = R.string.custom_offers_empty_title,
-                    descRes = R.string.custom_offers_empty_message,
-                    imageRef = R.drawable.ic_custom_offers_empty,
-                    primaryActionLabelRes = redirectWording,
-                    primaryAction = { listenerCustomOffers.invoke(CustomOffersAction.SeePromotions) }
+        if (FeatureFlippingConfig.isMatEnVacancesEnabled()) {
+            AccountAdvantagesPlaceholderActivityCompose {
+                listenerCustomOffers.invoke(CustomOffersAction.SeePromotions)
+            }
+        } else {
+            Box(modifier = Modifier.fillMaxSize()) {
+                val redirectWording =
+                    if (offers.onlineStore) R.string.custom_offers_empty_cta_message else null
+                EmptyStateFromModel(
+                    EmptyStateModel(
+                        titleRes = R.string.custom_offers_empty_title,
+                        descRes = R.string.custom_offers_empty_message,
+                        imageRef = R.drawable.ic_custom_offers_empty,
+                        primaryActionLabelRes = redirectWording,
+                        primaryAction = { listenerCustomOffers.invoke(CustomOffersAction.SeePromotions) }
+                    )
                 )
-            )
+            }
         }
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun CustomOffersFavoriteList(
     offers: CustomOffersUIData,
@@ -265,8 +276,8 @@ fun CustomOffersFavoriteList(
                 .fillMaxSize()
                 .background(grey50)
         ) {
-            item {
-                HeaderCustomOffer()
+            stickyHeader {
+                HeaderCustomOffer(true)
             }
             items(offers.listOffers) { item ->
                 CustomOfferCell(item, listenerCustomOffers)
@@ -289,15 +300,18 @@ fun CustomOffersFavoriteList(
 }
 
 @Composable
-fun HeaderCustomOffer() {
+fun HeaderCustomOffer(warning: Boolean = false) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .background(white)
-            .padding(vertical = 8.dp)
+            .padding(vertical = 8.dp, horizontal = 24.dp)
     ) {
         TextContentSB(
-            labelString = stringResource(R.string.custom_offers_store_warning),
+            labelString = stringResource(
+                if (warning) R.string.custom_offers_store_warning_uses
+                else R.string.custom_offers_store_warning
+            ),
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth()
         )
@@ -312,7 +326,7 @@ fun CustomOfferCell(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(156.dp)
+            .height(128.dp)
             .padding(horizontal = 12.dp, vertical = 16.dp)
             .clickable {
                 listenerCustomOffers.invoke(CustomOffersAction.ClickOffer(offer))
@@ -451,29 +465,6 @@ fun CustomOfferCell(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier.padding(top = 4.dp)
                     ) {
-                        val colorInfos = offer.getRemainingDaysUIInfos()
-                        Image(
-                            painter = painterResource(id = colorInfos.second),
-                            contentDescription = null,
-                            modifier = Modifier.size(16.dp)
-                        )
-                        Text(
-                            text = quantityStringResource(
-                                id = R.plurals.custom_offers_days_remaining,
-                                offer.daysRemaining.toInt(),
-                                offer.daysRemaining
-                            ),
-                            color = colorInfos.first,
-                            fontFamily = opensansFont,
-                            fontWeight = FontWeight.Normal,
-                            fontSize = 13.sp,
-                            modifier = Modifier.padding(start = 8.dp)
-                        )
-                    }
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.padding(top = 4.dp)
-                    ) {
                         Image(
                             painter = painterResource(id = R.drawable.ic_offers_ticket),
                             contentDescription = null,
@@ -504,7 +495,7 @@ fun CustomOfferCell(
                         textAlign = TextAlign.End,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = 12.dp, end = 12.dp)
+                            .padding(top = 4.dp, end = 12.dp)
                     )
                 }
             }

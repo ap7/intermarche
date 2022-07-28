@@ -1777,6 +1777,14 @@ class TagManager(
 
     fun tagImageProductClick() = tagEvent(INTERACTION_IMAGE_PRODUCT_CLICKED)
 
+    fun tagProspectusScreenMode(screenName: String) {
+        tagScreenView(screenName)
+    }
+
+    fun tagProspectusZoom() {
+        tagScreenView(SCREEN_PROSPECTUS_PRODUCT_DETAIL)
+    }
+
     companion object PDMData {
         const val PDM_FILE_NAME = "tag.json"
         const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
@@ -1880,6 +1888,9 @@ class TagManager(
         const val SCREEN_CART_EMPTY = "commandes_mon_panier_vide"
         const val SCREEN_CART = "commandes_mon_panier"
         const val SCREEN_SHOP = "screen_shop"
+
+        // Prospectus
+        const val SCREEN_PROSPECTUS_PRODUCT_DETAIL = "screen_prospectus_product_detail"
 
         const val INTERACTION_ADD_CART_COMMENT_PRODUCT = "interaction_cart_add_comment_product"
         const val INTERACTION_PRODUCT_CUMBERSOME = "interaction_product_cumbersome"

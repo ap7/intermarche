@@ -84,7 +84,7 @@ class ItmConnectViewModel(
             KEEP_LOCAL ->
                 checkCartBeforeAuthUseCase.deleteRemoteCartAfterLogin()
             KEEP_REMOTE ->
-                checkCartBeforeAuthUseCase.deleteLocalCartAndEvents().await()
+                checkCartBeforeAuthUseCase.deleteLocalCartAndEvents().onErrorComplete().await()
         }
         startDance()
     }

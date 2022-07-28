@@ -2,6 +2,8 @@ package com.intermarche.moninter.ui.store.storeLocator.storesList
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import com.google.android.gms.maps.model.LatLng
+import com.google.maps.android.clustering.ClusterItem
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.StoreOpenTillMessageUi
 import com.intermarche.moninter.domain.product.search.Query
@@ -9,8 +11,10 @@ import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.containsGasStationServices
+import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.hasGasStation24
 import com.intermarche.moninter.ui.store.storeLocator.address.search.model.StoreLocatorQuery
+import com.intermarche.moninter.ui.store.toLatLng
 import javax.annotation.concurrent.Immutable
 
 @Immutable
@@ -24,10 +28,19 @@ data class UiStore(
     val gasStationInfo: StoreGasStationUiState
 )
 
-data class GasStationInfoStoreUi(
-    val isServiceTextVisible: Boolean? = false,
-    val isServiceType: Boolean? = false
-)
+@Immutable
+data class StoreMapPin(val store: UiStore, val id: String = store.store.id) :
+    ClusterItem {
+
+    private val _position: LatLng by lazy {
+        store.store.address.latLon.toLatLng()
+    }
+    var isSelected: Boolean = false
+
+    override fun getPosition(): LatLng = _position
+    override fun getTitle(): String? = null
+    override fun getSnippet(): String? = null
+}
 
 sealed class StoresResultListState {
     @Immutable
@@ -71,15 +84,53 @@ sealed class ErrorType(open val throwable: Throwable) {
     ) : ErrorType(throwable)
 }
 
+sealed class StoreResultUiState<T>(
+    open val position: LatLon? = null,
+    open val error: ErrorType? = null,
+    open val isLoading: Boolean = false,
+    open val content: T
+) {
+    abstract fun showFab(): Boolean
+    abstract fun isEmpty(): Boolean
+}
+
 @Immutable
 data class StoresListUiState(
-    val position: LatLon? = null,
-    val storesList: List<UiStore> = emptyList(),
-    val error: ErrorType? = null,
-    val isLoading: Boolean = false
+    override val position: LatLon? = null,
+    override val content: List<UiStore> = emptyList(),
+    override val error: ErrorType? = null,
+    override val isLoading: Boolean = false
+) : StoreResultUiState<List<UiStore>>(
+    position = position,
+    error = error,
+    isLoading = isLoading,
+    content = content
 ) {
-    fun showFab(): Boolean = error == null && !isLoading && storesList.isNotEmpty()
+    override fun showFab(): Boolean = error == null && !isLoading && content.isNotEmpty()
+    override fun isEmpty(): Boolean = error == null && content.isEmpty()
 }
+
+@Immutable
+data class StoresMapUiState(
+    override val position: LatLon? = null,
+    override val error: ErrorType? = null,
+    override val isLoading: Boolean = false,
+    override val content: StoreMapUiContent = StoreMapUiContent()
+) : StoreResultUiState<StoreMapUiContent>(
+    position = position,
+    error = error,
+    isLoading = isLoading,
+    content = content
+) {
+    override fun showFab(): Boolean = error == null && !isLoading && content.markerList.isNotEmpty()
+    override fun isEmpty(): Boolean = error != null && content.markerList.isEmpty()
+}
+
+@Immutable
+data class StoreMapUiContent(
+    val markerList: List<StoreMapPin> = emptyList(),
+    val selectedStore: StoreMapPin? = null,
+)
 
 data class UiStoreFilter(
     val filter: StoreRepository.StoreFilter,
@@ -95,7 +146,7 @@ sealed class StoresResultUiActions {
 fun Store.getStoreTypeUI(): StoreTypeUi {
     return when {
         isPrivate -> StoreTypeUi.PRIVATE
-        isPhysical -> {
+        isPhysical && !eCommerceIsAvailable() -> {
             StoreTypeUi.IN_STORE_ONLY
         }
         isEcommerceOnly -> {

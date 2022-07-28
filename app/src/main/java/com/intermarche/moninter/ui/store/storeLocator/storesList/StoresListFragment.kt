@@ -15,8 +15,6 @@ import com.intermarche.moninter.ui.store.details.StoreDetailActivity
 import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegate
 import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegateImpl
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityV2
-import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorSearchResultViewModel
-import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorSearchResultViewModelProvider
 import com.intermarche.moninter.ui.store.storeLocator.StoreSearchDelegateFactory
 import com.intermarche.moninter.ui.utils.navigateBackWithNavControllerOrCloseHostActivity
 import com.intermarche.moninter.utils.goTo
@@ -35,7 +33,7 @@ class StoresListFragment : BaseFragment() {
 
     @Inject
     lateinit var viewModelFactoryProvider: StoreLocatorSearchResultViewModelProvider
-    private val viewModel: StoreLocatorSearchResultViewModel by viewModels {
+    private val viewModel: StoreLocatorListSearchResultViewModel by viewModels {
         viewModelFactoryProvider.create(searchDelegate)
     }
 

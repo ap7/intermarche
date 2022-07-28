@@ -101,7 +101,7 @@ fun StoresListScreenCompose(
     ) {
         StoresResultBaseContentCompose(storeListState.value, storesListActions) {
 
-            StoreLocatorResultListContentCompose(it.storesList, listState, storesListActions)
+            StoreLocatorResultListContentCompose(it.content, listState, storesListActions)
             LaunchedEffect(
                 key1 = storeListSearchResultState.collectAsState().value,
                 key2 = currentFiltersState.collectAsState().value
@@ -113,26 +113,27 @@ fun StoresListScreenCompose(
 }
 
 @Composable
-fun StoresResultBaseContentCompose(
-    storeListState: StoresListUiState,
+fun <T> StoresResultBaseContentCompose(
+    resultUiState: StoreResultUiState<T>,
     action: (StoresResultUiActions) -> Unit,
-    content: @Composable (StoresListUiState) -> Unit,
+    content: @Composable (StoreResultUiState<T>) -> Unit,
 ) {
+    val error = resultUiState.error
     when {
-        storeListState.error != null -> {
+        error != null -> {
             EmptyState(
-                titleRes = storeListState.error.throwable.toCommonErrorStringRes(),
+                titleRes = error.throwable.toCommonErrorStringRes(),
                 primaryActionLabelRes = R.string.retry,
                 primaryAction = {
-                    action(StoresResultUiActions.RetryCall(storeListState.error))
+                    action(StoresResultUiActions.RetryCall(error))
                 }
             )
         }
-        storeListState.isLoading -> {
+        resultUiState.isLoading -> {
             Loader()
         }
-        storeListState.storesList.isNotEmpty() -> {
-            content(storeListState)
+        !resultUiState.isEmpty() -> {
+            content(resultUiState)
         }
     }
 }

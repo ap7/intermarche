@@ -1,12 +1,10 @@
-package com.intermarche.moninter.ui.store.storeLocator
+package com.intermarche.moninter.ui.store.storeLocator.storesList
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.di.BackgroundDispatcher
-import com.intermarche.moninter.ui.store.storeLocator.storesList.StoreUiMapper
-import com.intermarche.moninter.ui.store.storeLocator.storesList.StoresListUiState
-import com.intermarche.moninter.ui.store.storeLocator.storesList.StoresResultListState
+import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegate
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -23,7 +21,7 @@ import kotlinx.coroutines.flow.onEach
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @Suppress("UnusedPrivateMember")
-class StoreLocatorSearchResultViewModel(
+class StoreLocatorListSearchResultViewModel(
     private val searchDelegate: SearchStoreDelegate,
     private val mapper: StoreUiMapper,
     @BackgroundDispatcher
@@ -37,8 +35,8 @@ class StoreLocatorSearchResultViewModel(
         searchDelegate.lastSearchResult().mapLatest { searchResult ->
             when (searchResult) {
                 is StoresResultListState.Init -> null
-                is StoresResultListState.Loading -> _storesListUIState.value.copy(
-                    storesList = emptyList(),
+                is StoresResultListState.Loading -> StoresListUiState(
+                    content = emptyList(),
                     isLoading = true,
                     error = null
                 )
@@ -46,16 +44,16 @@ class StoreLocatorSearchResultViewModel(
                     val uiStoresList = searchResult.storesList.map {
                         mapper.map(it, searchResult.centerPosition)
                     }
-                    _storesListUIState.value.copy(
+                    StoresListUiState(
                         position = searchResult.centerPosition,
-                        storesList = uiStoresList,
+                        content = uiStoresList,
                         isLoading = false,
                         error = null
                     )
                 }
-                is StoresResultListState.Error -> _storesListUIState.value.copy(
+                is StoresResultListState.Error -> StoresListUiState(
                     position = null,
-                    storesList = emptyList(),
+                    content = emptyList(),
                     isLoading = false,
                     error = searchResult.errorType
                 )
@@ -73,7 +71,7 @@ class StoreLocatorSearchResultViewModelFactory @AssistedInject constructor(
 ) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return StoreLocatorSearchResultViewModel(
+        return StoreLocatorListSearchResultViewModel(
             searchDelegate = searchDelegate,
             mapper = mapper
         ) as T

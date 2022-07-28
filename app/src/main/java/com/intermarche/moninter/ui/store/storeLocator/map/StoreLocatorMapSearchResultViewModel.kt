@@ -5,8 +5,10 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegate
+import com.intermarche.moninter.ui.store.storeLocator.storesList.StoreMapPin
+import com.intermarche.moninter.ui.store.storeLocator.storesList.StoreMapUiContent
 import com.intermarche.moninter.ui.store.storeLocator.storesList.StoreUiMapper
-import com.intermarche.moninter.ui.store.storeLocator.storesList.StoresListUiState
+import com.intermarche.moninter.ui.store.storeLocator.storesList.StoresMapUiState
 import com.intermarche.moninter.ui.store.storeLocator.storesList.StoresResultListState
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
@@ -21,6 +23,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.update
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class StoreLocatorMapSearchResultViewModel(
@@ -30,32 +33,32 @@ class StoreLocatorMapSearchResultViewModel(
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel(), SearchStoreDelegate by searchDelegate {
 
-    private val _storesUIState = MutableStateFlow(StoresListUiState())
-    val storesMapUIState: StateFlow<StoresListUiState> = _storesUIState
+    private val _storesUIState = MutableStateFlow(StoresMapUiState())
+    val storesMapUIState: StateFlow<StoresMapUiState> = _storesUIState
 
     init {
         searchDelegate.lastSearchResult().mapLatest { searchResult ->
             when (searchResult) {
                 is StoresResultListState.Init -> null
-                is StoresResultListState.Loading -> _storesUIState.value.copy(
-                    storesList = emptyList(),
+                is StoresResultListState.Loading -> StoresMapUiState(
+                    content = StoreMapUiContent(),
                     isLoading = true,
                     error = null
                 )
                 is StoresResultListState.Success -> {
-                    val uiStoresList = searchResult.storesList.map {
-                        mapper.map(it, searchResult.centerPosition)
+                    val markerList = searchResult.storesList.map {
+                        StoreMapPin(store = mapper.map(it, searchResult.centerPosition))
                     }
-                    _storesUIState.value.copy(
+                    StoresMapUiState(
                         position = searchResult.centerPosition,
-                        storesList = uiStoresList,
+                        content = StoreMapUiContent(markerList = markerList),
                         isLoading = false,
                         error = null
                     )
                 }
-                is StoresResultListState.Error -> _storesUIState.value.copy(
+                is StoresResultListState.Error -> StoresMapUiState(
                     position = null,
-                    storesList = emptyList(),
+                    content = StoreMapUiContent(),
                     isLoading = false,
                     error = searchResult.errorType
                 )
@@ -63,6 +66,12 @@ class StoreLocatorMapSearchResultViewModel(
         }.filterNotNull().onEach {
             _storesUIState.emit(it)
         }.flowOn(backgroundDispatcher).launchIn(viewModelScope)
+    }
+
+    fun selectStorePin(storeMapPin: StoreMapPin?) {
+        _storesUIState.update {
+            it.copy(content = it.content.copy(selectedStore = storeMapPin))
+        }
     }
 }
 

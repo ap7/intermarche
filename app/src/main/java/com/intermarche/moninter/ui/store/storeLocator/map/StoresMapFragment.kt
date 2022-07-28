@@ -98,6 +98,9 @@ class StoresMapFragment : BaseFragment() {
                             findNavController().navigate(
                                 goToSearchResult(storeType = args.storeType)
                             )
+                        },
+                        onStorePinSelected = {
+                            viewModel.selectStorePin(it)
                         }
                     )
                 }

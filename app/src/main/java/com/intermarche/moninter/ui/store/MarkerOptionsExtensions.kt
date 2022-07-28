@@ -42,13 +42,12 @@ class Icon(
     }
 }
 
-private fun Icon.toBitmapDescriptor(context: Context) =
+internal fun Icon.toBitmapDescriptor(context: Context) =
     if (isVectorDrawable) VectorDrawableBitmapDescriptorFactory.get(drawable, context)
     else drawable.toBitmapDescriptor()
 
 private object VectorDrawableBitmapDescriptorFactory {
     private val cache = SparseArray<BitmapDescriptor>()
-
     fun get(
         vectorDrawable: Int,
         context: Context
@@ -61,7 +60,7 @@ private object VectorDrawableBitmapDescriptorFactory {
 
 private fun Int.toBitmapDescriptor() = BitmapDescriptorFactory.fromResource(this)
 
-private fun Context.loadVectorDrawable(resId: Int, color: Int? = null): Bitmap {
+internal fun Context.loadVectorDrawable(resId: Int, color: Int? = null): Bitmap {
     val vectorDrawable = ResourcesCompat.getDrawable(resources, resId, null)!!
     val bitmap = Bitmap.createBitmap(
         vectorDrawable.intrinsicWidth,

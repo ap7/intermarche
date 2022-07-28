@@ -176,8 +176,8 @@ import javax.inject.Singleton
 @Singleton
 @Component(
     modules = [
-        AppModule::class, DataModule::class, NetworkModule::class,
-        BarcodeScannerModule::class, DomainModule::class, MkpSellerContactModule::class
+        AppModule::class, DataModule::class, NetworkModule::class, DomainModule::class,
+        MkpSellerContactModule::class, BarCodeScannerModule::class
     ]
 )
 @Suppress("TooManyFunctions")

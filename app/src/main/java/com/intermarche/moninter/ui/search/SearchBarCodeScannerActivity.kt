@@ -2,6 +2,8 @@ package com.intermarche.moninter.ui.search
 
 import android.content.Context
 import android.content.Intent
+import android.media.AudioManager
+import android.media.ToneGenerator
 import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.viewModels
@@ -14,6 +16,7 @@ import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.CornerStatus
@@ -25,6 +28,7 @@ import com.intermarche.moninter.ui.search.scanResult.ProductQuickViewFragment
 import com.intermarche.moninter.ui.search.scanResult.ScanEmptyFragment
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.android.vibratePhone
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -53,6 +57,7 @@ class SearchBarCodeScannerActivity :
     var lastEanScanned = ""
     var lastBottomshetState: Int = -1
     var allowScanning = true
+    val toneGenerator by lazy { ToneGenerator(AudioManager.STREAM_ALARM, 100) }
 
     companion object {
         const val BOTTOM_SHEET_TAG = "quck_view_scan"
@@ -63,6 +68,8 @@ class SearchBarCodeScannerActivity :
             source.intentFor<SearchBarCodeScannerActivity>().apply {
                 this.putExtra(STORE_ECOMMERCE_KEY, storeEcommerce)
             }
+
+        const val TONE_DURATION = 150
     }
 
     override fun injectViewModel() {
@@ -100,13 +107,6 @@ class SearchBarCodeScannerActivity :
         return barCodeviewModel.observeBarcode()
             .retry()
             .distinctUntilChanged()
-            .map {
-                if (it.displayValue == null)
-                    return@map ""
-                else
-                    it.displayValue
-            }
-            .distinctUntilChanged()
             .filter {
                 it.isNotEmpty()
             }
@@ -116,9 +116,6 @@ class SearchBarCodeScannerActivity :
             }
             .debounce(500, TimeUnit.MILLISECONDS)
             .flatMapSingle { barCode ->
-                runOnUiThread {
-                    notifyDetection()
-                }
                 tagManager.tagEvent(
                     appellant = getString(R.string.interaction_search_scan_product),
                     eventLabel = barCode
@@ -132,7 +129,33 @@ class SearchBarCodeScannerActivity :
                         Single.just(Triple(barCode, Optional(null), it))
                     }
             }
+            .subscribeOn(ItmSchedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
+    }
+
+    override fun notifyDetection() {
+        super.notifyDetection()
+        requestABeep()
+    }
+
+    // Phone reaction to a barcode detection : beep + vibration OR vibration OR nothing
+    private fun requestABeep() {
+        (getSystemService(Context.AUDIO_SERVICE) as? AudioManager)?.let { audioManager ->
+            AudioManager.RINGER_MODE_NORMAL
+            when (audioManager.ringerMode) {
+                AudioManager.RINGER_MODE_NORMAL -> {
+                    vibratePhone()
+                    toneGenerator.startTone(ToneGenerator.TONE_CDMA_PIP, TONE_DURATION)
+                }
+                AudioManager.RINGER_MODE_VIBRATE -> {
+                    vibratePhone()
+                }
+                else -> {
+                    // RINGER_MODE_SILENT
+                    // Do Nothing
+                }
+            }
+        }
     }
 
     private fun getProductDetailsFromLastEan():

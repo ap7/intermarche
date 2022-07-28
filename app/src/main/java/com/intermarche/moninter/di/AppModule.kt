@@ -5,7 +5,6 @@ import android.content.Context
 import android.location.Geocoder
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
-import com.google.android.gms.vision.barcode.Barcode
 import com.google.gson.Gson
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.PixieTagManager
@@ -269,7 +268,6 @@ import com.intermarche.moninter.utils.connectivityManager
 import com.intermarche.moninter.utils.countryLocale
 import dagger.Module
 import dagger.Provides
-import io.reactivex.subjects.PublishSubject
 import java.util.Locale
 import javax.inject.Singleton
 import net.openid.appauth.AppAuthConfiguration
@@ -1492,7 +1490,6 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideBarCodeViewModeSearchFactory(
-        barcodeEmitter: PublishSubject<Barcode>,
         getProductDetailsInteractor: GetProductDetailsInteractor,
         shoppingCart: ShoppingCart,
         userSession: UserSession,
@@ -1501,7 +1498,6 @@ class AppModule(private val application: Application) {
         scanHistoryUseCase: ScanHistoryUseCase
     ): BarCodeViewModeSearchFactory {
         return BarCodeViewModeSearchFactory(
-            barcodeEmitter,
             getProductDetailsInteractor,
             shoppingCart,
             userSession,

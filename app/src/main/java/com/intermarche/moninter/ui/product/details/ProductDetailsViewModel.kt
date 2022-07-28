@@ -38,6 +38,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.landing.MobileLandingUseCase
 import com.intermarche.moninter.domain.offers.CustomOffer
+import com.intermarche.moninter.domain.offers.toBenefit
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Product
@@ -763,6 +764,8 @@ open class ProductDetailsViewModel(
                     price = product.discountAmount ?: 0.0
                 )
             )
+            val overridenBenefits = arrayListOf(customData.discount.toBenefit())
+            details.copy(product = details.product.copy(benefits = overridenBenefits))
         } ?: kotlin.run {
             details
         }

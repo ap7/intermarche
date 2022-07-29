@@ -8,7 +8,8 @@ import io.reactivex.Single
 
 interface StoreRepository {
 
-    fun searchStores(query: Query): Single<StoresSearchResult>
+    suspend fun fetchStores(query: Query): Result<StoresSearchResult>
+    fun searchStores(query: Query): Single<List<Store>>
     fun getStoreDetails(id: String, forceLoad: Boolean = false): Single<Store>
     fun checkPassword(storeId: String, accessCode: String): Single<Boolean>
     suspend fun getNextTimeSlot(
@@ -57,6 +58,6 @@ interface StoreRepository {
 val storesListLocalFilters = listOf<StoreRepository.StoreFilter>(
     StoreDeliveryType(id = AccessMode.DRIVE.value, name = "Drive"),
     StoreDeliveryType(id = AccessMode.SHIPPING.value, name = "Livraison"),
-    StoreDeliveryType(id = AccessMode.PICKUP.value, name = "Drive pièton"),
+    StoreDeliveryType(id = AccessMode.PICKUP.value, name = "Drive piéton"),
     StoreDeliveryType(id = AccessMode.DRIVE24.value, name = "Drive 24")
 )

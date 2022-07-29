@@ -122,17 +122,30 @@ fun <T> StoresResultBaseContentCompose(
     when {
         error != null -> {
             EmptyState(
-                titleRes = error.throwable.toCommonErrorStringRes(),
+                titleRes = R.string.store_locator_result_error_title,
+                descRes = error.throwable.toCommonErrorStringRes(),
                 primaryActionLabelRes = R.string.retry,
                 primaryAction = {
                     action(StoresResultUiActions.RetryCall(error))
-                }
+                },
+                imageRef = R.drawable.img_store_locator_error,
+                modifier = Modifier
+                    .background(ItmColors.blueGrey)
             )
         }
         resultUiState.isLoading -> {
             Loader()
         }
-        !resultUiState.isEmpty() -> {
+        resultUiState.isEmpty() -> {
+            EmptyState(
+                titleRes = R.string.store_locator_result_empty_title,
+                descRes = R.string.store_locator_result_empty_description,
+                imageRef = R.drawable.img_shipping_unavailable,
+                modifier = Modifier
+                    .background(ItmColors.blueGrey)
+            )
+        }
+        else -> {
             content(resultUiState)
         }
     }

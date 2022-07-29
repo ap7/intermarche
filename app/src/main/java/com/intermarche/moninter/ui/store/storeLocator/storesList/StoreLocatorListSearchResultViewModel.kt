@@ -28,7 +28,7 @@ class StoreLocatorListSearchResultViewModel(
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel(), SearchStoreDelegate by searchDelegate {
 
-    private val _storesListUIState = MutableStateFlow(StoresListUiState())
+    private val _storesListUIState = MutableStateFlow(StoresListUiState(isLoading = true))
     val storesListUIState: StateFlow<StoresListUiState> = _storesListUIState
 
     init {

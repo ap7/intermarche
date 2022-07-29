@@ -31,7 +31,7 @@ class StoresFromSearchOrFavoritesInteractorTest {
         // Given
         val query = Query(LatLon(2.23, 45.54), 20, LatLonBounds.create(LatLon(2.23, 45.54), 1000))
         given(storeRepository.searchStores(any())).willReturn(
-            Single.just(StoreRepository.StoresSearchResult((listOf(Data.store))))
+            Single.just(listOf(Data.store))
         )
 
         // When

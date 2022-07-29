@@ -122,7 +122,7 @@ data class StoresMapUiState(
     content = content
 ) {
     override fun showFab(): Boolean = error == null && !isLoading && content.markerList.isNotEmpty()
-    override fun isEmpty(): Boolean = error != null && content.markerList.isEmpty()
+    override fun isEmpty(): Boolean = error == null && !isLoading && content.markerList.isEmpty()
 }
 
 @Immutable

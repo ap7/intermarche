@@ -29,8 +29,33 @@ class NetworkStoreRepository(
     private val itmInterceptor: ItmInterceptor,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : StoreRepository {
+    override suspend fun fetchStores(query: StoreRepository.Query): Result<StoresSearchResult> =
+        executeSafeApiCall {
+            storeApi.findPdvs(
+                query.zone?.northEast?.latitude,
+                query.zone?.southWest?.longitude,
+                query.zone?.southWest?.latitude,
+                query.zone?.northEast?.longitude,
+                query.minResult,
+                query.latLon?.latitude,
+                query.latLon?.longitude,
+                query.radius
+            )
+        }.mapCatching { response ->
+            val resultList = response.results.map { it.toStore() }
+            val filters = if (resultList.isEmpty()) {
+                storesListLocalFilters
+            } else {
+                storesListLocalFilters.filter { deliveryFilter ->
+                    resultList.any { store ->
+                        store.eCommerceServices.any { deliveryFilter.id == it.accessMode.value }
+                    }
+                }
+            }
+            StoresSearchResult(storesList = resultList, filtersList = filters)
+        }
 
-    override fun searchStores(query: StoreRepository.Query): Single<StoresSearchResult> {
+    override fun searchStores(query: StoreRepository.Query): Single<List<Store>> {
         return storeApi.search(
             query.zone?.northEast?.latitude,
             query.zone?.southWest?.longitude,
@@ -41,18 +66,7 @@ class NetworkStoreRepository(
             query.latLon?.longitude,
             query.radius
         ).map { response ->
-            val resultList = response.body()?.let { it.results.map { it.toStore() } } ?: listOf()
-            val filters = if (resultList.isEmpty()) {
-                storesListLocalFilters
-            } else {
-                storesListLocalFilters.filter { deliveryFilter ->
-                    resultList.any { store ->
-                        store.eCommerceServices.any { deliveryFilter.id == it.accessMode.value }
-                    }
-                }
-            }
-
-            StoresSearchResult(storesList = resultList, filters)
+            response.body()?.let { it.results.map { it.toStore() } } ?: listOf()
         }
     }
 

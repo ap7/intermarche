@@ -1230,6 +1230,9 @@
   <string name="store_locator_no_suggestion_result">T_Aucun résultat trouvé</string>
   <string name="store_locator_quick_filter_shipping">T_Livraison</string>
   <string name="store_locator_quick_filter_drive">T_Drive</string>
+  <string name="store_locator_result_empty_title">T_Aucun magasin ne livre à cette adresse.</string>
+  <string name="store_locator_result_empty_description">T_Pour faire vos courses chez Intermarché, choisissez le Drive.</string>
+  <string name="store_locator_result_error_title">@string/error_title</string>
 
   <!--change store dialog-->
   <string name="change_store_dialog_title">Alteração de loja</string>

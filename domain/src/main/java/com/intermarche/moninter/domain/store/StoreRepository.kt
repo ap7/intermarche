@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.store
 
+import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.StoreRepository.StoreFilter.StoreDeliveryType
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
@@ -54,8 +55,8 @@ interface StoreRepository {
 
 // Will be changed to service response value.
 val storesListLocalFilters = listOf<StoreRepository.StoreFilter>(
-    StoreDeliveryType(id = "DRIVE", name = "Drive"),
-    StoreDeliveryType(id = "A_DOMICILE", name = "Livraison"),
-    StoreDeliveryType(id = "DRIVE_PIETON", name = "Drive pièton"),
-    StoreDeliveryType(id = "CONSIGNE", name = "Drive 24")
+    StoreDeliveryType(id = AccessMode.DRIVE.value, name = "Drive"),
+    StoreDeliveryType(id = AccessMode.SHIPPING.value, name = "Livraison"),
+    StoreDeliveryType(id = AccessMode.PICKUP.value, name = "Drive pièton"),
+    StoreDeliveryType(id = AccessMode.DRIVE24.value, name = "Drive 24")
 )

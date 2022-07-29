@@ -9,7 +9,6 @@ import com.intermarche.moninter.core.StoreOpenTillMessageUi
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.containsGasStationServices
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.hasGasStation24
@@ -132,9 +131,13 @@ data class StoreMapUiContent(
     val selectedStore: StoreMapPin? = null,
 )
 
-data class UiStoreFilter(
-    val filter: StoreRepository.StoreFilter,
-    var state: Query.FilterState = Query.FilterState.ENABLED
+@Immutable
+data class UiStoreQuickFilter(
+    val id: String,
+    val label: String,
+    val priority: Int,
+    val filterIds: List<String>,
+    val state: Query.FilterState = Query.FilterState.ENABLED
 )
 
 sealed class StoresResultUiActions {

@@ -8,7 +8,6 @@ import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.SearchStoresUseCase
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.storeLocator.GeoLocationUsesCase
 import com.intermarche.moninter.ui.store.ChangeStoreManager
 import com.intermarche.moninter.ui.store.data.StoreType
@@ -17,7 +16,7 @@ import com.intermarche.moninter.ui.store.storeLocator.address.search.model.Store
 import com.intermarche.moninter.ui.store.storeLocator.storesList.ErrorType
 import com.intermarche.moninter.ui.store.storeLocator.storesList.SaveStoreState
 import com.intermarche.moninter.ui.store.storeLocator.storesList.StoresResultListState
-import com.intermarche.moninter.ui.store.storeLocator.storesList.UiStoreFilter
+import com.intermarche.moninter.ui.store.storeLocator.storesList.UiStoreQuickFilter
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -41,7 +40,7 @@ import kotlinx.coroutines.withContext
 
 interface SearchStoreDelegate {
 
-    fun currentFilters(): StateFlow<List<UiStoreFilter>>
+    fun currentFilters(): StateFlow<List<UiStoreQuickFilter>>
     fun currentUserSearch(): StateFlow<StoreLocatorSearch>
     fun lastSearchResult(): StateFlow<StoresResultListState>
     fun enqueueUserSearchQuery(query: StoreLocatorQuery)
@@ -50,7 +49,7 @@ interface SearchStoreDelegate {
 
     fun searchStores(position: LatLon)
     fun reverseAddress(query: StoreLocatorQuery)
-    fun updateFilter(filter: UiStoreFilter)
+    fun updateFilter(filter: UiStoreQuickFilter)
     fun resetFilters()
 }
 
@@ -60,11 +59,12 @@ class SearchStoreDelegateImpl(
     private val changeStoreManager: ChangeStoreManager,
     @BackgroundDispatcher val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel(), SearchStoreDelegate {
+
     private val _lastSearchQuery = MutableSharedFlow<StoreLocatorQuery>()
     private val _lastSearchResult =
         MutableStateFlow<StoresResultListState>(StoresResultListState.Init)
     private val _currentUserSearch = MutableStateFlow<StoreLocatorSearch>(StoreLocatorSearch.None)
-    private val _currentFilters = MutableStateFlow<List<UiStoreFilter>>(emptyList())
+    private val _currentFilters = MutableStateFlow<List<UiStoreQuickFilter>>(emptyList())
     private var lastSearchLatLon: LatLon? = null
     private var lastSearchResult: StoresResultListState? = null
 
@@ -85,10 +85,11 @@ class SearchStoreDelegateImpl(
             searchStoresUseCase.fetchStoresFromLocation(position)
                 .onSuccess { result ->
                     // emit filters
-                    val filters = result.filtersList.map {
-                        UiStoreFilter(it)
+                    _currentFilters.update {
+                        StoreLocatorLocalQuickFilterProvider.generateFilter(
+                            result.filtersList
+                        )
                     }
-                    _currentFilters.update { filters }
                     // emit stores list
                     val sortedList = result.storesList.sortedBy { it.distance }
                     val successState = StoresResultListState.Success(sortedList, position)
@@ -166,70 +167,52 @@ class SearchStoreDelegateImpl(
         }
     }
 
-    override fun updateFilter(filter: UiStoreFilter) {
+    override fun updateFilter(filter: UiStoreQuickFilter) {
         viewModelScope.launch(backgroundDispatcher) {
-            val result: List<UiStoreFilter>
-            val filterList = _currentFilters.value
-            result = filterList.map {
-                return@map if (filter.filter == it.filter) {
-                    it.copy(filter = filter.filter, state = filter.state)
-                } else {
-                    if (filter.filter is StoreRepository.StoreFilter.StoreDeliveryType) {
-                        it.copy(state = Query.FilterState.ENABLED)
-                    } else it
-                }
-            }
             _currentFilters.update {
-                result
+                it.map { item ->
+                    if (item.id == filter.id) {
+                        filter
+                    } else {
+                        item.copy(state = Query.FilterState.ENABLED)
+                    }
+                }.sortedByDescending { item -> item.priority }
             }
         }
     }
 
     override fun resetFilters() {
         viewModelScope.launch(backgroundDispatcher) {
-            val list = _currentFilters.value
-            val filters = list.map {
-                it.state = Query.FilterState.ENABLED
-                it
+            _currentFilters.update { list ->
+                list.map {
+                    it.copy(state = Query.FilterState.ENABLED)
+                }.sortedByDescending { it.priority }
             }
-            _currentFilters.emit(filters)
         }
     }
 
-    override fun currentFilters(): StateFlow<List<UiStoreFilter>> = _currentFilters
+    override fun currentFilters(): StateFlow<List<UiStoreQuickFilter>> = _currentFilters
     override fun currentUserSearch(): StateFlow<StoreLocatorSearch> = _currentUserSearch
     override fun lastSearchResult(): StateFlow<StoresResultListState> = _currentFilters
-        .combine(_lastSearchResult) { filtersList: List<UiStoreFilter>,
+        .combine(_lastSearchResult) { filtersList: List<UiStoreQuickFilter>,
             searchResult: StoresResultListState ->
-            val storesResult = if (!filtersList.isNullOrEmpty() &&
+            if (filtersList.isNotEmpty() &&
                 searchResult is StoresResultListState.Success
             ) {
-                if (filtersList.none { it.state == Query.FilterState.SELECTED }) {
+                val activeFilters =
+                    filtersList.filter { it.state == Query.FilterState.SELECTED }
+                        .map { it.filterIds }.flatten().toSet()
+                if (activeFilters.isEmpty()) {
                     searchResult
                 } else {
-                    val result = mutableListOf<Store>()
-                    filtersList.filter { it.state == Query.FilterState.SELECTED }
-                        .map { uiFilter ->
-                            if (uiFilter.filter is StoreRepository.StoreFilter.StoreDeliveryType) {
-                                val res = searchResult.storesList.filter {
-                                    it.eCommerceServices.any { service ->
-                                        service.accessMode.value == uiFilter.filter.id
-                                    }
-                                }
-                                if (!res.isNullOrEmpty()) {
-                                    result.addAll(res)
-                                }
-                            }
+                    val result = searchResult.storesList.filter {
+                        it.eCommerceServices.any { service ->
+                            service.accessMode.value in activeFilters
                         }
-                    if (result.isNotEmpty()) {
-                        (searchResult as? StoresResultListState.Success)?.copy(storesList = result)
-                            ?: searchResult
-                    } else {
-                        searchResult
                     }
+                    searchResult.copy(storesList = result)
                 }
             } else searchResult
-            storesResult
         }.stateIn(viewModelScope, Lazily, StoresResultListState.Init)
 
     override fun enqueueUserSearchQuery(query: StoreLocatorQuery) {

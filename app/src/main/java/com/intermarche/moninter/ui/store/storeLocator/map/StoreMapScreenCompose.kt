@@ -24,7 +24,7 @@ import com.intermarche.moninter.ui.store.storeLocator.storesList.StoreMapUiConte
 import com.intermarche.moninter.ui.store.storeLocator.storesList.StoreResultUiState
 import com.intermarche.moninter.ui.store.storeLocator.storesList.StoresResultBaseContentCompose
 import com.intermarche.moninter.ui.store.storeLocator.storesList.StoresResultUiActions
-import com.intermarche.moninter.ui.store.storeLocator.storesList.UiStoreFilter
+import com.intermarche.moninter.ui.store.storeLocator.storesList.UiStoreQuickFilter
 import kotlinx.coroutines.flow.StateFlow
 
 @Suppress("TooManyFunctions")
@@ -32,11 +32,11 @@ import kotlinx.coroutines.flow.StateFlow
 fun StoresMapScreenCompose(
     storeListSearchResultState: StateFlow<StoreResultUiState<StoreMapUiContent>>,
     currentSearchState: StateFlow<StoreLocatorSearch>,
-    currentFiltersState: StateFlow<List<UiStoreFilter>>,
+    currentFiltersState: StateFlow<List<UiStoreQuickFilter>>,
     actions: (StoresResultUiActions) -> Unit,
     onBackPressed: () -> Unit,
     onSearchPressed: () -> Unit,
-    onFilterSelected: (UiStoreFilter) -> Unit,
+    onFilterSelected: (UiStoreQuickFilter) -> Unit,
     onFabClicked: () -> Unit,
     onStorePinSelected: (StoreMapPin?) -> Unit
 ) {

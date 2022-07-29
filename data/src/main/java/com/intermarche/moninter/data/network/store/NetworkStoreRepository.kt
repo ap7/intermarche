@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.StoreRepository.StoresSearchResult
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
+import com.intermarche.moninter.domain.store.storesListLocalFilters
 import io.reactivex.Single
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -41,7 +42,17 @@ class NetworkStoreRepository(
             query.radius
         ).map { response ->
             val resultList = response.body()?.let { it.results.map { it.toStore() } } ?: listOf()
-            StoresSearchResult(storesList = resultList)
+            val filters = if (resultList.isEmpty()) {
+                storesListLocalFilters
+            } else {
+                storesListLocalFilters.filter { deliveryFilter ->
+                    resultList.any { store ->
+                        store.eCommerceServices.any { deliveryFilter.id == it.accessMode.value }
+                    }
+                }
+            }
+
+            StoresSearchResult(storesList = resultList, filters)
         }
     }
 

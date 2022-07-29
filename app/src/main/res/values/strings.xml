@@ -1313,6 +1313,9 @@
     <string name="store_locator_change_view_mode_liste">Liste</string>
     <string name="store_locator_change_view_mode_map">Carte</string>
     <string name="store_locator_no_suggestion_result">Aucun résultat trouvé</string>
+    <string name="store_locator_quick_filter_shipping">Livraison</string>
+    <string name="store_locator_quick_filter_drive">Drive</string>
+
     <!--change store dialog-->
     <string name="change_store_dialog_title">Changement de magasin</string>
     <string name="change_store_dialog_mesage">Vous êtes sur le point de changer de magasin. Votre panier peut être modifié en fonction de la disponibilité des produits et de leurs prix.</string>

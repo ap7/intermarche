@@ -21,7 +21,7 @@ import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.store.storeLocator.address.search.RoundSearchView
 import com.intermarche.moninter.ui.store.storeLocator.address.search.model.StoreLocatorSearch
 import com.intermarche.moninter.ui.store.storeLocator.storesList.QuickFiltersCompose
-import com.intermarche.moninter.ui.store.storeLocator.storesList.UiStoreFilter
+import com.intermarche.moninter.ui.store.storeLocator.storesList.UiStoreQuickFilter
 import kotlinx.coroutines.flow.StateFlow
 
 @SuppressLint("UnusedMaterialScaffoldPaddingParameter")
@@ -29,10 +29,10 @@ import kotlinx.coroutines.flow.StateFlow
 @Composable
 fun StoresResultScreenCompose(
     currentSearchState: StateFlow<StoreLocatorSearch>,
-    currentFiltersState: StateFlow<List<UiStoreFilter>>,
+    currentFiltersState: StateFlow<List<UiStoreQuickFilter>>,
     onBackPressed: () -> Unit,
     onSearchPressed: () -> Unit,
-    onFilterSelected: (UiStoreFilter) -> Unit,
+    onFilterSelected: (UiStoreQuickFilter) -> Unit,
     floatingActionButton: @Composable () -> Unit,
     content: @Composable () -> Unit,
 ) {

@@ -1219,25 +1219,27 @@
     <string name="store_locator_search_hint">Procure uma morada, um local</string>
     <string name="store_locator_search_address_hint">T_1 rue des Dames 75001 Paris</string>
 
-    <string name="store_locator_services">SERVIÇOS</string>
-    <string name="store_locator_store_update_toast">Alteração de loja efetuada com sucesso</string>
-    <string name="store_locator_header_favorite">As minhas lojas</string>
-    <string name="store_locator_ecommerce_only">Apenas compras online</string>
-    <string name="store_locator_ecommerce_not_available">Apenas compras na loja</string>
-    <string name="store_locator_around_me">T_Autour de moi</string>
-    <string name="store_locator_change_view_mode_liste">T_Liste</string>
-    <string name="store_locator_change_view_mode_map">T_Carte</string>
-    <string name="store_locator_no_suggestion_result">T_Aucun résultat trouvé</string>
+  <string name="store_locator_services">SERVIÇOS</string>
+  <string name="store_locator_store_update_toast">Alteração de loja efetuada com sucesso</string>
+  <string name="store_locator_header_favorite">As minhas lojas</string>
+  <string name="store_locator_ecommerce_only">Apenas compras online</string>
+  <string name="store_locator_ecommerce_not_available">Apenas compras na loja</string>
+  <string name="store_locator_around_me">T_Autour de moi</string>
+  <string name="store_locator_change_view_mode_liste">T_Liste</string>
+  <string name="store_locator_change_view_mode_map">T_Carte</string>
+  <string name="store_locator_no_suggestion_result">T_Aucun résultat trouvé</string>
+  <string name="store_locator_quick_filter_shipping">T_Livraison</string>
+  <string name="store_locator_quick_filter_drive">T_Drive</string>
 
-    <!--change store dialog-->
-    <string name="change_store_dialog_title">Alteração de loja</string>
-    <string name="change_store_dialog_mesage">Está prestes a alterar a loja. O seu carrinho pode ser alterado em função da disponibilidade dos produtos e respetivos preços.</string>
-    <string name="change_store_dialog_stay">Manter</string>
-    <string name="change_store_dialog_change">Alterar</string>
+  <!--change store dialog-->
+  <string name="change_store_dialog_title">Alteração de loja</string>
+  <string name="change_store_dialog_mesage">Está prestes a alterar a loja. O seu carrinho pode ser alterado em função da disponibilidade dos produtos e respetivos preços.</string>
+  <string name="change_store_dialog_stay">Manter</string>
+  <string name="change_store_dialog_change">Alterar</string>
 
-    <string name="universe_products_list_header_other_categories">Outros (%1$d)</string>
-    <string name="universe_products_list_header">%1$s (%2$d)</string>
-    <string name="universe_products_list_header_with_availability">%1$s (%2$d/%3$d)</string>
+  <string name="universe_products_list_header_other_categories">Outros (%1$d)</string>
+  <string name="universe_products_list_header">%1$s (%2$d)</string>
+  <string name="universe_products_list_header_with_availability">%1$s (%2$d/%3$d)</string>
     <string name="label_to_remove_from_store_name">Intermarché</string>
 
     <!-- Usual products -->

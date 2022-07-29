@@ -68,11 +68,11 @@ import kotlinx.coroutines.flow.StateFlow
 fun StoresListScreenCompose(
     storeListSearchResultState: StateFlow<StoresListUiState>,
     currentSearchState: StateFlow<StoreLocatorSearch>,
-    currentFiltersState: StateFlow<List<UiStoreFilter>>,
+    currentFiltersState: StateFlow<List<UiStoreQuickFilter>>,
     storesListActions: (StoresResultUiActions) -> Unit,
     onBackPressed: () -> Unit,
     onSearchPressed: () -> Unit,
-    onFilterSelected: (UiStoreFilter) -> Unit,
+    onFilterSelected: (UiStoreQuickFilter) -> Unit,
     onFabClicked: () -> Unit,
 ) {
     val storeListState = storeListSearchResultState.collectAsState()
@@ -399,42 +399,37 @@ fun StoreServiceListCompose(storeServicesUi: List<StoreServiceUi>) {
 
 @Composable
 fun QuickFiltersCompose(
-    currentFiltersState: StateFlow<List<UiStoreFilter>>,
-    onFilterSelected: (UiStoreFilter) -> Unit
+    currentFiltersState: StateFlow<List<UiStoreQuickFilter>>,
+    onFilterSelected: (UiStoreQuickFilter) -> Unit
 ) {
     val filtersState = currentFiltersState.collectAsState()
-    val driveFilter = filtersState.value.firstOrNull {
-        it.filter.id == Store.AccessMode.DRIVE.value
-    }
-    val deliveryFilter = filtersState.value.firstOrNull {
-        it.filter.id == Store.AccessMode.SHIPPING.value
-    }
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp)
-    ) {
-        deliveryFilter?.let { filter ->
-            FilterChips(filter = filter, onFilterSelected = {
-                onFilterSelected(it)
-            })
-            Spacer(modifier = Modifier.width(16.dp))
-        }
-        driveFilter?.let { filter ->
-            FilterChips(filter = filter, onFilterSelected = {
-                onFilterSelected(it)
-            })
+    val quickFilterList = filtersState.value
+    if (quickFilterList.isNotEmpty()) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp)
+        ) {
+            quickFilterList.forEachIndexed { index, uiStoreQuickFilter ->
+                val addSpace = index == quickFilterList.lastIndex || index == 0
+                FilterChips(filter = uiStoreQuickFilter, onFilterSelected = {
+                    onFilterSelected(it)
+                })
+                if (addSpace) {
+                    Spacer(modifier = Modifier.width(16.dp))
+                }
+            }
         }
     }
 }
 
 @Composable
 fun FilterChips(
-    filter: UiStoreFilter,
-    onFilterSelected: (UiStoreFilter) -> Unit
+    filter: UiStoreQuickFilter,
+    onFilterSelected: (UiStoreQuickFilter) -> Unit
 ) {
     Chips(
-        label = filter.filter.name,
+        label = filter.label,
         state = filter.state,
         onClick = {
             onFilterSelected(

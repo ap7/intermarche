@@ -102,4 +102,11 @@ object ItmTextStyles {
         fontSize = 16.sp,
         lineHeight = 19.sp
     )
+
+    val textStyleHug = TextStyle(
+        fontFamily = opensansFont,
+        fontSize = 13.sp,
+        fontWeight = FontWeight.W400,
+        lineHeight = 17.7.sp,
+    )
 }

@@ -3033,5 +3033,8 @@ déjà associé à mon compte</string>
     <string name="store_locator_flow_title">Changer de magasin</string>
     <string name="store_locator_list_item_gas_station">Station services</string>
     <string name="store_locator_list_item_gas_station_type">24/7</string>
+
+    <!--mdd-->
+    <string name="see_all_mdd_products">Voir les produits </string>
 </resources>
 

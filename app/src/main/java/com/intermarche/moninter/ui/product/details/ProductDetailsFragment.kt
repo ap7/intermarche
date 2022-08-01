@@ -12,6 +12,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.platform.ComposeView
 import androidx.core.widget.NestedScrollView
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.activityViewModels
@@ -32,6 +34,7 @@ import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.mkpSellerInfo.MkpSellerInfoActivity
 import com.intermarche.moninter.ui.mobileLanding.MobileLandingActivity
 import com.intermarche.moninter.ui.offers.CustomOfferExplanationDetailScreen
@@ -548,6 +551,22 @@ open class ProductDetailsFragment : BaseFragment() {
         return binding.root
     }
 
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        binding.root.findViewById<ComposeView>(R.id.mdd_shop_redirection)
+            .setContent {
+                MonInterTheme {
+                    val shopId = viewModel.shopIdMdd.collectAsState()
+                    shopId.value?.let { id ->
+                        viewModel.product.brand?.let { brand ->
+                            MDDProductShopButton(name = brand, shopId = id, onShopClick = {
+                                goTo(ShopActivity.createIntent(requireContext(), id))
+                            })
+                        }
+                    }
+                }
+            }
+    }
     //endregion
 
     //region Tabs

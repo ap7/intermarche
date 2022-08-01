@@ -353,6 +353,12 @@
       "name": "MAT Vacances",
       "description": "",
       "isEnabled": true
+    },
+    {
+      "id": "communaute_petits_budgets",
+      "name": "Commu Petit Budget",
+      "description": "",
+      "isEnabled": true
     }
   ]
 }

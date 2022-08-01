@@ -316,6 +316,15 @@ fun Context.openPdfFile(uri: Uri): Boolean {
     }
 }
 
+fun Activity.openFileFromUri(uri: Uri) {
+    val mime = contentResolver.getType(uri)
+    val intent = Intent()
+    intent.action = Intent.ACTION_VIEW
+    intent.setDataAndType(uri, mime)
+    intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    startActivity(intent)
+}
+
 fun Context.goToAppSettings() {
     try {
         startActivity(

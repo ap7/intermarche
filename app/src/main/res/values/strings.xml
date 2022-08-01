@@ -742,6 +742,14 @@
     <string name="communities_budget_title_check_condition_3">Mon nom est bien mentionné sur l\'attestation du quotient familial CAF ou MSA fournie et identique à celui renseigné sur ma carte de fidélité.</string>
     <string name="communities_budget_title_check_condition_error">Merci de bien vouloir confirmer ces informations</string>
     <string name="communities_budget_title_check_condition_next">Suivant</string>
+    <string name="communities_budget_attachment_title">Pièces justificatives</string>
+    <string name="communities_budget_attachment_desc">Transmettez-nous vos pièces justificatives :</string>
+    <string name="communities_budget_attachment_info1">•\t\t\tJustificatif de quotient familial CAF ou MSA daté de moins d’un mois</string>
+    <string name="communities_budget_attachment_info2">•\t\t\tJustificatif d\'identité (carte d\'identité, passeport ou permis de conduire)</string>
+    <string name="communities_budget_attachment_ratio_help">Comment obtenir le quotient familial ?</string>
+    <string name="communities_budget_attachment_pick_file">Choisir un fichier</string>
+    <string name="communities_budget_attachment_subscribe">M\'inscrire</string>
+    <string name="communities_budget_attachment_quantity">1 fichier minimum</string>
 
     <string name="communities_family_title">Intermarché\nfamilles nombreuses</string>
     <string name="communities_family_desc">10 % en avantage carte sur les produits Pâturages, Chabrior et Paquito (2)</string>
@@ -788,6 +796,7 @@
     <string name="community_family_attachment_valid_cta">M’inscrire</string>
     <string name="community_family_attachment_valid_cta_conditions">En cliquant sur « M’inscrire », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
     <string name="community_family_attachment_valid_cta_conditions_link">Voir les Conditions Générales d\'Utilisation</string>
+    <string name="community_family_attachment_size_suffix">.ko</string>
 
     <string name="community_baby_activity_title">Intermarché bébés</string>
     <string name="community_baby_title">Inscription à la communauté bébé</string>

@@ -10,6 +10,7 @@ class CommunityFamilyUseCase(
     companion object {
         const val COMMUNITY_TYPE_FAMILY = "BIG_FAMILY"
         const val COMMUNITY_TYPE_BABY = "BABY"
+        const val COMMUNITY_TYPE_BUDGET = "LIMITED_BUDGET"
         const val STATUS_TYPE = "REGISTRATION"
     }
 
@@ -38,6 +39,19 @@ class CommunityFamilyUseCase(
                 STATUS_TYPE,
                 infant = baby
             )
+        )
+    }
+
+    suspend fun adhereToBudget(
+        files: List<Pair<InputStream, String>>
+    ): Result<CommunityResponse> {
+        return repo.sendBudgetAdhesion(
+            userProfile.getAuthProfile()?.accountId ?: "",
+            CommunityRequest(
+                COMMUNITY_TYPE_BUDGET,
+                STATUS_TYPE,
+            ),
+            files
         )
     }
 }

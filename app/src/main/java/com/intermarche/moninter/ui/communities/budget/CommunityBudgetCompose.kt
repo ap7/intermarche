@@ -27,6 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.communities.budget.attachment.CommunityBudgetAttachmentScreen
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCheckBox
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
@@ -41,8 +42,13 @@ fun CommunityBudgetActivity(
     listenerCommunitiesAction: (action: CommunityBudgetAction) -> Unit
 ) {
     val formData = viewModel.budgetForm.collectAsState()
+    val attachmentData = viewModel.attachmentFiles.collectAsState()
 
-    CommunityBudgetScreen(formData.value, listenerCommunitiesAction)
+    if (formData.value.screenState == CommunityBudgetScreenState.CONDITIONS) {
+        CommunityBudgetScreen(formData.value, listenerCommunitiesAction)
+    } else {
+        CommunityBudgetAttachmentScreen(attachmentData.value, listenerCommunitiesAction)
+    }
 }
 
 @Composable

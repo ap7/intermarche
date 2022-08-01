@@ -710,19 +710,20 @@
   <string name="community_family_child_error">T_Veuillez renseigner ce champs</string>
   <string name="community_family_child_validate">T_Valider</string>
 
-  <string name="community_family_attachment_title">Transmettez-nous vos pièces justificatives :</string>
-  <string name="community_family_attachment_text1">•\t\t\tLivret de famille ou actes de naissance</string>
-  <string name="community_family_attachment_text2">•\t\t\tAttestation d’hébergement\n(si le nom des enfants est différent du titulaire de la carte de fidélité)</string>
-  <string name="community_family_attachment_model">Télécharger un modèle d’attestation</string>
-  <string name="community_family_attachment_upload_cta">Choisir un fichier</string>
-  <string name="community_family_attachment_upload_allowed">Formats acceptés : PDF, PNG, JPG.\nTaille de fichiers : 2 Mo maximum.</string>
-  <string name="community_family_attachment_upload_error_type">Ce format de fichier n’est pas accepté.</string>
-  <string name="community_family_attachment_upload_error_size">Votre fichier dépasse la limite autorisée de 2 Mo.</string>
-  <string name="community_family_attachment_upload_error_already_added">Un fichier avec le même nom existe déjà</string>
+  <string name="community_family_attachment_title">T_Transmettez-nous vos pièces justificatives :</string>
+  <string name="community_family_attachment_text1">T_•\t\t\tLivret de famille ou actes de naissance</string>
+  <string name="community_family_attachment_text2">T_•\t\t\tAttestation d’hébergement\n(si le nom des enfants est différent du titulaire de la carte de fidélité)</string>
+  <string name="community_family_attachment_model">T_Télécharger un modèle d’attestation</string>
+  <string name="community_family_attachment_upload_cta">T_Choisir un fichier</string>
+  <string name="community_family_attachment_upload_allowed">T_Formats acceptés : PDF, PNG, JPG.\nTaille de fichiers : 2 Mo maximum.</string>
+  <string name="community_family_attachment_upload_error_type">T_Ce format de fichier n’est pas accepté.</string>
+  <string name="community_family_attachment_upload_error_size">T_Votre fichier dépasse la limite autorisée de 2 Mo.</string>
+  <string name="community_family_attachment_upload_error_already_added">T_Un fichier avec le même nom existe déjà</string>
   <string name="community_family_attachment_upload_error_generic">T_Une erreur est survenue, veuillez réessayer</string>
-  <string name="community_family_attachment_valid_cta">M’inscrire</string>
-  <string name="community_family_attachment_valid_cta_conditions">En cliquant sur « M’inscrire », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
-  <string name="community_family_attachment_valid_cta_conditions_link">Voir les Conditions Générales d\'Utilisation</string>
+  <string name="community_family_attachment_valid_cta">T_M’inscrire</string>
+  <string name="community_family_attachment_valid_cta_conditions">T_En cliquant sur « M’inscrire », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
+  <string name="community_family_attachment_valid_cta_conditions_link">T_Voir les Conditions Générales d\'Utilisation</string>
+  <string name="community_family_attachment_size_suffix">T_.ko</string>
 
   <string name="community_baby_activity_title">T_Intermarché bébés</string>
   <string name="community_baby_title">T_Inscription à la communauté bébé</string>

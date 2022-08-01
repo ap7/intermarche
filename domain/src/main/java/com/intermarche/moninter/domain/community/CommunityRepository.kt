@@ -14,4 +14,10 @@ interface CommunityRepository {
         userId: String,
         body: CommunityRequest
     ): Result<CommunityResponse>
+
+    suspend fun sendBudgetAdhesion(
+        userId: String,
+        body: CommunityRequest,
+        files: List<Pair<InputStream, String>>,
+    ): Result<CommunityResponse>
 }

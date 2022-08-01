@@ -1474,6 +1474,10 @@
         <item quantity="other">Conserver les produits</item>
     </plurals>
     <string name="shopping_cart_unavailable_service_promo_cancel">Modifier mon panier</string>
+    <string name="shopping_cart_header_mkp_free_shipping_threshold"><![CDATA[Plus que <b>%1$s</b> d’achats chez notre partenaire <b>%2$s</b> pour profiter de la livraison offerte]]></string>
+    <string name="shopping_cart_mkp_free_shopping_dialog_title">Livraison offerte vendeur partenaire</string>
+    <string name="shopping_cart_mkp_free_shopping_dialog_message">La livraison offerte s’appliquera exclusivement
+aux frais d’expédition de ce vendeur partenaire.</string>
 
     <string name="substitution_all_title">Produits remplaçables (%d)</string>
     <string name="substitution_cancel_action">@string/cancel</string>
@@ -2595,6 +2599,7 @@ déjà associé à mon compte</string>
 
     <string name="op_cart_screen_title">Mes paniers</string>
     <string name="op_cart_header_title">Mon panier %s</string>
+
     <string name="suggestion_shelves_separator"><![CDATA[>]]></string>
 
     <!-- Highlight features -->

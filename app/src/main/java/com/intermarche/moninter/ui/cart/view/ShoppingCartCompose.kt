@@ -1,8 +1,11 @@
+package com.intermarche.moninter.ui.cart.view
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
@@ -14,9 +17,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.InlineTextContent
+import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.material.Divider
 import androidx.compose.material.Icon
 import androidx.compose.material.Scaffold
@@ -24,42 +30,49 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidViewBinding
 import com.google.accompanist.swiperefresh.SwipeRefresh
 import com.google.accompanist.swiperefresh.rememberSwipeRefreshState
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
-import com.intermarche.moninter.databinding.CartHeaderBinding
 import com.intermarche.moninter.databinding.ShoppingCartAnimationsBinding
 import com.intermarche.moninter.databinding.ShoppingCartBenefitsRecyclerLayoutBinding
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ui.LoadImage
+import com.intermarche.moninter.ui.cart.CartHeaderUiState
 import com.intermarche.moninter.ui.cart.CartUiState
 import com.intermarche.moninter.ui.cart.ShoppingCartAnimationsViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartUiState
 import com.intermarche.moninter.ui.cart.uncategorized
-import com.intermarche.moninter.ui.cart.view.CartFooter
-import com.intermarche.moninter.ui.cart.view.generateGlobalBenefitsList
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryOutlinedIconButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentLB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.molecules.ItmDialog
 import com.intermarche.moninter.ui.designsystem.organisms.DialogProductList
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
+import com.intermarche.moninter.ui.designsystem.organisms.MoreMenu
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
+import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import kotlin.math.min
@@ -203,10 +216,8 @@ fun FilledCartView(
                 cartUiState.apply {
 
                     item {
-                        AndroidViewBinding(
-                            factory = CartHeaderBinding::inflate,
-                            update = { setVariable(BR.viewModel, cartHeaderViewModel) }
-                        )
+                        CartHeader(state = cartHeaderUiState)
+                        ShoppingCartDivider()
                     }
 
                     uiBenefit?.let {
@@ -236,7 +247,7 @@ fun FilledCartView(
                                 items = items,
                                 expanded = unavailableItemsExpanded,
                                 onClickDeleteAllUnavailableItems = onClickDeleteAllUnavailableItems,
-                                onClickExpand = onClickExpandUnvailableItems,
+                                onClickExpand = { onClickExpandUnvailableItems(it, sellerId) },
                                 listener = listener
                             )
                         }
@@ -300,6 +311,80 @@ private fun UnavailableItemsDivider() {
         thickness = 1.dp,
         modifier = Modifier.padding(horizontal = 8.dp)
     )
+}
+
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+fun CartHeader(state: CartHeaderUiState) {
+    state.apply {
+        Column(modifier = Modifier.padding(bottom = 16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Canvas(
+                    modifier = Modifier
+                        .padding(end = 16.dp)
+                        .height(32.dp)
+                        .width(16.dp)
+                ) {
+                    drawCircle(
+                        color = ItmColors.red500,
+                        radius = size.width,
+                        center = Offset(x = 0f, y = size.height / 2)
+                    )
+                }
+                TextContentLB(sellerName)
+                Spacer(modifier = Modifier.weight(1f))
+                cartsIndex?.let { TextContentMB(labelResData = it) }
+                onClickClearCart?.let {
+                    MoreMenu(
+                        actions = listOf(
+                            stringResource(R.string.shopping_cart_menu_empty) to {
+                                it(sellerId, sellerName)
+                            }
+                        ),
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                }
+            }
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(start = 32.dp, end = 16.dp)
+            ) {
+                TextContentLB(price)
+                Spacer(modifier = Modifier.weight(1f))
+                TextContentSR(
+                    pluralStringResource(R.plurals.op_cart_header_product_number, productsCount, productsCount)
+                )
+            }
+            remainingAmountForFreeDelivery?.let {
+                val inlineContentId = "inlineContentId"
+                var modifier = Modifier.padding(start = 32.dp, end = 16.dp, top = 8.dp)
+                onClickRemaingAmountForFreeDelivery?.let {
+                    modifier = modifier.clickable(onClick = it)
+                }
+                TextContentMSB(
+                    labelAnnotatedString = toAnnotatedString(labelResData = it)
+                        .plus(buildAnnotatedString { appendInlineContent(inlineContentId) }),
+                    color = ItmColors.green500,
+                    inlineContent = mapOf(
+                        inlineContentId to InlineTextContent(
+                            Placeholder(
+                                width = 16.sp,
+                                height = 16.sp,
+                                placeholderVerticalAlign = PlaceholderVerticalAlign.TextBottom
+                            )
+                        ) {
+                            Icon(
+                                painter = painterResource(id = R.drawable.ic_information_filled),
+                                contentDescription = null, modifier = Modifier.size(16.dp),
+                                tint = ItmColors.green500
+                            )
+                        }
+                    ),
+                    modifier = modifier
+                )
+            }
+        }
+    }
 }
 
 @Composable

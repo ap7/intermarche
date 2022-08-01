@@ -4,8 +4,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.shared.entities.DialogUIState
-import com.intermarche.moninter.ui.widget.CartHeaderViewModel
 
 data class ShoppingCartUiState(
     val dialogState: DialogUIState? = null,
@@ -30,13 +30,14 @@ data class ShoppingCartUiState(
 )
 
 data class CartUiState(
-    val cartHeaderViewModel: CartHeaderViewModel,
+    val sellerId: String = "",
+    val cartHeaderUiState: CartHeaderUiState = CartHeaderUiState(),
     val uiBenefit: UiCartBenefits? = null,
     val userAcceptsGlobalSubstitution: Boolean? = null,
     val itemsByUniverse: List<Pair<ProductCategory, List<ShoppingCart.Item>>> = emptyList(),
     val unavailableItems: List<ShoppingCart.Item>? = null,
     val unavailableItemsExpanded: Boolean = false,
-    val onClickExpandUnvailableItems: (Boolean) -> Unit
+    val onClickExpandUnvailableItems: (Boolean, String) -> Unit
 )
 
 val uncategorized = ProductCategory(
@@ -45,4 +46,16 @@ val uncategorized = ProductCategory(
     imageUrl = null,
     productCount = 0,
     hasSubCategories = false
+)
+
+data class CartHeaderUiState(
+    val sellerId: String = "",
+    val sellerName: String = "",
+    val price: String = "",
+    val cartsIndex: LabelHolder? = null,
+    val productsCount: Int = 0,
+    val onClickClearCart: ((String, String?) -> Unit)? = null,
+    val remainingAmountForFreeDelivery: LabelHolder? = null,
+    val onClickRemaingAmountForFreeDelivery: (() -> Unit)? = null
+
 )

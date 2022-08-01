@@ -46,10 +46,10 @@ import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
+import com.intermarche.moninter.ui.designsystem.utils.htmlRes
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.entities.DialogUIState
-import com.intermarche.moninter.ui.widget.CartHeaderViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.isNullOrEmpty
@@ -251,6 +251,9 @@ class ShoppingCartViewModel(
         cartNumber: Int,
         cartsCount: Int
     ): CartUiState {
+        val price = cart?.amount ?: shoppingCart.getCartPrice(seller.id)
+        val sellerName = seller.name ?: ""
+
         return items.partition { it.product.isAvailable }.let { (available, notAvailable) ->
             val itemsByUniverseId = available.groupBy { it.product.universeId }
             val uncategorizedItems = mutableListOf<Item>()
@@ -266,14 +269,15 @@ class ShoppingCartViewModel(
                 else it
             }
             CartUiState(
-                cartHeaderViewModel = CartHeaderViewModel(
+                sellerId = seller.id,
+                cartHeaderUiState = mapCartHeader(
                     sellerId = seller.id,
-                    sellerName = seller.name ?: "",
+                    sellerName = sellerName,
+                    cart = cart,
+                    items = items,
+                    price = price,
                     cartNumber = cartNumber,
-                    cartsCount = cartsCount,
-                    productCount = items.size,
-                    price = cart?.amount ?: shoppingCart.getCartPrice(seller.id),
-                    clearCart = { _, _ -> onClearCart(seller.id, seller.name) },
+                    cartsCount = cartsCount
                 ),
                 uiBenefit = cart?.let { mapBenefits(it) },
                 userAcceptsGlobalSubstitution = if (seller.id == ITM_SELLER_ID)
@@ -282,21 +286,43 @@ class ShoppingCartViewModel(
                 unavailableItems = notAvailable.ifEmpty { null },
                 unavailableItemsExpanded = if (notAvailable.size == 1) true
                 else _state.value.carts
-                    .find { cartUiState -> cartUiState.cartHeaderViewModel.sellerId == seller.id }
+                    .find { cartUiState -> cartUiState.sellerId == seller.id }
                     ?.unavailableItemsExpanded ?: false,
-                onClickExpandUnvailableItems = { expanded ->
-                    _state.update { uiState ->
-                        uiState.copy(
-                            carts = uiState.carts.map { cartUiState ->
-                                if (cartUiState.cartHeaderViewModel.sellerId == seller.id) {
-                                    cartUiState.copy(unavailableItemsExpanded = expanded)
-                                } else cartUiState
-                            }
-                        )
-                    }
-                }
+                onClickExpandUnvailableItems = ::onClickExpandUnvailableItems
             )
         }
+    }
+
+    private fun mapCartHeader(
+        sellerId: String,
+        sellerName: String,
+        cart: SynchronizedItems.Cart?,
+        items: List<Item>,
+        price: Double,
+        cartNumber: Int,
+        cartsCount: Int
+    ): CartHeaderUiState {
+        val remainingAmountForFreeDelivery = cart?.mkpStandardFreeDeliveryThresholdAmount?.let {
+            (it - price).takeIf { remaining -> remaining > 0 }
+        }
+        return CartHeaderUiState(
+            sellerId = sellerId,
+            sellerName = sellerName,
+            price = PriceFormatter.format(price = price),
+            cartsIndex = if (cartsCount > 1)
+                stringRes(R.string.op_cart_header_cart_number, cartNumber, cartsCount)
+            else null,
+            productsCount = items.size,
+            remainingAmountForFreeDelivery = remainingAmountForFreeDelivery?.let {
+                htmlRes(
+                    R.string.shopping_cart_header_mkp_free_shipping_threshold,
+                    PriceFormatter.format(price = it),
+                    sellerName
+                )
+            },
+            onClickClearCart = ::onClearCart,
+            onClickRemaingAmountForFreeDelivery = ::onClickRemainingAmountForFreeDelivery
+        )
     }
 
     private fun mapEmptyState(
@@ -402,6 +428,32 @@ class ShoppingCartViewModel(
 
     fun getCartItemsRecommendable(): List<String> {
         return shoppingCart.getItems(ITM).mapNotNull { it.product.itemId }
+    }
+
+    private fun onClickRemainingAmountForFreeDelivery() {
+        _state.update {
+            it.copy(
+                dialogState = DialogUIState(
+                    onDismissRequest = ::dismissDialog,
+                    titleRes = R.string.shopping_cart_mkp_free_shopping_dialog_title,
+                    messageRes = R.string.shopping_cart_mkp_free_shopping_dialog_message,
+                    primaryActionLabelRes = R.string.understood,
+                    primaryAction = ::dismissDialog
+                )
+            )
+        }
+    }
+
+    private fun onClickExpandUnvailableItems(expanded: Boolean, sellerId: String) {
+        _state.update { uiState ->
+            uiState.copy(
+                carts = uiState.carts.map { cartUiState ->
+                    if (cartUiState.sellerId == sellerId) {
+                        cartUiState.copy(unavailableItemsExpanded = expanded)
+                    } else cartUiState
+                }
+            )
+        }
     }
 
     private fun mapBenefits(cart: SynchronizedItems.Cart): UiCartBenefits? {

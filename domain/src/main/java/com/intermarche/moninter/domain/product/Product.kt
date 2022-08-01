@@ -128,7 +128,13 @@ data class Mode(
     val code: String?,
     val freeDeliveryThresholdAmount: Double? = null,
     val price: Double?
-) : Parcelable
+) : Parcelable {
+    companion object {
+        private const val STANDART_DELIVERY_LABEL = "Standard"
+    }
+
+    val isStandard: Boolean get() = label == STANDART_DELIVERY_LABEL
+}
 
 @Parcelize
 data class Description(

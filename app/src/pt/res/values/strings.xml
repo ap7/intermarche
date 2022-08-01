@@ -1354,8 +1354,30 @@
     <string name="shopping_cart_error_field_required">Este campo é obrigatório</string>
     <string name="shopping_cart_number_product">número dos produtos</string>
 
+  <plurals name="shopping_cart_validate_cta">
+    <item quantity="one">Valider mon panier (%s)</item>
+    <item quantity="other">Valider mes paniers (%s)</item>
+  </plurals>
+  <plurals name="exceededitems_products_count">
+    <item quantity="one">1 produit retiré</item>
+    <item quantity="other">%d produits retirés</item>
+  </plurals>
 
-    <string name="label_choose_shooping_cart">Para cada carrinho, escolha a modalidade de recolha e o método de pagamento para terminar a sua encomenda.</string>
+  <plurals name="exceededitems_message">
+    <item quantity="one">En raison d’un dépassement de la quantité maximum commandable, le produit suivant a été retiré de votre panier.</item>
+    <item quantity="other">En raison d’un dépassement de la quantité maximum commandable, les produits suivants ont été retirés de votre panier.</item>
+  </plurals>
+
+  <string name="shopping_cart_unavailable_service_promo_title">T_Promotions indisponibles</string>
+  <plurals name="shopping_cart_unavailable_service_promo_message">
+    <item quantity="one">T_Un problème technique est survenu et nos promotions sont temporairement indisponibles.\nSi vous le souhaitez, vous pouvez toujours acheter ce produit mais malheureusement, la promotion ne pourra pas être appliquée. Sinon, nous vous invitons à modifier votre panier.</item>
+    <item quantity="other">T_Un problème technique est survenu et nos promotions sont temporairement indisponibles.\nSi vous le souhaitez, vous pouvez toujours acheter ces produits mais malheureusement, les promotions ne pourront pas être appliquées. Sinon, nous vous invitons à modifier votre panier.</item>
+  </plurals>
+  <plurals name="shopping_cart_unavailable_service_promo_cta">
+    <item quantity="one">T_Conserver le produit</item>
+    <item quantity="other">T_Conserver les produits</item>
+  </plurals>
+  <string name="shopping_cart_unavailable_service_promo_cancel">T_Modifier mon panier</string>
 
 
     <string name="substitution_all_title">Produtos substituíveis (%d)</string>

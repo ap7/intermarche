@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.cart.view
 
-import ShoppingCartScreen
 import android.app.Activity
 import android.content.Context
 import android.content.Intent

@@ -42,7 +42,8 @@ private fun dateTimeFormatter(at: String) = DateTimeFormatter.ofPattern(
 )
 
 internal fun OrderPlaced.toPickUpDateTimeLabel(locale: Locale = countryLocale, at: String): String {
-    return pickupTimeSlot.start.format(dateTimeFormatter(at).withLocale(locale)).capitalize()
+    return pickupTimeSlot?.start?.format(dateTimeFormatter(at).withLocale(locale))?.capitalize()
+        ?: ""
 }
 
 internal fun OrderPlaced.toPaymentLabel(androidResources: AndroidResources): String =

@@ -62,13 +62,15 @@ private fun OrderPlaced.toPickUpDateTimeLabel(locale: Locale = countryLocale, at
             SHIPPING -> {
                 getStringI18N(
                     R.string.home_pending_order_info_livraison,
-                    pickupDateTime.format(dateTimeFormatter(at).withLocale(locale)).capitalize()
+                    pickupDateTime?.format(dateTimeFormatter(at).withLocale(locale))?.capitalize()
+                        ?: ""
                 )
             }
             else -> {
                 getStringI18N(
                     R.string.home_pending_order_info_drive,
-                    pickupDateTime.format(dateTimeFormatter(at).withLocale(locale)).capitalize()
+                    pickupDateTime?.format(dateTimeFormatter(at).withLocale(locale))?.capitalize()
+                        ?: ""
                 )
             }
         }

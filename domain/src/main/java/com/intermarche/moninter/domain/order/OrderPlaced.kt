@@ -16,7 +16,7 @@ data class OrderPlaced(
     val status: Status,
     val creationDateTime: ZonedDateTime,
     val itemCount: Int,
-    val pickupTimeSlot: TimeSlot,
+    val pickupTimeSlot: TimeSlot?,
     val deliveryDateTime: ZonedDateTime?,
     val paymentOption: PaymentOption,
     val store: StoreInfo?,

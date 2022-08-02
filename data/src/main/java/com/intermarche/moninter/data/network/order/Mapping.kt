@@ -47,7 +47,7 @@ fun OrderPlacedJson.toOrderPlaced() = OrderPlaced(
     status = orderStatus.toStatus(),
     creationDateTime = creationDateTime,
     itemCount = itemCount,
-    pickupTimeSlot = pickupTimeSlot.toTimeSlot(),
+    pickupTimeSlot = pickupTimeSlot?.toTimeSlot(),
     deliveryDateTime = deliveryDateTime,
     paymentOption = PaymentOption(
         paymentMethod?.toPaymentMethodOrNull(),
@@ -55,7 +55,7 @@ fun OrderPlacedJson.toOrderPlaced() = OrderPlaced(
     ),
     totalPayable = totalPayable - totalBri - totalBonsAchat - totalCodeReduction,
     isCancelable = isCancelable,
-    items = items.map { it.toItem() },
+    items = items?.map { it.toItem() } ?: emptyList(),
     currency = Currency.getInstance(currency),
     invoiceUrl = invoiceUrl,
     cancellationDateTime = cancellationDateTime
@@ -89,7 +89,8 @@ internal fun OrderPlacedJson.ItemJson.toItem(): OrderPlaced.Item {
     )
 }
 
-internal fun TimeSlotJson.toTimeSlot(): TimeSlot {
+internal fun TimeSlotJson.toTimeSlot(): TimeSlot? {
+    if (this.date == null || this.end == null || this.start == null) return null
     val date = LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE)
     return TimeSlot(
         ZonedDateTime.of(date, LocalTime.parse(start, timeFormatter), ZONE_ID_PARIS)

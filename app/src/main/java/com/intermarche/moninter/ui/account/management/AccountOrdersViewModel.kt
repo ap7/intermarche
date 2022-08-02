@@ -270,12 +270,12 @@ class AccountOrderViewModel(
     // Exposed data
     // ================================================
 
-    val orderSlotDate = order.pickupTimeSlot.start.format(
+    val orderSlotDate = order.pickupTimeSlot?.start?.format(
         DateTimeFormatter.ofPattern(
             "EEEE dd/MM/YYYY '${resources.getString(R.string.at)}' HH:mm",
             countryLocale
         )
-    ).capitalize()
+    )?.capitalize()
     val orderDetails = order.toUiOrderInformations(resources, isInList = true)
     val orderStoreName = order.getStoreLabel(resources)
     val orderStatus = order.toStatusLabel(remoteOrderStatusConfig)

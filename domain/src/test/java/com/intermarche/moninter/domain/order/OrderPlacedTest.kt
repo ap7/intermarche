@@ -29,7 +29,7 @@ class OrderPlacedTest {
         val start =
             ZonedDateTime.parse("2017-03-04T10:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME)
         val order =
-            orderPlaced.copy(pickupTimeSlot = orderPlaced.pickupTimeSlot.copy(start = start))
+            orderPlaced.copy(pickupTimeSlot = orderPlaced.pickupTimeSlot?.copy(start = start))
         Truth.assertThat(order.pickupDateTime).isEqualTo(start)
     }
 

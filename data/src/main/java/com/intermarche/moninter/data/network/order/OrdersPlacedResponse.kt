@@ -15,13 +15,13 @@ data class OrdersPlacedResponse(@SerializedName("commandes") val orders: List<Or
         @SerializedName("statutCommande") val orderStatus: String,
         @SerializedName("dateCreation") val creationDateTime: ZonedDateTime,
         @SerializedName("nbProduits") val itemCount: Int,
-        @SerializedName("creneauSouhaite") val pickupTimeSlot: TimeSlotJson,
+        @SerializedName("creneauSouhaite") val pickupTimeSlot: TimeSlotJson?,
         @SerializedName("dateLivraison") val deliveryDateTime: ZonedDateTime?,
         @SerializedName("moyenDePaiement") val paymentMethod: String?,
         @SerializedName("typeDePaiement") val paymentType: String,
         @SerializedName("totalCommande") val totalPayable: Double,
         @SerializedName("estModifiableOuAnnulable") val isCancelable: Boolean,
-        @SerializedName("articles") val items: List<ItemJson>,
+        @SerializedName("articles") val items: List<ItemJson>?,
         @SerializedName("devise") val currency: String,
         @SerializedName("totalBri") val totalBri: Double,
         @SerializedName("totalBonsAchat") val totalBonsAchat: Double,
@@ -31,9 +31,9 @@ data class OrdersPlacedResponse(@SerializedName("commandes") val orders: List<Or
     ) {
 
         data class TimeSlotJson(
-            @SerializedName("date") val date: String,
-            @SerializedName("heureDebut") val start: String,
-            @SerializedName("heureFin") val end: String
+            @SerializedName("date") val date: String?,
+            @SerializedName("heureDebut") val start: String?,
+            @SerializedName("heureFin") val end: String?
         )
 
         data class StoreInfoJson(

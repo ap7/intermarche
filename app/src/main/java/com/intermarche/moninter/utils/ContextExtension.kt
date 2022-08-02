@@ -210,16 +210,16 @@ fun Context.toast(messageRes: Int, duration: Int = Toast.LENGTH_LONG) =
 
 fun Context.addEventToCalendar(
     title: String,
-    startDate: ZonedDateTime,
-    endDate: ZonedDateTime,
+    startDate: ZonedDateTime?,
+    endDate: ZonedDateTime?,
     availability: Int = CalendarContract.Events.AVAILABILITY_BUSY,
     location: String? = null
 ) {
     startActivity(
         Intent(Intent.ACTION_INSERT)
             .setData(CalendarContract.Events.CONTENT_URI)
-            .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, startDate.toEpochMilli())
-            .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, endDate.toEpochMilli())
+            .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, startDate?.toEpochMilli())
+            .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, endDate?.toEpochMilli())
             .putExtra(CalendarContract.Events.TITLE, title)
             .putExtra(CalendarContract.Events.EVENT_LOCATION, location)
             .putExtra(CalendarContract.Events.AVAILABILITY, availability)

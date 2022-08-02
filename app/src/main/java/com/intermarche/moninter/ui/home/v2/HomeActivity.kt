@@ -40,6 +40,7 @@ import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersA
 import com.intermarche.moninter.ui.account.management.discount.HomeLoyaltyNoCard
 import com.intermarche.moninter.ui.account.management.discount.HomeLoyaltyVisitCounter
 import com.intermarche.moninter.ui.addToShoppingCartList
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
@@ -255,14 +256,6 @@ class HomeActivity :
         handleScanProduct()
         homeCustomisationViewModel = getViewModel { homeCustomisationViewModelFactory.supply() }
         viewModel.homeGalleries.listener = this
-
-        viewModel.loyaltyHomeViewModel.onLoyaltyClicked.observe(
-            this,
-            androidx.lifecycle.Observer {
-                goTo(LoyaltyActivity.createIntent(this@HomeActivity))
-            }
-        )
-
         lifeTimeDisposables += viewModel.observeSearchType()
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
@@ -320,29 +313,31 @@ class HomeActivity :
         }
 
         bindings.homeLoyaltyVisitCompose.setContent {
-            val loyaltyVisitData = viewModel.loyaltyVisitData.observeAsState()
-            loyaltyVisitData.value?.let { (loyaltyState, uiData) ->
-                loyaltyState?.status?.let { status ->
-                    when (status) {
-                        LoyaltyState.Status.NO_LOYALTY, LoyaltyState.Status.NOT_CONNECTED -> {
-                            HomeLoyaltyNoCard {
-                                goTo(LoyaltyActivity.createIntent(this@HomeActivity))
-                            }
-                        }
-                        LoyaltyState.Status.OK -> {
-                            uiData?.let {
-                                HomeLoyaltyVisitCounter(it) {
+            MonInterTheme {
+                val loyaltyVisitData = viewModel.loyaltyVisitData.observeAsState()
+                loyaltyVisitData.value?.let { (loyaltyState, uiData) ->
+                    loyaltyState?.status?.let { status ->
+                        when (status) {
+                            LoyaltyState.Status.NO_LOYALTY, LoyaltyState.Status.NOT_CONNECTED -> {
+                                HomeLoyaltyNoCard {
                                     goTo(LoyaltyActivity.createIntent(this@HomeActivity))
                                 }
                             }
+                            LoyaltyState.Status.OK -> {
+                                uiData?.let {
+                                    HomeLoyaltyVisitCounter(it) {
+                                        goTo(LoyaltyActivity.createIntent(this@HomeActivity))
+                                    }
+                                }
+                            }
+                            else -> {
+                                // Display nothing
+                            }
                         }
-                        else -> {
-                            // Display nothing
+                    } ?: kotlin.run {
+                        HomeLoyaltyNoCard {
+                            goTo(LoyaltyActivity.createIntent(this@HomeActivity))
                         }
-                    }
-                } ?: kotlin.run {
-                    HomeLoyaltyNoCard {
-                        goTo(LoyaltyActivity.createIntent(this@HomeActivity))
                     }
                 }
             }

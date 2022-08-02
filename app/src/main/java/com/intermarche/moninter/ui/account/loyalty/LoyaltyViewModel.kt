@@ -37,8 +37,6 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.event.EmptyLiveEvent
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.home.view.LoyaltyHomeViewModel
-import com.intermarche.moninter.ui.home.view.LoyaltyHomeViewModel.Companion.DEFAULT_VALUE_NUMBER_VISIT_TO_BONUS
 import com.intermarche.moninter.ui.shared.logic.SearchType
 import com.intermarche.moninter.ui.shared.logic.observeSearchType
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
@@ -100,6 +98,9 @@ class LoyaltyViewModel(
     private val storesManager: UserStoresManager,
     private val paramsUseCase: RemoteParamsUseCase
 ) : LoyaltyInfoViewModel(), DefaultLifecycleObserver {
+    companion object {
+        const val DEFAULT_VALUE_NUMBER_VISIT_TO_BONUS = 4
+    }
 
     /* *********************************************
      * Exposed
@@ -146,7 +147,7 @@ class LoyaltyViewModel(
     val stickersBanner = ObservableField<String>()
 
     private val _numberVisitToBonus =
-        MutableLiveData(LoyaltyHomeViewModel.DEFAULT_VALUE_NUMBER_VISIT_TO_BONUS)
+        MutableLiveData(DEFAULT_VALUE_NUMBER_VISIT_TO_BONUS)
     override val numberVisitToBonus: LiveData<Int> = _numberVisitToBonus
     val reset = ObservableField<ResetViewModel>()
 

@@ -319,12 +319,6 @@
       "isEnabled": true
     },
     {
-      "id": "fid_home_visit_compose",
-      "name": "Visites FID Home",
-      "description": "",
-      "isEnabled": false
-    },
-    {
       "id": "tech_card_communautes",
       "name": "Cartes Communautés",
       "description": "",

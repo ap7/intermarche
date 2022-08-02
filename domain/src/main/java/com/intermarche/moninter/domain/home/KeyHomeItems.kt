@@ -2,7 +2,6 @@ package com.intermarche.moninter.domain.home
 
 import com.intermarche.moninter.domain.home.KeyHomeItems.GALLERIES
 import com.intermarche.moninter.domain.home.KeyHomeItems.GAS_PRICES
-import com.intermarche.moninter.domain.home.KeyHomeItems.LOYALTY
 import com.intermarche.moninter.domain.home.KeyHomeItems.PROMO_SHOPS
 import com.intermarche.moninter.domain.home.KeyHomeItems.SHOPANIMATION
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -13,9 +12,6 @@ object HomeCustomisation {
 
     fun firstState(): MutableList<KeyHomeItems> {
         val mutableList = mutableListOf<KeyHomeItems>()
-        if (FeatureFlippingConfig.isOptimFidEnabled() && !FeatureFlippingConfig.isFidHomeVisitComposeEnabled()) {
-            mutableList.add(LOYALTY)
-        }
         mutableList.add(PROMO_SHOPS)
         mutableList.add(GALLERIES)
         if (FeatureFlippingConfig.isFicheCarburantEnabled()) {
@@ -29,5 +25,5 @@ object HomeCustomisation {
 }
 
 enum class KeyHomeItems {
-    PROMO_SHOPS, GALLERIES, SHOPANIMATION, LOYALTY, GAS_PRICES
+    PROMO_SHOPS, GALLERIES, SHOPANIMATION, GAS_PRICES
 }

@@ -93,7 +93,6 @@ import com.intermarche.moninter.ui.home.view.HomeGasPricesViewModel
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsViewModel
 import com.intermarche.moninter.ui.home.view.HomeTgTgViewModel
-import com.intermarche.moninter.ui.home.view.LoyaltyHomeViewModel
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.SearchType
 import com.intermarche.moninter.ui.shared.logic.observeSearchType
@@ -195,8 +194,6 @@ class HomeViewModel(
     private var updateStoreDetails: Boolean = true
 
     var isRearranging = false
-    val loyaltyHomeViewModel by lazy { LoyaltyHomeViewModel() }
-
     var quadriptiqueViewModel: QuadriptiqueViewModel? = null
     val searchTextMode: ObservableBoolean = ObservableBoolean(false)
     val scanOnly: ObservableBoolean = ObservableBoolean(false)
@@ -235,10 +232,7 @@ class HomeViewModel(
                     homePromoShopsViewModel,
                     homeGalleries
                 )
-                if (!FeatureFlippingConfig.isFidHomeVisitComposeEnabled()) {
-                    localViewItems.add(0, loyaltyHomeViewModel)
-                    loyaltyVisitData.postValue(Pair(null, null))
-                }
+                loyaltyVisitData.postValue(Pair(null, null))
                 val ordinateItems = mutableListOf<AutobindedViewModel>()
 
                 HomeCustomisation.items.forEach { item ->
@@ -382,29 +376,15 @@ class HomeViewModel(
         numberVisitToBonus: Int,
         redoOrderDaysNumber: Long?
     ) {
-        loyaltyHomeViewModel.numberVisitToBonus = numberVisitToBonus
-        when {
-            FeatureFlippingConfig.isFidHomeVisitComposeEnabled() -> {
-                loyaltyVisitData.value = Pair(
-                    loyaltyState,
-                    formatVisitsInfos(
-                        loyaltyState?.infos,
-                        numberVisitToBonus,
-                        LocalDate.now().monthValue - 1
-                    )
-                )
-            }
-            FeatureFlippingConfig.isOptimFidEnabled() -> {
-                loyaltyHomeViewModel.handleLoyaltyStateOptimFidOn(loyaltyState)
-            }
-            else -> {
-                loyaltyHomeViewModel.handleLoyaltyStateLegacy(
-                    loyaltyState,
-                    userFirstName,
-                    !lastOrder.isPresent
-                )
-            }
-        }
+        loyaltyVisitData.value = Pair(
+            loyaltyState,
+            formatVisitsInfos(
+                loyaltyState?.infos,
+                numberVisitToBonus,
+                LocalDate.now().monthValue - 1
+            )
+        )
+
         loyaltyState?.infos?.stickersBalances?.let {
             _singleEvent.tryEmit(SingleEvent.TagStickersBalance(it))
         }

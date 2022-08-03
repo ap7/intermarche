@@ -502,8 +502,8 @@ class SearchActivity :
             .subscribe({
                 snackbars += displaySnackbar(
                     view = contentView,
-                    message = R.string.search_snackbar_no_network,
-                    actionLabel = R.string.search_snackbar_cta_ok,
+                    messageRes = R.string.search_snackbar_no_network,
+                    actionLabelRes = R.string.search_snackbar_cta_ok,
                     duration = Snackbar.LENGTH_INDEFINITE,
                     action = { snackbar ->
                         snackbar.dismiss()

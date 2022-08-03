@@ -1,21 +1,27 @@
 package com.intermarche.moninter.ui.designsystem.foundations
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 
 @Composable
 fun TextDisplay(
-    label: Any,
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
     color: Color = grey900,
     textAlign: TextAlign? = null,
@@ -27,7 +33,7 @@ fun TextDisplay(
 ) {
     Text(
         style = ItmTextStyles.display,
-        text = toAnnotatedString(label),
+        text = toAnnotatedString(labelString, labelRes, labelAnnotatedString, labelResData),
         modifier = modifier,
         color = color,
         textAlign = textAlign,
@@ -41,7 +47,10 @@ fun TextDisplay(
 
 @Composable
 fun TextTitle1(
-    label: Any,
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
     color: Color = grey900,
     textAlign: TextAlign? = null,
@@ -57,7 +66,7 @@ fun TextTitle1(
         fontWeight = FontWeight.Bold,
         fontSize = 20.sp,
         lineHeight = 24.sp, // 120%
-        text = toAnnotatedString(label),
+        text = toAnnotatedString(labelString, labelRes, labelAnnotatedString, labelResData),
         modifier = modifier,
         color = color,
         textAlign = textAlign,
@@ -71,7 +80,10 @@ fun TextTitle1(
 
 @Composable
 fun TextTitle2(
-    label: Any,
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
     color: Color = grey900,
     textAlign: TextAlign? = null,
@@ -83,7 +95,7 @@ fun TextTitle2(
 ) {
     Text(
         style = ItmTextStyles.title2,
-        text = toAnnotatedString(label),
+        text = toAnnotatedString(labelString, labelRes, labelAnnotatedString, labelResData),
         modifier = modifier,
         color = color,
         textAlign = textAlign,

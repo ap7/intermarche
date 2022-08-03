@@ -75,7 +75,6 @@ import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
 import com.intermarche.moninter.ui.account.sav.OrdersListSavActivity
 import com.intermarche.moninter.ui.account.sav.SendMessageSavActivity
 import com.intermarche.moninter.ui.account.signup.SignUpSuccessActivity
-import com.intermarche.moninter.ui.cart.ShoppingCartComposeActivity
 import com.intermarche.moninter.ui.cart.view.CartItemCommentActivity
 import com.intermarche.moninter.ui.cart.view.ProductReplacementLegacyFragment
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
@@ -83,6 +82,8 @@ import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpSuccessActivity
 import com.intermarche.moninter.ui.communities.CommunitiesActivity
+import com.intermarche.moninter.ui.communities.babies.CommunityBabyActivity
+import com.intermarche.moninter.ui.communities.budget.CommunityBudgetActivity
 import com.intermarche.moninter.ui.communities.families.CommunityFamilyActivity
 import com.intermarche.moninter.ui.communities.families.attachment.CommunityFamilyAttachmentActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
@@ -160,7 +161,8 @@ import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopCategoryFragment
 import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogFragment
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityV2
-import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorSearchAddressFragment
+import com.intermarche.moninter.ui.store.storeLocator.address.search.StoreLocatorSearchAddressFragment
+import com.intermarche.moninter.ui.store.storeLocator.map.StoresMapFragment
 import com.intermarche.moninter.ui.store.storeLocator.storesList.StoresListFragment
 import com.intermarche.moninter.ui.substitution.SubstitutionActivity
 import com.intermarche.moninter.ui.tagdebug.TagDebugActivity
@@ -174,8 +176,8 @@ import javax.inject.Singleton
 @Singleton
 @Component(
     modules = [
-        AppModule::class, DataModule::class, NetworkModule::class,
-        BarcodeScannerModule::class, DomainModule::class, MkpSellerContactModule::class
+        AppModule::class, DataModule::class, NetworkModule::class, DomainModule::class,
+        MkpSellerContactModule::class, BarCodeScannerModule::class
     ]
 )
 @Suppress("TooManyFunctions")
@@ -193,6 +195,7 @@ interface AppComponent {
     fun inject(activity: StoreLocatorActivityV2)
     fun inject(fragment: StoreLocatorSearchAddressFragment)
     fun inject(fragment: StoresListFragment)
+    fun inject(fragment: StoresMapFragment)
     fun inject(activity: SearchActivity)
     fun inject(activity: LoyaltyActivity)
     fun inject(activity: LoyaltyAuthenticationActivity)
@@ -207,7 +210,6 @@ interface AppComponent {
     fun inject(activity: AccountInfoActivityLegacy)
     fun inject(activity: ItmConnectActivity)
     fun inject(activity: ShoppingCartActivity)
-    fun inject(activity: ShoppingCartComposeActivity)
     fun inject(activity: ScanHistoryActivity)
     fun inject(activity: AlternativesProductActivity)
     fun inject(activity: BilanConsoProductByScoreActivity)
@@ -303,6 +305,8 @@ interface AppComponent {
     fun inject(activity: CommunityFamilyAttachmentActivity)
     fun inject(activity: CustomOffersActivity)
     fun inject(activity: CustomOfferProductsActivity)
+    fun inject(activity: CommunityBabyActivity)
+    fun inject(activity: CommunityBudgetActivity)
     fun inject(navigableActivity: BaseShoppingCartToolbarActivity)
     fun inject(activity: QuickShoppingActivity)
     fun inject(navigableActivity: NavigableShoppingCartToolbarActivity)

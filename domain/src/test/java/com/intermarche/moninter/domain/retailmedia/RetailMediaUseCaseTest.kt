@@ -6,7 +6,6 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.utils.CoroutinesTestRule
-import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import io.reactivex.Single
@@ -56,13 +55,20 @@ class RetailMediaUseCaseTest {
             uniqueIdGenerator,
             backgroundDispatcher = backgroundDisptacher
         )
+        given(storesManager.getStoreOrError()).willReturn(
+            Single.just(
+                com.intermarche.moninter.domain.store.Data.store.copy(
+                    id = "1"
+                )
+            )
+        )
     }
 
     @Test
     fun should_drop_display_when_image_is_empty() {
-        given(retailMediaRepository.fetchAds(any())).willReturn(
+        given(retailMediaRepository.fetchAds(listOf(any()))).willReturn(
             Single.just(
-                Optional(
+                listOf(
                     Data().expectedDisplay.copy(brandImageUrl = null, bannerImageUrl = null)
                 )
             )
@@ -76,20 +82,21 @@ class RetailMediaUseCaseTest {
             )
         )
             .test()
-            .assertValueAt(0) {
-                !it.isPresent
+            .assertOf {
+                it.isTerminated && it.valueCount() == 0
             }
     }
 
     @Test
     fun should_drop_display_when_shop_id_is_empty() {
-        given(retailMediaRepository.fetchAds(any())).willReturn(
+        given(retailMediaRepository.fetchAds(listOf(any()))).willReturn(
             Single.just(
-                Optional(
+                listOf(
                     Data().expectedDisplay.copy(callToAction = null)
                 )
             )
         )
+
         useCase.fetchAds(
             retailMediaRequest = listOf(
                 RetailMediaRequest(
@@ -99,8 +106,8 @@ class RetailMediaUseCaseTest {
             )
         )
             .test()
-            .assertValueAt(0) {
-                !it.isPresent
+            .assertOf {
+                it.isTerminated && it.valueCount() == 0
             }
     }
 
@@ -110,7 +117,7 @@ class RetailMediaUseCaseTest {
         runTest(backgroundDisptacher) {
             given(retailMediaRepository.fetchAds(any())).willReturn(
                 Single.just(
-                    Optional(
+                    listOf(
                         Data().excetQuadriptique.copy(brandImageUrl = null)
                     )
                 )
@@ -130,7 +137,7 @@ class RetailMediaUseCaseTest {
         runTest(backgroundDisptacher) {
             given(retailMediaRepository.fetchAds(any())).willReturn(
                 Single.just(
-                    Optional(
+                    listOf(
                         Data().excetQuadriptique.copy(brandImageUrl = "")
                     )
                 )
@@ -150,8 +157,8 @@ class RetailMediaUseCaseTest {
         runTest(backgroundDisptacher) {
             given(retailMediaRepository.fetchAds(any())).willReturn(
                 Single.just(
-                    Optional(
-                        Data().excetQuadriptique.copy(template = TEMPLATE_RETAIL_MEDIA.DIPTIQUE)
+                    listOf(
+                        Data().excetQuadriptique.copy(template = TemplateRetailMediaFormat.DIPTIQUEV1)
                     )
 
                 )
@@ -171,12 +178,35 @@ class RetailMediaUseCaseTest {
         runTest(backgroundDisptacher) {
             given(retailMediaRepository.fetchAds(any())).willReturn(
                 Single.just(
-                    Optional(
+                    listOf(
                         Data().excetQuadriptique.copy(
-                            template = TEMPLATE_RETAIL_MEDIA.QUADRIPTIQUE,
+                            template = TemplateRetailMediaFormat.QUADRIPTIQUE,
                             callToAction = null
                         )
                     )
+                )
+            )
+            given(productSearchRepository.getProductsByEans(any(), any()))
+                .willReturn(Single.error(Throwable("fake throw")))
+            given(productSearchRepository.getProductsByEans(any(), any()))
+                .willReturn(Single.error(Throwable("fake throw")))
+
+            val quadriptiqueActual = useCase.fetchAdsQuadriptiqueHome(
+                RetailMediaRequest(placementID = 1),
+                "1"
+            )
+
+            Truth.assertThat(quadriptiqueActual).isNull()
+        }
+    }
+
+    @ExperimentalCoroutinesApi
+    @Test
+    fun should_quadriptique_is_null_when_throw_error_repo() {
+        runTest(backgroundDisptacher) {
+            given(retailMediaRepository.fetchAds(any())).willReturn(
+                Single.error(
+                    Throwable("fake throw1")
                 )
             )
             given(productSearchRepository.getProductsByEans(any(), any()))
@@ -201,10 +231,10 @@ class RetailMediaUseCaseTest {
             val data = Data()
             given(retailMediaRepository.fetchAds(any())).willReturn(
                 Single.just(
-                    Optional(
+                    listOf(
                         Data().excetQuadriptique
                             .copy(
-                                template = TEMPLATE_RETAIL_MEDIA.QUADRIPTIQUE,
+                                template = TemplateRetailMediaFormat.QUADRIPTIQUE,
                                 callToAction = null
                             )
                     )
@@ -247,10 +277,10 @@ class RetailMediaUseCaseTest {
             val data = Data()
             given(retailMediaRepository.fetchAds(any())).willReturn(
                 Single.just(
-                    Optional(
+                    listOf(
                         Data().excetQuadriptique
                             .copy(
-                                template = TEMPLATE_RETAIL_MEDIA.QUADRIPTIQUE,
+                                template = TemplateRetailMediaFormat.QUADRIPTIQUE,
                                 callToAction = null
                             )
                     )
@@ -291,5 +321,176 @@ class RetailMediaUseCaseTest {
 
             Truth.assertThat(quadriptiqueActual).isNull()
         }
+    }
+
+    @Test
+    fun should_drop_diptyque_when_no_product_is_available() {
+        val data = Data()
+
+        given(retailMediaRepository.fetchAds(listOf(any()))).willReturn(
+            Single.just(
+                listOf(
+                    Data().expectedDiptyqueV2
+                )
+            )
+        )
+        given(
+            productSearchRepository.getProductsByEans(
+                "1",
+                listOf("1", "2", "3", "5", "6", "7")
+            )
+        )
+            .willReturn(
+                Single.just(
+                    listOf(
+                        data.product.copy(stock = 0, idProduit = "1", isAvailableInStore = true),
+                        data.product.copy(stock = 0, idProduit = "2", isAvailableInStore = false),
+                        data.product.copy(stock = 0, idProduit = "3", isAvailableInStore = true),
+                        data.product.copy(stock = 0, idProduit = "5", isAvailableInStore = false),
+                        data.product.copy(stock = 0, idProduit = "6", isAvailableInStore = false),
+                        data.product.copy(stock = 0, idProduit = "7", isAvailableInStore = false)
+                    )
+                )
+            )
+        useCase.fetchAds(listOf(any()))
+            .test()
+            .assertOf {
+                it.isTerminated && it.valueCount() == 0
+            }
+    }
+
+    @Test
+    fun should_drop_diptyque_when_main_image_empty() {
+        val data = Data()
+
+        given(retailMediaRepository.fetchAds(listOf(any()))).willReturn(
+            Single.just(
+                listOf(
+                    Data().expectedDiptyqueV2.copy(brandImageUrl = null)
+                )
+            )
+        )
+        given(
+            productSearchRepository.getProductsByEans(
+                "1",
+                listOf("1", "2", "3", "5", "6", "7")
+            )
+        )
+            .willReturn(
+                Single.just(
+                    listOf(
+                        data.product.copy(stock = 12, idProduit = "1", isAvailableInStore = true),
+                        data.product.copy(stock = 0, idProduit = "2", isAvailableInStore = false),
+                        data.product.copy(stock = 13, idProduit = "3", isAvailableInStore = true),
+                        data.product.copy(stock = 0, idProduit = "5", isAvailableInStore = false),
+                        data.product.copy(stock = 12, idProduit = "6", isAvailableInStore = false),
+                        data.product.copy(stock = 12, idProduit = "7", isAvailableInStore = false)
+                    )
+                )
+            )
+        useCase.fetchAds(listOf(any()))
+            .test()
+            .assertOf {
+                it.isTerminated && it.valueCount() == 0
+            }
+    }
+
+    @Test
+    fun should_have_diptyque_with_right_products() {
+        val data = Data()
+
+        given(retailMediaRepository.fetchAds(listOf(any()))).willReturn(
+            Single.just(
+                listOf(
+                    Data().expectedDiptyqueV2
+                )
+            )
+        )
+        given(
+            productSearchRepository.getProductsByEans(
+                "1",
+                listOf("1", "2", "3", "5", "6", "7")
+            )
+        )
+            .willReturn(
+                Single.just(
+                    listOf(
+                        data.product.copy(stock = 12, idProduit = "1", isAvailableInStore = true),
+                        data.product.copy(stock = 0, idProduit = "2", isAvailableInStore = false),
+                        data.product.copy(stock = 13, idProduit = "3", isAvailableInStore = true),
+                        data.product.copy(stock = 0, idProduit = "5", isAvailableInStore = false),
+                        data.product.copy(stock = 12, idProduit = "6", isAvailableInStore = true),
+                        data.product.copy(stock = 12, idProduit = "7", isAvailableInStore = true)
+                    )
+                )
+            )
+        useCase.fetchAds(listOf(any()))
+            .test()
+            .assertValueAt(0) {
+                (it as DiptyqueV2).products.map { it.idProduit } == listOf("1", "6")
+            }
+    }
+
+    @Test
+    fun should_have_diptyque_with_at_max_6_products() {
+        val data = Data()
+
+        given(retailMediaRepository.fetchAds(listOf(any()))).willReturn(
+            Single.just(
+                listOf(
+                    Data().expectedDiptyqueV2.copy(
+                        productsRetailMedia = listOf(
+                            ProductRetailMedia(
+                                productIds = listOf("1", "2", "3", "4", "5", "6", "7", "8"),
+                                callToAction = null
+                            )
+                        )
+                    )
+                )
+            )
+        )
+        given(
+            productSearchRepository.getProductsByEans(
+                "1",
+                listOf("1", "2", "3", "4", "5", "6", "7", "8")
+            )
+        )
+            .willReturn(
+                Single.just(
+                    listOf(
+                        data.product.copy(stock = 12, idProduit = "1", isAvailableInStore = true),
+                        data.product.copy(stock = 10, idProduit = "2", isAvailableInStore = true),
+                        data.product.copy(stock = 13, idProduit = "3", isAvailableInStore = true),
+                        data.product.copy(stock = 20, idProduit = "5", isAvailableInStore = true),
+                        data.product.copy(stock = 12, idProduit = "6", isAvailableInStore = true),
+                        data.product.copy(stock = 12, idProduit = "7", isAvailableInStore = true),
+                        data.product.copy(stock = 12, idProduit = "8", isAvailableInStore = true)
+                    )
+                )
+            )
+        useCase.fetchAds(listOf(any()))
+            .test()
+            .assertValueAt(0) {
+                (it as DiptyqueV2).products.size == RetailMediaUseCase.MAX_NUMBER_OF_PRODUCTS_IN_DIPTYQUE_V_2
+            }
+    }
+
+    @Test
+    fun should_skip_error_in_fetching_ad() {
+        given(retailMediaRepository.fetchAds(listOf(any()))).willReturn(
+            Single.just(
+                listOf(
+                    Data().expectedDiptyqueV2,
+                    Data().expectedDiptyque,
+                    Data().expectedDisplay
+                )
+            )
+        )
+        given(storesManager.getStoreOrError()).willReturn(Single.error(Throwable("Fake error")))
+        useCase.fetchAds(listOf(any()))
+            .test()
+            .assertOf {
+                it.valueCount() == 1 && it.values()[0] is DisplayFormat
+            }
     }
 }

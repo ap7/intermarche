@@ -6,7 +6,6 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.checkout.CheckoutInfosLocalRepository
 import com.intermarche.moninter.data.network.checkout.CheckoutTunnelApi
 import com.intermarche.moninter.data.network.checkout.OrderRepositoryImpl
-import com.intermarche.moninter.data.network.checkout.OrderValidationRepositoryImpl
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
@@ -26,11 +25,9 @@ import com.intermarche.moninter.domain.checkout.ErrorMapper
 import com.intermarche.moninter.domain.checkout.GetCheckoutStockChangedUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
-import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
 import com.intermarche.moninter.domain.checkout.InvalidateCacheAfterOrderUseCase
 import com.intermarche.moninter.domain.checkout.OrderRecapUseCase
 import com.intermarche.moninter.domain.checkout.OrderRepository
-import com.intermarche.moninter.domain.checkout.OrderValidationRepository
 import com.intermarche.moninter.domain.checkout.PaymentMethodUseCase
 import com.intermarche.moninter.domain.checkout.PaymentUseCase
 import com.intermarche.moninter.domain.checkout.RecapUseCase
@@ -169,14 +166,12 @@ class CheckoutModule {
         checkoutInfosRepository: CheckoutInfosRepository,
         orderRepository: OrderRepository,
         shoppingCartRepository: ShoppingCartRepository,
-        @OrderErrorQualifier orderErrorMapper: ErrorMapper,
         onlinePreferences: OnlinePreferences
     ): PaymentUseCase {
         return PaymentUseCase(
             userStoresManager,
             checkoutInfosRepository,
             orderRepository,
-            orderErrorMapper,
             shoppingCartRepository,
             onlinePreferences
         )
@@ -187,20 +182,16 @@ class CheckoutModule {
     fun provideOrderRepository(
         checkoutTunnelApi: CheckoutTunnelApi,
         gson: Gson,
-        countries: List<Country>
+        countries: List<Country>,
+        @OrderErrorQualifier orderErrorMapper: ErrorMapper,
+        @ValidationErrorQualifier validationErrorMapper: ErrorMapper
     ): OrderRepository {
-        return OrderRepositoryImpl(checkoutTunnelApi, gson, countries)
+        return OrderRepositoryImpl(
+            checkoutTunnelApi, gson, countries, orderErrorMapper, validationErrorMapper
+        )
     }
 
-    @Provides
-    @CheckoutScope
-    fun provideOrderValidationRepository(
-        checkoutTunnelApi: CheckoutTunnelApi,
-        countries: List<Country>
-    ): OrderValidationRepository {
-        return OrderValidationRepositoryImpl(checkoutTunnelApi, countries)
-    }
-
+    @Suppress("LongParameterList")
     @Provides
     @CheckoutScope
     fun providePaymentViewModelFactory(
@@ -210,7 +201,6 @@ class CheckoutModule {
         totalCommandUseCase: TotalCommandUseCase,
         checkoutAddressesUseCase: CheckoutAddressesUseCase,
         paymentUseCase: PaymentUseCase,
-        getOrderValidationUseCase: GetOrderValidationUseCase,
         getCheckoutStockChangedUseCase: GetCheckoutStockChangedUseCase,
         chooseDeliveryUseCase: ChooseDeliveryUseCase,
         shoppingCartSummary: ShoppingCartSummary,
@@ -226,7 +216,6 @@ class CheckoutModule {
         totalCommandUseCase,
         checkoutAddressesUseCase,
         paymentUseCase,
-        getOrderValidationUseCase,
         getCheckoutStockChangedUseCase,
         chooseDeliveryUseCase,
         shoppingCartSummary,
@@ -240,9 +229,9 @@ class CheckoutModule {
     @Provides
     @CheckoutScope
     fun providePaymentValidationViewModelFactory(
-        getOrderValidationUseCase: GetOrderValidationUseCase
+        paymentUseCase: PaymentUseCase
     ): PaymentValidationViewModelFactory {
-        return PaymentValidationViewModelFactory(getOrderValidationUseCase)
+        return PaymentValidationViewModelFactory(paymentUseCase)
     }
 
     @Provides
@@ -361,22 +350,6 @@ class CheckoutModule {
         checkoutInfosRepository: CheckoutInfosRepository,
         userProfile: UserProfile
     ) = RecapUseCase(checkoutInfosRepository, userProfile)
-
-    @Provides
-    @CheckoutScope
-    fun provideGetOrderValidationUseCase(
-        orderValidationRepository: OrderValidationRepository,
-        onlinePreferences: OnlinePreferences,
-        shoppingCartRepository: ShoppingCartRepository,
-        checkoutInfosRepository: CheckoutInfosRepository,
-        @ValidationErrorQualifier errorMapper: ErrorMapper
-    ): GetOrderValidationUseCase = GetOrderValidationUseCase(
-        orderValidationRepository,
-        onlinePreferences,
-        shoppingCartRepository,
-        checkoutInfosRepository,
-        errorMapper
-    )
 
     @Provides
     @CheckoutScope

@@ -49,7 +49,7 @@ fun DisplayRetailMediaCompose(
                     )
                     displayFormat.retailMediaAd.callToAction?.let {
                         PrimaryButton(
-                            label = it.text,
+                            labelString = it.text,
                             onClick = {
                                 displayFormat.handleDisplayRetailMediaClick(
                                     context,

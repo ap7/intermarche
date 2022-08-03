@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.designsystem.molecules
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.Column
@@ -21,11 +22,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.toNullableAnnotatedString
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.launchIn
@@ -40,11 +43,23 @@ fun ItmOutlinedTextField(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     readOnly: Boolean = false,
-    label: Any? = null,
-    placeholder: Any? = null,
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
+    placeholderString: String? = null,
+    @StringRes placeholderRes: Int? = null,
+    placeholderAnnotatedString: AnnotatedString? = null,
+    placeholderResData: LabelHolder? = null,
     isError: Boolean = false,
-    helpText: Any? = null,
-    errorMessage: Any? = null,
+    helpTextString: String? = null,
+    @StringRes helpTextRes: Int? = null,
+    helpTextAnnotatedString: AnnotatedString? = null,
+    helpTextResData: LabelHolder? = null,
+    errorMessageString: String? = null,
+    @StringRes errorMessageRes: Int? = null,
+    errorMessageAnnotatedString: AnnotatedString? = null,
+    errorMessageResData: LabelHolder? = null,
     maxChars: Int? = null,
     trailingIcon: @Composable (() -> Unit)? = null,
     onClick: (() -> Unit)? = null,
@@ -69,9 +84,14 @@ fun ItmOutlinedTextField(
         disabledPlaceholderColor = ItmColors.grey400,
     )
 
-    val bottomLabel = toNullableAnnotatedString(
-        if (isError && errorMessage != null) errorMessage else helpText
+    val errorMessage = toNullableAnnotatedString(
+        errorMessageString, errorMessageRes, errorMessageAnnotatedString, errorMessageResData
     )
+
+    val bottomLabel = if (isError && errorMessage != null) errorMessage else
+        toNullableAnnotatedString(
+            helpTextString, helpTextRes, helpTextAnnotatedString, helpTextResData
+        )
 
     val counterLabel = maxChars?.let { "${value.length} / $it" }
     val maxCountError = maxChars?.let { value.length > it } ?: false
@@ -101,8 +121,16 @@ fun ItmOutlinedTextField(
             onValueChange = onValueChange,
             enabled = enabled,
             readOnly = readOnly,
-            label = { toNullableAnnotatedString(label = label)?.let { Text(it) } },
-            placeholder = { toNullableAnnotatedString(label = placeholder)?.let { Text(it) } },
+            label = {
+                toNullableAnnotatedString(
+                    labelString, labelRes, labelAnnotatedString, labelResData
+                )?.let { Text(it) }
+            },
+            placeholder = {
+                toNullableAnnotatedString(
+                    placeholderString, placeholderRes, placeholderAnnotatedString, placeholderResData
+                )?.let { Text(it) }
+            },
             isError = isError || maxCountError,
             colors = colors,
             textStyle = ItmTextStyles.contentLR,
@@ -123,14 +151,14 @@ fun ItmOutlinedTextField(
             ) {
                 bottomLabel?.let {
                     TextContentSR(
-                        it,
+                        labelAnnotatedString = it,
                         color = if (isError) ItmColors.red600 else ItmColors.grey600
                     )
                 }
                 Spacer(modifier = Modifier.weight(1f))
                 counterLabel?.let {
                     TextContentSR(
-                        it,
+                        labelString = it,
                         color = if (maxCountError) ItmColors.red600 else ItmColors.grey600
                     )
                 }
@@ -146,11 +174,23 @@ fun ItmFilledTextField(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     readOnly: Boolean = false,
-    label: Any? = null,
-    placeholder: Any? = null,
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
+    placeholderString: String? = null,
+    @StringRes placeholderRes: Int? = null,
+    placeholderAnnotatedString: AnnotatedString? = null,
+    placeholderResData: LabelHolder? = null,
     isError: Boolean = false,
-    helpText: Any? = null,
-    errorMessage: Any? = null,
+    helpTextString: String? = null,
+    @StringRes helpTextRes: Int? = null,
+    helpTextAnnotatedString: AnnotatedString? = null,
+    helpTextResData: LabelHolder? = null,
+    errorMessageString: String? = null,
+    @StringRes errorMessageRes: Int? = null,
+    errorMessageAnnotatedString: AnnotatedString? = null,
+    errorMessageResData: LabelHolder? = null,
     maxChars: Int? = null,
     trailingIcon: @Composable (() -> Unit)? = null,
 ) {
@@ -170,10 +210,14 @@ fun ItmFilledTextField(
         placeholderColor = ItmColors.grey600,
         disabledPlaceholderColor = ItmColors.grey400,
     )
-
-    val bottomLabel = toNullableAnnotatedString(
-        if (isError && errorMessage != null) errorMessage else helpText
+    val errorMessage = toNullableAnnotatedString(
+        errorMessageString, errorMessageRes, errorMessageAnnotatedString, errorMessageResData
     )
+
+    val bottomLabel = if (isError && errorMessage != null) errorMessage else
+        toNullableAnnotatedString(
+            helpTextString, helpTextRes, helpTextAnnotatedString, helpTextResData
+        )
 
     val counterLabel = maxChars?.let { "${value.length} / $it" }
 
@@ -186,8 +230,16 @@ fun ItmFilledTextField(
             onValueChange = onValueChange,
             enabled = enabled,
             readOnly = readOnly,
-            label = { toNullableAnnotatedString(label = label)?.let { Text(it) } },
-            placeholder = { toNullableAnnotatedString(label = placeholder)?.let { Text(it) } },
+            label = {
+                toNullableAnnotatedString(
+                    labelString, labelRes, labelAnnotatedString, labelResData
+                )?.let { Text(it) }
+            },
+            placeholder = {
+                toNullableAnnotatedString(
+                    placeholderString, placeholderRes, placeholderAnnotatedString, placeholderResData
+                )?.let { Text(it) }
+            },
             isError = isError,
             colors = colors,
             textStyle = ItmTextStyles.contentLR,
@@ -203,13 +255,13 @@ fun ItmFilledTextField(
             ) {
                 bottomLabel?.let {
                     TextContentSR(
-                        it,
+                        labelAnnotatedString = it,
                         color = if (isError) ItmColors.red600 else ItmColors.grey600
                     )
                 }
                 Spacer(modifier = Modifier.weight(1f))
                 counterLabel?.let {
-                    TextContentSR(it, color = ItmColors.grey600)
+                    TextContentSR(labelString = it, color = ItmColors.grey600)
                 }
             }
         }

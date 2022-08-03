@@ -720,7 +720,7 @@ class HomeViewModel(
                                     onlinePreferences = onlinePreferences,
                                     androidResources = androidResources,
                                     tagManager = tagManager,
-                                    retailFormatInteractionListener = this@HomeViewModel
+                                    quadriptiqueListener = this@HomeViewModel
                                 )
                                 viewModelItems.removeAll { viewModel -> viewModel is QuadriptiqueViewModel }
                                 if (viewModelItems.size >= QUADRIPTIQUE_HOME_POSITION + 1) {

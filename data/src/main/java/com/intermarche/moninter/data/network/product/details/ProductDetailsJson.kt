@@ -60,7 +60,8 @@ data class ProductDetailsJson(
     @SerializedName("customScore") val customProductScoreInnitJson: ProductScoreInnitJson? = null,
     @SerializedName("isPresentAlcoholProduct") val isPresentAlcoholProduct: Boolean? = null,
     @SerializedName("energyClass") val energyClass: String? = null,
-    @SerializedName("repairIndex") val repairIndex: RepairIndexJson? = null
+    @SerializedName("repairIndex") val repairIndex: RepairIndexJson? = null,
+    @SerializedName("shopId") val shopId: String? = null
 )
 
 data class RepairIndexJson(@SerializedName("value") val value: Double?)
@@ -170,6 +171,7 @@ data class ProductNutritionSectionsValuesJson(
     @SerializedName("value") val value: String?,
     @SerializedName("rating") val rating: String? = null
 )
+
 @Parcelize
 data class ProductScoreInnitJson(
     @SerializedName("fit") val fit: Float?,

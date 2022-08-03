@@ -7,6 +7,7 @@ import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.ApiException
@@ -22,8 +23,6 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.GetCheckoutStockChangedUseCase
-import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
-import com.intermarche.moninter.domain.checkout.OnlineOrderResponse
 import com.intermarche.moninter.domain.checkout.OrderData
 import com.intermarche.moninter.domain.checkout.OrderRecapUseCase
 import com.intermarche.moninter.domain.checkout.OrderResponse
@@ -36,7 +35,6 @@ import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
 import com.intermarche.moninter.domain.checkout.ValidationBadRequestException
 import com.intermarche.moninter.domain.checkout.ValidationErrorCode
-import com.intermarche.moninter.domain.checkout.ValidationOnlinePaymentNotRecommendedException
 import com.intermarche.moninter.domain.checkout.validateExceptionToSupportCode
 import com.intermarche.moninter.domain.incidents.IncidentsType.PEL
 import com.intermarche.moninter.domain.incidents.IncidentsUseCase
@@ -47,25 +45,26 @@ import com.intermarche.moninter.domain.order.MaxVolumeExceededException
 import com.intermarche.moninter.domain.order.MinAmountNotReachedException
 import com.intermarche.moninter.domain.order.OrderBadRequestException
 import com.intermarche.moninter.domain.order.OrderErrorCode
+import com.intermarche.moninter.domain.order.OrderExceptionalPaymentRecommended
 import com.intermarche.moninter.domain.order.OrderOnlinePaymentNotRecommendedException
-import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.StockChangedProductsCheckout
 import com.intermarche.moninter.domain.order.UnavailableProductException
 import com.intermarche.moninter.domain.order.orderExceptionToSupportCode
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.event.LiveEvent
-import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.checkout.orderrecap.OrderRecapAddressesViewHolder
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity.Companion.PAYLINE_TOKEN_PARAMETER_NAME
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
-import com.intermarche.moninter.ui.shared.entities.ErrorUI
-import com.intermarche.moninter.ui.shared.entities.IntentUI
+import com.intermarche.moninter.ui.designsystem.utils.htmlRes
+import com.intermarche.moninter.ui.designsystem.utils.stringRes
+import com.intermarche.moninter.ui.shared.entities.DialogUIState
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.widget.CartFooterViewModel
@@ -74,10 +73,13 @@ import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.toLiveData
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.security.InvalidParameterException
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 
 @Suppress("LongParameterList")
@@ -88,7 +90,6 @@ class PaymentViewModel(
     val totalCommandUseCase: TotalCommandUseCase,
     private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
     private val paymentUseCase: PaymentUseCase,
-    private val getOrderValidationUseCase: GetOrderValidationUseCase,
     private val resources: AndroidResources,
     val formValidator: FormValidator = FormValidator(),
     private val getCheckoutStockChangedUseCase: GetCheckoutStockChangedUseCase,
@@ -97,12 +98,13 @@ class PaymentViewModel(
     private val recapUseCase: RecapUseCase,
     val orderRecapUseCase: OrderRecapUseCase,
     private val shoppingCart: ShoppingCart,
-    private val incidentsUseCase: IncidentsUseCase
+    private val incidentsUseCase: IncidentsUseCase,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel(), LifecycleObserver {
     data class PaymentUIState(
-        val error: ErrorUI? = null,
+        val error: DialogUIState? = null,
         val isOnlineErrorWarningVisible: Boolean = false,
-        val errorPaymentFallback: ErrorUI? = null,
+        val errorPaymentFallback: DialogUIState? = null,
         val errorStockChangedItems: List<ShoppingCart.Item>? = null
     )
 
@@ -136,33 +138,10 @@ class PaymentViewModel(
         object TagOrderFailedTimeout : SingleEvent()
     }
 
-    sealed class PaymentIntentUI : IntentUI {
-        data class DismissError(val goTo: SingleEvent? = null) : PaymentIntentUI()
-        data class DismissErrorRetryPayment(val retryOnline: Boolean) : PaymentIntentUI()
-        object DismissErrorResetCashback : PaymentIntentUI()
-    }
-
-    fun submitIntent(intent: IntentUI) {
-        when (intent) {
-            is PaymentIntentUI.DismissError -> {
-                _state.value = _state.value.copy(error = null)
-                intent.goTo?.let { singleEvent.pushEvent(it) }
-            }
-            is PaymentIntentUI.DismissErrorRetryPayment -> {
-                _state.value = _state.value.copy(errorPaymentFallback = null)
-                retryPaymentDriveOrder(intent.retryOnline)
-            }
-            is PaymentIntentUI.DismissErrorResetCashback -> {
-                _state.value = _state.value.copy(error = null)
-                resetCashback()
-            }
-        }
-    }
-
     private val _state = MutableStateFlow(PaymentUIState())
     val state: StateFlow<PaymentUIState> = _state
 
-    private fun showError(error: ErrorUI) {
+    private fun showError(error: DialogUIState) {
         _state.update { it.copy(error = error) }
     }
 
@@ -263,10 +242,6 @@ class PaymentViewModel(
     // True when payment has been tried at least once. Next orders or validates will be retries.
     private var paymentAttemptDone: Boolean = false
 
-    fun isOnlinePayment(): Boolean {
-        return paymentMethodViewModel.selectedPaymentType == ONLINE
-    }
-
     fun isCashbackUsed(): Boolean = cashbackAmount > 0.0
 
     // TODO : Check if we have proper feedback to user on why validation failed for the cases
@@ -293,14 +268,27 @@ class PaymentViewModel(
         scrollToChild.set(R.id.payment_cashback)
     }
 
-    fun retryPaymentDriveOrder(isOnlinePayment: Boolean) {
-        paymentMethodViewModel.selectedPaymentType = if (isOnlinePayment) ONLINE
-        else paymentMethodUseCase.paymentFallbackType
-
-        order(isFallback = true)
+    private fun retryPayment(
+        paymentType: DeliveryMethod.PaymentOption.Type,
+        exceptional: Boolean? = null
+    ) {
+        paymentMethodUseCase.setPayment(paymentType)
+        order(isExceptionalFallback = exceptional)
     }
 
-    fun order(isFallback: Boolean = false) {
+    private fun dismissError() {
+        _state.update { it.copy(error = null) }
+    }
+    private fun dismissErrorRedirectTo(event: SingleEvent) {
+        dismissError()
+        singleEvent.pushEvent(event)
+    }
+
+    fun dismissErrorStockChanged() {
+        _state.update { it.copy(errorStockChangedItems = null) }
+    }
+
+    internal fun order(isExceptionalFallback: Boolean? = null) {
         if (isLoading.value == true) {
             return
         }
@@ -312,61 +300,58 @@ class PaymentViewModel(
         }
         singleEvent.pushEvent(SingleEvent.TagPlaceOrder)
 
-        val observable = if (isOnlinePayment()) {
-            paymentUseCase.placeOrderOnline(isRetry = paymentAttemptDone)
-        } else {
-            paymentUseCase.placeOrderOffline(isFallback = isFallback)
-        }
-
-        compositeDisposable += observable
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .doFinally { isLoading.value = false }
-            .subscribe({
-                if (isOnlinePayment()) {
-                    val url = when (it) {
-                        is OnlineOrderResponse -> it.url
-                        else -> throw(InvalidParameterException("No redirection url"))
-                    }
+        viewModelScope.launch(backgroundDispatcher) {
+            val res = if (paymentMethodUseCase.isOnlinePayment) {
+                paymentUseCase.placeOrderOnline(isRetry = paymentAttemptDone).onSuccess { url ->
                     paymentRedirectionUrl = url
-                    singleEvent.pushEvent(
-                        if (url.contains(PAYLINE_TOKEN_PARAMETER_NAME))
-                            SingleEvent.GotoPaylineWebview(
-                                url,
-                                isCashbackUsed(),
-                                paymentAttemptDone
-                            )
-                        else SingleEvent.GotoPayboxWebview(url, isCashbackUsed())
-                    )
-                } else {
-                    singleEvent.pushEvent(SingleEvent.GotoOrderRecap)
+                    withContext(Dispatchers.Main) {
+                        singleEvent.pushEvent(
+                            if (url.contains(PAYLINE_TOKEN_PARAMETER_NAME))
+                                SingleEvent.GotoPaylineWebview(
+                                    url,
+                                    isCashbackUsed(),
+                                    paymentAttemptDone
+                                )
+                            else SingleEvent.GotoPayboxWebview(url, isCashbackUsed())
+                        )
+                    }
                 }
-                // Tags
-                if (!isOnlinePayment()) {
-                    tagOrderSuccess()
-                }
-            }, {
-                handleOrderError(it)
-                if (!isOnlinePayment()) {
-                    tagOrderFailure(it)
-                }
-            })
+            } else {
+                paymentUseCase.placeOrderOffline(isExceptionalFallback = isExceptionalFallback)
+                    .onSuccess {
+                        withContext(Dispatchers.Main) {
+                            tagOrderSuccess()
+                            singleEvent.pushEvent(SingleEvent.GotoOrderRecap)
+                        }
+                    }.onFailure { withContext(Dispatchers.Main) { tagOrderFailure(it) } }
+            }
+
+            res.onFailure { withContext(Dispatchers.Main) { handleOrderError(it) } }
+
+            isLoading.postValue(false)
+        }
     }
 
     private fun handleOrderError(throwable: Throwable?) {
         paymentAttemptDone = true
+        paymentMethodViewModel.selectedPaymentType = paymentMethodUseCase.selectedPaymentType
 
         when (throwable) {
+            is OrderExceptionalPaymentRecommended ->
+                showRetryPaymentElements(
+                    throwable.traceId, throwable.errorCode.toSupportCode(), true
+                )
+
             is OrderOnlinePaymentNotRecommendedException ->
-                if (paymentMethodUseCase.isPaymentFallbackAvailable) {
-                    showRetryPaymentElements(throwable.traceId, throwable.errorCode.toSupportCode())
-                } else handleOrderError(throwable.cause)
+                showRetryPaymentElements(
+                    throwable.traceId, throwable.errorCode.toSupportCode(), false
+                )
 
             is OrderBadRequestException -> showError(
-                ErrorUI(
-                    title = throwable.errorCode.toTitle(throwable),
-                    message = throwable.errorCode.toMessage(),
-                    primaryLabel = throwable.errorCode.toActionLabel(),
+                DialogUIState(
+                    titleResData = throwable.errorCode.toTitle(throwable),
+                    messageRes = throwable.errorCode.toMessage(),
+                    primaryActionLabelRes = throwable.errorCode.toActionLabel(),
                     primaryAction = throwable.errorCode.toAction(),
                     supportCode = throwable.errorCode.toSupportCode(),
                     traceId = throwable.traceId
@@ -374,11 +359,11 @@ class PaymentViewModel(
             )
 
             is UnavailableProductException -> showError(
-                ErrorUI(
-                    title = R.string.checkout_conflict_dialog_tunel2_title,
-                    message = R.string.checkout_conflict_dialog_tunel2_msg,
-                    primaryLabel = R.string.checkout_conflict_dialog_tunel2_cta,
-                    primaryAction = PaymentIntentUI.DismissError(goTo = SingleEvent.BackToCart),
+                DialogUIState(
+                    titleRes = R.string.checkout_conflict_dialog_tunel2_title,
+                    messageRes = R.string.checkout_conflict_dialog_tunel2_msg,
+                    primaryActionLabelRes = R.string.checkout_conflict_dialog_tunel2_cta,
+                    primaryAction = { dismissErrorRedirectTo(SingleEvent.BackToCart) },
                     supportCode = null,
                     traceId = throwable.traceId
                 )
@@ -391,11 +376,11 @@ class PaymentViewModel(
             }
 
             else -> showError(
-                ErrorUI(
-                    title = R.string.payment_error_default_cart_title,
-                    message = R.string.payment_error_default_cart_message,
-                    primaryLabel = R.string.retry,
-                    primaryAction = PaymentIntentUI.DismissError(),
+                DialogUIState(
+                    titleRes = R.string.payment_error_default_cart_title,
+                    messageRes = R.string.payment_error_default_cart_message,
+                    primaryActionLabelRes = R.string.retry,
+                    primaryAction = ::dismissError,
                     supportCode = orderExceptionToSupportCode(throwable),
                     traceId = (throwable as? ApiException)?.traceId
                 )
@@ -405,29 +390,37 @@ class PaymentViewModel(
 
     fun handlePaymentError(throwable: Throwable?) {
         paymentAttemptDone = true
-        when (throwable) {
-            is ValidationOnlinePaymentNotRecommendedException ->
-                if (paymentMethodUseCase.isPaymentFallbackAvailable) {
-                    showRetryPaymentElements(throwable.traceId, throwable.errorCode.toSupportCode())
-                } else handlePaymentError(throwable.cause)
+        paymentMethodViewModel.selectedPaymentType = paymentMethodUseCase.selectedPaymentType
 
-            is ValidationBadRequestException -> showError(
-                ErrorUI(
-                    title = throwable.errorCode.toTitle(),
-                    message = throwable.errorCode.toMessage(),
-                    primaryLabel = throwable.errorCode.toActionLabel(),
-                    primaryAction = throwable.errorCode.toAction(),
-                    supportCode = throwable.errorCode.toSupportCode(),
-                    traceId = throwable.traceId
+        if (throwable is ValidationBadRequestException) {
+            when (throwable.errorCode) {
+                ValidationErrorCode.EXCEPTIONAL_PAYMENT_RECOMMENDED ->
+                    showRetryPaymentElements(
+                        throwable.traceId, throwable.errorCode.toSupportCode(), true
+                    )
+                ValidationErrorCode.ONLINE_PAYMENT_NOT_RECOMMENDED ->
+                    showRetryPaymentElements(
+                        throwable.traceId, throwable.errorCode.toSupportCode(), false
+                    )
+
+                else -> showError(
+                    DialogUIState(
+                        titleRes = throwable.errorCode.toTitle(),
+                        messageRes = throwable.errorCode.toMessage(),
+                        primaryActionLabelRes = throwable.errorCode.toActionLabel(),
+                        primaryAction = throwable.errorCode.toAction(),
+                        supportCode = throwable.errorCode.toSupportCode(),
+                        traceId = throwable.traceId
+                    )
                 )
-            )
-
-            else -> showError(
-                ErrorUI(
-                    title = R.string.payment_error_payment_refused_title,
-                    message = R.string.payment_error_payment_refused_message,
-                    primaryLabel = R.string.retry,
-                    primaryAction = PaymentIntentUI.DismissError(),
+            }
+        } else {
+            showError(
+                DialogUIState(
+                    titleRes = R.string.payment_error_payment_refused_title,
+                    messageRes = R.string.payment_error_payment_refused_message,
+                    primaryActionLabelRes = R.string.retry,
+                    primaryAction = ::dismissError,
                     supportCode = validateExceptionToSupportCode(throwable),
                     traceId = (throwable as? ApiException)?.traceId
                 )
@@ -436,72 +429,85 @@ class PaymentViewModel(
     }
 
     fun handlePayboxPaymentError(status: CBPaymentStatus?) {
-        if (paymentMethodUseCase.isPaymentFallbackAvailable) {
-            showRetryPaymentElements(null, null)
-        } else {
-            val title = when (status) {
-                CBPaymentStatus.FAIL_SECURITY,
-                CBPaymentStatus.FAIL ->
-                    R.string.payment_error_payment_refused_check_card_title
+        val title = when (status) {
+            CBPaymentStatus.FAIL_SECURITY,
+            CBPaymentStatus.FAIL ->
+                R.string.payment_error_payment_refused_check_card_title
 
-                CBPaymentStatus.TIMEOUT ->
-                    R.string.payment_error_session_expired_title
+            CBPaymentStatus.TIMEOUT ->
+                R.string.payment_error_session_expired_title
 
-                // CBPaymentStatus.ERROR ->
-                else ->
-                    R.string.payment_error_payment_refused_title
-            }
-            val message = when (status) {
-                CBPaymentStatus.FAIL_SECURITY,
-                CBPaymentStatus.FAIL ->
-                    R.string.payment_error_payment_refused_check_card_message
-
-                CBPaymentStatus.TIMEOUT ->
-                    R.string.payment_error_session_expired_message
-
-                // CBPaymentStatus.ERROR ->
-                else ->
-                    R.string.payment_error_payment_refused_message
-            }
-
-            showError(
-                ErrorUI(
-                    title = title,
-                    message = message,
-                    primaryLabel = R.string.retry,
-                    primaryAction = PaymentIntentUI.DismissError(),
-                    traceId = null,
-                    supportCode = null
-                )
-            )
+            // CBPaymentStatus.ERROR ->
+            else ->
+                R.string.payment_error_payment_refused_title
         }
-    }
+        val message = when (status) {
+            CBPaymentStatus.FAIL_SECURITY,
+            CBPaymentStatus.FAIL ->
+                R.string.payment_error_payment_refused_check_card_message
 
-    private fun showRetryPaymentElements(
-        traceId: String?,
-        supportCode: String?
-    ) {
-        _state.value = _state.value.copy(
-            isOnlineErrorWarningVisible = true,
-            errorPaymentFallback = ErrorUI(
-                title = null,
-                message = "",
-                traceId = traceId,
-                supportCode = supportCode
+            CBPaymentStatus.TIMEOUT ->
+                R.string.payment_error_session_expired_message
+
+            // CBPaymentStatus.ERROR ->
+            else ->
+                R.string.payment_error_payment_refused_message
+        }
+
+        showError(
+            DialogUIState(
+                titleRes = title,
+                messageRes = message,
+                primaryActionLabelRes = R.string.retry,
+                primaryAction = ::dismissError,
+                traceId = null,
+                supportCode = null
             )
         )
     }
 
+    private fun showRetryPaymentElements(
+        traceId: String?,
+        supportCode: String?,
+        exceptional: Boolean
+    ) {
+        paymentMethodUseCase.fallbackPaymentOption?.let { paymentOption ->
+            _state.update {
+                it.copy(
+                    errorPaymentFallback = DialogUIState(
+                        titleRes = null,
+                        messageResData = if (paymentOption.isExceptional) htmlRes(
+                            R.string.payment_online_error_fallback_store_msg,
+                            paymentOption.methods.joinToString(", ") { it.toLabel() }
+                        ) else stringRes(R.string.payment_online_error_fallback_msg),
+                        primaryActionLabelRes = R.string.payment_online_error_fallback_store_cta,
+                        primaryAction = {
+                            _state.update { it.copy(errorPaymentFallback = null) }
+                            retryPayment(paymentOption.type, exceptional)
+                        },
+                        secondaryActionLabelRes = R.string.payment_online_error_fallback_retry_cta,
+                        secondaryAction = {
+                            _state.update { it.copy(errorPaymentFallback = null) }
+                            retryPayment(ONLINE)
+                        },
+                        traceId = traceId,
+                        supportCode = supportCode
+                    )
+                )
+            }
+        } ?: run { handleOrderError(Exception("no fallback payment type")) }
+    }
+
     // Paybox case.
-    fun onPayboxPaymentDone(orderId: String?) {
+    fun onPayboxPaymentDone(orderId: String?) = viewModelScope.launch(backgroundDispatcher) {
         if (orderId == null) {
-            return
+            return@launch
         }
 
-        val orderRecap = OrderData(
+        val orderRecap = OrderResponse(
             id = orderId,
             amount = totalCommandUseCase.totalPayableValue,
-            paymentType = OrderPlaced.PaymentOption.Type.ONLINE.name,
+            paymentType = ONLINE,
             // only one ITM order in this case.
             orders = listOf(
                 OrderResponse.Order(
@@ -532,21 +538,10 @@ class PaymentViewModel(
             )
         )
 
-        compositeDisposable += getOrderValidationUseCase.orderWasPaid(orderRecap, orderId)
-            .subscribeOn(ItmSchedulers.computation())
-            .observeOn(ItmSchedulers.mainThread())
-            .doOnError(Timber::e)
-            .subscribe({
-                onlinePaymentDone()
-            }, {
-                isOnlinePaymentRequested = false
-                Timber.e(it)
-                CrashlyticsExceptionReporter.reportNotFatalException(
-                    it,
-                    "${this::class.java.simpleName}.orderWasPaid()"
-                )
-                tagOrderFailure(it)
-            })
+        paymentUseCase.orderWasPaid(orderRecap)
+        withContext(Dispatchers.Main) {
+            onlinePaymentDone()
+        }
     }
 
     fun onlinePaymentDone() {
@@ -605,11 +600,11 @@ class PaymentViewModel(
                         else -> R.string.incidents_pel_with_differents_payment_modes
                     }
                     showError(
-                        ErrorUI(
-                            title = title,
-                            message = message,
-                            primaryLabel = R.string.close_dialog,
-                            primaryAction = PaymentIntentUI.DismissError(),
+                        DialogUIState(
+                            titleRes = title,
+                            messageRes = message,
+                            primaryActionLabelRes = R.string.close_dialog,
+                            primaryAction = ::dismissError,
                             traceId = null,
                             supportCode = null
                         )
@@ -679,49 +674,80 @@ class PaymentViewModel(
             )
         )
     }
+
+    private fun OrderErrorCode.toAction(): (() -> Unit) = when (this) {
+        OrderErrorCode.FULL_SLOT,
+        OrderErrorCode.UNAVAILABLE_SLOT,
+        OrderErrorCode.UNAVAILABLE_DELIVERY_SLOT,
+        OrderErrorCode.SLOT_NOT_FOUND -> ({ dismissErrorRedirectTo(SingleEvent.BackToDeliveries) })
+
+        // Payment (null)
+        OrderErrorCode.INVALID_ORDER_AMOUNT,
+        OrderErrorCode.ONLINE_PAYMENT_NOT_SUPPORTED,
+        OrderErrorCode.ONLINE_PAYMENT_UNAVAILABLE,
+        OrderErrorCode.REFUSED_PAYMENT -> ::dismissError
+
+        OrderErrorCode.LOYALTY_BALANCE_EXCEEDED -> (
+            {
+                resetCashback()
+                dismissError()
+            }
+            )
+
+        // Panier
+        else -> ({ dismissErrorRedirectTo(SingleEvent.BackToCart) })
+    }
+
+    private fun ValidationErrorCode.toAction(): (() -> Unit) = when (this) {
+        ValidationErrorCode.ORDER_ALREADY_CREATED,
+        ValidationErrorCode.DUPLICATED_PAYMENT ->
+            ({ dismissErrorRedirectTo(SingleEvent.BackToHome) })
+
+        else -> ::dismissError
+    }
 }
 
 @Suppress("ComplexMethod")
 private fun OrderErrorCode.toTitle(throwable: Throwable) = when (this) {
-    OrderErrorCode.EMPTY_CART -> R.string.payment_error_empty_cart_title
+    OrderErrorCode.EMPTY_CART -> stringRes(R.string.payment_error_empty_cart_title)
     OrderErrorCode.FULL_SLOT,
     OrderErrorCode.UNAVAILABLE_SLOT,
     OrderErrorCode.UNAVAILABLE_DELIVERY_SLOT,
-    OrderErrorCode.SLOT_NOT_FOUND -> R.string.payment_error_timeslot_full_title
-    OrderErrorCode.LOYALTY_BALANCE_EXCEEDED -> R.string.payment_error_loyalty_balance_title
-    OrderErrorCode.INVALID_ORDER_AMOUNT -> R.string.payment_error_cart_amount_title
-    OrderErrorCode.BASKET_NOT_SYNC -> R.string.payment_error_cart_changed_title
+    OrderErrorCode.SLOT_NOT_FOUND -> stringRes(R.string.payment_error_timeslot_full_title)
+    OrderErrorCode.LOYALTY_BALANCE_EXCEEDED -> stringRes(R.string.payment_error_loyalty_balance_title)
+    OrderErrorCode.INVALID_ORDER_AMOUNT -> stringRes(R.string.payment_error_cart_amount_title)
+    OrderErrorCode.BASKET_NOT_SYNC -> stringRes(R.string.payment_error_cart_changed_title)
 
     else -> when {
         this == OrderErrorCode.MAX_AMOUNT_EXCEEDED && throwable is MaxAmountExceededException ->
-            getStringI18N(
+            stringRes(
                 R.string.payment_error_max_amount_title,
                 PriceFormatter.format(price = throwable.maxAmount)
             )
         this == OrderErrorCode.MAX_VOLUME_EXCEEDED && throwable is MaxVolumeExceededException ->
-            getStringI18N(
+            stringRes(
                 R.string.payment_error_restriction_title,
                 throwable.formatMaxVolume()
             )
         this == OrderErrorCode.MIN_AMOUNT_NOT_REACHED &&
             throwable is MinAmountNotReachedException ->
-            getStringI18N(
+            stringRes(
                 R.string.payment_error_min_amount_title,
                 PriceFormatter.format(price = throwable.minAmount)
             )
 
         this == OrderErrorCode.MAX_ITEMS_NUMBER_EXCEEDED &&
             throwable is MaxItemsNumberExceededException ->
-            getStringI18N(
+            stringRes(
                 R.string.payment_error_cart_big_title,
                 throwable.maxItems
             )
 
-        else -> R.string.payment_error_default_cart_title
+        else -> stringRes(R.string.payment_error_default_cart_title)
     }
 }
 
-private fun OrderErrorCode.toMessage() = when (this) {
+private fun OrderErrorCode.toMessage(): Int = when (this) {
     OrderErrorCode.EMPTY_CART -> R.string.payment_error_empty_cart_message
     OrderErrorCode.FULL_SLOT,
     OrderErrorCode.UNAVAILABLE_SLOT,
@@ -737,7 +763,7 @@ private fun OrderErrorCode.toMessage() = when (this) {
     else -> R.string.payment_error_default_cart_message
 }
 
-private fun OrderErrorCode.toActionLabel() = when (this) {
+private fun OrderErrorCode.toActionLabel(): Int = when (this) {
     OrderErrorCode.EMPTY_CART,
     OrderErrorCode.MAX_VOLUME_EXCEEDED,
     OrderErrorCode.MAX_AMOUNT_EXCEEDED,
@@ -756,26 +782,8 @@ private fun OrderErrorCode.toActionLabel() = when (this) {
 
     else -> R.string.retry
 }
-private fun OrderErrorCode.toAction() = when (this) {
-    OrderErrorCode.FULL_SLOT,
-    OrderErrorCode.UNAVAILABLE_SLOT,
-    OrderErrorCode.UNAVAILABLE_DELIVERY_SLOT,
-    OrderErrorCode.SLOT_NOT_FOUND ->
-        PaymentViewModel.PaymentIntentUI.DismissError(PaymentViewModel.SingleEvent.BackToDeliveries)
 
-    // Payment (null)
-    OrderErrorCode.INVALID_ORDER_AMOUNT,
-    OrderErrorCode.ONLINE_PAYMENT_NOT_SUPPORTED,
-    OrderErrorCode.ONLINE_PAYMENT_UNAVAILABLE,
-    OrderErrorCode.REFUSED_PAYMENT -> PaymentViewModel.PaymentIntentUI.DismissError()
-
-    OrderErrorCode.LOYALTY_BALANCE_EXCEEDED -> PaymentViewModel.PaymentIntentUI.DismissErrorResetCashback
-
-    // Panier
-    else -> PaymentViewModel.PaymentIntentUI.DismissError(PaymentViewModel.SingleEvent.BackToCart)
-}
-
-private fun ValidationErrorCode.toTitle() = when (this) {
+private fun ValidationErrorCode.toTitle(): Int = when (this) {
     ValidationErrorCode.ORDER_ALREADY_CREATED,
     ValidationErrorCode.DUPLICATED_PAYMENT ->
         R.string.payment_error_unknown_status_title
@@ -793,7 +801,7 @@ private fun ValidationErrorCode.toTitle() = when (this) {
     else -> R.string.payment_error_payment_refused_title
 }
 
-private fun ValidationErrorCode.toMessage() = when (this) {
+private fun ValidationErrorCode.toMessage(): Int = when (this) {
     ValidationErrorCode.ORDER_ALREADY_CREATED,
     ValidationErrorCode.DUPLICATED_PAYMENT ->
         R.string.payment_error_unknown_status_message
@@ -812,22 +820,21 @@ private fun ValidationErrorCode.toMessage() = when (this) {
     else -> R.string.payment_error_payment_refused_message
 }
 
-private fun ValidationErrorCode.toActionLabel() = when (this) {
+private fun ValidationErrorCode.toActionLabel(): Int = when (this) {
     ValidationErrorCode.ORDER_ALREADY_CREATED,
     ValidationErrorCode.DUPLICATED_PAYMENT -> R.string.payment_error_cta_return_home
 
     else -> R.string.retry
 }
 
-private fun ValidationErrorCode.toAction() = when (this) {
-    ValidationErrorCode.ORDER_ALREADY_CREATED,
-    ValidationErrorCode.DUPLICATED_PAYMENT -> PaymentViewModel.PaymentIntentUI.DismissError(
-        PaymentViewModel.SingleEvent.BackToHome
-    )
+fun DeliveryMethod.PaymentOption.Method.toLabel() = getStringI18N(
+    when (this) {
+        DeliveryMethod.PaymentOption.Method.CHECK -> R.string.payment_method_check
+        DeliveryMethod.PaymentOption.Method.CARD -> R.string.payment_method_card
+    }
+)
 
-    else -> PaymentViewModel.PaymentIntentUI.DismissError()
-}
-
+@Suppress("LongParameterList")
 class PaymentViewModelFactory(
     private val userProfile: UserProfile,
     private val itmReductionsUseCase: UseItmReductionsUseCase,
@@ -835,7 +842,6 @@ class PaymentViewModelFactory(
     private val totalCommandUseCase: TotalCommandUseCase,
     private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
     private val paymentUseCase: PaymentUseCase,
-    private val getOrderValidationUseCase: GetOrderValidationUseCase,
     private val getCheckoutStockChangedUseCase: GetCheckoutStockChangedUseCase,
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
     private val shoppingCartSummary: ShoppingCartSummary,
@@ -852,7 +858,6 @@ class PaymentViewModelFactory(
         totalCommandUseCase,
         checkoutAddressesUseCase,
         paymentUseCase,
-        getOrderValidationUseCase,
         resources,
         getCheckoutStockChangedUseCase = getCheckoutStockChangedUseCase,
         chooseDeliveryUseCase = chooseDeliveryUseCase,

@@ -78,4 +78,31 @@ class AddressAutoCompleteMappingTest {
         // Then
         assertNull(domain)
     }
+
+    @Test
+    fun should_transform_address_with_only_one_number() {
+        // Given
+        val json = Data.addressJsonValid.copy(
+            streetNumber = "",
+            streetNumberList = listOf("1")
+        )
+
+        // When
+        val domain = json.toAddressAutoComplete()
+
+        // Then
+        assertNotNull(domain)
+        domain?.let { domain ->
+            assertEquals(json.postalCode, domain.postalCode)
+            assertEquals(json.city, domain.city)
+            assertEquals("1", domain.streetNumber)
+            assertEquals(json.streetName, domain.streetName)
+            assertEquals(json.country, domain.country)
+            assertEquals(json.streetId, domain.streetId)
+            assertEquals(json.longitude, domain.longitude)
+            assertEquals(json.latitude, domain.latitude)
+            assertEquals(json.checksum, domain.checksum)
+            assertEquals(json.streetNumberList, domain.streetNumberList)
+        }
+    }
 }

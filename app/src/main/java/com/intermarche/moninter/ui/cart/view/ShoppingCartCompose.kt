@@ -1,53 +1,81 @@
+package com.intermarche.moninter.ui.cart.view
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.InlineTextContent
+import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.material.Divider
+import androidx.compose.material.Icon
 import androidx.compose.material.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidViewBinding
 import com.google.accompanist.swiperefresh.SwipeRefresh
 import com.google.accompanist.swiperefresh.rememberSwipeRefreshState
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
-import com.intermarche.moninter.databinding.CartHeaderBinding
 import com.intermarche.moninter.databinding.ShoppingCartAnimationsBinding
 import com.intermarche.moninter.databinding.ShoppingCartBenefitsRecyclerLayoutBinding
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.ui.LoadImage
+import com.intermarche.moninter.ui.cart.CartHeaderUiState
 import com.intermarche.moninter.ui.cart.CartUiState
 import com.intermarche.moninter.ui.cart.ShoppingCartAnimationsViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartUiState
-import com.intermarche.moninter.ui.cart.view.CartFooter
-import com.intermarche.moninter.ui.cart.view.computeAvailableHeaderLabel
-import com.intermarche.moninter.ui.cart.view.generateGlobalBenefitsList
+import com.intermarche.moninter.ui.cart.uncategorized
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
+import com.intermarche.moninter.ui.designsystem.atoms.SecondaryOutlinedIconButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentLB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentLR
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.molecules.ItmDialog
 import com.intermarche.moninter.ui.designsystem.organisms.DialogProductList
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
+import com.intermarche.moninter.ui.designsystem.organisms.MoreMenu
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
+import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
+import kotlin.math.min
 
 @Composable
 fun ShoppingCartFooter(
@@ -97,6 +125,7 @@ fun ShoppingCartScreen(
     onClickGoToProductCategory: (ProductCategory) -> Unit,
     onClickChangeSubstitution: () -> Unit,
     onClickFidelityIncentive: () -> Unit,
+    onClickDeleteAllUnavailableItems: () -> Unit,
 
     onClickSearch: () -> Unit,
     onClickBack: () -> Unit,
@@ -107,7 +136,7 @@ fun ShoppingCartScreen(
         Scaffold(
             topBar = {
                 TopAppBarBack(
-                    title = R.string.shopping_cart_title,
+                    titleRes = R.string.shopping_cart_title,
                     onBack = onClickBack,
                     actionIcon = if (state.eCommerceAvailable) R.drawable.ic_search else null,
                     actionContentDescription = R.string.search,
@@ -140,6 +169,7 @@ fun ShoppingCartScreen(
                         onClickGoToProductCategory = onClickGoToProductCategory,
                         onClickChangeSubstitution = onClickChangeSubstitution,
                         onClickFidelityIncentive = onClickFidelityIncentive,
+                        onClickDeleteAllUnavailableItems = onClickDeleteAllUnavailableItems,
                         onRefresh = onRefresh,
                         listener = listener
                     )
@@ -148,21 +178,11 @@ fun ShoppingCartScreen(
             }
         }
 
-        dialogState?.apply {
-            ItmDialog(
-                onDismissRequest = onDismissRequest,
-                title = title,
-                message = message,
-                iconRes = iconRes,
-                primaryActionLabel = primaryActionLabel,
-                primaryAction = primaryAction,
-                secondaryActionLabel = secondaryActionLabel,
-                secondaryAction = secondaryAction,
-            )
-        }
+        dialogState?.let { ItmDialog(error = it) }
     }
 }
 
+@Suppress("LongParameterList")
 @Composable
 fun FilledCartView(
     modifier: Modifier = Modifier,
@@ -173,6 +193,7 @@ fun FilledCartView(
     onClickGoToProductCategory: (ProductCategory) -> Unit,
     onClickChangeSubstitution: () -> Unit,
     onClickFidelityIncentive: () -> Unit,
+    onClickDeleteAllUnavailableItems: () -> Unit,
     onRefresh: () -> Unit,
     listener: (CellProductActions, ShoppingCart.Item) -> Unit,
 ) {
@@ -195,10 +216,8 @@ fun FilledCartView(
                 cartUiState.apply {
 
                     item {
-                        AndroidViewBinding(
-                            factory = CartHeaderBinding::inflate,
-                            update = { setVariable(BR.viewModel, cartHeaderViewModel) }
-                        )
+                        CartHeader(state = cartHeaderUiState)
+                        ShoppingCartDivider()
                     }
 
                     uiBenefit?.let {
@@ -220,6 +239,20 @@ fun FilledCartView(
                             ShoppingCartDivider()
                         }
                     }
+
+                    // Unavailables products
+                    unavailableItems?.let { items ->
+                        item {
+                            UnavailableItems(
+                                items = items,
+                                expanded = unavailableItemsExpanded,
+                                onClickDeleteAllUnavailableItems = onClickDeleteAllUnavailableItems,
+                                onClickExpand = { onClickExpandUnvailableItems(it, sellerId) },
+                                listener = listener
+                            )
+                        }
+                    }
+
                     userAcceptsGlobalSubstitution?.let {
                         item {
                             SubstitutionView(
@@ -233,12 +266,15 @@ fun FilledCartView(
                     itemsByUniverse.forEach { (universe, items) ->
                         item {
                             CategoryHeader(
-                                label = LocalContext.current.computeAvailableHeaderLabel(
-                                    universe?.name
-                                        ?: stringResource(R.string.universe_unclassified),
+                                label = stringResource(
+                                    R.string.shopping_cart_list_header_available,
+                                    if (universe == uncategorized) stringResource(R.string.universe_unclassified)
+                                    else universe.name,
                                     items.size
                                 ),
-                                onClickGoToShelf = universe?.let { { onClickGoToProductCategory(it) } }
+                                onClickGoToShelf = if (universe != uncategorized)
+                                    ({ onClickGoToProductCategory(universe) })
+                                else null
                             )
                             ShoppingCartDivider()
                         }
@@ -251,7 +287,6 @@ fun FilledCartView(
                             ShoppingCartDivider()
                         }
                     }
-                    // Unavailable products : next US.
                 }
             }
             if (isAlcoholPresent) {
@@ -267,6 +302,89 @@ fun FilledCartView(
 @Composable
 private fun ShoppingCartDivider() {
     Divider(color = ItmColors.stroke, thickness = 1.dp)
+}
+
+@Composable
+private fun UnavailableItemsDivider() {
+    Divider(
+        color = ItmColors.stroke,
+        thickness = 1.dp,
+        modifier = Modifier.padding(horizontal = 8.dp)
+    )
+}
+
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+fun CartHeader(state: CartHeaderUiState) {
+    state.apply {
+        Column(modifier = Modifier.padding(bottom = 16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Canvas(
+                    modifier = Modifier
+                        .padding(end = 16.dp)
+                        .height(32.dp)
+                        .width(16.dp)
+                ) {
+                    drawCircle(
+                        color = ItmColors.red500,
+                        radius = size.width,
+                        center = Offset(x = 0f, y = size.height / 2)
+                    )
+                }
+                TextContentLB(sellerName)
+                Spacer(modifier = Modifier.weight(1f))
+                cartsIndex?.let { TextContentMB(labelResData = it) }
+                onClickClearCart?.let {
+                    MoreMenu(
+                        actions = listOf(
+                            stringResource(R.string.shopping_cart_menu_empty) to {
+                                it(sellerId, sellerName)
+                            }
+                        ),
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                }
+            }
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(start = 32.dp, end = 16.dp)
+            ) {
+                TextContentLB(price)
+                Spacer(modifier = Modifier.weight(1f))
+                TextContentSR(
+                    pluralStringResource(R.plurals.op_cart_header_product_number, productsCount, productsCount)
+                )
+            }
+            remainingAmountForFreeDelivery?.let {
+                val inlineContentId = "inlineContentId"
+                var modifier = Modifier.padding(start = 32.dp, end = 16.dp, top = 8.dp)
+                onClickRemaingAmountForFreeDelivery?.let {
+                    modifier = modifier.clickable(onClick = it)
+                }
+                TextContentMSB(
+                    labelAnnotatedString = toAnnotatedString(labelResData = it)
+                        .plus(buildAnnotatedString { appendInlineContent(inlineContentId) }),
+                    color = ItmColors.green500,
+                    inlineContent = mapOf(
+                        inlineContentId to InlineTextContent(
+                            Placeholder(
+                                width = 16.sp,
+                                height = 16.sp,
+                                placeholderVerticalAlign = PlaceholderVerticalAlign.TextBottom
+                            )
+                        ) {
+                            Icon(
+                                painter = painterResource(id = R.drawable.ic_information_filled),
+                                contentDescription = null, modifier = Modifier.size(16.dp),
+                                tint = ItmColors.green500
+                            )
+                        }
+                    ),
+                    modifier = modifier
+                )
+            }
+        }
+    }
 }
 
 @Composable
@@ -288,7 +406,7 @@ internal fun CategoryHeader(
         )
         onClickGoToShelf?.let {
             SecondaryButton(
-                label = R.string.go_to_rayon,
+                labelRes = R.string.go_to_rayon,
                 onClick = it
             )
         }
@@ -327,6 +445,7 @@ internal fun SubstitutionView(
         )
 
         TextContentSB(
+            labelRes =
             if (acceptCartSubstitution) R.string.shopping_cart_list_accepts_substitution
             else R.string.shopping_cart_list_refuses_substitution,
             modifier = Modifier
@@ -335,8 +454,133 @@ internal fun SubstitutionView(
         )
 
         SecondaryButton(
-            label = R.string.shopping_cart_list_update_substitution,
+            labelRes = R.string.shopping_cart_list_update_substitution,
             onClick = onClickChangeSubstitution
+        )
+    }
+}
+
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+internal fun UnavailableItems(
+    items: List<ShoppingCart.Item>,
+    expanded: Boolean,
+    onClickDeleteAllUnavailableItems: () -> Unit,
+    onClickExpand: (Boolean) -> Unit,
+    listener: (CellProductActions, ShoppingCart.Item) -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .padding(8.dp)
+            .border(
+                border = BorderStroke(2.dp, ItmColors.orange500),
+                shape = RoundedCornerShape(8.dp)
+            )
+            .background(color = ItmColors.white)
+            .padding(top = 16.dp)
+    ) {
+        Row(
+            horizontalArrangement = spacedBy(8.dp),
+            modifier = Modifier
+                .padding(bottom = 8.dp)
+                .padding(horizontal = 16.dp)
+        ) {
+            Icon(
+                painterResource(R.drawable.ic_warning_filled),
+                null,
+                tint = ItmColors.orange500
+            )
+
+            TextContentMB(
+                pluralStringResource(
+                    R.plurals.shopping_cart_unavailable_products_title, items.size, items.size
+                )
+            )
+        }
+
+        TextContentSR(
+            labelString = pluralStringResource(
+                R.plurals.shopping_cart_unavailable_products_message, items.size
+            ),
+            color = ItmColors.grey600,
+            modifier = Modifier
+                .padding(horizontal = 16.dp)
+                .padding(bottom = 8.dp)
+        )
+
+        if (!expanded) {
+            CollapsedUnavailableItems(
+                items = items,
+                onClickExpand = onClickExpand,
+                modifier = Modifier
+                    .padding(horizontal = 16.dp)
+                    .padding(bottom = 16.dp)
+            )
+        } else {
+            items.forEachIndexed { index, item ->
+                CellProduct(
+                    item = item,
+                    listener = listener,
+                    modifier = Modifier.padding(vertical = 8.dp)
+                )
+
+                if (index < items.lastIndex) {
+                    UnavailableItemsDivider()
+                }
+            }
+
+            if (items.size > 1) {
+                SecondaryButton(
+                    labelRes = R.string.shopping_cart_unavailable_product_delete_all_cta,
+                    onClick = onClickDeleteAllUnavailableItems,
+                    modifier = Modifier
+                        .align(Alignment.End)
+                        .padding(end = 8.dp)
+                )
+            }
+        }
+    }
+}
+
+private const val MAX_UNVAILABLE_THUMBNAILS = 4
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+internal fun CollapsedUnavailableItems(
+    items: List<ShoppingCart.Item>,
+    onClickExpand: (Boolean) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val productsImages = items.subList(0, min(MAX_UNVAILABLE_THUMBNAILS, items.size))
+        .map { it.product.imageUrl }
+    val countRemaining = items.size - productsImages.size
+    Row(
+        horizontalArrangement = spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier
+    ) {
+        productsImages.forEach { imageUrl ->
+            LoadImage(
+                imageUrl = imageUrl,
+                placeHolder = R.drawable.bg_product_placeholder,
+                error = R.drawable.ic_product_no_visual,
+                modifier = Modifier.size(48.dp),
+                previewPlaceHolder = R.drawable.ic_product_no_visual
+            )
+        }
+
+        if (countRemaining > 0) {
+            TextContentLR(
+                labelString = "+$countRemaining",
+                color = ItmColors.grey400,
+                modifier = Modifier.padding(8.dp)
+            )
+        }
+
+        Spacer(modifier = Modifier.weight(1f))
+
+        SecondaryOutlinedIconButton(
+            iconRes = R.drawable.ic_arrow_down,
+            onClick = { onClickExpand(true) }
         )
     }
 }
@@ -348,14 +592,14 @@ fun ExceededItemsDialog(
 ) {
     DialogProductList(
         onDismissRequest = dismiss,
-        title = quantityStringResource(
+        titleString = quantityStringResource(
             R.plurals.exceededitems_products_count,
             exceededItems.size,
             exceededItems.size
         ),
-        message = quantityStringResource(R.plurals.exceededitems_message, exceededItems.size),
+        messageString = quantityStringResource(R.plurals.exceededitems_message, exceededItems.size),
         products = exceededItems,
-        primaryActionLabel = R.string.understood
+        primaryActionLabelRes = R.string.understood
     )
 }
 
@@ -367,18 +611,18 @@ fun UnavailableServicePromoItemsDialog(
 ) {
     DialogProductList(
         onDismissRequest = cancel,
-        title = R.string.shopping_cart_unavailable_service_promo_title,
-        message = quantityStringResource(
+        titleRes = R.string.shopping_cart_unavailable_service_promo_title,
+        messageString = quantityStringResource(
             R.plurals.shopping_cart_unavailable_service_promo_message,
             products.size
         ),
         products = products,
-        primaryActionLabel = quantityStringResource(
+        primaryActionLabelString = quantityStringResource(
             R.plurals.shopping_cart_unavailable_service_promo_cta,
             products.size
         ),
         primaryAction = primaryAction,
-        secondaryActionLabel = R.string.shopping_cart_unavailable_service_promo_cancel,
+        secondaryActionLabelRes = R.string.shopping_cart_unavailable_service_promo_cancel,
         secondaryAction = cancel
     )
 }
@@ -390,9 +634,9 @@ fun StockChangedDialog(
 ) {
     DialogProductList(
         onDismissRequest = dismiss,
-        title = quantityStringResource(R.plurals.stock_changed_dialog_title, products.size),
-        message = quantityStringResource(R.plurals.stock_changed_dialog_message, products.size),
+        titleString = quantityStringResource(R.plurals.stock_changed_dialog_title, products.size),
+        messageString = quantityStringResource(R.plurals.stock_changed_dialog_message, products.size),
         products = products,
-        primaryActionLabel = R.string.stock_changed_dialog_button
+        primaryActionLabelRes = R.string.stock_changed_dialog_button
     )
 }

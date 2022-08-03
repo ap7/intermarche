@@ -88,14 +88,8 @@ class CommunityFamilyViewModel(private val now: Now) : ViewModel() {
     }
 
     fun addChild() {
-        val newList = _communityFamily.value.children.toMutableList()
-        newList.add(
-            CommunityFamilyChildren.UnknownChildrenUiState(
-                ChildrenData.getValueFromIndex(newList.size),
-                ChildrenData.isOptionalChild(newList.size)
-            )
-        )
-        _communityFamily.value = CommunityFamilyUIState(newList)
+        _editingChild.value = CommunityChildUiState(R.string.community_family_child_other, true)
+        currentPos = -1
     }
 
     fun isEditingChild() = _editingChild.value != null
@@ -144,11 +138,15 @@ class CommunityFamilyViewModel(private val now: Now) : ViewModel() {
         _editingChild.value?.let {
             if (it.name.isNotBlank() && it.firstName.isNotBlank() && it.birthDate.isNotBlank()) {
                 val mutableChildren = _communityFamily.value.children.toMutableList()
-                mutableChildren[currentPos] =
-                    CommunityFamilyChildren.CommunityFamilyChildrenUIState(
-                        it.firstName, it.name, birthDate, it.birthDate,
-                        currentPos >= MIN_CHILDREN_NECESSARY
-                    )
+                val updatedChildren = CommunityFamilyChildren.CommunityFamilyChildrenUIState(
+                    it.firstName, it.name, birthDate, it.birthDate,
+                    currentPos == -1 || currentPos >= MIN_CHILDREN_NECESSARY
+                )
+                if (currentPos == -1) {
+                    mutableChildren.add(updatedChildren)
+                } else {
+                    mutableChildren[currentPos] = updatedChildren
+                }
                 _communityFamily.update { uiState ->
                     uiState.copy(
                         children = mutableChildren,

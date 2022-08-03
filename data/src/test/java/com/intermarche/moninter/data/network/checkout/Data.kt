@@ -7,7 +7,6 @@ import com.intermarche.moninter.domain.checkout.SmsInfos
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.threeten.bp.LocalDate
@@ -24,19 +23,8 @@ class Data {
         private val date1 = LocalDate.parse("2017-11-22", DateTimeFormatter.ISO_LOCAL_DATE)
         private val date2 = LocalDate.parse("2017-11-23", DateTimeFormatter.ISO_LOCAL_DATE)
         val payment = DeliveryMethod.PaymentOption(
-            method = DeliveryMethod.PaymentOption.Method.CARD,
-            type = DeliveryMethod.PaymentOption.Type.ONLINE,
-            isBlockingOrderAmount = false,
-            maxOrderAmount = 9999.0,
-            isBlockingFirstOrderAmount = false,
-            maxFirstOrderAmount = 9999.0,
-            isBlockingAlcoholOrderAmount = false,
-            maxAlcoholOrderAmount = 9999.0,
-            paymentCardsList = listOf(
-                PaymentCard.CB,
-                PaymentCard.VISA,
-                PaymentCard.MASTERCARD
-            )
+            methods = listOf(DeliveryMethod.PaymentOption.Method.CARD),
+            type = DeliveryMethod.PaymentOption.Type.ONLINE
         )
 
         val day1 by lazy {
@@ -374,6 +362,7 @@ class Data {
                 volumeExtraCost = 20,
                 daysList = listOf(day1, day2),
                 paymentsList = listOf(payment1),
+                exceptionalPaymentTypes = null,
                 hasMobileParking = false,
                 serviceProviderMetaDataJson = null,
                 isMovingForThePlanet = false
@@ -407,6 +396,7 @@ class Data {
                 volumeExtraCost = 20,
                 daysList = listOf(day3, day4),
                 paymentsList = listOf(payment1),
+                exceptionalPaymentTypes = null,
                 hasMobileParking = null,
                 serviceProviderMetaDataJson = null,
                 isMovingForThePlanet = false
@@ -517,7 +507,23 @@ class Data {
                     "CB",
                     "VISA",
                     "EUROCARD_MASTERCARD"
-                )
+                ),
+                exceptionalPayment = false
+            )
+        }
+
+        val payment2 by lazy {
+            DeliveryMethodJson.PaymentOptionJson(
+                paymentMethod = "CHEQUE",
+                type = "RECEPTION",
+                isBlockingOrderAmount = false,
+                maxOrderAmount = 9999.0,
+                isBlockingFirstOrderAmount = false,
+                maxFirstOrderAmount = 9999.0,
+                isBlockingAlcoholOrderAmount = false,
+                maxAlcoholOrderAmount = 9999.0,
+                paymentCardsList = null,
+                exceptionalPayment = false
             )
         }
 

@@ -21,6 +21,7 @@ enum class ValidationErrorCode {
     INVALID_PAYMENT_CARD,
     INVALID_ORDER_SNAPSHOT,
     ONLINE_PAYMENT_NOT_RECOMMENDED,
+    EXCEPTIONAL_PAYMENT_RECOMMENDED,
     DUPLICATED_PAYMENT,
     UNEXPECTED;
 
@@ -40,6 +41,7 @@ enum class ValidationErrorCode {
         INVALID_ORDER_SNAPSHOT -> "E147"
         DUPLICATED_PAYMENT -> "E150"
         ONLINE_PAYMENT_NOT_RECOMMENDED -> "E149"
+        EXCEPTIONAL_PAYMENT_RECOMMENDED -> "E151"
         else -> "E000"
     }
 
@@ -69,14 +71,4 @@ fun validateExceptionToSupportCode(throwable: Throwable?): String = when (throwa
 class ValidationBadRequestException(throwable: BadRequestException) : Exception(throwable) {
     val errorCode: ValidationErrorCode = ValidationErrorCode.fromCode(throwable.code)
     val traceId: String? get() = (cause as? BadRequestException)?.traceId
-}
-
-class ValidationOnlinePaymentNotRecommendedException(
-    throwable: ValidationBadRequestException,
-) : Exception(throwable) {
-    val errorCode = ValidationErrorCode.ONLINE_PAYMENT_NOT_RECOMMENDED
-    val traceId: String? = throwable.traceId
-    companion object {
-        const val ROOT_CAUSE_KEY = "cause"
-    }
 }

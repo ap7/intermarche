@@ -64,8 +64,9 @@
                         android:text="@{model.totalSaved}"
                         android:textColor="@color/grey900"
                         android:textSize="30sp"
+                        android:layout_marginStart="@dimen/value_8dp"
                         app:layout_constraintBottom_toBottomOf="@id/image_savings_total"
-                        app:layout_constraintStart_toStartOf="@id/text_ac"
+                        app:layout_constraintStart_toEndOf="@id/image_savings_total"
                         app:layout_constraintTop_toTopOf="@id/image_savings_total"
                         tools:text="183$" />
 
@@ -155,7 +156,7 @@
 
                     <TextView
                         android:id="@+id/text_card_desc"
-                        visible="@{model.loyaltyExpanded}"
+                        visible="@{model.loyaltyExpanded &amp;&amp; !model.isPro()}"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/value_16dp"
@@ -188,6 +189,13 @@
                         app:layout_constraintTop_toTopOf="@id/separator_card_top"
                         app:layout_constraintVertical_bias="0.0"
                         tools:visibility="gone" />
+
+                    <androidx.constraintlayout.widget.Group
+                        android:layout_width="wrap_content"
+                        visible="@{!model.isPro()}"
+                        android:layout_height="wrap_content"
+                        app:constraint_referenced_ids="image_savings_card,text_ac,ic_arrow_card,text_ac_amount,separator_card_bottom, separator_card_desc"
+                        android:id="@+id/group_ac_text" />
 
                     <ImageView
                         android:id="@+id/image_savings_immediate"

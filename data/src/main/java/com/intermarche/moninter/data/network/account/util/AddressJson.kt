@@ -15,6 +15,7 @@ data class AddressJson(
     @SerializedName("longitude") val longitude: Double?,
     @SerializedName("latitude") val latitude: Double?,
     @SerializedName("checksum") val checksum: String?,
+    @SerializedName("locality") val locality: String?,
     @SerializedName("streetNumberList") val streetNumberList: List<String>?
 )
 
@@ -23,13 +24,15 @@ fun AddressJson.toAddressAutoComplete() = kotlin.runCatching {
         AddressAutoComplete(
             postalCode = postalCode!!,
             city = city!!,
-            streetNumber = streetNumber!!,
+            streetNumber = if (streetNumber.isNullOrBlank() && streetNumberList?.size == 1)
+                streetNumberList.first() else streetNumber!!,
             streetName = streetName!!,
             country = country!!,
             streetId = streetId!!,
             longitude = longitude,
             latitude = latitude,
             checksum = checksum!!,
+            locality = locality,
             streetNumberList = streetNumberList ?: emptyList()
         )
     } else null

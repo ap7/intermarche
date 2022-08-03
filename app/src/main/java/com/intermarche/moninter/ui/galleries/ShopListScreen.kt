@@ -5,6 +5,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.livedata.observeAsState
+import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
@@ -23,9 +24,8 @@ fun ShopListScreen(
         val error = viewModel.error.observeAsState(null)
         error.value?.let {
             EmptyState(
-                title = it.toCommonErrorStringRes(),
-                desc = null,
-                primaryActionLabel = string.retry,
+                titleRes = it.toCommonErrorStringRes(),
+                primaryActionLabelRes = string.retry,
                 primaryAction = { onRetry() }
             )
         } ?: run {
@@ -35,8 +35,9 @@ fun ShopListScreen(
                 }
                 shopList.value.isEmpty() -> {
                     EmptyState(
-                        desc = string.shop_no_product,
-                        primaryActionLabel = string.usual_products_empty_state_action,
+                        titleRes = R.string.error_unexpected,
+                        descRes = string.shop_no_product,
+                        primaryActionLabelRes = string.usual_products_empty_state_action,
                         primaryAction = { onRetry() }
                     )
                 }

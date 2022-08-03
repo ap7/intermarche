@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.NetworkBaseException
 import com.intermarche.moninter.domain.NetworkUnavailableException
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.ServiceUnavailableException
+import com.intermarche.moninter.domain.TechnicalException
 import com.intermarche.moninter.domain.UnauthorizedException
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.ui.account.loyalty.toMessageRes
@@ -24,6 +25,7 @@ fun Throwable.toCommonErrorStringRes(
 ) = when (this) {
     is NetworkUnavailableException -> R.string.error_no_network
     is ServiceUnavailableException -> R.string.error_no_network
+    is TechnicalException -> R.string.error_tech_message
     is ServiceNotFoundException -> R.string.error_service_unavailable
     is UnauthorizedException -> R.string.error_not_authorized
     is LoyaltyException -> this.toMessageRes()

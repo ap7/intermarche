@@ -83,7 +83,8 @@ internal fun DeliveryMethodJson.toDeliveryMethod(
         volumeExtraCostAmount = volumeExtraCostAmount,
         volumeExtraCost = volumeExtraCost ?: 1,
         daysList = daysList?.map { it.toDay() } ?: listOf(),
-        paymentsList = paymentsList?.map { it.toPaymentOption() } ?: listOf(),
+        paymentsList = paymentsList?.toPaymentOptions() ?: listOf(),
+        exceptionalPayments = exceptionalPaymentTypes?.toPaymentOptions(true),
         hasMobileParking = hasMobileParking ?: false,
         isMovingForThePlanet = isMovingForThePlanet ?: false,
         serviceProvidersMetaData = serviceProviderMetaDataJson?.map {
@@ -134,17 +135,17 @@ internal fun DeliveryMethodJson.DayJson.toDay(): DeliveryMethod.Day {
     )
 }
 
-internal fun DeliveryMethodJson.PaymentOptionJson.toPaymentOption() = DeliveryMethod.PaymentOption(
-    method = paymentMethod.toPaymentMethod(),
-    type = type.toPaymentType(),
-    isBlockingOrderAmount = isBlockingOrderAmount ?: false,
-    maxOrderAmount = maxOrderAmount ?: 0.0,
-    isBlockingFirstOrderAmount = isBlockingFirstOrderAmount ?: false,
-    maxFirstOrderAmount = maxFirstOrderAmount ?: 0.0,
-    isBlockingAlcoholOrderAmount = isBlockingAlcoholOrderAmount ?: false,
-    maxAlcoholOrderAmount = maxAlcoholOrderAmount ?: 0.0,
-    paymentCardsList = paymentCardsList?.mapNotNull { it.toPaymentCard() } ?: listOf()
-)
+internal fun List<DeliveryMethodJson.PaymentOptionJson>.toPaymentOptions(
+    exceptional: Boolean = false
+): List<DeliveryMethod.PaymentOption> {
+    return this.groupBy { it.type }.entries.map { (typeString, jsons) ->
+        DeliveryMethod.PaymentOption(
+            type = typeString.toPaymentType(),
+            methods = jsons.map { it.paymentMethod.toPaymentMethod() },
+            isExceptional = exceptional
+        )
+    }
+}
 
 private var timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
@@ -237,14 +238,6 @@ internal fun String?.toPaymentMethod(): DeliveryMethod.PaymentOption.Method = wh
     "CB" -> DeliveryMethod.PaymentOption.Method.CARD
     "CHEQUE" -> DeliveryMethod.PaymentOption.Method.CHECK
     else -> DeliveryMethod.PaymentOption.Method.CARD
-}
-
-internal fun String?.toPaymentCard(): DeliveryMethod.PaymentOption.PaymentCard? = when (this) {
-    "CB" -> DeliveryMethod.PaymentOption.PaymentCard.CB
-    "VISA" -> DeliveryMethod.PaymentOption.PaymentCard.VISA
-    "EUROCARD_MASTERCARD" -> DeliveryMethod.PaymentOption.PaymentCard.MASTERCARD
-    "AMEX" -> DeliveryMethod.PaymentOption.PaymentCard.AMEX
-    else -> null
 }
 
 internal fun ZonedDateTime.toJson(): String = format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)

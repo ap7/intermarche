@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.FavouriteProductsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
@@ -139,7 +140,10 @@ class FavouriteProductsActivity :
 
     override fun onSignInFailure() {
         retrieveSignInFragment?.dismiss()
-        displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
+        displaySnackbar(
+            messageRes = R.string.signin_email_error_dialog_unknown_msg,
+            duration = Snackbar.LENGTH_LONG
+        )
     }
 
     /* *********************************************
@@ -163,8 +167,10 @@ class FavouriteProductsActivity :
 
         override fun onDeleteProductsError() {
             displaySnackbar(
-                R.string.ws_error_delete_usual_product,
-                R.string.retry, Snackbar.LENGTH_LONG, SnackbarType.ERROR
+                messageRes = R.string.ws_error_delete_usual_product,
+                actionLabelRes = R.string.retry,
+                duration = Snackbar.LENGTH_LONG,
+                snackbarType = SnackbarType.ERROR
             ) { viewModel.headerListViewModel.get()?.onRemoveClicked() }
         }
 
@@ -213,7 +219,8 @@ class FavouriteProductsActivity :
                 },
                 isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
                     listOf(model.product)
-                )
+                ),
+                from = TagManager.ADD_TO_CART_FROM.REGULAR_PRODUCTS
             )
             tagManager.sendAddToCartFromFavourites(model.product)
         }

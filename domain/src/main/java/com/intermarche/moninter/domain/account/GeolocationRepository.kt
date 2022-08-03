@@ -17,6 +17,7 @@ data class AddressAutoComplete(
     val longitude: Double? = null,
     val latitude: Double? = null,
     val checksum: String = "",
+    val locality: String? = null,
     val streetNumberList: List<String> = emptyList()
 ) {
     val line3 get() = if (streetNumber.isNotBlank()) "$streetNumber $streetName" else streetName

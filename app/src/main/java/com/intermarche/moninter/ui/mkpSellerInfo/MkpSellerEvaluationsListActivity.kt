@@ -13,17 +13,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.Divider
 import androidx.compose.material.Surface
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.livedata.observeAsState
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -42,10 +37,10 @@ import com.intermarche.moninter.ui.designsystem.molecules.Rating
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
+import com.intermarche.moninter.ui.designsystem.utils.OnBottomReached
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
-import kotlinx.coroutines.InternalCoroutinesApi
 
 class MkpSellerEvaluationsListActivity : BaseActivity(R.layout.generic_activity_nocart_compose) {
     @Inject
@@ -103,7 +98,7 @@ fun MkpSellerEvaluationListScreen(
     val state = viewModel.state.observeAsState()
     when (val value = state.value) {
         MkpSellerEvaluationListState.EmptyState -> {
-            EmptyState()
+            EmptyState(titleRes = R.string.error_unexpected)
         }
         is MkpSellerEvaluationListState.Error -> {
             ErrorState(onClickPrimaryAction = { loadMore() }, throwable = value.throwable)
@@ -147,7 +142,7 @@ fun MkpSellerReviewsList(
                 ) {
                     Rating(rating = globalReview)
                     TextContentLR(
-                        label = "($globalReview/5)",
+                        labelString = "($globalReview/5)",
                     )
                 }
             }
@@ -186,47 +181,23 @@ fun MkpSellerReviewComposable(evaluation: MkpSellerEvaluation, modifier: Modifie
         ) {
             Rating(evaluation.rating.toFloat())
             TextContentMB(
-                label = evaluation.name,
+                labelString = evaluation.name,
                 color = Color.Black
             )
         }
         evaluation.date?.let {
             TextContentMR(
-                label = stringResource(id = R.string.mkp_seller_date_posted, it),
+                labelString = stringResource(id = R.string.mkp_seller_date_posted, it),
                 color = ItmColors.shadeBlack62,
             )
         }
         evaluation.comment?.let {
             Spacer(modifier = Modifier.height(8.dp))
             TextContentMR(
-                label = it,
+                labelString = it,
                 color = ItmColors.grey900,
                 modifier = Modifier.fillMaxWidth()
             )
         }
-    }
-}
-
-@OptIn(InternalCoroutinesApi::class)
-@Composable
-fun LazyListState.OnBottomReached(
-    loadMore: () -> Unit
-) {
-    val shouldLoadMore = remember {
-        derivedStateOf {
-            val lastVisibleItem = layoutInfo.visibleItemsInfo.lastOrNull()
-                ?: return@derivedStateOf true
-
-            lastVisibleItem.index == layoutInfo.totalItemsCount - 1
-        }
-    }
-
-    // Convert the state into a cold flow and collect
-    LaunchedEffect(shouldLoadMore) {
-        snapshotFlow { shouldLoadMore.value }
-            .collect {
-                // if should load more, then invoke loadMore
-                if (it) loadMore()
-            }
     }
 }

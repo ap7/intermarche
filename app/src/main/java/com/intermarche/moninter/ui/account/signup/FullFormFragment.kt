@@ -84,7 +84,9 @@ abstract class FullFormFragment(val isAccountCompletionFlow: Boolean = false) :
     }
 
     override fun onError(error: Throwable) {
-        requireActivity().displaySnackbar(error.toCommonErrorString(resources, true))
+        requireActivity().displaySnackbar(
+            messageString = error.toCommonErrorString(resources, true)
+        )
     }
 
     override fun onMissingMandatoryInfoError() {

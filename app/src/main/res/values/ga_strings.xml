@@ -26,6 +26,7 @@
     <string name="interaction_loyalty_link_validate">interaction_loyalty_link_validate</string>
     <string name="interaction_advantages_expired">interaction_advantages_expired</string>
     <string name="interaction_loyalty_show_card">interaction_loyalty_show_card</string>
+    <string name="interaction_community_subscribe">interaction_community_subscribe</string>
     <string name="interaction_shelfs_closed">interaction_shelfs_closed</string>
     <string name="interaction_loyalty_show_card_paysage">paysage</string>
     <string name="interaction_loyalty_show_card_click">clic</string>
@@ -60,7 +61,6 @@
     <string name="interaction_create_shopping_list">interaction_create_shopping_list</string>
     <string name="interaction_cancel_order">interaction_cancel_order</string>
     <string name="interaction_show_lad_partner_info_popup">interaction_show_lad_partner_info_popup</string>
-    <string name="interaction_choose_partner_click">interaction_choose_partner_click</string>
     <string name="interaction_start_chatbot">interaction_start_chatbot</string>
     <string name="interaction_finish_chatbot">interaction_finish_chatbot</string>
     <string name="interaction_chatbot_duration">interaction_chatbot_duration</string>
@@ -135,6 +135,7 @@
     <string name="interaction_details_conso_piechart">interaction_details_conso_piechart</string>
     <string name="interaction_details_conso_date">interaction_details_conso_date</string>
     <string name="interaction_details_conso_axe_question">interaction_details_conso_axe_question</string>
+    <string name="interaction_details_conso_axe">interaction_details_conso_axe</string>
     <string name="interaction_shopping_minute_sections">interaction_shopping_minute_sections</string>
 
     <string name="interaction_local_producer">interaction_local_producer</string>

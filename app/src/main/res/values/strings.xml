@@ -332,6 +332,8 @@
     <string name="error_operation_failed">Nous sommes désolés, nous n\'avons pas pu effectuer l\'opération</string>
     <string name="error_no_network">Connexion perdue !\n Veuillez réessayer plus tard.</string>
     <string name="error_no_network_title">Connexion perdue !</string>
+    <string name="error_title">Une erreur s’est produite.</string>
+    <string name="error_tech_message">Veuillez réessayer. Si le problème persiste, nous vous invitons à revenir plus tard.</string>
     <string name="error_no_network_message">Pas de panique, vous allez la retrouver…</string>
     <string name="error_operation_failed_title">Aie !Aie !Aie !</string>
     <string name="error_not_authorized">Oups! Il semblerait que vous soyez déconnecté, essayez de vous reconnecter</string>
@@ -691,7 +693,7 @@
     <string name="custom_offers_holidays_empty_message_cta">Voir les promotions</string>
     <string name="custom_offers_empty_cta_message">Voir nos autres promotions</string>
     <string name="custom_offers_fav_empty_title">Vous n\’avez pas encore trouvé votre bonheur ?</string>
-    <string name="custom_offers_fav_empty_message">Ajoutez une offre à vos coups de coeur pour en profiter comme il vous plaît.</string>
+    <string name="custom_offers_fav_empty_message">Ajoutez une offre à vos coups de coeur pour la retrouver en un clin d\'oeil.</string>
     <string name="custom_offers_detail_discount_detail_bundle">Soit %1$s de remise immédiate pour l’achat de %2$s produits</string>
     <string name="custom_offers_detail_discount_detail">Soit %1$s de remise immédiate pour l’achat de ce produit</string>
     <string name="custom_offers_detail_discount_conditions">Offre non cumulable avec toutes autres offres promotionnelles en cours et limitée à une seule utilisation par passage en caisse par porteur de carte.</string>
@@ -728,6 +730,26 @@
     <string name="communities_baby_desc">10 % en avantage carte tous les jours sur tous les produits pour bébés (1)</string>
     <string name="communities_baby_conditions_1">Être futur parent ou s’occuper d’un enfant de moins de 2 ans</string>
     <string name="communities_baby_explanation">(1) Offre réservée aux clients possédant la carte de fidélité Intermarché et inscrits à la communauté Intermarché bébés. Tous les jours, 10 % sur les rayons bébé : alimentation bébé (excepté le lait 1er âge), hygiène bébé, coton et couches, petite et grosse puériculture, chaussures pour bébé, layette bébé, crédités sur votre carte de fidélité dans la limite de 30 euros maximum par mois et par carte. Offre non cumulable avec toute autre offre promotionnelle ou avantage fidélité.</string>
+    <string name="communities_baby_error_birth">La date de naissance doit être de moins de 2 ans et de plus d\'un jour</string>
+    <string name="communities_baby_error_pregnancy">La date de terme doit être d\'au moins un jour et de neuf mois maximum</string>
+
+    <string name="communities_budget_title">L\'avantage petits budgets</string>
+    <string name="communities_budget_desc">5% en avantage carte tous les jours sur toutes vos courses en magasin et en ligne hors boissons alcoolisées</string>
+    <string name="communities_budget_title_subscription">Inscription à l\'avantage petits budgets</string>
+    <string name="communities_budget_title_check">Je confirme les informations suivantes</string>
+    <string name="communities_budget_title_check_condition_1">Le montant de mon quotient familial est inférieur ou égal à 850 €.</string>
+    <string name="communities_budget_title_check_condition_2">Mon attestation de quotient familial CAF ou MSA date de moins d\'un mois.</string>
+    <string name="communities_budget_title_check_condition_3">Mon nom est bien mentionné sur l\'attestation du quotient familial CAF ou MSA fournie et identique à celui renseigné sur ma carte de fidélité.</string>
+    <string name="communities_budget_title_check_condition_error">Merci de bien vouloir confirmer ces informations</string>
+    <string name="communities_budget_title_check_condition_next">Suivant</string>
+    <string name="communities_budget_attachment_title">Pièces justificatives</string>
+    <string name="communities_budget_attachment_desc">Transmettez-nous vos pièces justificatives :</string>
+    <string name="communities_budget_attachment_info1">•\t\t\tJustificatif de quotient familial CAF ou MSA daté de moins d’un mois</string>
+    <string name="communities_budget_attachment_info2">•\t\t\tJustificatif d\'identité (carte d\'identité, passeport ou permis de conduire)</string>
+    <string name="communities_budget_attachment_ratio_help">Comment obtenir le quotient familial ?</string>
+    <string name="communities_budget_attachment_pick_file">Choisir un fichier</string>
+    <string name="communities_budget_attachment_subscribe">M\'inscrire</string>
+    <string name="communities_budget_attachment_quantity">1 fichier minimum</string>
 
     <string name="communities_family_title">Intermarché\nfamilles nombreuses</string>
     <string name="communities_family_desc">10 % en avantage carte sur les produits Pâturages, Chabrior et Paquito (2)</string>
@@ -766,12 +788,27 @@
     <string name="community_family_attachment_text2">•\t\t\tAttestation d’hébergement\n(si le nom des enfants est différent du titulaire de la carte de fidélité)</string>
     <string name="community_family_attachment_model">Télécharger un modèle d’attestation</string>
     <string name="community_family_attachment_upload_cta">Choisir un fichier</string>
-    <string name="community_family_attachment_upload_allowed">Formats acceptés : PDF, PNG, JPG.\nTaille de fichiers : 2 Mo maximum.</string>
+    <string name="community_family_attachment_upload_allowed">Formats acceptés : PDF, PNG, JPG, GIF.\nTaille de fichiers : 10 Mo maximum.</string>
     <string name="community_family_attachment_upload_error_type">Ce format de fichier n’est pas accepté.</string>
-    <string name="community_family_attachment_upload_error_size">Votre fichier dépasse la limite autorisée de 2 Mo.</string>
+    <string name="community_family_attachment_upload_error_size">Votre fichier dépasse la limite autorisée de 10 Mo.</string>
+    <string name="community_family_attachment_upload_error_already_added">Un fichier avec le même nom existe déjà</string>
+    <string name="community_family_attachment_upload_error_generic">Une erreur est survenue, veuillez réessayer</string>
     <string name="community_family_attachment_valid_cta">M’inscrire</string>
     <string name="community_family_attachment_valid_cta_conditions">En cliquant sur « M’inscrire », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
     <string name="community_family_attachment_valid_cta_conditions_link">Voir les Conditions Générales d\'Utilisation</string>
+    <string name="community_family_attachment_size_suffix">.ko</string>
+
+    <string name="community_baby_activity_title">Intermarché bébés</string>
+    <string name="community_baby_title">Inscription à la communauté bébé</string>
+    <string name="community_baby_mandatory">Tous les champs sont obligatoires.</string>
+    <string name="community_baby_optional">Facultatif</string>
+    <string name="community_baby_error">Veuillez renseigner ce champ.</string>
+    <string name="community_baby_pregnancy_check">C’est une grossesse en cours.</string>
+    <string name="community_baby_baby_hint">Prénom de l’enfant</string>
+    <string name="community_baby_birth_date">Date de naissance</string>
+    <string name="community_baby_pregnancy_date">Date du terme</string>
+    <string name="community_baby_cgu">En cliquant sur « M’inscrire », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
+    <string name="community_baby_cgu_cta">Voir les Conditions Générales d\'Utilisation</string>
 
 
     <!-- Orders -->
@@ -802,26 +839,25 @@
     <string name="order_details_see_cart">Voir panier</string>
 
     <!-- Order Placement -->
-    <string name="order_recap_title">Félicitations\u00a0!</string>
-    <string name="order_recap_msg">Votre commande est validée.</string>
-    <string name="order_recap_title_validation_bold">Votre commande a été validée,</string>
-    <string name="order_recap_title_validation_regular">vous allez recevoir un email de confirmation. Nos préparateurs sont dans les starting blocks !</string>
     <string name="order_recap_number">N°%s</string>
     <string name="order_recap_footer">*La préparation des produits frais à la coupe ainsi que les substitutions (si vous les avez acceptées) peuvent faire varier le montant final de votre commande ainsi que le montant déduit de vos avantages fidélité.\n\nUn email récapitulatif avec le montant réellement débité vous sera envoyé dès la fin de la préparations par nos équipes.</string>
-    <string name="order_recap_total_commande">Total commande* : %s</string>
-    <string name="order_recap_remaining_cart_validation_title">Terminez vos courses en validant votre deuxième panier.</string>
-    <string name="order_recap_see_remaining_cart">Voir mon panier</string>
-    <string name="order_recap_remaining_cart_details">%s produits : <b>%s</b></string>
     <string name="order_recap_delivery_comment">Commentaire pour la livraison</string>
     <string name="order_recap_delivery_phone_bloc_title">Numéro de téléphone​</string>
     <string name="order_recap_delivery_phone_bloc_desc">Ce numéro pourra être utilisé pour vous envoyer des informations sur votre commande.</string>
     <!-- Order recap V2 -->
-    <string name="order_recap_status_title_all_success">VOTRE COMMANDE EST ENREGISTRÉE !</string>
-    <string name="order_recap_status_title_partial_fail">VOTRE COMMANDE A ÉTÉ PARTIELLEMENT ENREGISTRÉE.</string>
-    <string name="order_recap_status_title_time_out">VOTRE COMMANDE A ÉTÉ PARTIELLEMENT ENREGISTRÉE.</string>
-    <string name="order_recap_status_title_all_ko">VOTRE COMMANDE N\'A PU ABOUTIR</string>
+    <string name="order_recap_status_title_all_success">Votre commande est confirmée.</string>
+    <string name="order_recap_status_title_partial_fail">Votre commande a été partiellement enregistrée.</string>
+    <string name="order_recap_status_title_time_out">Votre commande a été partiellement enregistrée.</string>
+    <string name="order_recap_status_title_all_ko">Votre commande n\'a pu aboutir.</string>
+    <string name="order_recap_status_desc_success_drive_online">Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Celle-ci sera débitée lorsque vous viendrez la récupérer en Drive.</string>
+    <string name="order_recap_status_desc_success_drive_mkp">Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Celle-ci sera débitée lorsque vous viendrez la récupérer en Drive.\n\nPour les produits achetés auprès de nos vendeurs partenaires, vous allez recevoir un e-mail de confirmation de la part de chaque vendeur. Une fois validée, chaque commande fera l’objet d’un débit séparé.</string>
+    <string name="order_recap_status_desc_success_drive_terminal"><![CDATA[Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Vous règlerez directement en magasin lorsque vous viendrez récupérer votre commande.\n\nLors du retrait de votre commande, voici les moyens de paiement qui seront acceptés : <b>%s</b>.]]></string>
+    <string name="order_recap_status_desc_success_lad_online">Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Celle-ci sera débitée au moment de la livraison.</string>
+    <string name="order_recap_status_desc_success_lad_mkp">Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Celle-ci sera débitée au moment de la livraison.\n\nPour les produits achetés auprès de nos vendeurs partenaires, vous allez recevoir un e-mail de confirmation de la part de chaque vendeur. Une fois validée, chaque commande fera l’objet d’un débit séparé.</string>
+    <string name="order_recap_status_desc_success_lad_delivery"><![CDATA[Vous allez recevoir un e-mail avec le récapitulatif de votre commande.\n\nVous réglerez directement le vendeur par <b>%s à la réception de votre commande.</b>]]></string>
+    <string name="order_recap_status_desc_success_lad_delivery_separator"> ou </string>
+    <string name="order_recap_status_desc_success_mkp">Vous allez recevoir un e-mail de confirmation de la part de chaque vendeur partenaire. Une fois validée, chaque commande fera l’objet d’un débit séparé.</string>
 
-    <string name="order_recap_status_desc_all_success">Pour votre panier Intermarché, vous allez recevoir un mail de confirmation de la part d\'Intermarché et vous serez débité lorsque vous récupérerez votre panier. Si vous avez des produits de vendeurs partenaires, vous recevrez un mail de confirmation de la part de chaque vendeur. Vous serez débité dès qu\'ils auront validé vos paniers.</string>
     <string name="order_recap_status_desc_partial_fail">Il y eu un problème sur un ou plusieurs de vos paniers. Certaines commandes n\'ont malheureusement pas pu aboutir. Vous ne serez pas débité pour ces paniers. Mais bonne nouvelle, vos autres paniers ont bien été enregistrés. Vous recevrez un email de confirmation pour ceux-ci.</string>
     <string name="order_recap_status_desc_all_ko"> Il y a eu un souci sur votre panier, la commande n\'a malheureusement pas pu être validée. Vous ne serez pas débité pour ce panier. Nous vous invitons à renouveler votre commande.</string>
     <string name="order_recap_status_desc_time_out">Afin de le vérifier, rendez-vous dans votre historique de commande. Si un ou plusieurs paniers n’apparaissent pas, vous ne serez pas débité pour ces paniers. Dans ce cas, nous vous invitons à renouveler votre commande pour les produits qui manquent à l’appel.</string>
@@ -947,9 +983,9 @@
     <string name="payment_error_cta_return_home">Revenir à l’accueil</string>
     <string name="payment_error_cta_check">Vérifier</string>
     <string name="payment_error_cta_choose_timeslot">Choisir un autre créneau</string>
-    <string name="payment_error_default_title">Une erreur s’est produite.</string>
+    <string name="payment_error_default_title">@string/error_title</string>
     <string name="payment_error_default_message">Veuillez réessayer. Si le problème persiste, nous vous invitons à revenir plus tard pour finaliser votre commande.</string>
-    <string name="payment_error_default_cart_title">@string/payment_error_default_title</string>
+    <string name="payment_error_default_cart_title">@string/error_title</string>
     <string name="payment_error_default_cart_message">@string/payment_error_default_message</string>
     <string name="payment_error_cart_amount_title">Le montant de votre panier est inférieur au minimum autorisé.</string>
     <string name="payment_error_cart_amount_message">Le minimum pour un panier Intermarché est de 1 € après application des avantages.</string>
@@ -965,7 +1001,7 @@
     <string name="payment_error_max_amount_message">Veuillez retirer des produits de votre panier pour passer commande.</string>
     <string name="payment_error_min_amount_title">Le montant minimum pour une commande est de %s.</string>
     <string name="payment_error_min_amount_message">Veuillez ajouter des produits à votre panier pour passer commande.</string>
-    <string name="payment_error_unknown_status_title">@string/payment_error_default_title</string>
+    <string name="payment_error_unknown_status_title">@string/error_title</string>
     <string name="payment_error_unknown_status_message">Vérifiez si votre commande a bien été enregistrée. Si c’est le cas, vous devez recevoir un e-mail de confirmation. Dans le cas contraire, nous vous invitons à revenir plus tard pour finaliser votre commande.</string>
     <string name="payment_error_restriction_title">Votre panier dépasse le volume maximum autorisé de %s.</string>
     <string name="payment_error_restriction_message">Veuillez retirer des produits de votre panier pour passer commande.</string>
@@ -990,11 +1026,14 @@
 
     <string name="payment_max_volume_cta">Voir mon panier</string>
 
-    <string name="payment_online_error_fallback_title">Le paiement en ligne a échoué</string>
+    <string name="payment_online_error_fallback_title">Le paiement a échoué</string>
     <string name="payment_online_error_fallback_msg">Pour vous simplifier les choses, nous vous recommandons de régler directement en magasin en choisissant le paiement à la réception.</string>
-    <string name="payment_online_error_fallback_cta">Choisir le paiement à la réception</string>
     <string name="payment_online_error_fallback_retry_cta">Réessayer le paiement en ligne</string>
     <string name="payment_online_error_fallback_warning">En raison d’un problème sur le paiement en ligne, nous vous recommandons le paiement à la réception.</string>
+    <string name="payment_online_error_fallback_store_msg"><![CDATA[Si vous le souhaitez, vous pouvez choisir de régler exceptionnellement en magasin (<b>%s</b>) lorsque vous viendrez récupérer votre commande.\nSinon, réessayez]]>.</string>
+    <string name="payment_method_check">chèque</string>
+    <string name="payment_method_card">CB</string>
+    <string name="payment_online_error_fallback_store_cta">Payer directement en magasin</string>
 
     <plurals name="product_list_header_results_nbr">
         <item quantity="zero">%d produit</item>
@@ -1027,6 +1066,10 @@
     <string name="productsfilters_filter_label">%1$s (%2$d)</string>
     <string name="productsfilters_footer_clear">Tout effacer</string>
     <string name="productsfilters_france_origin">Afficher seulement les produits de pays\nd’origine France</string>
+    <string name="productsfilters_local_producer">Afficher seulement les produits Producteurs d’Ici</string>
+    <string name="productsfilters_local_producer_cta">Qu’est-ce que c’est ?</string>
+    <string name="productsfilters_local_producer_title_info">Label “Producteurs d’ici”</string>
+    <string name="productsfilters_local_producer_desription_info">Ce sont des artisans, des PME et des agriculteurs qui cultivent, élèvent ou fabriquent leurs produits à côté de chez vous, dans un rayon de 70 km autour de votre Intermarché. Grâce à l’engagement d’Intermarché et de ces producteur en faveur d’une alimentation locale, vous pouvez manger un peu mieux tous les jours tout en contribuant à la valorisation de votre territoire.</string>
     <string name="productsfilters_itm_only">Afficher uniquement les produits vendus par Intermarché</string>
     <plurals name="productsfilters_footer_ok">
         <item quantity="one">Voir le produit</item>
@@ -1276,7 +1319,16 @@
     <string name="store_locator_ecommerce_only">Courses en ligne uniquement</string>
     <string name="store_locator_ecommerce_not_available">Courses en magasin uniquement</string>
     <string name="store_locator_around_me">Autour de moi</string>
+    <string name="store_locator_change_view_mode_liste">Liste</string>
+    <string name="store_locator_change_view_mode_map">Carte</string>
     <string name="store_locator_no_suggestion_result">Aucun résultat trouvé</string>
+    <string name="store_locator_quick_filter_shipping">Livraison</string>
+    <string name="store_locator_quick_filter_drive">Drive</string>
+    <string name="store_locator_result_empty_title">Aucun magasin ne livre à cette adresse.</string>
+    <string name="store_locator_result_empty_description">Pour faire vos courses chez Intermarché, choisissez le Drive.</string>
+    <string name="store_locator_result_error_description">@string/error_tech_message</string>
+    <string name="store_locator_result_error_title">@string/error_title</string>
+
     <!--change store dialog-->
     <string name="change_store_dialog_title">Changement de magasin</string>
     <string name="change_store_dialog_mesage">Vous êtes sur le point de changer de magasin. Votre panier peut être modifié en fonction de la disponibilité des produits et de leurs prix.</string>
@@ -1339,6 +1391,15 @@
     <string name="shopping_cart_footer_validate_action">@string/validate</string>
     <string name="shopping_cart_list_header_available">%1$s (%2$d)</string>
     <string name="shopping_cart_list_header_unavailable">Produits indisponibles (%d)</string>
+    <plurals name="shopping_cart_unavailable_products_title">
+        <item quantity="one">%s produit indisponible</item>
+        <item quantity="other">%s produits indisponibles</item>
+    </plurals>
+    <plurals name="shopping_cart_unavailable_products_message">
+        <item quantity="one">Le produit suivant est indisponible. Si vous le souhaitez, remplacez-le par un produit similaire.</item>
+        <item quantity="other">Les produits suivants sont indisponibles. Si vous le souhaitez, remplacez-les par des produits similaires.</item>
+    </plurals>
+    <string name="shopping_cart_unavailable_product_delete_all_cta">@string/delete_all</string>
     <string name="shopping_cart_list_accepts_substitution">Vous bénéficiez par défaut de notre service de remplacement de produits.</string>
     <string name="shopping_cart_list_refuses_substitution">Vous avez désactivé le service de remplacement de produits.\nVous conservez toutefois la possibilité d’autoriser le remplacement au cas par cas.</string>
     <string name="shopping_cart_list_not_availble_substitution">Aucun produit n\'est remplaçable</string>
@@ -1422,6 +1483,10 @@
         <item quantity="other">Conserver les produits</item>
     </plurals>
     <string name="shopping_cart_unavailable_service_promo_cancel">Modifier mon panier</string>
+    <string name="shopping_cart_header_mkp_free_shipping_threshold"><![CDATA[Plus que <b>%1$s</b> d’achats chez notre partenaire <b>%2$s</b> pour profiter de la livraison offerte]]></string>
+    <string name="shopping_cart_mkp_free_shopping_dialog_title">Livraison offerte vendeur partenaire</string>
+    <string name="shopping_cart_mkp_free_shopping_dialog_message">La livraison offerte s’appliquera exclusivement
+aux frais d’expédition de ce vendeur partenaire.</string>
 
     <string name="substitution_all_title">Produits remplaçables (%d)</string>
     <string name="substitution_cancel_action">@string/cancel</string>
@@ -1678,6 +1743,9 @@
 
     <!--  Universes -->
     <string name="universes_empty">Aucun Résultat</string>
+    <string name="universes_unmissables_items_header">Immanquables</string>
+    <string name="universes_items_header">Rayons</string>
+
 
     <!--  No ecommerce store -->
     <string name="not_an_ecommerce_explain">Rendez-vous dans votre Intermarché, ou sélectionnez un magasin qui propose ce service.</string>
@@ -2540,6 +2608,7 @@ déjà associé à mon compte</string>
 
     <string name="op_cart_screen_title">Mes paniers</string>
     <string name="op_cart_header_title">Mon panier %s</string>
+
     <string name="suggestion_shelves_separator"><![CDATA[>]]></string>
 
     <!-- Highlight features -->
@@ -2686,7 +2755,7 @@ déjà associé à mon compte</string>
     <string name="conso_mieux_reports_date_last_update">Mise à jour en cours*</string>
     <string name="conso_mieux_reports_date_explanation">* Vos données sont actualisées le lendemain de toutes modifications de vos préférences.</string>
     <string name="conso_mieux_reports_empty_title">Ça fait longtemps que l’on ne vous a pas vu !</string>
-    <string name="conso_mieux_reports_empty_message">Dès vos prochaines couses, retrouvez ici un bilan de votre consommation au mois, au trimestre ou à l’année.</string>
+    <string name="conso_mieux_reports_empty_message">Dès vos prochaines courses, retrouvez ici un bilan de votre consommation au mois, au trimestre ou à l’année.</string>
     <string name="conso_mieux_reports_shopping">Je fais mes courses !</string>
     <string name="conso_mieux_saved">Mes € économisés</string>
     <string name="conso_mieux_savings_part_card">Avantages carte cumulés</string>
@@ -2971,5 +3040,10 @@ déjà associé à mon compte</string>
     <string name="store_locator_list_item_primary_button_text">Choisir ce magasin</string>
     <string name="store_locator_list_item_primary_button_text_private_store">Saisir le code d\'accès</string>
     <string name="store_locator_flow_title">Changer de magasin</string>
+    <string name="store_locator_list_item_gas_station">Station services</string>
+    <string name="store_locator_list_item_gas_station_type">24/7</string>
+
+    <!--mdd-->
+    <string name="see_all_mdd_products">Voir les produits </string>
 </resources>
 

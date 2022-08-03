@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
+import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.widget.FilterChip
 import com.intermarche.moninter.utils.bindView
@@ -76,8 +77,8 @@ class ProductListViewManager(
         }
     }
 
-    fun setDyptique(dyptiqueViewModel: DyptiqueViewModel?) {
-        productsAdapter.setDyptique(dyptiqueViewModel = dyptiqueViewModel)
+    fun setDiptyque(diptyqueViewModel: DiptyqueViewModel?) {
+        productsAdapter.setDiptyque(diptyqueViewModel = diptyqueViewModel)
     }
 
     fun setDisplay(displayFormat: DisplayFormat?) {

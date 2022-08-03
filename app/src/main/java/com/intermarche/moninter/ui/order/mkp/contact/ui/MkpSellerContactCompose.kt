@@ -128,9 +128,9 @@ fun DiscussionItemCompose(
             }
             .padding(16.dp)
     ) {
-        TextContentMB(label = discussion.subject, color = ItmColors.grey900)
+        TextContentMB(labelString = discussion.subject, color = ItmColors.grey900)
         TextContentSR(
-            label =
+            labelString =
             stringResource(R.string.order_mkp_contact_seller_discussion_date_prefix) +
                 " ${discussion.lastModificationDate}",
             color = ItmColors.grey900

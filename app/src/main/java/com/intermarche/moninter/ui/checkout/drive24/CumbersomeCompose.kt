@@ -69,7 +69,7 @@ private fun CumbersomeHeader(
                 textAlign = TextAlign.Center
             )
             SecondaryButton(
-                R.string.delivery_drive24_cumbersome_recap_delete_button,
+                labelRes = R.string.delivery_drive24_cumbersome_recap_delete_button,
                 onClick = onClickDeleteAll
             )
         }
@@ -81,7 +81,7 @@ private fun CumbersomeHeader(
                 .fillMaxWidth()
         ) {
             TextContentSB(
-                R.string.delivery_drive24_cumbersome_list_header,
+                labelRes = R.string.delivery_drive24_cumbersome_list_header,
                 modifier = Modifier.align(Alignment.CenterStart)
             )
             TextContentSR(

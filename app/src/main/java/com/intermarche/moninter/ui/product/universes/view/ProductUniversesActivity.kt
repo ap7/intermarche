@@ -8,6 +8,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ProductUniversesActivityBinding
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
@@ -32,10 +33,17 @@ class ProductUniversesActivity :
     @Inject
     lateinit var productUniversesViewModelFactory: ProductUniversesViewModelFactory
 
-    val viewModel: ProductUniversesViewModel by viewModels<ProductUniversesViewModel> {
+    val viewModel: ProductUniversesViewModel by viewModels {
         productUniversesViewModelFactory
     }
     override val bindings by bind<ProductUniversesActivityBinding>(R.id.root_unvierses)
+    private val storeLocatorActivityResultLauncher =
+        registerForActivityResult(StoreLocatorActivityResultContract()) { result ->
+            result?.let {
+                tagManager.sendUserChoseAStore()
+                viewModel.observeCategories(true)
+            }
+        }
 
     /* ***************** */
     /*     Life cycle    */
@@ -44,42 +52,39 @@ class ProductUniversesActivity :
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        bindings.model = viewModel
-        viewModel.observeCategories()
-        viewModel.onGalleryClick.observe(
+        lifecycle.addObserver(viewModel)
+        bindings.composeView.setContent {
+            MonInterTheme {
+                UniversesScreen(
+                    productUniversesViewModel = viewModel,
+                    onUniversesItemClicked = {
+                        if (it == null) {
+                            goTo(GalleriesActivity.createIntent(this))
+                        } else {
+                            onUniversesClicked(it)
+                        }
+                    },
+                    onReload = { viewModel.observeCategories(true) },
+                    onChangeStore = {
+                        storeLocatorActivityResultLauncher.launch(StoreType.DRIVE)
+                    }
+                )
+            }
+        }
+
+        viewModel.onFailedToRefresh.observe(
             this,
             Observer {
-                goTo(GalleriesActivity.createIntent(this))
+                displaySnackbar(messageRes = R.string.refresh_data_failed)
             }
         )
-        viewModel.onFaildToRefresh.observe(
-            this,
-            Observer {
-                displaySnackbar(message = R.string.refresh_data_failed)
-            }
-        )
-        viewModel.onProductCategoryClick.observe(
-            this,
-            Observer { event ->
-                event?.getValue()?.let {
-                    onUniversesClicked(it)
-                }
-            }
-        )
-        viewModel.handelStoreStatus.observe(
+
+        viewModel.handleStoreStatus.observe(
             this,
             Observer { event ->
                 event?.getValue()?.let {
                     handleStoreStatus(it.storeStatus)
                 }
-            }
-        )
-        viewModel.changeStore.observe(
-            this,
-            Observer {
-                goTo(
-                    StoreLocatorActivityResultContract().createIntent(this, StoreType.DRIVE)
-                )
             }
         )
     }

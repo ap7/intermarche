@@ -68,8 +68,8 @@ import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
+import com.intermarche.moninter.ui.designsystem.utils.OnBottomReached
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
-import com.intermarche.moninter.ui.mkpSellerInfo.OnBottomReached
 import kotlinx.coroutines.launch
 
 const val DashStrokeOffset = 10f
@@ -250,11 +250,11 @@ fun CustomOffersList(
                     if (offers.onlineStore) R.string.custom_offers_empty_cta_message else null
                 EmptyStateFromModel(
                     EmptyStateModel(
-                        title = R.string.custom_offers_empty_title,
-                        desc = R.string.custom_offers_empty_message,
+                        titleRes = R.string.custom_offers_empty_title,
+                        descRes = R.string.custom_offers_empty_message,
                         imageRef = R.drawable.ic_custom_offers_empty,
-                        primaryActionLabel = redirectWording,
-                        { listenerCustomOffers.invoke(CustomOffersAction.SeePromotions) }
+                        primaryActionLabelRes = redirectWording,
+                        primaryAction = { listenerCustomOffers.invoke(CustomOffersAction.SeePromotions) }
                     )
                 )
             }
@@ -290,10 +290,8 @@ fun CustomOffersFavoriteList(
         Box(modifier = Modifier.fillMaxSize()) {
             EmptyStateFromModel(
                 EmptyStateModel(
-                    title = stringResource(
-                        R.string.custom_offers_fav_empty_title
-                    ),
-                    desc = R.string.custom_offers_fav_empty_message,
+                    titleRes = R.string.custom_offers_fav_empty_title,
+                    descRes = R.string.custom_offers_fav_empty_message,
                     imageRef = R.drawable.ic_custom_offers_empty,
                 )
             )
@@ -310,7 +308,7 @@ fun HeaderCustomOffer(warning: Boolean = false) {
             .padding(vertical = 8.dp, horizontal = 24.dp)
     ) {
         TextContentSB(
-            label = stringResource(
+            labelString = stringResource(
                 if (warning) R.string.custom_offers_store_warning_uses
                 else R.string.custom_offers_store_warning
             ),

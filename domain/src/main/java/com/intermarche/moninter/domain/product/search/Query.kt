@@ -37,24 +37,20 @@ data class Query(
         ENABLED(1), DISABLED(2), SELECTED(0)
     }
 
+    data class ShopCategory(
+        val shopId: String,
+        val categoryId: String
+    )
+
     @Parcelize
     data class Filter(
         val id: String,
-        val type: Type,
+        val type: FilterType,
         val name: String,
         val productCount: Int?,
         var state: FilterState = FilterState.ENABLED,
         var lastUpdateTimeStamp: Long = 0
     ) : Parcelable {
-
-        enum class Type(val value: String, val tagName: String) {
-            BRAND("brand", "marques"),
-            CRITERIA("criteria", "criteres"),
-            PROMO("promo", "promos"),
-            CATEGORY("category", "categories"),
-            UNIVERSE("universe", "univers")
-        }
-
         override fun equals(other: Any?): Boolean {
             if (this === other) return true
             if (javaClass != other?.javaClass) return false
@@ -78,11 +74,38 @@ data class Query(
             return result
         }
     }
+}
 
-    data class ShopCategory(
-        val shopId: String,
-        val categoryId: String
-    )
+sealed class FilterType(val value: String, val tagName: String) : Parcelable {
+    @Parcelize
+    object BRAND : FilterType("brand", "marques")
+
+    @Parcelize
+    object CRITERIA : FilterType("criteria", "criteres")
+
+    @Parcelize
+    object PROMO : FilterType("promo", "promos")
+
+    @Parcelize
+    object CATEGORY : FilterType("category", "categories")
+
+    @Parcelize
+    object UNIVERSE : FilterType("universe", "univers")
+
+    @Parcelize
+    data class CustomType(val name: String, val parentType: Int, val id: Int) :
+        FilterType(value = name, tagName = name) {
+        override fun equals(other: Any?): Boolean {
+            return (other as? CustomType)?.id == id
+        }
+
+        override fun hashCode(): Int {
+            var result = name.hashCode()
+            result = 31 * result + parentType
+            result = 31 * result + id
+            return result
+        }
+    }
 }
 
 fun List<Query.Filter>.removeFilter(filter: Query.Filter) = filterNot { it.id == filter.id }

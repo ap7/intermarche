@@ -72,21 +72,9 @@ class SignInDialog : DialogFragment() {
         when (requestCode) {
             AUTH_REQUEST_CODE ->
                 if (resultCode == Activity.RESULT_OK) {
-                    requireActivity().let {
-                        tagManager.tagEvent(
-                            appellant = getString(R.string.interaction_signin_sign_in),
-                            eventLabel = getString(R.string.event_label_succes)
-                        )
-                    }
                     callbacks?.onSignInSuccess()
                     dismiss()
                 } else if (resultCode == ItmConnectActivity.FAIL_RESULT_CODE) {
-                    requireActivity().let {
-                        tagManager.tagEvent(
-                            appellant = getString(R.string.interaction_signin_sign_in),
-                            eventLabel = getString(R.string.event_label_fail)
-                        )
-                    }
                     callbacks?.onSignInFailure()
                     dismiss()
                 }

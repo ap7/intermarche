@@ -96,12 +96,18 @@ class SellerPackagesViewModelTest {
             )
         )
         Truth.assertThat(viewModel.autoBindedViewModels[1]).isEqualTo(SellerPackageHeader(1))
-        Truth.assertThat(viewModel.autoBindedViewModels.count { it is SellerPackageProductItem && it.label.toString() == "labeyrie - test1" })
-            .isEqualTo(1)
-        Truth.assertThat(viewModel.autoBindedViewModels.count { it is SellerPackageProductItem && it.label.toString() == "labeyrie - test2" })
-            .isEqualTo(1)
-        Truth.assertThat(viewModel.autoBindedViewModels.count { it is ShippingPackageChoosePackageItemViewModel })
-            .isEqualTo(2)
+        Truth.assertThat(
+            viewModel.autoBindedViewModels.count
+            { it is SellerPackageProductItem && it.label.toString() == "test1" }
+        ).isEqualTo(0)
+        Truth.assertThat(
+            viewModel.autoBindedViewModels.count
+            { it is SellerPackageProductItem && it.label.toString() == "test2" }
+        ).isEqualTo(0)
+        Truth.assertThat(
+            viewModel.autoBindedViewModels.count
+            { it is ShippingPackageChoosePackageItemViewModel }
+        ).isEqualTo(2)
     }
 
     companion object {

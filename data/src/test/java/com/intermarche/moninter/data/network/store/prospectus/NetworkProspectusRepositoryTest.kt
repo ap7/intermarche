@@ -6,6 +6,7 @@ import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.store.prospectus.Data.Json
 import com.intermarche.moninter.data.network.store.prospectus.HomeProspectusResponseJson.HomeProspectusJson
 import com.intermarche.moninter.domain.product.CurrentlyBenefit
+import com.intermarche.moninter.domain.product.search.FilterType
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
@@ -328,7 +329,7 @@ class NetworkProspectusRepositoryTest {
             filters = listOf(
                 Query.Filter(
                     id = "brand-Labeyrie",
-                    type = Query.Filter.Type.BRAND,
+                    type = FilterType.BRAND,
                     name = "Labeyrie",
                     productCount = null,
                     state = Query.FilterState.ENABLED,
@@ -336,7 +337,7 @@ class NetworkProspectusRepositoryTest {
                 ),
                 Query.Filter(
                     id = "53",
-                    type = Query.Filter.Type.UNIVERSE,
+                    type = FilterType.UNIVERSE,
                     name = "Saumon fumé",
                     productCount = null,
                     state = Query.FilterState.ENABLED,

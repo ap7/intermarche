@@ -21,7 +21,7 @@ class CallbackActivity : AppCompatActivity() {
         setContentView(R.layout.callback_activity)
 
         displaySnackbar(
-            message = R.string.feedback_callback_message,
+            messageRes = R.string.feedback_callback_message,
             duration = Snackbar.LENGTH_LONG
         ).apply {
             addCallback(object : Snackbar.Callback() {

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.store.prospectus
 
 import com.intermarche.moninter.domain.product.ProductsFilters
+import com.intermarche.moninter.domain.product.search.FilterType
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.utils.RequestState
@@ -94,11 +95,11 @@ class ProspectusProductsUseCaseTest {
         useCase.prospectusId = prospectusId
         val filter1 = searchData.filter11.copy(
             name = "Monique Ranou",
-            type = Query.Filter.Type.BRAND,
+            type = FilterType.BRAND,
         )
         val filter2 = searchData.filter11.copy(
             id = "1",
-            type = Query.Filter.Type.UNIVERSE,
+            type = FilterType.UNIVERSE,
         )
         useCase.filters = listOf(filter1.copy(state = Query.FilterState.ENABLED), filter2)
 

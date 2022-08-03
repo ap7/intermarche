@@ -124,7 +124,7 @@ fun AccountChangeMailForm(
                 } else {
                     Text(
                         text =
-                        toAnnotatedString(label = R.string.account_profile_cta).toUpperCase()
+                        toAnnotatedString(labelRes = R.string.account_profile_cta).toUpperCase()
                     )
                 }
             }

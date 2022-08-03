@@ -37,7 +37,6 @@ import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.SEARCH
-import com.intermarche.moninter.utils.Optional
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
@@ -188,7 +187,7 @@ class SearchViewModel(
     fun fetchRetailMediaFormat(
         selectedFilters: List<Query.Filter>,
         userAgent: String?
-    ): Observable<Optional<RetailMediaAdFormat>> {
+    ): Observable<RetailMediaAdFormat> {
         val shouldCheckForUpdate = if (lastRetailMediaSearchKeyWordSent.isEmpty()) {
             true
         } else {
@@ -199,7 +198,7 @@ class SearchViewModel(
         }
         lastRetailMediaSearchKeyWordSent = currentSearchKeyWord
         lastRetailMediaFilterSent = selectedFilters.firstOrNull()?.id
-        val dyptiqueRequest = RetailMediaRequest(
+        val diptyqueRequest = RetailMediaRequest(
             searchKeyword = lastRetailMediaSearchKeyWordSent,
             filterId = lastRetailMediaFilterSent,
             userAgent = userAgent,
@@ -207,19 +206,19 @@ class SearchViewModel(
             else BannerConfig.SEARCH_PLACEMENT_ID_RELEASE
         )
         val displayRequest =
-            dyptiqueRequest.copy(
+            diptyqueRequest.copy(
                 placementID = if (BuildConfig.DEBUG)
                     BannerConfig.DISPLAY_PLACEMENT_ID_DEBUG else
                     BannerConfig.DISPLAY_PLACEMENT_ID_RELEASE
             )
         return if (shouldCheckForUpdate) retailMediaUseCase.fetchAds(
             if (FeatureFlippingConfig.isDisplayHelenaEnabled()) listOf(
-                dyptiqueRequest,
+                diptyqueRequest,
                 displayRequest
-            ) else listOf(dyptiqueRequest)
+            ) else listOf(diptyqueRequest)
         )
             .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread()) else Observable.error(DyptiqueNoNeedForUpdate())
+            .observeOn(ItmSchedulers.mainThread()) else Observable.error(DiptyqueNoNeedForUpdate())
     }
 
     fun observeFiltersForQuery(query: String, filters: List<Int>): Single<List<Query.Filter>> {
@@ -253,4 +252,4 @@ class SearchViewModel(
     }
 }
 
-class DyptiqueNoNeedForUpdate : Throwable("No need for update in Dyptique")
+class DiptyqueNoNeedForUpdate : Throwable("No need for update in Diptyque")

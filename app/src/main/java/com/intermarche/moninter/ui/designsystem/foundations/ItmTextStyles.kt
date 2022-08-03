@@ -88,4 +88,25 @@ object ItmTextStyles {
         fontSize = 12.sp,
         lineHeight = 18.sp, // 150%
     )
+
+    val buttonS = TextStyle(
+        fontFamily = opensansFont,
+        fontWeight = FontWeight.Normal,
+        fontSize = 12.sp,
+        lineHeight = 17.sp, // 150%
+    )
+
+    val subtitleB = TextStyle(
+        fontFamily = intermarcheFont,
+        fontWeight = FontWeight.Bold,
+        fontSize = 16.sp,
+        lineHeight = 19.sp
+    )
+
+    val textStyleHug = TextStyle(
+        fontFamily = opensansFont,
+        fontSize = 13.sp,
+        fontWeight = FontWeight.W400,
+        lineHeight = 17.7.sp,
+    )
 }

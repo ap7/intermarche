@@ -13,7 +13,8 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.databinding.DyptiqueLayoutBinding
+import com.intermarche.moninter.databinding.DiptyqueLayoutBinding
+import com.intermarche.moninter.databinding.DiptyqueV2LayoutBinding
 import com.intermarche.moninter.databinding.ProductListItemBinding
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.product.Product
@@ -23,12 +24,15 @@ import com.intermarche.moninter.domain.retailmedia.DisplayFormat
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.LuckyCartBannerCompose
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
+import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV1ViewModel
+import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV2ViewModel
+import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.DisplayRetailMediaCompose
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DIPTYQUE_BANNER_POSITION
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DIPTYQUE_BANNER_SEARCH_POSITION
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DISPLAY_BANNER_POSITION
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DISPLAY_BANNER_SEARCH_POSITION
-import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DYPTIQUE_BANNER_POSITION
-import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DYPTIQUE_BANNER_SEARCH_POSITION
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.databinding.GenericAutobindedViewHolder
 import com.intermarche.moninter.ui.utils.databinding.wording
@@ -52,7 +56,7 @@ class ProductListAdapter(
 ) : RecyclerView.Adapter<ViewHolder>() {
 
     enum class ViewType {
-        PRODUCT, LUCKY_CART, ALCOHOL_BANNER, DYPTIQUE, DISPLAY, LOADER, ERROR
+        PRODUCT, LUCKY_CART, ALCOHOL_BANNER, DIPTYQUEV1, DISPLAY, LOADER, ERROR, DIPTYQUEV2
     }
 
     private var models: ArrayList<ItemListModels> = ArrayList()
@@ -67,7 +71,7 @@ class ProductListAdapter(
     private var luckyCartBanner: LuckyCartAd? = null
     private var containsAlcohol: Boolean = false
 
-    private var dyptiqueViewModel: DyptiqueViewModel? = null
+    private var diptyqueViewModel: DiptyqueViewModel? = null
     private var displayFormat: DisplayFormat? = null
 
     fun setLuckyCartBanner(banner: LuckyCartAd, position: Int, repeatAfter: Int = Int.MAX_VALUE) {
@@ -112,8 +116,8 @@ class ProductListAdapter(
         }
     }
 
-    fun setDyptique(dyptiqueViewModel: DyptiqueViewModel?) {
-        this.dyptiqueViewModel = dyptiqueViewModel
+    fun setDiptyque(diptyqueViewModel: DiptyqueViewModel?) {
+        this.diptyqueViewModel = diptyqueViewModel
         updateData(models.filterIsInstance<CellProductModel>(), containsAlcohol)
     }
 
@@ -167,6 +171,7 @@ class ProductListAdapter(
         return models.size
     }
 
+    @Suppress("LongMethod")
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val inflater = LayoutInflater.from(context)
         return when (viewType) {
@@ -185,8 +190,17 @@ class ProductListAdapter(
             ViewType.PRODUCT.ordinal -> {
                 GenericAutobindedViewHolder(ProductListItemBinding.inflate(inflater, parent, false))
             }
-            ViewType.DYPTIQUE.ordinal -> {
-                GenericAutobindedViewHolder(DyptiqueLayoutBinding.inflate(inflater, parent, false))
+            ViewType.DIPTYQUEV1.ordinal -> {
+                GenericAutobindedViewHolder(DiptyqueLayoutBinding.inflate(inflater, parent, false))
+            }
+            ViewType.DIPTYQUEV2.ordinal -> {
+                GenericAutobindedViewHolder(
+                    DiptyqueV2LayoutBinding.inflate(
+                        inflater,
+                        parent,
+                        false
+                    )
+                )
             }
 
             ViewType.ALCOHOL_BANNER.ordinal -> {
@@ -232,7 +246,8 @@ class ProductListAdapter(
             is CellProductModel -> ViewType.PRODUCT.ordinal
             is LuckyCartBannerModel -> ViewType.LUCKY_CART.ordinal
             is AlcoholBannerModel -> ViewType.ALCOHOL_BANNER.ordinal
-            is DyptiqueViewModel -> ViewType.DYPTIQUE.ordinal
+            is DiptyqueV1ViewModel -> ViewType.DIPTYQUEV1.ordinal
+            is DiptyqueV2ViewModel -> ViewType.DIPTYQUEV2.ordinal
             is DisplayViewModel -> ViewType.DISPLAY.ordinal
             is LoaderListItem -> ViewType.LOADER.ordinal
             is ErrorListItem -> ViewType.ERROR.ordinal
@@ -259,11 +274,11 @@ class ProductListAdapter(
             dynamicPositionItems[if (isSearch) DISPLAY_BANNER_SEARCH_POSITION - 1 else DISPLAY_BANNER_POSITION - 1] =
                 DisplayViewModel(it)
         }
-        dyptiqueViewModel?.let {
+        diptyqueViewModel?.let {
             dynamicPositionItems[
                 (
-                    if (isSearch) DYPTIQUE_BANNER_SEARCH_POSITION
-                    else DYPTIQUE_BANNER_POSITION
+                    if (isSearch) DIPTYQUE_BANNER_SEARCH_POSITION
+                    else DIPTYQUE_BANNER_POSITION
                     ) - 1
             ] =
                 it

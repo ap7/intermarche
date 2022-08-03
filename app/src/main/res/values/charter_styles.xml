@@ -42,6 +42,10 @@
         <item name="android:textStyle">bold</item>
     </style>
 
+    <style name="AppTheme.TextAppearance.White.Center">
+        <item name="android:gravity">center</item>
+    </style>
+
     <style name="AppTheme.TextAppearance.Red">
         <item name="android:textColor">@color/red500</item>
         <item name="android:fontFamily">@font/opensans</item>
@@ -378,7 +382,7 @@
     </style>
 
 
-    <style name="AppTheme.Button.Borderless.small" parent="Apptentive.Widget.Button.Borderless">
+    <style name="AppTheme.Button.Borderless.small" parent="AppTheme.Button.Borderless">
         <item name="android:layout_height">20dp</item>
         <item name="android:layout_width">20dp</item>
     </style>

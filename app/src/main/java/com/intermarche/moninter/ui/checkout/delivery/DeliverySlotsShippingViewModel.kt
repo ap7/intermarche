@@ -78,7 +78,7 @@ class DeliverySlotsShippingViewModel(
                         isLoading = false,
                         emptyStateModel = EmptyStateModel(
                             errorThrowable = throwable,
-                            secondaryActionLabel = R.string.retry,
+                            secondaryActionLabelRes = R.string.retry,
                             secondaryAction = ::getCandidateShippingAddresses
                         )
                     )
@@ -96,9 +96,9 @@ class DeliverySlotsShippingViewModel(
                 type = DeliverySlotsShippingUiState.Type.EMPTY_STATE,
                 isLoading = false,
                 emptyStateModel = EmptyStateModel(
-                    title = R.string.delivery_shipping_address_principal_not_served,
+                    titleRes = R.string.delivery_shipping_address_principal_not_served,
                     imageRef = R.drawable.img_shipping,
-                    primaryActionLabel = R.string.delivery_shipping_address_choose_other,
+                    primaryActionLabelRes = R.string.delivery_shipping_address_choose_other,
                     primaryAction = { emitSingleEvent(SingleEvent.ChooseAnotherAddress(candidate.activeAddress)) }
                 )
             )
@@ -112,10 +112,10 @@ class DeliverySlotsShippingViewModel(
                 type = DeliverySlotsShippingUiState.Type.EMPTY_STATE,
                 isLoading = false,
                 emptyStateModel = EmptyStateModel(
-                    title = R.string.delivery_shipping_address_convert_billing_address_title,
+                    titleRes = R.string.delivery_shipping_address_convert_billing_address_title,
                     imageRef = R.drawable.img_shipping,
-                    desc = R.string.delivery_shipping_address_convert_billing_address_body,
-                    primaryActionLabel = R.string.delivery_shipping_address_convert_billing_address_action,
+                    descRes = R.string.delivery_shipping_address_convert_billing_address_body,
+                    primaryActionLabelRes = R.string.delivery_shipping_address_convert_billing_address_action,
                     primaryAction = {
                         emitSingleEvent(
                             SingleEvent.CreateAddress(
@@ -123,7 +123,7 @@ class DeliverySlotsShippingViewModel(
                             )
                         )
                     },
-                    secondaryActionLabel = R.string.delivery_shipping_address_add_address,
+                    secondaryActionLabelRes = R.string.delivery_shipping_address_add_address,
                     secondaryAction = { emitSingleEvent(SingleEvent.CreateAddress()) }
                 )
             )
@@ -137,9 +137,9 @@ class DeliverySlotsShippingViewModel(
                 type = DeliverySlotsShippingUiState.Type.EMPTY_STATE,
                 isLoading = false,
                 emptyStateModel = EmptyStateModel(
-                    title = R.string.delivery_shipping_address_no_delivered_address_state,
+                    titleRes = R.string.delivery_shipping_address_no_delivered_address_state,
                     imageRef = R.drawable.img_shipping,
-                    primaryActionLabel = R.string.delivery_shipping_address_add_address,
+                    primaryActionLabelRes = R.string.delivery_shipping_address_add_address,
                     primaryAction = { emitSingleEvent(SingleEvent.CreateAddress()) }
                 )
             )

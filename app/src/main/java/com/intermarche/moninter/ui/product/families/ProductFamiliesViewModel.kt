@@ -16,9 +16,9 @@ import com.intermarche.moninter.ui.product.UiCategory
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
-import com.intermarche.moninter.utils.Optional
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
+
 @Suppress("LongParameterList")
 class ProductFamiliesViewModel(
     private val repository: ProductCategoryRepository,
@@ -47,7 +47,7 @@ class ProductFamiliesViewModel(
         compositeDisposable.clear()
     }
 
-    fun fetchRetailMedia(retailMediaRequest: List<RetailMediaRequest>): Observable<Optional<RetailMediaAdFormat>> {
+    fun fetchRetailMedia(retailMediaRequest: List<RetailMediaRequest>): Observable<RetailMediaAdFormat> {
         return retailMediaUseCase.fetchAds(retailMediaRequest)
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())

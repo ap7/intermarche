@@ -24,6 +24,7 @@ import android.view.autofill.AutofillManager
 import android.view.inputmethod.InputMethodManager
 import android.webkit.WebSettings
 import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -153,15 +154,22 @@ fun Context.convertPixelToDp(px: Int): Int {
 val Activity.rootView
     get() = findViewById<ViewGroup>(android.R.id.content) as ViewGroup
 
+@Suppress("ComplexCondition")
 fun Activity.displaySnackbar(
-    message: Any,
-    actionLabel: Any? = null,
+    @StringRes messageRes: Int? = null,
+    messageString: String? = null,
+    messageCharSequence: CharSequence? = null,
+    actionLabelString: String? = null,
+    @StringRes actionLabelRes: Int? = null,
+    actionLabelCharSequence: CharSequence? = null,
     duration: Int = Snackbar.LENGTH_SHORT,
     snackbarType: SnackbarType = SnackbarType.NORMAL,
     view: View = rootView,
     action: ((Snackbar) -> Unit)? = null
 ): Snackbar {
-    val messageWithFont = buildCharSequence(message).let {
+    val messageWithFont = buildCharSequence(
+        messageString, messageRes, messageCharSequence
+    ).let {
         val spannable = it.toSpannable()
         spannable.setSpan(
             FontProvider.FontType.OPENSANS,
@@ -173,8 +181,15 @@ fun Activity.displaySnackbar(
     }
     return Snackbar.make(view, messageWithFont, duration)
         .apply {
-            if (actionLabel != null && action != null) {
-                setAction(buildCharSequence(actionLabel)) { action(this) }
+            if (action != null && (
+                actionLabelString != null ||
+                    actionLabelRes != null ||
+                    actionLabelCharSequence != null
+                )
+            ) {
+                setAction(
+                    buildCharSequence(actionLabelString, actionLabelRes, actionLabelCharSequence)
+                ) { action(this) }
             }
             setActionTextColor(getColorCompat(snackbarType.actionColorResId))
             setBackgroundTint(getColorCompat(snackbarType.backgroundColorRes))
@@ -186,7 +201,7 @@ fun Activity.displaySnackbar(
 fun Activity.displayPdfFileOrShowError(uri: Uri) {
     if (!openPdfFile(uri)) {
         displaySnackbar(
-            message = R.string.order_details_invoice_open_pdf_failed,
+            messageRes = R.string.order_details_invoice_open_pdf_failed,
             duration = Snackbar.LENGTH_LONG
         )
     }
@@ -230,7 +245,8 @@ fun Context.showDatePicker(
     listener: DatePickerDialog.OnDateSetListener,
     hintDate: LocalDate? = null,
     titleRes: Int = R.string.full_form_field_birthdate,
-    maxDate: Long = legalSubscriptionBirthDate.toEpochMilli()
+    maxDate: Long = legalSubscriptionBirthDate.toEpochMilli(),
+    minDate: Long? = null
 ): DatePickerDialog {
     return (hintDate ?: hintSubscriptionBirthDate).let { date ->
         DatePickerDialog(
@@ -243,6 +259,9 @@ fun Context.showDatePicker(
         ).apply {
             setTitle(titleRes)
             datePicker.maxDate = maxDate
+            minDate?.let {
+                datePicker.minDate = minDate
+            }
             show()
         }
     }
@@ -297,6 +316,15 @@ fun Context.openPdfFile(uri: Uri): Boolean {
     }
 }
 
+fun Activity.openFileFromUri(uri: Uri) {
+    val mime = contentResolver.getType(uri)
+    val intent = Intent()
+    intent.action = Intent.ACTION_VIEW
+    intent.setDataAndType(uri, mime)
+    intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    startActivity(intent)
+}
+
 fun Context.goToAppSettings() {
     try {
         startActivity(
@@ -348,22 +376,22 @@ fun Context.getXanderUserAgent(): String? {
     }
 }
 
-fun Context.cacheFlutterEngine() {
+fun Context.cacheFlutterEngine(engineId: String = MonInterApplication.PROSPECTUS_ENGINE) {
     // Flutter
     val flutterEngine = FlutterEngine(this) // Instantiate a FlutterEngine.
     flutterEngine.dartExecutor.executeDartEntrypoint(
         DartExecutor.DartEntrypoint.createDefault()
     ) // Start executing Dart code to pre-warm the FlutterEngine.
     FlutterEngineCache.getInstance().put(
-        MonInterApplication.PROSPECTUS_ENGINE,
+        engineId,
         flutterEngine
     ) // Cache the FlutterEngine to be used by FlutterActivity.
 }
 
-fun Context.getFlutterEngine(): FlutterEngine? {
+fun Context.getFlutterEngine(engineId: String = MonInterApplication.PROSPECTUS_ENGINE): FlutterEngine? {
     val flutterEngineCache = FlutterEngineCache.getInstance()
-    if (!flutterEngineCache.contains(MonInterApplication.PROSPECTUS_ENGINE)) {
-        cacheFlutterEngine()
+    if (!flutterEngineCache.contains(engineId)) {
+        cacheFlutterEngine(engineId)
     }
     return flutterEngineCache.get(MonInterApplication.PROSPECTUS_ENGINE)
 }

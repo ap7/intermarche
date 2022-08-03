@@ -3,13 +3,9 @@ package com.intermarche.moninter.data.network.product.search
 import com.intermarche.moninter.data.network.product.toProducts
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.product.ScoreLevel
+import com.intermarche.moninter.domain.product.search.FilterType
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
-import com.intermarche.moninter.domain.product.search.Query.Filter.Type.BRAND
-import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CATEGORY
-import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CRITERIA
-import com.intermarche.moninter.domain.product.search.Query.Filter.Type.PROMO
-import com.intermarche.moninter.domain.product.search.Query.Filter.Type.UNIVERSE
 import com.intermarche.moninter.utils.BuildConfig
 
 internal fun Query.toJson(isList: Boolean = false) = ProductSearchRequestJson(
@@ -44,21 +40,22 @@ internal fun Query.SortCriteria.toJson(): String = when (this) {
     Query.SortCriteria.BRAND -> "MARQUE"
 }
 
-internal fun Query.Filter.Type.toJson(): Int = when (this) {
-    BRAND -> 1
-    CRITERIA -> 2
-    PROMO -> 3
-    CATEGORY -> 4
-    UNIVERSE -> 5
+internal fun FilterType.toJson(): Int = when (this) {
+    FilterType.BRAND -> 1
+    FilterType.CRITERIA -> 2
+    FilterType.PROMO -> 3
+    FilterType.CATEGORY -> 4
+    FilterType.UNIVERSE -> 5
+    is FilterType.CustomType -> this.parentType
 }
 
-internal fun Int.toFilterType(): Query.Filter.Type = when (this) {
-    1 -> BRAND
-    2 -> CRITERIA
-    3 -> PROMO
-    4 -> CATEGORY
-    5 -> UNIVERSE
-    else -> throw IllegalArgumentException("Unknown value $this")
+internal fun Int.toFilterType(): FilterType? = when (this) {
+    1 -> FilterType.BRAND
+    2 -> FilterType.CRITERIA
+    3 -> FilterType.PROMO
+    4 -> FilterType.CATEGORY
+    5 -> FilterType.UNIVERSE
+    else -> null
 }
 
 internal fun Query.Filter.toJson() = ProductSearchFilterJson(
@@ -77,7 +74,7 @@ internal fun ProductsSearchResponseJson.toProductList(
         metadata.currentPage,
         metadata.totalPages,
         products.toProducts(scoreLevels = scoreLevelList),
-        filters.map { it.toFilter() },
+        filters.mapNotNull { it.toFilter() },
         metadata.resultsPerPage,
         isPresentAlcoholProduct,
         redirectionShopId,
@@ -87,5 +84,17 @@ internal fun ProductsSearchResponseJson.toProductList(
             ?.maxByOrNull { it.productCount!! }?.categoryId
     )
 
-internal fun ProductSearchFilterJson.toFilter() =
-    Query.Filter(id.toString(), type.toFilterType(), name, productCount)
+fun ProductSearchFilterJson.resolveFilterType(parentLabel: String): FilterType? {
+    val categoryName: String = category?.categoryName ?: parentLabel
+    val categoryId: Int? = category?.categoryId
+    return if (categoryId != null) {
+        FilterType.CustomType(categoryName, type, categoryId)
+    } else {
+        return type.toFilterType()
+    }
+}
+
+fun ProductSearchFilterJson.toFilter(): Query.Filter? {
+    val type = resolveFilterType(this.name)
+    return if (type != null) Query.Filter(id.toString(), type, name, productCount) else null
+}

@@ -6,7 +6,6 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.viewpager.widget.ViewPager
-import androidx.viewpager.widget.ViewPager.OnPageChangeListener
 import com.google.android.material.tabs.TabLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
@@ -30,17 +29,15 @@ class ShopViewManager(
     val currentFragment: ShopCategoryFragment?
         get() = adapter?.currentFragment
 
+    @Suppress("EmptyFunctionBlock")
     fun setShop(shop: Shop) {
-        tagManager.sendShopVisited(shop.title)
-        tagManager.tagContext.updateBoutiquePageName(shop.categories[0].title)
+        tagManager.sendShopVisited(shop)
+        tagManager.tagContext.updateBoutiquePageCategory(shop.categories[0].title)
         if (shop == adapter?.shop) return // Do not reload pager when nothing changed
         PagerAdapter(view.context, supportFragmentManager, shop).let {
             adapter = it
             viewPager.apply {
-                addOnPageChangeListener(object : OnPageChangeListener {
-                    override fun onPageScrollStateChanged(state: Int) {
-                    }
-
+                addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
                     override fun onPageScrolled(
                         position: Int,
                         positionOffset: Float,
@@ -50,10 +47,13 @@ class ShopViewManager(
 
                     override fun onPageSelected(position: Int) {
                         position.takeIf { it in 0 until shop.categories.size }?.let {
-                            val title = shop.categories[it].title
-                            tagManager.tagContext.updateBoutiquePageName(title)
+                            tagManager
+                                .tagContext
+                                .updateBoutiquePageCategory(shop.categories[it].title)
                         }
                     }
+
+                    override fun onPageScrollStateChanged(state: Int) {}
                 })
                 adapter = it
             }

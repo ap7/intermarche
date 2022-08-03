@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.account.loyalty
 
 import android.content.SharedPreferences
 import android.os.Build
-import com.google.android.gms.vision.barcode.Barcode
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.data.IntermarcheUserProfile
@@ -37,7 +36,6 @@ import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
-import io.reactivex.subjects.PublishSubject
 import org.hamcrest.CoreMatchers.equalTo
 import org.junit.Assert.assertThat
 import org.junit.Before
@@ -70,7 +68,6 @@ class LoyaltyFlowViewModelTest {
     @Mock
     private lateinit var storesManager: UserStoresManager
     private lateinit var userProfile: UserProfile
-    private val barcodeEmitter = PublishSubject.create<Barcode>()
 
     @Rule
     @JvmField
@@ -93,7 +90,7 @@ class LoyaltyFlowViewModelTest {
         FeatureFlippingLocal.init(mockPreferences)
         userProfile = IntermarcheUserProfile(localPreferences, onlinePreferences)
         barcodeViewModel =
-            BarCodeViewModeSearch(barcodeEmitter, mock(), mock(), mock(), mock(), mock(), mock())
+            BarCodeViewModeSearch(mock(), mock(), mock(), mock(), mock(), mock())
         verifyLoyaltyCardUseCase = mock()
         form = FullFormModel(null, listOf(), listOf())
         loyaltyRepository = mock()
@@ -169,20 +166,6 @@ class LoyaltyFlowViewModelTest {
 
         loyaltyStore.assertValueCount(1)
             .assertValueAt(0) { it == store }
-    }
-
-    @Test
-    fun should_obtain_new_barcode_when_changed() {
-        // Given
-        val observer = barcodeViewModel.observeBarcode().test()
-        val barcode = Barcode()
-
-        // When
-        barcodeEmitter.onNext(barcode)
-
-        // Then
-        observer.assertValueCount(1)
-            .assertValueAt(0) { it === barcode }
     }
 
     @Test

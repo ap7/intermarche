@@ -81,7 +81,7 @@ fun ProspectusScreen(
             if (uiState.data.isEmpty()) {
                 EmptyState(
                     imageRef = R.drawable.img_prospectus_empty,
-                    title = R.string.home_prospectus_empty
+                    titleRes = R.string.home_prospectus_empty
                 )
             } else {
                 ProspectusGridLayout(uiState.data, onProspectusClick = onProspectusClick)
@@ -89,9 +89,8 @@ fun ProspectusScreen(
         }
         is State.Error -> {
             EmptyState(
-                title = R.string.home_prospectus_error,
-                desc = null,
-                primaryActionLabel = R.string.retry,
+                titleRes = R.string.home_prospectus_error,
+                primaryActionLabelRes = R.string.retry,
                 primaryAction = { onRetry() }
             )
         }

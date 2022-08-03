@@ -1,14 +1,21 @@
 package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.cart.CartSnapshot
-import io.reactivex.Single
 
 interface OrderRepository {
-    fun placeOrder(
+    suspend fun offlineOrder(
         customerInfo: CustomerInfo,
         checkoutData: CheckoutData,
         cartSnapshot: CartSnapshot,
-        isFallback: Boolean = false,
+        isExceptionalFallback: Boolean? = null
+    ): Result<OrderResponse>
+
+    suspend fun onlineOrder(
+        customerInfo: CustomerInfo,
+        checkoutData: CheckoutData,
+        cartSnapshot: CartSnapshot,
         isRetry: Boolean = false
-    ): Single<OrderResponse>
+    ): Result<String>
+
+    suspend fun validateOrder(token: String, rcId: String, isRetry: Boolean): Result<OrderResponse>
 }

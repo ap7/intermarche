@@ -1,5 +1,8 @@
 package com.intermarche.moninter.ui.store.data
 
+import androidx.annotation.Keep
+
+@Keep
 enum class StoreType(val value: Int) {
     DRIVE(0),
     LOYALTY(1);

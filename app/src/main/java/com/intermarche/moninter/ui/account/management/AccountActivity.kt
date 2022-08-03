@@ -201,8 +201,8 @@ class AccountActivity :
 
     override fun onSignInFailure() {
         displaySnackbar(
-            R.string.signin_email_error_dialog_unknown_msg,
-            Snackbar.LENGTH_LONG
+            messageRes = R.string.signin_email_error_dialog_unknown_msg,
+            duration = Snackbar.LENGTH_LONG
         )
     }
 

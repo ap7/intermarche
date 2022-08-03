@@ -95,11 +95,12 @@ subprojects {
 ext {
     min_sdk_version = 21
     target_sdk_version = 31
-    compile_sdk_version = 31
+    compile_sdk_version = 32
 
     androidx_legacy_support = "1.0.0"
     adjust_version = "4.22.0"
-    android_maps_utils_version = "0.5"
+    android_maps_utils_version = "2.3.0"
+    android_maps_ktx = "3.4.0"
     androidchart_version = "3.1.0"
     androidx_appcompat_version = "1.4.1"
     androidx_constraint_layout_version = "2.1.4"
@@ -113,7 +114,6 @@ ext {
     androidx_prefererence_version = "1.2.0"
     androidx_version = "1.0.0"
     appauth_version = "0.11.1"
-    apptentive_version = '5.3.2'
     batch_version = "1.18.2"
     contentsquare_version = '4.7.0'
     coroutine_version = "1.6.2"
@@ -131,7 +131,7 @@ ext {
     firebase_messaging_version = "23.0.5"
     firebase_storage_version = "20.0.1"
     glide_version = "4.13.0"
-    google_places_version = "2.4.0"
+    google_places_version = "2.6.0"
     google_tag_manager_version = '17.0.0'
     gson_version = "2.8.9"
     guava_version = "20.0"
@@ -148,8 +148,8 @@ ext {
     play_services_ads_identifier_version = "18.0.1"
     play_services_ads_version = "20.2.0"
     // v20.2.0 Requires to add Ad Manager App ID in the manifest as com.google.android.gms.ads.APPLICATION_ID
-    play_services_location_version = "19.0.1"
-    play_services_maps_version = "17.0.1"
+    play_services_location_version = "20.0.0"
+    play_services_maps_version = "18.0.2"
     play_services_vision_version = "20.1.3"
     plexus_utils_version = "1.5.15"
     queue_it_version = "2.0.19"
@@ -179,6 +179,8 @@ ext {
     safetynet_version = "18.0.1"
     mlkit_version = "16.0.0-beta1"
     datadome_version = "1.6.11"
+    mlkit_barcode_version = "16.1.3"
+    camerax_version = "1.1.0"
 
     // Test
     androidx_arch_test_version = "2.1.0"
@@ -188,7 +190,7 @@ ext {
     mockito_version = "4.0.0"
     mockito_kotlin_version = "4.0.0"
     // 20210722: Stuck to robolectric 4.5.1 because 4.6.1 has dependency with jdk15 and doesn't build.
-    robolectric_version = "4.5.1"
+    robolectric_version = "4.8.1"
     sqlite_jdbc = "3.25.2"
     threetenbp_version = "1.3.6"
     truth_version = "0.33"

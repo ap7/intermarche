@@ -14,7 +14,9 @@ import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.AUTO_COMPL
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.CLASSIC
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.HISTORIC
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.POP_DISCOUNT
+import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.REGULAR_PRODUCTS
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
+import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST_ALL
 import com.intermarche.moninter.analytics.data.OrderHistoryAnalyticsKeys.INTERACTION_MORE_MENU_MON_COMPTE
 import com.intermarche.moninter.analytics.data.OrderHistoryAnalyticsKeys.MoreMenuAction
 import com.intermarche.moninter.analytics.trackers.adjust.AdjustTagManager
@@ -47,11 +49,8 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.product.details.ProductNutrition
 import com.intermarche.moninter.domain.product.getQuantity
+import com.intermarche.moninter.domain.product.search.FilterType
 import com.intermarche.moninter.domain.product.search.Query.Filter
-import com.intermarche.moninter.domain.product.search.Query.Filter.Type.BRAND
-import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CATEGORY
-import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CRITERIA
-import com.intermarche.moninter.domain.product.search.Query.Filter.Type.PROMO
 import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
 import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
 import com.intermarche.moninter.domain.store.Store
@@ -61,6 +60,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOpti
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.shop.HomeShop
+import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate
@@ -227,8 +227,6 @@ class TagManager(
     fun sendAppGoesForegroundTag() = {}
 
     fun sendAccountAuthenticationViewTag() = {}
-
-    fun sendAuthenticationViewTag() = {}
 
     fun sendAccountAuthenticationTouchTag() = {}
     fun sendAccountAddressesViewTag() = {}
@@ -410,7 +408,14 @@ class TagManager(
             })
     }
 
-    fun sendShopVisited(shopName: String) = withBatch { shopVisited(shopName) }
+    fun sendShopVisited(shop: Shop) {
+        withBatch {
+            shopVisited(shop.title)
+        }
+        tagContext.updateBoutiquePageName(shop.title)
+        tagContext.updateBoutiquePageId(shop.shopId)
+        tagScreenView(SCREEN_SHOP)
+    }
 
     fun sendUniverseVisited(universeName: String) = withBatch { universeVisited(universeName) }
 
@@ -593,10 +598,10 @@ class TagManager(
         withBatch {
             usedTypes.forEach {
                 when (it.type) {
-                    BRAND -> filterBrand(it.name)
-                    CRITERIA -> filterCriteria(it.name)
-                    PROMO -> filterPromo(it.name)
-                    CATEGORY -> filterCategory(it.name)
+                    FilterType.BRAND -> filterBrand(it.name)
+                    FilterType.CRITERIA -> filterCriteria(it.name)
+                    FilterType.PROMO -> filterPromo(it.name)
+                    FilterType.CATEGORY -> filterCategory(it.name)
                 }
             }
         }
@@ -638,7 +643,12 @@ class TagManager(
     fun sendLoyaltyVouchersZonePressed() {
     }
 
-    fun sendEnterCheckout(price: Double, itemCount: Int, cartId: String?, cartItems: List<Item>) {
+    fun sendEnterCheckout(
+        price: Double,
+        itemCount: Int,
+        cartId: String?,
+        cartItems: List<Item>
+    ) {
     }
 
     fun sendShowTimeSlotsFromCheckout(deliveryMethod: DeliveryMethod) {
@@ -660,7 +670,10 @@ class TagManager(
     fun sendLoyaltyHomeScreenWhenUserIsPro() {
     }
 
-    fun sendCheckoutDeliveryAndSlot(method: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot) {
+    fun sendCheckoutDeliveryAndSlot(
+        method: Store.AccessMode,
+        timeSlot: DeliveryMethod.TimeSlot
+    ) {
     }
 
     fun sendItineraryToStore(storeId: String) {
@@ -693,8 +706,8 @@ class TagManager(
         }
     }
 
-    fun sendAbortCheckout() {
-        tagEvent(INTERACTION_CHECKOUT_LEAVE)
+    fun sendAbortCheckout(basketType: BasketType) {
+        tagEvent(INTERACTION_CHECKOUT_LEAVE, eventLabel = basketType.value)
         withDynatrace {
             cancelCheckoutRecap()
             cancelCheckoutPayment()
@@ -935,7 +948,9 @@ class TagManager(
         GlobalScope.launch(Dispatchers.IO) {
             tagContext.updateEventScreen(appellant)
             if (!isPdmParsed) {
-                initPDMData().awaitFirst()
+                kotlin.runCatching {
+                    initPDMData().awaitFirst()
+                }
             }
             sendScreenNameTag(appellant, contentSquareScreenName)
         }
@@ -996,7 +1011,6 @@ class TagManager(
             .flatMap {
                 parsePDM(it)
             }
-            .observeOn(ItmSchedulers.mainThread())
             .map {
                 screenList = it.screens ?: emptyList()
                 eventsTagList = it.events ?: emptyList()
@@ -1072,7 +1086,12 @@ class TagManager(
         }
     }
 
-    private fun getEventTag(name: String, eventLabel: String?, eventPageName: String?): EventTag? {
+    @Suppress("NestedBlockDepth")
+    private fun getEventTag(
+        name: String,
+        eventLabel: String?,
+        eventPageName: String?
+    ): EventTag? {
         val eventTag = eventsTagList.firstOrNull {
             it.technicalName == name
         }
@@ -1105,7 +1124,13 @@ class TagManager(
                             )
                         )
                     }
-                    else -> newParams.add(FieldJson(key = it.key, value = it.value, values = null))
+                    else -> newParams.add(
+                        FieldJson(
+                            key = it.key,
+                            value = it.value,
+                            values = null
+                        )
+                    )
                 }
             }
             val newValue = tag.value.copy(params = newParams)
@@ -1178,6 +1203,8 @@ class TagManager(
                     HISTORIC -> "ecom_add_to_cart_from_order"
                     POP_DISCOUNT -> "ecom_add_to_cart_from_promo_popin"
                     SHOPPING_LIST -> "ecom_add_to_cart_from_shopping_list"
+                    SHOPPING_LIST_ALL -> "ecom_add_to_cart_from_shopping_list_total"
+                    REGULAR_PRODUCTS -> "ecom_add_to_cart_regular_products"
                     AUTO_COMPLETE -> "ecom_add_to_cart_completion"
                     ADD_TO_CART_FROM.RECOMMENDATION_UNAVAILABLE -> "ecom_add_to_cart_recommandation_unavailable"
                     ADD_TO_CART_FROM.RECOMMENDATION_STEP_1 -> "ecom_add_to_cart_recommandation_step_1"
@@ -1190,7 +1217,7 @@ class TagManager(
                 product,
                 quantityToRemove = oldQuantity - newQuantity,
                 appellant = if (form == AUTO_COMPLETE) {
-                    "ecom_add_to_cart_completion"
+                    ECOM_REMOVE_FROM_CART_COMPLETION
                 } else {
                     "ecom_remove_from_cart"
                 }
@@ -1441,7 +1468,8 @@ class TagManager(
     }
 
     fun sendOrderRecapECom(orderTag: OrderTag) {
-        val orderBundle = orderTag.toBundle(tagContext.screensVariables[PAGE_NAME_KEY].toString())
+        val orderBundle =
+            orderTag.toBundle(tagContext.screensVariables[PAGE_NAME_KEY].toString())
         eComTagList.firstOrNull {
             it.technicalName == "ecom_checkout_complete"
         }?.let { eventTag ->
@@ -1532,7 +1560,10 @@ class TagManager(
     }
 
     fun sendOptinItmProductOnly(optin: Boolean) {
-        sendEventTag(if (optin) "optin_filtre_produit_itm" else "optout_filtre_produit_itm", null)
+        sendEventTag(
+            if (optin) "optin_filtre_produit_itm" else "optout_filtre_produit_itm",
+            null
+        )
     }
 
     fun sendFavOfferClick(fav: Boolean, brand: String) {
@@ -1714,10 +1745,23 @@ class TagManager(
 
     fun tagReadyForPayment(
         isPrepareConfirmationOn: Boolean,
+        isDriveMode: Boolean,
+        idDeliveryPartner: String?,
         mkpSellerNames: List<String>,
         mkpDeliveryOptions: List<String>
     ) {
-        tagEvent(INTERACTION_CHECKOUT_PREPARE_SMS, eventLabel = isPrepareConfirmationOn.toString())
+        if (isDriveMode) {
+            tagEvent(
+                INTERACTION_CHECKOUT_PREPARE_SMS,
+                eventLabel = isPrepareConfirmationOn.toString()
+            )
+        } else if (isPrepareConfirmationOn) {
+            tagEvent(
+                INTERACTION_CHECKOUT_INFORM_LAD,
+                eventLabel = idDeliveryPartner
+            )
+        }
+
         mkpSellerNames.forEach { sellerName ->
             tagEvent(INTERACTION_MKP_CART_VALIDATE, eventLabel = sellerName)
         }
@@ -1730,6 +1774,8 @@ class TagManager(
     fun tagCartUnavailableProducts() {
         tagEvent(INTERACTION_CART_UNAVAILABLE_PRODUCT)
     }
+
+    fun tagImageProductClick() = tagEvent(INTERACTION_IMAGE_PRODUCT_CLICKED)
 
     fun tagProspectusScreenMode(screenName: String) {
         tagScreenView(screenName)
@@ -1789,7 +1835,8 @@ class TagManager(
         const val SCREEN_RECAP_SMART_CONSO_END_QUESTIONNAIRE_EVENT_LABEL = "modifier"
         const val SCREEN_QUESTIONNAIRE_50 = "mon_score_innit_mi_parcours"
         const val SCREEN_QUESTIONNAIRE_100 = "mon_score_innit_fin_parcours"
-        const val SCREEN_RECAP_SMART_CONSO_QUESTIONNAIRE_FINISHED_EVENT = "questionnaire_completed"
+        const val SCREEN_RECAP_SMART_CONSO_QUESTIONNAIRE_FINISHED_EVENT =
+            "questionnaire_completed"
         const val INTERACT_ALTERNATIVE_PRODUCTS_SECTION_EVENT = "interact_alternative_section"
         const val INTERACTION_CHECKOUT_NEXT = "interaction_checkout_next"
         const val INTERACTION_CHOOSE_PARTNER_CLICK = "interaction_choose_partner_click"
@@ -1831,7 +1878,8 @@ class TagManager(
         private const val INTERACTION_ACCOUNT_COMPLETION_POPUP_LAUNCHER =
             "interaction_account_completion_popup_launcher"
 
-        const val INTERACTION_PROSPECTUS_CARD = "interaction_prospectus_card_go_to_all_prospectus"
+        const val INTERACTION_PROSPECTUS_CARD =
+            "interaction_prospectus_card_go_to_all_prospectus"
         const val INTERACTION_FILTER = "interaction_filters"
         const val INTERACTION_SORT_BY = "interaction_sort_by"
         const val INTERACTION_NAVIGATION_TAB_BAR = "interaction_navigation_tab_bar"
@@ -1839,6 +1887,7 @@ class TagManager(
         const val SCREEN_CART_NO_ECOM = "commandes_mon_panier_magasin_non_ecommerce"
         const val SCREEN_CART_EMPTY = "commandes_mon_panier_vide"
         const val SCREEN_CART = "commandes_mon_panier"
+        const val SCREEN_SHOP = "screen_shop"
 
         // Prospectus
         const val SCREEN_PROSPECTUS_PRODUCT_DETAIL = "screen_prospectus_product_detail"
@@ -1851,7 +1900,10 @@ class TagManager(
         const val INTERACTION_MKP_CART_VALIDATE = "interaction_cart_validate_mkp"
         const val INTERACTION_MKP_DELIVERY_OPTION = "interaction_mkp_delivery_option"
         const val INTERACTION_CHECKOUT_PREPARE_SMS = "interaction_checkout_inform_sms"
+        const val INTERACTION_CHECKOUT_INFORM_LAD = "interaction_checkout_inform_sms_lad"
         const val INTERACTION_CART_UNAVAILABLE_PRODUCT = "interaction_cart_unavailable_products"
+        const val INTERACTION_IMAGE_PRODUCT_CLICKED = "interaction_show_image_product"
+        const val ECOM_REMOVE_FROM_CART_COMPLETION = "ecom_remove_from_cart_completion"
     }
 
     enum class GALLERIES_FROM_CALLED {
@@ -1866,9 +1918,15 @@ class TagManager(
         CLASSIC,
         HISTORIC, POP_DISCOUNT,
         SHOPPING_LIST,
+        SHOPPING_LIST_ALL,
+        REGULAR_PRODUCTS,
         AUTO_COMPLETE,
         RECOMMENDATION_UNAVAILABLE,
         RECOMMENDATION_STEP_1
+    }
+
+    enum class BasketType(val value: String) {
+        ITM("0"), MIXTE("1"), MKP("2")
     }
 }
 

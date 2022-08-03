@@ -37,6 +37,7 @@ import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.green50
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
@@ -47,11 +48,11 @@ import com.intermarche.moninter.ui.designsystem.organisms.Loader
 @Composable
 fun AccountAdvantagesPlaceholderActivityCompose(listenerCta: () -> Unit) {
     EmptyState(
-        R.string.custom_offers_holidays_empty_title,
-        R.string.custom_offers_holidays_empty_message,
-        R.drawable.img_loyalty,
-        R.string.custom_offers_holidays_empty_message_cta,
-        { listenerCta.invoke() },
+        titleRes = R.string.custom_offers_holidays_empty_title,
+        descRes = R.string.custom_offers_holidays_empty_message,
+        imageRef = R.drawable.img_loyalty,
+        primaryActionLabelRes = R.string.custom_offers_holidays_empty_message_cta,
+        primaryAction = { listenerCta.invoke() },
         modifier = Modifier.fillMaxSize()
     )
 }
@@ -300,8 +301,8 @@ private fun CreateCardIncentive(
                         )
                         if (status != LoyaltyStatus.Activating) {
                             PrimaryButton(
-                                R.string.loyalty_create_card,
-                                { listenerFidelity.invoke(FidelityActions.CardCreate) }
+                                labelRes = R.string.loyalty_create_card,
+                                onClick = { listenerFidelity.invoke(FidelityActions.CardCreate) }
                             )
                         }
                     }
@@ -314,6 +315,7 @@ private fun CreateCardIncentive(
                         fontFamily = opensansFont,
                         fontWeight = FontWeight.Bold,
                         fontSize = size,
+                        color = grey900,
                         modifier = Modifier
                             .padding(top = 8.dp)
                             .clickable {

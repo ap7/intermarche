@@ -1,19 +1,25 @@
 package com.intermarche.moninter.ui.designsystem.foundations
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 
 @Composable
 fun TextContentLR(
-    label: Any,
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
     color: Color = grey900,
     textAlign: TextAlign? = null,
@@ -25,7 +31,7 @@ fun TextContentLR(
 ) {
     Text(
         style = ItmTextStyles.contentLR,
-        text = toAnnotatedString(label),
+        text = toAnnotatedString(labelString, labelRes, labelAnnotatedString, labelResData),
         modifier = modifier,
         color = color,
         textAlign = textAlign,
@@ -39,7 +45,10 @@ fun TextContentLR(
 
 @Composable
 fun TextContentLSB(
-    label: Any,
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
     color: Color = grey900,
     textAlign: TextAlign? = null,
@@ -51,7 +60,7 @@ fun TextContentLSB(
 ) {
     Text(
         style = ItmTextStyles.contentLSB,
-        text = toAnnotatedString(label),
+        text = toAnnotatedString(labelString, labelRes, labelAnnotatedString, labelResData),
         modifier = modifier,
         color = color,
         textAlign = textAlign,
@@ -65,7 +74,10 @@ fun TextContentLSB(
 
 @Composable
 fun TextContentLB(
-    label: Any,
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
     color: Color = grey900,
     textAlign: TextAlign? = null,
@@ -77,7 +89,7 @@ fun TextContentLB(
 ) {
     Text(
         style = ItmTextStyles.contentLB,
-        text = toAnnotatedString(label),
+        text = toAnnotatedString(labelString, labelRes, labelAnnotatedString, labelResData),
         modifier = modifier,
         color = color,
         textAlign = textAlign,
@@ -91,7 +103,10 @@ fun TextContentLB(
 
 @Composable
 fun TextContentMR(
-    label: Any,
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
     color: Color = grey900,
     textAlign: TextAlign? = null,
@@ -103,7 +118,7 @@ fun TextContentMR(
 ) {
     Text(
         style = ItmTextStyles.contentMR,
-        text = toAnnotatedString(label),
+        text = toAnnotatedString(labelString, labelRes, labelAnnotatedString, labelResData),
         modifier = modifier,
         color = color,
         textAlign = textAlign,
@@ -117,7 +132,10 @@ fun TextContentMR(
 
 @Composable
 fun TextContentMSB(
-    label: Any,
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
     color: Color = grey900,
     textAlign: TextAlign? = null,
@@ -129,7 +147,7 @@ fun TextContentMSB(
 ) {
     Text(
         style = ItmTextStyles.contentMSB,
-        text = toAnnotatedString(label),
+        text = toAnnotatedString(labelString, labelRes, labelAnnotatedString, labelResData),
         modifier = modifier,
         color = color,
         textAlign = textAlign,
@@ -143,7 +161,10 @@ fun TextContentMSB(
 
 @Composable
 fun TextContentMB(
-    label: Any,
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
     color: Color = grey900,
     textAlign: TextAlign? = null,
@@ -155,7 +176,7 @@ fun TextContentMB(
 ) {
     Text(
         style = ItmTextStyles.contentMB,
-        text = toAnnotatedString(label),
+        text = toAnnotatedString(labelString, labelRes, labelAnnotatedString, labelResData),
         modifier = modifier,
         color = color,
         textAlign = textAlign,
@@ -169,7 +190,10 @@ fun TextContentMB(
 
 @Composable
 fun TextContentSR(
-    label: Any,
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
     color: Color = grey900,
     textAlign: TextAlign? = null,
@@ -181,7 +205,7 @@ fun TextContentSR(
 ) {
     Text(
         style = ItmTextStyles.contentSR,
-        text = toAnnotatedString(label),
+        text = toAnnotatedString(labelString, labelRes, labelAnnotatedString, labelResData),
         modifier = modifier,
         color = color,
         textAlign = textAlign,
@@ -195,7 +219,10 @@ fun TextContentSR(
 
 @Composable
 fun TextContentSSB(
-    label: Any,
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
     color: Color = grey900,
     textAlign: TextAlign? = null,
@@ -207,7 +234,7 @@ fun TextContentSSB(
 ) {
     Text(
         style = ItmTextStyles.contentSSB,
-        text = toAnnotatedString(label),
+        text = toAnnotatedString(labelString, labelRes, labelAnnotatedString, labelResData),
         modifier = modifier,
         color = color,
         textAlign = textAlign,
@@ -221,7 +248,10 @@ fun TextContentSSB(
 
 @Composable
 fun TextContentSB(
-    label: Any,
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
     color: Color = grey900,
     textAlign: TextAlign? = null,
@@ -233,7 +263,36 @@ fun TextContentSB(
 ) {
     Text(
         style = ItmTextStyles.contentSB,
-        text = toAnnotatedString(label),
+        text = toAnnotatedString(labelString, labelRes, labelAnnotatedString, labelResData),
+        modifier = modifier,
+        color = color,
+        textAlign = textAlign,
+        overflow = overflow,
+        softWrap = softWrap,
+        maxLines = maxLines,
+        inlineContent = inlineContent,
+        onTextLayout = onTextLayout
+    )
+}
+
+@Composable
+fun SubtitleB(
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
+    modifier: Modifier = Modifier,
+    color: Color = grey900,
+    textAlign: TextAlign? = null,
+    overflow: TextOverflow = TextOverflow.Clip,
+    softWrap: Boolean = true,
+    maxLines: Int = Int.MAX_VALUE,
+    inlineContent: Map<String, InlineTextContent> = mapOf(),
+    onTextLayout: (TextLayoutResult) -> Unit = {},
+) {
+    Text(
+        style = ItmTextStyles.subtitleB,
+        text = toAnnotatedString(labelString, labelRes, labelAnnotatedString, labelResData),
         modifier = modifier,
         color = color,
         textAlign = textAlign,

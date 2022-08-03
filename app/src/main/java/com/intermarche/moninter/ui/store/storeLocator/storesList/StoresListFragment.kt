@@ -15,8 +15,6 @@ import com.intermarche.moninter.ui.store.details.StoreDetailActivity
 import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegate
 import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegateImpl
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityV2
-import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorSearchResultViewModel
-import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorSearchResultViewModelProvider
 import com.intermarche.moninter.ui.store.storeLocator.StoreSearchDelegateFactory
 import com.intermarche.moninter.ui.utils.navigateBackWithNavControllerOrCloseHostActivity
 import com.intermarche.moninter.utils.goTo
@@ -35,14 +33,14 @@ class StoresListFragment : BaseFragment() {
 
     @Inject
     lateinit var viewModelFactoryProvider: StoreLocatorSearchResultViewModelProvider
-    private val viewModel: StoreLocatorSearchResultViewModel by viewModels {
+    private val viewModel: StoreLocatorListSearchResultViewModel by viewModels {
         viewModelFactoryProvider.create(searchDelegate)
     }
 
-    private val storesListActionListener: (StoresListUiActions) -> Unit = {
+    private val storesListActionListener: (StoresResultUiActions) -> Unit = {
         val storeType = args.storeType
         when (it) {
-            is StoresListUiActions.OpenStoreDetails -> {
+            is StoresResultUiActions.OpenStoreDetails -> {
                 goTo(
                     StoreDetailActivity.createIntent(
                         requireContext(), it.store,
@@ -50,10 +48,10 @@ class StoresListFragment : BaseFragment() {
                     )
                 )
             }
-            is StoresListUiActions.ChooseStore -> {
+            is StoresResultUiActions.ChooseStore -> {
                 (requireActivity() as StoreLocatorActivityV2).saveChosenStore(it.store, false)
             }
-            is StoresListUiActions.RetryCall -> {
+            is StoresResultUiActions.RetryCall -> {
                 when (val error = it.errorType) {
                     is ErrorType.StoresSearchApiError -> searchDelegate.searchStores(
                         error.position
@@ -91,6 +89,13 @@ class StoresListFragment : BaseFragment() {
                         },
                         onFilterSelected = {
                             searchDelegate.updateFilter(it)
+                        },
+                        onFabClicked = {
+                            findNavController().navigate(
+                                StoresListFragmentDirections.goToSearchMapResult(
+                                    args.storeType
+                                )
+                            )
                         }
                     )
                 }

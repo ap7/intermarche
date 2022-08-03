@@ -86,7 +86,7 @@ class NetworkStoreRepositoryTest {
         mockServer.setDispatcher {
             MockResponse().setResponseCode(204)
         }
-        val observer = TestObserver<StoreRepository.StoresSearchResult>()
+        val observer = TestObserver<List<Store>>()
         networkStoreRepository.searchStores(
             StoreRepository.Query(
                 LatLon(2.23, 45.54), 20,
@@ -101,7 +101,7 @@ class NetworkStoreRepositoryTest {
         mockServer.setDispatcher {
             createMockResponseFromTestResource("storesearch.json")
         }
-        val observer = TestObserver<StoreRepository.StoresSearchResult>()
+        val observer = TestObserver<List<Store>>()
         networkStoreRepository.searchStores(
             StoreRepository.Query(
                 LatLon(2.23, 45.54), 20,

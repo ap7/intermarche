@@ -1,13 +1,10 @@
 package com.intermarche.moninter.core
 
 import android.content.SharedPreferences
-import android.graphics.Typeface
 import android.os.Build
-import android.text.Spannable
 import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
 import android.text.style.StrikethroughSpan
-import android.text.style.StyleSpan
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
@@ -49,51 +46,11 @@ class ProductExtensionsTest {
     @Test
     fun should_format_product_description() {
         // given
-        val product = defaultProduct.copy(brand = "labeyrie", label = "Saumon fumé BIO")
+        val product = defaultProduct.copy(label = "Saumon fumé BIO")
         // when
-        val decorateLabel = product.decorateLabel
+        val productDescription = product.label
         // then
-        Truth.assertThat(decorateLabel.toString()).isEqualTo("labeyrie - Saumon fumé BIO")
-    }
-
-    @Test
-    fun should_apply_bold_to_brand_product_description() {
-        // given
-        val product = defaultProduct.copy(brand = "labeyrie", label = "Saumon fumé BIO")
-        val brandLastCharIndex = "labeyrie -".length
-        // when
-        val decorateLabel = product.decorateLabel
-        // then
-        val styleSpan =
-            (decorateLabel as Spannable).getSpans(0, brandLastCharIndex, StyleSpan::class.java)
-        Truth.assertThat((styleSpan[0].style)).isEqualTo(Typeface.BOLD)
-        Truth.assertThat((styleSpan.size)).isEqualTo(1)
-    }
-
-    @Test
-    fun should_not_apply_bold_to_label_in_product_description() {
-        // given
-        val product = defaultProduct.copy(brand = "labeyrie", label = "Saumon fumé BIO")
-        val labelFirstCharIndex = "labeyrie - ".length
-        // when
-        val decorateLabel = product.decorateLabel
-        // then
-        val styleSpan = (decorateLabel as Spannable).getSpans(
-            labelFirstCharIndex,
-            decorateLabel.length,
-            StyleSpan::class.java
-        )
-        Truth.assertThat((styleSpan.size)).isEqualTo(0)
-    }
-
-    @Test
-    fun should_not_apply_bold_to_label_in_product_description_when_no_brand() {
-        // given
-        val product = defaultProduct.copy(brand = null, label = "Saumon fumé BIO")
-        // when
-        val decorateLabel = product.decorateLabel
-        // then
-        Truth.assertThat(decorateLabel is Spannable).isFalse()
+        Truth.assertThat(productDescription).isEqualTo("Saumon fumé BIO")
     }
 
     @Test

@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.compose.ui.platform.ComposeView
+import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
@@ -13,6 +14,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.PagerAware
+import kotlinx.coroutines.launch
 
 class DeliverySlotsDrive24Fragment : DeliverySlotsFragment(), PagerAware {
 
@@ -67,8 +69,12 @@ class DeliverySlotsDrive24Fragment : DeliverySlotsFragment(), PagerAware {
                 }
             }
 
+            isInEmptyState = true
             viewManager?.showEmptyView()
             tagManager.sendCumbersomeNotAvailableForDrive24()
+            lifecycleScope.launch {
+                activityViewModel.isCartFooterVisible.emit(!isInEmptyState)
+            }
         }
     }
 

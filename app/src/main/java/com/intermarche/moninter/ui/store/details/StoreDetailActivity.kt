@@ -199,7 +199,10 @@ class StoreDetailActivity :
             }
             is PrivateStoreException -> PrivateStorePasswordDialogFragment.newInstance(store)
                 .show(supportFragmentManager, "TAG_PRIVATE_STORE")
-            else -> displaySnackbar(R.string.error_operation_failed, Snackbar.LENGTH_LONG)
+            else -> displaySnackbar(
+                messageRes = R.string.error_operation_failed,
+                duration = Snackbar.LENGTH_LONG
+            )
         }
     }
 

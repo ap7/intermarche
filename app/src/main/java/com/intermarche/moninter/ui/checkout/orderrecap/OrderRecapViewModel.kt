@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.checkout.orderrecap
 
 import android.content.Context
+import android.content.res.Resources
 import android.view.View
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
@@ -42,6 +43,7 @@ import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -51,6 +53,7 @@ import com.intermarche.moninter.ui.checkout.orderrecap.CartOrdersStatus.PARTIAL
 import com.intermarche.moninter.ui.checkout.orderrecap.CartOrdersStatus.SUCCESS
 import com.intermarche.moninter.ui.checkout.orderrecap.CartOrdersStatus.TIMEOUT
 import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
+import com.intermarche.moninter.ui.checkout.payment.toLabel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.widget.ItemSeparatorViewModel
 import com.intermarche.moninter.utils.PriceFormatter
@@ -146,7 +149,7 @@ class OrderRecapViewModel(
         orderRecapViewHoldersList.clear()
 
         // order status
-        orderRecapViewHoldersList.add(OrderRecapStatusViewHolder(globalOrderStatus))
+        orderRecapViewHoldersList.add(OrderRecapStatusViewHolder(globalOrderStatus, orderRecap))
         orderRecapViewHoldersList.add(ItemSeparatorViewModel())
 
         // lucky Cart
@@ -302,6 +305,7 @@ class OrderRecapViewModelFactory(
 
 class OrderRecapStatusViewHolder(
     private val cartOrdersStatus: CartOrdersStatus,
+    private val orderRecap: OrderData?,
     override val layout: Int = R.layout.order_recap_status_bloc_layout,
     override val variable: Int = BR.model
 ) : AutobindedViewModel {
@@ -317,11 +321,53 @@ class OrderRecapStatusViewHolder(
 
     fun getDescription(context: Context): String {
         return when (cartOrdersStatus) {
-            SUCCESS -> context.resources.getString(string.order_recap_status_desc_all_success)
+            SUCCESS -> getSuccessDescription(context.resources)
             PARTIAL -> context.resources.getString(string.order_recap_status_desc_partial_fail)
             FAIL -> context.resources.getString(string.order_recap_status_desc_all_ko)
             TIMEOUT -> context.resources.getString(string.order_recap_status_desc_time_out)
         }
+    }
+
+    private fun getSuccessDescription(res: Resources): String {
+        orderRecap?.apply {
+            return when {
+                hasMkpCart -> res.getString(
+                    when {
+                        itmOrder == null ->
+                            R.string.order_recap_status_desc_success_mkp
+                        itmOrder?.deliveryType == Store.AccessMode.SHIPPING ->
+                            R.string.order_recap_status_desc_success_lad_mkp
+                        else ->
+                            R.string.order_recap_status_desc_success_drive_mkp
+                    }
+                )
+                isPaymentOnline -> res.getString(
+                    when (itmOrder?.deliveryType) {
+                        Store.AccessMode.SHIPPING ->
+                            R.string.order_recap_status_desc_success_lad_online
+                        else ->
+                            R.string.order_recap_status_desc_success_drive_online
+                    }
+                )
+                else -> when (itmOrder?.deliveryType) {
+                    Store.AccessMode.SHIPPING ->
+                        res.getString(
+                            R.string.order_recap_status_desc_success_lad_delivery,
+                            paymentOption.methods.joinToString(
+                                res.getString(
+                                    R.string.order_recap_status_desc_success_lad_delivery_separator
+                                )
+                            ) { it.toLabel() }
+                        )
+                    else -> res.getString(
+                        R.string.order_recap_status_desc_success_drive_terminal,
+                        paymentOption.methods.joinToString(", ") { it.toLabel() }
+                    )
+                }
+            }
+        }
+
+        return ""
     }
 
     val foregroundVisibility = ObservableBoolean(true)

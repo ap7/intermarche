@@ -11,8 +11,8 @@ apply plugin: 'androidx.navigation.safeargs.kotlin'
 apply plugin: 'com.github.triplet.play'
 
 ext.versionMajor = 8
-ext.versionMinor = 4
-ext.versionPatch = 1
+ext.versionMinor = 5
+ext.versionPatch = 0
 ext.versionClassifier = ""
 
 
@@ -152,10 +152,20 @@ android {
             firebaseAppDistribution {
                 releaseNotes = releaseCommits()
             }
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile(
+                    'proguard-android-optimize.txt'),
+                    'proguard-rules.pro'
         }
 
         rc {
             initWith(buildTypes.debug)
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile(
+                    'proguard-android-optimize.txt'),
+                    'proguard-rules.pro'
             versionNameSuffix = checkVersionNumber(rcName, buildNumber)
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
             matchingFallbacks = ['profile', 'debug']
@@ -163,11 +173,15 @@ android {
             firebaseAppDistribution {
                 releaseNotes = releaseCommits()
             }
+
         }
 
         release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile(
+                    'proguard-android-optimize.txt'),
+                    'proguard-rules.pro'
 
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher"]
 
@@ -291,6 +305,12 @@ dependencies {
     implementation "com.google.android.gms:play-services-location:$play_services_location_version"
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-play-services:$coroutine_version"
     implementation "com.google.android.gms:play-services-maps:$play_services_maps_version"
+    implementation "com.google.maps.android:android-maps-utils:$android_maps_utils_version"
+    // KTX for the Maps SDK for Android library
+    implementation "com.google.maps.android:maps-ktx:$android_maps_ktx"
+    // KTX for the Maps SDK for Android Utility Library
+    implementation "com.google.maps.android:maps-utils-ktx:$android_maps_ktx"
+
     implementation "com.google.android.gms:play-services-tagmanager:$google_tag_manager_version"
     implementation "com.google.android.gms:play-services-vision:$play_services_vision_version"
     implementation "com.google.android.libraries.places:places:$google_places_version"
@@ -300,7 +320,6 @@ dependencies {
     implementation "com.google.firebase:firebase-core:$firebase_core_version"
     implementation "com.google.firebase:firebase-crashlytics:$firebase_crashlytics"
     implementation "com.google.firebase:firebase-messaging:$firebase_messaging_version"
-    implementation "com.google.maps.android:android-maps-utils:$android_maps_utils_version"
     implementation "com.google.zxing:core:$zxing_version"
     implementation "com.jakewharton.rxrelay2:rxrelay:$rxrelay_version"
     implementation "com.jcminarro:Philology:$philology_version"
@@ -352,6 +371,12 @@ dependencies {
     implementation "com.google.android.gms:play-services-ads-identifier:$play_services_ads_identifier_version"
 
     implementation "com.github.skydoves:landscapist-glide:$landcapist_version"
+
+    implementation "androidx.camera:camera-core:$camerax_version"
+    implementation "androidx.camera:camera-camera2:$camerax_version"
+    implementation "androidx.camera:camera-lifecycle:$camerax_version"
+    implementation "androidx.camera:camera-view:$camerax_version"
+    implementation "com.google.android.gms:play-services-mlkit-barcode-scanning:$mlkit_barcode_version"
 
     testImplementation(project(':commons-test'))
     testImplementation "androidx.test:core-ktx:$androidx_test_version"
@@ -494,10 +519,6 @@ private setupDebugFRBuildConfig(variant, defaultEnvironment) {
     variant.buildConfigField "String", "DATA_DOME_API_KEY", "\"${ext.data_dome_dev_api_key}\""
     variant.buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "false"
 
-    variant.buildConfigField "String", "APPTENTIVE_KEY", "\"ANDROID-ANDROID-ITM-AI\""
-    variant.buildConfigField "String", "APPTENTIVE_SIGNATURE", "\"3e437e8ac1ddcc9bfb28ba3fa3e49a14\""
-    variant.buildConfigField "String", "APPTENTIVE_JWT_SECRET", "\"a32c45ab86b9c723b10aa9e0bc224cae\""
-
     variant.buildConfigField "Integer", "AT_SITE_ID", "591721"
     variant.buildConfigField "String", "AT_LOG", "\"logc187\""
     variant.buildConfigField "String", "AT_SECURED_LOG", "\"logs1187\""
@@ -527,10 +548,6 @@ private setupDebugPTBuildConfig(variant, defaultEnvironment) {
     variant.buildConfigField "String", "BATCH_API_KEY", "\"${ext.batch_dev_api_key}\""
     variant.buildConfigField "String", "DATA_DOME_API_KEY", "\"${ext.data_dome_dev_api_key}\""
     variant.buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "false"
-
-    variant.buildConfigField "String", "APPTENTIVE_KEY", "\"ANDROID-ANDROID-ITM-AI\""
-    variant.buildConfigField "String", "APPTENTIVE_SIGNATURE", "\"3e437e8ac1ddcc9bfb28ba3fa3e49a14\""
-    variant.buildConfigField "String", "APPTENTIVE_JWT_SECRET", "\"a32c45ab86b9c723b10aa9e0bc224cae\""
 
     variant.buildConfigField "Integer", "AT_SITE_ID", "591721"
     variant.buildConfigField "String", "AT_LOG", "\"logc187\""

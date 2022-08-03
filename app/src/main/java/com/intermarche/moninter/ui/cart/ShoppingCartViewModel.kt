@@ -5,8 +5,6 @@ import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
-import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.CommonConflictFoundException
 import com.intermarche.moninter.domain.LocalPreferences
@@ -31,7 +29,6 @@ import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
-import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -46,13 +43,14 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
-import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.ABTest
-import com.intermarche.moninter.ui.cart.view.ShoppingCartView
+import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
+import com.intermarche.moninter.ui.designsystem.utils.htmlRes
+import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
-import com.intermarche.moninter.ui.widget.CartHeaderViewModel
-import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.ui.shared.entities.DialogUIState
+import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.Completable
@@ -61,9 +59,7 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.Observables
-import io.reactivex.rxkotlin.plusAssign
 import java.util.Locale
-import kotlin.collections.set
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -85,7 +81,6 @@ class ShoppingCartViewModel(
     getDeliveriesUseCase: GetDeliveriesUseCase,
     private val productCategoryRepository: ProductCategoryRepository,
     private val onlinePreferences: OnlinePreferences,
-    private val androidResources: AndroidResources,
     tagContext: TagContext,
     private val recommendationUseCase: RecommendationUseCase,
     private val localPreferences: LocalPreferences,
@@ -135,6 +130,7 @@ class ShoppingCartViewModel(
                 shoppingCart.syncForCheckout()
                     .doOnComplete {
                         updateStateOnSyncCart()
+                    }.doFinally {
                         _state.update { it.copy(isRefreshing = false) }
                     }
             } else {
@@ -160,7 +156,7 @@ class ShoppingCartViewModel(
         shoppingCart.updateCartSubstitution(accepts)
     }
 
-    fun observeShoppingCart(): Observable<Triple<Boolean, Boolean, List<ShoppingCartView.SellerCartViewData>>> {
+    fun observeShoppingCart(): Observable<Pair<Boolean, Boolean>> {
         return Observables.combineLatest(
             shoppingCart.observeItemsCarts().distinctUntilChanged(),
             productCategoryRepository.observeUniverses(),
@@ -168,38 +164,28 @@ class ShoppingCartViewModel(
             shoppingCart.observeSynchronizedItems(),
             observeCartAcceptsSubstitution()
         ) { sellerToItems, universes, eCommerceStatus, synchronizedItems, cartAcceptsSubstition ->
-            val sellerCartDataList = mapToSellerCartViewData(
-                synchronizedItems,
-                sellerToItems,
-                universes,
-                cartAcceptsSubstition
-            )
-
             mapToUiState(
                 sellerToItems,
                 universes,
                 eCommerceStatus,
                 synchronizedItems,
                 cartAcceptsSubstition,
-                sellerCartDataList
             )
 
-            Triple(
+            Pair(
                 eCommerceStatus,
                 (synchronizedItems as? FilledSynchronizedItems)?.isPresentAlcoholProduct ?: false,
-                sellerCartDataList
             )
         }
     }
 
-    @Suppress("LongMethod", "ComplexMethod")
+    @Suppress("ComplexCondition")
     private fun mapToUiState(
         sellerToItems: MutableMap<CartSeller, List<Item>>,
         universes: List<ProductCategory>,
         eCommerceStatus: Boolean,
         synchronizedItems: SynchronizedItems,
         cartAcceptsSubstitution: Boolean,
-        sellerCartDataList: List<ShoppingCartView.SellerCartViewData>
     ) {
         val sellers = sellerToItems.keys.toMutableList()
         sellers.find { it.id == ITM_SELLER_ID }?.let {
@@ -207,69 +193,163 @@ class ShoppingCartViewModel(
             sellers.add(0, it)
         }
 
-        var screenName: String? = null
+        val filledCart = (synchronizedItems as? FilledSynchronizedItems)
         var dataNotReady = false
-        var animationsViewModel: ShoppingCartAnimationsViewModel? = null
+        val animationsViewModel = filledCart?.let { mapAnimations(it) }
 
         val carts = sellers.mapIndexedNotNull { index, seller ->
             val items = sellerToItems[seller]
-            val cart = (synchronizedItems as? FilledSynchronizedItems)?.carts
-                ?.find { seller.id == it.seller?.id }
-            val sellerCartView = sellerCartDataList.find { it.sellerId == seller.id }
-            if (items != null && cart != null && sellerCartView != null) {
-                items.partition { it.product.isAvailable }.let { (available, notAvailable) ->
-                    val itemsByUniverseId = available.groupBy { it.product.universeId }
-                    val itemsByCategory = (universes + null).mapNotNull { universe ->
-                        itemsByUniverseId[universe?.id]?.let { universe to it }
-                    }
-                    if (seller.id == ITM_SELLER_ID) {
-                        sellerCartView.animations?.let { animationsViewModel = it }
-                    }
-
-                    CartUiState(
-                        cartHeaderViewModel = CartHeaderViewModel(
-                            sellerId = seller.id,
-                            sellerName = seller.name ?: "",
-                            cartNumber = index + 1,
-                            cartsCount = sellerToItems.size,
-                            productCount = items.size,
-                            price = cart.amount,
-                            clearCart = { _, _ -> onClearCart(seller.id, seller.name) },
-                        ),
-                        uiBenefit = sellerCartView.uiBenefit,
-                        userAcceptsGlobalSubstitution = if (seller.id == ITM_SELLER_ID)
-                            cartAcceptsSubstitution else null,
-                        itemsByUniverse = itemsByCategory
-                    )
-                }
+            val cart = filledCart?.carts?.find { seller.id == it.seller?.id }
+            if (items != null && (cart != null || _state.value.carts.isEmpty())) {
+                mapCartUiState(
+                    seller = seller,
+                    items = items,
+                    universes = universes,
+                    cart = cart,
+                    cartAcceptsSubstitution = cartAcceptsSubstitution,
+                    cartNumber = index + 1,
+                    cartsCount = sellerToItems.size
+                )
             } else {
                 dataNotReady = true
                 null
             }
         }
 
-        val emptyState = when {
+        val (emptyState, screenName) = mapEmptyState(eCommerceStatus, carts.isEmpty(), dataNotReady)
+
+        _state.update { state ->
+            state.copy(
+                exceededItems = shoppingCart.popExceededQuantities().ifEmpty {
+                    state.exceededItems
+                },
+                emptyState = emptyState,
+                totalProductsCount = shoppingCart.getTotalItemsCount(),
+                totalPrice = shoppingCart.getTotalCartsPrice(),
+                savings = filledCart?.carts?.sumOf { it.valorization?.totalDiscount ?: 0.0 } ?: 0.0,
+                cartsCount = shoppingCart.getSellerCount(),
+                showNewLayout = ABTest.isOptimCTACheckoutEnabled,
+                stockChangedItems = getStockChanged().ifEmpty { state.stockChangedItems },
+                carts = if (dataNotReady) state.carts else carts,
+                animationsViewModel = if (dataNotReady) state.animationsViewModel else animationsViewModel,
+                isAlcoholPresent = (
+                    synchronizedItems as? FilledSynchronizedItems
+                    )?.isPresentAlcoholProduct ?: false,
+                eCommerceAvailable = eCommerceStatus,
+                isUserConnected = isUserSignedIn,
+                tagScreenName = screenName
+            )
+        }
+    }
+
+    private fun mapCartUiState(
+        seller: CartSeller,
+        items: List<Item>,
+        universes: List<ProductCategory>,
+        cart: SynchronizedItems.Cart?,
+        cartAcceptsSubstitution: Boolean,
+        cartNumber: Int,
+        cartsCount: Int
+    ): CartUiState {
+        val price = cart?.amount ?: shoppingCart.getCartPrice(seller.id)
+        val sellerName = seller.name ?: ""
+
+        return items.partition { it.product.isAvailable }.let { (available, notAvailable) ->
+            val itemsByUniverseId = available.groupBy { it.product.universeId }
+            val uncategorizedItems = mutableListOf<Item>()
+            val itemsByCategory = itemsByUniverseId.mapNotNull { (universeId, items) ->
+                universes.find { it.id == universeId }?.let {
+                    it to items
+                } ?: run {
+                    uncategorizedItems.addAll(items)
+                    null
+                }
+            }.let {
+                if (uncategorizedItems.isNotEmpty()) it + (uncategorized to uncategorizedItems)
+                else it
+            }
+            CartUiState(
+                sellerId = seller.id,
+                cartHeaderUiState = mapCartHeader(
+                    sellerId = seller.id,
+                    sellerName = sellerName,
+                    cart = cart,
+                    items = items,
+                    price = price,
+                    cartNumber = cartNumber,
+                    cartsCount = cartsCount
+                ),
+                uiBenefit = cart?.let { mapBenefits(it) },
+                userAcceptsGlobalSubstitution = if (seller.id == ITM_SELLER_ID)
+                    cartAcceptsSubstitution else null,
+                itemsByUniverse = itemsByCategory,
+                unavailableItems = notAvailable.ifEmpty { null },
+                unavailableItemsExpanded = if (notAvailable.size == 1) true
+                else _state.value.carts
+                    .find { cartUiState -> cartUiState.sellerId == seller.id }
+                    ?.unavailableItemsExpanded ?: false,
+                onClickExpandUnvailableItems = ::onClickExpandUnvailableItems
+            )
+        }
+    }
+
+    private fun mapCartHeader(
+        sellerId: String,
+        sellerName: String,
+        cart: SynchronizedItems.Cart?,
+        items: List<Item>,
+        price: Double,
+        cartNumber: Int,
+        cartsCount: Int
+    ): CartHeaderUiState {
+        val remainingAmountForFreeDelivery = cart?.mkpStandardFreeDeliveryThresholdAmount?.let {
+            (it - price).takeIf { remaining -> remaining > 0 }
+        }
+        return CartHeaderUiState(
+            sellerId = sellerId,
+            sellerName = sellerName,
+            price = PriceFormatter.format(price = price),
+            cartsIndex = if (cartsCount > 1)
+                stringRes(R.string.op_cart_header_cart_number, cartNumber, cartsCount)
+            else null,
+            productsCount = items.size,
+            remainingAmountForFreeDelivery = remainingAmountForFreeDelivery?.let {
+                htmlRes(
+                    R.string.shopping_cart_header_mkp_free_shipping_threshold,
+                    PriceFormatter.format(price = it),
+                    sellerName
+                )
+            },
+            onClickClearCart = ::onClearCart,
+            onClickRemaingAmountForFreeDelivery = ::onClickRemainingAmountForFreeDelivery
+        )
+    }
+
+    private fun mapEmptyState(
+        eCommerceStatus: Boolean,
+        isCartsEmpty: Boolean,
+        isDataNotReady: Boolean
+    ): Pair<EmptyStateModel?, String?> {
+        return when {
             !eCommerceStatus -> {
-                screenName = TagManager.SCREEN_CART_NO_ECOM
                 EmptyStateModel(
-                    title = R.string.shopping_cart_no_ecommerce_title,
-                    desc = R.string.shopping_cart_no_ecommerce_message,
+                    titleRes = R.string.shopping_cart_no_ecommerce_title,
+                    descRes = R.string.shopping_cart_no_ecommerce_message,
                     imageRef = R.drawable.img_cart,
-                    primaryActionLabel = R.string.shopping_cart_no_ecommerce_action_label,
+                    primaryActionLabelRes = R.string.shopping_cart_no_ecommerce_action_label,
                     primaryAction = {
                         viewModelScope.launch {
                             _singleEvent.emit(SingleEvent.GoToStoreLocator)
                         }
                     }
-                )
+                ) to TagManager.SCREEN_CART_NO_ECOM
             }
-            carts.isEmpty() && !dataNotReady -> {
-                screenName = TagManager.SCREEN_CART_EMPTY
+            isCartsEmpty && !isDataNotReady -> {
                 EmptyStateModel(
-                    title = R.string.shopping_cart_empty_title,
-                    desc = if (isUserSignedIn) R.string.shopping_cart_empty_message
+                    titleRes = R.string.shopping_cart_empty_title,
+                    descRes = if (isUserSignedIn) R.string.shopping_cart_empty_message
                     else R.string.shopping_cart_not_connected_empty_message,
-                    primaryActionLabel = if (isUserSignedIn)
+                    primaryActionLabelRes = if (isUserSignedIn)
                         R.string.shopping_cart_empty_action_label
                     else R.string.shopping_cart_empty_not_connected_action_label,
                     imageRef = R.drawable.img_cart,
@@ -281,34 +361,23 @@ class ShoppingCartViewModel(
                             )
                         }
                     }
-                )
+                ) to TagManager.SCREEN_CART_EMPTY
             }
-            !dataNotReady -> {
-                screenName = TagManager.SCREEN_CART
-                null
+            !isDataNotReady -> {
+                null to TagManager.SCREEN_CART
             }
-            else -> null
+            else -> null to null
         }
-        _state.update { state ->
-            state.copy(
-                exceededItems = shoppingCart.popExceededQuantities().ifEmpty {
-                    state.exceededItems
-                },
-                emptyState = emptyState,
-                totalProductsCount = shoppingCart.getTotalItemsCount(),
-                totalPrice = shoppingCart.getTotalCartsPrice(),
-                savings = sellerCartDataList.sumOf { it.uiBenefit?.totalDiscountSource ?: 0.0 },
-                cartsCount = shoppingCart.getSellerCount(),
-                showNewLayout = ABTest.isOptimCTACheckoutEnabled,
-                stockChangedItems = getStockChanged().ifEmpty { state.stockChangedItems },
-                carts = if (dataNotReady) state.carts else carts,
-                animationsViewModel = animationsViewModel,
-                isAlcoholPresent = (
-                    synchronizedItems as? FilledSynchronizedItems
-                    )?.isPresentAlcoholProduct ?: false,
-                eCommerceAvailable = eCommerceStatus,
-                isUserConnected = isUserSignedIn,
-                tagScreenName = screenName
+    }
+
+    fun resetUnavailableItemsExpanded() = viewModelScope.launch(Dispatchers.IO) {
+        _state.update { s ->
+            s.copy(
+                carts = s.carts.map {
+                    it.copy(
+                        unavailableItemsExpanded = it.unavailableItems?.size == 1
+                    )
+                }
             )
         }
     }
@@ -318,15 +387,15 @@ class ShoppingCartViewModel(
     }
 
     private fun onClearCart(sellerId: String, sellerName: String?) {
-        tagManager.tagScreenView(ShoppingCartComposeActivity.CLEAR_CART_DIALOG_SCREEN_TAG)
+        tagManager.tagScreenView(ShoppingCartActivity.CLEAR_CART_DIALOG_SCREEN_TAG)
         _state.update {
             it.copy(
-                dialogState = DialogUiState(
+                dialogState = DialogUIState(
                     onDismissRequest = ::dismissDialog,
-                    title = getStringI18N(R.string.clear_cart_dialog_title, sellerName ?: ""),
-                    message = R.string.op_shopping_cart_dialog_empty_message,
+                    titleResData = stringRes(R.string.clear_cart_dialog_title, sellerName ?: ""),
+                    messageRes = R.string.op_shopping_cart_dialog_empty_message,
                     iconRes = R.drawable.img_delete,
-                    primaryActionLabel = R.string.shopping_cart_dialog_empty_action_delete,
+                    primaryActionLabelRes = R.string.shopping_cart_dialog_empty_action_delete,
                     primaryAction = {
                         viewModelScope.launch(backgroundDispatcher) {
                             dismissDialog()
@@ -337,7 +406,7 @@ class ShoppingCartViewModel(
                                 }
                         }
                     },
-                    secondaryActionLabel = R.string.cancel,
+                    secondaryActionLabelRes = R.string.cancel,
                     secondaryAction = ::dismissDialog
                 )
             )
@@ -361,112 +430,100 @@ class ShoppingCartViewModel(
         return shoppingCart.getItems(ITM).mapNotNull { it.product.itemId }
     }
 
-    @Suppress("LongMethod")
-    private fun mapToSellerCartViewData(
-        synchronizedItems: SynchronizedItems,
-        sellerToItems: MutableMap<CartSeller, List<Item>>,
-        universes: List<ProductCategory>,
-        cartAcceptsSubstition: Boolean
-    ): List<ShoppingCartView.SellerCartViewData> {
-        val res = mutableListOf<ShoppingCartView.SellerCartViewData>()
-
-        // Manage general Cart valorisation
-        totalCartValorization = shoppingCart.lastGlobalCartValorisation
-
-        // Manage every seller cart
-        sellerToItems.forEach { entry ->
-            val cart = (synchronizedItems as? FilledSynchronizedItems)?.carts
-                ?.find { entry.key.id == it.seller?.id }
-
-            val uiBenefits = cart?.valorization?.let { valorization ->
-                getBenefitsFromStatus(
-                    Optional(
-                        PreOrderStatus(
-                            if (userProfile.getAccount()?.isPro == true) null
-                            else valorization.totalLoyaltyCardBenefit,
-                            valorization.totalDiscount,
-                            cart.animations,
-                            valorization.collectors ?: emptyList()
-                        )
-                    )
+    private fun onClickRemainingAmountForFreeDelivery() {
+        _state.update {
+            it.copy(
+                dialogState = DialogUIState(
+                    onDismissRequest = ::dismissDialog,
+                    titleRes = R.string.shopping_cart_mkp_free_shopping_dialog_title,
+                    messageRes = R.string.shopping_cart_mkp_free_shopping_dialog_message,
+                    primaryActionLabelRes = R.string.understood,
+                    primaryAction = ::dismissDialog
                 )
-            }?.also { uiCartBenefits ->
-                uiSellerCartBenefits[entry.key.id] = uiCartBenefits
-            }
+            )
+        }
+    }
 
-            val animationsList: MutableList<ShopAnimation> = mutableListOf()
-            val jackpotAnimations = cart?.animations?.filter { it.isJackpotGame }
-            val regularAnimations = cart?.animations?.filter { !it.isJackpotGame }
-            if (!jackpotAnimations.isNullOrEmpty()) {
-                jackpotAnimations?.forEach { shopAnimation ->
-                    val consentChecked =
-                        onlinePreferences.isAnimationConsentAccepted(animationId = shopAnimation.id)
-                    shopAnimation.consentChecked = consentChecked
-                    setCommercialGameIdConsent(shopAnimation.id, consentChecked)
-                    animationsList.add(shopAnimation)
-                }
-                regularAnimations?.map {
-                    animationsList.add(it)
-                }
-            } else {
-                cart?.animations?.map {
-                    animationsList.add(it)
-                }
-            }
-
-            val animations = ShoppingCartAnimationsViewModel(
-                animationsList,
-                object : ShoppingCartAnimationsListener {
-                    override fun onJackpotChecked(checked: Boolean, animation: ShopAnimation) {
-                        Timber.e("onJackpotChecked viewModel $checked")
-                        setCommercialGameIdConsent(animation.id, checked)
-                        onlinePreferences.saveConsentAnimation(
-                            animationId = animation.id,
-                            accepted = checked
-                        )
-                        listener?.onJackpotChecked(checked, animation)
-                    }
-
-                    override fun onGotoShop(shopId: String) {
-                        listener?.onGotoShop(shopId)
-                    }
-
-                    override fun onGotoUrl(url: String) {
-                        listener?.onGotoUrl(url)
-                    }
+    private fun onClickExpandUnvailableItems(expanded: Boolean, sellerId: String) {
+        _state.update { uiState ->
+            uiState.copy(
+                carts = uiState.carts.map { cartUiState ->
+                    if (cartUiState.sellerId == sellerId) {
+                        cartUiState.copy(unavailableItemsExpanded = expanded)
+                    } else cartUiState
                 }
             )
+        }
+    }
 
-            val sellerName = if (entry.key.id == ITM_SELLER_ID)
-                ITM_SELLER_NAME
-            else
-                entry.key.name ?: entry.key.id
+    private fun mapBenefits(cart: SynchronizedItems.Cart): UiCartBenefits? {
+        val loyalty = if (userProfile.getAccount()?.isPro == true) null
+        else cart.valorization?.totalLoyaltyCardBenefit
 
-            val sellerCartUIData = ShoppingCartView.SellerCartViewData(
-                entry.key.id,
-                sellerName,
-                entry.value.toUiCartV2(
-                    sellerName,
-                    locale,
-                    currency,
-                    androidResources,
-                    cart?.valorization?.totalDiscount ?: 0.0,
-                    cart?.amount ?: shoppingCart.getCartPrice(entry.key.id),
-                    cartAcceptsSubstition
-                ),
-                universes,
-                uiBenefits,
-                animations
+        return cart.valorization?.let { valorization ->
+            if (
+                valorization.totalDiscount == null &&
+                loyalty == null &&
+                valorization.collectors.isNullOrEmpty()
+            ) null else UiCartBenefits(
+                totalLoyaltyCardBenefit = loyalty?.let {
+                    PriceFormatter.format(price = it, round = true)
+                },
+                totalDiscount = valorization.totalDiscount?.let {
+                    PriceFormatter.format(price = it, round = true)
+                },
+                userHasLoyaltyCard = userProfile.hasLoyaltyCard(),
+                totalDiscountSource = valorization.totalDiscount,
+                collectors = valorization.collectors
             )
+        }
+    }
 
-            if (entry.key.id == ITM_SELLER_ID) {
-                res.add(0, sellerCartUIData)
-            } else {
-                res.add(sellerCartUIData)
+    private fun mapAnimations(synchronizedItems: FilledSynchronizedItems): ShoppingCartAnimationsViewModel {
+        val animationsList: MutableList<ShopAnimation> = mutableListOf()
+        val jackpotAnimations = synchronizedItems.animations?.filter { it.isJackpotGame }
+        val regularAnimations = synchronizedItems.animations?.filter { !it.isJackpotGame }
+        if (!jackpotAnimations.isNullOrEmpty()) {
+            jackpotAnimations?.forEach { shopAnimation ->
+                val consentChecked =
+                    onlinePreferences.isAnimationConsentAccepted(animationId = shopAnimation.id)
+                shopAnimation.consentChecked = consentChecked
+                setCommercialGameIdConsent(shopAnimation.id, consentChecked)
+                animationsList.add(shopAnimation)
+            }
+            regularAnimations?.map {
+                animationsList.add(it)
+            }
+        } else {
+            synchronizedItems.animations?.map {
+                animationsList.add(it)
             }
         }
 
-        return res
+        val animations = ShoppingCartAnimationsViewModel(
+            animationsList,
+            object : ShoppingCartAnimationsListener {
+                override fun onJackpotChecked(checked: Boolean, animation: ShopAnimation) {
+                    Timber.e("onJackpotChecked viewModel $checked")
+                    setCommercialGameIdConsent(animation.id, checked)
+                    onlinePreferences.saveConsentAnimation(
+                        animationId = animation.id,
+                        accepted = checked
+                    )
+                    listener?.onJackpotChecked(checked, animation)
+                }
+
+                override fun onGotoShop(shopId: String) {
+                    listener?.onGotoShop(shopId)
+                }
+
+                override fun onGotoUrl(url: String) {
+                    listener?.onGotoUrl(url)
+                }
+            }
+        )
+
+        return animations
     }
 
     fun deleteUnavailableItems(
@@ -544,14 +601,6 @@ class ShoppingCartViewModel(
             throwable = Throwable("build checkout conflicts"),
             message = "build checkout conflicts"
         )
-    }
-
-    private fun getBenefitsFromStatus(optPreOrder: Optional<PreOrderStatus>): UiCartBenefits? {
-        if (optPreOrder.isPresent) {
-            val preOrderStatus = optPreOrder.get()
-            return preOrderStatus.toUiCartBenefits(locale, currency, userProfile.hasLoyaltyCard())
-        }
-        return null
     }
 
     fun clearShoppingCart(sellerId: String): Completable {
@@ -698,8 +747,6 @@ abstract class BaseShoppingCartViewModel(
     }
 
     var totalCartValorization: PreOrderStatus? = null
-
-    var uiSellerCartBenefits: MutableMap<String, UiCartBenefits> = mutableMapOf()
 
     fun getCartSummary(carType: CartType): ShoppingCartSummary {
         return ShoppingCartSummary(

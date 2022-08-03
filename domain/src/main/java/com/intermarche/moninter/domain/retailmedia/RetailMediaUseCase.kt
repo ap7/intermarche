@@ -9,7 +9,6 @@ import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.empty
-import com.intermarche.moninter.utils.safeGet
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -30,6 +29,7 @@ class RetailMediaUseCase(
 ) {
     companion object {
         const val MIN_PRODUCT_AVAILABLE_IN_SHOP = 3
+        const val MAX_NUMBER_OF_PRODUCTS_IN_DIPTYQUE_V_2 = 6
     }
 
     suspend fun fetchAdsQuadriptiqueHome(
@@ -37,38 +37,38 @@ class RetailMediaUseCase(
         storeId: String
     ): Quadriptique? {
         return withContext(backgroundDispatcher) {
-            val result = repository.fetchAds(retailMediaRequest).await()
-            result.safeGet()
-                ?.takeIf {
-                    it.template == TEMPLATE_RETAIL_MEDIA.QUADRIPTIQUE &&
+            kotlin.runCatching {
+                val result = repository.fetchAds(listOf(retailMediaRequest)).await().firstOrNull()
+                result?.takeIf {
+                    it.template == TemplateRetailMediaFormat.QUADRIPTIQUE &&
                         !it.brandImageUrl.isNullOrBlank()
                 }
-                ?.let { retailMediaAd ->
-                    Timber.e(retailMediaAd.toString())
-                    val shouldShowRedirectionJob = async {
-                        shouldShowShopRedirection(
-                            storeId,
-                            shopId = retailMediaAd.callToAction?.shopId
-                        ).await()
-                    }
+                    ?.let { retailMediaAd ->
+                        Timber.e(retailMediaAd.toString())
+                        val shouldShowRedirectionJob = async {
+                            shouldShowShopRedirection(
+                                storeId,
+                                shopId = retailMediaAd.callToAction?.shopId
+                            ).await()
+                        }
 
-                    val listProduct = withContext(backgroundDispatcher) {
-                        fetchProductListFromAds(
-                            retailMediaAd,
-                            storeId
-                        ).onErrorReturnItem(emptyList()).await()
-                    }
+                        val listProduct = withContext(backgroundDispatcher) {
+                            fetchProductListFromAds(
+                                retailMediaAd, storeId
+                            ).onErrorReturnItem(emptyList()).await()
+                        }
 
-                    val shouldShowRedirection = shouldShowRedirectionJob.await()
-                    listProduct.distinct().toList().takeIf { it.isNotEmpty() }?.let {
-                        Quadriptique(
-                            retailMediaAd,
-                            it,
-                            retailMediaAd.callToAction?.shopId,
-                            shouldShowRedirection
-                        )
+                        val shouldShowRedirection = shouldShowRedirectionJob.await()
+                        listProduct.distinct().toList().takeIf { it.isNotEmpty() }?.let {
+                            Quadriptique(
+                                retailMediaAd,
+                                it,
+                                retailMediaAd.callToAction?.shopId,
+                                shouldShowRedirection
+                            )
+                        }
                     }
-                }
+            }.getOrNull()
         }
     }
 
@@ -84,74 +84,106 @@ class RetailMediaUseCase(
                 storeId,
                 it
             )
-        }.flatMapObservable {
-            Observable.fromIterable(it)
-        }.filter {
-            it.isAvailable
-        }.toList().flatMap { listProduct ->
-            val productQuadriptique = mutableListOf<Product>()
-            val listsOfIds =
-                retailMediaAd.productsRetailMedia.map { it.productIds }
-            for (list in listsOfIds) {
-                listProduct.firstOrNull { it.idProduit in list }?.let {
-                    productQuadriptique.add(it)
+        }.flatMap {
+            if (retailMediaAd.productsRetailMedia.size == 1) {
+                Single.fromCallable {
+                    it.filter { item -> item.isAvailable }
+                }
+            } else {
+                Single.fromCallable {
+                    it.filter { item -> item.isAvailable }
+                }.flatMapObservable {
+                    Observable.fromIterable(it)
+                }.toList().flatMap { listProduct ->
+                    Single.fromCallable {
+                        val productVariant = mutableListOf<Product>()
+                        val listsOfIds =
+                            retailMediaAd.productsRetailMedia.map { it.productIds }
+                        for (list in listsOfIds) {
+                            listProduct.firstOrNull { it.idProduit in list }?.let {
+                                productVariant.add(it)
+                            }
+                        }
+                        productVariant
+                    }
                 }
             }
-            return@flatMap Single.just(productQuadriptique.toList())
         }.onErrorReturnItem(emptyList())
     }
 
-    fun fetchAds(retailMediaRequest: List<RetailMediaRequest>): Observable<Optional<RetailMediaAdFormat>> {
-        return Observable.fromIterable(retailMediaRequest)
-            .concatMap { request ->
-                repository.fetchAds(request).filter {
-                    it.isPresent
-                }.map {
-                    it.get()
-                }.toObservable()
-            }
-            .flatMap { retailMediaAd ->
-                when (retailMediaAd.template) {
-                    TEMPLATE_RETAIL_MEDIA.DIPTIQUE -> storesManager.getStoreOrError()
-                        .flatMap { store ->
-                            productSearchRepository.getProductsByEans(
-                                store.id,
-                                retailMediaAd.productsRetailMedia.map { it.productIds }
-                                    .flatten()
-                            )
-                                .map { list ->
-                                    list.first { it.isAvailable }
-                                }.zipWith(
-                                    shouldShowShopRedirection(
-                                        store.id,
-                                        shopId = retailMediaAd.callToAction?.shopId
-                                    )
-                                ) { product: Product, shouldShowShopRedirection ->
+    @Suppress("LongMethod")
+    fun fetchAds(retailMediaRequest: List<RetailMediaRequest>): Observable<RetailMediaAdFormat> {
+        return repository.fetchAds(retailMediaRequest).flatMapObservable {
+            Observable.fromIterable(it)
+        }.flatMap { retailMediaAd ->
+            when (retailMediaAd.template) {
+                TemplateRetailMediaFormat.DIPTYQUEV2 -> {
+                    if (retailMediaAd.brandImageUrl == null) {
+                        Observable.just(empty())
+                    } else {
+                        storesManager.getStoreOrError()
+                            .flatMap { store ->
+                                fetchProductListFromAds(retailMediaAd, store.id)
+                            }
+                            .map {
+                                if (it.isEmpty()) {
+                                    Timber.e("no product found in Diptyque v2")
+                                    empty()
+                                } else {
                                     Optional(
-                                        Dyptique(
+                                        DiptyqueV2(
                                             retailMediaAd,
-                                            product,
-                                            shouldShowShopRedirection
+                                            it.take(MAX_NUMBER_OF_PRODUCTS_IN_DIPTYQUE_V_2)
                                         )
                                     )
                                 }
-                        }.toObservable()
-                    TEMPLATE_RETAIL_MEDIA.DISPLAY -> {
-                        return@flatMap Observable.just(
-                            if (retailMediaAd.bannerImageUrl == null ||
-                                retailMediaAd.callToAction == null
-                            )
-                                empty()
-                            else Optional(
-                                DisplayFormat(
-                                    retailMediaAd = retailMediaAd
+                            }.onErrorReturn { empty() }.toObservable()
+                    }
+                }
+                TemplateRetailMediaFormat.DIPTIQUEV1 -> storesManager.getStoreOrError()
+                    .flatMap { store ->
+                        productSearchRepository.getProductsByEans(
+                            store.id,
+                            retailMediaAd.productsRetailMedia.map { it.productIds }
+                                .flatten()
+                        )
+                            .map { list ->
+                                list.first { it.isAvailable }
+                            }.zipWith(
+                                shouldShowShopRedirection(
+                                    store.id,
+                                    shopId = retailMediaAd.callToAction?.shopId
                                 )
+                            ) { product: Product, shouldShowShopRedirection ->
+                                Optional(
+                                    DiptyqueV1(
+                                        retailMediaAd,
+                                        product,
+                                        shouldShowShopRedirection
+                                    )
+                                )
+                            }
+                    }.onErrorReturn { empty() }.toObservable()
+                TemplateRetailMediaFormat.DISPLAY -> {
+                    return@flatMap Observable.just(
+                        if (retailMediaAd.bannerImageUrl == null ||
+                            retailMediaAd.callToAction == null
+                        )
+                            empty()
+                        else Optional(
+                            DisplayFormat(
+                                retailMediaAd = retailMediaAd
                             )
                         )
-                    }
-                    else -> Observable.just(empty())
+                    )
                 }
+                else -> Observable.just(empty())
             }
+        }.filter {
+            it.isPresent
+        }.map {
+            it.get()
+        }
     }
 
     private fun shouldShowShopRedirection(storeId: String, shopId: String?): Single<Boolean> {

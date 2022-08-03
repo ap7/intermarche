@@ -275,7 +275,7 @@ class ProductSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageGridUrl = null
+                imageSquareUrl = null
             ),
             ProductCategoryEntity(
                 2,
@@ -287,7 +287,7 @@ class ProductSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageGridUrl = null
+                imageSquareUrl = null
             ),
             ProductCategoryEntity(
                 3,
@@ -299,7 +299,7 @@ class ProductSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageGridUrl = null
+                imageSquareUrl = null
             ),
             ProductCategoryEntity(
                 5,
@@ -311,7 +311,7 @@ class ProductSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageGridUrl = null
+                imageSquareUrl = null
             )
         )
 
@@ -356,7 +356,7 @@ class ProductSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageGridUrl = null
+                imageSquareUrl = null
             ),
             ProductCategoryEntity(
                 2,
@@ -368,7 +368,7 @@ class ProductSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageGridUrl = null
+                imageSquareUrl = null
             ),
             ProductCategoryEntity(
                 3,
@@ -380,7 +380,7 @@ class ProductSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageGridUrl = null
+                imageSquareUrl = null
             ),
             ProductCategoryEntity(
                 5,
@@ -392,7 +392,7 @@ class ProductSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageGridUrl = null
+                imageSquareUrl = null
             )
         )
         val path = getPath(3, entities)
@@ -412,7 +412,7 @@ class ProductSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageGridUrl = null
+                imageSquareUrl = null
             ),
             ProductCategoryEntity(
                 2,
@@ -424,7 +424,7 @@ class ProductSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageGridUrl = null
+                imageSquareUrl = null
             ),
             ProductCategoryEntity(
                 3,
@@ -436,7 +436,7 @@ class ProductSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageGridUrl = null
+                imageSquareUrl = null
             ),
             ProductCategoryEntity(
                 5,
@@ -448,7 +448,7 @@ class ProductSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageGridUrl = null
+                imageSquareUrl = null
             )
         )
         val path = getPath(2, entities)
@@ -468,7 +468,7 @@ class ProductSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageGridUrl = null
+                imageSquareUrl = null
             ),
             ProductCategoryEntity(
                 2,
@@ -480,7 +480,7 @@ class ProductSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageGridUrl = null
+                imageSquareUrl = null
             ),
             ProductCategoryEntity(
                 3,
@@ -492,7 +492,7 @@ class ProductSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageGridUrl = null
+                imageSquareUrl = null
             ),
             ProductCategoryEntity(
                 5,
@@ -504,7 +504,7 @@ class ProductSearchAutocompleteViewModelTest {
                 1,
                 null,
                 false,
-                imageGridUrl = null
+                imageSquareUrl = null
             )
         )
         val path = getPath(1, entities)

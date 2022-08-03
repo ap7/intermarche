@@ -5,7 +5,6 @@ import android.content.Context
 import android.location.Geocoder
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
-import com.google.android.gms.vision.barcode.Barcode
 import com.google.gson.Gson
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.PixieTagManager
@@ -66,6 +65,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.SubstitutionUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
+import com.intermarche.moninter.domain.community.CommunityFamilyUseCase
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
 import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
@@ -191,6 +191,8 @@ import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictViewModelFactory
 import com.intermarche.moninter.ui.communities.CommunitiesViewModelFactory
+import com.intermarche.moninter.ui.communities.babies.CommunityBabyViewModelFactory
+import com.intermarche.moninter.ui.communities.budget.CommunityBudgetViewModelFactory
 import com.intermarche.moninter.ui.communities.families.CommunityFamilyViewModelFactory
 import com.intermarche.moninter.ui.communities.families.attachment.CommunityFamilyAttachmentViewModelFactory
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogViewModelFactory
@@ -266,7 +268,6 @@ import com.intermarche.moninter.utils.connectivityManager
 import com.intermarche.moninter.utils.countryLocale
 import dagger.Module
 import dagger.Provides
-import io.reactivex.subjects.PublishSubject
 import java.util.Locale
 import javax.inject.Singleton
 import net.openid.appauth.AppAuthConfiguration
@@ -497,7 +498,6 @@ class AppModule(private val application: Application) {
         getDeliveriesUseCase: GetDeliveriesUseCase,
         storesManager: UserStoresManager,
         productCategoryRepository: ProductCategoryRepository,
-        androidResources: AndroidResources,
         onlinePreferences: OnlinePreferences,
         tagContext: TagContext,
         recommendationUseCase: RecommendationUseCase,
@@ -512,7 +512,6 @@ class AppModule(private val application: Application) {
             userStoresManager = storesManager,
             getDeliveriesUseCase = getDeliveriesUseCase,
             productCategoryRepository = productCategoryRepository,
-            androidResources = androidResources,
             onlinePreferences = onlinePreferences,
             tagContext = tagContext,
             recommendationUseCase = recommendationUseCase,
@@ -581,14 +580,10 @@ class AppModule(private val application: Application) {
     fun provideUniversesViewModelFactory(
         usecase: GetUniversesUseCase,
         getDynamicUiUseCase: GetDynamicUiUseCase,
-        storesManager: UserStoresManager,
-        localPreferences: LocalPreferences
     ): ProductUniversesViewModelFactory {
         return ProductUniversesViewModelFactory(
             usecase,
-            getDynamicUiUseCase,
-            storesManager,
-            localPreferences
+            getDynamicUiUseCase
         )
     }
 
@@ -856,6 +851,7 @@ class AppModule(private val application: Application) {
         )
     }
 
+    @Suppress("LongParameterList")
     @Provides
     fun provideFavouriteProductsViewModelFactory(
         resources: AndroidResources,
@@ -868,7 +864,9 @@ class AppModule(private val application: Application) {
         usualProductsRepository: ProductSearchRepository,
         productLocalPreferences: ProductLocalPreferences,
         favouriteListsRepository: FavouriteListsRepository,
-        tagContext: TagContext
+        tagContext: TagContext,
+        tagManager: TagManager,
+        quantityUpdateUseCase: QuantityUpdateUseCase
     ): FavouriteProductsViewModelFactory {
         return FavouriteProductsViewModelFactory(
             resources = resources,
@@ -877,11 +875,13 @@ class AppModule(private val application: Application) {
             userSession = userSession,
             storesManager = storesManager,
             shoppingCart = shoppingCart,
+            quantityUpdateUseCase = quantityUpdateUseCase,
             productCategoryRepository = productCategoryRepository,
             usualProductsRepository = usualProductsRepository,
             productLocalPreferences = productLocalPreferences,
             favouriteListsRepository = favouriteListsRepository,
-            tagContext = tagContext
+            tagContext = tagContext,
+            tagManager = tagManager
         )
     }
 
@@ -1417,8 +1417,23 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideCommunityAttachmentViewModelFactory(): CommunityFamilyAttachmentViewModelFactory {
-        return CommunityFamilyAttachmentViewModelFactory()
+    fun provideCommunityAttachmentViewModelFactory(useCase: CommunityFamilyUseCase): CommunityFamilyAttachmentViewModelFactory {
+        return CommunityFamilyAttachmentViewModelFactory(useCase)
+    }
+
+    @Provides
+    fun provideCommunityBabyViewModelFactory(
+        now: Now,
+        useCase: CommunityFamilyUseCase
+    ): CommunityBabyViewModelFactory {
+        return CommunityBabyViewModelFactory(now, useCase)
+    }
+
+    @Provides
+    fun provideCommunityBudgetViewModelFactory(
+        useCase: CommunityFamilyUseCase
+    ): CommunityBudgetViewModelFactory {
+        return CommunityBudgetViewModelFactory(useCase)
     }
 
     @Provides
@@ -1475,7 +1490,6 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideBarCodeViewModeSearchFactory(
-        barcodeEmitter: PublishSubject<Barcode>,
         getProductDetailsInteractor: GetProductDetailsInteractor,
         shoppingCart: ShoppingCart,
         userSession: UserSession,
@@ -1484,7 +1498,6 @@ class AppModule(private val application: Application) {
         scanHistoryUseCase: ScanHistoryUseCase
     ): BarCodeViewModeSearchFactory {
         return BarCodeViewModeSearchFactory(
-            barcodeEmitter,
             getProductDetailsInteractor,
             shoppingCart,
             userSession,

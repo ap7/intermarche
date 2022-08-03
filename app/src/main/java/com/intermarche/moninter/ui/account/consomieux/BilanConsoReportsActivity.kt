@@ -134,7 +134,11 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
             override fun onTabUnselected(tab: TabLayout.Tab?) {}
 
             override fun onTabSelected(tab: TabLayout.Tab?) {
-                viewModel.tabChanged(tab?.tag as? ReportsNavigationTabs)
+                val navTab = tab?.tag as? ReportsNavigationTabs
+                viewModel.tabChanged(
+                    navTab,
+                    getString(navTab?.readableNameID ?: R.string.conso_mieux_reports_tab_score)
+                )
             }
         })
     }

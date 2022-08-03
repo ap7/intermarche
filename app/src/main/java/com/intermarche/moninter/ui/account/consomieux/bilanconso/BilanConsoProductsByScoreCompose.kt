@@ -91,7 +91,7 @@ fun ProductsByScoreList(
                     }
                 }
             } else {
-                EmptyState()
+                EmptyState(titleRes = R.string.error_unexpected)
             }
         } ?: kotlin.run {
             if (!loading) {

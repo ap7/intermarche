@@ -178,10 +178,10 @@ fun CreateLastOrderView(
 
     if (error != null) {
         EmptyState(
-            title = R.string.error_operation_failed_title,
-            desc = R.string.error_unexpected,
+            titleRes = R.string.error_operation_failed_title,
+            descRes = R.string.error_unexpected,
             imageRef = R.drawable.img_warning_connect,
-            primaryActionLabel = R.string.retry,
+            primaryActionLabelRes = R.string.retry,
             primaryAction = { quickShoppingActions.invoke(QuickShoppingActions.RetryLastOrder) }
         )
     } else if (listProducts != null) {
@@ -238,10 +238,10 @@ fun CreateFavouritesProductsView(
 ) {
     if (listProducts == null || listProducts.isEmpty()) {
         EmptyState(
-            title = R.string.usual_products_empty_state_title,
-            desc = R.string.usual_products_empty_state_msg,
+            titleRes = R.string.usual_products_empty_state_title,
+            descRes = R.string.usual_products_empty_state_msg,
             imageRef = R.drawable.img_usual_products,
-            primaryActionLabel = R.string.usual_products_empty_state_action,
+            primaryActionLabelRes = R.string.usual_products_empty_state_action,
             primaryAction = { quickShoppingActions.invoke(QuickShoppingActions.GoShopping) }
         )
     } else {
@@ -276,10 +276,10 @@ fun CreateShoppingListView(
 ) {
     if (shoppingLists == null || shoppingLists.isEmpty()) {
         EmptyState(
-            title = R.string.quick_shopping_list_empty_title,
-            desc = R.string.quick_shopping_list_empty_message,
+            titleRes = R.string.quick_shopping_list_empty_title,
+            descRes = R.string.quick_shopping_list_empty_message,
             imageRef = R.drawable.ic_quick_shopping_list_empty,
-            primaryActionLabel = R.string.quick_shopping_list_empty_create,
+            primaryActionLabelRes = R.string.quick_shopping_list_empty_create,
             primaryAction = { quickShoppingActions.invoke(QuickShoppingActions.CreateShoppingList) }
         )
     } else {

@@ -91,12 +91,18 @@ class AccountAdvantagesViewModel(
      * Each card has a mandatory Feature Flipping condition
      * and sometimes another one that depends on the fidelity status of the user
      */
+    @Suppress("ComplexMethod")
     private fun updateTiles() {
         viewModelScope.launch(backgroundDispatcher) {
             val listTiles = arrayListOf<AdvantageTileTypeUI>()
             if (loyaltyStatus.value is LoyaltyStatus.Card) {
                 if (FeatureFlippingConfig.isCardMesOffresPersonnaliseesEnabled()) {
                     listTiles.add(AdvantageTileTypeUI.CustomOffers(tilesDataHolder.customOffers))
+                }
+                if (FeatureFlippingConfig.isMatEnVacancesEnabled() &&
+                    loyaltyStatus.value is LoyaltyStatus.Card
+                ) {
+                    listTiles.add(AdvantageTileTypeUI.CustomOffersPlaceholder(tilesDataHolder.customOffers))
                 }
                 if (FeatureFlippingConfig.isCardVignettesEnabled()) {
                     listTiles.add(AdvantageTileTypeUI.Stickers(tilesDataHolder.stickers))
@@ -378,6 +384,7 @@ sealed class AdvantageTileTypeUI {
     class Vouchers(var data: VouchersTileUIData? = null) : AdvantageTileTypeUI()
     class DiscountCode(var data: VouchersTileUIData? = null) : AdvantageTileTypeUI()
     class CustomOffers(var data: CustomOffersInfosUIData? = null) : AdvantageTileTypeUI()
+    class CustomOffersPlaceholder(var data: CustomOffersInfosUIData? = null) : AdvantageTileTypeUI()
 }
 
 data class AdvantageTiles(

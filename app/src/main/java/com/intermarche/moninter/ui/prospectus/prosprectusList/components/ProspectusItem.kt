@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -21,8 +22,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
-import androidx.constraintlayout.compose.ConstraintLayout
-import androidx.constraintlayout.compose.Dimension
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.ui.LoadImage
@@ -44,50 +43,95 @@ fun ProspectusItem(
             .clickable {
                 onProspectusClick(uiHomeProspectus)
             }
-            .height(290.dp)
+            .height(300.dp)
     ) {
-        ConstraintLayout(Modifier.fillMaxSize()) {
-            val (image, column) = createRefs()
-            LoadImage(
-                modifier = Modifier.constrainAs(image) {
-                    top.linkTo(parent.top)
-                    bottom.linkTo(parent.bottom)
-                    start.linkTo(parent.start)
-                    end.linkTo(parent.end)
-                    width = Dimension.fillToConstraints
-                    height = Dimension.fillToConstraints
-                },
-                imageUrl = uiHomeProspectus.thumbnailUrl,
-                placeHolder = R.drawable.bg_product_placeholder,
-                error = R.drawable.ic_product_error,
-                contentScale = ContentScale.Crop,
-                circularReveal = CircularReveal(duration = 800),
-                previewPlaceHolder = R.drawable.ic_product_error
-            )
-            Column(
-                modifier = Modifier
-                    .constrainAs(column) {
-                        bottom.linkTo(parent.bottom)
-                        start.linkTo(parent.start)
-                        end.linkTo(parent.end)
-                        width = Dimension.fillToConstraints
-                    }
-                    .height(72.dp)
-                    .background(Color.White)
-                    .padding(2.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                TextContentSB(uiHomeProspectus.validity)
-                TextContentMR(
-                    uiHomeProspectus.name,
-                    overflow = TextOverflow.Ellipsis,
-                    maxLines = 2,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxSize()
-                )
-            }
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+        ) {
+            ProspectusImage(uiHomeProspectus = uiHomeProspectus)
+            ProspectusInfo(uiHomeProspectus = uiHomeProspectus)
         }
     }
+}
+
+@Composable
+fun ProspectusImage(uiHomeProspectus: UiHomeProspectus) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(220.dp)
+    ) {
+        LoadImage(
+            modifier = Modifier.fillMaxWidth(),
+            imageUrl = uiHomeProspectus.thumbnailUrl,
+            placeHolder = R.drawable.bg_product_placeholder,
+            error = R.drawable.ic_product_error,
+            contentScale = ContentScale.Fit,
+            circularReveal = CircularReveal(duration = 800),
+            previewPlaceHolder = R.drawable.ic_product_error
+        )
+    }
+}
+
+@Composable
+fun ProspectusInfo(uiHomeProspectus: UiHomeProspectus) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(172.dp)
+            .background(Color.White)
+            .padding(2.dp)
+    ) {
+        TextContentSB(
+            uiHomeProspectus.validity,
+        )
+        TextContentMR(
+            uiHomeProspectus.name,
+            overflow = TextOverflow.Ellipsis,
+            maxLines = 2,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxSize()
+        )
+    }
+}
+@ExperimentalAnimationApi
+@Preview(showBackground = true)
+@Composable
+fun ProspectusImagePreview(
+    @PreviewParameter(ProspectusDataProviderPreview::class) fakeHomeProspectus: HomeProspectus
+) {
+    val fakeUiHomeProspectus = UiHomeProspectus(
+        homeProspectus = fakeHomeProspectus,
+        name = "",
+        thumbnailUrl = "https://www.intermarche.com/home/prospectus.html/proximite/" +
+            "uploads/catalog/3255/images/3/0.jpg",
+        validity = "",
+        catalogUrl = "",
+        catalogId = 17
+    )
+
+    ProspectusImage(fakeUiHomeProspectus)
+}
+
+@ExperimentalAnimationApi
+@Preview(showBackground = true)
+@Composable
+fun ProspectusInfoPreview(
+    @PreviewParameter(ProspectusDataProviderPreview::class) fakeHomeProspectus: HomeProspectus
+) {
+    val fakeUiHomeProspectus = UiHomeProspectus(
+        homeProspectus = fakeHomeProspectus,
+        name = "Les 4 semaines les moins chères de France",
+        thumbnailUrl = "",
+        validity = "Du 16/01 au 21/01",
+        catalogUrl = "",
+        catalogId = 17
+    )
+
+    ProspectusInfo(fakeUiHomeProspectus)
 }
 
 @ExperimentalAnimationApi

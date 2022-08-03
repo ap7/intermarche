@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
+import androidx.compose.runtime.collectAsState
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
@@ -114,12 +115,15 @@ class DeliveryMethodsActivity :
         )
 
         binding.cartFooter.setContent {
+            val isCartFooterVisible = mainViewModel.isCartFooterVisible.collectAsState()
             MonInterTheme {
-                CheckoutFooter(
-                    cartFooterViewModel = mainViewModel.cartFooterViewModel,
-                    actionLabelNew = R.string.common_continue,
-                    showNewLayout = ABTest.isOptimCTACheckoutEnabled
-                )
+                if (isCartFooterVisible.value) {
+                    CheckoutFooter(
+                        cartFooterViewModel = mainViewModel.cartFooterViewModel,
+                        actionLabelNew = R.string.common_continue,
+                        showNewLayout = ABTest.isOptimCTACheckoutEnabled
+                    )
+                }
             }
         }
     }

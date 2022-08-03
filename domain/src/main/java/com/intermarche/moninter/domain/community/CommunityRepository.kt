@@ -1,0 +1,23 @@
+package com.intermarche.moninter.domain.community
+
+import java.io.InputStream
+
+interface CommunityRepository {
+
+    suspend fun sendFamilyAdhesion(
+        userId: String,
+        body: CommunityRequest,
+        files: List<Pair<InputStream, String>>,
+    ): Result<CommunityResponse>
+
+    suspend fun sendBabyAdhesion(
+        userId: String,
+        body: CommunityRequest
+    ): Result<CommunityResponse>
+
+    suspend fun sendBudgetAdhesion(
+        userId: String,
+        body: CommunityRequest,
+        files: List<Pair<InputStream, String>>,
+    ): Result<CommunityResponse>
+}

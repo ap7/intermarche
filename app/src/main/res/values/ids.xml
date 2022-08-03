@@ -23,6 +23,7 @@
     <string name="shared_elt_volume" translatable="false">shared_elt_volume</string>
     <string name="shared_elt_unavailable" translatable="false">shared_elt_unavailable</string>
     <string name="shared_elt_description" translatable="false">shared_elt_description</string>
+    <string name="shared_elt_brand" translatable="false">shared_elt_brand</string>
     <string name="shared_elt_packaging" translatable="false">shared_elt_packaging</string>
     <string name="shared_elt_origin_price" translatable="false">shared_elt_origin_price</string>
     <string name="shared_elt_price" translatable="false">shared_elt_price</string>
@@ -60,5 +61,5 @@
     <item name="full_form_optin_share_details_yes" type="id" />
     <item name="full_form_optin_share_details_no" type="id" />
 
-
+    <item name="map" type="id" />
 </resources>

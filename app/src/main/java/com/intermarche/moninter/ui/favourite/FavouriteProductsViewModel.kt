@@ -12,12 +12,15 @@ import androidx.recyclerview.widget.DividerItemDecoration
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.data.favourites.UsualProductsStats
 import com.intermarche.moninter.core.quantityLabel
+import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.NeedReLoggingException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ITM
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.product.Product
@@ -69,9 +72,13 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
 import io.reactivex.rxkotlin.plusAssign
 import java.util.Locale
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
-@Suppress("TooManyFunctions", "LongParameterList")
+@Suppress("TooManyFunctions", "LongParameterList", "LargeClass")
 class FavouriteProductsViewModel(
     context: Context,
     userSession: UserSession,
@@ -80,11 +87,15 @@ class FavouriteProductsViewModel(
     private val productLocalPreferences: ProductLocalPreferences,
     override val shoppingCart: ShoppingCart,
     private val storesManager: UserStoresManager,
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val usualProductsRepository: ProductSearchRepository,
     private val productCategoryRepository: ProductCategoryRepository,
     private val locale: Locale = countryLocale,
     private val favouriteListsRepository: FavouriteListsRepository,
-    tagContext: TagContext
+    tagContext: TagContext,
+    private val tagManager: TagManager,
+    @BackgroundDispatcher
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : QuantityUpdateViewModel(
     shoppingCart = shoppingCart,
     userSession = userSession,
@@ -760,6 +771,22 @@ class FavouriteProductsViewModel(
         }
     }
 
+    fun addAllProductsToCart(products: List<Product>) {
+        GlobalScope.launch(backgroundDispatcher) {
+            quantityUpdateUseCase.addAllToCart(products.map { it to it.quantityIncrement })
+            products.forEach {
+                val itemQuantity =
+                    shoppingCart.getShoppingCartItemQuantity(productId = it.getIdProduct()) ?: 0
+                tagManager.tagAddToCart(
+                    it,
+                    itemQuantity + 1,
+                    itemQuantity,
+                    form = TagManager.ADD_TO_CART_FROM.SHOPPING_LIST_ALL
+                )
+            }
+        }
+    }
+
     private fun displayNoECommerceState() {
         productsViewModel.clear()
         emptyStateViewModel.set(
@@ -812,6 +839,7 @@ class FavouriteProductsViewModel(
         get() = UsualProductsStats(productsArePresent = productsViewModel.isNotEmpty())
 }
 
+@Suppress("LongParameterList")
 class FavouriteProductsViewModelFactory(
     private val resources: AndroidResources,
     private val context: Context,
@@ -819,11 +847,13 @@ class FavouriteProductsViewModelFactory(
     private val userSession: UserSession,
     private val shoppingCart: ShoppingCart,
     private val storesManager: UserStoresManager,
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val productLocalPreferences: ProductLocalPreferences,
     private val productCategoryRepository: ProductCategoryRepository,
     private val usualProductsRepository: ProductSearchRepository,
     private val favouriteListsRepository: FavouriteListsRepository,
-    private val tagContext: TagContext
+    private val tagContext: TagContext,
+    private val tagManager: TagManager
 ) {
     fun supply() = FavouriteProductsViewModel(
         context = context,
@@ -835,8 +865,10 @@ class FavouriteProductsViewModelFactory(
         usualProductsRepository = usualProductsRepository,
         productLocalPreferences = productLocalPreferences,
         storesManager = storesManager,
+        quantityUpdateUseCase = quantityUpdateUseCase,
         favouriteListsRepository = favouriteListsRepository,
-        tagContext = tagContext
+        tagContext = tagContext,
+        tagManager = tagManager
     )
 }
 

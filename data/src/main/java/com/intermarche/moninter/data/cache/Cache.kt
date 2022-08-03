@@ -2,7 +2,9 @@ package com.intermarche.moninter.data.cache
 
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.threeten.bp.Instant
+import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
+import org.threeten.bp.temporal.ChronoUnit
 import org.threeten.bp.temporal.TemporalAmount
 
 /**
@@ -44,13 +46,7 @@ class TTL private constructor(val expiration: () -> Instant) {
          * Creates a TTL that expires tomorrow at midnight (French Timezone)
          */
         fun expiringTomorrow(): TTL = TTL {
-            ZonedDateTime.now(ZONE_ID_PARIS)
-                .plusDays(1)
-                .withHour(0)
-                .withMinute(0)
-                .withSecond(0)
-                .withNano(0)
-                .toInstant()
+            LocalDate.now().plusDays(1).atStartOfDay(ZONE_ID_PARIS).toInstant()
         }
 
         /**
@@ -68,10 +64,8 @@ class TTL private constructor(val expiration: () -> Instant) {
          */
         fun expiringOnNextHour(): TTL = TTL {
             ZonedDateTime.now(ZONE_ID_PARIS)
+                .truncatedTo(ChronoUnit.HOURS)
                 .plusHours(1)
-                .withMinute(0)
-                .withSecond(0)
-                .withNano(0)
                 .toInstant()
         }
     }

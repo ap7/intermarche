@@ -58,8 +58,6 @@ class PaymentMethodViewModel(
 
     val isSeeMoreSecurityVisible = ObservableBoolean(false)
 
-    val selectedPaymentCardId = ObservableInt(-1)
-
     fun onClickSeeMoreSecurity(view: View?) {
         isSeeMoreSecurityVisible.set(!isSeeMoreSecurityVisible.get())
     }
@@ -73,7 +71,7 @@ class PaymentMethodViewModel(
     // *********************************************
 
     private fun onPaymentSelection(selectedPaymentType: DeliveryMethod.PaymentOption.Type?) {
-        paymentMethodUseCase.setPayment(selectedPaymentType)
+        selectedPaymentType?.let { paymentMethodUseCase.setPayment(it) }
 
         updatePaymentInfoDescription()
 
@@ -95,7 +93,9 @@ class PaymentMethodViewModel(
         )
 
         paymentMethodDescVisible.set(selectedPaymentType != null && selectedPaymentType != ONLINE)
-        val selectedPaymentMethods = paymentMethodUseCase.getPaymentMethods(selectedPaymentType)
+        val selectedPaymentMethods = paymentMethodUseCase.getSelectedPaymentOption()?.methods
+            ?: emptyList()
+
         paymentMethodDesc.set(
             when {
                 selectedPaymentMethods.containsAll(listOf(CARD, CHECK)) ->

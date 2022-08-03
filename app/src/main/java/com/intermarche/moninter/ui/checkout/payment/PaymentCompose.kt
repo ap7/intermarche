@@ -15,77 +15,112 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.cart.view.CheckoutFooter
+import com.intermarche.moninter.ui.cart.view.StockChangedDialog
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
+import com.intermarche.moninter.ui.designsystem.molecules.ItmDialog
 import com.intermarche.moninter.ui.designsystem.molecules.ItmDialogCustomContent
+import com.intermarche.moninter.ui.designsystem.utils.toNullableAnnotatedString
+import com.intermarche.moninter.ui.shared.entities.DialogUIState
+import com.intermarche.moninter.ui.widget.CartFooterViewModel
+
+@Composable
+fun PaymentScreen(
+    state: PaymentViewModel.PaymentUIState,
+    footerViewModel: CartFooterViewModel,
+    showNewLayout: Boolean,
+    dismissErrorStockChanged: () -> Unit
+) {
+    CheckoutFooter(
+        cartFooterViewModel = footerViewModel,
+        actionLabelNew = R.string.payment_cta_new,
+        showNewLayout = showNewLayout
+    )
+    state.apply {
+        errorPaymentFallback?.let {
+            PaymentFallbackDialog(error = it)
+        } ?: error?.let {
+            ItmDialog(it)
+        } ?: errorStockChangedItems?.let {
+            StockChangedDialog(it, dismissErrorStockChanged)
+        }
+    }
+}
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun PaymentFallbackDialog(
-    primaryAction: () -> Unit,
-    secondaryAction: () -> Unit,
-    dismiss: () -> Unit,
-    supportErrorCode: String? = null
+    error: DialogUIState,
 ) {
-    ItmDialogCustomContent(
-        onDismissRequest = dismiss,
-        iconRes = R.drawable.img_warning_connect,
-        primaryActionLabel = null,
-        primaryAction = null,
-        content = {
-            Column(
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 24.dp)
-            ) {
-                TextTitle2(
-                    R.string.payment_online_error_fallback_title,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(top = 16.dp)
-                )
-                TextContentMR(
-                    R.string.payment_online_error_fallback_msg,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(top = 16.dp)
-                )
-                PrimaryButton(
-                    label = R.string.payment_online_error_fallback_cta,
-                    onClick = {
-                        dismiss()
-                        primaryAction()
-                    },
+    error.apply {
+        ItmDialogCustomContent(
+            onDismissRequest = onDismissRequest,
+            iconRes = R.drawable.img_warning_connect,
+            primaryAction = null,
+            content = {
+                Column(
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 24.dp)
-                )
-                SecondaryButton(
-                    label = R.string.payment_online_error_fallback_retry_cta,
-                    onClick = {
-                        dismiss()
-                        secondaryAction()
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 8.dp)
-                )
-                supportErrorCode?.let {
-                    Text(
-                        stringResource(id = R.string.dialog_error_support_code, it),
-                        fontFamily = opensansFont,
-                        fontWeight = FontWeight.Normal,
-                        fontSize = 10.sp,
-                        color = ItmColors.grey400,
+                        .padding(horizontal = 24.dp)
+                ) {
+                    TextTitle2(
+                        labelRes = R.string.payment_online_error_fallback_title,
                         textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.padding(top = 16.dp)
                     )
+                    TextContentMR(
+                        labelString = error.messageString,
+                        labelRes = error.messageRes,
+                        labelAnnotatedString = error.messageAnnotatedString,
+                        labelResData = error.messageResData,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.padding(top = 16.dp)
+                    )
+                    PrimaryButton(
+                        labelString = primaryActionLabelString,
+                        labelRes = primaryActionLabelRes,
+                        labelAnnotatedString = primaryActionLabelAnnotatedString,
+                        labelResData = primaryActionLabelResData,
+                        onClick = primaryAction,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 24.dp)
+                    )
+                    val secondaryLabel = toNullableAnnotatedString(
+                        secondaryActionLabelString,
+                        secondaryActionLabelRes,
+                        secondaryActionLabelAnnotatedString,
+                        secondaryActionLabelResData
+                    )
+                    if (secondaryLabel != null && secondaryAction != null) {
+                        SecondaryButton(
+                            labelAnnotatedString = secondaryLabel,
+                            onClick = secondaryAction,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 8.dp)
+                        )
+                    }
+                    formatSupportErrorCode()?.let {
+                        Text(
+                            stringResource(id = R.string.dialog_error_support_code, it),
+                            fontFamily = opensansFont,
+                            fontWeight = FontWeight.Normal,
+                            fontSize = 10.sp,
+                            color = ItmColors.grey400,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
                 }
             }
-        }
-    )
+        )
+    }
 }

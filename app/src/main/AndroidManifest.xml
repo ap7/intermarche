@@ -186,7 +186,7 @@
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.account.management.ItmConnectActivity"
-            android:theme="@style/AppTheme.Callback" />
+            android:theme="@style/AppTheme.Callback"/>
         <activity
             android:name=".ui.account.loyalty.LoyaltyActivity"
             android:label="@string/loyalty_title"
@@ -249,12 +249,6 @@
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.cart.view.ShoppingCartActivity"
-            android:label="@string/shopping_cart_title"
-            android:launchMode="singleTask"
-            android:screenOrientation="sensorPortrait"
-            android:theme="@style/AppTheme.Modal.ShoppingCart" />
-        <activity
-            android:name=".ui.cart.ShoppingCartComposeActivity"
             android:label="@string/shopping_cart_title"
             android:launchMode="singleTask"
             android:screenOrientation="sensorPortrait"
@@ -723,6 +717,10 @@
             android:name=".ui.offers.CustomOffersActivity"
             android:label="@string/custom_offers_title"
             android:screenOrientation="sensorPortrait" />
+         <activity
+            android:name=".ui.offers.CustomOffersPlaceholderActivity"
+            android:label="@string/custom_offers_title"
+            android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.communities.CommunitiesActivity"
             android:label="@string/communities_title"
@@ -734,6 +732,14 @@
          <activity
             android:name=".ui.communities.families.attachment.CommunityFamilyAttachmentActivity"
             android:label="@string/community_family_signup_title_screen"
+            android:screenOrientation="sensorPortrait" />
+       <activity
+            android:name=".ui.communities.babies.CommunityBabyActivity"
+            android:label="@string/community_baby_activity_title"
+            android:screenOrientation="sensorPortrait" />
+        <activity
+            android:name=".ui.communities.budget.CommunityBudgetActivity"
+            android:label="@string/communities_budget_title"
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.offers.CustomOfferProductsActivity"
@@ -767,15 +773,15 @@
             android:required="false" />
     </application>
 
-    <uses-feature android:name="android.hardware.camera" />
-    <uses-feature android:name="android.hardware.camera.autofocus" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-permission android:name="android.permission.CAMERA" />
 
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
-    <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />

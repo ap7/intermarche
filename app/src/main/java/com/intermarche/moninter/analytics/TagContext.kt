@@ -411,8 +411,19 @@ class TagContext(
         }
     }
 
-    fun updateBoutiquePageName(pageName: String) {
-        screensVariables[PAGE_BOUTIQUE_NAME_KEY] = pageName
+    fun updateBoutiquePageName(pageName: String?) {
+        if (pageName != null) screensVariables[PAGE_BOUTIQUE_NAME_KEY] = pageName else
+            screensVariables.remove(PAGE_BOUTIQUE_NAME_KEY)
+    }
+
+    fun updateBoutiquePageCategory(categoryName: String?) {
+        if (categoryName != null) screensVariables[PAGE_BOUTIQUE_CATEGORY_NAME_KEY] =
+            categoryName else screensVariables.remove(PAGE_BOUTIQUE_CATEGORY_NAME_KEY)
+    }
+
+    fun updateBoutiquePageId(id: String?) {
+        if (id != null) screensVariables[PAGE_BOUTIQUE_ID_KEY] =
+            id else screensVariables.remove(PAGE_BOUTIQUE_ID_KEY)
     }
 
     fun getUniversName() = screensVariables[PAGE_CATEGORY_KEY]
@@ -582,6 +593,8 @@ class TagContext(
         const val PAGE_TYPE_KEY = "page_type"
         const val PAGE_PROSPECTUS_NAME_KEY = "page_prospectus_name"
         const val PAGE_BOUTIQUE_NAME_KEY = "page_boutique_name"
+        const val PAGE_BOUTIQUE_ID_KEY = "page_boutique_id"
+        const val PAGE_BOUTIQUE_CATEGORY_NAME_KEY = "page_boutique_category"
         const val PAGE_ARTICLE_NAME_KEY = "page_article_name"
         const val SEARCH_KEYWORDS_KEY = "search_keywords"
         const val SEARCH_PAGE_NUMBER_KEY = "search_page_number"

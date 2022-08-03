@@ -84,10 +84,10 @@ private fun DisplayFab() {
 
 @Composable
 fun FabMiddleScreenButton(
-    onClick: () -> Unit,
     expanded: Boolean = true,
     label: String,
-    @DrawableRes icon: Int?
+    @DrawableRes icon: Int?,
+    onClick: () -> Unit
 ) {
     val collapsedWidth = 40.dp
     MonInterTheme {

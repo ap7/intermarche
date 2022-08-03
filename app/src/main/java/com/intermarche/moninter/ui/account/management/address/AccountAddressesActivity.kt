@@ -70,7 +70,10 @@ class AccountAddressesActivity :
         when (requestCode) {
             COMPLETE_FORM_REQUEST_CODE, EDIT_ADDRESS_REQUEST_CODE -> {
                 viewModel.fetchData()
-                displaySnackbar(R.string.full_form_submit_success_message, Snackbar.LENGTH_LONG)
+                displaySnackbar(
+                    messageRes = R.string.full_form_submit_success_message,
+                    duration = Snackbar.LENGTH_LONG
+                )
             }
         }
     }

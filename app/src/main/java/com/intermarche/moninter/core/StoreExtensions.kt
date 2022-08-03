@@ -29,6 +29,7 @@ import com.intermarche.moninter.utils.getLabel
 import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.toEpochMilli
 import com.intermarche.moninter.utils.uiFormat
+import javax.annotation.concurrent.Immutable
 import kotlin.math.abs
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.Instant
@@ -307,10 +308,12 @@ fun Store.computeOpenTillMessage(context: Context): StoreOpenTillMessageUi? {
     }
 }
 
+@Immutable
 data class StoreOpenTillMessageUi(
     val state: StoreState,
     val hourMessage: String
 ) {
+    @Immutable
     enum class StoreState(val state: Int, @ColorRes val colorRes: Color) {
         ClOSED(R.string.store_locator_list_item_store_closed, ItmColors.orange500),
         OPEN(R.string.store_locator_list_item_store_opened, ItmColors.green500)

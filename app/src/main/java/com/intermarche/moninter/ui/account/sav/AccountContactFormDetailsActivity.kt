@@ -395,11 +395,11 @@ class AccountContactFormDetailsActivity :
                     },
                     { error ->
                         displaySnackbar(
-                            error.toCommonErrorString(
+                            messageString = error.toCommonErrorString(
                                 resources,
                                 showServiceMessage = true
                             ),
-                            Snackbar.LENGTH_LONG
+                            duration = Snackbar.LENGTH_LONG
                         )
                     }
                 )

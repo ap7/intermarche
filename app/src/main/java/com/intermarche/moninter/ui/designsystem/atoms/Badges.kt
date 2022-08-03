@@ -25,10 +25,10 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 
-fun Query.FilterState.toColor(switchMode: Boolean = false) =
+fun Query.FilterState.toStrokeColor() =
     when (this) {
         Query.FilterState.SELECTED -> {
-            if (switchMode) ItmColors.grey200 else ItmColors.red500
+            ItmColors.red500
         }
         Query.FilterState.ENABLED -> {
             ItmColors.grey200
@@ -38,6 +38,18 @@ fun Query.FilterState.toColor(switchMode: Boolean = false) =
         }
     }
 
+fun Query.FilterState.toTextColor(switchMode: Boolean = false) = when (this) {
+    Query.FilterState.SELECTED -> {
+        if (switchMode) ItmColors.grey900 else ItmColors.red500
+    }
+    Query.FilterState.DISABLED -> {
+        ItmColors.grey100
+    }
+    else -> {
+        ItmColors.grey900
+    }
+}
+
 @Composable
 fun Chips(
     label: String,
@@ -45,18 +57,13 @@ fun Chips(
     onClick: (Boolean) -> Unit,
     state: Query.FilterState
 ) {
-    val color = state.toColor()
-    val strokeWidth = if (state == Query.FilterState.SELECTED) { 2.dp } else 1.dp
-    val colorText = when (state) {
-        Query.FilterState.SELECTED -> { ItmColors.red500 }
-        Query.FilterState.DISABLED -> { ItmColors.grey100 }
-        else -> {
-            ItmColors.grey900
-        }
-    }
+    val strokeColor = state.toStrokeColor()
+    val strokeWidth = if (state == Query.FilterState.SELECTED) {
+        2.dp
+    } else 1.dp
     Surface(
         shape = RoundedCornerShape(4.dp),
-        border = BorderStroke(strokeWidth, color = color),
+        border = BorderStroke(strokeWidth, color = strokeColor),
         modifier = Modifier
             .clickable(
                 onClick = {
@@ -71,7 +78,7 @@ fun Chips(
             fontFamily = intermarcheFont,
             fontWeight = FontWeight.Normal,
             fontSize = 14.sp,
-            color = colorText,
+            color = state.toTextColor(),
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .padding(8.dp)

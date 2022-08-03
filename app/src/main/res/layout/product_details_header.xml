@@ -261,7 +261,7 @@
             android:layout_marginHorizontal="@dimen/value_16dp"
             android:layout_marginTop="@dimen/value_16dp"
             android:text="@{model.brand}"
-            android:transitionName="@string/shared_elt_description"
+            android:transitionName="@string/shared_elt_brand"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/no_alimentary_legal_mention_container"
@@ -303,7 +303,7 @@
 
         <ImageButton
             android:id="@+id/market_place_states_info"
-            style="@style/Apptentive.Widget.Button.Borderless"
+            style="@style/AppTheme.Button.Borderless"
             visible="@{model.isMarketPlace}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -339,11 +339,21 @@
             android:layout_height="wrap_content"
             style="@style/TextAppearance.ContentLR"
             android:text="@{model.productOrigin}"
-            visible="@{!model.productOrigin.empty}"
+            visible="@{model.productOriginVisible}"
             android:layout_marginTop="@dimen/value_8dp"
+            android:id="@+id/product_details_origin"
             app:layout_constraintEnd_toEndOf="@+id/product_details_brand"
             app:layout_constraintTop_toBottomOf="@id/quality_pictos"
             app:layout_constraintStart_toStartOf="@+id/product_details_brand" />
+
+        <androidx.compose.ui.platform.ComposeView
+            app:layout_constraintTop_toBottomOf="@id/product_details_origin"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_width="match_parent"
+            android:id="@+id/mdd_shop_redirection"
+            android:layout_marginTop="@dimen/value_8dp"
+            android:layout_margin="@dimen/value_8dp"
+            android:layout_height="wrap_content" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

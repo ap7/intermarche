@@ -266,6 +266,13 @@ class ShopActivity :
         handleBack()
     }
 
+    override fun onDestroy() {
+        tagContext.updateBoutiquePageName(null)
+        tagContext.updateBoutiquePageCategory(null)
+        tagContext.updateBoutiquePageId(null)
+        super.onDestroy()
+    }
+
     override fun onSupportNavigateUp() = finish().let { true }
 
     /* ***************** */

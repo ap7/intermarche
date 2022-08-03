@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.checkout.payment
 
-import StockChangedDialog
 import android.app.Activity
 import android.content.Context
 import android.content.DialogInterface
@@ -29,7 +28,6 @@ import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
-import com.intermarche.moninter.ui.cart.view.CheckoutFooter
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.orderrecap.OrderRecapActivity
@@ -38,7 +36,6 @@ import com.intermarche.moninter.ui.checkout.payment.PELWebViewActivity.Companion
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.SingleEvent
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.molecules.InfoCard
-import com.intermarche.moninter.ui.designsystem.molecules.ItmDialog
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.utils.displaySnackbar
@@ -117,49 +114,22 @@ class PaymentActivity :
                 MonInterTheme {
                     if (isOnlineErrorWarningVisible) {
                         InfoCard(
-                            R.string.payment_online_error_fallback_warning,
+                            labelRes = R.string.payment_online_error_fallback_warning,
                             modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
                         )
-                    }
-
-                    errorPaymentFallback?.let {
-                        PaymentFallbackDialog(
-                            dismiss = {
-                                paymentViewModel.submitIntent(
-                                    PaymentViewModel.PaymentIntentUI.DismissError()
-                                )
-                            },
-                            primaryAction = {
-                                paymentViewModel.submitIntent(
-                                    PaymentViewModel.PaymentIntentUI.DismissErrorRetryPayment(false)
-                                )
-                            },
-                            secondaryAction = {
-                                paymentViewModel.submitIntent(
-                                    PaymentViewModel.PaymentIntentUI.DismissErrorRetryPayment(true)
-                                )
-                            },
-                            supportErrorCode = it.formatSupportErrorCode()
-                        )
-                    } ?: error?.let {
-                        ItmDialog(it) { intentUI -> paymentViewModel.submitIntent(intentUI) }
-                    } ?: errorStockChangedItems?.let {
-                        StockChangedDialog(it) {
-                            paymentViewModel.submitIntent(
-                                PaymentViewModel.PaymentIntentUI.DismissError()
-                            )
-                        }
                     }
                 }
             }
         }
 
         findViewById<ComposeView>(R.id.footer)?.setContent {
+            val state = paymentViewModel.state.collectAsState()
             MonInterTheme {
-                CheckoutFooter(
-                    cartFooterViewModel = paymentViewModel.footerViewModel,
-                    actionLabelNew = R.string.payment_cta_new,
-                    showNewLayout = ABTest.isOptimCTACheckoutEnabled
+                PaymentScreen(
+                    state = state.value,
+                    footerViewModel = paymentViewModel.footerViewModel,
+                    showNewLayout = ABTest.isOptimCTACheckoutEnabled,
+                    dismissErrorStockChanged = paymentViewModel::dismissErrorStockChanged
                 )
             }
         }
@@ -241,7 +211,10 @@ class PaymentActivity :
 
         when (requestCode) {
             EDIT_ADDRESS_REQUEST_CODE -> {
-                displaySnackbar(R.string.full_form_submit_success_message, Snackbar.LENGTH_LONG)
+                displaySnackbar(
+                    messageRes = R.string.full_form_submit_success_message,
+                    duration = Snackbar.LENGTH_LONG
+                )
             }
         }
     }

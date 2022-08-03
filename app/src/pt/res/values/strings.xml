@@ -294,6 +294,15 @@
     <string name="delivery_slot_picker_list_header_count">(%1$d/%2$d)</string>
     <string name="delivery_slot_picker_list_header_full">Cheio</string>
     <string name="delivery_slot_picker_list_header_unavailable">Indisponível</string>
+    <plurals name="shopping_cart_unavailable_products_title">
+      <item quantity="one">T_%s produit indisponible</item>
+      <item quantity="other">T_%s produits indisponibles</item>
+    </plurals>
+  <plurals name="shopping_cart_unavailable_products_message">
+    <item quantity="one">T_Le produit suivant est indisponible. Si vous le souhaitez, remplacez-le par un produit similaire.</item>
+    <item quantity="other">T_Les produits suivants sont indisponibles. Si vous le souhaitez, remplacez-les par des produits similaires.</item>
+  </plurals>
+    <string name="shopping_cart_unavailable_product_delete_all_cta">@string/delete_all</string>
 
     <string name="delivery_slot_picker_loyalty_warning">Atenção</string>
     <plurals name="delivery_slot_picker_loyalty_warning_info">
@@ -319,6 +328,8 @@
     <string name="error_no_network">Ligação perdida!\n Tente novamente mais tarde.</string>
     <string name="error_no_network_title">Ligação perdida!</string>
     <string name="error_no_network_message">Não se preocupe, vai encontrá-la…</string>
+    <string name="error_title">T_Une erreur s’est produite.</string>
+    <string name="error_tech_message">T_Veuillez réessayer. Si le problème persiste, nous vous invitons à revenir plus tard.</string>
     <string name="error_operation_failed_title">Ai! Ai! Ai!</string>
     <string name="error_not_authorized">Ups! Parece não ter uma sessão iniciada, tente voltar a iniciar sessão</string>
     <string name="error_pel_not_configured">Os meios de pagamento que registou não estão disponíveis nesta loja.</string>
@@ -699,17 +710,35 @@
   <string name="community_family_child_error">T_Veuillez renseigner ce champs</string>
   <string name="community_family_child_validate">T_Valider</string>
 
-  <string name="community_family_attachment_title">Transmettez-nous vos pièces justificatives :</string>
-  <string name="community_family_attachment_text1">•\t\t\tLivret de famille ou actes de naissance</string>
-  <string name="community_family_attachment_text2">•\t\t\tAttestation d’hébergement\n(si le nom des enfants est différent du titulaire de la carte de fidélité)</string>
-  <string name="community_family_attachment_model">Télécharger un modèle d’attestation</string>
-  <string name="community_family_attachment_upload_cta">Choisir un fichier</string>
-  <string name="community_family_attachment_upload_allowed">Formats acceptés : PDF, PNG, JPG.\nTaille de fichiers : 2 Mo maximum.</string>
-  <string name="community_family_attachment_upload_error_type">Ce format de fichier n’est pas accepté.</string>
-  <string name="community_family_attachment_upload_error_size">Votre fichier dépasse la limite autorisée de 2 Mo.</string>
-  <string name="community_family_attachment_valid_cta">M’inscrire</string>
-  <string name="community_family_attachment_valid_cta_conditions">En cliquant sur « M’inscrire », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
-  <string name="community_family_attachment_valid_cta_conditions_link">Voir les Conditions Générales d\'Utilisation</string>
+  <string name="community_family_attachment_title">T_Transmettez-nous vos pièces justificatives :</string>
+  <string name="community_family_attachment_text1">T_•\t\t\tLivret de famille ou actes de naissance</string>
+  <string name="community_family_attachment_text2">T_•\t\t\tAttestation d’hébergement\n(si le nom des enfants est différent du titulaire de la carte de fidélité)</string>
+  <string name="community_family_attachment_model">T_Télécharger un modèle d’attestation</string>
+  <string name="community_family_attachment_upload_cta">T_Choisir un fichier</string>
+  <string name="community_family_attachment_upload_allowed">T_Formats acceptés : PDF, PNG, JPG.\nTaille de fichiers : 2 Mo maximum.</string>
+  <string name="community_family_attachment_upload_error_type">T_Ce format de fichier n’est pas accepté.</string>
+  <string name="community_family_attachment_upload_error_size">T_Votre fichier dépasse la limite autorisée de 2 Mo.</string>
+  <string name="community_family_attachment_upload_error_already_added">T_Un fichier avec le même nom existe déjà</string>
+  <string name="community_family_attachment_upload_error_generic">T_Une erreur est survenue, veuillez réessayer</string>
+  <string name="community_family_attachment_valid_cta">T_M’inscrire</string>
+  <string name="community_family_attachment_valid_cta_conditions">T_En cliquant sur « M’inscrire », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
+  <string name="community_family_attachment_valid_cta_conditions_link">T_Voir les Conditions Générales d\'Utilisation</string>
+  <string name="community_family_attachment_size_suffix">T_.ko</string>
+
+  <string name="community_baby_activity_title">T_Intermarché bébés</string>
+  <string name="community_baby_title">T_Inscription à la communauté bébé</string>
+  <string name="community_baby_mandatory">T_Tous les champs sont obligatoires.</string>
+  <string name="community_baby_optional">T_Facultatif</string>
+  <string name="community_baby_error">T_Veuillez renseigner ce champ.</string>
+  <string name="community_baby_pregnancy_check">T_C’est une grossesse en cours.</string>
+  <string name="community_baby_baby_hint">T_Prénom de l’enfant</string>
+  <string name="community_baby_birth_date">T_Date de naissance</string>
+  <string name="community_baby_pregnancy_date">T_Date du terme</string>
+  <string name="community_baby_cgu">T_En cliquant sur « M’inscrire », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
+  <string name="community_baby_cgu_cta">T_Voir les Conditions Générales d\'Utilisation</string>
+  <string name="communities_baby_error_birth">T_La date de naissance doit être de moins de 2 ans et de plus d\'un jour</string>
+  <string name="communities_baby_error_pregnancy">T_La date de terme doit être d\'au moins un jour et de neuf mois maximum</string>
+
 
   <!-- Orders -->
     <string name="order_reminder_add_event">T_Ajouter au calendrier</string>
@@ -739,16 +768,8 @@
     <string name="order_details_see_cart">Ver o carrinho</string>
 
     <!-- Order Placement -->
-    <string name="order_recap_title">Parabéns\u00a0!</string>
-    <string name="order_recap_msg">A sua encomenda está validada.</string>
-    <string name="order_recap_title_validation_bold">A sua encomenda foi validada,</string>
-    <string name="order_recap_title_validation_regular">irá receber um e-mail de confirmação. Os nossos preparadores estão prontos!</string>
     <string name="order_recap_number">N.º %s</string>
     <string name="order_recap_footer">* A preparação de produtos frescos ao corte e as substituições (caso tenham sido aceites) podem fazer com que o montante final da sua encomenda varie bem como o montante de desconto em cartão deduzido.\n\nSer-lhe-á enviado um e-mail de resumo com o montante real a debitar assim que as nossas equipas terminem a preparação.</string>
-    <string name="order_recap_total_commande">Total da encomenda*: %s</string>
-    <string name="order_recap_remaining_cart_validation_title">Termine as suas compras validando o segundo carinho.</string>
-    <string name="order_recap_see_remaining_cart">Ver o meu carrinho</string>
-    <string name="order_recap_remaining_cart_details">%s produtos: <b>%s</b></string>
     <string name="order_recap_delivery_comment">Comentários sobre a entrega</string>
     <string name="order_recap_delivery_phone_bloc_title">Número de telefone</string>
     <string name="order_recap_delivery_phone_bloc_desc">Este número poderá ser utilizado para lhe enviar informações sobre a sua encomenda.</string>
@@ -758,7 +779,15 @@
     <string name="order_recap_status_title_time_out">A SUA ENCOMENDA FOI REGISTADA PARCIALMENTE.</string>
     <string name="order_recap_status_title_all_ko">NÃO FOI POSSÍVEL CONCLUIR A SUA ENCOMENDA</string>
 
-    <string name="order_recap_status_desc_all_success">Relativamente ao seu carrinho Intermarché, receberá um e-mail de confirmação do Intermarché e o débito será efetuado quando levantar o carrinho. Caso tenha produtos de vendedores parceiros, receberá um e-mail de confirmação de cada vendedor. O débito será efetuado assim que estes validarem os carrinhos.</string>
+  <string name="order_recap_status_desc_success_drive_online">T_Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Celle-ci sera débitée lorsque vous viendrez la récupérer en Drive.</string>
+  <string name="order_recap_status_desc_success_drive_mkp">T_Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Celle-ci sera débitée lorsque vous viendrez la récupérer en Drive.\n\nPour les produits achetés auprès de nos vendeurs partenaires, vous allez recevoir un e-mail de confirmation de la part de chaque vendeur. Une fois validée, chaque commande fera l’objet d’un débit séparé.</string>
+  <string name="order_recap_status_desc_success_drive_terminal">T_Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Vous règlerez directement en magasin lorsque vous viendrez récupérer votre commande.\n\nLors du retrait de votre commande, voici les moyens de paiement qui seront acceptés : %s.</string>
+  <string name="order_recap_status_desc_success_lad_online">T_Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Celle-ci sera débitée au moment de la livraison.</string>
+  <string name="order_recap_status_desc_success_lad_mkp">T_Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Celle-ci sera débitée au moment de la livraison.\n\nPour les produits achetés auprès de nos vendeurs partenaires, vous allez recevoir un e-mail de confirmation de la part de chaque vendeur. Une fois validée, chaque commande fera l’objet d’un débit séparé.</string>
+  <string name="order_recap_status_desc_success_lad_delivery">T_Vous allez recevoir un e-mail avec le récapitulatif de votre commande.\n\nVous réglerez directement le vendeur par %s à la réception de votre commande.</string>
+  <string name="order_recap_status_desc_success_lad_delivery_separator">T_ ou </string>
+  <string name="order_recap_status_desc_success_mkp">T_Vous allez recevoir un e-mail de confirmation de la part de chaque vendeur partenaire. Une fois validée, chaque commande fera l’objet d’un débit séparé.</string>
+
     <string name="order_recap_status_desc_partial_fail">Houve um problema num ou em vários dos seus carrinhos. Infelizmente, não foi possível concluir algumas encomendas. Estes carrinhos não serão debitados. Mas a boa notícia é que os outros carrinhos foram registados corretamente. Receberá um e-mail de confirmação relativamente aos mesmos.</string>
     <string name="order_recap_status_desc_all_ko">Houve um problema no seu carrinho. Infelizmente, a encomenda não foi validada. Este carrinho não será debitado. Por favor, volte a fazer a sua encomenda.</string>
     <string name="order_recap_status_desc_time_out">Para verificar, consulte o seu histórico de encomendas. Se um ou vários carrinhos não forem apresentados, os mesmos não serão debitados. Neste caso, volte a fazer a sua encomenda com os produtos em falta.</string>
@@ -898,7 +927,11 @@
     <string name="payment_min_amount_dialog_error_msg">O montante do seu carrinho não atinge o mínimo autorizado de %s. Por favor, complete a sua encomenda</string>
     <string name="payment_online_error_fallback_title">Não foi possível concluir o seu pagamento</string>
     <string name="payment_online_error_fallback_msg">Devido a um problema no pagamento online, o seu pagamento não pôde ser concluído. Recomendamos:</string>
-    <string name="payment_online_error_fallback_cta">Escolha o pagamento na receção</string>
+  <string name="payment_online_error_fallback_store_msg">T_Si vous le souhaitez, vous pouvez choisir de régler exceptionnellement en magasin (%s) lorsque vous viendrez récupérer votre commande.\nSinon, réessayez.</string>
+  <string name="payment_method_check">T_chèque</string>
+  <string name="payment_method_card">T_CB</string>
+  <string name="payment_online_error_fallback_store_cta">T_Payer directement en magasin</string>
+
     <string name="payment_online_error_fallback_retry_cta">Tente o pagamento Online novamente</string>
     <string name="payment_online_error_fallback_warning">Devido a um problema no pagamento online, recomendamos o pagamento na receção.</string>
 
@@ -1187,23 +1220,30 @@
     <string name="store_locator_search_hint">Procure uma morada, um local</string>
     <string name="store_locator_search_address_hint">T_1 rue des Dames 75001 Paris</string>
 
-    <string name="store_locator_services">SERVIÇOS</string>
-    <string name="store_locator_store_update_toast">Alteração de loja efetuada com sucesso</string>
-    <string name="store_locator_header_favorite">As minhas lojas</string>
-    <string name="store_locator_ecommerce_only">Apenas compras online</string>
-    <string name="store_locator_ecommerce_not_available">Apenas compras na loja</string>
-    <string name="store_locator_around_me">T_Autour de moi</string>
-    <string name="store_locator_no_suggestion_result">T_Aucun résultat trouvé</string>
+  <string name="store_locator_services">SERVIÇOS</string>
+  <string name="store_locator_store_update_toast">Alteração de loja efetuada com sucesso</string>
+  <string name="store_locator_header_favorite">As minhas lojas</string>
+  <string name="store_locator_ecommerce_only">Apenas compras online</string>
+  <string name="store_locator_ecommerce_not_available">Apenas compras na loja</string>
+  <string name="store_locator_around_me">T_Autour de moi</string>
+  <string name="store_locator_change_view_mode_liste">T_Liste</string>
+  <string name="store_locator_change_view_mode_map">T_Carte</string>
+  <string name="store_locator_no_suggestion_result">T_Aucun résultat trouvé</string>
+  <string name="store_locator_quick_filter_shipping">T_Livraison</string>
+  <string name="store_locator_quick_filter_drive">T_Drive</string>
+  <string name="store_locator_result_empty_title">T_Aucun magasin ne livre à cette adresse.</string>
+  <string name="store_locator_result_empty_description">T_Pour faire vos courses chez Intermarché, choisissez le Drive.</string>
+  <string name="store_locator_result_error_title">@string/error_title</string>
 
-    <!--change store dialog-->
-    <string name="change_store_dialog_title">Alteração de loja</string>
-    <string name="change_store_dialog_mesage">Está prestes a alterar a loja. O seu carrinho pode ser alterado em função da disponibilidade dos produtos e respetivos preços.</string>
-    <string name="change_store_dialog_stay">Manter</string>
-    <string name="change_store_dialog_change">Alterar</string>
+  <!--change store dialog-->
+  <string name="change_store_dialog_title">Alteração de loja</string>
+  <string name="change_store_dialog_mesage">Está prestes a alterar a loja. O seu carrinho pode ser alterado em função da disponibilidade dos produtos e respetivos preços.</string>
+  <string name="change_store_dialog_stay">Manter</string>
+  <string name="change_store_dialog_change">Alterar</string>
 
-    <string name="universe_products_list_header_other_categories">Outros (%1$d)</string>
-    <string name="universe_products_list_header">%1$s (%2$d)</string>
-    <string name="universe_products_list_header_with_availability">%1$s (%2$d/%3$d)</string>
+  <string name="universe_products_list_header_other_categories">Outros (%1$d)</string>
+  <string name="universe_products_list_header">%1$s (%2$d)</string>
+  <string name="universe_products_list_header_with_availability">%1$s (%2$d/%3$d)</string>
     <string name="label_to_remove_from_store_name">Intermarché</string>
 
     <!-- Usual products -->
@@ -1315,8 +1355,30 @@
     <string name="shopping_cart_error_field_required">Este campo é obrigatório</string>
     <string name="shopping_cart_number_product">número dos produtos</string>
 
+  <plurals name="shopping_cart_validate_cta">
+    <item quantity="one">Valider mon panier (%s)</item>
+    <item quantity="other">Valider mes paniers (%s)</item>
+  </plurals>
+  <plurals name="exceededitems_products_count">
+    <item quantity="one">1 produit retiré</item>
+    <item quantity="other">%d produits retirés</item>
+  </plurals>
 
-    <string name="label_choose_shooping_cart">Para cada carrinho, escolha a modalidade de recolha e o método de pagamento para terminar a sua encomenda.</string>
+  <plurals name="exceededitems_message">
+    <item quantity="one">En raison d’un dépassement de la quantité maximum commandable, le produit suivant a été retiré de votre panier.</item>
+    <item quantity="other">En raison d’un dépassement de la quantité maximum commandable, les produits suivants ont été retirés de votre panier.</item>
+  </plurals>
+
+  <string name="shopping_cart_unavailable_service_promo_title">T_Promotions indisponibles</string>
+  <plurals name="shopping_cart_unavailable_service_promo_message">
+    <item quantity="one">T_Un problème technique est survenu et nos promotions sont temporairement indisponibles.\nSi vous le souhaitez, vous pouvez toujours acheter ce produit mais malheureusement, la promotion ne pourra pas être appliquée. Sinon, nous vous invitons à modifier votre panier.</item>
+    <item quantity="other">T_Un problème technique est survenu et nos promotions sont temporairement indisponibles.\nSi vous le souhaitez, vous pouvez toujours acheter ces produits mais malheureusement, les promotions ne pourront pas être appliquées. Sinon, nous vous invitons à modifier votre panier.</item>
+  </plurals>
+  <plurals name="shopping_cart_unavailable_service_promo_cta">
+    <item quantity="one">T_Conserver le produit</item>
+    <item quantity="other">T_Conserver les produits</item>
+  </plurals>
+  <string name="shopping_cart_unavailable_service_promo_cancel">T_Modifier mon panier</string>
 
 
     <string name="substitution_all_title">Produtos substituíveis (%d)</string>
@@ -2811,6 +2873,11 @@
     <string name="store_locator_list_item_secondary_button_text">T_Plus d\'informations</string>
     <string name="store_locator_list_item_primary_button_text">T_Choisir ce magasin</string>
     <string name="store_locator_list_item_primary_button_text_private_store">T_Saisir le code d\'accès</string>
+    <string name="store_locator_list_item_gas_station">T_Station services</string>
+    <string name="store_locator_list_item_gas_station_type">24/7</string>
     <string name="store_locator_flow_title">T_Changer de magasin</string>
+
+    !--mdd-->
+    <string name="see_all_mdd_products">T_Voir les produits </string>
 </resources>
 

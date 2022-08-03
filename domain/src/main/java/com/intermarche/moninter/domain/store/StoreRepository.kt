@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.store
 
+import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.StoreRepository.StoreFilter.StoreDeliveryType
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
@@ -7,7 +8,8 @@ import io.reactivex.Single
 
 interface StoreRepository {
 
-    fun searchStores(query: Query): Single<StoresSearchResult>
+    suspend fun fetchStores(query: Query): Result<StoresSearchResult>
+    fun searchStores(query: Query): Single<List<Store>>
     fun getStoreDetails(id: String, forceLoad: Boolean = false): Single<Store>
     fun checkPassword(storeId: String, accessCode: String): Single<Boolean>
     suspend fun getNextTimeSlot(
@@ -54,8 +56,8 @@ interface StoreRepository {
 
 // Will be changed to service response value.
 val storesListLocalFilters = listOf<StoreRepository.StoreFilter>(
-    StoreDeliveryType(id = "DRIVE", name = "Drive"),
-    StoreDeliveryType(id = "A_DOMICILE", name = "Livraison"),
-    StoreDeliveryType(id = "DRIVE_PIETON", name = "Drive pièton"),
-    StoreDeliveryType(id = "CONSIGNE", name = "Drive 24")
+    StoreDeliveryType(id = AccessMode.DRIVE.value, name = "Drive"),
+    StoreDeliveryType(id = AccessMode.SHIPPING.value, name = "Livraison"),
+    StoreDeliveryType(id = AccessMode.PICKUP.value, name = "Drive piéton"),
+    StoreDeliveryType(id = AccessMode.DRIVE24.value, name = "Drive 24")
 )

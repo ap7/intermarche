@@ -55,6 +55,7 @@ fun ProductDetailsJson.toDomain(scoreLevels: List<ScoreLevel>): ProductDetails {
         isPresentAlcoholProduct = (isPresentAlcoholProduct ?: false),
         energyClass = energyClass,
         repairIndex = repairIndex.toDomain(),
+        shopId = this.shopId,
         privateCopyTax = product.marketPlace?.offers?.firstOrNull {
             it.bestOffer
         }?.privateCopyTax

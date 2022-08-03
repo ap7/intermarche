@@ -29,6 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.communities.CommunityAttachmentState
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
@@ -46,14 +47,14 @@ fun CommunityFamilyAttachmentActivity(
     uiState: CommunityFamilyAttachmentViewModel,
     listenerAction: (action: CommunityFamilyAttachmentAction) -> Unit
 ) {
-    val attachmentData = uiState.attachment.collectAsState().value
+    val attachmentData = uiState.attachmentFiles.collectAsState().value
 
     CommunityFamilyAttachementScreen(attachmentData, listenerAction)
 }
 
 @Composable
 fun CommunityFamilyAttachementScreen(
-    uiState: CommunityFamilyAttachmentState,
+    uiState: CommunityAttachmentState,
     listenerAction: (action: CommunityFamilyAttachmentAction) -> Unit
 ) {
     Column(
@@ -85,7 +86,7 @@ fun CommunityFamilyAttachementScreen(
                 }
                 Spacer(modifier = Modifier.height(16.dp))
                 TextTitle2(
-                    label = R.string.community_family_attachment_title,
+                    labelRes = R.string.community_family_attachment_title,
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 TextContentMR(
@@ -137,7 +138,7 @@ fun CommunityFamilyAttachementScreen(
                         )
                         Spacer(modifier = Modifier.width(16.dp))
                         TextContentMB(
-                            label = stringResource(
+                            labelString = stringResource(
                                 id = R.string.community_family_attachment_upload_cta
                             )
                         )
@@ -166,7 +167,11 @@ fun CommunityFamilyAttachementScreen(
                             Column(modifier = Modifier.align(Alignment.CenterStart)) {
                                 TextContentSB(pair.first, modifier = Modifier.padding(end = 104.dp))
                                 Spacer(modifier = Modifier.height(8.dp))
-                                TextContentSB(pair.second.toString() + ".KB")
+                                TextContentSB(
+                                    pair.second.toString() + stringResource(
+                                        R.string.community_family_attachment_size_suffix
+                                    )
+                                )
                             }
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
@@ -217,8 +222,8 @@ fun CommunityFamilyAttachementScreen(
                 Divider(color = grey200, modifier = Modifier.fillMaxWidth())
                 Spacer(modifier = Modifier.height(24.dp))
                 PrimaryButton(
-                    label = stringResource(id = R.string.community_family_attachment_valid_cta),
-                    { listenerAction.invoke(CommunityFamilyAttachmentAction.ValidateAttachments) },
+                    labelRes = R.string.community_family_attachment_valid_cta,
+                    onClick = { listenerAction.invoke(CommunityFamilyAttachmentAction.ValidateAttachments) },
                     modifier = Modifier.fillMaxWidth(),
                     enabled = uiState.validateEnabled
                 )
@@ -245,7 +250,7 @@ fun CommunityFamilyAttachementScreen(
 @Composable
 fun PreviewAttachmentChild() {
     CommunityFamilyAttachementScreen(
-        CommunityFamilyAttachmentState(
+        CommunityAttachmentState(
             listOf(
                 Pair("very-very-very-very-very-very-very-very-very-long-name.pdf", 656),
                 Pair("file.jpg", 1289),

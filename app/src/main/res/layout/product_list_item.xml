@@ -149,7 +149,7 @@
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/score_container"
-                    tools:visibility="visible" />
+                    tools:visibility="gone" />
 
 
                 <ImageView
@@ -159,11 +159,11 @@
                     placeholder="@{@drawable/bg_product_placeholder}"
                     android:layout_width="100dp"
                     android:layout_height="100dp"
-                    android:layout_marginStart="@dimen/value_8dp"
                     android:layout_marginTop="@dimen/value_8dp"
                     android:layout_marginEnd="8dp"
+                    android:layout_marginStart="@dimen/value_8dp"
                     android:contentDescription="@null"
-                    app:layout_constraintEnd_toStartOf="@+id/search_result_product_origin"
+                    app:layout_constraintEnd_toStartOf="@+id/search_result_cell_description"
                     app:layout_constraintStart_toEndOf="@id/check_deleteFromList"
                     app:layout_constraintTop_toBottomOf="@+id/score_container"
                     bind:transitionName="@{model.transitionName(@string/shared_elt_product_image)}"
@@ -185,9 +185,9 @@
                     android:layout_height="wrap_content"
                     android:layout_width="0dp"
                     android:text="@{model.origin}"
-                    app:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"
+                    app:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/search_result_cell_conditioning"
+                    app:layout_constraintTop_toBottomOf="@+id/search_result_cell_unavailable_text"
                     tools:text="FRANCE" />
 
                 <TextView
@@ -225,16 +225,13 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:background="@drawable/unavailable_tag_status"
-                    android:paddingLeft="@dimen/value_8dp"
-                    android:paddingTop="@dimen/value_4dp"
-                    android:paddingRight="@dimen/value_8dp"
-                    android:paddingBottom="@dimen/value_4dp"
+                    android:paddingHorizontal="@dimen/value_8dp"
+                    android:paddingVertical="@dimen/value_4dp"
                     android:text="@string/unavailable"
                     android:textColor="@color/grey700"
-                    app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image"
-                    app:layout_constraintEnd_toEndOf="@id/search_result_cell_image"
-                    app:layout_constraintStart_toStartOf="@id/search_result_cell_image"
-                    app:layout_constraintTop_toTopOf="@+id/search_result_cell_image" />
+                    android:layout_marginTop="@dimen/value_4dp"
+                    app:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
+                    app:layout_constraintTop_toBottomOf="@+id/search_result_cell_conditioning" />
 
 
                 <ImageView
@@ -324,16 +321,33 @@
                     tools:text="Boursin Roulé de jambon fumé échalotte &amp; ciboulette" />
 
                 <TextView
+                    android:id="@+id/search_result_cell_brand"
+                    style="@style/AppTheme.TextAppearence.ProductCell.Brand"
+                    visible="@{model.brand !=null}"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/value_8dp"
+                    android:text="@{model.brand}"
+                    app:layout_constraintEnd_toEndOf="@+id/search_result_cell_description"
+                    app:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
+                    app:layout_constraintTop_toBottomOf="@id/search_result_cell_description"
+                    app:layout_constraintVertical_chainStyle="packed"
+                    app:textColorRes="@{model.textColorRes}"
+                    app:transitionName="@{@string/shared_elt_brand}"
+                    tools:text="Marque Produit" />
+
+                <TextView
                     android:id="@+id/search_result_cell_conditioning"
                     style="@style/AppTheme.TextAppearence.ProductCell.Description"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
+                    visible="@{!model.conditioning.toString().empty}"
                     android:text="@{model.conditioning}"
                     app:textColorRes="@{model.textColorRes}"
-                    app:layout_constraintEnd_toEndOf="@id/search_result_cell_description"
-                    app:layout_constraintStart_toStartOf="@id/search_result_cell_description"
-                    app:layout_constraintTop_toBottomOf="@id/search_result_cell_description"
+                    app:layout_constraintEnd_toEndOf="@id/search_result_cell_brand"
+                    app:layout_constraintStart_toStartOf="@id/search_result_cell_brand"
+                    app:layout_constraintTop_toBottomOf="@id/search_result_cell_brand"
                     app:transitionName="@{@string/shared_elt_conditioning}"
                     tools:text="La barquette de 100g" />
 
@@ -502,7 +516,7 @@
                     android:visibility="gone"
                     bind:benefitView="@{model.benefit}"
                     bind:hasBenefit="@{model.hasBenefit}"
-                    app:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"
+                    app:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
                     app:layout_constraintTop_toBottomOf="@id/pictos_container"
                     app:layout_constraintVertical_bias="1"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -555,13 +569,12 @@
                     android:id="@+id/franco_score_image"
                     android:layout_height="50dp"
                     android:layout_width="100dp"
-                    android:layout_marginStart="8dp"
                     android:layout_marginTop="4dp"
-                    app:layout_constraintStart_toEndOf="@+id/check_deleteFromList"
                     app:layout_constraintTop_toBottomOf="@+id/search_result_product_category"
                     imageUrl="@{model.francoScoreImageUrl}"
                     visible="@{model.francoScoreVisibility}"
-                    whenNotVisible='@{model.invisibleFrancoScore?"invisible":"gone"}' />
+                    whenNotVisible='@{model.invisibleFrancoScore?"invisible":"gone"}'
+                    app:layout_constraintStart_toStartOf="@+id/search_result_cell_image" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 

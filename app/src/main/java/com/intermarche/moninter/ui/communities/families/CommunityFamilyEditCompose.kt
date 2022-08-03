@@ -67,7 +67,7 @@ fun CommunityFamilyEdit(
                 }
                 Spacer(modifier = Modifier.height(16.dp))
                 TextTitle2(
-                    label = uiState.readableNameID,
+                    labelRes = uiState.readableNameID,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -85,17 +85,17 @@ fun CommunityFamilyEdit(
                     )
                 }
                 Spacer(modifier = Modifier.height(24.dp))
-                TextContentSR(label = R.string.community_family_child_mandatory)
+                TextContentSR(labelRes = R.string.community_family_child_mandatory)
                 Spacer(modifier = Modifier.height(24.dp))
                 ItmOutlinedTextField(
                     value = uiState.name,
                     onValueChange = {
                         listenerAction.invoke(CommunityFamilyAction.UpdateChildName(it))
                     },
-                    label = R.string.community_family_child_name,
+                    labelRes = R.string.community_family_child_name,
                     modifier = Modifier.fillMaxWidth(),
                     isError = uiState.nameError,
-                    errorMessage = R.string.community_family_child_error,
+                    errorMessageRes = R.string.community_family_child_error,
                     imeAction = ImeAction.Next
                 )
                 Spacer(modifier = Modifier.height(48.dp))
@@ -104,10 +104,10 @@ fun CommunityFamilyEdit(
                     onValueChange = {
                         listenerAction.invoke(CommunityFamilyAction.UpdateChildFirstname(it))
                     },
-                    label = R.string.community_family_child_firstname,
+                    labelRes = R.string.community_family_child_firstname,
                     modifier = Modifier.fillMaxWidth(),
                     isError = uiState.firstNameError,
-                    errorMessage = R.string.community_family_child_error,
+                    errorMessageRes = R.string.community_family_child_error,
                     imeAction = ImeAction.Done
                 )
                 Spacer(modifier = Modifier.height(48.dp))
@@ -115,10 +115,10 @@ fun CommunityFamilyEdit(
                     ItmOutlinedTextField(
                         value = uiState.birthDate,
                         onValueChange = {},
-                        label = R.string.community_family_child_birthdate,
+                        labelRes = R.string.community_family_child_birthdate,
                         modifier = Modifier.fillMaxWidth(),
                         isError = uiState.birthDateError,
-                        errorMessage = R.string.community_family_child_error,
+                        errorMessageRes = R.string.community_family_child_error,
                     )
                     Spacer(
                         modifier = Modifier
@@ -131,7 +131,8 @@ fun CommunityFamilyEdit(
                 }
                 Spacer(modifier = Modifier.height(24.dp))
                 PrimaryButton(
-                    label = stringResource(id = R.string.community_family_child_validate), {
+                    labelRes = R.string.community_family_child_validate,
+                    onClick = {
                         listenerAction.invoke(CommunityFamilyAction.ValidEditChild)
                     },
                     modifier = Modifier.fillMaxWidth()

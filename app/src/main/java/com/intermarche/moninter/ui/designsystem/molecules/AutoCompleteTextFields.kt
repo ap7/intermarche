@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.designsystem.molecules
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.DropdownMenuItem
 import androidx.compose.material.ExperimentalMaterialApi
@@ -11,8 +12,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.ImeAction
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
@@ -21,9 +24,15 @@ fun AutoCompleteOutlinedTextField(
     suggestions: List<String>,
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
-    label: Any? = null,
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
     isError: Boolean = false,
-    errorMessage: Any? = null,
+    errorMessageString: String? = null,
+    @StringRes errorMessageRes: Int? = null,
+    errorMessageAnnotatedString: AnnotatedString? = null,
+    errorMessageResData: LabelHolder? = null,
     imeAction: ImeAction = ImeAction.Done
 ) {
     var expanded by remember { mutableStateOf(false) }
@@ -34,7 +43,10 @@ fun AutoCompleteOutlinedTextField(
         modifier = modifier
     ) {
         ItmOutlinedTextField(
-            label = label,
+            labelString = labelString,
+            labelRes = labelRes,
+            labelAnnotatedString = labelAnnotatedString,
+            labelResData = labelResData,
             value = value,
             onValueChange = onValueChange,
             trailingIcon = {
@@ -43,7 +55,10 @@ fun AutoCompleteOutlinedTextField(
                 }
             },
             isError = isError,
-            errorMessage = errorMessage,
+            errorMessageString = errorMessageString,
+            errorMessageRes = errorMessageRes,
+            errorMessageAnnotatedString = errorMessageAnnotatedString,
+            errorMessageResData = errorMessageResData,
             modifier = Modifier.fillMaxWidth(),
             imeAction = imeAction,
             singleLine = true

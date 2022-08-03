@@ -343,14 +343,14 @@
       "isEnabled": false
     },
     {
-      "id": "tech_ui_pdt_unavailables",
-      "name": "UI produits indispos",
-      "description": "",
-      "isEnabled": false
-    },
-    {
       "id": "mat_en_vacances",
       "name": "MAT Vacances",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "communaute_petits_budgets",
+      "name": "Commu Petit Budget",
       "description": "",
       "isEnabled": true
     }

@@ -15,7 +15,6 @@ import androidx.recyclerview.widget.DividerItemDecoration
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
-import com.intermarche.moninter.core.decorateLabel
 import com.intermarche.moninter.core.decoratePrice
 import com.intermarche.moninter.core.decoratePriceBeforeDiscount
 import com.intermarche.moninter.core.toPricePerUnitLabel
@@ -337,7 +336,7 @@ class SubstitutableProductViewModel(
     // ================================================
 
     val isSubstitutable = product.isSubstitutable
-    val description: CharSequence = product.decorateLabel
+    val description: CharSequence = product.label
     val price: CharSequence = product.decoratePrice(resources, locale)
     val priceOrigin: CharSequence? = if (product.hasUnitDiscount) {
         product.decoratePriceBeforeDiscount(

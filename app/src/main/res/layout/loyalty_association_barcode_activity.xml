@@ -22,9 +22,8 @@
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
-            <SurfaceView
-                android:id="@+id/camera_view"
-                android:keepScreenOn="true"
+            <androidx.camera.view.PreviewView
+                android:id="@+id/previewView"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent" />
 

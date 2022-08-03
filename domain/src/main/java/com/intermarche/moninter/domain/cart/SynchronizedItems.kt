@@ -84,7 +84,12 @@ sealed class SynchronizedItems {
         val seller: CartSeller?,
         val conflict: CheckoutConflicts? = null,
         val delivery: Delivery? = null
-    ) : Parcelable
+    ) : Parcelable {
+        val mkpStandardFreeDeliveryThresholdAmount: Double?
+            get() = items.firstOrNull()?.product?.marketPlace?.delivery?.modes?.find {
+                it.isStandard
+            }?.freeDeliveryThresholdAmount
+    }
 
     @Parcelize
     data class Valorization(

@@ -7,6 +7,7 @@ import com.intermarche.moninter.data.network.store.prospectus.ProspectusResponse
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusResponseJson.ProspectusJson.ProspectusDoublePageJson.ProspectusPageJson.ProspectusZoomJson
 import com.intermarche.moninter.data.network.toDomain
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
+import com.intermarche.moninter.domain.product.search.FilterType
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
@@ -70,7 +71,7 @@ internal fun ProspectusProductListResponseJson.toProspectusProducts(): Prospectu
         this.marks.mapIndexed { index, name ->
             Query.Filter(
                 id = "brand-$name",
-                type = Query.Filter.Type.BRAND,
+                type = FilterType.BRAND,
                 name = name,
                 productCount = null,
                 Query.FilterState.ENABLED
@@ -82,7 +83,7 @@ internal fun ProspectusProductListResponseJson.toProspectusProducts(): Prospectu
         this.universes.mapIndexed { index, prospectusUniverseJson ->
             Query.Filter(
                 id = "${prospectusUniverseJson.id ?: 0}",
-                Query.Filter.Type.UNIVERSE,
+                FilterType.UNIVERSE,
                 name = prospectusUniverseJson.name ?: "",
                 productCount = null,
                 state = Query.FilterState.ENABLED

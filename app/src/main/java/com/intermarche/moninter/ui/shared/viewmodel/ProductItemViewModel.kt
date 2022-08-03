@@ -88,7 +88,7 @@ open class ProductItemViewModel(
     val francoScoreVisibility: ObservableBoolean =
         ObservableBoolean(cellModel.product.francoScore != null)
     val description: CharSequence = cellModel.description
-    val brand: String = cellModel.product.brand ?: ""
+    val brand: String? = cellModel.product.brand
     val label: String = cellModel.product.label ?: ""
     val price: CharSequence = cellModel.price
     val priceOrigin: CharSequence? = cellModel.priceOrigin

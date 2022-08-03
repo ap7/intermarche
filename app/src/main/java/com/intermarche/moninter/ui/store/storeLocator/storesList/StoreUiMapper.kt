@@ -22,7 +22,8 @@ class StoreUiMapperImp(private val context: Context) : StoreUiMapper {
                 DistanceFormatter.formatDistanceInKm(countryLocale, it)
             },
             servicesList = store.eCommerceServices.map { it.accessMode.toStoreServiceUi() },
-            addressUi = store.formatPdvAddress()
+            addressUi = store.formatPdvAddress(),
+            gasStationInfo = store.getGasStationUiState()
         )
     }
 }

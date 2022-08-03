@@ -103,7 +103,7 @@ fun SearchAppBar(
                         value = searchText,
                         onValueChange = onSearchTextChanged,
                         placeholder = {
-                            TextContentMR(label = placeholderText, color = ItmColors.grey500)
+                            TextContentMR(labelString = placeholderText, color = ItmColors.grey500)
                         },
                         colors = TextFieldDefaults.textFieldColors(
                             textColor = ItmColors.grey900,
@@ -206,7 +206,7 @@ fun SearchSuggestionTextItem(
     addressSelectedAction: (textAddress: String) -> Unit
 ) {
     ListItem(
-        text = { TextContentMR(label = suggestion) },
+        text = { TextContentMR(labelString = suggestion) },
         modifier = Modifier.clickable { addressSelectedAction(suggestion) }
     )
     Divider(color = ItmColors.stroke)
@@ -218,7 +218,7 @@ fun NoSuggestionTextItem() {
     ListItem(
         text = {
             TextContentMR(
-                label = stringResource(id = R.string.store_locator_no_suggestion_result),
+                labelString = stringResource(id = R.string.store_locator_no_suggestion_result),
                 color = ItmColors.red600
             )
         },

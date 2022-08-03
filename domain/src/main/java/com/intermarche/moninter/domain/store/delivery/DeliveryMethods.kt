@@ -45,6 +45,7 @@ data class DeliveryMethod(
     val volumeExtraCost: Int,
     val daysList: List<Day>,
     val paymentsList: List<PaymentOption>,
+    val exceptionalPayments: List<PaymentOption>? = null,
     val hasMobileParking: Boolean,
     val isMovingForThePlanet: Boolean,
     val serviceProvidersMetaData: List<ServiceProviderMetaData>? = null,
@@ -55,15 +56,9 @@ data class DeliveryMethod(
 
     @Parcelize
     data class PaymentOption(
-        val method: Method,
         val type: Type,
-        val isBlockingOrderAmount: Boolean,
-        val maxOrderAmount: Double,
-        val isBlockingFirstOrderAmount: Boolean,
-        val maxFirstOrderAmount: Double,
-        val isBlockingAlcoholOrderAmount: Boolean,
-        val maxAlcoholOrderAmount: Double,
-        val paymentCardsList: List<PaymentCard>
+        val methods: List<Method>,
+        val isExceptional: Boolean = false
     ) : Parcelable {
         enum class Type { TERMINAL, ONLINE, PICKUP, DELIVERY }
         enum class Method { CARD, CHECK }

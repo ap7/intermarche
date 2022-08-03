@@ -115,6 +115,8 @@ import java.util.concurrent.TimeUnit.HOURS
 import java.util.concurrent.TimeUnit.MINUTES
 import java.util.concurrent.TimeUnit.SECONDS
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
 import kotlinx.coroutines.withContext
@@ -169,7 +171,7 @@ open class ProductDetailsViewModel(
     private val storesManager: UserStoresManager,
     override val shoppingCart: ShoppingCart,
     private val productDetailsInteractor: GetProductDetailsInteractor,
-    private val product: Product,
+    val product: Product,
     userSession: UserSession,
     private val tagManager: TagManager,
     private val resources: AndroidResources,
@@ -222,6 +224,8 @@ open class ProductDetailsViewModel(
     val onShowDetails: MutableLiveData<Product> = MutableLiveData()
     val mentionProspectusVisibility = (product.addToCartRules?.addToCart == false)
     val customOfferData: MutableLiveData<Pair<CustomOfferUIData, String>> = MutableLiveData()
+    private val _shopIdMdd: MutableStateFlow<String?> = MutableStateFlow(productDetails?.shopId)
+    val shopIdMdd: StateFlow<String?> = _shopIdMdd
     val addToCartVisibility: ObservableBoolean = ObservableBoolean(
         if (product.idProduit.isBlank() || customOffer != null) {
             false
@@ -418,7 +422,11 @@ open class ProductDetailsViewModel(
         }
     }
 
-    val productOrigin = product.productOrigin?.formatOrigin()
+    val productOriginVisible: ObservableBoolean = ObservableBoolean(false)
+    val productOrigin = product.productOrigin?.formatOrigin().also {
+        productOriginVisible.set(!it.isNullOrBlank())
+    }
+
     private fun getBenefitUiList() =
         benefits.map { it.toUiBenefit(resources, countryLocale, currency) }
 
@@ -690,6 +698,7 @@ open class ProductDetailsViewModel(
                     val productDetails = handleCustomOfferData(it)
                     setDetails(productDetails)
                     isLoading.set(false)
+                    _shopIdMdd.value = productDetails.shopId
                 }
             }, { error ->
                 handler.post {
@@ -755,15 +764,17 @@ open class ProductDetailsViewModel(
      */
     private fun handleCustomOfferData(details: ProductDetails): ProductDetails {
         return customOffer?.let { customData ->
-            details.copy(
-                product = details.product.copy(
-                    benefits = arrayListOf(customData.discount.toBenefit()),
-                    initialPrice = product.initialPrice,
-                    pricePerUnit = product.pricePerUnit,
-                    strikethroughPrice = product.strikethroughPrice,
-                    addToCartRules = product.addToCartRules,
+            hasCustomOffer.set(true)
+            isAddToListVisible.set(false)
+            customOfferData.value = Pair(
+                customData.createUIDataFromOffer(now),
+                PriceFormatter.format(
+                    locale = countryLocale,
+                    price = product.discountAmount ?: 0.0
                 )
             )
+            val overridenBenefits = arrayListOf(customData.discount.toBenefit())
+            details.copy(product = details.product.copy(benefits = overridenBenefits))
         } ?: kotlin.run {
             details
         }

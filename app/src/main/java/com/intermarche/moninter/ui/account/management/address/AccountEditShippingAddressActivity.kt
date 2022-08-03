@@ -114,11 +114,11 @@ class AccountEditShippingAddressActivity :
 
     override fun onSaveFailed(throwable: Throwable) {
         displaySnackbar(
-            throwable.toCommonErrorString(
+            messageString = throwable.toCommonErrorString(
                 resources = resources,
                 isWriteOperation = true
             ),
-            Snackbar.LENGTH_LONG
+            duration = Snackbar.LENGTH_LONG
         )
     }
 
@@ -136,8 +136,8 @@ class AccountEditShippingAddressActivity :
 
     override fun onDeleteFailed(throwable: Throwable) {
         displaySnackbar(
-            throwable.toCommonErrorString(resources, isWriteOperation = true),
-            Snackbar.LENGTH_LONG
+            messageString = throwable.toCommonErrorString(resources, isWriteOperation = true),
+            duration = Snackbar.LENGTH_LONG
         )
     }
 

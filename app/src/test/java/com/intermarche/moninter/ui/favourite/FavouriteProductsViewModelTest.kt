@@ -439,7 +439,9 @@ class FavouriteProductsViewModelTest {
             productLocalPreferences = productLocalPreferences,
             storesManager = storesManager,
             favouriteListsRepository = favouriteListsRepository,
-            tagContext = mock()
+            tagContext = mock(),
+            quantityUpdateUseCase = mock(),
+            tagManager = mock()
         )
     }
 }

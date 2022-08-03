@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.checkout.delivery
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -8,11 +9,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Icon
 import androidx.compose.material.Surface
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
@@ -29,6 +29,7 @@ import com.intermarche.moninter.ui.designsystem.molecules.AutoCompleteOutlinedTe
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 
 @Composable
 fun DeliverySlotsShippingView(
@@ -78,26 +79,26 @@ private fun ShouldRectifyAddress(
             modifier = Modifier.padding(horizontal = 24.dp)
         ) {
             TextTitle2(
-                label = R.string.delivery_shipping_address_should_rectify_title,
+                labelRes = R.string.delivery_shipping_address_should_rectify_title,
                 color = ItmColors.grey900,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 32.dp)
             )
 
             OneLineInfoCard(
-                text = address,
+                labelString = address,
                 modifier = Modifier.padding(top = 24.dp),
                 iconRes = R.drawable.ic_location_warning
             )
 
             PrimaryButton(
-                label = R.string.delivery_shipping_address_should_rectify_cta,
+                labelRes = R.string.delivery_shipping_address_should_rectify_cta,
                 onClick = onClickVerifyAddress,
                 modifier = Modifier.padding(top = 24.dp)
             )
 
             TextContentSR(
-                label = R.string.delivery_shipping_address_should_rectify_subtitle,
+                labelRes = R.string.delivery_shipping_address_should_rectify_subtitle,
                 color = ItmColors.grey400
             )
         }
@@ -128,25 +129,25 @@ internal fun RectifyAddress(
             modifier = Modifier.padding(horizontal = 24.dp)
         ) {
             TextTitle2(
-                label = R.string.delivery_shipping_address_rectification_title,
+                labelRes = R.string.delivery_shipping_address_rectification_title,
                 color = ItmColors.grey900,
                 modifier = Modifier.padding(top = 32.dp)
             )
 
             OneLineInfoCard(
-                text = address,
+                labelString = address,
                 modifier = Modifier.padding(top = 24.dp),
                 iconRes = R.drawable.ic_location_warning
             )
 
             suggestions?.let {
                 ItmDropdownOutlinedField(
-                    label = R.string.delivery_shipping_address_rectification_full_address,
+                    labelRes = R.string.delivery_shipping_address_rectification_full_address,
                     options = suggestions,
                     selectedOption = selectedAddress,
                     onSelectOption = onSelectSuggestion,
                     isError = addressError,
-                    errorMessage = R.string.signup_error_field_required,
+                    errorMessageRes = R.string.signup_error_field_required,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 16.dp),
@@ -157,7 +158,7 @@ internal fun RectifyAddress(
             }
 
             AutoCompleteOutlinedTextField(
-                label = R.string.delivery_shipping_address_rectification_supplement,
+                labelRes = R.string.delivery_shipping_address_rectification_supplement,
                 suggestions = supplements,
                 value = supplement ?: "",
                 onValueChange = onSelectSupplement,
@@ -167,14 +168,14 @@ internal fun RectifyAddress(
             )
 
             PrimaryButton(
-                label = R.string.delivery_shipping_address_rectification_cta,
+                labelRes = R.string.delivery_shipping_address_rectification_cta,
                 isLoading = isLoading,
                 onClick = onClickValidateAddress,
                 modifier = Modifier.padding(top = 24.dp)
             )
 
             SecondaryButton(
-                label = R.string.cancel,
+                labelRes = R.string.cancel,
                 onClick = onClickCancelRectifyAddress
             )
         }
@@ -183,7 +184,10 @@ internal fun RectifyAddress(
 
 @Composable
 private fun OneLineInfoCard(
-    text: Any,
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
     iconRes: Int = R.drawable.ic_location_warning,
     modifier: Modifier = Modifier,
 ) {
@@ -203,7 +207,13 @@ private fun OneLineInfoCard(
                 tint = ItmColors.orange500,
                 modifier = Modifier.padding(end = 8.dp)
             )
-            TextContentMR(label = text, color = ItmColors.grey900)
+            TextContentMR(
+                labelString = labelString,
+                labelRes = labelRes,
+                labelAnnotatedString = labelAnnotatedString,
+                labelResData = labelResData,
+                color = ItmColors.grey900
+            )
         }
     }
 }

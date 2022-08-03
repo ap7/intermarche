@@ -7,13 +7,11 @@ import com.intermarche.moninter.data.network.account.AuthTokenJson
 import com.intermarche.moninter.data.network.account.decodeJwt
 import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.tools.log.ExceptionReporter
 import io.reactivex.Completable
 import io.reactivex.Maybe
 import io.reactivex.Observable
@@ -27,9 +25,7 @@ class NetworkSyncAccountService(
     private val gson: Gson,
     private val authStateManager: AuthStateManager,
     private val userCacheService: UserCacheService,
-    private val userSession: UserSession,
-    private val batchTagSender: BatchTagSender,
-    private val reporter: ExceptionReporter
+    private val batchTagSender: BatchTagSender
 ) : SyncAccountService {
 
     @VisibleForTesting
@@ -73,19 +69,9 @@ class NetworkSyncAccountService(
                     AuthProfile(accountId = accountId)
                 )
                 cartSyncer.notifyChange()
-            }
-            .doOnError {
-                if (squashDataOnFailure) {
-                    kotlin.runCatching {
-                        reporter.reportException(FetchAccountFailAfterLogin(it))
-                    }
-                    userSession.signOut()
-                }
             }.ignoreElement()
     }
 
     private fun String.toToken(): AuthTokenJson =
         gson.fromJson(decodeJwt(), AuthTokenJson::class.java)
 }
-
-class FetchAccountFailAfterLogin(val throwable: Throwable) : Exception(throwable)

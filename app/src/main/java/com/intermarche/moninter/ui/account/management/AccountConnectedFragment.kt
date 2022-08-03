@@ -247,7 +247,10 @@ class AccountConnectedFragment : BaseFragment() {
                             } else {
                                 it.toCommonErrorString(resources)
                             }
-                            activity?.displaySnackbar(message, Snackbar.LENGTH_LONG)
+                            activity?.displaySnackbar(
+                                messageString = message,
+                                duration = Snackbar.LENGTH_LONG
+                            )
                         })
                 }
             } else go()

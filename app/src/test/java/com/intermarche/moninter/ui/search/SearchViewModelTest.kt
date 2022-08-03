@@ -19,13 +19,13 @@ import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.retailmedia.CallToActionRetailMedia
+import com.intermarche.moninter.domain.retailmedia.DiptyqueV1
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
-import com.intermarche.moninter.domain.retailmedia.Dyptique
 import com.intermarche.moninter.domain.retailmedia.ProductRetailMedia
 import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
 import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
-import com.intermarche.moninter.domain.retailmedia.TEMPLATE_RETAIL_MEDIA
+import com.intermarche.moninter.domain.retailmedia.TemplateRetailMediaFormat
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -41,7 +41,6 @@ import com.intermarche.moninter.ui.shared.views.product.BannerConfig
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.SEARCH
 import com.intermarche.moninter.ui.shared.views.product.filter.QueryFixtures
 import com.intermarche.moninter.ui.store.Data as StoreData
-import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
@@ -73,7 +72,7 @@ import org.robolectric.annotation.Config
 class SearchViewModelTest {
     companion object {
         val expectedDisplay = RetailMediaAd(
-            template = TEMPLATE_RETAIL_MEDIA.DISPLAY,
+            template = TemplateRetailMediaFormat.DISPLAY,
             borderColor = "#f1f1f1",
             callToAction = CallToActionRetailMedia(
                 backgroundColor = "#f1f2f1",
@@ -288,7 +287,6 @@ class SearchViewModelTest {
     @Test
     fun should_format_search_results() {
         val product = productData.domain.product.copy(
-            brand = "labeyrie",
             label = "Saumon fumé BIO",
             initialPrice = 7.43,
             priceUnitLabel = "€/Kilo",
@@ -319,7 +317,7 @@ class SearchViewModelTest {
             .assertValueAt(0) { it.loading }
             .assertValueAt(1) {
                 it.asSuccess().data.products[0].run {
-                    description.toString() == "labeyrie - Saumon fumé BIO" &&
+                    description.toString() == "Saumon fumé BIO" &&
                         price.toString() == "7,43 €" &&
                         pricePerUnit == "7,43 €/Kilo"
                 }
@@ -698,12 +696,12 @@ class SearchViewModelTest {
                 false
             )
         ).willReturn(true)
-        val expectedDyptique = RetailMediaAd(
+        val expectedDiptyque = RetailMediaAd(
             brandImageUrl = null,
             bannerImageUrl = "imageUrl",
             clickTrackers = emptyList(),
             impressionTrackers = emptyList(),
-            template = TEMPLATE_RETAIL_MEDIA.DIPTIQUE,
+            template = TemplateRetailMediaFormat.DIPTIQUEV1,
             borderColor = "#f1f1f1",
             callToAction = CallToActionRetailMedia(
                 backgroundColor = "#f1f2f1",
@@ -744,12 +742,9 @@ class SearchViewModelTest {
             )
         ).willReturn(
             Observable.just(
-                Optional(
-                    Dyptique(retailMediaAd = expectedDyptique, product = product, false)
-                ),
-                Optional(
-                    DisplayFormat(retailMediaAd = expectedDisplay)
-                )
+                DiptyqueV1(retailMediaAd = expectedDiptyque, product = product, false),
+                DisplayFormat(retailMediaAd = expectedDisplay)
+
             )
         )
         searchViewModel.currentSearchKeyWord = "soda"
@@ -757,10 +752,10 @@ class SearchViewModelTest {
             .test()
             .assertValueCount(2)
             .assertValueAt(0) {
-                it.get() is Dyptique
+                it is DiptyqueV1
             }
             .assertValueAt(1) {
-                it.get() is DisplayFormat
+                it is DisplayFormat
             }
 
         searchViewModel.currentSearchKeyWord = "soda"
@@ -768,13 +763,13 @@ class SearchViewModelTest {
         searchViewModel.fetchRetailMediaFormat(emptyList(), "userAgent")
             .test()
             .assertError {
-                it is DyptiqueNoNeedForUpdate
+                it is DiptyqueNoNeedForUpdate
             }
     }
 
     @Suppress("LongMethod")
     @Test
-    fun should_get_only_dyptique_when_ff_display_is_off() {
+    fun should_get_only_diptyque_when_ff_display_is_off() {
         FeatureFlippingLocal.isTesting = true
         given(
             mockPreferences.getBoolean(
@@ -782,8 +777,8 @@ class SearchViewModelTest {
                 false
             )
         ).willReturn(false)
-        val expectedDyptique = RetailMediaAd(
-            template = TEMPLATE_RETAIL_MEDIA.DIPTIQUE,
+        val expectedDiptyque = RetailMediaAd(
+            template = TemplateRetailMediaFormat.DIPTIQUEV1,
             borderColor = "#f1f1f1",
             bannerImageUrl = "banner",
             brandImageUrl = null,
@@ -823,12 +818,10 @@ class SearchViewModelTest {
             )
         ).willReturn(
             Observable.just(
-                Optional(
-                    Dyptique(
-                        retailMediaAd = expectedDyptique,
-                        shouldShowShopRedirection = true,
-                        product = product
-                    )
+                DiptyqueV1(
+                    retailMediaAd = expectedDiptyque,
+                    shouldShowShopRedirection = true,
+                    product = product
                 )
             )
         )
@@ -837,7 +830,7 @@ class SearchViewModelTest {
             .test()
             .assertValueCount(1)
             .assertValueAt(0) {
-                it.get() is Dyptique
+                it is DiptyqueV1
             }
     }
 

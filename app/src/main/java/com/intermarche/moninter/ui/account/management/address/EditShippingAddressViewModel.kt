@@ -11,6 +11,8 @@ import com.intermarche.moninter.domain.account.AddressAutoComplete
 import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.account.Floor
 import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
+import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -43,26 +45,26 @@ class EditShippingAddressViewModel(
             checksum = "",
         )
 
-        fun buildSuggestionsList(suggestions: List<AddressAutoComplete>): List<Pair<AddressAutoComplete, Any>> {
+        fun buildSuggestionsList(suggestions: List<AddressAutoComplete>): List<Pair<AddressAutoComplete, LabelHolder>> {
             return suggestions.map {
-                it to it.asTwoLines()
-            } + Pair(dummyAddressNotFound, R.string.account_address_edit_no_address)
+                it to LabelHolder.StringData(it.asSuggestionTwoLines())
+            } + Pair(dummyAddressNotFound, stringRes(R.string.account_address_edit_no_address))
         }
     }
 
     private val floorOptions = listOf(
-        null to R.string.account_address_edit_floor,
-        Floor.GROUND to R.string.ground_floor,
-        Floor.FLOOR_1 to R.string.floor_1,
-        Floor.FLOOR_2 to R.string.floor_2,
-        Floor.FLOOR_3 to R.string.floor_3,
-        Floor.FLOOR_4 to R.string.floor_4,
-        Floor.FLOOR_5 to R.string.floor_5,
-        Floor.FLOOR_6 to R.string.floor_6,
-        Floor.FLOOR_7 to R.string.floor_7,
-        Floor.FLOOR_8 to R.string.floor_8,
-        Floor.FLOOR_9 to R.string.floor_9,
-        Floor.FLOOR_10_PLUS to R.string.floor_10,
+        null to stringRes(R.string.account_address_edit_floor),
+        Floor.GROUND to stringRes(R.string.ground_floor),
+        Floor.FLOOR_1 to stringRes(R.string.floor_1),
+        Floor.FLOOR_2 to stringRes(R.string.floor_2),
+        Floor.FLOOR_3 to stringRes(R.string.floor_3),
+        Floor.FLOOR_4 to stringRes(R.string.floor_4),
+        Floor.FLOOR_5 to stringRes(R.string.floor_5),
+        Floor.FLOOR_6 to stringRes(R.string.floor_6),
+        Floor.FLOOR_7 to stringRes(R.string.floor_7),
+        Floor.FLOOR_8 to stringRes(R.string.floor_8),
+        Floor.FLOOR_9 to stringRes(R.string.floor_9),
+        Floor.FLOOR_10_PLUS to stringRes(R.string.floor_10),
     )
 
     private val _state: MutableStateFlow<EditShippingAddressUiState> = MutableStateFlow(
@@ -423,6 +425,9 @@ class EditShippingAddressViewModel(
         }
     }
 }
+
+private fun AddressAutoComplete.asSuggestionTwoLines() =
+    "$line3\n$postalCode $city ${if (locality.isNullOrBlank()) "" else "($locality)"}"
 
 class EditShippingAddressViewModelFactory(
     private val editShippingAddressUseCase: EditShippingAddressUseCase,

@@ -1,11 +1,9 @@
 package com.intermarche.moninter.data.network.product.shops
 
-import com.intermarche.moninter.data.network.product.search.ProductSearchFilterJson
-import com.intermarche.moninter.data.network.product.search.toFilterType
+import com.intermarche.moninter.data.network.product.search.toFilter
 import com.intermarche.moninter.data.network.product.toProducts
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.search.ProductList
-import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.shop.Gallery
 import com.intermarche.moninter.domain.store.shop.GetGalleryInteractor.GalleryType.HOME
 import com.intermarche.moninter.domain.store.shop.GetGalleryInteractor.GalleryType.PROMOTIONS
@@ -52,16 +50,9 @@ fun ShopJson.CategoryJson.toProductList(
         totalPageCount = metadata?.totalPages ?: 1,
         products = products?.toProducts(withFilter, scoreLevels = scoreLevels)
             ?: emptyList(),
-        filters = filters?.map { it.toFilter() } ?: emptyList(),
+        filters = filters?.mapNotNull { it.toFilter() } ?: emptyList(),
         containsAlcohol = false
     )
-
-private fun ProductSearchFilterJson.toFilter() = Query.Filter(
-    id = id.toString(),
-    type = type.toFilterType(),
-    name = name,
-    productCount = productCount
-)
 
 fun ShopGaleriesJson.toGalleries(): HomeGalleries {
 

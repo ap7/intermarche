@@ -241,6 +241,8 @@ class RecapAddressViewModel(
     fun tagReadyForPayment() = viewModelScope.launch(backgroundDispatcher) {
         tagManager.tagReadyForPayment(
             isPrepareConfirmationOn = isPrepareConfirmationOn.get(),
+            isDriveMode = checkoutAddressesUseCase.isDriveMode(),
+            idDeliveryPartner = recapUseCase.chosenDeliveryProviderId,
             mkpSellerNames = recapUseCase.getMkpSellerNames(),
             mkpDeliveryOptions = recapUseCase.getMkpDeliverOptions()
         )

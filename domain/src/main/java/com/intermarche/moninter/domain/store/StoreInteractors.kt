@@ -58,7 +58,7 @@ class SaveUserLoyaltyStoreInteractor(
     fun execute(loyaltyStoreId: String): Completable {
         return storeRepository.getStoreDetails(loyaltyStoreId)
             .doOnSuccess { loyaltyStore -> userProfile.saveLoyaltyStore(loyaltyStore) }
-            .toCompletable()
+            .ignoreElement()
     }
 }
 
@@ -94,7 +94,6 @@ class StoresFromSearchOrFavoritesInteractor(private val storeRepository: StoreRe
         return when {
             isStoreSearch && searchQuery == null -> Single.error(Throwable("searchQuery can't be null when searching"))
             isStoreSearch && searchQuery != null -> storeRepository.searchStores(searchQuery)
-                .map { it.storesList }
             else -> storeRepository.getStoresHistoryForUser()
         }
     }

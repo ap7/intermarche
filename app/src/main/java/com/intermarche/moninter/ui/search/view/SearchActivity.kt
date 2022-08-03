@@ -23,8 +23,9 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.search.Query.Filter
+import com.intermarche.moninter.domain.retailmedia.DiptyqueV1
+import com.intermarche.moninter.domain.retailmedia.DiptyqueV2
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
-import com.intermarche.moninter.domain.retailmedia.Dyptique
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -38,7 +39,6 @@ import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
-import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
@@ -51,7 +51,7 @@ import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
-import com.intermarche.moninter.ui.search.DyptiqueNoNeedForUpdate
+import com.intermarche.moninter.ui.search.DiptyqueNoNeedForUpdate
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel.Listener
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModelFactory
@@ -59,13 +59,16 @@ import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.SearchViewModelFactory
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
+import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV1ViewModel
+import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV2ViewModel
+import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueViewModel
+import com.intermarche.moninter.ui.shared.retailmedia.RetailFormatInteractionListener
+import com.intermarche.moninter.ui.shared.retailmedia.RetailFormatViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.ui.shared.views.product.DyptiqueViewModel
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
-import com.intermarche.moninter.ui.shared.views.product.RetailFormatInteractionListener
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersComponent
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
@@ -84,7 +87,6 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.safeGet
 import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -143,7 +145,7 @@ class SearchActivity :
         viewModelFactory.supply()
     }
 
-    var dyptiqueViewModel: DyptiqueViewModel? = null
+    var diptyqueViewModel: DiptyqueViewModel? = null
     var displayRetailFormat: DisplayFormat? = null
     val retailMediaFromCalled: TagManager.RetailMediaFromCalled =
         TagManager.RetailMediaFromCalled.SEARCH
@@ -535,90 +537,118 @@ class SearchActivity :
         }
     }
 
+    private val retailMediaProductListener: ProductRegularListener by lazy {
+        object :
+            ProductRegularListener {
+            override fun onShoppingCartClick(
+                model: CellProductModel,
+                auctionId: String?,
+            ) {
+                (this@SearchActivity).onShoppingCartClick(model, auctionId)
+            }
+
+            override fun onShoppingCartQuantityClick(
+                model: CellProductModel,
+                auctionId: String?,
+            ) {
+                this@SearchActivity.onShoppingCartQuantityClick(
+                    model,
+                    auctionId
+                )
+            }
+
+            override fun onAddToFavouriteListClick(
+                product: Product,
+            ) {
+                this@SearchActivity.onAddToFavouriteListClick(product)
+            }
+
+            override fun onRecommendationClick(product: Product) {
+            }
+
+            override fun onShowDetails(
+                productItemViewModel: ProductItemViewModel,
+                productCellLayout: ViewGroup,
+            ) {
+                this@SearchActivity.onShowDetails(
+                    productItemViewModel,
+                    productCellLayout
+                )
+            }
+        }
+    }
+
+    @Suppress("LongMethod")
     private fun manageRetailMedia(selectedFilters: List<Filter>) {
         val userAgent = this.getXanderUserAgent()
         disposables += viewModel.fetchRetailMediaFormat(selectedFilters, userAgent)
-            .subscribe({ retailFormatOpt ->
-                when (val retailFormat = retailFormatOpt.safeGet()) {
-                    is Dyptique -> {
-                        dyptiqueViewModel?.dispose()
-                        dyptiqueViewModel = DyptiqueViewModel(
-                            dyptique = retailFormat,
-                            shoppingCart = viewModel.shoppingCart,
-                            androidResources = AndroidResources(this),
-                            onlinePreferences = viewModel.onlinePreferences,
-                            productListener = object :
-                                FavouriteProductsViewModel.ProductRegularListener {
-                                override fun onShoppingCartClick(
-                                    model: CellProductModel,
-                                    auctionId: String?,
-                                ) {
-                                    (this@SearchActivity).onShoppingCartClick(model, auctionId)
-                                }
-
-                                override fun onShoppingCartQuantityClick(
-                                    model: CellProductModel,
-                                    auctionId: String?,
-                                ) {
-                                    this@SearchActivity.onShoppingCartQuantityClick(
-                                        model,
-                                        auctionId
-                                    )
-                                }
-
-                                override fun onAddToFavouriteListClick(
-                                    product: Product,
-                                ) {
-                                    this@SearchActivity.onAddToFavouriteListClick(product)
-                                }
-
-                                override fun onRecommendationClick(product: Product) {
-                                }
-
-                                override fun onShowDetails(
-                                    productItemViewModel: ProductItemViewModel,
-                                    productCellLayout: ViewGroup,
-                                ) {
-                                    this@SearchActivity.onShowDetails(
-                                        productItemViewModel,
-                                        productCellLayout
-                                    )
-                                }
-                            },
-                            retailFormatInteractionListener = object :
-                                RetailFormatInteractionListener {
-                                override fun onRedirectionClicked(shopId: String) {
-                                    handleShopRedirection(shopId, null)
-                                }
-                            },
-                            tagManager = tagManager,
-                            fromCalled = retailMediaFromCalled
-                        ).also {
-                            searchViewManager.productListViewManager.setDyptique(it)
-                            tagManager.sendRetailMediaImpression(
-                                it.retailMediaAdFormat.retailMediaAd,
-                                from = retailMediaFromCalled
-                            )
+            .subscribe(
+                { retailFormat ->
+                    when (retailFormat) {
+                        is DiptyqueV1 -> {
+                            (diptyqueViewModel as? RetailFormatViewModel)?.dispose()
+                            diptyqueViewModel = DiptyqueV1ViewModel(
+                                diptyque = retailFormat,
+                                shoppingCart = viewModel.shoppingCart,
+                                androidResources = AndroidResources(this),
+                                onlinePreferences = viewModel.onlinePreferences,
+                                productListener = retailMediaProductListener,
+                                retailFormatInteractionListener = object :
+                                    RetailFormatInteractionListener {
+                                    override fun onRedirectionClicked(shopId: String) {
+                                        handleShopRedirection(shopId, null)
+                                    }
+                                },
+                                tagManager = tagManager,
+                                fromCalled = retailMediaFromCalled
+                            ).also {
+                                searchViewManager.productListViewManager.setDiptyque(it)
+                                tagManager.sendRetailMediaImpression(
+                                    it.retailMediaAdFormat.retailMediaAd,
+                                    from = retailMediaFromCalled
+                                )
+                            }
+                        }
+                        is DisplayFormat -> {
+                            if (displayRetailFormat?.retailMediaAd != retailFormat.retailMediaAd) {
+                                searchViewManager.productListViewManager.setDisplay(
+                                    retailFormat
+                                )
+                                tagManager.sendRetailMediaImpression(
+                                    retailFormat.retailMediaAd,
+                                    from = retailMediaFromCalled
+                                )
+                            }
+                            displayRetailFormat = retailFormat
+                        }
+                        is DiptyqueV2 -> {
+                            (diptyqueViewModel as? RetailFormatViewModel)?.dispose()
+                            diptyqueViewModel = DiptyqueV2ViewModel(
+                                shoppingCart = viewModel.shoppingCart,
+                                androidResources = AndroidResources(this),
+                                onlinePreferences = onlinePreferences,
+                                diptyqueV2 = retailFormat,
+                                productListener = retailMediaProductListener,
+                                tagManager = tagManager
+                            ).also {
+                                searchViewManager.productListViewManager.setDiptyque(it)
+                                tagManager.sendRetailMediaImpression(
+                                    retailFormat.retailMediaAd,
+                                    from = retailMediaFromCalled
+                                )
+                            }
+                        }
+                        else -> {
+                            // Nothing to Do
                         }
                     }
-                    is DisplayFormat -> {
-                        if (displayRetailFormat?.retailMediaAd != retailFormat.retailMediaAd) {
-                            searchViewManager.productListViewManager.setDisplay(
-                                retailFormat
-                            )
-                            tagManager.sendRetailMediaImpression(
-                                retailFormat.retailMediaAd,
-                                from = retailMediaFromCalled
-                            )
-                        }
-                        displayRetailFormat = retailFormat
+                },
+                {
+                    if (it !is DiptyqueNoNeedForUpdate) {
+                        searchViewManager.productListViewManager.setDiptyque(null)
                     }
                 }
-            }, {
-                if (it !is DyptiqueNoNeedForUpdate) {
-                    searchViewManager.productListViewManager.setDyptique(null)
-                }
-            })
+            )
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -683,7 +713,7 @@ class SearchActivity :
     }
 
     override fun onDestroy() {
-        dyptiqueViewModel?.dispose()
+        (diptyqueViewModel as? RetailFormatViewModel)?.dispose()
         displayRetailFormat = null
         super.onDestroy()
     }

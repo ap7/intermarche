@@ -48,7 +48,7 @@ class Data {
             0,
             imageHomeUrl = null,
             isPresentAlcoholProduct = false,
-            imageGridUrl = null
+            imageSquareUrl = null
         )
         val category2 = ProductCategoryEntity(
             2,
@@ -60,7 +60,7 @@ class Data {
             1,
             imageHomeUrl = null,
             isPresentAlcoholProduct = false,
-            imageGridUrl = null
+            imageSquareUrl = null
         )
         val category3 = ProductCategoryEntity(
             3,
@@ -72,7 +72,7 @@ class Data {
             0,
             imageHomeUrl = null,
             isPresentAlcoholProduct = false,
-            imageGridUrl = null
+            imageSquareUrl = null
         )
         val category5 = ProductCategoryEntity(
             5,
@@ -84,7 +84,7 @@ class Data {
             0,
             imageHomeUrl = null,
             isPresentAlcoholProduct = false,
-            imageGridUrl = null,
+            imageSquareUrl = null,
             shopId = "1234"
         )
     }

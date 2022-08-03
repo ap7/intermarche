@@ -33,7 +33,6 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
 		android:layout_marginTop="?attr/actionBarSize"
-		android:layout_marginBottom="@dimen/value_56dp"
         tools:context=".ui.checkout.delivery.DeliveryMethodsActivity">
 
             <com.google.android.material.appbar.AppBarLayout

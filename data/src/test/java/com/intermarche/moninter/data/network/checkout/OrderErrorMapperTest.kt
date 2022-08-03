@@ -8,7 +8,6 @@ import com.intermarche.moninter.domain.order.MaxVolumeExceededException
 import com.intermarche.moninter.domain.order.MinAmountNotReachedException
 import com.intermarche.moninter.domain.order.OrderBadRequestException
 import com.intermarche.moninter.domain.order.OrderErrorCode
-import com.intermarche.moninter.domain.order.OrderOnlinePaymentNotRecommendedException
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -61,44 +60,6 @@ class OrderErrorMapperTest {
         if (throwable is OrderBadRequestException) {
             assertEquals(OrderErrorCode.UNSUPPORTED_PAYMENT_PROVIDER, throwable.errorCode)
             assertEquals("abcd123", throwable.traceId)
-        }
-    }
-
-    @Test
-    fun should_parse_cause_of_online_payment_not_recommended() {
-        // Given
-        val source = BadRequestException(
-            errorBody = """{
-                "errors": [
-                {
-                    "code": "ONLINE_PAYMENT_NOT_RECOMMENDED",
-                    "message": "{{cause=UNSUPPORTED_PAYMENT_PROVIDER}}"
-                }
-                ]
-            }""",
-            throwable = Exception(),
-            code = "ONLINE_PAYMENT_NOT_RECOMMENDED",
-            traceId = "abcd123"
-        )
-
-        // When
-        val throwable = orderErrorRepository.getBadRequestException(
-            errorCode = "ONLINE_PAYMENT_NOT_RECOMMENDED",
-            errorMessage = "{{cause=UNSUPPORTED_PAYMENT_PROVIDER}}",
-            throwable = source
-        )
-
-        // Then
-        assertTrue(throwable is OrderOnlinePaymentNotRecommendedException)
-        if (throwable is OrderOnlinePaymentNotRecommendedException) {
-            assertEquals(OrderErrorCode.ONLINE_PAYMENT_NOT_RECOMMENDED, throwable.errorCode)
-            assertEquals("abcd123", throwable.traceId)
-            val cause = throwable.cause
-            assertTrue(cause is OrderBadRequestException)
-            if (cause is OrderBadRequestException) {
-                assertEquals(OrderErrorCode.UNSUPPORTED_PAYMENT_PROVIDER, cause.errorCode)
-                assertEquals("abcd123", cause.traceId)
-            }
         }
     }
 

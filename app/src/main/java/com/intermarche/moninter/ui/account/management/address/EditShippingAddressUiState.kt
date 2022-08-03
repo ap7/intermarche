@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account.management.address
 
 import com.intermarche.moninter.domain.account.AddressAutoComplete
 import com.intermarche.moninter.domain.account.Floor
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 
 data class EditShippingAddressUiState(
     val id: Int? = null,
@@ -10,7 +11,7 @@ data class EditShippingAddressUiState(
     val labelMaxLength: Int = 100,
     val labelError: Boolean = false,
     val address: String = "",
-    val addressMainErrorMessage: Any? = null,
+    val addressMainErrorMessage: Int? = null,
     val addressInput: String = "",
     val selectedAddress: AddressAutoComplete? = null,
     val country: String = "",
@@ -19,13 +20,13 @@ data class EditShippingAddressUiState(
     val isFlat: Boolean? = null,
     val isFlatError: Boolean = false,
     val hasElevator: Boolean = false,
-    val floorOptions: List<Pair<Floor?, Int>> = emptyList(),
+    val floorOptions: List<Pair<Floor?, LabelHolder>> = emptyList(),
     val floorSelectedOption: Floor? = null,
     val floorError: Boolean = false,
     val digiCode: String? = null,
     val comment: String? = null,
     val commentMaxLength: Int = 80,
-    val suggestions: List<Pair<AddressAutoComplete, Any>>? = null,
+    val suggestions: List<Pair<AddressAutoComplete, LabelHolder>>? = null,
     val isLoadingSuggestions: Boolean = false,
     val isMainAddress: Boolean = false,
     val checksum: String? = null,

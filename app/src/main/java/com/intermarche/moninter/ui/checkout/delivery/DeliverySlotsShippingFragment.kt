@@ -63,7 +63,7 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment() {
                         activityViewModel.retryStepOne()
                     is DeliverySlotsShippingViewModel.SingleEvent.ShowError ->
                         requireActivity().displaySnackbar(
-                            it.throwable.toCommonErrorString(resources)
+                            messageString = it.throwable.toCommonErrorString(resources)
                         )
                 }
             }
@@ -76,7 +76,7 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment() {
                 spanBuilder.setSpan(ImageSpan(requireContext(), R.drawable.ic_shipping_offered), 0, 1, 0)
                 spanBuilder.append(MonInterApplication.getStringI18N(R.string.delivery_shipping_offered_message))
                 requireActivity().displaySnackbar(
-                    message = spanBuilder,
+                    messageCharSequence = spanBuilder,
                     duration = Snackbar.LENGTH_LONG,
                     snackbarType = SnackbarType.POSITIVE
                 )
@@ -88,6 +88,8 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment() {
                 .collect { showTimeSlots ->
                     if (showTimeSlots) viewManager?.showTimeSlots()
                     else viewManager?.showEmptyView()
+                    isInEmptyState = !showTimeSlots
+                    activityViewModel.isCartFooterVisible.emit(!isInEmptyState)
                 }
         }
 

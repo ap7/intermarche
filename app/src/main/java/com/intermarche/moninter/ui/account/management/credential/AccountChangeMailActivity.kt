@@ -76,9 +76,9 @@ class AccountChangeMailActivity :
                 onDismissRequest = {
                     finish()
                 },
-                title = R.string.account_credentials_modify_email_title,
-                message = R.string.account_credentials_modify_email_desc,
-                primaryActionLabel = R.string.understood
+                titleRes = R.string.account_credentials_modify_email_title,
+                messageRes = R.string.account_credentials_modify_email_desc,
+                primaryActionLabelRes = R.string.understood
             )
         }
     }

@@ -42,7 +42,7 @@ class SimpleBarCodeScannerActivity : BaseBarCodeScannerActivity() {
                 notifyDetection()
                 setResult(
                     Activity.RESULT_OK,
-                    Intent().apply { putExtra(EXTRA_BARCODE, barcodeNotification.displayValue) }
+                    Intent().apply { putExtra(EXTRA_BARCODE, barcodeNotification) }
                 )
                 finish()
             }, {

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.designsystem.atoms
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
@@ -15,9 +16,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLR
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 
 /**
  * Implement radio buttons :
@@ -33,7 +36,10 @@ fun radioButtonColors() = RadioButtonDefaults.colors(
 @Composable
 fun ItmRadioButton(
     isSelected: Boolean,
-    label: Any,
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
     onSelected: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true
@@ -56,14 +62,20 @@ fun ItmRadioButton(
             enabled = enabled,
             onClick = null // null recommended for accessibility with screenreaders
         )
-        TextContentLR(label, color = ItmColors.grey900)
+        TextContentLR(
+            labelString, labelRes, labelAnnotatedString, labelResData,
+            color = ItmColors.grey900
+        )
     }
 }
 
 @Composable
 fun ItmOutlinedRadioButton(
     isSelected: Boolean,
-    label: Any,
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
     onSelected: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true
@@ -93,7 +105,7 @@ fun ItmOutlinedRadioButton(
             onClick = null // null recommended for accessibility with screenreaders
         )
         TextContentLR(
-            label = label,
+            labelString, labelRes, labelAnnotatedString, labelResData,
             color = ItmColors.grey900,
             modifier = Modifier.align(CenterVertically)
         )

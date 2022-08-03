@@ -147,11 +147,11 @@ class AccountEditBillingAddressActivity :
         override fun onSaveError(throwable: Throwable) {
             Timber.w(throwable, "Save billing address failed")
             displaySnackbar(
-                throwable.toCommonErrorString(
+                messageString = throwable.toCommonErrorString(
                     resources = resources,
                     isWriteOperation = true
                 ),
-                Snackbar.LENGTH_LONG
+                duration = Snackbar.LENGTH_LONG
             )
         }
     }

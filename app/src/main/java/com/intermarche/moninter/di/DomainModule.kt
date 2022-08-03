@@ -61,6 +61,8 @@ import com.intermarche.moninter.domain.cart.SubstitutionUseCase
 import com.intermarche.moninter.domain.checkout.DeliveriesRepository
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.InvalidateCacheAfterOrderUseCase
+import com.intermarche.moninter.domain.community.CommunityFamilyUseCase
+import com.intermarche.moninter.domain.community.CommunityRepository
 import com.intermarche.moninter.domain.coupon.ComputeAvailableCouponsAmountInteractor
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
@@ -891,6 +893,12 @@ class DomainModule {
         storesManager: UserStoresManager,
         scoreLevelsRepository: ScoreLevelsRepository
     ) = CustomOffersUseCase(repo, userProfile, storesManager, scoreLevelsRepository)
+
+    @Provides
+    fun provideCommunityUseCase(
+        repo: CommunityRepository,
+        userProfile: UserProfile
+    ) = CommunityFamilyUseCase(repo, userProfile)
 
     @Provides
     @Singleton

@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.product.search
 
 import android.content.SharedPreferences
 import com.google.common.truth.Truth
+import com.intermarche.moninter.domain.product.search.FilterType
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import org.junit.Before
@@ -58,47 +59,47 @@ class MappingTest {
 
     @Test
     fun should_map_int_to_filter_brand() {
-        Truth.assertThat(1.toFilterType()).isEqualTo(Query.Filter.Type.BRAND)
+        Truth.assertThat(1.toFilterType()).isEqualTo(FilterType.BRAND)
     }
 
     @Test
     fun should_map_int_to_filter_criteria() {
-        Truth.assertThat(2.toFilterType()).isEqualTo(Query.Filter.Type.CRITERIA)
+        Truth.assertThat(2.toFilterType()).isEqualTo(FilterType.CRITERIA)
     }
 
     @Test
     fun should_map_int_to_filter_promo() {
-        Truth.assertThat(3.toFilterType()).isEqualTo(Query.Filter.Type.PROMO)
+        Truth.assertThat(3.toFilterType()).isEqualTo(FilterType.PROMO)
     }
 
     @Test
     fun should_map_int_to_filter_category() {
-        Truth.assertThat(4.toFilterType()).isEqualTo(Query.Filter.Type.CATEGORY)
+        Truth.assertThat(4.toFilterType()).isEqualTo(FilterType.CATEGORY)
     }
 
-    @Test(expected = IllegalArgumentException::class)
+    @Test
     fun should_map_fancy_int_to_filter_category() {
-        6.toFilterType()
+        Truth.assertThat(6.toFilterType()).isNull()
     }
 
     @Test
     fun should_map_filter_brand_to_json() {
-        Truth.assertThat(Query.Filter.Type.BRAND.toJson()).isEqualTo(1)
+        Truth.assertThat(FilterType.BRAND.toJson()).isEqualTo(1)
     }
 
     @Test
     fun should_map_filter_criteria_to_json() {
-        Truth.assertThat(Query.Filter.Type.CRITERIA.toJson()).isEqualTo(2)
+        Truth.assertThat(FilterType.CRITERIA.toJson()).isEqualTo(2)
     }
 
     @Test
     fun should_map_filter_promo_to_json() {
-        Truth.assertThat(Query.Filter.Type.PROMO.toJson()).isEqualTo(3)
+        Truth.assertThat(FilterType.PROMO.toJson()).isEqualTo(3)
     }
 
     @Test
     fun should_map_filter_category_to_json() {
-        Truth.assertThat(Query.Filter.Type.CATEGORY.toJson()).isEqualTo(4)
+        Truth.assertThat(FilterType.CATEGORY.toJson()).isEqualTo(4)
     }
 
     @Test
@@ -118,11 +119,54 @@ class MappingTest {
     }
 
     @Test
+    fun should_map_to_null_when_type_of_filter_is_not_valid() {
+        // Given
+        val data = Data()
+        // Then
+        Truth.assertThat(data.json.filter.copy(type = 6).toFilter()).isNull()
+    }
+
+    @Test
+    fun should_map_json_to_filter_with_category() {
+        // Given
+        val data = Data()
+        // Then
+        Truth.assertThat(
+            data.json.filter.copy(
+                category = ProductSearchFilterJson.FilterCategoryJson(
+                    categoryId = 324,
+                    categoryName = "test"
+                )
+            ).toFilter()
+        ).isEqualTo(
+            data.domain.filter.copy(
+                type = FilterType.CustomType(
+                    name = "test",
+                    id = 324,
+                    parentType = 1
+                )
+            )
+        )
+    }
+
+    @Test
     fun should_map_response_to_product_list() {
         // Given
         val data = Data()
         // Then
         Truth.assertThat(data.json.response.toProductList()).isEqualTo(data.domain.productList)
+    }
+
+    @Test
+    fun should_map_response_to_product_list_and() {
+        // Given
+        val data = Data()
+        // Then
+        Truth.assertThat(
+            data.json.response.copy(
+                filters = listOf(data.json.filter, data.json.filter.copy(id = 12342, type = 76))
+            ).toProductList()
+        ).isEqualTo(data.domain.productList)
     }
 
     @Test

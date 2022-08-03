@@ -52,15 +52,8 @@ object Data {
         ),
         paymentsList = listOf(
             DeliveryMethod.PaymentOption(
-                method = DeliveryMethod.PaymentOption.Method.CARD,
-                type = DeliveryMethod.PaymentOption.Type.ONLINE,
-                isBlockingOrderAmount = true,
-                maxOrderAmount = 1500.0,
-                isBlockingFirstOrderAmount = false,
-                maxFirstOrderAmount = 0.0,
-                isBlockingAlcoholOrderAmount = false,
-                maxAlcoholOrderAmount = 0.0,
-                paymentCardsList = emptyList()
+                methods = listOf(DeliveryMethod.PaymentOption.Method.CARD),
+                type = DeliveryMethod.PaymentOption.Type.ONLINE
             )
         ),
         hasMobileParking = false,

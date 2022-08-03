@@ -77,6 +77,8 @@ import com.intermarche.moninter.data.network.checkout.CheckoutTunnelApi
 import com.intermarche.moninter.data.network.checkout.DeliveriesRepositoryImpl
 import com.intermarche.moninter.data.network.checkout.OrderErrorMapper
 import com.intermarche.moninter.data.network.checkout.ValidationErrorMapper
+import com.intermarche.moninter.data.network.community.CommunityApi
+import com.intermarche.moninter.data.network.community.CommunityFamilyRepositoryImpl
 import com.intermarche.moninter.data.network.datalayer.DataLayerApi
 import com.intermarche.moninter.data.network.datalayer.ImpDataLayerRepository
 import com.intermarche.moninter.data.network.discount.DiscountCodeApi
@@ -168,6 +170,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.DeliveriesRepository
 import com.intermarche.moninter.domain.checkout.ErrorMapper
+import com.intermarche.moninter.domain.community.CommunityRepository
 import com.intermarche.moninter.domain.datalayer.DataLayerRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.dmp.DmpTagUseCase
@@ -281,9 +284,7 @@ class DataModule {
         accountService: AccountService,
         authStateManager: AuthStateManager,
         userCacheService: UserCacheService,
-        userSession: UserSession,
-        batchTagSender: BatchTagSender,
-        reporter: ExceptionReporter
+        batchTagSender: BatchTagSender
     ): SyncAccountService {
 
         return NetworkSyncAccountService(
@@ -293,9 +294,7 @@ class DataModule {
             authStateManager = authStateManager,
             cartSyncer = cartSyncer,
             userCacheService = userCacheService,
-            userSession = userSession,
-            batchTagSender = batchTagSender,
-            reporter = reporter
+            batchTagSender = batchTagSender
         )
     }
 
@@ -968,6 +967,11 @@ class DataModule {
     @Provides
     fun provideCustomOffersRepository(api: CustomOffersApi): CustomOffersRepository {
         return CustomOffersRepositoryImpl(api)
+    }
+
+    @Provides
+    fun provideCommunityRepository(api: CommunityApi): CommunityRepository {
+        return CommunityFamilyRepositoryImpl(api)
     }
 
     /* ****************************************

@@ -207,7 +207,7 @@ fun CustomOfferExplanationDetail(
             Spacer(modifier = Modifier.height(8.dp))
         }
         TextContentSR(
-            R.string.custom_offers_detail_discount_conditions,
+            labelRes = R.string.custom_offers_detail_discount_conditions,
             modifier = Modifier.padding(horizontal = 16.dp)
         )
         CustomOfferDetail(offer, white) {
@@ -217,7 +217,7 @@ fun CustomOfferExplanationDetail(
         Divider(color = grey100, modifier = Modifier.padding(horizontal = 16.dp))
         Spacer(modifier = Modifier.height(16.dp))
         TextContentSB(
-            label = R.string.custom_offers_detail_discount_usage_title,
+            labelRes = R.string.custom_offers_detail_discount_usage_title,
             modifier = Modifier.padding(horizontal = 16.dp)
         )
         Spacer(modifier = Modifier.height(16.dp))
@@ -228,9 +228,9 @@ fun CustomOfferExplanationDetail(
         ) {
             Image(painterResource(R.drawable.ic_custom_offer_store), contentDescription = null)
             Spacer(modifier = Modifier.width(8.dp))
-            TextContentSB(label = R.string.custom_offers_detail_discount_usage_store_title)
+            TextContentSB(labelRes = R.string.custom_offers_detail_discount_usage_store_title)
             Spacer(modifier = Modifier.width(4.dp))
-            TextContentSR(label = R.string.custom_offers_detail_discount_usage_store_text)
+            TextContentSR(labelRes = R.string.custom_offers_detail_discount_usage_store_text)
         }
         Spacer(modifier = Modifier.height(24.dp))
     }

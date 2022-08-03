@@ -148,7 +148,7 @@ fun Product.toCellModel(
         quantityLabel = item?.getQuantityLabel(locale)
             ?: lotListProducts?.firstOrNull { it.productId == this.idProduit }?.quantity?.toString()
             ?: "",
-        description = decorateLabel,
+        description = label,
         price = decoratePrice(resources, locale),
         priceOrigin = if (hasUnitDiscount) decoratePriceBeforeDiscount(
             locale,

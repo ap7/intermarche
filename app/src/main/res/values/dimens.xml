@@ -110,7 +110,7 @@
     <dimen name="stripes_consomieux">20dp</dimen>
     <dimen name="score_image_width">70dp</dimen>
     <dimen name="score_image_height">40dp</dimen>
-    <dimen name="dyptique_banner_height">120dp</dimen>
+    <dimen name="diptyque_banner_height">120dp</dimen>
     <dimen name="dot_quadriptique_size">8dp</dimen>
     <dimen name="extra_padding_product_list">72dp</dimen>
     <dimen name="home_slider_image_height">190dp</dimen>

@@ -118,7 +118,7 @@ fun SubjectCompose(
             .fillMaxWidth()
     ) {
         TextContentMB(
-            label = stringResource(id = R.string.order_mkp_contact_seller_subject_prefix),
+            labelString = stringResource(id = R.string.order_mkp_contact_seller_subject_prefix),
             modifier = Modifier.align(Alignment.CenterVertically)
         )
         TextField(
@@ -158,7 +158,7 @@ fun ContactFormSubmitComposable(
             .wrapContentHeight()
     ) {
         TextContentSR(
-            label = stringResource(
+            labelString = stringResource(
                 id = R.string.order_mkp_contact_seller_mail_length,
                 currentLength,
                 maxLength
@@ -167,9 +167,8 @@ fun ContactFormSubmitComposable(
         )
         Spacer(modifier = Modifier.width(16.dp))
         PrimaryButton(
-            label = stringResource(id = R.string.send), onClick = {
-                onSubmit()
-            },
+            labelRes = R.string.send,
+            onClick = { onSubmit() },
             enabled = isEnabled,
             modifier = Modifier.align(Alignment.CenterVertically)
         )

@@ -39,16 +39,14 @@ class PaymentMethodUseCaseTest {
     fun should_set_payment_store_data() {
         // Given
         val paymentType = DeliveryMethod.PaymentOption.Type.ONLINE
-        val paymentCard = DeliveryMethod.PaymentOption.PaymentCard.VISA
 
         // When
-        useCase.setPayment(paymentType, paymentCard)
+        useCase.setPayment(paymentType)
 
         // Then
         val arg: ArgumentCaptor<CheckoutData> = ArgumentCaptor.forClass(CheckoutData::class.java)
 
         Mockito.verify(checkoutInfosRepository).updateData(capture(arg))
         Assert.assertEquals(paymentType, arg.value.paymentType)
-        Assert.assertEquals(paymentCard, arg.value.paymentCard)
     }
 }

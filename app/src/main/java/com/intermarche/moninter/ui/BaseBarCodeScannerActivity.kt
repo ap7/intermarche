@@ -2,26 +2,31 @@ package com.intermarche.moninter.ui
 
 import android.Manifest.permission
 import android.annotation.SuppressLint
-import android.content.Context
 import android.content.pm.PackageManager
 import android.content.res.ColorStateList
-import android.media.AudioManager
-import android.media.ToneGenerator
 import android.os.Bundle
 import android.view.Gravity
-import android.view.SurfaceHolder
-import android.view.SurfaceView
-import android.widget.FrameLayout
 import android.widget.FrameLayout.LayoutParams
 import android.widget.ImageView
 import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
+import androidx.camera.core.Camera
+import androidx.camera.core.CameraSelector
+import androidx.camera.core.ImageAnalysis
+import androidx.camera.core.ImageProxy
+import androidx.camera.core.Preview
+import androidx.camera.lifecycle.ProcessCameraProvider
+import androidx.camera.view.PreviewView
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.widget.ImageViewCompat
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
-import com.google.android.gms.vision.barcode.Barcode
+import androidx.lifecycle.lifecycleScope
+import com.google.common.util.concurrent.ListenableFuture
+import com.google.mlkit.vision.barcode.BarcodeScanner
+import com.google.mlkit.vision.common.InputImage
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
@@ -32,16 +37,20 @@ import com.intermarche.moninter.domain.product.scan.ScanHistoryUseCase
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
-import com.intermarche.moninter.utils.CameraSource
 import com.intermarche.moninter.utils.Optional
-import com.intermarche.moninter.utils.android.vibratePhone
 import com.intermarche.moninter.utils.bindView
 import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.PublishSubject
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import timber.log.Timber
 
 abstract class BaseBarCodeScannerActivity(
     private val layoutID: Int = R.layout.loyalty_association_barcode_activity
@@ -52,27 +61,34 @@ abstract class BaseBarCodeScannerActivity(
         private const val CAMERA_PERMISSION_REQUEST_CODE = 1
     }
 
-    private val camera by bindView<SurfaceView>(R.id.camera_view)
+    @Inject
+    lateinit var scanner: BarcodeScanner
+
+    private val previewView by bindView<PreviewView>(R.id.previewView)
     private val lampButton by bindView<ImageView>(R.id.scanner_lamp)
     private var rationaleDialog: AlertDialog? = null
 
     // Scanner corners images used here to change their color to green when detection occur
-
     private val cornerTopLeft by bindView<ImageView>(R.id.scan_corner_top_left)
     private val cornerTopRight by bindView<ImageView>(R.id.scan_corner_top_right)
     private val cornerBottomRight by bindView<ImageView>(R.id.scan_corner_bottom_right)
     private val cornerBottomLeft by bindView<ImageView>(R.id.scan_corner_bottom_left)
 
-    @Inject
-    lateinit var barCodeViewModeSearchFactory: BarCodeViewModeSearchFactory
-    val barCodeviewModel: BarCodeViewModeSearch
-        by viewModels<BarCodeViewModeSearch> { barCodeViewModeSearchFactory }
+    val cameraExecutor: ExecutorService by lazy {
+        Executors.newSingleThreadExecutor()
+    }
+    private lateinit var cameraProviderFuture: ListenableFuture<ProcessCameraProvider>
 
     @Inject
-    lateinit var cameraSource: CameraSource
+    lateinit var barCodeViewModeSearchFactory: BarCodeViewModeSearchFactory
+    val barCodeviewModel: BarCodeViewModeSearch by viewModels { barCodeViewModeSearchFactory }
+
+    lateinit var camera: Camera
+    lateinit var preview: Preview
+    var lastBarCode: String? = null
+
     private var isLampEnabled: Boolean = false
     protected val compositeDisposable = CompositeDisposable()
-    private val toneGenerator by lazy { ToneGenerator(AudioManager.STREAM_ALARM, 100) }
 
     abstract val actionDetector: () -> Unit
 
@@ -81,53 +97,129 @@ abstract class BaseBarCodeScannerActivity(
     override fun onCreate(savedInstanceState: Bundle?) {
         injectViewModel()
         super.onCreate(savedInstanceState)
-        camera.holder.addCallback(object : SurfaceHolder.Callback {
 
-            override fun surfaceDestroyed(holder: SurfaceHolder) {
-                cameraSource.stop()
-            }
-
-            override fun surfaceCreated(holder: SurfaceHolder) {
-                when (
-                    ContextCompat.checkSelfPermission(
-                        this@BaseBarCodeScannerActivity,
-                        permission.CAMERA
-                    )
-                ) {
-                    PackageManager.PERMISSION_GRANTED -> {
-                        cameraSource.start(camera.holder)
-                        actionDetector.invoke()
-                    }
-                    PackageManager.PERMISSION_DENIED -> {
-                        requestPermissions()
-                    }
-                }
-            }
-
-            override fun surfaceChanged(
-                holder: SurfaceHolder,
-                format: Int,
-                width: Int,
-                height: Int
-            ) {
-            }
-        })
+        if (ContextCompat.checkSelfPermission(
+                this@BaseBarCodeScannerActivity,
+                permission.CAMERA
+            ) == PackageManager.PERMISSION_GRANTED
+        ) {
+            startCamera()
+        } else if (ContextCompat.checkSelfPermission(
+                this@BaseBarCodeScannerActivity,
+                permission.CAMERA
+            ) == PackageManager.PERMISSION_DENIED
+        ) {
+            requestPermissions()
+        }
 
         initButtons()
     }
 
+    private fun startCamera() {
+        cameraProviderFuture = ProcessCameraProvider.getInstance(this)
+
+        cameraProviderFuture.addListener({
+            val cameraProvider = cameraProviderFuture.get()
+
+            bindPreview(cameraProvider)
+        }, ContextCompat.getMainExecutor(this))
+
+        actionDetector.invoke()
+        initButtons()
+    }
+
+    private fun bindPreview(cameraProvider: ProcessCameraProvider) {
+        preview = Preview.Builder()
+            .build()
+
+        val cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA
+
+        preview.setSurfaceProvider(previewView.surfaceProvider)
+
+        // setting up the analysis use case
+        val imageAnalysis = ImageAnalysis.Builder().setBackgroundExecutor(cameraExecutor)
+            // enable the following line if RGBA output is needed.
+            // .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_RGBA_8888)
+            // .setTargetResolution(Size(1280, 720))
+            .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+            .build()
+        // define the actual functionality of our analysis use case
+        imageAnalysis.setAnalyzer(cameraExecutor) { imageProxy ->
+            processImageProxy(scanner, imageProxy)
+        }
+        // Must unbind the use-cases before rebinding them
+        cameraProvider.unbindAll()
+
+        try {
+            camera = cameraProvider.bindToLifecycle(
+                this as LifecycleOwner,
+                cameraSelector,
+                preview,
+                imageAnalysis
+            )
+        } catch (illegalStateException: IllegalStateException) {
+            // If the use case has already been bound to another lifecycle or method is not called on main thread.
+            Timber.e(illegalStateException.message.orEmpty())
+        } catch (illegalArgumentException: IllegalArgumentException) {
+            // If the provided camera selector is unable to resolve a camera to be used for the given use cases.
+            Timber.e(illegalArgumentException.message.orEmpty())
+        }
+    }
+
+    private fun processImageProxy(scanner: BarcodeScanner, imageProxy: ImageProxy) {
+        imageProxy.image?.let { image ->
+            val inputImage =
+                InputImage.fromMediaImage(
+                    image,
+                    imageProxy.imageInfo.rotationDegrees
+                )
+
+            scanner.process(inputImage)
+                .addOnSuccessListener { barcodeList ->
+                    lifecycleScope.launch {
+                        withContext(Dispatchers.IO) {
+                            val barcode = barcodeList.getOrNull(0)
+                            barcode?.rawValue?.let { value ->
+                                if (lastBarCode != value) {
+                                    notifyDetection()
+                                    barCodeviewModel.barcodeEmitter.onNext(value)
+                                    lastBarCode = value
+                                }
+                            }
+                        }
+                    }
+
+                    // `rawValue` is the decoded value of the barcode
+                }
+                .addOnFailureListener {
+                    // This failure will happen if the barcode scanning model
+                    // fails to download from Google Play Services
+
+                    val errorMessage = it.message.orEmpty()
+                    Timber.e("Error = $errorMessage")
+                }.addOnCompleteListener {
+                    // When the image is from CameraX analysis use case, must
+                    // call image.close() on received images when finished
+                    // using them. Otherwise, new images may not be received
+                    // or the camera may stall.
+                    image.close()
+                    imageProxy.close()
+                }
+        }
+    }
+
     private fun initButtons() {
-        val params: FrameLayout.LayoutParams = lampButton.layoutParams as LayoutParams
+        val params: LayoutParams = lampButton.layoutParams as LayoutParams
         params.gravity = Gravity.TOP.or(Gravity.END)
         lampButton.layoutParams = params
         lampButton.setImageResource(R.drawable.ic_scanner_lamp_off)
         lampButton.setOnClickListener {
             lampButton.setImageResource(
                 if (isLampEnabled) {
-                    cameraSource.enableFlash(false)
+                    camera.cameraControl.enableTorch(false)
                     R.drawable.ic_scanner_lamp_off
                 } else {
-                    cameraSource.enableFlash(true)
+                    camera.cameraControl.enableTorch(true)
                     R.drawable.ic_scanner_lamp_on
                 }
             )
@@ -135,11 +227,7 @@ abstract class BaseBarCodeScannerActivity(
         }
     }
 
-    fun notifyDetection() {
-        requestABeep()
-
-        updateCornersColor(CornerStatus.GREEN)
-    }
+    open fun notifyDetection() = updateCornersColor(CornerStatus.GREEN)
 
     fun updateCornersColor(status: CornerStatus) {
         val color = ColorStateList.valueOf(ContextCompat.getColor(this, status.color))
@@ -147,26 +235,6 @@ abstract class BaseBarCodeScannerActivity(
         ImageViewCompat.setImageTintList(cornerBottomRight, color)
         ImageViewCompat.setImageTintList(cornerTopLeft, color)
         ImageViewCompat.setImageTintList(cornerTopRight, color)
-    }
-
-    // Phone reaction to a barcode detection : beep + vibration OR vibration OR nothing
-    private fun requestABeep() {
-        (getSystemService(Context.AUDIO_SERVICE) as? AudioManager)?.let { audioManager ->
-            AudioManager.RINGER_MODE_NORMAL
-            when (audioManager.ringerMode) {
-                AudioManager.RINGER_MODE_NORMAL -> {
-                    vibratePhone()
-                    toneGenerator.startTone(ToneGenerator.TONE_CDMA_PIP, 150)
-                }
-                AudioManager.RINGER_MODE_VIBRATE -> {
-                    vibratePhone()
-                }
-                else -> {
-                    // RINGER_MODE_SILENT
-                    // Do Nothing
-                }
-            }
-        }
     }
 
     override fun onResume() {
@@ -184,8 +252,7 @@ abstract class BaseBarCodeScannerActivity(
             grantResults.isNotEmpty() &&
             grantResults[0] == PackageManager.PERMISSION_GRANTED
         ) {
-            cameraSource.start(camera.holder)
-            actionDetector.invoke()
+            startCamera()
         }
     }
 
@@ -221,21 +288,19 @@ abstract class BaseBarCodeScannerActivity(
 
     abstract fun injectViewModel()
 
-    override fun onStop() {
-        cameraSource.stop()
-        super.onStop()
-    }
-
     override fun onDestroy() {
         compositeDisposable.clear()
         rationaleDialog?.dismiss()
-        toneGenerator.release()
+        closeExecutorService()
         super.onDestroy()
+    }
+
+    private fun closeExecutorService() {
+        cameraExecutor.shutdown()
     }
 }
 
 class BarCodeViewModeSearchFactory(
-    val barcodeEmitter: PublishSubject<Barcode>,
     val getProductDetailsInteractor: GetProductDetailsInteractor,
     val shoppingCart: ShoppingCart,
     val userSession: UserSession,
@@ -245,7 +310,6 @@ class BarCodeViewModeSearchFactory(
 ) : Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return BarCodeViewModeSearch(
-            barcodeEmitter = barcodeEmitter,
             getProductDetailsInteractor = getProductDetailsInteractor,
             shoppingCart = shoppingCart,
             userSession = userSession,
@@ -257,7 +321,7 @@ class BarCodeViewModeSearchFactory(
 }
 
 class BarCodeViewModeSearch(
-    val barcodeEmitter: PublishSubject<Barcode>,
+
     val getProductDetailsInteractor: GetProductDetailsInteractor,
     override val shoppingCart: ShoppingCart,
     override val userSession: UserSession,
@@ -265,12 +329,12 @@ class BarCodeViewModeSearch(
     override val remoteParamsUseCase: RemoteParamsUseCase,
     val scanHistoryUseCase: ScanHistoryUseCase
 ) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase) {
-
-    fun observeBarcode(scheduler: Scheduler = ItmSchedulers.io()): Observable<Barcode> {
+    val barcodeEmitter: PublishSubject<String> = PublishSubject.create()
+    fun observeBarcode(scheduler: Scheduler = ItmSchedulers.io()): Observable<String> {
         return barcodeEmitter
             .distinctUntilChanged()
             .subscribeOn(scheduler)
-            .onErrorResumeNext(Observable.empty<Barcode>())
+            .onErrorResumeNext(Observable.empty<String>())
     }
 
     fun getProductByEan(ean: String): Single<Optional<ProductDetails>> {

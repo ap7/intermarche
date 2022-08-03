@@ -1,14 +1,17 @@
 package com.intermarche.moninter.data.network
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import java.util.regex.Pattern
 
+@Keep
 data class ErrorJson(
     @SerializedName("code") val code: String?,
     @SerializedName("message") val message: String?,
     @SerializedName("errors") val errors: List<ErrorUnitJson>? = emptyList()
 )
 
+@Keep
 data class ErrorUnitJson(
     @SerializedName("code") val code: String?,
     @SerializedName("message") val message: String?

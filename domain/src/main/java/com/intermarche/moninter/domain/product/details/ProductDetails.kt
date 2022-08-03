@@ -48,6 +48,7 @@ data class ProductDetails(
     val repairIndex: String? = null,
     val energyClass: String? = null,
     val privateCopyTax: Double? = null,
+    val shopId: String? = null
 ) : BaseScoreInnitObject(standardProductScoreInnit, customProductScoreInnit), Parcelable
 
 @Parcelize

@@ -133,9 +133,19 @@ class AccountConnectedFragmentNew : BaseFragment() {
                 )
             )
             AccountDashboardActions.GoToCreateCard -> {
+                tagManager.tagEvent(
+                    getString(R.string.interaction_loyalty_new_card),
+                    getString(R.string.op_card),
+                    eventPageName = getString(R.string.screen_sscard_has_card_choice)
+                )
                 goTo(LoyaltyStoreActivity.createIntent(requireActivity()))
             }
             AccountDashboardActions.GoToLinkCard -> {
+                tagManager.tagEvent(
+                    getString(R.string.interaction_loyalty_keep_card),
+                    getString(R.string.op_card),
+                    eventPageName = getString(R.string.screen_sscard_has_card_choice)
+                )
                 goTo(LoyaltyLinkingActivity.createIntent(requireActivity()))
             }
         }

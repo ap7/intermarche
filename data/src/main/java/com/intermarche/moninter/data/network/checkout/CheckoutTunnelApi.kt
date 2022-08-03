@@ -18,20 +18,27 @@ interface CheckoutTunnelApi {
             true else null
     ): Single<SynchronizeCartResponseJson.ShoppingCartJson>
 
-    @POST("tunnelachat/v1/tunnels/{customerId}/validate")
-    fun validateOrder(
-        @Path("customerId") customerId: String,
-        @Body orderValidationRequestBody: OrderValidationRequestBody,
-        @Query("retry") isRetry: Boolean
-    ): Single<OrderValidationJson>
-
     @POST("tunnelachat/v1/tunnels/{customerId}/order")
-    fun placeOrder(
+    suspend fun offlineOrder(
         @Path("customerId") customerId: String,
         @Body request: CheckoutRequestJson,
         @Query("fallback") isFallback: Boolean,
+        @Query("exceptionalFallback") isExceptionalFallback: Boolean,
+    ): OfflineOrderResponseJson
+
+    @POST("tunnelachat/v1/tunnels/{customerId}/order")
+    suspend fun onlineOrder(
+        @Path("customerId") customerId: String,
+        @Body request: CheckoutRequestJson,
         @Query("retry") isRetry: Boolean
-    ): Single<OrderResponseJson>
+    ): OnlineOrderResponseJson
+
+    @POST("tunnelachat/v1/tunnels/{customerId}/validate")
+    suspend fun validateOrder(
+        @Path("customerId") customerId: String,
+        @Body orderValidationRequestBody: OrderValidationRequestBody,
+        @Query("retry") isRetry: Boolean
+    ): OrderValidationJson
 }
 
 data class OrderValidationRequestBody(@SerializedName("token") val token: String)

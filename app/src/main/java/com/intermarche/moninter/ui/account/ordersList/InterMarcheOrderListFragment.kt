@@ -54,10 +54,10 @@ class InterMarcheOrderListFragment : BaseFragment() {
                 }
                 if (data?.hasExtra(OrderDetailActivity.EXTRA_SYNC_CART_RESULT) == true) {
                     activity?.displaySnackbar(
-                        message = getString(R.string.order_relaunch_poduct_successfully_added),
+                        messageRes = R.string.order_relaunch_poduct_successfully_added,
                         duration = Snackbar.LENGTH_LONG,
                         snackbarType = ERROR,
-                        actionLabel = R.string.order_details_see_cart
+                        actionLabelRes = R.string.order_details_see_cart
                     ) { snackbar ->
                         snackbar.dismiss()
                         if (isAdded) {

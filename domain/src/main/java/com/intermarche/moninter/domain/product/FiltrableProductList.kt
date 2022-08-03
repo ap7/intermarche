@@ -42,13 +42,16 @@ interface FiltrableProductListUseCase {
     }
 
     fun updateFiltersWithResponse(availableFilters: List<Query.Filter>): List<Query.Filter> {
+        userSelectedFilters.forEach { userSelectedFilter ->
+            if (availableFilters.find { userSelectedFilter == it } == null)
+                userSelectedFilter.state = Query.FilterState.DISABLED
+        }
         return filters.map { filter ->
             val newFilter = availableFilters.find { filter == it }
             filter.copy(
-                state = when {
-                    newFilter == null -> Query.FilterState.DISABLED
-                    filter in userSelectedFilters -> Query.FilterState.SELECTED
-                    else -> Query.FilterState.ENABLED
+                state = if (newFilter == null) Query.FilterState.DISABLED else {
+                    if (filter in userSelectedFilters)
+                        Query.FilterState.SELECTED else Query.FilterState.ENABLED
                 },
                 productCount = newFilter?.productCount
             )

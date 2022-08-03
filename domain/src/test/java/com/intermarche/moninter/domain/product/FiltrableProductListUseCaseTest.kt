@@ -311,4 +311,22 @@ class FiltrableProductListUseCaseTest {
         useCase.resetFilterAndSort()
         Truth.assertThat(useCase.userSelectedFilters).isEmpty()
     }
+
+    @Test
+    fun should_update_state_of_user_selected_filter() {
+        val data = com.intermarche.moninter.domain.product.search.Data()
+
+        val filter1 = data.filter11.copy(
+            type = FilterType.CATEGORY, id = "1",
+            state = Query.FilterState.SELECTED
+        )
+        val filter2 = data.filter11.copy(
+            type = FilterType.CATEGORY, id = "2",
+            state = Query.FilterState.ENABLED
+        )
+        useCase.userSelectedFilters.clear()
+        useCase.userSelectedFilters.add(filter1)
+        useCase.updateFiltersWithResponse(listOf(filter2))
+        Truth.assertThat(useCase.userSelectedFilters[0].state).isEqualTo(Query.FilterState.DISABLED)
+    }
 }

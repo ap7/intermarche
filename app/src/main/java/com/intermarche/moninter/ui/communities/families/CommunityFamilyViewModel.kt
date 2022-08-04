@@ -26,6 +26,7 @@ class CommunityFamilyViewModel(private val now: Now) : ViewModel() {
 
     companion object {
         const val MIN_CHILDREN_NECESSARY = 3
+        const val MAX_CHILDREN_ALLOWED = 10
         const val MAX_AGE_ALLOWED = 18L
     }
 
@@ -88,8 +89,10 @@ class CommunityFamilyViewModel(private val now: Now) : ViewModel() {
     }
 
     fun addChild() {
-        _editingChild.value = CommunityChildUiState(R.string.community_family_child_other, true)
-        currentPos = -1
+        if (_communityFamily.value.children.size < MAX_CHILDREN_ALLOWED) {
+            _editingChild.value = CommunityChildUiState(R.string.community_family_child_other, true)
+            currentPos = -1
+        }
     }
 
     fun isEditingChild() = _editingChild.value != null

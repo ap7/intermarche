@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.product.details
 
 import android.content.SharedPreferences
+import com.google.common.truth.Truth
 import com.intermarche.moninter.data.network.product.ProductMarketPlaceJson
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.CATEGORISATION
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.FEATURES
@@ -268,5 +269,14 @@ class NetworkProductDetailsRepositoryTest {
 
         // Then
         test.assertError(RuntimeException::class.java)
+    }
+
+    @Test
+    fun should_parse_shop_id_in_product_details() {
+        val productDetailJson =
+            Data.productDetailsJson.copy(retailerBrandJson = RetailerBrandJson(shopId = "12314"))
+        val productDetailsMapped = productDetailJson.toDomain(emptyList())
+
+        Truth.assertThat(productDetailsMapped.shopId).isEqualTo("12314")
     }
 }

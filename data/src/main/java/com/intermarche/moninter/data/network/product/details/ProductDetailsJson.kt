@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.product.details
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.product.CatalogProduct.MKP
 import com.intermarche.moninter.data.network.product.CatalogProduct.PDV
@@ -61,8 +62,11 @@ data class ProductDetailsJson(
     @SerializedName("isPresentAlcoholProduct") val isPresentAlcoholProduct: Boolean? = null,
     @SerializedName("energyClass") val energyClass: String? = null,
     @SerializedName("repairIndex") val repairIndex: RepairIndexJson? = null,
-    @SerializedName("shopId") val shopId: String? = null
+    @SerializedName("retailerBrand") val retailerBrandJson: RetailerBrandJson? = null
 )
+
+@Keep
+data class RetailerBrandJson(@SerializedName("shopId") val shopId: String? = null)
 
 data class RepairIndexJson(@SerializedName("value") val value: Double?)
 

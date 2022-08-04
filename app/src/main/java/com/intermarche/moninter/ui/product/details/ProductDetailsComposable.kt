@@ -12,7 +12,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
@@ -24,13 +23,13 @@ fun MDDProductShopButton(name: String, shopId: String, onShopClick: (shopId: Str
     Box(
         modifier = Modifier
             .fillMaxWidth()
+            .padding(top = 8.dp, end = 8.dp, start = 8.dp)
             .background(color = ItmColors.blueGrey)
             .clickable {
                 onShopClick.invoke(shopId)
             }
     ) {
         Text(
-            textDecoration = TextDecoration.Underline,
             modifier = Modifier
                 .align(Alignment.CenterStart)
                 .fillMaxWidth()

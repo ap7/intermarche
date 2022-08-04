@@ -224,7 +224,8 @@ open class ProductDetailsViewModel(
     val onShowDetails: MutableLiveData<Product> = MutableLiveData()
     val mentionProspectusVisibility = (product.addToCartRules?.addToCart == false)
     val customOfferData: MutableLiveData<Pair<CustomOfferUIData, String>> = MutableLiveData()
-    private val _shopIdMdd: MutableStateFlow<String?> = MutableStateFlow(productDetails?.shopId)
+    private val _shopIdMdd: MutableStateFlow<String?> =
+        MutableStateFlow(productDetails?.shopId)
     val shopIdMdd: StateFlow<String?> = _shopIdMdd
     val addToCartVisibility: ObservableBoolean = ObservableBoolean(
         if (product.idProduit.isBlank() || customOffer != null) {

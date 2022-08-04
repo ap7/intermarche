@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.shared.retailmedia
 
+import androidx.viewpager2.widget.ViewPager2
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
@@ -11,7 +12,7 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
 class DiptyqueV2ViewModel(
-    diptyqueV2: DiptyqueV2,
+    val diptyqueV2: DiptyqueV2,
     shoppingCart: ShoppingCart,
     onlinePreferences: OnlinePreferences,
     androidResources: AndroidResources,
@@ -19,13 +20,33 @@ class DiptyqueV2ViewModel(
     productListener: FavouriteProductsViewModel.ProductRegularListener?,
     override val layout: Int = R.layout.diptyque_v2_layout,
     override val variable: Int = BR.model,
-) : AutobindedViewModel, DiptyqueViewModel, SliderProductsRetailMedia(
-    format = diptyqueV2,
-    retailFormatInteractionListener = null,
-    onlinePreferences = onlinePreferences,
-    shoppingCart = shoppingCart,
-    productListener = productListener,
-    tagManager = tagManager,
-    fromCalled = TagManager.RetailMediaFromCalled.HOME,
-    androidResources = androidResources
-)
+) : AutobindedViewModel, DiptyqueViewModel,
+    SliderProductsRetailMedia(
+        format = diptyqueV2,
+        retailFormatInteractionListener = null,
+        onlinePreferences = onlinePreferences,
+        shoppingCart = shoppingCart,
+        productListener = productListener,
+        tagManager = tagManager,
+        fromCalled = TagManager.RetailMediaFromCalled.HOME,
+        androidResources = androidResources
+    ) {
+
+    val pageChangeListener = object : ViewPager2.OnPageChangeCallback() {
+        override fun onPageScrolled(
+            position: Int,
+            positionOffset: Float,
+            positionOffsetPixels: Int
+        ) {
+            // Nothing to DO
+        }
+
+        override fun onPageSelected(position: Int) {
+            tagManager.sendRetailMediaClick(diptyqueV2.retailMediaAd, fromCalled)
+        }
+
+        override fun onPageScrollStateChanged(state: Int) {
+            // Nothing to DO
+        }
+    }
+}

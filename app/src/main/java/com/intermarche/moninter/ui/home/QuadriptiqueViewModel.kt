@@ -54,11 +54,11 @@ interface QuadriptiqueListener : RetailFormatInteractionListener {
     fun onQuadriptiqueShowed(retailMediaAd: RetailMediaAd)
 }
 
-@BindingAdapter("bindProductsQuadriptique", requireAll = false)
+@BindingAdapter("bindProducts", requireAll = false)
 @Suppress("MagicNumber")
-fun bindProductsQuadriptique(
+fun bindProducts(
     viewPager: ViewPager2,
-    productItemViewModels: List<ProductItemViewModel>,
+    productItemViewModels: List<ProductItemViewModel>
 ) {
     if (viewPager.adapter == null) {
 

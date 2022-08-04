@@ -84,30 +84,21 @@ class RetailMediaUseCase(
                 storeId,
                 it
             )
-        }.flatMap {
-            if (retailMediaAd.productsRetailMedia.size == 1) {
-                Single.fromCallable {
-                    it.filter { item -> item.isAvailable }
-                }
-            } else {
-                Single.fromCallable {
-                    it.filter { item -> item.isAvailable }
-                }.flatMapObservable {
-                    Observable.fromIterable(it)
-                }.toList().flatMap { listProduct ->
-                    Single.fromCallable {
-                        val productVariant = mutableListOf<Product>()
-                        val listsOfIds =
-                            retailMediaAd.productsRetailMedia.map { it.productIds }
-                        for (list in listsOfIds) {
-                            listProduct.firstOrNull { it.idProduit in list }?.let {
-                                productVariant.add(it)
-                            }
-                        }
-                        productVariant
-                    }
+        }.map { list ->
+            list.filter {
+                it.isAvailable
+            }
+        }.map { listProduct ->
+            val productVariant = mutableListOf<Product>()
+            val listsOfIds = retailMediaAd.productsRetailMedia.map { productRetailMedia ->
+                productRetailMedia.productIds
+            }
+            for (list in listsOfIds) {
+                listProduct.firstOrNull { it.idProduit in list }?.let {
+                    productVariant.add(it)
                 }
             }
+            productVariant.toList()
         }.onErrorReturnItem(emptyList())
     }
 

@@ -42,7 +42,8 @@
             android:clipToPadding="false"
             android:layout_marginTop="@dimen/value_16dp"
             app:layout_constraintTop_toBottomOf="@id/foreground"
-            bindProductsQuadriptique="@{model.productViewModels}"
+            bindProducts="@{model.productViewModels}"
+            app:onPageChangeListener="@{model.pageChangeListener}"
             indicator="@{indicator}"
             android:id="@+id/products" />
 

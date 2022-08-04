@@ -441,9 +441,19 @@ class RetailMediaUseCaseTest {
                     Data().expectedDiptyqueV2.copy(
                         productsRetailMedia = listOf(
                             ProductRetailMedia(
-                                productIds = listOf("1", "2", "3", "4", "5", "6", "7", "8"),
+                                productIds = listOf("1"),
                                 callToAction = null
-                            )
+                            ),
+                            ProductRetailMedia(
+                                productIds = listOf("2"),
+                                callToAction = null
+                            ),
+                            ProductRetailMedia(listOf("3"), null),
+                            ProductRetailMedia(listOf("4"), null),
+                            ProductRetailMedia(listOf("5"), null),
+                            ProductRetailMedia(listOf("6"), null),
+                            ProductRetailMedia(listOf("7"), null),
+                            ProductRetailMedia(listOf("8"), null),
                         )
                     )
                 )

@@ -72,6 +72,11 @@ class CommunityBudgetViewModel(
                             }
                         )
                     }
+                    CommunityBudgetScreenState.HUB -> {
+                        _budgetForm.update {
+                            it.copy(screenState = CommunityBudgetScreenState.CONDITIONS)
+                        }
+                    }
                 }
             }
         }
@@ -95,6 +100,27 @@ class CommunityBudgetViewModel(
                     true
                 } else false
             }
+            CommunityBudgetScreenState.HUB -> false
+        }
+    }
+
+    fun goToPreviousStepOrBack(): Boolean {
+        return when (_budgetForm.value.screenState) {
+            CommunityBudgetScreenState.HUB -> {
+                true
+            }
+            CommunityBudgetScreenState.CONDITIONS -> {
+                _budgetForm.update {
+                    it.copy(screenState = CommunityBudgetScreenState.HUB)
+                }
+                false
+            }
+            CommunityBudgetScreenState.ATTACHMENT -> {
+                _budgetForm.update {
+                    it.copy(screenState = CommunityBudgetScreenState.CONDITIONS)
+                }
+                false
+            }
         }
     }
 }
@@ -102,10 +128,11 @@ class CommunityBudgetViewModel(
 data class CommunityBudgetDetailsUiState(
     val conditionsChecked: Boolean = false,
     val conditionsError: Boolean = false,
-    val screenState: CommunityBudgetScreenState = CommunityBudgetScreenState.CONDITIONS,
+    val screenState: CommunityBudgetScreenState = CommunityBudgetScreenState.HUB,
 )
 
 enum class CommunityBudgetScreenState {
+    HUB,
     CONDITIONS,
     ATTACHMENT
 }

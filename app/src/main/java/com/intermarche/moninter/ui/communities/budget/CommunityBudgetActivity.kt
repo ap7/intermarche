@@ -44,6 +44,10 @@ class CommunityBudgetActivity : BaseCommunityAttachmentActivity() {
         }
     }
 
+    override fun onBackPressed() {
+        if (viewModel.goToPreviousStepOrBack()) super.onBackPressed()
+    }
+
     private val listenerAction: (action: CommunityBudgetAction) -> Unit = {
         when (it) {
             CommunityBudgetAction.ValidConditions -> viewModel.goToNextStep()

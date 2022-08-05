@@ -4,6 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -27,6 +28,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.communities.CommunitiesUIState
+import com.intermarche.moninter.ui.communities.CommunityCard
 import com.intermarche.moninter.ui.communities.budget.attachment.CommunityBudgetAttachmentScreen
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCheckBox
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
@@ -37,6 +40,23 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 
 @Composable
+fun CommunityBudgetHubScreen(
+    listener: () -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .background(blueGrey)
+            .fillMaxWidth()
+            .fillMaxHeight()
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+    ) {
+        CommunityCard(CommunitiesUIState.BUDGET) {
+            listener.invoke()
+        }
+    }
+}
+
+@Composable
 fun CommunityBudgetActivity(
     viewModel: CommunityBudgetViewModel,
     listenerCommunitiesAction: (action: CommunityBudgetAction) -> Unit
@@ -44,15 +64,23 @@ fun CommunityBudgetActivity(
     val formData = viewModel.budgetForm.collectAsState()
     val attachmentData = viewModel.attachmentFiles.collectAsState()
 
-    if (formData.value.screenState == CommunityBudgetScreenState.CONDITIONS) {
-        CommunityBudgetScreen(formData.value, listenerCommunitiesAction)
-    } else {
-        CommunityBudgetAttachmentScreen(attachmentData.value, listenerCommunitiesAction)
+    when (formData.value.screenState) {
+        CommunityBudgetScreenState.HUB -> {
+            CommunityBudgetHubScreen {
+                listenerCommunitiesAction.invoke(CommunityBudgetAction.ValidConditions)
+            }
+        }
+        CommunityBudgetScreenState.CONDITIONS -> {
+            CommunityBudgetConditionsScreen(formData.value, listenerCommunitiesAction)
+        }
+        CommunityBudgetScreenState.ATTACHMENT -> {
+            CommunityBudgetAttachmentScreen(attachmentData.value, listenerCommunitiesAction)
+        }
     }
 }
 
 @Composable
-fun CommunityBudgetScreen(
+fun CommunityBudgetConditionsScreen(
     uiState: CommunityBudgetDetailsUiState,
     listenerAction: (action: CommunityBudgetAction) -> Unit
 ) {
@@ -150,8 +178,16 @@ fun CommunityBudgetScreen(
 
 @Preview
 @Composable
+fun PreviewBudgetHub() {
+    CommunityBudgetHubScreen() {
+        // Later
+    }
+}
+
+@Preview
+@Composable
 fun PreviewBudget() {
-    CommunityBudgetScreen(CommunityBudgetDetailsUiState(true)) {
+    CommunityBudgetConditionsScreen(CommunityBudgetDetailsUiState(true)) {
         // Later
     }
 }
@@ -159,7 +195,7 @@ fun PreviewBudget() {
 @Preview
 @Composable
 fun PreviewBudgetError() {
-    CommunityBudgetScreen(CommunityBudgetDetailsUiState(false, true)) {
+    CommunityBudgetConditionsScreen(CommunityBudgetDetailsUiState(false, true)) {
         // Later
     }
 }

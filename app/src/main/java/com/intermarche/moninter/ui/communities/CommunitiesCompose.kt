@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.communities
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -95,8 +96,12 @@ fun Communities(
                     .padding(16.dp)
             )
             Spacer(modifier = Modifier.height(16.dp))
-            TextContentSR(labelRes = baby.explanationID)
-            TextContentSR(labelRes = family.explanationID)
+            baby.explanationID?.let {
+                TextContentSR(labelRes = it)
+            }
+            family.explanationID?.let {
+                TextContentSR(labelRes = it)
+            }
             Spacer(modifier = Modifier.height(16.dp))
         }
     }
@@ -152,12 +157,17 @@ fun CommunityCard(
                 Spacer(modifier = Modifier.height(4.dp))
             }
             Spacer(modifier = Modifier.height(12.dp))
-            PrimaryButton(
-                labelRes = R.string.communities_cta, onClick = {
-                    action.invoke()
-                },
+            Row(
+                horizontalArrangement = Arrangement.Center,
                 modifier = Modifier.fillMaxWidth()
-            )
+            ) {
+                PrimaryButton(
+                    labelRes = R.string.communities_cta,
+                    onClick = {
+                        action.invoke()
+                    },
+                )
+            }
         }
     }
 }

@@ -99,11 +99,6 @@ class AccountAdvantagesViewModel(
                 if (FeatureFlippingConfig.isCardMesOffresPersonnaliseesEnabled()) {
                     listTiles.add(AdvantageTileTypeUI.CustomOffers(tilesDataHolder.customOffers))
                 }
-                if (FeatureFlippingConfig.isMatEnVacancesEnabled() &&
-                    loyaltyStatus.value is LoyaltyStatus.Card
-                ) {
-                    listTiles.add(AdvantageTileTypeUI.CustomOffersPlaceholder(tilesDataHolder.customOffers))
-                }
                 if (FeatureFlippingConfig.isCardVignettesEnabled()) {
                     listTiles.add(AdvantageTileTypeUI.Stickers(tilesDataHolder.stickers))
                 }

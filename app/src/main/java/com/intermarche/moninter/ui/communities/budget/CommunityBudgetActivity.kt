@@ -42,10 +42,16 @@ class CommunityBudgetActivity : BaseCommunityAttachmentActivity() {
                 }
             }
         }
+        viewModel.activityNameId.observe(this) {
+            setTitle(it)
+        }
     }
 
     override fun onBackPressed() {
         if (viewModel.goToPreviousStepOrBack()) super.onBackPressed()
+        else {
+            setTitle(R.string.communities_budget_title)
+        }
     }
 
     private val listenerAction: (action: CommunityBudgetAction) -> Unit = {

@@ -30,7 +30,7 @@ enum class CommunitiesUIState(
         R.string.communities_family_explanation
     ),
     BUDGET(
-        R.drawable.ic_community_family,
+        R.drawable.ic_community_budget,
         R.string.communities_budget_title,
         R.string.communities_budget_desc,
         arrayListOf(

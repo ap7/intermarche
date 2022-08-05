@@ -163,6 +163,7 @@ fun CommunityCard(
             ) {
                 PrimaryButton(
                     labelRes = R.string.communities_cta,
+                    modifier = Modifier.fillMaxWidth(),
                     onClick = {
                         action.invoke()
                     },

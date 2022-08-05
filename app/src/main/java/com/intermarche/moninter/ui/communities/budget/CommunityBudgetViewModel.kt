@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.communities.budget
 
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -37,6 +38,8 @@ class CommunityBudgetViewModel(
     private val _budgetForm = MutableStateFlow(CommunityBudgetDetailsUiState())
     val budgetForm: StateFlow<CommunityBudgetDetailsUiState> = _budgetForm
 
+    val activityNameId = MutableLiveData(R.string.communities_budget_title)
+
     fun updateConditions() {
         _budgetForm.update {
             val newCheckedValue = !it.conditionsChecked
@@ -52,6 +55,7 @@ class CommunityBudgetViewModel(
             if (!checkErrors()) {
                 when (_budgetForm.value.screenState) {
                     CommunityBudgetScreenState.CONDITIONS -> {
+                        activityNameId.postValue(R.string.communities_budget_attachment_title)
                         _budgetForm.update {
                             it.copy(screenState = CommunityBudgetScreenState.ATTACHMENT)
                         }

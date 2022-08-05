@@ -129,6 +129,29 @@ class UrlEnvConfig private constructor(
             luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
             paymentEnv = "/payment/v1/payments/"
         )
+
+        // For partners whitelisted (hml-api.internal only accessible by vpn)
+        val HOMOLOGATION_EXTERNAL = wsConfig(
+            baseUrl = "https://homologation-api.intermarche.com",
+            appVersionApiBaseUrl = "https://homologation-api.intermarche.com/mobileversions/",
+            appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
+            itmConnectBaseUrl = "https://homologation-itmconnect.intermarche.com/auth/" +
+                "realms/$REALM_ITM_CONNECT_HOMOLOGATION",
+            loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/" +
+                "la-carte/programme-fidelite.adaptative.html",
+            termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
+            loyaltyBasePath = "/cartefidelite/v1/",
+            loyaltyBasePathLegacy = "/cartefidelite/ReferentielMetaService/card/v1/",
+            catalinaUrl = "https://itm-preprod.intermarche.uat.couponnetwork.fr",
+            catalinaKey = "1320686422602744",
+            mkpStep1Cart = "https://ppr-www.intermarche-shopping.fr/op/order/delivery?connect=true",
+            mkpOrders = "https://ppr-www.intermarche-shopping.fr/op/orders?connect=true",
+            favouriteListsUrl = "/consommateur/v1/consommateurs/",
+            luckyCartUrl = "https://promomatching.luckycart.com/" +
+                "${BuildConfig.LUCKY_CART_SITE_KEY}/",
+            luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
+            paymentEnv = "/payment/v1/payments/"
+        )
         val POSTPROD = wsConfig(
             baseUrl = "https://postprod-api.intermarche.com",
             appVersionApiBaseUrl = "https://postprod-api.intermarche.com/mobileversions/",

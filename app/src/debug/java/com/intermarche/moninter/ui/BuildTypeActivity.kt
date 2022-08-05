@@ -285,6 +285,7 @@ abstract class BuildTypeActivity : AppCompatActivity() {
             R.id.env_preprod -> PREPROD
             R.id.env_prod -> PROD
             R.id.env_homologation -> HOMOLOGATION
+            R.id.env_homologation_external -> EnvironmentEnum.HOMOLOGATION_EXTERNAL
             R.id.env_postprod -> POSTPROD
             else -> PROD
         }

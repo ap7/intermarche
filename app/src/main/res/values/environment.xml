@@ -5,5 +5,6 @@
     <string name="env_preprod">PréProduction</string>
     <string name="env_postprod">PostProduction</string>
     <string name="env_homologation">Homologation</string>
+    <string name="env_homologation_external">Homologation partenaire</string>
     <string name="env_prod">Production</string>
 </resources>

@@ -9,5 +9,6 @@ enum class EnvironmentEnum(
     PREPROD(UrlEnvConfig.PREPROD, DynatraceEnvConfig.PREPROD),
     PROD(UrlEnvConfig.PROD, DynatraceEnvConfig.PROD),
     HOMOLOGATION(UrlEnvConfig.HOMOLOGATION, DynatraceEnvConfig.PREPROD),
+    HOMOLOGATION_EXTERNAL(UrlEnvConfig.HOMOLOGATION_EXTERNAL, DynatraceEnvConfig.PREPROD),
     POSTPROD(UrlEnvConfig.POSTPROD, DynatraceEnvConfig.PREPROD)
 }

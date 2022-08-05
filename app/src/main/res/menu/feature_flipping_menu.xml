@@ -21,6 +21,10 @@
             android:id="@+id/env_homologation"
             android:checkable="true"
             android:title="@string/env_homologation" />
+        <item
+            android:id="@+id/env_homologation_external"
+            android:checkable="true"
+            android:title="@string/env_homologation_external" />
 
         <item
             android:id="@+id/env_postprod"

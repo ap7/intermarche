@@ -6,10 +6,15 @@ import io.reactivex.Single
 
 interface SmartConsoPreferencesRepository {
 
+    /**
+     * Fetch the answers of the user
+     * Returns the answers from either the cache or the network,
+     * and a boolean that represents a network failure, if there was any
+     */
     fun getSmartConsoPreferencesResponse(
         accountId: String,
         questionnaireId: Int
-    ): Single<SmartConsoPreferences>
+    ): Single<Pair<SmartConsoPreferences, Boolean>>
 
     fun insertNewAnswersInDb(
         synced: Boolean,

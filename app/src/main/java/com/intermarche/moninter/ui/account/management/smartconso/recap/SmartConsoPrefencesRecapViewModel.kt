@@ -199,8 +199,9 @@ class SmartConsoRecapViewModel(
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .map {
-                        smartConsoPreferences = it
-                        return@map it.answers?.size ?: 0
+                        smartConsoPreferences = it.first
+                        updateAnswersFailed.value = it.second
+                        return@map it.first.answers?.size ?: 0
                     }
                     .onErrorReturn {
                         smartConsoPreferences = null

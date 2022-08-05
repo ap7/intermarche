@@ -61,7 +61,7 @@ class ReportsUseCase(
                     )
                 }
                 .map {
-                    (it.answers?.size ?: 0) >= numberOfMandatoryQuestion
+                    (it.first.answers?.size ?: 0) >= numberOfMandatoryQuestion
                 }
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())

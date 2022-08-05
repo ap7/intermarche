@@ -2489,6 +2489,7 @@ déjà associé à mon compte</string>
     <string name="smart_conso_modify">Modifier</string>
     <string name="smart_conso_optin_uncheck_dialog_title">Êtes-vous certain de vouloir refuser l’utilisation de vos données ?​​</string>
     <string name="smart_conso_preferences_delet_dialog_title">Êtes-vous certain de vouloir effacer vos réponses ?​</string>
+    <string name="smart_conso_preferences_fetch_fail">Une erreur est survenue, veuillez réessayer.</string>
     <string name="smart_conso_optin_uncheck_dialog_message">En refusant que vos données de préférences alimentaires soient utilisées, vous perdrez toutes vos réponses et donc la personnalisation de votre score.</string>
     <string name="smart_conso_preferences_delet_dialog_message">En confirmant la réinitialisation des questions, vous perdrez toutes vos réponses et donc la personnalisation de votre score.</string>
     <string name="smart_conso_optin_uncheck_dialog_button_text">Confirmer</string>

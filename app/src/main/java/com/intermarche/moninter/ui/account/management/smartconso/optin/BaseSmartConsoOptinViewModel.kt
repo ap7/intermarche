@@ -29,6 +29,7 @@ abstract class BaseSmartConsoOptinViewModel(
     val loading: ObservableBoolean = ObservableBoolean(false)
     val compositeDisposable = CompositeDisposable()
     val updateOptinFailed: MutableLiveData<Throwable> = MutableLiveData()
+    val updateAnswersFailed: MutableLiveData<Boolean> = MutableLiveData()
     val redirectionLiveData: MutableLiveData<SmartConsoRedirection> = MutableLiveData()
     val linkClickInterceptor = ObservableField<TextViewLinkHandler>().apply {
         this.set(object : TextViewLinkHandler() {

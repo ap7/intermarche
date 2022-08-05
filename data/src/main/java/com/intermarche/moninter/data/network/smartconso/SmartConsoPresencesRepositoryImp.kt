@@ -33,7 +33,7 @@ class SmartConsoPresencesRepositoryImp(
     override fun getSmartConsoPreferencesResponse(
         accountId: String,
         questionnaireId: Int
-    ): Single<SmartConsoPreferences> {
+    ): Single<Pair<SmartConsoPreferences, Boolean>> {
         return smartConsoPrefrencesApi.getSmartConsoPreferences(accountId, questionnaireId)
             .map {
                 if (it.responses?.isEmpty() != false) {
@@ -50,7 +50,7 @@ class SmartConsoPresencesRepositoryImp(
             .flatMap {
                 questionnaireDao.getAllAnswers(accountId)
                     .map {
-                        SmartConsoPreferences(questionnaireId, answers = it.map { it.toDomaine() })
+                        SmartConsoPreferences(questionnaireId, answers = it.map { it.toDomaine() }) to false
                     }
             }.onErrorResumeNext {
                 Timber.e(it.toString())
@@ -71,7 +71,7 @@ class SmartConsoPresencesRepositoryImp(
                             SmartConsoPreferences(
                                 questionnaireId,
                                 answers = it.map { it.toDomaine() }
-                            )
+                            ) to true
                         }
                 }
             }

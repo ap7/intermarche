@@ -2336,6 +2336,7 @@
     <string name="smart_conso_modify">Alterar</string>
     <string name="smart_conso_optin_uncheck_dialog_title">Tem a certeza de que pretende recusar a utilização dos seus dados?</string>
     <string name="smart_conso_preferences_delet_dialog_title">Tem a certeza de que pretende apagar as suas respostas?</string>
+  <string name="smart_conso_preferences_fetch_fail">T_Une erreur est survenue, veuillez réessayer.</string>
     <string name="smart_conso_optin_uncheck_dialog_message">Ao não aceitar que os seus dados relativos a preferências alimentares sejam utilizados, perderá todas as respostas já dadas e, por conseguinte, a personalização da sua pontuação.</string>
     <string name="smart_conso_preferences_delet_dialog_message">Ao confirmar a reposição das perguntas, perderá todas as respostas já dadas e, por conseguinte, a personalização da sua pontuação.</string>
     <string name="smart_conso_optin_uncheck_dialog_button_text">Confirmar</string>

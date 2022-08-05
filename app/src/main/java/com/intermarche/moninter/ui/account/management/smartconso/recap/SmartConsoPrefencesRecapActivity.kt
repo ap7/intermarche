@@ -12,6 +12,7 @@ import android.view.animation.DecelerateInterpolator
 import androidx.appcompat.widget.SwitchCompat
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.lifecycle.Observer
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.databinding.SmartconsoPreferencesScoreRecapActivityBinding
@@ -31,6 +32,7 @@ import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.S
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
+import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
@@ -100,6 +102,7 @@ class SmartConsoPrefencesRecapActivity :
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
     }
 
+    @Suppress("ComplexMethod", "LongMethod")
     fun onStartAnimationEnded() {
         viewModel.onStartAnimationEnd()
         viewModel.thumbAnimation.observe(
@@ -211,6 +214,22 @@ class SmartConsoPrefencesRecapActivity :
                         updateOptin(currentCheck)
                     }
                 )
+            }
+        )
+        viewModel.updateAnswersFailed.observe(
+            this,
+            Observer { error ->
+                if (error) {
+                    displaySnackbar(
+                        messageRes = R.string.smart_conso_preferences_fetch_fail,
+                        actionLabelRes = R.string.retry,
+                        duration = Snackbar.LENGTH_INDEFINITE,
+                        snackbarType = SnackbarType.ERROR
+                    ) { snackbar ->
+                        snackbar.dismiss()
+                        viewModel.onStartAnimationEnd()
+                    }
+                }
             }
         )
         viewModel.redirectionLiveData.observe(

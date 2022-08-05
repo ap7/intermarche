@@ -225,11 +225,11 @@ class SmartConsoRecapViewModelTest {
                 any()
             )
         ).willAnswer {
-            Single.just<SmartConsoPreferences>(
+            Single.just(
                 SmartConsoPreferences(
                     questionnaireId = 1,
                     answers = listOf(smartConsoPreferencesAnsweredValue.copy(1))
-                )
+                ) to false
             )
         }
         given(androidResources.getString(any<Int>(), any(), any())).willAnswer { "test" }
@@ -263,14 +263,14 @@ class SmartConsoRecapViewModelTest {
                 any()
             )
         ).willAnswer {
-            Single.just<SmartConsoPreferences>(
+            Single.just(
                 SmartConsoPreferences(
                     questionnaireId = 1,
                     answers = listOf(
                         smartConsoPreferencesAnsweredValue.copy(1),
                         smartConsoPreferencesAnsweredValue.copy(2)
                     )
-                )
+                ) to false
             )
         }
         given(androidResources.getString(any<Int>(), any(), any())).willAnswer { "test" }
@@ -304,7 +304,7 @@ class SmartConsoRecapViewModelTest {
                 any()
             )
         ).willAnswer {
-            Single.just<SmartConsoPreferences>(
+            Single.just(
                 SmartConsoPreferences(
                     questionnaireId = 1,
                     answers = listOf(
@@ -312,7 +312,7 @@ class SmartConsoRecapViewModelTest {
                         smartConsoPreferencesAnsweredValue.copy(2),
                         smartConsoPreferencesAnsweredValue.copy(3)
                     )
-                )
+                ) to false
             )
         }
         given(androidResources.getString(any<Int>(), any(), any())).willAnswer { "test" }

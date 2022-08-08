@@ -22,6 +22,9 @@ class DmpTagUseCase(
         val bundleToSend = Bundle(bundle)
         if (userIdRcuSha256 != null) {
             bundleToSend.putString("user_id_rcu_sha256", userIdRcuSha256)
+            bundleToSend.putString("ID_RCU_C", userIdRcuSha256)
+            bundleToSend.putString("ID_RCU_T", userIdRcuSha256)
+            bundleToSend.putString("ID_RCU_V", userIdRcuSha256)
         }
         if (userIdSha256 != null) {
             bundleToSend.putString("user_id_sha256", userIdSha256)

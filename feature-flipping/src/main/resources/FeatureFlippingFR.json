@@ -1,8 +1,8 @@
 {
   "features": [
     {
-      "id": "tech_address_rectification",
-      "name": "Redressement d'adresse",
+      "id": "address_rectification",
+      "name": "DQE",
       "description": "",
       "isEnabled": false
     },

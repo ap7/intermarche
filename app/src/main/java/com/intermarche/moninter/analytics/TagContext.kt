@@ -7,6 +7,7 @@ import androidx.core.os.bundleOf
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.intermarche.moninter.analytics.TagContext.Companion.GALLERY_FROM_HOME
 import com.intermarche.moninter.analytics.TagContext.Companion.GALLERY_FROM_RAYON
+import com.intermarche.moninter.analytics.TagContext.Companion.GA_SEPARTOR
 import com.intermarche.moninter.analytics.TagContext.Companion.HAS_EARNED_STICKERS_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_COUPON_VALUE_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_DELIVERY_EXTRACOST_KEY
@@ -25,6 +26,7 @@ import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_VOUCHER_COD
 import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_NAME_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_CATEGORY_ID
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_IS_RECOMMENDED
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_LABELS_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_QUALIFICATION_INNIT
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_RECOMMENDATION_PROVIDER
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SCORE_INNIT_ADDITIVES_DIMENSION
@@ -62,6 +64,7 @@ import com.intermarche.moninter.domain.product.details.INNIT_ADDITIVE_RATING.HIG
 import com.intermarche.moninter.domain.product.details.INNIT_NUTRITION_RATING.BAD
 import com.intermarche.moninter.domain.product.details.ProductNutrition
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
+import com.intermarche.moninter.domain.product.getProductLabelTracking
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.product.round
@@ -163,7 +166,7 @@ class TagContext(
                     storePostalcode = store.address.postCode,
                     storeVocation = store.modelLabel,
                     storeOrderServices = store.eCommerceServices
-                        .joinToString("::") { services -> services.accessMode.value },
+                        .joinToString(GA_SEPARTOR) { services -> services.accessMode.value },
                     storeEcommerceStatus = if (store.eCommerceIsAvailable()) 1 else 0,
                     storeCity = store.address.townLabel,
                     userLogin = if (account != null) "1" else "0",
@@ -353,7 +356,7 @@ class TagContext(
 
     fun updateStoreDeliveryPartners(deliveryPartners: List<ServiceProviderMetaData>? = null) {
         screensVariables[STORE_DELIVERY_PARTNER_KEY] =
-            deliveryPartners?.map { it.label }?.joinToString(separator = "::")
+            deliveryPartners?.map { it.label }?.joinToString(separator = GA_SEPARTOR)
     }
 
     fun updateStoreSelectedSlotDeliveryPartners(
@@ -363,7 +366,7 @@ class TagContext(
         val partnersInSlot = deliveryPartnersInTimeslot?.map { it.id }
         screensVariables[STORE_TIMESLOT_DELIVERY_PARTNER_KEY] = deliveryPartners?.filter {
             partnersInSlot?.contains(it.idServiceProvider) ?: false
-        }?.map { it.label }?.joinToString(separator = "::")
+        }?.map { it.label }?.joinToString(separator = GA_SEPARTOR)
     }
 
     fun updateSearchKeyword(keyWord: String?) {
@@ -377,7 +380,7 @@ class TagContext(
     fun updatePageFilter(selectedFilters: Set<Query.Filter>?) {
         val filtersVar =
             selectedFilters?.groupBy { it.type }?.entries?.map { (filterType, filters) ->
-                "${filterType.tagName}::${filters.joinToString("::") { it.name.toSlugify() }}"
+                "${filterType.tagName}$GA_SEPARTOR${filters.joinToString(GA_SEPARTOR) { it.name.toSlugify() }}"
             }
 
         if (filtersVar.isNullOrEmpty()) {
@@ -390,14 +393,18 @@ class TagContext(
     fun updatePageFilterProspectus(brands: Set<String>, universes: Set<ProspectusUniverse>) {
         val pageFilterValue = mutableListOf<String>()
         if (brands.isNotEmpty()) {
-            pageFilterValue.add("marques::" + brands.joinToString("::") { brand -> brand.toSlugify() })
+            pageFilterValue.add("marques$GA_SEPARTOR" + brands.joinToString(GA_SEPARTOR) { brand -> brand.toSlugify() })
         }
         if (universes.isNotEmpty()) {
-            pageFilterValue.add("rayons::" + universes.joinToString("::") { universe -> universe.name.toSlugify() })
+            pageFilterValue.add(
+                "rayons$GA_SEPARTOR" + universes.joinToString(GA_SEPARTOR) { universe ->
+                    universe.name.toSlugify()
+                }
+            )
         }
 
         if (pageFilterValue.isNotEmpty()) {
-            screensVariables[PAGE_FILTER_KEY] = pageFilterValue.joinToString("::")
+            screensVariables[PAGE_FILTER_KEY] = pageFilterValue.joinToString(GA_SEPARTOR)
         } else {
             screensVariables.remove(PAGE_FILTER_KEY)
         }
@@ -509,6 +516,7 @@ class TagContext(
     }
 
     companion object {
+        const val GA_SEPARTOR = "::"
         private const val HASH_ALGORITHM = "MD5"
 
         const val STORE_ID_ITM_KEY = "store_id_itm"
@@ -654,6 +662,7 @@ class TagContext(
         const val INTERACTION_BUTTON_SEE_ALL_RESULT_SEARCH =
             "interaction_button_see_all_result_search"
         const val PRODUCT_CATEGORY_ID = "product_category_id"
+        const val PRODUCT_LABELS_KEY = "dimension110"
     }
 }
 
@@ -661,7 +670,7 @@ interface UpdateUserPropertiesListener {
     fun onUpdateUserProperties()
 }
 
-@Suppress("ComplexMethod", "UnusedPrivateMember")
+@Suppress("ComplexMethod", "UnusedPrivateMember", "LongMethod")
 fun Product.toBundle(
     quantity: Int,
     index: Int? = null,
@@ -681,6 +690,9 @@ fun Product.toBundle(
     //        ?: TagManager.UNDEFINED)
     bundle.putDouble(FirebaseAnalytics.Param.PRICE, price.round())
     bundle.putInt(FirebaseAnalytics.Param.QUANTITY, quantity)
+    this.getProductLabelTracking()?.joinToString(GA_SEPARTOR) { it.trackName }?.let {
+        bundle.putString(PRODUCT_LABELS_KEY, it)
+    }
     this.familyId?.toString()?.let {
         bundle.putString(PRODUCT_CATEGORY_ID, it)
     }
@@ -689,7 +701,7 @@ fun Product.toBundle(
         bundle.putInt(PRODUCT_SOCRE_INNIT_VALUE_DIMENSION, scoreInnit.score.roundToInt())
         if (getScoreInnitType() == STANDARD) {
             if (scoreInnit.isBio) {
-                bundle.putString(PRODUCT_QUALIFICATION_INNIT, "1::0")
+                bundle.putString(PRODUCT_QUALIFICATION_INNIT, "1${GA_SEPARTOR}0")
             }
         } else {
             val qualificationsCount = (
@@ -700,7 +712,7 @@ fun Product.toBundle(
             if (qualificationsCount > 0) {
                 bundle.putString(
                     PRODUCT_QUALIFICATION_INNIT,
-                    "$qualificationsCount::$avoidablesCount"
+                    "$qualificationsCount$GA_SEPARTOR$avoidablesCount"
                 )
             }
         }
@@ -712,7 +724,7 @@ fun Product.toBundle(
         if (isInDetails) {
             bundle.putString(
                 PRODUCT_SCORE_INNIT_ADDITIVES_DIMENSION,
-                "${scoreInnit.additives.size}::$countAvoidAdditives"
+                "${scoreInnit.additives.size}$GA_SEPARTOR$countAvoidAdditives"
             )
             if (badLevelNutritionSectionCount != null) {
                 bundle.putString(
@@ -864,13 +876,13 @@ fun HomeShop.toBundle(from: GALLERIES_FROM_CALLED): Bundle {
 }
 
 fun RetailMediaAd.toItemName(fromCalled: TagManager.RetailMediaFromCalled): String =
-    "${fromCalled.value}::${this.template.trackingValue}"
+    "${fromCalled.value}$GA_SEPARTOR${this.template.trackingValue}"
 
 fun RetailMediaAd.toBundle(fromCalled: TagManager.RetailMediaFromCalled): Bundle? {
     val autoPromoName = this.toItemName(fromCalled)
     val shopId = this.callToAction?.shopId ?: return null
     return bundleOf(
-        FirebaseAnalytics.Param.ITEM_ID to "boutique::$shopId",
+        FirebaseAnalytics.Param.ITEM_ID to "boutique$GA_SEPARTOR$shopId",
         FirebaseAnalytics.Param.ITEM_NAME to autoPromoName,
         FirebaseAnalytics.Param.CREATIVE_NAME to autoPromoName
     )

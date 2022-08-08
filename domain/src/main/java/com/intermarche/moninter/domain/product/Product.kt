@@ -4,7 +4,6 @@ import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.AddToCartRules
 import com.intermarche.moninter.domain.product.Product.LotType.PICNIC
-import com.intermarche.moninter.domain.product.Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER
 import com.intermarche.moninter.domain.product.details.BaseScoreInnitObject
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import kotlinx.parcelize.Parcelize
@@ -217,12 +216,6 @@ fun Product.getIdProduct(offerId: String? = null): String =
     offerId?.let {
         getChosenOffer(it)?.itemId ?: ""
     } ?: itemId ?: ""
-
-fun Product.isLocalProducerProduct(): Boolean {
-    return pictograms.any {
-        it.idCategory == QUALITY_LOCAL_PRODUCER.id
-    }
-}
 
 const val ITM_SELLER_ID = "ITM"
 const val ITM_SELLER_NAME = "Intermarché"

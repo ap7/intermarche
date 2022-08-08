@@ -1,4 +1,5 @@
 @file:Suppress("TooManyFunctions")
+
 package com.intermarche.moninter.domain.product
 
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -110,3 +111,25 @@ fun resolveQuantity(firstQuantityIncrement: Int, quantityIncrement: Int, increme
     if (incrementCount == 0)
         0 else
         firstQuantityIncrement + (quantityIncrement * (incrementCount - 1))
+
+fun Product.getProductLabelTracking(): List<ProductLabelTracking>? {
+    val productLabelTrackingList = mutableListOf<ProductLabelTracking>()
+    if (isLocalProducerProduct()) productLabelTrackingList.add(ProductLabelTracking.LOCAL_PRODUCER)
+    if (isBio()) productLabelTrackingList.add(ProductLabelTracking.BIO)
+    return productLabelTrackingList.toList().takeIf { it.isNotEmpty() }
+}
+
+enum class ProductLabelTracking(val trackName: String) {
+    BIO("bio"),
+    LOCAL_PRODUCER("producteur ici")
+}
+
+fun Product.isLocalProducerProduct(): Boolean {
+    return pictograms.any {
+        it.idCategory == Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER.id
+    }
+}
+
+fun Product.isBio(): Boolean {
+    return this.getScoreInnit()?.isBio ?: false
+}

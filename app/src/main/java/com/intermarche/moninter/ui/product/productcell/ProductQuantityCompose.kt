@@ -175,7 +175,7 @@ fun Alternatives(
     listener: (CellProductActions, CellProductUiState) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    ItemQuantityIcon(iconRes = R.drawable.ic_alternatives, {
+    ItemQuantityIcon(iconRes = R.drawable.ic_substitution, {
         listener.invoke(
             CellProductActions.ALTERNATIVES,
             model

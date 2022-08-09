@@ -4,6 +4,8 @@ import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableInt
 import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
@@ -11,6 +13,7 @@ import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_D
 import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_SHOP
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
@@ -31,6 +34,32 @@ import io.reactivex.Scheduler
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
+
+class ShopViewModelFactory(
+    private val getShopUseCase: GetShopUseCase,
+    private val shoppingCart: ShoppingCart,
+    private val userSession: UserSession,
+    private val storesManager: UserStoresManager,
+    private val luckyCartUseCase: LuckyCartUseCase,
+    private val tagContext: TagContext,
+) : ViewModelProvider.Factory {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        return ShopViewModel(
+            getShopUseCase,
+            shoppingCart,
+            userSession,
+            storesManager,
+            luckyCartUseCase,
+            tagContext
+        ) as T
+    }
+}
 
 class ShopViewModel(
     private val getShopUseCase: GetShopUseCase,
@@ -53,12 +82,29 @@ class ShopViewModel(
     val filtersFabState = MediatorLiveData<RefineFABState>()
     val currentCategoryProductsCount = MediatorLiveData<Pair<String, Int>>()
 
+    private val _defaultList: MutableStateFlow<List<Product>?> = MutableStateFlow(null)
+    val defaultList: StateFlow<List<Product>?> = _defaultList
+
+    private val _expandToolbar: MutableSharedFlow<Boolean> =
+        MutableSharedFlow(0, 1, BufferOverflow.DROP_OLDEST)
+    val expandToolbar: SharedFlow<Boolean> = _expandToolbar
+
+    fun updateExpandToolbar(expand: Boolean) {
+        _expandToolbar.tryEmit(expand)
+    }
+
     fun observeShop(
         shopId: String,
         imageUrl: String?,
         scheduler: Scheduler = ItmSchedulers.io(),
     ): Observable<State<Shop>> {
         return getShopUseCase.execute(shopId, imageUrl)
+            .map { shop ->
+                _defaultList.update {
+                    shop.defaultCategoryProducts
+                }
+                shop
+            }
             .toObservable()
             .subscribeOn(scheduler)
             .mapStateWithRetry(retry)

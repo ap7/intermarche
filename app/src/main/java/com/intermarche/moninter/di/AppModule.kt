@@ -254,7 +254,7 @@ import com.intermarche.moninter.ui.store.delivery.TimeSlotsViewModel
 import com.intermarche.moninter.ui.store.details.StoreDetailViewModelFactory
 import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordViewModelFactory
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelShopFactory
-import com.intermarche.moninter.ui.store.shop.ShopViewModel
+import com.intermarche.moninter.ui.store.shop.ShopViewModelFactory
 import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogViewModelFactory
 import com.intermarche.moninter.ui.store.storeLocator.StoreSearchDelegateFactory
 import com.intermarche.moninter.ui.store.storeLocator.storesList.StoreUiMapper
@@ -967,15 +967,15 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideShopViewModel(
+    fun provideShopViewModelFactory(
         getShopUseCase: GetShopUseCase,
         shoppingCart: ShoppingCart,
         storesManager: UserStoresManager,
         userSession: UserSession,
         luckyCartUseCase: LuckyCartUseCase,
         tagContext: TagContext
-    ): ShopViewModel {
-        return ShopViewModel(
+    ): ShopViewModelFactory {
+        return ShopViewModelFactory(
             getShopUseCase,
             shoppingCart,
             userSession,

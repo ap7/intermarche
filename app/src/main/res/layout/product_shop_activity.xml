@@ -47,6 +47,7 @@
                 app:contentScrim="?attr/colorPrimary"
                 app:expandedTitleMarginEnd="64dp"
                 app:expandedTitleMarginStart="48dp"
+                android:id="@+id/collapsing_toolbar"
                 app:layout_scrollFlags="scroll|exitUntilCollapsed|snap"
                 app:titleEnabled="false">
 
@@ -97,11 +98,19 @@
 
         </com.google.android.material.appbar.AppBarLayout>
 
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:id="@+id/default_list"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+            android:visibility="gone" />
+
         <!-- PAGER -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
+            android:id="@+id/families_container"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
             <!-- Tab Bar -->
             <com.google.android.material.tabs.TabLayout
@@ -121,6 +130,7 @@
                 style="@style/AppTheme.Progress.Horizontal"
                 visible="@{isGlobalLoading}"
                 android:indeterminate="true" />
+
 
             <androidx.viewpager.widget.ViewPager
                 android:id="@+id/families_pager"

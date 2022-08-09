@@ -157,6 +157,7 @@ import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsFragment
 import com.intermarche.moninter.ui.store.details.StoreDetailActivity
 import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordDialogFragment
+import com.intermarche.moninter.ui.store.shop.defaultList.ShopProductDefaultListFragment
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopCategoryFragment
 import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogFragment
@@ -362,4 +363,6 @@ interface AppComponent {
     fun inject(activity: MkpSellerEvaluationsListActivity)
     fun inject(activity: MkpSellerInfoActivity)
     fun inject(activity: ProspectusListActivity)
+
+    fun inject(fragment: ShopProductDefaultListFragment)
 }

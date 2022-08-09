@@ -4,7 +4,12 @@ import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.ViewGroup
+import androidx.activity.viewModels
+import androidx.core.view.isVisible
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ProductShopActivityBinding
 import com.intermarche.moninter.domain.ServiceNotFoundException
@@ -36,19 +41,25 @@ import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersCompone
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.shop.ShopViewModel
+import com.intermarche.moninter.ui.store.shop.ShopViewModelFactory
 import com.intermarche.moninter.ui.store.shop.ShopViewModelListener
+import com.intermarche.moninter.ui.store.shop.defaultList.ShopProductDefaultListFragment
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.isNullOrEmpty
+import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 class ShopActivity :
@@ -86,7 +97,9 @@ class ShopActivity :
     }
 
     @Inject
-    lateinit var viewModel: ShopViewModel
+    lateinit var viewModelFactory: ShopViewModelFactory
+    val viewModel by viewModels<ShopViewModel> { viewModelFactory }
+
     override val bindings by bind<ProductShopActivityBinding>(R.id.product_shop_activity)
     private val viewManager by unsafeLazy {
         ShopViewManager(
@@ -149,6 +162,14 @@ class ShopActivity :
                 openCustomTab(it)
             }
         )
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                viewModel.expandToolbar.collectLatest {
+                    Timber.e("collapseToolbar $it")
+                    bindings.familiesAppBar.setExpanded(it, true)
+                }
+            }
+        }
     }
 
     fun setDisplayHomeAsUpEnabled(booleanValue: Boolean) =
@@ -198,14 +219,30 @@ class ShopActivity :
                         title = shop.title
                         tagContext.updatePageShopName(shop.title)
                         bindings.isGlobalLoading = false
-                        if (shop.defaultCategoryProducts.isNullOrEmpty()) {
-                            bindings.emptyStateViewModel = EmptyStateViewModel(
-                                imageRes = R.drawable.img_no_product,
-                                titleRes = R.string.shop_no_product
-                            )
-                        } else {
+                        if (shop.categories.isNotEmpty()) {
+                            if (!bindings.familiesContainer.isVisible) {
+                                bindings.familiesContainer.show(true)
+                            }
                             viewManager.setShop(shop)
                             bindings.emptyStateViewModel = null
+                        } else {
+                            if (shop.defaultCategoryProducts.isNullOrEmpty()) {
+                                bindings.emptyStateViewModel = EmptyStateViewModel(
+                                    imageRes = R.drawable.img_no_product,
+                                    titleRes = R.string.shop_no_product
+                                )
+                            } else {
+                                if (!bindings.defaultList.isVisible) {
+                                    bindings.familiesContainer.hide()
+                                    bindings.defaultList.show(true)
+                                    supportFragmentManager.beginTransaction()
+                                        .replace(
+                                            R.id.default_list,
+                                            ShopProductDefaultListFragment()
+                                        )
+                                        .commit()
+                                }
+                            }
                         }
                         viewModel.getBannerImage(
                             shopId = shopId,

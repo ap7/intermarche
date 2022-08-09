@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.store.shop.view
 
 import android.os.Bundle
+import androidx.fragment.app.activityViewModels
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
@@ -11,6 +12,7 @@ import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelShopFactory
 import com.intermarche.moninter.ui.store.shop.ShopViewModel
+import com.intermarche.moninter.ui.store.shop.ShopViewModelFactory
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
@@ -21,7 +23,10 @@ class ShopCategoryFragment :
 
     @Inject
     override lateinit var viewModelFactory: ProductListViewModelShopFactory
-    private val activityViewModel: ShopViewModel? by lazy { (activity as ShopActivity?)?.viewModel }
+
+    @Inject
+    lateinit var shopViewModelFactory: ShopViewModelFactory
+    private val activityViewModel by activityViewModels<ShopViewModel> { shopViewModelFactory }
 
     companion object {
         private const val ARG_SHOP = "x-shop"

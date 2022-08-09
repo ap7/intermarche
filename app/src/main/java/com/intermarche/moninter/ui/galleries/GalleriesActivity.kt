@@ -5,7 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.RAYON
-import com.intermarche.moninter.databinding.GenericRootActivityComposeBinding
+import com.intermarche.moninter.databinding.GenericActivityComposeBinding
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
@@ -19,16 +19,16 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class GalleriesActivity : NavigableShoppingCartToolbarActivity(
-    layoutId = R.layout.generic_root_activity_compose,
+    layoutId = R.layout.generic_activity_compose,
     type = Type.SHELVES,
-    isRootActivity = true
+    isRootActivity = false
 ) {
 
     @Inject
     lateinit var viewModelFactory: GalleriesViewModelFactory
     lateinit var viewModel: GalleriesViewModel
 
-    override val bindings by bind<GenericRootActivityComposeBinding>(R.id.root_compose_activity)
+    override val bindings by bind<GenericActivityComposeBinding>(R.id.generic_layout_compose)
 
     companion object {
         fun createIntent(context: Context): Intent =
@@ -38,9 +38,10 @@ class GalleriesActivity : NavigableShoppingCartToolbarActivity(
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
-
-        viewModel = getViewModel { viewModelFactory.supply() }
+        initToolbar()
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        showTitle(true)
+        viewModel = getViewModel { viewModelFactory.supply() }
         bindings.genericComposeView.setContent {
             MonInterTheme {
                 ShopListScreen(viewModel, onItemShopClicked = { shopItemClicked: HomeShop ->
@@ -62,6 +63,11 @@ class GalleriesActivity : NavigableShoppingCartToolbarActivity(
     override fun onResume() {
         super.onResume()
         viewModel.listener = listener
+    }
+
+    override fun onSupportNavigateUp(): Boolean {
+        finish()
+        return true
     }
 
     override fun onPause() {

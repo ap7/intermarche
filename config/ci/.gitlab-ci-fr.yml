@@ -2,6 +2,7 @@ build_fr_auto:
   stage: build
   extends:
     - .rules_fr_auto
+    - .rules_fr_nightly_build
     - .artifacts_assemble
   script:
     - ./gradlew assembleFrAuto -P build_number=$CI_PIPELINE_ID --info --stacktrace > assemble.log
@@ -17,10 +18,22 @@ build_fr_rc:
   stage: build
   extends:
     - .rules_fr_rc
+    - .rules_fr_nightly_build
     - .artifacts_assemble
   script:
     - echo $BUILD_NUMBER
     - ./gradlew compileFrReleaseSources assembleFrRc -P build_number=$BUILD_NUMBER --info --stacktrace > assemble.log
+  dependencies:
+    - get_build_number
+
+build_fr_release:
+  stage: build
+  extends:
+    - .rules_fr_nightly_build
+    - .artifacts_assemble
+  script:
+    - echo $BUILD_NUMBER
+    - ./gradlew assembleFrRelease -P build_number=$BUILD_NUMBER --info --stacktrace > assemble.log
   dependencies:
     - get_build_number
 
@@ -35,6 +48,7 @@ build_fr_ct:
   stage: build
   extends:
     - .rules_fr_ct
+    - .rules_fr_nightly_build
     - .artifacts_assemble
   script:
     - ./gradlew assembleFrRc -P build_number=$CI_PIPELINE_ID -P default_environment=PREPROD --info --stacktrace > assemble.log
@@ -46,7 +60,7 @@ appdistrib_fr_ct:
   script:
     - ./gradlew appDistributionUploadFrRc --serviceCredentialsFile=app/recette-fr.json --groups=tests-de-charge --appId=1:1053044486004:android:5655a240d7b07834078621
 
-build_fr_release:
+publish_fr_release:
   stage: release
   extends:
     - .rules_fr_rc

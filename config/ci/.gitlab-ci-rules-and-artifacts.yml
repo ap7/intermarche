@@ -37,6 +37,14 @@
   rules:
     - if: $PIPELINE_TYPE == "PT_RC"
 
+.rules_fr_nightly_build:
+  rules:
+    - if: $PIPELINE_TYPE == "FR_NIGHTLY_BUILD"
+
+.rules_pt_nightly_build:
+  rules:
+    - if: $PIPELINE_TYPE == "PT_NIGHTLY_BUILD"
+
 .artifacts_assemble:
   artifacts:
     when: always

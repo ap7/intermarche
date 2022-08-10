@@ -560,6 +560,7 @@ open class ProductDetailsFragment : BaseFragment() {
                     shopId.value?.let { id ->
                         viewModel.product.brand?.let { brand ->
                             MDDProductShopButton(name = brand, shopId = id, onShopClick = {
+                                tagManager.tagMDDProduct(brand, id)
                                 goTo(ShopActivity.createIntent(requireContext(), id))
                             })
                         }

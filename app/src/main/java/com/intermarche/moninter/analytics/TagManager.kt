@@ -8,6 +8,7 @@ import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagContext.Companion.GA_SEPARTOR
 import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_NAME_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_TYPE_KEY
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.AUTO_COMPLETE
@@ -1785,6 +1786,13 @@ class TagManager(
         tagScreenView(SCREEN_PROSPECTUS_PRODUCT_DETAIL)
     }
 
+    fun tagMDDProduct(brand: String, shopId: String) {
+        tagEvent(
+            INTERACTION_OPEN_SHOP_MDD,
+            eventLabel = "$shopId$GA_SEPARTOR${brand.toSlugify(true)}"
+        )
+    }
+
     companion object PDMData {
         const val PDM_FILE_NAME = "tag.json"
         const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
@@ -1904,6 +1912,8 @@ class TagManager(
         const val INTERACTION_CART_UNAVAILABLE_PRODUCT = "interaction_cart_unavailable_products"
         const val INTERACTION_IMAGE_PRODUCT_CLICKED = "interaction_show_image_product"
         const val ECOM_REMOVE_FROM_CART_COMPLETION = "ecom_remove_from_cart_completion"
+
+        const val INTERACTION_OPEN_SHOP_MDD = "interaction_open_shop_mdd"
     }
 
     enum class GALLERIES_FROM_CALLED {

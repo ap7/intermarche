@@ -16420,6 +16420,30 @@
           }
         ]
       }
+    },
+    {
+      "technicalName": "interaction_open_shop_mdd",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "course"
+          },
+          {
+            "key": "event_action",
+            "value": "redirection boutique"
+          },
+          {
+            "key": "event_label",
+            "value": "%page_boutique_id%::%page_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
     }
   ],
   "ecom": [

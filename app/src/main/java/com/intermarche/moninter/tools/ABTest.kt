@@ -6,6 +6,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 
+// isOptimCRACheckoutEnabled is kept as an example for future implementations.
 object ABTest {
     private var remoteConfig: RemoteConfigContract? = null
 
@@ -14,12 +15,12 @@ object ABTest {
 
         coroutineScope.launch(Dispatchers.IO) {
             remoteConfig.newDataAvailable.collect {
-                isOptimCTACheckoutEnabled =
-                    remoteConfig.getRemoteConfigBoolean("abTestOptimCTACheckout")
+//                isOptimCTACheckoutEnabled =
+//                    remoteConfig.getRemoteConfigBoolean("abTestOptimCTACheckout")
             }
         }
     }
 
-    var isOptimCTACheckoutEnabled = false
-        private set
+//    var isOptimCTACheckoutEnabled = false
+//        private set
 }

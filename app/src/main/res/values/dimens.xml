@@ -34,6 +34,7 @@
     <dimen name="toolbar_shopping_cart_summary_height">@dimen/value_56dp</dimen>
     <dimen name="toolbar_shopping_cart_summary_width">76dp</dimen>
     <dimen name="origin_price_space">2dp</dimen>
+    <dimen name="checkout_footer_height">72dp</dimen>
 
 
     <!-- Important Picto -->

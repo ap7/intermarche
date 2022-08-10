@@ -1,8 +1,8 @@
 package com.intermarche.moninter.ui.cart
 
-import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.ui.checkout.delivery.CheckoutFooterUiState
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.shared.entities.DialogUIState
@@ -13,13 +13,8 @@ data class ShoppingCartUiState(
     val unavailableServicePromoItems: List<ShoppingCart.Item>? = null,
     val stockChangedItems: List<ShoppingCart.Item>? = null,
     val emptyState: EmptyStateModel? = null,
-    val totalProductsCount: Int = 0,
-    val totalPrice: Double = 0.0,
-    val savings: Double? = null,
+    val footerUiState: CheckoutFooterUiState = CheckoutFooterUiState(),
     val cartsCount: Int = 0,
-    val loading: Boolean = false,
-    val footerActionLabel: Int = R.string.op_cart_footer_validate,
-    val showNewLayout: Boolean = false,
     val carts: List<CartUiState> = emptyList(),
     val animationsViewModel: ShoppingCartAnimationsViewModel? = null,
     val isAlcoholPresent: Boolean = false,

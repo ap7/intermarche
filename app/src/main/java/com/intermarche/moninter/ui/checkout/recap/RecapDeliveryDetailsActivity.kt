@@ -3,10 +3,14 @@ package com.intermarche.moninter.ui.checkout.recap
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ActivityRecapDeliveryDetailsBinding
 import com.intermarche.moninter.system.event.EventObserver
-import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.cart.view.CheckoutFooter
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
@@ -17,6 +21,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 
 class RecapDeliveryDetailsActivity :
     CheckoutFlowActivity(R.layout.activity_recap_delivery_details) {
@@ -49,12 +54,20 @@ class RecapDeliveryDetailsActivity :
 
         setupActions()
 
+        lifecycleScope.launch {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                recapDeliveryViewModel.doOnStart()
+            }
+        }
+
+        val bottomSheetBehaviour = BottomSheetBehavior.from(bindings.recapDeliveryFooter)
         bindings.recapDeliveryFooter.setContent {
             MonInterTheme {
+                val state = recapDeliveryViewModel.state.collectAsState()
+
                 CheckoutFooter(
-                    cartFooterViewModel = recapDeliveryViewModel.cartFooterViewModel,
-                    actionLabelNew = R.string.common_continue,
-                    showNewLayout = ABTest.isOptimCTACheckoutEnabled
+                    state = state.value,
+                    bottomSheetBehaviour = bottomSheetBehaviour
                 )
             }
         }

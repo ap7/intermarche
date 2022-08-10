@@ -77,4 +77,6 @@ data class CheckoutData(
     fun getDeliveryType(accessMode: Store.AccessMode? = chosenAccessMode): DeliveryType? {
         return getMethod(accessMode)?.deliveryType
     }
+
+    fun getVouchersAmount(): Double = if (useVouchers == true) usableVouchersAmount else 0.0
 }

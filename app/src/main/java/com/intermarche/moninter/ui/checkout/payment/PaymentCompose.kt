@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.checkout.payment
 
+import android.view.View
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,6 +15,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.cart.view.CheckoutFooter
 import com.intermarche.moninter.ui.cart.view.StockChangedDialog
@@ -27,19 +29,16 @@ import com.intermarche.moninter.ui.designsystem.molecules.ItmDialog
 import com.intermarche.moninter.ui.designsystem.molecules.ItmDialogCustomContent
 import com.intermarche.moninter.ui.designsystem.utils.toNullableAnnotatedString
 import com.intermarche.moninter.ui.shared.entities.DialogUIState
-import com.intermarche.moninter.ui.widget.CartFooterViewModel
 
 @Composable
 fun PaymentScreen(
     state: PaymentViewModel.PaymentUIState,
-    footerViewModel: CartFooterViewModel,
-    showNewLayout: Boolean,
+    bottomSheetBehaviour: BottomSheetBehavior<View>,
     dismissErrorStockChanged: () -> Unit
 ) {
     CheckoutFooter(
-        cartFooterViewModel = footerViewModel,
-        actionLabelNew = R.string.payment_cta_new,
-        showNewLayout = showNewLayout
+        state = state.footerUiState,
+        bottomSheetBehaviour = bottomSheetBehaviour,
     )
     state.apply {
         errorPaymentFallback?.let {

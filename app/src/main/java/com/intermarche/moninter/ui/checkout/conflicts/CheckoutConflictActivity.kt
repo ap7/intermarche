@@ -8,6 +8,7 @@ import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.CheckoutConflictActivityBinding
@@ -15,11 +16,10 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.UiConflictCartItem
-import com.intermarche.moninter.ui.cart.view.CartFooter
+import com.intermarche.moninter.ui.cart.view.CheckoutFooter
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
@@ -88,7 +88,6 @@ class CheckoutConflictActivity :
     private fun cancellableRemoveFromShoppingCart(product: Product, oldQuantity: Int) {
         viewModel.updateItemQuantity(product, 0, oldQuantity)
         displaySnackbar(
-            view = bindings.shoppingCartSnackbarContainer,
             messageRes = R.string.shopping_cart_cancel_deletion_message,
             actionLabelRes = R.string.shopping_cart_cancel_deletion_action,
             duration = Snackbar.LENGTH_LONG
@@ -173,22 +172,15 @@ class CheckoutConflictActivity :
                 }
             )
 
+            val bottomSheetBehaviour = BottomSheetBehavior.from(bindings.shoppingCartV2Footer)
+
             bindings.shoppingCartV2Footer.setContent {
                 val state = viewModel.state.collectAsState()
-                state.value.apply {
-                    MonInterTheme {
-                        CartFooter(
-                            price = totalPrice,
-                            cartsCount = cartsCount,
-                            productCount = totalProductsCount,
-                            savings = savings,
-                            actionLabel = R.string.checkout_conflict_validation,
-                            isLoading = false,
-                            enabled = true,
-                            onClick = ::onNextButtonClick,
-                            showNewLayout = ABTest.isOptimCTACheckoutEnabled
-                        )
-                    }
+                MonInterTheme {
+                    CheckoutFooter(
+                        state = state.value.copy(onClick = ::onNextButtonClick),
+                        bottomSheetBehaviour = bottomSheetBehaviour
+                    )
                 }
             }
         } else {
@@ -199,7 +191,6 @@ class CheckoutConflictActivity :
     private fun onDeleteUnavailableItems() {
         val undoRemove = viewModel.deleteUnavailableItems()
         displaySnackbar(
-            view = bindings.shoppingCartSnackbarContainer,
             messageRes = if (undoRemove.size > 1) R.string.shopping_cart_cancel_deletion_message_list
             else R.string.shopping_cart_cancel_deletion_message,
             actionLabelRes = R.string.shopping_cart_cancel_deletion_action,
@@ -273,7 +264,6 @@ class CheckoutConflictActivity :
                 displaySnackbar(
                     messageRes = R.string.product_replace_success,
                     duration = Snackbar.LENGTH_LONG,
-                    view = bindings.shoppingCartSnackbarContainer
                 )
             }
         }

@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.checkout.conflicts
 
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
+import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.UserSession
@@ -20,10 +21,10 @@ import com.intermarche.moninter.ui.cart.ConflictItemType.INVALID_ADVANTAGE
 import com.intermarche.moninter.ui.cart.ConflictItemType.NO_STOCK
 import com.intermarche.moninter.ui.cart.ConflictItemType.STOCK_CHANGED
 import com.intermarche.moninter.ui.cart.ConflictItemType.UNAVAILABLE
-import com.intermarche.moninter.ui.cart.ShoppingCartUiState
 import com.intermarche.moninter.ui.cart.UiConflictCartHeaderItem
 import com.intermarche.moninter.ui.cart.UiConflictCartItem
 import com.intermarche.moninter.ui.cart.toUiConflictCartItem
+import com.intermarche.moninter.ui.checkout.delivery.CheckoutFooterUiState
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.disposables.CompositeDisposable
@@ -49,15 +50,12 @@ class CheckoutConflictViewModel(
 
     var unavailableProductsList = MutableLiveData<ArrayList<UiConflictCartHeaderItem>>()
 
-    data class State(
-        val totalProductsCount: Int = 0,
-        val totalPrice: Double = 0.0,
-        val savings: Double? = null,
-        val cartsCount: Int = 0
+    private val _state = MutableStateFlow(
+        CheckoutFooterUiState(
+            actionLabelRes = R.string.checkout_conflict_validation
+        )
     )
-
-    private val _state = MutableStateFlow(ShoppingCartUiState())
-    val state: StateFlow<ShoppingCartUiState> = _state
+    val state: StateFlow<CheckoutFooterUiState> = _state
 
     init {
         unavailableProductsList.value = ArrayList()
@@ -94,15 +92,16 @@ class CheckoutConflictViewModel(
             shouldFinishActivityListener?.onShouldFinishActivity()
         } else {
             unavailableProductsList.value = productsList
-            val totalPrice = shoppingCart.getTotalCartsPrice()
-            val totalItemsCount = shoppingCart.getTotalItemsCount()
+
+            val balance = shoppingCart.getTotalCartsPrice()
+            val savings = shoppingCart.lastGlobalCartValorisation?.totalDiscount ?: 0.0
 
             _state.update {
                 it.copy(
-                    totalProductsCount = totalItemsCount,
-                    totalPrice = totalPrice,
-                    savings = shoppingCart.lastGlobalCartValorisation?.totalDiscount,
-                    cartsCount = shoppingCart.getSellerCount()
+                    itemsCount = shoppingCart.getTotalItemsCount(),
+                    balance = balance,
+                    savings = - savings,
+                    total = balance + savings
                 )
             }
         }

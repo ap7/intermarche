@@ -2,9 +2,7 @@ package com.intermarche.moninter.ui.checkout.payment
 
 import android.content.SharedPreferences
 import android.os.Build
-import android.widget.CompoundButton
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
-import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.BadRequestException
@@ -19,7 +17,6 @@ import com.intermarche.moninter.domain.incidents.IncidentsType.PEL
 import com.intermarche.moninter.domain.incidents.IncidentsUseCase
 import com.intermarche.moninter.domain.order.OrderExceptionalPaymentRecommended
 import com.intermarche.moninter.domain.order.OrderOnlinePaymentNotRecommendedException
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.DELIVERY
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
@@ -190,34 +187,8 @@ class PaymentViewModelTest {
 
     @Test
     fun should_cta_activated_at_start() {
-        viewModel.footerViewModel.isValid.observeForever { }
-
         // Cta activated by default
-        assertTrue(viewModel.footerViewModel.isValid.value == true)
-    }
-
-    @Test
-    fun should_cta_activated_when_tos_and_payment_valid() {
-        // Given
-        val viewMock = mock<CompoundButton>()
-        viewModel.footerViewModel.isValid.observeForever { }
-
-        // Then
-        val paymentMethodViewModel = viewModel.paymentMethodViewModel
-
-        // When
-        paymentMethodViewModel.selectedPaymentType = DELIVERY
-
-        // Then
-        Truth.assertThat(viewModel.footerViewModel.isValid.value).isTrue()
-
-        // When
-        viewModel.termsOfService.onCheckedChanged(viewMock, true)
-
-        // Then
-        Truth.assertThat(viewModel.termsOfService.isTosChecked.value).isTrue()
-        Truth.assertThat(paymentMethodViewModel.isValid.value).isTrue()
-        Truth.assertThat(viewModel.footerViewModel.isValid.value).isTrue()
+        assertTrue(viewModel.state.value.footerUiState.enabled)
     }
 
     @Test

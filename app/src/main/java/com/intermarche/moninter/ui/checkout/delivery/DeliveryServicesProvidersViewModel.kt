@@ -4,9 +4,7 @@ import android.content.Context
 import android.view.View
 import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.toLiveData
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
@@ -19,22 +17,42 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
-import com.intermarche.moninter.ui.widget.CartFooterViewModel
 import com.intermarche.moninter.ui.widget.CartHeaderViewModel
 import com.intermarche.moninter.utils.PriceFormatter
-import io.reactivex.BackpressureStrategy
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.withContext
 
 class DeliveryServicesProvidersViewModel(
     val chooseDeliveryUseCase: ChooseDeliveryUseCase,
-    totalCommandUseCase: TotalCommandUseCase,
-    private val tagManager: TagManager
+    private val totalCommandUseCase: TotalCommandUseCase,
+    private val tagManager: TagManager,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
+    private val _state = MutableStateFlow(
+        CheckoutFooterUiState(
+            actionLabelRes = R.string.common_continue,
+            enabled = false,
+            onClick = ::goToNextActivity
+        )
+    )
+    val state: StateFlow<CheckoutFooterUiState> = _state
+
     private val selectedDeliveryProviderId: MutableLiveData<String> = MutableLiveData()
     val items = MediatorLiveData<List<AutobindedViewModel>>()
 
     init {
         items.addSource(selectedDeliveryProviderId) { items.postValue(buildItems()) }
         items.postValue(buildItems())
+    }
+
+    suspend fun doOnStart() = withContext(backgroundDispatcher) {
+        totalCommandUseCase.totalCommand.collect { totalCommand ->
+            _state.update { it.copyTotalCommand(totalCommand) }
+        }
     }
 
     val chosenPartnerLabel: String?
@@ -48,19 +66,6 @@ class DeliveryServicesProvidersViewModel(
         productCount = totalCommandUseCase.getProductCount(ITM_SELLER_ID),
         price = totalCommandUseCase.getCartPrice(ITM_SELLER_ID),
         clearCart = null
-    )
-
-    val isLoading = MutableLiveData<Boolean>(false)
-
-    var cartFooterViewModel: CartFooterViewModel = CartFooterViewModel(
-        price = totalCommandUseCase.totalPayable.toFlowable(BackpressureStrategy.LATEST)
-            .toLiveData(),
-        count = MutableLiveData<Int>(totalCommandUseCase.count),
-        savings = MutableLiveData<Double>(totalCommandUseCase.savings),
-        nextTextId = MutableLiveData(R.string.next),
-        isValid = Transformations.map(selectedDeliveryProviderId) { it != null },
-        isLoading = isLoading,
-        clickAction = ::goToNextActivity
     )
 
     private fun buildItems(): List<AutobindedViewModel> {
@@ -89,6 +94,7 @@ class DeliveryServicesProvidersViewModel(
 
     private fun onClickItem(partnerId: String) {
         selectedDeliveryProviderId.postValue(partnerId)
+        _state.update { it.copy(enabled = true) }
         chooseDeliveryUseCase.setDeliveryServiceProvider(partnerId)
     }
 

@@ -9,6 +9,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
+import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagError
@@ -855,7 +856,7 @@ class ShoppingCartActivity :
                 ShoppingCartScreen(
                     state = state.value,
                     footerAction = {
-                        if (!viewModel.state.value.loading) {
+                        if (!viewModel.isLoading) {
                             tagManager.sendCheckoutNext(this::class.java.simpleName)
                             if (recommendationsSet) nextStepAfterRecommendation()
                             else validateUserStatus()
@@ -879,6 +880,17 @@ class ShoppingCartActivity :
                     onClickBack = ::onBackPressed,
                     onRefresh = ::refreshData,
                     listener = listenerCellActions
+                )
+            }
+        }
+
+        val bottomSheetBehaviour = BottomSheetBehavior.from(findViewById(R.id.recommentation_footer))
+        findViewById<ComposeView>(R.id.recommentation_footer).setContent {
+            val state = viewModel.state.collectAsState()
+            MonInterTheme {
+                CheckoutFooter(
+                    state = state.value.footerUiState.copy(onClick = ::nextStepAfterRecommendation),
+                    bottomSheetBehaviour = bottomSheetBehaviour
                 )
             }
         }

@@ -1,287 +1,278 @@
 package com.intermarche.moninter.ui.cart.view
 
-import androidx.compose.foundation.Image
+import android.view.View
+import androidx.annotation.StringRes
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.material.CircularProgressIndicator
+import androidx.compose.material.Icon
+import androidx.compose.material.IconButton
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.checkout.delivery.CheckoutFooterUiState
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
-import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
+import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentLB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMSB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
-import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
+import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
-import com.intermarche.moninter.ui.widget.CartFooterViewModel
+import com.intermarche.moninter.ui.utils.behavior.toggleExpand
 import com.intermarche.moninter.utils.PriceFormatter
 
+fun buildBottomSheetExpandedState(bottomSheetBehaviour: BottomSheetBehavior<*>): MutableState<Boolean> {
+    val isExpanded = mutableStateOf(false)
+    bottomSheetBehaviour.addBottomSheetCallback(object : BottomSheetBehavior.BottomSheetCallback() {
+        override fun onStateChanged(bottomSheet: View, newState: Int) {
+            isExpanded.value = when (newState) {
+                BottomSheetBehavior.STATE_EXPANDED,
+                BottomSheetBehavior.STATE_HALF_EXPANDED -> true
+                else -> false
+            }
+        }
+
+        override fun onSlide(bottomSheet: View, slideOffset: Float) = Unit
+    })
+
+    return isExpanded
+}
+
 @Composable
 fun CheckoutFooter(
-    cartFooterViewModel: CartFooterViewModel,
-    actionLabelNew: Int,
-    showNewLayout: Boolean,
+    state: CheckoutFooterUiState,
+    bottomSheetBehaviour: BottomSheetBehavior<*>,
     modifier: Modifier = Modifier
 ) {
-    cartFooterViewModel.apply {
-        val price = price.observeAsState(0.0)
-        val productCount = count.observeAsState(0)
-        val savings = savings.observeAsState()
-        val actionLabelLegacy = nextTextId.observeAsState(R.string.next)
-        val isLoading = isLoading.observeAsState(false)
-        val enabled = isValid.observeAsState(true)
-
+    val isExpanded = remember { buildBottomSheetExpandedState(bottomSheetBehaviour) }
+    Column(modifier = Modifier.background(ItmColors.grey50)) {
         CheckoutFooter(
-            price = price.value,
-            productCount = productCount.value,
-            savings = savings.value,
-            actionLabelLegacy = actionLabelLegacy.value,
-            isLoading = isLoading.value,
-            enabled = enabled.value,
-            actionLabelNew = actionLabelNew,
-            onClick = { onClickNext(null) },
-            showNewLayout = showNewLayout,
-            modifier = modifier
+            state = state,
+            isExpanded = isExpanded.value,
+            onToggleExpand = bottomSheetBehaviour::toggleExpand,
+            columnScope = this
         )
     }
 }
 
 @Composable
 fun CheckoutFooter(
-    price: Double,
-    productCount: Int,
-    savings: Double?,
-    actionLabelLegacy: Int,
-    actionLabelNew: Int,
-    isLoading: Boolean,
-    enabled: Boolean,
-    onClick: () -> Unit,
-    showNewLayout: Boolean,
-    modifier: Modifier = Modifier
+    state: CheckoutFooterUiState,
+    isExpanded: Boolean,
+    onToggleExpand: (Boolean) -> Unit,
+    columnScope: ColumnScope
 ) {
-    if (showNewLayout) {
-        CartFooterNew(
-            label = toAnnotatedString(labelRes = actionLabelNew),
-            onClick = onClick,
-            isLoading = isLoading,
-            enabled = enabled,
-            modifier = modifier
-        )
-    } else {
-        CartFooterLegacy(
-            price = price,
-            productCount = productCount,
-            savings = savings,
-            actionLabel = actionLabelLegacy,
-            onClick = onClick,
-            isLoading = isLoading,
-            enabled = enabled,
-            modifier = modifier
-        )
+    state.apply {
+        columnScope.apply {
+            CartFooterHead(
+                price = balance,
+                actionLabel = actionLabelRes,
+                isLoading = isLoading,
+                enabled = enabled,
+                onClick = onClick,
+                isExpanded = isExpanded,
+                onToggleExpand = onToggleExpand
+            )
+            TotalCostRow(itemsCount = itemsCount, amount = total)
+            preparationCost?.let { PreparationCostRow(amount = it) }
+            shippingCost?.let { CartFooterRow(R.string.checkout_footer_shippingcost, it) }
+            housingCost?.let { CartFooterRow(R.string.checkout_footer_hoosingcost, it) }
+            volumeCost?.let { CartFooterRow(R.string.checkout_footer_volumecost, it) }
+            vouchers?.let { CartFooterRow(R.string.checkout_footer_voucher, it) }
+            discount?.let { CartFooterRow(R.string.checkout_footer_discount, it) }
+            cashback?.let { CartFooterRow(R.string.checkout_footer_cashback, it) }
+            savings?.let { CartFooterRow(R.string.checkout_footer_savings, it) }
+
+            Row(
+                horizontalArrangement = spacedBy(4.dp),
+                verticalAlignment = Alignment.Bottom,
+                modifier = Modifier
+                    .padding(top = 8.dp, bottom = 16.dp)
+                    .padding(horizontal = 16.dp)
+            ) {
+                TextContentLB(labelRes = R.string.checkout_footer_total_expanded)
+                TextContentSR(
+                    labelRes = R.string.checkout_footer_include_tva,
+                    modifier = Modifier.padding(bottom = 3.dp)
+                )
+                DashedDivider(
+                    Modifier
+                        .weight(1f)
+                        .padding(bottom = 5.dp)
+                )
+                TextContentLB(PriceFormatter.itmPriceFormat(price = balance))
+            }
+        }
     }
 }
 
 @Composable
-fun CartFooter(
+internal fun CartFooterHead(
     price: Double,
-    cartsCount: Int,
-    productCount: Int,
-    savings: Double?,
     actionLabel: Int,
     isLoading: Boolean,
+    isExpanded: Boolean,
     enabled: Boolean,
     onClick: () -> Unit,
-    showNewLayout: Boolean,
-    modifier: Modifier = Modifier
-) {
-    if (showNewLayout) {
-        CartFooterNew(
-            label = AnnotatedString(
-                quantityStringResource(
-                    R.plurals.shopping_cart_validate_cta, cartsCount,
-                    PriceFormatter.itmPriceFormat(price = price)
-                )
-            ),
-            isLoading = isLoading,
-            enabled = enabled,
-            onClick = onClick,
-            modifier = modifier
-        )
-    } else {
-        CartFooterLegacy(
-            price = price,
-            productCount = productCount,
-            savings = savings,
-            actionLabel = actionLabel,
-            isLoading = isLoading,
-            enabled = enabled,
-            onClick = onClick,
-            modifier = modifier
-        )
-    }
-}
-
-@Composable
-fun CartFooterLegacy(
-    price: Double,
-    productCount: Int,
-    savings: Double?,
-    actionLabel: Int = R.string.common_continue,
-    isLoading: Boolean,
-    enabled: Boolean,
-    onClick: () -> Unit,
+    onToggleExpand: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
-            .height(56.dp)
-            .background(ItmColors.red500)
-            .padding(8.dp)
+            .height(72.dp)
+            .padding(top = 8.dp, bottom = 16.dp)
     ) {
-        Image(
-            painter = painterResource(id = R.drawable.ic_cart_white),
-            contentDescription = null
-        )
-
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .padding(horizontal = 8.dp)
-        ) {
-            Text(
-                text = stringResource(
-                    R.string.op_cart_footer_total_price,
-                    PriceFormatter.itmPriceFormat(price = price)
-                ),
-                fontFamily = intermarcheFont,
-                fontWeight = FontWeight.Bold,
-                fontSize = 16.sp,
-                color = ItmColors.white
-            )
-            Row(
-                verticalAlignment = Alignment.Bottom,
-                modifier = Modifier.weight(1f)
-            ) {
-                Text(
-                    text = quantityStringResource(
-                        R.plurals.op_cart_footer_total_products,
-                        productCount,
-                        productCount
-                    ),
-                    fontFamily = opensansFont,
-                    fontWeight = FontWeight.Normal,
-                    fontSize = 13.sp,
-                    color = ItmColors.white,
-                    modifier = Modifier.weight(1f)
-                )
-                if (savings != null && savings > 0.0) {
-                    Text(
-                        text = stringResource(
-                            R.string.op_cart_footer_total_economies,
-                            PriceFormatter.itmPriceFormat(price = savings)
-                        ),
-                        fontFamily = opensansFont,
-                        fontWeight = FontWeight.Normal,
-                        fontSize = 13.sp,
-                        color = ItmColors.white
-                    )
-                }
-            }
-        }
-
-        // Button
         Row(
             verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = spacedBy(8.dp),
             modifier = Modifier
-                .fillMaxHeight()
-                .clickable { onClick.invoke() }
-        ) {
-            Box(
-                modifier = Modifier
-                    .width(1.dp)
-                    .fillMaxHeight()
-                    .background(color = ItmColors.white)
-            )
-            Box(
-                modifier = Modifier.fillMaxHeight()
+                .weight(1f)
+                .padding(start = 8.dp, end = 8.dp)
 
+        ) {
+            IconButton(
+                onClick = { onToggleExpand(!isExpanded) },
+                modifier = Modifier.size(48.dp)
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .fillMaxHeight()
-                        .alpha(if (isLoading) 0f else 1f)
-                ) {
-                    Text(
-                        text = stringResource(actionLabel),
-                        fontFamily = opensansFont,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 14.sp,
-                        color = ItmColors.white,
-                        modifier = Modifier
-                            .padding(start = 12.dp, end = 8.dp)
-                            .alpha(@Suppress("MagicNumber") if (enabled) 1F else 0.5F),
-                    )
-                    Image(
-                        painter = painterResource(id = R.drawable.ic_next),
-                        contentDescription = null
-                    )
-                }
-                if (isLoading) {
-                    CircularProgressIndicator(
-                        modifier = Modifier
-                            .size(20.dp)
-                            .align(Alignment.Center),
-                        color = ItmColors.white,
-                        strokeWidth = 2.dp
-                    )
-                }
+                Icon(
+                    painterResource(if (isExpanded) R.drawable.ic_arrow_up else R.drawable.ic_arrow_down),
+                    null,
+                    modifier = Modifier.size(32.dp)
+                )
+            }
+            Column {
+                TextContentSB(labelRes = R.string.checkout_footer_subtotal)
+                Text(
+                    PriceFormatter.itmPriceFormat(price = price),
+                    fontFamily = opensansFont,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 20.sp,
+                    lineHeight = 27.sp
+                )
             }
         }
+        PrimaryButton(
+            labelRes = actionLabel,
+            onClick = onClick,
+            isLoading = isLoading,
+            enabled = enabled,
+            withAutoSizeText = true,
+            textStyle = ItmTextStyles.buttonL,
+            modifier = Modifier
+                .height(48.dp)
+                .weight(1f)
+                .padding(end = 16.dp)
+        )
     }
 }
 
 @Composable
-fun CartFooterNew(
-    label: AnnotatedString,
-    isLoading: Boolean,
-    enabled: Boolean,
-    onClick: () -> Unit,
+internal fun TotalCostRow(
+    itemsCount: Int,
+    amount: Double
+) {
+    CartFooterRow(
+        labelAnnotatedString = toAnnotatedString(
+            labelResData = stringRes(R.string.checkout_footer_items_count, itemsCount)
+        ),
+        amount = PriceFormatter.itmPriceFormat(price = amount),
+        amountColor = ItmColors.grey900
+    )
+}
+
+@Composable
+internal fun PreparationCostRow(
+    amount: Double
+) {
+    CartFooterRow(
+        labelAnnotatedString = toAnnotatedString(
+            labelRes = R.string.checkout_footer_preparationcost
+        ),
+        amount = if (amount == 0.0) stringResource(id = R.string.given_fee)
+        else PriceFormatter.itmPriceFormat(price = amount),
+        amountColor = if (amount == 0.0) ItmColors.green500 else ItmColors.grey900
+    )
+}
+
+@Composable
+internal fun CartFooterRow(
+    @StringRes labelRes: Int,
+    amount: Double,
     modifier: Modifier = Modifier
 ) {
-    Box(
+    CartFooterRow(
+        modifier = modifier,
+        labelAnnotatedString = toAnnotatedString(labelRes = labelRes),
+        amount = PriceFormatter.itmPriceFormat(price = amount),
+        amountColor = when {
+            amount < 0.0 -> ItmColors.green500
+            amount == 0.0 -> ItmColors.grey300
+            else -> ItmColors.grey900
+        }
+    )
+}
+
+@Composable
+internal fun CartFooterRow(
+    labelAnnotatedString: AnnotatedString,
+    amount: String,
+    amountColor: Color,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        horizontalArrangement = spacedBy(4.dp),
+        verticalAlignment = Alignment.Bottom,
         modifier = modifier
-            .background(ItmColors.grey50)
-            .height(64.dp)
-            .padding(top = 8.dp, bottom = 16.dp)
             .padding(horizontal = 16.dp)
+            .padding(bottom = 8.dp)
     ) {
-        PrimaryButton(
-            labelAnnotatedString = label,
-            onClick = onClick,
-            isLoading = isLoading,
-            enabled = enabled,
-            modifier = Modifier.fillMaxWidth()
+        TextContentMR(labelAnnotatedString = labelAnnotatedString)
+        DashedDivider(
+            Modifier
+                .weight(1f)
+                .padding(bottom = 2.dp)
+        )
+        TextContentMSB(
+            labelString = amount,
+            color = amountColor
+        )
+    }
+}
+
+@Composable
+fun DashedDivider(modifier: Modifier = Modifier) {
+    Canvas(modifier.height(1.dp)) {
+        drawLine(
+            color = ItmColors.stroke,
+            start = Offset(0f, 0f),
+            end = Offset(size.width, 0f),
+            pathEffect = PathEffect.dashPathEffect(floatArrayOf(1f, 1f))
         )
     }
 }

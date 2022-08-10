@@ -17,6 +17,10 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
 import androidx.databinding.ViewDataBinding
 import androidx.databinding.library.baseAdapters.BR
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.PAIMENT
@@ -25,7 +29,6 @@ import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
 import com.intermarche.moninter.domain.checkout.OrderResponse.OrderStatus.SENT_BO
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
-import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
@@ -44,6 +47,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 
 class PaymentActivity :
     CheckoutFlowActivity(R.layout.payment_activity), DialogInterface.OnDismissListener {
@@ -122,13 +126,19 @@ class PaymentActivity :
             }
         }
 
-        findViewById<ComposeView>(R.id.footer)?.setContent {
+        lifecycleScope.launch {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                paymentViewModel.doOnStart()
+            }
+        }
+
+        val bottomSheetBehaviour = BottomSheetBehavior.from(findViewById(R.id.footer))
+        findViewById<ComposeView>(R.id.cart_footer).setContent {
             val state = paymentViewModel.state.collectAsState()
             MonInterTheme {
                 PaymentScreen(
                     state = state.value,
-                    footerViewModel = paymentViewModel.footerViewModel,
-                    showNewLayout = ABTest.isOptimCTACheckoutEnabled,
+                    bottomSheetBehaviour = bottomSheetBehaviour,
                     dismissErrorStockChanged = paymentViewModel::dismissErrorStockChanged
                 )
             }

@@ -39,7 +39,7 @@ fun AutoSizeText(
     textStyle: TextStyle = LocalTextStyle.current,
     color: Color = Color.Unspecified,
     fontFamily: FontFamily? = null,
-    fontWeight: FontWeight? = null,
+    fontWeight: FontWeight? = null
 ) {
     var scaledTextStyle by remember { mutableStateOf(textStyle) }
     var readyToDraw by remember { mutableStateOf(false) }
@@ -70,9 +70,12 @@ fun AutoSizeText(
         fontFamily = fontFamily,
         fontWeight = fontWeight,
         onTextLayout = { textLayoutResult ->
-            if (textLayoutResult.didOverflowWidth) {
+            if (textLayoutResult.didOverflowWidth || textLayoutResult.didOverflowHeight) {
                 scaledTextStyle =
-                    scaledTextStyle.copy(fontSize = scaledTextStyle.fontSize * 0.9)
+                    scaledTextStyle.copy(
+                        fontSize = scaledTextStyle.fontSize * 0.9,
+                        lineHeight = scaledTextStyle.lineHeight * 0.9
+                    )
             } else {
                 readyToDraw = true
             }

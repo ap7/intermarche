@@ -4,13 +4,17 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
+import androidx.compose.runtime.collectAsState
 import androidx.fragment.app.commit
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.MKP_PACKAGE_CHOICE
 import com.intermarche.moninter.databinding.ActivityPackagesBinding
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
-import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.cart.view.CheckoutFooter
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
@@ -21,6 +25,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 
 class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) {
     companion object {
@@ -65,12 +70,20 @@ class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) 
             }
         )
 
+        lifecycleScope.launch {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                mainViewModel.doOnStart()
+            }
+        }
+
+        val bottomSheetBehaviour = BottomSheetBehavior.from(binding.cartFooter)
         binding.cartFooter.setContent {
             MonInterTheme {
+                val state = mainViewModel.state.collectAsState()
+
                 CheckoutFooter(
-                    cartFooterViewModel = mainViewModel.cartFooterViewModel,
-                    actionLabelNew = R.string.common_continue,
-                    showNewLayout = ABTest.isOptimCTACheckoutEnabled
+                    state = state.value,
+                    bottomSheetBehaviour = bottomSheetBehaviour
                 )
             }
         }

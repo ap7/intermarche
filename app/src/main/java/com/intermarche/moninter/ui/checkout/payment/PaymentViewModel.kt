@@ -4,7 +4,6 @@ import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
 import androidx.lifecycle.LifecycleObserver
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -59,6 +58,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.event.LiveEvent
+import com.intermarche.moninter.ui.checkout.delivery.CheckoutFooterUiState
 import com.intermarche.moninter.ui.checkout.orderrecap.OrderRecapAddressesViewHolder
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity.Companion.PAYLINE_TOKEN_PARAMETER_NAME
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
@@ -67,10 +67,8 @@ import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.shared.entities.DialogUIState
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
-import com.intermarche.moninter.ui.widget.CartFooterViewModel
 import com.intermarche.moninter.ui.widget.CartHeaderViewModel
 import com.intermarche.moninter.utils.PriceFormatter
-import com.intermarche.moninter.utils.toLiveData
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.coroutines.CoroutineDispatcher
@@ -105,7 +103,8 @@ class PaymentViewModel(
         val error: DialogUIState? = null,
         val isOnlineErrorWarningVisible: Boolean = false,
         val errorPaymentFallback: DialogUIState? = null,
-        val errorStockChangedItems: List<ShoppingCart.Item>? = null
+        val errorStockChangedItems: List<ShoppingCart.Item>? = null,
+        val footerUiState: CheckoutFooterUiState = CheckoutFooterUiState()
     )
 
     sealed class SingleEvent {
@@ -205,17 +204,17 @@ class PaymentViewModel(
     val vouchersAmount get() = itmReductionsUseCase.vouchersAmount
     val cashbackAmount get() = itmReductionsUseCase.cashbackAmount
 
-    val isLoading = MutableLiveData<Boolean>(false)
-
-    var footerViewModel = CartFooterViewModel(
-        price = totalCommandUseCase.totalPayable.toLiveData(),
-        count = MutableLiveData(totalCommandUseCase.count),
-        savings = MutableLiveData(totalCommandUseCase.savings),
-        nextTextId = MutableLiveData(R.string.payment_cta_legacy),
-        isValid = MutableLiveData(true),
-        isLoading = isLoading,
-        clickAction = ::order
-    )
+    private var isLoading: Boolean
+        get() = state.value.footerUiState.isLoading
+        set(value) {
+            _state.update { s ->
+                s.copy(
+                    footerUiState = s.footerUiState.copy(
+                        isLoading = value
+                    )
+                )
+            }
+        }
 
     var paymentRedirectionUrl: String? = null
         private set
@@ -289,13 +288,13 @@ class PaymentViewModel(
     }
 
     internal fun order(isExceptionalFallback: Boolean? = null) {
-        if (isLoading.value == true) {
+        if (isLoading) {
             return
         }
 
-        isLoading.value = true
+        isLoading = true
         if (!validate()) {
-            isLoading.value = false
+            isLoading = false
             return
         }
         singleEvent.pushEvent(SingleEvent.TagPlaceOrder)
@@ -328,7 +327,7 @@ class PaymentViewModel(
 
             res.onFailure { withContext(Dispatchers.Main) { handleOrderError(it) } }
 
-            isLoading.postValue(false)
+            isLoading = false
         }
     }
 
@@ -579,8 +578,26 @@ class PaymentViewModel(
      * Lifecycle
      * *********************************************/
     init {
+        _state.update { s ->
+            s.copy(
+                footerUiState = s.footerUiState.copy(
+                    actionLabelRes = R.string.payment_cta,
+                    onClick = ::order
+                )
+            )
+        }
         orderRecapUseCase.cartItems = shoppingCart.getItems(ALL).toList()
         refreshData()
+    }
+
+    suspend fun doOnStart() = withContext(backgroundDispatcher) {
+        totalCommandUseCase.totalCommand.collect { totalCommand ->
+            _state.update { s ->
+                s.copy(
+                    footerUiState = s.footerUiState.copyTotalCommand(totalCommand)
+                )
+            }
+        }
     }
 
     private fun refreshData() {

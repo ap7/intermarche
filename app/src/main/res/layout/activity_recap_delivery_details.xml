@@ -8,35 +8,40 @@
         <variable name="model" type="com.intermarche.moninter.ui.checkout.recap.RecapDeliveryViewModel" />
     </data>
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:id="@+id/recap_delivery_details_activity"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
-
-        <include
-            android:id="@+id/toolbar"
-            layout="@layout/toolbar"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <androidx.recyclerview.widget.RecyclerView
-            autobind="@{model.deliveryRecap}"
+        <androidx.appcompat.widget.LinearLayoutCompat
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_marginTop="@dimen/value_16dp"
-            android:paddingStart="@dimen/value_16dp"
-            android:paddingEnd="@dimen/value_16dp"
-            app:layout_constraintBottom_toTopOf="@id/recap_delivery_footer"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/toolbar" />
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:layout_marginBottom="@dimen/checkout_footer_height"
+            >
+            <include
+                android:id="@+id/toolbar"
+                layout="@layout/toolbar"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                autobind="@{model.deliveryRecap}"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginTop="16dp"
+                android:paddingStart="@dimen/value_16dp"
+                android:paddingEnd="@dimen/value_16dp"
+                />
+        </androidx.appcompat.widget.LinearLayoutCompat>
 
         <androidx.compose.ui.platform.ComposeView
             android:id="@+id/recap_delivery_footer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
+            app:behavior_hideable="false"
+            app:behavior_peekHeight="@dimen/checkout_footer_height"
+            app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
             />
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

@@ -4,25 +4,35 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
+import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.CheckoutWarningActivityBinding
 import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
-import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.view.CheckoutFooter
+import com.intermarche.moninter.ui.checkout.delivery.CheckoutFooterUiState
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.widget.CartFooterViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.toLiveData
 import javax.inject.Inject
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class CheckoutAlcoholWarningActivity : BaseActivity(R.layout.checkout_warning_activity) {
 
@@ -49,26 +59,33 @@ class CheckoutAlcoholWarningActivity : BaseActivity(R.layout.checkout_warning_ac
 
     @Inject
     lateinit var viewModelFactory: CheckoutAlcoholWarningViewModelFactory
-    private val actViewModel by viewModels<CheckoutAlcoholWarningViewModel> { viewModelFactory }
+    private val viewModel by viewModels<CheckoutAlcoholWarningViewModel> { viewModelFactory }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.checkoutComponent().inject(this)
 
         bindings.lifecycleOwner = this
-        bindings.model = actViewModel
+        bindings.model = viewModel
 
         displayUpAsBack(true)
         toolbar?.setNavigationOnClickListener { onBackPressed() }
 
-        actViewModel.actionNextActivity.observe(this) { if (it) goToNextStep() }
+        viewModel.actionNextActivity.observe(this) { if (it) goToNextStep() }
 
+        lifecycleScope.launch {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.doOnStart()
+            }
+        }
+
+        val bottomSheetBehaviour = BottomSheetBehavior.from(bindings.footer)
         bindings.footer.setContent {
+            val state = viewModel.state.collectAsState()
             MonInterTheme {
                 CheckoutFooter(
-                    cartFooterViewModel = actViewModel.footerViewModel,
-                    actionLabelNew = R.string.checkout_warning_footer_next_action,
-                    showNewLayout = ABTest.isOptimCTACheckoutEnabled
+                    state = state.value,
+                    bottomSheetBehaviour = bottomSheetBehaviour
                 )
             }
         }
@@ -88,20 +105,25 @@ class CheckoutAlcoholWarningActivity : BaseActivity(R.layout.checkout_warning_ac
 }
 
 class CheckoutAlcoholWarningViewModel(
-    totalCommandUseCase: TotalCommandUseCase,
-    private val tagManager: TagManager
+    private val totalCommandUseCase: TotalCommandUseCase,
+    private val tagManager: TagManager,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
     val actionNextActivity = MutableLiveData<Boolean>()
 
-    var footerViewModel = CartFooterViewModel(
-        price = totalCommandUseCase.totalPayable.toLiveData(),
-        count = MutableLiveData(totalCommandUseCase.count),
-        savings = MutableLiveData(totalCommandUseCase.savings),
-        nextTextId = MutableLiveData(R.string.checkout_warning_footer_next_action),
-        isValid = MutableLiveData(true),
-        isLoading = MutableLiveData(false),
-        clickAction = ::onClickOk
+    private val _state = MutableStateFlow(
+        CheckoutFooterUiState(
+            actionLabelRes = R.string.checkout_warning_footer_next_action,
+            onClick = ::onClickOk
+        )
     )
+    val state: StateFlow<CheckoutFooterUiState> = _state
+
+    suspend fun doOnStart() = withContext(backgroundDispatcher) {
+        totalCommandUseCase.totalCommand.collect { totalCommand ->
+            _state.update { it.copyTotalCommand(totalCommand) }
+        }
+    }
 
     private fun onClickOk() {
         tagManager.sendCheckoutNext(this::class.java.simpleName)

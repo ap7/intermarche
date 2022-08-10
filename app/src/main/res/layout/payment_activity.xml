@@ -11,12 +11,12 @@
         <import type="android.view.View" />
     </data>
 
-    <LinearLayout
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:id="@+id/payment_activity"
         validateWith="@{viewModel.formValidator}"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        >
 
         <include
             layout="@layout/toolbar"
@@ -27,8 +27,9 @@
              to avoid focus and scroll to edittexts on enter screen -->
         <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
+            android:layout_height="match_parent"
+            android:layout_marginTop="?attr/actionBarSize"
+            android:layout_marginBottom="152dp"
             android:descendantFocusability="beforeDescendants"
             android:focusableInTouchMode="true"
             scrollToChild="@{viewModel.scrollToChild}">
@@ -108,17 +109,25 @@
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
 
-        <include
-            android:id="@+id/payment_tos"
-            layout="@layout/payment_terms_of_service_layout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:model="@{viewModel.termsOfService}" />
-
-        <androidx.compose.ui.platform.ComposeView
+        <androidx.appcompat.widget.LinearLayoutCompat
             android:id="@+id/footer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:behavior_hideable="false"
+            app:behavior_peekHeight="152dp"
+            app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
+            >
+        <include
+            android:id="@+id/payment_tos"
+            layout="@layout/payment_terms_of_service_layout"
+            app:model="@{viewModel.termsOfService}" />
+
+        <androidx.compose.ui.platform.ComposeView
+            android:id="@+id/cart_footer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             />
-    </LinearLayout>
+        </androidx.appcompat.widget.LinearLayoutCompat>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

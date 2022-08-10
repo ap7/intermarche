@@ -8,9 +8,15 @@ import androidx.compose.runtime.collectAsState
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import androidx.viewpager2.widget.ViewPager2
+import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_COLLAPSED
+import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_HIDDEN
 import com.google.android.material.tabs.TabLayoutMediator
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
@@ -20,7 +26,6 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_CHECKO
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.TUNNEL_STEP_1
 import com.intermarche.moninter.databinding.DeliveryMethodsActivityBinding
 import com.intermarche.moninter.domain.store.Store.AccessMode
-import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.ui.cart.view.CheckoutFooter
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsRedirections.DeliveryServiceProviders
@@ -35,6 +40,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 
 class DeliveryMethodsActivity :
     CheckoutFlowActivity(R.layout.delivery_methods_activity, remoteConfigFetchEnabled = true) {
@@ -114,16 +120,33 @@ class DeliveryMethodsActivity :
             }
         )
 
-        binding.cartFooter.setContent {
-            val isCartFooterVisible = mainViewModel.isCartFooterVisible.collectAsState()
-            MonInterTheme {
-                if (isCartFooterVisible.value) {
-                    CheckoutFooter(
-                        cartFooterViewModel = mainViewModel.cartFooterViewModel,
-                        actionLabelNew = R.string.common_continue,
-                        showNewLayout = ABTest.isOptimCTACheckoutEnabled
-                    )
+        val bottomSheetBehaviour = BottomSheetBehavior.from(binding.cartFooter)
+
+        lifecycleScope.launch {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                mainViewModel.state.collect { state ->
+                    when {
+                        state.isCartFooterVisible && bottomSheetBehaviour.state == STATE_HIDDEN ->
+                            bottomSheetBehaviour.state = STATE_COLLAPSED
+                        !state.isCartFooterVisible && bottomSheetBehaviour.state != STATE_HIDDEN ->
+                            bottomSheetBehaviour.state = STATE_HIDDEN
+                    }
                 }
+            }
+        }
+
+        lifecycleScope.launch {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { mainViewModel.doWhenStarted() }
+        }
+
+        binding.cartFooter.setContent {
+            MonInterTheme {
+                val state = mainViewModel.state.collectAsState()
+
+                CheckoutFooter(
+                    state = state.value.footerUiState,
+                    bottomSheetBehaviour = bottomSheetBehaviour
+                )
             }
         }
     }

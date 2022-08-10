@@ -2437,21 +2437,27 @@
     <string name="product_alternatives_suggestion_text">Porque comer melhor é, acima de tudo, escolher melhor</string>
     <string name="flash_sale">Venda flash</string>
 
-    <string name="op_cart_header_cart_number">%1$s/%2$s</string>
+  <string name="checkout_footer_subtotal">T_Sous total</string>
+  <string name="checkout_footer_total_to_pay">T_Total à payer</string>
+  <string name="checkout_footer_items_count">T_Total articles (%d)</string>
+  <string name="checkout_footer_preparationcost">T_Total frais de préparation</string>
+  <string name="checkout_footer_shippingcost">T_Total frais d’expédition</string>
+  <string name="checkout_footer_hoosingcost">T_Frais d’étage</string>
+  <string name="checkout_footer_volumecost">T_Liquides lourds</string>
+  <string name="checkout_footer_voucher">T_Bon(s) d’achat</string>
+  <string name="checkout_footer_discount">T_Réduction</string>
+  <string name="checkout_footer_cashback">T_Cagnotte utilisée</string>
+  <string name="checkout_footer_savings">T_Remise immédiate</string>
+
+  <string name="checkout_footer_total_expanded">T_Total</string>
+  <string name="checkout_footer_include_tva">T_(TVA incluse)</string>
+
+
+  <string name="op_cart_header_cart_number">%1$s/%2$s</string>
     <plurals name="op_cart_header_product_number">
         <item quantity="one">%1$d produto</item>
         <item quantity="other">%1$d produtos</item>
     </plurals>
-    <string name="op_cart_footer_total_price">Total da encomenda: %s</string>
-
-    <plurals name="op_cart_footer_total_products">
-        <item quantity="one">%1$d produto</item>
-        <item quantity="other">%1$d produtos</item>
-    </plurals>
-
-    <string name="op_cart_footer_total_economies">Poupança: %s</string>
-    <string name="op_cart_footer_next">Seguinte</string>
-    <string name="op_cart_footer_validate">Validar</string>
 
     <string name="op_cart_screen_title">Os meus carrinhos</string>
     <string name="op_cart_header_title">O meu carrinho %s</string>

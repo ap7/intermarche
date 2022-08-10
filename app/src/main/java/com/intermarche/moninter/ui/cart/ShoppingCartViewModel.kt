@@ -43,8 +43,8 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
-import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.checkout.delivery.CheckoutFooterUiState
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
 import com.intermarche.moninter.ui.designsystem.utils.htmlRes
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
@@ -97,7 +97,11 @@ class ShoppingCartViewModel(
     tagContext = tagContext
 ) {
 
-    private val _state = MutableStateFlow(ShoppingCartUiState())
+    private val _state = MutableStateFlow(
+        ShoppingCartUiState(
+            footerUiState = CheckoutFooterUiState(actionLabelRes = R.string.validate)
+        )
+    )
     val state: StateFlow<ShoppingCartUiState> = _state
 
     sealed class SingleEvent {
@@ -218,20 +222,25 @@ class ShoppingCartViewModel(
 
         val (emptyState, screenName) = mapEmptyState(eCommerceStatus, carts.isEmpty(), dataNotReady)
 
-        _state.update { state ->
-            state.copy(
+        val balance = shoppingCart.getTotalCartsPrice()
+        val savings = filledCart?.carts?.sumOf { it.valorization?.totalDiscount ?: 0.0 } ?: 0.0
+
+        _state.update { s ->
+            s.copy(
                 exceededItems = shoppingCart.popExceededQuantities().ifEmpty {
-                    state.exceededItems
+                    s.exceededItems
                 },
                 emptyState = emptyState,
-                totalProductsCount = shoppingCart.getTotalItemsCount(),
-                totalPrice = shoppingCart.getTotalCartsPrice(),
-                savings = filledCart?.carts?.sumOf { it.valorization?.totalDiscount ?: 0.0 } ?: 0.0,
+                footerUiState = s.footerUiState.copy(
+                    itemsCount = shoppingCart.getTotalItemsCount(),
+                    balance = balance,
+                    savings = - savings,
+                    total = balance + savings,
+                ),
                 cartsCount = shoppingCart.getSellerCount(),
-                showNewLayout = ABTest.isOptimCTACheckoutEnabled,
-                stockChangedItems = getStockChanged().ifEmpty { state.stockChangedItems },
-                carts = if (dataNotReady) state.carts else carts,
-                animationsViewModel = if (dataNotReady) state.animationsViewModel else animationsViewModel,
+                stockChangedItems = getStockChanged().ifEmpty { s.stockChangedItems },
+                carts = if (dataNotReady) s.carts else carts,
+                animationsViewModel = if (dataNotReady) s.animationsViewModel else animationsViewModel,
                 isAlcoholPresent = (
                     synchronizedItems as? FilledSynchronizedItems
                     )?.isPresentAlcoholProduct ?: false,
@@ -530,7 +539,7 @@ class ShoppingCartViewModel(
         onDeleted: (List<Pair<Product, Int>>) -> Unit,
         onDeletedFail: () -> Unit
     ) {
-        _state.update { it.copy(loading = true) }
+        setLoading(true)
 
         val unAvailable = shoppingCart.getItems(ITM).filter { !it.product.isAvailable }
         val undoRemove = unAvailable
@@ -541,16 +550,15 @@ class ShoppingCartViewModel(
             items = unAvailable,
             observer = object : CompletableObserver {
                 override fun onComplete() {
-                    _state.update { it.copy(loading = false) }
+                    setLoading(false)
                     onDeleted(undoRemove)
                 }
 
-                override fun onSubscribe(d: Disposable) {
-                }
+                override fun onSubscribe(d: Disposable) = Unit
 
                 override fun onError(e: Throwable) {
                     Timber.e(e)
-                    _state.update { it.copy(loading = false) }
+                    setLoading(false)
                     onDeletedFail()
                 }
             }
@@ -690,20 +698,27 @@ class ShoppingCartViewModel(
         userProfile.saveTimeStartTunnel(System.currentTimeMillis())
     }
 
+    private fun setLoading(isLoading: Boolean) {
+        _state.update { s -> s.copy(footerUiState = s.footerUiState.copy(isLoading = isLoading)) }
+    }
+
+    val isLoading get() = state.value.footerUiState.isLoading
+
     fun startLoading() {
-        _state.update { it.copy(loading = true) }
+        setLoading(true)
     }
 
     fun stopLoading() {
-        _state.update { it.copy(loading = false) }
+        setLoading(false)
     }
 
     fun setRecommendationFooterAction(recommendationScreen: Boolean) {
-        _state.update {
-            it.copy(
-                footerActionLabel = if (recommendationScreen)
-                    R.string.cart_recommendation_cta
-                else R.string.next
+        _state.update { s ->
+            s.copy(
+                footerUiState = s.footerUiState.copy(
+                    actionLabelRes = if (recommendationScreen) R.string.cart_recommendation_cta
+                    else R.string.validate
+                )
             )
         }
     }

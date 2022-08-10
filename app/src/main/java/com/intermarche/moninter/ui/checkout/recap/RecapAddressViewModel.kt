@@ -28,8 +28,8 @@ class RecapAddressViewModel(
     private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
     private val recapUseCase: RecapUseCase,
     private val tagManager: TagManager,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
-) : RecapBaseViewModel(totalCommandUseCase) {
+    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+) : RecapBaseViewModel(totalCommandUseCase, backgroundDispatcher) {
     val actionRedirection = LiveEvent<RecapAddressRedirections>()
 
     val phoneNumber = ObservableString(recapUseCase.phoneNumber ?: "")
@@ -95,7 +95,7 @@ class RecapAddressViewModel(
     }
 
     fun updateNextValidation() {
-        isValid.value = shippingAddressValid && phoneValid
+        setValid(shippingAddressValid && phoneValid)
     }
 
     fun initAddresses(reset: Boolean = false) {
@@ -152,36 +152,36 @@ class RecapAddressViewModel(
     private fun resetFlags() {
         addressError.set(false)
         addressEmpty.set(false)
-        isValid.value = !selectionHasShippingMode() && phoneValid
-        isLoading.value = false
+        setValid(!selectionHasShippingMode() && phoneValid)
+        setLoading(false)
         isAddressLoading.set(false)
     }
 
     private fun flagsAddressError() {
         addressError.set(true)
         addressEmpty.set(false)
-        isLoading.value = false
+        setLoading(false)
         isAddressLoading.set(false)
     }
 
     private fun flagsAddressEmpty() {
         addressError.set(false)
         addressEmpty.set(true)
-        isLoading.value = false
+        setLoading(false)
         isAddressLoading.set(false)
     }
 
     private fun flagsAddressLoading() {
         addressError.set(false)
         addressEmpty.set(false)
-        isLoading.value = false
+        setLoading(false)
         isAddressLoading.set(true)
     }
 
     private fun flagsAddressValid() {
         addressError.set(false)
         addressEmpty.set(false)
-        isLoading.value = false
+        setLoading(false)
         isAddressLoading.set(false)
     }
 

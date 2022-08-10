@@ -9,6 +9,7 @@ import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.Icon
+import androidx.compose.material.LocalTextStyle
 import androidx.compose.material.OutlinedButton
 import androidx.compose.material.Text
 import androidx.compose.material.TextButton
@@ -20,6 +21,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
@@ -39,7 +41,8 @@ fun PrimaryButton(
     enabled: Boolean = true,
     contentDesc: String = toString(labelString, labelRes, labelAnnotatedString, labelResData),
     isLoading: Boolean = false,
-    withAutoSizeText: Boolean = false
+    withAutoSizeText: Boolean = false,
+    textStyle: TextStyle? = null
 ) {
     Button(
         onClick = onClick ?: {},
@@ -57,10 +60,12 @@ fun PrimaryButton(
             if (withAutoSizeText) {
                 AutoSizeText(
                     text = toAnnotatedString(labelString, labelRes, labelAnnotatedString, labelResData),
+                    textStyle = textStyle ?: LocalTextStyle.current,
                     modifier = Modifier.semantics { contentDescription = contentDesc }
                 )
             } else Text(
                 text = toAnnotatedString(labelString, labelRes, labelAnnotatedString, labelResData),
+                style = textStyle ?: LocalTextStyle.current,
                 modifier = Modifier.semantics { contentDescription = contentDesc }
             )
         }

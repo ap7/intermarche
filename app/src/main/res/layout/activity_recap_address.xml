@@ -10,27 +10,22 @@
 
     </data>
 
-
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:id="@+id/recap_address_activity"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
-
         <include
             android:id="@+id/toolbar"
             layout="@layout/toolbar"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+           />
 
         <!-- use descendantFocusability="beforeDescendants" and focusableInTouchMode="true"
              to avoid focus scroll and open keyboard on phone field on enter screen -->
         <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            app:layout_constraintBottom_toTopOf="@id/recap_address_footer"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/toolbar"
+            android:layout_height="match_parent"
+            android:layout_marginTop="?attr/actionBarSize"
+            android:layout_marginBottom="@dimen/checkout_footer_height"
             android:descendantFocusability="beforeDescendants"
             android:focusableInTouchMode="true">
 
@@ -326,20 +321,16 @@
                         android:text="@={model.deliveryInstructions}"
                         tools:text="Porte de droite, la sonnette ne fonctionne pas il faut bien insister ou bien frapper à la porte" />
                 </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
-
             </LinearLayout>
-
-
         </ScrollView>
 
         <androidx.compose.ui.platform.ComposeView
             android:id="@+id/recap_address_footer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
+            app:behavior_hideable="false"
+            app:behavior_peekHeight="@dimen/checkout_footer_height"
+            app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
             />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

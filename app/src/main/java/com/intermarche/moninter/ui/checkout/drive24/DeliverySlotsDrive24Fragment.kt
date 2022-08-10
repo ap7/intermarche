@@ -73,7 +73,7 @@ class DeliverySlotsDrive24Fragment : DeliverySlotsFragment(), PagerAware {
             viewManager?.showEmptyView()
             tagManager.sendCumbersomeNotAvailableForDrive24()
             lifecycleScope.launch {
-                activityViewModel.isCartFooterVisible.emit(!isInEmptyState)
+                activityViewModel.setCartFooterVisible(!isInEmptyState)
             }
         }
     }

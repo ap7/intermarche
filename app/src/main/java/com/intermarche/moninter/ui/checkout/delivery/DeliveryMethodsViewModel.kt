@@ -32,13 +32,17 @@ import com.intermarche.moninter.ui.checkout.shipping.OwnBagsDialogViewModel
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.store.delivery.toTitle
-import com.intermarche.moninter.ui.widget.CartFooterViewModel
 import com.intermarche.moninter.ui.widget.CartHeaderViewModel
 import com.intermarche.moninter.utils.PriceFormatter
-import com.intermarche.moninter.utils.toLiveData
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.withContext
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
@@ -57,17 +61,18 @@ class DeliveryMethodsMainViewModel(
     private val ownBagsUseCase: OwnBagsChoiceUseCase,
     private val freeShippingConditionUseCase: FreeShippingConditionUseCase,
     private val tagManager: TagManager,
-    private val tagContext: TagContext
+    private val tagContext: TagContext,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel(), DefaultLifecycleObserver {
 
     private val compositeDisposable = CompositeDisposable()
 
+    private val _state = MutableStateFlow(DeliveryMethodsUiState())
+    val state: StateFlow<DeliveryMethodsUiState> = _state
+
     val actionNavigate = LiveEvent<DeliveryMethodsRedirections>()
 
     var showMessageDelete = false
-
-    val isValid = MutableLiveData<Boolean>(false)
-    val isLoading = MutableLiveData<Boolean>(false)
 
     var accessMode: Store.AccessMode? = null
 
@@ -85,27 +90,22 @@ class DeliveryMethodsMainViewModel(
     fun getCartPrice() = totalCommandUseCase.getCartPrice(ITM_SELLER_ID)
     fun getProductCount() = totalCommandUseCase.getProductCount(ITM_SELLER_ID)
 
-    private val count = MutableLiveData<Int>()
-    private val savings = MutableLiveData<Double>()
-
-    val isCartFooterVisible = MutableStateFlow<Boolean>(false)
-
-    var cartFooterViewModel: CartFooterViewModel = CartFooterViewModel(
-        price = totalCommandUseCase.totalPayable.toLiveData(),
-        count = count,
-        savings = savings,
-        nextTextId = MutableLiveData(R.string.next),
-        isValid = isValid,
-        isLoading = isLoading,
-        clickAction = ::goToNextScreen
-    )
-
     val deliveryMethodsViewModel = MutableLiveData<DeliveryMethodsViewModel>()
 
     var onCumbersomeDeletionEvent = MutableLiveData<Boolean>()
 
     init {
         resetData()
+    }
+
+    suspend fun doWhenStarted() = withContext(backgroundDispatcher) {
+        totalCommandUseCase.totalCommand.collect { totalCommand ->
+            _state.update { s ->
+                s.copy(
+                    footerUiState = s.footerUiState.copyTotalCommand(totalCommand)
+                )
+            }
+        }
     }
 
     private fun resetData() {
@@ -121,8 +121,16 @@ class DeliveryMethodsMainViewModel(
             this
         )
 
-        count.value = totalCommandUseCase.count
-        savings.value = totalCommandUseCase.savings
+        _state.update { s ->
+            s.copy(
+                isCartFooterVisible = false,
+                footerUiState = s.footerUiState.copy(
+                    actionLabelRes = R.string.common_continue,
+                    onClick = ::goToNextScreen,
+                    enabled = false
+                )
+            )
+        }
     }
 
     val finishWithResult = MutableLiveData<Pair<Int, FilledSynchronizedItems?>>()
@@ -147,7 +155,7 @@ class DeliveryMethodsMainViewModel(
     }
 
     fun deselectTimeSlot() {
-        isValid.value = false
+        _state.update { s -> s.copy(footerUiState = s.footerUiState.copy(enabled = false)) }
         selectedTimeSlot.value = null
     }
 
@@ -213,7 +221,7 @@ class DeliveryMethodsMainViewModel(
                 )
             }
 
-            isValid.value = true
+            _state.update { s -> s.copy(footerUiState = s.footerUiState.copy(enabled = true)) }
         }
     }
 
@@ -321,6 +329,10 @@ class DeliveryMethodsMainViewModel(
     override fun onStart(owner: LifecycleOwner) {
         super.onStart(owner)
         ownBagsUseCase.applySavedUserChoice()
+    }
+
+    fun setCartFooterVisible(isCartFooterVisible: Boolean) {
+        _state.update { it.copy(isCartFooterVisible = isCartFooterVisible) }
     }
 
     override fun onCleared() {

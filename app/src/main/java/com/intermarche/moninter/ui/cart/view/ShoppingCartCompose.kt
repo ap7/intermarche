@@ -23,10 +23,15 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.appendInlineContent
+import androidx.compose.material.BottomSheetScaffold
+import androidx.compose.material.BottomSheetState
+import androidx.compose.material.BottomSheetValue
 import androidx.compose.material.Divider
+import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.Icon
-import androidx.compose.material.Scaffold
+import androidx.compose.material.rememberBottomSheetScaffoldState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -76,29 +81,17 @@ import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import kotlin.math.min
+import kotlinx.coroutines.launch
 
 @Composable
-fun ShoppingCartFooter(
+private fun ShoppingCartDialogs(
     state: ShoppingCartUiState,
-    footerAction: () -> Unit,
     onExceededItemsViewed: () -> Unit,
     onContinueWithoutServicePromo: () -> Unit,
     onUnavailableServicePromoItemsViewed: () -> Unit,
     onStockChangedViewed: () -> Unit
 ) {
     state.apply {
-        CartFooter(
-            price = totalPrice,
-            cartsCount = cartsCount,
-            productCount = totalProductsCount,
-            savings = savings,
-            actionLabel = footerActionLabel,
-            isLoading = loading,
-            enabled = true,
-            onClick = footerAction,
-            showNewLayout = showNewLayout
-        )
-
         when {
             exceededItems != null -> ExceededItemsDialog(exceededItems, onExceededItemsViewed)
             stockChangedItems != null -> StockChangedDialog(stockChangedItems, onStockChangedViewed)
@@ -112,6 +105,7 @@ fun ShoppingCartFooter(
     }
 }
 
+@OptIn(ExperimentalMaterialApi::class)
 @Suppress("LongParameterList")
 @Composable
 fun ShoppingCartScreen(
@@ -132,8 +126,14 @@ fun ShoppingCartScreen(
     onRefresh: () -> Unit,
     listener: (CellProductActions, ShoppingCart.Item) -> Unit,
 ) {
+    val scope = rememberCoroutineScope()
+
+    val bottomSheetScaffoldState = rememberBottomSheetScaffoldState(
+        bottomSheetState = BottomSheetState(BottomSheetValue.Collapsed)
+    )
+
     state.apply {
-        Scaffold(
+        BottomSheetScaffold(
             topBar = {
                 TopAppBarBack(
                     titleRes = R.string.shopping_cart_title,
@@ -143,14 +143,20 @@ fun ShoppingCartScreen(
                     onClickAction = onClickSearch
                 )
             },
-            bottomBar = {
-                if (state.eCommerceAvailable && state.carts.isNotEmpty()) ShoppingCartFooter(
-                    state = state,
-                    footerAction = footerAction,
-                    onExceededItemsViewed = onExceededItemsViewed,
-                    onContinueWithoutServicePromo = onContinueWithoutServicePromo,
-                    onUnavailableServicePromoItemsViewed = onUnavailableServicePromoItemsViewed,
-                    onStockChangedViewed = onStockChangedViewed
+            scaffoldState = bottomSheetScaffoldState,
+            sheetPeekHeight = if (state.eCommerceAvailable && state.carts.isNotEmpty()) 72.dp else 0.dp,
+            sheetBackgroundColor = ItmColors.grey50,
+            sheetContent = {
+                CheckoutFooter(
+                    state = state.footerUiState.copy(onClick = footerAction),
+                    isExpanded = bottomSheetScaffoldState.bottomSheetState.isExpanded,
+                    onToggleExpand = { expand ->
+                        scope.launch {
+                            if (expand) bottomSheetScaffoldState.bottomSheetState.expand()
+                            else bottomSheetScaffoldState.bottomSheetState.collapse()
+                        }
+                    },
+                    columnScope = this
                 )
             },
             modifier = Modifier.fillMaxSize()
@@ -179,6 +185,14 @@ fun ShoppingCartScreen(
         }
 
         dialogState?.let { ItmDialog(error = it) }
+
+        ShoppingCartDialogs(
+            state = state,
+            onExceededItemsViewed = onExceededItemsViewed,
+            onContinueWithoutServicePromo = onContinueWithoutServicePromo,
+            onUnavailableServicePromoItemsViewed = onUnavailableServicePromoItemsViewed,
+            onStockChangedViewed = onStockChangedViewed
+        )
     }
 }
 

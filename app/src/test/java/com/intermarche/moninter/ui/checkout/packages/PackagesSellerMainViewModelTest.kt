@@ -10,7 +10,6 @@ import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
-import io.reactivex.Observable
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -40,7 +39,6 @@ class PackagesSellerMainViewModelTest {
     @Before
     fun setup() {
         FeatureFlippingLocal.init(prefsMock)
-        given(totalCommandUseCase.totalPayable).willReturn(Observable.just(0.0))
     }
 
     @Test
@@ -79,7 +77,7 @@ class PackagesSellerMainViewModelTest {
             tagManager
         )
 
-        mainViewModel.cartFooterViewModel.clickAction?.invoke()
+        mainViewModel.state.value.onClick.invoke()
         mainViewModel.onBack()
         Mockito.verify(chooseDeliveryUseCase).clearCartSellerPickedPackage(
             eq(

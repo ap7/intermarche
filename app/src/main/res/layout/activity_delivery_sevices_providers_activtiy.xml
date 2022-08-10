@@ -11,39 +11,45 @@
             name="model"
             type="com.intermarche.moninter.ui.checkout.delivery.DeliveryServicesProvidersViewModel" />
     </data>
-
-    <LinearLayout
-        android:id="@+id/service_provider_root_view"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        tools:context="com.intermarche.moninter.ui.checkout.delivery.DeliveryServicesProvidersActivity">
-
-        <include android:id="@+id/toolbar" layout="@layout/toolbar" />
-
-		<include
-			android:id="@+id/cart_header"
-			layout="@layout/cart_header"
+	<androidx.coordinatorlayout.widget.CoordinatorLayout
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		>
+		<LinearLayout
+			android:id="@+id/service_provider_root_view"
 			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			app:layout_scrollFlags="scroll"
-			app:viewModel="@{model.cartHeaderViewModel}"
-			/>
+			android:layout_height="match_parent"
+			android:layout_marginBottom="@dimen/checkout_footer_height"
+			android:orientation="vertical"
+			tools:context="com.intermarche.moninter.ui.checkout.delivery.DeliveryServicesProvidersActivity">
 
-        <androidx.recyclerview.widget.RecyclerView
-            autobind="@{model.items}"
-            horizontalSpaceDp="@{16}"
-            verticalSpaceDp="@{16}"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
+			<include android:id="@+id/toolbar" layout="@layout/toolbar" />
 
+			<include
+				android:id="@+id/cart_header"
+				layout="@layout/cart_header"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				app:layout_scrollFlags="scroll"
+				app:viewModel="@{model.cartHeaderViewModel}"
+				/>
+
+			<androidx.recyclerview.widget.RecyclerView
+				autobind="@{model.items}"
+				horizontalSpaceDp="@{16}"
+				verticalSpaceDp="@{16}"
+				android:layout_width="match_parent"
+				android:layout_height="0dp"
+				android:layout_weight="1" />
+		</LinearLayout>
 		<androidx.compose.ui.platform.ComposeView
 			android:id="@+id/cart_footer"
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
-			android:layout_gravity="bottom"
+			app:behavior_hideable="false"
+			app:behavior_peekHeight="@dimen/checkout_footer_height"
+			app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
 			/>
-    </LinearLayout>
+	</androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>
 

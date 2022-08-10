@@ -3,10 +3,14 @@ package com.intermarche.moninter.ui.checkout.delivery
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.PARTNER_CHOICE
 import com.intermarche.moninter.databinding.ActivityDeliverySevicesProvidersActivtiyBinding
-import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.cart.view.CheckoutFooter
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
@@ -20,6 +24,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 
 class DeliveryServicesProvidersActivity :
     CheckoutFlowActivity(R.layout.activity_delivery_sevices_providers_activtiy) {
@@ -48,12 +53,20 @@ class DeliveryServicesProvidersActivity :
 
         deliveryServicesProvidersViewModel.nextActivityToDisplay.observe(this) { goToNextActivity(it) }
 
+        lifecycleScope.launch {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                deliveryServicesProvidersViewModel.doOnStart()
+            }
+        }
+
+        val bottomSheetBehaviour = BottomSheetBehavior.from(binding.cartFooter)
         binding.cartFooter.setContent {
             MonInterTheme {
+                val state = deliveryServicesProvidersViewModel.state.collectAsState()
+
                 CheckoutFooter(
-                    cartFooterViewModel = deliveryServicesProvidersViewModel.cartFooterViewModel,
-                    actionLabelNew = R.string.common_continue,
-                    showNewLayout = ABTest.isOptimCTACheckoutEnabled
+                    state = state.value,
+                    bottomSheetBehaviour = bottomSheetBehaviour
                 )
             }
         }

@@ -4,13 +4,17 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
 import com.intermarche.moninter.databinding.ActivityRecapAddressBinding
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.system.event.EventObserver
-import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.account.management.address.EditShippingAddressActivity
@@ -29,6 +33,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 
 class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_address) {
 
@@ -69,12 +74,20 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
 
         formValidator.setFormRootView(findViewById(R.id.recap_address_content))
 
+        lifecycleScope.launch {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                recapAddressViewModel.doOnStart()
+            }
+        }
+
+        val bottomSheetBehaviour = BottomSheetBehavior.from(bindings.recapAddressFooter)
         bindings.recapAddressFooter.setContent {
             MonInterTheme {
+                val state = recapAddressViewModel.state.collectAsState()
+
                 CheckoutFooter(
-                    cartFooterViewModel = recapAddressViewModel.cartFooterViewModel,
-                    actionLabelNew = R.string.common_continue,
-                    showNewLayout = ABTest.isOptimCTACheckoutEnabled
+                    state = state.value,
+                    bottomSheetBehaviour = bottomSheetBehaviour
                 )
             }
         }

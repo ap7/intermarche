@@ -136,7 +136,7 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
         }
         viewManager?.onResume()
         lifecycleScope.launch {
-            activityViewModel.isCartFooterVisible.emit(!isInEmptyState)
+            activityViewModel.setCartFooterVisible(!isInEmptyState)
         }
     }
 

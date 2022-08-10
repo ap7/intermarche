@@ -970,8 +970,7 @@
         Ne remplissez pas le chèque à l\'avance.<br/>]]></string>
 
     <string name="payment_fees">Frais</string>
-    <string name="payment_cta_legacy">Payer</string>
-    <string name="payment_cta_new">Valider et payer</string>
+    <string name="payment_cta">Valider et payer</string>
 
 
     <string name="payment_fidelity_cashback">Solde fidélité utilisé</string>
@@ -2591,21 +2590,28 @@ déjà associé à mon compte</string>
     <string name="product_alternatives_suggestion_text">Parce que mieux manger\n c’est avant tout\n mieux choisir</string>
     <string name="flash_sale">Vente flash</string>
 
+
+    <string name="checkout_footer_subtotal">Sous total</string>
+    <string name="checkout_footer_total_to_pay">Total à payer</string>
+    <string name="checkout_footer_items_count">Total articles (%d)</string>
+    <string name="checkout_footer_preparationcost">Total frais de préparation</string>
+    <string name="checkout_footer_shippingcost">Total frais d’expédition</string>
+    <string name="checkout_footer_hoosingcost">Frais d’étage</string>
+    <string name="checkout_footer_volumecost">Liquides lourds</string>
+    <string name="checkout_footer_voucher">Bon(s) d’achat</string>
+    <string name="checkout_footer_discount">Réduction</string>
+    <string name="checkout_footer_cashback">Cagnotte utilisée</string>
+    <string name="checkout_footer_savings">Remise immédiate</string>
+
+    <string name="checkout_footer_total_expanded">Total</string>
+    <string name="checkout_footer_include_tva">(TVA incluse)</string>
+
     <string name="op_cart_header_cart_number">%1$s/%2$s</string>
     <plurals name="op_cart_header_product_number">
         <item quantity="one">%1$d produit</item>
         <item quantity="other">%1$d produits</item>
     </plurals>
-    <string name="op_cart_footer_total_price">Total commande : %s</string>
 
-    <plurals name="op_cart_footer_total_products">
-        <item quantity="one">%1$d produit</item>
-        <item quantity="other">%1$d produits</item>
-    </plurals>
-
-    <string name="op_cart_footer_total_economies">Économies : %s</string>
-    <string name="op_cart_footer_next">Suivant</string>
-    <string name="op_cart_footer_validate">Valider</string>
 
     <string name="op_cart_screen_title">Mes paniers</string>
     <string name="op_cart_header_title">Mon panier %s</string>
@@ -2641,7 +2647,7 @@ déjà associé à mon compte</string>
     <string name="recap_delivery_access_mode_shipping">Livraison Intermarché</string>
     <string name="recap_pdv_address">POINT DE RETRAIT</string>
     <string name="free_fee">GRATUIT</string>
-    <string name="given_fee">OFFERT</string>
+    <string name="given_fee">Offerts</string>
     <string name="recap_date_from">À partir du %s</string>
 
     <!-- MKP packges-->

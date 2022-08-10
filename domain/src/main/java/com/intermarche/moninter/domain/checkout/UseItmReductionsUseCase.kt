@@ -38,10 +38,7 @@ class UseItmReductionsUseCase(
         get() = checkoutInfosRepository.checkoutData.usedDiscount
             ?.computeImmediateAmount(itmCartPrice) ?: 0.0
 
-    val vouchersAmount: Double
-        get() = if (checkoutInfosRepository.checkoutData.useVouchers == true)
-            checkoutInfosRepository.checkoutData.usableVouchersAmount
-        else 0.0
+    val vouchersAmount: Double = checkoutInfosRepository.checkoutData.getVouchersAmount()
 
     val cashbackAmount: Double get() = checkoutInfosRepository.checkoutData.usedLoyalty
 

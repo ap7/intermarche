@@ -9,11 +9,14 @@ import com.intermarche.moninter.ui.checkout.packages.SellerRecapDeliveryItemView
 import com.intermarche.moninter.ui.checkout.packages.ShippingPackageItemViewModel
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 
 class RecapDeliveryViewModel(
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
-    totalCommandUseCase: TotalCommandUseCase
-) : RecapBaseViewModel(totalCommandUseCase) {
+    totalCommandUseCase: TotalCommandUseCase,
+    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+) : RecapBaseViewModel(totalCommandUseCase, backgroundDispatcher) {
 
     val deliveryRecap = ObservableArrayList<AutobindedViewModel>()
 

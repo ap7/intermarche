@@ -89,7 +89,7 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment() {
                     if (showTimeSlots) viewManager?.showTimeSlots()
                     else viewManager?.showEmptyView()
                     isInEmptyState = !showTimeSlots
-                    activityViewModel.isCartFooterVisible.emit(!isInEmptyState)
+                    activityViewModel.setCartFooterVisible(!isInEmptyState)
                 }
         }
 

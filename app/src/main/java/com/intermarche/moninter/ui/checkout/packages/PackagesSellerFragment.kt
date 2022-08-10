@@ -55,7 +55,7 @@ class PackagesSellerFragment : CheckoutFlowFragment() {
                 sellerPackagesViewModel.onAllPackedPicked.observe(
                     fragmentActivity,
                     Observer {
-                        mainViewModel.nextEnabled.value = it
+                        mainViewModel.setNextEnabled(it)
                     }
                 )
             }

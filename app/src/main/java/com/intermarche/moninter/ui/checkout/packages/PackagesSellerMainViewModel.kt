@@ -11,23 +11,37 @@ import com.intermarche.moninter.app.MonInterApplication.Companion.resources
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.ui.checkout.delivery.CheckoutFooterUiState
 import com.intermarche.moninter.ui.checkout.recap.RecapDeliveryItemItm
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
-import com.intermarche.moninter.ui.widget.CartFooterViewModel
-import com.intermarche.moninter.utils.toLiveData
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.withContext
 
 class PackagesSellerMainViewModel(
     val chooseDeliveryUseCase: ChooseDeliveryUseCase,
     val totalCommandUseCase: TotalCommandUseCase,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
+    private val _state = MutableStateFlow(
+        CheckoutFooterUiState(
+            actionLabelRes = R.string.common_continue,
+            enabled = false,
+            onClick = ::onNextClicked
+        )
+    )
+    val state: StateFlow<CheckoutFooterUiState> = _state
+
     private val cartSellers = chooseDeliveryUseCase.mkpSellers
 
     private var currentIndex: Int = 0
     val isRecapExpanded: ObservableBoolean = ObservableBoolean(true)
     val isRecapVisible: ObservableBoolean = ObservableBoolean(false)
-    val nextEnabled: MutableLiveData<Boolean> = MutableLiveData(false)
     val recapItems: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
     val nextRedirection: MutableLiveData<NextPackagesSellerRedirection> = MutableLiveData(
         if (!cartSellers.isEmpty()) NextSellerRedirection(
@@ -77,18 +91,15 @@ class PackagesSellerMainViewModel(
         updateRecapItems()
     }
 
+    suspend fun doOnStart() = withContext(backgroundDispatcher) {
+        totalCommandUseCase.totalCommand.collect { totalCommand ->
+            _state.update { it.copyTotalCommand(totalCommand) }
+        }
+    }
+
     fun toggleRecapVisibility() {
         isRecapExpanded.set(!isRecapExpanded.get())
     }
-
-    val cartFooterViewModel = CartFooterViewModel(
-        price = totalCommandUseCase.totalPayable.toLiveData(),
-        count = MutableLiveData<Int>(totalCommandUseCase.count),
-        savings = MutableLiveData<Double>(totalCommandUseCase.savings),
-        isLoading = MutableLiveData(false),
-        isValid = nextEnabled,
-        clickAction = ::onNextClicked
-    )
 
     fun getCurrentCartIndex() = currentIndex + if (chooseDeliveryUseCase.hasItmDeliveries) 2 else 1
 
@@ -118,6 +129,10 @@ class PackagesSellerMainViewModel(
             updateRecapItems()
             chooseDeliveryUseCase.clearCartSellerPickedPackage(cartSellers.elementAt(currentIndex))
         }
+    }
+
+    fun setNextEnabled(isEnabled: Boolean) {
+        _state.update { it.copy(enabled = isEnabled) }
     }
 }
 

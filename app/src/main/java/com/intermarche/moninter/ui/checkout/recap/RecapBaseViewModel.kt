@@ -1,25 +1,35 @@
 package com.intermarche.moninter.ui.checkout.recap
 
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.toLiveData
-import com.intermarche.moninter.R.string
+import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.system.event.LiveEvent
-import com.intermarche.moninter.ui.widget.CartFooterViewModel
-import io.reactivex.BackpressureStrategy
+import com.intermarche.moninter.ui.checkout.delivery.CheckoutFooterUiState
 import io.reactivex.disposables.CompositeDisposable
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.withContext
 
-abstract class RecapBaseViewModel(totalCommandUseCase: TotalCommandUseCase) : ViewModel() {
+abstract class RecapBaseViewModel(
+    protected val totalCommandUseCase: TotalCommandUseCase,
+    protected val backgroundDispatcher: CoroutineDispatcher
+) : ViewModel() {
+    protected val stateMutable = MutableStateFlow(
+        CheckoutFooterUiState(
+            actionLabelRes = R.string.common_continue,
+            onClick = {
+                saveRecap()
+                actionNext.pushEvent(Unit)
+            }
+        )
+    )
+    val state: StateFlow<CheckoutFooterUiState> = stateMutable
+
     val disposable = CompositeDisposable()
-
-    // Footer Data
-    val price =
-        totalCommandUseCase.totalPayable.toFlowable(BackpressureStrategy.LATEST).toLiveData()
-    val count: MutableLiveData<Int> = MutableLiveData(totalCommandUseCase.count)
-    val savings: MutableLiveData<Double> = MutableLiveData(totalCommandUseCase.savings)
 
     // Actions
     // action next's value: if true : keep current activity alive else finish it.
@@ -27,19 +37,18 @@ abstract class RecapBaseViewModel(totalCommandUseCase: TotalCommandUseCase) : Vi
     var actionEditShippingAddress = LiveEvent<UserAddress?>()
     var actionEditBillingAddress = LiveEvent<BillingAddress?>()
 
-    val isValid: MutableLiveData<Boolean> = MutableLiveData(true)
-    val isLoading: MutableLiveData<Boolean> = MutableLiveData(false)
+    protected fun setValid(isValid: Boolean) {
+        stateMutable.update { it.copy(enabled = isValid) }
+    }
 
-    var cartFooterViewModel = CartFooterViewModel(
-        price,
-        count,
-        savings,
-        MutableLiveData(string.op_cart_footer_next),
-        isValid,
-        isLoading
-    ) {
-        saveRecap()
-        actionNext.pushEvent(Unit)
+    protected fun setLoading(isLoading: Boolean) {
+        stateMutable.update { it.copy(isLoading = isLoading) }
+    }
+
+    suspend fun doOnStart() = withContext(backgroundDispatcher) {
+        totalCommandUseCase.totalCommand.collect { totalCommand ->
+            stateMutable.update { it.copyTotalCommand(totalCommand) }
+        }
     }
 
     abstract fun saveRecap()

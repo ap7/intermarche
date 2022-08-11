@@ -40,6 +40,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
+import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.launch
 
 class DeliveryMethodsActivity :
@@ -124,13 +125,9 @@ class DeliveryMethodsActivity :
 
         lifecycleScope.launch {
             lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                mainViewModel.state.collect { state ->
-                    when {
-                        state.isCartFooterVisible && bottomSheetBehaviour.state == STATE_HIDDEN ->
-                            bottomSheetBehaviour.state = STATE_COLLAPSED
-                        !state.isCartFooterVisible && bottomSheetBehaviour.state != STATE_HIDDEN ->
-                            bottomSheetBehaviour.state = STATE_HIDDEN
-                    }
+                mainViewModel.state.distinctUntilChangedBy { it.isCartFooterVisible }.collect {
+                    bottomSheetBehaviour.state = if (it.isCartFooterVisible) STATE_COLLAPSED
+                    else STATE_HIDDEN
                 }
             }
         }

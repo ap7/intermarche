@@ -76,116 +76,156 @@
                 textRes="@{model.orderStatusTextRes}"
                 tools:text="validée"
                 tools:textColor="@color/green500" />
-
-            <ImageView
-                android:id="@+id/ic_products_count"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@drawable/ic_content_panier"
-                android:layout_marginTop="@dimen/value_8dp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/ic_order_number"
-                tools:src="@drawable/ic_content_panier" />
-
-            <TextView
-                android:id="@+id/products_count"
-                style="@style/AppTheme.TextAppearance.Title.H4.Regular"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/value_8dp"
-                app:layout_constraintStart_toEndOf="@+id/ic_products_count"
-                app:layout_constraintTop_toTopOf="@+id/ic_products_count"
-                app:layout_constraintBottom_toBottomOf="@+id/ic_products_count"
-                android:textColor="@{model.isOrderSuccessful ? @color/grey900 : @color/grey400}"
-                isPlural="@{true}"
-                textArgs="@{model.productCountArgs}"
-                textRes="@{model.productCountTextRes}"
-                tools:text="8 produits" />
-
-            <TextView
-                android:id="@+id/total_price"
-                style="@style/AppTheme.TextAppearance.price"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/ic_products_count"
-                app:layout_constraintBottom_toBottomOf="@+id/ic_products_count"
-                android:textColor="@{model.isOrderSuccessful ? @color/grey900 : @color/grey400}"
-                android:text="@{model.price}"
-                tools:text="56,45 €" />
-
             <TableLayout
-                android:id="@+id/reductions"
+                android:id="@+id/order_balance_details"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:background="@color/white"
-                android:paddingTop="@dimen/value_8dp"
                 android:shrinkColumns="0"
                 android:stretchColumns="0"
-                visible="@{model.paymentDetailsViewModel != null}"
+                android:layout_marginTop="8dp"
                 app:layout_constraintStart_toStartOf="@+id/order_number"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/products_count"
-                tools:visibility="gone">
-
-
+                app:layout_constraintTop_toBottomOf="@+id/order_number"
+                >
                 <TableRow
-                    visible="@{model.paymentDetailsViewModel.hasDiscount}"
                     android:layout_marginBottom="@dimen/value_4dp">
+                    <TextView
+                        style="@style/AppTheme.TextAppearance.Black"
+                        textRes="@{model.itemsCountRes}"
+                        textArgs="@{model.itemsCountArg}"
+                        tools:text="Total articles (41)"
+                        />
+                    <TextView
+                        android:gravity="end"
+                        tools:text="189,90 €"
+                        android:text="@{model.amount}" />
+                </TableRow>
+                <TableRow
+                    android:layout_marginBottom="@dimen/value_4dp"
+                    visible="@{model.hasPreparationFees}">
 
                     <TextView
-                        android:text="@string/payment_reduction_discount_code"
-                        android:textColor="@{model.isOrderSuccessful ? @color/grey900 : @color/grey400}" />
+                        style="@style/AppTheme.TextAppearance.Black"
+                        android:text="@string/payment_fees_preparation" />
 
+                    <TextView
+                        android:gravity="end"
+                        tools:text="189,90 €"
+                        android:textColor="@{model.getPreparationTextColor(context, true)}"
+                        android:text="@{model.getPreparationFeeAmount(context)}" />
+                </TableRow>
+                <TableRow
+                    android:layout_marginBottom="@dimen/value_4dp"
+                    visible="@{model.hasDeliveryFees}">
+
+                    <TextView
+                        style="@style/AppTheme.TextAppearance.Black"
+                        android:text="@string/checkout_footer_shippingcost" />
+
+                    <TextView
+                        android:gravity="end"
+                        tools:text="327,90 €"
+                        android:textColor="@{model.getDeliveryFeeTextColor(context, true)}"
+                        android:text="@{model.getDeliveryFeeAmount(context)}" />
+                </TableRow>
+                <TableRow
+                    android:layout_marginBottom="@dimen/value_4dp"
+                    visible="@{model.hasFloorFees}">
+                    <TextView
+                        style="@style/AppTheme.TextAppearance.Black"
+                        android:text="@string/checkout_footer_hoosingcost" />
+                    <TextView
+                        android:gravity="end"
+                        tools:text="9,90 €"
+                        android:text="@{model.housingExtraCost}" />
+                </TableRow>
+                <TableRow
+                    android:layout_marginBottom="@dimen/value_4dp"
+                    visible="@{model.hasLiquidFees}">
+                    <TextView
+                        style="@style/AppTheme.TextAppearance.Black"
+                        android:text="@string/checkout_footer_volumecost" />
+                    <TextView
+                        android:gravity="end"
+                        tools:text="12,90 €"
+                        android:text="@{model.volumeExtraCost}" />
+                </TableRow>
+                <TableRow
+                    visible="@{model.hasCoupon}"
+                    android:layout_marginBottom="@dimen/value_4dp">
+                    <TextView android:text="@string/checkout_footer_voucher" />
                     <TextView
                         style="@style/AppTheme.TextAppearance.Reduction"
                         android:gravity="end"
-                        android:textColor="@{model.isOrderSuccessful ? @color/green500 : @color/grey400}"
-                        android:text="@{model.paymentDetailsViewModel.discount}"
-                        tools:text="-5 €" />
+                        tools:text="-7 €"
+                        android:text="@{model.couponDiscount}" />
+                </TableRow>
+                <TableRow
+                    visible="@{model.hasDiscount}"
+                    android:layout_marginBottom="@dimen/value_4dp">
+                    <TextView android:text="@string/checkout_footer_discount" />
+                    <TextView
+                        style="@style/AppTheme.TextAppearance.Reduction"
+                        android:gravity="end"
+                        tools:text="-5 €"
+                        android:text="@{model.discount}" />
+                </TableRow>
+                <TableRow
+                    visible="@{model.hasLoyaltyCashback}"
+                    android:layout_marginBottom="@dimen/value_4dp">
+                    <TextView android:text="@string/checkout_footer_cashback" />
+                    <TextView
+                        style="@style/AppTheme.TextAppearance.Reduction"
+                        android:gravity="end"
+                        tools:text="-8 €"
+                        android:text="@{model.loyaltyCashback}" />
+                </TableRow>
+                <TableRow
+                    visible="@{model.hasBri}"
+                    android:layout_marginBottom="@dimen/value_4dp">
+                    <TextView android:text="@string/checkout_footer_savings" />
+                    <TextView
+                        style="@style/AppTheme.TextAppearance.Reduction"
+                        android:gravity="end"
+                        tools:text="-8.00 €"
+                        android:text="@{model.briAmount}" />
                 </TableRow>
 
-                <TableRow
-                    visible="@{model.paymentDetailsViewModel.hasCoupon}"
-                    android:layout_marginBottom="@dimen/value_4dp">
+
+                <TableRow android:layout_marginTop="@dimen/value_8dp" android:layout_marginBottom="@dimen/value_8dp">
+                    <LinearLayout
+                        android:layout_height="wrap_content"
+                        android:layout_width="wrap_content"
+                        >
+                        <TextView
+                            android:layout_height="wrap_content"
+                            android:layout_width="wrap_content"
+                            android:layout_marginEnd="4dp"
+                            style="@style/AppTheme.TextAppearance.Title.H3.OpenSansBold"
+                            android:text="@string/checkout_footer_total_expanded" />
+                        <TextView
+                            android:layout_height="wrap_content"
+                            android:layout_width="wrap_content"
+                            android:text="@string/checkout_footer_include_tva"
+                            android:textColor="@color/grey600"
+                            android:textSize="12sp"
+                            />
+                    </LinearLayout>
 
                     <TextView
-                        android:text="@string/payment_reduction_coupon"
-                        android:textColor="@{model.isOrderSuccessful ? @color/grey900 : @color/grey400}" />
-
-                    <TextView
-                        style="@style/AppTheme.TextAppearance.Reduction"
                         android:gravity="end"
-                        android:textColor="@{model.isOrderSuccessful ? @color/green500 : @color/grey400}"
-                        android:text="@{model.paymentDetailsViewModel.couponDiscount}"
-                        tools:text="-7 €" />
-                </TableRow>
-
-
-                <TableRow
-                    visible="@{model.paymentDetailsViewModel.hasLoyaltyCashback}"
-                    android:layout_marginBottom="@dimen/value_4dp">
-
-                    <TextView
-                        android:text="@string/payment_fidelity_cashback"
-                        android:textColor="@{model.isOrderSuccessful ? @color/grey900 : @color/grey400}" />
-
-                    <TextView
-                        style="@style/AppTheme.TextAppearance.Reduction"
-                        android:gravity="end"
-                        android:textColor="@{model.isOrderSuccessful ? @color/green500 : @color/grey400}"
-                        android:text="@{model.paymentDetailsViewModel.loyaltyCashback}"
-                        tools:text="-8 €" />
+                        style="@style/AppTheme.TextAppearance.Title.H3.OpenSansBold"
+                        android:text="@{model.paidAmount}"
+                        tools:text="89,90 €" />
                 </TableRow>
             </TableLayout>
-
 
             <LinearLayout
                 autobind="@{model.recapItems}"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_marginTop="@dimen/value_8dp"
-                app:layout_constraintTop_toBottomOf="@+id/reductions"
+                app:layout_constraintTop_toBottomOf="@+id/order_balance_details"
                 app:layout_constraintStart_toStartOf="@+id/ic_order_number"
                 app:layout_constraintEnd_toEndOf="parent"
                 android:orientation="vertical" />

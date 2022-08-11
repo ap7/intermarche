@@ -35,10 +35,8 @@ import com.intermarche.moninter.domain.checkout.RecapUseCase
 import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
-import com.intermarche.moninter.domain.checkout.getItmOrder
 import com.intermarche.moninter.domain.checkout.isDriveMode
 import com.intermarche.moninter.domain.checkout.isShippingMode
-import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType
@@ -52,7 +50,6 @@ import com.intermarche.moninter.ui.checkout.orderrecap.CartOrdersStatus.FAIL
 import com.intermarche.moninter.ui.checkout.orderrecap.CartOrdersStatus.PARTIAL
 import com.intermarche.moninter.ui.checkout.orderrecap.CartOrdersStatus.SUCCESS
 import com.intermarche.moninter.ui.checkout.orderrecap.CartOrdersStatus.TIMEOUT
-import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
 import com.intermarche.moninter.ui.checkout.payment.toLabel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.widget.ItemSeparatorViewModel
@@ -87,7 +84,6 @@ class OrderRecapViewModel(
     var addressesViewHolder: OrderRecapAddressesViewHolder? = null
     var ordersBySeller = emptyList<Pair<CartSeller, OrderResponse.Order>>()
     var orderRecap: OrderData? = orderRecapUseCase.orderRecap
-    var paymentDetailsViewModel: PaymentDetailsViewModel? = null
     var orderRecapBenefitsViewHolder: OderRecapBenefitsInfoViewHolder? = null
     var luckyCartBannerViewHolder: LuckyCartBannerViewHolder? = null
     val luckyCartUrl = MutableLiveData<String>()
@@ -97,14 +93,6 @@ class OrderRecapViewModel(
     val hasEarnedStickers: Boolean = orderRecapUseCase.hasEarnedStickers
 
     init {
-        paymentDetailsViewModel = PaymentDetailsViewModel(
-            cartPrice = orderRecap?.getItmOrder()?.amount ?: 0.0,
-            fees = paymentMethodUseCase.itmFees,
-            couponValue = orderRecap?.getItmOrder()?.voucherAmount ?: 0.0,
-            discountValue = orderRecap?.getItmOrder()?.discountCodeAmount ?: 0.0,
-            cashbackValue = orderRecap?.getItmOrder()?.usedLoyaltyAmount ?: 0.0
-        )
-
         orderRecapBenefitsViewHolder = OderRecapBenefitsInfoViewHolder(
             uiCartBenefits = orderRecap?.valuations?.toPreOrderStatus()
                 ?.toUiCartBenefits(countryLocale, currency, userProfile.hasLoyaltyCard()),
@@ -162,21 +150,17 @@ class OrderRecapViewModel(
             val cartSeller = CartSeller(seller.id, seller.name)
             orderRecapViewHoldersList.add(
                 SellerOrderRecapViewHolder(
+                    order = order,
                     cartSeller = cartSeller,
-                    sellerPickedPackage = order.selectedPackage,
                     pickedDeliveryMethod = chooseDeliveryUseCase.getSelectedMethod(),
                     pickedTimeSlot = chooseDeliveryUseCase.getSelectedSlot(),
-                    paymentDetailsViewModel = if (seller.id == ITM_SELLER_ID) paymentDetailsViewModel else null,
                     pickedServiceProvider = chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas(),
-                    transactionId = order.id ?: "",
-                    productsNumber = order.itemsNumber ?: 0,
                     price = PriceFormatter.format(
                         Locale.getDefault(), currency,
                         order.amount
                             ?: 0.0,
                         true
                     ),
-                    orderStatus = order.status
                 )
             )
             orderRecapViewHoldersList.add(ItemSeparatorViewModel())
@@ -260,6 +244,24 @@ class OrderRecapViewModel(
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
     }
+
+    fun getItmShippingFees(): Double = orderRecap?.itmOrder?.deliveryCost ?: 0.0
+
+    fun getItmPreparationFee(): Double {
+        return orderRecap?.itmOrder?.let {
+            if (it.deliveryType != Store.AccessMode.SHIPPING) it.deliveryCost else 0.0
+        } ?: 0.0
+    }
+
+    fun getItmDeliveryFee(): Double {
+        return orderRecap?.itmOrder?.let {
+            if (it.deliveryType == Store.AccessMode.SHIPPING) it.deliveryCost else 0.0
+        } ?: 0.0
+    }
+
+    fun getDeliveryExtraCost(): Double = orderRecap?.itmOrder?.let {
+        (it.volumeExtraCost ?: 0.0) + (it.housingExtraCost ?: 0.0)
+    } ?: 0.0
 
     override fun onCleared() {
         super.onCleared()

@@ -182,7 +182,7 @@
                     android:textColor="@{model.details.getPreparationTextColor(context, model.isEnabled)}"
                     android:gravity="end"
                     android:textStyle="bold"
-                    android:text="@{model.details.getPreparationFeeAmountForRecap(context)}"
+                    android:text="@{model.details.getPreparationFeeAmount(context)}"
                     tools:text="189,90 €" />
             </TableRow>
 
@@ -197,10 +197,9 @@
                     android:text="@string/recap_fees_liquid" />
 
                 <TextView
-                    android:textColor="@{model.details.getLiquidFeeTextColor(context, model.isEnabled)}"
                     android:gravity="end"
                     android:textStyle="bold"
-                    android:text="@{model.details.getLiquidFeeAmount(context)}"
+                    android:text="@{model.details.volumeExtraCost}"
                     tools:text="12,90 €" />
             </TableRow>
 
@@ -213,10 +212,9 @@
                     android:text="@string/recap_fees_floor" />
 
                 <TextView
-                    android:textColor="@{model.details.getFloorFeeTextColor(context, model.isEnabled)}"
                     android:gravity="end"
                     android:textStyle="bold"
-                    android:text="@{model.details.getFloorFeeAmount(context)}"
+                    android:text="@{model.details.housingExtraCost}"
                     tools:text="9,90 €" />
             </TableRow>
 

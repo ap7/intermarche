@@ -63,16 +63,27 @@ private fun SmsInfosJson.toSmsInfo(): SmsInfos {
 
 fun OrderJson.toOrder(): Order {
     return Order(
-        amount,
-        backOfficeOrderId,
-        catalog,
-        deliveryType?.let {
+        id = id,
+        backOfficeOrderId = backOfficeOrderId,
+        status = status?.toOrderStatus(),
+        catalog = catalog,
+        seller = seller.toSeller(),
+        amount = amount,
+        paidAmount = paidAmount,
+        totalBriAmount = totalBriAmount,
+        usedLoyaltyAmount = usedLoyaltyAmount,
+        voucherAmount = voucherAmount,
+        valuations = valuations?.toDomain(),
+        discountCodeAmount = discountCodeAmount,
+        itemsCount = itemsNumber,
+
+        deliveryType = deliveryType?.let {
             it.toAccessMode()
         },
-        discountCodeAmount,
-        id,
-        itemsNumber,
-        Package(
+        deliveryCost = deliveryCost,
+        volumeExtraCost = volumeExtraCost,
+        housingExtraCost = housingExtraCost,
+        selectedPackage = Package(
             leadTimeToShip = leadTimeToShip,
             totalDeliveryTime = null,
             allowedShippingTypes = emptyList(),
@@ -83,12 +94,6 @@ fun OrderJson.toOrder(): Order {
                 selectedShippingPrice
             )
         ),
-        seller.toSeller(),
-        shippingPrice,
-        status?.toOrderStatus(),
-        usedLoyaltyAmount,
-        valuations?.toDomain(),
-        voucherAmount
     )
 }
 

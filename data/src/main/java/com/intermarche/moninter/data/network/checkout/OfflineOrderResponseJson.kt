@@ -6,6 +6,7 @@ import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.Sh
 import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.ShoppingCartJson.ValorizationJson
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.store.delivery.DeliveryType
+import org.threeten.bp.ZonedDateTime
 
 data class OnlineOrderResponseJson(
     @SerializedName("paymentType") val paymentType: String,
@@ -24,24 +25,35 @@ data class OfflineOrderResponseJson(
 ) {
 
     data class OrderJson(
-        @SerializedName("amount") val amount: Double?,
-        @SerializedName("backOfficeOrderId") val backOfficeOrderId: String?,
-        @SerializedName("catalog") val catalog: CatalogType?,
-        @SerializedName("deliveryType") val deliveryType: DeliveryType?,
-        @SerializedName("discountCodeAmount") val discountCodeAmount: Double?,
         @SerializedName("id") val id: String?,
+        @SerializedName("backOfficeOrderId") val backOfficeOrderId: String?,
+        @SerializedName("amount") val amount: Double?,
+        @SerializedName("paidAmount") val paidAmount: Double?,
+        @SerializedName("catalog") val catalog: CatalogType?,
+        @SerializedName("seller") val seller: CartSellerJson,
+        @SerializedName("status") val status: OrderStatusJson?,
         @SerializedName("itemsNumber") val itemsNumber: Int?,
+        @SerializedName("deliveryType") val deliveryType: DeliveryType?,
+        @SerializedName("totalBriAmount") val totalBriAmount: Double?,
+        @SerializedName("discountCodeAmount") val discountCodeAmount: Double?,
+        @SerializedName("voucherAmount") val voucherAmount: Double?,
+        @SerializedName("usedLoyaltyAmount") val usedLoyaltyAmount: Double?,
         @SerializedName("leadTimeToShip") val leadTimeToShip: Int?,
+        @SerializedName("deliveryTime") val deliveryTime: Int?,
         @SerializedName("totalDeliveryTime") val totalDeliveryTime: Int?,
         @SerializedName("selectedShippingType") val selectedShippingType: String?,
         @SerializedName("selectedShippingName") val selectedShippingName: String?,
         @SerializedName("selectedShippingPrice") val selectedShippingPrice: Double?,
-        @SerializedName("seller") val seller: CartSellerJson,
-        @SerializedName("shippingPrice") val shippingPrice: Double?,
-        @SerializedName("status") val status: OrderStatusJson?,
-        @SerializedName("usedLoyaltyAmount") val usedLoyaltyAmount: Double?,
+        @SerializedName("smsInfos") val smsInfos: SmsInfosJson?,
         @SerializedName("valuations") val valuations: ValorizationJson?,
-        @SerializedName("voucherAmount") val voucherAmount: Double?
+        @SerializedName("deliveryDate") val deliveryDate: ZonedDateTime?,
+        @SerializedName("luckyCartUrl") val luckyCartUrl: String?,
+        @SerializedName("luckyCartImage") val luckyCartImage: String?,
+        @SerializedName("carrierLabel") val carrierLabel: String?,
+        @SerializedName("deliveryCost") val deliveryCost: Double?,
+        @SerializedName("volumeExtraCost") val volumeExtraCost: Double?,
+        @SerializedName("housingExtraCost") val housingExtraCost: Double?,
+        @SerializedName("shippingAddress") val shippingAddress: UserAddressJson?,
     )
 
     enum class OrderStatusJson {

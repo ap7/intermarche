@@ -33,8 +33,6 @@ class TotalCommandUseCase(
     private val checkoutInfosRepository: CheckoutInfosRepository,
     private val shoppingCart: ShoppingCart
 ) {
-
-    // TODO error handling on RX
     val totalCommand = checkoutInfosRepository.checkoutDataObservable.asFlow()
         .map(::computeTotalCommand)
 
@@ -100,9 +98,12 @@ class TotalCommandUseCase(
             }
         }
 
-        val balance = total - savings +
-            cashback + discount + vouchers
-        + shippingCostMKP + shippingCostItm + housingCost + volumeCost + (preparationCostItm ?: 0.0)
+        val balance = (
+            total - savings +
+                cashback + discount + vouchers + shippingCostMKP +
+                shippingCostItm + housingCost + volumeCost +
+                (preparationCostItm ?: 0.0)
+            )
 
         return TotalCommand(
             balance = balance,

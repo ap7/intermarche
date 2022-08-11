@@ -75,6 +75,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -503,6 +504,8 @@ class PaymentViewModel(
             return@launch
         }
 
+        val totalCommand = totalCommandUseCase.totalCommand.first()
+
         val orderRecap = OrderResponse(
             id = orderId,
             amount = totalCommandUseCase.totalPayableValue,
@@ -510,20 +513,25 @@ class PaymentViewModel(
             // only one ITM order in this case.
             orders = listOf(
                 OrderResponse.Order(
-                    amount = totalCommandUseCase.totalPayableValue,
                     id = orderId,
                     backOfficeOrderId = orderId,
-                    catalog = CatalogType.PDV,
-                    deliveryType = chooseDeliveryUseCase.getChosenAccessMode(),
-                    discountCodeAmount = discountAmount,
-                    itemsNumber = totalCommandUseCase.getProductCount(ITM_SELLER_ID),
-                    selectedPackage = null, // PDV delivery.
-                    seller = SynchronizedItems.CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME),
-                    shippingPrice = paymentMethodUseCase.getItmShippingFees(),
                     status = OrderResponse.OrderStatus.SENT_BO,
+                    catalog = CatalogType.PDV,
+                    seller = SynchronizedItems.CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME),
+                    amount = totalCommand.total,
+                    paidAmount = totalCommand.balance,
+                    totalBriAmount = totalCommand.savings,
                     usedLoyaltyAmount = cashbackAmount,
                     voucherAmount = vouchersAmount,
-                    valuations = null // Unused in PaymentRecap.
+                    discountCodeAmount = discountAmount,
+                    valuations = null, // Unused in PaymentRecap
+
+                    itemsCount = totalCommandUseCase.getProductCount(ITM_SELLER_ID),
+                    deliveryType = chooseDeliveryUseCase.getChosenAccessMode(),
+                    deliveryCost = totalCommand.preparationCost ?: totalCommand.shippingCost,
+                    volumeExtraCost = totalCommand.volumeCost,
+                    housingExtraCost = totalCommand.housingCost,
+                    selectedPackage = null, // PDV delivery.
                 )
             ),
             billingAddress = addressesViewModel.get()?.billingAddress,

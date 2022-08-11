@@ -26,20 +26,24 @@ data class OrderResponse(
 ) {
     @Parcelize
     data class Order(
-        val amount: Double?,
-        val backOfficeOrderId: String?,
-        val catalog: CatalogType?,
-        val deliveryType: AccessMode?,
-        val discountCodeAmount: Double?,
         val id: String?,
-        val itemsNumber: Int?,
-        val selectedPackage: Package?,
-        val seller: CartSeller,
-        val shippingPrice: Double?,
+        val backOfficeOrderId: String?,
         val status: OrderStatus?,
+        val catalog: CatalogType?,
+        val seller: CartSeller,
+        val amount: Double?,
+        val paidAmount: Double?,
+        val totalBriAmount: Double?,
         val usedLoyaltyAmount: Double?,
+        val voucherAmount: Double?,
+        val discountCodeAmount: Double?,
         val valuations: Valorization?,
-        val voucherAmount: Double?
+        val itemsCount: Int?,
+        val deliveryType: AccessMode?,
+        val deliveryCost: Double?,
+        val volumeExtraCost: Double?,
+        val housingExtraCost: Double?,
+        val selectedPackage: Package?,
     ) : Parcelable
 
     enum class OrderStatus {

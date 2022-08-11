@@ -15,7 +15,7 @@ import com.intermarche.moninter.domain.store.delivery.formatDay
 import com.intermarche.moninter.domain.store.delivery.formattedSlot
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryPartnerDescriptionDialogFragment
-import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
+import com.intermarche.moninter.ui.checkout.orderrecap.SellerOrderRecapViewHolder
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
@@ -26,7 +26,7 @@ class RecapDeliveryItemItm(
     val accessMode: AccessMode?,
     private val pickedPartner: ServiceProviderMetaData?,
     private val shippingExtraCostViewModel: ShippingExtraCostViewModel?,
-    val details: PaymentDetailsViewModel? = null,
+    val details: SellerOrderRecapViewHolder? = null,
     val isEnabled: Boolean = true,
     val isOrderRecap: Boolean = false,
     private val storeName: String? = null

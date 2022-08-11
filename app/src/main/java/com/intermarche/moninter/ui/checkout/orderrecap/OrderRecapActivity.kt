@@ -163,8 +163,7 @@ class OrderRecapActivity :
             OrderTag(
                 orderId = itmOrderId,
                 orderTotal = totalOrderItm,
-                orderShipping = recapViewModel.paymentDetailsViewModel?.getItmShippingFees()
-                    ?: 0.0,
+                orderShipping = recapViewModel.getItmShippingFees(),
                 orderCoupon = PriceFormatter.format(
                     countryLocale,
                     currency,
@@ -178,10 +177,9 @@ class OrderRecapActivity :
             OrderPurchaseTag(
                 orderId = itmOrderId,
                 orderTotalValue = totalOrderItm,
-                orderPreparationFee = recapViewModel.paymentDetailsViewModel?.getItmPreparationFee(),
-                orderDeliveryValue = recapViewModel.paymentDetailsViewModel?.getItmDeliveryFee(),
-                orderDeliveryExtraCost = recapViewModel.paymentDetailsViewModel?.getDeliveryExtraCost()
-                    ?: 0.0,
+                orderPreparationFee = recapViewModel.getItmPreparationFee(),
+                orderDeliveryValue = recapViewModel.getItmDeliveryFee(),
+                orderDeliveryExtraCost = recapViewModel.getDeliveryExtraCost(),
                 orderDiscountCodeValue = recapViewModel.itmReductionsUseCase.discountAmount,
                 orderCouponValue = recapViewModel.itmReductionsUseCase.vouchersAmount,
                 orderRefundValue = recapViewModel.itmReductionsUseCase.cashbackAmount,
@@ -227,7 +225,7 @@ class OrderRecapActivity :
                         formatDeliveryDatePackages(it, true, days = resources.getString(R.string.days))
                     },
                     orderServiceType = order.selectedPackage?.pickedShippingType?.name,
-                    orderProductQuantity = order.itemsNumber
+                    orderProductQuantity = order.itemsCount
                         ?: 0,
                     orderItemQuantity = recapViewModel.orderRecapUseCase.getMkpSellerItems(order.seller.id)
                         .sumOf { it.quantityIncrementCount },

@@ -40,6 +40,8 @@ object PriceFormatter {
         price: Double,
         fractionDigits: Int = 2
     ): String {
+        // Avoid negative 0, and -0.00 € displays
+        val priceValue = if (price == 0.0) 0.0 else price
         return currency?.let {
             val currencyNumberFormat = NumberFormat.getCurrencyInstance(locale)
             // Currency instance is NOT thread safe, AND instance is shared and can't be helped...
@@ -51,7 +53,7 @@ object PriceFormatter {
                         this.maximumFractionDigits = it
                         this.minimumFractionDigits = it
                     }
-                    this.format(price)
+                    this.format(priceValue)
                 }
             }
         } ?: kotlin.run {
@@ -62,7 +64,7 @@ object PriceFormatter {
                 roundingMode = HALF_UP
             }
             synchronized(numberFormat) {
-                numberFormat.format(price)
+                numberFormat.format(priceValue)
             }
         }
     }

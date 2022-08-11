@@ -1,54 +1,95 @@
 package com.intermarche.moninter.ui.checkout.orderrecap
 
+import android.content.Context
+import androidx.core.content.ContextCompat
 import androidx.databinding.ObservableArrayList
-import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableInt
 import androidx.databinding.library.baseAdapters.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.resources
+import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
-import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
-import com.intermarche.moninter.domain.checkout.OrderResponse.OrderStatus
+import com.intermarche.moninter.domain.checkout.OrderResponse
 import com.intermarche.moninter.domain.checkout.OrderResponse.OrderStatus.SENT_BO
 import com.intermarche.moninter.domain.checkout.OrderResponse.OrderStatus.SENT_BO_TIMEOUT
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.ui.checkout.packages.ShippingPackageItemViewModel
-import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
 import com.intermarche.moninter.ui.checkout.recap.RecapDeliveryItemItm
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.utils.PriceFormatter
 
 class SellerOrderRecapViewHolder(
+    val order: OrderResponse.Order,
     val cartSeller: CartSeller,
-    val sellerPickedPackage: Package?,
     val pickedDeliveryMethod: DeliveryMethod?,
     val pickedTimeSlot: TimeSlot?,
-    val paymentDetailsViewModel: PaymentDetailsViewModel?,
     val pickedServiceProvider: ServiceProviderMetaData?,
-    val transactionId: String,
-    val productsNumber: Int,
     val price: String,
-    private val orderStatus: OrderStatus?,
     override val layout: Int = R.layout.seller_order_recap_item_layout,
     override val variable: Int = BR.model
 ) : AutobindedViewModel {
+    val transactionId: String = order.id ?: ""
 
     val recapItems = ObservableArrayList<AutobindedViewModel>()
-    val productCountTextRes: Int = R.plurals.op_cart_header_product_number
-    val productCountArgs = arrayOf(productsNumber)
     val orderStatusTextRes: ObservableInt = ObservableInt(
-        when (orderStatus) {
+        when (order.status) {
             SENT_BO -> R.string.order_recap_status_success
             SENT_BO_TIMEOUT -> R.string.order_recap_status_time_out
             else -> R.string.order_recap_status_fail
         }
     )
 
-    val isOrderSuccessful: ObservableBoolean =
-        ObservableBoolean(orderStatus in listOf(SENT_BO, SENT_BO_TIMEOUT))
+    val isOrderSuccessful = order.status in listOf(SENT_BO, SENT_BO_TIMEOUT)
+
+    val itemsCountRes = R.string.checkout_footer_items_count
+    val itemsCountArg = arrayOf(order.itemsCount)
+    val amount = PriceFormatter.format(price = order.amount ?: 0.0)
+    val paidAmount = PriceFormatter.format(price = order.paidAmount ?: 0.0)
+
+    private val cashbackValue = order.usedLoyaltyAmount ?: 0.0
+    val hasLoyaltyCashback = cashbackValue > 0
+    val loyaltyCashback = PriceFormatter.format(price = -cashbackValue)
+
+    private val discountValue = order.discountCodeAmount ?: 0.0
+    val hasDiscount = discountValue > 0
+    val discount = PriceFormatter.format(price = -discountValue)
+
+    private val couponValue = order.voucherAmount ?: 0.0
+    val hasCoupon = couponValue > 0
+    val couponDiscount = PriceFormatter.format(price = -couponValue)
+
+    private val briValue = order.totalBriAmount ?: 0.0
+    val hasBri = briValue > 0
+    val briAmount = PriceFormatter.format(price = -briValue)
+
+    val hasPreparationFees = order.catalog == CatalogType.PDV &&
+        order.deliveryType != Store.AccessMode.SHIPPING
+    fun getPreparationTextColor(context: Context, isEnabled: Boolean) =
+        order.deliveryCost?.toTextColor(context, isEnabled)
+
+    fun getPreparationFeeAmount(context: Context) = order.deliveryCost?.let {
+        if (it == 0.0) context.getString(R.string.given_fee)
+        else PriceFormatter.format(price = it)
+    }
+
+    val hasDeliveryFees = order.deliveryType == Store.AccessMode.SHIPPING
+
+    fun getDeliveryFeeAmount(context: Context) = order.deliveryCost?.toPriceWithFreeMention(context)
+    fun getDeliveryFeeTextColor(context: Context, isEnabled: Boolean) =
+        order.deliveryCost?.toTextColor(context, isEnabled)
+
+    private val volumeExtraCostValue = order.volumeExtraCost ?: 0.0
+    val hasLiquidFees = volumeExtraCostValue > 0.0
+    val volumeExtraCost = PriceFormatter.format(price = volumeExtraCostValue)
+
+    private val housingExtraCostValue = order.housingExtraCost ?: 0.0
+    val hasFloorFees = housingExtraCostValue > 0.0
+    val housingExtraCost = PriceFormatter.format(price = housingExtraCostValue)
 
     init {
         getSellerRecapInfo()
@@ -64,21 +105,23 @@ class SellerOrderRecapViewHolder(
                         it.accessMode,
                         pickedServiceProvider,
                         ShippingExtraCostViewModel(it),
-                        paymentDetailsViewModel,
-                        isEnabled = isOrderSuccessful.get(),
+                        this,
+                        isEnabled = isOrderSuccessful,
                         isOrderRecap = true
                     )
                 )
             }
         } else {
-            sellerPickedPackage?.pickedShippingType?.let {
+            val shippingType = order.selectedPackage?.pickedShippingType
+            val sellerPickedPackage = order.selectedPackage
+            if (shippingType != null && sellerPickedPackage != null) {
                 recapItems.add(
                     ShippingPackageItemViewModel(
                         packId = 1,
                         timeToShip = sellerPickedPackage.totalDeliveryTime
                             ?: sellerPickedPackage.leadTimeToShip,
-                        shippingType = it,
-                        isEnabled = isOrderSuccessful.get(),
+                        shippingType = shippingType,
+                        isEnabled = isOrderSuccessful,
                         isOrderRecapView = true,
                         days = resources.getString(R.string.days)
                     )
@@ -87,3 +130,15 @@ class SellerOrderRecapViewHolder(
         }
     }
 }
+
+private fun Double.toPriceWithFreeMention(context: Context): String = when (this) {
+    0.0 -> context.getString(R.string.free_fee)
+    else -> PriceFormatter.format(price = this)
+}
+
+private fun Double?.toTextColor(context: Context, isEnabled: Boolean): Int = ContextCompat.getColor(
+    context,
+    if (!isEnabled || this == null) R.color.grey400
+    else if (this == 0.0) R.color.green500
+    else R.color.grey900
+)

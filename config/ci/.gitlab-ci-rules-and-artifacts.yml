@@ -15,11 +15,13 @@
 
 .rules_fr_auto:
   rules:
-    - if: $CI_COMMIT_BRANCH == "develop" && ($PIPELINE_TYPE == "FR_AUTO" || $CI_PIPELINE_SOURCE == "push")
+    - if: &condition_fr_auto
+        $CI_COMMIT_BRANCH == "develop" && ($PIPELINE_TYPE == "FR_AUTO" || $CI_PIPELINE_SOURCE == "push")
 
 .rules_fr_rc:
   rules:
-    - if: $PIPELINE_TYPE == "FR_RC" || $CI_COMMIT_BRANCH =~ /^release.*/
+    - if: &condition_fr_rc
+        $PIPELINE_TYPE == "FR_RC" || $CI_COMMIT_BRANCH =~ /^release.*/
 
 .rules_update_jira:
   rules:
@@ -31,19 +33,45 @@
 
 .rules_pt_auto:
   rules:
-    - if: $PIPELINE_TYPE == "PT_AUTO"
+    - if: &condition_pt_auto
+        $PIPELINE_TYPE == "PT_AUTO"
 
 .rules_pt_rc:
   rules:
-    - if: $PIPELINE_TYPE == "PT_RC"
+    - if: &condition_pt_rc
+        $PIPELINE_TYPE == "PT_RC"
 
 .rules_fr_nightly_build:
   rules:
-    - if: $PIPELINE_TYPE == "FR_NIGHTLY_BUILD"
+    - if: &condition_fr_nightly_build
+        $PIPELINE_TYPE == "FR_NIGHTLY_BUILD"
 
 .rules_pt_nightly_build:
   rules:
-    - if: $PIPELINE_TYPE == "PT_NIGHTLY_BUILD"
+    - if: &condition_pt_nightly_build
+        $PIPELINE_TYPE == "PT_NIGHTLY_BUILD"
+
+.rules_build_fr_auto:
+  rules:
+    - if: *condition_fr_auto
+    - if: *condition_fr_nightly_build
+
+.rules_build_fr_rc:
+  rules:
+    - if: *condition_fr_rc
+    - if: *condition_fr_nightly_build
+
+
+.rules_build_pt_auto:
+  rules:
+    - if: *condition_pt_auto
+    - if: *condition_pt_nightly_build
+
+.rules_build_pt_rc:
+  rules:
+    - if: *condition_pt_rc
+    - if: *condition_pt_nightly_build
+
 
 .artifacts_assemble:
   artifacts:

@@ -1,8 +1,7 @@
 build_fr_auto:
   stage: build
   extends:
-    - .rules_fr_auto
-    - .rules_fr_nightly_build
+    - .rules_build_fr_auto
     - .artifacts_assemble
   script:
     - ./gradlew assembleFrAuto -P build_number=$CI_PIPELINE_ID --info --stacktrace > assemble.log
@@ -17,8 +16,7 @@ appdistrib_fr_auto:
 build_fr_rc:
   stage: build
   extends:
-    - .rules_fr_rc
-    - .rules_fr_nightly_build
+    - .rules_build_fr_rc
     - .artifacts_assemble
   script:
     - echo $BUILD_NUMBER
@@ -48,7 +46,6 @@ build_fr_ct:
   stage: build
   extends:
     - .rules_fr_ct
-    - .rules_fr_nightly_build
     - .artifacts_assemble
   script:
     - ./gradlew assembleFrRc -P build_number=$CI_PIPELINE_ID -P default_environment=PREPROD --info --stacktrace > assemble.log

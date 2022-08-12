@@ -77,6 +77,7 @@ import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.designsystem.organisms.MoreMenu
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
+import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
@@ -345,7 +346,7 @@ fun CartHeader(state: CartHeaderUiState) {
                         center = Offset(x = 0f, y = size.height / 2)
                     )
                 }
-                TextContentLB(sellerName)
+                TextContentLB(labelResData = stringRes(R.string.op_cart_header_title, sellerName))
                 Spacer(modifier = Modifier.weight(1f))
                 cartsIndex?.let { TextContentMB(labelResData = it) }
                 onClickClearCart?.let {

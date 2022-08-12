@@ -353,6 +353,12 @@
       "name": "Commu Petit Budget",
       "description": "",
       "isEnabled": true
+    },
+    {
+      "id": "tech_message_drive_demat",
+      "name": "Drive demat message",
+      "description": "Message drive demat dans le recap commande",
+      "isEnabled": false
     }
   ]
 }

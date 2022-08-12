@@ -5,7 +5,6 @@ import android.content.res.Resources
 import android.view.View
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
-import androidx.databinding.ObservableField
 import androidx.databinding.library.baseAdapters.BR
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
@@ -44,6 +43,7 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.cart.toUiCartBenefits
 import com.intermarche.moninter.ui.checkout.orderrecap.CartOrdersStatus.FAIL
@@ -321,6 +321,9 @@ class OrderRecapStatusViewHolder(
         }
     }
 
+    val isMessageDriveDematVisible: Boolean = FeatureFlippingConfig.isMessageDriveDematEnabled() &&
+        orderRecap?.itmOrder?.deliveryType == Store.AccessMode.DRIVE
+
     fun getDescription(context: Context): String {
         return when (cartOrdersStatus) {
             SUCCESS -> getSuccessDescription(context.resources)
@@ -374,13 +377,6 @@ class OrderRecapStatusViewHolder(
 
     val foregroundVisibility = ObservableBoolean(true)
     val seeMoreButtonVisibility = ObservableBoolean(true)
-    val maxLines = ObservableField(4)
-
-    fun onSeeAllClick() {
-        foregroundVisibility.set(false)
-        seeMoreButtonVisibility.set(false)
-        maxLines.set(Int.MAX_VALUE)
-    }
 }
 
 class OderRecapBottomInfoViewHolder(

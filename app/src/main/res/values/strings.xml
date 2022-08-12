@@ -874,6 +874,7 @@
     <string name="order_recap_mkp_drive_fee_title">dont frais de retrait</string>
 
     <string name="order_recap_reminder_add_event">Ajouter à mon agenda</string>
+    <string name="order_recap_drive_demat_message">Vous allez recevoir un SMS avec un lien qui vous permettra, lorsque votre commande sera prête, d’annoncer votre arrivée au Drive en scannant un QR code.</string>
     <!-- Order Recap content description -->
     <string name="cart_image_content_description">image de panier</string>
 

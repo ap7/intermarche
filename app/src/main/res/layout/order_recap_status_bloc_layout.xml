@@ -46,73 +46,50 @@
             app:layout_constraintTop_toTopOf="@+id/order_recap_picto"
             tools:text="@string/order_recap_status_title_all_success" />
 
-        <LinearLayout
-            android:layout_width="0dp"
+        <androidx.cardview.widget.CardView
+            android:id="@+id/order_recap_message_drivedemat"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_8dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@id/order_recap_picto"
-            app:layout_constraintTop_toBottomOf="@id/order_recap_picto"
-            android:orientation="vertical">
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <TextView
-                    android:id="@+id/order_status_desc"
-                    style="@style/AppTheme.TextAppearance.Title.H4.Regular"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:maxLines="@{model.maxLines}"
-                    app:textHtml="@{model.getDescription(context)}"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    tools:text="@string/order_recap_status_desc_all_success" />
-
-                <View
-                    android:id="@+id/order_status_desc_foreground"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:visibility="@{model.foregroundVisibility ? View.VISIBLE : View.GONE}"
-                    android:background="@drawable/bg_alpha_gradient_textview"
-                    app:layout_constraintBottom_toBottomOf="@id/order_status_desc"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-
+            app:cardCornerRadius="8dp"
+            app:cardBackgroundColor="@color/orange50"
+            android:layout_marginTop="16dp"
+            app:cardElevation="0dp"
+            app:layout_constraintTop_toBottomOf="@+id/order_recap_picto"
+            android:visibility="gone"
+            visible="@{model.isMessageDriveDematVisible}"
+            >
             <LinearLayout
-                android:id="@+id/see_more"
+                android:layout_margin="16dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/value_16dp"
-                android:layout_marginTop="@dimen/value_8dp"
-                android:orientation="vertical"
-                android:clickable="true"
-                android:focusable="true"
-                android:visibility="@{model.seeMoreButtonVisibility ? View.VISIBLE : View.GONE}"
-                android:onClick="@{() -> model.onSeeAllClick()}">
-
+                android:orientation="horizontal"
+                >
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_warning_filled"
+                    app:tint="@color/orange500"
+                    android:layout_marginRight="8dp"
+                    />
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginTop="@dimen/value_8dp"
-                    android:layout_marginBottom="@dimen/value_8dp"
-                    android:fontFamily="@font/opensans"
-                    android:text="@string/signup_rgpd_see_more"
-                    android:textColor="@color/color_accent_state_list"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-
+                    style="@style/AppTheme.TextAppearance.ContentMR"
+                    android:text="@string/order_recap_drive_demat_message"
+                    />
             </LinearLayout>
+        </androidx.cardview.widget.CardView>
 
-        </LinearLayout>
+        <TextView
+            android:id="@+id/order_status_desc"
+            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:textHtml="@{model.getDescription(context)}"
+            app:layout_constraintTop_toBottomOf="@id/order_recap_message_drivedemat"
+            android:layout_marginTop="16dp"
+            tools:text="@string/order_recap_status_desc_success_mkp"
+            />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </layout>

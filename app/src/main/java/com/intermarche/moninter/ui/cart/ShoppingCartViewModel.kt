@@ -277,6 +277,9 @@ class ShoppingCartViewModel(
                 if (uncategorizedItems.isNotEmpty()) it + (uncategorized to uncategorizedItems)
                 else it
             }
+
+            val previous = _state.value.carts
+                .find { cartUiState -> cartUiState.sellerId == seller.id }
             CartUiState(
                 sellerId = seller.id,
                 cartHeaderUiState = mapCartHeader(
@@ -288,15 +291,13 @@ class ShoppingCartViewModel(
                     cartNumber = cartNumber,
                     cartsCount = cartsCount
                 ),
-                uiBenefit = cart?.let { mapBenefits(it) },
+                uiBenefit = cart?.let { mapBenefits(it) } ?: previous?.uiBenefit,
                 userAcceptsGlobalSubstitution = if (seller.id == ITM_SELLER_ID)
                     cartAcceptsSubstitution else null,
                 itemsByUniverse = itemsByCategory,
                 unavailableItems = notAvailable.ifEmpty { null },
                 unavailableItemsExpanded = if (notAvailable.size == 1) true
-                else _state.value.carts
-                    .find { cartUiState -> cartUiState.sellerId == seller.id }
-                    ?.unavailableItemsExpanded ?: false,
+                else previous?.unavailableItemsExpanded ?: false,
                 onClickExpandUnvailableItems = ::onClickExpandUnvailableItems
             )
         }

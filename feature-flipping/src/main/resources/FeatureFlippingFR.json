@@ -259,7 +259,7 @@
       "isEnabled": true
     },
     {
-      "id": "tech_add_to_wallet",
+      "id": "add_to_wallet",
       "name": "Ajout Wallet",
       "description": "",
       "isEnabled": false

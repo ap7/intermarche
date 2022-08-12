@@ -343,6 +343,12 @@
       "isEnabled": false
     },
     {
+      "id": "tech_store_locator_zoned_search",
+      "name": "new store locator zoned search",
+      "description": "",
+      "isEnabled": false
+    },
+    {
       "id": "mat_en_vacances",
       "name": "MAT Vacances",
       "description": "",

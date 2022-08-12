@@ -2,19 +2,35 @@ package com.intermarche.moninter.ui.store.storeLocator.map
 
 import android.Manifest
 import android.annotation.SuppressLint
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.ButtonDefaults
+import androidx.compose.material.OutlinedButton
+import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.MapView
 import com.google.android.gms.maps.model.LatLng
-import com.google.maps.android.clustering.ClusterManager
 import com.google.maps.android.ktx.awaitMap
+import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
+import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
+import com.intermarche.moninter.ui.store.storeLocator.address.search.model.StoreLocatorQuery
+import com.intermarche.moninter.ui.store.storeLocator.map.utils.StoreClusterManager
 import com.intermarche.moninter.ui.store.storeLocator.map.utils.StoreMapPinClusterRenderer
 import com.intermarche.moninter.ui.store.storeLocator.storesList.StoreMapPin
 import com.intermarche.moninter.utils.isPermissionGranted
@@ -27,13 +43,15 @@ fun MapViewContainer(
     longitude: Double,
     pins: List<StoreMapPin>,
     selectedStore: StoreMapPin?,
-    onPinClickListener: (StoreMapPin) -> Unit,
+    onZoneSearchRequest: (StoreLocatorQuery.ZonedSearch) -> Unit,
+    onPinClickListener: (StoreMapPin) -> Unit
 ) {
     val cameraPosition = remember(latitude, longitude) {
         LatLng(latitude, longitude)
     }
     val context = LocalContext.current
-    var clusterManager by remember { mutableStateOf<ClusterManager<StoreMapPin>?>(null) }
+    var shouldShowZoneSearchButton by remember { mutableStateOf(false) }
+    var clusterManager by remember { mutableStateOf<StoreClusterManager?>(null) }
     var renderer by remember {
         mutableStateOf<StoreMapPinClusterRenderer?>(null)
     }
@@ -57,27 +75,59 @@ fun MapViewContainer(
         googleMap.isMyLocationEnabled = isLocationPermissionGranted
         googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(cameraPosition, DEFAULT_ZOOM))
         if (clusterManager == null) {
-            clusterManager = ClusterManager<StoreMapPin>(context, googleMap).apply {
+            clusterManager = StoreClusterManager(context, googleMap) {
+                shouldShowZoneSearchButton = true
+            }.apply {
                 renderer =
                     StoreMapPinClusterRenderer(context, googleMap, this, onPinClickListener)
                 this.renderer = renderer
+                init()
             }
-            googleMap.setOnCameraIdleListener(clusterManager)
         }
     }
-    AndroidView({ map })
-    LaunchedEffect(clusterManager, pins) {
-        clusterManager?.apply {
-            clearItems()
-            addItems(pins)
-            cluster()
+    Box(modifier = Modifier.fillMaxSize()) {
+        AndroidView({ map })
+        if (shouldShowZoneSearchButton) {
+            MapZoneSearchCompose(
+                Modifier.defaultMinSize(32.dp)
+                    .align(Alignment.TopCenter)
+            ) {
+                clusterManager?.getCurrentZonedSearch()?.let {
+                    onZoneSearchRequest.invoke(it)
+                }
+            }
         }
+    }
+    LaunchedEffect(clusterManager, pins) {
+        clusterManager?.setMapMarkers(pins)
     }
     LaunchedEffect(renderer, selectedStore) {
         renderer?.selectStore(selectedStore)
     }
 }
 
+@Composable
+private fun MapZoneSearchCompose(modifier: Modifier, onClick: () -> Unit) {
+    OutlinedButton(
+        modifier = modifier,
+        onClick = onClick,
+        colors = ButtonDefaults.outlinedButtonColors(
+            backgroundColor = ItmColors.white,
+            contentColor = ItmColors.grey900
+        ),
+        border = BorderStroke(1.dp, ItmColors.grey900),
+        shape = RoundedCornerShape(8.dp)
+    ) {
+        Text(
+            style = ItmTextStyles.contentSB,
+            text = toAnnotatedString(
+                labelRes = R.string.store_locator_map_zone_search_button_label
+            ),
+            color = ItmColors.grey900
+        )
+    }
+}
+
 private const val DEFAULT_ZOOM = 13f
-const val MinZoom = 5f
-const val MaxZoom = 18f
+const val MinZoom = 10f
+const val MaxZoom = 20f

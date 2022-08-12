@@ -1312,6 +1312,8 @@
     <string name="store_locator_permission_go_to_param_action_label">Paramètres</string>
     <string name="store_locator_search_hint">Recherchez une adresse, un lieu</string>
     <string name="store_locator_search_address_hint">1 rue des Dames 75001 Paris</string>
+    <string name="store_locator_map_zone_search_label">Zone géographique de la carte</string>
+    <string name="store_locator_map_zone_search_button_label">Chercher dans cette zone</string>
     <string name="store_locator_services">SERVICES</string>
     <string name="store_locator_store_update_toast">Vous avez bien changé de magasin</string>
     <string name="store_locator_header_favorite">Mes magasins</string>

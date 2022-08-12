@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.store.storeLocator.address.search.model
 
 import androidx.compose.runtime.Immutable
 import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.LatLonBounds
 import com.intermarche.moninter.ui.store.storeLocator.address.search.model.StoreLocatorUiConstant.MIN_SUGGESTION_LENGTH
 
 @Immutable
@@ -24,6 +25,9 @@ sealed class StoreLocatorQuery {
 
     @Immutable
     data class TextAddress(val address: String) : StoreLocatorQuery()
+
+    @Immutable
+    data class ZonedSearch(val bounds: LatLonBounds, val position: LatLon) : StoreLocatorQuery()
 }
 
 sealed class StoreLocatorSearch {
@@ -32,6 +36,9 @@ sealed class StoreLocatorSearch {
 
     @Immutable
     data class Search(val address: String, val position: LatLon) : StoreLocatorSearch()
+
+    @Immutable
+    data class SearchByZone(val zone: StoreLocatorQuery.ZonedSearch) : StoreLocatorSearch()
 }
 
 object StoreLocatorUiConstant {

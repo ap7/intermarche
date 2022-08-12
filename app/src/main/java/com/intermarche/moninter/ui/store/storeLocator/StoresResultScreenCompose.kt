@@ -34,7 +34,7 @@ fun StoresResultScreenCompose(
     onSearchPressed: () -> Unit,
     onFilterSelected: (UiStoreQuickFilter) -> Unit,
     floatingActionButton: @Composable () -> Unit,
-    content: @Composable () -> Unit,
+    content: @Composable () -> Unit
 ) {
     Scaffold(
         topBar = {
@@ -81,6 +81,10 @@ fun SearchBarCompose(
             ) to ItmColors.grey500
             is StoreLocatorSearch.Search ->
                 query.address to ItmColors.grey900
+            is StoreLocatorSearch.SearchByZone ->
+                stringResource(
+                    id = R.string.store_locator_map_zone_search_label
+                ) to ItmColors.grey900
         }
         TextContentMR(
             labelString = textParameters.first,

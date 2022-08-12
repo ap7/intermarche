@@ -1209,16 +1209,18 @@
     <string name="store_locator_fuel">Combustível</string>
     <plurals name="store_locator_list_header_nb_results">
         <item quantity="zero">%d lojas</item>
-        <item quantity="one">%d loja</item>
-        <item quantity="other">%d lojas</item>
+      <item quantity="one">%d loja</item>
+      <item quantity="other">%d lojas</item>
     </plurals>
-    <string name="store_locator_menu_my_location">A minha localização</string>
-    <string name="store_locator_permission_rationale_msg">A aplicação precisa de aceder à sua localização</string>
-    <string name="store_locator_permission_rationale_message">T_Autorisation refusée. Vous pouvez activer la géolocalisation.</string>
-    <string name="store_locator_permission_rationale_action_label">@string/modify</string>
-    <string name="store_locator_permission_go_to_param_action_label">T_Paramètres</string>
-    <string name="store_locator_search_hint">Procure uma morada, um local</string>
-    <string name="store_locator_search_address_hint">T_1 rue des Dames 75001 Paris</string>
+  <string name="store_locator_menu_my_location">A minha localização</string>
+  <string name="store_locator_permission_rationale_msg">A aplicação precisa de aceder à sua localização</string>
+  <string name="store_locator_permission_rationale_message">T_Autorisation refusée. Vous pouvez activer la géolocalisation.</string>
+  <string name="store_locator_permission_rationale_action_label">@string/modify</string>
+  <string name="store_locator_permission_go_to_param_action_label">T_Paramètres</string>
+  <string name="store_locator_search_hint">Procure uma morada, um local</string>
+  <string name="store_locator_search_address_hint">T_1 rue des Dames 75001 Paris</string>
+  <string name="store_locator_map_zone_search_label">T_Zone géographique de la carte</string>
+  <string name="store_locator_map_zone_search_button_label">T_Chercher dans cette zone</string>
 
   <string name="store_locator_services">SERVIÇOS</string>
   <string name="store_locator_store_update_toast">Alteração de loja efetuada com sucesso</string>

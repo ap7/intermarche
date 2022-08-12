@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.SearchStoresUseCase
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.storeLocator.GeoLocationUsesCase
 import com.intermarche.moninter.ui.store.ChangeStoreManager
 import com.intermarche.moninter.ui.store.data.StoreType
@@ -27,11 +28,12 @@ import kotlinx.coroutines.flow.SharingStarted.Companion.Lazily
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterIsInstance
+import kotlinx.coroutines.flow.filterNot
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.mapLatest
-import kotlinx.coroutines.flow.mapNotNull
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -75,14 +77,37 @@ class SearchStoreDelegateImpl(
 
     @OptIn(ExperimentalCoroutinesApi::class)
     private fun handleStoreLocatorSearch() {
-        _currentUserSearch.filterIsInstance<StoreLocatorSearch.Search>().mapLatest { search ->
-            searchStores(search.position)
+        _currentUserSearch.mapLatest { search ->
+            when (search) {
+                StoreLocatorSearch.None -> Unit
+                is StoreLocatorSearch.Search -> searchStores(search.position)
+                is StoreLocatorSearch.SearchByZone -> searchStoresByZone(search.zone)
+            }
         }.flowOn(backgroundDispatcher).launchIn(viewModelScope)
     }
 
     override fun searchStores(position: LatLon) {
+        executeStoreSearch(
+            storeSource = { searchStoresUseCase.fetchStoresFromLocation(position) },
+            errorAction = { throwable ->
+                StoresResultListState.Error(
+                    errorType = ErrorType.StoresSearchApiError(
+                        throwable = throwable,
+                        position = position
+                    )
+                )
+            },
+            centerPosition = position
+        )
+    }
+
+    private fun executeStoreSearch(
+        storeSource: suspend () -> Result<StoreRepository.StoresSearchResult>,
+        errorAction: suspend (exception: Throwable) -> StoresResultListState.Error,
+        centerPosition: LatLon
+    ) {
         viewModelScope.launch(backgroundDispatcher) {
-            searchStoresUseCase.fetchStoresFromLocation(position)
+            storeSource.invoke()
                 .onSuccess { result ->
                     // emit filters
                     _currentFilters.update {
@@ -92,26 +117,48 @@ class SearchStoreDelegateImpl(
                     }
                     // emit stores list
                     val sortedList = result.storesList.sortedBy { it.distance }
-                    val successState = StoresResultListState.Success(sortedList, position)
+                    val successState = StoresResultListState.Success(sortedList, centerPosition)
                     lastSearchResult = successState
                     _lastSearchResult.emit(successState)
                 }.onFailure { throwable ->
-                    _lastSearchResult.emit(
-                        StoresResultListState.Error(
-                            errorType = ErrorType.StoresSearchApiError(
-                                throwable = throwable,
-                                position = position
-                            )
-                        )
-                    )
+                    _lastSearchResult.emit(errorAction(throwable))
                 }
         }
     }
 
     private fun handleNewUserQuery() {
-        _lastSearchQuery.mapNotNull {
-            reverseAddress(it)
-        }.flowOn(backgroundDispatcher).launchIn(viewModelScope)
+        _lastSearchQuery.filterNot { it is StoreLocatorQuery.ZonedSearch }
+            .onEach {
+                reverseAddress(it)
+            }.flowOn(backgroundDispatcher).launchIn(viewModelScope)
+
+        _lastSearchQuery.filterIsInstance<StoreLocatorQuery.ZonedSearch>()
+            .onEach {
+                _lastSearchResult.emit(StoresResultListState.Loading)
+                lastSearchLatLon = null
+                lastSearchResult = null
+                _currentUserSearch.emit(StoreLocatorSearch.SearchByZone(zone = it))
+            }.flowOn(backgroundDispatcher).launchIn(viewModelScope)
+    }
+
+    private fun searchStoresByZone(zone: StoreLocatorQuery.ZonedSearch) {
+        executeStoreSearch(
+            storeSource = {
+                searchStoresUseCase.fetchStoresFromMapZone(
+                    zone.bounds,
+                    zone.position
+                )
+            },
+            errorAction = { throwable ->
+                StoresResultListState.Error(
+                    errorType = ErrorType.StoresZonedSearchApiError(
+                        throwable = throwable,
+                        zonedSearch = zone
+                    )
+                )
+            },
+            centerPosition = zone.position
+        )
     }
 
     override fun reverseAddress(query: StoreLocatorQuery) {
@@ -135,6 +182,9 @@ class SearchStoreDelegateImpl(
                                 )
                             )
                         }.getOrNull()
+                is StoreLocatorQuery.ZonedSearch -> throw UnsupportedOperationException(
+                    "ZonedSearch not supported by reverse address"
+                )
             }
             val nextSearch = res?.latLon?.let {
                 StoreLocatorSearch.Search(

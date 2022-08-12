@@ -47,7 +47,8 @@ class StoresMapFragment : BaseFragment() {
             is StoresResultUiActions.OpenStoreDetails -> {
                 goTo(
                     StoreDetailActivity.createIntent(
-                        requireContext(), it.store,
+                        requireContext(),
+                        it.store,
                         storeType
                     )
                 )
@@ -87,7 +88,8 @@ class StoresMapFragment : BaseFragment() {
                             findNavController()
                                 .navigate(
                                     goToAddressSearch(
-                                        storeType = args.storeType, goToMap = true
+                                        storeType = args.storeType,
+                                        goToMap = true
                                     )
                                 )
                         },
@@ -101,6 +103,9 @@ class StoresMapFragment : BaseFragment() {
                         },
                         onStorePinSelected = {
                             viewModel.selectStorePin(it)
+                        },
+                        onZoneSearchRequest = {
+                            viewModel.enqueueUserSearchQuery(it)
                         }
                     )
                 }

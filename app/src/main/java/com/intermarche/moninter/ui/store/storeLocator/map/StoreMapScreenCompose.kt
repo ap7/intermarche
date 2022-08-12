@@ -16,6 +16,7 @@ import androidx.compose.ui.window.PopupProperties
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.views.product.filter.FabMiddleScreenButton
 import com.intermarche.moninter.ui.store.storeLocator.StoresResultScreenCompose
+import com.intermarche.moninter.ui.store.storeLocator.address.search.model.StoreLocatorQuery
 import com.intermarche.moninter.ui.store.storeLocator.address.search.model.StoreLocatorSearch
 import com.intermarche.moninter.ui.store.storeLocator.map.utils.rememberMapViewWithLifecycle
 import com.intermarche.moninter.ui.store.storeLocator.storesList.StoreListItemCompose
@@ -27,7 +28,7 @@ import com.intermarche.moninter.ui.store.storeLocator.storesList.StoresResultUiA
 import com.intermarche.moninter.ui.store.storeLocator.storesList.UiStoreQuickFilter
 import kotlinx.coroutines.flow.StateFlow
 
-@Suppress("TooManyFunctions")
+@Suppress("TooManyFunctions", "LongParameterList")
 @Composable
 fun StoresMapScreenCompose(
     storeListSearchResultState: StateFlow<StoreResultUiState<StoreMapUiContent>>,
@@ -38,7 +39,8 @@ fun StoresMapScreenCompose(
     onSearchPressed: () -> Unit,
     onFilterSelected: (UiStoreQuickFilter) -> Unit,
     onFabClicked: () -> Unit,
-    onStorePinSelected: (StoreMapPin?) -> Unit
+    onStorePinSelected: (StoreMapPin?) -> Unit,
+    onZoneSearchRequest: (StoreLocatorQuery.ZonedSearch) -> Unit
 ) {
     val storeListState = storeListSearchResultState.collectAsState()
     val showFab by remember {
@@ -74,11 +76,11 @@ fun StoresMapScreenCompose(
                         map = mapView,
                         latitude = it.latitude,
                         longitude = it.longitude,
-                        uiData.content.markerList,
-                        uiData.content.selectedStore,
-                    ) { storeSelected ->
-                        onStorePinSelected(storeSelected)
-                    }
+                        pins = uiData.content.markerList,
+                        selectedStore = uiData.content.selectedStore,
+                        onZoneSearchRequest = onZoneSearchRequest,
+                        onPinClickListener = onStorePinSelected
+                    )
                 }
             }
         }
@@ -102,7 +104,8 @@ fun ShowSelectedStore(
             alignment = Alignment.BottomCenter,
             onDismissRequest = onDismiss,
             properties = PopupProperties(
-                focusable = false, dismissOnBackPress = true,
+                focusable = false,
+                dismissOnBackPress = true,
                 dismissOnClickOutside = true
             )
         ) {

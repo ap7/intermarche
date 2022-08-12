@@ -77,6 +77,12 @@ sealed class ErrorType(open val throwable: Throwable) {
         ErrorType(throwable)
 
     @Immutable
+    data class StoresZonedSearchApiError(
+        override val throwable: Throwable,
+        val zonedSearch: StoreLocatorQuery.ZonedSearch
+    ) : ErrorType(throwable)
+
+    @Immutable
     data class ReverseAddressApiError(
         override val throwable: Throwable,
         val query: StoreLocatorQuery
@@ -128,7 +134,7 @@ data class StoresMapUiState(
 @Immutable
 data class StoreMapUiContent(
     val markerList: List<StoreMapPin> = emptyList(),
-    val selectedStore: StoreMapPin? = null,
+    val selectedStore: StoreMapPin? = null
 )
 
 @Immutable

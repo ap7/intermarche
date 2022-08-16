@@ -28,8 +28,6 @@ class ReadOnlyProductView(override val view: View, val hideBenefit: Boolean = fa
     private val volumeView = view.findViewById<TextView>(R.id.order_product_volume)
     private val productPriceView = view.findViewById<TextView>(R.id.order_product_product_price)
     private val totalPriceView = view.findViewById<TextView>(R.id.order_product_total_price)
-    private val totalInitialPriceView =
-        view.findViewById<TextView>(R.id.order_product_total_initial_price)
     private val quantityView = view.findViewById<TextView>(R.id.order_product_quantity)
     private val pictogramView = view.findViewById<ImageView>(R.id.cart_item_product_quality_picto)
     private val unitsPerWeightView = view.findViewById<TextView>(R.id.cart_item_units_per_weight)
@@ -42,7 +40,6 @@ class ReadOnlyProductView(override val view: View, val hideBenefit: Boolean = fa
             imageView.apply { loadUrl(imageUrl) }
             productPriceView.wording = productPrice
             totalPriceView.wording = totalPriceLabel
-            totalInitialPriceView.wording = totalInitialPriceLabel
 
             volumeView.apply {
                 wording = volume

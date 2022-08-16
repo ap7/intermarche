@@ -16,7 +16,6 @@ data class UiReadOnlyProduct(
     val imageUrl: String?,
     val description: CharSequence,
     val totalPriceLabel: CharSequence,
-    val totalInitialPriceLabel: CharSequence?,
     val quantityLabel: String,
     val product: Product?,
     val locale: Locale,

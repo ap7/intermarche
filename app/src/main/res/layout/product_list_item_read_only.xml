@@ -111,15 +111,6 @@
 
     <!-- Price -->
     <TextView
-        android:id="@+id/order_product_total_initial_price"
-        style="@style/AppTheme.TextAppearence.ProductCell.OriginPrice"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="@+id/origin_price_space"
-        app:layout_constraintEnd_toEndOf="@+id/order_product_total_price"
-        tools:text="5,45 €" />
-
-    <TextView
         android:id="@+id/order_product_total_price"
         style="@style/AppTheme.TextAppearence.ProductCell.Price"
         android:layout_width="wrap_content"

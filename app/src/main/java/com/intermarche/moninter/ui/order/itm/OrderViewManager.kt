@@ -7,7 +7,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.decorateLabel
 import com.intermarche.moninter.core.decoratePrice
-import com.intermarche.moninter.core.decoratePriceBeforeDiscount
 import com.intermarche.moninter.core.formatQuantity
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
@@ -149,7 +148,6 @@ fun OrderPlaced.Item.toProduct(
         description = decorateLabel,
         imageUrl = imageUrl,
         totalPriceLabel = decorateTotalPrice(resources, locale, currency),
-        totalInitialPriceLabel = decoratePriceBeforeDiscount(locale, currency),
         quantityLabel = getQuantityLabel(locale),
         locale = locale,
         currency = currency,
@@ -201,8 +199,4 @@ fun OrderPlaced.Item.decorateTotalPrice(
     currency: Currency
 ): Spannable {
     return decoratePrice(amountPaid, locale, currency, resources, null)
-}
-
-fun OrderPlaced.Item.decoratePriceBeforeDiscount(locale: Locale, currency: Currency): Spannable? {
-    return product?.decoratePriceBeforeDiscount(locale, currency, quantityIncrementCount)
 }

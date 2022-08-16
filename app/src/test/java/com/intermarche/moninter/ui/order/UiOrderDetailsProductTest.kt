@@ -4,18 +4,14 @@ import android.content.SharedPreferences
 import android.os.Build
 import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
-import android.text.style.StrikethroughSpan
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.domain.product.Discount
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.order.itm.decoratePriceBeforeDiscount
 import com.intermarche.moninter.ui.order.itm.decorateTotalPrice
 import com.intermarche.moninter.ui.order.itm.getQuantityLabel
 import com.intermarche.moninter.ui.product.Data as ProductData
-import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import java.util.Currency
 import java.util.Locale
@@ -209,68 +205,5 @@ class UiOrderDetailsProductTest {
         val styleSpan =
             decoratePrice.getSpans(0, decoratePrice.length, ForegroundColorSpan::class.java)
         Truth.assertThat((styleSpan.size)).isEqualTo(0)
-    }
-
-    @Test
-    fun should_compute_initial_price_if_discount_present() {
-        // given
-        val discount = mock<Discount>()
-        given(discount.isDiscount).willAnswer { true }
-        given(discount.unitAmount).willAnswer { 2.0 }
-        val item = orderProductItem.copy(
-            product = productData.domain.product.copy(
-                benefits = listOf(discount),
-                initialPrice = 37.00
-            ),
-            quantityIncrementCount = 2
-        )
-        val expected = "74,00 €"
-        // when
-        val totalPriceBeforeDiscount = item.decoratePriceBeforeDiscount(Locale.FRANCE, currency)
-        // then
-        Truth.assertThat(totalPriceBeforeDiscount.toString()).isEqualTo(expected)
-    }
-
-    @Test
-    fun should_apply_strikethrough_to_initial_price_if_discount_present() {
-        // given
-        val discount = mock<Discount>()
-        given(discount.isDiscount).willAnswer { true }
-        given(discount.unitAmount).willAnswer { 2.0 }
-        val item = orderProductItem.copy(
-            product = productData.domain.product.copy(
-                benefits = listOf(discount)
-            )
-        )
-        // when
-        val decorateTotalPrice = item.decoratePriceBeforeDiscount(Locale.FRANCE, currency)
-        // then
-        val styleSpan = decorateTotalPrice!!.getSpans(
-            0,
-            decorateTotalPrice.length,
-            StrikethroughSpan::class.java
-        )
-        Truth.assertThat((styleSpan[0] is StrikethroughSpan)).isTrue()
-    }
-
-    @Test
-    fun should_return_null_for_total_price_before_discount_when_none() {
-        // given
-        val item =
-            orderProductItem.copy(product = productData.domain.product.copy(benefits = emptyList()))
-        // when
-        val decorateTotalPrice = item.decoratePriceBeforeDiscount(Locale.FRANCE, currency)
-        // then
-        Truth.assertThat(decorateTotalPrice).isNull()
-    }
-
-    @Test
-    fun should_return_null_for_total_price_before_discount_when_product_null() {
-        // given
-        val item = orderProductItem.copy(product = null)
-        // when
-        val decorateTotalPrice = item.decoratePriceBeforeDiscount(Locale.FRANCE, currency)
-        // then
-        Truth.assertThat(decorateTotalPrice).isNull()
     }
 }

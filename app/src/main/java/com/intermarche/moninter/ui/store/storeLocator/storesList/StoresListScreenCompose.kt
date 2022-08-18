@@ -123,7 +123,9 @@ fun <T> StoresResultBaseContentCompose(
         error != null -> {
             EmptyState(
                 titleRes = R.string.store_locator_result_error_title,
-                descRes = error.throwable.toCommonErrorStringRes(),
+                descRes = error.throwable.toCommonErrorStringRes(
+                    specificMessageRes = R.string.error_tech_message
+                ),
                 primaryActionLabelRes = R.string.retry,
                 primaryAction = {
                     action(StoresResultUiActions.RetryCall(error))

@@ -1,15 +1,56 @@
 package com.intermarche.moninter.domain.store
 
-class SearchStoresUseCase(private val storeRepository: StoreRepository) {
-    suspend fun fetchStoresFromMapZone(latLonBounds: LatLonBounds, latLon: LatLon):
-        Result<StoreRepository.StoresSearchResult> =
-        storeRepository.fetchStores(
-            query = StoreRepository.Query(zone = latLonBounds, minResult = 0, latLon = latLon)
-        )
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 
-    suspend fun fetchStoresFromLocation(latLon: LatLon):
+class SearchStoresUseCase(private val storeRepository: StoreRepository) {
+    suspend fun fetchStoresFromMapZone(
+        latLonBounds: LatLonBounds,
+        latLon: LatLon,
+        city: String,
+        zipCode: String
+    ):
         Result<StoreRepository.StoresSearchResult> =
-        storeRepository.fetchStores(
-            query = StoreRepository.Query(latLon = latLon, minResult = 10, radius = 10000)
-        )
+        handleStoreSearchResult(storeSource = {
+            storeRepository.fetchStores(
+                query = StoreRepository.Query(zone = latLonBounds, minResult = 0, latLon = latLon)
+            )
+        }, zipCode = zipCode, city = city)
+
+    suspend fun fetchStoresFromLocation(latLon: LatLon, city: String, zipCode: String):
+        Result<StoreRepository.StoresSearchResult> =
+        handleStoreSearchResult(storeSource = {
+            storeRepository.fetchStores(
+                query = StoreRepository.Query(latLon = latLon, minResult = 10, radius = 10000)
+            )
+        }, zipCode = zipCode, city = city)
+
+    private suspend fun handleStoreSearchResult(
+        storeSource: suspend () -> Result<StoreRepository.StoresSearchResult>,
+        city: String,
+        zipCode: String
+    ): Result<StoreRepository.StoresSearchResult> = coroutineScope {
+        val fetchStoresJob = async {
+            storeSource.invoke()
+        }
+        val deliveringStoresJob = async {
+            storeRepository.fetchStoresIdDelivered(city, zipCode)
+        }
+        val stores = fetchStoresJob.await()
+        val deliveringStores = deliveringStoresJob.await().getOrDefault(emptyList())
+
+        if (deliveringStores.isEmpty()) {
+            stores
+        } else {
+            stores.mapCatching { result ->
+                val filteredStoresList = result.storesList.map { pdv ->
+                    val filteredECommerceServices = pdv.eCommerceServices.filterNot {
+                        it.accessMode == Store.AccessMode.SHIPPING && pdv.id !in deliveringStores
+                    }
+                    pdv.copy(eCommerceServices = filteredECommerceServices)
+                }
+                result.copy(storesList = filteredStoresList)
+            }
+        }
+    }
 }

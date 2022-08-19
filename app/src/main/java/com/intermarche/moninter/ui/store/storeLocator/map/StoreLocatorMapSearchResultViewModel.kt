@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.store.storeLocator.map
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.google.android.gms.maps.model.LatLngBounds
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegate
 import com.intermarche.moninter.ui.store.storeLocator.storesList.StoreMapPin
@@ -49,9 +50,18 @@ class StoreLocatorMapSearchResultViewModel(
                     val markerList = searchResult.storesList.map {
                         StoreMapPin(store = mapper.map(it, searchResult.centerPosition))
                     }
+                    val preferredMapBounds = markerList.takeUnless { it.isEmpty() }?.fold(
+                        initial = LatLngBounds.Builder()
+                    ) { builder, storeMapPin ->
+                        builder.include(storeMapPin.position)
+                    }?.build()
+
                     StoresMapUiState(
                         position = searchResult.centerPosition,
-                        content = StoreMapUiContent(markerList = markerList),
+                        content = StoreMapUiContent(
+                            markerList = markerList,
+                            preferredMapBounds = preferredMapBounds
+                        ),
                         isLoading = false,
                         error = null
                     )

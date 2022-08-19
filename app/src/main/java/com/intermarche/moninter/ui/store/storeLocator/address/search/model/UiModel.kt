@@ -27,7 +27,8 @@ sealed class StoreLocatorQuery {
     data class TextAddress(val address: String) : StoreLocatorQuery()
 
     @Immutable
-    data class ZonedSearch(val bounds: LatLonBounds, val position: LatLon) : StoreLocatorQuery()
+    data class ZonedSearch(val bounds: LatLonBounds, val centerPosition: LatLon) :
+        StoreLocatorQuery()
 }
 
 sealed class StoreLocatorSearch {
@@ -35,10 +36,19 @@ sealed class StoreLocatorSearch {
     object None : StoreLocatorSearch()
 
     @Immutable
-    data class Search(val address: String, val position: LatLon) : StoreLocatorSearch()
+    data class Search(
+        val address: String,
+        val position: LatLon,
+        val zipCode: String,
+        val city: String
+    ) : StoreLocatorSearch()
 
     @Immutable
-    data class SearchByZone(val zone: StoreLocatorQuery.ZonedSearch) : StoreLocatorSearch()
+    data class SearchByZone(
+        val zone: StoreLocatorQuery.ZonedSearch,
+        val zipCode: String,
+        val city: String
+    ) : StoreLocatorSearch()
 }
 
 object StoreLocatorUiConstant {

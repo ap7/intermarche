@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.store.SearchStoresUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.storeLocator.GeoLocationUsesCase
+import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.ui.store.ChangeStoreManager
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.storeLocator.address.search.model.StoreLocatorQuery
@@ -24,11 +25,10 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted.Companion.Eagerly
 import kotlinx.coroutines.flow.SharingStarted.Companion.Lazily
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.filterIsInstance
-import kotlinx.coroutines.flow.filterNot
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.launchIn
@@ -49,7 +49,7 @@ interface SearchStoreDelegate {
     suspend fun saveStore(store: Store, storeType: StoreType, force: Boolean = false):
         Flow<SaveStoreState>
 
-    fun searchStores(position: LatLon)
+    fun searchStores(position: LatLon, zipCode: String, city: String)
     fun reverseAddress(query: StoreLocatorQuery)
     fun updateFilter(filter: UiStoreQuickFilter)
     fun resetFilters()
@@ -65,7 +65,7 @@ class SearchStoreDelegateImpl(
     private val _lastSearchQuery = MutableSharedFlow<StoreLocatorQuery>()
     private val _lastSearchResult =
         MutableStateFlow<StoresResultListState>(StoresResultListState.Init)
-    private val _currentUserSearch = MutableStateFlow<StoreLocatorSearch>(StoreLocatorSearch.None)
+    private val _currentUserSearch = MutableSharedFlow<StoreLocatorSearch>(replay = 1)
     private val _currentFilters = MutableStateFlow<List<UiStoreQuickFilter>>(emptyList())
     private var lastSearchLatLon: LatLon? = null
     private var lastSearchResult: StoresResultListState? = null
@@ -80,20 +80,36 @@ class SearchStoreDelegateImpl(
         _currentUserSearch.mapLatest { search ->
             when (search) {
                 StoreLocatorSearch.None -> Unit
-                is StoreLocatorSearch.Search -> searchStores(search.position)
-                is StoreLocatorSearch.SearchByZone -> searchStoresByZone(search.zone)
+                is StoreLocatorSearch.Search -> searchStores(
+                    position = search.position,
+                    city = search.city,
+                    zipCode = search.zipCode
+                )
+                is StoreLocatorSearch.SearchByZone -> searchStoresByZone(
+                    zone = search.zone,
+                    zipCode = search.zipCode,
+                    city = search.city
+                )
             }
         }.flowOn(backgroundDispatcher).launchIn(viewModelScope)
     }
 
-    override fun searchStores(position: LatLon) {
+    override fun searchStores(position: LatLon, zipCode: String, city: String) {
         executeStoreSearch(
-            storeSource = { searchStoresUseCase.fetchStoresFromLocation(position) },
+            storeSource = {
+                searchStoresUseCase.fetchStoresFromLocation(
+                    latLon = position,
+                    city = city,
+                    zipCode = zipCode
+                )
+            },
             errorAction = { throwable ->
                 StoresResultListState.Error(
                     errorType = ErrorType.StoresSearchApiError(
                         throwable = throwable,
-                        position = position
+                        position = position,
+                        city = city,
+                        zipCode = zipCode
                     )
                 )
             },
@@ -119,102 +135,114 @@ class SearchStoreDelegateImpl(
                     val sortedList = result.storesList.sortedBy { it.distance }
                     val successState = StoresResultListState.Success(sortedList, centerPosition)
                     lastSearchResult = successState
-                    _lastSearchResult.emit(successState)
+                    _lastSearchResult.update { successState }
                 }.onFailure { throwable ->
-                    _lastSearchResult.emit(errorAction(throwable))
+                    _lastSearchResult.update { errorAction(throwable) }
                 }
         }
     }
 
     private fun handleNewUserQuery() {
-        _lastSearchQuery.filterNot { it is StoreLocatorQuery.ZonedSearch }
+        _lastSearchQuery
             .onEach {
                 reverseAddress(it)
             }.flowOn(backgroundDispatcher).launchIn(viewModelScope)
-
-        _lastSearchQuery.filterIsInstance<StoreLocatorQuery.ZonedSearch>()
-            .onEach {
-                _lastSearchResult.emit(StoresResultListState.Loading)
-                lastSearchLatLon = null
-                lastSearchResult = null
-                _currentUserSearch.emit(StoreLocatorSearch.SearchByZone(zone = it))
-            }.flowOn(backgroundDispatcher).launchIn(viewModelScope)
     }
 
-    private fun searchStoresByZone(zone: StoreLocatorQuery.ZonedSearch) {
+    private fun searchStoresByZone(
+        zone: StoreLocatorQuery.ZonedSearch,
+        zipCode: String,
+        city: String
+    ) {
         executeStoreSearch(
             storeSource = {
                 searchStoresUseCase.fetchStoresFromMapZone(
-                    zone.bounds,
-                    zone.position
+                    latLonBounds = zone.bounds,
+                    latLon = zone.centerPosition,
+                    city = city,
+                    zipCode = zipCode
                 )
             },
             errorAction = { throwable ->
                 StoresResultListState.Error(
                     errorType = ErrorType.StoresZonedSearchApiError(
                         throwable = throwable,
-                        zonedSearch = zone
+                        zonedSearch = zone,
+                        zipCode = zipCode,
+                        city = city
                     )
                 )
             },
-            centerPosition = zone.position
+            centerPosition = zone.centerPosition
         )
     }
 
     override fun reverseAddress(query: StoreLocatorQuery) {
         viewModelScope.launch(backgroundDispatcher) {
             _lastSearchResult.emit(StoresResultListState.Loading)
-            val res = when (query) {
-                StoreLocatorQuery.AroundMe -> geoLocationUsesCase.getCurrentUserAddress()
-                    .onFailure {
-                        _lastSearchResult.emit(
-                            StoresResultListState.Error(
-                                errorType = ErrorType.ReverseAddressApiError(it, query)
-                            )
-                        )
-                    }.getOrNull()
-                is StoreLocatorQuery.TextAddress ->
-                    geoLocationUsesCase.getLocationForAddress(query.address)
-                        .onFailure {
-                            _lastSearchResult.emit(
-                                StoresResultListState.Error(
-                                    errorType = ErrorType.ReverseAddressApiError(it, query)
-                                )
-                            )
-                        }.getOrNull()
-                is StoreLocatorQuery.ZonedSearch -> throw UnsupportedOperationException(
-                    "ZonedSearch not supported by reverse address"
-                )
-            }
+            val res = resolveAddressForQuery(query)
             val nextSearch = res?.latLon?.let {
-                StoreLocatorSearch.Search(
-                    address = res.shortName,
-                    position = it
-                )
+                if (query is StoreLocatorQuery.ZonedSearch) {
+                    StoreLocatorSearch.SearchByZone(
+                        zone = query,
+                        res.zipCode.orEmpty(),
+                        res.city.orEmpty()
+                    )
+                } else {
+                    StoreLocatorSearch.Search(
+                        address = res.shortName,
+                        position = it,
+                        zipCode = res.zipCode.orEmpty(),
+                        city = res.city.orEmpty()
+                    )
+                }
             } ?: kotlin.run {
-                _lastSearchResult.emit(
+                _lastSearchResult.update {
                     StoresResultListState.Error(
                         errorType = ErrorType.ReverseAddressApiError(
                             NoLocationForAddressException(),
                             query
                         )
                     )
-                )
+                }
                 null
             }
-            nextSearch?.let {
-                if (lastSearchLatLon != null && lastSearchLatLon == it.position &&
+
+            when (nextSearch) {
+                StoreLocatorSearch.None, null -> null
+                is StoreLocatorSearch.Search -> nextSearch.position to nextSearch
+                is StoreLocatorSearch.SearchByZone -> nextSearch.zone.centerPosition to nextSearch
+            }?.let { (position, search) ->
+                if (lastSearchLatLon != null && lastSearchLatLon == position &&
                     lastSearchResult != null
                 ) {
                     lastSearchResult?.let { res ->
-                        _lastSearchResult.emit(res)
+                        _lastSearchResult.update { res }
                     }
                 } else {
-                    lastSearchLatLon = it.position
-                    _currentUserSearch.tryEmit(it)
+                    lastSearchLatLon = position
+                    _currentUserSearch.emit(search)
                 }
             }
         }
+    }
+
+    private suspend fun resolveAddressForQuery(query: StoreLocatorQuery): PlaceSearch.Address? {
+        val res = when (query) {
+            StoreLocatorQuery.AroundMe -> geoLocationUsesCase.getCurrentUserAddress()
+            is StoreLocatorQuery.TextAddress ->
+                geoLocationUsesCase.getLocationForAddress(query.address)
+            is StoreLocatorQuery.ZonedSearch -> {
+                geoLocationUsesCase.getAddressForLocation(query.centerPosition)
+            }
+        }.onFailure { error ->
+            _lastSearchResult.update {
+                StoresResultListState.Error(
+                    errorType = ErrorType.ReverseAddressApiError(error, query)
+                )
+            }
+        }.getOrNull()
+        return res
     }
 
     override fun updateFilter(filter: UiStoreQuickFilter) {
@@ -242,7 +270,14 @@ class SearchStoreDelegateImpl(
     }
 
     override fun currentFilters(): StateFlow<List<UiStoreQuickFilter>> = _currentFilters
-    override fun currentUserSearch(): StateFlow<StoreLocatorSearch> = _currentUserSearch
+    private val localCurrentUserSearch = _currentUserSearch.stateIn(
+        scope = viewModelScope,
+        started = Eagerly,
+        initialValue = StoreLocatorSearch.None
+    )
+
+    override fun currentUserSearch(): StateFlow<StoreLocatorSearch> = localCurrentUserSearch
+
     override fun lastSearchResult(): StateFlow<StoresResultListState> = _currentFilters
         .combine(_lastSearchResult) { filtersList: List<UiStoreQuickFilter>,
             searchResult: StoresResultListState ->

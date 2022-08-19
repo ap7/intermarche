@@ -24,6 +24,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.MapView
 import com.intermarche.moninter.R
 
@@ -44,8 +45,16 @@ fun rememberMapViewWithLifecycle(): MapView {
         // Make MapView follow the current lifecycle
         val lifecycleObserver = getMapLifecycleObserver(mapView)
         lifecycle.addObserver(lifecycleObserver)
+        var googleMap: GoogleMap? = null
+        mapView.getMapAsync {
+            googleMap = it
+        }
         onDispose {
             lifecycle.removeObserver(lifecycleObserver)
+            mapView.overlay.clear()
+            googleMap?.clear()
+            mapView.onDestroy()
+            mapView.removeAllViews()
         }
     }
 
@@ -60,7 +69,6 @@ private fun getMapLifecycleObserver(mapView: MapView): LifecycleEventObserver =
             Lifecycle.Event.ON_RESUME -> mapView.onResume()
             Lifecycle.Event.ON_PAUSE -> mapView.onPause()
             Lifecycle.Event.ON_STOP -> mapView.onStop()
-            Lifecycle.Event.ON_DESTROY -> mapView.onDestroy()
-            Lifecycle.Event.ON_ANY -> Unit
+            Lifecycle.Event.ON_DESTROY, Lifecycle.Event.ON_ANY -> Unit
         }
     }

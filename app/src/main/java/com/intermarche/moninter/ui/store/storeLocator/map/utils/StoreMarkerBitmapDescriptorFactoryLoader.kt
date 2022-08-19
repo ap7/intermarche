@@ -6,12 +6,11 @@ import com.google.android.gms.maps.model.BitmapDescriptor
 import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import com.intermarche.moninter.ui.store.loadVectorDrawable
 
-class StoreMarkerBitmapDescriptorFactoryLoader {
+class StoreMarkerBitmapDescriptorFactoryLoader(val context: Context) {
 
     private val cache = SparseArray<BitmapDescriptor>()
     fun get(
-        vectorDrawable: Int,
-        context: Context
+        vectorDrawable: Int
     ): BitmapDescriptor {
         return cache[vectorDrawable]
             ?: BitmapDescriptorFactory.fromBitmap(context.loadVectorDrawable(vectorDrawable))

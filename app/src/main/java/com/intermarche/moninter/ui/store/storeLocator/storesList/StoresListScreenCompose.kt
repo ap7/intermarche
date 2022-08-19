@@ -73,7 +73,7 @@ fun StoresListScreenCompose(
     onBackPressed: () -> Unit,
     onSearchPressed: () -> Unit,
     onFilterSelected: (UiStoreQuickFilter) -> Unit,
-    onFabClicked: () -> Unit,
+    onFabClicked: () -> Unit
 ) {
     val storeListState = storeListSearchResultState.collectAsState()
     val listState = rememberLazyListState()
@@ -100,13 +100,22 @@ fun StoresListScreenCompose(
         }
     ) {
         StoresResultBaseContentCompose(storeListState.value, storesListActions) {
-
-            StoreLocatorResultListContentCompose(it.content, listState, storesListActions)
-            LaunchedEffect(
-                key1 = storeListSearchResultState.collectAsState().value,
-                key2 = currentFiltersState.collectAsState().value
-            ) {
-                listState.scrollToItem(0)
+            if (it.isEmpty()) {
+                EmptyState(
+                    titleRes = R.string.store_locator_result_empty_title,
+                    descRes = R.string.store_locator_result_empty_description,
+                    imageRef = R.drawable.img_shipping_unavailable,
+                    modifier = Modifier
+                        .background(ItmColors.blueGrey)
+                )
+            } else {
+                StoreLocatorResultListContentCompose(it.content, listState, storesListActions)
+                LaunchedEffect(
+                    key1 = storeListSearchResultState.collectAsState().value,
+                    key2 = currentFiltersState.collectAsState().value
+                ) {
+                    listState.scrollToItem(0)
+                }
             }
         }
     }
@@ -116,7 +125,7 @@ fun StoresListScreenCompose(
 fun <T> StoresResultBaseContentCompose(
     resultUiState: StoreResultUiState<T>,
     action: (StoresResultUiActions) -> Unit,
-    content: @Composable (StoreResultUiState<T>) -> Unit,
+    content: @Composable (StoreResultUiState<T>) -> Unit
 ) {
     val error = resultUiState.error
     when {
@@ -137,15 +146,6 @@ fun <T> StoresResultBaseContentCompose(
         }
         resultUiState.isLoading -> {
             Loader()
-        }
-        resultUiState.isEmpty() -> {
-            EmptyState(
-                titleRes = R.string.store_locator_result_empty_title,
-                descRes = R.string.store_locator_result_empty_description,
-                imageRef = R.drawable.img_shipping_unavailable,
-                modifier = Modifier
-                    .background(ItmColors.blueGrey)
-            )
         }
         else -> {
             content(resultUiState)
@@ -402,8 +402,9 @@ fun StoreServiceListCompose(storeServicesUi: List<StoreServiceUi>) {
         Row(
             modifier = Modifier
                 .fillMaxWidth(),
-            horizontalArrangement = if (storeServicesUi.size > 2)
-                Arrangement.SpaceBetween else Arrangement.Start
+            horizontalArrangement = if (storeServicesUi.size > 2) {
+                Arrangement.SpaceBetween
+            } else Arrangement.Start
         ) {
             storeServicesUi.forEach {
                 StoreServiceItemCompose(storeServiceUi = it)

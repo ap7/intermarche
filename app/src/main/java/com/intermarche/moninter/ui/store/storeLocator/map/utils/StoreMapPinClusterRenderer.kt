@@ -15,10 +15,9 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.store.storeLocator.storesList.StoreMapPin
 
 class StoreMapPinClusterRenderer(
-    private val context: Context,
+    context: Context,
     private val map: GoogleMap,
-    private val clusterManager: ClusterManager<StoreMapPin>,
-    private val onPinClickListener: (StoreMapPin) -> Unit
+    private val clusterManager: ClusterManager<StoreMapPin>
 ) : DefaultClusterRenderer<StoreMapPin>(context, map, clusterManager) {
 
     companion object {
@@ -27,12 +26,13 @@ class StoreMapPinClusterRenderer(
     }
 
     private val markerBitmapDescriptor by lazy {
-        StoreMarkerBitmapDescriptorFactoryLoader()
+        StoreMarkerBitmapDescriptorFactoryLoader(context.applicationContext)
     }
     private val clusterColor: Int by lazy {
         ItmColors.red500.toArgb()
     }
     private var lastSelectedPin: StoreMapPin? = null
+    var onPinClickListener: ((StoreMapPin) -> Unit)? = null
 
     init {
         clusterManager.setOnClusterClickListener {
@@ -40,9 +40,16 @@ class StoreMapPinClusterRenderer(
             true
         }
         clusterManager.setOnClusterItemClickListener {
-            onPinClickListener(it)
+            onPinClickListener?.invoke(it)
             true
         }
+    }
+
+    override fun onAdd() {
+        super.onAdd()
+        // not used listener reset to null to resolve leak on maps base impl
+        clusterManager.markerCollection.setOnInfoWindowClickListener(null)
+        clusterManager.markerCollection.setOnInfoWindowLongClickListener(null)
     }
 
     fun selectStore(store: StoreMapPin?) {
@@ -91,6 +98,6 @@ class StoreMapPinClusterRenderer(
         } else {
             R.drawable.ic_map_store_marker
         }
-        return markerBitmapDescriptor.get(icon, context)
+        return markerBitmapDescriptor.get(icon)
     }
 }

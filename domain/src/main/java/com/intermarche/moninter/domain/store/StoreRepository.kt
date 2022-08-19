@@ -9,6 +9,7 @@ import io.reactivex.Single
 interface StoreRepository {
 
     suspend fun fetchStores(query: Query): Result<StoresSearchResult>
+    suspend fun fetchStoresIdDelivered(city: String, zipCode: String): Result<List<String>>
     fun searchStores(query: Query): Single<List<Store>>
     fun getStoreDetails(id: String, forceLoad: Boolean = false): Single<Store>
     fun checkPassword(storeId: String, accessCode: String): Single<Boolean>

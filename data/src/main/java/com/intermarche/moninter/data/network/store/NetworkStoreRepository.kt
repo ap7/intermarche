@@ -18,6 +18,7 @@ import com.intermarche.moninter.domain.store.storesListLocalFilters
 import io.reactivex.Single
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.rx2.await
 import kotlinx.coroutines.withContext
 
 class NetworkStoreRepository(
@@ -53,6 +54,18 @@ class NetworkStoreRepository(
                 }
             }
             StoresSearchResult(storesList = resultList, filtersList = filters)
+        }
+
+    override suspend fun fetchStoresIdDelivered(
+        city: String,
+        zipCode: String
+    ): Result<List<String>> =
+        executeSafeApiCall {
+            storeApi.getStoresShippingInCity(city, zipCode).onErrorReturnItem(emptyList()).await()
+        }.map { storeIds ->
+            storeIds.map {
+                it.storeId
+            }
         }
 
     override fun searchStores(query: StoreRepository.Query): Single<List<Store>> {
@@ -136,11 +149,14 @@ class NetworkStoreRepository(
      *
      */
     override fun getStoresHistoryForUser(): Single<List<Store>> {
-
         return onlinePreferences.getAuthProfile()?.let { authProfile ->
             accountApi.getUserFavoriteStores(authProfile.accountId)
                 .map { storesJson: List<StoreJson> -> storesJson.map { it.toStore() } }
         }
-            ?: Single.error(IllegalStateException("An account should be defined to get the favorite stores of the user"))
+            ?: Single.error(
+                IllegalStateException(
+                    "An account should be defined to get the favorite stores of the user"
+                )
+            )
     }
 }

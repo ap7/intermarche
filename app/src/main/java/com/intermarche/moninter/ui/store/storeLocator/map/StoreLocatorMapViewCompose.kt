@@ -11,6 +11,7 @@ import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.OutlinedButton
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -19,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.google.android.gms.maps.CameraUpdateFactory
@@ -33,6 +35,7 @@ import com.intermarche.moninter.ui.store.storeLocator.address.search.model.Store
 import com.intermarche.moninter.ui.store.storeLocator.map.utils.StoreClusterManager
 import com.intermarche.moninter.ui.store.storeLocator.map.utils.StoreMapPinClusterRenderer
 import com.intermarche.moninter.ui.store.storeLocator.storesList.StoreMapPin
+import com.intermarche.moninter.ui.store.storeLocator.storesList.StoreMapUiContent
 import com.intermarche.moninter.utils.isPermissionGranted
 
 @SuppressLint("MissingPermission")
@@ -41,8 +44,7 @@ fun MapViewContainer(
     map: MapView,
     latitude: Double,
     longitude: Double,
-    pins: List<StoreMapPin>,
-    selectedStore: StoreMapPin?,
+    content: StoreMapUiContent,
     onZoneSearchRequest: (StoreLocatorQuery.ZonedSearch) -> Unit,
     onPinClickListener: (StoreMapPin) -> Unit
 ) {
@@ -55,6 +57,7 @@ fun MapViewContainer(
     var renderer by remember {
         mutableStateOf<StoreMapPinClusterRenderer?>(null)
     }
+    val mapBoundsPadding = with(LocalDensity.current) { 16.dp.roundToPx() }
 
     LaunchedEffect(map) {
         val googleMap = map.awaitMap()
@@ -73,13 +76,19 @@ fun MapViewContainer(
             context.isPermissionGranted(Manifest.permission.ACCESS_COARSE_LOCATION) ||
                 context.isPermissionGranted(Manifest.permission.ACCESS_FINE_LOCATION)
         googleMap.isMyLocationEnabled = isLocationPermissionGranted
-        googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(cameraPosition, DEFAULT_ZOOM))
+        if (content.preferredMapBounds == null) {
+            googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(cameraPosition, DEFAULT_ZOOM))
+        } else {
+            googleMap.moveCamera(
+                CameraUpdateFactory.newLatLngBounds(content.preferredMapBounds, mapBoundsPadding)
+            )
+        }
         if (clusterManager == null) {
-            clusterManager = StoreClusterManager(context, googleMap) {
+            clusterManager = StoreClusterManager(context.applicationContext, googleMap) {
                 shouldShowZoneSearchButton = true
             }.apply {
                 renderer =
-                    StoreMapPinClusterRenderer(context, googleMap, this, onPinClickListener)
+                    StoreMapPinClusterRenderer(context.applicationContext, googleMap, this)
                 this.renderer = renderer
                 init()
             }
@@ -98,11 +107,15 @@ fun MapViewContainer(
             }
         }
     }
-    LaunchedEffect(clusterManager, pins) {
-        clusterManager?.setMapMarkers(pins)
+    LaunchedEffect(clusterManager, content.markerList) {
+        clusterManager?.setMapMarkers(content.markerList)
     }
-    LaunchedEffect(renderer, selectedStore) {
-        renderer?.selectStore(selectedStore)
+    DisposableEffect(renderer, content.selectedStore) {
+        renderer?.onPinClickListener = onPinClickListener
+        renderer?.selectStore(content.selectedStore)
+        onDispose {
+            renderer?.onPinClickListener = null
+        }
     }
 }
 

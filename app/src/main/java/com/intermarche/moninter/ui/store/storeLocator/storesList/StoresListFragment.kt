@@ -43,7 +43,8 @@ class StoresListFragment : BaseFragment() {
             is StoresResultUiActions.OpenStoreDetails -> {
                 goTo(
                     StoreDetailActivity.createIntent(
-                        requireContext(), it.store,
+                        requireContext(),
+                        it.store,
                         storeType
                     )
                 )
@@ -54,11 +55,14 @@ class StoresListFragment : BaseFragment() {
             is StoresResultUiActions.RetryCall -> {
                 when (val error = it.errorType) {
                     is ErrorType.StoresSearchApiError -> searchDelegate.searchStores(
-                        error.position
+                        position = error.position,
+                        zipCode = error.zipCode,
+                        city = error.city
                     )
                     is ErrorType.ReverseAddressApiError -> searchDelegate.reverseAddress(
                         error.query
                     )
+                    is ErrorType.StoresZonedSearchApiError -> Unit
                 }
             }
         }

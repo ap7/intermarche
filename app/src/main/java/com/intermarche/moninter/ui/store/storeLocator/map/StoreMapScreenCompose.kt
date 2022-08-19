@@ -76,8 +76,7 @@ fun StoresMapScreenCompose(
                         map = mapView,
                         latitude = it.latitude,
                         longitude = it.longitude,
-                        pins = uiData.content.markerList,
-                        selectedStore = uiData.content.selectedStore,
+                        content = uiData.content,
                         onZoneSearchRequest = onZoneSearchRequest,
                         onPinClickListener = onStorePinSelected
                     )

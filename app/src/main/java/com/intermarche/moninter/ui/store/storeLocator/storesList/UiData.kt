@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.store.storeLocator.storesList
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.LatLngBounds
 import com.google.maps.android.clustering.ClusterItem
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.StoreOpenTillMessageUi
@@ -73,13 +74,20 @@ sealed class SaveStoreState {
 
 sealed class ErrorType(open val throwable: Throwable) {
     @Immutable
-    data class StoresSearchApiError(override val throwable: Throwable, val position: LatLon) :
+    data class StoresSearchApiError(
+        override val throwable: Throwable,
+        val position: LatLon,
+        val city: String,
+        val zipCode: String
+    ) :
         ErrorType(throwable)
 
     @Immutable
     data class StoresZonedSearchApiError(
         override val throwable: Throwable,
-        val zonedSearch: StoreLocatorQuery.ZonedSearch
+        val zonedSearch: StoreLocatorQuery.ZonedSearch,
+        val city: String,
+        val zipCode: String
     ) : ErrorType(throwable)
 
     @Immutable
@@ -127,14 +135,15 @@ data class StoresMapUiState(
     isLoading = isLoading,
     content = content
 ) {
-    override fun showFab(): Boolean = error == null && !isLoading && content.markerList.isNotEmpty()
+    override fun showFab(): Boolean = error == null && !isLoading
     override fun isEmpty(): Boolean = error == null && !isLoading && content.markerList.isEmpty()
 }
 
 @Immutable
 data class StoreMapUiContent(
     val markerList: List<StoreMapPin> = emptyList(),
-    val selectedStore: StoreMapPin? = null
+    val selectedStore: StoreMapPin? = null,
+    val preferredMapBounds: LatLngBounds? = null
 )
 
 @Immutable

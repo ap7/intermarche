@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.store.storeLocator
 
+import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.utils.LocationSource
 import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
@@ -14,6 +15,11 @@ class GeoLocationUsesCase(
             it?.let {
                 placeSearch.reverseAddressForLocation(it)
             }
+        }
+
+    fun getAddressForLocation(position: LatLon): Result<PlaceSearch.Address?> =
+        kotlin.runCatching {
+            placeSearch.reverseAddressForLocation(position)
         }
 
     suspend fun getLocationForAddress(rawAddress: String): Result<PlaceSearch.Address?> =

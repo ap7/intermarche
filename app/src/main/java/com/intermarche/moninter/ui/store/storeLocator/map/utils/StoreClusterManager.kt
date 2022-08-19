@@ -39,7 +39,7 @@ class StoreClusterManager(
         val bounds = map.projection.visibleRegion.latLngBounds
         return StoreLocatorQuery.ZonedSearch(
             bounds = bounds.toLatLonBounds(),
-            position = bounds.center.toLatLon()
+            centerPosition = bounds.center.toLatLon()
         )
     }
 

@@ -59,10 +59,15 @@ class StoresMapFragment : BaseFragment() {
             is StoresResultUiActions.RetryCall -> {
                 when (val error = it.errorType) {
                     is ErrorType.StoresSearchApiError -> searchDelegate.searchStores(
-                        error.position
+                        position = error.position,
+                        zipCode = error.zipCode,
+                        city = error.city
                     )
                     is ErrorType.ReverseAddressApiError -> searchDelegate.reverseAddress(
                         error.query
+                    )
+                    is ErrorType.StoresZonedSearchApiError -> searchDelegate.reverseAddress(
+                        error.zonedSearch
                     )
                 }
             }

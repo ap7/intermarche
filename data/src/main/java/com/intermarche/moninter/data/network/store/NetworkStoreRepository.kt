@@ -18,7 +18,6 @@ import com.intermarche.moninter.domain.store.storesListLocalFilters
 import io.reactivex.Single
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.rx2.await
 import kotlinx.coroutines.withContext
 
 class NetworkStoreRepository(
@@ -61,8 +60,8 @@ class NetworkStoreRepository(
         zipCode: String
     ): Result<List<String>> =
         executeSafeApiCall {
-            storeApi.getStoresShippingInCity(city, zipCode).onErrorReturnItem(emptyList()).await()
-        }.map { storeIds ->
+            storeApi.getStoresShippingForCity(city, zipCode)
+        }.mapCatching { storeIds ->
             storeIds.map {
                 it.storeId
             }

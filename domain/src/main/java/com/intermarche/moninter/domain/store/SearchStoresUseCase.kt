@@ -37,9 +37,9 @@ class SearchStoresUseCase(private val storeRepository: StoreRepository) {
             storeRepository.fetchStoresIdDelivered(city, zipCode)
         }
         val stores = fetchStoresJob.await()
-        val deliveringStores = deliveringStoresJob.await().getOrDefault(emptyList())
-
-        if (deliveringStores.isEmpty()) {
+        val deliveringStoresResult = deliveringStoresJob.await()
+        val deliveringStores = deliveringStoresResult.getOrNull()
+        if (deliveringStoresResult.isFailure || deliveringStores == null) {
             stores
         } else {
             stores.mapCatching { result ->

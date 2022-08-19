@@ -51,6 +51,12 @@ interface StoreApi {
     suspend fun storeNextTimeSlots(@Path("storeId") id: String): List<NextTimeSlotJson>
 
     @GET("pdvs/v3/pdvs/search-by-commune")
+    suspend fun getStoresShippingForCity(
+        @Query("commune") city: String,
+        @Query("code_postal") zipCode: String
+    ): List<SigmaStoreDetailJson>
+
+    @GET("pdvs/v3/pdvs/search-by-commune")
     fun getStoresShippingInCity(
         @Query("commune") city: String,
         @Query("code_postal") zipCode: String

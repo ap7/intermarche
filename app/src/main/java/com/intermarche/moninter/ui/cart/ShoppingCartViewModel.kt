@@ -199,7 +199,9 @@ class ShoppingCartViewModel(
 
         val filledCart = (synchronizedItems as? FilledSynchronizedItems)
         var dataNotReady = false
-        val animationsViewModel = filledCart?.let { mapAnimations(it) }
+        val animationsViewModel = filledCart?.let { filledShoppingCart ->
+            mapAnimations(filledShoppingCart).takeIf { it.hasAnimations }
+        }
 
         val carts = sellers.mapIndexedNotNull { index, seller ->
             val items = sellerToItems[seller]

@@ -30,16 +30,20 @@ import kotlinx.coroutines.flow.StateFlow
 fun StoresResultScreenCompose(
     currentSearchState: StateFlow<StoreLocatorSearch>,
     currentFiltersState: StateFlow<List<UiStoreQuickFilter>>,
+    userHasLocalStore: StateFlow<Boolean>,
     onBackPressed: () -> Unit,
     onSearchPressed: () -> Unit,
     onFilterSelected: (UiStoreQuickFilter) -> Unit,
     floatingActionButton: @Composable () -> Unit,
     content: @Composable () -> Unit
 ) {
+    val hasLocalStore = userHasLocalStore.collectAsState().value
     Scaffold(
         topBar = {
             TopAppBarBack(
-                titleRes = R.string.store_locator_flow_title,
+                titleRes = if (hasLocalStore)
+                    R.string.store_locator_flow_title_when_store_present
+                else R.string.store_locator_flow_title,
                 onBack = { onBackPressed() }
             )
         },

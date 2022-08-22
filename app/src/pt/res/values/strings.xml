@@ -2885,7 +2885,8 @@
     <string name="store_locator_list_item_primary_button_text_private_store">T_Saisir le code d\'accès</string>
     <string name="store_locator_list_item_gas_station">T_Station services</string>
     <string name="store_locator_list_item_gas_station_type">24/7</string>
-    <string name="store_locator_flow_title">T_Changer de magasin</string>
+    <string name="store_locator_flow_title_when_store_present">T_Changer de magasin</string>
+    <string name="store_locator_flow_title">T_Choisir magasin</string>
 
     !--mdd-->
     <string name="see_all_mdd_products">T_Voir les produits </string>

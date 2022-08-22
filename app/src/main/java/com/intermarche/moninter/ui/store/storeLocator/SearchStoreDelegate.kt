@@ -53,6 +53,8 @@ interface SearchStoreDelegate {
     fun reverseAddress(query: StoreLocatorQuery)
     fun updateFilter(filter: UiStoreQuickFilter)
     fun resetFilters()
+
+    fun userHasLocalStore(): StateFlow<Boolean>
 }
 
 class SearchStoreDelegateImpl(
@@ -69,8 +71,10 @@ class SearchStoreDelegateImpl(
     private val _currentFilters = MutableStateFlow<List<UiStoreQuickFilter>>(emptyList())
     private var lastSearchLatLon: LatLon? = null
     private var lastSearchResult: StoresResultListState? = null
+    private val _userHasLocalStore = MutableStateFlow(false)
 
     init {
+        hasLocalStore()
         handleNewUserQuery()
         handleStoreLocatorSearch()
     }
@@ -93,6 +97,8 @@ class SearchStoreDelegateImpl(
             }
         }.flowOn(backgroundDispatcher).launchIn(viewModelScope)
     }
+
+    override fun userHasLocalStore(): StateFlow<Boolean> = _userHasLocalStore
 
     override fun searchStores(position: LatLon, zipCode: String, city: String) {
         executeStoreSearch(
@@ -266,6 +272,12 @@ class SearchStoreDelegateImpl(
                     it.copy(state = Query.FilterState.ENABLED)
                 }.sortedByDescending { it.priority }
             }
+        }
+    }
+
+    private fun hasLocalStore() {
+        viewModelScope.launch(backgroundDispatcher) {
+            _userHasLocalStore.emit(changeStoreManager.hasLocalStore())
         }
     }
 

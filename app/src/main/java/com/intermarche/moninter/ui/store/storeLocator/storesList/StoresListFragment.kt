@@ -81,6 +81,7 @@ class StoresListFragment : BaseFragment() {
                         storeListSearchResultState = viewModel.storesListUIState,
                         currentSearchState = searchDelegate.currentUserSearch(),
                         currentFiltersState = searchDelegate.currentFilters(),
+                        userHasLocalStore = searchDelegate.userHasLocalStore(),
                         storesListActions = storesListActionListener,
                         onBackPressed = { navigateBackWithNavControllerOrCloseHostActivity() },
                         onSearchPressed = {

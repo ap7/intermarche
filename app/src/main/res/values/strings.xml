@@ -3049,7 +3049,8 @@ déjà associé à mon compte</string>
     <string name="store_locator_list_item_secondary_button_text">Plus d\'informations</string>
     <string name="store_locator_list_item_primary_button_text">Choisir ce magasin</string>
     <string name="store_locator_list_item_primary_button_text_private_store">Saisir le code d\'accès</string>
-    <string name="store_locator_flow_title">Changer de magasin</string>
+    <string name="store_locator_flow_title_when_store_present">Changer de magasin</string>
+    <string name="store_locator_flow_title">Choisir magasin</string>
     <string name="store_locator_list_item_gas_station">Station services</string>
     <string name="store_locator_list_item_gas_station_type">24/7</string>
 

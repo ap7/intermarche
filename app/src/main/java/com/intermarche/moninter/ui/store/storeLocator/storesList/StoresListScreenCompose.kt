@@ -69,6 +69,7 @@ fun StoresListScreenCompose(
     storeListSearchResultState: StateFlow<StoresListUiState>,
     currentSearchState: StateFlow<StoreLocatorSearch>,
     currentFiltersState: StateFlow<List<UiStoreQuickFilter>>,
+    userHasLocalStore: StateFlow<Boolean>,
     storesListActions: (StoresResultUiActions) -> Unit,
     onBackPressed: () -> Unit,
     onSearchPressed: () -> Unit,
@@ -84,6 +85,7 @@ fun StoresListScreenCompose(
     StoresResultScreenCompose(
         currentSearchState = currentSearchState,
         currentFiltersState = currentFiltersState,
+        userHasLocalStore = userHasLocalStore,
         onBackPressed = onBackPressed,
         onSearchPressed = onSearchPressed,
         onFilterSelected = onFilterSelected,

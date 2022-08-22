@@ -16,6 +16,7 @@ import timber.log.Timber
 
 interface ChangeStoreManager {
     fun saveStore(store: Store, storeType: StoreType, force: Boolean = false): Completable
+    fun hasLocalStore(): Boolean
 }
 
 class ChangeStoreManagerImp(
@@ -39,6 +40,8 @@ class ChangeStoreManagerImp(
             StoreType.LOYALTY -> saveUserLoyaltyStoreInteractor.execute(store)
         }
     }
+
+    override fun hasLocalStore() = storesManager.hasLocalStore()
 
     private fun saveStoreDriveObservable(store: Store): Completable {
         return saveUserDriveStoreInteractor.execute(store) {

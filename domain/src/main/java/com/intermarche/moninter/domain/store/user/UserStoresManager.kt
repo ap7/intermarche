@@ -256,6 +256,8 @@ class UserStoresManager(
         }
     }
 
+    fun hasLocalStore() = userLocalStoreRepository.hasLocalStore()
+
     private fun saveToLocalStorageIfNecessary(store: Store, forceLoad: Boolean = false): Boolean {
         val localStoreId = userLocalStoreRepository.getLocalStore()?.id
         if (localStoreId != store.id || forceLoad) {

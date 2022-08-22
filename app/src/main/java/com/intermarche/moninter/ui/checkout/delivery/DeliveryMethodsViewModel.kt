@@ -284,7 +284,9 @@ class DeliveryMethodsMainViewModel(
                     primaryActionLabelRes = R.string.payment_max_volume_cta,
                     primaryAction = { actionNavigate.pushEvent(DeliveryMethodsRedirections.BackToCart) }
                 )
-            } ?: if (deliveryMethod.daysList.isEmpty()) {
+            } ?: if (deliveryMethod.daysList.isEmpty() &&
+                deliveryMethod.serviceStatus != DeliveryMethod.ServiceStatus.IS_NOT_SERVED
+            ) {
                 EmptyStateModel(
                     titleRes = R.string.delivery_error_empty_title,
                     imageRef = imageRef

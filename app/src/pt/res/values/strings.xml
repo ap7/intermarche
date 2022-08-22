@@ -966,7 +966,7 @@
 
   <plurals name="benefit_bundle_discount_unit_left">
     <item quantity="one">T_OFFERT</item>
-    <item quantity="many">T_OFFERTS</item>
+    <item quantity="other">T_OFFERTS</item>
   </plurals>
 
   <string name="scan_loyalty_card_title">Digitalizar o meu cartão</string>

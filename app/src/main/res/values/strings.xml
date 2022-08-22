@@ -1795,7 +1795,7 @@ aux frais d’expédition de ce vendeur partenaire.</string>
 
     <plurals name="benefit_bundle_discount_unit_left">
         <item quantity="one">OFFERT</item>
-        <item quantity="many">OFFERTS</item>
+        <item quantity="other">OFFERTS</item>
     </plurals>
 
     <string name="currently_benefit_description">Offre valable jusqu’au %s.</string>

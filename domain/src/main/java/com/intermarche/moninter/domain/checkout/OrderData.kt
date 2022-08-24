@@ -25,13 +25,11 @@ data class OrderData(
 ) : Parcelable {
     val hasMkpCart: Boolean get() = orders?.any { it.seller.id != ITM_SELLER_ID } == true
 
-    val itmOrder: Order? get() = orders?.first { it.seller.id == ITM_SELLER_ID }
+    val itmOrder: Order? get() = orders?.firstOrNull { it.seller.id == ITM_SELLER_ID }
 
     val isPaymentOnline: Boolean
         get() = paymentOption.type == DeliveryMethod.PaymentOption.Type.ONLINE
 }
-
-fun OrderData.getItmOrder() = this.orders?.firstOrNull { it.seller.id == ITM_SELLER_ID }
 
 fun OrderData.isShippingMode(): Boolean {
     return orders?.any {

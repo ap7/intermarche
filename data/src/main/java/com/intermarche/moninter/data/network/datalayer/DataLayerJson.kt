@@ -51,6 +51,16 @@ data class DataLayerJson(
     val userIdSha256: String?,
     @SerializedName("user_last_order_date")
     val userLastOrderDate: String?,
+    @SerializedName("user_last_order_serv")
+    val userLastOrderService: String?,
+    @SerializedName("user_last_pymt_serv")
+    val userLastPaymentService: String?,
+    @SerializedName("user_fid_promo_level")
+    val userFidPromoLevel: String?,
+    @SerializedName("user_order_channels")
+    val userOrderChannels: String?,
+    @SerializedName("user_cmty_mem")
+    val userCommunities: String?,
     @SerializedName("order_rank")
     val userOrdersCountInMonth: Int?
 

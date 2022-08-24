@@ -35,6 +35,11 @@ fun DataLayerJson.toDomain(store: Store, account: Account?): DataLayer {
         userBirthdate = account?.birthDate,
         userFirstname = account?.firstName,
         userLastOrderDate = userLastOrderDate,
-        userOrdersCountInMonth = userOrdersCountInMonth
+        userOrdersCountInMonth = userOrdersCountInMonth,
+        userLastOrderService = userLastOrderService,
+        userLastPaymentService = userLastPaymentService,
+        userFidPromoLevel = userFidPromoLevel,
+        userOrderChannels = userOrderChannels,
+        userCommunities = userCommunities
     )
 }

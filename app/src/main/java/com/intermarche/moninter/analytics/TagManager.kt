@@ -937,8 +937,11 @@ class TagManager(
         return pageName?.toString() ?: appellant
     }
 
+    @OptIn(DelicateCoroutinesApi::class)
     override fun onUpdateUserProperties() {
-        fireBaseTagManager.sendUserPropriety(tagContext.userProperties)
+        GlobalScope.launch(Dispatchers.IO) {
+            fireBaseTagManager.sendUserPropriety(tagContext.userProperties)
+        }
     }
 
     @SuppressLint("CheckResult")

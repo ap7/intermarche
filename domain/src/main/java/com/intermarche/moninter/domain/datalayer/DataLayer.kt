@@ -32,4 +32,9 @@ data class DataLayer(
     val userOrdersCountInMonth: Int? = null,
     val userFirstname: String? = null,
     val userBirthdate: LocalDate? = null,
+    val userLastOrderService: String? = null,
+    val userLastPaymentService: String? = null,
+    val userFidPromoLevel: String? = null,
+    val userOrderChannels: String? = null,
+    val userCommunities: String? = null
 )

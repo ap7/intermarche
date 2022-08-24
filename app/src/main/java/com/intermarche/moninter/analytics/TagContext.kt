@@ -85,6 +85,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.ZONE_ID_UTC
 import com.intermarche.moninter.utils.countryLocale
+import com.intermarche.moninter.utils.nullIfEmpty
 import com.intermarche.moninter.utils.toDate
 import java.security.MessageDigest
 import java.util.Collections
@@ -466,6 +467,12 @@ class TagContext(
         userProperties[USER_CONTACTCHAN_OPT_KEY] = dataLayer.userContactChannelOptin
         userProperties[USER_SEG_RFM_KEY] = dataLayer.userSegRfm
         userProperties[USER_EMAIL_KEY] = dataLayer.userEmail?.toMD5()
+        userProperties[USER_LAST_ORDER_DATE] = dataLayer.userLastOrderDate
+        userProperties[USER_LAST_ORDER_SERVICE] = dataLayer.userLastOrderService
+        userProperties[USER_LAST_PAYMENT_SERVICE] = dataLayer.userLastPaymentService
+        userProperties[USER_FID_PROMO_LEVEL] = dataLayer.userFidPromoLevel.nullIfEmpty()
+        userProperties[USER_ORDER_CHANNELS_KEY] = dataLayer.userOrderChannels
+        userProperties[USER_CMTY_MEM] = dataLayer.userCommunities
         userProperties[USER_STORE_ID_ITM_KEY] = pdvId
         userProperties[USER_STORE_ECOMMERCE_STATUS_KEY] = dataLayer.storeEcommerceStatus
         userProperties[USER_ID_SHA256_KEY] = dataLayer.userIdSha256
@@ -477,7 +484,7 @@ class TagContext(
         screensVariables[key] = value
     }
 
-    fun onLoyaltyStoreSaved(store: Store) {
+    private fun onLoyaltyStoreSaved(store: Store) {
         userProperties[USER_FID_STORE_ID_ITM_KEY] = store.id
         updateUserPropertiesListener?.onUpdateUserProperties()
     }
@@ -487,7 +494,7 @@ class TagContext(
         updateUserPropertiesListener?.onUpdateUserProperties()
     }
 
-    fun onLoyaltyStoreRemoved() {
+    private fun onLoyaltyStoreRemoved() {
         userProperties.remove(USER_FID_STORE_ID_ITM_KEY)
         updateUserPropertiesListener?.onUpdateUserProperties()
     }
@@ -633,6 +640,11 @@ class TagContext(
         const val PAGE_FILTER_KEY = "page_filter"
         const val PAGE_SORT_KEY = "page_sort"
         const val USER_SES_OPTIN = "user_ses_optin"
+        const val USER_LAST_ORDER_DATE = "user_last_order_date"
+        const val USER_LAST_ORDER_SERVICE = "user_last_order_serv"
+        const val USER_LAST_PAYMENT_SERVICE = "user_last_pymt_serv"
+        const val USER_FID_PROMO_LEVEL = "user_fid_promo_level"
+        const val USER_CMTY_MEM = "user_cmty_mem"
         const val USER_CONSOMIEUX_OPTIN = "user_consomieux_optin"
         const val USER_QUEST_OPTIN = "user_questionnaire_optin"
         const val THEMATIQUE_NAME_KEY = "thematique_name"

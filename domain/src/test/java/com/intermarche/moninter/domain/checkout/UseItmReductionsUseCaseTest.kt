@@ -73,9 +73,9 @@ class UseItmReductionsUseCaseTest {
     }
 
     @Test
-    fun should_usable_reduction_amount_updates() {
+    fun should_maxVoucherAmount_updates() {
         // Given
-        val observable = useCase.usableReductionAmount.test()
+        val observable = useCase.maxVoucherAmount.test()
 
         // When
 //        useCase.setLoyaltyCashback(2.0)
@@ -87,7 +87,7 @@ class UseItmReductionsUseCaseTest {
         // Then
 
         observable.assertValueCount(1) // 3
-        observable.assertValueAt(0) { it == 19.0 }
+        observable.assertValue(19.0)
 //        observable.assertValueAt(1) { it == 17.0 }
 //        observable.assertValueAt(2) { it == 19.0 }
     }
@@ -125,9 +125,9 @@ class UseItmReductionsUseCaseTest {
         given(discount.discountAmount).willReturn(10.0)
 
         // When
-        val usableReductionAmount = useCase.usableReductionAmount.test()
+        val maxVoucherAmount = useCase.maxVoucherAmount.test()
         useCase.setDiscount(discount)
-        checkoutDataBehavior.onNext(Data.checkoutData.copy())
+        checkoutDataBehavior.onNext(Data.checkoutData.copy(usedDiscount = discount))
 
         // Then
         val arg: ArgumentCaptor<CheckoutData> = ArgumentCaptor.forClass(CheckoutData::class.java)
@@ -135,7 +135,7 @@ class UseItmReductionsUseCaseTest {
         verify(checkoutInfosRepository).updateData(capture(arg))
         assertEquals("test", arg.value.usedDiscount?.code)
 
-        usableReductionAmount.assertValueAt(1) { it == 9.0 }
+        maxVoucherAmount.assertValueAt(1) { it == 9.0 }
     }
 
     @Test
@@ -150,9 +150,9 @@ class UseItmReductionsUseCaseTest {
         given(discount.discountAmount).willReturn(10.0)
 
         // When
-        val usableReductionAmount = useCase.usableReductionAmount.test()
+        val maxVoucherAmount = useCase.maxVoucherAmount.test()
         useCase.setDiscount(discount)
-        checkoutDataBehavior.onNext(Data.checkoutData.copy())
+        checkoutDataBehavior.onNext(Data.checkoutData.copy(usedDiscount = discount))
 
         // Then
         val arg: ArgumentCaptor<CheckoutData> = ArgumentCaptor.forClass(CheckoutData::class.java)
@@ -160,7 +160,7 @@ class UseItmReductionsUseCaseTest {
         verify(checkoutInfosRepository).updateData(capture(arg))
         assertEquals("test", arg.value.usedDiscount?.code)
 
-        usableReductionAmount.assertValueAt(1) { it == 17.0 }
+        maxVoucherAmount.assertValueAt(1) { it == 17.0 }
     }
 
     @Test
@@ -171,11 +171,11 @@ class UseItmReductionsUseCaseTest {
         given(discount.isImmediate).willReturn(false)
 
         // When
-        val usableReductionAmount = useCase.usableReductionAmount.test()
+        val maxVoucherAmount = useCase.maxVoucherAmount.test()
         useCase.setDiscount(discount)
 
         // Then
-        usableReductionAmount.assertValue(19.0)
+        maxVoucherAmount.assertValue(19.0)
     }
 
     @Test(expected = UseItmReductionsUseCase.PaymentTotalMustBePositiveException::class)
@@ -372,6 +372,6 @@ class UseItmReductionsUseCaseTest {
         val balance = useCase.getAvailableBalance().test()
 
         // Then
-        balance.assertValue(9.00)
+        balance.assertValue(9.00 to 9.0)
     }
 }

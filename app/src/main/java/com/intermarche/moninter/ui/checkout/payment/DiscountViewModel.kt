@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.InvalidBenefitCodeException
 import com.intermarche.moninter.domain.discount.Type
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
@@ -105,9 +106,8 @@ class DiscountViewModel(
 
         when (throwable) {
             is InvalidBenefitCodeException -> benefitCodeError.set(throwable.message)
-            is UseItmReductionsUseCase.PaymentTotalMustBePositiveException -> benefitCodeError.set(
-                resources.getString(R.string.payment_total_error_must_be_positive)
-            )
+            is UseItmReductionsUseCase.PaymentTotalMustBePositiveException ->
+                benefitCodeError.set(resources.getString(R.string.payment_total_error_must_be_positive))
             else -> error.set(throwable.toCommonErrorStringRes())
         }
     }
@@ -123,6 +123,8 @@ class DiscountViewModel(
                 reductionsUseCase.setDiscount(it)
                 it
             }
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
             .subscribe(::onBenefitCodeValidated, ::onError)
     }
 

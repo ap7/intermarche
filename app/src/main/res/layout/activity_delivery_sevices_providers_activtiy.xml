@@ -12,16 +12,15 @@
             type="com.intermarche.moninter.ui.checkout.delivery.DeliveryServicesProvidersViewModel" />
     </data>
 	<androidx.coordinatorlayout.widget.CoordinatorLayout
+		android:id="@+id/service_provider_root_view"
 		android:layout_width="match_parent"
 		android:layout_height="match_parent"
 		>
 		<LinearLayout
-			android:id="@+id/service_provider_root_view"
 			android:layout_width="match_parent"
 			android:layout_height="match_parent"
 			android:layout_marginBottom="@dimen/checkout_footer_height"
-			android:orientation="vertical"
-			tools:context="com.intermarche.moninter.ui.checkout.delivery.DeliveryServicesProvidersActivity">
+			android:orientation="vertical">
 
 			<include android:id="@+id/toolbar" layout="@layout/toolbar" />
 

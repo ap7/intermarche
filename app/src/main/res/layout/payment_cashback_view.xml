@@ -27,7 +27,7 @@
             android:drawablePadding="@dimen/value_16dp"
             android:drawableStart="@drawable/ic_store_fidelity"
             android:enabled="@{model.isCashbackPossible}"
-            android:text="@{CashbackViewModel.getSwitchMessage(context, model.maxCashbackAmount)}"
+            android:text="@{CashbackViewModel.getSwitchMessage(context, model.cashbackBalance)}"
             android:onCheckedChanged="@{(view, isChecked) -> model.onActiveChanged(isChecked)}"
             tools:text="Utiliser mon solde fidélité\n17,00€ disponibles" />
 

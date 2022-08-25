@@ -15,6 +15,8 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.rxkotlin.toMaybe
+import kotlin.math.max
+import kotlin.math.min
 
 class UseItmReductionsUseCase(
     private val checkoutInfosRepository: CheckoutInfosRepository,
@@ -38,7 +40,7 @@ class UseItmReductionsUseCase(
         get() = checkoutInfosRepository.checkoutData.usedDiscount
             ?.computeImmediateAmount(itmCartPrice) ?: 0.0
 
-    val vouchersAmount: Double = checkoutInfosRepository.checkoutData.getVouchersAmount()
+    val vouchersAmount: Double get() = checkoutInfosRepository.checkoutData.getVouchersAmount()
 
     val cashbackAmount: Double get() = checkoutInfosRepository.checkoutData.usedLoyalty
 
@@ -54,12 +56,24 @@ class UseItmReductionsUseCase(
         }
     }
 
+    @Suppress("SwallowedException")
+    fun isValid(): Boolean {
+        return try {
+            validateAmounts()
+            true
+        } catch (e: PaymentTotalMustBePositiveException) {
+            false
+        }
+    }
+
     val enableItmReductions = itmCartPrice > MIN_ITM_AMOUNT
 
-    val usableReductionAmount: Observable<Double> = checkoutInfosRepository.checkoutDataObservable
-        .map {
-            itmCartPrice - (discountAmount + vouchersAmount + cashbackAmount) - MIN_ITM_AMOUNT
-        }.distinctUntilChanged()
+    val maxVoucherAmount: Observable<Double> = checkoutInfosRepository.checkoutDataObservable
+        .distinctUntilChanged { d1, d2 ->
+            d1.usedDiscount != d2.usedDiscount || d1.usedLoyalty != d2.usedLoyalty
+        }.map {
+            itmCartPrice - (discountAmount) - MIN_ITM_AMOUNT
+        }
 
     // *********************************************
     // Discount
@@ -147,10 +161,23 @@ class UseItmReductionsUseCase(
 
     fun getLoyaltyStoreName(): String? = userProfile.getLoyaltyStore()?.fullStoreName
 
-    fun getAvailableBalance(): Single<Double> {
+    fun getAvailableBalance(): Observable<Pair<Double, Double>> {
         return getLoyaltyCardInfo()
             .map { it.infos?.balance?.let { cents -> centsToPrice(cents) } ?: .0 }
-            .onErrorReturn { 0.0 }
+            .onErrorReturn { 0.0 }.flatMapObservable { cashbackBalance ->
+                checkoutInfosRepository.checkoutDataObservable
+                    .map {
+                        val maxCashbackAmount = min(
+                            cashbackBalance,
+                            max(
+                                0.0,
+                                itmCartPrice - (discountAmount + vouchersAmount) - MIN_ITM_AMOUNT
+                            )
+                        )
+
+                        cashbackBalance to maxCashbackAmount
+                    }.distinctUntilChanged()
+            }
     }
 
     @Throws(PaymentTotalMustBePositiveException::class)

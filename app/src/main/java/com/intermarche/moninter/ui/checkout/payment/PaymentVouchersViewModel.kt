@@ -42,9 +42,9 @@ class PaymentVouchersViewModel(
 
     fun onChecked(isChecked: Boolean) {
         try {
+            this.isChecked.set(isChecked)
             reductionsUseCase.setUseVouchers(availableAmount, isChecked)
             isMinimumWarningShown.set(false)
-            this.isChecked.set(isChecked)
         } catch (e: UseItmReductionsUseCase.PaymentTotalMustBePositiveException) {
             showMaxAmountReached()
         }
@@ -114,7 +114,7 @@ class PaymentVouchersViewModel(
     private val compositeDisposable = CompositeDisposable()
 
     init {
-        compositeDisposable += reductionsUseCase.usableReductionAmount.subscribe({
+        compositeDisposable += reductionsUseCase.maxVoucherAmount.subscribe({
             maxValue = it
             refreshUI()
         }, { Timber.e(it) })

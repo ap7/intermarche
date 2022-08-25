@@ -38,7 +38,7 @@ class PaymentVouchersViewModelTest {
         androidResources = AndroidResources(RuntimeEnvironment.application)
         reductionsUseCase = mock(UseItmReductionsUseCase::class.java)
 
-        given(reductionsUseCase.usableReductionAmount).willReturn(Observable.just(19.0))
+        given(reductionsUseCase.maxVoucherAmount).willReturn(Observable.just(19.0))
     }
 
     @Test

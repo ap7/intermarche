@@ -1,5 +1,7 @@
 package com.intermarche.moninter.data.analytics
 
+import android.content.SharedPreferences
+import com.intermarche.moninter.analytics.TagLooper
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
@@ -8,6 +10,7 @@ import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.Account.OptOuts
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -23,13 +26,16 @@ import org.threeten.bp.LocalDate
 
 class TagManagerTest {
 
-    private lateinit var tagManager: com.intermarche.moninter.analytics.TagManager
-    private lateinit var tagLooper: com.intermarche.moninter.analytics.TagLooper
+    private lateinit var tagManager: TagManager
+    private lateinit var tagLooper: TagLooper
+    private lateinit var sharedPref: SharedPreferences
 
     @Before
     fun setUp() {
         tagLooper = mock()
+        sharedPref = mock()
         ItmSchedulers.initForTests()
+        FeatureFlippingLocal.init(sharedPref)
         val onlinePreferences = mock<OnlinePreferences>()
         val userProfile = mock<UserProfile>()
         val partAccount = Account(
@@ -53,7 +59,7 @@ class TagManagerTest {
         )
         given(onlinePreferences.observeAccount()).willReturn(Observable.just(some(partAccount)))
         given(onlinePreferences.observeAccountId()).willReturn(Observable.just(some("test_account_id")))
-        tagManager = com.intermarche.moninter.analytics.TagManager(
+        tagManager = TagManager(
             tagLooper,
             mock(),
             mock(),

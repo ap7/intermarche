@@ -164,6 +164,7 @@ class PaymentViewModelTest {
         // Given
         given(validator.validateForm()).willReturn(true)
         viewModel.termsOfService.isTosChecked.value = true
+        given(itmReductionsUseCase.isValid()).willReturn(true)
         viewModel.paymentMethodViewModel.selectedPaymentType = ONLINE
 
         // When
@@ -212,6 +213,7 @@ class PaymentViewModelTest {
             // given a valid online payment page.
             given(validator.validateForm()).willReturn(true)
             viewModel.termsOfService.isTosChecked.value = true
+            given(itmReductionsUseCase.isValid()).willReturn(true)
             viewModel.paymentMethodViewModel.selectedPaymentType = ONLINE
             given(paymentMethodUseCase.isOnlinePayment).willReturn(true)
 
@@ -246,6 +248,7 @@ class PaymentViewModelTest {
 
             // given a valid online payment page.
             given(validator.validateForm()).willReturn(true)
+            given(itmReductionsUseCase.isValid()).willReturn(true)
             viewModel.termsOfService.isTosChecked.value = true
             viewModel.paymentMethodViewModel.selectedPaymentType = ONLINE
             given(paymentMethodUseCase.isOnlinePayment).willReturn(true)
@@ -283,6 +286,7 @@ class PaymentViewModelTest {
             // given a valid online payment page.
             given(validator.validateForm()).willReturn(true)
             viewModel.termsOfService.isTosChecked.value = true
+            given(itmReductionsUseCase.isValid()).willReturn(true)
             viewModel.paymentMethodViewModel.selectedPaymentType = ONLINE
             given(paymentMethodUseCase.isOnlinePayment).willReturn(true)
 

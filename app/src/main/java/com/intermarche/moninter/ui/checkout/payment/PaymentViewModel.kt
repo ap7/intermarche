@@ -244,19 +244,17 @@ class PaymentViewModel(
 
     fun isCashbackUsed(): Boolean = cashbackAmount > 0.0
 
-    // TODO : Check if we have proper feedback to user on why validation failed for the cases
-    //  cashback.isValid() == false
     fun validate(): Boolean {
         // Call these separately to display error labels.
         val isTosValid = termsOfService.validateTos()
         val isPaymentMethodValid = paymentMethodViewModel.validate()
         val isFormValid = formValidator.validateForm()
+        val isReductionValid = itmReductionsUseCase.isValid()
 
-        return isTosValid && isPaymentMethodValid && isFormValid &&
-            (cashback == null || cashback.isValid())
+        return isTosValid && isPaymentMethodValid && isFormValid && isReductionValid
     }
 
-    fun resetCashback() {
+    private fun resetCashback() {
         cashback?.reset()
     }
 

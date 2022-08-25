@@ -29,8 +29,8 @@ class ChooseDeliveryUseCase(
 
     fun getMethod(am: Store.AccessMode?) = data.getMethod(am)
 
-    fun resetAccessMode(accessMode: Store.AccessMode) {
-        data.chosenAccessMode = accessMode
+    fun resetSlot() {
+        data.chosenAccessMode = null
         data.chosenSlotId = null
         data.chosenDeliveryProviderId = null
         data.needBag = null

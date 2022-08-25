@@ -40,7 +40,6 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
 import org.threeten.bp.ZonedDateTime
@@ -137,7 +136,7 @@ class DeliveryMethodsMainViewModel(
 
     fun resetAccessMode(accessMode: Store.AccessMode) {
         this.accessMode = accessMode
-        chooseDeliveryUseCase.resetAccessMode(accessMode)
+        chooseDeliveryUseCase.resetSlot()
         ownBagsUseCase.applySavedUserChoice()
         deselectTimeSlot()
     }

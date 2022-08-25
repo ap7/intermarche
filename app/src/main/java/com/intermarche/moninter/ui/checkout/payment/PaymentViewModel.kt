@@ -249,7 +249,7 @@ class PaymentViewModel(
         val isTosValid = termsOfService.validateTos()
         val isPaymentMethodValid = paymentMethodViewModel.validate()
         val isFormValid = formValidator.validateForm()
-        val isReductionValid = itmReductionsUseCase.isValid()
+        val isReductionValid = !hasItmDeliveries || itmReductionsUseCase.isValid()
 
         return isTosValid && isPaymentMethodValid && isFormValid && isReductionValid
     }
@@ -474,7 +474,7 @@ class PaymentViewModel(
                 it.copy(
                     errorPaymentFallback = DialogUIState(
                         titleRes = null,
-                        messageResData = if (paymentOption.isExceptional) htmlRes(
+                        messageResData = if (exceptional) htmlRes(
                             R.string.payment_online_error_fallback_store_msg,
                             paymentOption.methods.joinToString(", ") { it.toLabel() }
                         ) else stringRes(R.string.payment_online_error_fallback_msg),
@@ -587,6 +587,7 @@ class PaymentViewModel(
         _state.update { s ->
             s.copy(
                 footerUiState = s.footerUiState.copy(
+                    isPaymentStep = true,
                     actionLabelRes = R.string.payment_cta,
                     onClick = ::order
                 )

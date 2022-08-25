@@ -80,6 +80,7 @@ fun CheckoutFooter(
     }
 }
 
+@Suppress("NestedBlockDepth")
 @Composable
 fun CheckoutFooter(
     state: CheckoutFooterUiState,
@@ -91,6 +92,7 @@ fun CheckoutFooter(
         columnScope.apply {
             CartFooterHead(
                 price = balance,
+                isPaymentStep = isPaymentStep,
                 actionLabel = actionLabelRes,
                 isLoading = isLoading,
                 enabled = enabled,
@@ -99,13 +101,15 @@ fun CheckoutFooter(
                 onToggleExpand = onToggleExpand
             )
             TotalCostRow(itemsCount = itemsCount, amount = total)
-            preparationCost?.let { PreparationCostRow(amount = it) }
-            shippingCost?.let { CartFooterRow(R.string.checkout_footer_shippingcost, it) }
+            preparationCost?.let { OfferableCostRow(R.string.checkout_footer_preparationcost, it) }
+            shippingCost?.let { OfferableCostRow(R.string.checkout_footer_shippingcost, it) }
             housingCost?.let { CartFooterRow(R.string.checkout_footer_hoosingcost, it) }
             volumeCost?.let { CartFooterRow(R.string.checkout_footer_volumecost, it) }
-            vouchers?.let { CartFooterRow(R.string.checkout_footer_voucher, it) }
-            discount?.let { CartFooterRow(R.string.checkout_footer_discount, it) }
-            cashback?.let { CartFooterRow(R.string.checkout_footer_cashback, it) }
+            if (isPaymentStep) {
+                vouchers?.let { CartFooterRow(R.string.checkout_footer_voucher, it) }
+                discount?.let { CartFooterRow(R.string.checkout_footer_discount, it) }
+                cashback?.let { CartFooterRow(R.string.checkout_footer_cashback, it) }
+            }
             savings?.let { CartFooterRow(R.string.checkout_footer_savings, it) }
 
             Row(
@@ -134,6 +138,7 @@ fun CheckoutFooter(
 @Composable
 internal fun CartFooterHead(
     price: Double,
+    isPaymentStep: Boolean,
     actionLabel: Int,
     isLoading: Boolean,
     isExpanded: Boolean,
@@ -167,7 +172,10 @@ internal fun CartFooterHead(
                 )
             }
             Column {
-                TextContentSB(labelRes = R.string.checkout_footer_subtotal)
+                TextContentSB(
+                    labelRes = if (isPaymentStep) R.string.checkout_footer_total_to_pay
+                    else R.string.checkout_footer_subtotal
+                )
                 Text(
                     PriceFormatter.itmPriceFormat(price = price),
                     fontFamily = opensansFont,
@@ -207,13 +215,12 @@ internal fun TotalCostRow(
 }
 
 @Composable
-internal fun PreparationCostRow(
+internal fun OfferableCostRow(
+    @StringRes labelRes: Int,
     amount: Double
 ) {
     CartFooterRow(
-        labelAnnotatedString = toAnnotatedString(
-            labelRes = R.string.checkout_footer_preparationcost
-        ),
+        labelAnnotatedString = toAnnotatedString(labelRes = labelRes),
         amount = if (amount == 0.0) stringResource(id = R.string.given_fee)
         else PriceFormatter.itmPriceFormat(price = amount),
         amountColor = if (amount == 0.0) ItmColors.green500 else ItmColors.grey900

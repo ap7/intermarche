@@ -11,6 +11,7 @@ data class DeliveryMethodsUiState(
 data class CheckoutFooterUiState(
     val balance: Double = 0.0,
 
+    val isPaymentStep: Boolean = false,
     val actionLabelRes: Int = R.string.common_continue,
     val isLoading: Boolean = false,
     val enabled: Boolean = true,

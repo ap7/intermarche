@@ -338,10 +338,12 @@ class CheckoutModule {
     @CheckoutScope
     fun provideTotalCommandUseCase(
         checkoutInfosRepository: CheckoutInfosRepository,
-        shoppingCart: ShoppingCart
+        shoppingCart: ShoppingCart,
+        userProfile: UserProfile
     ) = TotalCommandUseCase(
         checkoutInfosRepository = checkoutInfosRepository,
-        shoppingCart = shoppingCart
+        shoppingCart = shoppingCart,
+        userProfile = userProfile
     )
 
     @Provides

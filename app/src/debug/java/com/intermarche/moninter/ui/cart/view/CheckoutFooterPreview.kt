@@ -13,6 +13,7 @@ private fun CarFooterHeadPreview() {
     MonInterTheme {
         CartFooterHead(
             price = 23.35,
+            isPaymentStep = false,
             actionLabel = R.string.checkout_conflict_validation,
             isLoading = false,
             enabled = true,

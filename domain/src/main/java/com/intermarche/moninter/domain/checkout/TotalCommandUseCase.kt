@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.checkout
 
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.PaymentBenefit
@@ -18,7 +19,6 @@ data class TotalCommand(
     val total: Double = 0.0,
     val savings: Double? = null,
 
-    // TODO : required or not ?
     val preparationCost: Double? = null,
     val shippingCost: Double? = null,
     val housingCost: Double? = null,
@@ -31,7 +31,8 @@ data class TotalCommand(
 
 class TotalCommandUseCase(
     private val checkoutInfosRepository: CheckoutInfosRepository,
-    private val shoppingCart: ShoppingCart
+    private val shoppingCart: ShoppingCart,
+    private val userProfile: UserProfile
 ) {
     val totalCommand = checkoutInfosRepository.checkoutDataObservable.asFlow()
         .map(::computeTotalCommand)
@@ -112,15 +113,43 @@ class TotalCommandUseCase(
             savings = - savings,
 
             preparationCost = preparationCostItm,
-            shippingCost = (shippingCostMKP + shippingCostItm).nullIfEqualsZero(),
+            shippingCost = computeShippingCostVisibility(
+                shippingCostItm, shippingCostMKP, checkoutData
+            ),
             housingCost = housingCost.nullIfEqualsZero(),
             volumeCost = volumeCost.nullIfEqualsZero(),
 
-            cashback = cashback.nullIfEqualsZero(),
+            cashback = computeCashbackVisibility(cashback, checkoutData),
             discount = discount.nullIfEqualsZero(),
-
             vouchers = vouchers.nullIfEqualsZero()
         )
+    }
+
+    private fun computeShippingCostVisibility(
+        shippingCostItm: Double,
+        shippingCostMKP: Double,
+        checkoutData: CheckoutData
+    ): Double? {
+        return (shippingCostItm + shippingCostMKP).let {
+            if (it == 0.0 &&
+                checkoutData.pickedPackages.isEmpty() &&
+                checkoutData.chosenAccessMode != Store.AccessMode.SHIPPING
+            ) {
+                null
+            } else it
+        }
+    }
+
+    private fun computeCashbackVisibility(
+        cashback: Double,
+        checkoutData: CheckoutData
+    ): Double? {
+        return if (cashback == 0.0 &&
+            (
+                checkoutData.deliveries.itmDeliveryMethods == null ||
+                    userProfile.getAccount()?.isPro == true
+                )
+        ) null else cashback
     }
 
     @Deprecated("")

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.checkout
 
 import android.content.SharedPreferences
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.store.Store
@@ -27,6 +28,9 @@ class TotalCommandUseCaseTest {
     lateinit var shoppingCart: ShoppingCart
 
     @Mock
+    lateinit var userProfile: UserProfile
+
+    @Mock
     lateinit var sharedPreferences: SharedPreferences
 
     lateinit var useCase: TotalCommandUseCase
@@ -36,7 +40,7 @@ class TotalCommandUseCaseTest {
         ItmSchedulers.initForTests()
         FeatureFlippingLocal.init(sharedPreferences)
         given(checkoutInfosRepository.checkoutDataObservable).willReturn(Observable.just(Data.checkoutData))
-        useCase = TotalCommandUseCase(checkoutInfosRepository, shoppingCart)
+        useCase = TotalCommandUseCase(checkoutInfosRepository, shoppingCart, userProfile)
     }
 
     @Test

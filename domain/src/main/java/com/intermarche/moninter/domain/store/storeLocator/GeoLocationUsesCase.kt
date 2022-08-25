@@ -27,6 +27,24 @@ class GeoLocationUsesCase(
             it.resume(
                 runCatching {
                     placeSearch.decodeAddressByText(rawAddress)
+                        ?.let { resolvedAddress ->
+
+                            if (resolvedAddress.hasValidZipCodeAndCity()) {
+                                resolvedAddress
+                            } else {
+                                // fallback to try to complete missing zipCode
+                                resolvedAddress.latLon?.let { latLon ->
+                                    getAddressForLocation(latLon).getOrNull()
+                                        ?.takeIf { address -> address.hasValidZipCodeAndCity() }
+                                        ?.let { validAddress ->
+                                            resolvedAddress.copy(
+                                                city = validAddress.city,
+                                                zipCode = validAddress.zipCode
+                                            )
+                                        } ?: resolvedAddress
+                                } ?: resolvedAddress
+                            }
+                        }
                 }
             )
         }

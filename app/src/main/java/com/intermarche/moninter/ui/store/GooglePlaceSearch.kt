@@ -32,8 +32,12 @@ class GooglePlaceSearch(
     override fun geocode(locationName: String, bounds: LatLonBounds): PlaceSearch.Address? {
         return geocoder
             .getFromLocationName(
-                locationName, 1, bounds.southWest.latitude, bounds.southWest.longitude,
-                bounds.northEast.latitude, bounds.northEast.longitude
+                locationName,
+                1,
+                bounds.southWest.latitude,
+                bounds.southWest.longitude,
+                bounds.northEast.latitude,
+                bounds.northEast.longitude
             )
             .firstOrNull()?.toAddress()
     }
@@ -60,7 +64,9 @@ class GooglePlaceSearch(
 
     override fun reverseAddressForLocation(latLong: LatLon): PlaceSearch.Address? {
         return geocoder.getFromLocation(
-            latLong.latitude, latLong.longitude, 1
+            latLong.latitude,
+            latLong.longitude,
+            1
         ).firstOrNull()?.toAddress()
     }
 
@@ -93,12 +99,12 @@ class GooglePlaceSearch(
     }
 
     override fun getCityBounds(city: String): LatLonBounds? {
-
         return geocoder.getFromLocationName(city, 1)
             .map {
                 Log.e("bounds", it.toString())
                 toBounds(
-                    LatLng(it.latitude, it.longitude), radiusInMeters = 5000.0
+                    LatLng(it.latitude, it.longitude),
+                    radiusInMeters = 5000.0
                 )
             }.first()
     }

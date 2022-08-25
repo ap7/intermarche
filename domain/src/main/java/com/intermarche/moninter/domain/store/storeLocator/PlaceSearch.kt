@@ -32,7 +32,9 @@ interface PlaceSearch {
         val zipCode: String? = null,
         val city: String? = null,
         val latLon: LatLon?
-    )
+    ) {
+        fun hasValidZipCodeAndCity(): Boolean = !(zipCode.isNullOrBlank() || city.isNullOrBlank())
+    }
 
     fun geocode(locationName: String, bounds: LatLonBounds): Address?
     fun decodeAddressByText(text: String): Address?

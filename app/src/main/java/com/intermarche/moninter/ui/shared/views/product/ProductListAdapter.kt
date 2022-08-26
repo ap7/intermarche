@@ -59,7 +59,9 @@ class ProductListAdapter(
         PRODUCT, LUCKY_CART, ALCOHOL_BANNER, DIPTYQUEV1, DISPLAY, LOADER, ERROR, DIPTYQUEV2
     }
 
-    private var models: ArrayList<ItemListModels> = ArrayList()
+    private var displayedModels: List<ItemListModels> = emptyList()
+    private var toDisplayModels: List<ItemListModels> = emptyList()
+
     private val countDownTimers = ArrayList<CountDownTimer>()
 
     // Banner position, unreachable by default.
@@ -78,10 +80,13 @@ class ProductListAdapter(
         bannerPosition = position - 1
         bannerRepeatAfterPosition = repeatAfter
         luckyCartBanner = banner
-        updateData(models.filterIsInstance<CellProductModel>(), containsAlcohol)
+        updateData(toDisplayModels.filterIsInstance<CellProductModel>(), containsAlcohol)
     }
 
-    private fun setupLuckyCartBanners(map: MutableMap<Int, ItemListModels>) {
+    private fun setupLuckyCartBanners(
+        models: List<ItemListModels>,
+        map: MutableMap<Int, ItemListModels>
+    ) {
         if (models.none { it is LuckyCartBannerModel }) {
             val luckyCartPositions =
                 getLuckyCartPositions(models.size, bannerPosition, bannerRepeatAfterPosition)
@@ -118,12 +123,12 @@ class ProductListAdapter(
 
     fun setDiptyque(diptyqueViewModel: DiptyqueViewModel?) {
         this.diptyqueViewModel = diptyqueViewModel
-        updateData(models.filterIsInstance<CellProductModel>(), containsAlcohol)
+        updateData(toDisplayModels.filterIsInstance<CellProductModel>(), containsAlcohol)
     }
 
     fun setDisplay(displayFormat: DisplayFormat?) {
         this.displayFormat = displayFormat
-        updateData(models.filterIsInstance<CellProductModel>(), containsAlcohol)
+        updateData(toDisplayModels.filterIsInstance<CellProductModel>(), containsAlcohol)
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
@@ -165,10 +170,10 @@ class ProductListAdapter(
         }
     }
 
-    fun getItems() = models.toList()
+    fun getItems() = displayedModels.toList()
 
     override fun getItemCount(): Int {
-        return models.size
+        return displayedModels.size
     }
 
     @Suppress("LongMethod")
@@ -256,7 +261,7 @@ class ProductListAdapter(
     }
 
     private fun getItem(position: Int): ItemListModels {
-        return models[position]
+        return displayedModels[position]
     }
 
     fun updateData(
@@ -264,8 +269,7 @@ class ProductListAdapter(
         containsAlcohol: Boolean = false,
         forceUpdate: Boolean = false
     ) {
-        val oldModels = this.models.toList()
-        this.models = models.toJavaArrayList()
+        val updatedModels: ArrayList<ItemListModels> = models.toJavaArrayList()
         this.containsAlcohol = containsAlcohol
 
 // order is important
@@ -285,32 +289,34 @@ class ProductListAdapter(
         }
 
         luckyCartBanner?.let {
-            setupLuckyCartBanners(dynamicPositionItems)
+            setupLuckyCartBanners(updatedModels, dynamicPositionItems)
         }
 
         if (containsAlcohol) {
-            dynamicPositionItems[getAlcoholBannerPositions(this.models.size) - 1] =
+            dynamicPositionItems[getAlcoholBannerPositions(updatedModels.size) - 1] =
                 AlcoholBannerModel
         }
 
         dynamicPositionItems.keys.sorted().forEach {
             val itemListModel = dynamicPositionItems[it]
             if (models.size > it + 1 && itemListModel != null) {
-                this.models.add(it, itemListModel)
+                updatedModels.add(it, itemListModel)
             }
         }
 
+        toDisplayModels = updatedModels
         if (forceUpdate) {
             notifyDataSetChanged()
         } else {
             DiffUtil.calculateDiff(
                 DiffUtilCallBack(
-                    newItems = this.models.toList(),
-                    oldItems = oldModels
+                    newItems = toDisplayModels,
+                    oldItems = displayedModels
                 )
             )
                 .dispatchUpdatesTo(this)
         }
+        displayedModels = toDisplayModels
     }
 
     fun getAlcoholBannerPositions(size: Int): Int {
@@ -330,36 +336,41 @@ class ProductListAdapter(
     }
 
     fun setLoader(loading: Boolean, recyclerView: RecyclerView) {
-        val oldModels = this.models.toList()
+        val models = toDisplayModels.toMutableList()
         models.removeAll { it is LoaderListItem }
         if (loading) {
             models.add(LoaderListItem)
         }
+
+        toDisplayModels = models
         recyclerView.post {
             DiffUtil.calculateDiff(
                 DiffUtilCallBack(
-                    newItems = this.models.toList(),
-                    oldItems = oldModels
+                    newItems = toDisplayModels,
+                    oldItems = displayedModels
                 )
             )
                 .dispatchUpdatesTo(this)
+            displayedModels = toDisplayModels
         }
     }
 
     fun setError(error: String?, recyclerView: RecyclerView) {
-        val oldModels = this.models.toList()
+        val models = toDisplayModels.toMutableList()
         models.removeAll { it is ErrorListItem }
         if (error != null) {
             models.add(ErrorListItem(errorString = error))
         }
+        toDisplayModels = models
         recyclerView.post {
             DiffUtil.calculateDiff(
                 DiffUtilCallBack(
-                    newItems = this.models.toList(),
-                    oldItems = oldModels
+                    newItems = toDisplayModels,
+                    oldItems = displayedModels
                 )
             )
                 .dispatchUpdatesTo(this)
+            displayedModels = toDisplayModels
         }
     }
 

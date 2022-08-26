@@ -1,6 +1,10 @@
 package com.intermarche.moninter.ui.shared.views.product
 
+import android.app.Activity
 import android.os.Build
+import android.os.Looper
+import android.view.ViewGroup
+import androidx.recyclerview.widget.RecyclerView
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.utils.mock
@@ -8,19 +12,33 @@ import junit.framework.TestCase
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows
+import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.LooperMode
 
 @RunWith(RobolectricTestRunner::class)
+@LooperMode(LooperMode.Mode.PAUSED)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class ProductListAdapterTest : TestCase() {
 
     lateinit var productListAdapter: ProductListAdapter
+    private lateinit var activityController: ActivityController<Activity>
+    private lateinit var activity: Activity
+    private lateinit var recyclerView: RecyclerView
 
     @Before
     fun setup() {
         productListAdapter =
             ProductListAdapter(mock(), mock(), false, false, mock(), mock(), false, mock())
+
+        activityController = Robolectric.buildActivity(Activity::class.java)
+        activity = activityController.get()
+        recyclerView = RecyclerView(activity)
+        activity.findViewById<ViewGroup>(android.R.id.content)?.addView(recyclerView)
+        activityController.setup()
     }
 
     @Test
@@ -40,7 +58,6 @@ class ProductListAdapterTest : TestCase() {
 
     @Test
     fun testLuckyCartInputInList() {
-
         val bannerStartPosition = 2
         val bannerRepeatCycle = 10
 
@@ -95,8 +112,9 @@ class ProductListAdapterTest : TestCase() {
 
     @Test
     fun should_get_only_one_error() {
-        productListAdapter.setError(error = "test", mock())
-        productListAdapter.setError(error = "test2", mock())
+        productListAdapter.setError(error = "test", recyclerView)
+        productListAdapter.setError(error = "test2", recyclerView)
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
         Truth.assertThat(productListAdapter.getItems()).isEqualTo(
             listOf(
                 ErrorListItem("test2")
@@ -106,16 +124,18 @@ class ProductListAdapterTest : TestCase() {
 
     @Test
     fun sould_get_no_error() {
-        productListAdapter.setError(error = "test", mock())
-        productListAdapter.setError(error = null, mock())
+        productListAdapter.setError(error = "test", recyclerView)
+        productListAdapter.setError(error = null, recyclerView)
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
         Truth.assertThat(productListAdapter.getItems()).isEmpty()
     }
 
     @Test
     fun should_get_only_one_Loader() {
-        productListAdapter.setLoader(loading = true, mock())
-        productListAdapter.setLoader(loading = true, mock())
-        productListAdapter.setLoader(loading = true, mock())
+        productListAdapter.setLoader(loading = true, recyclerView)
+        productListAdapter.setLoader(loading = true, recyclerView)
+        productListAdapter.setLoader(loading = true, recyclerView)
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
         Truth.assertThat(productListAdapter.getItems()).isEqualTo(
             listOf(
                 LoaderListItem
@@ -125,8 +145,9 @@ class ProductListAdapterTest : TestCase() {
 
     @Test
     fun sould_get_no_Loader() {
-        productListAdapter.setLoader(loading = true, mock())
-        productListAdapter.setLoader(loading = false, mock())
+        productListAdapter.setLoader(loading = true, recyclerView)
+        productListAdapter.setLoader(loading = false, recyclerView)
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
         Truth.assertThat(productListAdapter.getItems()).isEmpty()
     }
 }

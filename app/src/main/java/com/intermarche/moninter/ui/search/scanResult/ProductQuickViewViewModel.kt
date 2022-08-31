@@ -18,6 +18,7 @@ import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.scan.QuickViewUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.product.ProductInfoUnavailableType
@@ -29,8 +30,10 @@ import com.intermarche.moninter.ui.shared.logic.observeEcommerceAvailable
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
+import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.countryLocale
-import io.reactivex.android.schedulers.AndroidSchedulers
+import com.intermarche.moninter.utils.empty
+import com.intermarche.moninter.utils.safeGet
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.coroutines.Dispatchers
@@ -138,12 +141,21 @@ open class ProductQuickViewViewModel(
 
     init {
         compositeSubscription += shoppingCart.observeItems(ALL)
-            .observeOn(AndroidSchedulers.mainThread())
-            .subscribe({
+            .map {
+                shoppingCart[productDetails.product.getIdProduct()]?.let {
+                    Optional(it)
+                } ?: kotlin.run {
+                    empty()
+                }
+            }
+            .distinctUntilChanged()
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({ shoppingCartItemOptional ->
                 productDetails.product.let {
                     val viewHolder = ProductItemViewModel(
                         it.toCellModel(
-                            shoppingCart[it.getIdProduct()],
+                            shoppingCartItemOptional.safeGet(),
                             countryLocale,
                             resources
                         ),
@@ -163,14 +175,17 @@ open class ProductQuickViewViewModel(
                     }
                 }
             }, {
+                Timber.e(it.toString())
             })
 
-        compositeSubscription += observeEcommerceAvailable(storesManager).subscribe({ isEcommerce ->
-            ecommerce = isEcommerce
-            productQuickView.get()?.updateShoppingListAvailability(ecommerce)
-        }, {
-            Timber.e(it)
-        })
+        compositeSubscription += observeEcommerceAvailable(storesManager)
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread()).subscribe({ isEcommerce ->
+                ecommerce = isEcommerce
+                productQuickView.get()?.updateShoppingListAvailability(ecommerce)
+            }, {
+                Timber.e(it)
+            })
     }
 
     override fun onCleared() {

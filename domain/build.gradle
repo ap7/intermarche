@@ -24,7 +24,7 @@ android {
 
     buildTypes {
         auto { initWith(buildTypes.debug) }
-        rc { initWith(buildTypes.debug) }
+        rc { initWith(buildTypes.release) }
         ct { initWith(buildTypes.debug) }
         release {
             minifyEnabled false

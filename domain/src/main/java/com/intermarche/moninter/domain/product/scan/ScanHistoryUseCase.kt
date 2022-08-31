@@ -24,7 +24,7 @@ class ScanHistoryUseCase(
             }
     }
 
-    fun storeEan(ean: String) {
+    suspend fun storeEan(ean: String) {
         scanRepository.saveNewEans(ean)
     }
 

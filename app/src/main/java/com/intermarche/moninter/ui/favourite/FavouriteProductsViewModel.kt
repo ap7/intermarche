@@ -773,7 +773,7 @@ class FavouriteProductsViewModel(
 
     fun addAllProductsToCart(products: List<Product>) {
         GlobalScope.launch(backgroundDispatcher) {
-            quantityUpdateUseCase.addAllToCart(products.map { it to it.quantityIncrement })
+            quantityUpdateUseCase.addAllToCart(products.map { it to 1 })
             products.forEach {
                 val itemQuantity =
                     shoppingCart.getShoppingCartItemQuantity(productId = it.getIdProduct()) ?: 0

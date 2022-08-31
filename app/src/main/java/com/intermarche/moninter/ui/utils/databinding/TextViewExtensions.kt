@@ -134,9 +134,10 @@ fun drawableRes(
     drawableBottomHeightDp: Int?
 ) {
     try {
-        val drawables = listOf(start, top, end, bottom).map {
-            if (it != null)
-                AppCompatResources.getDrawable(view.context, it) else null
+        val drawables = listOf(start, top, end, bottom).map { drawble ->
+            drawble?.let {
+                if (it == 0) null else AppCompatResources.getDrawable(view.context, it)
+            }
         }
         drawable(
             view, drawables[0], drawables[1], drawables[2], drawables[3], color, colorRes,

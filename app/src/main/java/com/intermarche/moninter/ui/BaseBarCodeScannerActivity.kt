@@ -20,10 +20,10 @@ import androidx.camera.view.PreviewView
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.widget.ImageViewCompat
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
-import androidx.lifecycle.lifecycleScope
 import com.google.common.util.concurrent.ListenableFuture
 import com.google.mlkit.vision.barcode.BarcodeScanner
 import com.google.mlkit.vision.common.InputImage
@@ -47,9 +47,6 @@ import io.reactivex.subjects.PublishSubject
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import javax.inject.Inject
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import timber.log.Timber
 
 abstract class BaseBarCodeScannerActivity(
@@ -60,6 +57,8 @@ abstract class BaseBarCodeScannerActivity(
         const val EXTRA_BARCODE = "EXTRA_BARCODE"
         private const val CAMERA_PERMISSION_REQUEST_CODE = 1
     }
+
+    var imageAnalysis: ImageAnalysis? = null
 
     @Inject
     lateinit var scanner: BarcodeScanner
@@ -73,8 +72,7 @@ abstract class BaseBarCodeScannerActivity(
     private val cornerTopRight by bindView<ImageView>(R.id.scan_corner_top_right)
     private val cornerBottomRight by bindView<ImageView>(R.id.scan_corner_bottom_right)
     private val cornerBottomLeft by bindView<ImageView>(R.id.scan_corner_bottom_left)
-
-    val cameraExecutor: ExecutorService by lazy {
+    private val cameraExecutor: ExecutorService by lazy {
         Executors.newSingleThreadExecutor()
     }
     private lateinit var cameraProviderFuture: ListenableFuture<ProcessCameraProvider>
@@ -137,14 +135,14 @@ abstract class BaseBarCodeScannerActivity(
         preview.setSurfaceProvider(previewView.surfaceProvider)
 
         // setting up the analysis use case
-        val imageAnalysis = ImageAnalysis.Builder().setBackgroundExecutor(cameraExecutor)
+        imageAnalysis = ImageAnalysis.Builder().setBackgroundExecutor(cameraExecutor)
             // enable the following line if RGBA output is needed.
             // .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_RGBA_8888)
             // .setTargetResolution(Size(1280, 720))
             .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
             .build()
         // define the actual functionality of our analysis use case
-        imageAnalysis.setAnalyzer(cameraExecutor) { imageProxy ->
+        imageAnalysis?.setAnalyzer(cameraExecutor) { imageProxy ->
             processImageProxy(scanner, imageProxy)
         }
         // Must unbind the use-cases before rebinding them
@@ -173,38 +171,36 @@ abstract class BaseBarCodeScannerActivity(
                     image,
                     imageProxy.imageInfo.rotationDegrees
                 )
-
-            scanner.process(inputImage)
-                .addOnSuccessListener { barcodeList ->
-                    lifecycleScope.launch {
-                        withContext(Dispatchers.IO) {
-                            val barcode = barcodeList.getOrNull(0)
-                            barcode?.rawValue?.let { value ->
-                                if (lastBarCode != value) {
-                                    notifyDetection()
-                                    barCodeviewModel.barcodeEmitter.onNext(value)
-                                    lastBarCode = value
-                                }
+            if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                scanner.process(inputImage)
+                    .addOnSuccessListener(cameraExecutor) { barcodeList ->
+                        val barcode = barcodeList.getOrNull(0)
+                        barcode?.rawValue?.let { value ->
+                            if (lastBarCode != value) {
+                                notifyDetection()
+                                barCodeviewModel.barcodeEmitter.onNext(value)
+                                lastBarCode = value
                             }
                         }
+                        // `rawValue` is the decoded value of the barcode
                     }
-
-                    // `rawValue` is the decoded value of the barcode
-                }
-                .addOnFailureListener {
-                    // This failure will happen if the barcode scanning model
-                    // fails to download from Google Play Services
-
-                    val errorMessage = it.message.orEmpty()
-                    Timber.e("Error = $errorMessage")
-                }.addOnCompleteListener {
-                    // When the image is from CameraX analysis use case, must
-                    // call image.close() on received images when finished
-                    // using them. Otherwise, new images may not be received
-                    // or the camera may stall.
-                    image.close()
-                    imageProxy.close()
-                }
+                    .addOnFailureListener(cameraExecutor) {
+                        // This failure will happen if the barcode scanning model
+                        // fails to download from Google Play Services
+                        val errorMessage = it.message.orEmpty()
+                        Timber.e("Error = $errorMessage")
+                    }.addOnCompleteListener(cameraExecutor) {
+                        // When the image is from CameraX analysis use case, must
+                        // call image.close() on received images when finished
+                        // using them. Otherwise, new images may not be received
+                        // or the camera may stall.
+                        image.close()
+                        imageProxy.close()
+                        if (isDestroyed) {
+                            cameraExecutor.shutdown()
+                        }
+                    }
+            }
         }
     }
 
@@ -237,9 +233,17 @@ abstract class BaseBarCodeScannerActivity(
         ImageViewCompat.setImageTintList(cornerTopRight, color)
     }
 
+    override fun onPause() {
+        super.onPause()
+        imageAnalysis?.clearAnalyzer()
+    }
+
     override fun onResume() {
         super.onResume()
         updateCornersColor(CornerStatus.RED)
+        imageAnalysis?.setAnalyzer(cameraExecutor) {
+            processImageProxy(scanner, it)
+        }
     }
 
     @SuppressLint("MissingPermission")
@@ -342,7 +346,7 @@ class BarCodeViewModeSearch(
             .subscribeOn(ItmSchedulers.io())
     }
 
-    fun storeEan(ean: String) {
+    suspend fun storeEan(ean: String) {
         scanHistoryUseCase.storeEan(ean)
     }
 }

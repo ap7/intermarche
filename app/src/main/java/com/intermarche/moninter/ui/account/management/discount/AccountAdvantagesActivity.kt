@@ -281,7 +281,9 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
             if (FeatureFlippingConfig.isCommunautePetitsBudgetsEnabled()) {
                 activity.goTo(CommunityBudgetActivity.createIntent(activity))
             } else {
-                Uri.parse(activity.getString(R.string.loyalty_low_budget_url))
+                activity.openCustomTab(
+                    Uri.parse(activity.getString(R.string.loyalty_low_budget_url))
+                )
             }
         }
 

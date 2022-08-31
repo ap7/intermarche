@@ -1,7 +1,7 @@
 {
   "features": [
     {
-      "id": "address_rectification",
+      "id": "tech_address_rectification",
       "name": "DQE",
       "description": "",
       "isEnabled": false

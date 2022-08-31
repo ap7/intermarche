@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.viewModels
 import androidx.databinding.library.baseAdapters.BR
+import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.intermarche.moninter.R
@@ -41,6 +42,7 @@ import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 
 class SearchBarCodeScannerActivity :
     BaseBarCodeScannerActivity(R.layout.scan_barcode_activity),
@@ -176,7 +178,9 @@ class SearchBarCodeScannerActivity :
             val productDetails = it.second.value
             if (productDetails != null) {
                 lastEanScanned = ""
-                barCodeviewModel.storeEan(it.first)
+                lifecycleScope.launch {
+                    barCodeviewModel.storeEan(it.first)
+                }
                 showScanResult(ProductQuickViewFragment.newInstance(productDetails, true))
             } else {
                 val throwable = it.third

@@ -7,19 +7,25 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.scan.ScanHistoryRepository
 import io.reactivex.Single
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 class ScanHistoryRepositoryImp(
     private val scanHistoryDao: ScanHistoryDao,
     val api: ProductSearchApi,
-    val scoreLevelsRepository: ScoreLevelsRepository
+    val scoreLevelsRepository: ScoreLevelsRepository,
+    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ScanHistoryRepository {
 
     override fun getScannedEan(): Single<List<String>> {
         return Single.just(scanHistoryDao.getLastEansScanned())
     }
 
-    override fun saveNewEans(ean: String) {
-        scanHistoryDao.saveEan(ean)
+    override suspend fun saveNewEans(ean: String) {
+        withContext(backgroundDispatcher) {
+            scanHistoryDao.saveEan(ean)
+        }
     }
 
     override fun resetEans() {

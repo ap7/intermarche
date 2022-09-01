@@ -691,6 +691,9 @@
     <string name="custom_offers_holidays_empty_title">Vos offres personnalisées sont en vacances !</string>
     <string name="custom_offers_holidays_empty_message">Retrouvez-les prochainement dans un nouveau format. En attendant, allez faire un tour du côté de nos promotions.</string>
     <string name="custom_offers_holidays_empty_message_cta">Voir les promotions</string>
+    <string name="custom_offers_optout_empty_title">Les offres personnalisées ne sont pas activées.</string>
+    <string name="custom_offers_optout_empty_message">Autorisez au préalable la navigation digitale personnalisée dans votre compte pour accéder aux offres personnalisées comme il vous plaît.</string>
+    <string name="custom_offers_optout_empty_message_cta">Modifier mes préférences</string>
     <string name="custom_offers_empty_cta_message">Voir nos autres promotions</string>
     <string name="custom_offers_fav_empty_title">Vous n\’avez pas encore trouvé votre bonheur ?</string>
     <string name="custom_offers_fav_empty_message">Ajoutez une offre à vos coups de coeur pour la retrouver en un clin d\'oeil.</string>

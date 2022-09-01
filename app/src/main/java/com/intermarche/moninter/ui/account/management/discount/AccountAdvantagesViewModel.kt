@@ -379,7 +379,6 @@ sealed class AdvantageTileTypeUI {
     class Vouchers(var data: VouchersTileUIData? = null) : AdvantageTileTypeUI()
     class DiscountCode(var data: VouchersTileUIData? = null) : AdvantageTileTypeUI()
     class CustomOffers(var data: CustomOffersInfosUIData? = null) : AdvantageTileTypeUI()
-    class CustomOffersPlaceholder(var data: CustomOffersInfosUIData? = null) : AdvantageTileTypeUI()
 }
 
 data class AdvantageTiles(

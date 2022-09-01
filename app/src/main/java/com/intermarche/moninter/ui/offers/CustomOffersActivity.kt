@@ -14,6 +14,7 @@ import com.intermarche.moninter.databinding.GenericActivityNocartComposeBinding
 import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.goTo
@@ -61,6 +62,9 @@ class CustomOffersActivity :
             CustomOffersAction.RetryFavOffers, CustomOffersAction.RetryOffers -> {
                 viewModel.initOffersData()
             }
+            CustomOffersAction.ChangedPrefs -> {
+                goTo(intentFor<NotificationsActivity>())
+            }
         }
     }
 
@@ -98,6 +102,7 @@ class CustomOffersActivity :
 
     override fun onResume() {
         super.onResume()
+        viewModel.initOffersData()
         viewModel.lastScreenView?.let {
             tagManager.tagScreenView(it)
         }
@@ -113,6 +118,7 @@ sealed class CustomOffersAction {
     class ClickOffer(val offer: CustomOfferUIData) : CustomOffersAction()
     class ClickFavorite(val offer: CustomOfferUIData) : CustomOffersAction()
     object SeePromotions : CustomOffersAction()
+    object ChangedPrefs : CustomOffersAction()
     object SeenLastOffer : CustomOffersAction()
     object SeenLastFavOffer : CustomOffersAction()
     object RetryOffers : CustomOffersAction()

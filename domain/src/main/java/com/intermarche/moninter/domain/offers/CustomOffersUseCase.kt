@@ -34,6 +34,10 @@ class CustomOffersUseCase(
         return userProfile.getAuthProfile()?.accountId
     }
 
+    fun hasNavigationOptout(): Boolean {
+        return !(userProfile.getAccount()?.optOuts?.navigation ?: true)
+    }
+
     suspend fun isOnlineStore(): Boolean = storesManager.getStoreOrError().map {
         it.eCommerceIsAvailable()
     }.onErrorReturnItem(false).await()

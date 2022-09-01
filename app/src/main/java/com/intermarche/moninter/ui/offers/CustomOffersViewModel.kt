@@ -82,10 +82,6 @@ class CustomOffersViewModel(
     var userId: String = ""
     var cardId: String = ""
 
-    init {
-        initOffersData()
-    }
-
     fun initOffersData() {
         viewModelScope.launch(backgroundDispatcher) {
             runSuspendCatching {
@@ -111,7 +107,8 @@ class CustomOffersViewModel(
                 _customOffers.value = CustomOffersUIData(
                     onlineStore,
                     response.offersTotalNumber.toInt(),
-                    convertOfferResponseToListOffers(response)
+                    convertOfferResponseToListOffers(response),
+                    useCase.hasNavigationOptout()
                 ).toState()
             } ?: kotlin.run {
                 trackingScreen.postValue(CustomOffersTracking.Error)
@@ -295,7 +292,8 @@ class CustomOffersViewModel(
 data class CustomOffersUIData(
     val onlineStore: Boolean = false,
     val maxNbOffers: Int = 0,
-    val listOffers: List<CustomOfferUIData> = emptyList()
+    val listOffers: List<CustomOfferUIData> = emptyList(),
+    val optout: Boolean = false
 )
 
 @Parcelize

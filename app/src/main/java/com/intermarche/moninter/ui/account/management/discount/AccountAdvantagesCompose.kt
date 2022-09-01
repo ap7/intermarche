@@ -44,17 +44,33 @@ import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
+import com.intermarche.moninter.ui.offers.CustomOffersUIData
 
 @Composable
-fun AccountAdvantagesPlaceholderActivityCompose(listenerCta: () -> Unit) {
-    EmptyState(
-        titleRes = R.string.custom_offers_holidays_empty_title,
-        descRes = R.string.custom_offers_holidays_empty_message,
-        imageRef = R.drawable.img_loyalty,
-        primaryActionLabelRes = R.string.custom_offers_holidays_empty_message_cta,
-        primaryAction = { listenerCta.invoke() },
-        modifier = Modifier.fillMaxSize()
-    )
+fun AccountAdvantagesPlaceholderActivityCompose(
+    data: CustomOffersUIData,
+    listenerPrefs: () -> Unit,
+    listenerPromos: () -> Unit
+) {
+    if (data.optout) {
+        EmptyState(
+            titleRes = R.string.custom_offers_optout_empty_title,
+            descRes = R.string.custom_offers_optout_empty_message,
+            imageRef = R.drawable.img_loyalty,
+            primaryActionLabelRes = R.string.custom_offers_optout_empty_message_cta,
+            primaryAction = { listenerPrefs.invoke() },
+            modifier = Modifier.fillMaxSize()
+        )
+    } else {
+        EmptyState(
+            titleRes = R.string.custom_offers_holidays_empty_title,
+            descRes = R.string.custom_offers_holidays_empty_message,
+            imageRef = R.drawable.img_loyalty,
+            primaryActionLabelRes = R.string.custom_offers_holidays_empty_message_cta,
+            primaryAction = { listenerPromos.invoke() },
+            modifier = Modifier.fillMaxSize()
+        )
+    }
 }
 
 @Composable

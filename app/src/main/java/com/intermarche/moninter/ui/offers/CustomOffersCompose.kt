@@ -241,9 +241,11 @@ fun CustomOffersList(
         }
     } else {
         if (FeatureFlippingConfig.isMatEnVacancesEnabled()) {
-            AccountAdvantagesPlaceholderActivityCompose {
+            AccountAdvantagesPlaceholderActivityCompose(offers, {
+                listenerCustomOffers.invoke(CustomOffersAction.ChangedPrefs)
+            }, {
                 listenerCustomOffers.invoke(CustomOffersAction.SeePromotions)
-            }
+            })
         } else {
             Box(modifier = Modifier.fillMaxSize()) {
                 val redirectWording =

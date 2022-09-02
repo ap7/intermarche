@@ -61,7 +61,10 @@ data class AccountErrorJson(
     @SerializedName("message") val message: String?
 )
 
-data class AccountErrorWrapperJson(@SerializedName("err") val errors: List<AccountErrorJson>?)
+data class AccountErrorWrapperJson(
+    @SerializedName(value = "err", alternate = ["errors"])
+    val errors: List<AccountErrorJson>?
+)
 
 data class TosDataJson(
     @SerializedName("codeCgu") val code: String?,

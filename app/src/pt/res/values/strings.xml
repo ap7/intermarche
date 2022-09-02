@@ -1593,26 +1593,29 @@
     <string name="account_contact_form_detail_product_expiration_date">Data-limite de consumo</string>
     <string name="account_contact_form_detail_reason">Explique-nos o seu pedido</string>
     <string name="account_contact_form_detail_attach_file">Anexar um ficheiro</string>
-    <string name="account_contact_form_detail_send_cta">Enviar</string>
-    <string name="account_contact_form_detail_barcode_scan">Digitalizar código de barras</string>
-    <string name="account_contact_form_detail_barcode_scan_fid">Digitalizar o meu cartão</string>
-    <string name="account_contact_form_detail_pick_file">Escolha um ficheiro</string>
-    <string name="account_contact_form_detail_upload_file">Anexar um ficheiro</string>
-    <string name="account_contact_form_detail_upload_file_restrictions">lista de ficheiros aceites:\n.pdf, .png, .jpg e .txt\nTamanho máximo do anexo: 2 MB</string>
-    <string name="account_contact_form_detail_delete_file_image_desc">botão eliminar o ficheiro carregado</string>
+  <string name="account_contact_form_detail_send_cta">Enviar</string>
+  <string name="account_contact_form_detail_barcode_scan">Digitalizar código de barras</string>
+  <string name="account_contact_form_detail_barcode_scan_fid">Digitalizar o meu cartão</string>
+  <string name="account_contact_form_detail_pick_file">Escolha um ficheiro</string>
+  <string name="account_contact_form_detail_upload_file">Anexar um ficheiro</string>
+  <string name="account_contact_form_detail_upload_file_restrictions">lista de ficheiros aceites:\n.pdf, .png, .jpg e .txt\nTamanho máximo do anexo: 2 MB</string>
+  <string name="account_contact_form_detail_delete_file_image_desc">botão eliminar o ficheiro carregado</string>
 
-    <string name="account_credentials_modify_email_title">T_Modification de votre email.</string>
-    <string name="account_credentials_modify_email_desc">O seu novo e-mail apenas será considerado após ter sido verificado através da ligação enviada para a caixa de entrada associada ao endereço.</string>
-    <string name="account_credentials_send_link">Enviar ligação</string>
-    <string name="account_credentials_error_same_email">E-mail idêntico</string>
-    <string name="account_credentials_error_message">@string/error_ws</string>
-    <string name="account_credentials_error_retry">Tentar novamente</string>
+  <string name="account_credentials_modify_email_title">T_Modification de votre email.</string>
+  <string name="account_credentials_modify_email_desc">O seu novo e-mail apenas será considerado após ter sido verificado através da ligação enviada para a caixa de entrada associada ao endereço.</string>
+  <string name="account_credentials_used_email_error_title">T_Cette adresse e-mail est déjà associée à un compte.</string>
+  <string name="account_credentials_used_email_error_desc">T_Veuillez saisir une nouvelle adresse e-mail ou connectez-vous avec cette adresse.</string>
+  <string name="account_credentials_used_email_error_action">@string/understood</string>
+  <string name="account_credentials_send_link">Enviar ligação</string>
+  <string name="account_credentials_error_same_email">E-mail idêntico</string>
+  <string name="account_credentials_error_message">@string/error_ws</string>
+  <string name="account_credentials_error_retry">Tentar novamente</string>
 
 
-    <string name="account_credentials_success_title">Alteração do seu e-mail</string>
-    <string name="account_credentials_success_message_title">As alterações efetuadas foram registadas para todos os programas e serviços do Intermarché.</string>
-    <string name="account_credentials_success_body">Foi-lhe enviado um e-mail para o endereço %s. Clique na ligação contida nesse e-mail para concluir a alteração. Esta ligação é válida apenas durante 7 dias. Após esse prazo, será mantido o endereço anterior.</string>
-    <string name="account_credentials_success_footer">Caso não receba este e-mail, poderá iniciar sessão a qualquer momento com o seu endereço anterior.</string>
+  <string name="account_credentials_success_title">Alteração do seu e-mail</string>
+  <string name="account_credentials_success_message_title">As alterações efetuadas foram registadas para todos os programas e serviços do Intermarché.</string>
+  <string name="account_credentials_success_body">Foi-lhe enviado um e-mail para o endereço %s. Clique na ligação contida nesse e-mail para concluir a alteração. Esta ligação é válida apenas durante 7 dias. Após esse prazo, será mantido o endereço anterior.</string>
+  <string name="account_credentials_success_footer">Caso não receba este e-mail, poderá iniciar sessão a qualquer momento com o seu endereço anterior.</string>
     <string name="account_credentials_success_submit">@string/common_continue</string>
     <string name="account_credentials_password_save">@string/save</string>
     <string name="account_address_edit_need_rectification">T_Cette adresse a besoin de précisions. Cliquez dessus pour la vérifier.</string>

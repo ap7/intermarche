@@ -20,5 +20,6 @@ data class AccountChangeMailForm(
     @StringRes val errorMessage: Int? = null,
     val isLoading: Boolean = false,
     val hasGlobalError: Boolean = false,
-    val showConfirmationDialog: Boolean = false
+    val showConfirmationDialog: Boolean = false,
+    val showUsedEmailErrorDialog: Boolean = false
 )

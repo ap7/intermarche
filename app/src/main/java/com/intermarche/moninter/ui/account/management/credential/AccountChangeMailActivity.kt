@@ -54,6 +54,7 @@ class AccountChangeMailActivity :
                             viewModel.changeAccountEmail()
                         })
                         ShowMailChangedDialog(uiData)
+                        ShowUsedEmailErrorDialog(uiData = uiData)
                         ShowGlobalErrorSnackBar(uiData, scaffoldState)
                     }
                 }
@@ -79,6 +80,20 @@ class AccountChangeMailActivity :
                 titleRes = R.string.account_credentials_modify_email_title,
                 messageRes = R.string.account_credentials_modify_email_desc,
                 primaryActionLabelRes = R.string.understood
+            )
+        }
+    }
+
+    @Composable
+    fun ShowUsedEmailErrorDialog(uiData: AccountChangeMailForm) {
+        if (uiData.showUsedEmailErrorDialog) {
+            ItmDialog(
+                onDismissRequest = {
+                    viewModel.onErrorMessageDismissed()
+                },
+                titleRes = R.string.account_credentials_used_email_error_title,
+                messageRes = R.string.account_credentials_used_email_error_desc,
+                primaryActionLabelRes = R.string.account_credentials_used_email_error_action
             )
         }
     }

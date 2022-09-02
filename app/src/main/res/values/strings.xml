@@ -1716,6 +1716,9 @@ aux frais d’expédition de ce vendeur partenaire.</string>
 
     <string name="account_credentials_modify_email_title">Modification de votre email.</string>
     <string name="account_credentials_modify_email_desc">Votre nouvel email ne sera pris en compte qu\'après vérification, à partir du lien envoyé sur la boîte email associée à votre adresse.</string>
+    <string name="account_credentials_used_email_error_title">Cette adresse e-mail est déjà associée à un compte.</string>
+    <string name="account_credentials_used_email_error_desc">Veuillez saisir une nouvelle adresse e-mail ou connectez-vous avec cette adresse.</string>
+    <string name="account_credentials_used_email_error_action">@string/understood</string>
     <string name="account_credentials_send_link">Envoyer le lien</string>
     <string name="account_credentials_error_same_email">Email identique</string>
     <string name="account_credentials_error_message">@string/error_ws</string>

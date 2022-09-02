@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.AlreadyUsedEmailException
 import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.account.MeansOfPaymentResponse
 import com.intermarche.moninter.domain.account.UpdateAccountException
@@ -78,17 +79,18 @@ class NetworkAccountService(
                     // Have to do that because the structure of error is different depending error....... -_-"""
                     gson.fromJson(errorBody, AccountErrorWrapperJson::class.java)?.errors?.let {
                         return it.firstOrNull()?.let { errorJson ->
-                            if (errorJson.code == InvalidEmailException.ERROR_CODE) {
-                                Completable.error(InvalidEmailException())
-                            } else errorJson.let { error ->
-                                Completable.error(
-                                    UpdateAccountException(
-                                        error.message ?: "",
-                                        error.code ?: "",
-                                        throwable
-                                    )
+                            val exception = when (errorJson.code) {
+                                InvalidEmailException.ERROR_CODE -> InvalidEmailException()
+                                InvalidEmailException.ERROR_EMAIL_ALREADY_USED_CODE -> {
+                                    AlreadyUsedEmailException()
+                                }
+                                else -> UpdateAccountException(
+                                    apiErrorMessage = errorJson.message ?: "",
+                                    apiErrorCode = errorJson.code ?: "",
+                                    cause = throwable
                                 )
                             }
+                            Completable.error(exception)
                         } ?: Completable.error(throwable)
                     }
                 } catch (e: Exception) {

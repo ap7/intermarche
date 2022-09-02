@@ -29,5 +29,8 @@ class UpdateAccountException(
 class InvalidEmailException : Exception() {
     companion object {
         const val ERROR_CODE = "erreur.email.valide"
+        const val ERROR_EMAIL_ALREADY_USED_CODE = "EMAIL_ALREADY_USED"
     }
 }
+
+class AlreadyUsedEmailException : Exception()

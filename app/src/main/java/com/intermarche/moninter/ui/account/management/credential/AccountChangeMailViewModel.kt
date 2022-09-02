@@ -7,6 +7,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.EmailUnchangedError
 import com.intermarche.moninter.domain.account.AccountIdentityUseCases
+import com.intermarche.moninter.domain.account.AlreadyUsedEmailException
 import com.intermarche.moninter.domain.account.asMailInput
 import com.intermarche.moninter.ui.account.management.credential.ui.AccountChangeMailForm
 import com.intermarche.moninter.utils.Either
@@ -31,7 +32,7 @@ class AccountChangeMailViewModel(
             _uiState.update { oldState ->
                 if (oldState.isInputValid) {
                     oldState.copy(
-                        emailInput = formInput,
+                        emailInput = formInput
                     )
                 } else {
                     val validateEmail = formInput.asMailInput().isEmailValid()
@@ -77,22 +78,44 @@ class AccountChangeMailViewModel(
                             isLoading = false,
                             hasGlobalError = false,
                             errorMessage = R.string.account_credentials_error_same_email,
-                            isInputValid = false
+                            isInputValid = false,
+                            showUsedEmailErrorDialog = false
                         )
+                    is AlreadyUsedEmailException -> it.copy(
+                        isLoading = false,
+                        showConfirmationDialog = false,
+                        hasGlobalError = false,
+                        showUsedEmailErrorDialog = true
+                    )
                     else -> it.copy(
                         isLoading = false,
-                        hasGlobalError = true
+                        hasGlobalError = true,
+                        showUsedEmailErrorDialog = false,
+                        showConfirmationDialog = false
                     )
                 }
             }
         }.onSuccess {
-            _uiState.update { it.copy(isLoading = false, showConfirmationDialog = true) }
+            _uiState.update {
+                it.copy(
+                    isLoading = false,
+                    showUsedEmailErrorDialog = false,
+                    hasGlobalError = false,
+                    showConfirmationDialog = true
+                )
+            }
         }
     }
 
     fun onErrorMessageDismissed() {
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = false, hasGlobalError = false) }
+            _uiState.update {
+                it.copy(
+                    isLoading = false,
+                    hasGlobalError = false,
+                    showUsedEmailErrorDialog = false
+                )
+            }
         }
     }
 }

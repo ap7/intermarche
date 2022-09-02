@@ -42,7 +42,7 @@ class SearchAddressSuggestionRepositoryImpl(
                 if (search.isBlank()) {
                     emptyList()
                 } else {
-                    val locationBounds = locationSource.getCurrentLocation().getOrNull()?.let {
+                    val locationBounds = locationSource.getLastLocation().getOrNull()?.let {
                         LatLonBounds.create(it, radiusInMeter = DEFAULT_RADIUS)
                     } ?: defaultBoundaries
                     placeSearch.autocomplete(

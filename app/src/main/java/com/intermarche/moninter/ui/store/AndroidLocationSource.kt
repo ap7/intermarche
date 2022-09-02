@@ -38,7 +38,7 @@ class AndroidLocationSource(
     }
 
     @SuppressLint("MissingPermission")
-    override suspend fun getCurrentLocation(): Result<LatLon?> =
+    override suspend fun getLastLocation(): Result<LatLon?> =
         withContext(backgroundDispatcher) {
             runSuspendCatching {
                 if (isLocationEnabled() &&
@@ -52,6 +52,20 @@ class AndroidLocationSource(
                     }
                 } else null
             }
+        }
+
+    override suspend fun getCurrentLocation(): Result<LatLon?> =
+        runSuspendCatching {
+            if (isLocationEnabled() &&
+                (
+                    context.isPermissionGranted(permission.ACCESS_FINE_LOCATION) ||
+                        context.isPermissionGranted(permission.ACCESS_COARSE_LOCATION)
+                    )
+            ) {
+                locationProvider.getCurrentLocation()?.let {
+                    LatLon(it.latitude, it.longitude)
+                }
+            } else null
         }
 
     override fun observeCurrentLocation(): Maybe<LatLon> {

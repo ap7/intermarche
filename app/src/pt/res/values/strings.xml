@@ -1240,6 +1240,9 @@
   <string name="store_locator_result_empty_title">T_Aucun magasin ne livre à cette adresse.</string>
   <string name="store_locator_result_empty_description">T_Pour faire vos courses chez Intermarché, choisissez le Drive.</string>
   <string name="store_locator_result_error_title">@string/error_title</string>
+  <string name="store_locator_play_service_error_title">T_Le service de localisation n’est pas accessible sur votre téléphone.</string>
+  <string name="store_locator_play_service_error_content">T_Merci de saisir directement votre ville ou code postal.</string>
+  <string name="store_locator_play_service_error_action">@string/understood</string>
 
   <!--change store dialog-->
   <string name="change_store_dialog_title">Alteração de loja</string>

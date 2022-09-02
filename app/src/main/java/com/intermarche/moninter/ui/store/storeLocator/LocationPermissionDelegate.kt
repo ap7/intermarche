@@ -18,7 +18,7 @@ import com.intermarche.moninter.utils.isPermissionGranted
 class LocationPermissionDelegate(
     private val hostActivity: AppCompatActivity,
     private val registry: ActivityResultRegistry,
-    private val onPermissionAlreadyGranted: () -> Unit,
+    private val onPermissionAlreadyGranted: () -> Unit
 ) : DefaultLifecycleObserver {
 
     companion object {
@@ -30,7 +30,8 @@ class LocationPermissionDelegate(
     override fun onCreate(owner: LifecycleOwner) {
         super.onCreate(owner)
         permissionsLauncher = registry.register(
-            PERMISSION_REQUEST_KEY, owner,
+            PERMISSION_REQUEST_KEY,
+            owner,
             ActivityResultContracts.RequestMultiplePermissions()
         ) { permissionMap ->
             val granted = permissionMap.values.any { it }
@@ -52,7 +53,9 @@ class LocationPermissionDelegate(
 
     private fun showPermissionSnackBar(actionLabel: String, positiveAction: () -> Unit) {
         hostActivity.displaySnackbar(
-            messageString = hostActivity.getString(R.string.store_locator_permission_rationale_message),
+            messageString = hostActivity.getString(
+                R.string.store_locator_permission_rationale_message
+            ),
             actionLabelString = actionLabel,
             duration = Snackbar.LENGTH_LONG,
             snackbarType = SnackbarType.NORMAL,

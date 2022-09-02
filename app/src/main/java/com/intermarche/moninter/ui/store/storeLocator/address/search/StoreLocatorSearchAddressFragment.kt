@@ -1,10 +1,10 @@
 package com.intermarche.moninter.ui.store.storeLocator.address.search
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,10 +16,12 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.store.storeLocator.LocationPermissionDelegate
+import com.intermarche.moninter.ui.store.storeLocator.LocationSettingDelegate
 import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegate
 import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegateImpl
 import com.intermarche.moninter.ui.store.storeLocator.StoreSearchDelegateFactory
@@ -45,6 +47,7 @@ class StoreLocatorSearchAddressFragment : BaseFragment() {
     @Inject
     lateinit var viewModelFactoryProvider: StoreLocatorAddressSearchViewModelFactoryProvider
     private lateinit var locationPermissionDelegate: LocationPermissionDelegate
+    private lateinit var locationSettingDelegate: LocationSettingDelegate
 
     private val viewModel: StoreLocatorAddressSearchViewModel by viewModels {
         viewModelFactoryProvider.create(searchDelegate)
@@ -52,12 +55,12 @@ class StoreLocatorSearchAddressFragment : BaseFragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val baseActivity = requireActivity() as BaseActivity
+        locationSettingDelegate = LocationSettingDelegate(this)
         locationPermissionDelegate = LocationPermissionDelegate(
-            hostActivity = requireActivity() as AppCompatActivity,
+            hostActivity = baseActivity,
             registry = requireActivity().activityResultRegistry,
-            onPermissionAlreadyGranted = {
-                saveQueryAndGoToSearchResult(StoreLocatorQuery.AroundMe)
-            }
+            onPermissionAlreadyGranted = ::checkSettingsAndStartAroundMeSearch
         ).also {
             lifecycle.addObserver(it)
         }
@@ -99,12 +102,36 @@ class StoreLocatorSearchAddressFragment : BaseFragment() {
                                     is StoreLocatorQuery.TextAddress -> {
                                         saveQueryAndGoToSearchResult(it)
                                     }
+                                    is StoreLocatorQuery.ZonedSearch -> Unit
                                 }
-                            },
+                            }
                         )
                     }
                 }
             }
+        }
+    }
+
+    // we can not use new API contract with playservices errors dialog.
+    @Suppress("DEPRECATION")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+
+        if (requestCode == LocationSettingDelegate.PLAY_ERROR_REQUEST_CODE) {
+            // we need to restart all check process, after a possible  availability change
+            // on play services.
+            locationPermissionDelegate.checkLocationPermission()
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        lifecycle.removeObserver(locationPermissionDelegate)
+    }
+
+    private fun checkSettingsAndStartAroundMeSearch() {
+        locationSettingDelegate.checkApiAndSetting {
+            saveQueryAndGoToSearchResult(StoreLocatorQuery.AroundMe)
         }
     }
 

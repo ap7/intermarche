@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.local
 
 import android.content.Context
 import android.content.SharedPreferences
+import androidx.core.content.edit
 import com.intermarche.moninter.domain.PreferencesStorage
 
 class AndroidSharedPreferencesStorage(context: Context) : PreferencesStorage {
@@ -18,11 +19,15 @@ class AndroidSharedPreferencesStorage(context: Context) : PreferencesStorage {
     }
 
     override fun save(key: String, value: String) {
-        sharedPref.edit().putString(key, value).apply()
+        sharedPref.edit {
+            putString(key, value)
+        }
     }
 
     override fun save(key: String, value: Long) {
-        sharedPref.edit().putLong(key, value).apply()
+        sharedPref.edit {
+            putLong(key, value)
+        }
     }
 
     override fun contains(key: String): Boolean {
@@ -30,7 +35,9 @@ class AndroidSharedPreferencesStorage(context: Context) : PreferencesStorage {
     }
 
     override fun remove(key: String) {
-        sharedPref.edit().remove(key).apply()
+        sharedPref.edit {
+            remove(key)
+        }
     }
 
     override fun getSet(key: String): Set<String> =
@@ -38,19 +45,27 @@ class AndroidSharedPreferencesStorage(context: Context) : PreferencesStorage {
 
     override fun addToSet(key: String, value: String) {
         val newSet = getSet(key) + value
-        sharedPref.edit().putStringSet(key, newSet).apply()
+        sharedPref.edit {
+            putStringSet(key, newSet)
+        }
     }
 
     override fun save(key: String, value: Set<String>) {
-        sharedPref.edit().putStringSet(key, value).apply()
+        sharedPref.edit {
+            putStringSet(key, value)
+        }
     }
 
     override fun clear() {
-        sharedPref.edit().clear().apply()
+        sharedPref.edit {
+            clear()
+        }
     }
 
     override fun save(key: String, value: Boolean) {
-        sharedPref.edit().putBoolean(key, value).apply()
+        sharedPref.edit {
+            putBoolean(key, value)
+        }
     }
 
     override fun getBoolean(key: String, default: Boolean): Boolean {

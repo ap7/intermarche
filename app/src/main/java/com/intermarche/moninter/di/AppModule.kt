@@ -15,6 +15,7 @@ import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.app.data.SmartConsoRefreshStrategy
 import com.intermarche.moninter.data.IntermarcheUserProfile
+import com.intermarche.moninter.data.local.AndroidEncryptedSharedPreferences
 import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.local.product.category.LocalProductCategoryRepository
@@ -33,6 +34,7 @@ import com.intermarche.moninter.domain.NetworkInfoSource
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
+import com.intermarche.moninter.domain.SecuredSharedPref
 import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
@@ -370,6 +372,15 @@ class AppModule(private val application: Application) {
     @Singleton
     fun providePreferencesStorage(context: Context): PreferencesStorage {
         return AndroidSharedPreferencesStorage(context)
+    }
+
+    @Provides
+    @Singleton
+    fun provideSecuredSharedPref(
+        context: Context,
+        exceptionReporter: ExceptionReporter
+    ): SecuredSharedPref {
+        return AndroidEncryptedSharedPreferences(context, exceptionReporter)
     }
 
     @Provides

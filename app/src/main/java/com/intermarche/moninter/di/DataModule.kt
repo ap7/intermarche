@@ -152,6 +152,7 @@ import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.ResetAppDataManager
+import com.intermarche.moninter.domain.SecuredSharedPref
 import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
@@ -1334,12 +1335,12 @@ class DataModule {
     @Singleton
     @Provides
     fun provideAuthStateManager(
-        preferencesStorage: PreferencesStorage,
+        securedSharedPref: SecuredSharedPref,
         exceptionReporter: ExceptionReporter,
         urlEnvConfig: UrlEnvConfig
     ): AuthStateManager {
         return AuthStateManager(
-            preferencesStorage,
+            securedSharedPref,
             exceptionReporter,
             urlEnvConfig.itmConnectBaseUrl
         )

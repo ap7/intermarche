@@ -117,6 +117,7 @@ ext {
     batch_version = "1.18.2"
     contentsquare_version = '4.7.0'
     coroutine_version = "1.6.2"
+    crypto_version = "1.1.0-alpha03"
     crashlytics_version = "2.9.4"
     dagger_version = "2.37"
     data_dome_version = '1.5.2'

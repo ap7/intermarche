@@ -1,6 +1,6 @@
 package com.intermarche.moninter.tools.auth
 
-import com.intermarche.moninter.domain.PreferencesStorage
+import com.intermarche.moninter.domain.SecuredSharedPref
 import com.intermarche.moninter.domain.auth.AuthStateRepository
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase.Companion.END_SESSION_ENDPOINT
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -17,7 +17,7 @@ import net.openid.appauth.TokenResponse
 import timber.log.Timber
 
 class AuthStateManager(
-    private val preferencesStorage: PreferencesStorage,
+    private val securedSharedPref: SecuredSharedPref,
     private val exceptionReporter: ExceptionReporter,
     private val itmConnectBaseUrl: String,
 ) : AuthStateRepository {
@@ -89,7 +89,7 @@ class AuthStateManager(
 
     private fun readState(): AuthState {
         lock.withLock {
-            val authStateJson = preferencesStorage.get(KEY_STATE)
+            val authStateJson = securedSharedPref.get(KEY_STATE)
             return try {
                 authStateJson?.let {
                     AuthState.jsonDeserialize(authStateJson)
@@ -121,22 +121,22 @@ class AuthStateManager(
 
     private fun removeState() {
         lock.withLock {
-            if (preferencesStorage.contains(END_SESSION_URL)) {
-                preferencesStorage.remove(END_SESSION_URL)
+            if (securedSharedPref.contains(END_SESSION_URL)) {
+                securedSharedPref.remove(END_SESSION_URL)
             }
-            return preferencesStorage.remove(KEY_STATE)
+            return securedSharedPref.remove(KEY_STATE)
         }
     }
 
     private fun writeState(state: AuthState) {
         lock.withLock {
-            preferencesStorage.save(KEY_STATE, state.jsonSerializeString())
+            securedSharedPref.save(KEY_STATE, state.jsonSerializeString())
         }
     }
 
     fun containsState(): Boolean {
         lock.withLock {
-            return preferencesStorage.contains(KEY_STATE)
+            return securedSharedPref.contains(KEY_STATE)
         }
     }
 

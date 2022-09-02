@@ -15,3 +15,5 @@ interface PreferencesStorage {
     fun save(key: String, value: Set<String>)
     fun clear()
 }
+
+interface SecuredSharedPref : PreferencesStorage

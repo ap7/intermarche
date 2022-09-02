@@ -105,6 +105,8 @@ dependencies {
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutine_version"
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-rx2:$coroutine_version"
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-play-services:$coroutine_version"
+    implementation "androidx.security:security-crypto:$crypto_version"
+    implementation "androidx.core:core-ktx:$androidx_core_ktx_version"
 
     implementation "com.google.android.play:core:$play_core_version"
 

@@ -41,6 +41,7 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
                         is Boolean -> setAttribute(attributeId, value)
                         is String -> setAttribute(attributeId, value)
                         is Int -> setAttribute(attributeId, value.toLong())
+                        is Double -> setAttribute(attributeId, value)
                         is Long -> setAttribute(attributeId, value)
                         is Date -> setAttribute(attributeId, value)
                         is LocalDate -> setAttribute(attributeId, value.toDate())
@@ -103,7 +104,7 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
         saveAttribute(BATCH_USER_LOYALTY_CARD, card)
     }
 
-    fun sendUsersCardAmount(amount: Int) {
+    fun sendUsersCardAmount(amount: Double) {
         saveAttribute(BATCH_USER_LOYALTY_AMOUNT, amount)
     }
 
@@ -111,7 +112,7 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
         saveAttribute(BATCH_USER_LOYALTY_VISITS, visits)
     }
 
-    fun sendUsersCardAmountTemp(amountTemp: Int) {
+    fun sendUsersCardAmountTemp(amountTemp: Double) {
         saveAttribute(BATCH_USER_LOYALTY_AMOUNT_TEMP, amountTemp)
     }
 

@@ -155,9 +155,9 @@ class BatchTagManager(private val sender: BatchTagSender) {
     fun updateLoyaltyInfos(infos: LoyaltyState.Infos?) {
         infos?.apply {
             sender.sendUsersCard(true)
-            sender.sendUsersCardAmount((balance / DivideOperatorHundred).toInt())
+            sender.sendUsersCardAmount((balance / DivideOperatorHundred))
             sender.sendUsersCardAmountTemp(
-                ((balanceReset?.amount ?: 0) / DivideOperatorHundred).toInt()
+                ((balanceReset?.amount ?: 0) / DivideOperatorHundred)
             )
             sender.sendUsersCardVisits(visitsInProgress)
         } ?: kotlin.run {

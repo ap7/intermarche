@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -23,6 +24,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
+import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 import com.intermarche.moninter.ui.designsystem.organisms.HorizontalLoadingBar
 import com.intermarche.moninter.ui.product.productcell.CellProduct
@@ -83,13 +85,19 @@ fun AlternativesCellProductList(
                 }
 
                 listProducts?.let {
-                    items(listProducts) { product ->
-                        CellProduct(
-                            cellModel = product,
-                            shoppingListAllowed = isUserConnected,
-                            listener = listener
-                        )
-                        Divider(color = ItmColors.grey50)
+                    if (!loading && listProducts.isEmpty()) {
+                        item {
+                            AlternativesEmptyStates()
+                        }
+                    } else {
+                        items(listProducts) { product ->
+                            CellProduct(
+                                cellModel = product,
+                                shoppingListAllowed = isUserConnected,
+                                listener = listener
+                            )
+                            Divider(color = ItmColors.grey50)
+                        }
                     }
                 }
             }
@@ -100,6 +108,17 @@ fun AlternativesCellProductList(
             }
         }
     }
+}
+
+@Composable
+private fun AlternativesEmptyStates() {
+    EmptyState(
+        titleRes = R.string.unavailable_similar_product_list_empty,
+        imageRef = R.drawable.img_cart,
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(top = 32.dp)
+    )
 }
 
 @Composable

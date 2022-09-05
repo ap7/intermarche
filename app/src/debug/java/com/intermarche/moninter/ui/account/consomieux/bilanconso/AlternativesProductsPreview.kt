@@ -48,7 +48,7 @@ fun previewComposeAlternatesEmpty() {
     AlternativesCellProductList(
         mainProduct = previewCell1,
         listProducts = arrayListOf(),
-        loading = true,
+        loading = false,
         listenerRetry = {},
         listener = listenerCell
     )

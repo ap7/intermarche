@@ -75,7 +75,6 @@ class AndroidLocationProvider(
                     }.build(),
                     cancellationTokenSource.token
                 ).await(cancellationTokenSource)
-                lastLocation
             } else {
                 lastLocation
             }

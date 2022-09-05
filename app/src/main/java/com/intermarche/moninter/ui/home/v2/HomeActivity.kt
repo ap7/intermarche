@@ -37,6 +37,7 @@ import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel.Listener
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
+import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.discount.HomeLoyaltyNoCard
 import com.intermarche.moninter.ui.account.management.discount.HomeLoyaltyVisitCounter
 import com.intermarche.moninter.ui.addToShoppingCartList
@@ -320,7 +321,7 @@ class HomeActivity :
                         when (status) {
                             LoyaltyState.Status.NO_LOYALTY, LoyaltyState.Status.NOT_CONNECTED -> {
                                 HomeLoyaltyNoCard {
-                                    goTo(LoyaltyActivity.createIntent(this@HomeActivity))
+                                    goTo(AccountActivity.createIntent(this@HomeActivity))
                                 }
                             }
                             LoyaltyState.Status.OK -> {

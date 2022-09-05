@@ -103,9 +103,7 @@ class AccountAdvantagesViewModel(
                     listTiles.add(AdvantageTileTypeUI.Stickers(tilesDataHolder.stickers))
                 }
             }
-            if (loyaltyStatus.value != LoyaltyStatus.None &&
-                loyaltyStatus.value != LoyaltyStatus.Pro
-            ) {
+            if (loyaltyStatus.value is LoyaltyStatus.Card) {
                 if (FeatureFlippingConfig.isCardCommunautesEnabled()) {
                     listTiles.add(AdvantageTileTypeUI.Communities)
                 }

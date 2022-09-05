@@ -9,6 +9,8 @@ import android.view.Gravity
 import android.widget.FrameLayout.LayoutParams
 import android.widget.ImageView
 import androidx.activity.viewModels
+import androidx.annotation.Keep
+import androidx.annotation.UiThread
 import androidx.appcompat.app.AlertDialog
 import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
@@ -24,6 +26,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
+import androidx.lifecycle.coroutineScope
 import com.google.common.util.concurrent.ListenableFuture
 import com.google.mlkit.vision.barcode.BarcodeScanner
 import com.google.mlkit.vision.common.InputImage
@@ -47,6 +50,8 @@ import io.reactivex.subjects.PublishSubject
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 abstract class BaseBarCodeScannerActivity(
@@ -95,7 +100,8 @@ abstract class BaseBarCodeScannerActivity(
     override fun onCreate(savedInstanceState: Bundle?) {
         injectViewModel()
         super.onCreate(savedInstanceState)
-
+        // add scanner observer to auto close with lifeCycle onDestroy event.
+        lifecycle.addObserver(scanner)
         if (ContextCompat.checkSelfPermission(
                 this@BaseBarCodeScannerActivity,
                 permission.CAMERA
@@ -166,40 +172,48 @@ abstract class BaseBarCodeScannerActivity(
 
     private fun processImageProxy(scanner: BarcodeScanner, imageProxy: ImageProxy) {
         imageProxy.image?.let { image ->
-            val inputImage =
-                InputImage.fromMediaImage(
-                    image,
-                    imageProxy.imageInfo.rotationDegrees
-                )
-            if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-                scanner.process(inputImage)
-                    .addOnSuccessListener(cameraExecutor) { barcodeList ->
-                        val barcode = barcodeList.getOrNull(0)
-                        barcode?.rawValue?.let { value ->
-                            if (lastBarCode != value) {
-                                notifyDetection()
-                                barCodeviewModel.barcodeEmitter.onNext(value)
-                                lastBarCode = value
+            kotlin.runCatching {
+                val inputImage =
+                    InputImage.fromMediaImage(
+                        image,
+                        imageProxy.imageInfo.rotationDegrees
+                    )
+
+                if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                    scanner.process(inputImage)
+                        .addOnSuccessListener(cameraExecutor) { barcodeList ->
+                            if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+                                val barcode = barcodeList.firstOrNull()
+                                barcode?.rawValue?.let { value ->
+                                    if (lastBarCode != value) {
+                                        lifecycle.coroutineScope.launch(Dispatchers.Main) {
+                                            notifyDetection()
+                                        }
+                                        barCodeviewModel.barcodeEmitter.onNext(value)
+                                        lastBarCode = value
+                                    }
+                                }
                             }
                         }
-                        // `rawValue` is the decoded value of the barcode
-                    }
-                    .addOnFailureListener(cameraExecutor) {
-                        // This failure will happen if the barcode scanning model
-                        // fails to download from Google Play Services
-                        val errorMessage = it.message.orEmpty()
-                        Timber.e("Error = $errorMessage")
-                    }.addOnCompleteListener(cameraExecutor) {
-                        // When the image is from CameraX analysis use case, must
-                        // call image.close() on received images when finished
-                        // using them. Otherwise, new images may not be received
-                        // or the camera may stall.
-                        image.close()
-                        imageProxy.close()
-                        if (isDestroyed) {
-                            cameraExecutor.shutdown()
+                        .addOnFailureListener(cameraExecutor) {
+                            // This failure will happen if the barcode scanning model
+                            // fails to download from Google Play Services
+                            val errorMessage = it.message.orEmpty()
+                            Timber.e("Error = $errorMessage")
+                        }.addOnCompleteListener(cameraExecutor) {
+                            // When the image is from CameraX analysis use case, must
+                            // call image.close() on received images when finished
+                            // using them. Otherwise, new images may not be received
+                            // or the camera may stall.
+                            image.close()
+                            imageProxy.close()
+                            if (isDestroyed) {
+                                cameraExecutor.shutdown()
+                            }
                         }
-                    }
+                }
+            }.onFailure { error ->
+                exceptionReporter.reportException(BarCodeScannerError(error))
             }
         }
     }
@@ -210,27 +224,33 @@ abstract class BaseBarCodeScannerActivity(
         lampButton.layoutParams = params
         lampButton.setImageResource(R.drawable.ic_scanner_lamp_off)
         lampButton.setOnClickListener {
-            lampButton.setImageResource(
-                if (isLampEnabled) {
-                    camera.cameraControl.enableTorch(false)
-                    R.drawable.ic_scanner_lamp_off
-                } else {
-                    camera.cameraControl.enableTorch(true)
-                    R.drawable.ic_scanner_lamp_on
-                }
-            )
-            isLampEnabled = !isLampEnabled
+            if (this::camera.isInitialized) {
+                lampButton.setImageResource(
+                    if (isLampEnabled) {
+                        camera.cameraControl.enableTorch(false)
+                        R.drawable.ic_scanner_lamp_off
+                    } else {
+                        camera.cameraControl.enableTorch(true)
+                        R.drawable.ic_scanner_lamp_on
+                    }
+                )
+                isLampEnabled = !isLampEnabled
+            }
         }
     }
 
+    @UiThread
     open fun notifyDetection() = updateCornersColor(CornerStatus.GREEN)
 
+    @UiThread
     fun updateCornersColor(status: CornerStatus) {
-        val color = ColorStateList.valueOf(ContextCompat.getColor(this, status.color))
-        ImageViewCompat.setImageTintList(cornerBottomLeft, color)
-        ImageViewCompat.setImageTintList(cornerBottomRight, color)
-        ImageViewCompat.setImageTintList(cornerTopLeft, color)
-        ImageViewCompat.setImageTintList(cornerTopRight, color)
+        if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+            val color = ColorStateList.valueOf(ContextCompat.getColor(this, status.color))
+            ImageViewCompat.setImageTintList(cornerBottomLeft, color)
+            ImageViewCompat.setImageTintList(cornerBottomRight, color)
+            ImageViewCompat.setImageTintList(cornerTopLeft, color)
+            ImageViewCompat.setImageTintList(cornerTopRight, color)
+        }
     }
 
     override fun onPause() {
@@ -354,3 +374,6 @@ class BarCodeViewModeSearch(
 enum class CornerStatus(val color: Int) {
     RED(R.color.red500), ORANGE(R.color.scan_orange), GREEN(R.color.green500)
 }
+
+@Keep
+class BarCodeScannerError(baseError: Throwable?) : Exception(baseError)

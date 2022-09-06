@@ -167,13 +167,13 @@ class ShoppingCartTest {
 
     @Test
     fun should_return_cartEmptyException_when_cart_is_empty() {
-        given(syncer.forceSyncNow(eq(true))).willReturn(Single.just(Empty))
+        given(syncer.runSync()).willReturn(Single.just(Empty))
 
         // When
-        val test = localShoppingCart.syncForCheckout().test()
+        val test = localShoppingCart.syncBlocking().test()
 
         // Then
-        verify(syncer).forceSyncNow(eq(true))
+        verify(syncer).runSync()
         test.assertError(EmptyShoppingCartException::class.java)
     }
 
@@ -200,13 +200,13 @@ class ShoppingCartTest {
             collectors = emptyList(),
             conflict = mock()
         )
-        given(syncer.forceSyncNow(eq(true))).willReturn(Single.just(filledSynchronizedItems))
+        given(syncer.runSync()).willReturn(Single.just(filledSynchronizedItems))
 
         // When
-        val test = localShoppingCart.syncForCheckout().test()
+        val test = localShoppingCart.syncBlocking().test()
 
         // Then
-        verify(syncer).forceSyncNow(eq(true))
+        verify(syncer).runSync()
     }
 
     /* *********************************************

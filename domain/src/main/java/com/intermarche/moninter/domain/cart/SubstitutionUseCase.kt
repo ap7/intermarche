@@ -30,7 +30,7 @@ class SubstitutionUseCase(
             internalUpdateSubstitution(product, substitutable)
         }
         kotlin.runCatching {
-            syncer.forceSyncNow(false).ignoreElement().onErrorComplete().await()
+            syncer.runSync().onErrorReturn { SynchronizedItems.Empty }.await()
         }
     }
 

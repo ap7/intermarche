@@ -22,12 +22,7 @@ abstract class ShoppingCartSyncer : StartAppWorker() {
      */
     abstract fun notifyChange()
 
-    /**
-     * Process a sync right now, the get the result of the operation.
-     */
-    abstract fun forceSyncNow(valorisationNeeded: Boolean): Single<SynchronizedItems>
-
-    abstract fun forceSyncNowBlocking(valorisationNeeded: Boolean): Single<SynchronizedItems>
+    abstract fun runSync(): Single<SynchronizedItems>
 
     /**
      * Request that distant account info should be cleared locally.

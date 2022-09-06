@@ -33,6 +33,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.rx2.await
 import kotlinx.coroutines.rx2.rxCompletable
 import kotlinx.coroutines.withContext
 import kotlinx.parcelize.Parcelize
@@ -332,8 +333,8 @@ class ShoppingCart(
         val productToAdd = offerId?.let { product.copy(itemId = offerId) } ?: product
         rxCompletable(backgroundDispatcher) {
             quantityUpdateUseCase.addToCartNoSync(productToAdd, units)
+            kotlin.runCatching { syncBlocking().onErrorComplete().await() }
         }
-            .andThen(syncBlocking())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe(observer)
     }
@@ -370,7 +371,7 @@ class ShoppingCart(
     @SuppressLint("CheckResult")
     fun syncCart(observer: CompletableObserver? = null) {
         if (syncer.valorizationNeeded.value == true || observer != null) {
-            syncForCheckout().subscribeOn(ItmSchedulers.io())
+            syncBlocking().subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe(
                     observer ?: kotlin.run {
@@ -394,22 +395,6 @@ class ShoppingCart(
 
     fun updateValorizationNeed(needsValorization: Boolean) {
         syncer.valorizationNeeded.onNext(needsValorization)
-    }
-
-    fun syncForCheckout(): Completable {
-        return syncer.forceSyncNow(valorisationNeeded = true)
-            .map { syncedItems ->
-                if (syncedItems is FilledSynchronizedItems) {
-                    detailsPaniers = syncedItems.detailPaniers
-                    syncedItems.lotProductsList?.let {
-                        lotListProducts?.clear()
-                        lotListProducts?.addAll(it)
-                    }
-                    updateValorisationValues(syncedItems)
-                } else {
-                    throw EmptyShoppingCartException()
-                }
-            }.toCompletable()
     }
 
     private fun updateValorisationValues(syncedItems: FilledSynchronizedItems) {
@@ -441,7 +426,7 @@ class ShoppingCart(
     }
 
     fun syncBlocking(): Completable {
-        return syncer.forceSyncNowBlocking(true)
+        return syncer.runSync()
             .map { syncedItems ->
                 if (syncedItems is FilledSynchronizedItems) {
                     detailsPaniers = syncedItems.detailPaniers

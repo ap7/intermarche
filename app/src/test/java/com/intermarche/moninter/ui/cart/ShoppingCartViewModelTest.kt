@@ -317,7 +317,7 @@ class ShoppingCartViewModelTest {
                     )
                 )
             )
-            given(shoppingCart.syncForCheckout()).willReturn(Completable.complete())
+            given(shoppingCart.syncBlocking()).willReturn(Completable.complete())
             given(shoppingCart.countUniqueMkp).willReturn(1)
 
             viewModel.singleEvent.test {
@@ -340,7 +340,7 @@ class ShoppingCartViewModelTest {
                 )
             )
         )
-        given(shoppingCart.syncForCheckout()).willReturn(Completable.complete())
+        given(shoppingCart.syncBlocking()).willReturn(Completable.complete())
         given(shoppingCart.countUniqueMkp).willReturn(0)
         given(freeShippingConditionUseCase.getAmountRemainingForFreeShipping())
             .willReturn(null)
@@ -369,7 +369,7 @@ class ShoppingCartViewModelTest {
                 )
             )
         )
-        given(shoppingCart.syncForCheckout()).willReturn(Completable.complete())
+        given(shoppingCart.syncBlocking()).willReturn(Completable.complete())
         given(shoppingCart.countUniqueMkp).willReturn(0)
         given(freeShippingConditionUseCase.getAmountRemainingForFreeShipping())
             .willReturn(null)

@@ -39,6 +39,7 @@ import io.reactivex.Single
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
+import io.reactivex.subjects.SingleSubject
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
@@ -52,10 +53,10 @@ class NetworkShoppingCartSyncer(
     private val gson: Gson
 ) : ShoppingCartSyncer() {
 
-    private val needsUpdate = PublishSubject.create<Unit>()
-    private var needRsync = false
+    private val needsUpdate = PublishSubject.create<SingleSubject<SynchronizedItems>>()
+    private var needRsync: SingleSubject<SynchronizedItems>? = null
 
-    private var syncInProgress = false
+    private var syncInProgress: SingleSubject<SynchronizedItems>? = null
     var testing = false
 
     override val valorizationNeeded: BehaviorSubject<Boolean> =
@@ -66,7 +67,7 @@ class NetworkShoppingCartSyncer(
     override fun initialize() {
         compositeDisposable.clear()
         compositeDisposable += needsUpdate
-            .switchMapSingle { processSync() }
+            .switchMapSingle { processSync(it) }
             .subscribeOn(ItmSchedulers.computation())
             .observeOn(ItmSchedulers.computation())
             .subscribe({
@@ -79,26 +80,34 @@ class NetworkShoppingCartSyncer(
         // Schedule an update when network is up again
         compositeDisposable += networkInfoStream.observeNetworkInfo()
             .filter { it.isConnected }
-            .subscribe({ needsUpdate.onNext(Unit) }, {
+            .subscribe({ notifyChange() }, {
                 Timber.e(it)
             })
     }
 
     private fun checkForRsync() {
-        syncInProgress = false
-        if (needRsync) {
-            notifyChange()
-            needRsync = false
+        syncInProgress = null
+        needRsync?.let {
+            syncInProgress = it
+            needsUpdate.onNext(it)
+            needRsync = null
         }
     }
 
     override fun notifyChange() {
-        if (!syncInProgress) {
-            syncInProgress = true
-            needsUpdate.onNext(Unit)
+        runSync()
+    }
+
+    override fun runSync(): Single<SynchronizedItems> {
+        var result = SingleSubject.create<SynchronizedItems>()
+        if (syncInProgress == null) {
+            syncInProgress = result
+            needsUpdate.onNext(result)
         } else {
-            needRsync = true
+            result = needRsync ?: result
+            needRsync = result
         }
+        return result
     }
 
     override fun clearData(): Completable {
@@ -107,10 +116,14 @@ class NetworkShoppingCartSyncer(
 
     override fun retryStepOneWithBlockingCall(): Observable<Deliveries> {
         val customerId = onlinePreferences.getAuthProfile()?.accountId
+        val syncResult = SingleSubject.create<SynchronizedItems>()
         return if (customerId.isNullOrBlank()) {
             Observable.error(Throwable("no account found"))
-        } else forceSyncBlocking()
-            .flatMap {
+        } else {
+            (needRsync ?: syncInProgress ?: Single.just(SynchronizedItems.Empty)).flatMap {
+                syncInProgress = syncResult
+                forceSyncBlocking()
+            }.flatMap {
                 storeManager.getStoreOrError()
                     .flatMap { store ->
                         checkoutTunnelApi.getDeliveries(
@@ -121,25 +134,26 @@ class NetworkShoppingCartSyncer(
                             )
                         )
                     }
-            }.map {
-                it.toSynchronizedItems()
-            }
-            .flatMapObservable {
-                Observable.just(
-                    Deliveries(
-                        itmDeliveryMethods = it.getTimeSlots(),
-                        mkpDeliveryMethods = it.getMkpPackages(),
-                        defaultPaymentTypes = it.defaultPayments
+            }.map { it.toSynchronizedItems() }
+                .flatMapObservable {
+                    // Dummy response, nobody should listen to this Single.
+                    syncResult.onSuccess(SynchronizedItems.Empty)
+                    Observable.just(
+                        Deliveries(
+                            itmDeliveryMethods = it.getTimeSlots(),
+                            mkpDeliveryMethods = it.getMkpPackages(),
+                            defaultPaymentTypes = it.defaultPayments
+                        )
                     )
-                )
-            }
-            .doOnError { error ->
-                if (error is ShoppingCartConflictFoundException) {
-                    error.synchronizedItems.let {
-                        cartRepository.setSnapshotAfterSync(emptyList(), it, true)
-                    }
                 }
-            }
+                .doOnError { error ->
+                    if (error is ShoppingCartConflictFoundException) {
+                        error.synchronizedItems.let {
+                            cartRepository.setSnapshotAfterSync(emptyList(), it, true)
+                        }
+                    }
+                }.doFinally { checkForRsync() }
+        }
     }
 
     override fun work() {
@@ -151,13 +165,14 @@ class NetworkShoppingCartSyncer(
      * *********************************************/
 
     // Use a Single<Unit> because RX does not support switchMapCompletable()
-    private fun processSync(): Single<Unit> = forceSyncNow(valorizationNeeded.value ?: false)
-        .map { Unit }
-        .onErrorReturn {
-            Unit
-        }
+    private fun processSync(result: SingleSubject<SynchronizedItems>): Single<Unit> =
+        forceSyncNow(valorizationNeeded.value ?: false)
+            .map { result.onSuccess(it) }
+            .onErrorReturn {
+                result.onError(it)
+            }
 
-    override fun forceSyncNow(valorisationNeeded: Boolean): Single<SynchronizedItems> {
+    internal fun forceSyncNow(valorisationNeeded: Boolean): Single<SynchronizedItems> {
         val isUserConnected = onlinePreferences.getAuthProfile() != null
 
         return getElementsForSync(isUserConnected)
@@ -197,28 +212,6 @@ class NetworkShoppingCartSyncer(
             .flatMap {
                 clearBasketIfNeeded()
                     .toSingleDefault(it)
-            }
-    }
-
-    override fun forceSyncNowBlocking(valorisationNeeded: Boolean): Single<SynchronizedItems> {
-        val isUserConnected = onlinePreferences.getAuthProfile() != null
-        return getElementsForSync(isUserConnected)
-            .flatMap { (cartSnapshot, events) ->
-                synchronizeAndWriteRepository(
-                    cartSnapshot = cartSnapshot,
-                    events = events,
-                    valorisationNeeded = valorisationNeeded,
-                    isUserConnected = isUserConnected
-                )
-                    .map { it.toSynchronizedItems() }
-                    .flatMap {
-                        cartRepository.setSnapshotAfterSyncBlock(
-                            validatedItems = events,
-                            synchronizedItems = it,
-                            isUserConnected = isUserConnected,
-                            cartId = it.cartId
-                        )
-                    }
             }
     }
 

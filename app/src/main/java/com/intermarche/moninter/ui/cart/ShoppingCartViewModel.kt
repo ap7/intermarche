@@ -131,7 +131,7 @@ class ShoppingCartViewModel(
 
         return userStoresManager.getStoreOrError().flatMapCompletable {
             if (it.eCommerceIsAvailable()) {
-                shoppingCart.syncForCheckout()
+                shoppingCart.syncBlocking()
                     .doOnComplete {
                         updateStateOnSyncCart()
                     }.doFinally {

@@ -337,10 +337,10 @@
       "isEnabled": true
     },
     {
-      "id": "tech_store_locator",
+      "id": "store_locator",
       "name": "new store locator",
       "description": "",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "mat_en_vacances",

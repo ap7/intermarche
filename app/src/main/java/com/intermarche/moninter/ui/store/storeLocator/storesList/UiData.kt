@@ -25,7 +25,8 @@ data class UiStore(
     val openingHour: StoreOpenTillMessageUi? = null,
     val distanceUi: String?,
     val servicesList: List<StoreServiceUi>,
-    val gasStationInfo: StoreGasStationUiState
+    val gasStationInfo: StoreGasStationUiState,
+    val indexInList: Int
 )
 
 @Immutable
@@ -156,8 +157,8 @@ data class UiStoreQuickFilter(
 )
 
 sealed class StoresResultUiActions {
-    data class ChooseStore(val store: Store) : StoresResultUiActions()
-    data class OpenStoreDetails(val store: Store) : StoresResultUiActions()
+    data class ChooseStore(val uiStore: UiStore) : StoresResultUiActions()
+    data class OpenStoreDetails(val uiStore: UiStore) : StoresResultUiActions()
     data class RetryCall(val errorType: ErrorType) : StoresResultUiActions()
 }
 

@@ -250,7 +250,7 @@ fun StoreListItemCompose(
                 SecondaryButton(
                     labelRes = R.string.store_locator_list_item_secondary_button_text,
                     onClick = {
-                        action.invoke(StoresResultUiActions.OpenStoreDetails(store = uiStore.store))
+                        action.invoke(StoresResultUiActions.OpenStoreDetails(uiStore = uiStore))
                     }
                 )
                 PrimaryButton(
@@ -259,7 +259,7 @@ fun StoreListItemCompose(
                     } else R.string.store_locator_list_item_primary_button_text,
                     withAutoSizeText = true,
                     onClick = {
-                        action.invoke(StoresResultUiActions.ChooseStore(store = uiStore.store))
+                        action.invoke(StoresResultUiActions.ChooseStore(uiStore = uiStore))
                     }
                 )
             }

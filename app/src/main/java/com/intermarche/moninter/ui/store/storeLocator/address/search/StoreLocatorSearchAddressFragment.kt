@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.intermarche.moninter.R
@@ -29,6 +30,8 @@ import com.intermarche.moninter.ui.store.storeLocator.address.search.model.Store
 import com.intermarche.moninter.ui.utils.navigateBackWithNavControllerOrCloseHostActivity
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 
 class StoreLocatorSearchAddressFragment : BaseFragment() {
 
@@ -96,10 +99,14 @@ class StoreLocatorSearchAddressFragment : BaseFragment() {
                                 searchDelegate.resetFilters()
                                 when (it) {
                                     StoreLocatorQuery.AroundMe -> {
+                                        tagManager.tagInteractionStoreLocatorSearchType(true)
                                         locationPermissionDelegate.checkLocationPermission()
                                     }
 
                                     is StoreLocatorQuery.TextAddress -> {
+                                        tagManager.tagInteractionStoreLocatorSearchType(
+                                            false
+                                        )
                                         saveQueryAndGoToSearchResult(it)
                                     }
                                     is StoreLocatorQuery.ZonedSearch -> Unit
@@ -145,5 +152,13 @@ class StoreLocatorSearchAddressFragment : BaseFragment() {
                 .goToSearchResult(args.storeType)
         }
         findNavController().navigate(directions)
+    }
+
+    override fun sendScreenTag() {
+        lifecycleScope.launch {
+            searchDelegate.userHasLocalStore().collectLatest {
+                tagManager.tagSearchStoreScreen(it)
+            }
+        }
     }
 }

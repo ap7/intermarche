@@ -47,8 +47,13 @@ class StoreLocatorMapSearchResultViewModel(
                     error = null
                 )
                 is StoresResultListState.Success -> {
-                    val markerList = searchResult.storesList.map {
-                        StoreMapPin(store = mapper.map(it, searchResult.centerPosition))
+                    val markerList = searchResult.storesList.mapIndexed { index, store ->
+                        StoreMapPin(
+                            store = mapper.map(
+                                store, searchResult.centerPosition,
+                                index.plus(1)
+                            )
+                        )
                     }
                     val preferredMapBounds = markerList.takeUnless { it.isEmpty() }?.fold(
                         initial = LatLngBounds.Builder()

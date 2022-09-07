@@ -45,16 +45,28 @@ class StoresMapFragment : BaseFragment() {
         val storeType = args.storeType
         when (it) {
             is StoresResultUiActions.OpenStoreDetails -> {
+                tagManager.tagInteractionOnStoreCellPosition(
+                    it.uiStore.store.id,
+                    it.uiStore.indexInList
+                )
+                tagManager.tagInteractionStoreInfo(it.uiStore.store.id)
                 goTo(
                     StoreDetailActivity.createIntent(
                         requireContext(),
-                        it.store,
+                        it.uiStore.store,
                         storeType
                     )
                 )
             }
             is StoresResultUiActions.ChooseStore -> {
-                (requireActivity() as StoreLocatorActivityV2).saveChosenStore(it.store, false)
+                tagManager.tagInteractionOnStoreCellPosition(
+                    it.uiStore.store.id,
+                    it.uiStore.indexInList
+                )
+                tagManager.tagInteractionStoreLocatorPdvSelection(it.uiStore.store.id)
+                (requireActivity() as StoreLocatorActivityV2).saveChosenStore(
+                    it.uiStore.store, false
+                )
             }
             is StoresResultUiActions.RetryCall -> {
                 when (val error = it.errorType) {
@@ -100,14 +112,19 @@ class StoresMapFragment : BaseFragment() {
                                 )
                         },
                         onFilterSelected = {
+                            tagManager.tagInteractionStoreLocatorPdvFilter(it.label)
                             viewModel.updateFilter(it)
                         },
                         onFabClicked = {
+                            tagManager.tagInteractionStoreSearchDisplayMode(true)
                             findNavController().navigate(
                                 goToSearchResult(storeType = args.storeType)
                             )
                         },
                         onStorePinSelected = {
+                            it?.id?.let { id ->
+                                tagManager.tagInteractionMapPin(id)
+                            }
                             viewModel.selectStorePin(it)
                         },
                         onZoneSearchRequest = {
@@ -117,5 +134,9 @@ class StoresMapFragment : BaseFragment() {
                 }
             }
         }
+    }
+
+    override fun sendScreenTag() {
+        tagManager.tagSearchStoreResultScreen()
     }
 }

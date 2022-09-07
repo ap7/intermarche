@@ -65,9 +65,13 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity), SignInDialog.Ca
         }
 
         signInButton.setOnClickListener {
+            tagManager.tagInteractionLoginOrPdvSelection(true)
             launchSignInFragment()
         }
-        startShoppingButton.setOnClickListener { startShopping() }
+        startShoppingButton.setOnClickListener {
+            tagManager.tagInteractionLoginOrPdvSelection(false)
+            startShopping()
+        }
 
 //        if (savedInstanceState == null && viewModel.shouldShowOnboarding() && BuildConfig.DEBUG)
 //            goTo(OnboardingActivity.createIntent(this@WelcomeActivity))

@@ -73,6 +73,7 @@ class StoreLocatorActivityV2 :
     private fun manageSaveStoreError(store: Store, throwable: Throwable) {
         when (throwable) {
             is SaveStoreITMCartNotEmptyException -> {
+                tagManager.tagChangeLocalStoreScreen()
                 showAlertDialog {
                     setTitle(getString(R.string.change_store_dialog_title))
                     setMessage(getString(R.string.change_store_dialog_mesage))
@@ -86,8 +87,11 @@ class StoreLocatorActivityV2 :
                     }
                 }
             }
-            is PrivateStoreException -> PrivateStorePasswordDialogFragment.newInstance(store)
-                .show(supportFragmentManager, "TAG_REQUEST_PASSWORD")
+            is PrivateStoreException -> {
+                tagManager.tagPrivateStoreCodeScreen()
+                PrivateStorePasswordDialogFragment.newInstance(store)
+                    .show(supportFragmentManager, "TAG_REQUEST_PASSWORD")
+            }
 
             else -> {
                 Timber.e("Store failed to update: $throwable")

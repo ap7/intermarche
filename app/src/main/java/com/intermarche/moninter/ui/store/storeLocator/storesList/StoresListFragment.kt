@@ -41,16 +41,28 @@ class StoresListFragment : BaseFragment() {
         val storeType = args.storeType
         when (it) {
             is StoresResultUiActions.OpenStoreDetails -> {
+                tagManager.tagInteractionOnStoreCellPosition(
+                    it.uiStore.store.id,
+                    it.uiStore.indexInList
+                )
+                tagManager.tagInteractionStoreInfo(it.uiStore.store.id)
                 goTo(
                     StoreDetailActivity.createIntent(
                         requireContext(),
-                        it.store,
+                        it.uiStore.store,
                         storeType
                     )
                 )
             }
             is StoresResultUiActions.ChooseStore -> {
-                (requireActivity() as StoreLocatorActivityV2).saveChosenStore(it.store, false)
+                tagManager.tagInteractionOnStoreCellPosition(
+                    it.uiStore.store.id,
+                    it.uiStore.indexInList
+                )
+                tagManager.tagInteractionStoreLocatorPdvSelection(it.uiStore.store.id)
+                (requireActivity() as StoreLocatorActivityV2).saveChosenStore(
+                    it.uiStore.store, false
+                )
             }
             is StoresResultUiActions.RetryCall -> {
                 when (val error = it.errorType) {
@@ -93,9 +105,11 @@ class StoresListFragment : BaseFragment() {
                                 )
                         },
                         onFilterSelected = {
+                            tagManager.tagInteractionStoreLocatorPdvFilter(it.label)
                             searchDelegate.updateFilter(it)
                         },
                         onFabClicked = {
+                            tagManager.tagInteractionStoreSearchDisplayMode(false)
                             findNavController().navigate(
                                 StoresListFragmentDirections.goToSearchMapResult(
                                     args.storeType
@@ -106,5 +120,9 @@ class StoresListFragment : BaseFragment() {
                 }
             }
         }
+    }
+
+    override fun sendScreenTag() {
+        tagManager.tagSearchStoreResultScreen()
     }
 }

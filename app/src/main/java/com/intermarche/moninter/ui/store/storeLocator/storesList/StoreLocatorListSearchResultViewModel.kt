@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.store.storeLocator.storesList
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegate
 import dagger.assisted.Assisted
@@ -24,6 +25,7 @@ import kotlinx.coroutines.flow.onEach
 class StoreLocatorListSearchResultViewModel(
     private val searchDelegate: SearchStoreDelegate,
     private val mapper: StoreUiMapper,
+    private val tagManager: TagManager,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel(), SearchStoreDelegate by searchDelegate {
@@ -41,8 +43,11 @@ class StoreLocatorListSearchResultViewModel(
                     error = null
                 )
                 is StoresResultListState.Success -> {
-                    val uiStoresList = searchResult.storesList.map {
-                        mapper.map(it, searchResult.centerPosition)
+                    if (searchResult.storesList.isEmpty()) {
+                        tagManager.tagSearchStoreZeroResultScreen()
+                    }
+                    val uiStoresList = searchResult.storesList.mapIndexed { index, store ->
+                        mapper.map(store, searchResult.centerPosition, index.plus(1))
                     }
                     StoresListUiState(
                         position = searchResult.centerPosition,
@@ -51,12 +56,15 @@ class StoreLocatorListSearchResultViewModel(
                         error = null
                     )
                 }
-                is StoresResultListState.Error -> StoresListUiState(
-                    position = null,
-                    content = emptyList(),
-                    isLoading = false,
-                    error = searchResult.errorType
-                )
+                is StoresResultListState.Error -> {
+                    tagManager.tagSearchStoreErrorScreen()
+                    StoresListUiState(
+                        position = null,
+                        content = emptyList(),
+                        isLoading = false,
+                        error = searchResult.errorType
+                    )
+                }
             }
         }.filterNotNull().onEach {
             _storesListUIState.emit(it)
@@ -67,13 +75,15 @@ class StoreLocatorListSearchResultViewModel(
 class StoreLocatorSearchResultViewModelFactory @AssistedInject constructor(
     @Assisted
     private val searchDelegate: SearchStoreDelegate,
-    private val mapper: StoreUiMapper
+    private val mapper: StoreUiMapper,
+    private val tagManager: TagManager
 ) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return StoreLocatorListSearchResultViewModel(
             searchDelegate = searchDelegate,
-            mapper = mapper
+            mapper = mapper,
+            tagManager = tagManager
         ) as T
     }
 }

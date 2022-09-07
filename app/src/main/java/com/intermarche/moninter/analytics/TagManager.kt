@@ -1796,6 +1796,101 @@ class TagManager(
         )
     }
 
+    @OptIn(DelicateCoroutinesApi::class)
+    fun tagSearchStoreScreen(pdvIsPresent: Boolean) {
+        tagScreenView(
+            if (pdvIsPresent) SCREEN_SEARCH_STORE_SCREEN_WITH_LOCAL_PDV else
+                SCREEN_SEARCH_STORE_SCREEN_WITHOUT_LOCAL_PDV
+        )
+    }
+
+    fun tagSearchStoreResultScreen() {
+        tagScreenView(SCREEN_SEARCH_STORE_RESULT)
+    }
+
+    fun tagSearchStoreErrorScreen() {
+        tagScreenView(SCREEN_SEARCH_STORE_ERROR)
+    }
+
+    fun tagPrivateStoreCodeScreen() {
+        tagScreenView(SCREEN_PRIVATE_STORE_CODE_POPUP)
+    }
+
+    fun tagChangeLocalStoreScreen() {
+        tagScreenView(SCREEN_CHANGE_LOCAL_STORE)
+    }
+
+    fun tagSearchStoreZeroResultScreen() {
+        tagScreenView(SCREEN_SEARCH_STORE_ZERO_RESULT)
+    }
+
+    fun tagInteractionStoreLocatorSearchType(isGeoLoc: Boolean) {
+        tagEvent(
+            INTERACTION_STORE_LOCATOR_SEARCH_TYPE,
+            if (isGeoLoc) StoreLocSearchTypes.GEOLOC.value
+            else StoreLocSearchTypes.MANUAL.value
+        )
+    }
+
+    fun tagInteractionStoreLocatorPdvFilter(filter: String) {
+        tagEvent(
+            INTERACTION_STORE_LOCATOR_PDV_FILTER,
+            filter
+        )
+    }
+
+    fun tagInteractionStoreLocatorPdvSelection(storeId: String) {
+        tagEvent(
+            INTERACTION_STORE_LOCATOR_PDV_SELECTION,
+            storeId
+        )
+    }
+
+    fun tagInteractionRetrySearchCall(isSuccess: Boolean) {
+        tagEvent(
+            INTERACTION_STORE_LOCATOR_ERROR_RETRY,
+            if (isSuccess) CommunEventLabelValues.SUCCESS.value else
+                CommunEventLabelValues.ERROR.value
+        )
+    }
+
+    fun tagInteractionStoreInfo(storeId: String) {
+        tagEvent(
+            INTERACTION_STORE_LOCATOR_STORE_INFO,
+            storeId
+        )
+    }
+
+    fun tagInteractionStoreSearchDisplayMode(isList: Boolean) {
+        tagEvent(
+            INTERACTION_STORE_LOCATOR_DISPLAY_MODE,
+            if (isList) StoreLocDisplayModes.LIST.value else
+                StoreLocDisplayModes.MAP.value
+        )
+    }
+
+    fun tagInteractionMapPin(storeId: String) {
+        tagEvent(
+            INTERACTION_STORE_LOCATOR_MAP_PIN,
+            storeId
+        )
+    }
+
+    fun tagInteractionLoginOrPdvSelection(isLogin: Boolean) {
+        tagEvent(
+            INTERACTION_WELCOME_PAGE_LOGIN_OR_PDV,
+            if (isLogin) WelcomePagePossibleInteractions.LOGIN.value
+            else WelcomePagePossibleInteractions.CHOOSE_STORE.value
+        )
+    }
+
+    fun tagInteractionOnStoreCellPosition(storeId: String, position: Int) {
+        tagEvent(
+            INTERACTION_STORE_LOCATOR_ITEM_POSITION,
+            "$storeId::$position"
+        )
+    }
+
     companion object PDMData {
         const val PDM_FILE_NAME = "tag.json"
         const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
@@ -1917,6 +2012,48 @@ class TagManager(
         const val ECOM_REMOVE_FROM_CART_COMPLETION = "ecom_remove_from_cart_completion"
 
         const val INTERACTION_OPEN_SHOP_MDD = "interaction_open_shop_mdd"
+
+        // Store locator V2
+        private const val SCREEN_SEARCH_STORE_SCREEN_WITHOUT_LOCAL_PDV =
+            "screen_store_search_without_local_pdv"
+        private const val SCREEN_SEARCH_STORE_SCREEN_WITH_LOCAL_PDV =
+            "screen_store_search_with_local_pdv"
+        private const val SCREEN_SEARCH_STORE_RESULT = "screen_search_store_result"
+        private const val SCREEN_SEARCH_STORE_ERROR = "screen_search_store_error"
+        private const val SCREEN_PRIVATE_STORE_CODE_POPUP = "screen_change_to_private_store"
+        private const val SCREEN_CHANGE_LOCAL_STORE = "screen_change_local_store"
+        private const val SCREEN_SEARCH_STORE_ZERO_RESULT = "screen_search_store_zero_result"
+        private const val INTERACTION_STORE_LOCATOR_SEARCH_TYPE =
+            "interaction_store_loc_search_type"
+        private const val INTERACTION_STORE_LOCATOR_PDV_FILTER = "interaction_store_loc_pdv_filter"
+        private const val INTERACTION_STORE_LOCATOR_PDV_SELECTION =
+            "interaction_store_loc_pdv_selection"
+        private const val INTERACTION_STORE_LOCATOR_ERROR_RETRY =
+            "interaction_store_loc_error_retry"
+        private const val INTERACTION_STORE_LOCATOR_STORE_INFO =
+            "interaction_store_loc_pdv_more_info"
+        private const val INTERACTION_STORE_LOCATOR_DISPLAY_MODE =
+            "interaction_store_loc_display_mode_toggle"
+        private const val INTERACTION_STORE_LOCATOR_MAP_PIN = "interaction_store_loc_map_pin_select"
+        private const val INTERACTION_WELCOME_PAGE_LOGIN_OR_PDV = "interaction_login_or_pdv"
+        private const val INTERACTION_STORE_LOCATOR_ITEM_POSITION =
+            "interaction_store_locator_list_choose"
+    }
+
+    private enum class StoreLocDisplayModes(val value: String) {
+        LIST("liste"), MAP("carte")
+    }
+
+    private enum class CommunEventLabelValues(val value: String) {
+        SUCCESS("success"), ERROR("erreur")
+    }
+
+    private enum class WelcomePagePossibleInteractions(val value: String) {
+        LOGIN("connexion"), CHOOSE_STORE("choisir magasin")
+    }
+
+    private enum class StoreLocSearchTypes(val value: String) {
+        GEOLOC("geolocalisation"), MANUAL("manuelle")
     }
 
     enum class GALLERIES_FROM_CALLED {

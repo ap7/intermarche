@@ -17,6 +17,7 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
@@ -52,7 +53,6 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.ArgumentMatchers
 import org.mockito.Mock
 import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
@@ -99,6 +99,9 @@ class ShoppingCartViewModelTest {
     @Mock
     private lateinit var freeShippingConditionUseCase: FreeShippingConditionUseCase
 
+    @Mock
+    private lateinit var quantityUpdateUseCase: QuantityUpdateUseCase
+
     private lateinit var resources: AndroidResources
 
     val productData = Data().domain
@@ -144,17 +147,17 @@ class ShoppingCartViewModelTest {
             getDeliveriesUseCase = getDeliveriesUseCase,
             productCategoryRepository = universeRepository,
             onlinePreferences = mock(),
-            tagContext = mock(),
             recommendationUseCase = mock(),
             localPreferences = localPreferences,
             freeShippingConditionUseCase = mock(),
+            quantityUpdateUseCase = quantityUpdateUseCase,
             tagManager = mock(),
             backgroundDispatcher = UnconfinedTestDispatcher()
         )
     }
 
     @Test
-    fun should_update_shopping_cart() {
+    fun should_update_shopping_cart() = runTest {
         // given
         val product = Data().domain.product.copy(
             idProduit = "newProductId",
@@ -162,17 +165,15 @@ class ShoppingCartViewModelTest {
             type = Product.ProductType.PU
         )
         shoppingCart.setupWith(product)
-
+        given(storesManager.getStoreOrError()).willReturn(Single.just(store))
+        given(shoppingCart.syncBlocking()).willReturn(Completable.complete())
         // when
-        viewModel.updateItemQuantity(product, 2, offerId = null)
+        viewModel.addToCart(product, 2)
 
         // then
-        verify(shoppingCart).addProductIntoCart(
+        verify(quantityUpdateUseCase).addToCartNoSync(
             eq(product),
-            eq(2),
-            eq(true),
-            ArgumentMatchers.isNull(),
-            ArgumentMatchers.isNull()
+            eq(2)
         )
     }
 
@@ -189,11 +190,11 @@ class ShoppingCartViewModelTest {
             getDeliveriesUseCase = getDeliveriesUseCase,
             productCategoryRepository = universeRepository,
             onlinePreferences = mock(),
-            tagContext = mock(),
             localPreferences = localPreferences,
             recommendationUseCase = mock(),
             freeShippingConditionUseCase = mock(),
-            tagManager = mock()
+            tagManager = mock(),
+            quantityUpdateUseCase = quantityUpdateUseCase
         )
         // then
         then(appLifecycleSyncer).should(never())
@@ -243,11 +244,11 @@ class ShoppingCartViewModelTest {
             getDeliveriesUseCase = getDeliveriesUseCase,
             productCategoryRepository = universeRepository,
             onlinePreferences = mock(),
-            tagContext = mock(),
             recommendationUseCase = mock(),
             localPreferences = localPreferences,
             freeShippingConditionUseCase = mock(),
-            tagManager = mock()
+            tagManager = mock(),
+            quantityUpdateUseCase = quantityUpdateUseCase
         )
         // when
         viewModel.observeAccount().test()

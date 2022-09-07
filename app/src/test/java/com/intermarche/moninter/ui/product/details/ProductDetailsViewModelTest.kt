@@ -11,6 +11,7 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.CartType.ITM
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
@@ -74,6 +75,9 @@ class ProductDetailsViewModelTest {
     @Mock
     private lateinit var userSession: UserSession
 
+    @Mock
+    private lateinit var quantityUpdateUseCase: QuantityUpdateUseCase
+
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
@@ -100,9 +104,9 @@ class ProductDetailsViewModelTest {
         scoreLevelsRepository = mock(),
         dynamicPositionsRepository = mock(),
         openedFrom = openedFrom,
-        remoteParamsUseCase = mock(),
         mobileLandingUseCase = mock(),
         customOffer = null,
+        quantityUpdateUseCase = quantityUpdateUseCase,
         now = mock()
     )
 
@@ -293,10 +297,10 @@ class ProductDetailsViewModelTest {
             scoreLevelsRepository = mock(),
             dynamicPositionsRepository = mock(),
             openedFrom = null,
-            remoteParamsUseCase = mock(),
             mobileLandingUseCase = mock(),
             customOffer = mock(),
-            now = mock()
+            now = mock(),
+            quantityUpdateUseCase = quantityUpdateUseCase
         )
         viewModel.initViewModel()
 
@@ -321,10 +325,10 @@ class ProductDetailsViewModelTest {
             scoreLevelsRepository = mock(),
             dynamicPositionsRepository = mock(),
             openedFrom = null,
-            remoteParamsUseCase = mock(),
             mobileLandingUseCase = mock(),
             customOffer = mock(),
-            now = mock()
+            now = mock(),
+            quantityUpdateUseCase = quantityUpdateUseCase
         )
         viewModel.initViewModel()
 

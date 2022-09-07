@@ -20,6 +20,7 @@ import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_HOME
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.gasstation.GasStationUseCase
@@ -133,7 +134,7 @@ private const val DaysInWeek = 7L
 
 @Suppress("LongParameterList", "LargeClass", "TooManyFunctions")
 class HomeViewModel(
-    shoppingCart: ShoppingCart,
+    val shoppingCart: ShoppingCart,
     private val userProfile: UserProfile,
     private val storesManager: UserStoresManager,
     private val shopAnimationsRepository: ShopAnimationsRepository,
@@ -142,7 +143,7 @@ class HomeViewModel(
     private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
     private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
     private val getUserVoucherInteractor: GetUserVouchersInteractor,
-    userSession: UserSession,
+    private val userSession: UserSession,
     private val syncAccountInteractor: SyncAccountInteractor,
     private val androidResources: AndroidResources,
     private val userLocalStoreRepository: UserLocalStoreRepository,
@@ -156,12 +157,13 @@ class HomeViewModel(
     val remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase,
     gasStationUseCase: GasStationUseCase,
     getDynamicUiUseCase: GetDynamicUiUseCase,
-    override val remoteParamsUseCase: RemoteParamsUseCase,
+    private val remoteParamsUseCase: RemoteParamsUseCase,
     val incidentsUseCase: IncidentsUseCase,
     val productSearchRepository: ProductSearchRepository,
     val tagManager: TagManager,
     val retailMediaUseCase: RetailMediaUseCase,
-) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase),
+    quantityUpdateUseCase: QuantityUpdateUseCase
+) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext),
     DefaultLifecycleObserver,
     ProductRegularListener,
     QuadriptiqueListener {

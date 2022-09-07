@@ -7,7 +7,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagError
 import com.intermarche.moninter.databinding.ProductFamiliesActivityBinding
 import com.intermarche.moninter.domain.product.category.ProductCategory
-import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PRODUCT_FAMILY
@@ -154,14 +153,7 @@ class ProductFamiliesActivity :
         val product = productItemViewModel.cellModel.product
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view)
         this.window.applyDefaultTransitions()
-        tagManager.sendProductClickECom(
-            product,
-            viewModel.getShoppingCartItem(
-                product.getIdProduct(product.marketPlace?.offerId),
-                product.marketPlace?.offerId
-            )?.quantityIncrementCount
-                ?: 0
-        )
+        tagManager.sendProductClickECom(product, productItemViewModel.cellModel.quantity)
         startActivity(
             ProductDetailsActivity.createIntent(
                 this,

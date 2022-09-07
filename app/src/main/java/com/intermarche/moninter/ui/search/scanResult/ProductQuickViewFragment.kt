@@ -246,7 +246,7 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                         )
                     },
                     isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
-                        listOf(addToCartParams.product)
+                        addToCartParams.product
                     )
                 )
                 tagManager.sendAddToCartFromProductDetails(addToCartParams.product)
@@ -281,8 +281,7 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                         QuantityPickerDialog.show(
                             context,
                             paramas.product,
-                            viewModel.shoppingCart.lotListProducts?.firstOrNull { paramas.product.idProduit == it.productId }?.quantity
-                                ?: paramas.quantityIncrementCount,
+                            paramas.quantityIncrementCount,
                             offerId = paramas.offerId
                         )
                     }

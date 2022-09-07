@@ -317,7 +317,7 @@ open class ProductDetailsFragment : BaseFragment() {
                         )
                     },
                     isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
-                        listOf(addToCartParams.product)
+                        addToCartParams.product
                     )
                 )
                 tagManager.sendAddToCartFromProductDetails(addToCartParams.product)

@@ -36,6 +36,7 @@ import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle.State.RESUMED
+import androidx.lifecycle.Lifecycle.State.STARTED
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
@@ -49,6 +50,7 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ResetAppDataUseCase
+import com.intermarche.moninter.domain.onboarding.ActionOnAddToCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
@@ -83,9 +85,6 @@ import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
-import com.intermarche.moninter.ui.shared.dialog.OnAddToCartAdditionalEventHandler
-import com.intermarche.moninter.ui.shared.dialog.OnAddToCartAdditionalEventHandler.ActionOnAddToCart.PushUserToCompleteAccount
-import com.intermarche.moninter.ui.shared.dialog.OnAddToCartAdditionalEventHandler.ActionOnAddToCart.PushUserToConnect
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.usabilla.UsabillaCta
 import com.intermarche.moninter.ui.utils.requiredArguments
@@ -113,6 +112,8 @@ import io.reactivex.rxkotlin.subscribeBy
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
 import kotlin.math.abs
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
 import net.openid.appauth.browser.BrowserSelector
 import timber.log.Timber
@@ -321,26 +322,30 @@ abstract class BaseActivity(
     }
 
     private fun manageOnAddToCartAdditionalEvents() {
-        OnAddToCartAdditionalEventHandler.addToCartEvents.observe(this) {
-            when (it) {
-                is PushUserToConnect -> displaySnackbar(string.alert_to_connect_add_to_cart)
-                is PushUserToCompleteAccount -> {
-                    tagManager.tagScreenAccountCompletionFlowLauncherPopup()
-                    dialog = showAlertDialog {
-                        setTitle(string.add_to_cart_account_completion_title)
-                        setMessage(string.add_to_cart_account_completion_message)
-                        setPositiveButton(
-                            string.add_to_cart_account_completion_positive_CTA
-                        ) { dialog, _ ->
-                            tagManager.tagInteractionAccountCompletionFlowLauncherPopup(false)
-                            accountCompletionActivityLauncher.launch(
-                                AccountCompletionActivity.createIntent(this@BaseActivity)
-                            )
-                            dialog.dismiss()
-                        }
-                        setNegativeButton(string.close_dialog) { dialog, _ ->
-                            tagManager.tagInteractionAccountCompletionFlowLauncherPopup(true)
-                            dialog.dismiss()
+        lifecycleScope.launch {
+            repeatOnLifecycle(STARTED) {
+                highlightUtils.displayOnAddToCart.flowOn(Dispatchers.IO).collect { event ->
+                    when (event) {
+                        is ActionOnAddToCart.PushUserToConnect -> displaySnackbar(string.alert_to_connect_add_to_cart)
+                        is ActionOnAddToCart.PushUserToCompleteAccount -> {
+                            tagManager.tagScreenAccountCompletionFlowLauncherPopup()
+                            dialog = showAlertDialog {
+                                setTitle(string.add_to_cart_account_completion_title)
+                                setMessage(string.add_to_cart_account_completion_message)
+                                setPositiveButton(
+                                    string.add_to_cart_account_completion_positive_CTA
+                                ) { dialog, _ ->
+                                    tagManager.tagInteractionAccountCompletionFlowLauncherPopup(false)
+                                    accountCompletionActivityLauncher.launch(
+                                        AccountCompletionActivity.createIntent(this@BaseActivity)
+                                    )
+                                    dialog.dismiss()
+                                }
+                                setNegativeButton(string.close_dialog) { dialog, _ ->
+                                    tagManager.tagInteractionAccountCompletionFlowLauncherPopup(true)
+                                    dialog.dismiss()
+                                }
+                            }
                         }
                     }
                 }

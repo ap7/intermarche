@@ -14,7 +14,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ProductShopActivityBinding
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.store.shop.isPromotionsById
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
@@ -331,9 +330,7 @@ class ShopActivity :
         QuantityPickerDialog.show(
             this,
             product,
-            viewModel.shoppingCart.getShoppingCartItemQuantity(
-                productId = product.getIdProduct(offerId), offerId = offerId
-            ),
+            viewModel.getShoppingCartItemQuantity(product = product, offerId = offerId),
             offerId = offerId,
             auctionId = intent.getStringExtra(ARG_AUCTION_ID)
         )
@@ -348,8 +345,7 @@ class ShopActivity :
     ) {
         tagManager.sendProductClickECom(
             product = productItemViewModel.cellModel.product,
-            quantity = viewModel.getShoppingCartItem(productItemViewModel.cellModel.product.getIdProduct())?.quantityIncrementCount
-                ?: 0
+            quantity = productItemViewModel.cellModel.quantity
         )
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view)
         this.window.applyDefaultTransitions()

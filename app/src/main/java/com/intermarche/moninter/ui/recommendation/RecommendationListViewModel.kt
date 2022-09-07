@@ -15,6 +15,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ALL
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
@@ -41,7 +42,8 @@ class RecommendationListViewModelFactoryBuilder(
     private val shoppingCart: ShoppingCart,
     private val androidResources: AndroidResources,
     private val userSession: UserSession,
-    private val tagContext: TagContext
+    private val tagContext: TagContext,
+    private val quantityUpdateUseCase: QuantityUpdateUseCase
 ) {
     fun build(isReplaceScope: Boolean = false): Factory {
         return object : Factory {
@@ -52,6 +54,7 @@ class RecommendationListViewModelFactoryBuilder(
                     androidResources,
                     userSession,
                     tagContext,
+                    quantityUpdateUseCase,
                     isReplaceScope
                 ) as T
             }
@@ -63,10 +66,11 @@ class RecommendationListViewModel(
     private val recommendationUseCase: RecommendationUseCase,
     shoppingCart: ShoppingCart,
     private val androidResources: AndroidResources,
-    userSession: UserSession,
+    private val userSession: UserSession,
     tagContext: TagContext,
+    quantityUpdateUseCase: QuantityUpdateUseCase,
     val isReplaceScope: Boolean = false
-) : BaseProductInteractionViewModel(shoppingCart, userSession, tagContext) {
+) : BaseProductInteractionViewModel(shoppingCart, quantityUpdateUseCase, tagContext) {
     var viewModels: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
     lateinit var productsList: List<Product>
     val loading: ObservableBoolean = ObservableBoolean(false)

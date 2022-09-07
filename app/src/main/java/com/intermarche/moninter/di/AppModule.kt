@@ -87,6 +87,7 @@ import com.intermarche.moninter.domain.mkpSellerInfo.GetMkpSellerEvaluationsUseC
 import com.intermarche.moninter.domain.mkpSellerInfo.GetMkpSellerInfoUseCase
 import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.domain.offers.CustomOffersUseCase
+import com.intermarche.moninter.domain.onboarding.ActionOnAddToCartUseCase
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.order.ItmOrdersUseCase
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
@@ -349,8 +350,9 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideHighlightUtils(
         isHighlightShownUseCase: IsHighlightShownUseCase,
+        actionOnAddToCartUseCase: ActionOnAddToCartUseCase,
         context: Context
-    ): HighlightUtils = HighlightUtils(isHighlightShownUseCase, context)
+    ): HighlightUtils = HighlightUtils(isHighlightShownUseCase, actionOnAddToCartUseCase, context)
 
     @Provides
     @Singleton
@@ -472,12 +474,12 @@ class AppModule(private val application: Application) {
         userSession: UserSession,
         tagContext: TagContext,
         homeGalleriesInteractor: GetHomeGalleriesInteractor,
-        remoteParamsUseCase: RemoteParamsUseCase,
         luckyCartUseCase: LuckyCartUseCase,
         retailMediaUseCase: RetailMediaUseCase,
         localPreferences: LocalPreferences,
         onlinePreferences: OnlinePreferences,
-        tagManager: TagManager
+        tagManager: TagManager,
+        quantityUpdateUseCase: QuantityUpdateUseCase
     ): SearchViewModelFactory {
         return SearchViewModelFactory(
             networkInfoStream,
@@ -487,15 +489,15 @@ class AppModule(private val application: Application) {
             locale,
             resources,
             exceptionReporter,
-            userSession = userSession,
+            userSession,
             tagContext = tagContext,
             getHomeGalleriesInteractor = homeGalleriesInteractor,
-            remoteParamsUseCase = remoteParamsUseCase,
             luckyCartUseCase = luckyCartUseCase,
             retailMediaUseCase = retailMediaUseCase,
             localPreferences = localPreferences,
             onlinePreferences = onlinePreferences,
-            tagManager = tagManager
+            tagManager = tagManager,
+            quantityUpdateUseCase = quantityUpdateUseCase
         )
     }
 
@@ -510,10 +512,10 @@ class AppModule(private val application: Application) {
         storesManager: UserStoresManager,
         productCategoryRepository: ProductCategoryRepository,
         onlinePreferences: OnlinePreferences,
-        tagContext: TagContext,
         recommendationUseCase: RecommendationUseCase,
         localPreferences: LocalPreferences,
         freeShippingConditionUseCase: FreeShippingConditionUseCase,
+        quantityUpdateUseCase: QuantityUpdateUseCase,
         tagManager: TagManager
     ): ShoppingCartViewModel {
         return ShoppingCartViewModel(
@@ -524,10 +526,10 @@ class AppModule(private val application: Application) {
             getDeliveriesUseCase = getDeliveriesUseCase,
             productCategoryRepository = productCategoryRepository,
             onlinePreferences = onlinePreferences,
-            tagContext = tagContext,
             recommendationUseCase = recommendationUseCase,
             localPreferences = localPreferences,
             freeShippingConditionUseCase = freeShippingConditionUseCase,
+            quantityUpdateUseCase = quantityUpdateUseCase,
             tagManager = tagManager
         )
     }
@@ -644,19 +646,19 @@ class AppModule(private val application: Application) {
         productCategoryRepository: ProductCategoryRepository,
         shoppingCart: ShoppingCart,
         storesManager: UserStoresManager,
-        userSession: UserSession,
         tagContext: TagContext,
         retailMediaUseCase: RetailMediaUseCase,
-        onlinePreferences: OnlinePreferences
+        onlinePreferences: OnlinePreferences,
+        quantityUpdateUseCase: QuantityUpdateUseCase
     ): ProductFamiliesViewModel {
         return ProductFamiliesViewModel(
             productCategoryRepository,
             shoppingCart,
             storesManager,
-            userSession = userSession,
             tagContext = tagContext,
             retailMediaUseCase = retailMediaUseCase,
-            onlinePreferences = onlinePreferences
+            onlinePreferences = onlinePreferences,
+            quantityUpdateUseCase = quantityUpdateUseCase
         )
     }
 
@@ -672,7 +674,7 @@ class AppModule(private val application: Application) {
         userSession: UserSession,
         tagContext: TagContext,
         luckyCartUseCase: LuckyCartUseCase,
-        remoteParamsUseCase: RemoteParamsUseCase,
+        quantityUpdateUseCase: QuantityUpdateUseCase,
         localPreferences: LocalPreferences,
         tagManager: TagManager
     ): ProductListViewModelFamilyFactory {
@@ -686,9 +688,9 @@ class AppModule(private val application: Application) {
             userSession = userSession,
             tagContext = tagContext,
             luckyCartUseCase = luckyCartUseCase,
-            remoteParamsUseCase = remoteParamsUseCase,
             localPreferences = localPreferences,
-            tagManager = tagManager
+            tagManager = tagManager,
+            quantityUpdateUseCase = quantityUpdateUseCase,
         )
     }
 
@@ -981,10 +983,11 @@ class AppModule(private val application: Application) {
     fun provideShopViewModelFactory(
         getShopUseCase: GetShopUseCase,
         shoppingCart: ShoppingCart,
-        storesManager: UserStoresManager,
         userSession: UserSession,
+        storesManager: UserStoresManager,
         luckyCartUseCase: LuckyCartUseCase,
-        tagContext: TagContext
+        tagContext: TagContext,
+        quantityUpdateUseCase: QuantityUpdateUseCase
     ): ShopViewModelFactory {
         return ShopViewModelFactory(
             getShopUseCase,
@@ -992,7 +995,8 @@ class AppModule(private val application: Application) {
             userSession,
             storesManager,
             luckyCartUseCase,
-            tagContext
+            tagContext,
+            quantityUpdateUseCase
         )
     }
 
@@ -1011,7 +1015,8 @@ class AppModule(private val application: Application) {
         luckyCartUseCase: LuckyCartUseCase,
         remoteParamsUseCase: RemoteParamsUseCase,
         localPreferences: LocalPreferences,
-        tagManager: TagManager
+        tagManager: TagManager,
+        quantityUpdateUseCase: QuantityUpdateUseCase
     ): ProductListViewModelShopFactory {
         return ProductListViewModelShopFactory(
             shopRepository,
@@ -1025,7 +1030,8 @@ class AppModule(private val application: Application) {
             storesManager = storesManager,
             remoteParamsUseCase = remoteParamsUseCase,
             localPreferences = localPreferences,
-            tagManager = tagManager
+            tagManager = tagManager,
+            quantityUpdateUseCase = quantityUpdateUseCase
         )
     }
 
@@ -1043,7 +1049,8 @@ class AppModule(private val application: Application) {
         storesManager: UserStoresManager,
         luckyCartUseCase: LuckyCartUseCase,
         localPreferences: LocalPreferences,
-        tagManager: TagManager
+        tagManager: TagManager,
+        quantityUpdateUseCase: QuantityUpdateUseCase
     ): MemoSearchListViewModelFactory {
         return MemoSearchListViewModelFactory(
             productSearchRepository,
@@ -1056,18 +1063,18 @@ class AppModule(private val application: Application) {
             storesManager,
             luckyCartUseCase = luckyCartUseCase,
             localPreferences = localPreferences,
-            tagManager = tagManager
+            tagManager = tagManager,
+            quantityUpdateUseCase = quantityUpdateUseCase
         )
     }
 
     @Provides
     @Singleton
     fun provideMemoSearchViewModelFactory(
-        shoppingCart: ShoppingCart,
-        userSession: UserSession,
+        quantityUpdateUseCase: QuantityUpdateUseCase,
         tagContext: TagContext
     ): MemoSearchViewModelFactory {
-        return MemoSearchViewModelFactory(shoppingCart, userSession, tagContext)
+        return MemoSearchViewModelFactory(quantityUpdateUseCase, tagContext)
     }
 
     @Provides
@@ -1102,7 +1109,7 @@ class AppModule(private val application: Application) {
         resources: AndroidResources,
         userSession: UserSession,
         tagContext: TagContext,
-        remoteParamsUseCase: RemoteParamsUseCase
+        quantityUpdateUseCase: QuantityUpdateUseCase
     ): ScanHistoryViewModelFactory {
         return ScanHistoryViewModelFactory(
             useCase,
@@ -1110,7 +1117,7 @@ class AppModule(private val application: Application) {
             resources,
             userSession,
             tagContext,
-            remoteParamsUseCase
+            quantityUpdateUseCase
         )
     }
 
@@ -1121,7 +1128,7 @@ class AppModule(private val application: Application) {
         resources: AndroidResources,
         userSession: UserSession,
         tagContext: TagContext,
-        remoteParamsUseCase: RemoteParamsUseCase
+        quantityUpdateUseCase: QuantityUpdateUseCase
     ): QuickShoppingViewModelFactory {
         return QuickShoppingViewModelFactory(
             useCase,
@@ -1129,7 +1136,7 @@ class AppModule(private val application: Application) {
             resources,
             userSession,
             tagContext,
-            remoteParamsUseCase
+            quantityUpdateUseCase
         )
     }
 
@@ -1140,34 +1147,32 @@ class AppModule(private val application: Application) {
         resources: AndroidResources,
         userSession: UserSession,
         tagContext: TagContext,
-        remoteParamsUseCase: RemoteParamsUseCase
+        quantityUpdateUseCase: QuantityUpdateUseCase
     ): AlternativesProductViewModelFactory {
         return AlternativesProductViewModelFactory(
             useCase,
             shoppingCart,
             resources,
             userSession,
-            tagContext,
-            remoteParamsUseCase
+            quantityUpdateUseCase,
+            tagContext
         )
     }
 
     @Provides
     fun provideProductsByScoreViewModelFactory(
         useCase: ProductsByScoreUseCase,
-        shoppingCart: ShoppingCart,
         resources: AndroidResources,
         userSession: UserSession,
         tagContext: TagContext,
-        remoteParamsUseCase: RemoteParamsUseCase
+        quantityUpdateUseCase: QuantityUpdateUseCase
     ): BilanConsoProductByScoreViewModelFactory {
         return BilanConsoProductByScoreViewModelFactory(
             useCase,
-            shoppingCart,
             resources,
             userSession,
             tagContext,
-            remoteParamsUseCase
+            quantityUpdateUseCase
         )
     }
 
@@ -1208,9 +1213,9 @@ class AppModule(private val application: Application) {
         userSession: UserSession,
         scoreLevelsRepository: ScoreLevelsRepository,
         dynamicPositionsRepository: DynamicPositionsRepository,
-        remoteParamsUseCase: RemoteParamsUseCase,
         mobileLandingUsecase: MobileLandingUseCase,
-        now: Now
+        now: Now,
+        quantityUpdateUseCase: QuantityUpdateUseCase
     ): ProductDetailsViewModelFactory {
         return ProductDetailsViewModelFactory(
             storesManager,
@@ -1220,9 +1225,9 @@ class AppModule(private val application: Application) {
             userSession = userSession,
             scoreLevelsRepository = scoreLevelsRepository,
             dynamicPositionsRepository = dynamicPositionsRepository,
-            remoteParamsUseCase = remoteParamsUseCase,
             mobileLandingUseCase = mobileLandingUsecase,
-            now = now
+            now = now,
+            quantityUpdateUseCase = quantityUpdateUseCase
         )
     }
 
@@ -1233,7 +1238,8 @@ class AppModule(private val application: Application) {
         userSession: UserSession,
         tagContext: TagContext,
         resources: AndroidResources,
-        quickViewUseCase: QuickViewUseCase
+        quickViewUseCase: QuickViewUseCase,
+        quantityUpdateUseCase: QuantityUpdateUseCase
     ): ProductQuickViewViewModelFactory {
         return ProductQuickViewViewModelFactory(
             storesManager,
@@ -1241,7 +1247,8 @@ class AppModule(private val application: Application) {
             userSession,
             tagContext,
             resources,
-            quickViewUseCase
+            quickViewUseCase,
+            quantityUpdateUseCase
         )
     }
 
@@ -1354,16 +1361,16 @@ class AppModule(private val application: Application) {
         shoppingCart: ShoppingCart,
         userSession: UserSession,
         tagContext: TagContext,
-        remoteParamsUseCase: RemoteParamsUseCase,
-        prospectusProductsUseCase: ProspectusProductsUseCase
+        prospectusProductsUseCase: ProspectusProductsUseCase,
+        quantityUpdateUseCase: QuantityUpdateUseCase
     ): ProspectusViewModelFactory {
         return ProspectusViewModelFactory(
             getProductDetailsInteractor,
             shoppingCart,
             userSession,
             tagContext,
-            remoteParamsUseCase,
-            prospectusProductsUseCase
+            prospectusProductsUseCase,
+            quantityUpdateUseCase
         )
     }
 
@@ -1488,33 +1495,29 @@ class AppModule(private val application: Application) {
     fun provideCheckoutConflictViewModelFactory(
         shoppingCart: ShoppingCart,
         resources: AndroidResources,
+        quantityUpdateUseCase: QuantityUpdateUseCase,
         locale: Locale,
-        userSession: UserSession
     ): CheckoutConflictViewModelFactory {
         return CheckoutConflictViewModelFactory(
             shoppingCart = shoppingCart,
             resources = resources,
+            quantityUpdateUseCase = quantityUpdateUseCase,
             locale = locale,
-            userSession = userSession
         )
     }
 
     @Provides
     fun provideBarCodeViewModeSearchFactory(
         getProductDetailsInteractor: GetProductDetailsInteractor,
-        shoppingCart: ShoppingCart,
-        userSession: UserSession,
         tagContext: TagContext,
-        remoteParamsUseCase: RemoteParamsUseCase,
-        scanHistoryUseCase: ScanHistoryUseCase
+        scanHistoryUseCase: ScanHistoryUseCase,
+        quantityUpdateUseCase: QuantityUpdateUseCase
     ): BarCodeViewModeSearchFactory {
         return BarCodeViewModeSearchFactory(
             getProductDetailsInteractor,
-            shoppingCart,
-            userSession,
             tagContext,
-            remoteParamsUseCase = remoteParamsUseCase,
-            scanHistoryUseCase = scanHistoryUseCase
+            scanHistoryUseCase = scanHistoryUseCase,
+            quantityUpdateUseCase = quantityUpdateUseCase
         )
     }
 
@@ -1548,7 +1551,8 @@ class AppModule(private val application: Application) {
         incidentsUseCase: IncidentsUseCase,
         productSearchRepository: ProductSearchRepository,
         tagManager: TagManager,
-        retailMediaUseCase: RetailMediaUseCase
+        retailMediaUseCase: RetailMediaUseCase,
+        quantityUpdateUseCase: QuantityUpdateUseCase
     ): HomeViewModel {
         return HomeViewModel(
             shoppingCart = shoppingCart,
@@ -1579,6 +1583,7 @@ class AppModule(private val application: Application) {
             productSearchRepository = productSearchRepository,
             tagManager = tagManager,
             retailMediaUseCase = retailMediaUseCase,
+            quantityUpdateUseCase = quantityUpdateUseCase
         )
     }
 
@@ -1841,13 +1846,15 @@ class AppModule(private val application: Application) {
         shoppingCart: ShoppingCart,
         androidResources: AndroidResources,
         userSession: UserSession,
-        tagContext: TagContext
+        tagContext: TagContext,
+        quantityUpdateUseCase: QuantityUpdateUseCase
     ) = RecommendationListViewModelFactoryBuilder(
         recommendationUseCase,
         shoppingCart,
         androidResources,
         userSession,
-        tagContext
+        tagContext,
+        quantityUpdateUseCase
     )
 
     @Provides
@@ -1856,12 +1863,14 @@ class AppModule(private val application: Application) {
         shoppingCart: ShoppingCart,
         userSession: UserSession,
         tagContext: TagContext,
-        androidResources: AndroidResources
+        androidResources: AndroidResources,
+        quantityUpdateUseCase: QuantityUpdateUseCase
     ) = RecommendationMainViewModelFactoryBuilder(
         shoppingCart,
         userSession,
         tagContext,
-        androidResources
+        androidResources,
+        quantityUpdateUseCase
     )
 
     @Provides
@@ -1875,16 +1884,16 @@ class AppModule(private val application: Application) {
     @Provides
     @Singleton
     fun provideMKPOrderDetailViewModelFactoryBuilder(
-        shoppingCart: ShoppingCart,
-        userSession: UserSession,
         orderPlacedPageUseCase: OrderPlacedPageUseCase,
         localStorageDelegate: LocalStorageDelegate,
+        quantityUpdateUseCase: QuantityUpdateUseCase,
+        tagManager: TagManager
     ): MKPOrderDetailViewModelFactoryBuilder =
         MKPOrderDetailViewModelFactoryBuilder(
-            shoppingCart = shoppingCart,
-            userSession = userSession,
             orderPlacedPagUseCase = orderPlacedPageUseCase,
-            localStorageDelegate = localStorageDelegate
+            localStorageDelegate = localStorageDelegate,
+            quantityUpdateUseCase = quantityUpdateUseCase,
+            tagManager = tagManager
         )
 
     @Provides

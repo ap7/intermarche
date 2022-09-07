@@ -5,11 +5,13 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.ViewGroup
 import androidx.activity.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.ActivityRecommendationBinding
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.recommendation.RecommendationScope.PRODUCT
 import com.intermarche.moninter.domain.recommendation.RecommendationScope.PRODUCT_CART
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -29,6 +31,7 @@ import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 
 class RecommendationActivity :
     BaseShoppingCartToolbarActivity(R.layout.activity_recommendation),
@@ -69,6 +72,8 @@ class RecommendationActivity :
 
     var isReplaceScope: Boolean = false
     lateinit var productUnavailable: Product
+
+    @Suppress("LongMethod")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
@@ -117,6 +122,27 @@ class RecommendationActivity :
         viewModel.addToShoppingListLiveData.observe(this) {
             addToShoppingCartList(productUnavailable)
         }
+
+        lifecycleScope.launch {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.singleEvent.collect { event ->
+                    when (event) {
+                        is RecommendationMainViewModel.SingleEvent.FinishReplaceProduct -> {
+                            setResult(
+                                Activity.RESULT_OK,
+                                intent.apply {
+                                    putExtra(
+                                        ProductReplacementLegacyFragment.ARG_NEW_PRODUCT,
+                                        event.product
+                                    )
+                                }
+                            )
+                            finish()
+                        }
+                    }
+                }
+            }
+        }
     }
 
     override fun onQuantityItemPicked(
@@ -133,19 +159,10 @@ class RecommendationActivity :
             TagManager.ADD_TO_CART_FROM.RECOMMENDATION_UNAVAILABLE
         )
         if (isReplaceScope) {
-            viewModel.replaceProduct(
+            viewModel.replaceItmProduct(
                 newProduct = product,
                 oldProduct = productUnavailable,
-                newQuantity = newQuantity,
-                observer = {
-                    setResult(
-                        Activity.RESULT_OK,
-                        intent.apply {
-                            putExtra(ProductReplacementLegacyFragment.ARG_NEW_PRODUCT, product)
-                        }
-                    )
-                    finish()
-                }
+                newQuantity = newQuantity
             )
         } else {
             viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
@@ -160,9 +177,7 @@ class RecommendationActivity :
         QuantityPickerDialog.show(
             this,
             product,
-            viewModel.shoppingCart.getShoppingCartItemQuantity(
-                productId = product.getIdProduct(offerId), offerId = offerId
-            ),
+            viewModel.getShoppingCartItemQuantity(product = product, offerId = offerId),
             offerId = offerId,
             isProductReplace = true
         )
@@ -175,14 +190,7 @@ class RecommendationActivity :
         val product = productItemViewModel.cellModel.product
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view)
         this.window.applyDefaultTransitions()
-        tagManager.sendProductClickECom(
-            product,
-            viewModel.getShoppingCartItem(
-                product.getIdProduct(product.marketPlace?.offerId),
-                product.marketPlace?.offerId
-            )?.quantityIncrementCount
-                ?: 0
-        )
+        tagManager.sendProductClickECom(product, productItemViewModel.cellModel.quantity)
         startActivity(
             ProductDetailsActivity.createIntent(
                 this,

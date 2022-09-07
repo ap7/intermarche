@@ -11,7 +11,6 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.FavouriteListDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
-import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.store.user.StoreStatus
@@ -121,7 +120,7 @@ class FavouriteShoppingListDetailsActivity :
         QuantityPickerDialog.show(
             this,
             product,
-            viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.getIdProduct()),
+            viewModel.getShoppingCartItemQuantity(product),
             offerId = null
         )
     }
@@ -145,7 +144,7 @@ class FavouriteShoppingListDetailsActivity :
                 tagManager.sendAddToCartFromShoppingList(model.product)
             },
             from = TagManager.ADD_TO_CART_FROM.SHOPPING_LIST,
-            isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product))
+            isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(model.product)
         )
     }
 

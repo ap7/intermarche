@@ -1,9 +1,9 @@
 package com.intermarche.moninter.ui.cart
 
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.CommonConflictFoundException
@@ -19,6 +19,7 @@ import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
 import com.intermarche.moninter.domain.cart.PreOrderStatus
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems
@@ -48,7 +49,6 @@ import com.intermarche.moninter.ui.checkout.delivery.CheckoutFooterUiState
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
 import com.intermarche.moninter.ui.designsystem.utils.htmlRes
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
-import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.entities.DialogUIState
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
@@ -74,17 +74,17 @@ import timber.log.Timber
 
 @Suppress("LongParameterList", "TooManyFunctions")
 class ShoppingCartViewModel(
-    override val shoppingCart: ShoppingCart,
+    shoppingCart: ShoppingCart,
     private val userProfile: UserProfile,
     userSession: UserSession,
     userStoresManager: UserStoresManager,
     getDeliveriesUseCase: GetDeliveriesUseCase,
     private val productCategoryRepository: ProductCategoryRepository,
     private val onlinePreferences: OnlinePreferences,
-    tagContext: TagContext,
     private val recommendationUseCase: RecommendationUseCase,
     private val localPreferences: LocalPreferences,
     private val freeShippingConditionUseCase: FreeShippingConditionUseCase,
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val tagManager: TagManager,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
@@ -93,8 +93,7 @@ class ShoppingCartViewModel(
     userStoresManager = userStoresManager,
     deliveriesUseCase = getDeliveriesUseCase,
     locale = countryLocale,
-    userSession = userSession,
-    tagContext = tagContext
+    userSession = userSession
 ) {
 
     private val _state = MutableStateFlow(
@@ -576,12 +575,11 @@ class ShoppingCartViewModel(
         return shoppingCart.getItems(CartType.ITM).toList()
     }
 
-    fun addListOfProductToCart(productsQuantity: List<Pair<Product, Int>>) {
-        productsQuantity.forEach {
-            updateItemQuantity(product = it.first, newQuantity = it.second, withSync = false)
+    fun addListOfProductToCart(productsQuantity: List<Pair<Product, Int>>) =
+        viewModelScope.launch(backgroundDispatcher) {
+            quantityUpdateUseCase.addAllToCartNoSync(productsQuantity)
+            syncCart().onErrorComplete().await()
         }
-        syncCart()
-    }
 
     private fun shouldShowCheckoutConflictScreen(): Boolean {
         return shoppingCart.getItems(ITM).any { !it.product.isAvailable }
@@ -743,6 +741,24 @@ class ShoppingCartViewModel(
 
     fun getCommercialGameIds(): List<Int> = commercialGameIds.toList()
 
+    fun addToCart(
+        product: Product,
+        toAddQuantity: Int
+    ) = viewModelScope.launch(backgroundDispatcher) {
+        startLoading()
+        quantityUpdateUseCase.addToCartNoSync(product, toAddQuantity)
+        syncCart().onErrorComplete().await()
+        stopLoading()
+    }
+
+    fun getProductCountExcess(): Int {
+
+        return (
+            _state.value.carts.find { it.sellerId == ITM_SELLER_ID }?.cartHeaderUiState
+                ?.productsCount ?: 0
+            ) - QuantityUpdateUseCase.MAXIMUM_ITM_PRODUCTS_COUNT
+    }
+
     interface Listener : ShoppingCartAnimationsListener
 }
 
@@ -751,13 +767,12 @@ interface ShouldLogoutListener {
 }
 
 abstract class BaseShoppingCartViewModel(
-    override val shoppingCart: ShoppingCart,
+    val shoppingCart: ShoppingCart,
     val locale: Locale,
     val userStoresManager: UserStoresManager,
     val deliveriesUseCase: GetDeliveriesUseCase,
-    userSession: UserSession,
-    tagContext: TagContext
-) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
+    protected val userSession: UserSession,
+) : ViewModel() { // QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
 
     fun observeDeliveries(): Single<Deliveries> {
         return userStoresManager.getStoreOrError()

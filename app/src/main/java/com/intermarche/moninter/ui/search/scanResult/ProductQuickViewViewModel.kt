@@ -12,6 +12,7 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SCAN_RESULT_
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SCAN_RESULT_UNAVAILABLE
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ALL
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
@@ -40,13 +41,15 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
+@Suppress("LongParameterList")
 class ProductQuickViewViewModelFactory(
     private val storesManager: UserStoresManager,
     private val shoppingCart: ShoppingCart,
     private val userSession: UserSession,
     private val tagContext: TagContext,
     private val resources: AndroidResources,
-    private val quickViewUseCase: QuickViewUseCase
+    private val quickViewUseCase: QuickViewUseCase,
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
 ) {
     fun supply(productDetails: ProductDetails): ProductQuickViewViewModel {
         return ProductQuickViewViewModel(
@@ -56,16 +59,17 @@ class ProductQuickViewViewModelFactory(
             tagContext,
             resources,
             productDetails,
-            quickViewUseCase
+            quickViewUseCase,
+            quantityUpdateUseCase
         )
     }
 }
 
 abstract class BaseProductInteractionViewModel(
-    shoppingCart: ShoppingCart,
-    userSession: UserSession,
+    protected val shoppingCart: ShoppingCart,
+    quantityUpdateUseCase: QuantityUpdateUseCase,
     tagContext: TagContext
-) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext), ProductRegularListener {
+) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext), ProductRegularListener {
 
     val onAddToCart: MutableLiveData<AddToCartParams> = MutableLiveData()
     val onOpenQuantityPicker: MutableLiveData<QuantityUpdateParams> = MutableLiveData()
@@ -81,8 +85,7 @@ abstract class BaseProductInteractionViewModel(
     override fun onShoppingCartQuantityClick(model: CellProductModel, auctionId: String?) {
         onOpenQuantityPicker.value = QuantityUpdateParams(
             model.product,
-            shoppingCart[model.product.getIdProduct()]?.quantityIncrementCount
-                ?: 0,
+            getShoppingCartItemQuantity(model.product) ?: 0,
             null
         )
     }
@@ -103,6 +106,7 @@ abstract class BaseProductInteractionViewModel(
     }
 }
 
+@Suppress("LongParameterList")
 open class ProductQuickViewViewModel(
     storesManager: UserStoresManager,
     shoppingCart: ShoppingCart,
@@ -110,8 +114,9 @@ open class ProductQuickViewViewModel(
     tagContext: TagContext,
     private val resources: AndroidResources,
     val productDetails: ProductDetails,
-    private val quickViewUseCase: QuickViewUseCase
-) : BaseProductInteractionViewModel(shoppingCart, userSession, tagContext) {
+    private val quickViewUseCase: QuickViewUseCase,
+    quantityUpdateUseCase: QuantityUpdateUseCase,
+) : BaseProductInteractionViewModel(shoppingCart, quantityUpdateUseCase, tagContext) {
     val priceVisibility: ObservableBoolean =
         ObservableBoolean(
             if (productDetails.isFromZoom)

@@ -53,6 +53,7 @@ import java.util.Calendar
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ConcurrentMap
 import java.util.concurrent.atomic.AtomicReference
+import kotlinx.coroutines.flow.MutableSharedFlow
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
@@ -82,6 +83,8 @@ class LocalShoppingCartRepository(
      * Subscribe to this observable to be notified when data changed
      */
     override val changes: PublishSubject<Optional<SynchronizedItems>> = onChange
+
+    override val addToCartEvent = MutableSharedFlow<Pair<Product, Int>>()
 
     /**
      * Reference to a snapshot

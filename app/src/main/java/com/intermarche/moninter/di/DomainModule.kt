@@ -93,6 +93,7 @@ import com.intermarche.moninter.domain.mkpSellerInfo.MkpSellerInfoRepository
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingRepository
 import com.intermarche.moninter.domain.offers.CustomOffersRepository
 import com.intermarche.moninter.domain.offers.CustomOffersUseCase
+import com.intermarche.moninter.domain.onboarding.ActionOnAddToCartUseCase
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.onboarding.OnboardingRepository
 import com.intermarche.moninter.domain.order.ItmOrdersUseCase
@@ -165,7 +166,6 @@ import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import dagger.Module
 import dagger.Provides
 import javax.inject.Singleton
-import kotlinx.coroutines.CoroutineDispatcher
 
 @Suppress("LargeClass", "TooManyFunctions")
 @Module
@@ -255,17 +255,12 @@ class DomainModule {
     fun provideShoppingCart(
         localShoppingCartRepository: ShoppingCartRepository,
         shoppingCartSyncer: ShoppingCartSyncer,
-        userSession: UserSession,
-        quantityUpdateUseCase: QuantityUpdateUseCase,
-        @BackgroundDispatcher
-        backgroundDispatcher: CoroutineDispatcher
+        userSession: UserSession
     ): ShoppingCart {
         return ShoppingCart(
             localShoppingCartRepository,
             shoppingCartSyncer,
-            userSession,
-            quantityUpdateUseCase,
-            backgroundDispatcher
+            userSession
         )
     }
 
@@ -978,4 +973,14 @@ class DomainModule {
     @Provides
     fun provideSearchStoresUseCase(storeRepository: StoreRepository) =
         SearchStoresUseCase(storeRepository)
+
+    @Provides
+    fun provideActionOnAddToCartUseCase(
+        shoppingCartRepository: ShoppingCartRepository,
+        onboardingRepository: OnboardingRepository,
+        userSession: UserSession,
+        remoteParamsRepository: RemoteParamsRepository
+    ) = ActionOnAddToCartUseCase(
+        shoppingCartRepository, onboardingRepository, userSession, remoteParamsRepository
+    )
 }

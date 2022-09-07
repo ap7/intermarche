@@ -154,7 +154,7 @@ class RecommendationProductListFragment : BaseFragment() {
                         )
                     },
                     isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
-                        listOf(addToCartParams.product)
+                        addToCartParams.product
                     ),
                     from = if (scope == RecommendationScope.CART)
                         TagManager.ADD_TO_CART_FROM.RECOMMENDATION_STEP_1 else
@@ -181,8 +181,7 @@ class RecommendationProductListFragment : BaseFragment() {
                         QuantityPickerDialog.show(
                             context,
                             paramas.product,
-                            viewModel.shoppingCart.lotListProducts?.firstOrNull { paramas.product.idProduit == it.productId }?.quantity
-                                ?: paramas.quantityIncrementCount,
+                            paramas.quantityIncrementCount,
                             isProductReplace = isReplaceScope,
                             offerId = paramas.offerId
                         )

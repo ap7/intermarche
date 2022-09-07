@@ -29,13 +29,6 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.Disposable
 import io.reactivex.subjects.BehaviorSubject
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.rx2.await
-import kotlinx.coroutines.rx2.rxCompletable
-import kotlinx.coroutines.withContext
 import kotlinx.parcelize.Parcelize
 import timber.log.Timber
 
@@ -47,8 +40,6 @@ class ShoppingCart(
     private val shoppingCartRepository: UserShoppingCartRepository,
     private val syncer: ShoppingCartSyncer,
     private val userSession: UserSession,
-    private val quantityUpdateUseCase: QuantityUpdateUseCase,
-    private val backgroundDispatcher: CoroutineDispatcher
 ) : Iterable<Item> {
 
     /**
@@ -197,12 +188,6 @@ class ShoppingCart(
             .filter { it.value.isNotEmpty() }.keys.any { it.id == ITM_SELLER_ID }
     }
 
-    fun getShoppingCartItemQuantity(productId: String, offerId: String? = null): Int? {
-        return lotListProducts?.firstOrNull { productId == it.productId }?.quantity
-            ?: offerId?.let { this[productId, it]?.quantityIncrementCount }
-            ?: this[productId]?.quantityIncrementCount
-    }
-
     fun clearSellerCart(cartSellerId: String): Completable {
         if (cartSellerId == ITM_SELLER_ID) {
             lotListProducts?.clear()
@@ -304,39 +289,6 @@ class ShoppingCart(
 
     fun getTotalItemsCount(): Int {
         return shoppingCartRepository.getTotalItems()
-    }
-
-    fun addProductIntoCart(
-        product: Product,
-        units: Int,
-        withSync: Boolean,
-        action: (() -> Unit)? = null,
-        offerId: String?
-    ) {
-        val productToAdd = offerId?.let { product.copy(itemId = offerId) } ?: product
-        GlobalScope.launch(backgroundDispatcher) {
-            quantityUpdateUseCase.addToCartNoSync(productToAdd, units)
-            if (withSync) {
-                syncCart()
-            } else withContext(Dispatchers.Main) {
-                action?.invoke()
-            }
-        }
-    }
-
-    fun addProductIntoCartBlocking(
-        product: Product,
-        units: Int,
-        observer: CompletableObserver,
-        offerId: String?
-    ) {
-        val productToAdd = offerId?.let { product.copy(itemId = offerId) } ?: product
-        rxCompletable(backgroundDispatcher) {
-            quantityUpdateUseCase.addToCartNoSync(productToAdd, units)
-            kotlin.runCatching { syncBlocking().onErrorComplete().await() }
-        }
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe(observer)
     }
 
     fun addOrUpdateComment(product: Product, comment: String) {

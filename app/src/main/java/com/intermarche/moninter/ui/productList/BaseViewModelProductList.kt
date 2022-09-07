@@ -16,13 +16,13 @@ import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_C
 import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_SHOP
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.FiltrableProductListUseCase
 import com.intermarche.moninter.domain.product.ProductsFilters
 import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
-import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.store.shop.BaseProductListRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.RequestState
@@ -46,6 +46,7 @@ import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.rxkotlin.subscribeBy
 import io.reactivex.subjects.BehaviorSubject
 import java.util.Locale
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -54,24 +55,20 @@ import timber.log.Timber
 @Suppress("LongParameterList", "TooManyFunctions")
 open class BaseViewModelProductList(
     productListRepository: BaseProductListRepository,
-    override val shoppingCart: ShoppingCart,
+    val shoppingCart: ShoppingCart,
     private val locale: Locale,
     private val resources: AndroidResources,
     private val exceptionReporter: ExceptionReporter,
-    userSession: UserSession,
+    val userSession: UserSession,
     tagContext: TagContext,
     private val storesManager: UserStoresManager,
     val luckyCartUseCase: LuckyCartUseCase,
     private val modeFilter: Mode,
-    override val remoteParamsUseCase: RemoteParamsUseCase? = null,
     open val localPreferences: LocalPreferences,
-    private val tagManager: TagManager
-) : QuantityUpdateViewModel(
-    shoppingCart,
-    userSession,
-    tagContext = tagContext,
-    remoteParamsUseCase = remoteParamsUseCase
-),
+    private val tagManager: TagManager,
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext,),
     FiltrableProductListUseCase {
     /**
      * Observe the product list for the given category. Resilient to subscribe/unsubscribe, will
@@ -325,6 +322,10 @@ open class BaseViewModelProductList(
 
     fun removeFilter(filter: Query.Filter) {
         toggleFilter(filter)
+    }
+
+    fun removeFlashSaleFromShoppingCart(productId: String) = viewModelScope.launch(backgroundDispatcher) {
+        quantityUpdateUseCase.removeItemFromCart(productId)
     }
 
     fun onFiltersFabExpanded(expanded: Boolean) {

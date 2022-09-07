@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_DISCOUNT
 import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_SHOP
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
@@ -34,6 +35,8 @@ import io.reactivex.Scheduler
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -41,6 +44,7 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 
+@Suppress("LongParameterList")
 class ShopViewModelFactory(
     private val getShopUseCase: GetShopUseCase,
     private val shoppingCart: ShoppingCart,
@@ -48,6 +52,7 @@ class ShopViewModelFactory(
     private val storesManager: UserStoresManager,
     private val luckyCartUseCase: LuckyCartUseCase,
     private val tagContext: TagContext,
+    private val quantityUpdateUseCase: QuantityUpdateUseCase
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return ShopViewModel(
@@ -56,19 +61,23 @@ class ShopViewModelFactory(
             userSession,
             storesManager,
             luckyCartUseCase,
-            tagContext
+            tagContext,
+            quantityUpdateUseCase
         ) as T
     }
 }
 
+@Suppress("LongParameterList")
 class ShopViewModel(
     private val getShopUseCase: GetShopUseCase,
-    override val shoppingCart: ShoppingCart,
-    userSession: UserSession,
+    val shoppingCart: ShoppingCart,
+    val userSession: UserSession,
     private val storesManager: UserStoresManager,
     private val luckyCartUseCase: LuckyCartUseCase,
     tagContext: TagContext,
-) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
+    quantityUpdateUseCase: QuantityUpdateUseCase,
+    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext, backgroundDispatcher) {
 
     private val retry = PublishRelay.create<Unit>()
     var listener: ShopViewModelListener? = null

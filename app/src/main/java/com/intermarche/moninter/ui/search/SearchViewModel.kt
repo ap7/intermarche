@@ -13,11 +13,11 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
-import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.retailmedia.RetailMediaAdFormat
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
 import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
@@ -50,7 +50,7 @@ import timber.log.Timber
 class SearchViewModelFactory(
     private val networkInfoStream: NetworkInfoStream,
     private val productSearchRepository: ProductSearchRepository,
-    private val shoppingCart: ShoppingCart,
+    val shoppingCart: ShoppingCart,
     private val storesManager: UserStoresManager,
     private val locale: Locale,
     private val resources: AndroidResources,
@@ -58,12 +58,12 @@ class SearchViewModelFactory(
     private val userSession: UserSession,
     private val tagContext: TagContext,
     private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
-    private val remoteParamsUseCase: RemoteParamsUseCase,
     private val luckyCartUseCase: LuckyCartUseCase,
     private val retailMediaUseCase: RetailMediaUseCase,
     private val localPreferences: LocalPreferences,
     private val onlinePreferences: OnlinePreferences,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
 ) {
     fun supply(): SearchViewModel {
         return SearchViewModel(
@@ -78,12 +78,12 @@ class SearchViewModelFactory(
             tagContext,
             getHomeGalleriesInteractor,
             modeFilter = SEARCH,
-            remoteParamsUseCase = remoteParamsUseCase,
             luckyCartUseCase = luckyCartUseCase,
             retailMediaUseCase = retailMediaUseCase,
             localPreferences = localPreferences,
             onlinePreferences = onlinePreferences,
-            tagManager = tagManager
+            tagManager = tagManager,
+            quantityUpdateUseCase = quantityUpdateUseCase
         )
     }
 }
@@ -92,7 +92,7 @@ class SearchViewModelFactory(
 class SearchViewModel(
     private val networkInfoStream: NetworkInfoStream,
     private val productSearchRepository: ProductSearchRepository,
-    override val shoppingCart: ShoppingCart,
+    shoppingCart: ShoppingCart,
     private val storesManager: UserStoresManager,
     locale: Locale,
     val resources: AndroidResources,
@@ -100,27 +100,27 @@ class SearchViewModel(
     userSession: UserSession,
     tagContext: TagContext,
     private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
-    override val remoteParamsUseCase: RemoteParamsUseCase,
     modeFilter: Mode,
     luckyCartUseCase: LuckyCartUseCase,
     private val retailMediaUseCase: RetailMediaUseCase,
     localPreferences: LocalPreferences,
     val onlinePreferences: OnlinePreferences,
-    val tagManager: TagManager
+    val tagManager: TagManager,
+    quantityUpdateUseCase: QuantityUpdateUseCase,
 ) : BaseViewModelProductList(
     productListRepository = productSearchRepository,
     shoppingCart = shoppingCart,
     storesManager = storesManager,
-    userSession = userSession,
     tagContext = tagContext,
     resources = resources,
     luckyCartUseCase = luckyCartUseCase,
     exceptionReporter = exceptionReporter,
+    userSession = userSession,
     locale = locale,
     modeFilter = modeFilter,
-    remoteParamsUseCase = remoteParamsUseCase,
     localPreferences = localPreferences,
-    tagManager = tagManager
+    tagManager = tagManager,
+    quantityUpdateUseCase = quantityUpdateUseCase
 ) {
 
     private val luckyCartDisposable: CompositeDisposable = CompositeDisposable()
@@ -231,7 +231,6 @@ class SearchViewModel(
             .map { it.filters.filter { filter -> filters.contains(filter.id.toIntOrNull()) } }
     }
 
-    fun getShoppingCartItem(ean13: String): ShoppingCart.Item? = shoppingCart[ean13]
     fun getMKPCartItem(idPdrouct: String, offerId: String): ShoppingCart.Item? =
         shoppingCart[idPdrouct, offerId]
 

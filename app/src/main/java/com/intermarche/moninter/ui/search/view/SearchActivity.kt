@@ -318,7 +318,7 @@ class SearchActivity :
                         viewModel.updateItemQuantity(model.product, quantity)
                     },
                     isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
-                        listOf(model.product)
+                        model.product
                     ),
                     from = AUTO_COMPLETE,
                     searchProductData = SearchProductData(
@@ -336,9 +336,7 @@ class SearchActivity :
                 QuantityPickerDialog.show(
                     activity = this@SearchActivity,
                     product = model.product,
-                    quantityIncrementCount = viewModel.shoppingCart.getShoppingCartItemQuantity(
-                        productId = model.product.getIdProduct()
-                    ),
+                    quantityIncrementCount = viewModel.getShoppingCartItemQuantity(model.product),
                     offerId = null,
                     auctionId = auctionId
                 )
@@ -860,9 +858,7 @@ class SearchActivity :
             QuantityPickerDialog.show(
                 this,
                 product = product,
-                quantityIncrementCount = viewModel.shoppingCart.getShoppingCartItemQuantity(
-                    productId = product.getIdProduct()
-                ),
+                quantityIncrementCount = viewModel.getShoppingCartItemQuantity(product),
                 offerId = null,
                 auctionId = auctionId
             )
@@ -906,7 +902,7 @@ class SearchActivity :
                 )
             },
             isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
-                listOf(model.product)
+                model.product
             ),
             from = AUTO_COMPLETE,
             searchProductData = SearchProductData(
@@ -946,12 +942,9 @@ class SearchActivity :
     ) {
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view)
         this.window.applyDefaultTransitions()
-        val quantity =
-            viewModel.getShoppingCartItem(productItemViewModel.cellModel.product.getIdProduct())
-                ?.quantityIncrementCount ?: 0
         tagManager.sendProductClickECom(
             productItemViewModel.cellModel.product,
-            quantity
+            productItemViewModel.cellModel.quantity
         )
         startActivity(
             ProductDetailsActivity.createIntent(

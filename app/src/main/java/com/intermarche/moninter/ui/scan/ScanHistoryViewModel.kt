@@ -7,11 +7,11 @@ import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.scan.ScanHistoryUseCase
-import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
@@ -28,7 +28,7 @@ class ScanHistoryViewModelFactory(
     private val resources: AndroidResources,
     private val userSession: UserSession,
     private val tagContext: TagContext,
-    private val remoteParamsUseCase: RemoteParamsUseCase
+    private val quantityUpdateUseCase: QuantityUpdateUseCase
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return ScanHistoryViewModel(
@@ -37,19 +37,19 @@ class ScanHistoryViewModelFactory(
             resources,
             userSession,
             tagContext,
-            remoteParamsUseCase
+            quantityUpdateUseCase
         ) as T
     }
 }
 
 class ScanHistoryViewModel(
     private val scanHistoryUseCase: ScanHistoryUseCase,
-    shoppingCart: ShoppingCart,
+    private val shoppingCart: ShoppingCart,
     private val resources: AndroidResources,
-    userSession: UserSession,
+    private val userSession: UserSession,
     tagContext: TagContext,
-    remoteParamsUseCase: RemoteParamsUseCase
-) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase),
+    quantityUpdateUseCase: QuantityUpdateUseCase
+) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext),
     LifecycleObserver {
 
     private val compositeDisposable = CompositeDisposable()

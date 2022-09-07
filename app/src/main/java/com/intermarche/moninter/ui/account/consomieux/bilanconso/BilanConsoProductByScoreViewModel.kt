@@ -7,9 +7,8 @@ import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReportEntry
 import com.intermarche.moninter.domain.bilanconso.ProductsByScoreUseCase
-import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.product.ScoreLevel
-import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.account.consomieux.BilanConsoDateSelected
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
@@ -22,32 +21,29 @@ import java.util.Calendar
 
 class BilanConsoProductByScoreViewModelFactory(
     private val useCase: ProductsByScoreUseCase,
-    private val shoppingCart: ShoppingCart,
     private val resources: AndroidResources,
     private val userSession: UserSession,
     private val tagContext: TagContext,
-    private val remoteParamsUseCase: RemoteParamsUseCase
+    private val quantityUpdateUseCase: QuantityUpdateUseCase
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return BilanConsoProductByScoreViewModel(
             useCase,
-            shoppingCart,
             resources,
             userSession,
             tagContext,
-            remoteParamsUseCase
+            quantityUpdateUseCase
         ) as T
     }
 }
 
 class BilanConsoProductByScoreViewModel(
     private val useCase: ProductsByScoreUseCase,
-    shoppingCart: ShoppingCart,
     private val resources: AndroidResources,
-    userSession: UserSession,
+    private val userSession: UserSession,
     tagContext: TagContext,
-    remoteParamsUseCase: RemoteParamsUseCase
-) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase) {
+    quantityUpdateUseCase: QuantityUpdateUseCase
+) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext) {
 
     private val compositeDisposable = CompositeDisposable()
 

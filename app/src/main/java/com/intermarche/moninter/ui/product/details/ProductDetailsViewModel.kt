@@ -34,6 +34,7 @@ import com.intermarche.moninter.domain.NetworkBaseException
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.landing.MobileLandingUseCase
@@ -62,7 +63,6 @@ import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.domain.product.isLocalProducerProduct
 import com.intermarche.moninter.domain.product.price
-import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -114,6 +114,7 @@ import java.util.concurrent.TimeUnit.DAYS
 import java.util.concurrent.TimeUnit.HOURS
 import java.util.concurrent.TimeUnit.MINUTES
 import java.util.concurrent.TimeUnit.SECONDS
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -131,9 +132,9 @@ class ProductDetailsViewModelFactory(
     private val productDetailsInteractor: GetProductDetailsInteractor,
     private val scoreLevelsRepository: ScoreLevelsRepository,
     private val dynamicPositionsRepository: DynamicPositionsRepository,
-    private val remoteParamsUseCase: RemoteParamsUseCase,
     private val mobileLandingUseCase: MobileLandingUseCase,
-    private val now: Now
+    private val now: Now,
+    private val quantityUpdateUseCase: QuantityUpdateUseCase
 ) {
     fun supply(
         product: Product,
@@ -158,10 +159,10 @@ class ProductDetailsViewModelFactory(
             dynamicPositionsRepository = dynamicPositionsRepository,
             cartInitialQuantityLabel = cartInitialQuantityLabel,
             openedFrom = openedFrom,
-            remoteParamsUseCase = remoteParamsUseCase,
             mobileLandingUseCase = mobileLandingUseCase,
             customOffer = customOffer,
-            now = now
+            now = now,
+            quantityUpdateUseCase = quantityUpdateUseCase
         )
     }
 }
@@ -169,10 +170,10 @@ class ProductDetailsViewModelFactory(
 @Suppress("LongParameterList", "LargeClass", "TooManyFunctions")
 open class ProductDetailsViewModel(
     private val storesManager: UserStoresManager,
-    override val shoppingCart: ShoppingCart,
+    val shoppingCart: ShoppingCart,
     private val productDetailsInteractor: GetProductDetailsInteractor,
     val product: Product,
-    userSession: UserSession,
+    private val userSession: UserSession,
     private val tagManager: TagManager,
     private val resources: AndroidResources,
     private val productDetails: ProductDetails?,
@@ -181,11 +182,12 @@ open class ProductDetailsViewModel(
     private val dynamicPositionsRepository: DynamicPositionsRepository,
     cartInitialQuantityLabel: String = "",
     private val openedFrom: OpenedFrom?,
-    remoteParamsUseCase: RemoteParamsUseCase,
     private val mobileLandingUseCase: MobileLandingUseCase,
     private val customOffer: CustomOffer?,
-    private val now: Now
-) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase),
+    private val now: Now,
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext),
     DefaultLifecycleObserver,
     TransitionListener {
 
@@ -868,9 +870,11 @@ open class ProductDetailsViewModel(
             tagManager.sendAlternativeProductsInteraction()
     }
 
-    private fun onFinishedFlashSaleCountDown() {
+    private fun onFinishedFlashSaleCountDown() = viewModelScope.launch {
         countDownTimerFlashSale = null
-        removeFlashSaleFromShoppingCart(productId = product.getIdProduct())
+        withContext(backgroundDispatcher) {
+            quantityUpdateUseCase.removeItemFromCart(product.itemId)
+        }
         loadDetails()
     }
 

@@ -2,11 +2,12 @@ package com.intermarche.moninter.ui.checkout.conflicts
 
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.currency
-import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ALL
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
@@ -30,21 +31,24 @@ import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.Locale
-import kotlin.collections.ArrayList
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 class CheckoutConflictViewModel(
-    shoppingCart: ShoppingCart,
+    private val shoppingCart: ShoppingCart,
     private val androidResources: AndroidResources,
     private val locale: Locale = countryLocale,
     private val deliveries: Deliveries?,
-    userSession: UserSession,
     tagContext: TagContext,
-    private val conflict: CheckoutConflicts
-) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext), LifecycleObserver {
+    private val conflict: CheckoutConflicts,
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext), LifecycleObserver {
 
     val compositeDisposable: CompositeDisposable = CompositeDisposable()
 
@@ -165,11 +169,10 @@ class CheckoutConflictViewModel(
         shoppingCart.delete(items)
     }
 
-    fun addListOfProductToCart(productsQuantity: List<Pair<Product, Int>>) {
-        productsQuantity.forEach {
-            updateItemQuantity(product = it.first, newQuantity = it.second, withSync = false)
+    fun addListOfProductToCart(productsQuantity: List<Pair<Product, Int>>) =
+        viewModelScope.launch(backgroundDispatcher) {
+            quantityUpdateUseCase.addAllToCart(productsQuantity)
         }
-    }
 }
 
 interface ShouldFinishActivityListener {
@@ -182,7 +185,7 @@ interface ShouldFinishActivityListener {
 class CheckoutConflictViewModelFactory(
     private val shoppingCart: ShoppingCart,
     private val resources: AndroidResources,
-    private val userSession: UserSession,
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val locale: Locale = countryLocale
 ) {
 
@@ -196,8 +199,8 @@ class CheckoutConflictViewModelFactory(
         locale = locale,
         deliveries = deliveries,
         conflict = conflicts,
-        userSession = userSession,
-        tagContext = tagContext
+        tagContext = tagContext,
+        quantityUpdateUseCase = quantityUpdateUseCase
     )
 }
 

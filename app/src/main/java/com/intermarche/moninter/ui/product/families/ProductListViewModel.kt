@@ -5,10 +5,10 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
-import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -17,22 +17,25 @@ import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.CATEGORY
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelFactory
 import java.util.Locale
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 
 @Suppress("LongParameterList")
 class ProductListViewModel(
     val productSearchRepository: ProductSearchRepository,
-    override val shoppingCart: ShoppingCart,
+    shoppingCart: ShoppingCart,
     locale: Locale,
     storesManager: UserStoresManager,
     resources: AndroidResources,
-    userSession: UserSession,
     exceptionReporter: ExceptionReporter,
+    userSession: UserSession,
     tagContext: TagContext,
     luckyCartUseCase: LuckyCartUseCase,
     modeFilter: Mode,
-    remoteParamsUseCase: RemoteParamsUseCase,
     localPreferences: LocalPreferences,
-    tagManager: TagManager
+    tagManager: TagManager,
+    quantityUpdateUseCase: QuantityUpdateUseCase,
+    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : BaseViewModelProductList(
     productSearchRepository,
     shoppingCart,
@@ -44,9 +47,10 @@ class ProductListViewModel(
     storesManager,
     luckyCartUseCase,
     modeFilter,
-    remoteParamsUseCase = remoteParamsUseCase,
     localPreferences,
-    tagManager = tagManager
+    tagManager = tagManager,
+    quantityUpdateUseCase = quantityUpdateUseCase,
+    backgroundDispatcher = backgroundDispatcher
 ) {
 
     override fun onProductListUpdated(productList: ProductList): ProductList {
@@ -66,9 +70,9 @@ class ProductListViewModelFamilyFactory(
     private val tagContext: TagContext,
     private val storesManager: UserStoresManager,
     val luckyCartUseCase: LuckyCartUseCase,
-    private val remoteParamsUseCase: RemoteParamsUseCase,
     private val localPreferences: LocalPreferences,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
 ) : ProductListViewModelFactory {
     override fun supply(): BaseViewModelProductList {
         return ProductListViewModel(
@@ -82,9 +86,9 @@ class ProductListViewModelFamilyFactory(
             storesManager = storesManager,
             luckyCartUseCase = luckyCartUseCase,
             modeFilter = CATEGORY,
-            remoteParamsUseCase = remoteParamsUseCase,
             localPreferences = localPreferences,
-            tagManager = tagManager
+            tagManager = tagManager,
+            quantityUpdateUseCase = quantityUpdateUseCase
         )
     }
 }

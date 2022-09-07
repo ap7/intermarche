@@ -11,19 +11,22 @@ class QuantityUpdateUseCase(
     private val userSession: UserSession,
     private val syncer: ShoppingCartSyncer
 ) {
+    companion object {
+        const val MAXIMUM_ITM_PRODUCTS_COUNT = 244
+    }
 
     suspend fun addToCart(
         product: Product,
-        toAddQuantity: Int
+        toAddQuantity: Int,
+        offerId: String? = null // to force an itemId different from the default one.
     ) {
-        addToCartNoSync(product, toAddQuantity)
+        val productToAdd = offerId?.let { product.copy(itemId = it) } ?: product
+        addToCartNoSync(productToAdd, toAddQuantity)
         syncCart()
     }
 
     suspend fun addAllToCart(items: Collection<Pair<Product, Int>>) {
-        items.forEach { (product, toAddQuantity) ->
-            addToCartNoSync(product, toAddQuantity)
-        }
+        addAllToCartNoSync(items)
         syncCart()
     }
 
@@ -34,6 +37,38 @@ class QuantityUpdateUseCase(
         if (product.hasPicnicLotProducts()) {
             addLotProductIntoCart(product, toAddQuantity)
         } else internalAddToCart(product, toAddQuantity)
+    }
+
+    suspend fun addAllToCartNoSync(items: Collection<Pair<Product, Int>>) {
+        items.forEach { (product, toAddQuantity) ->
+            addToCartNoSync(product, toAddQuantity)
+        }
+    }
+
+    suspend fun removeItemFromCart(itemId: String?) {
+        itemId?.let {
+            shoppingCartRepository[itemId]?.let { item ->
+                addToCart(item.product, -item.quantityIncrementCount)
+            }
+        }
+    }
+
+    fun willITMProductCountExceed(product: Product): Boolean {
+        if (product.isMarketPlace) {
+            return false
+        }
+        val items = shoppingCartRepository.getAll(CartType.ITM)
+        return if (items.any { it.product.idProduit == product.idProduit }) {
+            items.size > MAXIMUM_ITM_PRODUCTS_COUNT
+        } else {
+            items.size + 1 > MAXIMUM_ITM_PRODUCTS_COUNT
+        }
+    }
+
+    fun getShoppingCartItemQuantity(product: Product, offerId: String? = null): Int? {
+        return shoppingCartRepository.lotListProducts
+            .firstOrNull { product.idProduit == it.productId }?.quantity
+            ?: (offerId ?: product.itemId)?.let { shoppingCartRepository[it] }?.quantityIncrementCount
     }
 
     private suspend fun addLotProductIntoCart(
@@ -73,6 +108,7 @@ class QuantityUpdateUseCase(
         product: Product,
         toAddQuantity: Int
     ) {
+        shoppingCartRepository.addToCartEvent.emit(product to toAddQuantity)
         return suspendCancellableCoroutine { continuation ->
             if (product.isMarketPlace && product.itemId != null)
                 shoppingCartRepository.addMkpProductToCart(

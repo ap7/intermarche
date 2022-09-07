@@ -7,10 +7,10 @@ import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.bilanconso.AlternativesProductSource
 import com.intermarche.moninter.domain.bilanconso.AlternativesProductUseCase
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
-import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
@@ -26,8 +26,8 @@ class AlternativesProductViewModelFactory(
     private val shoppingCart: ShoppingCart,
     private val resources: AndroidResources,
     private val userSession: UserSession,
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val tagContext: TagContext,
-    private val remoteParamsUseCase: RemoteParamsUseCase
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return AlternativesProductViewModel(
@@ -35,20 +35,20 @@ class AlternativesProductViewModelFactory(
             shoppingCart,
             resources,
             userSession,
-            tagContext,
-            remoteParamsUseCase
+            quantityUpdateUseCase,
+            tagContext
         ) as T
     }
 }
 
 class AlternativesProductViewModel(
     private val useCase: AlternativesProductUseCase,
-    shoppingCart: ShoppingCart,
+    private val shoppingCart: ShoppingCart,
     private val resources: AndroidResources,
-    userSession: UserSession,
+    private val userSession: UserSession,
+    quantityUpdateUseCase: QuantityUpdateUseCase,
     tagContext: TagContext,
-    remoteParamsUseCase: RemoteParamsUseCase
-) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase) {
+) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext) {
 
     private val compositeDisposable = CompositeDisposable()
 

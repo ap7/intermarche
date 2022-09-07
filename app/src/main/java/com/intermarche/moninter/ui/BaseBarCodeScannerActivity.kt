@@ -32,12 +32,10 @@ import com.google.mlkit.vision.barcode.BarcodeScanner
 import com.google.mlkit.vision.common.InputImage
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.scan.ScanHistoryUseCase
-import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.utils.Optional
@@ -326,33 +324,26 @@ abstract class BaseBarCodeScannerActivity(
 
 class BarCodeViewModeSearchFactory(
     val getProductDetailsInteractor: GetProductDetailsInteractor,
-    val shoppingCart: ShoppingCart,
-    val userSession: UserSession,
     val tagContext: TagContext,
-    val remoteParamsUseCase: RemoteParamsUseCase,
-    val scanHistoryUseCase: ScanHistoryUseCase
+    val scanHistoryUseCase: ScanHistoryUseCase,
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
 ) : Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return BarCodeViewModeSearch(
             getProductDetailsInteractor = getProductDetailsInteractor,
-            shoppingCart = shoppingCart,
-            userSession = userSession,
             tagContext = tagContext,
-            remoteParamsUseCase = remoteParamsUseCase,
-            scanHistoryUseCase = scanHistoryUseCase
+            scanHistoryUseCase = scanHistoryUseCase,
+            quantityUpdateUseCase = quantityUpdateUseCase,
         ) as T
     }
 }
 
 class BarCodeViewModeSearch(
-
     val getProductDetailsInteractor: GetProductDetailsInteractor,
-    override val shoppingCart: ShoppingCart,
-    override val userSession: UserSession,
     override val tagContext: TagContext,
-    override val remoteParamsUseCase: RemoteParamsUseCase,
-    val scanHistoryUseCase: ScanHistoryUseCase
-) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase) {
+    val scanHistoryUseCase: ScanHistoryUseCase,
+    quantityUpdateUseCase: QuantityUpdateUseCase
+) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext) {
     val barcodeEmitter: PublishSubject<String> = PublishSubject.create()
     fun observeBarcode(scheduler: Scheduler = ItmSchedulers.io()): Observable<String> {
         return barcodeEmitter

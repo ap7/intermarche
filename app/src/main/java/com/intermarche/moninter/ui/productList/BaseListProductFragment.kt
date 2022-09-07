@@ -235,7 +235,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
                 )
             },
             isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
-                listOf(model.product)
+                model.product
             ),
             auctionId = auctionId
         )

@@ -10,7 +10,6 @@ import androidx.activity.viewModels
 import androidx.core.os.bundleOf
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.data.OrderHistoryAnalyticsKeys.MoreMenuAction
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.databinding.OrderMkpDetailsItemBinding
@@ -24,6 +23,7 @@ import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.AskToCancel
 import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.AskToMakeTheSameOrderAgain
 import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.CancelMkpOrderFail
 import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.CancelMkpOrderSuccess
+import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.ReorderSuccess
 import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.SnackbarType
@@ -31,9 +31,7 @@ import com.intermarche.moninter.utils.displayPdfFileOrShowError
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import io.reactivex.CompletableObserver
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.disposables.Disposable
 import javax.inject.Inject
 
 class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_details_item) {
@@ -54,7 +52,6 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
     val viewModel by viewModels<MKPOrderDetailViewModel> {
         mkpDetailOrderViewModelFactoryBuilder.build(
             intent.getParcelableExtra(EXTRA_KEY_MKP)!!,
-            this.tagContext
         )
     }
     val binding by bind<OrderMkpDetailsItemBinding>(R.id.mkp_view_order_details)
@@ -85,6 +82,8 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
                 CancelMkpOrderSuccess -> addResultAndFinish(
                     bundleOf(EXTRA_ORDER_CANCELED_RESULT to true)
                 )
+                is ReorderSuccess ->
+                    addResultAndFinish(bundleOf(EXTRA_SYNC_CART_RESULT to true))
                 is TypeEventMKPOrderDetail.NavigateToSellerContact -> {
                     tagManager.tagContactSellerButtonClick()
                     goTo(
@@ -164,7 +163,7 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
             )
             setPositiveButton(R.string.order_relaunch_poduct_add_all) { dialog, _ ->
                 dialog.dismiss()
-                addProductsToCart()
+                viewModel.addProductsToCart()
             }
             setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
         }
@@ -177,48 +176,6 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
             setPositiveButton(R.string.no) { _, _ -> }
             setNegativeButton(R.string.ok) { _, _ ->
                 viewModel.cancelMkpOrder()
-            }
-        }
-    }
-
-    private fun addProductsToCart() {
-        viewModel.order.items.forEachIndexed { index, item ->
-            item.toCartProduct(
-                Seller(
-                    viewModel.order.seller.id,
-                    viewModel.order.seller.name,
-                    null,
-                    null
-                )
-            ).let { prod ->
-                viewModel.updateItemQuantity(
-                    prod,
-                    item.quantity,
-                    offerId = prod.itemId,
-                    withSync = false,
-                    observer = object : CompletableObserver {
-                        override fun onSubscribe(d: Disposable) = Unit
-
-                        override fun onComplete() {
-                            tagManager.tagAddToCart(
-                                product = prod,
-                                newQuantity = item.quantity,
-                                oldQuantity = 0,
-                                form = TagManager.ADD_TO_CART_FROM.HISTORIC
-                            )
-                            if (index == (viewModel.order.items.size - 1)) {
-                                viewModel.syncCart()
-                                addResultAndFinish(
-                                    bundleOf(
-                                        EXTRA_SYNC_CART_RESULT to true
-                                    )
-                                )
-                            }
-                        }
-
-                        override fun onError(e: Throwable) = Unit
-                    }
-                )
             }
         }
     }

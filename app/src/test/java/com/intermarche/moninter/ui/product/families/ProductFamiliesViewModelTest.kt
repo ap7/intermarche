@@ -1,12 +1,10 @@
 package com.intermarche.moninter.ui.product.families
 
-import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.LocalPreferences
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
-import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -22,6 +20,8 @@ import com.intermarche.moninter.utils.then
 import io.reactivex.Observable
 import io.reactivex.subjects.PublishSubject
 import java.util.Locale
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Test
 import org.mockito.ArgumentMatchers
@@ -38,6 +38,9 @@ class ProductFamiliesViewModelTest {
     private lateinit var storeData: storeData
     private lateinit var localPreferences: LocalPreferences
     private lateinit var storesManager: UserStoresManager
+    private val quantityUpdateUseCase: QuantityUpdateUseCase = mock()
+
+    private val testDispatcher = UnconfinedTestDispatcher()
 
     @Before
     fun before() {
@@ -53,10 +56,11 @@ class ProductFamiliesViewModelTest {
             repository,
             shoppingCart,
             storesManager,
-            userSession = mock(),
             tagContext = mock(),
-            mock(),
-            onlinePreferences = mock()
+            retailMediaUseCase = mock(),
+            onlinePreferences = mock(),
+            quantityUpdateUseCase = quantityUpdateUseCase,
+            backgroundDispatcher = testDispatcher
         )
     }
 
@@ -76,35 +80,7 @@ class ProductFamiliesViewModelTest {
     }
 
     @Test
-    fun should_get_shopping_cart_item() {
-        // Given
-        val product = productData.domain.product.copy(itemId = "3571492480009")
-        given(shoppingCart[eq(product.getIdProduct()), isNull()]).willReturn(Item(product, 2, true, true))
-
-        // When
-        val cartItem = viewModel.getShoppingCartItem("3571492480009", null)
-
-        // Then
-        assertThat(cartItem).isNotNull()
-        assertThat(cartItem!!.quantityIncrementCount).isEqualTo(2)
-    }
-
-    @Test
-    fun should_get_shopping_cart_item_mkp() {
-        // Given
-        val product = productData.domain.product.copy(itemId = "3571492480009")
-        given(shoppingCart[eq(product.getIdProduct()), eq("091313")]).willReturn(Item(product, 2, true, true, offerId = "091313"))
-
-        // When
-        val cartItem = viewModel.getShoppingCartItem("3571492480009", "091313")
-
-        // Then
-        assertThat(cartItem).isNotNull()
-        assertThat(cartItem!!.quantityIncrementCount).isEqualTo(2)
-    }
-
-    @Test
-    fun should_add_or_update_shopping_cart_item() {
+    fun should_add_or_update_shopping_cart_item() = runTest(testDispatcher) {
         // Given
         val product = productData.domain.product
 
@@ -112,17 +88,15 @@ class ProductFamiliesViewModelTest {
         viewModel.updateItemQuantity(product, 2)
 
         // Then
-        verify(shoppingCart).addProductIntoCart(
+        verify(quantityUpdateUseCase).addToCart(
             eq(product),
             eq(2),
-            eq(true),
-            ArgumentMatchers.isNull(),
             ArgumentMatchers.isNull()
         )
     }
 
     @Test
-    fun should_add_or_update_shopping_cart_item_mkp() {
+    fun should_add_or_update_shopping_cart_item_mkp() = runTest(testDispatcher) {
         // Given
         val product = productData.domain.product.copy(marketPlace = productData.domain.marketPlace)
 
@@ -130,12 +104,10 @@ class ProductFamiliesViewModelTest {
         viewModel.updateItemQuantity(product, 2, offerId = productData.domain.marketPlace.offerId)
 
         // Then
-        verify(shoppingCart).addProductIntoCart(
-            eq(product),
+        verify(quantityUpdateUseCase).addToCart(
+            any(),
             eq(2),
-            eq(true),
-            ArgumentMatchers.isNull(),
-            eq(productData.domain.offerId)
+            eq(productData.domain.marketPlace.offerId)
         )
     }
 

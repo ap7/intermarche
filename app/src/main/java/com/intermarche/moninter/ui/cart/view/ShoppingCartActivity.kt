@@ -66,7 +66,6 @@ import com.intermarche.moninter.ui.recommendation.RecommendationProductListFragm
 import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
-import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.showAddProductLimitationDialog
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.data.StoreType
@@ -85,10 +84,8 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.toList
 import com.intermarche.moninter.utils.toast
-import io.reactivex.CompletableObserver
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.Locale
 import javax.inject.Inject
@@ -434,43 +431,24 @@ class ShoppingCartActivity :
     ) {
         tagManager.tagAddToCart(product, newQuantity, oldQuantity)
         if (newQuantity == 0) {
-            cancellableRemoveFromShoppingCart(product, oldQuantity, offerId)
+            cancellableRemoveFromShoppingCart(product, oldQuantity)
         } else {
-            viewModel.startLoading()
-            viewModel.updateItemQuantity(
-                product = product,
-                newQuantity = newQuantity,
-                oldQuantity = oldQuantity,
-                offerId = offerId,
-                observer = object : CompletableObserver {
-                    override fun onSubscribe(d: Disposable) {}
-
-                    override fun onComplete() {
-                        viewModel.stopLoading()
-                    }
-
-                    override fun onError(e: Throwable) {
-                        viewModel.stopLoading()
-                        Timber.e(e.toString())
-                    }
-                }
-            )
+            viewModel.addToCart(product, newQuantity - oldQuantity)
         }
     }
 
     internal fun cancellableRemoveFromShoppingCart(
         product: Product,
-        oldQuantity: Int,
-        offerId: String? = null
+        oldQuantity: Int
     ) {
-        viewModel.updateItemQuantity(product, 0, oldQuantity, offerId = offerId)
+        viewModel.addToCart(product, -oldQuantity)
         displaySnackbar(
             view = getSnackBarContainer(),
             messageRes = R.string.shopping_cart_cancel_deletion_message,
             actionLabelRes = R.string.shopping_cart_cancel_deletion_action,
             duration = Snackbar.LENGTH_LONG
         ) {
-            viewModel.updateItemQuantity(product, oldQuantity, offerId = offerId)
+            viewModel.addToCart(product, oldQuantity)
             tagManager.sendRemoveFromCartECom(product, oldQuantity)
         }
     }
@@ -482,8 +460,7 @@ class ShoppingCartActivity :
     internal fun onDeleteProduct(shoppingCartItem: ShoppingCart.Item) {
         cancellableRemoveFromShoppingCart(
             shoppingCartItem.product,
-            shoppingCartItem.quantityIncrementCount,
-            shoppingCartItem.offerId
+            shoppingCartItem.quantityIncrementCount
         )
     }
 
@@ -643,16 +620,14 @@ class ShoppingCartActivity :
     }
 
     private fun checkProductLimit(): Boolean {
-        if (viewModel.isProductAdditionLimitExceededForProducts()) {
-            val numberOfProductsToDelete =
-                viewModel.shoppingCart.getItems(CartType.ITM).size - QuantityUpdateViewModel.MAXIMUM_ITM_PRODUCTS_COUNT
-            showAddProductLimitationDialog(
-                context = this,
-                numberOfProductsToDelete = numberOfProductsToDelete
-            )
-            return true
-        }
-        return false
+        return viewModel.getProductCountExcess().takeIf { it > 0 }
+            ?.let { numberOfProductsToDelete ->
+                showAddProductLimitationDialog(
+                    context = this,
+                    numberOfProductsToDelete = numberOfProductsToDelete
+                )
+                true
+            } ?: false
     }
 
     internal fun onSubstitutionClicked() {

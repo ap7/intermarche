@@ -81,11 +81,11 @@ import timber.log.Timber
 @Suppress("TooManyFunctions", "LongParameterList", "LargeClass")
 class FavouriteProductsViewModel(
     context: Context,
-    userSession: UserSession,
+    private val userSession: UserSession,
     private val resources: AndroidResources,
     private val userProfile: UserProfile,
     private val productLocalPreferences: ProductLocalPreferences,
-    override val shoppingCart: ShoppingCart,
+    val shoppingCart: ShoppingCart,
     private val storesManager: UserStoresManager,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val usualProductsRepository: ProductSearchRepository,
@@ -96,12 +96,7 @@ class FavouriteProductsViewModel(
     private val tagManager: TagManager,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
-) : QuantityUpdateViewModel(
-    shoppingCart = shoppingCart,
-    userSession = userSession,
-    tagContext = tagContext
-),
-    DefaultLifecycleObserver {
+) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext), DefaultLifecycleObserver {
 
     // ================================================
     // Listener
@@ -705,8 +700,6 @@ class FavouriteProductsViewModel(
 
 // fun updateShoppingCart(product: Product, newQuantity: Int) = shoppingCart.update(product, newQuantity)
 
-    fun getShoppingCartItem(ean13: String): ShoppingCart.Item? = shoppingCart[ean13]
-
     private fun displayEmptyState() {
         productsViewModel.clear()
         if (isFavouriteListDetails) {
@@ -775,8 +768,7 @@ class FavouriteProductsViewModel(
         GlobalScope.launch(backgroundDispatcher) {
             quantityUpdateUseCase.addAllToCart(products.map { it to 1 })
             products.forEach {
-                val itemQuantity =
-                    shoppingCart.getShoppingCartItemQuantity(productId = it.getIdProduct()) ?: 0
+                val itemQuantity = quantityUpdateUseCase.getShoppingCartItemQuantity(it) ?: 0
                 tagManager.tagAddToCart(
                     it,
                     itemQuantity + 1,

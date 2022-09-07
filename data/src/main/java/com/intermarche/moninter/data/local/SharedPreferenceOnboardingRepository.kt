@@ -4,12 +4,15 @@ import android.content.Context
 import android.content.SharedPreferences
 import com.intermarche.moninter.domain.onboarding.Highlights
 import com.intermarche.moninter.domain.onboarding.OnboardingRepository
+import java.util.concurrent.atomic.AtomicBoolean
 
 class SharedPreferenceOnboardingRepository(context: Context) : OnboardingRepository {
     private val SHARED_PREFS_HIGHLIGHT = "sharedprefs_highlight"
 
     private val sharedPreferences: SharedPreferences =
         context.getSharedPreferences(SHARED_PREFS_HIGHLIGHT, Context.MODE_PRIVATE)
+
+    override val isAccountCompletionShown = AtomicBoolean(false)
 
     override fun isAlreadyShown(key: Highlights): Boolean {
         return sharedPreferences.contains(mapKey(key))

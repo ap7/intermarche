@@ -7,4 +7,6 @@ interface RemoteParamsRepository {
     fun getRemoteParams(): Single<JSONObject>
 
     suspend fun getCartFreeDeliveryThresholdDiff(): Double?
+
+    suspend fun getAddToCartCountToAlert(): Int
 }

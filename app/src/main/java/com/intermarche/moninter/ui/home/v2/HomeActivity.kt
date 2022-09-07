@@ -197,9 +197,7 @@ class HomeActivity :
                         viewModel.updateItemQuantity(model.product, quantity)
                     },
                     isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
-                        listOf(
-                            model.product
-                        )
+                        model.product
                     ),
                     auctionId = it.third
                 )?.show()

@@ -90,7 +90,7 @@ class LoyaltyFlowViewModelTest {
         FeatureFlippingLocal.init(mockPreferences)
         userProfile = IntermarcheUserProfile(localPreferences, onlinePreferences)
         barcodeViewModel =
-            BarCodeViewModeSearch(mock(), mock(), mock(), mock(), mock(), mock())
+            BarCodeViewModeSearch(mock(), mock(), mock(), mock())
         verifyLoyaltyCardUseCase = mock()
         form = FullFormModel(null, listOf(), listOf())
         loyaltyRepository = mock()

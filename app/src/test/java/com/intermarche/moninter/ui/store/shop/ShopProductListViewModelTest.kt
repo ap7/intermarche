@@ -5,6 +5,7 @@ import android.os.Build
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.CartType
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -25,7 +26,6 @@ import com.intermarche.moninter.ui.productList.BaseViewModelProductList
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.CATEGORY
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
-import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
@@ -34,8 +34,6 @@ import java.util.Locale
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.ArgumentMatchers
-import org.mockito.Mockito.verify
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
@@ -51,6 +49,7 @@ class ShopProductListViewModelTest {
     private lateinit var resources: AndroidResources
     private lateinit var adsFactory: LuckyCartUseCase
     private lateinit var storesManager: UserStoresManager
+    private val quantityUpdateUseCase: QuantityUpdateUseCase = mock()
 
     @Before
     fun before() {
@@ -74,7 +73,8 @@ class ShopProductListViewModelTest {
             tagContext = mock(),
             modeFilter = CATEGORY,
             localPreferences = mock(),
-            tagManager = mock()
+            tagManager = mock(),
+            quantityUpdateUseCase = quantityUpdateUseCase
         )
     }
 
@@ -202,32 +202,6 @@ class ShopProductListViewModelTest {
             .assertValueAt(1) { it.success }
             .assertValueAt(2) { it.loading }
             .assertValueAt(3) { it.success }
-    }
-
-    @Test
-    fun should_add_or_update_shopping_cart_item() {
-        // Given
-        given(
-            shopRepository.getProductByQuery(
-                any(),
-                any(),
-                any()
-            )
-        ).willReturn(Single.fromObservable(Observable.just(monoProductList)))
-        val observer = viewModel.productList.test()
-        viewModel.setCategory(shop.shopId, "12")
-
-        // When
-        viewModel.updateItemQuantity(product, 2)
-
-        // Then
-        verify(shoppingCart).addProductIntoCart(
-            eq(product),
-            eq(2),
-            eq(true),
-            ArgumentMatchers.isNull(),
-            ArgumentMatchers.isNull()
-        )
     }
 
     @Test

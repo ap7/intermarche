@@ -7,12 +7,16 @@ import androidx.appcompat.app.AppCompatActivity
 import com.getkeepsafe.taptargetview.TapTarget
 import com.getkeepsafe.taptargetview.TapTargetView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.onboarding.ActionOnAddToCart
+import com.intermarche.moninter.domain.onboarding.ActionOnAddToCartUseCase
 import com.intermarche.moninter.domain.onboarding.Highlights
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.ui.utils.databinding.isFullyVisible
+import kotlinx.coroutines.flow.Flow
 
 class HighlightUtils(
     private val isHighlightShownUseCase: IsHighlightShownUseCase,
+    actionOnAddToCartUseCase: ActionOnAddToCartUseCase,
     val context: Context
 ) {
 
@@ -108,4 +112,6 @@ class HighlightUtils(
             highlightView.go()
         }
     }
+
+    val displayOnAddToCart: Flow<ActionOnAddToCart> = actionOnAddToCartUseCase.displayAction
 }

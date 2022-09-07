@@ -17,12 +17,12 @@ import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ALL
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.search.Query
-import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.store.prospectus.FlutterProspectusProductUpdateData
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage
@@ -52,12 +52,12 @@ class ProspectusViewModel(
     val title: String,
     val id: Int,
     val getProductDetailsInteractor: GetProductDetailsInteractor,
-    shoppingCart: ShoppingCart,
-    userSession: UserSession,
+    private val shoppingCart: ShoppingCart,
+    private val userSession: UserSession,
     tagContext: TagContext,
-    override val remoteParamsUseCase: RemoteParamsUseCase,
-    val prospectusProductsUseCase: ProspectusProductsUseCase
-) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase),
+    val prospectusProductsUseCase: ProspectusProductsUseCase,
+    quantityUpdateUseCase: QuantityUpdateUseCase,
+) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext),
     LifecycleObserver {
 
     /* *********************************************
@@ -356,8 +356,8 @@ class ProspectusViewModelFactory(
     private val shoppingCart: ShoppingCart,
     private val userSession: UserSession,
     private val tagContext: TagContext,
-    private val remoteParamsUseCase: RemoteParamsUseCase,
-    private val prospectusProductsUseCase: ProspectusProductsUseCase
+    private val prospectusProductsUseCase: ProspectusProductsUseCase,
+    private val quantityUpdateUseCase: QuantityUpdateUseCase
 ) {
     fun supply(prospectusTitle: String, prospectusId: Int) = ProspectusViewModel(
         id = prospectusId,
@@ -366,8 +366,8 @@ class ProspectusViewModelFactory(
         shoppingCart = shoppingCart,
         userSession = userSession,
         tagContext = tagContext,
-        remoteParamsUseCase = remoteParamsUseCase,
-        prospectusProductsUseCase = prospectusProductsUseCase
+        prospectusProductsUseCase = prospectusProductsUseCase,
+        quantityUpdateUseCase = quantityUpdateUseCase
     )
 }
 

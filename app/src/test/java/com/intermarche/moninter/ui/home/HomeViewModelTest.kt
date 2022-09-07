@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.home.TGTGRepository
@@ -155,6 +156,9 @@ class HomeViewModelTest {
     @Mock
     private lateinit var remoteParamsUseCase: RemoteParamsUseCase
 
+    @Mock
+    private lateinit var quantityUpdateUseCase: QuantityUpdateUseCase
+
     @Before
     fun before() {
         ItmSchedulers.initForTests()
@@ -207,7 +211,8 @@ class HomeViewModelTest {
             incidentsUseCase = incidentsUseCase,
             tagManager = mock(),
             productSearchRepository = mock(),
-            retailMediaUseCase = mock()
+            retailMediaUseCase = mock(),
+            quantityUpdateUseCase = quantityUpdateUseCase
         )
     }
 

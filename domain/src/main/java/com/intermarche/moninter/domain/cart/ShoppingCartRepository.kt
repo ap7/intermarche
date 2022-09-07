@@ -7,6 +7,7 @@ import com.intermarche.moninter.utils.Optional
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
+import kotlinx.coroutines.flow.MutableSharedFlow
 
 /**
  * This interface is the aggregation of both usages of the shopping cart :
@@ -44,6 +45,8 @@ interface UserShoppingCartRepository {
      * List of the current batch products present in cart.
      */
     val lotListProducts: MutableList<SynchronizedItems.LotProductItem>
+
+    val addToCartEvent: MutableSharedFlow<Pair<Product, Int>>
 
     /**
      * Obtain the item in cart with the given identifier (or null if it is absent from shoppingCart)

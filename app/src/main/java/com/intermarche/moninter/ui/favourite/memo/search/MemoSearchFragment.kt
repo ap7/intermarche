@@ -7,6 +7,7 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
@@ -82,6 +83,7 @@ class MemoSearchListViewModelFactory(
     private val storesManager: UserStoresManager,
     private val luckyCartUseCase: LuckyCartUseCase,
     val localPreferences: LocalPreferences,
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
     val tagManager: TagManager
 ) : ProductListViewModelFactory {
     override fun supply(): BaseViewModelProductList {
@@ -97,7 +99,8 @@ class MemoSearchListViewModelFactory(
             luckyCartUseCase = luckyCartUseCase,
             modeFilter = Mode.SEARCH,
             localPreferences = localPreferences,
-            tagManager = tagManager
+            tagManager = tagManager,
+            quantityUpdateUseCase = quantityUpdateUseCase,
         )
     }
 }

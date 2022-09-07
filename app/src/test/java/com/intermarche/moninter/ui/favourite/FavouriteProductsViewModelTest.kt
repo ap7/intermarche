@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.CartType.ITM
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
@@ -45,6 +46,8 @@ import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import io.reactivex.Single
 import java.util.Locale
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -69,6 +72,8 @@ class FavouriteProductsViewModelTest {
     @get: Rule
     var instantTaskExecutorRule = InstantTaskExecutorRule()
 
+    private val testDispatcher = UnconfinedTestDispatcher()
+
     @Mock
     private lateinit var usualProductsRepository: ProductSearchRepository
 
@@ -92,6 +97,9 @@ class FavouriteProductsViewModelTest {
 
     @Mock
     private lateinit var mockPreferences: SharedPreferences
+
+    @Mock
+    private lateinit var quantityUpdateUseCase: QuantityUpdateUseCase
 
     private val resources = AndroidResources(RuntimeEnvironment.application)
     private val context = RuntimeEnvironment.application
@@ -316,34 +324,18 @@ class FavouriteProductsViewModelTest {
     }
 
     @Test
-    fun should_update_shopping_cart() {
+    fun should_update_shopping_cart() = runTest(testDispatcher) {
         // given
         val product = product.copy(idProduit = "newProductId", initialPrice = 5.0, type = PU)
         // when
         viewModel.updateItemQuantity(product, 2)
 
         // then
-        verify(shoppingCart).addProductIntoCart(
+        verify(quantityUpdateUseCase).addToCart(
             eq(product),
             eq(2),
-            eq(true),
             ArgumentMatchers.isNull(),
-            ArgumentMatchers.isNull()
         )
-    }
-
-    @Test
-    fun should_get_shopping_cart_item() {
-        // given
-        val product = product.copy(idProduit = "newProductId", initialPrice = 5.0, type = PU)
-        val expectedItem = ShoppingCart.Item(product, 2, product.isSubstitutable, true)
-        given(shoppingCart[eq("newProductId"), isNull()]).willReturn(expectedItem)
-
-        // when
-        val item = viewModel.getShoppingCartItem("newProductId")
-
-        // then
-        assertThat(item).isEqualTo(expectedItem)
     }
 
     @Test
@@ -440,8 +432,9 @@ class FavouriteProductsViewModelTest {
             storesManager = storesManager,
             favouriteListsRepository = favouriteListsRepository,
             tagContext = mock(),
-            quantityUpdateUseCase = mock(),
-            tagManager = mock()
+            quantityUpdateUseCase = quantityUpdateUseCase,
+            tagManager = mock(),
+            backgroundDispatcher = testDispatcher
         )
     }
 }

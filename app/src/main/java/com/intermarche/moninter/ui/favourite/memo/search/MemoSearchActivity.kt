@@ -10,7 +10,6 @@ import androidx.viewpager.widget.ViewPager
 import com.google.android.material.tabs.TabLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ActivityMemoSearchBinding
-import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.product.details.OpenedFrom
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -69,20 +68,12 @@ class MemoSearchActivity :
         val product = productItemViewModel.cellModel.product
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view)
         this.window.applyDefaultTransitions()
-        tagManager.sendProductClickECom(
-            product,
-            viewModel.getShoppingCartItem(
-                product.getIdProduct(product.marketPlace?.offerId),
-                product.marketPlace?.offerId
-            )?.quantityIncrementCount
-                ?: 0
-        )
+        tagManager.sendProductClickECom(product, productItemViewModel.cellModel.quantity)
         startActivity(
             ProductDetailsActivity.createIntent(
                 this,
                 product,
                 OpenedFrom.FROM_SEARCH,
-
                 quantityTextInitial = if (productItemViewModel.isProductInCart.get())
                     productItemViewModel.quantityLabel.get() else ""
             ),

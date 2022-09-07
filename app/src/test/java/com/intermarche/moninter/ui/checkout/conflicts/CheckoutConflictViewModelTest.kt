@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.checkout.conflicts
 import android.os.Build
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
@@ -25,6 +26,8 @@ import org.robolectric.annotation.Config
 class CheckoutConflictViewModelTest {
 
     @Mock lateinit var shoppingCart: ShoppingCart
+    @Mock
+    private lateinit var quantityUpdateUseCase: QuantityUpdateUseCase
     private lateinit var resources: AndroidResources
     private val locale = Locale.FRANCE
 
@@ -33,9 +36,9 @@ class CheckoutConflictViewModelTest {
             Deliveries(itmDeliveryMethods = DeliveryMethods(conflict = checkoutConflicts))
         return CheckoutConflictViewModel(
             shoppingCart, resources, locale, deliveries,
-            mock(),
             tagContext = mock(),
-            conflict = checkoutConflicts
+            conflict = checkoutConflicts,
+            quantityUpdateUseCase = quantityUpdateUseCase
         )
     }
 

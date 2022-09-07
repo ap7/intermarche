@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.remoteParams
 
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsRepository
+import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.featureflipping.REMOTE_PARAMS
 import io.reactivex.Single
@@ -28,7 +29,16 @@ class RemoteParamsRepositoryImp(val remoteConfigContract: RemoteConfigContract) 
         }
     }
 
+    @Suppress("TooGenericExceptionCaught", "SwallowedException")
+    override suspend fun getAddToCartCountToAlert(): Int {
+        return kotlin.runCatching {
+            val jsonObject = getRemoteParams().await()
+            jsonObject.getInt(RemoteParamsUseCase.ADD_TO_CART_COUNT_KEY)
+        }.getOrDefault(Int.MAX_VALUE)
+    }
+
     companion object {
         const val CART_FREE_DELIVERY_THRESHOLD_DIFF = "cartFreeDeliveryThresholdDiff"
+        const val ADD_TO_CART_COUNT_KEY = "add_to_cart_count"
     }
 }

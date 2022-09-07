@@ -15,15 +15,14 @@ import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication.Companion.resources
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.shouldShowDateIndicative
 import com.intermarche.moninter.di.BackgroundDispatcher
-import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.order.ORDER_STATUS.PENDING
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.domain.product.Product
@@ -32,7 +31,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.order.local.LocalStorageDelegate
-import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
@@ -49,21 +47,20 @@ import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
 class MKPOrderDetailViewModelFactoryBuilder(
-    private val shoppingCart: ShoppingCart,
-    private val userSession: UserSession,
     private val orderPlacedPagUseCase: OrderPlacedPageUseCase,
-    private val localStorageDelegate: LocalStorageDelegate
+    private val localStorageDelegate: LocalStorageDelegate,
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
+    private val tagManager: TagManager
 ) {
-    fun build(order: OrderPlacedV2Created, tagContext: TagContext): Factory {
+    fun build(order: OrderPlacedV2Created): Factory {
         return object : Factory {
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 return MKPOrderDetailViewModel(
-                    shoppingCart,
-                    userSession,
-                    tagContext,
                     order,
                     orderPlacedPagUseCase,
-                    localStorageDelegate
+                    localStorageDelegate,
+                    quantityUpdateUseCase,
+                    tagManager
                 ) as T
             }
         }
@@ -71,15 +68,14 @@ class MKPOrderDetailViewModelFactoryBuilder(
 }
 
 class MKPOrderDetailViewModel(
-    override val shoppingCart: ShoppingCart,
-    userSession: UserSession,
-    override val tagContext: TagContext,
     val order: OrderPlacedV2Created,
     private val orderPlacedPageUseCase: OrderPlacedPageUseCase,
     private val localStorageDelegate: LocalStorageDelegate,
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
+    private val tagManager: TagManager,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
-) : QuantityUpdateViewModel(shoppingCart, userSession = userSession, tagContext) {
+) : ViewModel() {
 
     val listItemsBoughtMKP = ObservableArrayList<AutobindedViewModel>()
     private val disposablesMkpOrderDetails = CompositeDisposable()
@@ -233,8 +229,28 @@ class MKPOrderDetailViewModel(
         }
     }
 
-    fun syncCart() {
-        return shoppingCart.syncCart()
+    fun addProductsToCart() = viewModelScope.launch(backgroundDispatcher) {
+        val productsWithQuantity = order.items.map { orderPlacedItem ->
+            orderPlacedItem.toCartProduct(
+                Seller(
+                    order.seller.id,
+                    order.seller.name,
+                    null,
+                    null
+                )
+            ) to orderPlacedItem.quantity
+        }
+
+        quantityUpdateUseCase.addAllToCart(productsWithQuantity)
+        productsWithQuantity.forEach { (product, quantity) ->
+            tagManager.tagAddToCart(
+                product = product,
+                newQuantity = quantity,
+                oldQuantity = 0,
+                form = TagManager.ADD_TO_CART_FROM.HISTORIC
+            )
+        }
+        _onEvent.postValue(TypeEventMKPOrderDetail.ReorderSuccess)
     }
 
     fun getLayoutManager(context: Context) =
@@ -292,6 +308,7 @@ sealed class TypeEventMKPOrderDetail {
     object AskToCancelMkpOrder : TypeEventMKPOrderDetail()
     object CancelMkpOrderFail : TypeEventMKPOrderDetail()
     object CancelMkpOrderSuccess : TypeEventMKPOrderDetail()
+    object ReorderSuccess : TypeEventMKPOrderDetail()
     data class NavigateToSellerContact(val orderId: String, val sellerId: String) :
         TypeEventMKPOrderDetail()
 

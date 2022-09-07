@@ -6,9 +6,11 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
 import com.intermarche.moninter.domain.product.Product
@@ -16,7 +18,6 @@ import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.quickShopping.QuickShoppingUseCase
-import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
@@ -25,6 +26,9 @@ import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 class QuickShoppingViewModelFactory(
@@ -33,7 +37,7 @@ class QuickShoppingViewModelFactory(
     private val resources: AndroidResources,
     private val userSession: UserSession,
     private val tagContext: TagContext,
-    private val remoteParamsUseCase: RemoteParamsUseCase
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return QuickShoppingViewModel(
@@ -42,19 +46,20 @@ class QuickShoppingViewModelFactory(
             resources,
             userSession,
             tagContext,
-            remoteParamsUseCase
+            quantityUpdateUseCase
         ) as T
     }
 }
 
 class QuickShoppingViewModel(
     private val quickShoppingUseCase: QuickShoppingUseCase,
-    shoppingCart: ShoppingCart,
+    private val shoppingCart: ShoppingCart,
     private val resources: AndroidResources,
-    userSession: UserSession,
+    private val userSession: UserSession,
     tagContext: TagContext,
-    remoteParamsUseCase: RemoteParamsUseCase
-) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext, remoteParamsUseCase),
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext),
     LifecycleObserver {
 
     private val compositeDisposable = CompositeDisposable()
@@ -208,15 +213,8 @@ class QuickShoppingViewModel(
         }
     }
 
-    fun addAllProductsToCart() {
-        val lastIndex = lastOrderAvailableProducts.lastIndex
-        lastOrderAvailableProducts.forEachIndexed { index, product ->
-            updateItemQuantity(
-                product = product,
-                1,
-                withSync = index == lastIndex
-            )
-        }
+    fun addAllProductsToCart() = viewModelScope.launch(backgroundDispatcher) {
+        quantityUpdateUseCase.addAllToCart(lastOrderAvailableProducts.map { it to 1 })
     }
 
     fun updateCellList() {

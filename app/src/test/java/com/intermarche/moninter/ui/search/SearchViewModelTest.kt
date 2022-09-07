@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.CartType.ALL
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
@@ -118,6 +119,10 @@ class SearchViewModelTest {
 
     @Mock
     private lateinit var retailMediaUseCase: RetailMediaUseCase
+
+    @Mock
+    private lateinit var quantityUpdateUseCase: QuantityUpdateUseCase
+
     private val productData = ProductData()
     private val storeData = StoreData()
     private lateinit var searchViewModel: SearchViewModel
@@ -147,12 +152,12 @@ class SearchViewModelTest {
             tagContext = mock(),
             getHomeGalleriesInteractor = mock(),
             modeFilter = SEARCH,
-            remoteParamsUseCase = mock(),
             luckyCartUseCase = luckyCartUseCase,
             retailMediaUseCase = retailMediaUseCase,
             onlinePreferences = mock(),
             localPreferences = mock(),
-            tagManager = mock()
+            tagManager = mock(),
+            quantityUpdateUseCase = quantityUpdateUseCase
         )
         FeatureFlippingLocal.init(mockPreferences)
     }

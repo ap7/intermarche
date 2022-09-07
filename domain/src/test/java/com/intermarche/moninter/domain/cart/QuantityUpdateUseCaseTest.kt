@@ -7,8 +7,11 @@ import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.mock
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -18,6 +21,7 @@ import org.mockito.ArgumentMatchers.anyInt
 import org.mockito.ArgumentMatchers.anyString
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
+import org.mockito.Mockito.times
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.`when`
 import org.mockito.junit.MockitoJUnitRunner
@@ -41,6 +45,8 @@ class QuantityUpdateUseCaseTest {
 
     @Before
     fun setUp() {
+        given(shoppingCartRepository.addToCartEvent)
+            .willReturn(MutableSharedFlow<Pair<Product, Int>>())
         useCase = QuantityUpdateUseCase(shoppingCartRepository, userSession, syncer)
     }
 
@@ -280,5 +286,159 @@ class QuantityUpdateUseCaseTest {
         assertEquals(2, productsCount["1"])
         assertEquals(4, productsCount["2"])
         assertEquals(5, productsCount["3"])
+    }
+
+    @Test
+    fun should_removeItemProductFromCart_when_present() {
+        // Given
+        val itemId = "itemId"
+        val quantity = 3
+        val product = Data().puProduct.copy(itemId = itemId)
+        val item = ShoppingCart.Item(
+            product,
+            quantityIncrementCount = quantity,
+            acceptsSubstitution = true,
+            isSynced = true
+        )
+
+        given(shoppingCartRepository.get(itemId)).willReturn(item)
+
+        `when`(shoppingCartRepository.addProductToCart(any(), anyInt(), any())).thenAnswer {
+            assertEquals(product, it.getArgument<Product>(0))
+            assertEquals(-quantity, it.getArgument<Int>(1))
+            it.getArgument<() -> Unit>(2).invoke()
+            mock(ShoppingCart.Item::class.java)
+        }
+
+        // When
+        runTest {
+            useCase.removeItemFromCart(itemId)
+        }
+
+        // Then
+        verify(syncer).notifyChange()
+    }
+
+    @Test
+    fun should_do_nothing_when_not_in_cart() {
+        // Given
+        val itemId = "itemId"
+
+        given(shoppingCartRepository.get(itemId)).willReturn(null)
+
+        // When
+        runTest {
+            useCase.removeItemFromCart(itemId)
+        }
+
+        // Then
+        verify(syncer, times(0)).notifyChange()
+    }
+
+    @Test
+    fun should_item_product_exceed() {
+        // Given
+        val product = Data().puProduct
+
+        val items: List<ShoppingCart.Item> = MutableList<ShoppingCart.Item>(244) {
+            ShoppingCart.Item(
+                product.copy(idProduit = "456"),
+                quantityIncrementCount = 2,
+                acceptsSubstitution = true,
+                isSynced = true
+            )
+        }
+        given(shoppingCartRepository.getAll(CartType.ITM)).willReturn(items)
+
+        // When
+        val result = useCase.willITMProductCountExceed(product)
+
+        // Then
+        assertTrue(result)
+    }
+
+    @Test
+    fun should_item_update_quantity_product_not_exceed() {
+        // Given
+        val product = Data().puProduct
+
+        val items: List<ShoppingCart.Item> = MutableList<ShoppingCart.Item>(244) {
+            ShoppingCart.Item(
+                product,
+                quantityIncrementCount = 2,
+                acceptsSubstitution = true,
+                isSynced = true
+            )
+        }
+        given(shoppingCartRepository.getAll(CartType.ITM)).willReturn(items)
+
+        // When
+        val result = useCase.willITMProductCountExceed(product)
+
+        // Then
+        assertFalse(result)
+    }
+
+    @Test
+    fun should_mkp_item_product_not_exceed() {
+        // Given
+        val product = Data().puProduct.copy(
+            typeLot = null,
+            productsLotList = null,
+            isMarketPlace = true,
+            itemId = "1234"
+        )
+
+        // When
+        val result = useCase.willITMProductCountExceed(product)
+
+        // Then
+        assertFalse(result)
+    }
+
+    @Test
+    fun should_return_item_quantity() {
+        // Given
+        val itemId = "itemId"
+        val product = Data().puProduct.copy(itemId = itemId)
+        val quantity = 3
+        val item = ShoppingCart.Item(
+            product,
+            quantityIncrementCount = quantity,
+            acceptsSubstitution = true,
+            isSynced = true
+        )
+        val lotListProducts = mutableListOf<SynchronizedItems.LotProductItem>()
+
+        given(shoppingCartRepository.lotListProducts).willReturn(lotListProducts)
+        given(shoppingCartRepository.get(itemId)).willReturn(item)
+
+        // When
+        val res = useCase.getShoppingCartItemQuantity(product)
+
+        // Then
+        assertEquals(3, res)
+    }
+
+    @Test
+    fun should_return_item_quantity_lot() {
+        // Given
+        val product = Data().puProduct.fixtureLotPICNIC()
+        val quantity = 3
+        val item = SynchronizedItems.LotProductItem(
+            quantity = quantity,
+            productId = product.idProduit,
+            lotType = Product.LotType.PICNIC
+        )
+
+        val lotListProducts = mutableListOf<SynchronizedItems.LotProductItem>(item)
+
+        given(shoppingCartRepository.lotListProducts).willReturn(lotListProducts)
+
+        // When
+        val res = useCase.getShoppingCartItemQuantity(product)
+
+        // Then
+        assertEquals(3, res)
     }
 }

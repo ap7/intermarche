@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.product.families.view
 
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
@@ -43,9 +42,7 @@ abstract class BaseProductFamiliesActivity(val layoutId: Int, type: Type) :
         QuantityPickerDialog.show(
             this,
             product,
-            viewModel.shoppingCart.getShoppingCartItemQuantity(
-                productId = product.getIdProduct(offerId), offerId = offerId
-            ),
+            viewModel.getShoppingCartItemQuantity(product, offerId = offerId),
             offerId = offerId,
             auctionId = auctionId
         )

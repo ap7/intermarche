@@ -4,6 +4,8 @@ import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -25,8 +27,9 @@ import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.ui.LoadImage
-import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
-import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSSB
 import com.intermarche.moninter.ui.home.UiHomeProspectus
 import com.skydoves.landscapist.CircularReveal
 
@@ -57,8 +60,7 @@ fun ProspectusItem(
 
 @Composable
 fun ProspectusImage(uiHomeProspectus: UiHomeProspectus) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
+    Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(220.dp)
@@ -78,25 +80,34 @@ fun ProspectusImage(uiHomeProspectus: UiHomeProspectus) {
 @Composable
 fun ProspectusInfo(uiHomeProspectus: UiHomeProspectus) {
     Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
         modifier = Modifier
             .fillMaxWidth()
             .height(172.dp)
             .background(Color.White)
-            .padding(2.dp)
+            .padding(8.dp)
     ) {
-        TextContentSB(
+        TextContentSR(
             uiHomeProspectus.validity,
+            color = ItmColors.grey600,
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .align(alignment = Alignment.CenterHorizontally)
         )
-        TextContentMR(
+        TextContentSSB(
             uiHomeProspectus.name,
             overflow = TextOverflow.Ellipsis,
             maxLines = 2,
             textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxSize()
+            color = ItmColors.grey900,
+            modifier = Modifier
+                .fillMaxSize()
+                .align(alignment = Alignment.CenterHorizontally)
+                .padding(start = 16.dp, end = 16.dp)
         )
     }
 }
+
 @ExperimentalAnimationApi
 @Preview(showBackground = true)
 @Composable

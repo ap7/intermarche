@@ -5,24 +5,32 @@ import android.content.SharedPreferences
 import androidx.core.content.edit
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
+import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage.Companion.COMMUN_SHAREDPREF_FILENAME
 import com.intermarche.moninter.domain.SecuredSharedPref
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import java.util.concurrent.locks.ReentrantReadWriteLock
 import kotlin.concurrent.read
 import kotlin.concurrent.write
+import kotlinx.coroutines.DelicateCoroutinesApi
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
 
+@OptIn(DelicateCoroutinesApi::class)
 class AndroidEncryptedSharedPreferences(
     context: Context,
-    exceptionReporter: ExceptionReporter
+    exceptionReporter: ExceptionReporter,
+    private val authStateKey: String
 ) : SecuredSharedPref {
 
     companion object {
         private const val FILENAME = "itm_shared_prefs"
+        private const val MIGRATION_DONE_KEY = "shared_pref_migration"
     }
 
     private val lock = ReentrantReadWriteLock()
 
-    private val sharedPref: SharedPreferences by lazy {
+    private val securedSharedPref: SharedPreferences by lazy {
         kotlin.runCatching {
             val masterKey =
                 MasterKey
@@ -42,21 +50,49 @@ class AndroidEncryptedSharedPreferences(
         }
     }
 
+    private val communSharedPref by lazy {
+        context.getSharedPreferences(COMMUN_SHAREDPREF_FILENAME, Context.MODE_PRIVATE)
+    }
+
+    init {
+        GlobalScope.launch(Dispatchers.IO) {
+            manageMigration()
+        }
+    }
+
+    private fun manageMigration() {
+        lock.write {
+            if (!getBoolean(MIGRATION_DONE_KEY, false)) {
+                if (communSharedPref.contains(authStateKey) &&
+                    !contains(authStateKey)
+                ) {
+                    communSharedPref.getString(authStateKey, null)?.let {
+                        save(authStateKey, it)
+                        communSharedPref.edit {
+                            remove(authStateKey)
+                        }
+                    }
+                }
+                save(MIGRATION_DONE_KEY, true)
+            }
+        }
+    }
+
     override fun get(key: String): String? {
         lock.read {
-            return sharedPref.getString(key, null)
+            return securedSharedPref.getString(key, null)
         }
     }
 
     override fun getLong(key: String): Long {
         lock.read {
-            return sharedPref.getLong(key, 0)
+            return securedSharedPref.getLong(key, 0)
         }
     }
 
     override fun save(key: String, value: String) {
         lock.write {
-            sharedPref.edit {
+            securedSharedPref.edit {
                 putString(key, value)
             }
         }
@@ -64,7 +100,7 @@ class AndroidEncryptedSharedPreferences(
 
     override fun save(key: String, value: Long) {
         lock.write {
-            sharedPref.edit {
+            securedSharedPref.edit {
                 putLong(key, value)
             }
         }
@@ -72,26 +108,26 @@ class AndroidEncryptedSharedPreferences(
 
     override fun contains(key: String): Boolean {
         lock.read {
-            return sharedPref.contains(key)
+            return securedSharedPref.contains(key)
         }
     }
 
     override fun remove(key: String) {
         lock.write {
-            sharedPref.edit {
+            securedSharedPref.edit {
                 remove(key)
             }
         }
     }
 
     override fun getSet(key: String): Set<String> = lock.read {
-        sharedPref.getStringSet(key, emptySet()) as Set<String>
+        securedSharedPref.getStringSet(key, emptySet()) as Set<String>
     }
 
     override fun addToSet(key: String, value: String) {
         lock.write {
             val newSet = getSet(key) + value
-            sharedPref.edit {
+            securedSharedPref.edit {
                 putStringSet(key, newSet)
             }
         }
@@ -99,7 +135,7 @@ class AndroidEncryptedSharedPreferences(
 
     override fun save(key: String, value: Set<String>) {
         lock.write {
-            sharedPref.edit {
+            securedSharedPref.edit {
                 putStringSet(key, value)
             }
         }
@@ -107,7 +143,7 @@ class AndroidEncryptedSharedPreferences(
 
     override fun clear() {
         lock.write {
-            sharedPref.edit {
+            securedSharedPref.edit {
                 clear()
             }
         }
@@ -115,7 +151,7 @@ class AndroidEncryptedSharedPreferences(
 
     override fun save(key: String, value: Boolean) {
         lock.write {
-            sharedPref.edit {
+            securedSharedPref.edit {
                 putBoolean(key, value)
             }
         }
@@ -123,7 +159,7 @@ class AndroidEncryptedSharedPreferences(
 
     override fun getBoolean(key: String, default: Boolean): Boolean {
         lock.read {
-            return sharedPref.getBoolean(key, default)
+            return securedSharedPref.getBoolean(key, default)
         }
     }
 

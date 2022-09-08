@@ -24,6 +24,7 @@ class AuthStateManager(
 
     companion object {
         private const val OLD_ITM_DOMAIN = "mousquetaires.com"
+        const val AUTHSTATE_SHAREDPREF_KEY = "state"
     }
 
     private val lock = ReentrantLock()
@@ -89,7 +90,7 @@ class AuthStateManager(
 
     private fun readState(): AuthState {
         lock.withLock {
-            val authStateJson = securedSharedPref.get(KEY_STATE)
+            val authStateJson = securedSharedPref.get(AUTHSTATE_SHAREDPREF_KEY)
             return try {
                 authStateJson?.let {
                     AuthState.jsonDeserialize(authStateJson)
@@ -124,26 +125,25 @@ class AuthStateManager(
             if (securedSharedPref.contains(END_SESSION_URL)) {
                 securedSharedPref.remove(END_SESSION_URL)
             }
-            return securedSharedPref.remove(KEY_STATE)
+            return securedSharedPref.remove(AUTHSTATE_SHAREDPREF_KEY)
         }
     }
 
     private fun writeState(state: AuthState) {
         lock.withLock {
-            securedSharedPref.save(KEY_STATE, state.jsonSerializeString())
+            securedSharedPref.save(AUTHSTATE_SHAREDPREF_KEY, state.jsonSerializeString())
         }
     }
 
     fun containsState(): Boolean {
         lock.withLock {
-            return securedSharedPref.contains(KEY_STATE)
+            return securedSharedPref.contains(AUTHSTATE_SHAREDPREF_KEY)
         }
     }
 
     fun observeState(): Observable<AuthState> = stateObservable
 }
 
-private const val KEY_STATE = "state"
 private const val END_SESSION_URL = "endSessionUrl"
 private const val TAG = "AuthStateManager"
 

@@ -7,8 +7,12 @@ import com.intermarche.moninter.domain.PreferencesStorage
 
 class AndroidSharedPreferencesStorage(context: Context) : PreferencesStorage {
 
+    companion object {
+        const val COMMUN_SHAREDPREF_FILENAME = "intermarche_preferences"
+    }
+
     private val sharedPref: SharedPreferences =
-        context.getSharedPreferences("intermarche_preferences", Context.MODE_PRIVATE)
+        context.getSharedPreferences(COMMUN_SHAREDPREF_FILENAME, Context.MODE_PRIVATE)
 
     override fun get(key: String): String? {
         return sharedPref.getString(key, null)

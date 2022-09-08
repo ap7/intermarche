@@ -146,6 +146,7 @@ import com.intermarche.moninter.system.MobileNotificationsManager
 import com.intermarche.moninter.system.UriToIntentMapperFactory
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.auth.AuthStateManager
+import com.intermarche.moninter.tools.auth.AuthStateManager.Companion.AUTHSTATE_SHAREDPREF_KEY
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -380,9 +381,13 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideSecuredSharedPref(
         context: Context,
-        exceptionReporter: ExceptionReporter
+        exceptionReporter: ExceptionReporter,
     ): SecuredSharedPref {
-        return AndroidEncryptedSharedPreferences(context, exceptionReporter)
+        return AndroidEncryptedSharedPreferences(
+            context,
+            exceptionReporter,
+            AUTHSTATE_SHAREDPREF_KEY
+        )
     }
 
     @Provides

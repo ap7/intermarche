@@ -63,7 +63,7 @@ class ChooseBetweenStoresDialogViewModelTest {
     @Test
     fun should_save_drive_when_one_store_is_selected() {
         // Given
-        given(interactor.execute(any(), any())).willReturn(Completable.complete())
+        given(interactor.execute(any(), any(), any())).willReturn(Completable.complete())
         viewModel.candidates.first().isChosen.set(true)
         viewModel.onCheckChanged()
         val listener = mock<Listener>()
@@ -74,7 +74,7 @@ class ChooseBetweenStoresDialogViewModelTest {
 
         // Then
         inOrder(interactor, listener) {
-            verify(interactor).execute(eq(store1), any())
+            verify(interactor).execute(eq(store1), any(), any())
             verify(listener).onStoreChosen()
         }
     }

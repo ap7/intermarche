@@ -233,7 +233,7 @@ class StoreLocatorViewModelTest {
         // Given
         val viewModel = viewModel(StoreType.DRIVE)
         given(userProfilePref.getAuthProfile()).willReturn(AuthProfile("accountId"))
-        given(saveUserDrive.execute(eq(store), any())).willReturn(Completable.complete())
+        given(saveUserDrive.execute(eq(store), any(), any())).willReturn(Completable.complete())
         given(shoppingCart.getItems(ITM)).willAnswer { emptyList<ShoppingCart.Item>() }
 
         // When
@@ -242,7 +242,7 @@ class StoreLocatorViewModelTest {
             .assertComplete()
 
         // Then
-        verify(saveUserDrive, once()).execute(eq(store), any())
+        verify(saveUserDrive, once()).execute(eq(store), any(), any())
     }
 
     @Test
@@ -358,14 +358,18 @@ class StoreLocatorViewModelTest {
         val viewModel = viewModel(StoreType.DRIVE)
         val store = storeDrive24
         val type = StoreType.DRIVE
-        given(saveUserDrive.execute(eq(store), any())).willReturn(Completable.complete())
+        given(
+            saveUserDrive.execute(
+                eq(store), any(), any()
+            )
+        ).willReturn(Completable.complete())
         given(shoppingCart.getItems(ITM)).willAnswer { emptyList<ShoppingCart.Item>() }
 
         // When
         viewModel.saveStore(store, type).test()
 
         // Then
-        verify(saveUserDrive).execute(eq(store), any())
+        verify(saveUserDrive).execute(eq(store), any(), any())
     }
 
     @Test

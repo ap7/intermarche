@@ -65,7 +65,8 @@ class PrivateStorePasswordViewModelTest {
         given(
             saveUserDriveStoreInteractor.execute(
                 any<Store>(),
-                ArgumentMatchers.isNull()
+                ArgumentMatchers.isNull(),
+                ArgumentMatchers.anyBoolean()
             )
         ).willReturn(Completable.complete())
 
@@ -76,7 +77,10 @@ class PrivateStorePasswordViewModelTest {
         inOrder(storeRepository, localPreferences, saveUserDriveStoreInteractor, listener) {
             verify(storeRepository).checkPassword(eq(store.id), eq("passw0rd"))
             verify(localPreferences).grantAccessToStore(eq(store.id))
-            verify(saveUserDriveStoreInteractor).execute(eq(store), ArgumentMatchers.isNull())
+            verify(saveUserDriveStoreInteractor).execute(
+                eq(store), ArgumentMatchers.isNull(),
+                ArgumentMatchers.anyBoolean()
+            )
             verify(listener).onStoreSaved(eq(store))
             assertThat(viewModel.isLoading.get()).isFalse()
         }
@@ -112,7 +116,10 @@ class PrivateStorePasswordViewModelTest {
 
         // Then
         verify(localPreferences, never()).grantAccessToStore(eq(store.id))
-        verify(saveUserDriveStoreInteractor, never()).execute(eq(store), ArgumentMatchers.isNull())
+        verify(saveUserDriveStoreInteractor, never()).execute(
+            eq(store), ArgumentMatchers.isNull(),
+            ArgumentMatchers.anyBoolean()
+        )
         verify(listener, never()).onStoreSaved(any())
         assertThat(viewModel.error.get()).isEqualTo(R.string.store_private_wrong_password)
         assertThat(viewModel.isLoading.get()).isFalse()
@@ -136,7 +143,10 @@ class PrivateStorePasswordViewModelTest {
 
         // Then
         verify(localPreferences, never()).grantAccessToStore(eq(store.id))
-        verify(saveUserDriveStoreInteractor, never()).execute(eq(store), ArgumentMatchers.isNull())
+        verify(saveUserDriveStoreInteractor, never()).execute(
+            eq(store), ArgumentMatchers.isNull(),
+            ArgumentMatchers.anyBoolean()
+        )
         verify(listener, never()).onStoreSaved(any())
         assertThat(viewModel.error.get()).isNotEqualTo(0)
         assertThat(viewModel.isLoading.get()).isFalse()

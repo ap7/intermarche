@@ -44,7 +44,7 @@ class ChangeStoreManagerImp(
     override fun hasLocalStore() = storesManager.hasLocalStore()
 
     private fun saveStoreDriveObservable(store: Store): Completable {
-        return saveUserDriveStoreInteractor.execute(store) {
+        return saveUserDriveStoreInteractor.execute(store, onComplete = {
             storesManager.getStoreSafe()
                 .toObservable()
                 .flatMap {
@@ -64,6 +64,6 @@ class ChangeStoreManagerImp(
                         "${StoreLocatorViewModel::class.java.simpleName}saveStore"
                     )
                 })
-        }
+        })
     }
 }

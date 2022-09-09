@@ -17,9 +17,15 @@ class SaveUserDriveStoreInteractor(
     private val storeRepository: StoreRepository
 ) {
 
-    fun execute(driveStore: Store, onComplete: (() -> Unit)? = null): Completable {
+    fun execute(
+        driveStore: Store,
+        onComplete: (() -> Unit)? = null,
+        ignorePrivatePdv: Boolean = false
+    ): Completable {
 
-        if (driveStore.isPrivate && !userProfile.hasAccessToStore(driveStore.id)) {
+        if (driveStore.isPrivate && !userProfile.hasAccessToStore(driveStore.id) &&
+            !ignorePrivatePdv
+        ) {
             return Completable.error(PrivateStoreException())
         }
 

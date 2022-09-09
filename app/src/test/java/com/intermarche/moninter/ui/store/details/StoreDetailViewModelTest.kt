@@ -180,7 +180,12 @@ class StoreDetailViewModelTest {
         given(shoppingCart.getItems(ITM)).willAnswer { emptyList<ShoppingCart.Item>() }
         val viewModel = storeDetailViewModel()
         viewModel.listener = listener
-        given(saveUserDrive.execute(any<Store>(), ArgumentMatchers.isNotNull())).willReturn(
+        given(
+            saveUserDrive.execute(
+                any<Store>(), ArgumentMatchers.isNotNull(),
+                ArgumentMatchers.anyBoolean()
+            )
+        ).willReturn(
             Completable.complete()
         )
 
@@ -189,7 +194,10 @@ class StoreDetailViewModelTest {
 
         // Then
         inOrder(saveUserDrive, listener) {
-            verify(saveUserDrive).execute(eq(store), ArgumentMatchers.isNotNull())
+            verify(saveUserDrive).execute(
+                eq(store), ArgumentMatchers.isNotNull(),
+                ArgumentMatchers.anyBoolean()
+            )
             verify(listener).onStoreChosen(eq(store))
         }
     }
@@ -216,7 +224,12 @@ class StoreDetailViewModelTest {
         // Given
         val viewModel = storeDetailViewModel()
         viewModel.listener = listener
-        given(saveUserDrive.execute(any<Store>(), ArgumentMatchers.isNotNull())).willReturn(
+        given(
+            saveUserDrive.execute(
+                any<Store>(), ArgumentMatchers.isNotNull(),
+                ArgumentMatchers.anyBoolean()
+            )
+        ).willReturn(
             Completable.complete()
         )
         given(shoppingCart.getItems(ITM)).willAnswer { emptyList<ShoppingCart.Item>() }
@@ -226,7 +239,10 @@ class StoreDetailViewModelTest {
 
         // Then
         inOrder(saveUserDrive, listener) {
-            verify(saveUserDrive).execute(eq(store), ArgumentMatchers.isNotNull())
+            verify(saveUserDrive).execute(
+                eq(store), ArgumentMatchers.isNotNull(),
+                ArgumentMatchers.anyBoolean()
+            )
             verify(listener).onStoreChosen(eq(store))
         }
     }
@@ -287,7 +303,8 @@ class StoreDetailViewModelTest {
         given(
             saveUserDrive.execute(
                 eq(store),
-                ArgumentMatchers.isNotNull()
+                ArgumentMatchers.isNotNull(),
+                ArgumentMatchers.anyBoolean()
             )
         ).willReturn(Completable.error(RuntimeException("Test error")))
         given(shoppingCart.getItems(ITM)).willReturn(emptyList())
@@ -297,7 +314,10 @@ class StoreDetailViewModelTest {
 
         // Then
         inOrder(saveUserDrive, listener) {
-            verify(saveUserDrive).execute(eq(store), ArgumentMatchers.isNotNull())
+            verify(saveUserDrive).execute(
+                eq(store), ArgumentMatchers.isNotNull(),
+                ArgumentMatchers.anyBoolean()
+            )
             verify(listener).onSaveUserStoreError(any())
         }
     }

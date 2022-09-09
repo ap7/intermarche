@@ -94,7 +94,7 @@ class ChooseBetweenStoresDialogViewModel(
             .map { it.store }
 
         compositeDisposable += chosenStore.let {
-            saveDriveStoreInteractor.execute(it)
+            saveDriveStoreInteractor.execute(it, ignorePrivatePdv = true)
                 .subscribeOn(ItmSchedulers.io())
                 .doOnSubscribe {
                     isLoading.set(true)

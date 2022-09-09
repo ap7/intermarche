@@ -291,7 +291,7 @@ fun Store.computeOpenTillMessage(context: Context): StoreOpenTillMessageUi? {
             StoreOpenTillMessageUi.StoreState.ClOSED,
             context.getString(
                 R.string.store_locator_list_item_store_state_will_open,
-                TimeFormatter.format(timeSlotCloseDate(state.second))
+                TimeFormatter.format(timeSlotOpenDate(state.second))
             )
         )
         StoreState.CLOSED_WILL_OPEN_NEXT_DAYS -> StoreOpenTillMessageUi(

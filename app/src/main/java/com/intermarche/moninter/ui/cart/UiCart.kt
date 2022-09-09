@@ -8,7 +8,7 @@ import com.intermarche.moninter.core.decoratePriceBeforeDiscount
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
-import com.intermarche.moninter.domain.cart.PreOrderStatus
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Collector
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -23,6 +23,7 @@ import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.ui.shared.views.product.formatOrigin
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.isNullOrEmpty
 import java.util.Currency
 import java.util.Locale
 
@@ -34,6 +35,31 @@ data class UiCartBenefits(
     val collectors: List<Collector> = emptyList()
 ) : MixedDelegate.Item {
     override val viewType = R.id.type_shopping_cart_benefits
+}
+
+fun mapBenefits(
+    totalLoyaltyCardBenefit: Double?,
+    totalDiscount: Double?,
+    collectors: List<Collector>,
+    userProfile: UserProfile
+): UiCartBenefits? {
+    val loyalty = if (userProfile.getAccount()?.isPro == true) null
+    else totalLoyaltyCardBenefit
+
+    return if (totalDiscount == null &&
+        loyalty == null &&
+        collectors.isNullOrEmpty()
+    ) null else UiCartBenefits(
+        totalLoyaltyCardBenefit = loyalty?.let {
+            PriceFormatter.format(price = it, round = true)
+        },
+        totalDiscount = totalDiscount?.let {
+            PriceFormatter.format(price = it, round = true)
+        },
+        userHasLoyaltyCard = userProfile.hasLoyaltyCard(),
+        totalDiscountSource = totalDiscount,
+        collectors = collectors
+    )
 }
 
 data class BenefitItemView(
@@ -124,33 +150,6 @@ data class UiSubstitution(val userAcceptsGlobalSubstitution: Boolean) : MixedDel
 /* ***************** */
 /*      Mapping      */
 /* ***************** */
-
-fun PreOrderStatus.toUiCartBenefits(
-    locale: Locale,
-    currency: Currency,
-    userHasLoyalTyCard: Boolean
-) = if (totalDiscount == null && totalLoyaltyBenefit == null && collectors.isNullOrEmpty()) null
-else UiCartBenefits(
-    totalLoyaltyCardBenefit = totalLoyaltyBenefit?.let {
-        PriceFormatter.format(
-            locale,
-            currency,
-            it,
-            round = true
-        )
-    },
-    totalDiscount = totalDiscount?.let {
-        PriceFormatter.format(
-            locale,
-            currency,
-            it,
-            round = true
-        )
-    },
-    userHasLoyaltyCard = userHasLoyalTyCard,
-    totalDiscountSource = totalDiscount,
-    collectors = collectors
-)
 
 fun ShoppingCart.Item.decoratePrice(
     resources: AndroidResources,

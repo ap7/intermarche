@@ -292,7 +292,14 @@ class ShoppingCartViewModel(
                     cartNumber = cartNumber,
                     cartsCount = cartsCount
                 ),
-                uiBenefit = cart?.let { mapBenefits(it) } ?: previous?.uiBenefit,
+                uiBenefit = cart?.valorization?.let { valorization ->
+                    mapBenefits(
+                        totalLoyaltyCardBenefit = valorization.totalLoyaltyCardBenefit,
+                        totalDiscount = valorization.totalDiscount,
+                        collectors = valorization.collectors,
+                        userProfile = userProfile
+                    )
+                } ?: previous?.uiBenefit,
                 userAcceptsGlobalSubstitution = if (seller.id == ITM_SELLER_ID)
                     cartAcceptsSubstitution else null,
                 itemsByUniverse = itemsByCategory,
@@ -463,29 +470,6 @@ class ShoppingCartViewModel(
                         cartUiState.copy(unavailableItemsExpanded = expanded)
                     } else cartUiState
                 }
-            )
-        }
-    }
-
-    private fun mapBenefits(cart: SynchronizedItems.Cart): UiCartBenefits? {
-        val loyalty = if (userProfile.getAccount()?.isPro == true) null
-        else cart.valorization?.totalLoyaltyCardBenefit
-
-        return cart.valorization?.let { valorization ->
-            if (
-                valorization.totalDiscount == null &&
-                loyalty == null &&
-                valorization.collectors.isNullOrEmpty()
-            ) null else UiCartBenefits(
-                totalLoyaltyCardBenefit = loyalty?.let {
-                    PriceFormatter.format(price = it, round = true)
-                },
-                totalDiscount = valorization.totalDiscount?.let {
-                    PriceFormatter.format(price = it, round = true)
-                },
-                userHasLoyaltyCard = userProfile.hasLoyaltyCard(),
-                totalDiscountSource = valorization.totalDiscount,
-                collectors = valorization.collectors
             )
         }
     }

@@ -19,7 +19,6 @@ import com.intermarche.moninter.domain.advertisement.LuckyCartGameAd
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
-import com.intermarche.moninter.domain.cart.toPreOrderStatus
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.InvalidateCacheAfterOrderUseCase
@@ -45,7 +44,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.cart.toUiCartBenefits
+import com.intermarche.moninter.ui.cart.mapBenefits
 import com.intermarche.moninter.ui.checkout.orderrecap.CartOrdersStatus.FAIL
 import com.intermarche.moninter.ui.checkout.orderrecap.CartOrdersStatus.PARTIAL
 import com.intermarche.moninter.ui.checkout.orderrecap.CartOrdersStatus.SUCCESS
@@ -55,7 +54,6 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.widget.ItemSeparatorViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
-import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import java.util.Locale
@@ -94,8 +92,14 @@ class OrderRecapViewModel(
 
     init {
         orderRecapBenefitsViewHolder = OderRecapBenefitsInfoViewHolder(
-            uiCartBenefits = orderRecap?.valuations?.toPreOrderStatus()
-                ?.toUiCartBenefits(countryLocale, currency, userProfile.hasLoyaltyCard()),
+            uiCartBenefits = orderRecap?.valuations?.let { valorization ->
+                mapBenefits(
+                    valorization.totalLoyaltyCardBenefit,
+                    valorization.totalDiscount,
+                    valorization.collectors,
+                    userProfile
+                )
+            },
             isGrayBackground = true
         )
         addressesViewHolder = OrderRecapAddressesViewHolder(

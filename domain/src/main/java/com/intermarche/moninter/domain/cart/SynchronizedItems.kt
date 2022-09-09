@@ -177,6 +177,3 @@ enum class ShippingTypeEnum(type: String) {
     // Standard
     STD("5");
 }
-
-fun Valorization.toPreOrderStatus() =
-    PreOrderStatus(totalLoyaltyCardBenefit, totalDiscount, emptyList(), collectors)

@@ -146,8 +146,8 @@ class LocalShoppingCartRepositoryTest {
             type = null
         ),
         offerId = "91156",
-        price = 0.0,
-        amount = 646.0,
+        unitPrice = 0.0,
+        price = 646.0,
         state = "Neuf",
         seller = malformedSeller,
         prixBarre = null,

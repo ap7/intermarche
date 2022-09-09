@@ -134,8 +134,8 @@ class ProductExtensionsTest {
         val offer = SimilarOffer(
             bestOffer = false,
             stock = 13,
-            amount = 1.3,
-            price = 1.4,
+            unitPrice = 1.4,
+            price = 1.3,
             benefits = emptyList(),
             seller = null,
             offerId = "12"

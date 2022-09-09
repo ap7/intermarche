@@ -180,8 +180,8 @@ fun SimilarOfferJson.toDomaine(): SimilarOffer {
     return SimilarOffer(
         bestOffer = bestOffer,
         benefits = benefits?.map { it.toBenefit() },
-        price = price,
-        amount = amount,
+        price = price ?: 0.0,
+        unitPrice = unitPrice,
         offerId = offerId,
         itemId = itemId,
         itemParentId = itemParentId,

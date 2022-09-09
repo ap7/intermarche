@@ -103,7 +103,7 @@ fun OrderPlacedV2Created.Item.toCartProduct(seller: Seller): Product {
                     delivery = null,
                     benefits = emptyList(),
                     state = null,
-                    amount = null,
+                    unitPrice = null,
                     price = price
                 )
             )

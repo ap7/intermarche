@@ -82,7 +82,7 @@ class ShoppingCart(
                         Timber.e("Mkp additional Price $snapshotItem")
                         when {
                             snapshotItem == null -> (
-                                item.product.marketPlace?.offers?.firstOrNull { item.offerId == it.offerId }?.amount
+                                item.product.marketPlace?.offers?.firstOrNull { item.offerId == it.offerId }?.price
                                     ?: 0.0
                                 ) * item.quantityIncrementCount
                             snapshotItem.quantity == item.quantityIncrementCount -> 0.0

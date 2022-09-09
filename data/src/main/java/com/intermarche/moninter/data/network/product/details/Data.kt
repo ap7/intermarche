@@ -71,9 +71,9 @@ object Data {
     val offerWithPrivateCopyTax = SimilarOfferJson(
         offerId = "1",
         seller = null,
-        amount = 1.0,
+        price = 1.0,
         privateCopyTax = 3.0,
-        price = 1.3,
+        unitPrice = 1.3,
         state = "Neuf",
         stock = 0,
         itemParentId = "2",

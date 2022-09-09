@@ -1327,10 +1327,10 @@ open class ProductDetailsViewModel(
 
     private fun onSimilarOfferClicked(similarOffer: SimilarOffer) {
         pricePerUnit.set(product.toPricePerUnitLabel(countryLocale, similarOffer))
-        product.pricePerUnit = similarOffer.price
+        product.pricePerUnit = similarOffer.unitPrice
         price.set(
             decoratePriceMkp(
-                price = similarOffer.amount
+                price = similarOffer.price
                     ?: 0.0,
                 locale = countryLocale,
                 resources = resources,
@@ -1367,7 +1367,7 @@ open class ProductDetailsViewModel(
         updateMarketPlaceDelivery(delivery = similarOffer.delivery)
         marketPlaceSeller = similarOffer.seller
         marketPlaceDelivery = similarOffer.delivery
-        marketPlaceProductPrice = similarOffer.amount ?: similarOffer.price
+        marketPlaceProductPrice = similarOffer.price
         val indexToRemove = similarOffers.indexOfFirst { t ->
             t?.seller?.name == similarOffer.seller?.name
         }
@@ -1440,7 +1440,7 @@ class SimilarOffersItemViewModel(
     val reviewsCountSeller = similarOffer.seller?.ratings?.reviewsCount?.let {
         "($it avis)"
     } ?: ""
-    val price = similarOffer.amount?.let {
+    val price = similarOffer.price?.let {
         decoratePrice(
             price = it,
             locale = countryLocale,

@@ -138,19 +138,19 @@ data class ProductMarketPlaceEntity(
 
 fun SimilarOffer.asEntity(): SimilarOfferEntity {
     return SimilarOfferEntity(
-        bestOffer,
-        delivery,
-        offerId,
-        itemId,
-        itemParentId,
-        price,
-        amount,
-        state,
-        seller,
-        prixBarre,
-        quantity,
-        stock,
-        benefits?.map { it.toBenefitEntity() }
+        bestOffer = bestOffer,
+        delivery = delivery,
+        offerId = offerId,
+        itemId = itemId,
+        itemParentId = itemParentId,
+        price = unitPrice ?: 0.0,
+        amount = price,
+        state = state,
+        seller = seller,
+        prixBarre = prixBarre,
+        quantity = quantity,
+        stock = stock,
+        benefits = benefits?.map { it.toBenefitEntity() }
     )
 }
 
@@ -167,19 +167,19 @@ fun ProductMarketPlace.asEntity(): ProductMarketPlaceEntity {
 
 fun SimilarOfferEntity.asDomaine(): SimilarOffer {
     return SimilarOffer(
-        bestOffer,
-        itemId,
-        itemParentId,
-        delivery,
-        offerId,
-        price,
-        amount,
-        state,
-        seller,
-        prixBarre,
-        quantity,
-        stock,
-        benefits?.map { it.fromBenefitEntity() }
+        bestOffer = bestOffer,
+        itemId = itemId,
+        itemParentId = itemParentId,
+        delivery = delivery,
+        offerId = offerId,
+        unitPrice = price,
+        price = amount ?: 0.0,
+        state = state,
+        seller = seller,
+        prixBarre = prixBarre,
+        quantity = quantity,
+        stock = stock,
+        benefits = benefits?.map { it.fromBenefitEntity() }
     )
 }
 

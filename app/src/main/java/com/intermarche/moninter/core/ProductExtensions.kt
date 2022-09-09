@@ -113,7 +113,7 @@ fun decoratePriceMkp(
 
 fun Product.toPricePerUnitLabel(locale: Locale, similarOffer: SimilarOffer? = null): String? {
     val label = priceUnitLabel ?: return null
-    val pricePerUnit = similarOffer?.price ?: pricePerUnit
+    val pricePerUnit = similarOffer?.unitPrice ?: pricePerUnit
     return pricePerUnit?.let {
         "${PriceFormatter.format(locale = locale, price = it, currency = null)} $label"
     }

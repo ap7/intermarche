@@ -176,7 +176,7 @@ class LocalShoppingCartRepository(
                                                             isSynced = true,
                                                             price = event.amount
                                                                 ?: (
-                                                                    it.amount
+                                                                    it.price
                                                                         ?: 0.0
                                                                     ) * event.quantityDiff,
                                                             comment = "",
@@ -512,22 +512,8 @@ class LocalShoppingCartRepository(
         }
 
         var price = product.initialPrice * globalQuantity
-        if (isUserConnected) {
-            offer?.price?.let {
-                if (it != 0.0) {
-                    price = it * globalQuantity
-                } else {
-                    offer.amount?.let {
-                        price = it * globalQuantity
-                    } ?: 0.0
-                }
-            } ?: offer?.amount?.let {
-                price = it * globalQuantity
-            } ?: 0.0
-        } else {
-            offer?.amount?.let {
-                price = it * globalQuantity
-            }
+        offer?.price?.let {
+            price = it * globalQuantity
         }
 
         Item(

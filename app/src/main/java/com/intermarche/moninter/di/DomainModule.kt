@@ -51,6 +51,7 @@ import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
 import com.intermarche.moninter.domain.bilanconso.ProductsByScoreUseCase
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
+import com.intermarche.moninter.domain.cart.CartsStateUseCase
 import com.intermarche.moninter.domain.cart.CheckCartBeforeAuthUseCase
 import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
@@ -166,6 +167,7 @@ import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import dagger.Module
 import dagger.Provides
 import javax.inject.Singleton
+import kotlinx.coroutines.GlobalScope
 
 @Suppress("LargeClass", "TooManyFunctions")
 @Module
@@ -982,5 +984,16 @@ class DomainModule {
         remoteParamsRepository: RemoteParamsRepository
     ) = ActionOnAddToCartUseCase(
         shoppingCartRepository, onboardingRepository, userSession, remoteParamsRepository
+    )
+
+    @Singleton
+    @Provides
+    fun provideCartsStateUseCase(
+        shoppingCartRepository: ShoppingCartRepository,
+        userStoresManager: UserStoresManager
+    ) = CartsStateUseCase(
+        shoppingCartRepository = shoppingCartRepository,
+        storesManager = userStoresManager,
+        appScope = GlobalScope
     )
 }

@@ -2,24 +2,28 @@ package com.intermarche.moninter
 
 import android.content.SharedPreferences
 import com.google.common.truth.Truth
-import com.intermarche.moninter.domain.cart.CartType.ALL
-import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.CartsState
+import com.intermarche.moninter.domain.cart.CartsStateUseCase
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModel
-import com.intermarche.moninter.ui.checkout.packages.SellerPackagesViewModelTest.Companion.productData
 import com.intermarche.moninter.ui.shared.logic.SearchType.SCAN_ONLY
 import com.intermarche.moninter.ui.shared.logic.SearchType.TEXT_AND_SCAN
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.store.Data
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
@@ -27,6 +31,10 @@ import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner.Silent::class)
 class ShoppingCartToolbarViewModelTest {
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @get:Rule
+    var coroutinesTestRule = CoroutinesTestRule()
+
     @Mock
     lateinit var mockPrefs: SharedPreferences
 
@@ -34,16 +42,25 @@ class ShoppingCartToolbarViewModelTest {
     lateinit var storesManager: UserStoresManager
 
     @Mock
-    lateinit var shoppingCart: ShoppingCart
+    lateinit var cartsStateUseCase: CartsStateUseCase
+
+    private val cartsState = MutableStateFlow<CartsState>(CartsState.EmptyCart)
     private lateinit var storeData: Data
+
     private lateinit var viewModel: ShoppingCartToolbarViewModel
 
     @Before
     fun setup() {
         ItmSchedulers.initForTests()
         FeatureFlippingLocal.init(mockPrefs)
-        viewModel = ShoppingCartToolbarViewModel(shoppingCart, storesManager)
+
         storeData = Data()
+
+        given(cartsStateUseCase.cartsState).willReturn(cartsState)
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(StorePresent(storeData.domain.store))
+        )
+        viewModel = ShoppingCartToolbarViewModel(storesManager, cartsStateUseCase)
     }
 
     @Test
@@ -89,23 +106,9 @@ class ShoppingCartToolbarViewModelTest {
     }
 
     @Test
-    fun should_observe_empty_shopping_when_cart_is_empty() {
+    fun should_observe_empty_shopping_when_cart_is_empty() = runTest {
         // Given
-        val store = storeData.domain.store
-        given(storesManager.observeStoreStatus()).willReturn(
-            Observable.just(
-                StorePresent(
-                    store.copy(
-                        eCommerceServices = listOf(mock())
-                    )
-                )
-            )
-        )
-        given(shoppingCart.observeToolbar()).willReturn(
-            Observable.create {
-                it.onNext(0)
-            }
-        )
+        cartsState.emit(CartsState.EmptyCart)
 
         // when
         viewModel.updateToolbar()
@@ -115,23 +118,9 @@ class ShoppingCartToolbarViewModelTest {
     }
 
     @Test
-    fun should_observe_UnavailableCart_when_is_store_is_non_ecommerce() {
+    fun should_observe_UnavailableCart_when_is_store_is_non_ecommerce() = runTest {
         // Given
-        val store = storeData.domain.store
-        given(storesManager.observeStoreStatus()).willReturn(
-            Observable.just(
-                StorePresent(
-                    store.copy(
-                        eCommerceServices = emptyList()
-                    )
-                )
-            )
-        )
-        given(shoppingCart.observeToolbar()).willReturn(
-            Observable.create {
-                it.onNext(0)
-            }
-        )
+        cartsState.emit(CartsState.UnavailableCart)
 
         // when
         viewModel.updateToolbar()
@@ -141,37 +130,21 @@ class ShoppingCartToolbarViewModelTest {
     }
 
     @Test
-    fun should_observe_FilledCart_when_is_store_is_non_ecommerce() {
+    fun should_observe_FilledCart_when_is_store_is_non_ecommerce() = runTest {
         // Given
-        // Given
-        val product = productData.domain.product
-        val store = storeData.domain.store
-        given(storesManager.observeStoreStatus()).willReturn(
-            Observable.just(
-                StorePresent(
-                    store.copy(
-                        eCommerceServices = listOf(mock())
-                    )
-                )
-            )
-        )
-        given(shoppingCart.observeItems(ALL)).willReturn(
-            Observable.create { emitter ->
-                emitter.onNext(listOf(Item(product, 1, true, true)))
-            }
-        )
-        given(shoppingCart.observeToolbar()).willReturn(
-            Observable.create { emitter ->
-                emitter.onNext(1)
-            }
-        )
+        cartsState.emit(CartsState.FilledCart(itemsCount = 3, balance = 3.4))
 
         // when
         viewModel.updateToolbar()
+
         // then
         Truth.assertThat(
             viewModel.shoppingCartToolbarModel.get() is ToolbarShoppingCartSummary.Model.FilledCart
-        )
-            .isTrue()
+        ).isTrue()
+
+        (viewModel.shoppingCartToolbarModel.get() as? ToolbarShoppingCartSummary.Model.FilledCart)?.let { model ->
+            assertEquals(3, model.productCount)
+            assertEquals("3,40 €", model.price)
+        }
     }
 }

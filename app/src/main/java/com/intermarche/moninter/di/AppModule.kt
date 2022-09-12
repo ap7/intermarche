@@ -60,6 +60,7 @@ import com.intermarche.moninter.domain.bilanconso.AlternativesProductUseCase
 import com.intermarche.moninter.domain.bilanconso.ProductsByScoreUseCase
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
+import com.intermarche.moninter.domain.cart.CartsStateUseCase
 import com.intermarche.moninter.domain.cart.CheckCartBeforeAuthUseCase
 import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
@@ -640,10 +641,10 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideShoppingCartToolbarViewModelFactory(
-        shoppingCart: ShoppingCart,
-        storesManager: UserStoresManager
+        storesManager: UserStoresManager,
+        cartsStateUseCase: CartsStateUseCase
     ): ShoppingCartToolbarViewModelFactory {
-        return ShoppingCartToolbarViewModelFactory(shoppingCart, storesManager)
+        return ShoppingCartToolbarViewModelFactory(storesManager, cartsStateUseCase)
     }
 
     @Provides

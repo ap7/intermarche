@@ -77,9 +77,9 @@ fun CellProduct(
             .run {
                 if (state.scoreColor != null &&
                     state.renderingMode != CellProductCartRendering.CART
-                )
+                ) {
                     this.leftRectBorder(4.dp, SolidColor(state.scoreColor))
-                else this
+                } else this
             }
     ) {
         ProductCellLeftColumn(state = state, modifier = Modifier.fillMaxHeight())
@@ -129,7 +129,7 @@ fun ProductCellLeftColumn(
                     imageUrl = francoScoreUrl,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(50.dp),
+                        .height(50.dp)
                 )
             }
         }
@@ -422,41 +422,33 @@ private fun BrandAndLabel(
     isAvailable: Boolean = true
 ) {
     val colorText = if (isAvailable) grey900 else grey400
-
-    val brandAndLabel = buildAnnotatedString {
-        var regularFontInitialPos = 0
-        brand?.let {
-            append(it)
-            addStyle(
-                SpanStyle(
-                    fontFamily = opensansFont,
-                    fontWeight = FontWeight.Bold
-                ),
-                start = 0,
-                end = it.length
-            )
-            append(" - ")
-            regularFontInitialPos = it.length + 1
-        }
-        append(label)
-        addStyle(
-            SpanStyle(
+    Column(
+        modifier = modifier
+    ) {
+        if (brand != null) {
+            Text(
+                text = brand,
+                color = colorText,
+                overflow = TextOverflow.Ellipsis,
+                fontSize = 14.sp,
+                lineHeight = 12.sp,
                 fontFamily = opensansFont,
-                fontWeight = FontWeight.Normal
-            ),
-            start = regularFontInitialPos,
-            end = this.length
+                fontWeight = FontWeight.Bold,
+                modifier = modifier
+            )
+        }
+        Text(
+            text = label,
+            color = colorText,
+            overflow = TextOverflow.Ellipsis,
+            maxLines = 2,
+            fontSize = 14.sp,
+            lineHeight = 12.sp,
+            fontFamily = opensansFont,
+            fontWeight = FontWeight.Normal,
+            modifier = modifier
         )
     }
-    Text(
-        text = brandAndLabel,
-        color = colorText,
-        overflow = TextOverflow.Ellipsis,
-        maxLines = 2,
-        fontSize = 14.sp,
-        lineHeight = 12.sp,
-        modifier = modifier
-    )
 }
 
 @Composable
@@ -593,7 +585,6 @@ private fun PictoCollector(collector: Product.Collector, modifier: Modifier = Mo
             )
             .padding(vertical = 1.dp, horizontal = 8.dp)
     ) {
-
         LoadImage(
             imageUrl = collector.collectorIcon,
             modifier = Modifier
@@ -606,7 +597,7 @@ private fun PictoCollector(collector: Product.Collector, modifier: Modifier = Mo
             fontFamily = intermarcheFont,
             fontWeight = FontWeight.Bold,
             color = ItmColors.grey900,
-            fontSize = 18.sp,
+            fontSize = 18.sp
         )
 
         Text(

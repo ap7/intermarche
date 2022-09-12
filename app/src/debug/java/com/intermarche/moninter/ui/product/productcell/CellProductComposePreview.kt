@@ -47,7 +47,7 @@ val cellProductFixtureEmpty = CellProductUiState(
     marketPlaceDelivery = null,
     marketPlaceSeller = null,
     collector = null,
-    unitsPerWeight = null,
+    unitsPerWeight = null
 )
 
 fun CellProductUiState.fixtureBasic() = copy(
@@ -70,7 +70,7 @@ fun CellProductUiState.fixtureTrad() = copy(
     // conditioning = "en vrac - à partir de 120g environ (soit 1 tomate)",
     productOrigin = "FRANCE",
     category = "1",
-    unitsPerWeight = "1 banane(s)",
+    unitsPerWeight = "1 banane(s)"
 //    price = ProductPriceModel(
 //        hasBenefit = false,
 //        price = "0,60 €",
@@ -80,7 +80,7 @@ fun CellProductUiState.fixtureTrad() = copy(
 )
 
 fun CellProductUiState.fixturePU(quantity: Int = 0) = copy(
-    label = "$label, Prix Unitaire",
+    label = "$label Prix Unitaire",
     conditioning = "la boite de 480 g net égoutté",
     quantity = 0,
     quantityLabel = "$quantity",
@@ -222,7 +222,7 @@ fun CellProductUiState.fixtureRiDevise() = copy(
         value = null,
         amount = 0.66,
         maxAllowedCount = 99,
-        expirationDate = null, // 2050 ....
+        expirationDate = null // 2050 ....
     ),
     price = ProductPriceModel(
         hasBenefit = false,
@@ -240,7 +240,7 @@ fun CellProductUiState.fixtureRiPct() = copy(
         value = 35.0,
         amount = 0.25,
         maxAllowedCount = 99,
-        expirationDate = null, // 2050 ....
+        expirationDate = null // 2050 ....
     ),
     price = ProductPriceModel(
         hasBenefit = false,
@@ -293,7 +293,7 @@ fun CellProductUiState.fixtureAcPct() = copy(
         value = 5.0,
         amount = 0.154,
         maxAllowedCount = 99,
-        expirationDate = null, // 2050 ....
+        expirationDate = null // 2050 ....
     ),
     price = price?.copy(hasBenefit = true)
 )
@@ -306,7 +306,7 @@ fun CellProductUiState.fixtureAcAmount() = copy(
         value = null,
         amount = 0.5,
         maxAllowedCount = 99,
-        expirationDate = null, // 2050 ....
+        expirationDate = null // 2050 ....
     ),
     price = price?.copy(hasBenefit = true)
 )
@@ -391,7 +391,7 @@ private val typicalProducts = listOf(
     cellProductFixtureToMuch,
     cellProductFixtureMax,
     cellProductFixtureMkp,
-    cellProductFixtureMin,
+    cellProductFixtureMin
 )
 
 @Composable
@@ -399,7 +399,6 @@ private fun CellProductList(
     renderingMode: CellProductCartRendering,
     models: List<CellProductUiState> = typicalProducts
 ) {
-
     MonInterTheme {
         LazyColumn {
             items(
@@ -441,7 +440,6 @@ fun PresentShelfCellProduct() {
 @Composable
 @Preview
 fun PresentCartCellProduct() {
-
     val fixtures = listOf(
         cellProductFixtureToMuch,
         cellProductFixtureMax,

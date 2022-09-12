@@ -169,8 +169,7 @@
                 android:layout_marginTop="8dp"
                 android:fontFamily="@font/intermarche_regular"
                 android:gravity="center"
-                android:lines="@{model.isMatchParent? 2:1}"
-                android:text="@{model.label}"
+                android:text="@{model.brand}"
                 android:textAllCaps="true"
                 android:textColor="@color/red500"
                 android:textSize="12sp"
@@ -178,7 +177,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/search_result_cell_image"
                 app:layout_constraintVertical_chainStyle="packed"
-                tools:text="Libellée produit" />
+                tools:text="Marque" />
 
             <TextView
                 android:id="@+id/search_result_cell_description"
@@ -189,14 +188,15 @@
                 android:layout_marginTop="@dimen/value_2dp"
                 android:fontFamily="@font/intermarche_regular"
                 android:gravity="center"
-                android:text="@{model.brand}"
+                android:lines="@{model.isMatchParent? 2:1}"
+                android:text="@{model.label}"
                 textColorRes="@{model.textColorRes}"
                 android:textSize="16sp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/search_result_cell_brand"
                 app:layout_constraintVertical_chainStyle="packed"
-                tools:text="Marque" />
+                tools:text="Libellée produit" />
 
             <TextView
                 android:id="@+id/search_result_cell_origin"

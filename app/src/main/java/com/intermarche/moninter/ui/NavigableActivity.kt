@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.FrameLayout
 import androidx.annotation.DrawableRes
+import androidx.annotation.Keep
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -231,6 +232,7 @@ abstract class NavigableActivity(
         }
     }
 
+    @Keep
     enum class Type(
         @StringRes val title: Int,
         @DrawableRes val drawable: Int,

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.consomieux
 
+import androidx.annotation.Keep
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -162,6 +163,7 @@ class BilanConsoReportsViewModel(
     fun hasDateChanged() = lastDateRequested != dateSelected.value
 }
 
+@Keep
 enum class ReportsNavigationTabs(
     val linkedTab: BilanConsoReports.ReportType,
     val readableNameID: Int,

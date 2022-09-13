@@ -1,6 +1,9 @@
 package com.intermarche.moninter.domain.community
 
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.community.CommunityFamilyUseCase.Companion.COMMUNITY_TYPE_BABY
+import com.intermarche.moninter.domain.community.CommunityFamilyUseCase.Companion.COMMUNITY_TYPE_BUDGET
+import com.intermarche.moninter.domain.community.CommunityFamilyUseCase.Companion.STATUS_TYPE
 import java.io.InputStream
 
 class CommunityFamilyUseCase(
@@ -19,7 +22,7 @@ class CommunityFamilyUseCase(
         files: List<Pair<InputStream, String>>
     ): Result<CommunityResponse> {
         return repo.sendFamilyAdhesion(
-            userProfile.getAuthProfile()?.accountId ?: "",
+            getUserID(),
             CommunityRequest(
                 COMMUNITY_TYPE_FAMILY,
                 STATUS_TYPE,
@@ -33,7 +36,7 @@ class CommunityFamilyUseCase(
         baby: CommunityBaby
     ): Result<CommunityResponse> {
         return repo.sendBabyAdhesion(
-            userProfile.getAuthProfile()?.accountId ?: "",
+            getUserID(),
             CommunityRequest(
                 COMMUNITY_TYPE_BABY,
                 STATUS_TYPE,
@@ -46,12 +49,31 @@ class CommunityFamilyUseCase(
         files: List<Pair<InputStream, String>>
     ): Result<CommunityResponse> {
         return repo.sendBudgetAdhesion(
-            userProfile.getAuthProfile()?.accountId ?: "",
+            getUserID(),
             CommunityRequest(
                 COMMUNITY_TYPE_BUDGET,
                 STATUS_TYPE,
             ),
             files
         )
+    }
+
+    private fun getUserID() = userProfile.getAuthProfile()?.accountId ?: ""
+
+    suspend fun getFamilyAndBabyStatus(): Result<List<CommunityStatusResponse>> {
+        return repo.getCommunitiesStatus(getUserID()).map {
+            it.communities.filter { status ->
+                status.communityType == CommunityType.BIG_FAMILY ||
+                    status.communityType == CommunityType.BABY
+            }
+        }
+    }
+
+    suspend fun getBudgetStatus(): Result<CommunityStatusResponse?> {
+        return repo.getCommunitiesStatus(getUserID()).map {
+            it.communities.firstOrNull { status ->
+                status.communityType == CommunityType.LIMITED_BUDGET
+            }
+        }
     }
 }

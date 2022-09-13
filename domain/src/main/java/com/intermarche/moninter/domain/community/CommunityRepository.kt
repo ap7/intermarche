@@ -20,4 +20,6 @@ interface CommunityRepository {
         body: CommunityRequest,
         files: List<Pair<InputStream, String>>,
     ): Result<CommunityResponse>
+
+    suspend fun getCommunitiesStatus(userId: String): Result<CommunitiesStatusResponse>
 }

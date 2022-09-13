@@ -2,7 +2,7 @@ package com.intermarche.moninter.ui.communities
 
 import com.intermarche.moninter.R
 
-enum class CommunitiesUIState(
+enum class CommunitiesUIStateType(
     val iconID: Int,
     val titleID: Int,
     val descID: Int,

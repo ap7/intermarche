@@ -40,8 +40,8 @@ fun CommunitiesScreen(
     viewModel: CommunitiesViewModel,
     listenerCommunitiesAction: (action: CommunitiesAction) -> Unit
 ) {
-    val baby = viewModel.communityBaby.collectAsState(CommunitiesUIState.BABY)
-    val family = viewModel.communityFamily.collectAsState(CommunitiesUIState.FAMILY)
+    val baby = viewModel.communityBaby.collectAsState()
+    val family = viewModel.communityFamily.collectAsState()
 
     Communities(baby.value, family.value, listenerCommunitiesAction)
 }
@@ -96,10 +96,10 @@ fun Communities(
                     .padding(16.dp)
             )
             Spacer(modifier = Modifier.height(16.dp))
-            baby.explanationID?.let {
+            baby.type.explanationID?.let {
                 TextContentSR(labelRes = it)
             }
-            family.explanationID?.let {
+            family.type.explanationID?.let {
                 TextContentSR(labelRes = it)
             }
             Spacer(modifier = Modifier.height(16.dp))
@@ -109,9 +109,10 @@ fun Communities(
 
 @Composable
 fun CommunityCard(
-    cardInfos: CommunitiesUIState,
+    infos: CommunitiesUIState,
     action: () -> Unit
 ) {
+    val cardInfos = infos.type
     Card(
         shape = RoundedCornerShape(16.dp),
         modifier = Modifier.padding(vertical = 12.dp)

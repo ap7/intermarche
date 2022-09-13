@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.community
 
 import com.intermarche.moninter.data.network.executeSafeApiResponse
+import com.intermarche.moninter.domain.community.CommunitiesStatusResponse
 import com.intermarche.moninter.domain.community.CommunityRepository
 import com.intermarche.moninter.domain.community.CommunityRequest
 import com.intermarche.moninter.domain.community.CommunityResponse
@@ -41,6 +42,12 @@ class CommunityFamilyRepositoryImpl(private val api: CommunityApi) : CommunityRe
         }.mapCatching {
             it.toDomain()
         }
+    }
+
+    override suspend fun getCommunitiesStatus(userId: String): Result<CommunitiesStatusResponse> {
+        return executeSafeApiResponse {
+            api.getCommunitiesStatus(userId)
+        }.mapCatching { it.toDomain().getOrNull()!! }
     }
 
     override suspend fun sendBabyAdhesion(

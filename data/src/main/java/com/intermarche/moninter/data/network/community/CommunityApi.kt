@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.community
 
 import okhttp3.MultipartBody
 import retrofit2.Response
+import retrofit2.http.GET
 import retrofit2.http.Multipart
 import retrofit2.http.POST
 import retrofit2.http.Part
@@ -16,4 +17,9 @@ interface CommunityApi {
         @Part("request") request: CommunityFamilyRequestJson,
         @Part files: List<MultipartBody.Part>?,
     ): Response<CommunityFamilyResponseJson>
+
+    @GET("/communities/v1/customers/{userId}/memberships")
+    suspend fun getCommunitiesStatus(
+        @Path("userId") userId: String
+    ): Response<CommunitiesStatusResponseJson>
 }

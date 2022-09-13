@@ -29,6 +29,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.communities.CommunitiesUIState
+import com.intermarche.moninter.ui.communities.CommunitiesUIStateType
 import com.intermarche.moninter.ui.communities.CommunityCard
 import com.intermarche.moninter.ui.communities.budget.attachment.CommunityBudgetAttachmentScreen
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCheckBox
@@ -50,7 +51,7 @@ fun CommunityBudgetHubScreen(
             .fillMaxHeight()
             .padding(horizontal = 16.dp, vertical = 8.dp)
     ) {
-        CommunityCard(CommunitiesUIState.BUDGET) {
+        CommunityCard(CommunitiesUIState(CommunitiesUIStateType.BUDGET, null)) {
             listener.invoke()
         }
     }

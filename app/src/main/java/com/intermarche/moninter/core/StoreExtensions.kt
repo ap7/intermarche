@@ -139,7 +139,8 @@ fun Store.getNextOpeningDayAndDiff(
 
     while (nextOpeningDay?.dayOfWeek == null && diffDays < 100) {
         nextOpeningDay = openingDays.firstOrNull { it.dayOfWeek == nextDayOfWeek }
-        nextDayOfWeek = nextDayOfWeek.plus(diffDays++)
+        diffDays += 1
+        nextDayOfWeek = nextDayOfWeek.plus(diffDays)
     }
 
     return Pair(nextOpeningDay, diffDays - 1)

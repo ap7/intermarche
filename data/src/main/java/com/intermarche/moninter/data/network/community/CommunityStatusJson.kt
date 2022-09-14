@@ -7,6 +7,8 @@ import com.intermarche.moninter.domain.community.CommunityDetailsStatusResponse
 import com.intermarche.moninter.domain.community.CommunityStatus
 import com.intermarche.moninter.domain.community.CommunityStatusResponse
 import com.intermarche.moninter.domain.community.CommunityType
+import com.intermarche.moninter.utils.DateFormatter.communityDateFormatter
+import com.intermarche.moninter.utils.toLocalDate
 
 data class CommunitiesStatusResponseJson(
     @SerializedName("customerId") val customerId: String?,
@@ -41,7 +43,7 @@ fun CommunityStatusResponseJson.toDomain() = kotlin.runCatching {
     CommunityStatusResponse(
         CommunityType.valueOf(communityType!!),
         CommunityStatus.valueOf(status!!),
-        expirationDate!!,
+        expirationDate?.toLocalDate(communityDateFormatter)!!,
         communityDetails?.toDomain()?.getOrNull()!!
     )
 }
@@ -49,11 +51,11 @@ fun CommunityStatusResponseJson.toDomain() = kotlin.runCatching {
 fun CommunityDetailsStatusResponseJson.toDomain() = kotlin.runCatching {
     CommunityDetailsStatusResponse(
         infantFirstName,
-        infantDueDate,
+        infantDueDate?.toLocalDate(communityDateFormatter),
         children?.mapNotNull { it.toDomain().getOrNull() }
     )
 }
 
 fun CommunityDetailChildrenResponseJson.toDomain() = kotlin.runCatching {
-    CommunityDetailChildrenResponse(firstName!!, lastName!!, birthDate!!)
+    CommunityDetailChildrenResponse(firstName!!, lastName!!, birthDate?.toLocalDate(communityDateFormatter)!!)
 }

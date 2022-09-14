@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.communities
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,7 +18,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Card
 import androidx.compose.material.Divider
-import androidx.compose.material.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
@@ -27,7 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
+import com.intermarche.moninter.domain.community.CommunityStatus
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey700
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
@@ -42,7 +40,6 @@ fun CommunitiesScreen(
 ) {
     val baby = viewModel.communityBaby.collectAsState()
     val family = viewModel.communityFamily.collectAsState()
-
     Communities(baby.value, family.value, listenerCommunitiesAction)
 }
 
@@ -67,12 +64,9 @@ fun Communities(
         ) {
             Spacer(modifier = Modifier.height(16.dp))
             TextContentSR(labelRes = R.string.communities_explanation)
-            CommunityCard(baby) {
-                listenerCommunitiesAction.invoke(CommunitiesAction.SubscribeBaby)
-            }
-            CommunityCard(family) {
-                listenerCommunitiesAction.invoke(CommunitiesAction.SubscribeFamily)
-            }
+            CommunityCard(baby, listenerCommunitiesAction)
+            Spacer(modifier = Modifier.height(32.dp))
+            CommunityCard(family, listenerCommunitiesAction)
             Spacer(modifier = Modifier.height(8.dp))
             TextContentSR(labelRes = R.string.communities_consentment)
             Spacer(modifier = Modifier.height(24.dp))
@@ -96,10 +90,10 @@ fun Communities(
                     .padding(16.dp)
             )
             Spacer(modifier = Modifier.height(16.dp))
-            baby.type.explanationID?.let {
+            baby.uiState.explanationID?.let {
                 TextContentSR(labelRes = it)
             }
-            family.type.explanationID?.let {
+            family.uiState.explanationID?.let {
                 TextContentSR(labelRes = it)
             }
             Spacer(modifier = Modifier.height(16.dp))
@@ -110,65 +104,60 @@ fun Communities(
 @Composable
 fun CommunityCard(
     infos: CommunitiesUIState,
-    action: () -> Unit
+    listener: (action: CommunitiesAction) -> Unit,
 ) {
-    val cardInfos = infos.type
+    val cardInfos = infos.uiState
     Card(
         shape = RoundedCornerShape(16.dp),
-        modifier = Modifier.padding(vertical = 12.dp)
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp)
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.fillMaxWidth()
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 16.dp, start = 16.dp, end = 16.dp)
             ) {
-                Image(
-                    painterResource(cardInfos.iconID),
-                    null,
-                    modifier = Modifier.size(40.dp)
-                )
-                Spacer(modifier = Modifier.width(16.dp))
-                TextTitle2(labelRes = cardInfos.titleID)
-            }
-            Spacer(modifier = Modifier.height(16.dp))
-            TextContentMB(labelRes = cardInfos.descID)
-            Spacer(modifier = Modifier.height(16.dp))
-            TextContentSR(labelRes = R.string.communities_conditions)
-            Spacer(modifier = Modifier.height(12.dp))
-            cardInfos.conditionsID.forEach {
-                Spacer(modifier = Modifier.height(4.dp))
                 Row(
-                    verticalAlignment = Alignment.Top,
+                    verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Icon(
-                        painterResource(R.drawable.ic_check_checked),
+                    Image(
+                        painterResource(cardInfos.iconID),
                         null,
-                        modifier = Modifier
-                            .size(12.dp)
-                            .padding(top = 4.dp)
+                        modifier = Modifier.size(40.dp)
                     )
-                    Spacer(modifier = Modifier.width(12.dp))
-                    TextContentSR(labelRes = it)
+                    Spacer(modifier = Modifier.width(16.dp))
+                    TextTitle2(labelRes = cardInfos.titleID)
                 }
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(16.dp))
+                TextContentMB(labelRes = cardInfos.descID)
+                Spacer(modifier = Modifier.height(16.dp))
             }
-            Spacer(modifier = Modifier.height(12.dp))
-            Row(
-                horizontalArrangement = Arrangement.Center,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                PrimaryButton(
-                    labelRes = R.string.communities_cta,
-                    modifier = Modifier.fillMaxWidth(),
-                    onClick = {
-                        action.invoke()
-                    },
-                )
+            infos.status?.let {
+                when (it) {
+                    CommunityStatus.EN_COURS_DE_TRAITEMENT -> {
+                        CommunityProcessingContent(infos)
+                    }
+                    CommunityStatus.VALIDE -> {
+                        CommunityValidatedContent(infos, listener)
+                    }
+                    CommunityStatus.ARRIVE_A_EXPIRATION -> {
+                        CommunityExpireSoonContent(infos, listener)
+                    }
+                    CommunityStatus.EXPIRE -> {
+                        CommunityExpiredContent(infos, listener)
+                    }
+                    CommunityStatus.DESINSCRIT -> {
+                        CommunityTerminatedContent(infos, listener)
+                    }
+                    else -> {
+                        CommunitySubscribeContent(infos, listener)
+                    }
+                }
+            } ?: kotlin.run {
+                CommunitySubscribeContent(infos, listener)
             }
         }
     }

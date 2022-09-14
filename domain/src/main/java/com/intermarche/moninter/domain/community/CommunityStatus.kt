@@ -1,5 +1,7 @@
 package com.intermarche.moninter.domain.community
 
+import org.threeten.bp.LocalDate
+
 data class CommunitiesStatusResponse(
     val communities: List<CommunityStatusResponse>,
 )
@@ -7,20 +9,20 @@ data class CommunitiesStatusResponse(
 data class CommunityStatusResponse(
     val communityType: CommunityType,
     val status: CommunityStatus,
-    val expirationDate: String,
+    val expirationDate: LocalDate,
     val communityDetails: CommunityDetailsStatusResponse
 )
 
 data class CommunityDetailsStatusResponse(
     val infantFirstName: String?,
-    val infantDueDate: String?,
+    val infantDueDate: LocalDate?,
     val children: List<CommunityDetailChildrenResponse>?,
 )
 
 data class CommunityDetailChildrenResponse(
     val firstName: String,
     val lastName: String,
-    val birthDate: String,
+    val birthDate: LocalDate,
 )
 
 enum class CommunityStatus {

@@ -1429,8 +1429,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideCommunityViewModelFactory(useCase: CommunityFamilyUseCase): CommunitiesViewModelFactory {
-        return CommunitiesViewModelFactory(useCase)
+    fun provideCommunityViewModelFactory(useCase: CommunityFamilyUseCase, now: Now): CommunitiesViewModelFactory {
+        return CommunitiesViewModelFactory(useCase, now)
     }
 
     @Provides

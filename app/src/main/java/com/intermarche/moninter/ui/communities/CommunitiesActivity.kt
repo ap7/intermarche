@@ -7,15 +7,18 @@ import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.util.toSlugify
+import com.intermarche.moninter.domain.store.shop.COMMUNITY_FAMILY_SHOP_ID
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.communities.babies.CommunityBabyActivity
 import com.intermarche.moninter.ui.communities.families.CommunityFamilyActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
+import timber.log.Timber
 
 class CommunitiesActivity :
     NavigableActivity(R.layout.generic_activity_nocart_compose, Type.ACCOUNT) {
@@ -49,6 +52,7 @@ class CommunitiesActivity :
             CommunitiesAction.SeeConditions -> {
                 goTo(LoyaltyTosActivity.createIntent(this, true))
             }
+            CommunitiesAction.ExtendFamily,
             CommunitiesAction.SubscribeFamily -> {
                 goTo(CommunityFamilyActivity.createIntent(this))
                 tagManager.tagEvent(
@@ -56,12 +60,28 @@ class CommunitiesActivity :
                     getString(R.string.community_family_signup_title_screen).toSlugify()
                 )
             }
+            CommunitiesAction.ExtendBaby,
             CommunitiesAction.SubscribeBaby -> {
                 goTo(CommunityBabyActivity.createIntent(this))
                 tagManager.tagEvent(
                     getString(R.string.interaction_community_subscribe),
                     getString(R.string.community_baby_activity_title).toSlugify()
                 )
+            }
+            CommunitiesAction.ProductsBaby -> {
+                Timber.d("Not implemented for now")
+            }
+            CommunitiesAction.ProductsFamily -> {
+                goTo(
+                    ShopActivity.createIntent(
+                        this,
+                        COMMUNITY_FAMILY_SHOP_ID,
+                        contextType = Type.ACCOUNT
+                    )
+                )
+            }
+            else -> {
+                Timber.d("Not implemented for now")
             }
         }
     }
@@ -70,5 +90,12 @@ class CommunitiesActivity :
 sealed class CommunitiesAction {
     object SeeConditions : CommunitiesAction()
     object SubscribeFamily : CommunitiesAction()
+    object ProductsFamily : CommunitiesAction()
+    object ExtendFamily : CommunitiesAction()
     object SubscribeBaby : CommunitiesAction()
+    object ProductsBaby : CommunitiesAction()
+    object ExtendBaby : CommunitiesAction()
+    object SubscribeBudget : CommunitiesAction()
+    object ProductBudget : CommunitiesAction()
+    object ExtendBudget : CommunitiesAction()
 }

@@ -742,6 +742,25 @@
   <string name="communities_baby_error_birth">T_La date de naissance doit être de moins de 2 ans et de plus d\'un jour</string>
   <string name="communities_baby_error_pregnancy">T_La date de terme doit être d\'au moins un jour et de neuf mois maximum</string>
 
+  <string name="community_family_processing">T_En cours de traitement</string>
+  <string name="community_family_processing_title">T_Il nous reste à valider vos pièces justificatives</string>
+  <string name="community_family_processing_desc">T_Vous recevrez dans les prochains jours un e-mail pour confirmer votre inscription</string>
+  <string name="community_family_validated">T_Validée</string>
+  <string name="community_family_validated_date">T_Expire le %s</string>
+  <string name="community_family_validated_products">T_Voir les produits</string>
+  <string name="community_family_expire_soon">T_Arrive à expiration</string>
+  <string name="community_family_expire_soon_date">T_Expire le %s</string>
+  <string name="community_family_expire_soon_extend">T_Prolonger mon inscription</string>
+  <string name="community_family_expire_soon_products">T_Voir les produits</string>
+  <string name="community_family_expire_soon_remaining">T_%d jours restants : pour continuer à bénéficier des avantages de votre communauté, prolongez votre inscription</string>
+  <string name="community_family_expired">T_Expirée</string>
+  <string name="community_family_date_expired">T_A expirée le %s</string>
+  <string name="community_family_expired_extend">T_Refaire une demande d\'inscription</string>
+  <string name="community_family_expired_incentive">T_Pour bénéficier à nouveau de vos avantages, renouvelez vos pièces justificatives</string>
+  <string name="community_family_terminated">T_Désinscrit</string>
+  <string name="community_family_terminated_date">T_Désinscrit le %s</string>
+  <string name="community_family_terminated_extend">T_Refaire une demande d\'inscription</string>
+
 
   <!-- Orders -->
     <string name="order_reminder_add_event">T_Ajouter au calendrier</string>

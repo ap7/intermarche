@@ -1,0 +1,54 @@
+package com.intermarche.moninter.ui.account.communities
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
+import com.intermarche.moninter.domain.community.CommunityStatus
+import com.intermarche.moninter.domain.community.CommunityType
+import com.intermarche.moninter.ui.communities.CommunitiesUIState
+import com.intermarche.moninter.ui.communities.CommunitiesUIStateInfos
+import com.intermarche.moninter.ui.communities.CommunityCard
+
+val previewData = CommunitiesUIState(
+    CommunitiesUIStateInfos.BABY,
+    CommunityType.BABY,
+    CommunityStatus.ARRIVE_A_EXPIRATION,
+    "18/07/1990",
+    42
+)
+
+@Preview
+@Composable
+fun PreviewCommuBaby() {
+    CommunityCard(CommunitiesUIState(CommunitiesUIStateInfos.BABY, null)) {
+    }
+}
+
+@Preview
+@Composable
+fun PreviewCommuBabyOnGoing() {
+    CommunityCard(previewData.copy(status = CommunityStatus.EN_COURS_DE_TRAITEMENT)) {}
+}
+
+@Preview
+@Composable
+fun PreviewCommuBabyValid() {
+    CommunityCard(previewData.copy(status = CommunityStatus.VALIDE)) {}
+}
+
+@Preview
+@Composable
+fun PreviewCommuBabyExpireSoon() {
+    CommunityCard(previewData.copy(status = CommunityStatus.ARRIVE_A_EXPIRATION)) {}
+}
+
+@Preview
+@Composable
+fun PreviewCommuBabyExpired() {
+    CommunityCard(previewData.copy(status = CommunityStatus.EXPIRE)) {}
+}
+
+@Preview
+@Composable
+fun PreviewCommuBabyTerminated() {
+    CommunityCard(previewData.copy(status = CommunityStatus.DESINSCRIT)) {}
+}

@@ -1,0 +1,338 @@
+package com.intermarche.moninter.ui.communities
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.ButtonDefaults
+import androidx.compose.material.Card
+import androidx.compose.material.Icon
+import androidx.compose.material.OutlinedButton
+import androidx.compose.material.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey100
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.orange500
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.red600
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSSB
+
+@Composable
+fun CommunitySubscribeContent(
+    uiInfos: CommunitiesUIState,
+    listener: (action: CommunitiesAction) -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp)
+    ) {
+        TextContentSR(labelRes = R.string.communities_conditions)
+        Spacer(modifier = Modifier.height(12.dp))
+        uiInfos.uiState.conditionsID.forEach {
+            Spacer(modifier = Modifier.height(4.dp))
+            Row(
+                verticalAlignment = Alignment.Top,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Icon(
+                    painterResource(R.drawable.ic_check_checked),
+                    null,
+                    modifier = Modifier
+                        .size(12.dp)
+                        .padding(top = 4.dp)
+                )
+                Spacer(modifier = Modifier.width(12.dp))
+                TextContentSR(labelRes = it)
+            }
+            Spacer(modifier = Modifier.height(4.dp))
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        Row(
+            horizontalArrangement = Arrangement.Center,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            PrimaryButton(
+                labelRes = R.string.communities_cta,
+                modifier = Modifier.fillMaxWidth(),
+                onClick = { listener.invoke(uiInfos.uiState.subcribeLink) },
+            )
+        }
+    }
+}
+
+@Composable
+fun CommunityProcessingContent(
+    uiInfos: CommunitiesUIState
+) {
+    val infos = uiInfos.uiState
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp)
+    ) {
+        Card(
+            shape = RoundedCornerShape(16.dp),
+        ) {
+            Column(
+                modifier = Modifier
+                    .background(color = ItmColors.orange500)
+                    .padding(horizontal = 16.dp)
+            ) {
+                TextContentSSB(
+                    labelRes = infos.processingText,
+                    color = white,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                )
+            }
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+        TextContentMB(labelRes = infos.processingTitle)
+        TextContentMR(labelRes = infos.processingDesc)
+    }
+}
+
+@Composable
+fun CommunityValidatedContent(
+    uiInfos: CommunitiesUIState,
+    listener: (action: CommunitiesAction) -> Unit
+) {
+    val infos = uiInfos.uiState
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Card(
+                shape = RoundedCornerShape(16.dp),
+            ) {
+                Column(
+                    modifier = Modifier
+                        .background(color = ItmColors.green500)
+                        .padding(horizontal = 16.dp)
+                ) {
+                    TextContentSSB(
+                        labelRes = infos.validatedText,
+                        color = white,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
+                }
+            }
+            uiInfos.expirationDate?.let {
+                Spacer(modifier = Modifier.width(8.dp))
+                TextContentSR(stringResource(infos.validatedDateText, it))
+            }
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        OutlinedButton(
+            onClick = { listener.invoke(infos.validatedProductLink) },
+            border = BorderStroke(1.dp, grey900),
+            shape = RoundedCornerShape(16.dp),
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = grey900),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(stringResource(infos.validatedProductText))
+        }
+    }
+}
+
+@Composable
+fun CommunityExpireSoonContent(
+    uiInfos: CommunitiesUIState,
+    listener: (action: CommunitiesAction) -> Unit
+) {
+    val infos = uiInfos.uiState
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Card(
+                shape = RoundedCornerShape(16.dp),
+            ) {
+                Column(
+                    modifier = Modifier
+                        .background(color = orange500)
+                        .padding(horizontal = 16.dp)
+                ) {
+                    TextContentSSB(
+                        labelRes = infos.expireSoonText,
+                        color = white,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
+                }
+            }
+            uiInfos.expirationDate?.let {
+                Spacer(modifier = Modifier.width(8.dp))
+                TextContentSR(stringResource(infos.expireSoonDateText, it))
+            }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+        OutlinedButton(
+            onClick = { listener.invoke(infos.expireSoonExtendLink) },
+            border = BorderStroke(1.dp, grey900),
+            shape = RoundedCornerShape(16.dp),
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = grey900),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(text = stringResource(infos.expireSoonExtendText))
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        OutlinedButton(
+            onClick = { listener.invoke(infos.expireSoonProductsLink) },
+            border = BorderStroke(0.dp, white),
+            shape = RoundedCornerShape(16.dp),
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = grey900),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(text = stringResource(infos.expireSoonProductsText))
+        }
+    }
+    uiInfos.remainingDays?.let {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(grey100)
+                .padding(12.dp)
+        ) {
+            Image(
+                painterResource(R.drawable.ic_information),
+                null,
+                modifier = Modifier.size(16.dp)
+            )
+            Spacer(modifier = Modifier.width(16.dp))
+            TextContentSR(stringResource(infos.expireSoonDaysRemainingText, it))
+        }
+    }
+}
+
+@Composable
+fun CommunityExpiredContent(
+    uiInfos: CommunitiesUIState,
+    listener: (action: CommunitiesAction) -> Unit
+) {
+    val infos = uiInfos.uiState
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Card(
+                shape = RoundedCornerShape(16.dp),
+            ) {
+                Column(
+                    modifier = Modifier
+                        .background(color = red600)
+                        .padding(horizontal = 16.dp)
+                ) {
+                    TextContentSSB(
+                        labelRes = infos.expiredText,
+                        color = white,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
+                }
+            }
+            uiInfos.expirationDate?.let {
+                Spacer(modifier = Modifier.width(8.dp))
+                TextContentSR(stringResource(infos.expiredDateText, it))
+            }
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(16.dp))
+        OutlinedButton(
+            onClick = { listener.invoke(infos.expiredExtendLink) },
+            border = BorderStroke(1.dp, grey900),
+            shape = RoundedCornerShape(16.dp),
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = grey900),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(text = stringResource(infos.expiredExtendText))
+        }
+    }
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(grey100)
+            .padding(12.dp)
+    ) {
+        Image(
+            painterResource(R.drawable.ic_information),
+            null,
+            modifier = Modifier.size(16.dp)
+        )
+        Spacer(modifier = Modifier.width(16.dp))
+        TextContentSR(labelRes = infos.expiredExtendIncentive)
+    }
+}
+
+@Composable
+fun CommunityTerminatedContent(
+    uiInfos: CommunitiesUIState,
+    listener: (action: CommunitiesAction) -> Unit
+) {
+    val infos = uiInfos.uiState
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Card(
+                shape = RoundedCornerShape(16.dp),
+            ) {
+                Column(
+                    modifier = Modifier
+                        .background(color = ItmColors.red600)
+                        .padding(horizontal = 16.dp)
+                ) {
+                    TextContentSSB(
+                        labelRes = infos.terminatedText,
+                        color = white,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
+                }
+            }
+            uiInfos.expirationDate?.let {
+                Spacer(modifier = Modifier.width(8.dp))
+                TextContentSR(stringResource(infos.terminatedDateText, it))
+            }
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(16.dp))
+        OutlinedButton(
+            onClick = { listener.invoke(infos.terminatedExtendLink) },
+            border = BorderStroke(1.dp, grey900),
+            shape = RoundedCornerShape(16.dp),
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = grey900),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(text = stringResource(infos.terminatedExtendText))
+        }
+    }
+}

@@ -15,7 +15,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.product.UiCategory
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
-import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import kotlinx.coroutines.CoroutineDispatcher
@@ -40,8 +39,6 @@ class ProductFamiliesViewModel(
     fun observeFamilies(parent: ProductCategory): Observable<List<UiCategory>> =
         repository.observeCategories(parent)
             .map { categories -> categories.map { UiCategory(it) } }
-
-    fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
 
     fun observeSearchAvailability() = observeSearchTextAvailability(storesManager)
 

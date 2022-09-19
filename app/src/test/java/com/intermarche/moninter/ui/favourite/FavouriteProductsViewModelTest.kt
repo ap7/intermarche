@@ -14,7 +14,6 @@ import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
@@ -30,15 +29,11 @@ import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavouriteProductsListener
-import com.intermarche.moninter.ui.product.Data as ProductData
 import com.intermarche.moninter.ui.shared.viewmodel.ProductHeaderViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.TutorialViewModel
-import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
-import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.FilledCart
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
-import com.intermarche.moninter.ui.store.Data as StoreData
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
@@ -54,7 +49,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers
 import org.mockito.BDDMockito.given
-import org.mockito.BDDMockito.isNull
 import org.mockito.BDDMockito.verify
 import org.mockito.BDDMockito.verifyNoInteractions
 import org.mockito.Mock
@@ -105,8 +99,8 @@ class FavouriteProductsViewModelTest {
     private val context = RuntimeEnvironment.application
     private lateinit var shoppingCart: ShoppingCart
     private lateinit var viewModel: FavouriteProductsViewModel
-    private val product = ProductData().domain.product
-    private val store = StoreData().domain.store
+    private val product = com.intermarche.moninter.ui.product.Data().domain.product
+    private val store = com.intermarche.moninter.ui.store.Data().domain.store
 
     private val storeStatusPresent = StorePresent(store)
     private val productCellModel: CellProductModel =
@@ -264,63 +258,6 @@ class FavouriteProductsViewModelTest {
         viewModel.initContent()
         // then
         assertThat(viewModel.isSearchAvailable.get()).isFalse()
-    }
-
-    @Test
-    fun should_toolbar_shopping_cart_be_empty() {
-        given(shoppingCart.observeToolbar()).willReturn(Observable.just(0))
-        // when
-        viewModel.initContent()
-
-        // then
-        assertThat(viewModel.shoppingCartInfo.get()).isInstanceOf(ToolbarShoppingCartSummary.Model.EmptyCart::class.java)
-    }
-
-    @Test
-    fun should_toolbar_shopping_cart_be_unavailable() {
-        // given
-        given(storesManager.observeStoreStatus()).willReturn(
-            Observable.just(
-                StorePresent(
-                    store.copy(
-                        eCommerceServices = emptyList()
-                    )
-                )
-            )
-        )
-        // when
-        viewModel.initContent()
-        // then
-        assertThat(viewModel.shoppingCartInfo.get()).isInstanceOf(ToolbarShoppingCartSummary.Model.UnavailableCart::class.java)
-    }
-
-    @Test
-    fun should_toolbar_shopping_cart_be_filled() {
-        // given
-        given(storesManager.getStoreOrError()).willReturn(
-            Single.just(
-                store.copy(
-                    eCommerceServices = listOf(
-                        mock()
-                    )
-                )
-            )
-        )
-        val product = product.copy(initialPrice = 5.0, type = PU)
-        val items = listOf(Item(product, 2, false, true))
-        given(shoppingCart.getItems()).willReturn(items)
-        given(shoppingCart.observeToolbar()).willReturn(Observable.just(items.size))
-        given(shoppingCart.getTotalCartsPrice()).willReturn(10.0)
-
-        // when
-        viewModel.initContent()
-
-        // then
-        Shadows.shadowOf(Looper.getMainLooper()).idle()
-        assertThat(viewModel.shoppingCartInfo.get()).apply {
-            isInstanceOf(ToolbarShoppingCartSummary.Model.FilledCart::class.java)
-            isEqualTo(FilledCart("10,00 €", 1))
-        }
     }
 
     @Test

@@ -83,12 +83,8 @@ import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROSPECTUS
 import com.intermarche.moninter.ui.product.productInfoUnavailableType
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.observeEcommerceAvailable
-import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
-import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
-import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
-import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.UnavailableCart
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
@@ -191,7 +187,6 @@ open class ProductDetailsViewModel(
     DefaultLifecycleObserver,
     TransitionListener {
 
-    private val searchTextVisibility: ObservableBoolean = ObservableBoolean(false)
     val productUnavailable = (
         (
             (
@@ -387,9 +382,6 @@ open class ProductDetailsViewModel(
             customOffer == null
     )
 
-    // Shopping cart (for toolbar)
-    val shoppingCartInfo = ObservableField<ToolbarShoppingCartSummary.Model>()
-
     open fun updateQuantity(myProductInCart: Item?) {
         if (myProductInCart == null) {
             isInCart.set(false)
@@ -543,14 +535,6 @@ open class ProductDetailsViewModel(
         onSearchProduct.value = Unit
     }
 
-    fun onGotoShoppingCart() {
-        when (shoppingCartInfo.get()) {
-            is UnavailableCart -> { /* Do nothing */
-            }
-            else -> onGotoShoppingCart.value = Unit
-        }
-    }
-
     fun openQuantityPicker() {
         onOpenQuantityPicker.value = QuantityUpdateParams(
             product = product,
@@ -629,22 +613,6 @@ open class ProductDetailsViewModel(
                 isAddToListVisible.set(isEcommerce && isAddToListVisible.get() && customOffer == null)
             }, {
                 Timber.e(it)
-            })
-        shortTimeDisposable += observeSearchTextAvailability(storesManager)
-            .subscribe({
-                searchTextVisibility.set(it)
-            }, {
-                Timber.e(it)
-            })
-        shortTimeDisposable += observeShoppingCartForToolbar(storesManager, shoppingCart)
-            .subscribeOn(ItmSchedulers.computation())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe({ shoppingCartInfo.set(it) }, {
-                Timber.e(it)
-                CrashlyticsExceptionReporter.reportNotFatalException(
-                    it,
-                    "${this::class.java.simpleName}.observeShoppingCartForToolbar()"
-                )
             })
         if (needRefresh) {
             loadDetails()

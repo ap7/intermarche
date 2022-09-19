@@ -45,7 +45,6 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.Favourit
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.observeEcommerceAvailable
 import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
-import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductHeaderViewModel
@@ -56,8 +55,6 @@ import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenS
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_NOT_CONNECTED
 import com.intermarche.moninter.ui.shared.viewmodel.TutorialViewModel
-import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
-import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.EmptyCart
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -166,7 +163,6 @@ class FavouriteProductsViewModel(
     val itemDecoration = listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
     val isLoading = ObservableBoolean(false)
     val isSearchAvailable = ObservableBoolean(true)
-    var shoppingCartInfo = ObservableField<ToolbarShoppingCartSummary.Model>()
     var visibilityPullToRefresh = ObservableBoolean(true)
     var listener: FavouriteProductsListener? = null
     private val viewsExpanded = mutableSetOf<String>()
@@ -301,23 +297,6 @@ class FavouriteProductsViewModel(
     }
 
     private fun observeShoppingCart() {
-
-        compositeDisposable += observeShoppingCartForToolbar(storesManager, shoppingCart, locale)
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe(
-                { cart ->
-                    shoppingCartInfo.set(cart)
-                    if (shoppingCartInfo.get() is EmptyCart) {
-                        productsViewModel.forEach {
-                            if (it is ProductItemViewModel) {
-                                it.isProductInCart.set(false)
-                            }
-                        }
-                    }
-                },
-                Timber::w
-            )
         compositeDisposable += shoppingCart.observeItems(ITM)
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())

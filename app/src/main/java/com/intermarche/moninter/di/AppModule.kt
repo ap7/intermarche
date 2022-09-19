@@ -485,7 +485,8 @@ class AppModule(private val application: Application) {
         localPreferences: LocalPreferences,
         onlinePreferences: OnlinePreferences,
         tagManager: TagManager,
-        quantityUpdateUseCase: QuantityUpdateUseCase
+        quantityUpdateUseCase: QuantityUpdateUseCase,
+        cartsStateUseCase: CartsStateUseCase
     ): SearchViewModelFactory {
         return SearchViewModelFactory(
             networkInfoStream,
@@ -503,7 +504,8 @@ class AppModule(private val application: Application) {
             localPreferences = localPreferences,
             onlinePreferences = onlinePreferences,
             tagManager = tagManager,
-            quantityUpdateUseCase = quantityUpdateUseCase
+            quantityUpdateUseCase = quantityUpdateUseCase,
+            cartsStateUseCase = cartsStateUseCase
         )
     }
 

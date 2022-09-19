@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
+import com.intermarche.moninter.domain.cart.CartsStateUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.search.ProductList
@@ -33,10 +34,10 @@ import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.productList.BaseViewModelProductList
 import com.intermarche.moninter.ui.productList.QueryParamsSearch
 import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
-import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.SEARCH
+import com.intermarche.moninter.ui.toUiModel
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
@@ -44,6 +45,7 @@ import io.reactivex.rxkotlin.plusAssign
 import java.util.Locale
 import kotlin.math.max
 import kotlin.properties.Delegates
+import kotlinx.coroutines.flow.map
 import timber.log.Timber
 
 @Suppress("LongParameterList")
@@ -64,6 +66,7 @@ class SearchViewModelFactory(
     private val onlinePreferences: OnlinePreferences,
     private val tagManager: TagManager,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
+    private val cartsStateUseCase: CartsStateUseCase
 ) {
     fun supply(): SearchViewModel {
         return SearchViewModel(
@@ -83,7 +86,8 @@ class SearchViewModelFactory(
             localPreferences = localPreferences,
             onlinePreferences = onlinePreferences,
             tagManager = tagManager,
-            quantityUpdateUseCase = quantityUpdateUseCase
+            quantityUpdateUseCase = quantityUpdateUseCase,
+            cartsStateUseCase = cartsStateUseCase
         )
     }
 }
@@ -107,6 +111,7 @@ class SearchViewModel(
     val onlinePreferences: OnlinePreferences,
     val tagManager: TagManager,
     quantityUpdateUseCase: QuantityUpdateUseCase,
+    private val cartsStateUseCase: CartsStateUseCase
 ) : BaseViewModelProductList(
     productListRepository = productSearchRepository,
     shoppingCart = shoppingCart,
@@ -234,7 +239,7 @@ class SearchViewModel(
     fun getMKPCartItem(idPdrouct: String, offerId: String): ShoppingCart.Item? =
         shoppingCart[idPdrouct, offerId]
 
-    fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
+    val toolbarShoppingCartSummary = cartsStateUseCase.cartsState.map { it.toUiModel() }
 
     fun observeEcommerceAvailability() = observeSearchTextAvailability(storesManager)
     override fun onCleared() {

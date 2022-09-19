@@ -27,7 +27,6 @@ import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.mapStateWithRetry
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
-import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.views.product.filter.RefineFABState
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
@@ -172,8 +171,6 @@ class ShopViewModel(
             bannerImageVisibility.set(true)
         } ?: bannerImageVisibility.set(false)
     }
-
-    fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
 
     /**
      * True if Store proposes Ecommerce services else False for "carrelage"

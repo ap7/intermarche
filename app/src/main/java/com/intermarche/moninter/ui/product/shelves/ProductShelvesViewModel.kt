@@ -8,7 +8,6 @@ import com.intermarche.moninter.domain.product.category.ProductCategoryRepositor
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ui.product.UiCategory
 import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
-import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import io.reactivex.Observable
 
 @Suppress("LongParameterList")
@@ -38,8 +37,6 @@ class ProductShelvesViewModel(
         return repository.observeCategories(parent)
             .map { categories -> categories.map { UiCategory(it) } }
     }
-
-    fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
 
     fun observeSearchAvailability() = observeSearchTextAvailability(storesManager)
 }

@@ -11,6 +11,8 @@ import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.CartType.ALL
+import com.intermarche.moninter.domain.cart.CartsState
+import com.intermarche.moninter.domain.cart.CartsStateUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -27,7 +29,6 @@ import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
 import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
 import com.intermarche.moninter.domain.retailmedia.TemplateRetailMediaFormat
-import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
@@ -52,6 +53,10 @@ import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import java.util.Locale
 import java.util.Random
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -123,12 +128,16 @@ class SearchViewModelTest {
     @Mock
     private lateinit var quantityUpdateUseCase: QuantityUpdateUseCase
 
+    @Mock
+    private lateinit var cartsStateUseCase: CartsStateUseCase
+
     private val productData = ProductData()
     private val storeData = StoreData()
     private lateinit var searchViewModel: SearchViewModel
     private lateinit var shoppingCart: ShoppingCart
     private lateinit var resources: AndroidResources
     private val mockPreferences = mock<SharedPreferences>()
+    private val mockCartsState = MutableStateFlow(CartsState.EmptyCart)
 
     @Before
     fun before() {
@@ -139,6 +148,7 @@ class SearchViewModelTest {
         given(storesManager.getStoreOrError()).willReturn(Single.just(storeData.domain.store.copy(id = "pdvId")))
         val mockPref = mock<SharedPreferences>()
         FeatureFlippingLocal.init(mockPref)
+        given(cartsStateUseCase.cartsState).willReturn(mockCartsState)
         resources = AndroidResources(RuntimeEnvironment.application)
         searchViewModel = SearchViewModel(
             networkInfoStream,
@@ -157,7 +167,8 @@ class SearchViewModelTest {
             onlinePreferences = mock(),
             localPreferences = mock(),
             tagManager = mock(),
-            quantityUpdateUseCase = quantityUpdateUseCase
+            quantityUpdateUseCase = quantityUpdateUseCase,
+            cartsStateUseCase = cartsStateUseCase
         )
         FeatureFlippingLocal.init(mockPreferences)
     }
@@ -384,23 +395,13 @@ class SearchViewModelTest {
     }
 
     @Test
-    fun should_emit_last_results_whenever_an_observer_subscribes() {
+    fun should_emit_last_results_whenever_an_observer_subscribes() = runTest {
         // Given
-        given(productSearchRepository.getProductByQuery(any(), any(), any())).will {
-            Single.create<List<Product>> { emitter -> emitter.onSuccess(listOf()) }
-        }
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(storeData.domain.store)))
-        searchViewModel.setSearchQuery("Any Query", emptyList())
-        com.intermarche.moninter.utils.given(shoppingCart.observeToolbar()).willReturn(
-            Observable.create {
-                it.onNext(0)
-            }
-        )
         // When
-        val observer = searchViewModel.observeShoppingCart().test()
+        val res = searchViewModel.toolbarShoppingCartSummary.first()
+
         // Then
-        observer.assertValueCount(1)
-            .assertNotComplete()
+        assertEquals(com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.EmptyCart, res)
     }
 
     @Test

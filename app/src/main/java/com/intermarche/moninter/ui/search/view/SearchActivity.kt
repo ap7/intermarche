@@ -7,7 +7,10 @@ import android.os.Parcelable
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.widget.SearchView.OnQueryTextListener
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.DefaultItemAnimator
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.snackbar.Snackbar
@@ -92,6 +95,7 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 import kotlinx.android.parcel.Parcelize
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 @Suppress("LargeClass", "TooManyFunctions")
@@ -306,6 +310,16 @@ class SearchActivity :
                 )
             }
         }
+
+        setUpObserver()
+    }
+
+    private fun setUpObserver() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                viewModel.toolbarShoppingCartSummary.collect(searchViewManager::updateCartView)
+            }
+        }
     }
 
     private fun getProductCellListener(): ProductRegularListener {
@@ -487,10 +501,6 @@ class SearchActivity :
         } else {
             blockReload = false
         }
-        disposables += viewModel.observeShoppingCart()
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe(searchViewManager::updateCartView, Timber::w)
     }
 
     override fun onResume() {

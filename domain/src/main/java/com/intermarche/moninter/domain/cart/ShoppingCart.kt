@@ -279,14 +279,6 @@ class ShoppingCart(
             .distinctUntilChanged()
             .subscribeOn(ItmSchedulers.io())
 
-    fun observeToolbar(): Observable<Int> = shoppingCartRepository
-        .changes
-        .map {
-            storeLotList(it)
-            getTotalItemsCount()
-        }
-        .startWith(getTotalItemsCount())
-
     fun getTotalItemsCount(): Int {
         return shoppingCartRepository.getTotalItems()
     }

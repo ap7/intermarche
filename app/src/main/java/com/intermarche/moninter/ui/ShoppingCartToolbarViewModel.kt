@@ -23,7 +23,6 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 
 class ShoppingCartToolbarViewModelFactory(
-//    private val shoppingCart: ShoppingCart,
     private val storesManager: UserStoresManager,
     private val cartsStateUseCase: CartsStateUseCase
 ) : Factory {
@@ -56,16 +55,8 @@ class ShoppingCartToolbarViewModel(
 
     fun updateToolbar() {
         updateCartsStateJob = viewModelScope.launch {
-            cartsStateUseCase.cartsState.map {
-                when (it) {
-                    is CartsState.EmptyCart -> ToolbarShoppingCartSummary.Model.EmptyCart
-                    is CartsState.UnavailableCart -> ToolbarShoppingCartSummary.Model.UnavailableCart
-                    is CartsState.FilledCart -> ToolbarShoppingCartSummary.Model.FilledCart(
-                        price = PriceFormatter.itmPriceFormat(price = it.balance),
-                        productCount = it.itemsCount
-                    )
-                }
-            }.collect { shoppingCartToolbarModel.set(it) }
+            cartsStateUseCase.cartsState.map { it.toUiModel() }
+                .collect { shoppingCartToolbarModel.set(it) }
         }
 
         disposables += observeSearchAvailability()
@@ -99,4 +90,15 @@ class ShoppingCartToolbarViewModel(
 
     private fun observeSearchAvailability() =
         com.intermarche.moninter.ui.shared.logic.observeSearchType(storesManager)
+}
+
+fun CartsState.toUiModel(): ToolbarShoppingCartSummary.Model {
+    return when (this) {
+        is CartsState.EmptyCart -> ToolbarShoppingCartSummary.Model.EmptyCart
+        is CartsState.UnavailableCart -> ToolbarShoppingCartSummary.Model.UnavailableCart
+        is CartsState.FilledCart -> ToolbarShoppingCartSummary.Model.FilledCart(
+            price = PriceFormatter.itmPriceFormat(price = balance),
+            productCount = itemsCount
+        )
+    }
 }

@@ -35,7 +35,6 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
-import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersComponent
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
 import com.intermarche.moninter.ui.store.data.StoreType
@@ -46,7 +45,6 @@ import com.intermarche.moninter.ui.store.shop.defaultList.ShopProductDefaultList
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
@@ -107,7 +105,6 @@ class ShopActivity :
             tagManager
         )
     }
-    private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val noEcommerceViewHolder = NoEcommerceViewHolder {
         goTo(StoreLocatorActivityResultContract().createIntent(this@ShopActivity, StoreType.DRIVE))
     }
@@ -198,14 +195,6 @@ class ShopActivity :
                     "${this::class.java.simpleName}.isEcommerceAvailable()"
                 )
             })
-
-        disposables += viewModel.observeShoppingCart()
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe(
-                { shoppingCartInfo -> shoppingCartView.update(shoppingCartInfo) },
-                { error -> Timber.w(error) }
-            )
     }
 
     private fun observeShop() {

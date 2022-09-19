@@ -9,7 +9,6 @@ import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -17,14 +16,10 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
-import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
-import com.intermarche.moninter.domain.store.Store.ECommerceService
-import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
-import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.ui.product.ProductInfoUnavailableType.PRODUCT_NOT_SOLD_IN_PDV
 import com.intermarche.moninter.ui.product.ProductInfoUnavailableType.PRODUCT_STOCK_ZERO
@@ -33,7 +28,6 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import org.junit.Before
@@ -113,74 +107,6 @@ class ProductDetailsViewModelTest {
     /* ****************************************
      * Tests
      * ****************************************/
-
-    @Test
-    fun should_get_shopping_cart_when_observed() {
-        // Given
-        val viewModel = viewModel()
-        viewModel.initViewModel()
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
-
-        // When
-        viewModel.onResume(mock())
-
-        // Then
-        val shoppingCartContents = viewModel.shoppingCartInfo.get()
-        assertThat(shoppingCartContents).isNotNull()
-    }
-
-    @Test
-    fun should_invoke_cart_listener_when_click_and_shopping_cart_is_ecommerce() {
-        // Given
-        val viewModel = viewModel()
-        viewModel.initViewModel()
-
-        given(storesManager.observeStoreStatus()).willReturn(
-            Observable.just(
-                StorePresent(
-                    store.copy(
-                        eCommerceServices = listOf(ECommerceService(DRIVE))
-                    )
-                )
-            )
-        )
-        given(shoppingCart.observeItems(ALL)).willReturn(Observable.just(shoppingCart()))
-
-        // When
-        viewModel.onResume(mock())
-        viewModel.onGotoShoppingCart()
-
-        // Then
-        viewModel.onGotoShoppingCart.observeForever {
-            assertThat(it).isNotNull()
-        }
-    }
-
-    @Test
-    fun should_not_invoke_cart_listener_when_click_and_shopping_cart_is_not_ecommerce() {
-        // Given
-        val viewModel = viewModel()
-        viewModel.initViewModel()
-
-        given(storesManager.observeStoreStatus()).willReturn(
-            Observable.just(
-                StorePresent(
-                    store.copy(
-                        eCommerceServices = emptyList()
-                    )
-                )
-            )
-        )
-
-        // When
-        viewModel.onResume(mock())
-        viewModel.onGotoShoppingCart()
-
-        // Then
-        viewModel.onGotoShoppingCart.observeForever {
-            assertThat(it).isNotNull()
-        }
-    }
 
     @Test
     fun should_get_base_attributes_when_product_has_attributes() {

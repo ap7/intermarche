@@ -80,6 +80,7 @@ class StoreLocatorActivityV2 :
                     setNegativeButton(getString(R.string.change_store_dialog_stay)) { _, i ->
                     }
                     setPositiveButton(getString(R.string.change_store_dialog_change)) { _, _ ->
+                        tagManager.tagInteractionStoreLocatorPdvSelection()
                         saveChosenStore(
                             store,
                             true

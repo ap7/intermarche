@@ -9,6 +9,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
+import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.store.details.StoreDetailActivity
@@ -45,11 +46,10 @@ class StoresMapFragment : BaseFragment() {
         val storeType = args.storeType
         when (it) {
             is StoresResultUiActions.OpenStoreDetails -> {
-                tagManager.tagInteractionOnStoreCellPosition(
+                tagManager.tagInteractionStoreInfo(
                     it.uiStore.store.id,
                     it.uiStore.indexInList
                 )
-                tagManager.tagInteractionStoreInfo(it.uiStore.store.id)
                 goTo(
                     StoreDetailActivity.createIntent(
                         requireContext(),
@@ -60,15 +60,14 @@ class StoresMapFragment : BaseFragment() {
             }
             is StoresResultUiActions.ChooseStore -> {
                 tagManager.tagInteractionOnStoreCellPosition(
-                    it.uiStore.store.id,
                     it.uiStore.indexInList
                 )
-                tagManager.tagInteractionStoreLocatorPdvSelection(it.uiStore.store.id)
                 (requireActivity() as StoreLocatorActivityV2).saveChosenStore(
                     it.uiStore.store, false
                 )
             }
             is StoresResultUiActions.RetryCall -> {
+                tagManager.tagInteractionRetrySearchCall()
                 when (val error = it.errorType) {
                     is ErrorType.StoresSearchApiError -> searchDelegate.searchStores(
                         position = error.position,
@@ -112,7 +111,10 @@ class StoresMapFragment : BaseFragment() {
                                 )
                         },
                         onFilterSelected = {
-                            tagManager.tagInteractionStoreLocatorPdvFilter(it.label)
+                            if (it.state == Query.FilterState.SELECTED) {
+                                tagManager.tagInteractionStoreLocatorPdvFilter(it.label)
+                                tagManager.tagScreenFilterSelected()
+                            }
                             viewModel.updateFilter(it)
                         },
                         onFabClicked = {

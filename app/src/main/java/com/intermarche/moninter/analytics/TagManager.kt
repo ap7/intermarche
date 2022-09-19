@@ -1839,25 +1839,24 @@ class TagManager(
         )
     }
 
-    fun tagInteractionStoreLocatorPdvSelection(storeId: String) {
+    fun tagInteractionStoreLocatorPdvSelection() {
         tagEvent(
             INTERACTION_STORE_LOCATOR_PDV_SELECTION,
-            storeId
+            tagContext.userProperties[TagContext.USER_FID_STORE_ID_ITM_KEY].toString()
         )
     }
 
-    fun tagInteractionRetrySearchCall(isSuccess: Boolean) {
+    fun tagInteractionRetrySearchCall() {
         tagEvent(
             INTERACTION_STORE_LOCATOR_ERROR_RETRY,
-            if (isSuccess) CommunEventLabelValues.SUCCESS.value else
-                CommunEventLabelValues.ERROR.value
+            ""
         )
     }
 
-    fun tagInteractionStoreInfo(storeId: String) {
+    fun tagInteractionStoreInfo(storeId: String, position: Int) {
         tagEvent(
             INTERACTION_STORE_LOCATOR_STORE_INFO,
-            storeId
+            "$position::$storeId"
         )
     }
 
@@ -1876,6 +1875,10 @@ class TagManager(
         )
     }
 
+    fun tagScreenFilterSelected() {
+        tagScreenView(SCREEN_STORE_LOCATOR_FILTERED)
+    }
+
     fun tagInteractionLoginOrPdvSelection(isLogin: Boolean) {
         tagEvent(
             INTERACTION_WELCOME_PAGE_LOGIN_OR_PDV,
@@ -1884,10 +1887,10 @@ class TagManager(
         )
     }
 
-    fun tagInteractionOnStoreCellPosition(storeId: String, position: Int) {
+    fun tagInteractionOnStoreCellPosition(position: Int) {
         tagEvent(
             INTERACTION_STORE_LOCATOR_ITEM_POSITION,
-            "$storeId::$position"
+            position.toString()
         )
     }
 
@@ -2023,6 +2026,7 @@ class TagManager(
         private const val SCREEN_PRIVATE_STORE_CODE_POPUP = "screen_change_to_private_store"
         private const val SCREEN_CHANGE_LOCAL_STORE = "screen_change_local_store"
         private const val SCREEN_SEARCH_STORE_ZERO_RESULT = "screen_search_store_zero_result"
+        private const val SCREEN_STORE_LOCATOR_FILTERED = "screen_store_loc_filtered"
         private const val INTERACTION_STORE_LOCATOR_SEARCH_TYPE =
             "interaction_store_loc_search_type"
         private const val INTERACTION_STORE_LOCATOR_PDV_FILTER = "interaction_store_loc_pdv_filter"
@@ -2042,10 +2046,6 @@ class TagManager(
 
     private enum class StoreLocDisplayModes(val value: String) {
         LIST("liste"), MAP("carte")
-    }
-
-    private enum class CommunEventLabelValues(val value: String) {
-        SUCCESS("success"), ERROR("erreur")
     }
 
     private enum class WelcomePagePossibleInteractions(val value: String) {

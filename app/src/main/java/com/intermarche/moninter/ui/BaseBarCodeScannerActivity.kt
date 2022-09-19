@@ -139,7 +139,7 @@ abstract class BaseBarCodeScannerActivity(
         preview.setSurfaceProvider(previewView.surfaceProvider)
 
         // setting up the analysis use case
-        imageAnalysis = ImageAnalysis.Builder().setBackgroundExecutor(cameraExecutor)
+        imageAnalysis = ImageAnalysis.Builder()
             // enable the following line if RGBA output is needed.
             // .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_RGBA_8888)
             // .setTargetResolution(Size(1280, 720))
@@ -326,14 +326,14 @@ class BarCodeViewModeSearchFactory(
     val getProductDetailsInteractor: GetProductDetailsInteractor,
     val tagContext: TagContext,
     val scanHistoryUseCase: ScanHistoryUseCase,
-    private val quantityUpdateUseCase: QuantityUpdateUseCase,
+    private val quantityUpdateUseCase: QuantityUpdateUseCase
 ) : Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return BarCodeViewModeSearch(
             getProductDetailsInteractor = getProductDetailsInteractor,
             tagContext = tagContext,
             scanHistoryUseCase = scanHistoryUseCase,
-            quantityUpdateUseCase = quantityUpdateUseCase,
+            quantityUpdateUseCase = quantityUpdateUseCase
         ) as T
     }
 }

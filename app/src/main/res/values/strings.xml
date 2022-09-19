@@ -1573,6 +1573,11 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="account_login_help">Besoin d\'aide\u00a0?</string>
     <string name="account_login_go_to_help">Accéder au SAV</string>
 
+    <string name="account_login_blocked_title">Votre compte est bloqué suite à une erreur technique.</string>
+    <string name="account_login_blocked_message_prefix">"Pour résoudre ce problème, contactez-nous au "</string>
+    <string name="account_login_blocked_message_suffix">", du lundi au samedi de 8h à 20h."</string>
+    <string name="account_sav_phone_number">0\u00a0805\u00a0101\u00a0115</string>
+    <string name="account_sav_phone_number_uri">tel:0805101115</string>
     <string name="account_register_title">Nouveau client\u00a0?</string>
     <string name="account_register_description">Enregistrez-vous pour bénéficier de tous les avantages Intermarché. C\'est rapide et gratuit.</string>
     <string name="account_register_connect">Créer mon compte</string>

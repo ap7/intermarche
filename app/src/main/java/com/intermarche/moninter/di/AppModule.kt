@@ -366,7 +366,7 @@ class AppModule(private val application: Application) {
     @Provides
     @Singleton
     fun provideGooglePlaces(
-        context: Context,
+        context: Context
     ): PlaceSearch = GooglePlaceSearch(
         geocoder = Geocoder(context, countryLocale),
         client = (application as MonInterApplication).placesClient
@@ -382,7 +382,7 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideSecuredSharedPref(
         context: Context,
-        exceptionReporter: ExceptionReporter,
+        exceptionReporter: ExceptionReporter
     ): SecuredSharedPref {
         return AndroidEncryptedSharedPreferences(
             context,
@@ -598,7 +598,7 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideUniversesViewModelFactory(
         usecase: GetUniversesUseCase,
-        getDynamicUiUseCase: GetDynamicUiUseCase,
+        getDynamicUiUseCase: GetDynamicUiUseCase
     ): ProductUniversesViewModelFactory {
         return ProductUniversesViewModelFactory(
             usecase,
@@ -696,7 +696,7 @@ class AppModule(private val application: Application) {
             luckyCartUseCase = luckyCartUseCase,
             localPreferences = localPreferences,
             tagManager = tagManager,
-            quantityUpdateUseCase = quantityUpdateUseCase,
+            quantityUpdateUseCase = quantityUpdateUseCase
         )
     }
 
@@ -724,11 +724,11 @@ class AppModule(private val application: Application) {
         checkCartBeforeAuthUseCase: CheckCartBeforeAuthUseCase
     ): ItmConnectViewModelFactory {
         return ItmConnectViewModelFactory(
-            manageAuthUseCase,
-            authStateManager,
-            authorizationService,
-            exceptionReporter,
-            checkCartBeforeAuthUseCase
+            manageAuthUseCase = manageAuthUseCase,
+            authStateManager = authStateManager,
+            authorizationService = authorizationService,
+            crashlyticsExceptionReporter = exceptionReporter,
+            checkCartBeforeAuthUseCase = checkCartBeforeAuthUseCase
         )
     }
 
@@ -739,7 +739,7 @@ class AppModule(private val application: Application) {
         localStoreRepository: UserLocalStoreRepository,
         userSession: UserSession,
         userProfile: UserProfile,
-        remoteOnboardingTemplatesUseCase: GetRemoteOnboardingTemplatesUseCase,
+        remoteOnboardingTemplatesUseCase: GetRemoteOnboardingTemplatesUseCase
     ): SplashViewModel {
         return SplashViewModel(
             userLocalStoreRepository = localStoreRepository,
@@ -1468,7 +1468,7 @@ class AppModule(private val application: Application) {
     ): CustomOfferProductsViewModelFactory {
         return CustomOfferProductsViewModelFactory(
             useCase,
-            resources,
+            resources
         )
     }
 
@@ -1481,7 +1481,7 @@ class AppModule(private val application: Application) {
         locale: Locale = countryLocale
     ): GalleriesViewModelFactory {
         return GalleriesViewModelFactory(
-            interactor = galleriesInteractor,
+            interactor = galleriesInteractor
         )
     }
 
@@ -1502,13 +1502,13 @@ class AppModule(private val application: Application) {
         shoppingCart: ShoppingCart,
         resources: AndroidResources,
         quantityUpdateUseCase: QuantityUpdateUseCase,
-        locale: Locale,
+        locale: Locale
     ): CheckoutConflictViewModelFactory {
         return CheckoutConflictViewModelFactory(
             shoppingCart = shoppingCart,
             resources = resources,
             quantityUpdateUseCase = quantityUpdateUseCase,
-            locale = locale,
+            locale = locale
         )
     }
 

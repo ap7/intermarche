@@ -232,8 +232,9 @@ abstract class BaseActivity(
     }
 
     open fun onUserShakePhone() {
-        if (dialog?.isShowing == true || usabillaFragment != null || !::rootView.isInitialized)
+        if (dialog?.isShowing == true || usabillaFragment != null || !::rootView.isInitialized) {
             return
+        }
         rootView.post {
             val screenShot = getScreenshotBitmapFromView(rootView)
             dialog = showAlertDialog {
@@ -326,7 +327,9 @@ abstract class BaseActivity(
             repeatOnLifecycle(STARTED) {
                 highlightUtils.displayOnAddToCart.flowOn(Dispatchers.IO).collect { event ->
                     when (event) {
-                        is ActionOnAddToCart.PushUserToConnect -> displaySnackbar(string.alert_to_connect_add_to_cart)
+                        is ActionOnAddToCart.PushUserToConnect -> displaySnackbar(
+                            string.alert_to_connect_add_to_cart
+                        )
                         is ActionOnAddToCart.PushUserToCompleteAccount -> {
                             tagManager.tagScreenAccountCompletionFlowLauncherPopup()
                             dialog = showAlertDialog {
@@ -335,14 +338,18 @@ abstract class BaseActivity(
                                 setPositiveButton(
                                     string.add_to_cart_account_completion_positive_CTA
                                 ) { dialog, _ ->
-                                    tagManager.tagInteractionAccountCompletionFlowLauncherPopup(false)
+                                    tagManager.tagInteractionAccountCompletionFlowLauncherPopup(
+                                        false
+                                    )
                                     accountCompletionActivityLauncher.launch(
                                         AccountCompletionActivity.createIntent(this@BaseActivity)
                                     )
                                     dialog.dismiss()
                                 }
                                 setNegativeButton(string.close_dialog) { dialog, _ ->
-                                    tagManager.tagInteractionAccountCompletionFlowLauncherPopup(true)
+                                    tagManager.tagInteractionAccountCompletionFlowLauncherPopup(
+                                        true
+                                    )
                                     dialog.dismiss()
                                 }
                             }
@@ -507,7 +514,9 @@ abstract class BaseActivity(
         super.onStart()
         if (!::signOutViewModel.isInitialized) {
             signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
-            signOutViewModel.actionShowLogoutTab.observe(this) { logoutSessionEnded(false) }
+            signOutViewModel.actionShowLogoutTab.observe(this) {
+                logoutSessionEnded(false)
+            }
         }
         LocalBroadcastManager.getInstance(this)
             .registerReceiver(usabillaReceiverClosePassive, closerFilter)
@@ -665,7 +674,6 @@ abstract class BaseActivity(
         if (uri.checkIsUrl()) {
             openCustomTab(uri)
         } else {
-
             try {
                 uriToIntentMapper.dispatchData(uri)
             } catch (e: IllegalArgumentException) {
@@ -684,11 +692,12 @@ abstract class BaseActivity(
     }
 
     fun loadUsabilla(formId: String) {
-
         if (FeatureFlippingConfig.isUsabillaIdEnabled() && (application as MonInterApplication).isUsabillaInitialized) {
             tagManager.tagUsabillaAcccount()
             Usabilla.loadFeedbackForm(
-                formId, null, null,
+                formId,
+                null,
+                null,
                 object : UsabillaFormCallback {
                     override fun formLoadSuccess(formClient: FormClient) {
                         Timber.i("Usabilla formLoadSuccess")
@@ -732,7 +741,9 @@ abstract class BaseActivity(
             tagManager.tagUsabillaAcccount()
             onUsabillaFragmentDismissed = onFragmentDismissed
             Usabilla.loadFeedbackForm(
-                formId, screenShot, null,
+                formId,
+                screenShot,
+                null,
                 object : UsabillaFormCallback {
                     override fun formLoadSuccess(formClient: FormClient) {
                         if (!isFinishing) {
@@ -841,6 +852,7 @@ abstract class BaseActivity(
         toolbar?.children?.firstOrNull { it is AppCompatImageButton }?.id = R.id.toolbar_back_button
     }
 
+    @SuppressWarnings("LongMethod")
     protected fun prepareApplicationData(
         appAvailableAction: () -> Unit,
         failureAction: () -> Unit = appAvailableAction
@@ -862,7 +874,9 @@ abstract class BaseActivity(
                             return@subscribe
                         }
                         when (appVersionInfo.status) {
-                            AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(appVersionInfo.message!!)
+                            AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(
+                                appVersionInfo.message!!
+                            )
                             AppVersionInfos.Status.OPTIONAL_UPDATE -> displayOptionalUpdateDialog(
                                 appVersionInfo.message!!,
                                 appVersionInfo.lastAppUrl,

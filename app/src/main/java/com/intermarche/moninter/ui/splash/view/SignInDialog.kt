@@ -11,7 +11,6 @@ import androidx.fragment.app.DialogFragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.CommonsLoaderBinding
-import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.shared.viewmodel.LoaderAutobindedViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.launchSignInActivity
@@ -73,9 +72,6 @@ class SignInDialog : DialogFragment() {
             AUTH_REQUEST_CODE ->
                 if (resultCode == Activity.RESULT_OK) {
                     callbacks?.onSignInSuccess()
-                    dismiss()
-                } else if (resultCode == ItmConnectActivity.FAIL_RESULT_CODE) {
-                    callbacks?.onSignInFailure()
                     dismiss()
                 }
             else -> {

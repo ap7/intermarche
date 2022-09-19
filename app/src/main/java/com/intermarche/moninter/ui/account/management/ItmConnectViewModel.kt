@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.network.account.management.AccountNotFoundException
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.NetworkUnavailableException
 import com.intermarche.moninter.domain.TechnicalException
@@ -209,33 +210,48 @@ class ItmConnectViewModel(
         disposable += manageAuthUseCase.loadDataOnConnect()
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
-            .subscribe({
-                _state.update {
-                    it.copy(
-                        isLoading = false,
-                        error = null
-                    )
-                }
-                _redirectionAction.pushEvent(FinishWithSuccess)
-            }, { throwable ->
-                kotlin.runCatching {
-                    crashlyticsExceptionReporter
-                        .reportException(FetchAccountFailAfterLogin(throwable))
-                }
-                _state.update { state ->
-                    state.copy(
-                        isLoading = false,
-                        error = prepareErrorDialogUiState(
-                            message = throwable.toCommonErrorStringRes(
-                                specificMessageRes = R.string.error_tech_message
-                            ),
-                            onRetry = {
-                                fetchAccount()
-                            }
+            .subscribe(
+                {
+                    _state.update {
+                        it.copy(
+                            isLoading = false,
+                            error = null
                         )
-                    )
+                    }
+                    _redirectionAction.pushEvent(FinishWithSuccess)
+                },
+                { throwable ->
+                    kotlin.runCatching {
+                        crashlyticsExceptionReporter
+                            .reportException(FetchAccountFailAfterLogin(throwable))
+                    }
+
+                    if (throwable is AccountNotFoundException) {
+                        _state.update { state ->
+                            state.copy(
+                                isLoading = false,
+                                error = null,
+                                showAccountBlockedDialog = true
+                            )
+                        }
+                    } else {
+                        _state.update { state ->
+                            state.copy(
+                                isLoading = false,
+                                error = prepareErrorDialogUiState(
+                                    message = throwable.toCommonErrorStringRes(
+                                        specificMessageRes = R.string.error_tech_message
+                                    ),
+                                    onRetry = {
+                                        fetchAccount()
+                                    }
+                                ),
+                                showAccountBlockedDialog = false
+                            )
+                        }
+                    }
                 }
-            })
+            )
     }
 
     fun showGlobalTechnicalError() {
@@ -317,7 +333,8 @@ data class ItmConnectUiState(
     val error: DialogUIState? = null,
     val checkLocalCart: Boolean = false,
     val options: List<Pair<LocalCartOptions, Int>> = emptyList(),
-    val selectedLocalCartOption: LocalCartOptions = FUSION
+    val selectedLocalCartOption: LocalCartOptions = FUSION,
+    val showAccountBlockedDialog: Boolean = false
 ) {
     enum class LocalCartOptions { FUSION, KEEP_LOCAL, KEEP_REMOTE }
 }
@@ -327,7 +344,7 @@ class ItmConnectViewModelFactory(
     private val authStateManager: AuthStateManager,
     private val authorizationService: AuthorizationService,
     private val crashlyticsExceptionReporter: ExceptionReporter,
-    private val checkCartBeforeAuthUseCase: CheckCartBeforeAuthUseCase,
+    private val checkCartBeforeAuthUseCase: CheckCartBeforeAuthUseCase
 ) : Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return ItmConnectViewModel(

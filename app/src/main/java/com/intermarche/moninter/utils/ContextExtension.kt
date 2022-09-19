@@ -168,7 +168,9 @@ fun Activity.displaySnackbar(
     action: ((Snackbar) -> Unit)? = null
 ): Snackbar {
     val messageWithFont = buildCharSequence(
-        messageString, messageRes, messageCharSequence
+        messageString,
+        messageRes,
+        messageCharSequence
     ).let {
         val spannable = it.toSpannable()
         spannable.setSpan(
@@ -315,6 +317,14 @@ fun Context.openPdfFile(uri: Uri): Boolean {
         false
     }
 }
+
+fun Context.dialPhoneNumber(uri: Uri): Boolean =
+    kotlin.runCatching {
+        val intent = Intent(Intent.ACTION_DIAL).apply {
+            data = uri
+        }
+        this.startActivity(intent)
+    }.isSuccess
 
 fun Activity.openFileFromUri(uri: Uri) {
     val mime = contentResolver.getType(uri)

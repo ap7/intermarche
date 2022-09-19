@@ -186,6 +186,7 @@
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.account.management.ItmConnectActivity"
+            android:launchMode="singleTask"
             android:theme="@style/AppTheme.Callback"/>
         <activity
             android:name=".ui.account.loyalty.LoyaltyActivity"

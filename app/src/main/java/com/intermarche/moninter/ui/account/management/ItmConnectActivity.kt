@@ -22,10 +22,12 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
     // ===============================================
 
     companion object {
-        const val FAIL_RESULT_CODE = 4
         private const val AUTH_REQUEST_CODE = 150
-
-        fun createIntent(source: Activity) = source.intentFor<ItmConnectActivity>()
+        private const val AUTO_CLOSE_MODE = "AutoClose"
+        private fun createAutoCloseIntent(source: Activity) =
+            source.intentFor<ItmConnectActivity>().apply {
+                putExtra(AUTO_CLOSE_MODE, AUTO_CLOSE_MODE)
+            }
     }
 
     // ===============================================
@@ -40,6 +42,15 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
     // Lifecycle
     // ===============================================
 
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        // autoClose to close customTab
+        if (intent?.hasExtra(AUTO_CLOSE_MODE) == true) {
+            setResult(RESULT_CANCELED)
+            finish()
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
@@ -50,7 +61,11 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
                 ItmConnectScreen(
                     state = state.value,
                     onSelectOption = viewModel::onSelectOption,
-                    onValidateLocalCartChoice = viewModel::onValidateLocalCartChoice
+                    onValidateLocalCartChoice = viewModel::onValidateLocalCartChoice,
+                    onUserBlocked = {
+                        showCustomTabSignOut()
+                        setResult(RESULT_CANCELED)
+                    }
                 )
             }
         }
@@ -75,9 +90,13 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
         return false
     }
 
-    // ================================================
-    // Private
-    // ================================================
+    override fun onSignOut() {
+        super.onSignOut()
+        goTo(createAutoCloseIntent(this))
+    }
+// ================================================
+// Private
+// ================================================
 
     private fun onRedirection(redirection: ItmConnectRedirections) {
         when (redirection) {

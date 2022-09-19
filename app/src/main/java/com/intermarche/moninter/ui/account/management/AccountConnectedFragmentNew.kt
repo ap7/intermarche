@@ -349,7 +349,6 @@ class CustomTabsLogoutHelper(
 
     @Suppress("TooGenericExceptionCaught")
     fun startCustomTabsForLogout(context: Context) {
-
         if (endSessionUrl == null || !customTabsOk) return
 
         val session = customTabsClient.newSession(object : CustomTabsCallback() {

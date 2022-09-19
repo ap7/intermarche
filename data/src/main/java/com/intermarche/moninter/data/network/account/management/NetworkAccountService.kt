@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.ApiException
 import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PaylineNotConfiguredException
+import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.UnexpectedException
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
@@ -34,6 +35,8 @@ class NetworkAccountService(
 
     companion object {
         private const val PEL_NOT_CONFIGURED_ERROR_CODE = "PAYLINE_NOT_CONFIGURED"
+        private const val ACCOUNT_PROFILE_NOT_FOUND_ERROR_CODE = "PROFILE_NOT_FOUND"
+        private const val ACCOUNT_PROFILE_NOT_FOUND_ERROR_CODE_LEGACY = "erreur.identifiant.inconnu"
     }
 
     override fun fetchAccount(accountId: String): Single<Account> {
@@ -47,6 +50,22 @@ class NetworkAccountService(
             }
             .doOnSuccess { account ->
                 onlinePreferences.saveAccount(account)
+            }.onErrorResumeNext { throwable ->
+                val isProfileError =
+                    (throwable as? ServiceNotFoundException)?.errorBody?.let { errorBody ->
+                        errorBody.findAnyOf(
+                            strings = listOf(
+                                ACCOUNT_PROFILE_NOT_FOUND_ERROR_CODE,
+                                ACCOUNT_PROFILE_NOT_FOUND_ERROR_CODE_LEGACY
+                            ),
+                            ignoreCase = true
+                        ) != null
+                    } ?: false
+
+                Single.error(
+                    if (isProfileError) AccountNotFoundException(throwable)
+                    else throwable
+                )
             }
     }
 
@@ -149,3 +168,4 @@ class NetworkAccountService(
 
 @VisibleForTesting
 fun AccountRequest.willInvalidateToken() = storeId != null
+class AccountNotFoundException(baseError: Throwable) : Exception(baseError)

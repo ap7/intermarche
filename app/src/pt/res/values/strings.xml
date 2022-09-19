@@ -1457,26 +1457,31 @@
     <string name="checkout_conflict_dialog_tunel2_title">Pequena alteração no seu carrinho</string>
     <string name="checkout_conflict_dialog_tunel2_msg">Alguns produtos do seu carrinho já não estão disponíveis ou o seu preço mudou. Verifique o seu carrinho para realizar a encomenda.</string>
     <string name="checkout_conflict_dialog_tunel2_cta">Verificar o meu carrinho</string>
-    <string name="checkout_commun_error_action_cta">Ver o meu carrinho</string>
+  <string name="checkout_commun_error_action_cta">Ver o meu carrinho</string>
 
 
-    <!-- Account -->
-    <string name="account_login_title">Já está registado\u00a0?</string>
-    <string name="account_login_description">Inicie sessão na sua conta para aceder a todas as funcionalidades da sua aplicação!</string>
-    <string name="account_login_connect">Iniciar sessão</string>
-    <string name="account_login_help">Precisa de ajuda\u00a0?</string>
-    <string name="account_login_go_to_help">Aceder ao serviço pós-venda</string>
+  <!-- Account -->
+  <string name="account_login_title">Já está registado\u00a0?</string>
+  <string name="account_login_description">Inicie sessão na sua conta para aceder a todas as funcionalidades da sua aplicação!</string>
+  <string name="account_login_connect">Iniciar sessão</string>
+  <string name="account_login_help">Precisa de ajuda\u00a0?</string>
+  <string name="account_login_go_to_help">Aceder ao serviço pós-venda</string>
 
-    <string name="account_register_title">Novo cliente\u00a0?</string>
-    <string name="account_register_description">Registe-se para usufruir de todas as vantagens Intermarché. É rápido e gratuito.</string>
-    <string name="account_register_connect">Criar a minha conta</string>
+  <string name="account_login_blocked_title">Votre compte est bloqué suite à une erreur technique.</string>
+  <string name="account_login_blocked_message_prefix">"Pour résoudre ce problème, contactez-nous au "</string>
+  <string name="account_login_blocked_message_suffix">", du lundi au samedi de 8h à 20h."</string>
+  <string name="account_sav_phone_number">0\u00a0805\u00a0101\u00a0115</string>
+  <string name="account_sav_phone_number_uri">tel:0805101115</string>
+  <string name="account_register_title">Novo cliente\u00a0?</string>
+  <string name="account_register_description">Registe-se para usufruir de todas as vantagens Intermarché. É rápido e gratuito.</string>
+  <string name="account_register_connect">Criar a minha conta</string>
 
-    <string name="account_profile_title">O meu perfil</string>
-    <string name="account_profile_company_name">Designação da sociedade</string>
-    <string name="account_profile_company_id">NIF</string>
-    <string name="account_profile_lastname">Apelido</string>
-    <string name="account_profile_firstname">Nome próprio</string>
-    <string name="account_profile_phone">Número de telefone</string>
+  <string name="account_profile_title">O meu perfil</string>
+  <string name="account_profile_company_name">Designação da sociedade</string>
+  <string name="account_profile_company_id">NIF</string>
+  <string name="account_profile_lastname">Apelido</string>
+  <string name="account_profile_firstname">Nome próprio</string>
+  <string name="account_profile_phone">Número de telefone</string>
     <string name="account_profile_cell_phone">Número de telemóvel</string>
     <string name="account_profile_gender">Forma de tratamento</string>
     <string name="account_profile_birthdate">Data de nascimento</string>

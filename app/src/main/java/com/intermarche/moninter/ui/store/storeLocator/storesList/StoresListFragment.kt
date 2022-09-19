@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.store.storeLocator.storesList
 
+import android.app.Activity.RESULT_OK
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -12,13 +13,13 @@ import androidx.navigation.fragment.navArgs
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.store.details.StoreDetailActivity
+import com.intermarche.moninter.ui.store.details.StoreDetailsActivityResultContract
+import com.intermarche.moninter.ui.store.details.StoreDetailsLauncherParams
 import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegate
 import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegateImpl
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityV2
 import com.intermarche.moninter.ui.store.storeLocator.StoreSearchDelegateFactory
 import com.intermarche.moninter.ui.utils.navigateBackWithNavControllerOrCloseHostActivity
-import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
@@ -38,6 +39,15 @@ class StoresListFragment : BaseFragment() {
         viewModelFactoryProvider.create(searchDelegate)
     }
 
+    private val storeLocatorDetailActivityLauncher = registerForActivityResult(
+        StoreDetailsActivityResultContract()
+    ) {
+        it?.let {
+            requireActivity().setResult(RESULT_OK, it)
+            requireActivity().finish()
+        }
+    }
+
     private val storesListActionListener: (StoresResultUiActions) -> Unit = {
         val storeType = args.storeType
         when (it) {
@@ -46,12 +56,8 @@ class StoresListFragment : BaseFragment() {
                     it.uiStore.store.id,
                     it.uiStore.indexInList
                 )
-                goTo(
-                    StoreDetailActivity.createIntent(
-                        requireContext(),
-                        it.uiStore.store,
-                        storeType
-                    )
+                storeLocatorDetailActivityLauncher.launch(
+                    StoreDetailsLauncherParams(storeType, it.uiStore.store)
                 )
             }
             is StoresResultUiActions.ChooseStore -> {

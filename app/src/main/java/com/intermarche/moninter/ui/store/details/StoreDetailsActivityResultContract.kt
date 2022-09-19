@@ -1,0 +1,32 @@
+package com.intermarche.moninter.ui.store.details
+
+import android.app.Activity
+import android.content.Context
+import android.content.Intent
+import android.os.Parcelable
+import androidx.activity.result.contract.ActivityResultContract
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant
+import com.intermarche.moninter.ui.store.data.StoreType
+import com.intermarche.moninter.utils.intentFor
+import kotlinx.android.parcel.Parcelize
+
+class StoreDetailsActivityResultContract :
+    ActivityResultContract<StoreDetailsLauncherParams, Intent?>() {
+    override fun createIntent(context: Context, input: StoreDetailsLauncherParams): Intent {
+        return context.intentFor<StoreDetailActivity>().apply {
+            putExtra(StoreLocatorNavConstant.EXTRA_STORE_TYPE, input.storeType.value)
+            putExtra(StoreLocatorNavConstant.EXTRA_STORE, input.store)
+        }
+    }
+
+    override fun parseResult(resultCode: Int, intent: Intent?): Intent? {
+        return intent?.takeIf { resultCode == Activity.RESULT_OK }
+    }
+}
+
+@Parcelize
+data class StoreDetailsLauncherParams(
+    val storeType: StoreType,
+    val store: Store
+) : Parcelable

@@ -60,7 +60,8 @@ import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
-import com.intermarche.moninter.ui.store.details.StoreDetailActivity
+import com.intermarche.moninter.ui.store.details.StoreDetailsActivityResultContract
+import com.intermarche.moninter.ui.store.details.StoreDetailsLauncherParams
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
@@ -294,7 +295,10 @@ class HomeActivity :
                         eventLabel = "$storeItm::$storeCity"
                     )
                     viewModel.state.value.store?.let {
-                        goTo(StoreDetailActivity.createIntent(this, it, StoreType.DRIVE))
+                        StoreDetailsActivityResultContract().createIntent(
+                            this,
+                            StoreDetailsLauncherParams(StoreType.DRIVE, it)
+                        )
                     }
                 },
 

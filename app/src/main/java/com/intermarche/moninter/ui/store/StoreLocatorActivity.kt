@@ -54,7 +54,8 @@ import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFilterClickList
 import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant.EXTRA_STORE
 import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant.EXTRA_STORE_TYPE
 import com.intermarche.moninter.ui.store.data.StoreType
-import com.intermarche.moninter.ui.store.details.StoreDetailActivity
+import com.intermarche.moninter.ui.store.details.StoreDetailsActivityResultContract
+import com.intermarche.moninter.ui.store.details.StoreDetailsLauncherParams
 import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordDialogFragment
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.ui.widget.LoadingButton
@@ -62,7 +63,6 @@ import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getColorCompat
-import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.monInterApplication
@@ -82,7 +82,6 @@ class StoreLocatorActivity :
     PrivateStorePasswordDialogFragment.Callbacks {
 
     companion object {
-        private const val DETAIL_REQUEST_CODE = 1001
         private const val LOCAL_ZOOM = 13f
         private const val DEFAULT_ZOOM = 5.2f
         private val DEFAULT_CENTER = LatLon(
@@ -155,6 +154,15 @@ class StoreLocatorActivity :
         )
     }
 
+    private val storeLocatorDetailActivityLauncher = registerForActivityResult(
+        StoreDetailsActivityResultContract()
+    ) {
+        it?.let {
+            setResult(RESULT_OK, it)
+            finish()
+        }
+    }
+
     private val compositeDisposable = CompositeDisposable()
     private var locationPermissionGranted = false
     private var shouldCollapseStoresBottomSheet: Boolean by Delegates.observable(false) { _, _, _ ->
@@ -191,11 +199,8 @@ class StoreLocatorActivity :
 
                 override fun onStoreClick(store: Model) {
                     shouldCenterMap = false
-                    StoreDetailActivity.startForResult(
-                        this@StoreLocatorActivity,
-                        store.store,
-                        storeType,
-                        DETAIL_REQUEST_CODE
+                    storeLocatorDetailActivityLauncher.launch(
+                        StoreDetailsLauncherParams(storeType, store.store)
                     )
                 }
             }
@@ -311,14 +316,6 @@ class StoreLocatorActivity :
                     manageSaveStoreError(store, it)
                 }
             )
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == DETAIL_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
-            setResult(resultCode, data)
-            finish()
-        }
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -506,7 +503,9 @@ class StoreLocatorActivity :
 
         compositeDisposable += storeMapManager.observeStoreClicked().subscribe({
             shouldCenterMap = false
-            goTo(StoreDetailActivity.createIntent(this@StoreLocatorActivity, it.store, storeType))
+            StoreDetailsActivityResultContract().createIntent(
+                this, StoreDetailsLauncherParams(storeType, it.store)
+            )
         }, {
             Timber.e(it)
             CrashlyticsExceptionReporter.reportNotFatalException(

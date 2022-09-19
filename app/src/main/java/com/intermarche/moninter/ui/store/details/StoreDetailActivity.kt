@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.store.details
 
 import android.app.Activity
-import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -35,7 +34,6 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.Locale
@@ -48,17 +46,7 @@ class StoreDetailActivity :
     Listener {
 
     companion object {
-        const val SCREEN_NAME_CHOOSE_STORE = "StoreDetailActivity_choose"
-        fun createIntent(source: Context, store: Store, storeType: StoreType): Intent {
-            return source.intentFor<StoreDetailActivity>().apply {
-                putExtra(EXTRA_STORE_TYPE, storeType.value)
-                putExtra(EXTRA_STORE, store)
-            }
-        }
-
-        fun startForResult(source: Activity, store: Store, storeType: StoreType, requestCode: Int) {
-            source.startActivityForResult(createIntent(source, store, storeType), requestCode)
-        }
+        private const val SCREEN_NAME_CHOOSE_STORE = "StoreDetailActivity_choose"
     }
 
     private lateinit var storeType: StoreType

@@ -57,7 +57,8 @@ import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.data.StoreType
-import com.intermarche.moninter.ui.store.details.StoreDetailActivity
+import com.intermarche.moninter.ui.store.details.StoreDetailsActivityResultContract
+import com.intermarche.moninter.ui.store.details.StoreDetailsLauncherParams
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.utils.intentFor
@@ -701,9 +702,9 @@ class UriToIntentMapper(
             .subscribe({ storeStatus ->
                 when (storeStatus) {
                     is StorePresent -> emitter.onSuccess(
-                        StoreDetailActivity.createIntent(
-                            activity, storeStatus.store,
-                            StoreType.DRIVE
+                        StoreDetailsActivityResultContract().createIntent(
+                            activity,
+                            StoreDetailsLauncherParams(StoreType.DRIVE, storeStatus.store)
                         )
                     )
                     else -> emitter.onSuccess(splashScreenIntent)

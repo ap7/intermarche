@@ -133,8 +133,11 @@ class StoreLocatorActivity :
     private val viewModel by unsafeLazy {
         StoreLocatorViewModel(
             locationSource = AndroidLocationSource(
-                this,
-                AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(this))
+                context = this,
+                locationProvider = AndroidLocationProvider(
+                    client = LocationServices.getFusedLocationProviderClient(this),
+                    context = this
+                )
             ),
             placeSearch = GooglePlaceSearch(
                 geocoder = Geocoder(this, countryLocale),
@@ -230,8 +233,9 @@ class StoreLocatorActivity :
                     if (storeListLayoutManager.isStoreSelected) {
                         storeListLayoutManager.deselectStore()
                         storeMapManager.reset()
-                    } else
+                    } else {
                         storeListLayoutManager.state = STATE_HIDDEN
+                    }
                 }
             }
 
@@ -504,7 +508,8 @@ class StoreLocatorActivity :
         compositeDisposable += storeMapManager.observeStoreClicked().subscribe({
             shouldCenterMap = false
             StoreDetailsActivityResultContract().createIntent(
-                this, StoreDetailsLauncherParams(storeType, it.store)
+                this,
+                StoreDetailsLauncherParams(storeType, it.store)
             )
         }, {
             Timber.e(it)

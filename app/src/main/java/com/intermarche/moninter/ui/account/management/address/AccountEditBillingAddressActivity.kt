@@ -30,7 +30,7 @@ import com.intermarche.moninter.utils.monInterApplication
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
-import kotlinx.android.synthetic.main.account_address_billing_edit_activity.address_billing_auto_complete
+import kotlinx.android.synthetic.main.account_address_billing_edit_activity.*
 import timber.log.Timber
 
 /**
@@ -54,7 +54,9 @@ class AccountEditBillingAddressActivity :
     @Inject
     lateinit var vmAssets: EditBillingAddressViewModelAssets
     lateinit var viewModel: AccountEditBillingAddressViewModel
-    private val bindings by bind<AccountAddressBillingEditActivityBinding>(R.id.account_address_edit)
+    private val bindings by bind<AccountAddressBillingEditActivityBinding>(
+        R.id.account_address_edit
+    )
     private val autoCompleteAddressAdapter by lazy {
         ArrayAdapter<String>(this, layout.simple_dropdown_item_1line)
     }
@@ -74,8 +76,11 @@ class AccountEditBillingAddressActivity :
             client = monInterApplication.placesClient
         )
         val locationSource = AndroidLocationSource(
-            this,
-            AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(this))
+            context = this,
+            locationProvider = AndroidLocationProvider(
+                client = LocationServices.getFusedLocationProviderClient(this),
+                context = this
+            )
         )
 
         intent.getParcelableExtra<BillingAddress>(INITIAL_BILLING_ADDRESS_EXTRA)?.let {
@@ -102,7 +107,9 @@ class AccountEditBillingAddressActivity :
             }
         }
 
-        compositeDisposable += viewModel.observePlaceQuerysResutlDistinct(PlaceSearch.TypeFilter.ADDRESS)
+        compositeDisposable += viewModel.observePlaceQuerysResutlDistinct(
+            PlaceSearch.TypeFilter.ADDRESS
+        )
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .doOnSubscribe {

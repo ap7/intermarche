@@ -43,7 +43,12 @@ abstract class BasePlacesFragment : BaseFragment(), OnConnectionFailedListener {
 
         val localSource = AndroidLocationSource(
             requireContext(),
-            AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(requireActivity()))
+            AndroidLocationProvider(
+                client = LocationServices.getFusedLocationProviderClient(
+                    requireActivity()
+                ),
+                context = requireContext()
+            )
         )
 
         addressSearchViewModel = PlacesViewModel(placeSearch, localSource)

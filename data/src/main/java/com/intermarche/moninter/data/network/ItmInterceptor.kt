@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.product.Tracking
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import java.net.HttpURLConnection
+import okhttp3.Headers
 import okhttp3.HttpUrl
 import okhttp3.Interceptor
 import okhttp3.Interceptor.Chain
@@ -49,7 +50,8 @@ class ItmInterceptor(
         val baseRequest = chain.request()
         // Get a first token from token provider
         val isApiAuthNotRequired = !baseRequest.url.toString().contains(
-            authorizationDomain, true
+            authorizationDomain,
+            true
         )
         if (isApiAuthNotRequired || !(tokenProvider.isAuthorized() || onlinePreferences.containsAccount())) {
             return chain.proceed(addHeaders(baseRequest, null))
@@ -88,9 +90,16 @@ class ItmInterceptor(
         }
 
         val traceId = firstResponse.header(TRACE_ID)
-        logServiceUnauthorizedError(traceId, firstToken, ongoingRequest.url, firstResponse.code)
+        logServiceUnauthorizedError(
+            traceId,
+            firstToken,
+            ongoingRequest.url,
+            firstResponse.code,
+            firstResponse.headers
+        )
         val newToken = tokenProvider.getRefreshToken(
-            forceRefresh = true, traceId = traceId,
+            forceRefresh = true,
+            traceId = traceId,
             rcId = onlinePreferences.getAuthProfile()?.accountId
         )
         return newToken?.let {
@@ -103,14 +112,15 @@ class ItmInterceptor(
         traceId: String?,
         firstToken: String,
         url: HttpUrl,
-        code: Int
+        code: Int,
+        headers: Headers
     ) {
         runCatching {
             val eventTime =
                 ZonedDateTime.now(ZONE_ID_PARIS).format(DateTimeFormatter.ISO_ZONED_DATE_TIME)
             val logMessage =
                 "UnauthorizedError: date: $eventTime |traceId: $traceId| code: $code |" +
-                    " url: $url | token: $firstToken "
+                    " url: $url | headers:${headers.toMultimap()} | token: $firstToken "
             reporter.reportException(ITMServiceUnauthorizedError(logMessage))
         }
     }

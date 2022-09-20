@@ -73,8 +73,11 @@ class AccountEditShippingAddressActivity :
             client = monInterApplication.placesClient
         )
         val locationSource = AndroidLocationSource(
-            this,
-            AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(this))
+            context = this,
+            AndroidLocationProvider(
+                client = LocationServices.getFusedLocationProviderClient(this),
+                context = this
+            )
         )
 
         sharedViewModel = ViewModelProviders.of(

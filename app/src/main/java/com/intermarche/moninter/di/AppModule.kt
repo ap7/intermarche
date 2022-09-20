@@ -344,9 +344,11 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideLocationProvider(fusedLocationProviderClient: FusedLocationProviderClient):
-        LocationProvider =
-        AndroidLocationProvider(fusedLocationProviderClient)
+    fun provideLocationProvider(
+        fusedLocationProviderClient: FusedLocationProviderClient,
+        context: Context
+    ): LocationProvider =
+        AndroidLocationProvider(client = fusedLocationProviderClient, context = context)
 
     @Provides
     @Singleton

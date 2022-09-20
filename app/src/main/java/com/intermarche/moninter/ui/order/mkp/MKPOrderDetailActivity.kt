@@ -155,6 +155,7 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
     }
 
     private fun showRelaunchOrderDialog() {
+        tagManager.tagInteractionOnRelaunchOrderButton()
         dialog?.dismiss()
         dialog = showAlertDialog {
             setTitle(R.string.order_relaunch_order)

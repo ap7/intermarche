@@ -1894,6 +1894,11 @@ class TagManager(
         )
     }
 
+    fun tagInteractionOnRelaunchOrderButton() {
+        tagScreenView(SCREEN_RELAUNCH_ORDER)
+        tagEvent(INTERACTION_RELAUNCH_ORDER)
+    }
+
     companion object PDMData {
         const val PDM_FILE_NAME = "tag.json"
         const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
@@ -2042,6 +2047,10 @@ class TagManager(
         private const val INTERACTION_WELCOME_PAGE_LOGIN_OR_PDV = "interaction_login_or_pdv"
         private const val INTERACTION_STORE_LOCATOR_ITEM_POSITION =
             "interaction_store_locator_list_choose"
+
+        // Relaunch order
+        private const val INTERACTION_RELAUNCH_ORDER = "interaction_relaunch_order"
+        private const val SCREEN_RELAUNCH_ORDER = "screen_relaunch_order"
     }
 
     private enum class StoreLocDisplayModes(val value: String) {

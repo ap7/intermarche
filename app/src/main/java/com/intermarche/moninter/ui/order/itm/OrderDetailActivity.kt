@@ -265,6 +265,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
     }
 
     private fun showOrderDialog(order: OrderPlaced) {
+        tagManager.tagInteractionOnRelaunchOrderButton()
         val availableProductsNumber = viewModel.getAvailableProductsNumber(order)
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())

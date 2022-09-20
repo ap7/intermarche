@@ -1,6 +1,6 @@
 .rules_teams_notification:
   rules:
-    - if: $CI_COMMIT_BRANCH == "develop" || $CI_COMMIT_BRANCH =~ /^release.*/
+    - if: $CI_COMMIT_BRANCH == "develop" || $CI_COMMIT_BRANCH =~ /^release.*/ || $CI_PIPELINE_SOURCE == "merge_request_event"
       when: on_failure
 
 .rules_setup:

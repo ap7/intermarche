@@ -9,7 +9,9 @@ import android.view.View
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
@@ -24,6 +26,7 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 
 class DeliverySlotsShippingFragment : DeliverySlotsFragment() {
 
@@ -52,45 +55,37 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment() {
     }
 
     private fun initShippingView(view: View) {
-        lifecycleScope.launchWhenStarted {
-            viewModel.singleEvent.collect {
-                when (it) {
-                    is DeliverySlotsShippingViewModel.SingleEvent.ChooseAnotherAddress ->
-                        onChooseAnotherAddress(it.activeAddress)
-                    is DeliverySlotsShippingViewModel.SingleEvent.CreateAddress ->
-                        onCreateAddress(it.address)
-                    is DeliverySlotsShippingViewModel.SingleEvent.ReloadSlots ->
-                        activityViewModel.retryStepOne()
-                    is DeliverySlotsShippingViewModel.SingleEvent.ShowError ->
-                        requireActivity().displaySnackbar(
-                            messageString = it.throwable.toCommonErrorString(resources)
-                        )
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.singleEvent.collect {
+                    when (it) {
+                        is DeliverySlotsShippingViewModel.SingleEvent.ChooseAnotherAddress ->
+                            onChooseAnotherAddress(it.activeAddress)
+                        is DeliverySlotsShippingViewModel.SingleEvent.CreateAddress ->
+                            onCreateAddress(it.address)
+                        is DeliverySlotsShippingViewModel.SingleEvent.ReloadSlots ->
+                            activityViewModel.retryStepOne()
+                        is DeliverySlotsShippingViewModel.SingleEvent.ShowError ->
+                            requireActivity().displaySnackbar(
+                                messageString = it.throwable.toCommonErrorString(resources)
+                            )
+                    }
                 }
             }
         }
 
-        lifecycleScope.launchWhenStarted {
-            if (activityViewModel.isShippingOffered()) {
-                val spanBuilder = SpannableStringBuilder()
-                spanBuilder.append("  ")
-                spanBuilder.setSpan(ImageSpan(requireContext(), R.drawable.ic_shipping_offered), 0, 1, 0)
-                spanBuilder.append(MonInterApplication.getStringI18N(R.string.delivery_shipping_offered_message))
-                requireActivity().displaySnackbar(
-                    messageCharSequence = spanBuilder,
-                    duration = Snackbar.LENGTH_LONG,
-                    snackbarType = SnackbarType.POSITIVE
-                )
-            }
-        }
+        initShippingOffered()
 
-        lifecycleScope.launchWhenStarted {
-            viewModel.state.map { it.type == DeliverySlotsShippingUiState.Type.OK }
-                .collect { showTimeSlots ->
-                    if (showTimeSlots) viewManager?.showTimeSlots()
-                    else viewManager?.showEmptyView()
-                    isInEmptyState = !showTimeSlots
-                    activityViewModel.setCartFooterVisible(!isInEmptyState)
-                }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                viewModel.state.map { it.type == DeliverySlotsShippingUiState.Type.OK }
+                    .collect { showTimeSlots ->
+                        isInEmptyState = !showTimeSlots
+                        if (showTimeSlots) viewManager?.showTimeSlots()
+                        else viewManager?.showEmptyView()
+                        activityViewModel.setCartFooterVisible(!isInEmptyState)
+                    }
+            }
         }
 
         view.findViewById<ComposeView>(R.id.delivery_empty_view).setContent {
@@ -112,6 +107,24 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment() {
             }
         }
         viewModel.getCandidateShippingAddresses()
+    }
+
+    private fun initShippingOffered() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                if (activityViewModel.isShippingOffered()) {
+                    val spanBuilder = SpannableStringBuilder()
+                    spanBuilder.append("  ")
+                    spanBuilder.setSpan(ImageSpan(requireContext(), R.drawable.ic_shipping_offered), 0, 1, 0)
+                    spanBuilder.append(MonInterApplication.getStringI18N(R.string.delivery_shipping_offered_message))
+                    requireActivity().displaySnackbar(
+                        messageCharSequence = spanBuilder,
+                        duration = Snackbar.LENGTH_LONG,
+                        snackbarType = SnackbarType.POSITIVE
+                    )
+                }
+            }
+        }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

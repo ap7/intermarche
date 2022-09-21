@@ -126,6 +126,7 @@ class DeliveryMethodsActivity :
         lifecycleScope.launch {
             lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 mainViewModel.state.distinctUntilChangedBy { it.isCartFooterVisible }.collect {
+                    bottomSheetBehaviour.isHideable = !it.isCartFooterVisible
                     bottomSheetBehaviour.state = if (it.isCartFooterVisible) STATE_COLLAPSED
                     else STATE_HIDDEN
                 }

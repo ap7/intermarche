@@ -24,6 +24,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
+import androidx.compose.material.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -192,77 +193,83 @@ fun StoreListItemCompose(
             .padding(16.dp),
         elevation = 4.dp
     ) {
-        Column(Modifier.padding(16.dp)) {
-            uiStore.storeTypeUi.valueRes?.let {
-                StoreSpecialTypeLabelCompose(it)
-                Spacer(modifier = Modifier.height(8.dp))
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End,
-                verticalAlignment = CenterVertically
+        Column {
+            Column(
+                Modifier
+                    .padding(16.dp)
+                    .background(ItmColors.white)
             ) {
-                StoreNameCompose(
-                    store = uiStore.store,
-                    modifier = Modifier.weight(1F)
-                )
-                Spacer(modifier = Modifier.width(32.dp))
-                uiStore.distanceUi?.let {
-                    DistanceInformationCompose(
-                        it
+                uiStore.storeTypeUi.valueRes?.let {
+                    StoreSpecialTypeLabelCompose(it)
+                    Spacer(modifier = Modifier.height(8.dp))
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End,
+                    verticalAlignment = CenterVertically
+                ) {
+                    StoreNameCompose(
+                        store = uiStore.store,
+                        modifier = Modifier.weight(1F)
+                    )
+                    Spacer(modifier = Modifier.width(32.dp))
+                    uiStore.distanceUi?.let {
+                        DistanceInformationCompose(
+                            it
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    TextContentSR(
+                        labelString = uiStore.addressUi,
+                        modifier = Modifier.width(176.dp),
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    val storeState = uiStore.openingHour
+                    storeState?.let { state ->
+                        Column(horizontalAlignment = Alignment.End) {
+                            TextContentSB(
+                                labelString = stringResource(id = state.state.state),
+                                color = state.state.colorRes
+                            )
+                            TextContentSR(
+                                labelString = state.hourMessage,
+                                maxLines = 3,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
+                Spacer(modifier = Modifier.height(8.dp))
+                StoreServiceListCompose(storeServicesUi = uiStore.servicesList)
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    SecondaryButton(
+                        labelRes = R.string.store_locator_list_item_secondary_button_text,
+                        onClick = {
+                            action.invoke(StoresResultUiActions.OpenStoreDetails(uiStore = uiStore))
+                        }
+                    )
+                    PrimaryButton(
+                        labelRes = if (uiStore.store.isPrivate) {
+                            R.string.store_locator_list_item_primary_button_text_private_store
+                        } else R.string.store_locator_list_item_primary_button_text,
+                        withAutoSizeText = true,
+                        onClick = {
+                            action.invoke(StoresResultUiActions.ChooseStore(uiStore = uiStore))
+                        }
                     )
                 }
             }
-            Spacer(modifier = Modifier.height(8.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                TextContentSR(
-                    labelString = uiStore.addressUi,
-                    modifier = Modifier.width(176.dp),
-                    maxLines = 3,
-                    overflow = TextOverflow.Ellipsis
-                )
-                val storeState = uiStore.openingHour
-                storeState?.let { state ->
-                    Column(horizontalAlignment = Alignment.End) {
-                        TextContentSB(
-                            labelString = stringResource(id = state.state.state),
-                            color = state.state.colorRes
-                        )
-                        TextContentSR(
-                            labelString = state.hourMessage,
-                            maxLines = 3,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                }
-            }
             StoreGasStationInfoCompose(gasStationUiState = uiStore.gasStationInfo)
-            Spacer(modifier = Modifier.height(8.dp))
-            StoreServiceListCompose(storeServicesUi = uiStore.servicesList)
-            Spacer(modifier = Modifier.height(8.dp))
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                SecondaryButton(
-                    labelRes = R.string.store_locator_list_item_secondary_button_text,
-                    onClick = {
-                        action.invoke(StoresResultUiActions.OpenStoreDetails(uiStore = uiStore))
-                    }
-                )
-                PrimaryButton(
-                    labelRes = if (uiStore.store.isPrivate) {
-                        R.string.store_locator_list_item_primary_button_text_private_store
-                    } else R.string.store_locator_list_item_primary_button_text,
-                    withAutoSizeText = true,
-                    onClick = {
-                        action.invoke(StoresResultUiActions.ChooseStore(uiStore = uiStore))
-                    }
-                )
-            }
         }
     }
 }
@@ -271,21 +278,38 @@ fun StoreListItemCompose(
 fun StoreGasStationInfoCompose(gasStationUiState: StoreGasStationUiState) {
     when (gasStationUiState) {
         StoreGasStationUiState.NONE -> Unit
-        StoreGasStationUiState.GAS -> {
-            Spacer(modifier = Modifier.height(8.dp))
-            TextContentSR(labelRes = R.string.store_locator_list_item_gas_station)
-        }
-        StoreGasStationUiState.GAS_24 -> {
-            Spacer(modifier = Modifier.height(8.dp))
-            Row(
-                Modifier.fillMaxWidth(),
-                Arrangement.SpaceBetween
-            ) {
-                TextContentSR(
-                    labelRes = R.string.store_locator_list_item_gas_station
+        StoreGasStationUiState.GAS -> StoreGasStationCompose(false)
+        StoreGasStationUiState.GAS_24 -> StoreGasStationCompose(true)
+    }
+}
+
+@Composable
+fun StoreGasStationCompose(is24: Boolean = false) {
+    Column(
+        Modifier
+            .background(color = ItmColors.grey50)
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    painter = painterResource(id = R.drawable.ic_service_station_filled),
+                    tint = ItmColors.bluePetrol,
+                    contentDescription = null
                 )
                 TextContentSB(
-                    labelRes = R.string.store_locator_list_item_gas_station_type
+                    labelRes = R.string.store_locator_list_item_gas_station,
+                    color = ItmColors.bluePetrol
+                )
+            }
+            if (is24) {
+                TextContentSB(
+                    labelRes = R.string.store_locator_list_item_gas_station_type,
+                    color = ItmColors.bluePetrol
                 )
             }
         }

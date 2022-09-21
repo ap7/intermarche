@@ -24,6 +24,7 @@ object ItmColors {
     val green500 = Palette.green500
     val orange500 = Palette.orange500
     val red600 = Palette.red600
+    val bluePetrol = Color(27, 78, 92)
 
     // Greys
     val grey100 = Palette.grey100

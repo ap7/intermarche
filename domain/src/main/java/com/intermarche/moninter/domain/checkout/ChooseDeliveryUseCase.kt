@@ -71,23 +71,24 @@ class ChooseDeliveryUseCase(
         packagesWithShippingChosen: List<SynchronizedItems.Delivery.Package>
     ) {
         val seller = data.deliveries.mkpDeliveryMethods?.keys?.find { it.id == sellerId }
+        val pickedPackages = data.pickedPackages.toMutableMap()
         if (seller != null) {
-            data.pickedPackages.put(
+            pickedPackages.put(
                 seller,
                 packagesWithShippingChosen
             )
-            checkoutInfosRepository.updateData(data)
+            checkoutInfosRepository.updateData(data.copy(pickedPackages = pickedPackages))
         }
     }
 
     fun clearCartSellerPickedPackage(cartSeller: SynchronizedItems.CartSeller) {
-        data.pickedPackages.remove(cartSeller)
-        checkoutInfosRepository.updateData(data)
+        val pickedPackages = data.pickedPackages.toMutableMap()
+        pickedPackages.remove(cartSeller)
+        checkoutInfosRepository.updateData(data.copy(pickedPackages = pickedPackages))
     }
 
     fun dropCartSellerPickedPackages() {
-        data.pickedPackages.clear()
-        checkoutInfosRepository.updateData(data)
+        checkoutInfosRepository.updateData(data.copy(pickedPackages = emptyMap()))
     }
 
     fun getCartSellerPickedPackages(cartSeller: SynchronizedItems.CartSeller): List<SynchronizedItems.Delivery.Package> {

@@ -121,13 +121,15 @@ class PackagesSellerMainViewModel(
     }
 
     fun onBack() {
-        chooseDeliveryUseCase.clearCartSellerPickedPackage(cartSellers.elementAt(currentIndex))
-        currentIndex--
-        if (currentIndex < 0) {
-            chooseDeliveryUseCase.dropCartSellerPickedPackages()
-        } else {
-            updateRecapItems()
+        if (currentIndex >= 0) { // Defensive when back called multiple times.
             chooseDeliveryUseCase.clearCartSellerPickedPackage(cartSellers.elementAt(currentIndex))
+            currentIndex--
+            if (currentIndex < 0) {
+                chooseDeliveryUseCase.dropCartSellerPickedPackages()
+            } else {
+                updateRecapItems()
+                chooseDeliveryUseCase.clearCartSellerPickedPackage(cartSellers.elementAt(currentIndex))
+            }
         }
     }
 

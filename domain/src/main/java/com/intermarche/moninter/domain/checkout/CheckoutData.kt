@@ -29,7 +29,7 @@ data class CheckoutData(
     var chosenDeliveryProviderId: String? = null,
     var needBag: Boolean? = null,
 
-    val pickedPackages: MutableMap<CartSeller, List<Package>> = mutableMapOf(),
+    val pickedPackages: Map<CartSeller, List<Package>> = mapOf(),
 
     var prepareConfirmationSms: Boolean = false,
     var isDeliveryInstructionsOn: Boolean = false,

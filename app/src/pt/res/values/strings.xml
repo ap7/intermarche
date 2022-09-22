@@ -2923,5 +2923,7 @@
 
     !--mdd-->
     <string name="see_all_mdd_products">T_Voir les produits </string>
+
+    <string name="home_promo_shops_slider_title">T_Promotions</string>
 </resources>
 

@@ -7,12 +7,12 @@ import com.google.android.gms.maps.model.LatLngBounds
 import com.google.maps.android.clustering.ClusterItem
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.StoreOpenTillMessageUi
-import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.containsGasStationServices
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.hasGasStation24
+import com.intermarche.moninter.ui.designsystem.utils.ChipsState
 import com.intermarche.moninter.ui.store.storeLocator.address.search.model.StoreLocatorQuery
 import com.intermarche.moninter.ui.store.toLatLng
 import javax.annotation.concurrent.Immutable
@@ -153,7 +153,7 @@ data class UiStoreQuickFilter(
     val label: String,
     val priority: Int,
     val filterIds: List<String>,
-    val state: Query.FilterState = Query.FilterState.ENABLED
+    val state: ChipsState = ChipsState.ENABLED
 )
 
 sealed class StoresResultUiActions {

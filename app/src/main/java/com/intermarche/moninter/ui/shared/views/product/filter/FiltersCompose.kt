@@ -41,6 +41,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.SubtitleB
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
+import com.intermarche.moninter.ui.designsystem.utils.ChipsState
 import com.intermarche.moninter.ui.designsystem.utils.DP_16
 import com.intermarche.moninter.ui.designsystem.utils.DP_8
 import com.intermarche.moninter.ui.designsystem.utils.FlowLayout
@@ -117,7 +118,7 @@ fun FiltersView(
                             is FilterSwitchViewModel -> SwitchFilter(
                                 checked = item.filter.state == Query.FilterState.SELECTED,
                                 label = item.label,
-                                color = item.filter.state.toTextColor(true),
+                                color = item.filter.state.toChipsState().toTextColor(true),
                                 actions = { actions(FiltersViewModel.Action.ToggleFilter(item = item)) },
                                 enabled = item.filter.state != Query.FilterState.DISABLED &&
                                     state !is FiltersViewModel.State.Loading,
@@ -244,7 +245,7 @@ fun FilterGroup(
                             filterViewModel.label,
                             contentDesc = "${filterGroup.label} ${filterViewModel.label}",
                             { actions(FiltersViewModel.Action.ToggleFilter(filterViewModel)) },
-                            filterViewModel.state
+                            filterViewModel.state.toChipsState()
                         )
                     }
                 }
@@ -263,11 +264,19 @@ fun FilterGroup(
                                     FiltersViewModel.Action.ToggleFilter(item = filterViewModel)
                                 )
                             },
-                            state = filterViewModel.state
+                            state = filterViewModel.state.toChipsState()
                         )
                     }
                 }
             }
         }
     )
+}
+
+fun Query.FilterState.toChipsState(): ChipsState {
+    return when (this) {
+        Query.FilterState.ENABLED -> ChipsState.ENABLED
+        Query.FilterState.DISABLED -> ChipsState.DISABLED
+        Query.FilterState.SELECTED -> ChipsState.SELECTED
+    }
 }

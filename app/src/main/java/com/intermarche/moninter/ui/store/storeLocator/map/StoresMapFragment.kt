@@ -10,9 +10,9 @@ import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
-import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.utils.ChipsState
 import com.intermarche.moninter.ui.store.details.StoreDetailsActivityResultContract
 import com.intermarche.moninter.ui.store.details.StoreDetailsLauncherParams
 import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegate
@@ -117,7 +117,7 @@ class StoresMapFragment : BaseFragment() {
                                 )
                         },
                         onFilterSelected = {
-                            if (it.state == Query.FilterState.SELECTED) {
+                            if (it.state == ChipsState.SELECTED) {
                                 tagManager.tagInteractionStoreLocatorPdvFilter(it.label)
                                 tagManager.tagScreenFilterSelected()
                             }

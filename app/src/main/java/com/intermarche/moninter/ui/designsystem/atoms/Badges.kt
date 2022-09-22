@@ -20,29 +20,29 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
+import com.intermarche.moninter.ui.designsystem.utils.ChipsState
 
-fun Query.FilterState.toStrokeColor() =
+fun ChipsState.toStrokeColor() =
     when (this) {
-        Query.FilterState.SELECTED -> {
+        ChipsState.SELECTED -> {
             ItmColors.red500
         }
-        Query.FilterState.ENABLED -> {
+        ChipsState.ENABLED -> {
             ItmColors.grey200
         }
-        Query.FilterState.DISABLED -> {
+        ChipsState.DISABLED -> {
             ItmColors.grey100
         }
     }
 
-fun Query.FilterState.toTextColor(switchMode: Boolean = false) = when (this) {
-    Query.FilterState.SELECTED -> {
+fun ChipsState.toTextColor(switchMode: Boolean = false) = when (this) {
+    ChipsState.SELECTED -> {
         if (switchMode) ItmColors.grey900 else ItmColors.red500
     }
-    Query.FilterState.DISABLED -> {
+    ChipsState.DISABLED -> {
         ItmColors.grey100
     }
     else -> {
@@ -55,10 +55,10 @@ fun Chips(
     label: String,
     contentDesc: String = label,
     onClick: (Boolean) -> Unit,
-    state: Query.FilterState
+    state: ChipsState
 ) {
     val strokeColor = state.toStrokeColor()
-    val strokeWidth = if (state == Query.FilterState.SELECTED) {
+    val strokeWidth = if (state == ChipsState.SELECTED) {
         2.dp
     } else 1.dp
     Surface(
@@ -67,9 +67,9 @@ fun Chips(
         modifier = Modifier
             .clickable(
                 onClick = {
-                    onClick.invoke(state == Query.FilterState.ENABLED)
+                    onClick.invoke(state == ChipsState.ENABLED)
                 },
-                enabled = state != Query.FilterState.DISABLED
+                enabled = state != ChipsState.DISABLED
             )
             .height(36.dp)
     ) {

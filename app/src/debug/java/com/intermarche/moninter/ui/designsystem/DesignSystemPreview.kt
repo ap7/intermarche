@@ -25,7 +25,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.designsystem.SearchDesignSystemScreen
 import com.intermarche.moninter.ui.designsystem.atoms.Chips
 import com.intermarche.moninter.ui.designsystem.atoms.ItmOutlinedRadioButton
@@ -45,6 +44,7 @@ import com.intermarche.moninter.ui.designsystem.molecules.PresentDialogs
 import com.intermarche.moninter.ui.designsystem.organisms.PresentEmptyStates
 import com.intermarche.moninter.ui.designsystem.organisms.PresentMoreMenu
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
+import com.intermarche.moninter.ui.designsystem.utils.ChipsState
 import com.intermarche.moninter.ui.product.productcell.PresentAlternativeHistoryCellProduct
 import com.intermarche.moninter.ui.product.productcell.PresentBenefits
 import com.intermarche.moninter.ui.product.productcell.PresentCartCellProduct
@@ -69,7 +69,14 @@ fun MainDesignSystemView(
                             view.setContent {
                                 MonInterTheme {
                                     SearchDesignSystemScreen(
-                                        onBack = { view.setContent { MainDesignSystemView(view, {}) } }
+                                        onBack = {
+                                            view.setContent {
+                                                MainDesignSystemView(
+                                                    view,
+                                                    {}
+                                                )
+                                            }
+                                        }
                                     )
                                 }
                             }
@@ -138,19 +145,19 @@ fun MainDesignSystemView(
                             Chips(
                                 "Chips Selected",
                                 onClick = {},
-                                state = Query.FilterState.SELECTED
+                                state = ChipsState.SELECTED
                             )
                             Spacer(Modifier.width(8.dp))
                             Chips(
                                 "Chips Enabled",
                                 onClick = {},
-                                state = Query.FilterState.ENABLED
+                                state = ChipsState.ENABLED
                             )
                             Spacer(Modifier.width(8.dp))
                             Chips(
                                 "Chips Disabled",
                                 onClick = {},
-                                state = Query.FilterState.DISABLED
+                                state = ChipsState.DISABLED
                             )
                         }
 
@@ -159,7 +166,11 @@ fun MainDesignSystemView(
                         TextTitle2("Buttons")
 
                         PrimaryButton(onClick = {}, labelString = "Primary")
-                        SecondaryButton(onClick = {}, labelString = "Secondary disabled", enabled = false)
+                        SecondaryButton(
+                            onClick = {},
+                            labelString = "Secondary disabled",
+                            enabled = false
+                        )
                         SecondaryButton(onClick = {}, labelString = "Secondary", enabled = true)
 
                         val checkedState = remember { mutableStateOf(true) }

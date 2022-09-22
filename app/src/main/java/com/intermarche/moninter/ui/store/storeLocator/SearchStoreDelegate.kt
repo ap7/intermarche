@@ -4,13 +4,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.di.BackgroundDispatcher
-import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.SearchStoresUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.storeLocator.GeoLocationUsesCase
 import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
+import com.intermarche.moninter.ui.designsystem.utils.ChipsState
 import com.intermarche.moninter.ui.store.ChangeStoreManager
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.storeLocator.address.search.model.StoreLocatorQuery
@@ -258,7 +258,7 @@ class SearchStoreDelegateImpl(
                     if (item.id == filter.id) {
                         filter
                     } else {
-                        item.copy(state = Query.FilterState.ENABLED)
+                        item.copy(state = ChipsState.ENABLED)
                     }
                 }.sortedByDescending { item -> item.priority }
             }
@@ -269,7 +269,7 @@ class SearchStoreDelegateImpl(
         viewModelScope.launch(backgroundDispatcher) {
             _currentFilters.update { list ->
                 list.map {
-                    it.copy(state = Query.FilterState.ENABLED)
+                    it.copy(state = ChipsState.ENABLED)
                 }.sortedByDescending { it.priority }
             }
         }
@@ -297,7 +297,7 @@ class SearchStoreDelegateImpl(
                 searchResult is StoresResultListState.Success
             ) {
                 val activeFilters =
-                    filtersList.filter { it.state == Query.FilterState.SELECTED }
+                    filtersList.filter { it.state == ChipsState.SELECTED }
                         .map { it.filterIds }.flatten().toSet()
                 if (activeFilters.isEmpty()) {
                     searchResult

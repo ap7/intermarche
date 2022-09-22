@@ -89,6 +89,8 @@ import com.intermarche.moninter.ui.home.v2.HomePromoShopsViewModel
 import com.intermarche.moninter.ui.home.v2.HomeRemoteBannerViewModel
 import com.intermarche.moninter.ui.home.v2.HomeRemoteCardViewModel
 import com.intermarche.moninter.ui.home.v2.HomeRemoteContainer
+import com.intermarche.moninter.ui.home.v3.HomeShopsState
+import com.intermarche.moninter.ui.home.v3.HomeShopsViewHolder
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.home.view.HomeGasPricesViewModel
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
@@ -201,6 +203,9 @@ class HomeViewModel(
     val scanOnly: ObservableBoolean = ObservableBoolean(false)
     val searchAvailable: ObservableBoolean = ObservableBoolean(false)
     val onProspectusItemTitleClicked: LiveEvent<Unit> = LiveEvent()
+    private val _homeShopState: MutableStateFlow<HomeShopsState> =
+        MutableStateFlow(HomeShopsState(emptyList(), null))
+    val homeShopList: StateFlow<HomeShopsState> = _homeShopState
 
     val vouchers by lazy {
         LoyaltyDownloadableVouchersViewModel(getUserVoucherInteractor)
@@ -211,6 +216,15 @@ class HomeViewModel(
             goToShop.value = homeShop.shopId
         }, onProspectusRedirection = {
             onProspectusItemTitleClicked.pushEvent(Unit)
+        })
+    }
+
+    private val homeShopsViewModel by lazy {
+        HomeShopsViewHolder(homeShopsState = homeShopList, onHomeShopSelected = { shopSelected ->
+            Timber.e("Shop Selected ${shopSelected.title}")
+            _homeShopState.update { state ->
+                state.copy(selectedHomeShopId = shopSelected.shopId)
+            }
         })
     }
 
@@ -350,7 +364,11 @@ class HomeViewModel(
                                         )
                                     }
                                 }
-                                    ?: Single.create<Optional<UiLastOrder>> { it.onSuccess(Optional()) }
+                                    ?: Single.create<Optional<UiLastOrder>> {
+                                        it.onSuccess(
+                                            Optional()
+                                        )
+                                    }
                                 )
                         singleSource
                     }
@@ -404,7 +422,7 @@ class HomeViewModel(
             } else {
                 it.copy(
                     isRedoOrder = null,
-                    orderInfo = null,
+                    orderInfo = null
                 )
             }
         }
@@ -430,7 +448,6 @@ class HomeViewModel(
     }
 
     fun observeLoyalty(): Observable<LoyaltyState?> {
-
         return loyaltyRetry.flatMap { force ->
 
             userProfile.observeAccount()
@@ -785,10 +802,24 @@ class HomeViewModel(
             .subscribe({
                 homeGalleries.setGalleries(it.homeGallery?.shops)
                 homePromoShopsViewModel.setHomeShops(it.promoGallery?.shops)
+                it.promoGallery?.shops?.let { homeShops ->
+                    if (homeShops.isNotEmpty()) {
+                        if (viewModelItems.none { homeItem -> homeItem is HomeShopsViewHolder }) {
+                            viewModelItems.add(0, homeShopsViewModel)
+                        }
+                        _homeShopState.value =
+                            HomeShopsState(homeShops, homeShops.firstOrNull()?.shopId)
+                    } else {
+                        viewModelItems.remove(homeShopsViewModel)
+                    }
+                } ?: kotlin.run {
+                    viewModelItems.remove(homeShopsViewModel)
+                }
             }, {
                 Timber.e(it.toString())
                 homeGalleries.setGalleries(null)
                 homePromoShopsViewModel.setHomeShops(null)
+                viewModelItems.remove(homeShopsViewModel)
             })
     }
 

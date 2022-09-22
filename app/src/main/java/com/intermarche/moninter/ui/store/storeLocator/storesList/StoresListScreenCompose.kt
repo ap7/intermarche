@@ -44,7 +44,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ui.designsystem.atoms.Chips
@@ -57,6 +56,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
+import com.intermarche.moninter.ui.designsystem.utils.ChipsState
 import com.intermarche.moninter.ui.designsystem.utils.isScrollingUp
 import com.intermarche.moninter.ui.shared.views.product.filter.FabMiddleScreenButton
 import com.intermarche.moninter.ui.store.storeLocator.StoresResultScreenCompose
@@ -477,7 +477,7 @@ fun FilterChips(
             onFilterSelected(
                 filter.copy(
                     state =
-                    if (it) Query.FilterState.SELECTED else Query.FilterState.ENABLED
+                    if (it) ChipsState.SELECTED else ChipsState.ENABLED
                 )
             )
         }

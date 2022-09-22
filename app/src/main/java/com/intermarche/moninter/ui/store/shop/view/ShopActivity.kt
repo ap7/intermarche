@@ -36,7 +36,7 @@ import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersComponent
-import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
+import com.intermarche.moninter.ui.shared.views.product.filter.showFilterFragment
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.shop.ShopViewModel
 import com.intermarche.moninter.ui.store.shop.ShopViewModelFactory
@@ -143,7 +143,11 @@ class ShopActivity :
         bindings.fabFilter.setContent {
             FABFiltersComponent(state = viewModel.filtersFabState) {
                 viewManager.currentFragment?.viewModel?.let {
-                    FiltersFragment.show(it.getFiltersViewModelFactory(), supportFragmentManager)
+                    showFilterFragment(
+                        filterUseCase = it,
+                        fragmentManager = supportFragmentManager,
+                        mode = it.modeFilter
+                    )
                 }
             }
         }

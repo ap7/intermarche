@@ -13,13 +13,15 @@ import androidx.fragment.app.viewModels
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.app.MonInterApplication
+import com.intermarche.moninter.di.DaggerComponentInjector
+import com.intermarche.moninter.domain.product.FiltrableProductListUseCase
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
-class FiltersFragment(
-    private val viewModelFactory: FiltersViewModelFactory
-) : DialogFragment() {
+class FiltersFragment : DialogFragment() {
 
     @Inject
     lateinit var tagManager: TagManager
@@ -27,17 +29,31 @@ class FiltersFragment(
     @Inject
     lateinit var tagContext: TagContext
 
+    @Inject
+    lateinit var viewModelFactory: FiltersViewModelFactory
+
+    @Suppress("TooGenericExceptionCaught")
     override fun onAttach(context: Context) {
         super.onAttach(context)
-        injector.appComponent().inject(this)
+        try {
+            injector.filterComponent().inject(this)
+        } catch (e: DaggerComponentInjector.UninitializedComponent) {
+            CrashlyticsExceptionReporter.reportNotFatalException(
+                e,
+                FiltersFragment::class.simpleName
+            )
+            dismiss()
+        } catch (e: Exception) {
+            CrashlyticsExceptionReporter.reportNotFatalException(
+                e,
+                FiltersFragment::class.simpleName
+            )
+            dismiss()
+        }
     }
 
     companion object {
         const val FRAGMENT_TAG = "filters"
-        fun show(viewModelFactory: FiltersViewModelFactory, fragmentManager: FragmentManager) {
-            val fragment = FiltersFragment(viewModelFactory)
-            fragment.show(fragmentManager, FRAGMENT_TAG)
-        }
     }
 
     private val viewModel by viewModels<FiltersViewModel> { viewModelFactory }
@@ -85,6 +101,7 @@ class FiltersFragment(
     }
 
     private fun onCloseFilterFragment() {
+        injector.releaseFilterComponent()
         (activity as? FiltersFragmentListener)?.onDismiss()
     }
 
@@ -96,4 +113,18 @@ class FiltersFragment(
 
 interface FiltersFragmentListener {
     fun onDismiss()
+}
+
+fun Context.showFilterFragment(
+    fragmentManager: FragmentManager,
+    filterUseCase: FiltrableProductListUseCase,
+    mode: Mode
+) {
+    (this.applicationContext as MonInterApplication).injector.initializeFilterComponent(
+        filterUseCase,
+        mode
+    )
+    FiltersFragment().apply {
+        show(fragmentManager, FiltersFragment.FRAGMENT_TAG)
+    }
 }

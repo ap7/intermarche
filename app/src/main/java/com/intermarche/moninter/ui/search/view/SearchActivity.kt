@@ -74,8 +74,8 @@ import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersComponent
-import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragmentListener
+import com.intermarche.moninter.ui.shared.views.product.filter.showFilterFragment
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
@@ -189,7 +189,11 @@ class SearchActivity :
         bindings.fabFilter.setContent {
             FABFiltersComponent(state = viewModel.filtersFabState) {
                 disposables.clear()
-                FiltersFragment.show(viewModel.getFiltersViewModelFactory(), supportFragmentManager)
+                showFilterFragment(
+                    fragmentManager = supportFragmentManager,
+                    filterUseCase = viewModel,
+                    mode = viewModel.modeFilter
+                )
             }
         }
 

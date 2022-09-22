@@ -205,6 +205,38 @@ class SearchViewModelTest {
     }
 
     @Test
+    fun should_rest_filter_when_new_search_query() {
+        searchViewModel.filters = listOf<Query.Filter>(QueryFixtures.filter11)
+        given(
+            productSearchRepository.getProductByQuery(
+                any(), any(), any()
+            )
+        ).will {
+            Single.create<ProductList> { emitter ->
+                emitter.onSuccess(
+                    ProductList(
+                        totalCount = 0,
+                        lastPageIndex = 1,
+                        totalPageCount = 1,
+                        products = listOf(),
+                        filters = listOf(QueryFixtures.filter12),
+                        containsAlcohol = false
+                    )
+                )
+            }
+        }
+
+        searchViewModel.setSearchQuery("query", emptyList())
+        val observer = searchViewModel.productListSubject.test()
+        observer.assertNotComplete()
+            .assertNoErrors()
+            .assertValueCount(1)
+            .assertValueAt(0) {
+                searchViewModel.filters == listOf(QueryFixtures.filter12) && searchViewModel.currentSort == Sort.DEFAULT
+            }
+    }
+
+    @Test
     fun should_compute_search_when_new_sort_order_is_set() {
         // Given
         val defaultList1 = listOf(mockedRandomProductFixedEan(1))
@@ -401,7 +433,10 @@ class SearchViewModelTest {
         val res = searchViewModel.toolbarShoppingCartSummary.first()
 
         // Then
-        assertEquals(com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.EmptyCart, res)
+        assertEquals(
+            com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.EmptyCart,
+            res
+        )
     }
 
     @Test

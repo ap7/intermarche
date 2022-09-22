@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.CartsStateUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
@@ -178,6 +179,11 @@ class SearchViewModel(
         query: String,
         filters: List<Query.Filter>
     ) {
+        if (query != currentSearchKeyWord) {
+            this.filters = emptyList()
+            this.currentSort = Sort.DEFAULT
+            this.userSelectedFilters.clear()
+        }
         queryParams.accept(
             QueryParamsSearch(
                 page = 1,

@@ -63,12 +63,12 @@ open class BaseViewModelProductList(
     tagContext: TagContext,
     private val storesManager: UserStoresManager,
     val luckyCartUseCase: LuckyCartUseCase,
-    private val modeFilter: Mode,
+    val modeFilter: Mode,
     open val localPreferences: LocalPreferences,
     private val tagManager: TagManager,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
-) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext,),
+) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext),
     FiltrableProductListUseCase {
     /**
      * Observe the product list for the given category. Resilient to subscribe/unsubscribe, will
@@ -324,9 +324,10 @@ open class BaseViewModelProductList(
         toggleFilter(filter)
     }
 
-    fun removeFlashSaleFromShoppingCart(productId: String) = viewModelScope.launch(backgroundDispatcher) {
-        quantityUpdateUseCase.removeItemFromCart(productId)
-    }
+    fun removeFlashSaleFromShoppingCart(productId: String) =
+        viewModelScope.launch(backgroundDispatcher) {
+            quantityUpdateUseCase.removeItemFromCart(productId)
+        }
 
     fun onFiltersFabExpanded(expanded: Boolean) {
         val currentState = filtersFabState.value ?: RefineFABState.NoRefine

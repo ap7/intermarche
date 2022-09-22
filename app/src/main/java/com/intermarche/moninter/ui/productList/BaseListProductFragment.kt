@@ -29,13 +29,15 @@ import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersComponent
-import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
+import com.intermarche.moninter.ui.shared.views.product.filter.Mode
+import com.intermarche.moninter.ui.shared.views.product.filter.showFilterFragment
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelFactory
 import com.intermarche.moninter.ui.utils.clickhandler.handleLuckyCartClick
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
@@ -98,9 +100,11 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
         view.findViewById<ComposeView>(R.id.fab_filter)?.setContent {
             FABFiltersComponent(state = viewModel.filtersFabState) {
                 disposables.clear()
-                FiltersFragment.show(
-                    viewModel.getFiltersViewModelFactory(),
-                    parentFragmentManager
+                injector.initializeFilterComponent(viewModel, Mode.CATEGORY)
+                requireActivity().showFilterFragment(
+                    filterUseCase = viewModel,
+                    fragmentManager = parentFragmentManager,
+                    mode = viewModel.modeFilter
                 )
             }
         }
@@ -133,13 +137,10 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
 
     private fun setupBanner() {
         disposables += viewModel.loadLuckyCartBanner(getIdLuckyCart())
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
+            .subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
             .subscribe({ banner ->
                 productListViewManager.setLuckyCartBanner(
-                    banner,
-                    luckyCartPosition,
-                    luckyCartRepeatAfter
+                    banner, luckyCartPosition, luckyCartRepeatAfter
                 )
             }, {
                 Timber.i(it)
@@ -156,11 +157,8 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
     }
 
     fun initDisposables() {
-        disposables += viewModel.productList
-            .distinctUntilChanged()
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe({ state ->
+        disposables += viewModel.productList.distinctUntilChanged().subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread()).subscribe({ state ->
                 when {
                     state.loading -> onLoading()
                     state.success -> {
@@ -171,8 +169,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
             }, {
                 Timber.e(it)
                 CrashlyticsExceptionReporter.reportNotFatalException(
-                    it,
-                    "${this::class.java.simpleName}.productList()"
+                    it, "${this::class.java.simpleName}.productList()"
                 )
             })
 
@@ -225,13 +222,9 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
     abstract fun sendAddToCart(product: Product)
     override fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {
         dialog = activity?.addToShoppingCart(
-            model.product,
-            tagManager = tagManager,
-            action = { quantity ->
+            model.product, tagManager = tagManager, action = { quantity ->
                 viewModel.updateItemQuantity(
-                    model.product,
-                    quantity,
-                    offerId = model.product.marketPlace?.offerId
+                    model.product, quantity, offerId = model.product.marketPlace?.offerId
                 )
             },
             isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
@@ -260,9 +253,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
         activity?.let {
             goTo(
                 RecommendationActivity.createIntent(
-                    it,
-                    product,
-                    screenName = recommendationScreenTag
+                    it, product, screenName = recommendationScreenTag
                 )
             )
         }

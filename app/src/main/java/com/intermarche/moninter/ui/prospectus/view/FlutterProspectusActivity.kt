@@ -53,7 +53,8 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.shared.views.benefit.toFlutter
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
-import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragment
+import com.intermarche.moninter.ui.shared.views.product.filter.Mode
+import com.intermarche.moninter.ui.shared.views.product.filter.showFilterFragment
 import com.intermarche.moninter.utils.cacheFlutterEngine
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.getFlutterEngine
@@ -240,9 +241,10 @@ class FlutterProspectusActivity :
                         onBackPressed()
                     }
                     CLICK_FILTER_METHOD -> {
-                        FiltersFragment.show(
-                            viewModel.getFiltersViewModelFactory(),
-                            supportFragmentManager
+                        showFilterFragment(
+                            filterUseCase = viewModel.prospectusProductsUseCase,
+                            fragmentManager = supportFragmentManager,
+                            mode = Mode.PROSPECTUS
                         )
                     }
                 }

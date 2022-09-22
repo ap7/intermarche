@@ -49,6 +49,7 @@ class AccountAddressesViewModel(
     val addressItems = ObservableArrayList<AutobindedViewModel>()
     val isLoading = ObservableBoolean(false)
     var hasNoAddress = ObservableBoolean(false)
+    var hasNoDeliveryAddress = false
 
     fun refresh() = fetchData()
 
@@ -118,6 +119,7 @@ class AccountAddressesViewModel(
 
     private fun List<UserAddress>.toSuccessViewModels(): List<AutobindedViewModel> =
         if (isEmpty()) {
+            hasNoDeliveryAddress = true
             listOf(
                 EmptyStateViewModel(
                     titleRes = string.account_addresses_no_delivery_address_title,
@@ -126,6 +128,7 @@ class AccountAddressesViewModel(
                 )
             )
         } else {
+            hasNoDeliveryAddress = false
             map { ShippingUserAddressViewModel(it, ::onEditShippingAddress) }
         }
 

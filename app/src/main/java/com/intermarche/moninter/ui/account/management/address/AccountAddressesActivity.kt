@@ -111,7 +111,10 @@ class AccountAddressesActivity :
 
         override fun onNewShippingAddress() {
             goTo(
-                EditShippingAddressActivity.createIntent(this@AccountAddressesActivity),
+                EditShippingAddressActivity.createIntent(
+                    this@AccountAddressesActivity,
+                    isMainAddress = viewModel.hasNoDeliveryAddress
+                ),
                 EDIT_ADDRESS_REQUEST_CODE
             )
         }

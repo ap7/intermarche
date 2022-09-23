@@ -46,21 +46,28 @@ fun CellProduct(
         )
     }
     overflowActions.addAll(listActionsOverflow)
-
-    CellProduct(
-        state = cellModel.product.toCellProductUiState(
-            cartRendering = cartRendering,
-            quantityLabel = cellModel.quantityLabel,
-            quantity = cellModel.quantity,
-            shoppingListAllowed = shoppingListAllowed,
-            strikeThroughPrice = cellModel.priceOrigin?.toString(),
-            price = cellModel.price.toString(),
-            customOffer = customOffer,
-
-        ),
-        listener = { action, _ -> listener(action, cellModel) },
-        listActionsOverflow = overflowActions
+    val state = cellModel.product.toCellProductUiState(
+        cartRendering = cartRendering,
+        quantityLabel = cellModel.quantityLabel,
+        quantity = cellModel.quantity,
+        shoppingListAllowed = shoppingListAllowed,
+        strikeThroughPrice = cellModel.priceOrigin?.toString(),
+        price = cellModel.price.toString(),
+        customOffer = customOffer
     )
+    if (cartRendering == CellProductCartRendering.SLIDER) {
+        CellProductSlider(
+            state,
+            { action, _ -> listener(action, cellModel) },
+            overflowActions
+        )
+    } else {
+        CellProduct(
+            state = state,
+            listener = { action, _ -> listener(action, cellModel) },
+            listActionsOverflow = overflowActions
+        )
+    }
 }
 
 @Composable

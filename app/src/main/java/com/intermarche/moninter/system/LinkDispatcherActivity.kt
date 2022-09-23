@@ -1,6 +1,8 @@
 package com.intermarche.moninter.system
 
 import android.os.Bundle
+import androidx.compose.foundation.background
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
@@ -52,7 +54,7 @@ class LinkDispatcherActivity :
                         show()
                         setContent {
                             MonInterTheme {
-                                Loader(colorBackground = ItmColors.white)
+                                Loader(modifier = Modifier.background(ItmColors.white))
                             }
                         }
                     }

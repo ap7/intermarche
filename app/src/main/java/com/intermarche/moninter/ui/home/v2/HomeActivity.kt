@@ -218,7 +218,7 @@ class HomeActivity :
                 goTo(
                     ProductDetailsActivity.createIntent(
                         this@HomeActivity,
-                        it.cellModel.product,
+                        it,
                         FROM_FLAGSHIP
                     )
                 )

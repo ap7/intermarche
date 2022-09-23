@@ -40,6 +40,7 @@ fun Quantity(
     model.apply {
         when (renderingMode) {
             CellProductCartRendering.SHELF,
+            CellProductCartRendering.SLIDER,
             CellProductCartRendering.SCAN_HISTORY ->
                 ShelfQuantity(model = model, listener = listener, modifier = modifier)
 

@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.designsystem.organisms
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,7 +19,6 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
@@ -44,15 +42,16 @@ fun EmptyStateFromModel(
     emptyStateModel: EmptyStateModel = EmptyStateModel(),
     modifier: Modifier = Modifier
 ) {
-    val title = if (emptyStateModel.errorThrowable != null)
+    val title = if (emptyStateModel.errorThrowable != null) {
         AnnotatedString(stringResource(emptyStateModel.errorThrowable.toCommonErrorStringRes()))
-    else
+    } else {
         toNullableAnnotatedString(
             emptyStateModel.titleString,
             emptyStateModel.titleRes,
             emptyStateModel.titleAnnotatedString,
             emptyStateModel.titleResData
         ) ?: AnnotatedString(stringResource(R.string.error_unexpected))
+    }
 
     EmptyState(
         titleAnnotatedString = title,
@@ -98,7 +97,6 @@ fun EmptyState(
     secondaryAction: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
-
     EmptyStateView(
         title = toAnnotatedString(titleString, titleRes, titleAnnotatedString, titleResData),
         desc = toNullableAnnotatedString(descString, descRes, descAnnotatedString, descResData),
@@ -188,7 +186,7 @@ fun ErrorState(
     imageRef: Int = R.drawable.img_warning_connect,
     primaryActionLabelRef: Int = R.string.retry,
     onClickPrimaryAction: (() -> Unit),
-    throwable: Throwable? = null,
+    throwable: Throwable? = null
 ) {
     EmptyStateFromModel(
         EmptyStateModel(
@@ -219,14 +217,13 @@ fun HorizontalLoadingBar() {
 @Preview
 @Composable
 fun Loader(
-    modifier: Modifier = Modifier,
-    colorBackground: Color = ItmColors.shadeWhite75
+    modifier: Modifier = Modifier
 ) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .fillMaxSize()
-            .background(colorBackground)
+            .then(modifier)
     ) {
         CircularProgressIndicator()
     }

@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -19,6 +20,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.Card
 import androidx.compose.material.Icon
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
@@ -61,6 +63,22 @@ import com.intermarche.moninter.ui.product.formattedScore
 import com.intermarche.moninter.ui.product.getScoreColor
 
 @Composable
+fun CellProductSlider(
+    state: CellProductUiState,
+    listener: (CellProductActions, CellProductUiState) -> Unit,
+    listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf(),
+    modifier: Modifier = Modifier
+) {
+    Card(
+        elevation = 4.dp,
+        modifier = modifier.width(350.dp).height(200.dp),
+        shape = RoundedCornerShape(8.dp)
+    ) {
+        CellProduct(state, listener, listActionsOverflow)
+    }
+}
+
+@Composable
 fun CellProduct(
     state: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
@@ -70,13 +88,18 @@ fun CellProduct(
     Row(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         modifier = modifier
-            .background(ItmColors.white)
             .fillMaxWidth()
-            .wrapContentHeight()
+            .background(
+                ItmColors.white
+            )
+            .height(IntrinsicSize.Min)
             .clickable { listener.invoke(CellProductActions.PRODUCT, state) }
             .run {
                 if (state.scoreColor != null &&
-                    state.renderingMode != CellProductCartRendering.CART
+                    state.renderingMode !in listOf(
+                            CellProductCartRendering.CART,
+                            CellProductCartRendering.SLIDER
+                        )
                 ) {
                     this.leftRectBorder(4.dp, SolidColor(state.scoreColor))
                 } else this
@@ -123,7 +146,6 @@ fun ProductCellLeftColumn(
                     fontSize = 10.sp
                 )
             }
-
             if (francoScoreUrl != null && state.renderingMode != CellProductCartRendering.CART) {
                 LoadImage(
                     imageUrl = francoScoreUrl,
@@ -175,6 +197,7 @@ fun ProductCellRightColumn(
                     .padding(8.dp)
                     .weight(1f)
             )
+
             Pictos(
                 state = state,
                 modifier = Modifier.padding(top = 8.dp, end = 8.dp)
@@ -423,7 +446,7 @@ private fun BrandAndLabel(
 ) {
     val colorText = if (isAvailable) grey900 else grey400
     Column(
-        modifier = modifier
+        modifier = modifier.fillMaxWidth()
     ) {
         if (brand != null) {
             Text(
@@ -460,7 +483,10 @@ private fun Actions(
 ) {
     state.apply {
         when {
-            renderingMode == CellProductCartRendering.SHELF &&
+            renderingMode in listOf(
+                CellProductCartRendering.SHELF,
+                CellProductCartRendering.SLIDER
+            ) &&
                 !isMarketPlace &&
                 shoppingListAllowed &&
                 idProduit.isNotBlank() ->
@@ -557,7 +583,7 @@ private fun Pictos(
                     previewPlaceHolder = R.drawable.ic_qualification_placeholder,
                     modifier = Modifier
                         .width(32.dp)
-                        .height(24.dp)
+                        .height(PICTO_HEIGHT)
                 )
             }
         }
@@ -589,7 +615,7 @@ private fun PictoCollector(collector: Product.Collector, modifier: Modifier = Mo
             imageUrl = collector.collectorIcon,
             modifier = Modifier
                 .width(32.dp)
-                .height(24.dp)
+                .height(PICTO_HEIGHT)
         )
 
         Text(
@@ -640,7 +666,8 @@ enum class CellProductCartRendering {
     ALTERNATIVES_HISTORY,
     HISTORY,
     CUMBERSOME,
-    SCAN_HISTORY
+    SCAN_HISTORY,
+    SLIDER
 }
 
 enum class CellProductActions {
@@ -652,3 +679,5 @@ enum class CellProductActions {
     DELETE,
     COMMENT
 }
+
+val PICTO_HEIGHT = 24.dp

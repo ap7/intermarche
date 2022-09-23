@@ -149,7 +149,6 @@ import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCas
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.GetGalleryInteractor
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
-import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.storeLocator.GeoLocationUsesCase
@@ -330,14 +329,6 @@ class DomainModule {
         onlinePreferences: OnlinePreferences
     ): UpdateOptInsUseCase {
         return UpdateOptInsUseCase(accountService, newsletterService, onlinePreferences)
-    }
-
-    @Provides
-    fun provideGetHomeShopsUseCase(
-        shopRepository: ShopRepository,
-        storesManager: UserStoresManager
-    ): GetHomeShopsUseCase {
-        return GetHomeShopsUseCase(shopRepository, storesManager)
     }
 
     @Provides

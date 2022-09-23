@@ -20,6 +20,7 @@ import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_HOME
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
+import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
@@ -48,6 +49,8 @@ import com.intermarche.moninter.domain.order.OrderPlaced.Status.DELIVERED
 import com.intermarche.moninter.domain.order.OrderPlaced.Status.DENIED
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.getIdProduct
+import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.remoteActions.RemoteActionUseCase
 import com.intermarche.moninter.domain.remoteActions.RemoteActions
@@ -96,6 +99,7 @@ import com.intermarche.moninter.ui.home.view.HomeGasPricesViewModel
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsViewModel
 import com.intermarche.moninter.ui.home.view.HomeTgTgViewModel
+import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.SearchType
 import com.intermarche.moninter.ui.shared.logic.observeSearchType
@@ -103,8 +107,10 @@ import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.QUADRIPTIQUE_HOME_POSITION
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
+import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.safeGet
 import io.reactivex.Completable
@@ -118,7 +124,10 @@ import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
 import java.util.Calendar
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -128,6 +137,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.asFlow
+import kotlinx.coroutines.withContext
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
@@ -164,11 +174,15 @@ class HomeViewModel(
     val productSearchRepository: ProductSearchRepository,
     val tagManager: TagManager,
     val retailMediaUseCase: RetailMediaUseCase,
-    quantityUpdateUseCase: QuantityUpdateUseCase
+    quantityUpdateUseCase: QuantityUpdateUseCase,
+    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext),
     DefaultLifecycleObserver,
     ProductRegularListener,
     QuadriptiqueListener {
+    companion object {
+        const val SIZE_OF_PRODUCT_SHOP_SLIDER = 5
+    }
 
     val viewModelItems: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
     val disposables = CompositeDisposable()
@@ -181,7 +195,7 @@ class HomeViewModel(
     private val tgtgCompositeDisposable = CompositeDisposable()
     val onAddToShoppingCart: MutableLiveData<Triple<CellProductModel, Boolean, String?>> =
         MutableLiveData()
-    val onShowProductDetails: MutableLiveData<ProductItemViewModel> =
+    val onShowProductDetails: MutableLiveData<Product> =
         MutableLiveData()
     val onAddToShoppingList: MutableLiveData<Product> = MutableLiveData()
     val goToUrl: MutableLiveData<Pair<Uri, String?>> = MutableLiveData()
@@ -204,8 +218,10 @@ class HomeViewModel(
     val searchAvailable: ObservableBoolean = ObservableBoolean(false)
     val onProspectusItemTitleClicked: LiveEvent<Unit> = LiveEvent()
     private val _homeShopState: MutableStateFlow<HomeShopsState> =
-        MutableStateFlow(HomeShopsState(emptyList(), null))
+        MutableStateFlow(HomeShopsState(emptyList(), null, error = null))
     val homeShopList: StateFlow<HomeShopsState> = _homeShopState
+
+    private var fetchHomeShopProductListJob: Job? = null
 
     val vouchers by lazy {
         LoyaltyDownloadableVouchersViewModel(getUserVoucherInteractor)
@@ -219,13 +235,69 @@ class HomeViewModel(
         })
     }
 
-    private val homeShopsViewModel by lazy {
-        HomeShopsViewHolder(homeShopsState = homeShopList, onHomeShopSelected = { shopSelected ->
-            Timber.e("Shop Selected ${shopSelected.title}")
-            _homeShopState.update { state ->
-                state.copy(selectedHomeShopId = shopSelected.shopId)
+    private val homeShopsViewHolder by lazy {
+        disposables += Observable.combineLatest(
+            shoppingCart.observeItems(CartType.ALL).distinctUntilChanged(),
+            onlinePreferences.observeAccount().map { it.isPresent }.distinctUntilChanged()
+        ) { items, isUserConnect ->
+            Pair(items, isUserConnect)
+        }.subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({
+                _homeShopState.update { state ->
+                    state.copy(
+                        productList = state.productList.map {
+                            val shoppingCartItem =
+                                shoppingCart[it.product.getIdProduct()]
+                            it.product.toCellModel(
+                                item = shoppingCartItem,
+                                locale = countryLocale,
+                                resources = androidResources
+                            )
+                        },
+                        isAddToShoListAllowed = it.second
+                    )
+                }
+            }, {
+            })
+        HomeShopsViewHolder(
+            homeShopsState = homeShopList,
+            onHomeShopSelected = { shopSelected ->
+                Timber.e("Shop Selected ${shopSelected.title}")
+                _homeShopState.update { state ->
+                    state.copy(selectedHomeShopId = shopSelected.shopId)
+                }
+                fetchHomeShopProductList()
+            },
+            retryFetch = {
+                fetchHomeShopProductList()
+            },
+            listenerCellProduct = { action: CellProductActions, cell: CellProductModel ->
+                when (action) {
+                    CellProductActions.PRODUCT -> {
+                        onShowProductDetails.value = cell.product
+                    }
+                    CellProductActions.SHOPPING_LIST -> {
+                        onAddToFavouriteListClick(cell.product)
+                    }
+                    CellProductActions.ADD_CART -> {
+                        onShoppingCartClick(cell, null)
+                    }
+                    CellProductActions.ADD_CART_QUANTITY -> {
+                        onShoppingCartQuantityClick(cell, null)
+                    }
+                    CellProductActions.ALTERNATIVES -> {
+                        // Nothing to do
+                    }
+                    CellProductActions.DELETE -> {
+                        // Nothing to do
+                    }
+                    CellProductActions.COMMENT -> {
+                        // Nothing to do
+                    }
+                }
             }
-        })
+        )
     }
 
     val homeGalleries by lazy {
@@ -805,22 +877,76 @@ class HomeViewModel(
                 it.promoGallery?.shops?.let { homeShops ->
                     if (homeShops.isNotEmpty()) {
                         if (viewModelItems.none { homeItem -> homeItem is HomeShopsViewHolder }) {
-                            viewModelItems.add(0, homeShopsViewModel)
+                            viewModelItems.add(0, homeShopsViewHolder)
                         }
                         _homeShopState.value =
-                            HomeShopsState(homeShops, homeShops.firstOrNull()?.shopId)
+                            HomeShopsState(
+                                homeShops,
+                                homeShops.firstOrNull()?.shopId,
+                                emptyList(),
+                                loading = true,
+                                error = null
+                            )
+                        fetchHomeShopProductList()
                     } else {
-                        viewModelItems.remove(homeShopsViewModel)
+                        viewModelItems.remove(homeShopsViewHolder)
                     }
                 } ?: kotlin.run {
-                    viewModelItems.remove(homeShopsViewModel)
+                    viewModelItems.remove(homeShopsViewHolder)
                 }
             }, {
                 Timber.e(it.toString())
                 homeGalleries.setGalleries(null)
                 homePromoShopsViewModel.setHomeShops(null)
-                viewModelItems.remove(homeShopsViewModel)
+                viewModelItems.remove(homeShopsViewHolder)
             })
+    }
+
+    private fun fetchHomeShopProductList() {
+        val shopId = _homeShopState.value.selectedHomeShopId ?: return
+        _homeShopState.update {
+            it.copy(loading = true, productList = emptyList(), error = null)
+        }
+        fetchHomeShopProductListJob?.cancel()
+        fetchHomeShopProductListJob = viewModelScope.launch {
+            withContext(backgroundDispatcher) {
+                val isAddToShoppingCartAllowed = onlinePreferences.getAccount() != null
+                getHomeGalleriesInteractor.getHomeShopByShopId(shopId)
+                    .onSuccess { shop ->
+                        withContext(Dispatchers.Main) {
+                            _homeShopState.update {
+                                it.copy(
+                                    productList = shop.defaultCategoryProducts
+                                        .filter { it.isAvailable }
+                                        .take(SIZE_OF_PRODUCT_SHOP_SLIDER)
+                                        .map { product ->
+                                            val shoppingCartItem =
+                                                shoppingCart[product.getIdProduct()]
+                                            product.toCellModel(
+                                                item = shoppingCartItem,
+                                                locale = countryLocale,
+                                                resources = androidResources
+                                            )
+                                        },
+                                    loading = false,
+                                    isAddToShoListAllowed = isAddToShoppingCartAllowed,
+                                    error = null
+                                )
+                            }
+                        }
+                    }.onFailure { throwable ->
+                        if (throwable !is CancellationException) {
+                            _homeShopState.update {
+                                it.copy(
+                                    loading = false,
+                                    productList = emptyList(),
+                                    error = throwable
+                                )
+                            }
+                        }
+                    }
+            }
+        }
     }
 
     fun onRemoteConfigSynced() {
@@ -867,7 +993,7 @@ class HomeViewModel(
         productItemViewModel: ProductItemViewModel,
         productCellLayout: ViewGroup
     ) {
-        onShowProductDetails.value = productItemViewModel
+        onShowProductDetails.value = productItemViewModel.cellModel.product
     }
 }
 

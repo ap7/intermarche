@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.checkout
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.account.management.UserAddressesJson.UserAddressJson
 import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.ShoppingCartJson.CartSellerJson
@@ -8,11 +9,13 @@ import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import org.threeten.bp.ZonedDateTime
 
+@Keep
 data class OnlineOrderResponseJson(
     @SerializedName("paymentType") val paymentType: String,
     @SerializedName("url") val url: String?
 )
 
+@Keep
 data class OfflineOrderResponseJson(
     @SerializedName("paymentType") val paymentType: String,
     @SerializedName("id") val id: String?,
@@ -21,9 +24,10 @@ data class OfflineOrderResponseJson(
     @SerializedName("valuations") val valuations: ValorizationJson?,
     @SerializedName("shippingAddress") val shippingAddress: UserAddressJson?,
     @SerializedName("billingAddress") val billingAddress: UserAddressJson?,
-    @SerializedName("orders") val orders: List<OrderJson>?,
+    @SerializedName("orders") val orders: List<OrderJson>?
 ) {
 
+    @Keep
     data class OrderJson(
         @SerializedName("id") val id: String?,
         @SerializedName("backOfficeOrderId") val backOfficeOrderId: String?,
@@ -53,9 +57,10 @@ data class OfflineOrderResponseJson(
         @SerializedName("deliveryCost") val deliveryCost: Double?,
         @SerializedName("volumeExtraCost") val volumeExtraCost: Double?,
         @SerializedName("housingExtraCost") val housingExtraCost: Double?,
-        @SerializedName("shippingAddress") val shippingAddress: UserAddressJson?,
+        @SerializedName("shippingAddress") val shippingAddress: UserAddressJson?
     )
 
+    @Keep
     enum class OrderStatusJson {
         @SerializedName("INITIALIZED")
         INITIALIZED,
@@ -99,6 +104,7 @@ data class OfflineOrderResponseJson(
 }
 
 // OrderValidationJson is similar to a OrderResponseJson in offline payment situation.
+@Keep
 data class OrderValidationJson(
     @SerializedName("id") val id: String?,
     @SerializedName("amount") val amount: Double?,

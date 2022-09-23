@@ -1,5 +1,8 @@
 package com.intermarche.moninter.domain.mkpSellerInfo
 
+import androidx.annotation.Keep
+
+@Keep
 data class MkpSellerInfo(
     val image: String?,
     val name: String,
@@ -11,11 +14,13 @@ data class MkpSellerInfo(
     val shippingMkpSellerInfoList: List<ShippingMkpSellerInfo> = emptyList()
 )
 
+@Keep
 data class ShippingMkpSellerInfo(
     val code: String,
     val label: String
 )
 
+@Keep
 data class MkpSellerEvaluation(
     val comment: String?,
     val name: String,
@@ -23,6 +28,7 @@ data class MkpSellerEvaluation(
     val rating: Double
 )
 
+@Keep
 data class MkpSellerEvaluationResult(
     val totalCount: Int,
     val pageCount: Int,

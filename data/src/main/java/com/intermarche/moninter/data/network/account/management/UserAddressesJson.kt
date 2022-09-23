@@ -1,10 +1,12 @@
 package com.intermarche.moninter.data.network.account.management
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 
 /**
  * List of user adresses.
  */
+@Keep
 class UserAddressesJson(
     @SerializedName("adressesFacturation") val billingAddresses: List<UserAddressJson>?,
     @SerializedName("adressesLivraison") val shippingAddresses: List<UserAddressJson>?
@@ -14,6 +16,7 @@ class UserAddressesJson(
      * A user address.
      */
     @Suppress("LongParameterList")
+    @Keep
     class UserAddressJson(
         @SerializedName("adresse1", alternate = ["address1"]) val address1: String?,
         @SerializedName("adresse2", alternate = ["address2"]) val address2: String?,
@@ -43,6 +46,7 @@ class UserAddressesJson(
         @SerializedName("ville", alternate = ["city"]) val cityName: String
     )
 
+    @Keep
     class ValidityJson(
         @SerializedName("serviceProvider") val serviceProvider: String?,
         @SerializedName("valid") val valid: Boolean,

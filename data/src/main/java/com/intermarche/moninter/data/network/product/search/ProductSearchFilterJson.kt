@@ -1,10 +1,12 @@
 package com.intermarche.moninter.data.network.product.search
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
+@Keep
 data class ProductSearchFilterJson(
     @SerializedName("id") val id: Int,
     @SerializedName("type") val type: Int,
@@ -13,6 +15,7 @@ data class ProductSearchFilterJson(
     @SerializedName("category") val category: FilterCategoryJson? = null,
 ) : Parcelable {
     @Parcelize
+    @Keep
     class FilterCategoryJson(
         @SerializedName("id") val categoryId: Int?,
         @SerializedName("libelle") val categoryName: String?

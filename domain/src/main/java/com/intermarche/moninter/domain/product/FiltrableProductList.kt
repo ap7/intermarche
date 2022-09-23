@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.product
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.utils.RequestState
 import io.reactivex.Completable
@@ -8,11 +9,13 @@ import io.reactivex.Observable
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
+@Keep
 data class ProductsFilters(
     val filters: List<Query.Filter>,
     val totalProductCount: Int
 ) : Parcelable
 
+@Keep
 enum class Sort(val value: Int, val criteria: Query.SortCriteria, val order: Query.SortOrder) {
     DEFAULT(0, Query.SortCriteria.RELEVANCE, Query.SortOrder.DESCENDING),
     PRICE_ASCENDING(1, Query.SortCriteria.PRICE, Query.SortOrder.ASCENDING),

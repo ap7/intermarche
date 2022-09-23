@@ -1,7 +1,9 @@
 package com.intermarche.moninter.domain.datalayer
 
+import androidx.annotation.Keep
 import org.threeten.bp.LocalDate
 
+@Keep
 data class DataLayer(
     val storeCity: String? = null,
     val storeEcommerceStatus: Int? = null,

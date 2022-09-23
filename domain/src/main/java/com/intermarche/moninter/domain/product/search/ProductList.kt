@@ -1,7 +1,9 @@
 package com.intermarche.moninter.domain.product.search
 
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.product.Product
 
+@Keep
 data class ProductList(
     val totalCount: Int,
     val lastPageIndex: Int,

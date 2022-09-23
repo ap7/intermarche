@@ -1,9 +1,11 @@
 package com.intermarche.moninter.domain.store
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
+@Keep
 data class StoreAutocomplete(
     val storeId: String,
     val modelLabel: String?,
@@ -12,6 +14,7 @@ data class StoreAutocomplete(
 ) : Parcelable {
 
     @Parcelize
+    @Keep
     data class AddressAutocomplete(
         val catchmentArea: String?,
         val address: String,

@@ -1,16 +1,19 @@
 package com.intermarche.moninter.domain.store
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import java.lang.Math.cos
 import java.lang.Math.toDegrees
 import java.lang.Math.toRadians
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
+@Keep
 data class LatLon(val latitude: Double, val longitude: Double) : Parcelable {
     override fun toString() = "$latitude,$longitude"
 }
 
+@Keep
 data class LatLonBounds(val southWest: LatLon, val northEast: LatLon) {
     companion object {
         const val EARTH_RADIUS = 6371000.0

@@ -22,7 +22,6 @@ class SaveUserDriveStoreInteractor(
         onComplete: (() -> Unit)? = null,
         ignorePrivatePdv: Boolean = false
     ): Completable {
-
         if (driveStore.isPrivate && !userProfile.hasAccessToStore(driveStore.id) &&
             !ignorePrivatePdv
         ) {
@@ -73,7 +72,7 @@ class SaveUserLoyaltyStoreInteractor(
  */
 @Suppress("TooGenericExceptionCaught", "SwallowedException")
 class StoreNextTimeSlotInteractor(
-    private val storeRepository: StoreRepository,
+    private val storeRepository: StoreRepository
 ) {
     suspend fun getNextTimeSlots(
         storeId: String?,
@@ -98,7 +97,9 @@ class StoresFromSearchOrFavoritesInteractor(private val storeRepository: StoreRe
         searchQuery: StoreRepository.Query?
     ): Single<List<Store>> {
         return when {
-            isStoreSearch && searchQuery == null -> Single.error(Throwable("searchQuery can't be null when searching"))
+            isStoreSearch && searchQuery == null -> Single.error(
+                Throwable("searchQuery can't be null when searching")
+            )
             isStoreSearch && searchQuery != null -> storeRepository.searchStores(searchQuery)
             else -> storeRepository.getStoresHistoryForUser()
         }

@@ -1,7 +1,9 @@
 package com.intermarche.moninter.data.network.store
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 
+@Keep
 data class StoreJson(
     @SerializedName("entityCode") val pos: String,
     @SerializedName("storeCode", alternate = ["codePdv"]) val storeCode: String,
@@ -16,6 +18,7 @@ data class StoreJson(
     @SerializedName("carrelage") val isPhysical: Boolean?
 ) {
 
+    @Keep
     data class AddressJson(
         @SerializedName("address") val address: String,
         @SerializedName("additionalAddress") val additionalAddress: String?,
@@ -26,18 +29,21 @@ data class StoreJson(
         @SerializedName("townLabel") val townLabel: String
     )
 
+    @Keep
     data class ServiceJson(
         @SerializedName("code") val serviceCode: String,
         @SerializedName("libelle") val serviceName: String,
         @SerializedName("url") val url: String?
     )
 
+    @Keep
     data class ContactJson(
         @SerializedName("idContactCode") val codeId: String,
         @SerializedName("contactCode") val code: String,
         @SerializedName("contactValue") val value: String
     )
 
+    @Keep
     data class GeoIdentityJson(
         @SerializedName("regionLabel") val region: String,
         @SerializedName("departmentCode") val departmentCode: String,
@@ -45,6 +51,7 @@ data class StoreJson(
         @SerializedName("countryCode") val countryCode: String
     )
 
+    @Keep
     data class ECommerceJson(
         @SerializedName("drive") val drive: Boolean,
         @SerializedName("typeLivraisonOuvert") val deliveryModes: List<String>,
@@ -54,17 +61,20 @@ data class StoreJson(
         @SerializedName("configuration") val configurationStoreJson: ConfigurationStoreJson? = null
     )
 
+    @Keep
     data class CalendarJson(
         @SerializedName("openingHours") val openings: List<OpeningJson>?,
         @SerializedName("exceptionDates") val exceptionalDates: List<ExceptionalDateJson>?
     )
 
+    @Keep
     data class OpeningJson(
         @SerializedName("days") val daysRepresentation: String,
         @SerializedName("startHours") val startHour: String?,
         @SerializedName("endHours") val endHour: String?
     )
 
+    @Keep
     data class StoreNewsJson(
         @SerializedName("beginDate") val beginDate: String?,
         @SerializedName("endDate") var endDate: String?,
@@ -74,10 +84,12 @@ data class StoreJson(
         @SerializedName("weighting") val weighting: Int?
     )
 
+    @Keep
     data class ConfigurationStoreJson(
         @SerializedName("newsMessages") val storeNewsJsons: List<StoreNewsJson> = emptyList()
     )
 
+    @Keep
     data class ExceptionalDateJson(
         @SerializedName("endDate") val endDateISO8601: String?,
         @SerializedName("endHours") val endHour: String?,

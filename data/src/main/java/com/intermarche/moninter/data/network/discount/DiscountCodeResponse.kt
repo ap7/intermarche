@@ -1,8 +1,10 @@
 package com.intermarche.moninter.data.network.discount
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import org.threeten.bp.ZonedDateTime
 
+@Keep
 data class DiscountCodeResponse(
     @SerializedName("id") val id: Int?,
     @SerializedName("code") val code: String,
@@ -17,6 +19,7 @@ data class DiscountCodeResponse(
     @SerializedName("type") val type: String
 ) {
 
+    @Keep
     data class TermsOfUseJson(
         @SerializedName("montantMinimum") val minAmount: Double,
         @SerializedName("produits") val products: String?,
@@ -24,6 +27,7 @@ data class DiscountCodeResponse(
     )
 }
 
+@Keep
 data class InvalidDiscountCodeJson(
     @SerializedName("Code") val code: String,
     @SerializedName("Message") val message: String

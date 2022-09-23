@@ -13,7 +13,9 @@ class NotificationRepositoryImpl(val fetcher: BatchInboxFetcher, val context: Co
 
     private val notificationContent = mutableMapOf<String, BatchInboxNotificationContent>()
 
-    private fun getFetchedNotifications(withContent: List<BatchInboxNotificationContent>? = null): List<NotificationModel> {
+    private fun getFetchedNotifications(
+        withContent: List<BatchInboxNotificationContent>? = null
+    ): List<NotificationModel> {
         withContent?.let {
             notificationContent.putAll(withContent.map { Pair(it.notificationIdentifier, it) })
         }
@@ -30,7 +32,9 @@ class NotificationRepositoryImpl(val fetcher: BatchInboxFetcher, val context: Co
             value.date,
             value.pushPayload.deeplink,
             value.notificationIdentifier,
-            landingMessage = if (value.pushPayload.hasLandingMessage()) value.pushPayload.landingMessage else null
+            landingMessage = if (value.pushPayload.hasLandingMessage()) {
+                value.pushPayload.landingMessage
+            } else null
         )
     }
 

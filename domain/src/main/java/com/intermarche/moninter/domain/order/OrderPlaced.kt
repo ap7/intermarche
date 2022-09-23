@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.order
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.order.OrderPlaced.Status
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.Store.AccessMode
@@ -9,6 +10,7 @@ import kotlinx.parcelize.Parcelize
 import org.threeten.bp.ZonedDateTime
 
 @Parcelize
+@Keep
 data class OrderPlaced(
     val orderNumber: String,
     val storeName: String,
@@ -30,6 +32,7 @@ data class OrderPlaced(
 ) : Parcelable {
 
     @Parcelize
+    @Keep
     data class Item(
         val isProductReplacementOn: Boolean,
         val clientInstructions: String?,
@@ -47,6 +50,7 @@ data class OrderPlaced(
     ) : Parcelable
 
     @Parcelize
+    @Keep
     data class TimeSlot(val start: ZonedDateTime, val end: ZonedDateTime) : Parcelable {
         override fun equals(other: Any?): Boolean {
             if (this === other) return true
@@ -59,6 +63,7 @@ data class OrderPlaced(
     }
 
     @Parcelize
+    @Keep
     data class PaymentOption(val method: Method?, val type: Type) :
         Parcelable {
         enum class Type { TERMINAL, ONLINE, PICKUP, DELIVERY }
@@ -68,6 +73,7 @@ data class OrderPlaced(
     }
 
     @Parcelize
+    @Keep
     data class StoreInfo(
         val storeId: String,
         val address: String?,
@@ -78,6 +84,7 @@ data class OrderPlaced(
         val model: String
     ) : Parcelable
 
+    @Keep
     enum class Status {
         PENDING_VALIDATION,
         CONFIRMED,

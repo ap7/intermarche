@@ -14,7 +14,6 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImage
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType
 
 fun ShopAnimationsJson.toShopAnimationsList(): List<ShopAnimation> {
-
     return animations?.filter { it.type == CONTENT }?.map { it.toShopAnimation() } ?: emptyList()
 }
 
@@ -55,7 +54,9 @@ private fun ShopAnimationActionsJson.toActionEnum(): ShopAnimationActionType {
     return when (type) {
         ActionTypeJson.SHOP -> SHOP
         URL -> if (typeActionUrl == null) ShopAnimationActionType.URL else {
-            if (typeActionUrl == ActionTypeUrlJson.LANDING_PAGE) ShopAnimationActionType.URL else URL_JACKPOT
+            if (typeActionUrl == ActionTypeUrlJson.LANDING_PAGE) {
+                ShopAnimationActionType.URL
+            } else URL_JACKPOT
         }
     }
 }

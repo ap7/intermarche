@@ -1,14 +1,17 @@
 package com.intermarche.moninter.data.search
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.search.SuggestionConfig
 import com.intermarche.moninter.domain.search.SuggestionType
 
+@Keep
 data class SuggestionsRemoteConfig(
     @SerializedName("groups")
     val groups: List<Group>?
 )
 
+@Keep
 data class Group(
     @SerializedName("limit")
     val limit: Int?,

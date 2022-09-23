@@ -1,8 +1,10 @@
 package com.intermarche.moninter.domain.bilanconso
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import kotlinx.parcelize.Parcelize
 
+@Keep
 @Parcelize
 data class BilanConsoReports(
     val customScore: Boolean,
@@ -21,12 +23,14 @@ data class BilanConsoReports(
     }
 }
 
+@Keep
 @Parcelize
 data class BilanConsoReportType(
     val type: BilanConsoReports.ReportType,
     val reports: List<BilanConsoReportEntry>
 ) : Parcelable
 
+@Keep
 @Parcelize
 data class BilanConsoReportEntry(
     val id: String,
@@ -35,6 +39,7 @@ data class BilanConsoReportEntry(
     val products: List<BilanConsoReportProduct>
 ) : Parcelable
 
+@Keep
 @Parcelize
 data class BilanConsoReportProduct(
     val productId: String,

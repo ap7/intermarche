@@ -1,8 +1,10 @@
 package com.intermarche.moninter.domain.cart
 
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.BuildConfig
 import org.threeten.bp.ZonedDateTime
 
+@Keep
 data class CartEvent(
     val id: Long,
     val productId: String,
@@ -22,10 +24,12 @@ data class CartEvent(
     val lastQuantity: Int? = null
 )
 
+@Keep
 enum class CartEventType {
     QUANTITY, SUBSTITUTION, CART_SUBSTITUTION, COMMENT, QUANTITY_MKP
 }
 
+@Keep
 enum class CatalogType {
     PDV, MKP
 }

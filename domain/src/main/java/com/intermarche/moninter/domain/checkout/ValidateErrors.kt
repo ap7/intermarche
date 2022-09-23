@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.checkout
 
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.BusinessException
 import com.intermarche.moninter.domain.ServiceNotFoundException
@@ -7,6 +8,7 @@ import com.intermarche.moninter.domain.UnauthorizedException
 import com.intermarche.moninter.domain.UnavailableServiceException
 import java.lang.IllegalArgumentException
 
+@Keep
 enum class ValidationErrorCode {
     MISSING_REQUEST_PARAMETER,
     BAD_REQUEST,

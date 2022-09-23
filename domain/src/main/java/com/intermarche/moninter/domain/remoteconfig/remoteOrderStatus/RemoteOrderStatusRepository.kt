@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus
 
 import android.graphics.Color
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.order.ORDER_STATUS
 import com.intermarche.moninter.domain.order.OrderPlaced
@@ -15,12 +16,14 @@ interface RemoteOrderStatusRepository {
 }
 
 @Parcelize
+@Keep
 data class RemoteOrderStatusConfig(
     @SerializedName("mkp") val marketPlaceOrderStatus: List<RemoteOrderStatusItem>,
     @SerializedName("itm") val itmOrderStatus: List<RemoteOrderStatusItem>
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class RemoteOrderStatusItem(
     @SerializedName("status") val status: String,
     @SerializedName("label") val label: String,

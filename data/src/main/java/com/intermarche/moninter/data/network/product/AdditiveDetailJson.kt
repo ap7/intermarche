@@ -1,15 +1,18 @@
 package com.intermarche.moninter.data.network.product
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
+@Keep
 data class AdditiveDetailResponseJson(
     @SerializedName("results") val additives: List<AdditiveDetailJson>?
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class AdditiveDetailJson(
     @SerializedName("name") val name: AdditiveDetailNameJson?,
     @SerializedName("type") val type: AdditiveDetailTypeJson?,
@@ -18,6 +21,7 @@ data class AdditiveDetailJson(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class AdditiveDetailNameJson(
     @SerializedName("key") val key: String,
     @SerializedName("display") val display: String,
@@ -26,6 +30,7 @@ data class AdditiveDetailNameJson(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class AdditiveDetailTypeJson(
     @SerializedName("key") val key: String,
     @SerializedName("displayGroup") val displayGroup: String?,
@@ -35,12 +40,14 @@ data class AdditiveDetailTypeJson(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class AdditiveDetailLevelJson(
     @SerializedName("key") val key: String,
     @SerializedName("display") val display: String
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class AdditiveDetailSourceJson(
     @SerializedName("title") val title: String,
     @SerializedName("authors") val author: String?,

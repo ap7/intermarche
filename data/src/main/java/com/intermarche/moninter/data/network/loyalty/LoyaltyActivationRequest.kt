@@ -1,8 +1,10 @@
 package com.intermarche.moninter.data.network.loyalty
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.account.management.TosDataJson
 
+@Keep
 data class LoyaltyActivationRequest(
     @SerializedName("attachCard") val attachCard: Boolean,
     @SerializedName("activeCard") val activeCard: Boolean,
@@ -23,11 +25,13 @@ data class LoyaltyActivationRequest(
     @SerializedName("cgus") val cgus: List<TosDataJson>? = emptyList()
 ) {
 
+    @Keep
     class OptinJson(
         @SerializedName("nom") val name: String,
         @SerializedName("valeur") val value: Boolean
     )
 
+    @Keep
     data class TosDataJson(
         @SerializedName("codeCgu") val code: String?,
         @SerializedName("dateAcceptation") val dateAcceptation: String?,

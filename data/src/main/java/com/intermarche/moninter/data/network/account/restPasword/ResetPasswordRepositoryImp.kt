@@ -40,7 +40,9 @@ class ResetPasswordRepositoryImp(private val accountApi: AccountApi, private val
             .onErrorResumeNext { throwable ->
                 return@onErrorResumeNext Completable.error(
                     if (throwable is BadRequestException) {
-                        if (throwable.getErrorCode(gson) == TOKEN_NOT_VALID_CODE) TokenNewPasswordNotValidError() else throwable
+                        if (throwable.getErrorCode(gson) == TOKEN_NOT_VALID_CODE) {
+                            TokenNewPasswordNotValidError()
+                        } else throwable
                     } else {
                         UnexpectedException(throwable)
                     }

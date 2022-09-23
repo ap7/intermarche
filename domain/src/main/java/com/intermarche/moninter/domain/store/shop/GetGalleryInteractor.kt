@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.store.shop
 
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -21,6 +22,7 @@ class GetGalleryInteractor(
             }
     }
 
+    @Keep
     enum class GalleryType(val idName: String) {
         PROMOTIONS("PROMOTIONS"),
         HOME("HOME")

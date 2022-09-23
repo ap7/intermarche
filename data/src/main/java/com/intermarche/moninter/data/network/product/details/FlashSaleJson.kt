@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.product.details
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.product.details.FlashSale
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE
@@ -10,6 +11,7 @@ import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 
 @Parcelize
+@Keep
 data class FlashSaleJson(
     @SerializedName("heureDebut")
     val heureDebut: String?,

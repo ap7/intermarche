@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.product
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.AddToCartRules
 import com.intermarche.moninter.domain.product.Product.LotType.PICNIC
@@ -10,6 +11,7 @@ import kotlinx.parcelize.Parcelize
 
 // TODO : Normaliser l'appellation "Quantity"
 @Parcelize
+@Keep
 data class Product(
     val idProduit: String,
     val idProduitNtf: String? = null,
@@ -67,11 +69,13 @@ data class Product(
     standardProductScoreInnit = standardProductScoreInnit
 ) {
 
+    @Keep
     enum class LotType {
         PICNIC,
         VIRTUEL
     }
 
+    @Keep
     enum class ProductType {
         /**Product sold by piece*/
         PU,
@@ -90,12 +94,14 @@ data class Product(
     }
 
     @Parcelize
+    @Keep
     data class CountdownDiscount(
         val countdown: Int,
         val type: String
     ) : Parcelable
 
     @Parcelize
+    @Keep
     data class Pictogram(
         val id: Int,
         val idCategory: Int,
@@ -113,6 +119,7 @@ data class Product(
     }
 
     @Parcelize
+    @Keep
     data class Collector(
         val collectorLabel: String,
         val collectorIcon: String,
@@ -121,6 +128,7 @@ data class Product(
 }
 
 @Parcelize
+@Keep
 data class Mode(
     val isPriceFixed: Boolean? = true,
     val label: String?,
@@ -136,12 +144,14 @@ data class Mode(
 }
 
 @Parcelize
+@Keep
 data class Description(
     val subtitle: String,
     val text: String
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class Delivery(
     val label: String?,
     val shippingPrice: Double?,
@@ -151,6 +161,7 @@ data class Delivery(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class Seller(
     val id: String? = null,
     val name: String? = "",
@@ -159,12 +170,14 @@ data class Seller(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class Ratings(
     val rate: Float?,
     val reviewsCount: Int?
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class ProductMarketPlace(
     val delivery: Delivery?,
     var offerId: String?,
@@ -175,6 +188,7 @@ data class ProductMarketPlace(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class SimilarOffer(
     val bestOffer: Boolean,
     val itemId: String? = null,
@@ -194,12 +208,14 @@ data class SimilarOffer(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class State(
     val states: List<States>?,
     val value: String?
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class States(
     val description: List<Description>?,
     val title: String?
@@ -217,11 +233,14 @@ fun Product.getIdProduct(offerId: String? = null): String =
         getChosenOffer(it)?.itemId ?: ""
     } ?: itemId ?: ""
 
+@Keep
 const val ITM_SELLER_ID = "ITM"
+@Keep
 const val ITM_SELLER_NAME = "Intermarché"
 
 @Parcelize
+@Keep
 data class Tracking(
     val type: String,
-    val code: String,
+    val code: String
 ) : Parcelable

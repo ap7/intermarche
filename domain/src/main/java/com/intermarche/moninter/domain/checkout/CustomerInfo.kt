@@ -1,5 +1,8 @@
 package com.intermarche.moninter.domain.checkout
 
+import androidx.annotation.Keep
+
+@Keep
 data class CustomerInfo(
     val customerId: String,
     val storeId: String,

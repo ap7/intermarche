@@ -19,7 +19,6 @@ class NetworkProspectusRepository(
         storeId: String,
         forceLoad: Boolean
     ): Single<List<HomeProspectus>> {
-
         if (!forceLoad) {
             cacheHomeProspectus.get(storeId)?.let {
                 return Single.just(it.toList())

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.product
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.product.ProductJson.BenefitJson
 import com.intermarche.moninter.data.network.product.details.FlashSaleJson
@@ -11,6 +12,7 @@ import com.intermarche.moninter.domain.product.Seller
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
+@Keep
 data class ProductJson(
     @SerializedName("idProduit") val productId: String? = null,
     @SerializedName("identifier") val productIdNtf: String? = null,
@@ -67,12 +69,15 @@ data class ProductJson(
 ) : Parcelable {
 
     @Parcelize
+    @Keep
     data class ProductTypeJson(val code: String, val value: String) : Parcelable
 
     @Parcelize
+    @Keep
     data class UnitSalesPriceTypeJson(val code: String? = null, val value: String) : Parcelable
 
     @Parcelize
+    @Keep
     data class BenefitJson(
         @SerializedName("categorie", alternate = ["category"]) val category: String,
         @SerializedName("type") val type: String,
@@ -90,6 +95,7 @@ data class ProductJson(
     ) : Parcelable
 
     @Parcelize
+    @Keep
     data class PictogramJson(
         @SerializedName("idPicto") val idPicto: Int,
         @SerializedName("idCategorie") val idCategory: Int,
@@ -101,6 +107,7 @@ data class ProductJson(
 }
 
 @Parcelize
+@Keep
 data class ProductMarketPlaceJson(
     val delivery: Delivery?,
     val offerId: String?,
@@ -111,6 +118,7 @@ data class ProductMarketPlaceJson(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class SimilarOfferJson(
     val bestOffer: Boolean,
     val delivery: Delivery?,
@@ -129,12 +137,14 @@ data class SimilarOfferJson(
     @SerializedName("avantages") val benefits: List<BenefitJson>?
 ) : Parcelable
 
+@Keep
 enum class CatalogProduct(value: String) {
     MKP(value = "MKP"),
     PDV(value = "PDV")
 }
 
 @Parcelize
+@Keep
 data class TrackingJson(
     @SerializedName("code") val code: String?,
     @SerializedName("type") val type: String?

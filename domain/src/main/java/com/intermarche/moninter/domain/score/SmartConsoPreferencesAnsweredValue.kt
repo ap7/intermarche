@@ -1,9 +1,11 @@
 package com.intermarche.moninter.domain.score
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
+@Keep
 data class SmartConsoPreferencesAnsweredValue(
     val questionId: Int,
     var text: String? = null,

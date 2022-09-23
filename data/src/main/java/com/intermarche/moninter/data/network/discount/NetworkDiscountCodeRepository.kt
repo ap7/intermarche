@@ -40,7 +40,6 @@ class NetworkDiscountCodeRepository(private val discountCodeApi: DiscountCodeApi
      * Intercept 400, 404 service errors and map them to [com.intermarche.moninter.domain.discount.InvalidBenefitCodeException]
      */
     private fun handleInvalidDiscount(exception: Throwable): SingleSource<out BenefitCode> {
-
         val body: String = when (exception) {
             is ApiException -> exception.errorBody
             else -> throw exception

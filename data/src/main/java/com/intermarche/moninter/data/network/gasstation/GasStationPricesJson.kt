@@ -1,13 +1,16 @@
 package com.intermarche.moninter.data.network.gasstation
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.gasstation.GasPrice
 import java.util.Date
 
+@Keep
 data class GasStationPricesJson(
     @SerializedName("storeId") val storeId: String,
     @SerializedName("gasPrices") val gasPrices: List<GasPriceJson>
 ) {
+    @Keep
     data class GasPriceJson(
         @SerializedName("gasId") val gasId: Int,
         @SerializedName("gasName") val gasName: String,

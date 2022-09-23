@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.checkout
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.cart.CatalogType
@@ -12,8 +13,10 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
+@Keep
 data class SmsInfos(val optin: Boolean, val phoneNumber: String?) : Parcelable
 
+@Keep
 data class OrderResponse(
     val amount: Double?,
     val billingAddress: BillingAddress?,
@@ -25,6 +28,7 @@ data class OrderResponse(
     val paymentType: DeliveryMethod.PaymentOption.Type
 ) {
     @Parcelize
+    @Keep
     data class Order(
         val id: String?,
         val backOfficeOrderId: String?,
@@ -43,9 +47,10 @@ data class OrderResponse(
         val deliveryCost: Double?,
         val volumeExtraCost: Double?,
         val housingExtraCost: Double?,
-        val selectedPackage: Package?,
+        val selectedPackage: Package?
     ) : Parcelable
 
+    @Keep
     enum class OrderStatus {
         INITIALIZED,
         SENT_BO,

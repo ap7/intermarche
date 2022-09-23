@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.store
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import kotlinx.parcelize.Parcelize
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.LocalDate
@@ -8,6 +9,7 @@ import org.threeten.bp.LocalTime
 import org.threeten.bp.ZonedDateTime
 
 @Parcelize
+@Keep
 data class Store(
     val id: String,
     val storeCode: String?,
@@ -28,6 +30,7 @@ data class Store(
     val isSatellite: Boolean = false
 ) : Parcelable {
     @Parcelize
+    @Keep
     enum class AccessMode(val value: String) : Parcelable {
         DRIVE("DRIVE"),
         DRIVE24("CONSIGNE"),
@@ -36,6 +39,7 @@ data class Store(
     }
 
     @Parcelize
+    @Keep
     data class Address(
         val additionalAddress: String? = null,
         val address: String? = "",
@@ -52,6 +56,7 @@ data class Store(
     }
 
     @Parcelize
+    @Keep
     data class Contact(
         val tel: String?,
         val mail: String?,
@@ -60,22 +65,26 @@ data class Store(
     ) : Parcelable
 
     @Parcelize
+    @Keep
     data class Service(
         val serviceCode: String,
         val serviceName: String
     ) : Parcelable
 
     @Parcelize
+    @Keep
     data class ECommerceService(val accessMode: AccessMode, val nextSlot: String? = null) :
         Parcelable
 
     @Parcelize
+    @Keep
     data class OpeningDay(
         val dayOfWeek: DayOfWeek?,
         val slots: List<TimeSlot>
     ) : Parcelable
 
     @Parcelize
+    @Keep
     data class ExceptionalDate(
         val type: ExceptionalDateType?,
         val date: DateSlot?,
@@ -84,6 +93,7 @@ data class Store(
     ) : Parcelable {
 
         @Parcelize
+        @Keep
         enum class ExceptionalDateType(val value: String) : Parcelable {
             EXCEPTIONAL_OPENING("exceptional_opening"),
             EXCEPTIONAL_CLOSING("exceptional_closing");

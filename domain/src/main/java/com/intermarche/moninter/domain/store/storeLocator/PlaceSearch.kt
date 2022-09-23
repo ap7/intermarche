@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.store.storeLocator
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
 import io.reactivex.Maybe
@@ -11,6 +12,7 @@ import kotlinx.parcelize.Parcelize
 interface PlaceSearch {
 
     @Parcelize
+    @Keep
     enum class TypeFilter : Parcelable {
         ADDRESS,
         CITIES,
@@ -19,6 +21,7 @@ interface PlaceSearch {
         REGIONS
     }
 
+    @Keep
     data class AutocompletePrediction(
         val placeId: String,
         val fullText: CharSequence,
@@ -26,6 +29,7 @@ interface PlaceSearch {
         val secondaryText: CharSequence
     )
 
+    @Keep
     data class Address(
         val name: String,
         val shortName: String,

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.product.details
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
@@ -10,6 +11,7 @@ import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS
 import kotlinx.parcelize.Parcelize
 import org.threeten.bp.ZonedDateTime
 
+@Keep
 enum class SCORE_INNIT_TYPE(val typeTag: String) {
     STANDARD("0"), CUSTOM("1")
 }
@@ -28,6 +30,7 @@ open class BaseScoreInnitObject(
 }
 
 @Parcelize
+@Keep
 data class ProductDetails(
     val productInfo: ProductInfo?,
     val nutritionFacts: NutritionFacts?,
@@ -52,6 +55,7 @@ data class ProductDetails(
 ) : BaseScoreInnitObject(standardProductScoreInnit, customProductScoreInnit), Parcelable
 
 @Parcelize
+@Keep
 data class ProductNutriscore(
     val id: String?,
     val label: String?,
@@ -59,6 +63,7 @@ data class ProductNutriscore(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class ProductNutriscoreDetails(
     val referenceUnit: String,
     val percentage: Int,
@@ -66,6 +71,7 @@ data class ProductNutriscoreDetails(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class ProductInfo(
     val ingredients: String?,
     val packaging: String?,
@@ -77,6 +83,7 @@ data class ProductInfo(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class NutritionFacts(
     val energyKCal: Int?,
     val energyKJ: Int?,
@@ -91,6 +98,7 @@ data class NutritionFacts(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class ProductInformations(
     val label: String?,
     val pictoUrl: String?,
@@ -98,6 +106,7 @@ data class ProductInformations(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class ProductInfoSection(
     val id: String,
     val type: String,
@@ -110,6 +119,7 @@ data class ProductInfoSection(
 }
 
 @Parcelize
+@Keep
 data class ProductNutrition(
     val label: String?,
     val pictoUrl: String?,
@@ -117,6 +127,7 @@ data class ProductNutrition(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class ProductNutritionSection(
     val type: String,
     val label: String,
@@ -124,6 +135,7 @@ data class ProductNutritionSection(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class ProductNutritionSectionValue(
     val label: String,
     val value: String,
@@ -131,6 +143,7 @@ data class ProductNutritionSectionValue(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class ProductScoreInnit(
     val score: Float,
     val keyRating: String,
@@ -174,9 +187,11 @@ fun ProductScoreInnit.getEcoScoreSmallImage() = "smallEcoScore$ecoScore.png"
 fun ProductScoreInnit.getEcoScoreImage() = "ecoScore$ecoScore.png"
 
 @Parcelize
+@Keep
 data class ProductInnitQualification(val key: Int, val details: String?) : Parcelable
 
 @Parcelize
+@Keep
 data class Additive(val name: String, val rating: INNIT_ADDITIVE_RATING, val key: String = "") :
     Parcelable
 
@@ -191,6 +206,7 @@ fun ProductInfo.isNull(): Boolean {
 }
 
 @Parcelize
+@Keep
 data class FlashSale(
     val startCalendar: ZonedDateTime?,
     val endCalendar: ZonedDateTime?,

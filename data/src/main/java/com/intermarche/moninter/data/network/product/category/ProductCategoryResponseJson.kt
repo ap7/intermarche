@@ -1,11 +1,14 @@
 package com.intermarche.moninter.data.network.product.category
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 
+@Keep
 data class ProductCategoryResponseJson(
     @SerializedName("categories") val categories: List<ProductCategoryJson>
 )
 
+@Keep
 data class ProductCategoryJson(
     @SerializedName("id_categorie") val categoryId: Int? = null,
     @SerializedName("libelle") val name: String? = null,
@@ -17,7 +20,10 @@ data class ProductCategoryJson(
     @SerializedName("shopId") val shopId: String? = null
 )
 
+@Keep
 data class ProductCategoryImageJson(val url: String?, val format: ProductCategoryImageFormat)
+
+@Keep
 enum class ProductCategoryImageFormat {
     @SerializedName("Standard")
     STANDARD,

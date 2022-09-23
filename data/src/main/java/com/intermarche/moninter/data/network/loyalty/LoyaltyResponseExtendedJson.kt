@@ -1,8 +1,12 @@
 package com.intermarche.moninter.data.network.loyalty
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 
-sealed class LoyaltyResponse()
+@Keep
+sealed class LoyaltyResponse
+
+@Keep
 data class LoyaltyResponseExtendedJson(
     @SerializedName(value = "num", alternate = ["numFid"]) val loyaltyNumber: String,
     @SerializedName("nbVisitesEnCours") val visitsInProgress: Int,
@@ -32,11 +36,8 @@ data class LoyaltyResponseExtendedJson(
     @SerializedName("statut") val cardStatus: String?,
     @SerializedName("operationsBalances") val operationsBalances: List<OperationBalance>?
 ) : LoyaltyResponse() {
-    data class ErrorJsonLegacy(
-        @SerializedName("code") val code: Int,
-        @SerializedName("msg") val message: String
-    )
 
+    @Keep
     data class OperationBalance(
         @SerializedName("code") val code: String,
         @SerializedName("balance") val balance: Int,
@@ -44,15 +45,14 @@ data class LoyaltyResponseExtendedJson(
     )
 
     companion object {
-        // status enumeration
-        // case ls card
-        val STATUS_CARD_LS = "ENC"
 
         // case fid card or already activated ls card
+        @Keep
         val STATUS_CARD_OPERATIONAL = "OPE"
     }
 }
 
+@Keep
 data class LoyaltyResponseMinimumJson(
     @SerializedName(value = "num", alternate = ["numFid"]) val loyaltyNumber: String,
     @SerializedName("statut") val cardStatus: String?,

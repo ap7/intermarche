@@ -1,11 +1,13 @@
 package com.intermarche.moninter.domain.remoteconfig.onboardingtemplates
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import kotlinx.parcelize.Parcelize
 import org.threeten.bp.LocalDateTime
 
 @Parcelize
+@Keep
 data class OnboardingTemplates(
     val installTemplates: OnboardingPages,
     val updateTemplates: OnboardingPages
@@ -17,12 +19,14 @@ data class OnboardingTemplates(
     }
 
     @Parcelize
+    @Keep
     data class OnboardingPages(
         val templates: List<PageTemplate>,
         val targetVersion: String? = null
     ) : Parcelable
 
     @Parcelize
+    @Keep
     data class PageTemplate(
         val id: String,
         val title: String,
@@ -38,21 +42,25 @@ data class OnboardingTemplates(
     ) : Parcelable
 
     @Parcelize
+    @Keep
     data class PageButton(
         val label: String,
         val deeplink: String?
     ) : Parcelable
 
+    @Keep
     sealed class DisplayRule : Parcelable {
         abstract fun isFullFiled(): Boolean
     }
 
     @Parcelize
+    @Keep
     data class DisplayRuleDate(val startDate: LocalDateTime) : DisplayRule() {
         override fun isFullFiled() = LocalDateTime.now().isAfter(startDate)
     }
 
     @Parcelize
+    @Keep
     data class DisplayRuleFeatureFlipping(val ffKey: String) : DisplayRule() {
         override fun isFullFiled() = FeatureFlippingLocal.isFeatureActivated(ffKey)
     }

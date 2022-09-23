@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.order
 
+import androidx.annotation.Keep
 import com.intermarche.moninter.data.network.order.OrdersPlacedResponse.OrderPlacedJson
 import com.intermarche.moninter.data.network.order.OrdersPlacedResponse.OrderPlacedJson.TimeSlotJson
 import com.intermarche.moninter.data.network.product.toProduct
@@ -34,6 +35,7 @@ import org.threeten.bp.LocalTime
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
+@Keep
 private var timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
 fun OrdersPlacedResponse.toOrders(): List<OrderPlaced> = orders.map { it.toOrderPlaced() }
@@ -229,7 +231,6 @@ fun OrderPlacedSlotJson.toDomain() =
     OrderPlacedSlot(beginDate = beginDate.toZonedDateTime(), endDate = endDate.toZonedDateTime())
 
 fun Neo9OrderAddressJson.toDomain(label: String): UserAddress? {
-
     return UserAddress(
         id = 1,
         label = label,

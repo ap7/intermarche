@@ -1,12 +1,15 @@
 package com.intermarche.moninter.data.network.order
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import org.threeten.bp.ZonedDateTime
 
+@Keep
 data class OrdersPlacedResponse(@SerializedName("commandes") val orders: List<OrderPlacedJson>) {
 
+    @Keep
     data class OrderPlacedJson(
         @SerializedName("numeroCommande") val orderNumber: String,
         @SerializedName("nomMagasin") val storeName: String,
@@ -31,12 +34,14 @@ data class OrdersPlacedResponse(@SerializedName("commandes") val orders: List<Or
         @SerializedName("dateAnnulation") val cancellationDateTime: ZonedDateTime? = null
     ) {
 
+        @Keep
         data class TimeSlotJson(
             @SerializedName("date") val date: String?,
             @SerializedName("heureDebut") val start: String?,
             @SerializedName("heureFin") val end: String?
         )
 
+        @Keep
         data class StoreInfoJson(
             @SerializedName("identifiantPdv") val storeId: String,
             @SerializedName("adresse1") val address: String,
@@ -47,6 +52,7 @@ data class OrdersPlacedResponse(@SerializedName("commandes") val orders: List<Or
             @SerializedName("vocation") val model: String?
         )
 
+        @Keep
         data class ItemJson(
             @SerializedName("accepteSubstitution") val isProductReplacementOn: Boolean,
             @SerializedName("commentaireClient") val clientInstructions: String?,

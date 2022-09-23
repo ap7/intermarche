@@ -1,8 +1,10 @@
 package com.intermarche.moninter.data.network.account.management
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import org.threeten.bp.ZonedDateTime
 
+@Keep
 data class StoreCouponsJson(
     @SerializedName("pdv") val store: CouponStoreJson,
     @SerializedName("dateLimite") val expirationDate: ZonedDateTime,
@@ -10,6 +12,7 @@ data class StoreCouponsJson(
     @SerializedName("bonsAchat") val coupons: List<CouponJson>
 )
 
+@Keep
 data class CouponJson(
     @SerializedName("commentaireInterne") val internalComment: String,
     @SerializedName("dateCreation") val creationDate: ZonedDateTime,
@@ -25,6 +28,7 @@ data class CouponJson(
     @SerializedName("typeLivraison") val deliveryMode: String?
 )
 
+@Keep
 data class CouponStoreJson(
     @SerializedName("enseigne") val name: String,
     @SerializedName("idPdv") val id: String,

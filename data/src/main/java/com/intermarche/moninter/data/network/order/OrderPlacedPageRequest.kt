@@ -1,8 +1,10 @@
 package com.intermarche.moninter.data.network.order
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.cart.CatalogType
 
+@Keep
 data class OrderPlacedPageRequest(
     @SerializedName("catalogs") val catalogTypes: List<CatalogType>,
     @SerializedName("page") val page: Int,

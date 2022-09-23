@@ -1,17 +1,20 @@
 package com.intermarche.moninter.data.network.store.prospectus
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.AddToCartRulesJson
 import com.intermarche.moninter.data.network.product.ProductJson.BenefitJson
 import com.intermarche.moninter.data.network.product.ProductJson.ProductTypeJson
 import com.intermarche.moninter.data.network.product.ProductJson.UnitSalesPriceTypeJson
 
+@Keep
 data class ProspectusProductListResponseJson(
     @SerializedName("products") val products: List<ProspectusProductJson>,
     @SerializedName("marks", alternate = ["brands"]) val marks: List<String>,
     @SerializedName("universes") val universes: List<ProspectusUniverseJson>
 )
 
+@Keep
 data class ProspectusProductJson(
     @SerializedName("idProduit") val productId: Long? = null,
     @SerializedName("itemId") val itemId: Int? = null,
@@ -56,15 +59,18 @@ data class ProspectusProductJson(
     @SerializedName("unitPrice") val unitPrice: Double? = null
 )
 
+@Keep
 data class ProspectusUniverseJson(
     @SerializedName("id") val id: Int?,
     @SerializedName("name") val name: String?
 )
 
+@Keep
 data class ProspectusImageJson(
     @SerializedName("zoom") val zoom: String?,
     @SerializedName("middle") val middle: String?,
     @SerializedName("thumb") val thumb: String?
 )
 
+@Keep
 data class MetaDataProductJson(@SerializedName("technicalId") val technicalId: Long?)

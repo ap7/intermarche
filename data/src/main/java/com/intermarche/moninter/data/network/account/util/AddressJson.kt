@@ -1,8 +1,10 @@
 package com.intermarche.moninter.data.network.account.util
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.account.AddressAutoComplete
 
+@Keep
 data class AddressJson(
     @SerializedName("postalCode") val postalCode: String?,
     @SerializedName("city") val city: String?,
@@ -24,8 +26,9 @@ fun AddressJson.toAddressAutoComplete() = kotlin.runCatching {
         AddressAutoComplete(
             postalCode = postalCode!!,
             city = city!!,
-            streetNumber = if (streetNumber.isNullOrBlank() && streetNumberList?.size == 1)
-                streetNumberList.first() else streetNumber!!,
+            streetNumber = if (streetNumber.isNullOrBlank() && streetNumberList?.size == 1) {
+                streetNumberList.first()
+            } else streetNumber!!,
             streetName = streetName!!,
             country = country!!,
             streetId = streetId!!,

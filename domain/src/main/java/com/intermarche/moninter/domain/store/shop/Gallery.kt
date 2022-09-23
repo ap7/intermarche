@@ -1,5 +1,8 @@
 package com.intermarche.moninter.domain.store.shop
 
+import androidx.annotation.Keep
+
+@Keep
 data class Gallery(
     val id: String,
     val title: String,
@@ -8,6 +11,7 @@ data class Gallery(
     val shops: List<HomeShop>
 )
 
+@Keep
 data class HomeGalleries(
     val promoGallery: Gallery?,
     val homeGallery: Gallery?

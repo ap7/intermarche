@@ -1,9 +1,11 @@
 package com.intermarche.moninter.domain.product
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
+@Keep
 data class AdditiveDetail(
     val name: AdditiveDetailName?,
     val type: AdditiveDetailType?,
@@ -12,6 +14,7 @@ data class AdditiveDetail(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class AdditiveDetailName(
     val key: String,
     val display: String,
@@ -20,6 +23,7 @@ data class AdditiveDetailName(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class AdditiveDetailType(
     val key: String,
     val displayGroup: String,
@@ -29,6 +33,7 @@ data class AdditiveDetailType(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class AdditiveDetailLevel(val key: String, val display: String) :
     Parcelable,
     Comparable<AdditiveDetailLevel> {
@@ -57,6 +62,7 @@ fun AdditiveDetailLevel.getLevelPriority(): Int {
 }
 
 @Parcelize
+@Keep
 data class AdditiveDetailSource(
     val title: String,
     val author: String,

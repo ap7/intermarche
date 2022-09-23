@@ -1,11 +1,14 @@
 package com.intermarche.moninter.domain.discount
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import kotlinx.parcelize.Parcelize
 import org.threeten.bp.ZonedDateTime
 
+@Keep
 sealed class BenefitCode : PaymentBenefit {
     @Parcelize
+    @Keep
     data class DiscountBenefit(
         override val code: String,
         override val startDate: ZonedDateTime?,
@@ -20,6 +23,7 @@ sealed class BenefitCode : PaymentBenefit {
     ) : BenefitCode()
 
     @Parcelize
+    @Keep
     data class GiftBenefit(
         override val code: String,
         override val startDate: ZonedDateTime?,

@@ -1,10 +1,12 @@
 package com.intermarche.moninter.domain.gasstation
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import java.util.Date
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
+@Keep
 data class GasPrice(
     val type: Type,
     val name: String,

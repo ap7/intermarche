@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.product
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.product.details.FlashSale
 import kotlin.math.min
 import kotlinx.parcelize.Parcelize
@@ -32,6 +33,7 @@ interface Discount : Benefit {
 
 // Avantage Carte
 @Parcelize
+@Keep
 data class LoyaltyCardBenefit(
     val type: BenefitType,
     val value: Double?,
@@ -48,6 +50,7 @@ data class LoyaltyCardBenefit(
 
 // EN CE MOMENT
 @Parcelize
+@Keep
 data class CurrentlyBenefit(
     private val maxAllowedCount: Int?,
     override val expirationDate: ZonedDateTime?,
@@ -61,6 +64,7 @@ data class CurrentlyBenefit(
 }
 
 @Parcelize
+@Keep
 data class GoodDealBenefit(
     private val maxAllowedCount: Int?,
     override val expirationDate: ZonedDateTime?,
@@ -75,6 +79,7 @@ data class GoodDealBenefit(
 
 // Réduction Immédiate
 @Parcelize
+@Keep
 data class ImmediateReduction(
     val type: BenefitType,
     val value: Double?,
@@ -96,6 +101,7 @@ data class ImmediateReduction(
 
 // Lot Virtuel Homogène
 @Parcelize
+@Keep
 data class BundleDiscount(
     val type: Type,
     val value: Double?,
@@ -119,7 +125,9 @@ data class BundleDiscount(
         )
     }
 
+    @Keep
     enum class Type { AMOUNT, PERCENTAGE, UNIT }
 }
 
+@Keep
 enum class BenefitType { AMOUNT, PERCENTAGE }

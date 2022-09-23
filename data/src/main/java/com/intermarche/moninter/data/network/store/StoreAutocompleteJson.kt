@@ -1,11 +1,14 @@
 package com.intermarche.moninter.data.network.store
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 
+@Keep
 data class StoreAutocompleteResponseJson(
     @SerializedName("storeInfoList") val storeInfoList: List<StoreAutocompleteJson>
 )
 
+@Keep
 data class StoreAutocompleteJson(
     @SerializedName("storeId") val storeId: String,
     @SerializedName("modelLabel") val modelLabel: String?,
@@ -13,6 +16,7 @@ data class StoreAutocompleteJson(
     @SerializedName("address") val address: AddressAutocompleteJson
 ) {
 
+    @Keep
     data class AddressAutocompleteJson(
         @SerializedName("catchmentArea") val catchmentArea: String?,
         @SerializedName("address") val address: String,

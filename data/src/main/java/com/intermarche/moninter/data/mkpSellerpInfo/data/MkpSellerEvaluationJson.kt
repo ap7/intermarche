@@ -1,15 +1,18 @@
 package com.intermarche.moninter.data.mkpSellerpInfo.data
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.mkpSellerInfo.MkpSellerEvaluation
 import com.intermarche.moninter.domain.mkpSellerInfo.MkpSellerEvaluationResult
 import com.intermarche.moninter.utils.DateFormatter
 
+@Keep
 data class MkpSellerEvaluationRootJson(
     @SerializedName("evaluations") val evaluationJson: List<MkpSellerEvaluationJson>? = emptyList(),
     @SerializedName("totalCount") val totalCount: Int = 0
 )
 
+@Keep
 data class MkpSellerEvaluationJson(
     @SerializedName("comment") val comment: String?,
     @SerializedName("grade") val rating: Double?,

@@ -21,7 +21,9 @@ class ShopAnimationsNetworkRepository(
         val homeShopAnimationsFromCache =
             if (forceLoad) null else homeShopAnimationCache.get(HOME_ANIMATIONS_CACHE_KEY)
 
-        return if (homeShopAnimationsFromCache != null) Single.just(homeShopAnimationsFromCache.toList())
+        return if (homeShopAnimationsFromCache != null) Single.just(
+            homeShopAnimationsFromCache.toList()
+        )
         else {
             shopApi.getHomeShopAnimations(idStore)
                 .map { it.toShopAnimationsList() }

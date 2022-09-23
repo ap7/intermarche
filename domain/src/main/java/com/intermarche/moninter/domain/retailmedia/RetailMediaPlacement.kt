@@ -1,10 +1,12 @@
 package com.intermarche.moninter.domain.retailmedia
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.product.Product
 
+@Keep
 sealed class RetailMediaAdFormat(
-    open val retailMediaAd: RetailMediaAd,
+    open val retailMediaAd: RetailMediaAd
 )
 
 abstract class SliderRetailMediaAdFormat(
@@ -13,21 +15,25 @@ abstract class SliderRetailMediaAdFormat(
 ) :
     RetailMediaAdFormat(retailMediaAd)
 
+@Keep
 data class DisplayFormat(
-    override val retailMediaAd: RetailMediaAd,
+    override val retailMediaAd: RetailMediaAd
 ) : RetailMediaAdFormat(retailMediaAd)
 
+@Keep
 data class DiptyqueV1(
     override val retailMediaAd: RetailMediaAd,
     val product: Product,
     val shouldShowShopRedirection: Boolean
 ) : RetailMediaAdFormat(retailMediaAd)
 
+@Keep
 data class DiptyqueV2(
     override val retailMediaAd: RetailMediaAd,
     override val products: List<Product>
 ) : SliderRetailMediaAdFormat(retailMediaAd, products)
 
+@Keep
 data class Quadriptique(
     override val retailMediaAd: RetailMediaAd,
     override val products: List<Product>,
@@ -35,6 +41,7 @@ data class Quadriptique(
     val shouldShowShopRedirection: Boolean
 ) : SliderRetailMediaAdFormat(retailMediaAd, products)
 
+@Keep
 data class RetailMediaAd(
     val brandImageUrl: String?,
     val bannerImageUrl: String?,
@@ -48,11 +55,13 @@ data class RetailMediaAd(
     val auctionId: String? = null
 )
 
+@Keep
 data class ProductRetailMedia(
     val productIds: List<String>,
-    val callToAction: CallToActionRetailMedia?,
+    val callToAction: CallToActionRetailMedia?
 )
 
+@Keep
 data class CallToActionRetailMedia(
     val backgroundColor: String?,
     val backgroundHoverColor: String?,
@@ -63,6 +72,7 @@ data class CallToActionRetailMedia(
     val shopId: String
 )
 
+@Keep
 enum class TemplateRetailMediaFormat(val trackingValue: String) {
     @SerializedName("NATIVE_ITM_DIPTYQUE", alternate = arrayOf("NATIVE_ITM_DIPTYQUE_WEB_APP"))
     DIPTIQUEV1("diptyque"),

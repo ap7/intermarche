@@ -1,9 +1,11 @@
 package com.intermarche.moninter.domain.stickers
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
+@Keep
 data class StickersOperation(
     val code: String,
     val shortName: String?,
@@ -24,5 +26,6 @@ data class StickersOperation(
     var balance: Int = 0
 ) : Parcelable {
 
+    @Keep
     enum class Status { EARN, END_OF_EARN, BURN_ONLY; }
 }

@@ -1,7 +1,9 @@
 package com.intermarche.moninter.data.network.product.search
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 
+@Keep
 data class ProductSearchRequestJson(
     @SerializedName("keyword") val keyword: String?,
     @SerializedName("category") val category: Int?,

@@ -1,11 +1,13 @@
 package com.intermarche.moninter.data.incidents
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.incidents.Incident
 import com.intermarche.moninter.domain.incidents.IncidentsFrequency
 import com.intermarche.moninter.domain.incidents.IncidentsType
 import com.intermarche.moninter.domain.incidents.StatusIncidents
 
+@Keep
 data class IncidentJson(
     @SerializedName("frequency") val frequency: String,
     @SerializedName("type") val type: String,

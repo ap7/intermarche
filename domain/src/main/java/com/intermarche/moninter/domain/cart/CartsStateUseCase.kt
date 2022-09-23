@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.cart
 
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatusUnknown
@@ -27,7 +28,11 @@ class CartsStateUseCase(
                 shoppingCartRepository.changes.asFlow().map {}.onStart { emit(Unit) }
                     .map { computeEcomCartsState() }
             } else flowOf(CartsState.UnavailableCart)
-        }.stateIn(scope = appScope, started = SharingStarted.Lazily, initialValue = CartsState.EmptyCart)
+        }.stateIn(
+            scope = appScope,
+            started = SharingStarted.Lazily,
+            initialValue = CartsState.EmptyCart
+        )
 
     private fun computeEcomCartsState(): CartsState {
         val itemsCount = shoppingCartRepository.getTotalItems()
@@ -52,7 +57,7 @@ class CartsStateUseCase(
 
     private fun computeNotSynchronizedBalance(
         currentItems: List<ShoppingCart.Item>,
-        syncedItems: List<SnapshotItem>,
+        syncedItems: List<SnapshotItem>
     ): Double {
         return currentItems.sumOf { item: ShoppingCart.Item ->
             val syncedItem = syncedItems.firstOrNull { it.itemId == item.product.itemId }
@@ -64,8 +69,14 @@ class CartsStateUseCase(
     }
 }
 
+@Keep
 sealed class CartsState {
+    @Keep
     object EmptyCart : CartsState()
+
+    @Keep
     object UnavailableCart : CartsState()
+
+    @Keep
     data class FilledCart(val balance: Double, val itemsCount: Int) : CartsState()
 }

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.store.delivery
 
+import androidx.annotation.Keep
 import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.data.network.shopAnimations.toShopAnimation
@@ -248,8 +249,13 @@ internal fun StoreDeliveryJson.ShoppingCartJson.toSynchronizedItems() =
     SynchronizedItems.FilledSynchronizedItems(
         lastSynchronizedDateTime = lastSynchronizedDate,
         items = products.map { it.toItem() },
-        totalLoyaltyCardBenefit = if (valorization?.totalLoyaltyCardBenefitStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalLoyaltyCardBenefit else null,
-        totalDiscount = if (valorization?.totalDiscountStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalDiscount else null,
+        totalLoyaltyCardBenefit = if (valorization?.totalLoyaltyCardBenefitStatus == VALORIZATION_STATUS_SUCCESS) {
+            valorization.totalLoyaltyCardBenefit
+        } else null,
+        totalDiscount =
+        if (
+            valorization?.totalDiscountStatus == VALORIZATION_STATUS_SUCCESS
+        ) valorization.totalDiscount else null,
         acceptsSubstitution = acceptsSubstitution ?: true,
         amount = detailPaniers?.pdvCartJson?.montantTotalPanier ?: totalPrice ?: 0.0,
         conflict = metaData?.invalid?.toCheckoutConflicts(),
@@ -265,10 +271,12 @@ internal fun StoreDeliveryJson.ShoppingCartJson.toSynchronizedItems() =
         isPresentAlcoholProduct = isPresentAlcoholProduct ?: false
     )
 
-private fun StoreDeliveryJson.ShoppingCartJson.ItemLotJson.toDomain(): SynchronizedItems.LotProductItem =
+private fun StoreDeliveryJson.ShoppingCartJson.ItemLotJson.toDomain():
+    SynchronizedItems.LotProductItem =
     SynchronizedItems.LotProductItem(quantity = quantity, productId = productId, lotType = typeLot)
 
-private fun StoreDeliveryJson.ShoppingCartJson.DetailsPaniersJson.toDomain(): SynchronizedItems.DetailsPaniers =
+private fun StoreDeliveryJson.ShoppingCartJson.DetailsPaniersJson.toDomain():
+    SynchronizedItems.DetailsPaniers =
     SynchronizedItems.DetailsPaniers(
         markertPlaceCart = markertPlaceCart?.toDomain(),
         pdvCar = pdvCartJson?.toDomain()
@@ -281,7 +289,8 @@ private fun StoreDeliveryJson.ShoppingCartJson.CartInfoJson.toDomain(): Synchron
         valorisation = valorisation?.toDomain()
     )
 
-private fun StoreDeliveryJson.ShoppingCartJson.CartValorizationJson.toDomain(): SynchronizedItems.CartValorization =
+private fun StoreDeliveryJson.ShoppingCartJson.CartValorizationJson.toDomain():
+    SynchronizedItems.CartValorization =
     SynchronizedItems.CartValorization(
         collectors = collectors?.map {
             it.toCollector()
@@ -315,12 +324,14 @@ private fun StoreDeliveryJson.ShoppingCartJson.CollectorJson.toCollector(): Shop
     )
 }
 
-internal fun StoreDeliveryJson.ShoppingCartJson.CheckoutConflictsJson.toCheckoutConflicts(): CheckoutConflicts =
+internal fun StoreDeliveryJson.ShoppingCartJson.CheckoutConflictsJson.toCheckoutConflicts():
+    CheckoutConflicts =
     CheckoutConflicts(
         invalidAdvantagesProducts = invalidAdvantagesProducts,
         unavailableProducts = unavailableProducts,
         noStockProducts = noStockProducts,
-        stockChanged = stockChanged,
+        stockChanged = stockChanged
     )
 
+@Keep
 const val VALORIZATION_STATUS_SUCCESS = "SUCCESS"

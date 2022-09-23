@@ -1,11 +1,14 @@
 package com.intermarche.moninter.data.network.shopAnimations
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 
+@Keep
 data class ShopAnimationsJson(
     @SerializedName("animations") val animations: List<ShopAnimationJson>?
 )
 
+@Keep
 data class ShopAnimationJson(
     @SerializedName("identifiant") val id: Int,
     @SerializedName("titre") val title: String?,
@@ -18,6 +21,7 @@ data class ShopAnimationJson(
     @SerializedName("animations") val childAnimations: List<ShopAnimationJson>?
 )
 
+@Keep
 data class ShopAnimationActionsJson(
     @SerializedName("type") val type: ActionTypeJson,
     @SerializedName("typeAction") val typeActionUrl: ActionTypeUrlJson?,
@@ -25,11 +29,13 @@ data class ShopAnimationActionsJson(
     @SerializedName("texte") val text: String?
 )
 
+@Keep
 data class ShopAnimationImageJson(
     @SerializedName("url") val url: String,
     @SerializedName("type") val type: ImageTypeJson
 )
 
+@Keep
 enum class ImageTypeJson {
     @SerializedName("BACKGROUND")
     BACKGROUND,
@@ -38,6 +44,7 @@ enum class ImageTypeJson {
     FOREGROUND
 }
 
+@Keep
 enum class ActionTypeJson {
     @SerializedName("BOUTIQUE")
     SHOP,
@@ -46,6 +53,7 @@ enum class ActionTypeJson {
     URL
 }
 
+@Keep
 enum class ActionTypeUrlJson {
     @SerializedName("LANDING_PAGE")
     LANDING_PAGE,
@@ -54,6 +62,7 @@ enum class ActionTypeUrlJson {
     JACKPOT_URL
 }
 
+@Keep
 enum class AnimationTypeJson {
     @SerializedName("ENVELOPPE")
     CONTAINER,

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.checkout
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems
@@ -19,6 +20,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
+@Keep
 data class CheckoutData(
     var deliveries: Deliveries,
     var shoppingCartSummary: ShoppingCartSummary,

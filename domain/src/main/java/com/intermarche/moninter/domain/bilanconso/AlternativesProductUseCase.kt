@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.bilanconso
 
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
@@ -54,6 +55,7 @@ class AlternativesProductUseCase(
     }
 }
 
+@Keep
 enum class AlternativesProductSource(val scope: RecommendationScope = RecommendationScope.PRODUCT) {
     INNIT
 }

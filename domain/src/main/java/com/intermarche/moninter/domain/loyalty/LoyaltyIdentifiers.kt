@@ -1,8 +1,10 @@
 package com.intermarche.moninter.domain.loyalty
 
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.account.Account
 import org.threeten.bp.LocalDate
 
+@Keep
 data class LoyaltyIdentifiers(
     var cardNumber: String,
     var firstName: String,

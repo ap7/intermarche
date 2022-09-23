@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.search
 
+import androidx.annotation.Keep
 import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Delete
@@ -15,6 +16,7 @@ import io.reactivex.Observable
 import io.reactivex.Single
 
 @Entity(tableName = "user_query")
+@Keep
 data class UserQuery(
     @PrimaryKey(autoGenerate = true) @ColumnInfo(name = "id") val id: Long = 0,
     val query: String,

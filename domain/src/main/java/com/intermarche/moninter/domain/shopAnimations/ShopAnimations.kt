@@ -1,9 +1,11 @@
 package com.intermarche.moninter.domain.shopAnimations
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
+@Keep
 data class ShopAnimation(
     val title: String,
     val text: String,
@@ -17,12 +19,14 @@ data class ShopAnimation(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class ShopAnimationAction(
     val text: String,
     val value: String,
     val type: ShopAnimationActionType
 ) : Parcelable
 
+@Keep
 enum class ShopAnimationActionType {
     SHOP,
     URL,
@@ -30,8 +34,10 @@ enum class ShopAnimationActionType {
 }
 
 @Parcelize
+@Keep
 data class ShopAnimationImage(val url: String, val type: ShopAnimationImageType) : Parcelable
 
+@Keep
 enum class ShopAnimationImageType {
     BACKGROUND,
     FOREGROUND

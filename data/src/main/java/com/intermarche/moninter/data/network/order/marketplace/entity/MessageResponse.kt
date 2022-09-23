@@ -1,11 +1,13 @@
 package com.intermarche.moninter.data.network.order.marketplace.entity
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.order.marketplace.Discussion
 import com.intermarche.moninter.domain.order.marketplace.Message
 import com.intermarche.moninter.domain.order.marketplace.Topic
 import com.intermarche.moninter.utils.parseInstantDate
 
+@Keep
 data class ThreadJson(
     @SerializedName("topic")
     val topic: TopicJson,
@@ -19,6 +21,7 @@ data class ThreadJson(
     val lastUpdateDate: String,
 )
 
+@Keep
 data class MessagesJson(
     @SerializedName("origin")
     val origin: Origin,
@@ -30,33 +33,39 @@ data class MessagesJson(
     val creationDate: String
 )
 
+@Keep
 data class Origin(
     @SerializedName("displayLabel")
     val displayLabel: String,
     @SerializedName("type")
     val type: Type
 ) {
+    @Keep
     enum class Type {
         SHOP, CUSTOMER
     }
 }
 
+@Keep
 data class TopicJson(
     @SerializedName("type")
     val type: Type = Type.FREE_TEXT,
     @SerializedName("value")
     val value: String
 ) {
+    @Keep
     enum class Type {
         FREE_TEXT, REASON_CODE
     }
 }
 
+@Keep
 data class MessageResponse(
     @SerializedName("threads")
     val threads: List<ThreadJson>?
 )
 
+@Keep
 data class SendMessageResponse(
     @SerializedName("threadId")
     val threadId: String

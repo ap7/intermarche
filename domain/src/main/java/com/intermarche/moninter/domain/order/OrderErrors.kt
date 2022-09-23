@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.order
 
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.ApiException
 import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.BusinessException
@@ -8,6 +9,7 @@ import com.intermarche.moninter.domain.UnauthorizedException
 import com.intermarche.moninter.domain.UnavailableServiceException
 import com.intermarche.moninter.domain.checkout.ErrorMapper.Companion.getErrorTextValues
 
+@Keep
 enum class OrderErrorCode {
     MISSING_REQUEST_PARAMETER,
     BAD_REQUEST,

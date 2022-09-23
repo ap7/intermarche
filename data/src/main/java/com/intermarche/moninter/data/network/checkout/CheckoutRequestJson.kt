@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.checkout
 
+import androidx.annotation.Keep
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.cart.ProductEntity
@@ -32,6 +33,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.domain.utils.buildGson
 import org.threeten.bp.ZonedDateTime
 
+@Keep
 data class CheckoutRequestJson(
     @SerializedName("synchronizeDateTime") val lastSynchronizedDate: ZonedDateTime?,
     @SerializedName("amount") val amount: Double?,
@@ -53,16 +55,19 @@ data class CheckoutRequestJson(
             )
     }
 
+    @Keep
     data class CartJson(
         @SerializedName("items") val products: List<ItemJson>,
         @SerializedName("catalog") val cartType: CartType,
         @SerializedName("amount") val amount: Double,
         @SerializedName("itemsNumber") val numberItems: Int,
         @SerializedName("seller") val seller: CartSellerJson,
-        @SerializedName("delivery") val delivery: RequestDeliveryJson? = null, // TODO 20211123 : deprecated ?
+        @SerializedName("delivery") val delivery:
+            RequestDeliveryJson? = null, // TODO 20211123 : deprecated ?
         @SerializedName("acceptSubstitution") val acceptSubstitution: Boolean? = null
     ) {
 
+        @Keep
         data class ItemJson(
             @SerializedName("id") val itemId: String?,
             @SerializedName("itemParentId") val itemParentId: String?,
@@ -73,11 +78,13 @@ data class CheckoutRequestJson(
             @SerializedName("comment") val comment: String?,
             @SerializedName("modificationDate") val modificationDate: ZonedDateTime?
         ) {
+            @Keep
             data class ItemInfoJson(
                 @SerializedName("avantages") val benefits: List<BenefitJson>?
             )
         }
 
+        @Keep
         data class ItmDeliveryJson(
             @SerializedName("acceptSubstitution") val acceptSubstitution: Boolean? = null,
             @SerializedName("catalog") val catalog: CatalogType?,
@@ -86,8 +93,10 @@ data class CheckoutRequestJson(
             // in case of Home delivery with lad disabled : send presta id
             @SerializedName("deliveryProviderId") val deliveryProviderId: String? = null,
             // Créneaux
-            @SerializedName("deliveryTimeSlotEndDateTime") val deliveryTimeSlotEndDateTime: ZonedDateTime? = null,
-            @SerializedName("deliveryTimeSlotStartDateTime") val deliveryTimeSlotStartDateTime: ZonedDateTime? = null,
+            @SerializedName("deliveryTimeSlotEndDateTime") val deliveryTimeSlotEndDateTime:
+                ZonedDateTime? = null,
+            @SerializedName("deliveryTimeSlotStartDateTime") val deliveryTimeSlotStartDateTime:
+                ZonedDateTime? = null,
             // type
             @SerializedName("deliveryType") val deliveryType: DeliveryType?,
             // delivery instructions
@@ -109,16 +118,19 @@ data class CheckoutRequestJson(
             @SerializedName("timeSlotBookingId") val timeSlotBookingId: String? = null,
             @SerializedName("timeSlotId") val timeSlotId: Int?,
             // delivery provider id
-            @SerializedName("homeDeliveryDetails") val homeDeliveryDetails: HomeDeliveryDetails? = null,
+            @SerializedName("homeDeliveryDetails") val homeDeliveryDetails:
+                HomeDeliveryDetails? = null,
             // Bond d'achat
             @SerializedName("userCreditNote") val userCreditNote: Boolean? = null
         ) : RequestDeliveryJson()
 
+        @Keep
         data class MkpDeliveryJson(
             @SerializedName("catalog") val catalog: CatalogType?,
             @SerializedName("packages") val packages: List<PackageJson>?
         ) : RequestDeliveryJson() {
             // package for each item
+            @Keep
             data class PackageJson(
                 // from response : delivery packages items id
                 @SerializedName("id") val id: String?,
@@ -133,14 +145,17 @@ data class CheckoutRequestJson(
         }
 
         // provider id and slot's private data.
+        @Keep
         data class HomeDeliveryDetails(
             @SerializedName("deliveryProviderId") val deliveryProviderId: String?,
             @SerializedName("deliveryProviderSlots") val deliveryProviderSlots: String?
         )
 
+        @Keep
         abstract class RequestDeliveryJson()
     }
 
+    @Keep
     data class CustomerInfoJson(
         @SerializedName("firstName") val firstName: String?,
         @SerializedName("lastName") val lastName: String?,
@@ -276,7 +291,9 @@ private fun createItmDeliveryModel(checkoutData: CheckoutData): ItmDeliveryJson?
         deliveryTimeSlotEndDateTime = checkoutData.getSlot()?.end,
         deliveryTimeSlotStartDateTime = checkoutData.getSlot()?.start,
         deliveryType = checkoutData.getMethod()?.deliveryType,
-        depositDelivery = if (checkoutData.isDeliveryInstructionsOn) checkoutData.deliveryInstructions else null,
+        depositDelivery = if (checkoutData.isDeliveryInstructionsOn) {
+            checkoutData.deliveryInstructions
+        } else null,
         discountCode = checkoutData.usedDiscount?.code,
         loyaltyAmountToApply = checkoutData.usedLoyalty,
         needBag = checkoutData.needBag ?: true,
@@ -296,9 +313,13 @@ private fun createItmDeliveryModel(checkoutData: CheckoutData): ItmDeliveryJson?
     )
 }
 
+@Keep
 data class SmsInfosJson(
     @SerializedName("optinSMS") val optin: Boolean,
-    @SerializedName("numeroTelephoneSms", alternate = ["mobilePhoneNumber"]) val phoneNumber: String?
+    @SerializedName(
+        "numeroTelephoneSms",
+        alternate = ["mobilePhoneNumber"]
+    ) val phoneNumber: String?
 )
 
 private fun CustomerInfo.toJson() = CustomerInfoJson(firstName, lastName, email, civility)

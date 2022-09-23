@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.offers
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.BundleDiscount
@@ -12,6 +13,7 @@ import org.threeten.bp.LocalDateTime
 const val FREE_PRODUCT_PERCENTAGE = 100.0
 
 @Parcelize
+@Keep
 data class CustomOfferResponse(
     val offersTotalNumber: Long,
     val currentPage: Long,
@@ -21,6 +23,7 @@ data class CustomOfferResponse(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class CustomOffer(
     val offerId: String,
     val name: String,
@@ -33,6 +36,7 @@ data class CustomOffer(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class CustomOfferDiscount(
     val type: CustomOfferType,
     val unit: CustomOfferUnit,
@@ -41,6 +45,7 @@ data class CustomOfferDiscount(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class CustomOfferProduct(
     val ean: String,
     val category: String?,
@@ -48,11 +53,13 @@ data class CustomOfferProduct(
     val department: String?
 ) : Parcelable
 
+@Keep
 enum class CustomOfferType {
     IMMEDIATE,
     LOYALTY
 }
 
+@Keep
 enum class CustomOfferUnit {
     PERCENT,
     CURRENCY

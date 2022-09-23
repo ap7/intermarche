@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.store.prospectus
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.AddToCartRules
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.Product
@@ -11,6 +12,7 @@ import com.intermarche.moninter.domain.product.search.Query
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
+@Keep
 data class ProspectusProduct(
     val id: Long,
     val ean13: String?,
@@ -101,19 +103,23 @@ fun ProspectusProduct.toProductDetails(): ProductDetails {
 }
 
 @Parcelize
+@Keep
 data class ProspectusFilters(val brands: List<String>, val universes: List<ProspectusUniverse>) :
     Parcelable
 
 @Parcelize
+@Keep
 data class ProspectusUniverse(val id: Int, val name: String) : Parcelable
 
 @Parcelize
+@Keep
 data class ProspectusProducts(
     val products: List<ProspectusProduct>,
     val filters: List<Query.Filter>
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class BenefitUiFlutter(
     val leftText: List<FlutterMultiFontColor>?,
     val rightText: List<FlutterMultiFontColor>,
@@ -121,9 +127,11 @@ data class BenefitUiFlutter(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class FlutterMultiFontColor(val text: String, val textColor: String, val textSize: Double) :
     Parcelable
 
+@Keep
 data class FlutterProspectusProductUpdateData(
     val products: List<ProspectusProduct>,
     val filterSelected: List<String>

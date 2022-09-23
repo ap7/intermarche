@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.home
 
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.home.KeyHomeItems.GALLERIES
 import com.intermarche.moninter.domain.home.KeyHomeItems.GAS_PRICES
 import com.intermarche.moninter.domain.home.KeyHomeItems.PROMO_SHOPS
@@ -24,6 +25,7 @@ object HomeCustomisation {
     val onChange: BehaviorSubject<Boolean> = BehaviorSubject.createDefault(true)
 }
 
+@Keep
 enum class KeyHomeItems {
     PROMO_SHOPS, GALLERIES, SHOPANIMATION, GAS_PRICES
 }

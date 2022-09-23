@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.retailmedia
 
 import android.os.Build
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.retailmedia.RetailMediaConst.CAT_1_KEY
 import com.intermarche.moninter.data.retailmedia.RetailMediaConst.CAT_2_KEY
@@ -21,11 +22,13 @@ object RetailMediaConst {
     const val SEARCH_KEY = "SEARCH"
 }
 
+@Keep
 data class XanderAdsRequestJson(
     @SerializedName("tags") val tags: List<XanderAdsTagJson>,
     @SerializedName("device") val device: XanderAdsDeviceRequestJson
 )
 
+@Keep
 data class XanderAdsDeviceRequestJson(
     @SerializedName("model") val deviceModel: String? = getDeviceModelName(),
     @SerializedName("make") val deviceBrand: String? = getDeviceBrandName(),
@@ -36,6 +39,7 @@ data class XanderAdsDeviceRequestJson(
     @SerializedName("devtime") val devTime: Long = System.currentTimeMillis()
 )
 
+@Keep
 data class DeviceIdContainer(@SerializedName("aaid") val deviceId: String)
 
 fun getDeviceBrandName(): String? {
@@ -46,11 +50,13 @@ fun getDeviceModelName(): String? {
     return Build.MODEL
 }
 
+@Keep
 data class XanderAdsTagJson(
     @SerializedName("id") val id: Int,
     @SerializedName("keywords") val keywords: List<KeywordJson>
 )
 
+@Keep
 data class KeywordJson(
     @SerializedName("key") val key: String,
     @SerializedName("value") val value: List<String>
@@ -120,16 +126,21 @@ fun RetailMediaRequest.prepareRequest(idfa: String?): XanderAdsRequestJson {
     )
 }
 
+@Keep
 data class XanderAdsResponse(@SerializedName("tags") val tags: List<XanderTagResponseJson>?)
 
+@Keep
 data class XanderTagResponseJson(
     @SerializedName("auction_id") val auctionId: String?,
     @SerializedName("ads") val ads: List<AdJson>?
 )
 
+@Keep
 data class AdJson(@SerializedName("rtb") val rtb: Rtb?) {
 
+    @Keep
     data class Rtb(@SerializedName("native") val native: NativeAd?) {
+        @Keep
         data class NativeAd(
             @SerializedName("title") val title: String?,
             @SerializedName("impression_trackers") val impressionTrackers: List<String>?,
@@ -140,21 +151,25 @@ data class AdJson(@SerializedName("rtb") val rtb: Rtb?) {
             @SerializedName("desc2") val nativeAdJsonPart2: String?
         ) {
 
+            @Keep
             data class ImageJson(@SerializedName("url") val url: String?)
         }
     }
 }
 
+@Keep
 data class ClickTrackersJson(
     @SerializedName("url") val mainLink: String?,
     @SerializedName("click_trackers") val clicktrakersLinks: List<String>? = emptyList()
 )
 
+@Keep
 data class RetailMediaPlacementJson(
     @SerializedName("template") val template: TemplateRetailMediaFormat?,
-    @SerializedName("content") val content: RetailMediaContentPlacementJson?,
+    @SerializedName("content") val content: RetailMediaContentPlacementJson?
 )
 
+@Keep
 data class RetailMediaContentPlacementJson(
     @SerializedName("borderColor") val borderColor: String?,
     @SerializedName("callToAction") val callToAction: CallToActionRetailMediaJson?,
@@ -162,12 +177,14 @@ data class RetailMediaContentPlacementJson(
     @SerializedName("title") val title: String? = null
 )
 
+@Keep
 data class ProductRetailMediaJson(
 
     @SerializedName("productIds") val productIds: List<String>?,
-    @SerializedName("callToAction") val callToAction: CallToActionRetailMediaJson?,
+    @SerializedName("callToAction") val callToAction: CallToActionRetailMediaJson?
 )
 
+@Keep
 data class CallToActionRetailMediaJson(
     @SerializedName("backgroundColor") val backgroundColor: String?,
     @SerializedName("backgroundHoverColor") val backgroundHoverColor: String?,
@@ -204,6 +221,7 @@ fun ProductRetailMediaJson.toDomain(): ProductRetailMedia? {
     }
 }
 
+@Keep
 data class RetailMediaPlacement(
     val template: TemplateRetailMediaFormat,
     val borderColor: String?,
@@ -216,7 +234,11 @@ data class RetailMediaPlacement(
 fun RetailMediaPlacementJson.mapToModel(): RetailMediaPlacement? {
     if (template == null || content == null) return null
     val productRetailMediaList = this.content.productsRetailMedia?.mapNotNull { it.toDomain() }
-    if (productRetailMediaList.isNullOrEmpty() && template == TemplateRetailMediaFormat.DIPTIQUEV1) return null
+    if (
+        productRetailMediaList.isNullOrEmpty() && template == TemplateRetailMediaFormat.DIPTIQUEV1
+    ) {
+        return null
+    }
     return RetailMediaPlacement(
         template = template,
         productsRetailMedia = productRetailMediaList ?: emptyList(),

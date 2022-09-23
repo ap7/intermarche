@@ -1,7 +1,9 @@
 package com.intermarche.moninter.domain.order.marketplace
 
+import androidx.annotation.Keep
 import org.threeten.bp.LocalDateTime
 
+@Keep
 data class Discussion(
     val topic: Topic,
     val messages: List<Message> = emptyList(),
@@ -10,6 +12,7 @@ data class Discussion(
     val lastUpdateDate: LocalDateTime,
 )
 
+@Keep
 data class Message(
     val origin: Origin,
     val id: String,
@@ -22,6 +25,7 @@ data class Message(
     }
 }
 
+@Keep
 data class Topic(
     val type: Type = Type.FREE_TEXT,
     val value: String

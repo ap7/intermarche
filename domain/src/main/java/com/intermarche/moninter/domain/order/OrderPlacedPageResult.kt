@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.order
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
@@ -8,6 +9,7 @@ import kotlinx.parcelize.Parcelize
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.ZonedDateTime
 
+@Keep
 data class OrderPlacedPageResult(
     val total: Int,
     val page: Int,
@@ -17,6 +19,7 @@ data class OrderPlacedPageResult(
 )
 
 @Parcelize
+@Keep
 data class ShippingDetails(
     val label: String,
     val price: Double,
@@ -30,14 +33,17 @@ data class ShippingDetails(
     val totalDeliveryTime: Int
 ) : Parcelable
 
+@Keep
 sealed class OrderPlacedV2(open val status: ORDER_STATUS)
 
+@Keep
 data class OrderPlacedV2MinimInfo(
     val id: String,
     override val status: ORDER_STATUS
 ) : OrderPlacedV2(status = status)
 
 @Parcelize
+@Keep
 data class OrderPlacedV2Created(
     val id: String,
     override val status: ORDER_STATUS,
@@ -52,6 +58,7 @@ data class OrderPlacedV2Created(
     val invoices: List<Invoice>
 ) : OrderPlacedV2(status = status), Parcelable {
     @Parcelize
+    @Keep
     data class Item(
         val id: String,
         val itemParentId: String,
@@ -65,6 +72,7 @@ data class OrderPlacedV2Created(
         val status: String
     ) : Parcelable
 
+    @Keep
     enum class Status {
         PENDING,
         VALIDATED,
@@ -92,6 +100,7 @@ data class OrderPlacedV2Created(
     }
 
     @Parcelize
+    @Keep
     data class Invoice(
         val id: String,
         val filename: String,
@@ -99,6 +108,7 @@ data class OrderPlacedV2Created(
     ) : Parcelable
 }
 
+@Keep
 data class OrderPlacedSlot(
     val beginDate: ZonedDateTime,
     val endDate: ZonedDateTime

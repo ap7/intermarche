@@ -1,7 +1,9 @@
 package com.intermarche.moninter.domain.order
 
 import android.graphics.Color
+import androidx.annotation.Keep
 
+@Keep
 enum class ORDER_STATUS(
     val isPending: Boolean?,
     val color: Int,

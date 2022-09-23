@@ -1,22 +1,27 @@
 package com.intermarche.moninter.data.network.remoteconfig.remoteonboardings
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.OnboardingTemplates
 import org.threeten.bp.LocalDateTime
 
+@Keep
 data class OnboardingTemplatesJson(
     @SerializedName("install") val installTemplates: OnboardingPagesJson?,
     @SerializedName("update") val updateTemplates: OnboardingPagesJson?
 ) {
     fun toDomain() = OnboardingTemplates(
         installTemplates = installTemplates?.toDomain() ?: OnboardingTemplates.OnboardingPages(
-            emptyList(), null
+            emptyList(),
+            null
         ),
         updateTemplates = updateTemplates?.toDomain() ?: OnboardingTemplates.OnboardingPages(
-            emptyList(), null
+            emptyList(),
+            null
         )
     )
 
+    @Keep
     data class OnboardingPagesJson(
         @SerializedName("pages") val templates: List<PageTemplateJson>?,
         @SerializedName("targetVersion") val targetVersion: String? = null
@@ -29,6 +34,7 @@ data class OnboardingTemplatesJson(
         )
     }
 
+    @Keep
     data class PageTemplateJson(
         @SerializedName("id") val id: String?,
         @SerializedName("title") val title: String?,
@@ -63,15 +69,17 @@ data class OnboardingTemplatesJson(
         ) else null
     }
 
+    @Keep
     data class PageButtonJson(
         @SerializedName("label") val label: String?,
         @SerializedName("action") val action: String?
     ) {
-        fun toDomain() = if (label != null)
+        fun toDomain() = if (label != null) {
             OnboardingTemplates.PageButton(label = label, deeplink = action)
-        else null
+        } else null
     }
 
+    @Keep
     data class DisplayRuleJson(
         @SerializedName("type") val type: String?,
         @SerializedName("value") val value: String?

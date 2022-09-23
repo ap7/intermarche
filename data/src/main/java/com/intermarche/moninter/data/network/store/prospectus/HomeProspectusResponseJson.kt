@@ -1,13 +1,16 @@
 package com.intermarche.moninter.data.network.store.prospectus
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 
+@Keep
 data class HomeProspectusResponseJson(
     @SerializedName("response") val code: Int,
     @SerializedName("message") val message: String,
     @SerializedName("catalogs") val homeProspectuses: List<HomeProspectusJson>
 ) {
 
+    @Keep
     data class HomeProspectusJson(
         @SerializedName("name") val name: String,
         @SerializedName("catalogid", alternate = arrayOf("prospectusCode")) val catalogId: Int,

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.advertisement
 
 import android.annotation.SuppressLint
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
@@ -61,6 +62,7 @@ class LuckyCartUseCase(
     }
 }
 
+@Keep
 enum class LUCKY_CART_PAGE_TYPE(val pageName: String) {
     PAGE_HOME("homepage"),
     PAGE_CATEGORIES("categories"),

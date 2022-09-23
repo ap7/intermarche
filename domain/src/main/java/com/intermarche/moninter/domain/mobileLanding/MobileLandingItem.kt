@@ -1,10 +1,12 @@
 package com.intermarche.moninter.domain.mobileLanding
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
+@Keep
 data class MobileLandingItem(
     @SerializedName("type") val type: Type,
     @SerializedName("value") val value: String,
@@ -21,6 +23,7 @@ data class MobileLandingItem(
     @SerializedName("subTexts") val subTexts: List<SubText>? = null,
     @SerializedName("styles") val style: MobileLandingItemStyle? = null
 ) : Parcelable {
+    @Keep
     enum class Type {
         @SerializedName("title")
         TITLE,
@@ -55,17 +58,20 @@ data class MobileLandingItem(
 }
 
 @Parcelize
+@Keep
 data class SubText(
     @SerializedName("text") val text: String,
     @SerializedName("styles") val style: MobileLandingItemStyle
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class MobileLandingItemStyle(
     @SerializedName("color") val color: String? = null,
     @SerializedName("weight") val fontWegiht: FontWeight? = FontWeight.REGULAR,
     @SerializedName("alignment") val textAlignment: TextAlignment = TextAlignment.START
 ) : Parcelable {
+    @Keep
     enum class FontWeight(val htmlTag: String) {
         @SerializedName("bold")
         BOLD("b"),
@@ -80,6 +86,7 @@ data class MobileLandingItemStyle(
         UnderLine("u")
     }
 
+    @Keep
     enum class TextAlignment {
         @SerializedName("start")
         START,

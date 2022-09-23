@@ -32,7 +32,12 @@ class OrderRepositoryImpl(
         executeSafeApiCall {
             checkoutTunnelApi.offlineOrder(
                 customerId = customerInfo.customerId,
-                request = cartSnapshot.toJson(customerInfo.storeId, gson, customerInfo, checkoutData),
+                request = cartSnapshot.toJson(
+                    customerInfo.storeId,
+                    gson,
+                    customerInfo,
+                    checkoutData
+                ),
                 isFallback = isExceptionalFallback == false,
                 isExceptionalFallback = isExceptionalFallback == true
             )
@@ -57,7 +62,11 @@ class OrderRepositoryImpl(
         }.recoverCatching { throw orderErrorMapper.getErrorFromException(it) }
     }
 
-    override suspend fun validateOrder(token: String, rcId: String, isRetry: Boolean): Result<OrderResponse> =
+    override suspend fun validateOrder(
+        token: String,
+        rcId: String,
+        isRetry: Boolean
+    ): Result<OrderResponse> =
         withContext(backgroundDispatcher) {
             executeSafeApiCall {
                 checkoutTunnelApi.validateOrder(rcId, OrderValidationRequestBody(token), isRetry)

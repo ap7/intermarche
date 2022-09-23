@@ -36,9 +36,6 @@
 -dontwarn org.openjsse.javax.net.ssl.SSLSocket
 -dontwarn org.openjsse.net.ssl.OpenJSSE
 
-## FIX ME by add keep to all data class used in json intent ..
--keep class com.intermarche.moninter.data.** { *; }
--keep class com.intermarche.moninter.domain.** { *; }
 -keep class org.threeten.bp.** { *;}
 # Kotlin
 -keep class kotlin.coroutines.Continuation

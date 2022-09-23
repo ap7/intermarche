@@ -1,10 +1,12 @@
 package com.intermarche.moninter.domain.remoteconfig
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.toZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME
 
+@Keep
 data class HomeRemoteRowModel(
     @SerializedName("id")
     val id: Int,
@@ -80,6 +82,7 @@ fun HomeRemoteRowModel.resolveHomeRemoteCondition(
     } ?: true
 }
 
+@Keep
 data class Position(
     @SerializedName("from")
     val from: String,
@@ -88,10 +91,12 @@ data class Position(
 
 )
 
+@Keep
 enum class FROM_GRAVITY_REMOTE(val key: String) {
     FROM_BOTTOM(key = "bottom"), FROM_TOP(key = "top")
 }
 
+@Keep
 enum class TEMPLATE_HOME_ROW(val value: String) {
     CARD("default"), BANNER("banner")
 }

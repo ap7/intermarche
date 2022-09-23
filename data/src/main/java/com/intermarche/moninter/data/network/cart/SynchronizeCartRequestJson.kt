@@ -1,10 +1,12 @@
 package com.intermarche.moninter.data.network.cart.newcart
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.checkout.CheckoutRequestJson
 import com.intermarche.moninter.domain.cart.CatalogType
 import org.threeten.bp.ZonedDateTime
 
+@Keep
 data class SynchronizeCartRequestJson(
     @SerializedName("customerDateTime") val dateClient: String = ZonedDateTime.now()
         .toOffsetDateTime().toString(),
@@ -12,8 +14,10 @@ data class SynchronizeCartRequestJson(
     @SerializedName("events") val events: List<EventJson>
 )
 
+@Keep
 sealed class EventJson(@SerializedName("type") val type: String) {
 
+    @Keep
     data class QuantityEventJson(
         @SerializedName("catalog") val catalog: CatalogType?,
         @SerializedName("itemId") val itemId: String?,
@@ -23,6 +27,7 @@ sealed class EventJson(@SerializedName("type") val type: String) {
         @SerializedName("lastQuantity") val lastQuantity: Int?
     ) : EventJson("QUANTITY")
 
+    @Keep
     data class ProductSubstitutionEventJson(
         @SerializedName("catalog") val catalog: CatalogType?,
         @SerializedName("itemId") val itemId: String?,
@@ -31,6 +36,7 @@ sealed class EventJson(@SerializedName("type") val type: String) {
         @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean?
     ) : EventJson("PRODUCT_SUBSTITUTION")
 
+    @Keep
     data class ProductCommentEventJson(
         @SerializedName("catalog") val catalog: CatalogType?,
         @SerializedName("itemId") val itemId: String?,
@@ -39,6 +45,7 @@ sealed class EventJson(@SerializedName("type") val type: String) {
         @SerializedName("comment") val comment: String
     ) : EventJson("COMMENT")
 
+    @Keep
     data class CartSubstitutionEventJson(
         @SerializedName("catalog") val catalog: CatalogType?,
         @SerializedName("dateTime") val modificationDate: ZonedDateTime,

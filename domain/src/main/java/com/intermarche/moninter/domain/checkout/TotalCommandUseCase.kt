@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.checkout
 
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.discount.BenefitCode
@@ -12,6 +13,7 @@ import io.reactivex.Observable
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.rx2.asFlow
 
+@Keep
 data class TotalCommand(
     val balance: Double = 0.0,
 

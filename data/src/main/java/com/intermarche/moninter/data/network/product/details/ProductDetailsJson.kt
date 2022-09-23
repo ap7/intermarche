@@ -13,6 +13,7 @@ import com.intermarche.moninter.data.network.product.ProductJson.UnitSalesPriceT
 import com.intermarche.moninter.data.network.product.ProductMarketPlaceJson
 import kotlinx.parcelize.Parcelize
 
+@Keep
 data class ProductDetailsJson(
     @SerializedName("categories") val categories: ProductCategoriesJson?,
     @SerializedName("extension") val extension: ProductDetailsExtensionJson?,

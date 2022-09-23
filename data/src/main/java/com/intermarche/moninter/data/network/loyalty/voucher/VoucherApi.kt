@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.loyalty.voucher
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import io.reactivex.Single
 import retrofit2.http.Body
@@ -25,18 +26,21 @@ interface VoucherApi {
     fun getCategories(): Single<List<VoucherFilterJson>>
 }
 
+@Keep
 class VoucherFilterJson(
     @SerializedName("id") val id: String,
     @SerializedName("name") val name: String,
     @SerializedName("count_offers") val countOffers: Int
 )
 
+@Keep
 data class VoucherOrderRequestJson(
     @SerializedName("fsc") val cryptedLoyaltyId: String,
     @SerializedName("id") val cryptedStoreId: String,
     @SerializedName("email") val cryptedEmail: String?
 )
 
+@Keep
 data class VoucherJson(
     @SerializedName("id") val id: String,
     @SerializedName("delivery_id") val deliveryId: String?,
@@ -71,6 +75,7 @@ data class VoucherJson(
     @SerializedName("prints_cap") val printsCap: Long?
 )
 
+@Keep
 data class VoucherSubmitResponseJson(
     @SerializedName("already_loaded") val alreadyLoaded: List<String>?,
     @SerializedName("loaded") val loaded: List<String>?,
@@ -78,6 +83,7 @@ data class VoucherSubmitResponseJson(
     @SerializedName("message") val message: String?
 )
 
+@Keep
 data class VoucherSubmitRequestJson(
     @SerializedName("fsc") val cryptedLoyaltyId: String,
     @SerializedName("email") val cryptedEmail: String,

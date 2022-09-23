@@ -1,12 +1,15 @@
 package com.intermarche.moninter.data.network.loyalty
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.stickers.StickersOperation
 import com.intermarche.moninter.domain.stickers.StickersOperation.Status
 
+@Keep
 data class PromoStickersResponseJson(
     @SerializedName("operations") val operations: List<PromoStickerResponse>
 ) {
+    @Keep
     data class PromoStickerResponse(
         @SerializedName("code") val code: String?,
         @SerializedName("shortName") val shortName: String?,
@@ -24,6 +27,7 @@ data class PromoStickersResponseJson(
         @SerializedName("associatedStoreId") val associatedStoreId: String?
     )
 
+    @Keep
     data class PromoStickerLink(
         @SerializedName("type") val type: String,
         @SerializedName("url") val url: String

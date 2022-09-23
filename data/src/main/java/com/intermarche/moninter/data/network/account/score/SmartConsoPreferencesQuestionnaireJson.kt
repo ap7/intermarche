@@ -1,15 +1,19 @@
 package com.intermarche.moninter.data.network.account.score
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 
+@Keep
 data class SmartConsoPreferencesQuestionnaireJson(
     @SerializedName("questionnaireId") val questionnaireId: Int,
     @SerializedName("questionnaireLabel") val label: String,
     @SerializedName("description") val description: String,
-    @SerializedName("referential") val referentialQuestionnaire: SmartConsoPreferencesReferentialQuestionnaire,
+    @SerializedName("referential") val referentialQuestionnaire:
+        SmartConsoPreferencesReferentialQuestionnaire,
     @SerializedName("questions") var questions: List<SmartConsoPreferencesQuestionJson>
 )
 
+@Keep
 data class SmartConsoPreferencesQuestionJson(
     @SerializedName("questionId") val questionId: Int,
     @SerializedName("questionLabel") val label: String,
@@ -21,6 +25,7 @@ data class SmartConsoPreferencesQuestionJson(
     @SerializedName("mandatory") val mandatory: Boolean?
 )
 
+@Keep
 data class SmartConsoPreferencesThemeJson(
     @SerializedName("id") val themeId: Int,
     @SerializedName("value") val name: String,
@@ -28,11 +33,13 @@ data class SmartConsoPreferencesThemeJson(
     @SerializedName("color") val color: String
 )
 
+@Keep
 data class SmartConsoPreferencesResponseTypeJson(
     @SerializedName("id") val responseTypeId: Int,
     @SerializedName("value") val label: String
 )
 
+@Keep
 data class SmartConsoPreferencesAnswersJson(
     @SerializedName("suggestionId") val answerId: Int,
     @SerializedName("suggestion") val label: String,
@@ -40,6 +47,7 @@ data class SmartConsoPreferencesAnswersJson(
     @SerializedName("picto") val picto: String? = ""
 )
 
+@Keep
 data class SmartConsoPreferencesReferentialQuestionnaire(
     @SerializedName("themes") val themes: List<SmartConsoPreferencesThemeJson>,
     @SerializedName("responseTypes") val responseTypes: List<SmartConsoPreferencesResponseTypeJson>

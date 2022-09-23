@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.cart
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.cart.ShoppingCart.Collector
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
@@ -8,7 +9,6 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.CartType.MKP
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartType.PDV
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
-import com.intermarche.moninter.domain.cart.SynchronizedItems.Valorization
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.product.Product.LotType
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
@@ -18,10 +18,13 @@ import java.util.UUID
 import kotlinx.parcelize.Parcelize
 import org.threeten.bp.ZonedDateTime
 
+@Keep
 sealed class SynchronizedItems {
+    @Keep
     object Empty : SynchronizedItems()
 
     @Parcelize
+    @Keep
     data class FilledSynchronizedItems(
         val lastSynchronizedDateTime: ZonedDateTime,
         val items: List<Item>,
@@ -40,12 +43,14 @@ sealed class SynchronizedItems {
         val defaultPayments: List<Type>? = null
     ) : SynchronizedItems(), Parcelable
 
+    @Keep
     @Parcelize
     data class DetailsPaniers(
         val markertPlaceCart: CartInfo?,
         val pdvCar: CartInfo?
     ) : Parcelable
 
+    @Keep
     @Parcelize
     data class LotProductItem(
         val quantity: Int,
@@ -53,6 +58,7 @@ sealed class SynchronizedItems {
         val lotType: LotType
     ) : Parcelable
 
+    @Keep
     @Parcelize
     data class CartInfo(
         val montantTotalPanier: Double?,
@@ -60,6 +66,7 @@ sealed class SynchronizedItems {
         val valorisation: CartValorization?
     ) : Parcelable
 
+    @Keep
     @Parcelize
     data class CartValorization(
         val collectors: List<Collector>?,
@@ -70,6 +77,7 @@ sealed class SynchronizedItems {
         val statutCalculFID: String?
     ) : Parcelable
 
+    @Keep
     @Parcelize
     data class Cart(
         val cartId: String?,
@@ -91,6 +99,7 @@ sealed class SynchronizedItems {
             }?.freeDeliveryThresholdAmount
     }
 
+    @Keep
     @Parcelize
     data class Valorization(
         val totalDiscount: Double?,
@@ -98,6 +107,7 @@ sealed class SynchronizedItems {
         val collectors: List<Collector>
     ) : Parcelable
 
+    @Keep
     @Parcelize
     data class CartSeller(
         val id: String,
@@ -105,10 +115,12 @@ sealed class SynchronizedItems {
         val amount: Double? = null
     ) : Parcelable
 
+    @Keep
     enum class CartType {
         PDV, MKP
     }
 
+    @Keep
     @Parcelize
     data class Delivery(
         val catalog: CartType?,
@@ -161,6 +173,7 @@ fun FilledSynchronizedItems.getMkpPackages(): Map<CartSeller, List<Package>> {
     return map
 }
 
+@Keep
 enum class ShippingTypeEnum(type: String) {
     // Retrait magasin (RETPDV)
     RETPDV("RETPDV"),

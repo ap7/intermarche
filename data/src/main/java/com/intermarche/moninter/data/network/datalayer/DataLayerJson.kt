@@ -1,7 +1,9 @@
 package com.intermarche.moninter.data.network.datalayer
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 
+@Keep
 data class DataLayerJson(
     @SerializedName("store_city")
     val storeCity: String?,

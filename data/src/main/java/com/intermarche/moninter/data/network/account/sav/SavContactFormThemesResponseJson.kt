@@ -1,15 +1,18 @@
 package com.intermarche.moninter.data.network.account.sav
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.sav.ContactFormTheme
 import com.intermarche.moninter.domain.sav.ContactFormType
 import com.intermarche.moninter.domain.sav.Demand
 import com.intermarche.moninter.domain.sav.SavContactFormThemeType
 
+@Keep
 data class ContactFormThemesListJson(
     @SerializedName("Theme") val contactFormThemesJson: List<ContactFormThemeJson>
 )
 
+@Keep
 data class ContactFormThemeJson(
     @SerializedName("nom") val name: String?,
     @SerializedName("type") val type: String?,
@@ -19,11 +22,13 @@ data class ContactFormThemeJson(
     @SerializedName("sousTheme") val underThemesList: List<ContactFormThemeJson>?
 )
 
+@Keep
 data class ContactFormTypeJson(
     @SerializedName("nom") val name: String?,
     @SerializedName("Demande") val demandList: List<DemandJson>?
 )
 
+@Keep
 data class DemandJson(
     @SerializedName("nom") val name: String?,
     @SerializedName("type") val type: Int?

@@ -1,10 +1,12 @@
 package com.intermarche.moninter.data.network.order
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.ShoppingCartJson.CartSellerJson
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
 
+@Keep
 data class OrderPlacedPageResponseJson(
     @SerializedName("total") val total: Int,
     @SerializedName("page") val page: Int,
@@ -13,6 +15,7 @@ data class OrderPlacedPageResponseJson(
     @SerializedName("subOrders") val subOrders: List<OrderPlacedV2Json>
 )
 
+@Keep
 data class OrderPlacedV2Json(
     @SerializedName("id") val id: String,
     @SerializedName("status") val status: String?,
@@ -28,6 +31,7 @@ data class OrderPlacedV2Json(
     @SerializedName("shippingAddress") val shippingAddressJson: Neo9OrderAddressJson?,
     @SerializedName("invoices") val invoiceList: List<InvoiceJson>?
 ) {
+    @Keep
     data class ItemJson(
         @SerializedName("id") val id: String,
         @SerializedName("itemParentId") val itemParentId: String,
@@ -42,50 +46,13 @@ data class OrderPlacedV2Json(
     )
 }
 
-data class OrderPlacedAddressJson(
-    @SerializedName("city") val city: String,
-    @SerializedName("civility") val civility: String = "",
-    @SerializedName("country") val country: String = "",
-    @SerializedName("street1") val street1: String = "",
-    @SerializedName("street2") val street2: String = "",
-    @SerializedName("zipCode") val zipCode: Int,
-    @SerializedName("firstname") val firstname: String = "",
-    @SerializedName("lastname") val lastname: String = ""
-) {
-    override fun toString(): String {
-        val addressBuilder: StringBuilder = StringBuilder()
-        if (civility.isNotBlank()) {
-            addressBuilder.append("$civility ")
-        }
-        if (lastname.isNotBlank()) {
-            addressBuilder.append("$lastname ")
-        }
-        if (firstname.isNotBlank()) {
-            addressBuilder.append("$firstname \n")
-        }
-        addressBuilder.append("$street1 \n")
-        if (street2.isNotBlank()) {
-            addressBuilder.append("$street2 \n")
-        }
-        addressBuilder.append("$city ,$zipCode $country")
-        return addressBuilder.toString()
-    }
-}
-
+@Keep
 data class OrderPlacedSlotJson(
     @SerializedName("beginDate") val beginDate: String,
     @SerializedName("endDate") val endDate: String
 )
 
-data class OrderPlacedItemJson(
-    @SerializedName("id") val id: Int,
-    @SerializedName("itemParentId") val itemParentId: String,
-    @SerializedName("quantity") val quantity: Int,
-    @SerializedName("price") val price: Double,
-    @SerializedName("label") val label: String,
-    @SerializedName("picture") val picture: String
-)
-
+@Keep
 data class ShippingDetailsJson(
     @SerializedName("selectedShippingTypeId") val selectedShippingTypeId: ShippingTypeEnum?,
     @SerializedName("selectedShippingTypeName") val selectedShippingTypeName: String?,
@@ -94,9 +61,10 @@ data class ShippingDetailsJson(
     @SerializedName("totalDeliveryTime") val totalDeliveryTime: Int,
     @SerializedName("packageTrackingNumber") val packageTrackingNumber: String?,
     @SerializedName("urlTracking") val urlTracking: String?,
-    @SerializedName("carrier") val carrier: String?,
+    @SerializedName("carrier") val carrier: String?
 )
 
+@Keep
 data class Neo9OrderAddressJson(
     @SerializedName("additionalInfo") val additionalInfo: String?,
     @SerializedName("city") val city: String?,
@@ -113,6 +81,7 @@ data class Neo9OrderAddressJson(
     @SerializedName("phone") val phone: String?
 )
 
+@Keep
 data class InvoiceJson(
     @SerializedName("filename") val filename: String,
     @SerializedName("uploadDate") val uploadDate: String,

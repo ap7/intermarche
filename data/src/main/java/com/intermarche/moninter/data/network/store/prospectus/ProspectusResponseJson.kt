@@ -1,25 +1,31 @@
 package com.intermarche.moninter.data.network.store.prospectus
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.AddToCartRulesJson
 
+@Keep
 data class ProspectusResponseJson(
     @SerializedName("message") val message: String,
     @SerializedName("catalog") val catalog: ProspectusJson
 ) {
 
+    @Keep
     data class ProspectusJson(@SerializedName("pages") val pages: List<ProspectusDoublePageJson>) {
 
+        @Keep
         data class ProspectusDoublePageJson(
             @SerializedName("pageNumber") val pageNumber: String,
             @SerializedName("doublepage") val doublepage: List<ProspectusPageJson>
         ) {
 
+            @Keep
             data class ProspectusPageJson(
                 @SerializedName("background") val prospectusPageUrl: String,
                 @SerializedName("zooms") val zooms: List<ProspectusZoomJson> = emptyList()
             ) {
 
+                @Keep
                 data class ProspectusZoomJson(
                     @SerializedName("x") val x: Int,
                     @SerializedName("y") val y: Int,

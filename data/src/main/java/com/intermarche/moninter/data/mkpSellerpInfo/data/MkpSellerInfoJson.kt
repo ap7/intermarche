@@ -1,13 +1,16 @@
 package com.intermarche.moninter.data.mkpSellerpInfo.data
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.mkpSellerInfo.MkpSellerInfo
 import com.intermarche.moninter.domain.mkpSellerInfo.ShippingMkpSellerInfo
 
+@Keep
 data class MkpSellerInfoContainerJson(
     @SerializedName("shop") val mkpSellerInfo: MkpSellerInfoJson?
 )
 
+@Keep
 data class MkpSellerInfoJson(
     @SerializedName("banner") val banner: String?,
     @SerializedName("shopName") val shopName: String?,
@@ -19,6 +22,7 @@ data class MkpSellerInfoJson(
     @SerializedName("description") val description: String?
 )
 
+@Keep
 data class ShippingSellerInfoJson(
     @SerializedName("shippingFreeAmount")
     val shippingFreeAmount: String?,

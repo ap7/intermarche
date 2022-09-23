@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.store.delivery
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationJson
@@ -10,6 +11,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.domain.store.delivery.PartnerType
 import org.threeten.bp.ZonedDateTime
 
+@Keep
 data class StoreDeliveryJson(
     @SerializedName("fidActive", alternate = ["loyaltyActivated"]) val isLoyaltyActive: Boolean?,
     @SerializedName(
@@ -25,6 +27,7 @@ data class StoreDeliveryJson(
     @SerializedName("retraitMagasin", alternate = ["storePickUp"]) val pickup: DeliveryMethodJson?,
     @SerializedName("metaData") val metaData: MetaDataStoreDeliveryJson? = null
 ) {
+    @Keep
     data class ShoppingCartJson(
         @SerializedName("lastSynchronizedDate") val lastSynchronizedDate: ZonedDateTime,
         @SerializedName("products") val products: List<ItemJson>,
@@ -39,6 +42,7 @@ data class StoreDeliveryJson(
         @SerializedName("isPresentAlcoholProduct") val isPresentAlcoholProduct: Boolean? = null
     ) {
 
+        @Keep
         data class ItemJson(
             @SerializedName("product") val product: ProductJson,
             @SerializedName("quantity") val quantity: Int,
@@ -47,12 +51,14 @@ data class StoreDeliveryJson(
             @SerializedName("commentaire") val comment: String?
         )
 
+        @Keep
         data class ItemLotJson(
             @SerializedName("quantity") val quantity: Int,
             @SerializedName("produitEan13") val productId: String,
             @SerializedName("typeLot") val typeLot: Product.LotType
         )
 
+        @Keep
         data class ValorizationJson(
             @SerializedName("montantTotalBRI") val totalDiscount: Double,
             @SerializedName("statutCalculBRI") val totalDiscountStatus: String,
@@ -61,6 +67,7 @@ data class StoreDeliveryJson(
             @SerializedName("collectors") val collectors: List<CollectorJson>
         )
 
+        @Keep
         data class CollectorJson(
             @SerializedName("idCollector") val collectorId: Int,
             @SerializedName("libelleVignette") val libelleCollector: String,
@@ -68,11 +75,13 @@ data class StoreDeliveryJson(
             @SerializedName("pictoCollector") val vignettePicto: String?
         )
 
+        @Keep
         data class MetaDataJson(
             @SerializedName("valid") val valid: List<String>? = emptyList(),
             @SerializedName("invalid") val invalid: CheckoutConflictsJson
         )
 
+        @Keep
         data class CheckoutConflictsJson(
             @SerializedName("avantage") val invalidAdvantagesProducts: List<String> = emptyList(),
             @SerializedName("indisponible") val unavailableProducts: List<String> = emptyList(),
@@ -80,17 +89,20 @@ data class StoreDeliveryJson(
             @SerializedName("stockPartiel") val stockChanged: List<String> = emptyList()
         )
 
+        @Keep
         data class DetailsPaniersJson(
             @SerializedName("mkp") val markertPlaceCart: CartInfoJson?,
             @SerializedName("pdv") val pdvCartJson: CartInfoJson?
         )
 
+        @Keep
         data class CartInfoJson(
             @SerializedName("montantTotalPanier") val montantTotalPanier: Double?,
             @SerializedName("nombreArticles") val nombreArticles: Int?,
             @SerializedName("valorisation") val valorisation: CartValorizationJson?
         )
 
+        @Keep
         data class CartValorizationJson(
             @SerializedName("collectors") val collectors: List<CollectorJson>?,
             @SerializedName("montantTotalBRI") val montantTotalBRI: Double?,
@@ -102,20 +114,24 @@ data class StoreDeliveryJson(
     }
 }
 
+@Keep
 data class MetaDataStoreDeliveryJson(
     @SerializedName("invalid") val invalid: InvalidMetaDataStoreDeliveryJson?,
     @SerializedName("statuts") val status: StoreDeliveryStatusDataJson?
 )
 
+@Keep
 data class InvalidMetaDataStoreDeliveryJson(
     @SerializedName("panier") val shoppingCartJson: ShoppingCartJson?
 )
 
+@Keep
 data class StoreDeliveryStatusDataJson(
     @SerializedName("fid") val fidStoreDelivery: String?,
     @SerializedName("promos") val promoStoreDelivery: String?
 )
 
+@Keep
 data class DeliveryMethodJson(
     @SerializedName("typeLivraison", alternate = ["deliveryType"]) val deliveryType: DeliveryType?,
     @SerializedName("etatService", alternate = ["serviceStatus"]) val serviceStatus: String?,
@@ -203,8 +219,12 @@ data class DeliveryMethodJson(
     ) val serviceProviderMetaDataJson: List<ServiceProvideMetaDataJson>? = null
 ) {
 
+    @Keep
     data class PaymentOptionJson(
-        @SerializedName("moyenDePaiement", alternate = ["paymentMethod"]) val paymentMethod: String?,
+        @SerializedName(
+            "moyenDePaiement",
+            alternate = ["paymentMethod"]
+        ) val paymentMethod: String?,
         @SerializedName("typeDePaiement", alternate = ["paymentType"]) val type: String?,
         @SerializedName(
             "blocageMontantCommandeActif",
@@ -237,11 +257,13 @@ data class DeliveryMethodJson(
         @SerializedName("exceptionalPayment") val exceptionalPayment: Boolean
     )
 
+    @Keep
     data class DayJson(
         @SerializedName("date") val date: String,
         @SerializedName("creneaux", alternate = ["timeSlots"]) val timeSlots: List<TimeSlotJson>?
     )
 
+    @Keep
     data class TimeSlotJson(
         @SerializedName(
             "heureDebut",
@@ -264,6 +286,7 @@ data class DeliveryMethodJson(
         @SerializedName("fraisOfferts", alternate = ["costsOffered"]) val freeShipping: Boolean?
     )
 
+    @Keep
     data class ServiceProviderJson(
         @SerializedName("id", alternate = ["deliveryProviderId"]) val id: String,
         @SerializedName("fraisMin") val feesMin: Double?,
@@ -271,6 +294,7 @@ data class DeliveryMethodJson(
         @SerializedName("deliveryCost") val deliveryCost: DeliveryCostJson?
     )
 
+    @Keep
     data class ServiceProvideMetaDataJson(
         @SerializedName("id") val idServiceProvider: String,
         @SerializedName("logoUrl") val image: String?,
@@ -285,6 +309,7 @@ data class DeliveryMethodJson(
         ) val partnerType: PartnerType?
     )
 
+    @Keep
     data class RayonJson(
         @SerializedName("id") val id: Int,
         @SerializedName("libelle", alternate = ["label"]) val labelRayon: String?,
@@ -292,10 +317,12 @@ data class DeliveryMethodJson(
         @SerializedName("status") val status: String?
     )
 
+    @Keep
     enum class StatusRayonJson {
         OUVERT, FERME
     }
 
+    @Keep
     data class DeliveryCostJson(
         @SerializedName("housingExtraTax") val locationFees: Double?,
         @SerializedName("volumeExtraTax") val volumeFees: Double?,
@@ -304,11 +331,13 @@ data class DeliveryMethodJson(
     )
 }
 
+@Keep
 data class OrderResponseJson(
     @SerializedName("numeroCommande") val orderNumber: String?,
     @SerializedName("url") val url: String?
 )
 
+@Keep
 data class NextTimeSlotJson(
     @SerializedName("date") val date: String,
     @SerializedName("creneau") val timeSlots: TimeSlotJson,

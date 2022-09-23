@@ -30,7 +30,6 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
             attributeId: String,
             value: Any
         ) {
-
             if (BuildConfig.DEBUG) {
                 Timber.d("Saving Batch attribute [$attributeId]=[$value]")
             }
@@ -121,7 +120,7 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
             BATCH_USER_LOYALTY_CARD,
             BATCH_USER_LOYALTY_AMOUNT,
             BATCH_USER_LOYALTY_VISITS,
-            BATCH_USER_LOYALTY_AMOUNT_TEMP,
+            BATCH_USER_LOYALTY_AMOUNT_TEMP
         )
         attributesList.forEach {
             removeAttribute(it)
@@ -138,7 +137,7 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
             BATCH_USER_LOYALTY_CARD,
             BATCH_USER_LOYALTY_AMOUNT,
             BATCH_USER_LOYALTY_VISITS,
-            BATCH_USER_LOYALTY_AMOUNT_TEMP,
+            BATCH_USER_LOYALTY_AMOUNT_TEMP
         )
         attributesList.forEach {
             removeAttribute(it)
@@ -163,7 +162,6 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
      * Log an event
      */
     fun logEvent(id: String, tagLabel: String? = null) {
-
         val label = tagLabel?.toSlugify(false)
 
         if (BuildConfig.DEBUG) {

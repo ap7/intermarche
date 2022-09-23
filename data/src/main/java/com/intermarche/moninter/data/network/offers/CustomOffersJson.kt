@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.offers
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.offers.CustomOffer
 import com.intermarche.moninter.domain.offers.CustomOfferDiscount
@@ -12,12 +13,14 @@ import com.intermarche.moninter.utils.toLocalDateTime
 
 const val CUSTOM_OFFERS_DEFAULT_SIZE = 20L
 
+@Keep
 data class CustomOfferRequestJson(
     @SerializedName("page") val page: Long,
     @SerializedName("favorite") val favorite: Boolean = false,
-    @SerializedName("size") val size: Long = CUSTOM_OFFERS_DEFAULT_SIZE,
+    @SerializedName("size") val size: Long = CUSTOM_OFFERS_DEFAULT_SIZE
 )
 
+@Keep
 data class CustomOfferResponseJson(
     @SerializedName("offersTotalNumber") val offersTotalNumber: Long,
     @SerializedName("currentPage") val currentPage: Long,
@@ -26,6 +29,7 @@ data class CustomOfferResponseJson(
     @SerializedName("offers") val offers: List<CustomOfferJson>
 )
 
+@Keep
 data class CustomOfferJson(
     @SerializedName("id") val offerId: String,
     @SerializedName("name") val name: String,
@@ -37,11 +41,13 @@ data class CustomOfferJson(
     @SerializedName("favorite") val favorite: Boolean
 )
 
+@Keep
 data class CustomOfferFavJson(
     @SerializedName("id") val offerId: String,
     @SerializedName("endDate") val endDate: String
 )
 
+@Keep
 data class CustomOfferDiscountJson(
     @SerializedName("type") val type: String,
     @SerializedName("unit") val unit: String,
@@ -49,6 +55,7 @@ data class CustomOfferDiscountJson(
     @SerializedName("minimumNumberProduct") val minimumNumberProduct: Long
 )
 
+@Keep
 data class CustomOfferProductJson(
     @SerializedName("ean") val ean: String,
     @SerializedName("category") val category: String?,
@@ -82,7 +89,9 @@ fun CustomOfferResponseJson.toDomain(): CustomOfferResponse {
 fun CustomOfferDiscountJson.toDomain(): CustomOfferDiscount {
     return CustomOfferDiscount(
         CustomOfferType.valueOf(type),
-        CustomOfferUnit.valueOf(unit), value, minimumNumberProduct
+        CustomOfferUnit.valueOf(unit),
+        value,
+        minimumNumberProduct
     )
 }
 

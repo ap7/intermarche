@@ -2,11 +2,13 @@ package com.intermarche.moninter.domain.score
 
 import android.graphics.Color
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesFilterQuestionsType
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireFilters
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
+@Keep
 data class SmartConsoPreferencesQuestionnaire(
     val questionnaireId: Int,
     val label: String,
@@ -57,6 +59,7 @@ fun SmartConsoPreferencesQuestionnaire.getResponseTypeFromQuestion(typeId: Int):
 }
 
 @Parcelize
+@Keep
 data class SmartConsoPreferencesThemes(
     val themeId: Int,
     val name: String,
@@ -67,12 +70,14 @@ data class SmartConsoPreferencesThemes(
 fun SmartConsoPreferencesThemes.getColorFromTheme() = Color.parseColor(color)
 
 @Parcelize
+@Keep
 data class SmartConsoPreferencesResponseType(
     val responseTypeId: Int,
     val typeSmartConsoPreferencesAnswer: SmartConsoPreferencesAnswerResponseType
 ) : Parcelable
 
 @Parcelize
+@Keep
 enum class SmartConsoPreferencesAnswerResponseType : Parcelable {
     SINGLE_SELECT,
     MULTI_SELECT,
@@ -80,6 +85,7 @@ enum class SmartConsoPreferencesAnswerResponseType : Parcelable {
 }
 
 @Parcelize
+@Keep
 data class SmartConsoPreferencesQuestion(
     val questionId: Int,
     val label: String,
@@ -117,6 +123,7 @@ fun SmartConsoPreferencesQuestion.resetTemporaryAnswers() {
 }
 
 @Parcelize
+@Keep
 enum class SmartConsoPreferencesQuestionStyleType : Parcelable {
     NUMERIC,
     LITTERAL,
@@ -128,6 +135,7 @@ enum class SmartConsoPreferencesQuestionStyleType : Parcelable {
 }
 
 @Parcelize
+@Keep
 data class SmartConsoPreferencesQuestionAnswer(
     val answerId: Int,
     val label: String,

@@ -1,7 +1,9 @@
 package com.intermarche.moninter.data.network.loyalty.loyaltyRequest
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 
+@Keep
 data class ClientIdentificationJsonLegacy(
     @SerializedName("numfid") val loyaltyNumber: String,
     @SerializedName("nom") val lastName: String,

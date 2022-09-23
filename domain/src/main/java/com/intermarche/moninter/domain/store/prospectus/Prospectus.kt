@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.store.prospectus
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.AddToCartRules
 import com.intermarche.moninter.domain.product.Product
@@ -10,6 +11,7 @@ import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPag
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
+@Keep
 data class Prospectus(
     val pages: List<ProspectusPage>,
     @SerializedName("products_filters") var prospectusProducts: ProspectusProducts? = null,

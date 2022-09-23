@@ -1,5 +1,8 @@
 package com.intermarche.moninter.domain.feedback
 
+import androidx.annotation.Keep
+
+@Keep
 enum class FeedbackType {
     IN_APP_GENERIC,
     BETA_TESTERS_CONTACT_US,

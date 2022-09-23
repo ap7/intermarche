@@ -1,7 +1,9 @@
 package com.intermarche.moninter.domain.versionstatus
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 
+@Keep
 data class AppVersionStatusConfig(
     @SerializedName("blocked")
     val blocked: Configuration?,
@@ -11,6 +13,7 @@ data class AppVersionStatusConfig(
     val maintenance: Configuration?
 )
 
+@Keep
 data class Configuration(
     @SerializedName("buttons")
     val buttons: List<Button>,
@@ -20,6 +23,7 @@ data class Configuration(
     val title: String
 )
 
+@Keep
 data class Button(
     @SerializedName("label")
     val label: String,
@@ -29,6 +33,7 @@ data class Button(
     val value: String?
 )
 
+@Keep
 enum class VersionStatusButtonType {
     @SerializedName("QUIT")
     QUIT,

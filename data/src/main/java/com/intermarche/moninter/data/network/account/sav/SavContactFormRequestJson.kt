@@ -1,10 +1,12 @@
 package com.intermarche.moninter.data.network.account.sav
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.sav.SavContactFormClient
 import com.intermarche.moninter.domain.sav.SavContactFormInformations
 import com.intermarche.moninter.domain.sav.SavContactFormRequest
 
+@Keep
 data class SavContactFormRequestJson(
     @SerializedName("reponseCaptcha") val captchaResponse: String,
     @SerializedName("theme") val theme: String?,
@@ -15,6 +17,7 @@ data class SavContactFormRequestJson(
     @SerializedName("informations") val informations: SavContactFormInformationsJson?
 )
 
+@Keep
 data class SavContactFormClientJson(
     @SerializedName("nom") val lastname: String,
     @SerializedName("prenom") val firstname: String,
@@ -22,6 +25,7 @@ data class SavContactFormClientJson(
     @SerializedName("numeroTelephone") val phone: String?
 )
 
+@Keep
 data class SavContactFormInformationsJson(
     @SerializedName("ville") val city: String?,
     @SerializedName("nomOperation") val operationName: String?,

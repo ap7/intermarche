@@ -1,7 +1,9 @@
 package com.intermarche.moninter.data.network.dynamicui
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 
+@Keep
 data class DynamicUiItemJson(
     @SerializedName("id") val id: String,
     @SerializedName("textColor") val textColor: String,
@@ -13,6 +15,7 @@ data class DynamicUiItemJson(
     @SerializedName("squareImage") val gridImage: String?
 )
 
+@Keep
 data class DynamicUiJson(
     @SerializedName("home") val homeDynamicUiJson: List<DynamicUiItemJson>,
     @SerializedName("rayons") val rayonDynamicUiJson: List<DynamicUiItemJson>

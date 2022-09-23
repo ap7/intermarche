@@ -3,7 +3,6 @@ package com.intermarche.moninter.data.local.sqlite
 class ItmMigration_2_3 : SQLiteMigration(2, 3) {
     override fun migrate(): List<String> {
         return arrayListOf<String>().apply {
-
             add("UPDATE pro_product SET volume=1 WHERE volume IS NULL")
             add("UPDATE pro_product SET stock=9999 WHERE stock IS NULL")
 

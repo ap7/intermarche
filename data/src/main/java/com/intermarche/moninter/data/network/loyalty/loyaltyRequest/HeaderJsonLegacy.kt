@@ -1,7 +1,9 @@
 package com.intermarche.moninter.data.network.loyalty.loyaltyRequest
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 
+@Keep
 data class HeaderJsonLegacy(
     @SerializedName("requestDate") val requestDate: String,
     @SerializedName("requestTime") val requestTime: String,

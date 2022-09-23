@@ -1,9 +1,11 @@
 package com.intermarche.moninter.domain.store.shop
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.product.Product
 import kotlinx.parcelize.Parcelize
 
+@Keep
 data class HomeShops(private val shops: List<HomeShop>, var failedToRefresh: Boolean = false) {
     val promotionShop: HomeShop? = shops.firstOrNull { it.shopId == PROMOTION_SHOP_ID }
     val regularShops: List<HomeShop> = shops.filter {
@@ -11,6 +13,7 @@ data class HomeShops(private val shops: List<HomeShop>, var failedToRefresh: Boo
     }
 }
 
+@Keep
 data class HomeShop(
     val shopId: String,
     val title: String,
@@ -25,6 +28,7 @@ data class HomeShop(
 }
 
 @Parcelize
+@Keep
 data class Shop(
     val shopId: String,
     val title: String,
@@ -35,12 +39,14 @@ data class Shop(
 ) : Parcelable {
 
     @Parcelize
+    @Keep
     data class ShopImg(
         val mainImageUrl: String?,
         val headerImageUrl: String?
     ) : Parcelable
 
     @Parcelize
+    @Keep
     data class Category(
         val id: String,
         val title: String,
@@ -48,7 +54,9 @@ data class Shop(
     ) : Parcelable
 }
 
+@Keep
 const val PROMOTION_SHOP_ID = "PROMOTIONS"
+@Keep
 const val COMMUNITY_FAMILY_SHOP_ID = "2058"
 
 fun isPromotionsById(shopId: String) = shopId == PROMOTION_SHOP_ID

@@ -1,8 +1,10 @@
 package com.intermarche.moninter.data.network.order.marketplace.entity
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.cart.CatalogType
 
+@Keep
 data class MessageRequestJson(
     @SerializedName("threadId")
     val threadId: String? = null,

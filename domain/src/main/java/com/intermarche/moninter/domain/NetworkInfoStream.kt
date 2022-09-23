@@ -1,9 +1,11 @@
 package com.intermarche.moninter.domain
 
+import androidx.annotation.Keep
 import io.reactivex.Observable
 import io.reactivex.ObservableEmitter
 import io.reactivex.ObservableOnSubscribe
 
+@Keep
 data class NetworkInfo(val isConnected: Boolean)
 
 interface NetworkInfoSource : ObservableOnSubscribe<NetworkInfo>

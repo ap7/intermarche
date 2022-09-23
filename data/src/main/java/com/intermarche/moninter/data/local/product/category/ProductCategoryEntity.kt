@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.local.product.category
 
+import androidx.annotation.Keep
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
@@ -17,8 +18,10 @@ import androidx.room.PrimaryKey
     ],
     indices = [Index("parent_category_id"), Index("sequence")]
 )
+@Keep
 data class ProductCategoryEntity(
-    @PrimaryKey @ColumnInfo(name = "category_id") val categoryId: Int,
+    @PrimaryKey @ColumnInfo(name = "category_id")
+    val categoryId: Int,
     @ColumnInfo(name = "name") val name: String,
     @ColumnInfo(name = "image_url") val imageUrl: String?,
     @ColumnInfo(name = "product_count") val productCount: Int,

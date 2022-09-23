@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.store.delivery
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.store.Store.AccessMode
@@ -9,6 +10,7 @@ import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 
 @Parcelize
+@Keep
 data class DeliveryMethods(
     val isLoyaltyActive: Boolean = false,
     val isDiscountActive: Boolean = false,
@@ -18,6 +20,7 @@ data class DeliveryMethods(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class DeliveryMethod(
     val accessMode: AccessMode,
     val deliveryType: DeliveryType,

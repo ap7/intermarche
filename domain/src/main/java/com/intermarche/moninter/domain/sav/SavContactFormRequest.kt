@@ -1,5 +1,8 @@
 package com.intermarche.moninter.domain.sav
 
+import androidx.annotation.Keep
+
+@Keep
 data class SavContactFormRequest(
     val captchaResponse: String,
     val theme: String?,
@@ -10,6 +13,7 @@ data class SavContactFormRequest(
     val informations: SavContactFormInformations?
 )
 
+@Keep
 data class SavContactFormClient(
     val lastname: String,
     val firstname: String,
@@ -17,6 +21,7 @@ data class SavContactFormClient(
     val phone: String?
 )
 
+@Keep
 data class SavContactFormInformations(
     val city: String?,
     val operationName: String?,

@@ -1,8 +1,10 @@
 package com.intermarche.moninter.domain.coupon
 
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import org.threeten.bp.ZonedDateTime
 
+@Keep
 data class Coupon(
     val id: Int,
     val orderId: Int?,
@@ -18,6 +20,7 @@ data class Coupon(
     val deliveryModes: List<AccessMode>
 )
 
+@Keep
 enum class CouponStatus {
     ACTIVE,
     USED,
@@ -27,6 +30,7 @@ enum class CouponStatus {
     UNKNOWN_STATUS
 }
 
+@Keep
 enum class CouponType {
     COMMERCIAL_GESTURE,
     REFUND_PRODUCT,

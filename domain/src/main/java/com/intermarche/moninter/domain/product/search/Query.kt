@@ -1,12 +1,15 @@
 package com.intermarche.moninter.domain.product.search
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.defaultCatalogType
 import kotlinx.parcelize.Parcelize
 
+@Keep
 const val DEFAULT_PAGE_SIZE = 20
 
+@Keep
 data class Query(
     val text: String? = null,
     val categoryId: Int? = null,
@@ -20,6 +23,7 @@ data class Query(
     val catalogType: List<CatalogType> = defaultCatalogType
 ) {
 
+    @Keep
     enum class SortCriteria(val value: String) {
         FAVOURITES("favourites"),
         RELEVANCE("relevance"),
@@ -28,21 +32,25 @@ data class Query(
         BRAND("brand")
     }
 
+    @Keep
     enum class SortOrder(val value: String) {
         ASCENDING("ascending"),
         DESCENDING("descending")
     }
 
+    @Keep
     enum class FilterState(val order: Int) {
         ENABLED(1), DISABLED(2), SELECTED(0)
     }
 
+    @Keep
     data class ShopCategory(
         val shopId: String,
         val categoryId: String
     )
 
     @Parcelize
+    @Keep
     data class Filter(
         val id: String,
         val type: FilterType,
@@ -76,23 +84,30 @@ data class Query(
     }
 }
 
+@Keep
 sealed class FilterType(val value: String, val tagName: String) : Parcelable {
     @Parcelize
+    @Keep
     object BRAND : FilterType("brand", "marques")
 
     @Parcelize
+    @Keep
     object CRITERIA : FilterType("criteria", "criteres")
 
     @Parcelize
+    @Keep
     object PROMO : FilterType("promo", "promos")
 
     @Parcelize
+    @Keep
     object CATEGORY : FilterType("category", "categories")
 
     @Parcelize
+    @Keep
     object UNIVERSE : FilterType("universe", "univers")
 
     @Parcelize
+    @Keep
     data class CustomType(val name: String, val parentType: Int, val id: Int) :
         FilterType(value = name, tagName = name) {
         override fun equals(other: Any?): Boolean {

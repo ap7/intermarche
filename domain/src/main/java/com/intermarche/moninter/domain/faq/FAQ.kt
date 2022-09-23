@@ -1,15 +1,18 @@
 package com.intermarche.moninter.domain.faq
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
+@Keep
 data class FAQResponse(
     @SerializedName("FAQ") val faq: List<FAQEntry>
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class FAQEntry(
     @SerializedName("label") val label: String,
     @SerializedName("picto") val picto: String,
@@ -18,6 +21,7 @@ data class FAQEntry(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class FAQQuestion(
     @SerializedName("type") val type: String,
     @SerializedName("label") val label: String,
@@ -25,6 +29,7 @@ data class FAQQuestion(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class FAQAnswerValues(
     @SerializedName("type") val type: String,
     @SerializedName("value") val value: String,
@@ -33,6 +38,7 @@ data class FAQAnswerValues(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class FAQAction(
     @SerializedName("type") val type: String,
     @SerializedName("value") val value: String

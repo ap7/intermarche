@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.cart
 
+import androidx.annotation.Keep
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.cart.BenefitCategoryEntity.BUNDLE_DISCOUNT
@@ -111,6 +112,7 @@ private fun Product.asEntity() = ProductEntity(
     itemParentId = itemParentId
 )
 
+@Keep
 data class SimilarOfferEntity(
     val bestOffer: Boolean,
     val delivery: Delivery?,
@@ -127,6 +129,7 @@ data class SimilarOfferEntity(
     val benefits: List<BenefitEntity>?
 )
 
+@Keep
 data class ProductMarketPlaceEntity(
     val delivery: Delivery?,
     val offerId: String?,
@@ -136,6 +139,7 @@ data class ProductMarketPlaceEntity(
     val seller: Seller?
 )
 
+@Keep
 fun SimilarOffer.asEntity(): SimilarOfferEntity {
     return SimilarOfferEntity(
         bestOffer = bestOffer,
@@ -225,7 +229,6 @@ private fun CollectorEntity.fromCollectorEntity() = Collector(
 )
 
 private fun Benefit.toBenefitEntity(): BenefitEntity = when (this) {
-
     is CurrentlyBenefit -> BenefitEntity(
         category = PROSPECTUS_BENEFIT,
         maxAllowedProductCount = this.maxAllowedProductCount,
@@ -330,7 +333,9 @@ private fun BenefitType.toEntity(): BenefitTypeEntity = when (this) {
 private fun BenefitTypeEntity.toDomain(): BenefitType = when (this) {
     BenefitTypeEntity.AMOUNT -> BenefitType.AMOUNT
     BenefitTypeEntity.PERCENTAGE -> BenefitType.PERCENTAGE
-    BenefitTypeEntity.UNIT -> throw IllegalStateException("Mapping error : this type is not possible for the given Benefit kind")
+    BenefitTypeEntity.UNIT -> throw IllegalStateException(
+        "Mapping error : this type is not possible for the given Benefit kind"
+    )
 }
 
 private fun BenefitTypeEntity.toBundleDomain(): Type = when (this) {
@@ -345,6 +350,7 @@ private fun Type.toEntity(): BenefitTypeEntity = when (this) {
     Type.UNIT -> BenefitTypeEntity.UNIT
 }
 
+@Keep
 data class ProductEntity(
     @SerializedName("idProduit") val ean13: String,
     @SerializedName("identifier") val idProductNtf: String?,
@@ -384,12 +390,14 @@ data class ProductEntity(
     @SerializedName("categorie") val category: String? = null
 )
 
+@Keep
 data class CollectorEntity(
     @SerializedName("collectorLabel") val collectorLabel: String,
     @SerializedName("collectorIcon") val collectorIcon: String,
     @SerializedName("collectorPoint") val collectorPoint: Int
 )
 
+@Keep
 data class PictogramEntity(
     @SerializedName("id") val id: Int,
     @SerializedName("idCategory") val idCategory: Int,
@@ -399,6 +407,7 @@ data class PictogramEntity(
     @SerializedName("tooltip") val tooltip: String = ""
 )
 
+@Keep
 data class BenefitEntity(
     @SerializedName("category") val category: BenefitCategoryEntity,
     @SerializedName("type") val type: BenefitTypeEntity = AMOUNT,
@@ -411,6 +420,7 @@ data class BenefitEntity(
     @SerializedName("notOutOfDate") val notOutOfDate: Boolean? = null
 )
 
+@Keep
 enum class BenefitCategoryEntity {
     PROSPECTUS_BENEFIT,
     LOYALTY_CARD_BENEFIT,
@@ -419,6 +429,7 @@ enum class BenefitCategoryEntity {
     GOOD_DEAL
 }
 
+@Keep
 enum class BenefitTypeEntity {
     AMOUNT,
     PERCENTAGE,

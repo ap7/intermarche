@@ -54,6 +54,7 @@ fun OrderPlacedJson.toOrderPlaced() = OrderPlaced(
         paymentType.toPaymentType()
     ),
     totalPayable = totalPayable - totalBri - totalBonsAchat - totalCodeReduction,
+    totalPaid = totalPaid,
     isCancelable = isCancelable,
     items = items?.map { it.toItem() } ?: emptyList(),
     currency = Currency.getInstance(currency),

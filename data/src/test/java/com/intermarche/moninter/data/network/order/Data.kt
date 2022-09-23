@@ -59,7 +59,8 @@ class Data {
             isCancelable = false,
             items = listOf(),
             currency = Currency.getInstance("EUR"),
-            invoiceUrl = null
+            invoiceUrl = null,
+            totalPaid = 35.95
         )
 
         private val order2 = OrderPlaced(
@@ -92,7 +93,8 @@ class Data {
             isCancelable = false,
             items = listOf(),
             currency = Currency.getInstance("EUR"),
-            invoiceUrl = null
+            invoiceUrl = null,
+            totalPaid = 86.24
         )
 
         private val order3 = OrderPlaced(
@@ -125,7 +127,8 @@ class Data {
             isCancelable = false,
             items = listOf(),
             currency = Currency.getInstance("EUR"),
-            invoiceUrl = null
+            invoiceUrl = null,
+            totalPaid = 65.67
         )
 
         val orders = listOf(order1, order2, order3)
@@ -172,7 +175,8 @@ class Data {
             invoiceUrl = null,
             totalBonsAchat = 0.0,
             totalBri = 0.0,
-            totalCodeReduction = 0.0
+            totalCodeReduction = 0.0,
+            totalPaid = 35.95
         )
 
         private val orderJson2 = OrdersPlacedResponse.OrderPlacedJson(
@@ -204,7 +208,8 @@ class Data {
             invoiceUrl = null,
             totalBri = 0.0,
             totalCodeReduction = 0.0,
-            totalBonsAchat = 0.0
+            totalBonsAchat = 0.0,
+            totalPaid = 86.24
         )
 
         private val orderJson3 = OrdersPlacedResponse.OrderPlacedJson(
@@ -236,7 +241,8 @@ class Data {
             invoiceUrl = null,
             totalCodeReduction = 0.0,
             totalBonsAchat = 0.0,
-            totalBri = 0.0
+            totalBri = 0.0,
+            totalPaid = 65.67
         )
 
         val response = OrdersPlacedResponse(orders = listOf(orderJson1, orderJson2, orderJson3))

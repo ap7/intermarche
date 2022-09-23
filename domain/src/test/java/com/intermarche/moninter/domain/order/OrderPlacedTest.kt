@@ -256,6 +256,7 @@ class OrderPlacedTest {
         isCancelable = false,
         items = listOf(),
         currency = Currency.getInstance("EUR"),
-        invoiceUrl = null
+        invoiceUrl = null,
+        totalPaid = 35.5
     )
 }

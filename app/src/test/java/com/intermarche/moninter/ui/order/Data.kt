@@ -51,7 +51,8 @@ class Data {
                 type = Product.ProductType.PU,
                 priceUnitLabel = "€/Kilo",
                 isCumbersome = false,
-                imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
+                imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas" +
+                    ".fr/produits/images?image=3571492480009.jpg",
                 privateData = "private data",
                 benefits = emptyList(),
                 universeId = 12,
@@ -116,7 +117,8 @@ class Data {
             isCancelable = false,
             items = listOf(orderProductItem),
             currency = Currency.getInstance("EUR"),
-            invoiceUrl = null
+            invoiceUrl = null,
+            totalPaid = 35.95
         )
 
         private val order2 = OrderPlaced(
@@ -152,7 +154,8 @@ class Data {
             isCancelable = false,
             items = listOf(orderProductItemWithAvailableProduct),
             currency = Currency.getInstance("EUR"),
-            invoiceUrl = null
+            invoiceUrl = null,
+            totalPaid = 86.24
         )
 
         private val order3 = OrderPlaced(
@@ -188,7 +191,8 @@ class Data {
             isCancelable = false,
             items = listOf(),
             currency = Currency.getInstance("EUR"),
-            invoiceUrl = null
+            invoiceUrl = null,
+            totalPaid = 65.67
         )
 
         val orders = listOf(order1, order2, order3)

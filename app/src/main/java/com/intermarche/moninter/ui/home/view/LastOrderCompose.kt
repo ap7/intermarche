@@ -57,11 +57,13 @@ fun LastOrderSection(orderInfo: UiLastOrder, onOrderClick: (OrderPlaced) -> Unit
 
                     Image(
                         painterResource(orderInfo.accessModeImageRes),
-                        modifier = Modifier.size(24.dp).constrainAs(image) {
-                            top.linkTo(parent.top)
-                            bottom.linkTo(parent.bottom)
-                            start.linkTo(parent.start, margin = 16.dp)
-                        },
+                        modifier = Modifier
+                            .size(24.dp)
+                            .constrainAs(image) {
+                                top.linkTo(parent.top)
+                                bottom.linkTo(parent.bottom)
+                                start.linkTo(parent.start, margin = 16.dp)
+                            },
                         contentDescription = null
                     )
 
@@ -121,6 +123,7 @@ fun PreviewLastOrderCompose() {
                 model = "Hyper"
             ),
             totalPayable = 150.92,
+            totalPaid = 150.92,
             isCancelable = true,
             items = emptyList(),
             currency = Currency.getInstance("EUR"),

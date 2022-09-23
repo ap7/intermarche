@@ -21,6 +21,7 @@ data class OrderPlaced(
     val paymentOption: PaymentOption,
     val store: StoreInfo?,
     val totalPayable: Double,
+    val totalPaid: Double?,
     val isCancelable: Boolean,
     val items: List<Item>,
     val currency: Currency,

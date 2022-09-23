@@ -20,6 +20,7 @@ data class OrdersPlacedResponse(@SerializedName("commandes") val orders: List<Or
         @SerializedName("moyenDePaiement") val paymentMethod: String?,
         @SerializedName("typeDePaiement") val paymentType: String,
         @SerializedName("totalCommande") val totalPayable: Double,
+        @SerializedName("totalCommandeAPayer") val totalPaid: Double?,
         @SerializedName("estModifiableOuAnnulable") val isCancelable: Boolean,
         @SerializedName("articles") val items: List<ItemJson>?,
         @SerializedName("devise") val currency: String,

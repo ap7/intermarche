@@ -28,7 +28,7 @@ abstract class SliderProductsRetailMedia(
     productListener: FavouriteProductsViewModel.ProductRegularListener?,
     onlinePreferences: OnlinePreferences,
     tagManager: TagManager,
-    androidResources: AndroidResources,
+    androidResources: AndroidResources
 ) : RetailFormatViewModel(
     format,
     shoppingCart,
@@ -50,7 +50,7 @@ abstract class SliderProductsRetailMedia(
                         cellModel = it.toCellModel(
                             item = shoppingCart[it.getIdProduct()],
                             locale = countryLocale,
-                            resources = androidResources,
+                            resources = androidResources
                         ),
                         resources = androidResources,
                         listener = object : FavouriteProductsViewModel.ProductRegularListener {
@@ -107,11 +107,16 @@ abstract class SliderProductsRetailMedia(
             .subscribe({
                 productViewModels.clear()
                 productViewModels.addAll(it)
+                onFormatShowed()
             }, {
                 Timber.e(it)
             })
     }
 
-    open fun onFormatShowed() {
+    private fun onFormatShowed() {
+        tagManager.sendRetailMediaImpression(
+            retailMediaAd = retailMediaAdFormat.retailMediaAd,
+            from = fromCalled
+        )
     }
 }

@@ -60,7 +60,6 @@ import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
 import com.intermarche.moninter.domain.remoteconfig.TEMPLATE_HOME_ROW
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
-import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
 import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
@@ -103,6 +102,7 @@ import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.SearchType
 import com.intermarche.moninter.ui.shared.logic.observeSearchType
+import com.intermarche.moninter.ui.shared.retailmedia.RetailFormatInteractionListener
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.QUADRIPTIQUE_HOME_POSITION
@@ -178,8 +178,7 @@ class HomeViewModel(
     val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext),
     DefaultLifecycleObserver,
-    ProductRegularListener,
-    QuadriptiqueListener {
+    ProductRegularListener {
     companion object {
         const val SIZE_OF_PRODUCT_SHOP_SLIDER = 5
     }
@@ -203,8 +202,6 @@ class HomeViewModel(
     val luckyCartAd: MutableLiveData<LuckyCartAd?> = MutableLiveData()
     val loyaltyVisitData: MutableLiveData<Pair<LoyaltyState?, VisitDiscountUIData?>> =
         MutableLiveData()
-    val sendQuadriptiqueImpression: LiveEvent<RetailMediaAd> = LiveEvent()
-
     private val loyaltyRetry = BehaviorSubject.create<Boolean>()
     private val lastOrderRetry = BehaviorSubject.createDefault(Unit)
     private val shopAnimationRetry = PublishSubject.create<Unit>()
@@ -811,7 +808,12 @@ class HomeViewModel(
                                     onlinePreferences = onlinePreferences,
                                     androidResources = androidResources,
                                     tagManager = tagManager,
-                                    quadriptiqueListener = this@HomeViewModel
+                                    retailFormatInteractionListener = object :
+                                        RetailFormatInteractionListener {
+                                        override fun onRedirectionClicked(shopId: String) {
+                                            goToShop.value = shopId
+                                        }
+                                    }
                                 )
                                 viewModelItems.removeAll { viewModel -> viewModel is QuadriptiqueViewModel }
                                 if (viewModelItems.size >= QUADRIPTIQUE_HOME_POSITION + 1) {
@@ -963,14 +965,6 @@ class HomeViewModel(
         homeShopsDisposables.clear()
         homeShopAnimationDisposable.clear()
         quadriptiqueViewModel?.dispose()
-    }
-
-    override fun onQuadriptiqueShowed(retailMediaAd: RetailMediaAd) {
-        sendQuadriptiqueImpression.pushEvent(retailMediaAd)
-    }
-
-    override fun onRedirectionClicked(shopId: String) {
-        goToShop.value = shopId
     }
 
     override fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {

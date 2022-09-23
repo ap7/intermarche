@@ -15,7 +15,6 @@ import com.batch.android.Batch
 import com.bumptech.glide.Glide
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
 import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.data.tag.BatchTagSender.Companion.BATCH_ECOM_ATTRIBUTE_NAME
@@ -99,7 +98,7 @@ class HomeActivity :
         newQuantity: Int,
         oldQuantity: Int,
         offerId: String?,
-        auctionId: String?,
+        auctionId: String?
     ) {
         tagManager.tagAddToCart(
             product,
@@ -308,12 +307,6 @@ class HomeActivity :
                     storeLocatorActivityResultLauncher.launch(StoreType.DRIVE)
                 },
                 onClickTimeSlots = { goTo(TimeSlotsActivity.createIntent(this)) }
-            )
-        }
-        viewModel.sendQuadriptiqueImpression.observe(this) {
-            tagManager.sendRetailMediaImpression(
-                it,
-                TagManager.RetailMediaFromCalled.HOME
             )
         }
 

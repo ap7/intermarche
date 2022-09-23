@@ -11,7 +11,6 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.retailmedia.Quadriptique
-import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.RetailFormatInteractionListener
@@ -25,16 +24,16 @@ import com.intermarche.moninter.utils.dpToPx
 class QuadriptiqueViewModel(
     val quadriptique: Quadriptique,
     shoppingCart: ShoppingCart,
-    private val quadriptiqueListener: QuadriptiqueListener?,
     onlinePreferences: OnlinePreferences,
     androidResources: AndroidResources,
     tagManager: TagManager,
     productListener: FavouriteProductsViewModel.ProductRegularListener?,
+    retailFormatInteractionListener: RetailFormatInteractionListener,
     override val layout: Int = R.layout.quadriptique_layout,
-    override val variable: Int = BR.model,
+    override val variable: Int = BR.model
 ) : AutobindedViewModel, SliderProductsRetailMedia(
     format = quadriptique,
-    retailFormatInteractionListener = quadriptiqueListener,
+    retailFormatInteractionListener = retailFormatInteractionListener,
     onlinePreferences = onlinePreferences,
     shoppingCart = shoppingCart,
     productListener = productListener,
@@ -42,16 +41,8 @@ class QuadriptiqueViewModel(
     fromCalled = TagManager.RetailMediaFromCalled.HOME,
     androidResources = androidResources
 ) {
-
     val title = quadriptique.retailMediaAd.title
     val redirectionVisibility = quadriptique.shouldShowShopRedirection
-    override fun onFormatShowed() {
-        quadriptiqueListener?.onQuadriptiqueShowed(retailMediaAdFormat.retailMediaAd)
-    }
-}
-
-interface QuadriptiqueListener : RetailFormatInteractionListener {
-    fun onQuadriptiqueShowed(retailMediaAd: RetailMediaAd)
 }
 
 @BindingAdapter("bindProducts", requireAll = false)
@@ -61,7 +52,6 @@ fun bindProducts(
     productItemViewModels: List<ProductItemViewModel>
 ) {
     if (viewPager.adapter == null) {
-
         viewPager.offscreenPageLimit = 1
         val offsetPx = viewPager.context.dpToPx(8F).toInt()
         val recyclerView = viewPager.getChildAt(0) as RecyclerView

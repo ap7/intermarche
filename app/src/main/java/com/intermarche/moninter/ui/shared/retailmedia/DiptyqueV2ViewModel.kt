@@ -19,7 +19,7 @@ class DiptyqueV2ViewModel(
     tagManager: TagManager,
     productListener: FavouriteProductsViewModel.ProductRegularListener?,
     override val layout: Int = R.layout.diptyque_v2_layout,
-    override val variable: Int = BR.model,
+    override val variable: Int = BR.model
 ) : AutobindedViewModel, DiptyqueViewModel,
     SliderProductsRetailMedia(
         format = diptyqueV2,

@@ -189,7 +189,7 @@ class SearchViewModel(
                 page = 1,
                 searchText = query,
                 filters = filters,
-                totalPages = max(lastProductList.totalPageCount, 1),
+                totalPages = max(lastProductList.totalPageCount, 1)
             )
         )
         currentSearchKeyWord = query
@@ -218,9 +218,11 @@ class SearchViewModel(
         )
         val displayRequest =
             diptyqueRequest.copy(
-                placementID = if (BuildConfig.DEBUG)
-                    BannerConfig.DISPLAY_PLACEMENT_ID_DEBUG else
+                placementID = if (BuildConfig.DEBUG) {
+                    BannerConfig.DISPLAY_PLACEMENT_ID_DEBUG
+                } else {
                     BannerConfig.DISPLAY_PLACEMENT_ID_RELEASE
+                }
             )
         return if (shouldCheckForUpdate) retailMediaUseCase.fetchAds(
             if (FeatureFlippingConfig.isDisplayHelenaEnabled()) listOf(
@@ -233,7 +235,6 @@ class SearchViewModel(
     }
 
     fun observeFiltersForQuery(query: String, filters: List<Int>): Single<List<Query.Filter>> {
-
         return storesManager.getStoreOrError()
             .flatMap {
                 productSearchRepository.getProductByQuery(it.id, Query(query))

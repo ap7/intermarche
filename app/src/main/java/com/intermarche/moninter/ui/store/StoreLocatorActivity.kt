@@ -63,6 +63,7 @@ import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.monInterApplication
@@ -507,9 +508,11 @@ class StoreLocatorActivity :
 
         compositeDisposable += storeMapManager.observeStoreClicked().subscribe({
             shouldCenterMap = false
-            StoreDetailsActivityResultContract().createIntent(
-                this,
-                StoreDetailsLauncherParams(storeType, it.store)
+            goTo(
+                StoreDetailsActivityResultContract().createIntent(
+                    this,
+                    StoreDetailsLauncherParams(storeType, it.store)
+                )
             )
         }, {
             Timber.e(it)

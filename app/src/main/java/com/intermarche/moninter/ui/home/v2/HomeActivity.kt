@@ -295,9 +295,11 @@ class HomeActivity :
                         eventLabel = "$storeItm::$storeCity"
                     )
                     viewModel.state.value.store?.let {
-                        StoreDetailsActivityResultContract().createIntent(
-                            this,
-                            StoreDetailsLauncherParams(StoreType.DRIVE, it)
+                        goTo(
+                            StoreDetailsActivityResultContract().createIntent(
+                                this,
+                                StoreDetailsLauncherParams(StoreType.DRIVE, it)
+                            )
                         )
                     }
                 },

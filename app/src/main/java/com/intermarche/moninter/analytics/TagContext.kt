@@ -619,7 +619,7 @@ class TagContext(
         const val USER_ID_WEB_KEY = "user_id_web"
         const val USER_FID_STORE_ID_ITM_KEY = "user_fid_store_id_itm"
         const val USER_ACCOUNT_TYPE_KEY = "user_account_type"
-        const val USER_ECUSTOMER_STAT_KEY = "user_ecustomer_stat"
+        const val USER_ECUSTOMER_STAT_KEY = "user_ecustomer_status"
         const val USER_STORE_ID_ITM_KEY = "store_id_itm"
         const val USER_STORE_ECOMMERCE_STATUS_KEY = "store_ecommerce_status"
         const val USER_ID_RCU_SHA256 = "user_id_RCU"

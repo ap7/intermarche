@@ -140,11 +140,13 @@ class CheckoutModule {
     @CheckoutScope
     fun provideRecapDeliveryFactory(
         chooseDeliveryUseCase: ChooseDeliveryUseCase,
-        totalCommandUseCase: TotalCommandUseCase
+        totalCommandUseCase: TotalCommandUseCase,
+        tagManager: TagManager
     ): RecapDeliveryViewModelFactory {
         return RecapDeliveryViewModelFactory(
             chooseDeliveryUseCase = chooseDeliveryUseCase,
-            totalCommandUseCase = totalCommandUseCase
+            totalCommandUseCase = totalCommandUseCase,
+            tagManager = tagManager
         )
     }
 

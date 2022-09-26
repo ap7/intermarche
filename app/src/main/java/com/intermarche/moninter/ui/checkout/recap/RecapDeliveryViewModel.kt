@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.checkout.recap
 
 import androidx.databinding.ObservableArrayList
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication.Companion.resources
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
@@ -15,7 +16,8 @@ import kotlinx.coroutines.Dispatchers
 class RecapDeliveryViewModel(
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
     totalCommandUseCase: TotalCommandUseCase,
-    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    private val tagManager: TagManager
 ) : RecapBaseViewModel(totalCommandUseCase, backgroundDispatcher) {
 
     val deliveryRecap = ObservableArrayList<AutobindedViewModel>()
@@ -31,13 +33,18 @@ class RecapDeliveryViewModel(
         val mkpPackages = chooseDeliveryUseCase.getPickedPackages()
 
         if (itmMethod != null) {
+            val deliveryServiceProvider = chooseDeliveryUseCase
+                .getDeliveryServiceProviderMetadatas()
             deliveryRecap.add(
                 RecapDeliveryItemItm(
                     chooseDeliveryUseCase.getSelectedSlot(),
                     itmMethod.accessMode,
-                    chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas(),
+                    deliveryServiceProvider,
                     ShippingExtraCostViewModel(itmMethod)
                 )
+            )
+            tagManager.tagContext.updateUserDeliveryPartnerProperties(
+                deliveryServiceProvider?.label
             )
         }
 
@@ -61,9 +68,13 @@ class RecapDeliveryViewModel(
 
 class RecapDeliveryViewModelFactory(
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
-    private val totalCommandUseCase: TotalCommandUseCase
+    private val totalCommandUseCase: TotalCommandUseCase,
+    private val tagManager: TagManager
 ) {
     fun supply(): RecapDeliveryViewModel {
-        return RecapDeliveryViewModel(chooseDeliveryUseCase, totalCommandUseCase)
+        return RecapDeliveryViewModel(
+            chooseDeliveryUseCase, totalCommandUseCase,
+            tagManager = tagManager
+        )
     }
 }

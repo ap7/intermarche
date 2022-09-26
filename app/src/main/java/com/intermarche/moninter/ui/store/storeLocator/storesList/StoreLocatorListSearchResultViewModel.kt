@@ -47,7 +47,7 @@ class StoreLocatorListSearchResultViewModel(
                         tagManager.tagSearchStoreZeroResultScreen()
                     }
                     val uiStoresList = searchResult.storesList.mapIndexed { index, store ->
-                        mapper.map(store, searchResult.centerPosition, index.plus(1))
+                        mapper.map(store, searchResult.centerPosition, index)
                     }
                     StoresListUiState(
                         position = searchResult.centerPosition,

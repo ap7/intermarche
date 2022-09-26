@@ -51,7 +51,7 @@ class StoreLocatorMapSearchResultViewModel(
                         StoreMapPin(
                             store = mapper.map(
                                 store, searchResult.centerPosition,
-                                index.plus(1)
+                                index
                             )
                         )
                     }

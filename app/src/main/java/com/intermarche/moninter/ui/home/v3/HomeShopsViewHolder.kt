@@ -39,6 +39,7 @@ class HomeShopsViewHolder(
     override val variable: Int = BR.model,
     val homeShopsState: StateFlow<HomeShopsState>,
     val onHomeShopSelected: (HomeShop) -> Unit,
+    val onHomeShopRedirection: (String) -> Unit,
     val retryFetch: () -> Unit,
     val listenerCellProduct: (CellProductActions, CellProductModel) -> Unit
 ) : AutobindedViewModel {
@@ -59,6 +60,7 @@ data class HomeShopsState(
     val isAddToShoListAllowed: Boolean = false,
     val error: Throwable?
 )
+
 @Suppress("LongMethod")
 @OptIn(ExperimentalFoundationApi::class)
 @BindingAdapter("bindHomeShops")
@@ -66,9 +68,9 @@ fun bindHomeShops(view: ComposeView, viewModel: HomeShopsViewHolder) {
     view.setContent {
         MonInterTheme {
             val state = viewModel.homeShopsState.collectAsState()
-            state.value.let {
+            state.value.let { shopsState ->
                 // Promotions section
-                if (it.homeShops.isNotEmpty()) {
+                if (shopsState.homeShops.isNotEmpty()) {
                     Column(
                         Modifier.fillMaxWidth().background(ItmColors.blueGrey)
                             .padding(vertical = 24.dp)
@@ -81,19 +83,19 @@ fun bindHomeShops(view: ComposeView, viewModel: HomeShopsViewHolder) {
 
                         Spacer(Modifier.height(8.dp))
                         SliderPromotionTitles(
-                            titlesList = it.homeShops.map {
+                            titlesList = shopsState.homeShops.map {
                                 HomeShopTitleItem(title = it.title, id = it.shopId)
                             },
-                            selectedHomeShopId = it.selectedHomeShopId,
+                            selectedHomeShopId = shopsState.selectedHomeShopId,
                             onSelectedItem = {
                                 viewModel.onHomeShopClicked(it)
                             }
                         )
                         Spacer(Modifier.height(16.dp))
-                        if (it.loading) {
+                        if (shopsState.loading) {
                             Loader(modifier = Modifier.height(200.dp))
                         } else {
-                            val error = it.error
+                            val error = shopsState.error
                             if (error != null) {
                                 ErrorState(
                                     throwable = error,
@@ -102,7 +104,7 @@ fun bindHomeShops(view: ComposeView, viewModel: HomeShopsViewHolder) {
                                     }
                                 )
                             }
-                            if (it.productList.isNotEmpty()) {
+                            if (shopsState.productList.isNotEmpty()) {
                                 CompositionLocalProvider(
                                     LocalOverScrollConfiguration provides null
                                 ) {
@@ -111,13 +113,51 @@ fun bindHomeShops(view: ComposeView, viewModel: HomeShopsViewHolder) {
                                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                                         contentPadding = PaddingValues(horizontal = 16.dp)
                                     ) {
-                                        items(it.productList) { productCell ->
+                                        /***
+                                         * Card visual shop to see more product
+                                         */
+                                        shopsState.selectedHomeShopId?.let { shopId ->
+                                            shopsState.homeShops.firstOrNull { item ->
+                                                item.shopId == shopId
+                                            }?.let { selectedShop ->
+                                                item {
+                                                    HomeVisualShop(
+                                                        shopId = shopId,
+                                                        shopTitle = selectedShop.title,
+                                                        imageUrl = selectedShop.images.mainImageUrl,
+                                                        onVisualShopClick = {
+                                                            viewModel.onHomeShopRedirection(it)
+                                                        }
+
+                                                    )
+                                                }
+                                            }
+                                        }
+
+                                        /***
+                                         * Slider that contain 5 products
+                                         */
+                                        items(shopsState.productList) { productCell ->
                                             CellProduct(
                                                 cellModel = productCell,
-                                                shoppingListAllowed = it.isAddToShoListAllowed,
+                                                shoppingListAllowed = shopsState.isAddToShoListAllowed,
                                                 cartRendering = CellProductCartRendering.SLIDER,
                                                 listener = viewModel.listenerCellProduct
                                             )
+                                        }
+
+                                        /***
+                                         * Card to see more product
+                                         */
+                                        item {
+                                            shopsState.selectedHomeShopId?.let { shopId ->
+                                                HomeShopCardSeeMoreProduct(
+                                                    shopId = shopId,
+                                                    onSeeMoreProductClick = {
+                                                        viewModel.onHomeShopRedirection(it)
+                                                    }
+                                                )
+                                            }
                                         }
                                     }
                                 }

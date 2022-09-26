@@ -225,11 +225,10 @@ class HomeViewModel(
     }
 
     private val homePromoShopsViewModel by lazy {
-        HomePromoShopsViewModel(onShopRedirection = { homeShop ->
-            goToShop.value = homeShop.shopId
-        }, onProspectusRedirection = {
-            onProspectusItemTitleClicked.pushEvent(Unit)
-        })
+        HomePromoShopsViewModel(
+            onShopRedirection = { homeShop -> goToShop.value = homeShop.shopId },
+            onProspectusRedirection = { onProspectusItemTitleClicked.pushEvent(Unit) }
+        )
     }
 
     private val homeShopsViewHolder by lazy {
@@ -265,6 +264,9 @@ class HomeViewModel(
                     state.copy(selectedHomeShopId = shopSelected.shopId)
                 }
                 fetchHomeShopProductList()
+            },
+            onHomeShopRedirection = {
+                goToShop.value = it
             },
             retryFetch = {
                 fetchHomeShopProductList()
@@ -427,7 +429,8 @@ class HomeViewModel(
                                                 order.toUiLastOrder(
                                                     androidResources,
                                                     userProfile.getAccount()?.firstName,
-                                                    remoteOrderStatusConfig = remoteOrderStatusConfigUseCase.remoteOrderStatusConfig
+                                                    remoteOrderStatusConfig =
+                                                    remoteOrderStatusConfigUseCase.remoteOrderStatusConfig
                                                 )
                                             )
                                         )

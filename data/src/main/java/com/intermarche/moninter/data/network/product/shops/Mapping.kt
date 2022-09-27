@@ -55,7 +55,6 @@ fun ShopJson.CategoryJson.toProductList(
     )
 
 fun ShopGaleriesJson.toGalleries(): HomeGalleries {
-
     return HomeGalleries(
         promoGallery = galleries.firstOrNull { it.id == PROMOTIONS.idName }
             ?.toGallery(),
@@ -67,6 +66,6 @@ fun ShopGalleryJson.toGallery() = Gallery(
     id = id,
     title = title,
     text = text,
-    imageUrl = imageUrl,
-    shops = shops.map { it.toHomeShop() }
+    imageUrl = imageUrl ?: "",
+    shops = shops?.map { it.toHomeShop() } ?: emptyList()
 )

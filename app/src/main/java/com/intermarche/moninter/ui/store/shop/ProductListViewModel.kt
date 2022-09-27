@@ -50,7 +50,7 @@ class ProductListViewModelShopFactory(
             modeFilter = CATEGORY,
             localPreferences = localPreferences,
             tagManager = tagManager,
-            quantityUpdateUseCase = quantityUpdateUseCase,
+            quantityUpdateUseCase = quantityUpdateUseCase
         )
     }
 }

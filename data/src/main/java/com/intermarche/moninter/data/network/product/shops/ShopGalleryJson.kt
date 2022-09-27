@@ -13,6 +13,6 @@ data class ShopGalleryJson(
     @SerializedName("id") val id: String,
     @SerializedName("libelle") val title: String,
     @SerializedName("description") val text: String,
-    @SerializedName("image") val imageUrl: String,
-    @SerializedName("boutiques") val shops: List<ShopLightJson>
+    @SerializedName("image") val imageUrl: String?,
+    @SerializedName("boutiques") val shops: List<ShopLightJson>?
 )

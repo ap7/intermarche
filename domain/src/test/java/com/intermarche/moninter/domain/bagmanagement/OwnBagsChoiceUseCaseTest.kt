@@ -44,7 +44,7 @@ class OwnBagsChoiceUseCaseTest {
         given(localPreferences.isUseOwnBags()).willReturn(true)
 
         // When
-        useCase.applySavedUserChoice()
+        useCase.applySavedUserChoice(Store.AccessMode.DRIVE)
 
         // Then
         assertEquals(false, checkoutData.needBag)
@@ -61,7 +61,7 @@ class OwnBagsChoiceUseCaseTest {
         given(checkoutInfosRepository.checkoutData).willReturn(checkoutData)
 
         // When
-        useCase.applySavedUserChoice()
+        useCase.applySavedUserChoice(Store.AccessMode.SHIPPING)
 
         // Then
         assertEquals(null, checkoutData.needBag)
@@ -78,7 +78,7 @@ class OwnBagsChoiceUseCaseTest {
         given(localPreferences.isUseOwnBagsChoiceSaved()).willReturn(false)
 
         // When
-        useCase.applySavedUserChoice()
+        useCase.applySavedUserChoice(Store.AccessMode.DRIVE)
 
         // Then
         assertEquals(null, checkoutData.needBag)

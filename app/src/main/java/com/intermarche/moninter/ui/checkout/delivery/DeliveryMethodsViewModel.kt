@@ -137,7 +137,7 @@ class DeliveryMethodsMainViewModel(
     fun resetAccessMode(accessMode: Store.AccessMode) {
         this.accessMode = accessMode
         chooseDeliveryUseCase.resetSlot()
-        ownBagsUseCase.applySavedUserChoice()
+        ownBagsUseCase.applySavedUserChoice(accessMode)
         deselectTimeSlot()
     }
 
@@ -329,7 +329,7 @@ class DeliveryMethodsMainViewModel(
 
     override fun onStart(owner: LifecycleOwner) {
         super.onStart(owner)
-        ownBagsUseCase.applySavedUserChoice()
+        accessMode?.let { ownBagsUseCase.applySavedUserChoice(it) }
     }
 
     fun setCartFooterVisible(isCartFooterVisible: Boolean) {

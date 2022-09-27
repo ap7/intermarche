@@ -10,10 +10,10 @@ class OwnBagsChoiceUseCase(
 ) {
     private val accessModesWithBagManagement = setOf(Store.AccessMode.DRIVE)
 
-    fun applySavedUserChoice() {
+    fun applySavedUserChoice(accessMode: Store.AccessMode) {
         val checkoutData = checkoutInfosRepository.checkoutData
-        if (checkoutData.chosenAccessMode in accessModesWithBagManagement &&
-            checkoutData.getMethod()?.isMovingForThePlanet == true &&
+        if (accessMode in accessModesWithBagManagement &&
+            checkoutData.getMethod(accessMode)?.isMovingForThePlanet == true &&
             localPreferences.isUseOwnBagsChoiceSaved()
         ) {
             setUseOwnBags(localPreferences.isUseOwnBags(), false)
@@ -52,6 +52,7 @@ class OwnBagsChoiceUseCase(
     fun getUserChoice(): Boolean? = checkoutInfosRepository.checkoutData.needBag
 
     fun userHasToChoose(): Boolean {
+
         val chosenDeliveryMethod = checkoutInfosRepository.checkoutData.getMethod()
         return chosenDeliveryMethod != null &&
             chosenDeliveryMethod.accessMode in accessModesWithBagManagement &&

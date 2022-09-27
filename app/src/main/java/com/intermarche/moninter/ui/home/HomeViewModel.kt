@@ -69,6 +69,7 @@ import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
+import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
@@ -91,14 +92,13 @@ import com.intermarche.moninter.ui.home.v2.HomePromoShopsViewModel
 import com.intermarche.moninter.ui.home.v2.HomeRemoteBannerViewModel
 import com.intermarche.moninter.ui.home.v2.HomeRemoteCardViewModel
 import com.intermarche.moninter.ui.home.v2.HomeRemoteContainer
-import com.intermarche.moninter.ui.home.v3.HomeShopsState
-import com.intermarche.moninter.ui.home.v3.HomeShopsViewHolder
+import com.intermarche.moninter.ui.home.v3.homepromotion.HomePromotionSliderState
+import com.intermarche.moninter.ui.home.v3.homepromotion.homePromotionSliderEmptyState
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.home.view.HomeGasPricesViewModel
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsViewModel
 import com.intermarche.moninter.ui.home.view.HomeTgTgViewModel
-import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.SearchType
 import com.intermarche.moninter.ui.shared.logic.observeSearchType
@@ -214,9 +214,9 @@ class HomeViewModel(
     val scanOnly: ObservableBoolean = ObservableBoolean(false)
     val searchAvailable: ObservableBoolean = ObservableBoolean(false)
     val onProspectusItemTitleClicked: LiveEvent<Unit> = LiveEvent()
-    private val _homeShopState: MutableStateFlow<HomeShopsState> =
-        MutableStateFlow(HomeShopsState(emptyList(), null, error = null))
-    val homeShopList: StateFlow<HomeShopsState> = _homeShopState
+    private val _homePromotionSliderState: MutableStateFlow<HomePromotionSliderState> =
+        MutableStateFlow(homePromotionSliderEmptyState())
+    val homePromotionSliderState: StateFlow<HomePromotionSliderState> = _homePromotionSliderState
 
     private var fetchHomeShopProductListJob: Job? = null
 
@@ -225,78 +225,19 @@ class HomeViewModel(
     }
 
     private val homePromoShopsViewModel by lazy {
-        HomePromoShopsViewModel(
-            onShopRedirection = { homeShop -> goToShop.value = homeShop.shopId },
-            onProspectusRedirection = { onProspectusItemTitleClicked.pushEvent(Unit) }
-        )
+        HomePromoShopsViewModel(onShopRedirection = { homeShop ->
+            goToShop.value = homeShop.shopId
+        }, onProspectusRedirection = {
+            onProspectusItemTitleClicked.pushEvent(Unit)
+        })
     }
 
-    private val homeShopsViewHolder by lazy {
-        disposables += Observable.combineLatest(
-            shoppingCart.observeItems(CartType.ALL).distinctUntilChanged(),
-            onlinePreferences.observeAccount().map { it.isPresent }.distinctUntilChanged()
-        ) { items, isUserConnect ->
-            Pair(items, isUserConnect)
-        }.subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe({
-                _homeShopState.update { state ->
-                    state.copy(
-                        productList = state.productList.map {
-                            val shoppingCartItem =
-                                shoppingCart[it.product.getIdProduct()]
-                            it.product.toCellModel(
-                                item = shoppingCartItem,
-                                locale = countryLocale,
-                                resources = androidResources
-                            )
-                        },
-                        isAddToShoListAllowed = it.second
-                    )
-                }
-            }, {
-            })
-        HomeShopsViewHolder(
-            homeShopsState = homeShopList,
-            onHomeShopSelected = { shopSelected ->
-                Timber.e("Shop Selected ${shopSelected.title}")
-                _homeShopState.update { state ->
-                    state.copy(selectedHomeShopId = shopSelected.shopId)
-                }
-                fetchHomeShopProductList()
-            },
-            onHomeShopRedirection = {
-                goToShop.value = it
-            },
-            retryFetch = {
-                fetchHomeShopProductList()
-            },
-            listenerCellProduct = { action: CellProductActions, cell: CellProductModel ->
-                when (action) {
-                    CellProductActions.PRODUCT -> {
-                        onShowProductDetails.value = cell.product
-                    }
-                    CellProductActions.SHOPPING_LIST -> {
-                        onAddToFavouriteListClick(cell.product)
-                    }
-                    CellProductActions.ADD_CART -> {
-                        onShoppingCartClick(cell, null)
-                    }
-                    CellProductActions.ADD_CART_QUANTITY -> {
-                        onShoppingCartQuantityClick(cell, null)
-                    }
-                    CellProductActions.ALTERNATIVES -> {
-                        // Nothing to do
-                    }
-                    CellProductActions.DELETE -> {
-                        // Nothing to do
-                    }
-                    CellProductActions.COMMENT -> {
-                        // Nothing to do
-                    }
-                }
-            }
-        )
+    fun onHomeShopSelected(homeShop: HomeShop) {
+        Timber.e("${homeShop.title}")
+        _homePromotionSliderState.update { state ->
+            state.copy(selectedHomeShopId = homeShop.shopId)
+        }
+        fetchHomeShopProductList()
     }
 
     val homeGalleries by lazy {
@@ -312,6 +253,30 @@ class HomeViewModel(
 
     override fun onCreate(owner: LifecycleOwner) {
         super.onCreate(owner)
+        disposables += Observable.combineLatest(
+            shoppingCart.observeItems(CartType.ALL).distinctUntilChanged(),
+            onlinePreferences.observeAccount().map { it.isPresent }.distinctUntilChanged()
+        ) { items, isUserConnect ->
+            Pair(items, isUserConnect)
+        }.subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({
+                _homePromotionSliderState.update { state ->
+                    state.copy(
+                        productList = state.productList.map {
+                            val shoppingCartItem =
+                                shoppingCart[it.product.getIdProduct()]
+                            it.product.toCellModel(
+                                item = shoppingCartItem,
+                                locale = countryLocale,
+                                resources = androidResources
+                            )
+                        },
+                        isAddToShoListAllowed = it.second
+                    )
+                }
+            }, {
+            })
         disposables += HomeCustomisation.onChange
             .map {
                 val localViewItems = mutableListOf(
@@ -430,7 +395,8 @@ class HomeViewModel(
                                                     androidResources,
                                                     userProfile.getAccount()?.firstName,
                                                     remoteOrderStatusConfig =
-                                                    remoteOrderStatusConfigUseCase.remoteOrderStatusConfig
+                                                    remoteOrderStatusConfigUseCase
+                                                        .remoteOrderStatusConfig
                                                 )
                                             )
                                         )
@@ -574,7 +540,8 @@ class HomeViewModel(
     private val loyaltyLastOrderZip = Observable.zip(
         lastOrderMaybe,
         loyaltyMaybe,
-        remoteParamsUseCase.getRemoteNumberVisitToBonus().toObservable()
+        remoteParamsUseCase.getRemoteNumberVisitToBonus()
+            .toObservable()
     ) { uiPendingOrder: Pair<Optional<UiLastOrder>, Long>, loyaltyState: LoyaltyState?, nbToBonus: Int ->
         Triple(uiPendingOrder, loyaltyState, nbToBonus)
     }.subscribeOn(ItmSchedulers.io())
@@ -818,7 +785,9 @@ class HomeViewModel(
                                         }
                                     }
                                 )
-                                viewModelItems.removeAll { viewModel -> viewModel is QuadriptiqueViewModel }
+                                viewModelItems.removeAll { viewModel ->
+                                    viewModel is QuadriptiqueViewModel
+                                }
                                 if (viewModelItems.size >= QUADRIPTIQUE_HOME_POSITION + 1) {
                                     viewModelItems.add(
                                         QUADRIPTIQUE_HOME_POSITION,
@@ -829,7 +798,9 @@ class HomeViewModel(
                                 }
                             }
                         } else {
-                            viewModelItems.removeAll { viewModel -> viewModel is QuadriptiqueViewModel }
+                            viewModelItems.removeAll { viewModel ->
+                                viewModel is QuadriptiqueViewModel
+                            }
                         }
                     }
             }
@@ -881,11 +852,8 @@ class HomeViewModel(
                 homePromoShopsViewModel.setHomeShops(it.promoGallery?.shops)
                 it.promoGallery?.shops?.let { homeShops ->
                     if (homeShops.isNotEmpty()) {
-                        if (viewModelItems.none { homeItem -> homeItem is HomeShopsViewHolder }) {
-                            viewModelItems.add(0, homeShopsViewHolder)
-                        }
-                        _homeShopState.value =
-                            HomeShopsState(
+                        _homePromotionSliderState.value =
+                            HomePromotionSliderState(
                                 homeShops,
                                 homeShops.firstOrNull()?.shopId,
                                 emptyList(),
@@ -894,22 +862,22 @@ class HomeViewModel(
                             )
                         fetchHomeShopProductList()
                     } else {
-                        viewModelItems.remove(homeShopsViewHolder)
+                        _homePromotionSliderState.value = homePromotionSliderEmptyState()
                     }
                 } ?: kotlin.run {
-                    viewModelItems.remove(homeShopsViewHolder)
+                    _homePromotionSliderState.value = homePromotionSliderEmptyState()
                 }
             }, {
                 Timber.e(it.toString())
                 homeGalleries.setGalleries(null)
                 homePromoShopsViewModel.setHomeShops(null)
-                viewModelItems.remove(homeShopsViewHolder)
+                _homePromotionSliderState.value = homePromotionSliderEmptyState()
             })
     }
 
-    private fun fetchHomeShopProductList() {
-        val shopId = _homeShopState.value.selectedHomeShopId ?: return
-        _homeShopState.update {
+    fun fetchHomeShopProductList() {
+        val shopId = _homePromotionSliderState.value.selectedHomeShopId ?: return
+        _homePromotionSliderState.update {
             it.copy(loading = true, productList = emptyList(), error = null)
         }
         fetchHomeShopProductListJob?.cancel()
@@ -919,7 +887,7 @@ class HomeViewModel(
                 getHomeGalleriesInteractor.getHomeShopByShopId(shopId)
                     .onSuccess { shop ->
                         withContext(Dispatchers.Main) {
-                            _homeShopState.update {
+                            _homePromotionSliderState.update {
                                 it.copy(
                                     productList = shop.defaultCategoryProducts
                                         .filter { it.isAvailable }
@@ -941,7 +909,7 @@ class HomeViewModel(
                         }
                     }.onFailure { throwable ->
                         if (throwable !is CancellationException) {
-                            _homeShopState.update {
+                            _homePromotionSliderState.update {
                                 it.copy(
                                     loading = false,
                                     productList = emptyList(),

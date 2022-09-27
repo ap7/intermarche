@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.home.v3
+package com.intermarche.moninter.ui.home.v3.homepromotion
 
 import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.foundation.layout.Arrangement
@@ -38,7 +38,9 @@ fun SliderPromotionTitles(
                 onClick = {
                     onSelectedItem(item.id)
                 },
-                state = if (item.id == selectedHomeShopId) ChipsState.SELECTED else ChipsState.ENABLED
+                state = if (item.id == selectedHomeShopId) {
+                    ChipsState.SELECTED
+                } else ChipsState.ENABLED
             )
         }
         if (selectedHomeShopId != null) {

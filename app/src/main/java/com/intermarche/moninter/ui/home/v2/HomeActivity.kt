@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.view.MotionEvent
 import android.view.View
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
@@ -46,15 +47,18 @@ import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.goToScanActivity
 import com.intermarche.moninter.ui.home.HomeViewModel
+import com.intermarche.moninter.ui.home.v3.homepromotion.HomePromotionSliderComposable
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.home.view.StoreAndLastOrderCompose
 import com.intermarche.moninter.ui.order.itm.OrderDetailActivity
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FLAGSHIP
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
+import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.prospectus.prosprectusList.ProspectusListActivity
 import com.intermarche.moninter.ui.quickShopping.QuickShoppingActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.data.StoreType
@@ -189,43 +193,17 @@ class HomeActivity :
         viewModel.onAddToShoppingCart.observe(this) {
             val model = it.first
             val isInCart = it.second
-            if (!isInCart) {
-                addToShoppingCart(
-                    model.product,
-                    tagManager = tagManager,
-                    action = { quantity ->
-                        viewModel.updateItemQuantity(model.product, quantity)
-                    },
-                    isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
-                        model.product
-                    ),
-                    auctionId = it.third
-                )?.show()
-            } else {
-                QuantityPickerDialog.show(
-                    this@HomeActivity,
-                    model.product,
-                    viewModel.shoppingCart[model.product.getIdProduct()]?.quantityIncrementCount,
-                    offerId = null,
-                    auctionId = it.third
-                )
-            }
+            addToShoppingCart(model.product, isInCart, it.third)
         }
         viewModel.onShowProductDetails.observe(
             this,
             Observer {
-                goTo(
-                    ProductDetailsActivity.createIntent(
-                        this@HomeActivity,
-                        it,
-                        FROM_FLAGSHIP
-                    )
-                )
+                showDetailsProduct(it)
             }
         )
 
         viewModel.goToShop.observe(this) {
-            startActivity(ShopActivity.createIntent(this, it))
+            redirectToShop(it)
         }
 
         viewModel.onProspectusItemTitleClicked.observe(this) {
@@ -346,6 +324,49 @@ class HomeActivity :
                 viewModel.luckyCartUseCase.trackClick(it)
                 this.handleLuckyCartClick(it)
             })
+        }
+
+        bindings.homePromotionSlider.setContent {
+            val homePromotionSliderState = viewModel.homePromotionSliderState.collectAsState()
+            MonInterTheme {
+                HomePromotionSliderComposable(
+                    shopsState = homePromotionSliderState.value,
+                    onHomeShopRedirection = {
+                        redirectToShop(it)
+                    },
+                    onHomeShopSelected = { shopSelected ->
+                        viewModel.onHomeShopSelected(shopSelected)
+                    },
+                    retryFetch = {
+                        viewModel.fetchHomeShopProductList()
+                    },
+                    listenerCellProduct = { action: CellProductActions, cell: CellProductModel ->
+                        when (action) {
+                            CellProductActions.PRODUCT -> {
+                                showDetailsProduct(cell.product)
+                            }
+                            CellProductActions.SHOPPING_LIST -> {
+                                addToShoppingCartList(cell.product)
+                            }
+                            CellProductActions.ADD_CART -> {
+                                addToShoppingCart(cell.product, false, null)
+                            }
+                            CellProductActions.ADD_CART_QUANTITY -> {
+                                addToShoppingCart(cell.product, true, null)
+                            }
+                            CellProductActions.ALTERNATIVES -> {
+                                // Nothing to do
+                            }
+                            CellProductActions.DELETE -> {
+                                // Nothing to do
+                            }
+                            CellProductActions.COMMENT -> {
+                                // Nothing to do
+                            }
+                        }
+                    }
+                )
+            }
         }
     }
 
@@ -610,5 +631,43 @@ class HomeActivity :
 
     override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
         displayConfirmationSnackBar(this, shoppingListItem)
+    }
+
+    private fun addToShoppingCart(product: Product, isInCart: Boolean, auctionId: String?) {
+        if (!isInCart) {
+            addToShoppingCart(
+                product,
+                tagManager = tagManager,
+                action = { quantity ->
+                    viewModel.updateItemQuantity(product, quantity)
+                },
+                isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
+                    product
+                ),
+                auctionId = auctionId
+            )?.show()
+        } else {
+            QuantityPickerDialog.show(
+                this@HomeActivity,
+                product,
+                viewModel.shoppingCart[product.getIdProduct()]?.quantityIncrementCount,
+                offerId = null,
+                auctionId = auctionId
+            )
+        }
+    }
+
+    private fun showDetailsProduct(product: Product) {
+        goTo(
+            ProductDetailsActivity.createIntent(
+                this@HomeActivity,
+                product,
+                FROM_FLAGSHIP
+            )
+        )
+    }
+
+    private fun redirectToShop(shopId: String) {
+        startActivity(ShopActivity.createIntent(this, shopId))
     }
 }

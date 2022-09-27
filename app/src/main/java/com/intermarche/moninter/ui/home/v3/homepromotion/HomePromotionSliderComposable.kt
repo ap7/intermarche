@@ -1,0 +1,143 @@
+package com.intermarche.moninter.ui.home.v3.homepromotion
+
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.LocalOverScrollConfiguration
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.store.shop.HomeShop
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
+import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
+import com.intermarche.moninter.ui.designsystem.organisms.Loader
+import com.intermarche.moninter.ui.home.v3.HomeShopCardSeeMoreProduct
+import com.intermarche.moninter.ui.home.v3.HomeVisualShop
+import com.intermarche.moninter.ui.home.v3.SHOP_CARD_HEIGHT
+import com.intermarche.moninter.ui.product.productcell.CellProduct
+import com.intermarche.moninter.ui.product.productcell.CellProductActions
+import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun HomePromotionSliderComposable(
+    shopsState: HomePromotionSliderState,
+    onHomeShopSelected: (HomeShop) -> Unit,
+    retryFetch: () -> Unit,
+    listenerCellProduct: (CellProductActions, CellProductModel) -> Unit,
+    onHomeShopRedirection: (String) -> Unit
+) {
+    if (shopsState.homeShops.isNotEmpty()) {
+        Column(
+            Modifier.fillMaxWidth().background(ItmColors.blueGrey)
+                .padding(vertical = 24.dp)
+
+        ) {
+            TextTitle2(
+                stringResource(R.string.home_promo_shops_slider_title),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
+            )
+
+            Spacer(Modifier.height(8.dp))
+            SliderPromotionTitles(
+                titlesList = shopsState.homeShops.map {
+                    HomeShopTitleItem(title = it.title, id = it.shopId)
+                },
+                selectedHomeShopId = shopsState.selectedHomeShopId,
+                onSelectedItem = { selectedId ->
+                    shopsState.homeShops.firstOrNull { it.shopId == selectedId }?.let { homeShop ->
+                        onHomeShopSelected(homeShop)
+                    }
+                }
+            )
+            Spacer(Modifier.height(16.dp))
+            if (shopsState.loading) {
+                Loader(modifier = Modifier.height(SHOP_CARD_HEIGHT))
+            } else {
+                val error = shopsState.error
+                if (error != null) {
+                    ErrorState(
+                        throwable = error,
+                        onClickPrimaryAction = {
+                            retryFetch()
+                        }
+                    )
+                } else {
+                    if (shopsState.productList.isNotEmpty()) {
+                        CompositionLocalProvider(
+                            LocalOverScrollConfiguration provides null
+                        ) {
+                            LazyRow(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                contentPadding = PaddingValues(horizontal = 16.dp)
+                            ) {
+                                /***
+                                 * Card visual shop to see more product
+                                 */
+                                shopsState.selectedHomeShopId?.let { shopId ->
+                                    shopsState.homeShops.firstOrNull { item ->
+                                        item.shopId == shopId
+                                    }?.let { selectedShop ->
+                                        item {
+                                            HomeVisualShop(
+                                                shopId = shopId,
+                                                shopTitle = selectedShop.title,
+                                                imageUrl = selectedShop.images.mainImageUrl,
+                                                onVisualShopClick = {
+                                                    onHomeShopRedirection(it)
+                                                }
+
+                                            )
+                                        }
+                                    }
+                                }
+
+                                /***
+                                 * Slider that contain 5 products
+                                 */
+                                items(shopsState.productList, key = {
+                                    it.product.itemId ?: it.product.idProduit
+                                }) { productCell ->
+                                    CellProduct(
+                                        cellModel = productCell,
+                                        shoppingListAllowed = shopsState.isAddToShoListAllowed,
+                                        cartRendering = CellProductCartRendering.SLIDER,
+                                        listener = listenerCellProduct
+                                    )
+                                }
+
+                                /***
+                                 * Card to see more product
+                                 */
+                                item {
+                                    shopsState.selectedHomeShopId?.let { shopId ->
+                                        HomeShopCardSeeMoreProduct(
+                                            shopId = shopId,
+                                            onSeeMoreProductClick = {
+                                                onHomeShopRedirection(it)
+                                            }
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

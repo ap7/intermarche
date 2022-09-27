@@ -74,33 +74,33 @@
                             <include
                                 android:id="@+id/toolbarSearchContainer"
                                 layout="@layout/toolbar_search_container"
+                                visible="@{model.searchTextMode}"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_centerVertical="true"
                                 android:layout_marginEnd="@dimen/value_12dp"
                                 android:layout_toStartOf="@+id/toolbar_shopping_cart_summary"
-                                android:visibility="invisible"
-                                visible="@{model.searchTextMode}" />
+                                android:visibility="invisible" />
 
                             <ImageButton
                                 android:id="@+id/home_scan_toolbar"
-                                android:visibility="invisible"
-                                android:alpha="0"
                                 android:layout_width="@dimen/value_40dp"
                                 android:layout_height="@dimen/value_40dp"
                                 android:layout_centerVertical="true"
                                 android:layout_marginEnd="@dimen/value_12dp"
                                 android:layout_toStartOf="@+id/toolbar_shopping_cart_summary"
+                                android:alpha="0"
                                 android:background="?attr/actionBarItemBackground"
-                                android:src="@drawable/ic_scan_product" />
+                                android:src="@drawable/ic_scan_product"
+                                android:visibility="invisible" />
 
                             <!--Shopping Cart -->
                             <include
                                 layout="@layout/toolbar_shopping_cart_summary"
                                 android:layout_width="@dimen/toolbar_shopping_cart_summary"
                                 android:layout_height="@dimen/value_56dp"
-                                bind:model="@{shoppingCartToolbarViewModel.shoppingCartToolbarModel}"
-                                android:layout_alignParentEnd="true" />
+                                android:layout_alignParentEnd="true"
+                                bind:model="@{shoppingCartToolbarViewModel.shoppingCartToolbarModel}" />
 
 
                         </RelativeLayout>
@@ -193,8 +193,8 @@
                                         android:id="@+id/separator_scan"
                                         android:layout_width="@dimen/value_1dp"
                                         android:layout_height="@dimen/value_0dp"
-                                        android:layout_marginBottom="@dimen/value_4dp"
                                         android:layout_marginTop="@dimen/value_4dp"
+                                        android:layout_marginBottom="@dimen/value_4dp"
                                         android:background="@color/grey200"
                                         app:layout_constraintBottom_toBottomOf="parent"
                                         app:layout_constraintEnd_toEndOf="parent"
@@ -238,22 +238,22 @@
                             </androidx.cardview.widget.CardView>
 
                             <androidx.cardview.widget.CardView
+                                android:id="@+id/scan_only_container"
                                 style="@style/card_view_search_app_bar_home"
+                                visible="@{model.scanOnly}"
                                 android:layout_marginTop="@dimen/value_8dp"
+                                android:clickable="true"
+                                android:focusable="true"
                                 app:cardCornerRadius="@dimen/value_8dp"
                                 app:cardElevation="@dimen/value_4dp"
-                                android:clickable="true"
-                                tools:visibility="gone"
-                                android:focusable="true"
-                                android:id="@+id/scan_only_container"
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintTop_toBottomOf="@id/txtLabelCommande"
-                                visible="@{model.scanOnly}">
+                                tools:visibility="gone">
 
                                 <androidx.constraintlayout.widget.ConstraintLayout
                                     android:layout_width="match_parent"
-                                    android:paddingHorizontal="@dimen/value_16dp"
-                                    android:layout_height="match_parent">
+                                    android:layout_height="match_parent"
+                                    android:paddingHorizontal="@dimen/value_16dp">
 
                                     <ImageView
                                         android:id="@+id/scan_only_icon"
@@ -268,13 +268,13 @@
                                         android:id="@+id/place_holder_scan"
                                         android:layout_width="0dp"
                                         android:layout_height="0dp"
+                                        android:layout_marginStart="@dimen/value_4dp"
                                         android:gravity="center_vertical"
                                         android:text="@string/label_search_scan_only_product"
                                         app:layout_constraintBottom_toBottomOf="parent"
-                                        android:layout_marginStart="@dimen/value_4dp"
                                         app:layout_constraintEnd_toEndOf="parent"
-                                        app:layout_constraintStart_toStartOf="parent"
                                         app:layout_constraintEnd_toStartOf="@+id/scan_only_icon"
+                                        app:layout_constraintStart_toStartOf="parent"
                                         app:layout_constraintTop_toTopOf="parent" />
 
                                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -320,12 +320,17 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content" />
 
-                        <androidx.recyclerview.widget.RecyclerView
+                        <androidx.compose.ui.platform.ComposeView
+                            android:id="@+id/home_promotion_slider"
                             android:layout_width="match_parent"
-                            autobind="@{model.viewModelItems}"
+                            android:layout_height="wrap_content" />
+
+                        <androidx.recyclerview.widget.RecyclerView
                             android:id="@+id/dynamic_items"
-                            android:nestedScrollingEnabled="false"
-                            android:layout_height="match_parent" />
+                            autobind="@{model.viewModelItems}"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:nestedScrollingEnabled="false" />
 
                         <androidx.compose.ui.platform.ComposeView
                             android:id="@+id/luckyCartBanner"
@@ -339,14 +344,14 @@
                         <include
                             android:id="@+id/home_tgtg"
                             layout="@layout/tgtg_layout"
-                            bind:model="@{model.homeTgTgViewModel}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/value_8dp"
                             android:layout_marginEnd="@dimen/value_8dp"
                             android:layout_marginBottom="@dimen/value_24dp"
-                            tools:visibility="visible"
-                            android:visibility="gone" />
+                            android:visibility="gone"
+                            bind:model="@{model.homeTgTgViewModel}"
+                            tools:visibility="visible" />
 
 
                         <include

@@ -13,7 +13,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
-import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.advertisement.LuckyCartGameAd
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
@@ -52,11 +51,9 @@ import com.intermarche.moninter.ui.checkout.orderrecap.CartOrdersStatus.TIMEOUT
 import com.intermarche.moninter.ui.checkout.payment.toLabel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.widget.ItemSeparatorViewModel
-import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
-import java.util.Locale
 import java.util.concurrent.TimeUnit.MILLISECONDS
 import timber.log.Timber
 
@@ -159,12 +156,6 @@ class OrderRecapViewModel(
                     pickedDeliveryMethod = chooseDeliveryUseCase.getSelectedMethod(),
                     pickedTimeSlot = chooseDeliveryUseCase.getSelectedSlot(),
                     pickedServiceProvider = chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas(),
-                    price = PriceFormatter.format(
-                        Locale.getDefault(), currency,
-                        order.amount
-                            ?: 0.0,
-                        true
-                    ),
                 )
             )
             orderRecapViewHoldersList.add(ItemSeparatorViewModel())

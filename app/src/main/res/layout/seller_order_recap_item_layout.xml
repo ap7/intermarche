@@ -98,7 +98,7 @@
                     <TextView
                         android:gravity="end"
                         tools:text="189,90 €"
-                        android:text="@{model.amount}" />
+                        android:text="@{model.totalItemAmount}" />
                 </TableRow>
                 <TableRow
                     android:layout_marginBottom="@dimen/value_4dp"

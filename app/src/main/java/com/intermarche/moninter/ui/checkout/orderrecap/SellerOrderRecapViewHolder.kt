@@ -29,7 +29,6 @@ class SellerOrderRecapViewHolder(
     val pickedDeliveryMethod: DeliveryMethod?,
     val pickedTimeSlot: TimeSlot?,
     val pickedServiceProvider: ServiceProviderMetaData?,
-    val price: String,
     override val layout: Int = R.layout.seller_order_recap_item_layout,
     override val variable: Int = BR.model
 ) : AutobindedViewModel {
@@ -48,8 +47,6 @@ class SellerOrderRecapViewHolder(
 
     val itemsCountRes = R.string.checkout_footer_items_count
     val itemsCountArg = arrayOf(order.itemsCount)
-    val amount = PriceFormatter.format(price = order.amount ?: 0.0)
-    val paidAmount = PriceFormatter.format(price = order.paidAmount ?: 0.0)
 
     private val cashbackValue = order.usedLoyaltyAmount ?: 0.0
     val hasLoyaltyCashback = cashbackValue > 0
@@ -90,6 +87,16 @@ class SellerOrderRecapViewHolder(
     private val housingExtraCostValue = order.housingExtraCost ?: 0.0
     val hasFloorFees = housingExtraCostValue > 0.0
     val housingExtraCost = PriceFormatter.format(price = housingExtraCostValue)
+
+    private val deliveryTotalCost = (
+        (order.deliveryCost ?: 0.0) +
+            volumeExtraCostValue +
+            housingExtraCostValue
+        )
+
+    val totalItemAmount = PriceFormatter.format(price = (order.amount ?: 0.0) - deliveryTotalCost)
+
+    val paidAmount = PriceFormatter.format(price = (order.paidAmount ?: 0.0) - cashbackValue)
 
     init {
         getSellerRecapInfo()

@@ -61,4 +61,9 @@ class PaymentMethodUseCase(
             it.type == DELIVERY || it.type == PREPARATION
         }.sumOf { it.amount.value }
     }
+
+    fun clearPaymentChoices() {
+        val data = checkoutInfosRepository.checkoutData
+        checkoutInfosRepository.updateData(data.copy(paymentType = null))
+    }
 }

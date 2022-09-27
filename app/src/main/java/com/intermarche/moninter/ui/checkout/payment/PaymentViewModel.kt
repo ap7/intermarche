@@ -279,6 +279,7 @@ class PaymentViewModel(
     }
     private fun dismissErrorRedirectTo(event: SingleEvent) {
         dismissError()
+        clearOnBack()
         singleEvent.pushEvent(event)
     }
 
@@ -553,6 +554,13 @@ class PaymentViewModel(
         isOnlinePaymentRequested = false
         tagOrderSuccess()
         singleEvent.pushEvent(SingleEvent.GotoOrderRecap)
+    }
+
+    fun clearOnBack() {
+        compositeDisposable.clear()
+        cashback?.onCleared()
+        paymentMethodUseCase.clearPaymentChoices()
+        itmReductionsUseCase.clearItmReductionsPaymentChoices()
     }
 
     /* *********************************************

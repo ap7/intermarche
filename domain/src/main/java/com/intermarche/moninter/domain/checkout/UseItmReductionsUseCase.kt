@@ -217,4 +217,15 @@ class UseItmReductionsUseCase(
     private fun centsToPrice(cents: Long): Double {
         return cents / CENTS
     }
+
+    fun clearItmReductionsPaymentChoices() {
+        checkoutInfosRepository.updateData(
+            checkoutInfosRepository.checkoutData.copy(
+                usedDiscount = null,
+                useVouchers = null,
+                usableVouchersAmount = 0.0,
+                usedLoyalty = 0.0
+            )
+        )
+    }
 }

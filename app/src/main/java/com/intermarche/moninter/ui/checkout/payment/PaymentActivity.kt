@@ -240,12 +240,13 @@ class PaymentActivity :
     }
 
     override fun onSupportNavigateUp(): Boolean {
-        tagManager.sendCancelPaiement()
-        return finish().let { true }
+        onBackPressed()
+        return true
     }
 
     override fun onBackPressed() {
         tagManager.sendCancelPaiement()
+        paymentViewModel.clearOnBack()
         super.onBackPressed()
     }
 

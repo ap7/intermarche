@@ -12,22 +12,23 @@ data class CommunitiesStatusResponse(
 data class CommunityStatusResponse(
     val communityType: CommunityType,
     val status: CommunityStatus,
-    val expirationDate: LocalDate,
-    val communityDetails: CommunityDetailsStatusResponse
+    val validationDate: LocalDate?,
+    val expirationDate: LocalDate?,
+    val cancellationDate: LocalDate?,
+    val communityDetails: CommunityDetailsStatusResponse?
 )
 
 @Keep
 data class CommunityDetailsStatusResponse(
-    val infantFirstName: String?,
-    val infantDueDate: LocalDate?,
     val children: List<CommunityDetailChildrenResponse>?,
 )
 
 @Keep
 data class CommunityDetailChildrenResponse(
     val firstName: String,
-    val lastName: String,
-    val birthDate: LocalDate,
+    val lastName: String?,
+    val birthDate: LocalDate?,
+    val validationStatus: String?,
 )
 
 @Keep
@@ -49,4 +50,9 @@ enum class CommunityType {
     BIG_FAMILY,
     BABY,
     LIMITED_BUDGET
+}
+
+@Keep
+enum class CommunityStatusType {
+    REGISTRATION, UPDATE, EXTENSION
 }

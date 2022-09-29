@@ -22,22 +22,26 @@ data class CommunitiesStatusResponseJson(
 data class CommunityStatusResponseJson(
     @SerializedName("communityType") val communityType: String?,
     @SerializedName("status") val status: String?,
+    @SerializedName("validationDate") val validationDate: String?,
     @SerializedName("expirationDate") val expirationDate: String?,
+    @SerializedName("cancellationDate") val cancellationDate: String?,
     @SerializedName("communityDetails") val communityDetails: CommunityDetailsStatusResponseJson?
 )
 
 @Keep
 data class CommunityDetailsStatusResponseJson(
-    @SerializedName("infantFirstName") val infantFirstName: String?,
-    @SerializedName("infantDueDate") val infantDueDate: String?,
-    @SerializedName("children") val children: List<CommunityDetailChildrenResponseJson>?
+    @SerializedName(
+        "children",
+        alternate = ["infants"]
+    ) val children: List<CommunityDetailChildrenResponseJson>?
 )
 
 @Keep
 data class CommunityDetailChildrenResponseJson(
     @SerializedName("firstName") val firstName: String?,
     @SerializedName("lastName") val lastName: String?,
-    @SerializedName("birthDate") val birthDate: String?
+    @SerializedName("birthDate") val birthDate: String?,
+    @SerializedName("validationStatus") val validationStatus: String?,
 )
 
 fun CommunitiesStatusResponseJson.toDomain() = kotlin.runCatching {
@@ -48,15 +52,15 @@ fun CommunityStatusResponseJson.toDomain() = kotlin.runCatching {
     CommunityStatusResponse(
         CommunityType.valueOf(communityType!!),
         CommunityStatus.valueOf(status!!),
-        expirationDate?.toLocalDate(communityDateFormatter)!!,
-        communityDetails?.toDomain()?.getOrNull()!!
+        validationDate?.toLocalDate(communityDateFormatter),
+        expirationDate?.toLocalDate(communityDateFormatter),
+        cancellationDate?.toLocalDate(communityDateFormatter),
+        communityDetails?.toDomain()?.getOrNull()
     )
 }
 
 fun CommunityDetailsStatusResponseJson.toDomain() = kotlin.runCatching {
     CommunityDetailsStatusResponse(
-        infantFirstName,
-        infantDueDate?.toLocalDate(communityDateFormatter),
         children?.mapNotNull { it.toDomain().getOrNull() }
     )
 }
@@ -64,7 +68,8 @@ fun CommunityDetailsStatusResponseJson.toDomain() = kotlin.runCatching {
 fun CommunityDetailChildrenResponseJson.toDomain() = kotlin.runCatching {
     CommunityDetailChildrenResponse(
         firstName!!,
-        lastName!!,
-        birthDate?.toLocalDate(communityDateFormatter)!!
+        lastName,
+        birthDate?.toLocalDate(communityDateFormatter),
+        validationStatus
     )
 }

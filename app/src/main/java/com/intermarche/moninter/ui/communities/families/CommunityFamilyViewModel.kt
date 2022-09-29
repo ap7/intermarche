@@ -4,10 +4,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.community.CommunityFamilyChild
+import com.intermarche.moninter.domain.community.CommunityStatusType
 import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.ui.communities.families.CommunityFamilyViewModel.Companion.MIN_CHILDREN_NECESSARY
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.DateFormatter.communityDateFormatter
+import com.intermarche.moninter.utils.DateFormatter.format
+import com.intermarche.moninter.utils.DateFormatter.parse
+import java.util.ArrayList
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -56,6 +60,7 @@ class CommunityFamilyViewModel(private val now: Now) : ViewModel() {
 
     fun editChild(position: Int) {
         _communityFamily.value.children[position].let { child ->
+            if (!child.editable) return
             currentPos = position
             val ordinalName = ChildrenData.getValueFromIndex(position)
             val data = when (child) {
@@ -92,6 +97,27 @@ class CommunityFamilyViewModel(private val now: Now) : ViewModel() {
         if (_communityFamily.value.children.size < MAX_CHILDREN_ALLOWED) {
             _editingChild.value = CommunityChildUiState(R.string.community_family_child_other, true)
             currentPos = -1
+        }
+    }
+
+    fun setEditModeIfNeeded(type: CommunityStatusType, listChild: ArrayList<CommunityFamilyChild>) {
+        if (type != CommunityStatusType.REGISTRATION) {
+            val childrenUIState = listChild.mapIndexed { index, communityFamilyChild ->
+                val date = parse(communityFamilyChild.birthDate, communityDateFormatter)
+                CommunityFamilyChildren.CommunityFamilyChildrenUIState(
+                    communityFamilyChild.firstName,
+                    communityFamilyChild.lastName,
+                    date,
+                    format(date),
+                    index >= MIN_CHILDREN_NECESSARY,
+                    canEdit = false
+                )
+            }
+            _communityFamily.update {
+                it.copy(
+                    children = childrenUIState
+                )
+            }
         }
     }
 
@@ -183,7 +209,8 @@ class CommunityFamilyViewModel(private val now: Now) : ViewModel() {
                 _communityFamily.value.children
                     .filterIsInstance<CommunityFamilyChildren.CommunityFamilyChildrenUIState>()
                     .any {
-                        it.birthdate?.plusYears(MAX_AGE_ALLOWED)?.isAfter(now.localDate()) ?: false
+                        it.birthdate?.plusYears(MAX_AGE_ALLOWED)?.isAfter(now.localDate())
+                            ?: false
                     }
             if (!minorChildren) {
                 _communityFamily.update {
@@ -215,7 +242,7 @@ data class CommunityFamilyUIState(
     val errorWording: Int? = null
 )
 
-sealed class CommunityFamilyChildren(val optional: Boolean = false) {
+sealed class CommunityFamilyChildren(val optional: Boolean = false, val editable: Boolean = true) {
     data class UnknownChildrenUiState(
         val labelID: Int,
         val optionalChild: Boolean = false
@@ -226,8 +253,9 @@ sealed class CommunityFamilyChildren(val optional: Boolean = false) {
         val lastName: String,
         val birthdate: LocalDate?,
         val readableBirthdate: String,
-        val optionalChild: Boolean = false
-    ) : CommunityFamilyChildren(optionalChild)
+        val optionalChild: Boolean = false,
+        val canEdit: Boolean = true
+    ) : CommunityFamilyChildren(optionalChild, canEdit)
 }
 
 data class CommunityChildUiState(

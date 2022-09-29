@@ -9,17 +9,19 @@ import com.intermarche.moninter.ui.communities.CommunitiesUIStateInfos
 import com.intermarche.moninter.ui.communities.CommunityCard
 
 val previewData = CommunitiesUIState(
-    CommunitiesUIStateInfos.BABY,
-    CommunityType.BABY,
+    CommunitiesUIStateInfos.FAMILY,
+    CommunityType.BIG_FAMILY,
     CommunityStatus.ARRIVE_A_EXPIRATION,
+    "18/07/2023",
     "18/07/1990",
+    "18/07/2022",
     42
 )
 
 @Preview
 @Composable
 fun PreviewCommuBaby() {
-    CommunityCard(CommunitiesUIState(CommunitiesUIStateInfos.BABY, null)) {
+    CommunityCard(CommunitiesUIState(CommunitiesUIStateInfos.FAMILY, null)) {
     }
 }
 

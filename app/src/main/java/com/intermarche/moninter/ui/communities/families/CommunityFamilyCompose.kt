@@ -185,13 +185,15 @@ fun CommunityChildrenDetail(
                     )
                     Spacer(modifier = Modifier.width(16.dp))
                 }
-                Image(
-                    painter = painterResource(id = R.drawable.ic_community_edit),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .padding(end = 8.dp)
-                        .clickable { listenerAction.invoke(CommunityFamilyAction.EditChild(index)) }
-                )
+                if (child.editable) {
+                    Image(
+                        painter = painterResource(id = R.drawable.ic_community_edit),
+                        contentDescription = null,
+                        modifier = Modifier
+                            .padding(end = 8.dp)
+                            .clickable { listenerAction.invoke(CommunityFamilyAction.EditChild(index)) }
+                    )
+                }
             }
         }
     }
@@ -211,7 +213,10 @@ fun PreviewFamily() {
                 ),
                 CommunityFamilyChildren.UnknownChildrenUiState(R.string.community_family_child_second),
                 CommunityFamilyChildren.UnknownChildrenUiState(R.string.community_family_child_third),
-                CommunityFamilyChildren.UnknownChildrenUiState(R.string.community_family_child_other, true),
+                CommunityFamilyChildren.UnknownChildrenUiState(
+                    R.string.community_family_child_other,
+                    true
+                ),
             ),
             R.string.error_length_comment
         )

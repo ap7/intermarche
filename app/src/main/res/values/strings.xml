@@ -740,7 +740,7 @@
     <string name="community_family_processing_title">Il nous reste à valider vos pièces justificatives</string>
     <string name="community_family_processing_desc">Vous recevrez dans les prochains jours un e-mail pour confirmer votre inscription</string>
     <string name="community_family_validated">Validée</string>
-    <string name="community_family_validated_date">Expire le %s</string>
+    <string name="community_family_validated_date">Validée le %1$s - Expire le %2$s</string>
     <string name="community_family_validated_products">Voir les produits</string>
     <string name="community_family_expire_soon">Arrive à expiration</string>
     <string name="community_family_expire_soon_date">Expire le %s</string>

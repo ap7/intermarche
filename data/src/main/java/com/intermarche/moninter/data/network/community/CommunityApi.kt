@@ -4,6 +4,7 @@ import okhttp3.MultipartBody
 import retrofit2.Response
 import retrofit2.http.GET
 import retrofit2.http.Multipart
+import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.Part
 import retrofit2.http.Path
@@ -13,6 +14,14 @@ interface CommunityApi {
     @Multipart
     @POST("/communities/v1/customers/{userId}/memberships")
     suspend fun sendFamilyAdhesion(
+        @Path("userId") userId: String,
+        @Part("request") request: CommunityFamilyRequestJson,
+        @Part files: List<MultipartBody.Part>?,
+    ): Response<CommunityFamilyResponseJson>
+
+    @Multipart
+    @PATCH("/communities/v1/customers/{userId}/memberships")
+    suspend fun patchCommunityAdhesion(
         @Path("userId") userId: String,
         @Part("request") request: CommunityFamilyRequestJson,
         @Part files: List<MultipartBody.Part>?,

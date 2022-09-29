@@ -7,7 +7,10 @@ import android.view.MenuItem
 import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.community.CommunityFamilyChild
+import com.intermarche.moninter.domain.community.CommunityStatusType
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.communities.BaseCommunityAttachmentActivity
 import com.intermarche.moninter.ui.communities.families.attachment.CommunityFamilyAttachmentActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.utils.goTo
@@ -21,7 +24,20 @@ class CommunityFamilyActivity :
     NavigableActivity(R.layout.generic_activity_nocart_compose, Type.ACCOUNT) {
 
     companion object {
-        fun createIntent(source: Context) = source.intentFor<CommunityFamilyActivity>()
+        const val KEY_TYPE_SUBSCRIPTION = "KEY_TYPE_SUBSCRIPTION"
+
+        fun createIntent(
+            source: Context,
+            type: CommunityStatusType,
+            listChildren: List<CommunityFamilyChild> = emptyList()
+        ) =
+            source.intentFor<CommunityFamilyActivity>().apply {
+                putExtra(KEY_TYPE_SUBSCRIPTION, type)
+                putParcelableArrayListExtra(
+                    BaseCommunityAttachmentActivity.INTENT_KEY_CHILDREN,
+                    ArrayList(listChildren)
+                )
+            }
     }
 
     @Inject
@@ -39,6 +55,12 @@ class CommunityFamilyActivity :
                 CommunityFamilyScreen(viewModel, listenerAction)
             }
         }
+        viewModel.setEditModeIfNeeded(
+            (intent.getStringExtra(KEY_TYPE_SUBSCRIPTION) as CommunityStatusType?)
+                ?: CommunityStatusType.REGISTRATION,
+            intent.getParcelableArrayListExtra(BaseCommunityAttachmentActivity.INTENT_KEY_CHILDREN)
+                ?: arrayListOf()
+        )
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -84,7 +106,12 @@ class CommunityFamilyActivity :
                 if (!viewModel.hasErrors()) {
                     goTo(
                         CommunityFamilyAttachmentActivity
-                            .createIntent(this, viewModel.getDataForAttachment())
+                            .createIntent(
+                                this,
+                                viewModel.getDataForAttachment(),
+                                (intent.getSerializableExtra(KEY_TYPE_SUBSCRIPTION) as CommunityStatusType?)
+                                    ?: CommunityStatusType.REGISTRATION
+                            )
                     )
                 }
             }

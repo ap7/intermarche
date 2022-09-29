@@ -4,11 +4,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.di.BackgroundDispatcher
+import com.intermarche.moninter.domain.community.CommunityFamilyChild
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase
 import com.intermarche.moninter.domain.community.CommunityStatus
 import com.intermarche.moninter.domain.community.CommunityStatusResponse
 import com.intermarche.moninter.domain.community.CommunityType
 import com.intermarche.moninter.domain.utils.Now
+import com.intermarche.moninter.utils.DateFormatter.communityDateFormatter
 import com.intermarche.moninter.utils.DateFormatter.format
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -16,6 +18,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.threeten.bp.temporal.ChronoUnit
 import timber.log.Timber
 
 class CommunitiesViewModelFactory(val useCase: CommunityFamilyUseCase, val now: Now) :
@@ -44,7 +47,7 @@ class CommunitiesViewModel(
 
     private val statusResponse: ArrayList<CommunityStatusResponse> = arrayListOf()
 
-    init {
+    fun getStatus() {
         viewModelScope.launch(backgroundDispatcher) {
             val response = useCase.getFamilyAndBabyStatus()
             if (response.isSuccess) {
@@ -72,14 +75,37 @@ class CommunitiesViewModel(
         matchingResponse: CommunityStatusResponse,
         community: MutableStateFlow<CommunitiesUIState>
     ) {
+        val cancellationDateReadable =
+            matchingResponse.cancellationDate?.let { format(it) } ?: kotlin.run { null }
+        val validationDateReadable =
+            matchingResponse.validationDate?.let { format(it) } ?: kotlin.run { null }
+        val expirationDateReadable =
+            matchingResponse.expirationDate?.let { format(it) } ?: kotlin.run { null }
+        val remainingDays = matchingResponse.expirationDate?.let {
+            ChronoUnit.DAYS.between(now.localDate(), it).toInt()
+        } ?: kotlin.run { null }
+
         community.update {
             it.copy(
                 type = matchingResponse.communityType,
                 status = matchingResponse.status,
-                expirationDate = format(matchingResponse.expirationDate),
-                remainingDays = now.localDate().until(matchingResponse.expirationDate).days
+                validationDate = validationDateReadable,
+                expirationDate = expirationDateReadable,
+                cancellationDate = cancellationDateReadable,
+                remainingDays = remainingDays
             )
         }
+    }
+
+    fun getFamilyChildren(): List<CommunityFamilyChild> {
+        return statusResponse.firstOrNull { response ->
+            response.communityType == CommunityType.BIG_FAMILY
+        }?.let {
+            it.communityDetails?.children?.map { child ->
+                val birthDate = child.birthDate?.format(communityDateFormatter) ?: ""
+                CommunityFamilyChild(child.firstName, child.lastName ?: "", birthDate)
+            }
+        } ?: kotlin.run { emptyList() }
     }
 }
 
@@ -88,5 +114,7 @@ data class CommunitiesUIState(
     val type: CommunityType? = null,
     val status: CommunityStatus? = null,
     val expirationDate: String? = null,
+    val validationDate: String? = null,
+    val cancellationDate: String? = null,
     val remainingDays: Int? = null
 )

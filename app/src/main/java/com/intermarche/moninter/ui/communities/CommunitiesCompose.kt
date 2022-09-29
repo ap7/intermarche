@@ -110,6 +110,7 @@ fun CommunityCard(
     Card(
         shape = RoundedCornerShape(16.dp),
     ) {
+        CommunityCardEdit(infos, listener)
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -137,6 +138,7 @@ fun CommunityCard(
             }
             infos.status?.let {
                 when (it) {
+                    CommunityStatus.EN_COURS_DE_PROLONGATION,
                     CommunityStatus.EN_COURS_DE_TRAITEMENT -> {
                         CommunityProcessingContent(infos)
                     }
@@ -149,6 +151,7 @@ fun CommunityCard(
                     CommunityStatus.EXPIRE -> {
                         CommunityExpiredContent(infos, listener)
                     }
+                    CommunityStatus.CLOTURE,
                     CommunityStatus.DESINSCRIT -> {
                         CommunityTerminatedContent(infos, listener)
                     }
@@ -159,6 +162,27 @@ fun CommunityCard(
             } ?: kotlin.run {
                 CommunitySubscribeContent(infos, listener)
             }
+        }
+    }
+}
+
+@Composable
+fun CommunityCardEdit(uiState: CommunitiesUIState, listener: (action: CommunitiesAction) -> Unit) {
+    if (uiState.status == CommunityStatus.VALIDE) {
+        Box(
+            contentAlignment = Alignment.TopEnd,
+            modifier = Modifier
+                .fillMaxWidth()
+        ) {
+            Image(
+                painter = painterResource(id = R.drawable.ic_community_edit),
+                contentDescription = null,
+                modifier = Modifier
+                    .padding(16.dp)
+                    .clickable {
+                        listener.invoke(uiState.uiState.validatedUpdateLink)
+                    }
+            )
         }
     }
 }

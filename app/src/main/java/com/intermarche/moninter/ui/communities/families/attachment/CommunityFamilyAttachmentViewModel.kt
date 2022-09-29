@@ -7,6 +7,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.community.CommunityFamilyChild
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase
+import com.intermarche.moninter.domain.community.CommunityStatusType
 import com.intermarche.moninter.ui.communities.BaseCommunityAttachmentViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -33,13 +34,14 @@ class CommunityFamilyAttachmentViewModel(
 
     private val listChildrenData = arrayListOf<CommunityFamilyChild>()
 
-    fun validateSubscription() {
+    fun validateSubscription(type: CommunityStatusType) {
         viewModelScope.launch(backgroundDispatcher) {
             val response = useCase.adhereToFamily(
                 listChildrenData,
                 listFiles.map {
                     Pair(it.first, it.third)
-                }
+                },
+                type
             )
             _singleEvent.emit(
                 if (response.isSuccess) {

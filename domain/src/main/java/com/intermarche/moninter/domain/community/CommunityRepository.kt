@@ -10,6 +10,12 @@ interface CommunityRepository {
         files: List<Pair<InputStream, String>>,
     ): Result<CommunityResponse>
 
+    suspend fun patchCommunityAdhesion(
+        userId: String,
+        body: CommunityRequest,
+        files: List<Pair<InputStream, String>>,
+    ): Result<CommunityResponse>
+
     suspend fun sendBabyAdhesion(
         userId: String,
         body: CommunityRequest

@@ -1,9 +1,6 @@
 package com.intermarche.moninter.domain.community
 
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.community.CommunityFamilyUseCase.Companion.COMMUNITY_TYPE_BABY
-import com.intermarche.moninter.domain.community.CommunityFamilyUseCase.Companion.COMMUNITY_TYPE_BUDGET
-import com.intermarche.moninter.domain.community.CommunityFamilyUseCase.Companion.STATUS_TYPE
 import java.io.InputStream
 
 class CommunityFamilyUseCase(
@@ -14,22 +11,34 @@ class CommunityFamilyUseCase(
         const val COMMUNITY_TYPE_FAMILY = "BIG_FAMILY"
         const val COMMUNITY_TYPE_BABY = "BABY"
         const val COMMUNITY_TYPE_BUDGET = "LIMITED_BUDGET"
-        const val STATUS_TYPE = "REGISTRATION"
     }
 
     suspend fun adhereToFamily(
         children: List<CommunityFamilyChild>,
-        files: List<Pair<InputStream, String>>
+        files: List<Pair<InputStream, String>>,
+        type: CommunityStatusType
     ): Result<CommunityResponse> {
-        return repo.sendFamilyAdhesion(
-            getUserID(),
-            CommunityRequest(
-                COMMUNITY_TYPE_FAMILY,
-                STATUS_TYPE,
-                children
-            ),
-            files
-        )
+        return if (type == CommunityStatusType.REGISTRATION) {
+            repo.sendFamilyAdhesion(
+                getUserID(),
+                CommunityRequest(
+                    COMMUNITY_TYPE_FAMILY,
+                    type.name,
+                    children
+                ),
+                files
+            )
+        } else {
+            repo.patchCommunityAdhesion(
+                getUserID(),
+                CommunityRequest(
+                    COMMUNITY_TYPE_FAMILY,
+                    type.name,
+                    children
+                ),
+                files
+            )
+        }
     }
 
     suspend fun adhereToBaby(
@@ -39,7 +48,7 @@ class CommunityFamilyUseCase(
             getUserID(),
             CommunityRequest(
                 COMMUNITY_TYPE_BABY,
-                STATUS_TYPE,
+                CommunityStatusType.REGISTRATION.name,
                 infant = baby
             )
         )
@@ -52,7 +61,7 @@ class CommunityFamilyUseCase(
             getUserID(),
             CommunityRequest(
                 COMMUNITY_TYPE_BUDGET,
-                STATUS_TYPE,
+                CommunityStatusType.REGISTRATION.name,
             ),
             files
         )

@@ -17,6 +17,7 @@ enum class CommunitiesUIStateInfos(
     val validatedDateText: Int,
     val validatedProductText: Int,
     val validatedProductLink: CommunitiesAction,
+    val validatedUpdateLink: CommunitiesAction,
     val expireSoonText: Int,
     val expireSoonDateText: Int,
     val expireSoonExtendText: Int,
@@ -51,6 +52,7 @@ enum class CommunitiesUIStateInfos(
         R.string.community_family_validated_date,
         R.string.community_family_validated_products,
         CommunitiesAction.ProductsFamily,
+        CommunitiesAction.UpdateFamily,
         R.string.community_family_expire_soon,
         R.string.community_family_expire_soon_date,
         R.string.community_family_expire_soon_extend,
@@ -86,6 +88,7 @@ enum class CommunitiesUIStateInfos(
         R.string.community_family_validated_date,
         R.string.community_family_validated_products,
         CommunitiesAction.ProductsFamily,
+        CommunitiesAction.UpdateFamily,
         R.string.community_family_expire_soon,
         R.string.community_family_expire_soon_date,
         R.string.community_family_expire_soon_extend,
@@ -101,7 +104,7 @@ enum class CommunitiesUIStateInfos(
         R.string.community_family_terminated,
         R.string.community_family_terminated_date,
         R.string.community_family_terminated_extend,
-        CommunitiesAction.ExtendFamily
+        CommunitiesAction.SubscribeFamily
     ),
     BUDGET(
         R.drawable.ic_community_budget,
@@ -121,6 +124,7 @@ enum class CommunitiesUIStateInfos(
         R.string.community_family_validated_date,
         R.string.community_family_validated_products,
         CommunitiesAction.ProductsFamily,
+        CommunitiesAction.UpdateFamily,
         R.string.community_family_expire_soon,
         R.string.community_family_expire_soon_date,
         R.string.community_family_expire_soon_extend,

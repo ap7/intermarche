@@ -7,9 +7,11 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.community.CommunityFamilyChild
+import com.intermarche.moninter.domain.community.CommunityStatusType
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.communities.BaseCommunityAttachmentActivity
 import com.intermarche.moninter.ui.communities.CommunitiesActivity
+import com.intermarche.moninter.ui.communities.families.CommunityFamilyActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
@@ -21,8 +23,13 @@ import javax.inject.Inject
 class CommunityFamilyAttachmentActivity : BaseCommunityAttachmentActivity() {
 
     companion object {
-        fun createIntent(source: Context, children: List<CommunityFamilyChild>) =
+        fun createIntent(
+            source: Context,
+            children: List<CommunityFamilyChild>,
+            type: CommunityStatusType
+        ) =
             source.intentFor<CommunityFamilyAttachmentActivity>().apply {
+                putExtra(CommunityFamilyActivity.KEY_TYPE_SUBSCRIPTION, type)
                 putParcelableArrayListExtra(INTENT_KEY_CHILDREN, ArrayList(children))
             }
     }
@@ -68,7 +75,13 @@ class CommunityFamilyAttachmentActivity : BaseCommunityAttachmentActivity() {
                 openFileFromUri(viewModel.getAttachment(it.pos))
             }
             CommunityFamilyAttachmentAction.ValidateAttachments -> {
-                viewModel.validateSubscription()
+                viewModel.validateSubscription(
+                    (
+                        intent.getSerializableExtra(
+                            CommunityFamilyActivity.KEY_TYPE_SUBSCRIPTION
+                        ) as CommunityStatusType?
+                        ) ?: CommunityStatusType.REGISTRATION
+                )
             }
             CommunityFamilyAttachmentAction.DownloadExample -> {
             }

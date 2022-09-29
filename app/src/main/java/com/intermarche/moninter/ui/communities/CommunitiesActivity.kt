@@ -7,6 +7,7 @@ import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.util.toSlugify
+import com.intermarche.moninter.domain.community.CommunityStatusType
 import com.intermarche.moninter.domain.store.shop.COMMUNITY_FAMILY_SHOP_ID
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
@@ -42,6 +43,11 @@ class CommunitiesActivity :
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        viewModel.getStatus()
+    }
+
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home) onBackPressed()
         return super.onOptionsItemSelected(item)
@@ -52,9 +58,25 @@ class CommunitiesActivity :
             CommunitiesAction.SeeConditions -> {
                 goTo(LoyaltyTosActivity.createIntent(this, true))
             }
-            CommunitiesAction.ExtendFamily,
+            CommunitiesAction.UpdateFamily -> {
+                goTo(
+                    CommunityFamilyActivity.createIntent(
+                        this, CommunityStatusType.UPDATE,
+                        viewModel.getFamilyChildren()
+                    )
+                )
+            }
+            CommunitiesAction.ExtendFamily -> {
+                goTo(
+                    CommunityFamilyActivity.createIntent(
+                        this,
+                        CommunityStatusType.EXTENSION,
+                        viewModel.getFamilyChildren()
+                    )
+                )
+            }
             CommunitiesAction.SubscribeFamily -> {
-                goTo(CommunityFamilyActivity.createIntent(this))
+                goTo(CommunityFamilyActivity.createIntent(this, CommunityStatusType.REGISTRATION))
                 tagManager.tagEvent(
                     getString(R.string.interaction_community_subscribe),
                     getString(R.string.community_family_signup_title_screen).toSlugify()
@@ -81,7 +103,6 @@ class CommunitiesActivity :
                 )
             }
             else -> {
-                Timber.d("Not implemented for now")
             }
         }
     }
@@ -92,6 +113,7 @@ sealed class CommunitiesAction {
     object SubscribeFamily : CommunitiesAction()
     object ProductsFamily : CommunitiesAction()
     object ExtendFamily : CommunitiesAction()
+    object UpdateFamily : CommunitiesAction()
     object SubscribeBaby : CommunitiesAction()
     object ProductsBaby : CommunitiesAction()
     object ExtendBaby : CommunitiesAction()

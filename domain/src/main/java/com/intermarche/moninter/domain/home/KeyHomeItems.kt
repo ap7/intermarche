@@ -9,9 +9,9 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.subjects.BehaviorSubject
 
 object HomeCustomisation {
-    val items: MutableList<KeyHomeItems> = firstState()
+    var items: MutableList<KeyHomeItems> = firstState()
 
-    fun firstState(): MutableList<KeyHomeItems> {
+    private fun firstState(): MutableList<KeyHomeItems> {
         val mutableList = mutableListOf<KeyHomeItems>()
         mutableList.add(PROMO_SHOPS)
         mutableList.add(GALLERIES)
@@ -20,6 +20,10 @@ object HomeCustomisation {
         }
         mutableList.add(SHOPANIMATION)
         return mutableList
+    }
+
+    fun resetCustomisation() {
+        items = firstState()
     }
 
     val onChange: BehaviorSubject<Boolean> = BehaviorSubject.createDefault(true)

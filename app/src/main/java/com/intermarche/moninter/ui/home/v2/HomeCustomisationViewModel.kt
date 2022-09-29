@@ -66,16 +66,17 @@ class HomeCustomisationViewModel(private val localPreferences: LocalPreferences)
 
     fun reinitParams() {
         homeCustomisationItemViewModels.clear()
-        HomeCustomisation.firstState()
+        HomeCustomisation.resetCustomisation()
         HomeCustomisation.items.forEach {
             homeCustomisationItemViewModels.add(
                 HomeCustomisationItemViewModel(
-                    getHomeCustomisationTitleItem(it),
-                    it
+                    getHomeCustomisationTitleItem(itemKey = it),
+                    itemKey = it
                 )
             )
         }
         localPreferences.reorderHomeCustomisationreferences()
+        HomeCustomisation.onChange.onNext(true)
     }
 
     fun onCancelClicked() {

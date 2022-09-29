@@ -25,7 +25,7 @@ import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
-import kotlinx.android.synthetic.main.activity_home_customisation.*
+import kotlinx.android.synthetic.main.activity_home_customisation.recyclerView
 import timber.log.Timber
 
 class HomeCustomisationActivity :
@@ -56,6 +56,7 @@ class HomeCustomisationActivity :
                 return true
             }
 
+            @Suppress("EmptyFunctionBlock")
             override fun onSwiped(viewHolder: ViewHolder, direction: Int) {
             }
         }

@@ -642,15 +642,15 @@
     <string name="custom_offers_discount_type_immediate">T_de remise immédiate</string>
     <string name="custom_offers_discount_type_loyalty">T_en avantage carte</string>
     <string name="custom_offers_discount_type_package">T_sur le %dè acheté</string>
-    <string name="custom_offers_empty_title">T_Patience, vos avantages\nseront bientôt disponibles !</string>
-    <string name="custom_offers_empty_message">T_Pensez à revenir régulièrement pour faire le plein de nouvelles offres.</string>
-  <string name="custom_offers_holidays_empty_title">T_Patience, vos avantages\nseront bientôt disponibles !</string>
-  <string name="custom_offers_holidays_empty_message">T_Retrouvez-les prochainement dans un nouveau format. En attendant, allez faire un tour du côté de nos promotions.</string>
-  <string name="custom_offers_holidays_empty_message_cta">T_Voir les promotions</string>
-  <string name="custom_offers_optout_empty_title">Les offres personnalisées ne sont pas activées.</string>
-  <string name="custom_offers_optout_empty_message">Autorisez au préalable la navigation digitale personnalisée dans votre compte pour accéder aux offres personnalisées comme il vous plaît.</string>
-  <string name="custom_offers_optout_empty_message_cta">Modifier mes préférences</string>
-  <string name="custom_offers_empty_cta_message">T_Voir nos autres promotions</string>
+  <string name="custom_offers_empty_title">T_Encore un peu de patience</string>
+  <string name="custom_offers_empty_message">T_Il n’y a pas encore d’offres qui correspondent à vos habitudes d’achat. Revenez un peu plus tard et, en attendant, découvrez nos autres promotions. Plus vous utiliserez votre carte de fidélité, plus nous pourrons connaître vos préférences et vous proposer des offres adaptées.</string>
+  <string name="custom_offers_holidays_empty_title">T_Encore un peu de patience</string>
+  <string name="custom_offers_holidays_empty_message">T_Il n’y a pas encore d’offres qui correspondent à vos habitudes d’achat. Revenez un peu plus tard et, en attendant, découvrez nos autres promotions. Plus vous utiliserez votre carte de fidélité, plus nous pourrons connaître vos préférences et vous proposer des offres adaptées.</string>
+  <string name="custom_offers_holidays_empty_message_cta">T_Voir toutes les promotions</string>
+  <string name="custom_offers_empty_cta_message">T_Voir toutes les promotions</string>
+  <string name="custom_offers_optout_empty_title">T_Les offres personnalisées ne sont pas activées.</string>
+  <string name="custom_offers_optout_empty_message">T_Autorisez au préalable la navigation digitale personnalisée dans votre compte pour accéder aux offres personnalisées comme il vous plaît.</string>
+  <string name="custom_offers_optout_empty_message_cta">T_Modifier mes préférences</string>
 
     <string name="loyalty_state_waiting_association_title">A associação do seu cartão está em curso</string>
     <string name="loyalty_state_waiting_association_message">Estamos a associar o seu cartão de fidelidade à conta Intermarché. Esta operação pode levar alguns minutos.</string>

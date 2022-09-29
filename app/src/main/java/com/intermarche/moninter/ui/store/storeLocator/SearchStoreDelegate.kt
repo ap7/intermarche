@@ -1,7 +1,8 @@
 package com.intermarche.moninter.ui.store.storeLocator
 
+import androidx.lifecycle.AbstractSavedStateViewModelFactory
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.store.LatLon
@@ -61,8 +62,13 @@ class SearchStoreDelegateImpl(
     private val geoLocationUsesCase: GeoLocationUsesCase,
     private val searchStoresUseCase: SearchStoresUseCase,
     private val changeStoreManager: ChangeStoreManager,
+    private val savedStateHandle: SavedStateHandle,
     @BackgroundDispatcher val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel(), SearchStoreDelegate {
+
+    companion object {
+        private const val LAST_USER_SEARCH_KEY = "lastUserSearch"
+    }
 
     private val _lastSearchQuery = MutableSharedFlow<StoreLocatorQuery>()
     private val _lastSearchResult =
@@ -96,6 +102,14 @@ class SearchStoreDelegateImpl(
                 )
             }
         }.flowOn(backgroundDispatcher).launchIn(viewModelScope)
+
+        // In Case of Process kill; Emits the last search to recover the screen state
+        viewModelScope.launch {
+            val lastSearch = savedStateHandle.get<StoreLocatorSearch>(LAST_USER_SEARCH_KEY)
+            lastSearch?.let {
+                _currentUserSearch.emit(it)
+            }
+        }
     }
 
     override fun userHasLocalStore(): StateFlow<Boolean> = _userHasLocalStore
@@ -227,6 +241,7 @@ class SearchStoreDelegateImpl(
                     }
                 } else {
                     lastSearchLatLon = position
+                    savedStateHandle[LAST_USER_SEARCH_KEY] = search
                     _currentUserSearch.emit(search)
                 }
             }
@@ -340,14 +355,18 @@ class SearchStoreDelegateImpl(
 class StoreSearchDelegateFactory(
     private val geoLocationUsesCase: GeoLocationUsesCase,
     private val searchStoresUseCase: SearchStoresUseCase,
-    private val changeStoreManager: ChangeStoreManager
-) :
-    ViewModelProvider.Factory {
-    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+    private val changeStoreManager: ChangeStoreManager,
+) : AbstractSavedStateViewModelFactory() {
+    override fun <T : ViewModel?> create(
+        key: String,
+        modelClass: Class<T>,
+        handle: SavedStateHandle
+    ): T {
         return SearchStoreDelegateImpl(
             geoLocationUsesCase,
             searchStoresUseCase,
-            changeStoreManager
+            changeStoreManager,
+            handle
         ) as T
     }
 }

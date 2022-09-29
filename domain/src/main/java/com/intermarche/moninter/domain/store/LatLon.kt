@@ -13,8 +13,9 @@ data class LatLon(val latitude: Double, val longitude: Double) : Parcelable {
     override fun toString() = "$latitude,$longitude"
 }
 
+@Parcelize
 @Keep
-data class LatLonBounds(val southWest: LatLon, val northEast: LatLon) {
+data class LatLonBounds(val southWest: LatLon, val northEast: LatLon) : Parcelable {
     companion object {
         const val EARTH_RADIUS = 6371000.0
         const val DEFAULT_RADIUS = 100

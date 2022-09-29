@@ -1,9 +1,12 @@
 package com.intermarche.moninter.ui.store.storeLocator.address.search.model
 
+import android.os.Parcelable
+import androidx.annotation.Keep
 import androidx.compose.runtime.Immutable
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
 import com.intermarche.moninter.ui.store.storeLocator.address.search.model.StoreLocatorUiConstant.MIN_SUGGESTION_LENGTH
+import kotlinx.android.parcel.Parcelize
 
 @Immutable
 data class SearchAutocompleteAddressUiState(
@@ -19,22 +22,35 @@ data class SearchAutocompleteAddressUiState(
             currentSearchInput.length >= MIN_SUGGESTION_LENGTH
 }
 
-sealed class StoreLocatorQuery {
+@Keep
+sealed class StoreLocatorQuery : Parcelable {
+
+    @Keep
+    @Parcelize
     @Immutable
     object AroundMe : StoreLocatorQuery()
 
+    @Keep
+    @Parcelize
     @Immutable
     data class TextAddress(val address: String) : StoreLocatorQuery()
 
+    @Keep
+    @Parcelize
     @Immutable
     data class ZonedSearch(val bounds: LatLonBounds, val centerPosition: LatLon) :
         StoreLocatorQuery()
 }
 
-sealed class StoreLocatorSearch {
+@Keep
+sealed class StoreLocatorSearch : Parcelable {
+    @Keep
+    @Parcelize
     @Immutable
     object None : StoreLocatorSearch()
 
+    @Keep
+    @Parcelize
     @Immutable
     data class Search(
         val address: String,
@@ -43,6 +59,8 @@ sealed class StoreLocatorSearch {
         val city: String
     ) : StoreLocatorSearch()
 
+    @Keep
+    @Parcelize
     @Immutable
     data class SearchByZone(
         val zone: StoreLocatorQuery.ZonedSearch,

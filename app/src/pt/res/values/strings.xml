@@ -760,8 +760,11 @@
   <string name="community_status_terminated_date">T_Désinscrit le %s</string>
   <string name="community_status_terminated_extend">T_Refaire une demande d\'inscription</string>
   <string name="community_status_refusal">T_Refusée</string>
+  <string name="community_status_invalid">T_Invalide</string>
   <string name="community_status_refusal_reason">T_Votre demande a été refusée car %s</string>
   <string name="community_status_refusal_subscribe_text">T_Refaire une demande d\'inscription</string>
+  <string name="community_status_refusal_attachment_text">T_Re-télécharger mes justificatifs</string>
+  <string name="community_status_refusal_explanation_text">T_Pour plus d’informations, référez-vous à l’e-mail que vous avez reçu à ce sujet ou contactez le service clients</string>
   <string name="community_status_refusal_explanation_text">T_Pour plus d’informations, référez-vous à l’e-mail que vous avez reçu à ce sujet.</string>
   <string name="community_status_closed">T_Cloturée</string>
 

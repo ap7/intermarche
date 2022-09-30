@@ -156,10 +156,8 @@ fun CommunityCard(
                         CommunityClosedContent(
                             infos,
                             listener,
-                            R.string.community_status_terminated
                         )
                     }
-                    CommunityStatus.CLOTURE,
                     CommunityStatus.INVALIDE,
                     CommunityStatus.REFUSE -> {
                         if (infos.refusalExplanation != null) {
@@ -168,9 +166,14 @@ fun CommunityCard(
                             CommunityClosedContent(
                                 infos,
                                 listener,
-                                R.string.community_status_closed
                             )
                         }
+                    }
+                    CommunityStatus.CLOTURE -> {
+                        CommunityClosedContent(
+                            infos,
+                            listener,
+                        )
                     }
                     else -> {
                         CommunitySubscribeContent(infos, listener)

@@ -56,7 +56,7 @@ class CommunityFamilyActivity :
             }
         }
         viewModel.setEditModeIfNeeded(
-            (intent.getStringExtra(KEY_TYPE_SUBSCRIPTION) as CommunityStatusType?)
+            (intent.getSerializableExtra(KEY_TYPE_SUBSCRIPTION) as CommunityStatusType?)
                 ?: CommunityStatusType.REGISTRATION,
             intent.getParcelableArrayListExtra(BaseCommunityAttachmentActivity.INTENT_KEY_CHILDREN)
                 ?: arrayListOf()

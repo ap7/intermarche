@@ -25,6 +25,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.community.CommunityStatus
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey100
@@ -293,7 +294,6 @@ fun CommunityExpiredContent(
 fun CommunityClosedContent(
     uiInfos: CommunitiesUIState,
     listener: (action: CommunitiesAction) -> Unit,
-    wordingStatus: Int
 ) {
     Column(
         modifier = modifierStatus
@@ -307,8 +307,16 @@ fun CommunityClosedContent(
                         .background(color = ItmColors.red600)
                         .padding(horizontal = 16.dp)
                 ) {
+                    val wording = when (uiInfos.status) {
+                        CommunityStatus.CLOTURE -> {
+                            if (uiInfos.expirationDate != null) R.string.community_status_closed
+                            else R.string.community_status_invalid
+                        }
+                        CommunityStatus.DESINSCRIT -> R.string.community_status_terminated
+                        else -> R.string.community_status_closed
+                    }
                     TextContentSSB(
-                        labelRes = wordingStatus,
+                        labelRes = wording,
                         color = white,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                     )
@@ -320,6 +328,10 @@ fun CommunityClosedContent(
             }
         }
         Spacer(modifier = Modifier.height(8.dp))
+        uiInfos.refusalExplanation?.let {
+            Spacer(modifier = Modifier.width(8.dp))
+            TextContentSR(stringResource(R.string.community_status_refusal_reason, it))
+        }
         Spacer(modifier = Modifier.height(16.dp))
         OutlinedButton(
             onClick = { listener.invoke(CommunitiesAction.Subscribe(uiInfos.type)) },
@@ -329,6 +341,23 @@ fun CommunityClosedContent(
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(text = stringResource(R.string.community_status_terminated_extend))
+        }
+    }
+    if (uiInfos.expirationDate == null) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(grey100)
+                .padding(12.dp)
+        ) {
+            Image(
+                painterResource(R.drawable.ic_community_infos),
+                null,
+                modifier = Modifier.size(16.dp)
+            )
+            Spacer(modifier = Modifier.width(16.dp))
+            TextContentSR(labelRes = R.string.community_status_refusal_explanation_text)
         }
     }
 }
@@ -371,7 +400,7 @@ fun CommunityInvalidContent(
             colors = ButtonDefaults.outlinedButtonColors(contentColor = grey900),
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text(text = stringResource(R.string.community_status_refusal_subscribe_text))
+            Text(text = stringResource(R.string.community_status_refusal_attachment_text))
         }
     }
     Row(

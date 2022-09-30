@@ -28,6 +28,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.community.CommunityType
 import com.intermarche.moninter.ui.communities.CommunitiesUIState
 import com.intermarche.moninter.ui.communities.CommunitiesUIStateInfos
 import com.intermarche.moninter.ui.communities.CommunityCard
@@ -52,7 +53,7 @@ fun CommunityBudgetHubScreen(
             .padding(horizontal = 16.dp, vertical = 8.dp)
     ) {
         CommunityCard(
-            CommunitiesUIState(CommunitiesUIStateInfos.BUDGET)
+            CommunitiesUIState(CommunitiesUIStateInfos.BUDGET, CommunityType.LIMITED_BUDGET)
         ) { listener.invoke() }
     }
 }

@@ -78,95 +78,14 @@ fun CommunitySubscribeContent(
             PrimaryButton(
                 labelRes = R.string.communities_cta,
                 modifier = Modifier.fillMaxWidth(),
-                onClick = { listener.invoke(uiInfos.uiState.subcribeLink) },
+                onClick = { listener.invoke(CommunitiesAction.Subscribe(uiInfos.type)) },
             )
         }
     }
 }
 
 @Composable
-fun CommunityProcessingContent(
-    uiInfos: CommunitiesUIState
-) {
-    val infos = uiInfos.uiState
-    Column(
-        modifier = modifierStatus
-    ) {
-        Card(
-            shape = RoundedCornerShape(16.dp),
-        ) {
-            Column(
-                modifier = Modifier
-                    .background(color = ItmColors.orange500)
-                    .padding(horizontal = 16.dp)
-            ) {
-                TextContentSSB(
-                    labelRes = infos.processingText,
-                    color = white,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                )
-            }
-        }
-        Spacer(modifier = Modifier.height(8.dp))
-        TextContentMR(labelRes = infos.processingTitle)
-        TextContentMB(labelRes = infos.processingDesc)
-    }
-}
-
-@Composable
-fun CommunityValidatedContent(
-    uiInfos: CommunitiesUIState,
-    listener: (action: CommunitiesAction) -> Unit
-) {
-    val infos = uiInfos.uiState
-    Column(
-        modifier = modifierStatus
-    ) {
-        Card(
-            shape = RoundedCornerShape(16.dp),
-        ) {
-            Column(
-                modifier = Modifier
-                    .background(color = ItmColors.green500)
-                    .padding(horizontal = 16.dp)
-            ) {
-                TextContentSSB(
-                    labelRes = infos.validatedText,
-                    color = white,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                )
-            }
-        }
-        if (uiInfos.validationDate != null && uiInfos.expirationDate != null) {
-            Spacer(modifier = Modifier.height(8.dp))
-            TextContentSR(
-                stringResource(
-                    infos.validatedDateText,
-                    uiInfos.validationDate,
-                    uiInfos.expirationDate
-                ),
-                color = grey500
-            )
-        }
-        Spacer(modifier = Modifier.height(16.dp))
-        OutlinedButton(
-            onClick = { listener.invoke(infos.validatedProductLink) },
-            border = BorderStroke(1.dp, grey900),
-            shape = RoundedCornerShape(16.dp),
-            colors = ButtonDefaults.outlinedButtonColors(contentColor = grey900),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text(stringResource(infos.validatedProductText))
-        }
-    }
-}
-
-@Composable
-fun CommunityExpireSoonContent(
-    uiInfos: CommunitiesUIState,
-    listener: (action: CommunitiesAction) -> Unit
-) {
-    val infos = uiInfos.uiState
+fun CommunityProcessingContent() {
     Column(
         modifier = modifierStatus
     ) {
@@ -179,7 +98,36 @@ fun CommunityExpireSoonContent(
                     .padding(horizontal = 16.dp)
             ) {
                 TextContentSSB(
-                    labelRes = infos.expireSoonText,
+                    labelRes = R.string.community_status_processing,
+                    color = white,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                )
+            }
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+        TextContentMR(labelRes = R.string.community_status_processing_title)
+        TextContentMB(labelRes = R.string.community_status_processing_desc)
+    }
+}
+
+@Composable
+fun CommunityValidatedContent(
+    uiInfos: CommunitiesUIState,
+    listener: (action: CommunitiesAction) -> Unit
+) {
+    Column(
+        modifier = modifierStatus
+    ) {
+        Card(
+            shape = RoundedCornerShape(16.dp),
+        ) {
+            Column(
+                modifier = Modifier
+                    .background(color = ItmColors.green500)
+                    .padding(horizontal = 16.dp)
+            ) {
+                TextContentSSB(
+                    labelRes = R.string.community_status_validated,
                     color = white,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                 )
@@ -189,7 +137,7 @@ fun CommunityExpireSoonContent(
             Spacer(modifier = Modifier.height(8.dp))
             TextContentSR(
                 stringResource(
-                    infos.validatedDateText,
+                    R.string.community_status_validated_date,
                     uiInfos.validationDate,
                     uiInfos.expirationDate
                 ),
@@ -198,23 +146,70 @@ fun CommunityExpireSoonContent(
         }
         Spacer(modifier = Modifier.height(16.dp))
         OutlinedButton(
-            onClick = { listener.invoke(infos.expireSoonExtendLink) },
+            onClick = { listener.invoke(CommunitiesAction.Products(uiInfos.type)) },
             border = BorderStroke(1.dp, grey900),
             shape = RoundedCornerShape(16.dp),
             colors = ButtonDefaults.outlinedButtonColors(contentColor = grey900),
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text(text = stringResource(infos.expireSoonExtendText))
+            Text(stringResource(R.string.community_status_see_products))
+        }
+    }
+}
+
+@Composable
+fun CommunityExpireSoonContent(
+    uiInfos: CommunitiesUIState,
+    listener: (action: CommunitiesAction) -> Unit
+) {
+    Column(
+        modifier = modifierStatus
+    ) {
+        Card(
+            shape = RoundedCornerShape(16.dp),
+        ) {
+            Column(
+                modifier = Modifier
+                    .background(color = orange500)
+                    .padding(horizontal = 16.dp)
+            ) {
+                TextContentSSB(
+                    labelRes = R.string.community_status_expire_soon,
+                    color = white,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                )
+            }
+        }
+        if (uiInfos.validationDate != null && uiInfos.expirationDate != null) {
+            Spacer(modifier = Modifier.height(8.dp))
+            TextContentSR(
+                stringResource(
+                    R.string.community_status_validated_date,
+                    uiInfos.validationDate,
+                    uiInfos.expirationDate
+                ),
+                color = grey500
+            )
         }
         Spacer(modifier = Modifier.height(16.dp))
         OutlinedButton(
-            onClick = { listener.invoke(infos.expireSoonProductsLink) },
+            onClick = { listener.invoke(CommunitiesAction.Extend(uiInfos.type)) },
+            border = BorderStroke(1.dp, grey900),
+            shape = RoundedCornerShape(16.dp),
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = grey900),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(text = stringResource(R.string.community_status_expire_soon_extend))
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        OutlinedButton(
+            onClick = { listener.invoke(CommunitiesAction.Products(uiInfos.type)) },
             border = BorderStroke(0.dp, white),
             shape = RoundedCornerShape(16.dp),
             colors = ButtonDefaults.outlinedButtonColors(contentColor = grey900),
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text(text = stringResource(infos.expireSoonProductsText))
+            Text(text = stringResource(R.string.community_status_see_products))
         }
     }
     uiInfos.remainingDays?.let {
@@ -231,7 +226,7 @@ fun CommunityExpireSoonContent(
                 modifier = Modifier.size(16.dp)
             )
             Spacer(modifier = Modifier.width(16.dp))
-            TextContentSR(stringResource(infos.expireSoonDaysRemainingText, it))
+            TextContentSR(stringResource(R.string.community_status_expire_soon_remaining, it))
         }
     }
 }
@@ -241,7 +236,6 @@ fun CommunityExpiredContent(
     uiInfos: CommunitiesUIState,
     listener: (action: CommunitiesAction) -> Unit
 ) {
-    val infos = uiInfos.uiState
     Column(
         modifier = modifierStatus
     ) {
@@ -255,7 +249,7 @@ fun CommunityExpiredContent(
                         .padding(horizontal = 16.dp)
                 ) {
                     TextContentSSB(
-                        labelRes = infos.expiredText,
+                        labelRes = R.string.community_status_expired,
                         color = white,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                     )
@@ -263,19 +257,19 @@ fun CommunityExpiredContent(
             }
             uiInfos.expirationDate?.let {
                 Spacer(modifier = Modifier.width(8.dp))
-                TextContentSR(stringResource(infos.expiredDateText, it))
+                TextContentSR(stringResource(R.string.community_status_date_expired, it))
             }
         }
         Spacer(modifier = Modifier.height(8.dp))
         Spacer(modifier = Modifier.height(16.dp))
         OutlinedButton(
-            onClick = { listener.invoke(infos.expiredExtendLink) },
+            onClick = { listener.invoke(CommunitiesAction.Extend(uiInfos.type)) },
             border = BorderStroke(1.dp, grey900),
             shape = RoundedCornerShape(16.dp),
             colors = ButtonDefaults.outlinedButtonColors(contentColor = grey900),
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text(text = stringResource(infos.expiredExtendText))
+            Text(text = stringResource(R.string.community_status_expired_extend))
         }
     }
     Row(
@@ -291,16 +285,16 @@ fun CommunityExpiredContent(
             modifier = Modifier.size(16.dp)
         )
         Spacer(modifier = Modifier.width(16.dp))
-        TextContentSR(labelRes = infos.expiredExtendIncentive)
+        TextContentSR(labelRes = R.string.community_status_expired_incentive)
     }
 }
 
 @Composable
-fun CommunityTerminatedContent(
+fun CommunityClosedContent(
     uiInfos: CommunitiesUIState,
-    listener: (action: CommunitiesAction) -> Unit
+    listener: (action: CommunitiesAction) -> Unit,
+    wordingStatus: Int
 ) {
-    val infos = uiInfos.uiState
     Column(
         modifier = modifierStatus
     ) {
@@ -314,7 +308,7 @@ fun CommunityTerminatedContent(
                         .padding(horizontal = 16.dp)
                 ) {
                     TextContentSSB(
-                        labelRes = infos.terminatedText,
+                        labelRes = wordingStatus,
                         color = white,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                     )
@@ -322,19 +316,77 @@ fun CommunityTerminatedContent(
             }
             uiInfos.cancellationDate?.let {
                 Spacer(modifier = Modifier.width(8.dp))
-                TextContentSR(stringResource(infos.terminatedDateText, it))
+                TextContentSR(stringResource(R.string.community_status_terminated_date, it))
             }
         }
         Spacer(modifier = Modifier.height(8.dp))
         Spacer(modifier = Modifier.height(16.dp))
         OutlinedButton(
-            onClick = { listener.invoke(infos.terminatedExtendLink) },
+            onClick = { listener.invoke(CommunitiesAction.Subscribe(uiInfos.type)) },
             border = BorderStroke(1.dp, grey900),
             shape = RoundedCornerShape(16.dp),
             colors = ButtonDefaults.outlinedButtonColors(contentColor = grey900),
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text(text = stringResource(infos.terminatedExtendText))
+            Text(text = stringResource(R.string.community_status_terminated_extend))
         }
+    }
+}
+
+@Composable
+fun CommunityInvalidContent(
+    uiInfos: CommunitiesUIState,
+    listener: (action: CommunitiesAction) -> Unit
+) {
+    Column(
+        modifier = modifierStatus
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Card(
+                shape = RoundedCornerShape(16.dp),
+            ) {
+                Column(
+                    modifier = Modifier
+                        .background(color = ItmColors.red600)
+                        .padding(horizontal = 16.dp)
+                ) {
+                    TextContentSSB(
+                        labelRes = R.string.community_status_refusal,
+                        color = white,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
+                }
+            }
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+        uiInfos.refusalExplanation?.let {
+            Spacer(modifier = Modifier.width(8.dp))
+            TextContentSR(stringResource(R.string.community_status_refusal_reason, it))
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        OutlinedButton(
+            onClick = { listener.invoke(CommunitiesAction.Update(uiInfos.type)) },
+            border = BorderStroke(1.dp, grey900),
+            shape = RoundedCornerShape(16.dp),
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = grey900),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(text = stringResource(R.string.community_status_refusal_subscribe_text))
+        }
+    }
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(grey100)
+            .padding(12.dp)
+    ) {
+        Image(
+            painterResource(R.drawable.ic_community_infos),
+            null,
+            modifier = Modifier.size(16.dp)
+        )
+        Spacer(modifier = Modifier.width(16.dp))
+        TextContentSR(labelRes = R.string.community_status_refusal_explanation_text)
     }
 }

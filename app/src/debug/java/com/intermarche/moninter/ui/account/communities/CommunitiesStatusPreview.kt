@@ -15,13 +15,14 @@ val previewData = CommunitiesUIState(
     "18/07/2023",
     "18/07/1990",
     "18/07/2022",
+    null,
     42
 )
 
 @Preview
 @Composable
 fun PreviewCommuBaby() {
-    CommunityCard(CommunitiesUIState(CommunitiesUIStateInfos.FAMILY, null)) {
+    CommunityCard(CommunitiesUIState(CommunitiesUIStateInfos.FAMILY, CommunityType.BIG_FAMILY)) {
     }
 }
 
@@ -51,6 +52,44 @@ fun PreviewCommuBabyExpired() {
 
 @Preview
 @Composable
+fun PreviewCommuBabyClosedRegular() {
+    CommunityCard(
+        previewData.copy(
+            cancellationDate = null,
+            status = CommunityStatus.CLOTURE,
+            refusalExplanation = null
+        )
+    ) {}
+}
+
+@Preview
+@Composable
 fun PreviewCommuBabyTerminated() {
-    CommunityCard(previewData.copy(status = CommunityStatus.DESINSCRIT)) {}
+    CommunityCard(
+        previewData.copy(
+            status = CommunityStatus.DESINSCRIT
+        )
+    ) {}
+}
+
+@Preview
+@Composable
+fun PreviewCommuBabyRefused() {
+    CommunityCard(
+        previewData.copy(
+            status = CommunityStatus.REFUSE,
+            refusalExplanation = "pièce jointe illisible"
+        )
+    ) {}
+}
+
+@Preview
+@Composable
+fun PreviewCommuBabyClosedRefusal() {
+    CommunityCard(
+        previewData.copy(
+            status = CommunityStatus.CLOTURE,
+            refusalExplanation = "pièce jointe illisible"
+        )
+    ) {}
 }

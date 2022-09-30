@@ -22,6 +22,7 @@ data class CommunitiesStatusResponseJson(
 data class CommunityStatusResponseJson(
     @SerializedName("communityType") val communityType: String?,
     @SerializedName("status") val status: String?,
+    @SerializedName("reasonForRefusal") val reasonForRefusal: String?,
     @SerializedName("validationDate") val validationDate: String?,
     @SerializedName("expirationDate") val expirationDate: String?,
     @SerializedName("cancellationDate") val cancellationDate: String?,
@@ -41,7 +42,7 @@ data class CommunityDetailChildrenResponseJson(
     @SerializedName("firstName") val firstName: String?,
     @SerializedName("lastName") val lastName: String?,
     @SerializedName("birthDate") val birthDate: String?,
-    @SerializedName("validationStatus") val validationStatus: String?,
+    @SerializedName("validationStatus") val validationStatus: String?
 )
 
 fun CommunitiesStatusResponseJson.toDomain() = kotlin.runCatching {
@@ -52,6 +53,7 @@ fun CommunityStatusResponseJson.toDomain() = kotlin.runCatching {
     CommunityStatusResponse(
         CommunityType.valueOf(communityType!!),
         CommunityStatus.valueOf(status!!),
+        reasonForRefusal,
         validationDate?.toLocalDate(communityDateFormatter),
         expirationDate?.toLocalDate(communityDateFormatter),
         cancellationDate?.toLocalDate(communityDateFormatter),

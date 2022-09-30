@@ -26,6 +26,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.community.CommunityStatus
+import com.intermarche.moninter.domain.community.CommunityType
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey700
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
@@ -140,7 +141,7 @@ fun CommunityCard(
                 when (it) {
                     CommunityStatus.EN_COURS_DE_PROLONGATION,
                     CommunityStatus.EN_COURS_DE_TRAITEMENT -> {
-                        CommunityProcessingContent(infos)
+                        CommunityProcessingContent()
                     }
                     CommunityStatus.VALIDE -> {
                         CommunityValidatedContent(infos, listener)
@@ -151,9 +152,25 @@ fun CommunityCard(
                     CommunityStatus.EXPIRE -> {
                         CommunityExpiredContent(infos, listener)
                     }
-                    CommunityStatus.CLOTURE,
                     CommunityStatus.DESINSCRIT -> {
-                        CommunityTerminatedContent(infos, listener)
+                        CommunityClosedContent(
+                            infos,
+                            listener,
+                            R.string.community_status_terminated
+                        )
+                    }
+                    CommunityStatus.CLOTURE,
+                    CommunityStatus.INVALIDE,
+                    CommunityStatus.REFUSE -> {
+                        if (infos.refusalExplanation != null) {
+                            CommunityInvalidContent(infos, listener)
+                        } else {
+                            CommunityClosedContent(
+                                infos,
+                                listener,
+                                R.string.community_status_closed
+                            )
+                        }
                     }
                     else -> {
                         CommunitySubscribeContent(infos, listener)
@@ -180,7 +197,7 @@ fun CommunityCardEdit(uiState: CommunitiesUIState, listener: (action: Communitie
                 modifier = Modifier
                     .padding(16.dp)
                     .clickable {
-                        listener.invoke(uiState.uiState.validatedUpdateLink)
+                        listener.invoke(CommunitiesAction.Update(CommunityType.BIG_FAMILY))
                     }
             )
         }

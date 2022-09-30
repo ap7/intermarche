@@ -36,12 +36,12 @@ class CommunitiesViewModel(
 ) : ViewModel() {
 
     private val _communityBaby = MutableStateFlow(
-        CommunitiesUIState(CommunitiesUIStateInfos.BABY)
+        CommunitiesUIState(CommunitiesUIStateInfos.BABY, CommunityType.BABY)
     )
     val communityBaby: StateFlow<CommunitiesUIState> = _communityBaby
 
     private val _communityFamily = MutableStateFlow(
-        CommunitiesUIState(CommunitiesUIStateInfos.FAMILY)
+        CommunitiesUIState(CommunitiesUIStateInfos.FAMILY, CommunityType.BIG_FAMILY)
     )
     val communityFamily: StateFlow<CommunitiesUIState> = _communityFamily
 
@@ -89,6 +89,7 @@ class CommunitiesViewModel(
             it.copy(
                 type = matchingResponse.communityType,
                 status = matchingResponse.status,
+                refusalExplanation = matchingResponse.reasonForRefusal,
                 validationDate = validationDateReadable,
                 expirationDate = expirationDateReadable,
                 cancellationDate = cancellationDateReadable,
@@ -111,10 +112,11 @@ class CommunitiesViewModel(
 
 data class CommunitiesUIState(
     val uiState: CommunitiesUIStateInfos,
-    val type: CommunityType? = null,
+    val type: CommunityType,
     val status: CommunityStatus? = null,
     val expirationDate: String? = null,
     val validationDate: String? = null,
     val cancellationDate: String? = null,
+    val refusalExplanation: String? = null,
     val remainingDays: Int? = null
 )

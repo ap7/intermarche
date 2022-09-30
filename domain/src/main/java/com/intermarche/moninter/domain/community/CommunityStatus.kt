@@ -12,6 +12,7 @@ data class CommunitiesStatusResponse(
 data class CommunityStatusResponse(
     val communityType: CommunityType,
     val status: CommunityStatus,
+    val reasonForRefusal: String?,
     val validationDate: LocalDate?,
     val expirationDate: LocalDate?,
     val cancellationDate: LocalDate?,

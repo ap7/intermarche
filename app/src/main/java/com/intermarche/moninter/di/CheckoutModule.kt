@@ -48,6 +48,7 @@ import com.intermarche.moninter.ui.checkout.alcoholwarning.CheckoutAlcoholWarnin
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsMainViewModelFactory
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryServicesProvidersViewModelFactory
 import com.intermarche.moninter.ui.checkout.delivery.DeliverySlotsShippingViewModelFactory
+import com.intermarche.moninter.ui.checkout.newdelivery.choosedeliverymode.ChooseDeliveryModeViewModelFactory
 import com.intermarche.moninter.ui.checkout.orderrecap.OrderRecapViewModelFactory
 import com.intermarche.moninter.ui.checkout.packages.PackagesSellerMainViewModelFactory
 import com.intermarche.moninter.ui.checkout.payment.PaymentValidationViewModelFactory
@@ -319,11 +320,13 @@ class CheckoutModule {
     fun provideChooseDeliveryUseCase(
         checkoutInfosRepository: CheckoutInfosRepository,
         shoppingCart: ShoppingCart,
-        localPreferences: LocalPreferences
+        localPreferences: LocalPreferences,
+        localStoreRepository: UserLocalStoreRepository
     ) = ChooseDeliveryUseCase(
         checkoutInfosRepository = checkoutInfosRepository,
         shoppingCart = shoppingCart,
-        localPreferences = localPreferences
+        localPreferences = localPreferences,
+        localStoreRepository = localStoreRepository
     )
 
     @Provides
@@ -382,5 +385,17 @@ class CheckoutModule {
         checkoutAddressesUseCase = checkoutAddressesUseCase,
         editShippingAddressesUseCase = editShippingAddressesUseCase,
         tagManager = tagManager
+    )
+
+    @Provides
+    fun provideChooseDeliveryModeViewModelFactory(
+        chooseDeliveryUseCase: ChooseDeliveryUseCase,
+        checkoutAddressesUseCase: CheckoutAddressesUseCase,
+        freeShippingConditionUseCase: FreeShippingConditionUseCase
+
+    ) = ChooseDeliveryModeViewModelFactory(
+        chooseDeliveryUseCase = chooseDeliveryUseCase,
+        checkoutAddressesUseCase = checkoutAddressesUseCase,
+        freeShippingConditionUseCase = freeShippingConditionUseCase
     )
 }

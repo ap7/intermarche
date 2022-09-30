@@ -1,14 +1,13 @@
 package com.intermarche.moninter.domain.checkout
 
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
-import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.utils.capture
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.utils.mock
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
@@ -29,17 +28,19 @@ class ChooseDeliveryUseCaseTest {
     lateinit var shoppingCart: ShoppingCart
 
     @Mock
-    lateinit var storeRepository: StoreRepository
+    lateinit var localPreferences: LocalPreferences
 
     @Mock
-    lateinit var storesManager: UserStoresManager
+    lateinit var localStoreRepository: UserLocalStoreRepository
 
     lateinit var useCase: ChooseDeliveryUseCase
 
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
-        useCase = ChooseDeliveryUseCase(checkoutInfosRepository, shoppingCart, mock())
+        useCase = ChooseDeliveryUseCase(
+            checkoutInfosRepository, shoppingCart, localPreferences, localStoreRepository
+        )
     }
 
     @Test

@@ -290,6 +290,12 @@
             android:name=".ui.checkout.recap.RecapDeliveryDetailsActivity"
             android:label="@string/checkout_delivery_methods_title"
             android:screenOrientation="sensorPortrait" />
+
+        <activity
+            android:name=".ui.checkout.newdelivery.DeliveryActivity"
+            android:label="@string/delivery_mode_screen_title"
+            android:screenOrientation="sensorPortrait" />
+
         <activity
             android:name=".ui.checkout.payment.PaymentActivity"
             android:label="@string/payment_title"

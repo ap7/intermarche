@@ -6,11 +6,15 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.toSortedList
+import com.intermarche.moninter.domain.store.fullStoreName
+import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
+import com.intermarche.moninter.utils.capitalize
 
 class ChooseDeliveryUseCase(
     private val checkoutInfosRepository: CheckoutInfosRepository,
     private val shoppingCart: ShoppingCart,
-    private val localPreferences: LocalPreferences
+    private val localPreferences: LocalPreferences,
+    private val localStoreRepository: UserLocalStoreRepository
 ) {
 
     private val data get() = checkoutInfosRepository.checkoutData
@@ -148,5 +152,11 @@ class ChooseDeliveryUseCase(
 
     fun clearData() {
         checkoutInfosRepository.reset()
+    }
+
+    fun getStoreName(): String {
+        return localStoreRepository.getLocalStore()?.let {
+            "${it.tradeNameLabel} ${it.fullStoreName}".capitalize()
+        } ?: ""
     }
 }

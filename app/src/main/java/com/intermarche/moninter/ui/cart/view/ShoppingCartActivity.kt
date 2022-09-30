@@ -49,6 +49,7 @@ import com.intermarche.moninter.ui.checkout.alcoholwarning.CheckoutAlcoholWarnin
 import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
+import com.intermarche.moninter.ui.checkout.newdelivery.DeliveryActivity
 import com.intermarche.moninter.ui.checkout.packages.PackagesSellerActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
@@ -587,7 +588,9 @@ class ShoppingCartActivity :
             val mkpDeliveries = deliveries.mkpDeliveryMethods
 
             if (itmDeliveries != null && viewModel.shoppingCart.countUniqueItm > 0) {
-                DeliveryMethodsActivity.createIntent(this)
+                if (FeatureFlippingConfig.isNewTimeslotsEnabled())
+                    this.intentFor<DeliveryActivity>()
+                else DeliveryMethodsActivity.createIntent(this)
             } else {
                 if (mkpDeliveries != null && viewModel.shoppingCart.countUniqueMkp > 0 &&
                     !mkpDeliveries.values.all { it.isEmpty() }

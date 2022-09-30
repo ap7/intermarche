@@ -4,10 +4,12 @@ import com.intermarche.moninter.domain.remoteParams.RemoteParamsRepository
 import com.intermarche.moninter.domain.store.Data
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
@@ -283,5 +285,114 @@ class FreeShippingConditionUseCaseTest {
 
         // Then
         assertEquals(43.0, res ?: 0.0, 0.01)
+    }
+
+    @Test
+    fun should_set_threshold_0_when_no_cost() = runTest {
+        val deliveryMethod: DeliveryMethod = mock()
+        given(deliveryMethod.locationFees).willReturn(0.0)
+        given(deliveryMethod.volumeFees).willReturn(0.0)
+        given(deliveryMethod.availableTimeslots()).willReturn(
+            listOf(Data.availableSlot1.copy(fees = 0.0))
+        )
+
+        // When
+        val res = useCase.getThresholdForFreeShipping(deliveryMethod)
+
+        // Then
+        assertEquals(0.0, res)
+    }
+
+    @Test
+    fun should_return_threshold_when_near() = runTest {
+        val deliveryMethod: DeliveryMethod = mock()
+        given(deliveryMethod.locationFees).willReturn(1.0)
+
+        // Given
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(Data.store)
+            )
+        )
+        given(storeRepository.getNextTimeSlot(eq(Data.store.id), eq(false))).willReturn(
+            Result.success(
+                listOf(
+                    Data.timeSlot.copy(
+                        accessMode = Store.AccessMode.SHIPPING,
+                        freeDeliveryThresholdAmount = 50.0
+                    )
+                )
+            )
+        )
+        given(shoppingCart.totalPriceItm).willReturn(7.0)
+
+        given(remoteParamsRepository.getCartFreeDeliveryThresholdDiff()).willReturn(45.0)
+
+        // When
+        val res = useCase.getThresholdForFreeShipping(deliveryMethod)
+
+        // Then
+        assertEquals(50.0, res)
+    }
+
+    @Test
+    fun should_return_null_when_no_threshold() = runTest {
+        val deliveryMethod: DeliveryMethod = mock()
+        given(deliveryMethod.locationFees).willReturn(1.0)
+
+        // Given
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(Data.store)
+            )
+        )
+        given(storeRepository.getNextTimeSlot(eq(Data.store.id), eq(false))).willReturn(
+            Result.success(
+                listOf(
+                    Data.timeSlot.copy(
+                        accessMode = Store.AccessMode.SHIPPING,
+                        freeDeliveryThresholdAmount = null
+                    )
+                )
+            )
+        )
+
+        // When
+        val res = useCase.getThresholdForFreeShipping(deliveryMethod)
+
+        // Then
+        assertNull(res)
+    }
+
+    @Test
+    fun should_return_null_when_far_from_threshold() = runTest {
+        val deliveryMethod: DeliveryMethod = mock()
+        given(deliveryMethod.locationFees).willReturn(1.0)
+
+        // Given
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(Data.store)
+            )
+        )
+        given(storeRepository.getNextTimeSlot(eq(Data.store.id), eq(false))).willReturn(
+            Result.success(
+                listOf(
+                    Data.timeSlot.copy(
+                        accessMode = Store.AccessMode.SHIPPING,
+                        freeDeliveryThresholdAmount = 50.0
+                    )
+                )
+            )
+        )
+        given(shoppingCart.totalPriceItm).willReturn(7.0)
+
+        given(remoteParamsRepository.getCartFreeDeliveryThresholdDiff()).willReturn(5.0)
+
+        // When
+        val res = useCase.getThresholdForFreeShipping(deliveryMethod)
+
+        // Then
+        assertNull(res)
     }
 }

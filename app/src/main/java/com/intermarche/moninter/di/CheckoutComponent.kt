@@ -8,6 +8,8 @@ import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryServicesProvidersActivity
 import com.intermarche.moninter.ui.checkout.delivery.DeliverySlotsFragment
 import com.intermarche.moninter.ui.checkout.delivery.DeliverySlotsShippingFragment
+import com.intermarche.moninter.ui.checkout.newdelivery.DeliveryActivity
+import com.intermarche.moninter.ui.checkout.newdelivery.choosedeliverymode.ChooseDeliveryModeFragment
 import com.intermarche.moninter.ui.checkout.orderrecap.OrderRecapActivity
 import com.intermarche.moninter.ui.checkout.packages.PackagesSellerActivity
 import com.intermarche.moninter.ui.checkout.packages.PackagesSellerFragment
@@ -39,6 +41,9 @@ interface CheckoutComponent {
     fun inject(fragment: ClosedRayonDialogAlert)
     fun inject(fragment: DeliverySlotsShippingFragment)
     fun inject(fragment: PackagesSellerFragment)
+
+    fun inject(activity: DeliveryActivity)
+    fun inject(fragment: ChooseDeliveryModeFragment)
 
     @dagger.Subcomponent.Builder
     interface Builder {

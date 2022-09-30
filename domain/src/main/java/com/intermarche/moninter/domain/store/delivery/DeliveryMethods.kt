@@ -54,6 +54,10 @@ data class DeliveryMethod(
     val serviceProvidersMetaData: List<ServiceProviderMetaData>? = null,
     val errors: Set<Error> = emptySet()
 ) : Parcelable {
+    fun availableTimeslots(): List<TimeSlot> {
+        return daysList.flatMap { it.timeSlots }
+            .filter { it.status == TimeSlot.Status.AVAILABLE }
+    }
 
     enum class ServiceStatus { ACTIVE, TEMPORARILY_UNAVAILABLE, IS_NOT_SERVED }
 

@@ -327,6 +327,27 @@
     <string name="delivery_bag_choice_dialog_description">Faites un geste pour la planète, vous pouvez désormais venir en Drive avec vos propres sacs. On se charge de tout !</string>
     <string name="delivery_bag_choice_dialog_remember_choice">Se souvenir de mon choix pour cet appareil</string>
 
+    <!-- New delivery -->
+    <string name="delivery_mode_screen_title">Retrait &amp; créneaux</string>
+    <string name="delivery_mode_title">Choisissez un mode de retrait\npour vos courses</string>
+    <string name="delivery_card_title_drive">Retrait Drive</string>
+    <string name="delivery_card_title_pickup">Drive piéton</string>
+    <string name="delivery_card_title_drive24">Consigne</string>
+    <string name="delivery_card_title_shipping">Livraison</string>
+    <string name="delivery_card_shipping_offered_threshold">Offerte dès %s d’achats</string>
+    <string name="delivery_card_shipping_offered">Offerte</string>
+    <string name="delivery_card_change_address_cta">Changer</string>
+    <plurals name="delivery_card_timeslots_availables">
+        <item quantity="one">%d créneau disponible</item>
+        <item quantity="other">%d créneaux disponibles</item>
+    </plurals>
+    <string name="delivery_card_cta">Choisir</string>
+    <string name="delivery_card_more_info_cta">Infos et tarifs</string>
+    <string name="delivery_card_timeslots_start">entre %1$s à %2$s</string>
+    <string name="delivery_card_timeslots_end">et %1$s à %2$s</string>
+    <string name="delivery_card_timeslots_dateformatter">EEEE d MMMM</string>
+    <string name="delivery_card_timeslots_timeformatter">HH\'h\'mm</string>
+
     <string name="error_service_unavailable">@string/error_ws</string>
     <string name="error_unexpected">Nous sommes désolés, nous n\'avons pas pu afficher l\'information.</string>
     <string name="error_operation_failed">Nous sommes désolés, nous n\'avons pas pu effectuer l\'opération</string>

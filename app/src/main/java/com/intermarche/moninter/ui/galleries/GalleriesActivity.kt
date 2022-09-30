@@ -11,9 +11,8 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewModelFactory
-import com.intermarche.moninter.ui.store.shop.view.ShopActivity
+import com.intermarche.moninter.ui.utils.clickhandler.onGallerieSelected
 import com.intermarche.moninter.utils.getViewModel
-import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
@@ -45,14 +44,7 @@ class GalleriesActivity : NavigableShoppingCartToolbarActivity(
         bindings.genericComposeView.setContent {
             MonInterTheme {
                 ShopListScreen(viewModel, onItemShopClicked = { shopItemClicked: HomeShop ->
-                    tagManager.sendGallerieClickECom(shopItemClicked, RAYON)
-                    goTo(
-                        ShopActivity.createIntent(
-                            this@GalleriesActivity,
-                            shopItemClicked.shopId,
-                            shopItemClicked.images.headerImageUrl
-                        )
-                    )
+                    this.onGallerieSelected(shopItemClicked, RAYON, tagManager)
                 }, onRetry = {
                     viewModel.refreshData()
                 })

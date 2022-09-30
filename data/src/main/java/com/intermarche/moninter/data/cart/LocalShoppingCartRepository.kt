@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.cart
 
+import android.annotation.SuppressLint
 import com.intermarche.moninter.data.cart.DaoCartEventType.CART_SUBSTITUTION
 import com.intermarche.moninter.data.cart.DaoCartEventType.COMMENT
 import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
@@ -45,7 +46,6 @@ import com.intermarche.moninter.utils.tuple
 import io.reactivex.Completable
 import io.reactivex.Flowable
 import io.reactivex.Single
-import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.PublishSubject
 import java.text.SimpleDateFormat
@@ -68,8 +68,6 @@ class LocalShoppingCartRepository(
     companion object {
         private const val DEFAULT_ACCEPT_SUBSTITUTION = true
     }
-
-    private val compositeDisposable = CompositeDisposable()
 
     // <SellerId, Map<itemId, produit>>
     private val cart: ConcurrentMap<String, ConcurrentMap<String, Item>> =
@@ -121,7 +119,9 @@ class LocalShoppingCartRepository(
     private fun saveExceededQuantities(products: Collection<Item>) {
         if (products.isNotEmpty()) {
             val productsIds = productsSeenInExceededQuantities.map { it.product.itemId }.toSet()
-            productsSeenInExceededQuantities.addAll(products.filterNot { it.product.itemId in productsIds })
+            productsSeenInExceededQuantities.addAll(
+                products.filterNot { it.product.itemId in productsIds }
+            )
         }
     }
 
@@ -136,7 +136,7 @@ class LocalShoppingCartRepository(
      * *********************************************/
 
     init {
-        compositeDisposable += reloadDataCompletable().subscribe({}, {
+        reloadDataCompletable().subscribe({}, {
             Timber.e(it)
         })
     }
@@ -165,7 +165,8 @@ class LocalShoppingCartRepository(
                                             product.marketPlace?.seller?.id?.let { sellerId ->
                                                 product.itemId?.let { itemId ->
                                                     cart.putElement(
-                                                        sellerId, itemId,
+                                                        sellerId,
+                                                        itemId,
                                                         Item(
                                                             product = productConverter.fromJson(
                                                                 event.productJson
@@ -249,7 +250,8 @@ class LocalShoppingCartRepository(
                                             val chosenOffer = product.getChosenOffer(event.offerId)
                                             chosenOffer?.itemId?.let { itemId ->
                                                 cart.putElement(
-                                                    it, itemId,
+                                                    it,
+                                                    itemId,
                                                     Item(
                                                         product = product,
                                                         offerId = event.offerId,
@@ -272,7 +274,8 @@ class LocalShoppingCartRepository(
                                     cart[ITM_SELLER_ID]?.get(event.itemId)?.let { existing ->
                                         event.itemId?.let { itemId ->
                                             cart.putElement(
-                                                ITM_SELLER_ID, itemId,
+                                                ITM_SELLER_ID,
+                                                itemId,
                                                 existing.copy(
                                                     acceptsSubstitution = event.acceptsSubstitution,
                                                     isSynced = false,
@@ -287,7 +290,8 @@ class LocalShoppingCartRepository(
                                     cart[ITM_SELLER_ID]?.get(event.itemId)?.let {
                                         event.itemId?.let { itemId ->
                                             cart.putElement(
-                                                ITM_SELLER_ID, itemId,
+                                                ITM_SELLER_ID,
+                                                itemId,
                                                 it.copy(
                                                     comment = event.comment
                                                         ?: "",
@@ -342,7 +346,9 @@ class LocalShoppingCartRepository(
                                                 cart.putElement(
                                                     sellerId,
                                                     itemId,
-                                                    item.copy(offerId = item.product.marketPlace?.offerId)
+                                                    item.copy(
+                                                        offerId = item.product.marketPlace?.offerId
+                                                    )
                                                 )
                                             }
                                         }
@@ -355,11 +361,12 @@ class LocalShoppingCartRepository(
             }.ignoreElement()
     }
 
+    @SuppressLint("CheckResult")
     override fun updateCartSubstitution(
         hasUserAcceptSubstitution: Boolean,
         onSuccess: (() -> Unit)?
     ) {
-        compositeDisposable += dao.insert(
+        dao.insert(
             substitutionCartEvent(
                 date = System.currentTimeMillis(),
                 hasUserAcceptSubstitution
@@ -374,6 +381,7 @@ class LocalShoppingCartRepository(
             })
     }
 
+    @SuppressLint("CheckResult")
     override fun updateSubstitution(
         product: Product,
         substitutable: Boolean,
@@ -396,8 +404,7 @@ class LocalShoppingCartRepository(
                 catalog = product.toCatalogType()
             )
         )
-
-        compositeDisposable += Completable.concat(toComplete)
+        Completable.concat(toComplete)
             .subscribeOn(ItmSchedulers.computation())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({
@@ -414,6 +421,7 @@ class LocalShoppingCartRepository(
         }
     }
 
+    @SuppressLint("CheckResult")
     override fun addProductToCart(product: Product, units: Int, onSuccess: (() -> Unit)?): Item {
         val currentItem = cart[ITM_SELLER_ID]?.get(product.itemId)
         val currentCartItemQuantity = currentItem?.quantityIncrementCount ?: 0
@@ -438,7 +446,7 @@ class LocalShoppingCartRepository(
             toComplete += mergeQuantityEvent(event)
         }
 
-        compositeDisposable += Completable.concat(toComplete)
+        Completable.concat(toComplete)
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({
@@ -496,7 +504,7 @@ class LocalShoppingCartRepository(
         }
 
         dao.writeDetailsPaniers(null)
-        compositeDisposable += Completable.concat(toComplete)
+        Completable.concat(toComplete)
             .subscribeOn(ItmSchedulers.computation())
             .subscribe({
                 onChange.onNext(empty())
@@ -587,6 +595,7 @@ class LocalShoppingCartRepository(
             .subscribeOn(ItmSchedulers.computation())
     }
 
+    @SuppressLint("CheckResult")
     override fun addOrUpdateComment(product: Product, comment: String): Item {
         val toComplete = mutableListOf<Completable>()
         val currentItem = cart[ITM_SELLER_ID]?.get(product.itemId)
@@ -606,7 +615,7 @@ class LocalShoppingCartRepository(
                 catalog = product.toCatalogType()
             )
         )
-        compositeDisposable += Completable.concat(toComplete)
+        Completable.concat(toComplete)
             .subscribeOn(ItmSchedulers.computation())
             .subscribe({ onChange.onNext(empty()) }, {
                 Timber.e(it)
@@ -638,7 +647,13 @@ class LocalShoppingCartRepository(
         val collection: MutableCollection<Item> = mutableListOf()
         when (cartType) {
             MKP -> cart.keys.filter { it != ITM_SELLER_ID }
-                .map { cart[it]?.values?.let { items -> collection.addAll(items.filter { it.quantityIncrementCount != 0 }) } }
+                .map {
+                    cart[it]?.values?.let { items ->
+                        collection.addAll(
+                            items.filter { it.quantityIncrementCount != 0 }
+                        )
+                    }
+                }
             ITM -> cart[ITM_SELLER_ID]?.values?.filter { it.quantityIncrementCount != 0 }
                 ?.toCollection(collection)
             ALL -> getAllCartItems().values.map { itemsPerSeller ->
@@ -683,6 +698,7 @@ class LocalShoppingCartRepository(
         }
     }
 
+    @SuppressLint("CheckResult")
     override fun getElementsForSync(isUserConnected: Boolean): Single<ElementsForSync> {
         return dao.getAllEvents()
             .subscribeOn(ItmSchedulers.computation())
@@ -698,7 +714,9 @@ class LocalShoppingCartRepository(
                                     val product = productConverter.fromJson(it.productJson)
                                     it.toItem(product.marketPlace)
                                 },
-                                acceptSubstitution = dao.substitutable, price, dao.detailsPanier
+                                acceptSubstitution = dao.substitutable,
+                                price,
+                                dao.detailsPanier
                             )
                         }
                     }
@@ -738,7 +756,7 @@ class LocalShoppingCartRepository(
             }
         }
 
-        compositeDisposable += dao.replaceSnapshot(
+        dao.replaceSnapshot(
             validatedEventIds = validatedItems.map { it.id },
             newEvents = newEvents,
             lastSnapshotDate = lastSnapshotDate,

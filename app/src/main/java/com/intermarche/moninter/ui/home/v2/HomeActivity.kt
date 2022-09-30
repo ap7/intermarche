@@ -9,8 +9,10 @@ import android.view.MotionEvent
 import android.view.View
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.batch.android.Batch
 import com.bumptech.glide.Glide
@@ -25,7 +27,6 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
-import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.StoreStatusException
@@ -48,7 +49,6 @@ import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.goToScanActivity
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.v3.homepromotion.HomePromotionSliderComposable
-import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.home.view.StoreAndLastOrderCompose
 import com.intermarche.moninter.ui.order.itm.OrderDetailActivity
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FLAGSHIP
@@ -69,6 +69,7 @@ import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.ui.utils.clickhandler.handleLuckyCartClick
+import com.intermarche.moninter.ui.utils.clickhandler.onGallerieSelected
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.countryLocale
@@ -82,6 +83,8 @@ import io.reactivex.rxkotlin.plusAssign
 import java.util.Calendar
 import javax.inject.Inject
 import kotlinx.android.synthetic.main.home_activity.*
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 @Suppress("TooManyFunctions")
@@ -93,7 +96,6 @@ class HomeActivity :
         remoteConfigFetchEnabled = true
     ),
     Listener,
-    HomeGalleryViewModel.Listener,
     QuantityPickerDialog.OnDialogInteractionListener,
     ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback {
 
@@ -232,7 +234,13 @@ class HomeActivity :
 
         handleScanProduct()
         homeCustomisationViewModel = getViewModel { homeCustomisationViewModelFactory.supply() }
-        viewModel.homeGalleries.listener = this
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                viewModel.homeGalleries.onShopSelected.collectLatest {
+                    this@HomeActivity.onGallerieSelected(it, from = HOME, tagManager)
+                }
+            }
+        }
         lifeTimeDisposables += viewModel.observeSearchType()
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
@@ -553,7 +561,6 @@ class HomeActivity :
     override fun onDestroy() {
         lifeTimeDisposables.clear()
         disposables.clear()
-        viewModel.homeGalleries.listener = null
         super.onDestroy()
     }
 
@@ -590,17 +597,6 @@ class HomeActivity :
             DownloadableVouchersActivity.createIntent(
                 context = this,
                 showLoadedVouchers = isMaximumReached
-            )
-        )
-    }
-
-    override fun onShopSelected(homeShop: HomeShop) {
-        tagManager.sendGallerieClickECom(homeShop, HOME)
-        goTo(
-            ShopActivity.createIntent(
-                this@HomeActivity,
-                homeShop.shopId,
-                homeShop.images.headerImageUrl
             )
         )
     }

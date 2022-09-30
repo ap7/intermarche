@@ -30,7 +30,6 @@ import com.intermarche.moninter.domain.retailmedia.DiptyqueV1
 import com.intermarche.moninter.domain.retailmedia.DiptyqueV2
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
-import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.bind
@@ -45,7 +44,6 @@ import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFra
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
-import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FAVOURITE
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SEARCH
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -81,6 +79,7 @@ import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.clickhandler.handleLuckyCartClick
 import com.intermarche.moninter.ui.utils.clickhandler.handleShopRedirection
+import com.intermarche.moninter.ui.utils.clickhandler.onGallerieSelected
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
@@ -95,20 +94,21 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 import kotlinx.android.parcel.Parcelize
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
 @Suppress("LargeClass", "TooManyFunctions")
 class SearchActivity :
     NavigableActivity(
-        R.layout.search_activity, Type.SHELVES,
+        R.layout.search_activity,
+        Type.SHELVES,
         useNavigableCoordinatorLayout = false
     ),
     ProductListViewManager.Callbacks,
     OnDialogInteractionListener,
     Listener,
     ChooseBetweenShoppingListsDialogFragmentCallback,
-    HomeGalleryViewModel.Listener,
     FiltersFragmentListener {
 
     companion object {
@@ -224,7 +224,17 @@ class SearchActivity :
         bindings.autocomplete = autocompleteViewModel
         bindings.model = viewModel
         bindings.homeGalleriesViewModel = viewModel.galleries
-        viewModel.galleries.listener = this
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                viewModel.galleries.onShopSelected.collectLatest {
+                    this@SearchActivity.onGallerieSelected(
+                        it,
+                        from = TagManager.GALLERIES_FROM_CALLED.RAYON,
+                        tagManager
+                    )
+                }
+            }
+        }
         disposables += viewModel.observeHomeGalleries()
             .subscribe({
                 viewModel.galleries.setGalleries(it)
@@ -349,7 +359,7 @@ class SearchActivity :
 
             override fun onShoppingCartQuantityClick(
                 model: CellProductModel,
-                auctionId: String?,
+                auctionId: String?
             ) {
                 QuantityPickerDialog.show(
                     activity = this@SearchActivity,
@@ -376,7 +386,7 @@ class SearchActivity :
 
             override fun onShowDetails(
                 productItemViewModel: ProductItemViewModel,
-                productCellLayout: ViewGroup,
+                productCellLayout: ViewGroup
             ) {
                 tagManager.tagEvent(
                     getString(R.string.interaction_search_product_product_item),
@@ -400,7 +410,6 @@ class SearchActivity :
     }
 
     private fun setUpDisplayMode(savedInstanceState: Bundle?) {
-
         if (savedInstanceState != null && !savedInstanceState.getBoolean(
                 ARG_IS_SEARCH_MODE,
                 true
@@ -554,14 +563,14 @@ class SearchActivity :
             ProductRegularListener {
             override fun onShoppingCartClick(
                 model: CellProductModel,
-                auctionId: String?,
+                auctionId: String?
             ) {
                 (this@SearchActivity).onShoppingCartClick(model, auctionId)
             }
 
             override fun onShoppingCartQuantityClick(
                 model: CellProductModel,
-                auctionId: String?,
+                auctionId: String?
             ) {
                 this@SearchActivity.onShoppingCartQuantityClick(
                     model,
@@ -570,7 +579,7 @@ class SearchActivity :
             }
 
             override fun onAddToFavouriteListClick(
-                product: Product,
+                product: Product
             ) {
                 this@SearchActivity.onAddToFavouriteListClick(product)
             }
@@ -580,7 +589,7 @@ class SearchActivity :
 
             override fun onShowDetails(
                 productItemViewModel: ProductItemViewModel,
-                productCellLayout: ViewGroup,
+                productCellLayout: ViewGroup
             ) {
                 this@SearchActivity.onShowDetails(
                     productItemViewModel,
@@ -773,7 +782,6 @@ class SearchActivity :
     }
 
     override fun onPathChosen(path: List<ProductCategory>) {
-
         when (path.size) {
             // this is a universe
             1 -> {
@@ -806,7 +814,7 @@ class SearchActivity :
     private fun setResultsMode(
         currentTerms: String,
         filters: List<Filter> = emptyList(),
-        forceReload: Boolean = true,
+        forceReload: Boolean = true
     ) {
         if (searchViewManager.shouldRunSearch(currentTerms, forceReload)) {
             searchViewManager.clearContent()
@@ -834,7 +842,6 @@ class SearchActivity :
         offerId: String?,
         auctionId: String?
     ) {
-
         viewModel.updateItemQuantity(
             product,
             newQuantity,
@@ -862,7 +869,8 @@ class SearchActivity :
                     this,
                     product = product,
                     quantityIncrementCount = viewModel.getMKPCartItem(
-                        idPdrouct = product.getIdProduct(offerId), offerId = offerId
+                        idPdrouct = product.getIdProduct(offerId),
+                        offerId = offerId
                     )?.quantityIncrementCount,
                     offerId = it.offerId,
                     auctionId = auctionId
@@ -980,14 +988,6 @@ class SearchActivity :
 
     override fun sendScreenTag() {
         // Send Tag Manually
-    }
-
-    override fun onShopSelected(homeShop: HomeShop) {
-        goTo(
-            ShopActivity.createIntent(
-                this, homeShop.shopId, homeShop.images.headerImageUrl
-            )
-        )
     }
 
     override fun onDismiss() {

@@ -10,6 +10,9 @@ import com.intermarche.moninter.domain.store.shop.HomeGalleries
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ui.home.HomeItemViewModel
 import com.intermarche.moninter.ui.home.v2.BaseHomeSliderViewModel
+import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
 import timber.log.Timber
 
 class HomeGalleryViewModel(
@@ -21,12 +24,9 @@ class HomeGalleryViewModel(
     HomeItemViewModel {
     val onHomeGalleryLoaded: MutableLiveData<List<HomeShop>> = MutableLiveData()
     val onHomeGalleryFailed: MutableLiveData<Throwable> = MutableLiveData()
-
-    interface Listener {
-        fun onShopSelected(homeShop: HomeShop)
-    }
-
-    var listener: Listener? = null
+    private val _onShopSelected: MutableSharedFlow<HomeShop> =
+        MutableSharedFlow(0, 1, BufferOverflow.DROP_OLDEST)
+    val onShopSelected: SharedFlow<HomeShop> = _onShopSelected
 
     fun setGalleries(galleries: List<HomeShop>?) {
         models.clear()
@@ -73,7 +73,7 @@ class HomeGalleryViewModel(
     }
 
     private fun onShopSelected(homeShop: HomeShop) {
-        listener?.onShopSelected(homeShop)
+        _onShopSelected.tryEmit(homeShop)
     }
 
     /* *****************************************************

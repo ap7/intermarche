@@ -25,12 +25,13 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlin.properties.Delegates
 
+@Suppress("LongParameterList")
 class AlternativeViewModel(
     private val alternativeProductsList: List<Product>,
     private val shoppingCart: ShoppingCart,
     private val resources: AndroidResources,
-    private val dynamicPositionsRepository: DynamicPositionsRepository,
-    private val onIncentiveBlockSmartConsoClicked: () -> Unit,
+    dynamicPositionsRepository: DynamicPositionsRepository,
+    private var onIncentiveBlockSmartConsoClicked: (() -> Unit)?,
     private val onSwipeItems: () -> Unit,
     val showIncentiveBlock: Boolean,
     private val productListener: ProductRegularListener,
@@ -47,25 +48,28 @@ class AlternativeViewModel(
         LinearLayoutManager(context, RecyclerView.HORIZONTAL, false)
 
     fun getItemDecoration(): List<RecyclerView.ItemDecoration> {
-        return listOf<RecyclerView.ItemDecoration>(object : RecyclerView.ItemDecoration() {
-            override fun getItemOffsets(
-                outRect: Rect,
-                view: View,
-                parent: RecyclerView,
-                state: RecyclerView.State
-            ) {
-                with(outRect) {
-                    val space =
-                        parent.context.resources.getDimensionPixelSize(R.dimen.labels_innit_margin)
-                    val position = parent.getChildAdapterPosition(view)
-                    val lastPosition = (parent.adapter?.itemCount ?: 0) - 1
-                    left = if (position == 0) space else space / 2
-                    right = if (position == lastPosition) space else space / 2
-                    top = 0
-                    bottom = 0
+        return listOf<RecyclerView.ItemDecoration>(
+            object : RecyclerView.ItemDecoration() {
+                override fun getItemOffsets(
+                    outRect: Rect,
+                    view: View,
+                    parent: RecyclerView,
+                    state: RecyclerView.State
+                ) {
+                    with(outRect) {
+                        val space =
+                            parent.context.resources.getDimensionPixelSize(
+                                R.dimen.labels_innit_margin
+                            )
+                        val position = parent.getChildAdapterPosition(view)
+                        val lastPosition = (parent.adapter?.itemCount ?: 0) - 1
+                        left = if (position == 0) space else space / 2
+                        right = if (position == lastPosition) space else space / 2
+                        top = 0
+                        bottom = 0
+                    }
                 }
             }
-        }
         )
     }
 
@@ -77,7 +81,6 @@ class AlternativeViewModel(
                 var isScrollStarted = false
                 if (newState == RecyclerView.SCROLL_STATE_DRAGGING) isScrollStarted = true
                 if (isScrollStarted && newState == RecyclerView.SCROLL_STATE_IDLE) {
-                    isScrollStarted = false
                     onSwipeItems.invoke()
                 }
             }
@@ -131,15 +134,20 @@ class AlternativeViewModel(
         items.addAll(newItems)
         if (!visible.get() && items.isNotEmpty()) visible.set(true)
     }
+
+    fun dispose() {
+        compositeDisposable.clear()
+        onIncentiveBlockSmartConsoClicked = null
+    }
 }
 
 class IncentiveBlockSmartConso(
-    val onIncentiveBlockSmartConsoClicked: () -> Unit,
+    val onIncentiveBlockSmartConsoClicked: (() -> Unit)?,
     override val layout: Int = R.layout.incentive_item_smart_conso_layout,
     override val variable: Int = BR.model
 ) : AutobindedViewModel {
 
     fun onIncentiveButtonClick() {
-        onIncentiveBlockSmartConsoClicked()
+        onIncentiveBlockSmartConsoClicked?.invoke()
     }
 }

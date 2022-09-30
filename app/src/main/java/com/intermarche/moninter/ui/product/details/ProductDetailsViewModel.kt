@@ -281,9 +281,9 @@ open class ProductDetailsViewModel(
 
     private fun manageLotProductsDisplay(productDetails: ProductDetails) {
         val lotProductsList =
-            if (productDetails.product.productsLotList.isNullOrEmpty())
+            if (productDetails.product.productsLotList.isNullOrEmpty()) {
                 productDetails.productHeterogeneous
-            else productDetails.product.productsLotList
+            } else productDetails.product.productsLotList
         if (lotProductsList.isNullOrEmpty()) {
             hasLotProduct.set(false)
             return
@@ -409,10 +409,11 @@ open class ProductDetailsViewModel(
             }
         } else {
             with(product) {
-                if (hasUnitDiscount)
+                if (hasUnitDiscount) {
                     decoratePriceBeforeDiscount(countryLocale, currency, 1)
-                else
+                } else {
                     null
+                }
             }
         }
     }
@@ -610,7 +611,9 @@ open class ProductDetailsViewModel(
         shortTimeDisposable += observeEcommerceAvailable(storesManager)
             .subscribe({ isEcommerce ->
                 // We refresh the visibility of the shopping list icon with the new status of the PDV
-                isAddToListVisible.set(isEcommerce && isAddToListVisible.get() && customOffer == null)
+                isAddToListVisible.set(
+                    isEcommerce && isAddToListVisible.get() && customOffer == null
+                )
             }, {
                 Timber.e(it)
             })
@@ -690,7 +693,8 @@ open class ProductDetailsViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             runSuspendCatching {
                 val detailProduct = productDetailsInteractor.getProductById(
-                    idProduct, fromScan = true
+                    idProduct,
+                    fromScan = true
                 ).await()
                 detailProduct.value?.let {
                     withContext(Dispatchers.Main) {
@@ -758,6 +762,7 @@ open class ProductDetailsViewModel(
             ) {
                 productAlternativesSectionVisibility.set(true)
                 productAlternativesContentVisibility.set(true)
+                productAlternatives.get()?.dispose()
                 productAlternatives.set(
                     AlternativeViewModel(
                         productDetails.alternativesProducts,
@@ -834,8 +839,9 @@ open class ProductDetailsViewModel(
     }
 
     fun sendAlternativeProductInteraction() {
-        if (productAlternatives.get()?.showIncentiveBlock == true)
+        if (productAlternatives.get()?.showIncentiveBlock == true) {
             tagManager.sendAlternativeProductsInteraction()
+        }
     }
 
     private fun onFinishedFlashSaleCountDown() = viewModelScope.launch {
@@ -960,7 +966,6 @@ open class ProductDetailsViewModel(
                 }?.flatten()?.any { it.InnitRating != null } ?: false
             )
         } ?: kotlin.run {
-
             hasScoreInnitNutrition.set(false)
             scoreInnitViewModel.set(Optional(null))
 
@@ -974,7 +979,7 @@ open class ProductDetailsViewModel(
                             picto = formatCDNImageUrl(ENERGY_CDN_REPO, it)
                                 ?: "",
                             description = resources.getString(R.string.energy_class_description),
-                            order = 1,
+                            order = 1
                         )
                     )
                 }
@@ -1380,7 +1385,7 @@ open class ProductDetailsViewModel(
         countDownTimerFlashSale?.cancel()
         compositeDisposable.clear()
         productQualificationViewModel.get()?.compositeDisposable?.clear()
-        productAlternatives.get()?.compositeDisposable?.clear()
+        productAlternatives.get()?.dispose()
     }
 }
 
@@ -1508,6 +1513,7 @@ enum class TaxType(
         message = R.string.product_details_private_copy_tax_message,
         action = {
             it.openCustomTab(BuildConfig.PRIVATE_TAX_REDIRECTION)
-        }, actionText = R.string.private_copy_tax_redirection
+        },
+        actionText = R.string.private_copy_tax_redirection
     )
 }

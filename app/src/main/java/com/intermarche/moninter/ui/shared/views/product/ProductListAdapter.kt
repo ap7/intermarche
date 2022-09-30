@@ -489,17 +489,17 @@ class ProductListAdapter(
         override fun areItemsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
             val oldItem = oldItems[oldItemPosition]
             val newItem = newItems[newItemPosition]
-            return if (newItem is CellProductModel && oldItem is CellProductModel)
+            return if (newItem is CellProductModel && oldItem is CellProductModel) {
                 newItem.product.itemId == oldItem.product.itemId
-            else oldItem == newItem
+            } else oldItem == newItem
         }
 
         override fun areContentsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
             val oldItem = oldItems[oldItemPosition]
             val newItem = newItems[newItemPosition]
-            return if (newItem is CellProductModel && oldItem is CellProductModel)
+            return if (newItem is CellProductModel && oldItem is CellProductModel) {
                 newItem.quantity == oldItem.quantity && oldItem.product == newItem.product
-            else oldItem == newItem
+            } else oldItem == newItem
         }
     }
 
@@ -568,7 +568,9 @@ class ProductListAdapter(
 
                         override fun onTick(millisUntilFinished: Long) {
                             val remainingTime =
-                                millisUntilFinished.milliSecondsToTime(flashSale.type == PLUSIEURS_JOURS)
+                                millisUntilFinished.milliSecondsToTime(
+                                    flashSale.type == PLUSIEURS_JOURS
+                                )
                             update.invoke(remainingTime, flashSale.type == PLUSIEURS_JOURS)
                         }
                     }.start()
@@ -580,5 +582,3 @@ class ProductListAdapter(
         }
     }
 }
-
-fun Product.getProductIdStoTracker() = this.idProduitNtf ?: this.idProduit

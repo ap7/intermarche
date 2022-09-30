@@ -193,7 +193,12 @@ class ProductListViewManager(
         loading = false
         this.error = true
         productsAdapter.setError(error, recyclerView = recyclerView)
-        recyclerView.smoothScrollToPosition(productsAdapter.itemCount - 1)
+
+        recyclerView.smoothScrollToPosition(
+            if (productsAdapter.itemCount > 0) {
+                productsAdapter.itemCount - 1
+            } else 0
+        )
         emptyView.go()
     }
 
@@ -218,9 +223,9 @@ class ProductListViewManager(
         productsAdapter.clearTimers()
     }
 
-    /* ***************** */
-    /*      Adapter      */
-    /* ***************** */
+/* ***************** */
+/*      Adapter      */
+/* ***************** */
 
     override fun onQuickViewOpen(position: Int, product: Product) {
         recyclerView.postDelayed({ recyclerView.scrollToPosition(position) }, 10)
@@ -270,9 +275,9 @@ class ProductListViewManager(
         callbacks?.onRecommendationClick(product)
     }
 
-    /* ***************** */
-    /*     Callbacks     */
-    /* ***************** */
+/* ***************** */
+/*     Callbacks     */
+/* ***************** */
 
     interface Callbacks : FavouriteProductsViewModel.ProductRegularListener {
         fun onFilterDelete(filter: Query.Filter)
@@ -282,15 +287,17 @@ class ProductListViewManager(
         fun onFlashSaleFinished(productId: String)
     }
 
-    /* ***************** */
-    /*       Header      */
-    /* ***************** */
+/* ***************** */
+/*       Header      */
+/* ***************** */
 
     class HeaderViewManager(
         private val view: View,
         private val onFilterDelete: ((filter: Query.Filter) -> Unit)?
     ) {
-        private val filterChipsListView by view.bindView<LinearLayout>(R.id.product_list_header_filter_chips_list)
+        private val filterChipsListView by view.bindView<LinearLayout>(
+            R.id.product_list_header_filter_chips_list
+        )
 
         fun bind(selectedFilters: List<Query.Filter>) {
             view.show()

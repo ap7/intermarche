@@ -62,9 +62,11 @@ class RetailMediaRepositoryImp(
                                     template = retailMediaPlacement.template,
                                     impressionTrackers = ads.impressionTrackers,
                                     clickTrackers =
-                                    if (clickTrackerLinks.isEmpty())
-                                        null else
-                                        clickTrackerLinks.toList(),
+                                    if (clickTrackerLinks.isEmpty()) {
+                                        null
+                                    } else {
+                                        clickTrackerLinks.toList()
+                                    }
                                 )
                             }
                     }
@@ -95,9 +97,9 @@ class RetailMediaRepositoryImp(
             };u5=${
             items.joinToString(SEPARATOR_TAG) { it.product.label }
             };u6=${
-            items.map { it.price }.joinToString(SEPARATOR_TAG)
+            items.sumOf { it.price }
             };u7=${
-            items.map { it.quantityIncrementCount }.joinToString(SEPARATOR_TAG)
+            items.sumOf { it.quantityIncrementCount }
             };dc_lat=0;dc_rdid=$userAdId;tag_for_child_directed_treatment=0;tfua=;npa=;gdpr=;gdpr_consent=;ord=$orderId"
         ).build()
         return Completable.fromCallable {

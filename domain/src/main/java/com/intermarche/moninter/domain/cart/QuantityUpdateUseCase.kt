@@ -4,6 +4,7 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.hasPicnicLotProducts
 import kotlin.coroutines.resume
+import kotlinx.coroutines.rx2.await
 import kotlinx.coroutines.suspendCancellableCoroutine
 
 class QuantityUpdateUseCase(
@@ -126,7 +127,7 @@ class QuantityUpdateUseCase(
         }
     }
 
-    private fun syncCart() {
-        syncer.notifyChange()
+    private suspend fun syncCart() {
+        kotlin.runCatching { syncer.runSync().await() }
     }
 }

@@ -1,9 +1,7 @@
 package com.intermarche.moninter.domain.cart
 
 import com.intermarche.moninter.domain.StartAppWorker
-import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import io.reactivex.Completable
-import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 
@@ -28,6 +26,4 @@ abstract class ShoppingCartSyncer : StartAppWorker() {
      * Request that distant account info should be cleared locally.
      */
     abstract fun clearData(): Completable
-
-    abstract fun retryStepOneWithBlockingCall(): Observable<Deliveries>
 }

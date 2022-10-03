@@ -74,7 +74,7 @@ class QuantityUpdateUseCaseTest {
         }
 
         // Then
-        verify(syncer).notifyChange()
+        verify(syncer).runSync()
     }
 
     @Test(expected = RuntimeException::class)
@@ -131,7 +131,7 @@ class QuantityUpdateUseCaseTest {
         }
 
         // Then
-        verify(syncer).notifyChange()
+        verify(syncer).runSync()
     }
 
     @Test
@@ -158,7 +158,7 @@ class QuantityUpdateUseCaseTest {
         }
 
         // Then
-        verify(syncer).notifyChange()
+        verify(syncer).runSync()
     }
 
     fun Product.fixtureLotPICNIC() = copy(
@@ -212,7 +212,7 @@ class QuantityUpdateUseCaseTest {
         }
 
         // Then
-        verify(syncer).notifyChange()
+        verify(syncer).runSync()
         assertEquals(4, productsCount["2060"])
         assertEquals(2, productsCount["27207"])
         assertEquals(2, productsCount["75527"])
@@ -282,7 +282,7 @@ class QuantityUpdateUseCaseTest {
         }
 
         // Then
-        verify(syncer).notifyChange()
+        verify(syncer).runSync()
         assertEquals(2, productsCount["1"])
         assertEquals(4, productsCount["2"])
         assertEquals(5, productsCount["3"])
@@ -316,7 +316,7 @@ class QuantityUpdateUseCaseTest {
         }
 
         // Then
-        verify(syncer).notifyChange()
+        verify(syncer).runSync()
     }
 
     @Test
@@ -332,7 +332,7 @@ class QuantityUpdateUseCaseTest {
         }
 
         // Then
-        verify(syncer, times(0)).notifyChange()
+        verify(syncer, times(0)).runSync()
     }
 
     @Test

@@ -10,12 +10,9 @@ import com.intermarche.moninter.data.network.cart.newcart.EventJson.ProductSubst
 import com.intermarche.moninter.data.network.cart.newcart.EventJson.QuantityEventJson
 import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartRequestJson
 import com.intermarche.moninter.data.network.cart.toSynchronizedItems
-import com.intermarche.moninter.data.network.checkout.CheckoutRequestJson
-import com.intermarche.moninter.data.network.checkout.CheckoutTunnelApi
 import com.intermarche.moninter.data.network.checkout.toJson
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.cart.CartEvent
 import com.intermarche.moninter.domain.cart.CartEventType.CART_SUBSTITUTION
 import com.intermarche.moninter.domain.cart.CartEventType.COMMENT
@@ -27,14 +24,10 @@ import com.intermarche.moninter.domain.cart.ElementsForSync
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SyncingCartRepository
-import com.intermarche.moninter.domain.cart.getMkpPackages
-import com.intermarche.moninter.domain.cart.getTimeSlots
-import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isPopupStockPartielEnabled
 import io.reactivex.Completable
-import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
@@ -49,7 +42,6 @@ class NetworkShoppingCartSyncer(
     private val cartApi: CartApi,
     private val networkInfoStream: NetworkInfoStream,
     private val onlinePreferences: OnlinePreferences,
-    private val checkoutTunnelApi: CheckoutTunnelApi,
     private val gson: Gson
 ) : ShoppingCartSyncer() {
 
@@ -114,48 +106,6 @@ class NetworkShoppingCartSyncer(
         return cartRepository.drop()
     }
 
-    override fun retryStepOneWithBlockingCall(): Observable<Deliveries> {
-        val customerId = onlinePreferences.getAuthProfile()?.accountId
-        val syncResult = SingleSubject.create<SynchronizedItems>()
-        return if (customerId.isNullOrBlank()) {
-            Observable.error(Throwable("no account found"))
-        } else {
-            (needRsync ?: syncInProgress ?: Single.just(SynchronizedItems.Empty)).flatMap {
-                syncInProgress = syncResult
-                forceSyncBlocking()
-            }.flatMap {
-                storeManager.getStoreOrError()
-                    .flatMap { store ->
-                        checkoutTunnelApi.getDeliveries(
-                            customerId = customerId,
-                            request = CheckoutRequestJson.buildCheckoutRequestV2Json(
-                                it,
-                                storeId = store.id
-                            )
-                        )
-                    }
-            }.map { it.toSynchronizedItems() }
-                .flatMapObservable {
-                    // Dummy response, nobody should listen to this Single.
-                    syncResult.onSuccess(SynchronizedItems.Empty)
-                    Observable.just(
-                        Deliveries(
-                            itmDeliveryMethods = it.getTimeSlots(),
-                            mkpDeliveryMethods = it.getMkpPackages(),
-                            defaultPaymentTypes = it.defaultPayments
-                        )
-                    )
-                }
-                .doOnError { error ->
-                    if (error is ShoppingCartConflictFoundException) {
-                        error.synchronizedItems.let {
-                            cartRepository.setSnapshotAfterSync(emptyList(), it, true)
-                        }
-                    }
-                }.doFinally { checkForRsync() }
-        }
-    }
-
     override fun work() {
         initialize()
     }
@@ -212,25 +162,6 @@ class NetworkShoppingCartSyncer(
             .flatMap {
                 clearBasketIfNeeded()
                     .toSingleDefault(it)
-            }
-    }
-
-    private fun forceSyncBlocking(): Single<ShoppingCartJson> {
-        val isUserConnected = onlinePreferences.getAuthProfile() != null
-
-        return getElementsForSync(isUserConnected)
-            .flatMap { (cartSnapshot, events) ->
-                synchronizeAndWriteRepository(cartSnapshot, events, false, isUserConnected)
-                    .flatMap { shoppingCartJson ->
-                        cartRepository.setSnapshotAfterSyncBlock(
-                            validatedItems = events,
-                            synchronizedItems = shoppingCartJson.toSynchronizedItems(),
-                            isUserConnected = isUserConnected,
-                            cartId = shoppingCartJson.globalCartId
-                        ).map {
-                            shoppingCartJson
-                        }
-                    }
             }
     }
 

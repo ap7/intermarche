@@ -44,7 +44,6 @@ import com.intermarche.moninter.utils.toEpochMilli
 import com.intermarche.moninter.utils.toZonedDateTime
 import com.intermarche.moninter.utils.tuple
 import io.reactivex.Completable
-import io.reactivex.Flowable
 import io.reactivex.Single
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.PublishSubject
@@ -569,30 +568,6 @@ class LocalShoppingCartRepository(
                     } ?: dao.insert(event)
                 }
         } ?: dao.insert(event)
-    }
-
-    override fun deleteListOfProductsToCart(products: List<Product>): Completable {
-        return Flowable.fromIterable(
-            products
-        ).flatMapCompletable {
-            val currentItem = cart[ITM_SELLER_ID]?.get(it.itemId)
-            val currentCartItemQuantity = currentItem?.quantityIncrementCount ?: 0
-            val event = quantityEvent(
-                productId = it.idProduit,
-                privateData = it.privateData ?: "",
-                quantityDiff = 0 - currentCartItemQuantity,
-                comment = "",
-                productJson = productConverter.toJson(it),
-                date = System.currentTimeMillis(),
-                itemId = it.itemId,
-                itemParentId = it.itemParentId,
-                catalog = it.toCatalogType(),
-                sellerId = ITM_SELLER_ID,
-                lastQuantity = currentCartItemQuantity
-            )
-            mergeQuantityEvent(event)
-        }
-            .subscribeOn(ItmSchedulers.computation())
     }
 
     @SuppressLint("CheckResult")

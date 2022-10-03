@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.bagmanagement.OwnBagsChoiceUseCase
 import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
@@ -79,6 +80,7 @@ class CheckoutModule {
         tagManager: TagManager
     ) = CheckoutAlcoholWarningViewModelFactory(totalCommandUseCase, tagManager)
 
+    @Suppress("LongParameterList")
     @Provides
     @CheckoutScope
     fun provideDeliveryMethodsMainViewModelFactory(
@@ -87,6 +89,7 @@ class CheckoutModule {
         totalCommandUseCase: TotalCommandUseCase,
         getDeliveriesUseCase: GetDeliveriesUseCase,
         freeShippingConditionUseCase: FreeShippingConditionUseCase,
+        quantityUpdateUseCase: QuantityUpdateUseCase,
         tagManager: TagManager,
         ownBagsUseCase: OwnBagsChoiceUseCase,
         tagContext: TagContext
@@ -97,6 +100,7 @@ class CheckoutModule {
         getDeliveriesUseCase = getDeliveriesUseCase,
         freeShippingConditionUseCase = freeShippingConditionUseCase,
         ownBagsUseCase = ownBagsUseCase,
+        quantityUpdateUseCase = quantityUpdateUseCase,
         tagManager = tagManager,
         tagContext = tagContext
     )

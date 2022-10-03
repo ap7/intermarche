@@ -92,8 +92,6 @@ interface UserShoppingCartRepository {
         isUserConnected: Boolean
     ): Item
 
-    fun deleteListOfProductsToCart(products: List<Product>): Completable
-
     fun addOrUpdateComment(product: Product, comment: String): Item
 
     fun clearSellerCart(isUserConnected: Boolean, sellerId: String): Completable

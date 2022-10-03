@@ -2,41 +2,54 @@ package com.intermarche.moninter.domain.checkout
 
 import android.os.Parcelable
 import com.intermarche.moninter.domain.BusinessException
+import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.ShoppingCartNotSynced
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
 import com.intermarche.moninter.domain.cart.getMkpPackages
 import com.intermarche.moninter.domain.cart.getTimeSlots
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
-import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
-import io.reactivex.Single
+import com.intermarche.moninter.domain.store.user.UserStoresManager
+import kotlinx.coroutines.rx2.await
 import kotlinx.parcelize.Parcelize
 
 class GetDeliveriesUseCase(
     private val deliveriesRepository: DeliveriesRepository,
+    private val userStoreManager: UserStoresManager,
+    private val onlinePreferences: OnlinePreferences,
+    private val shoppingCartRepository: ShoppingCartRepository,
     private val shoppingCart: ShoppingCart
 ) {
-    fun getDeliveries(storeId: String): Single<Deliveries> {
-        return deliveriesRepository.getDeliveries(storeId).map { filledSynchronizedItems ->
-            Deliveries(
-                itmDeliveryMethods = filledSynchronizedItems.getTimeSlots(),
-                mkpDeliveryMethods = filledSynchronizedItems.getMkpPackages(),
-                defaultPaymentTypes = filledSynchronizedItems.defaultPayments
-            )
-        }.map { validateCart(it, null) }
+    @Suppress("TooGenericExceptionThrown")
+    suspend fun getDeliveries(): Result<Deliveries> {
+        return kotlin.runCatching {
+            val rcId = onlinePreferences.getAuthProfile()?.accountId
+                ?: throw Throwable("no account found")
+            val store = userStoreManager.getStoreOrError().await()
+            val cartSnapshot = shoppingCartRepository.getElementsForSync(true).await()
+                .snapshot ?: throw ShoppingCartNotSynced()
+
+            deliveriesRepository.getDeliveries(
+                customerId = rcId,
+                storeId = store.id,
+                cartSnapshot = cartSnapshot
+            ).map { filledSynchronizedItems ->
+                validateCart(
+                    Deliveries(
+                        itmDeliveryMethods = filledSynchronizedItems.getTimeSlots(),
+                        mkpDeliveryMethods = filledSynchronizedItems.getMkpPackages(),
+                        defaultPaymentTypes = filledSynchronizedItems.defaultPayments
+                    )
+                )
+            }.getOrThrow()
+        }
     }
 
-    fun retryStepOne(
-        itemsToDelete: List<ShoppingCart.Item> = emptyList(),
-        accessMode: Store.AccessMode? = null
-    ): Single<Deliveries> {
-        return shoppingCart.retryStepOne(itemsToDelete).firstOrError()
-            .map { validateCart(it, accessMode) }
-    }
-
-    private fun validateCart(deliveries: Deliveries, accessMode: Store.AccessMode?): Deliveries {
+    private fun validateCart(deliveries: Deliveries): Deliveries {
         val deliveryMethods = deliveries.itmDeliveryMethods
         deliveryMethods?.let { itmDeliveryMethods ->
             val minAmount =
@@ -44,16 +57,6 @@ class GetDeliveriesUseCase(
                     ?: throw NoDeliveryOptionsException()
             if (minAmount > shoppingCart.totalPriceItm) {
                 throw MinimumOrderAmountNotReachedException(minAmount)
-            }
-
-            if (accessMode != null) {
-                if (itmDeliveryMethods.deliveryMethods.containsKey(accessMode)) {
-                    itmDeliveryMethods.deliveryMethods[accessMode]?.minAmount?.let {
-                        if (it > shoppingCart.totalPriceItm) {
-                            throw MinModeOrderAmountException(it)
-                        }
-                    }
-                }
             }
         }
         return deliveries
@@ -68,7 +71,6 @@ class GetDeliveriesUseCase(
 
     class MinimumOrderAmountNotReachedException(val minDeliveryAmount: Double) : BusinessException()
     class NoDeliveryOptionsException : BusinessException()
-    class MinModeOrderAmountException(minDeliveryAmount: Double) : BusinessException()
 }
 
 fun Deliveries.isNull(): Boolean {

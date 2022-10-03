@@ -501,9 +501,18 @@ class DomainModule {
     @Singleton
     fun provideGetDeliveriesUseCase(
         deliveriesRepository: DeliveriesRepository,
+        userStoreManager: UserStoresManager,
+        onlinePreferences: OnlinePreferences,
+        shoppingCartRepository: ShoppingCartRepository,
         shoppingCart: ShoppingCart
     ): GetDeliveriesUseCase =
-        GetDeliveriesUseCase(deliveriesRepository, shoppingCart)
+        GetDeliveriesUseCase(
+            deliveriesRepository,
+            userStoreManager,
+            onlinePreferences,
+            shoppingCartRepository,
+            shoppingCart
+        )
 
     @Provides
     @Singleton

@@ -15,18 +15,17 @@ import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.UnauthorizedException
 import com.intermarche.moninter.domain.bagmanagement.OwnBagsChoiceUseCase
 import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
-import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.checkout.RemoveItemsForDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.ui.checkout.shipping.OwnBagsDialogViewModel
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
@@ -41,6 +40,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
@@ -59,6 +59,7 @@ class DeliveryMethodsMainViewModel(
     private val getDeliveriesUseCase: GetDeliveriesUseCase,
     private val ownBagsUseCase: OwnBagsChoiceUseCase,
     private val freeShippingConditionUseCase: FreeShippingConditionUseCase,
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val tagManager: TagManager,
     private val tagContext: TagContext,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
@@ -113,11 +114,13 @@ class DeliveryMethodsMainViewModel(
             accessMode = deliveryMethodsList.firstOrNull()?.accessMode
         }
 
-        deliveryMethodsViewModel.value = DeliveryMethodsViewModel(
-            chooseDeliveryUseCase,
-            removeItemsForDeliveryUseCase,
-            totalCommandUseCase,
-            this
+        deliveryMethodsViewModel.postValue(
+            DeliveryMethodsViewModel(
+                chooseDeliveryUseCase,
+                removeItemsForDeliveryUseCase,
+                totalCommandUseCase,
+                this
+            )
         )
 
         _state.update { s ->
@@ -155,45 +158,36 @@ class DeliveryMethodsMainViewModel(
 
     fun deselectTimeSlot() {
         _state.update { s -> s.copy(footerUiState = s.footerUiState.copy(enabled = false)) }
-        selectedTimeSlot.value = null
+        selectedTimeSlot.postValue(null)
     }
 
-    fun retryStepOne(
-        itemsToDelete: List<ShoppingCart.Item> = emptyList(),
-        accessMode: Store.AccessMode? = null,
-        successCallback: (() -> Unit)? = null
-    ) {
-        progressDeletingVisible.value = true
-        compositeDisposable += getDeliveriesUseCase.retryStepOne(itemsToDelete, accessMode)
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe({
-                refreshTimeSlots(it)
-                successCallback?.invoke()
-                progressDeletingVisible.value = false
-            }, { throwable ->
-                progressDeletingVisible.value = false
-                when (throwable) {
-                    is ShoppingCartConflictFoundException -> {
-                        finishWithResult.value = Pair(
-                            DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_CODE,
+    fun retryStepOne() = viewModelScope.launch(backgroundDispatcher) { reloadDeliveries() }
+
+    private suspend fun reloadDeliveries() {
+        progressDeletingVisible.postValue(true)
+        getDeliveriesUseCase.getDeliveries().onSuccess { deliveries ->
+            chooseDeliveryUseCase.refreshDeliveries(deliveries)
+            resetData()
+            chooseDeliveryUseCase.getMethod(accessMode)?.let { deliveryMethod ->
+                if (deliveryMethod.minAmount > getCartPrice()) deselectTimeSlot()
+            }
+            progressDeletingVisible.postValue(false)
+        }.onFailure { throwable ->
+            progressDeletingVisible.postValue(false)
+            when (throwable) {
+                is ShoppingCartConflictFoundException -> {
+                    finishWithResult.postValue(
+                        DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_CODE to
                             throwable.synchronizedItems
-                        )
-                    }
-                    is UnauthorizedException ->
-                        Timber.d("Token initialize failed, user will be logged out")
-                    is GetDeliveriesUseCase.MinModeOrderAmountException ->
-                        deselectTimeSlot()
-                    else -> {
-                        finishWithResult.value = Pair(Activity.RESULT_CANCELED, null)
-                    }
+                    )
                 }
-            })
-    }
-
-    private fun refreshTimeSlots(deliveries: Deliveries) {
-        chooseDeliveryUseCase.refreshDeliveries(deliveries)
-        resetData()
+                is UnauthorizedException ->
+                    Timber.d("Token initialize failed, user will be logged out")
+                else -> {
+                    finishWithResult.value = Pair(Activity.RESULT_CANCELED, null)
+                }
+            }
+        }
     }
 
     fun selectTimeSlot(accessMode: Store.AccessMode, timeSlot: DeliveryMethod.TimeSlot) {
@@ -224,26 +218,26 @@ class DeliveryMethodsMainViewModel(
         }
     }
 
-    fun removeUnavailableItemsAndReselect(items: List<ShoppingCart.Item>) {
-        retryStepOne(
-            itemsToDelete = items,
-            accessMode = selectedTimeSlot.value?.first,
-            successCallback = {
+    fun removeUnavailableItemsAndReselect(items: List<ShoppingCart.Item>) =
+        viewModelScope.launch(backgroundDispatcher) {
+            quantityUpdateUseCase.addAllToCart(items.map { it.product to - it.quantityIncrementCount })
+            reloadDeliveries()
+
+            withContext(Dispatchers.Main) {
                 if (chooseDeliveryUseCase.hasMkpDeliveries && !chooseDeliveryUseCase.hasItmDeliveries) {
                     actionNavigate.pushEvent(DeliveryMethodsRedirections.MKPPackagesSeller(doFinish = true))
-                    return@retryStepOne
-                }
-                val accessMode = selectedTimeSlot.value?.first
-                val timeSlot = selectedSlot
-                if (timeSlot != null && accessMode != null) {
-                    showMessageDelete = true
-                    selectTimeSlot(accessMode, timeSlot)
                 } else {
-                    deselectTimeSlot()
+                    val accessMode = selectedTimeSlot.value?.first
+                    val timeSlot = selectedSlot
+                    if (timeSlot != null && accessMode != null) {
+                        showMessageDelete = true
+                        selectTimeSlot(accessMode, timeSlot)
+                    } else {
+                        deselectTimeSlot()
+                    }
                 }
             }
-        )
-    }
+        }
 
     fun getInvalidState(accessMode: Store.AccessMode): EmptyStateModel? {
         val imageRef = when (accessMode) {
@@ -411,6 +405,7 @@ class DeliveryMethodsMainViewModelFactory(
     private val getDeliveriesUseCase: GetDeliveriesUseCase,
     private val ownBagsUseCase: OwnBagsChoiceUseCase,
     private val freeShippingConditionUseCase: FreeShippingConditionUseCase,
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val tagManager: TagManager,
     private val tagContext: TagContext
 ) : ViewModelProvider.Factory {
@@ -421,6 +416,7 @@ class DeliveryMethodsMainViewModelFactory(
         getDeliveriesUseCase,
         ownBagsUseCase,
         freeShippingConditionUseCase,
+        quantityUpdateUseCase,
         tagManager,
         tagContext
     ) as T

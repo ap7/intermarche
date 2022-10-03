@@ -13,7 +13,6 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.CartType.PDV
 import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.cart.SynchronizedItems.LotProductItem
-import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.SimilarOffer
@@ -383,19 +382,6 @@ class ShoppingCart(
                     throw EmptyShoppingCartException()
                 }
             }.toCompletable()
-    }
-
-    fun retryStepOne(itemsToDelet: List<Item> = emptyList()): Observable<Deliveries> {
-        val products = itemsToDelet.map { it.product }.distinctBy { it.idProduit }
-        return shoppingCartRepository.deleteListOfProductsToCart(products)
-            .toSingleDefault(true)
-            .flatMapObservable {
-                if (products.size == getItems(ALL).size) {
-                    Observable.error(EmptyShoppingCartException())
-                } else {
-                    syncer.retryStepOneWithBlockingCall()
-                }
-            }
     }
 
     fun popExceededQuantities(): List<Item> = shoppingCartRepository.popExceededQuantities()

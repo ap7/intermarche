@@ -1,8 +1,12 @@
 package com.intermarche.moninter.domain.checkout
 
+import com.intermarche.moninter.domain.cart.CartSnapshot
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
-import io.reactivex.Single
 
 interface DeliveriesRepository {
-    fun getDeliveries(storeId: String): Single<FilledSynchronizedItems>
+    suspend fun getDeliveries(
+        customerId: String,
+        storeId: String,
+        cartSnapshot: CartSnapshot
+    ): Result<FilledSynchronizedItems>
 }

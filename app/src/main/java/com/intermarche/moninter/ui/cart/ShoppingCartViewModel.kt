@@ -69,6 +69,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
+import kotlinx.coroutines.rx2.rxSingle
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
@@ -648,10 +649,13 @@ class ShoppingCartViewModel(
     }
 
     fun getDeliveriesObservable(isRetry: Boolean): Observable<Deliveries> {
-        return shoppingCart.isStillEventsToProcess()
-            .flatMap {
-                if (isRetry || it) deliveriesUseCase.retryStepOne() else observeDeliveries()
+        return shoppingCart.isStillEventsToProcess().flatMapCompletable {
+            if (isRetry || it) shoppingCart.syncBlocking() else Completable.complete()
+        }.andThen(
+            rxSingle(backgroundDispatcher) {
+                deliveriesUseCase.getDeliveries().getOrThrow()
             }
+        )
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .flatMapObservable { conflictCheck(it) }
@@ -756,13 +760,7 @@ abstract class BaseShoppingCartViewModel(
     val userStoresManager: UserStoresManager,
     val deliveriesUseCase: GetDeliveriesUseCase,
     protected val userSession: UserSession,
-) : ViewModel() { // QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
-
-    fun observeDeliveries(): Single<Deliveries> {
-        return userStoresManager.getStoreOrError()
-            .flatMap { deliveriesUseCase.getDeliveries(it.id) }
-    }
-
+) : ViewModel() {
     var totalCartValorization: PreOrderStatus? = null
 
     fun getCartSummary(carType: CartType): ShoppingCartSummary {

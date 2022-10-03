@@ -449,16 +449,9 @@ class DataModule {
     @Singleton
     fun provideDeliveriesTimeSlotsRepository(
         checkoutTunnelApi: CheckoutTunnelApi,
-        shoppingCartRepository: ShoppingCartRepository,
-        onlinePreferences: OnlinePreferences,
         gson: Gson
     ): DeliveriesRepository {
-        return DeliveriesRepositoryImpl(
-            checkoutTunnelApi,
-            shoppingCartRepository,
-            onlinePreferences,
-            gson
-        )
+        return DeliveriesRepositoryImpl(checkoutTunnelApi, gson)
     }
 
     @Provides
@@ -476,11 +469,11 @@ class DataModule {
         return monInterDatabase.shoppingCartItemsDao()
     }
 
+    @Suppress("LongParameterList")
     @Provides
     @Singleton
     fun provideShoppingCartSyncer(
         cartRepository: ShoppingCartRepository,
-        checkoutTunnelApi: CheckoutTunnelApi,
         storesManager: UserStoresManager,
         cartApi: CartApi,
         networkInfoStream: NetworkInfoStream,
@@ -493,7 +486,6 @@ class DataModule {
             cartApi,
             networkInfoStream,
             onlinePreferences,
-            checkoutTunnelApi,
             gson = gson
         )
     }

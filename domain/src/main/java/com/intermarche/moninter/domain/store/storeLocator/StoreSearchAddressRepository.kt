@@ -1,0 +1,11 @@
+package com.intermarche.moninter.domain.store.storeLocator
+
+import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.storeLocator.data.StoreAutoCompleteAddress
+
+interface StoreSearchAddressRepository {
+    suspend fun enhanceAddress(baseAddress: StoreAutoCompleteAddress):
+        Result<StoreAutoCompleteAddress>
+
+    suspend fun reverseAddressForLocation(position: LatLon): Result<StoreAutoCompleteAddress?>
+}

@@ -1361,6 +1361,7 @@
     <string name="store_locator_search_hint">Recherchez une adresse, un lieu</string>
     <string name="store_locator_search_address_hint">1 rue des Dames 75001 Paris</string>
     <string name="store_locator_map_zone_search_label">Zone géographique de la carte</string>
+    <string name="store_locator_around_me_search_label">@string/store_locator_around_me</string>
     <string name="store_locator_map_zone_search_button_label">Chercher dans cette zone</string>
     <string name="store_locator_services">SERVICES</string>
     <string name="store_locator_store_update_toast">Vous avez bien changé de magasin</string>
@@ -3110,7 +3111,7 @@ déjà associé à mon compte</string>
     <string name="store_locator_list_item_primary_button_text_private_store">Saisir le code d\'accès</string>
     <string name="store_locator_flow_title_when_store_present">Changer de magasin</string>
     <string name="store_locator_flow_title">Choisir un magasin</string>
-    <string name="store_locator_list_item_gas_station">Station-services</string>
+    <string name="store_locator_list_item_gas_station">Station-service</string>
     <string name="store_locator_list_item_gas_station_type">Ouvert 24h/24</string>
 
     <!--mdd-->

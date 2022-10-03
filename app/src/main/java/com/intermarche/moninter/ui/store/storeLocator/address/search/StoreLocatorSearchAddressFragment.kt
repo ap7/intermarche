@@ -43,6 +43,7 @@ class StoreLocatorSearchAddressFragment : BaseFragment() {
 
     @Inject
     lateinit var searchDelegateFactory: StoreSearchDelegateFactory
+
     private val searchDelegate: SearchStoreDelegate by activityViewModels<SearchStoreDelegateImpl> {
         searchDelegateFactory
     }

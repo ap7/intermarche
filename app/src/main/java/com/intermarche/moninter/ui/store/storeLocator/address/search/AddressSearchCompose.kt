@@ -49,7 +49,7 @@ fun StoreLocatorSearchAddressScreenCompose(
     uiState: SearchAutocompleteAddressUiState,
     onSearchTextChanged: (String) -> Unit = {},
     onNavigateBack: () -> Unit = {},
-    onQuerySelected: (StoreLocatorQuery) -> Unit = {},
+    onQuerySelected: (StoreLocatorQuery) -> Unit = {}
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
     AddressSearchCompose(
@@ -77,9 +77,9 @@ fun StoreLocatorSearchAddressScreenCompose(
             if (uiState.isAutoCompleteInProgress) {
                 item { HorizontalLoadingBar() }
             }
-            items(items = uiState.searchSuggestions, key = { it }) { value ->
-                SearchSuggestionTextItem(value) {
-                    onQuerySelected(StoreLocatorQuery.TextAddress(it))
+            items(items = uiState.searchSuggestions, key = { it.name }) { value ->
+                SearchSuggestionTextItem(value.name) {
+                    onQuerySelected(StoreLocatorQuery.TextAddress(value))
                     keyboardController?.hide()
                 }
             }

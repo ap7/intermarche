@@ -238,6 +238,10 @@ import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.domain.store.storeLocator.SearchAddressSuggestionRepository
+import com.intermarche.moninter.domain.store.storeLocator.StoreSearchAddressRepository
+import com.intermarche.moninter.domain.store.storeLocator.repository.DqePlaceSearchRepository
+import com.intermarche.moninter.domain.store.storeLocator.repository.DqeSearchAddressSuggestionRepository
+import com.intermarche.moninter.domain.store.storeLocator.repository.GooglePlaceSearchRepository
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
@@ -254,7 +258,7 @@ import com.intermarche.moninter.tools.auth.NetworkSyncAccountService
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.ExceptionReporter
-import com.intermarche.moninter.ui.store.storeLocator.address.search.repository.SearchAddressSuggestionRepositoryImpl
+import com.intermarche.moninter.ui.store.storeLocator.address.search.repository.GooglePlaceSearchAddressSuggestionRepository
 import com.jakewharton.disklrucache.DiskLruCache
 import dagger.Module
 import dagger.Provides
@@ -287,7 +291,6 @@ class DataModule {
         userCacheService: UserCacheService,
         batchTagSender: BatchTagSender
     ): SyncAccountService {
-
         return NetworkSyncAccountService(
             accountService = accountService,
             onlinePreferences = onlinePreferences,
@@ -325,7 +328,9 @@ class DataModule {
     @Singleton
     fun provideDatabase(application: Application): MonInterDatabase {
         return Room.databaseBuilder(
-            application, MonInterDatabase::class.java, "MonInterDatabase"
+            application,
+            MonInterDatabase::class.java,
+            "MonInterDatabase"
         )
             .addMigrations(*provideSQLiteMigrations().map { it.toRoomMigration() }.toTypedArray())
             .build()
@@ -733,7 +738,6 @@ class DataModule {
     @Provides
     @Singleton
     fun provideUsualProductCache(gson: Gson, application: Application): Cache<Array<ProductJson>> {
-
         val pathName = "${application.cacheDir.path}/" +
             "repositories/${LocalEnvironmentSwitch.selectedEnvironment()}/usual_products"
         return LRUPersistentCache(
@@ -1439,9 +1443,26 @@ class DataModule {
     @Provides
     fun provideSearchAddressSuggestionRepository(
         placeSearch: PlaceSearch,
-        locationSource: LocationSource
-    ): SearchAddressSuggestionRepository = SearchAddressSuggestionRepositoryImpl(
-        placeSearch = placeSearch,
-        locationSource = locationSource
-    )
+        locationSource: LocationSource,
+        geolocationRepository: GeolocationRepository
+    ): SearchAddressSuggestionRepository =
+        if (FeatureFlippingConfig.isStoreLocatorDqeSearchEnabled()) {
+            DqeSearchAddressSuggestionRepository(geolocationRepository = geolocationRepository)
+        } else {
+            GooglePlaceSearchAddressSuggestionRepository(
+                placeSearch = placeSearch,
+                locationSource = locationSource
+            )
+        }
+
+    @Provides
+    fun provideStoreSearchAddressRepository(
+        geolocationRepository: GeolocationRepository,
+        placeSearch: PlaceSearch
+    ): StoreSearchAddressRepository =
+        if (FeatureFlippingConfig.isStoreLocatorDqeSearchEnabled()) {
+            DqePlaceSearchRepository(geolocationRepository)
+        } else {
+            GooglePlaceSearchRepository(placeSearch)
+        }
 }

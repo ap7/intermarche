@@ -1,51 +1,23 @@
 package com.intermarche.moninter.domain.store.storeLocator
 
-import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.storeLocator.data.StoreAutoCompleteAddress
 import com.intermarche.moninter.domain.utils.LocationSource
-import kotlin.coroutines.resume
-import kotlin.coroutines.suspendCoroutine
 
 class GeoLocationUsesCase(
-    private val placeSearch: PlaceSearch,
+    private val repository: StoreSearchAddressRepository,
     private val locationSource: LocationSource
 ) {
 
-    suspend fun getCurrentUserAddress(): Result<PlaceSearch.Address?> =
+    suspend fun getCurrentUserAddress(): Result<StoreAutoCompleteAddress?> =
         locationSource.getCurrentLocation().mapCatching {
             it?.let {
-                placeSearch.reverseAddressForLocation(it)
+                repository.reverseAddressForLocation(it).getOrNull() ?: StoreAutoCompleteAddress(
+                    latLon = it
+                )
             }
         }
 
-    fun getAddressForLocation(position: LatLon): Result<PlaceSearch.Address?> =
-        kotlin.runCatching {
-            placeSearch.reverseAddressForLocation(position)
-        }
-
-    suspend fun getLocationForAddress(rawAddress: String): Result<PlaceSearch.Address?> =
-        suspendCoroutine {
-            it.resume(
-                runCatching {
-                    placeSearch.decodeAddressByText(rawAddress)
-                        ?.let { resolvedAddress ->
-
-                            if (resolvedAddress.hasValidZipCodeAndCity()) {
-                                resolvedAddress
-                            } else {
-                                // fallback to try to complete missing zipCode
-                                resolvedAddress.latLon?.let { latLon ->
-                                    getAddressForLocation(latLon).getOrNull()
-                                        ?.takeIf { address -> address.hasValidZipCodeAndCity() }
-                                        ?.let { validAddress ->
-                                            resolvedAddress.copy(
-                                                city = validAddress.city,
-                                                zipCode = validAddress.zipCode
-                                            )
-                                        } ?: resolvedAddress
-                                } ?: resolvedAddress
-                            }
-                        }
-                }
-            )
-        }
+    suspend fun completeAddress(baseAddress: StoreAutoCompleteAddress):
+        Result<StoreAutoCompleteAddress> =
+        repository.enhanceAddress(baseAddress)
 }

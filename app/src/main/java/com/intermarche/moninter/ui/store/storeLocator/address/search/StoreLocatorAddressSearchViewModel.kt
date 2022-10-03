@@ -39,8 +39,9 @@ class StoreLocatorAddressSearchViewModel(
 
     init {
         when (val lastSearch = searchDelegate.currentUserSearch().value) {
-            StoreLocatorSearch.None -> Unit
-            is StoreLocatorSearch.Search -> {
+            StoreLocatorSearch.None, is StoreLocatorSearch.AroundMeSearch,
+            is StoreLocatorSearch.SearchByZone -> Unit
+            is StoreLocatorSearch.AddressSearch -> {
                 _addressSearchState.update {
                     it.copy(
                         currentSearchInput = lastSearch.address
@@ -72,7 +73,9 @@ class StoreLocatorAddressSearchViewModel(
                     it.copy(
                         isAutoCompleteInProgress = false,
                         isInEditMode = false,
-                        searchSuggestions = suggestions.distinct()
+                        searchSuggestions = suggestions.distinctBy { suggestionItem ->
+                            suggestionItem.name
+                        }
                     )
                 }
             }.flowOn(backgroundDispatcher).launchIn(viewModelScope)

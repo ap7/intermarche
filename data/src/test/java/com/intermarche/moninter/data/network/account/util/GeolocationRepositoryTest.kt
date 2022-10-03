@@ -36,7 +36,7 @@ class GeolocationRepositoryTest {
     }
 
     @Test
-    fun should_fetch_address_autocomplte() = runTest(testDispatcher) {
+    fun should_fetch_address_autocomplete() = runTest(testDispatcher) {
         // Given
         val search = "avenue"
         val country = Account.Country("FRA", "France métropolitaine")
@@ -44,7 +44,7 @@ class GeolocationRepositoryTest {
             .willReturn(
                 listOf(
                     Data.addressJsonManyStreetNumbers,
-                    Data.addressJsonInvalid,
+                    Data.addressJsonIncomplete,
                     Data.addressJsonInvalid2,
                     Data.addressJsonValid
                 )
@@ -82,5 +82,29 @@ class GeolocationRepositoryTest {
         // Then
         assertTrue(res.isSuccess)
         assertEquals(listOf("Bat A", "Bat B"), res.getOrNull())
+    }
+
+    @Test
+    fun should_search_address() = runTest(testDispatcher) {
+        // Given
+        val search = "avenue"
+        val countryCode = "FRA"
+        given(geolocationApi.searchAddresses(eq(search), eq(countryCode)))
+            .willReturn(
+                listOf(
+                    Data.addressJsonManyStreetNumbers,
+                    Data.addressJsonIncomplete,
+                    Data.addressJsonInvalid2,
+                    Data.addressJsonValid
+                )
+            )
+
+        // When
+        val res = repository.searchAddress(search, countryCode)
+
+        // Then
+        assertTrue(res.isSuccess)
+        assertEquals(3, res.getOrNull()?.size)
+        assertEquals(Data.addressJsonValid.streetId, res.getOrNull()?.get(1)?.identifier)
     }
 }

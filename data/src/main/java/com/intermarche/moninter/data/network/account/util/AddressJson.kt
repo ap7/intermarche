@@ -3,6 +3,8 @@ package com.intermarche.moninter.data.network.account.util
 import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.account.AddressAutoComplete
+import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.storeLocator.data.StoreAutoCompleteAddress
 
 @Keep
 data class AddressJson(
@@ -39,4 +41,19 @@ fun AddressJson.toAddressAutoComplete() = kotlin.runCatching {
             streetNumberList = streetNumberList ?: emptyList()
         )
     } else null
+}.getOrNull()
+
+fun AddressJson.toStoreStoreAutoCompleteAddress() = kotlin.runCatching {
+    val latLon = if (longitude != null && latitude != null) {
+        LatLon(latitude = latitude, longitude = longitude)
+    } else null
+    StoreAutoCompleteAddress(
+        name = label!!,
+        zipCode = postalCode!!,
+        city = city,
+        locality = locality,
+        latLon = latLon,
+        identifier = streetId,
+        streetNumber = streetNumber
+    )
 }.getOrNull()

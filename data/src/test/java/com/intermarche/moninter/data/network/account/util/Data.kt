@@ -35,7 +35,7 @@ object Data {
         locality = null
     )
 
-    val addressJsonInvalid = AddressJson(
+    val addressJsonIncomplete = AddressJson(
         postalCode = null,
         city = "Châtillon",
         streetNumber = "123",

@@ -44,7 +44,7 @@ import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
-class ProductSearchAutocompleteViewModelTest {
+class ProductAddressSearchAutocompleteViewModelTest {
 
     @Mock
     private lateinit var productSearchRepository: ProductSearchRepository
@@ -80,7 +80,9 @@ class ProductSearchAutocompleteViewModelTest {
             shoppingCart,
             mock()
         )
-        given(suggestionsConfigRepository.getSuggestionConfig()).willReturn(Observable.just(listOf()))
+        given(suggestionsConfigRepository.getSuggestionConfig()).willReturn(
+            Observable.just(listOf())
+        )
         given(localProductCategoryRepository.observeCategoryEntities()).willReturn(
             Observable.just(
                 listOf()
@@ -262,6 +264,7 @@ class ProductSearchAutocompleteViewModelTest {
         Thread.sleep(1000)
     }
 
+    @SuppressWarnings("LongMethod")
     @Test
     fun test_search_config() {
         val entities = listOf(
@@ -325,7 +328,9 @@ class ProductSearchAutocompleteViewModelTest {
                 ),
                 null
             ),
-            "Search", entities, listOf(SuggestionConfig(SHELF, 2), SuggestionConfig(PRODUCT, 2))
+            "Search",
+            entities,
+            listOf(SuggestionConfig(SHELF, 2), SuggestionConfig(PRODUCT, 2))
         )
 
         assertThat(models.size).isEqualTo(4)

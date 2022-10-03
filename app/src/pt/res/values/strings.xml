@@ -1247,6 +1247,7 @@
   <string name="store_locator_search_hint">Procure uma morada, um local</string>
   <string name="store_locator_search_address_hint">T_1 rue des Dames 75001 Paris</string>
   <string name="store_locator_map_zone_search_label">T_Zone géographique de la carte</string>
+  <string name="store_locator_around_me_search_label">@string/store_locator_around_me</string>
   <string name="store_locator_map_zone_search_button_label">T_Chercher dans cette zone</string>
 
   <string name="store_locator_services">SERVIÇOS</string>
@@ -2920,7 +2921,7 @@
     <string name="store_locator_list_item_secondary_button_text">T_Plus d\'informations</string>
     <string name="store_locator_list_item_primary_button_text">T_Choisir ce magasin</string>
     <string name="store_locator_list_item_primary_button_text_private_store">T_Saisir le code d\'accès</string>
-    <string name="store_locator_list_item_gas_station">T_Station services</string>
+    <string name="store_locator_list_item_gas_station">T_Station service</string>
     <string name="store_locator_list_item_gas_station_type">24/7</string>
     <string name="store_locator_flow_title_when_store_present">T_Changer de magasin</string>
     <string name="store_locator_flow_title">T_Choisir un magasin</string>

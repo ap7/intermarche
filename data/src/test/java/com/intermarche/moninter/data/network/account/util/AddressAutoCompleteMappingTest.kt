@@ -58,7 +58,7 @@ class AddressAutoCompleteMappingTest {
     @Test
     fun should_ignore_badformated_address() {
         // Given
-        val json = Data.addressJsonInvalid
+        val json = Data.addressJsonIncomplete
 
         // When
         val domain = json.toAddressAutoComplete()

@@ -5,13 +5,15 @@ import androidx.annotation.Keep
 import androidx.compose.runtime.Immutable
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
+import com.intermarche.moninter.domain.store.storeLocator.data.StoreAutoCompleteAddress
 import com.intermarche.moninter.ui.store.storeLocator.address.search.model.StoreLocatorUiConstant.MIN_SUGGESTION_LENGTH
 import kotlinx.android.parcel.Parcelize
 
+@Keep
 @Immutable
 data class SearchAutocompleteAddressUiState(
     val currentSearchInput: String = "",
-    val searchSuggestions: List<String> = emptyList(),
+    val searchSuggestions: List<StoreAutoCompleteAddress> = emptyList(),
     val isAutoCompleteInProgress: Boolean = false,
     val isInEditMode: Boolean = false
 ) {
@@ -33,7 +35,7 @@ sealed class StoreLocatorQuery : Parcelable {
     @Keep
     @Parcelize
     @Immutable
-    data class TextAddress(val address: String) : StoreLocatorQuery()
+    data class TextAddress(val address: StoreAutoCompleteAddress) : StoreLocatorQuery()
 
     @Keep
     @Parcelize
@@ -52,11 +54,20 @@ sealed class StoreLocatorSearch : Parcelable {
     @Keep
     @Parcelize
     @Immutable
-    data class Search(
+    data class AddressSearch(
         val address: String,
         val position: LatLon,
         val zipCode: String,
         val city: String
+    ) : StoreLocatorSearch()
+
+    @Keep
+    @Parcelize
+    @Immutable
+    data class AroundMeSearch(
+        val position: LatLon,
+        val zipCode: String?,
+        val city: String?
     ) : StoreLocatorSearch()
 
     @Keep

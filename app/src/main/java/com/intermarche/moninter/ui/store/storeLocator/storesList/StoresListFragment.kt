@@ -65,7 +65,8 @@ class StoresListFragment : BaseFragment() {
                     it.uiStore.indexInList
                 )
                 (requireActivity() as StoreLocatorActivityV2).saveChosenStore(
-                    it.uiStore.store, false
+                    it.uiStore.store,
+                    false
                 )
             }
             is StoresResultUiActions.RetryCall -> {
@@ -76,7 +77,7 @@ class StoresListFragment : BaseFragment() {
                         zipCode = error.zipCode,
                         city = error.city
                     )
-                    is ErrorType.ReverseAddressApiError -> searchDelegate.reverseAddress(
+                    is ErrorType.ReverseAddressApiError -> searchDelegate.enhanceQueryAddress(
                         error.query
                     )
                     is ErrorType.StoresZonedSearchApiError -> Unit

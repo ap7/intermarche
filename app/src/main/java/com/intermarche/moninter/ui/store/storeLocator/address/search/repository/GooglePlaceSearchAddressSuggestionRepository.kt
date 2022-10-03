@@ -8,12 +8,13 @@ import com.intermarche.moninter.domain.store.LatLonBounds
 import com.intermarche.moninter.domain.store.LatLonBounds.Companion.DEFAULT_RADIUS
 import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.domain.store.storeLocator.SearchAddressSuggestionRepository
+import com.intermarche.moninter.domain.store.storeLocator.data.StoreAutoCompleteAddress
 import com.intermarche.moninter.domain.utils.LocationSource
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-class SearchAddressSuggestionRepositoryImpl(
+class GooglePlaceSearchAddressSuggestionRepository(
     private val placeSearch: PlaceSearch,
     private val locationSource: LocationSource,
     @BackgroundDispatcher
@@ -36,7 +37,8 @@ class SearchAddressSuggestionRepositoryImpl(
         )
     }
 
-    override suspend fun getAddressSuggestionsForSearch(search: String): Result<List<String>> =
+    override suspend fun getAddressSuggestionsForSearch(search: String):
+        Result<List<StoreAutoCompleteAddress>> =
         withContext(backgroundDispatcher) {
             runSuspendCatching {
                 if (search.isBlank()) {
@@ -46,10 +48,16 @@ class SearchAddressSuggestionRepositoryImpl(
                         LatLonBounds.create(it, radiusInMeter = DEFAULT_RADIUS)
                     } ?: defaultBoundaries
                     placeSearch.autocomplete(
-                        search,
-                        locationBounds,
-                        COUNTRY_AUTO_COMPLETE_FILTER
-                    ).map { it.fullText.toString() }
+                        query = search,
+                        bounds = locationBounds,
+                        country = COUNTRY_AUTO_COMPLETE_FILTER
+                    ).map {
+                        StoreAutoCompleteAddress(
+                            name = it.fullText.toString(),
+                            identifier = it.placeId,
+                            shortName = it.primaryText.toString()
+                        )
+                    }
                 }
             }
         }

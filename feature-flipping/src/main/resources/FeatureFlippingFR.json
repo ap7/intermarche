@@ -343,6 +343,12 @@
       "isEnabled": true
     },
     {
+      "id": "tech_store_locator_DQE_search",
+      "name": "use DQE for store locator address search",
+      "description": "",
+      "isEnabled": false
+    },
+    {
       "id": "tech_store_locator_zoned_search",
       "name": "new store locator zoned search",
       "description": "",

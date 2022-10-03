@@ -10,7 +10,7 @@ import com.intermarche.moninter.domain.store.SearchStoresUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.storeLocator.GeoLocationUsesCase
-import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
+import com.intermarche.moninter.domain.store.storeLocator.data.StoreAutoCompleteAddress
 import com.intermarche.moninter.ui.designsystem.utils.ChipsState
 import com.intermarche.moninter.ui.store.ChangeStoreManager
 import com.intermarche.moninter.ui.store.data.StoreType
@@ -51,7 +51,7 @@ interface SearchStoreDelegate {
         Flow<SaveStoreState>
 
     fun searchStores(position: LatLon, zipCode: String, city: String)
-    fun reverseAddress(query: StoreLocatorQuery)
+    fun enhanceQueryAddress(query: StoreLocatorQuery)
     fun updateFilter(filter: UiStoreQuickFilter)
     fun resetFilters()
 
@@ -90,7 +90,7 @@ class SearchStoreDelegateImpl(
         _currentUserSearch.mapLatest { search ->
             when (search) {
                 StoreLocatorSearch.None -> Unit
-                is StoreLocatorSearch.Search -> searchStores(
+                is StoreLocatorSearch.AddressSearch -> searchStores(
                     position = search.position,
                     city = search.city,
                     zipCode = search.zipCode
@@ -99,6 +99,11 @@ class SearchStoreDelegateImpl(
                     zone = search.zone,
                     zipCode = search.zipCode,
                     city = search.city
+                )
+                is StoreLocatorSearch.AroundMeSearch -> searchStores(
+                    position = search.position,
+                    city = search.city.orEmpty(),
+                    zipCode = search.zipCode.orEmpty()
                 )
             }
         }.flowOn(backgroundDispatcher).launchIn(viewModelScope)
@@ -165,7 +170,7 @@ class SearchStoreDelegateImpl(
     private fun handleNewUserQuery() {
         _lastSearchQuery
             .onEach {
-                reverseAddress(it)
+                enhanceQueryAddress(it)
             }.flowOn(backgroundDispatcher).launchIn(viewModelScope)
     }
 
@@ -197,26 +202,10 @@ class SearchStoreDelegateImpl(
         )
     }
 
-    override fun reverseAddress(query: StoreLocatorQuery) {
+    override fun enhanceQueryAddress(query: StoreLocatorQuery) {
         viewModelScope.launch(backgroundDispatcher) {
             _lastSearchResult.emit(StoresResultListState.Loading)
-            val res = resolveAddressForQuery(query)
-            val nextSearch = res?.latLon?.let {
-                if (query is StoreLocatorQuery.ZonedSearch) {
-                    StoreLocatorSearch.SearchByZone(
-                        zone = query,
-                        res.zipCode.orEmpty(),
-                        res.city.orEmpty()
-                    )
-                } else {
-                    StoreLocatorSearch.Search(
-                        address = res.shortName,
-                        position = it,
-                        zipCode = res.zipCode.orEmpty(),
-                        city = res.city.orEmpty()
-                    )
-                }
-            } ?: kotlin.run {
+            val nextSearch = computeNextUserQuery(query) ?: kotlin.run {
                 _lastSearchResult.update {
                     StoresResultListState.Error(
                         errorType = ErrorType.ReverseAddressApiError(
@@ -230,8 +219,9 @@ class SearchStoreDelegateImpl(
 
             when (nextSearch) {
                 StoreLocatorSearch.None, null -> null
-                is StoreLocatorSearch.Search -> nextSearch.position to nextSearch
+                is StoreLocatorSearch.AddressSearch -> nextSearch.position to nextSearch
                 is StoreLocatorSearch.SearchByZone -> nextSearch.zone.centerPosition to nextSearch
+                is StoreLocatorSearch.AroundMeSearch -> nextSearch.position to nextSearch
             }?.let { (position, search) ->
                 if (lastSearchLatLon != null && lastSearchLatLon == position &&
                     lastSearchResult != null
@@ -248,13 +238,45 @@ class SearchStoreDelegateImpl(
         }
     }
 
-    private suspend fun resolveAddressForQuery(query: StoreLocatorQuery): PlaceSearch.Address? {
+    private suspend fun computeNextUserQuery(
+        query: StoreLocatorQuery
+    ) = when (query) {
+        StoreLocatorQuery.AroundMe -> geoLocationUsesCase.getCurrentUserAddress()
+            .getOrNull()?.takeIf { it.latLon != null }?.let {
+                StoreLocatorSearch.AroundMeSearch(
+                    position = it.latLon!!,
+                    zipCode = it.zipCode.orEmpty(),
+                    city = it.city.orEmpty()
+                )
+            }
+        is StoreLocatorQuery.TextAddress -> enhanceAddressForQuery(query)?.takeIf {
+            it.latLon != null
+        }?.let {
+            StoreLocatorSearch.AddressSearch(
+                address = it.shortName,
+                position = it.latLon!!,
+                zipCode = it.zipCode.orEmpty(),
+                city = it.city.orEmpty()
+            )
+        }
+        is StoreLocatorQuery.ZonedSearch -> StoreAutoCompleteAddress(latLon = query.centerPosition).let {
+            StoreLocatorSearch.SearchByZone(
+                zone = query,
+                zipCode = "",
+                city = ""
+            )
+        }
+    }
+
+    private suspend fun enhanceAddressForQuery(query: StoreLocatorQuery): StoreAutoCompleteAddress? {
         val res = when (query) {
-            StoreLocatorQuery.AroundMe -> geoLocationUsesCase.getCurrentUserAddress()
-            is StoreLocatorQuery.TextAddress ->
-                geoLocationUsesCase.getLocationForAddress(query.address)
-            is StoreLocatorQuery.ZonedSearch -> {
-                geoLocationUsesCase.getAddressForLocation(query.centerPosition)
+            StoreLocatorQuery.AroundMe, is StoreLocatorQuery.ZonedSearch -> Result.success(null)
+            is StoreLocatorQuery.TextAddress -> if (query.address.latLon == null ||
+                query.address.zipCode.isNullOrBlank()
+            ) {
+                geoLocationUsesCase.completeAddress(query.address)
+            } else {
+                Result.success(query.address)
             }
         }.onFailure { error ->
             _lastSearchResult.update {

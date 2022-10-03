@@ -34,7 +34,11 @@ class SearchStoresUseCase(private val storeRepository: StoreRepository) {
             storeSource.invoke()
         }
         val deliveringStoresJob = async {
-            storeRepository.fetchStoresIdDelivered(city, zipCode)
+            if (city.isBlank() || zipCode.isBlank()) {
+                Result.success(null)
+            } else {
+                storeRepository.fetchStoresIdDelivered(city, zipCode)
+            }
         }
         val stores = fetchStoresJob.await()
         val deliveringStoresResult = deliveringStoresJob.await()

@@ -4,6 +4,9 @@ import com.intermarche.moninter.data.network.executeSafeApiCall
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AddressAutoComplete
 import com.intermarche.moninter.domain.account.GeolocationRepository
+import com.intermarche.moninter.domain.account.defaultCountry
+import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.storeLocator.data.StoreAutoCompleteAddress
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -21,15 +24,56 @@ class GeolocationRepositoryImpl(
         }.mapCatching { suggestions -> suggestions.mapNotNull { it.toAddressAutoComplete() } }
     }
 
+    override suspend fun searchAddress(
+        addressLine: String,
+        countryCode: String
+    ): Result<List<StoreAutoCompleteAddress>> = withContext(backgroundDispatcher) {
+        executeSafeApiCall {
+            geolocationApi.searchAddresses(addressLine, countryCode = countryCode)
+        }.mapCatching { suggestions ->
+            suggestions.mapNotNull { it.toStoreStoreAutoCompleteAddress() }
+        }
+    }
+
     override suspend fun addressSupplements(
         address: AddressAutoComplete
-    ): Result<List<String>> = withContext(backgroundDispatcher) {
+    ): Result<List<String>> = getAddressesSupplements(
+        streetNumber = address.streetNumber,
+        streetId = address.streetId,
+        countryCode = address.country
+    ) {
+        it.supplements ?: emptyList()
+    }
+
+    override suspend fun getLocationForAddress(address: StoreAutoCompleteAddress):
+        Result<StoreAutoCompleteAddress> = getAddressesSupplements(
+        streetNumber = address.streetNumber,
+        streetId = address.identifier!!,
+        countryCode = defaultCountry.code
+    ) { addressSupplementJson ->
+        if (addressSupplementJson.longitude != null && addressSupplementJson.latitude != null) {
+            val latLon = LatLon(
+                latitude = addressSupplementJson.latitude,
+                longitude = addressSupplementJson.longitude
+            )
+            address.copy(latLon = latLon)
+        } else {
+            address
+        }
+    }
+
+    private suspend fun <T> getAddressesSupplements(
+        streetNumber: String?,
+        streetId: String,
+        countryCode: String,
+        mapper: (AddressSupplementJson) -> T
+    ): Result<T> = withContext(backgroundDispatcher) {
         executeSafeApiCall {
             geolocationApi.getAddressesSupplements(
-                streetNumber = address.streetNumber,
-                streetId = address.streetId,
-                countryCode = address.country
+                streetNumber = streetNumber,
+                streetId = streetId,
+                countryCode = countryCode
             )
-        }.mapCatching { it.supplements ?: emptyList() }
+        }.mapCatching { mapper.invoke(it) }
     }
 }

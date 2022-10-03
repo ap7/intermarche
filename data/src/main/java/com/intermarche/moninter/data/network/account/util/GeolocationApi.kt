@@ -8,15 +8,21 @@ interface GeolocationApi {
 
     @GET("geolocalisation/v1/addresses/supplements")
     suspend fun getAddressesSupplements(
-        @Query("streetNumber") streetNumber: String,
+        @Query("streetNumber") streetNumber: String?,
         @Query("streetId") streetId: String,
-        @Query("country") countryCode: String,
+        @Query("country") countryCode: String
     ): AddressSupplementJson
 
     @GET("geolocalisation/v1/addresses/autocomplete")
     suspend fun getAddressesAutocomplete(
         @Query("input") search: String,
-        @Query("country") countryCode: String,
+        @Query("country") countryCode: String
+    ): List<AddressJson>
+
+    @GET("geolocalisation/v1/addresses/search")
+    suspend fun searchAddresses(
+        @Query("input") search: String,
+        @Query("country") countryCode: String
     ): List<AddressJson>
 
     @GET("geolocalisation/v1/communes")

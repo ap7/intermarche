@@ -41,9 +41,9 @@ fun StoresResultScreenCompose(
     Scaffold(
         topBar = {
             TopAppBarBack(
-                titleRes = if (hasLocalStore)
+                titleRes = if (hasLocalStore) {
                     R.string.store_locator_flow_title_when_store_present
-                else R.string.store_locator_flow_title,
+                } else R.string.store_locator_flow_title,
                 onBack = { onBackPressed() }
             )
         },
@@ -83,11 +83,15 @@ fun SearchBarCompose(
             StoreLocatorSearch.None -> stringResource(
                 id = R.string.store_locator_search_address_hint
             ) to ItmColors.grey500
-            is StoreLocatorSearch.Search ->
+            is StoreLocatorSearch.AddressSearch ->
                 query.address to ItmColors.grey900
             is StoreLocatorSearch.SearchByZone ->
                 stringResource(
                     id = R.string.store_locator_map_zone_search_label
+                ) to ItmColors.grey900
+            is StoreLocatorSearch.AroundMeSearch ->
+                stringResource(
+                    id = R.string.store_locator_around_me_search_label
                 ) to ItmColors.grey900
         }
         TextContentMR(

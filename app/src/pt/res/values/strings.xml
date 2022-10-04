@@ -632,7 +632,8 @@
         <item quantity="one">T_%d jour restant</item>
         <item quantity="other">T_%d jours restant</item>
     </plurals>
-    <string name="custom_offers_offers_remaining">T_Offre valable %d fois</string>
+    <string name="custom_offers_offers_remaining">T_Offre valable %1$d fois dans la limite des %2$d bons disponibles</string>
+  <string name="custom_offers_offers_remaining_uses">T_Offre valable %1$d fois dans la limite des %2$d bons disponibles</string>
     <plurals name="custom_offers_products_offers">
         <item quantity="one">T_Voir le produit</item>
         <item quantity="other">T_Voir les %d produits</item>

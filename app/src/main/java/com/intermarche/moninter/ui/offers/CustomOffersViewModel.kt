@@ -306,6 +306,7 @@ data class CustomOfferUIData(
     val daysRemaining: Long,
     val endDate: String,
     val offersRemaining: Long,
+    val maxAvailableOffers: Long,
     val totalProducts: Int,
     val offerId: String,
     val favorite: Boolean,

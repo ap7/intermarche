@@ -25,6 +25,7 @@ fun CustomOffer.createUIDataFromOffer(now: Now): CustomOfferUIData {
         getEndDays(endDate, now),
         getFormattedEndDate(endDate),
         numberOfRemainingOffers,
+        maxAvailableOffers,
         products.size,
         offerId,
         favorite,

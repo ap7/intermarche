@@ -40,6 +40,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstraintLayout
@@ -328,7 +329,7 @@ fun CustomOfferCell(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(128.dp)
+            .height(144.dp)
             .padding(horizontal = 12.dp, vertical = 16.dp)
             .clickable {
                 listenerCustomOffers.invoke(CustomOffersAction.ClickOffer(offer))
@@ -337,7 +338,7 @@ fun CustomOfferCell(
         Card(
             shape = RoundedCornerShape(16.dp),
             modifier = Modifier
-                .width(104.dp)
+                .width(116.dp)
                 .fillMaxHeight()
         ) {
             Column(
@@ -464,7 +465,7 @@ fun CustomOfferCell(
                         )
                     }
                     Row(
-                        verticalAlignment = Alignment.CenterVertically,
+                        verticalAlignment = Alignment.Top,
                         modifier = Modifier.padding(top = 4.dp)
                     ) {
                         Image(
@@ -476,12 +477,15 @@ fun CustomOfferCell(
                         Text(
                             text = stringResource(
                                 id = R.string.custom_offers_offers_remaining,
-                                offer.offersRemaining
+                                offer.offersRemaining,
+                                offer.maxAvailableOffers
                             ),
                             fontFamily = opensansFont,
                             fontWeight = FontWeight.Normal,
                             fontSize = 13.sp,
-                            modifier = Modifier.padding(start = 8.dp)
+                            modifier = Modifier.padding(start = 8.dp),
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
                     Text(

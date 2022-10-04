@@ -56,7 +56,7 @@ fun AccountAdvantagesPlaceholderActivityCompose(
         EmptyState(
             titleRes = R.string.custom_offers_optout_empty_title,
             descRes = R.string.custom_offers_optout_empty_message,
-            imageRef = R.drawable.img_loyalty,
+            imageRef = R.drawable.ic_custom_offers_empty,
             primaryActionLabelRes = R.string.custom_offers_optout_empty_message_cta,
             primaryAction = { listenerPrefs.invoke() },
             modifier = Modifier.fillMaxSize()
@@ -65,7 +65,7 @@ fun AccountAdvantagesPlaceholderActivityCompose(
         EmptyState(
             titleRes = R.string.custom_offers_holidays_empty_title,
             descRes = R.string.custom_offers_holidays_empty_message,
-            imageRef = R.drawable.img_loyalty,
+            imageRef = R.drawable.ic_custom_offers_empty,
             primaryActionLabelRes = R.string.custom_offers_holidays_empty_message_cta,
             primaryAction = { listenerPromos.invoke() },
             modifier = Modifier.fillMaxSize()

@@ -35,7 +35,7 @@ class CustomOffersUseCase(
     }
 
     fun hasNavigationOptout(): Boolean {
-        return !(userProfile.getAccount()?.optOuts?.navigation ?: true)
+        return !(userProfile.getAccount()?.optOuts?.communications ?: true)
     }
 
     suspend fun isOnlineStore(): Boolean = storesManager.getStoreOrError().map {

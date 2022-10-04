@@ -138,7 +138,8 @@ fun CustomOfferDetail(
                     Text(
                         text = stringResource(
                             id = R.string.custom_offers_offers_remaining_uses,
-                            offer.offersRemaining
+                            offer.offersRemaining,
+                            offer.maxAvailableOffers,
                         ),
                         fontFamily = opensansFont,
                         fontWeight = FontWeight.SemiBold,

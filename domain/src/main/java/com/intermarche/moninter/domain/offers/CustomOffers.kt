@@ -29,6 +29,7 @@ data class CustomOffer(
     val name: String,
     val endDate: LocalDateTime,
     val numberOfRemainingOffers: Long,
+    val maxAvailableOffers: Long,
     val discount: CustomOfferDiscount,
     val products: List<CustomOfferProduct>,
     val image: String,

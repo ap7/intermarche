@@ -621,15 +621,15 @@
         <item quantity="one">%d code de réduction à dépenser</item>
         <item quantity="other">%d codes de réduction à dépenser</item>
     </plurals>
-    <string name="advantages_tiles_custom_offers_none">Mes offres personnalisées</string>
+    <string name="advantages_tiles_custom_offers_none">Mes offres de la semaine</string>
     <string name="advantages_custom_offer_startup_message">Offre valable sur présentation de la carte de fidélité</string>
     <string name="custom_offers_tab_all">Toutes les offres (%1$s)</string>
     <string name="custom_offers_tab_fav">Mes coups de coeur (%1$s)</string>
-    <string name="custom_offers_pagination_error">Erreur lors du chargement des offres personnalisées</string>
-    <string name="advantages_custom_offer_subtext">Offre personnalisée</string>
+    <string name="custom_offers_pagination_error">Erreur lors du chargement des offres de la semaine</string>
+    <string name="advantages_custom_offer_subtext">Offre de la semaine</string>
     <plurals name="advantages_tiles_custom_offers">
-        <item quantity="one">%d offre personnalisée</item>
-        <item quantity="other">%d offres personnalisées</item>
+        <item quantity="one">%d offre de la semaine</item>
+        <item quantity="other">%d offres de la semaine</item>
     </plurals>
     <string name="advantages_tile_low_budget">L\'avantage petits budgets</string>
     <string name="advantages_tile_communities">Les communautés</string>
@@ -638,7 +638,7 @@
     <string name="advantages_explanation_text2">Jusqu’à 10 % en avantage carte tous les jours sur les fruits et légumes</string>
     <string name="advantages_explanation_text3">10 % en avantage carte tous les jours avec les communautés bébés et familles nombreuses</string>
     <string name="advantages_explanation_text4">5 % en avantage carte tous les jours sur toutes vos courses avec l’avantage petits budgets</string>
-    <string name="advantages_explanation_text5">Des offres personnalisées rien que pour vous</string>
+    <string name="advantages_explanation_text5">Des offres de la semaine rien que pour vous</string>
     <string name="advantages_explanation_cta">Voir mes avantages carte</string>
     <string name="advantages_current_store">Dans le magasin sélectionné</string>
     <plurals name="advantages_discount_visit_online">
@@ -685,15 +685,15 @@
     <string name="custom_offers_unfav">L\'offre a bien été retirée de vos coups de coeur.</string>
 
     <string name="custom_offers_store_warning">Uniquement en magasin avec la carte de fidélité</string>
-    <string name="custom_offers_store_warning_uses">Uniquement en magasin avec la carte de fidélité, dans la limite des coupons disponibles</string>
-    <string name="custom_offers_title">Mes offres personnalisées</string>
+    <string name="custom_offers_store_warning_uses">Uniquement en magasin avec la carte de fidélité, dans la limite des bons disponibles</string>
+    <string name="custom_offers_title">Mes offres de la semaine</string>
     <plurals name="custom_offers_days_remaining">
         <item quantity="one">%d jour restant</item>
         <item quantity="other">%d jours restants</item>
     </plurals>
     <string name="custom_offers_offers_cgu">Voir les conditions d\'utilisation</string>
-    <string name="custom_offers_offers_remaining">Offre valable %d fois</string>
-    <string name="custom_offers_offers_remaining_uses">Offre valable %d fois dans la limite des coupons disponibles</string>
+    <string name="custom_offers_offers_remaining">Offre valable %1$d fois dans la limite des %2$d bons disponibles</string>
+    <string name="custom_offers_offers_remaining_uses">Offre valable %1$d fois dans la limite des %2$d bons disponibles</string>
     <plurals name="custom_offers_products_offers">
         <item quantity="one">Voir le produit</item>
         <item quantity="other">Voir les %d produits</item>
@@ -712,15 +712,15 @@
     <string name="custom_offers_holidays_empty_title">Encore un peu de patience</string>
     <string name="custom_offers_holidays_empty_message">Il n’y a pas encore d’offres qui correspondent à vos habitudes d’achat. Revenez un peu plus tard et, en attendant, découvrez nos autres promotions. Plus vous utiliserez votre carte de fidélité, plus nous pourrons connaître vos préférences et vous proposer des offres adaptées.</string>
     <string name="custom_offers_holidays_empty_message_cta">Voir toutes les promotions</string>
-    <string name="custom_offers_optout_empty_title">Les offres personnalisées ne sont pas activées.</string>
-    <string name="custom_offers_optout_empty_message">Autorisez au préalable la navigation digitale personnalisée dans votre compte pour accéder aux offres personnalisées comme il vous plaît.</string>
+    <string name="custom_offers_optout_empty_title">Les offres de la semaine ne sont pas activées.</string>
+    <string name="custom_offers_optout_empty_message">Autorisez au préalable les communications personnalisées dans votre compte pour accéder aux offres de la semaine comme il vous plaît.</string>
     <string name="custom_offers_optout_empty_message_cta">Modifier mes préférences</string>
     <string name="custom_offers_empty_cta_message">Voir toutes les promotions</string>
     <string name="custom_offers_fav_empty_title">Vous n\’avez pas encore trouvé votre bonheur ?</string>
     <string name="custom_offers_fav_empty_message">Ajoutez une offre à vos coups de coeur pour la retrouver en un clin d\'oeil.</string>
     <string name="custom_offers_detail_discount_detail_bundle">Soit %1$s de remise immédiate pour l’achat de %2$s produits</string>
     <string name="custom_offers_detail_discount_detail">Soit %1$s de remise immédiate pour l’achat de ce produit</string>
-    <string name="custom_offers_detail_discount_conditions">Offre non cumulable avec toutes autres offres promotionnelles en cours et limitée à une seule utilisation par passage en caisse par porteur de carte.</string>
+    <string name="custom_offers_detail_discount_conditions">Offre non cumulable avec toutes autres offres promotionnelles en cours.</string>
     <string name="custom_offers_detail_discount_usage_title">Comment profiter de cette promotion ?</string>
     <string name="custom_offers_detail_discount_usage_store_title">En magasin :</string>
     <string name="custom_offers_detail_discount_usage_store_text">sur présentation de la carte de fidélité.</string>

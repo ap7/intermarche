@@ -10,12 +10,27 @@ import kotlinx.coroutines.withContext
 
 class DqeSearchAddressSuggestionRepository(
     private val geolocationRepository: GeolocationRepository,
+    private val fallback: SearchAddressSuggestionRepository,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : SearchAddressSuggestionRepository {
+
+    private var isDqeInError = false
 
     override suspend fun getAddressSuggestionsForSearch(search: String):
         Result<List<StoreAutoCompleteAddress>> =
         withContext(backgroundDispatcher) {
-            geolocationRepository.searchAddress(search, defaultCountry.code)
+            if (isDqeInError) {
+                fallback.getAddressSuggestionsForSearch(search)
+            } else {
+                geolocationRepository.searchAddress(search, defaultCountry.code)
+                    .recoverCatching { error ->
+                        if (error.isDqeServiceInError()) {
+                            isDqeInError = true
+                            getAddressSuggestionsForSearch(search).getOrThrow()
+                        } else {
+                            throw error
+                        }
+                    }
+            }
         }
 }

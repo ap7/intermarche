@@ -1439,7 +1439,13 @@ class DataModule {
         geolocationRepository: GeolocationRepository
     ): SearchAddressSuggestionRepository =
         if (FeatureFlippingConfig.isStoreLocatorDqeSearchEnabled()) {
-            DqeSearchAddressSuggestionRepository(geolocationRepository = geolocationRepository)
+            DqeSearchAddressSuggestionRepository(
+                geolocationRepository = geolocationRepository,
+                fallback = GooglePlaceSearchAddressSuggestionRepository(
+                    placeSearch = placeSearch,
+                    locationSource = locationSource
+                )
+            )
         } else {
             GooglePlaceSearchAddressSuggestionRepository(
                 placeSearch = placeSearch,
@@ -1453,8 +1459,11 @@ class DataModule {
         placeSearch: PlaceSearch
     ): StoreSearchAddressRepository =
         if (FeatureFlippingConfig.isStoreLocatorDqeSearchEnabled()) {
-            DqePlaceSearchRepository(geolocationRepository)
+            DqePlaceSearchRepository(
+                geolocationRepository = geolocationRepository,
+                fallbackRepository = GooglePlaceSearchRepository(placeSearch = placeSearch)
+            )
         } else {
-            GooglePlaceSearchRepository(placeSearch)
+            GooglePlaceSearchRepository(placeSearch = placeSearch)
         }
 }

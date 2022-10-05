@@ -75,25 +75,18 @@ class CommunitiesViewModel(
         matchingResponse: CommunityStatusResponse,
         community: MutableStateFlow<CommunitiesUIState>
     ) {
-        val cancellationDateReadable =
-            matchingResponse.cancellationDate?.let { format(it) } ?: kotlin.run { null }
-        val validationDateReadable =
-            matchingResponse.validationDate?.let { format(it) } ?: kotlin.run { null }
-        val expirationDateReadable =
-            matchingResponse.expirationDate?.let { format(it) } ?: kotlin.run { null }
-        val remainingDays = matchingResponse.expirationDate?.let {
-            ChronoUnit.DAYS.between(now.localDate(), it).toInt()
-        } ?: kotlin.run { null }
-
         community.update {
             it.copy(
                 type = matchingResponse.communityType,
                 status = matchingResponse.status,
                 refusalExplanation = matchingResponse.reasonForRefusal,
-                validationDate = validationDateReadable,
-                expirationDate = expirationDateReadable,
-                cancellationDate = cancellationDateReadable,
-                remainingDays = remainingDays
+                validationDate = matchingResponse.validationDate?.let { format(it) },
+                expirationDate = matchingResponse.expirationDate?.let { format(it) },
+                cancellationDate = matchingResponse.cancellationDate?.let { format(it) },
+                remainingDays = matchingResponse.expirationDate?.let {
+                    ChronoUnit.DAYS.between(now.localDate(), it).toInt()
+                },
+                pregnancyOngoing = matchingResponse.communityDetails?.children?.firstOrNull()?.dueDate?.let { true }
             )
         }
     }
@@ -118,5 +111,6 @@ data class CommunitiesUIState(
     val validationDate: String? = null,
     val cancellationDate: String? = null,
     val refusalExplanation: String? = null,
-    val remainingDays: Int? = null
+    val remainingDays: Int? = null,
+    val pregnancyOngoing: Boolean? = null,
 )

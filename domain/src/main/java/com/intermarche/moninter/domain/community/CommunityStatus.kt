@@ -29,6 +29,7 @@ data class CommunityDetailChildrenResponse(
     val firstName: String,
     val lastName: String?,
     val birthDate: LocalDate?,
+    val dueDate: LocalDate?,
     val validationStatus: String?,
 )
 

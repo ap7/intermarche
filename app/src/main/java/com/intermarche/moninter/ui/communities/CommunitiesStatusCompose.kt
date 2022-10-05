@@ -26,6 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.community.CommunityStatus
+import com.intermarche.moninter.domain.community.CommunityType
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey100
@@ -156,6 +157,23 @@ fun CommunityValidatedContent(
             Text(stringResource(R.string.community_status_see_products))
         }
     }
+    if (uiInfos.pregnancyOngoing == true) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(grey100)
+                .padding(12.dp)
+        ) {
+            Image(
+                painterResource(R.drawable.ic_community_infos),
+                null,
+                modifier = Modifier.size(16.dp)
+            )
+            Spacer(modifier = Modifier.width(16.dp))
+            TextContentSR(labelRes = R.string.community_status_validated_baby)
+        }
+    }
 }
 
 @Composable
@@ -227,7 +245,10 @@ fun CommunityExpireSoonContent(
                 modifier = Modifier.size(16.dp)
             )
             Spacer(modifier = Modifier.width(16.dp))
-            TextContentSR(stringResource(R.string.community_status_expire_soon_remaining, it))
+            val wording = if (uiInfos.type == CommunityType.BABY)
+                stringResource(R.string.community_status_expire_soon_baby) else
+                stringResource(R.string.community_status_expire_soon_remaining, it)
+            TextContentSR(wording)
         }
     }
 }

@@ -748,11 +748,13 @@
   <string name="community_status_processing_desc">T_Vous recevrez dans les prochains jours un e-mail pour confirmer votre inscription</string>
   <string name="community_status_validated">T_Validée</string>
   <string name="community_status_validated_date">T_Validée le %1$s - Expire le %2$s</string>
+  <string name="community_status_validated_baby">T_Vous pouvez prolonger votre inscription si vous attendez un nouvel enfant</string>
   <string name="community_status_see_products">T_Voir les produits</string>
   <string name="community_status_expire_soon">T_Arrive à expiration</string>
   <string name="community_status_expire_soon_date">T_Expire le %s</string>
   <string name="community_status_expire_soon_extend">T_Prolonger mon inscription</string>
   <string name="community_status_expire_soon_remaining">T_%d jours restants : pour continuer à bénéficier des avantages de votre communauté, prolongez votre inscription</string>
+  <string name="community_status_expire_soon_baby">T_Vous pouvez prolonger votre inscription si vous attendez un nouvel enfant</string>
   <string name="community_status_expired">T_Expirée</string>
   <string name="community_status_date_expired">T_A expirée le %s</string>
   <string name="community_status_expired_extend">T_Refaire une demande d\'inscription</string>

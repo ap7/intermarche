@@ -42,6 +42,7 @@ data class CommunityDetailChildrenResponseJson(
     @SerializedName("firstName") val firstName: String?,
     @SerializedName("lastName") val lastName: String?,
     @SerializedName("birthDate") val birthDate: String?,
+    @SerializedName("dueDate") val dueDate: String?,
     @SerializedName("validationStatus") val validationStatus: String?
 )
 
@@ -72,6 +73,7 @@ fun CommunityDetailChildrenResponseJson.toDomain() = kotlin.runCatching {
         firstName!!,
         lastName,
         birthDate?.toLocalDate(communityDateFormatter),
+        dueDate?.toLocalDate(communityDateFormatter),
         validationStatus
     )
 }

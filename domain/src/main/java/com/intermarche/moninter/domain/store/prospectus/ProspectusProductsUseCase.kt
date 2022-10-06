@@ -52,10 +52,10 @@ class ProspectusProductsUseCase(
         }
     }
 
-    var prospectusId: Int = 0
+    var prospectusId: Long = 0
 
     // Init
-    fun getProspectusAndInitFilters(prospectusId: Int): Single<Prospectus> {
+    fun getProspectusAndInitFilters(prospectusId: Long): Single<Prospectus> {
         this.prospectusId = prospectusId
         return getStoreIdProspectus().flatMap { storeId ->
             prospectusRepository.getProspectus(prospectusId, false, storeId)

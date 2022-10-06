@@ -217,7 +217,6 @@ class TagManager(
     // ================================================
 
     fun sendAppLaunchTag() {
-
         withBatch {
             appLaunch()
         }
@@ -256,7 +255,6 @@ class TagManager(
         zipCode: String?,
         pickupModes: List<Store.AccessMode>
     ) {
-
         withBatch { storeDetailView() }
     }
 
@@ -306,7 +304,6 @@ class TagManager(
         couponWasUsed: Boolean,
         paymentMethod: PaymentOption?
     ) {
-
         withBatch {
             orderRecap(
                 timeSlot.start.toLocalDate(),
@@ -995,7 +992,6 @@ class TagManager(
                         singleElement = singleElement
                     )
                 }, {
-
                     Timber.e(it.toString())
                 })
         } else {
@@ -1744,7 +1740,9 @@ class TagManager(
     }
 
     fun tagUseOwnBags(userOwnBags: Boolean) {
-        tagEvent(if (userOwnBags) INTERACTION_USE_OWN_BAGS_OPTIN else INTERACTION_USE_OWN_BAGS_OPTOUT)
+        tagEvent(
+            if (userOwnBags) INTERACTION_USE_OWN_BAGS_OPTIN else INTERACTION_USE_OWN_BAGS_OPTOUT
+        )
     }
 
     fun tagReadyForPayment(
@@ -1799,8 +1797,9 @@ class TagManager(
     @OptIn(DelicateCoroutinesApi::class)
     fun tagSearchStoreScreen(pdvIsPresent: Boolean) {
         tagScreenView(
-            if (pdvIsPresent) SCREEN_SEARCH_STORE_SCREEN_WITH_LOCAL_PDV else
+            if (pdvIsPresent) SCREEN_SEARCH_STORE_SCREEN_WITH_LOCAL_PDV else {
                 SCREEN_SEARCH_STORE_SCREEN_WITHOUT_LOCAL_PDV
+            }
         )
     }
 
@@ -1863,8 +1862,9 @@ class TagManager(
     fun tagInteractionStoreSearchDisplayMode(isList: Boolean) {
         tagEvent(
             INTERACTION_STORE_LOCATOR_DISPLAY_MODE,
-            if (isList) StoreLocDisplayModes.LIST.value else
+            if (isList) StoreLocDisplayModes.LIST.value else {
                 StoreLocDisplayModes.MAP.value
+            }
         )
     }
 

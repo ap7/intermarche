@@ -6,14 +6,13 @@ import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_DISCOUNT
 import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_SHOP
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
@@ -42,12 +41,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
-@Suppress("LongParameterList")
 class ShopViewModelFactory(
     private val getShopUseCase: GetShopUseCase,
-    private val shoppingCart: ShoppingCart,
-    private val userSession: UserSession,
     private val storesManager: UserStoresManager,
     private val luckyCartUseCase: LuckyCartUseCase,
     private val tagContext: TagContext,
@@ -56,8 +53,6 @@ class ShopViewModelFactory(
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return ShopViewModel(
             getShopUseCase,
-            shoppingCart,
-            userSession,
             storesManager,
             luckyCartUseCase,
             tagContext,
@@ -66,11 +61,8 @@ class ShopViewModelFactory(
     }
 }
 
-@Suppress("LongParameterList")
 class ShopViewModel(
     private val getShopUseCase: GetShopUseCase,
-    val shoppingCart: ShoppingCart,
-    val userSession: UserSession,
     private val storesManager: UserStoresManager,
     private val luckyCartUseCase: LuckyCartUseCase,
     tagContext: TagContext,
@@ -79,7 +71,6 @@ class ShopViewModel(
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext, backgroundDispatcher) {
 
     private val retry = PublishRelay.create<Unit>()
-    var listener: ShopViewModelListener? = null
     private val compositeDisposable = CompositeDisposable()
     val bannerImageUrl = ObservableString("")
     val bannerImageSrc = ObservableInt()
@@ -97,6 +88,12 @@ class ShopViewModel(
         MutableSharedFlow(0, 1, BufferOverflow.DROP_OLDEST)
     val expandToolbar: SharedFlow<Boolean> = _expandToolbar
 
+    private val _redirectToProspectus: MutableSharedFlow<RedirectProspectusData> =
+        MutableSharedFlow()
+    val redirectToProspectus: SharedFlow<RedirectProspectusData> = _redirectToProspectus
+
+    private var fetchedShop: Shop? = null
+
     fun updateExpandToolbar(expand: Boolean) {
         _expandToolbar.tryEmit(expand)
     }
@@ -104,21 +101,20 @@ class ShopViewModel(
     fun observeShop(
         shopId: String,
         imageUrl: String?,
-        scheduler: Scheduler = ItmSchedulers.io(),
+        scheduler: Scheduler = ItmSchedulers.io()
     ): Observable<State<Shop>> {
         return getShopUseCase.execute(shopId, imageUrl)
             .map { shop ->
                 _defaultList.update {
                     shop.defaultCategoryProducts
                 }
+                fetchedShop = shop
                 shop
             }
             .toObservable()
             .subscribeOn(scheduler)
             .mapStateWithRetry(retry)
     }
-
-    fun onSearch() = listener?.onSearch()
 
     fun retry() {
         retry.accept(Unit)
@@ -135,33 +131,42 @@ class ShopViewModel(
             bannerImageVisibility.set(true)
         } else {
             if (FeatureFlippingConfig.isLuckycartBannerEnabled()) {
-                compositeDisposable += storesManager.getStoreOrError()
-                    .flatMap {
-                        luckyCartUseCase.getLuckyCartAd(
-                            if (shopId == PROMOTION_SHOP_ID) PAGE_DISCOUNT else PAGE_SHOP,
-                            categoryId = shopId
-                        )
-                    }
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribe({
-                        it.imageUrl?.let { url ->
-                            bannerImageUrl.set(url)
-                            bannerImageVisibility.set(true)
-                            it.redirectUrl?.let { redirectionUrl ->
-                                bannerImageRedirectionUrl = redirectionUrl
-                            }
-                        } ?: manageBannerImageFallback(imageUrl)
-                    }, {
-                        manageBannerImageFallback(imageUrl)
-                    })
+                compositeDisposable +=
+                    luckyCartUseCase.getLuckyCartAd(
+                        if (shopId == PROMOTION_SHOP_ID) PAGE_DISCOUNT else PAGE_SHOP,
+                        categoryId = shopId
+                    )
+                        .subscribeOn(ItmSchedulers.io())
+                        .observeOn(ItmSchedulers.mainThread())
+                        .subscribe({
+                            it.imageUrl?.let { url ->
+                                bannerImageUrl.set(url)
+                                bannerImageVisibility.set(true)
+                                it.redirectUrl?.let { redirectionUrl ->
+                                    bannerImageRedirectionUrl = redirectionUrl
+                                }
+                            } ?: manageBannerImageFallback(imageUrl)
+                        }, {
+                            manageBannerImageFallback(imageUrl)
+                        })
             } else manageBannerImageFallback(imageUrl)
         }
     }
 
     fun onBannerImageClick() {
-        bannerImageRedirectionUrl?.let {
-            bannerImageRedirectionUrlObserver.postValue(it)
+        viewModelScope.launch {
+            fetchedShop?.prospectusIdAssociated?.let {
+                _redirectToProspectus.emit(
+                    RedirectProspectusData(
+                        fetchedShop?.title ?: "",
+                        it
+                    )
+                )
+            } ?: kotlin.run {
+                bannerImageRedirectionUrl?.let {
+                    bannerImageRedirectionUrlObserver.postValue(it)
+                }
+            }
         }
     }
 
@@ -186,6 +191,4 @@ class ShopViewModel(
     }
 }
 
-interface ShopViewModelListener {
-    fun onSearch()
-}
+data class RedirectProspectusData(val prospectusTitle: String, val prospectusId: Long)

@@ -51,8 +51,7 @@ class ProspectusListActivity : BaseActivity(R.layout.generic_activity_nocart_com
                             FlutterProspectusActivity.createIntent(
                                 this,
                                 it.name,
-                                it.catalogId,
-                                it.homeProspectus
+                                it.catalogId
                             )
                         )
                     }

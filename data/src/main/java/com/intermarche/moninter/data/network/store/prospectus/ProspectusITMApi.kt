@@ -13,13 +13,13 @@ interface ProspectusITMApi {
 
     @GET("prospectus/v1/stores/{storeId}/prospectus/{prospectusCode}")
     fun getProspectus(
-        @Path("prospectusCode") prospectusCode: Int,
+        @Path("prospectusCode") prospectusCode: Long,
         @Path("storeId") storeId: String
     ): Single<ProspectusJson>
 
     @GET("prospectus/v1/stores/{storeId}/prospectus/{prospectusCode}/products")
     fun getProspectusProducts(
-        @Path("prospectusCode") prospectusCode: Int,
+        @Path("prospectusCode") prospectusCode: Long,
         @Path("storeId") storeId: String,
         @Query("query") searchTerm: String?,
         @Query("brand") brands: String?,

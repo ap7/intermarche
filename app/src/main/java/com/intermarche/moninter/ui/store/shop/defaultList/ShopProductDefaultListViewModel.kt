@@ -35,13 +35,15 @@ class ShopProductDefaultListViewModel(
         productList.filterNotNull().combine(
             shoppingCart.observeItems(CartType.ALL).asFlow().shareIn(
                 viewModelScope,
-                SharingStarted.Lazily, 0
+                SharingStarted.Lazily,
+                0
             )
         ) { products: List<Product>, items: Collection<ShoppingCart.Item>? ->
             ShopDefaultListData(
                 list = products.map { product ->
                     product.toCellModel(
-                        shoppingCart[product.getIdProduct()], locale = countryLocale,
+                        shoppingCart[product.getIdProduct()],
+                        locale = countryLocale,
                         AndroidResources(appContenxt)
                     )
                 },

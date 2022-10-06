@@ -9,13 +9,13 @@ interface ProspectusRepository {
     ): Single<List<HomeProspectus>>
 
     fun getProspectus(
-        prospectusId: Int,
+        prospectusId: Long,
         forceLoad: Boolean = false,
         storeId: String
     ): Single<Prospectus>
 
     fun getProspectusProductsAndFilters(
-        prospectusId: Int,
+        prospectusId: Long,
         forceLoad: Boolean = false,
         query: String? = null,
         universes: List<Int> = emptyList(),

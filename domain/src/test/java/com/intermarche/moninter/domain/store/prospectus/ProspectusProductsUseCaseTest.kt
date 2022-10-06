@@ -28,7 +28,7 @@ class ProspectusProductsUseCaseTest {
     lateinit var useCase: ProspectusProductsUseCase
 
     val storeId = "storeId"
-    val prospectusId = 18
+    val prospectusId = 18L
 
     @Before
     fun setup() {

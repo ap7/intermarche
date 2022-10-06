@@ -15,7 +15,7 @@ data class UiHomeProspectus(
     val thumbnailUrl: String,
     val validity: String,
     val catalogUrl: String,
-    val catalogId: Int
+    val catalogId: Long
 )
 
 fun HomeProspectus.toUiHomeProspectus(

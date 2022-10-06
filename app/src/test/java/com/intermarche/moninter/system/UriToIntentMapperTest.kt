@@ -388,7 +388,7 @@ internal class UriToIntentMapperTest {
         verify(activity).startActivity(
             argThat {
                 it.component?.className == FlutterProspectusActivity::class.java.canonicalName &&
-                    it.extras?.get("PROSPECTUS_ID") == 3605 &&
+                    it.extras?.get("PROSPECTUS_ID") == 3605L &&
                     it.extras?.get("PROSPECTUS_NAME") == "Les 4 semaines les moins chères de France"
             }
         )

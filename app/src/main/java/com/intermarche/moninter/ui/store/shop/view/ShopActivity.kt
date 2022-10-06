@@ -14,6 +14,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ProductShopActivityBinding
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.domain.store.shop.isPromotionsById
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
@@ -30,7 +31,7 @@ import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROMOTION
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SHOP
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
-import com.intermarche.moninter.ui.search.view.SearchActivity
+import com.intermarche.moninter.ui.prospectus.view.FlutterProspectusActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
@@ -40,7 +41,6 @@ import com.intermarche.moninter.ui.shared.views.product.filter.showFilterFragmen
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.shop.ShopViewModel
 import com.intermarche.moninter.ui.store.shop.ShopViewModelFactory
-import com.intermarche.moninter.ui.store.shop.ShopViewModelListener
 import com.intermarche.moninter.ui.store.shop.defaultList.ShopProductDefaultListFragment
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
@@ -67,7 +67,6 @@ class ShopActivity :
     ),
     QuantityPickerDialog.OnDialogInteractionListener,
     BaseListProductFragment.Delegate,
-    ShopViewModelListener,
     ChooseBetweenShoppingListsDialogFragmentCallback {
 
     companion object {
@@ -127,7 +126,6 @@ class ShopActivity :
         shopId = intent.extras?.getString(ARG_SHOP_ID) ?: ""
         shopImageUrl = intent.extras?.getString(ARG_SHOP_IMAGE_URL)
         showHomeAsUp = intent.extras?.getBoolean(DISPLAY_HOME)
-        viewModel.listener = this
         bindings.model = viewModel
         bindings.noEcommerceViewHolder = noEcommerceViewHolder
 
@@ -164,8 +162,20 @@ class ShopActivity :
         )
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                viewModel.redirectToProspectus.collectLatest {
+                    goTo(
+                        FlutterProspectusActivity.createIntent(
+                            this@ShopActivity,
+                            title = it.prospectusTitle,
+                            id = it.prospectusId
+                        )
+                    )
+                }
+            }
+        }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 viewModel.expandToolbar.collectLatest {
-                    Timber.e("collapseToolbar $it")
                     bindings.familiesAppBar.setExpanded(it, true)
                 }
             }
@@ -207,66 +217,10 @@ class ShopActivity :
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({ state ->
                 when {
-                    state.success -> state.asSuccess().data.let { shop ->
-                        title = shop.title
-                        tagContext.updatePageShopName(shop.title)
-                        bindings.isGlobalLoading = false
-                        if (shop.categories.isNotEmpty()) {
-                            if (!bindings.familiesContainer.isVisible) {
-                                bindings.familiesContainer.show(true)
-                            }
-                            viewManager.setShop(shop)
-                            bindings.emptyStateViewModel = null
-                        } else {
-                            if (shop.defaultCategoryProducts.isNullOrEmpty()) {
-                                bindings.emptyStateViewModel = EmptyStateViewModel(
-                                    imageRes = R.drawable.img_no_product,
-                                    titleRes = R.string.shop_no_product
-                                )
-                            } else {
-                                if (!bindings.defaultList.isVisible) {
-                                    bindings.familiesContainer.hide()
-                                    bindings.defaultList.show(true)
-                                    supportFragmentManager.beginTransaction()
-                                        .replace(
-                                            R.id.default_list,
-                                            ShopProductDefaultListFragment()
-                                        )
-                                        .commit()
-                                }
-                            }
-                        }
-                        viewModel.getBannerImage(
-                            shopId = shopId,
-                            imageUrl = shop.images.headerImageUrl
-                                ?: shopImageUrl
-                        )
-                    }
+                    state.success -> bindShop(state.asSuccess().data)
+
                     state.error -> {
-                        val error = state.asError()
-                        if (!isEcomAvailable) {
-                            bindings.noEcommerceViewHolder?.visible?.set(true)
-                        } else {
-                            val emptyStateViewModel =
-                                if (error.throwable is ServiceNotFoundException) {
-                                    EmptyStateViewModel(
-                                        imageRes = R.drawable.img_no_product,
-                                        titleRes = R.string.shop_no_product
-                                    )
-                                } else {
-                                    EmptyStateViewModel(
-                                        titleRes = error.throwable.toCommonErrorStringRes(),
-                                        actions = listOf(
-                                            ActionViewModel(
-                                                actionRes = R.string.retry,
-                                                onClick = { viewModel.retry() }
-                                            )
-                                        )
-                                    )
-                                }
-                            bindings.emptyStateViewModel = emptyStateViewModel
-                        }
-                        bindings.isGlobalLoading = false
+                        onErrorGetShop(state.asError().throwable)
                     }
                     else -> {
                         if (!isEcomAvailable) {
@@ -284,6 +238,69 @@ class ShopActivity :
                     "${this::class.java.simpleName}.observeShop()"
                 )
             })
+    }
+
+    private fun onErrorGetShop(throwable: Throwable) {
+        if (!isEcomAvailable) {
+            bindings.noEcommerceViewHolder?.visible?.set(true)
+        } else {
+            val emptyStateViewModel =
+                if (throwable is ServiceNotFoundException) {
+                    EmptyStateViewModel(
+                        imageRes = R.drawable.img_no_product,
+                        titleRes = R.string.shop_no_product
+                    )
+                } else {
+                    EmptyStateViewModel(
+                        titleRes = throwable.toCommonErrorStringRes(),
+                        actions = listOf(
+                            ActionViewModel(
+                                actionRes = R.string.retry,
+                                onClick = { viewModel.retry() }
+                            )
+                        )
+                    )
+                }
+            bindings.emptyStateViewModel = emptyStateViewModel
+        }
+        bindings.isGlobalLoading = false
+    }
+
+    private fun bindShop(shop: Shop) {
+        title = shop.title
+        tagContext.updatePageShopName(shop.title)
+        bindings.isGlobalLoading = false
+        if (shop.categories.isNotEmpty()) {
+            if (!bindings.familiesContainer.isVisible) {
+                bindings.familiesContainer.show(true)
+            }
+            viewManager.setShop(shop)
+            bindings.emptyStateViewModel = null
+        } else {
+            if (shop.defaultCategoryProducts.isNullOrEmpty()) {
+                bindings.emptyStateViewModel = EmptyStateViewModel(
+                    imageRes = R.drawable.img_no_product,
+                    titleRes = R.string.shop_no_product
+                )
+            } else {
+                if (!bindings.defaultList.isVisible) {
+                    bindings.familiesContainer.hide()
+                    bindings.defaultList.show(true)
+                    supportFragmentManager.beginTransaction()
+                        .replace(
+                            R.id.default_list,
+                            ShopProductDefaultListFragment()
+                        )
+                        .commit()
+                }
+            }
+        }
+        viewModel.getBannerImage(
+            shopId = shopId,
+            imageUrl = shop.images.headerImageUrl
+                ?: shopImageUrl
+        )
+        bindings.shopImage
     }
 
     override fun onPause() {
@@ -348,15 +365,12 @@ class ShopActivity :
                 this,
                 productItemViewModel.cellModel.product,
                 openFrom,
-                quantityTextInitial = if (productItemViewModel.isProductInCart.get())
-                    productItemViewModel.quantityLabel.get() else ""
+                quantityTextInitial = if (productItemViewModel.isProductInCart.get()) {
+                    productItemViewModel.quantityLabel.get()
+                } else ""
             ),
             activityOptions.toBundle()
         )
-    }
-
-    override fun onSearch() {
-        goTo(SearchActivity.createIntent(this))
     }
 
     override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {

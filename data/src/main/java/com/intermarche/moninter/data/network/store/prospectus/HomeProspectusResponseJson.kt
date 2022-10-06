@@ -13,7 +13,7 @@ data class HomeProspectusResponseJson(
     @Keep
     data class HomeProspectusJson(
         @SerializedName("name") val name: String,
-        @SerializedName("catalogid", alternate = arrayOf("prospectusCode")) val catalogId: Int,
+        @SerializedName("catalogid", alternate = arrayOf("prospectusCode")) val catalogId: Long,
         @SerializedName(
             "cataloglink",
             alternate = arrayOf("prospectusLink")

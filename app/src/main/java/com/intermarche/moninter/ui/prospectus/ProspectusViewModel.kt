@@ -50,13 +50,13 @@ import timber.log.Timber
 @Suppress("LongParameterList")
 class ProspectusViewModel(
     val title: String,
-    val id: Int,
+    val id: Long,
     val getProductDetailsInteractor: GetProductDetailsInteractor,
     private val shoppingCart: ShoppingCart,
     private val userSession: UserSession,
     tagContext: TagContext,
     val prospectusProductsUseCase: ProspectusProductsUseCase,
-    quantityUpdateUseCase: QuantityUpdateUseCase,
+    quantityUpdateUseCase: QuantityUpdateUseCase
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext),
     LifecycleObserver {
 
@@ -285,9 +285,9 @@ class ProspectusViewModel(
     val pagePositionDisplay = ObservableField("1/$count")
 
     private fun updatePagePositionDisplay() {
-        if (firstPageShown != lastPageShown)
+        if (firstPageShown != lastPageShown) {
             pagePositionDisplay.set("${firstPageShown + 1}-${lastPageShown + 1}/$count")
-        else pagePositionDisplay.set("${firstPageShown + 1}/$count")
+        } else pagePositionDisplay.set("${firstPageShown + 1}/$count")
     }
 
     // ================================================
@@ -359,7 +359,7 @@ class ProspectusViewModelFactory(
     private val prospectusProductsUseCase: ProspectusProductsUseCase,
     private val quantityUpdateUseCase: QuantityUpdateUseCase
 ) {
-    fun supply(prospectusTitle: String, prospectusId: Int) = ProspectusViewModel(
+    fun supply(prospectusTitle: String, prospectusId: Long) = ProspectusViewModel(
         id = prospectusId,
         title = prospectusTitle,
         getProductDetailsInteractor = getProductDetailsInteractor,

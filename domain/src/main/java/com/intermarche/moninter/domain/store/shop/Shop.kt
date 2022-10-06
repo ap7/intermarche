@@ -35,7 +35,8 @@ data class Shop(
     val imageUrl: String?,
     val categories: List<Category>,
     val defaultCategoryProducts: List<Product>,
-    val images: ShopImg
+    val images: ShopImg,
+    val prospectusIdAssociated: Long? = null
 ) : Parcelable {
 
     @Parcelize
@@ -56,6 +57,7 @@ data class Shop(
 
 @Keep
 const val PROMOTION_SHOP_ID = "PROMOTIONS"
+
 @Keep
 const val COMMUNITY_FAMILY_SHOP_ID = "2058"
 

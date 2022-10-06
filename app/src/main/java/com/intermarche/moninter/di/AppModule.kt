@@ -992,8 +992,6 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideShopViewModelFactory(
         getShopUseCase: GetShopUseCase,
-        shoppingCart: ShoppingCart,
-        userSession: UserSession,
         storesManager: UserStoresManager,
         luckyCartUseCase: LuckyCartUseCase,
         tagContext: TagContext,
@@ -1001,8 +999,6 @@ class AppModule(private val application: Application) {
     ): ShopViewModelFactory {
         return ShopViewModelFactory(
             getShopUseCase,
-            shoppingCart,
-            userSession,
             storesManager,
             luckyCartUseCase,
             tagContext,
@@ -1433,7 +1429,10 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideCommunityViewModelFactory(useCase: CommunityFamilyUseCase, now: Now): CommunitiesViewModelFactory {
+    fun provideCommunityViewModelFactory(
+        useCase: CommunityFamilyUseCase,
+        now: Now
+    ): CommunitiesViewModelFactory {
         return CommunitiesViewModelFactory(useCase, now)
     }
 

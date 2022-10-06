@@ -18,7 +18,9 @@ import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
 class ShopCategoryFragment :
-    BaseListProductFragment<ProductListViewModelShopFactory>(R.layout.product_shop_categories_fragment),
+    BaseListProductFragment<ProductListViewModelShopFactory>(
+        R.layout.product_shop_categories_fragment
+    ),
     ProductListViewManager.Callbacks {
 
     @Inject

@@ -35,7 +35,7 @@ class NetworkProspectusRepository(
     }
 
     override fun getProspectus(
-        prospectusId: Int,
+        prospectusId: Long,
         forceLoad: Boolean,
         storeId: String
     ): Single<Prospectus> {
@@ -53,7 +53,7 @@ class NetworkProspectusRepository(
     }
 
     override fun getProspectusProductsAndFilters(
-        prospectusId: Int,
+        prospectusId: Long,
         forceLoad: Boolean,
         query: String?,
         universes: List<Int>,

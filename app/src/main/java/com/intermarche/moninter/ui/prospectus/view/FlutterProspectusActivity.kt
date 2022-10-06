@@ -12,7 +12,6 @@ import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.databinding.FlutterProspectusActivityBinding
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
 import com.intermarche.moninter.flutter.FlutterConfig.ADD_TO_CART_METHOD
 import com.intermarche.moninter.flutter.FlutterConfig.ADD_TO_SHOPPING_LIST
@@ -80,7 +79,6 @@ class FlutterProspectusActivity :
     @Inject
     lateinit var viewModelFactory: ProspectusViewModelFactory
     private lateinit var viewModel: ProspectusViewModel
-    private lateinit var homeProspectus: HomeProspectus
     private lateinit var prospectusChannel: MethodChannel
     private lateinit var cartChannel: MethodChannel
     private lateinit var userSessionChannel: MethodChannel
@@ -99,12 +97,17 @@ class FlutterProspectusActivity :
         }
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        val prospectusId = intent.getIntExtra(PROSPECTUS_ID_EXTRA, -1)
-        val prospectusName = intent.getStringExtra(PROSPECTUS_NAME_EXTRA) ?: return finish()
+        val prospectusId: Long = intent.getLongExtra(PROSPECTUS_ID_EXTRA, -1L)
+            .takeIf { it != 1L } ?: return finish()
+        val prospectusName = intent.getStringExtra(PROSPECTUS_NAME_EXTRA) ?: ""
         tagContext.updatePageProspectusName(prospectusName)
-        homeProspectus = intent.getParcelableExtra(HOME_PROSPECTUS_EXTRA) ?: return finish()
-        tagContext.updatePageProspectusName(homeProspectus.name)
-        viewModel = getViewModel { viewModelFactory.supply(prospectusName, prospectusId) }
+        viewModel =
+            getViewModel {
+                viewModelFactory.supply(
+                    prospectusTitle = prospectusName,
+                    prospectusId = prospectusId
+                )
+            }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         bindings.model = viewModel
         viewModel.onProspectus.observe(this) { prospectus ->
@@ -145,7 +148,7 @@ class FlutterProspectusActivity :
                         prospectusProducts = it.prospectusProducts?.copy(products = products)
                     )
                 )
-                prospectusJsonElement.asJsonObject.addProperty("title", viewModel.title)
+                prospectusJsonElement.asJsonObject.addProperty("title", prospectusName)
                 prospectusChannel.invokeMethod(SET_DATA_METHOD, gson.toJson(prospectusJsonElement))
             }
         }
@@ -286,7 +289,9 @@ class FlutterProspectusActivity :
                             "prospectus_product" to getString(R.string.prospectus_product),
                             "prospectus_products" to getString(R.string.prospectus_products),
                             "prospectus_filter" to getString(R.string.prospectus_filter),
-                            "mention_prospectus_product" to getString(R.string.mention_prospectus_product),
+                            "mention_prospectus_product" to getString(
+                                R.string.mention_prospectus_product
+                            )
                         )
                     )
                 }
@@ -302,18 +307,15 @@ class FlutterProspectusActivity :
     companion object {
         const val PROSPECTUS_NAME_EXTRA = "PROSPECTUS_NAME"
         const val PROSPECTUS_ID_EXTRA = "PROSPECTUS_ID"
-        const val HOME_PROSPECTUS_EXTRA = "HOME_PROSPECTUS_EXTRA"
 
         fun createIntent(
             source: Activity,
             title: String,
-            id: Int,
-            homeProspectus: HomeProspectus
+            id: Long
         ): Intent {
             return source.intentFor<FlutterProspectusActivity>().apply {
                 putExtra(PROSPECTUS_NAME_EXTRA, title)
                 putExtra(PROSPECTUS_ID_EXTRA, id)
-                putExtra(HOME_PROSPECTUS_EXTRA, homeProspectus)
             }
         }
 

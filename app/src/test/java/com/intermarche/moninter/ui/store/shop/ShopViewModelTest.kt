@@ -50,8 +50,6 @@ class ShopViewModelTest {
         quantityUpdateUseCase = mock()
         viewModel = ShopViewModel(
             getShopUseCase = useCase,
-            shoppingCart = shoppingCart,
-            userSession = mock(),
             storesManager = storesManager,
             luckyCartUseCase = mock(),
             tagContext = mock(),

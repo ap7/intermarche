@@ -15,6 +15,8 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.addToShoppingCartList
@@ -39,15 +41,21 @@ import kotlinx.coroutines.flow.map
 class ShopProductDefaultListFragment : BaseFragment() {
     @Inject
     lateinit var shopViewModelFactory: ShopViewModelFactory
+
+    @Inject
+    lateinit var userSession: UserSession
+
+    @Inject
+    lateinit var shoppingCart: ShoppingCart
     private val activityViewModel by activityViewModels<ShopViewModel> { shopViewModelFactory }
     private val shopDefaultListViewModel by viewModels<ShopProductDefaultListViewModel> {
         object : ViewModelProvider.Factory {
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 return ShopProductDefaultListViewModel(
                     activityViewModel.defaultList,
-                    activityViewModel.shoppingCart,
-                    activityViewModel.userSession,
                     appContenxt = requireActivity().application,
+                    userSession = userSession,
+                    shoppingCart = shoppingCart
                 ) as T
             }
         }

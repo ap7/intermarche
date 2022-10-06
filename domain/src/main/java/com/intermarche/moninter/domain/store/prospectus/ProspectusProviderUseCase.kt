@@ -13,7 +13,7 @@ class ProspectusProviderUseCase(private val prospectusRepository: ProspectusRepo
 
     fun getProspectusProductsAndFilters(
         storeId: String,
-        prospectusId: Int,
+        prospectusId: Long,
         forceLoad: Boolean = false,
         query: String? = null,
         universes: List<Int> = emptyList(),

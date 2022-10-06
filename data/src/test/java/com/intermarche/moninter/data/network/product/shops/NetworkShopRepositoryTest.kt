@@ -142,7 +142,9 @@ class NetworkShopRepositoryTest {
                 "PROMOTIONS",
                 Query().toJson()
             )
-        ).willReturn(Single.create<ShopJson> { emitter -> emitter.onSuccess(data.json.shopResponse) })
+        ).willReturn(
+            Single.create<ShopJson> { emitter -> emitter.onSuccess(data.json.shopResponse) }
+        )
         // Then
         repository.getShop("storeId", "PROMOTIONS", data.json.benefits.imageUrls?.shopMain)
             .test()
@@ -178,7 +180,9 @@ class NetworkShopRepositoryTest {
                 "PROMOTIONS",
                 Query().toJson()
             )
-        ).willReturn(Single.create<ShopJson> { emitter -> emitter.onSuccess(data.json.shopResponse) })
+        ).willReturn(
+            Single.create<ShopJson> { emitter -> emitter.onSuccess(data.json.shopResponse) }
+        )
 
         // When
         val test = repository.getShop(

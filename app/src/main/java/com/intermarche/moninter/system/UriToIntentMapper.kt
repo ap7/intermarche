@@ -654,14 +654,13 @@ class UriToIntentMapper(
         emitter: SingleEmitter<Intent>
     ) {
         try {
-            uri.lastPathSegment?.toInt()?.let {
+            uri.lastPathSegment?.toLongOrNull()?.let {
                 list.findProspectus(it)?.let { prospectus ->
                     emitter.onSuccess(
                         FlutterProspectusActivity.createIntent(
                             activity,
                             prospectus.name,
-                            it,
-                            prospectus
+                            it
                         )
                     )
                 } ?: emitter.onSuccess(splashScreenIntent)
@@ -729,7 +728,7 @@ class UriToIntentMapper(
         promotionShop?.takeIf { it.shopId == storeId }?.images
             ?: regularShops.firstOrNull { it.shopId == storeId }?.images
 
-    private fun Collection<HomeProspectus>.findProspectus(id: Int) =
+    private fun Collection<HomeProspectus>.findProspectus(id: Long) =
         firstOrNull { prospectus -> prospectus.catalogId == id }
 
     private fun Throwable.handleStoreNotFoundException(emitter: SingleEmitter<Intent>) {

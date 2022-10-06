@@ -326,8 +326,8 @@ class TagContext(
         screensVariables[PAGE_BRAND_KEY] = brand?.toSlugify() ?: ""
     }
 
-    fun updatePageProspectusName(prospectusName: String) {
-        screensVariables[PAGE_PROSPECTUS_NAME_KEY] = prospectusName.toSlugify()
+    fun updatePageProspectusName(prospectusName: String?) {
+        screensVariables[PAGE_PROSPECTUS_NAME_KEY] = prospectusName?.toSlugify()
     }
 
     fun updatePageShopName(shopName: String?) {

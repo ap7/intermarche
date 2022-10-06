@@ -132,4 +132,20 @@ class MappingTest {
         // Then
         Truth.assertThat(test).isEqualTo(expected)
     }
+
+    @Test
+    fun should_map_prospectus_id_in_shop_as_long() {
+        Truth.assertThat(
+            data.json.shopResponse.copy(prospectusIdAssociated = "test2")
+                .toShop(null, emptyList()).prospectusIdAssociated
+        ).isNull()
+        Truth.assertThat(
+            data.json.shopResponse.copy(prospectusIdAssociated = "13232")
+                .toShop(null, emptyList()).prospectusIdAssociated
+        ).isEqualTo(13232L)
+        Truth.assertThat(
+            data.json.shopResponse.copy(prospectusIdAssociated = null).prospectusIdAssociated
+        )
+            .isNull()
+    }
 }

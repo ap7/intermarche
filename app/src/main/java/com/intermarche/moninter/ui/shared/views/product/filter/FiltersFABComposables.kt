@@ -50,8 +50,7 @@ fun FABFiltersComponent(state: LiveData<RefineFABState>, onClick: () -> Unit) {
         when (currentState) {
             is RefineFABState.RefineAvailable ->
                 FABFilters(currentState.count, currentState.expanded, onClick)
-            is RefineFABState.NoRefine -> {
-            }
+            is RefineFABState.NoRefine, null -> Unit
         }
     }
 }

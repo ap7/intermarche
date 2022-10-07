@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.home.view
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.SHOP
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.URL
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.BACKGROUND
@@ -25,6 +26,7 @@ class HomeShopAnimationsItemViewModel(
         when (currentAction?.type) {
             URL -> listener.onGotoUrl(currentAction.value)
             SHOP -> listener.onGotoShop(currentAction.value)
+            ShopAnimationActionType.URL_JACKPOT, null -> Unit
         }
     }
 }

@@ -227,6 +227,9 @@ class ProductDetailsActivity :
                 })
             }
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
+            OpenedFrom.FROM_SHOP, OpenedFrom.FROM_FAVOURITE, FROM_SCAN_DEEPLINK,
+            OpenedFrom.FROM_CART, OpenedFrom.FROM_FLAGSHIP, OpenedFrom.FROM_PROSPECTUS,
+            OpenedFrom.FROM_CUSTOM_OFFERS, null -> Unit
         }
         viewModel.onTransitionEnd.observe(this) {
             removeListenerTransition()

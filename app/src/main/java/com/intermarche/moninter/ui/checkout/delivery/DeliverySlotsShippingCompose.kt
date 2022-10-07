@@ -64,6 +64,7 @@ fun DeliverySlotsShippingView(
                 onClickEditAddress = onClickEditAddress,
                 onDismissAddressNotFoundPopup = onDismissAddressNotFoundPopup
             )
+        DeliverySlotsShippingUiState.Type.OK -> Unit
     }
 }
 

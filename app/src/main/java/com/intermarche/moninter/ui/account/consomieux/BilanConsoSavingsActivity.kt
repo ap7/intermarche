@@ -54,6 +54,7 @@ class BilanConsoSavingsActivity : NavigableActivity(R.layout.bilan_savings_activ
                         SavingsRedirection.FID -> {
                             goTo(LoyaltyActivity.createIntent(this, Type.ACCOUNT))
                         }
+                        SavingsRedirection.QUESTIONNAIRE -> Unit
                     }
                 }
             }

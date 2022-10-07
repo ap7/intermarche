@@ -22,6 +22,7 @@ import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.smartconso.onboarding.SmartConsoOnBoardingActivity
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoOptinActivity
+import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.CGU
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.FAQ
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.ONBORDING
@@ -249,13 +250,13 @@ class SmartConsoPrefencesRecapActivity :
                         viewModel.questionnaireState.get()?.let { questionnaire ->
                             if (questionnaire == QUESTIONNAIRE_STATE.START_QUESTIONNAIRE) {
                                 tagManager.tagEvent(
-                                    getString(R.string.interaction_ajouter_preferences),
-                                    getString(R.string.event_label_innit)
+                                    getString(string.interaction_ajouter_preferences),
+                                    getString(string.event_label_innit)
                                 )
                             } else {
                                 tagManager.tagEvent(
-                                    getString(R.string.interaction_modification_preferences),
-                                    getString(R.string.event_label_innit)
+                                    getString(string.interaction_modification_preferences),
+                                    getString(string.event_label_innit)
                                 )
                             }
                         }
@@ -268,8 +269,8 @@ class SmartConsoPrefencesRecapActivity :
                     }
                     is FAQ -> {
                         tagManager.tagEvent(
-                            getString(R.string.interaction_sav),
-                            getString(R.string.event_label_sav)
+                            getString(string.interaction_sav),
+                            getString(string.event_label_sav)
                         )
                         goTo(AccountFAQActivity.createIntent(this, true, fromRecap = true))
                     }
@@ -279,6 +280,7 @@ class SmartConsoPrefencesRecapActivity :
                     is CGU -> {
                         goToCGU()
                     }
+                    SmartConsoRedirection.RECAP -> Unit
                 }
             }
         )

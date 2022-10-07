@@ -251,9 +251,10 @@ class ProspectusViewModel(
         count = prospectus.pages.count()
 
         when (mode.get()) {
-            Mode.SINGLE -> listener?.onSinglePageChosen()
+            SINGLE -> listener?.onSinglePageChosen()
             Mode.GRID -> listener?.onGridPageChosen()
             Mode.LIST -> listener?.onSortedListChosen()
+            null -> Unit
         }
     }
 

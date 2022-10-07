@@ -53,6 +53,7 @@ class BilanConsoSpendableActivity :
                         SavingsRedirection.FID -> {
                             goTo(LoyaltyActivity.createIntent(this, Type.ACCOUNT))
                         }
+                        SavingsRedirection.QUESTIONNAIRE -> Unit
                     }
                 }
             }

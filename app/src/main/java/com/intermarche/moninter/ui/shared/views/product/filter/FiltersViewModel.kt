@@ -157,6 +157,7 @@ class FiltersViewModel(
                     _state.value = State.Error("Internal error")
                 }
             }
+            null -> Unit
         }
     }
 

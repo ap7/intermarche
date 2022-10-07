@@ -53,6 +53,7 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
                         SavingsRedirection.SHOPPING -> {
                             goTo(ProductUniversesActivity.createIntent(this))
                         }
+                        SavingsRedirection.FID -> Unit
                     }
                 }
             }

@@ -50,7 +50,6 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.product.details.ProductNutrition
 import com.intermarche.moninter.domain.product.getQuantity
-import com.intermarche.moninter.domain.product.search.FilterType
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
 import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
@@ -593,16 +592,6 @@ class TagManager(
 
     fun sendFilterTypesUsage(usedTypes: Set<Filter>) {
         tagContext.updatePageFilter(usedTypes)
-        withBatch {
-            usedTypes.forEach {
-                when (it.type) {
-                    FilterType.BRAND -> filterBrand(it.name)
-                    FilterType.CRITERIA -> filterCriteria(it.name)
-                    FilterType.PROMO -> filterPromo(it.name)
-                    FilterType.CATEGORY -> filterCategory(it.name)
-                }
-            }
-        }
         if (usedTypes.isNotEmpty()) {
             val eventLabel = usedTypes.joinToString("::") { it.name.toSlugify() }
             tagEvent(INTERACTION_FILTER, eventLabel)

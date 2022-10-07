@@ -169,11 +169,12 @@ fun OrderPlacedV2Created.getCustomerAddress(): String {
 }
 
 fun OrderPlacedV2Created.getTitleForWhereToDeliver(): Int {
-    when (this.shippingDetails?.shippingTypeEnum) {
-        ShippingTypeEnum.RETPDV -> return R.string.mkp_detail_where_delivery_pdv
-        ShippingTypeEnum.EXP, ShippingTypeEnum.PDOM, ShippingTypeEnum.ETG, ShippingTypeEnum.STD -> return R.string.mkp_detail_where_delivery_customer
+    return when (this.shippingDetails?.shippingTypeEnum) {
+        ShippingTypeEnum.RETPDV -> R.string.mkp_detail_where_delivery_pdv
+        ShippingTypeEnum.EXP, ShippingTypeEnum.PDOM, ShippingTypeEnum.ETG, ShippingTypeEnum.STD ->
+            R.string.mkp_detail_where_delivery_customer
+        null -> 0
     }
-    return 0
 }
 
 fun OrderPlacedV2Created.getIconForDeliveryMode(): Int =

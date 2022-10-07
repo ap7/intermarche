@@ -87,21 +87,6 @@ class BatchTagManager(private val sender: BatchTagSender) {
     fun usedQuantityPicker() {
     }
 
-    fun addToCartFromFavourites(productName: String) {
-    }
-
-    fun filterBrand(filterBrandName: String) {
-    }
-
-    fun filterCategory(filterCategoryName: String) {
-    }
-
-    fun filterCriteria(filterCriteriaName: String) {
-    }
-
-    fun filterPromo(filterPromoName: String) {
-    }
-
     fun searchProduct() {
     }
 

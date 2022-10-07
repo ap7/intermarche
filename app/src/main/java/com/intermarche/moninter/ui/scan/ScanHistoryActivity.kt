@@ -122,6 +122,7 @@ class ScanHistoryActivity :
                         )
                     )
                 }
+                CellProductActions.COMMENT -> Unit
             }
         }
 }

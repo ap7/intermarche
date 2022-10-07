@@ -147,6 +147,7 @@ class BooleanRadioGroup @JvmOverloads constructor(
             when (value) {
                 true -> yesRadioButton.isChecked = true
                 false -> noRadioButton.isChecked = true
+                null -> Unit
             }
             gaName?.let { name ->
                 if (this.isFullyVisible()) {

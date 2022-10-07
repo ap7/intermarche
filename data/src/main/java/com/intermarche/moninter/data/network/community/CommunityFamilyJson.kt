@@ -17,14 +17,14 @@ data class CommunityFamilyRequestJson(
 
 @Keep
 data class CommunityFamilyChildJson(
-    @SerializedName("firstname") val firstName: String,
-    @SerializedName("lastname") val lastName: String,
+    @SerializedName("firstName") val firstName: String,
+    @SerializedName("lastName") val lastName: String,
     @SerializedName("birthDate") val birthDate: String
 )
 
 @Keep
 data class CommunityBabyJson(
-    @SerializedName("firstname") val firstName: String,
+    @SerializedName("firstName") val firstName: String,
     @SerializedName("dueDate") val dueDate: String,
     @SerializedName("birthDate") val birthDate: String
 )

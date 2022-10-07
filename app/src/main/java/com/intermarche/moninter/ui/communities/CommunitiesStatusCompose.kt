@@ -23,6 +23,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.community.CommunityStatus
@@ -294,21 +297,6 @@ fun CommunityExpiredContent(
             Text(text = stringResource(R.string.community_status_expired_extend))
         }
     }
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(grey100)
-            .padding(12.dp)
-    ) {
-        Image(
-            painterResource(R.drawable.ic_community_infos),
-            null,
-            modifier = Modifier.size(16.dp)
-        )
-        Spacer(modifier = Modifier.width(16.dp))
-        TextContentSR(labelRes = R.string.community_status_expired_incentive)
-    }
 }
 
 @Composable
@@ -364,7 +352,7 @@ fun CommunityClosedContent(
             Text(text = stringResource(R.string.community_status_terminated_extend))
         }
     }
-    if (uiInfos.expirationDate == null) {
+    if (uiInfos.expirationDate == null && uiInfos.status != CommunityStatus.DESINSCRIT) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
@@ -411,7 +399,13 @@ fun CommunityInvalidContent(
         Spacer(modifier = Modifier.height(8.dp))
         uiInfos.refusalExplanation?.let {
             Spacer(modifier = Modifier.width(8.dp))
-            TextContentSR(stringResource(R.string.community_status_refusal_reason, it))
+            TextContentSR(
+                labelAnnotatedString = buildAnnotatedString {
+                    append(stringResource(R.string.community_status_refusal_reason))
+                    pushStyle(SpanStyle(fontWeight = FontWeight.Bold))
+                    append(" $it")
+                }
+            )
         }
         Spacer(modifier = Modifier.height(16.dp))
         OutlinedButton(

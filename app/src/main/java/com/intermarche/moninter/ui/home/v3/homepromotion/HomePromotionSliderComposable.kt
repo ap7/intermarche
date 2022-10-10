@@ -1,12 +1,14 @@
 package com.intermarche.moninter.ui.home.v3.homepromotion
 
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.LocalOverScrollConfiguration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -14,12 +16,16 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 import com.intermarche.moninter.ui.designsystem.organisms.Loader
@@ -135,9 +141,29 @@ fun HomePromotionSliderComposable(
                                 }
                             }
                         }
+                    } else {
+                        HomePromotionEmptyState(
+                            modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp)
+                        )
                     }
                 }
             }
         }
+    }
+}
+
+@Composable
+fun HomePromotionEmptyState(modifier: Modifier) {
+    Column(
+        modifier,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Image(painterResource(R.drawable.img_no_product), null)
+        TextContentMSB(
+            labelRes = R.string.shop_no_product,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth()
+        )
     }
 }

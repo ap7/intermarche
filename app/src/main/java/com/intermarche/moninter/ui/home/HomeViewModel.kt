@@ -14,6 +14,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -132,8 +133,11 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.asFlow
@@ -233,11 +237,9 @@ class HomeViewModel(
     }
 
     fun onHomeShopSelected(homeShop: HomeShop) {
-        Timber.e("${homeShop.title}")
         _homePromotionSliderState.update { state ->
             state.copy(selectedHomeShopId = homeShop.shopId)
         }
-        fetchHomeShopProductList()
     }
 
     val homeGalleries by lazy {
@@ -253,6 +255,14 @@ class HomeViewModel(
 
     override fun onCreate(owner: LifecycleOwner) {
         super.onCreate(owner)
+        viewModelScope.launch {
+            _homePromotionSliderState.mapNotNull {
+                it.selectedHomeShopId
+            }.distinctUntilChanged().collectLatest {
+                fetchHomeShopProductList(it)
+            }
+        }
+
         disposables += Observable.combineLatest(
             shoppingCart.observeItems(CartType.ALL).distinctUntilChanged(),
             onlinePreferences.observeAccount().map { it.isPresent }.distinctUntilChanged()
@@ -277,6 +287,10 @@ class HomeViewModel(
                 }
             }, {
             })
+        observeHomeCustomisation()
+    }
+
+    private fun observeHomeCustomisation() {
         disposables += HomeCustomisation.onChange
             .map {
                 val localViewItems = mutableListOf(
@@ -860,7 +874,6 @@ class HomeViewModel(
                                 loading = true,
                                 error = null
                             )
-                        fetchHomeShopProductList()
                     } else {
                         _homePromotionSliderState.value = homePromotionSliderEmptyState()
                     }
@@ -875,8 +888,7 @@ class HomeViewModel(
             })
     }
 
-    fun fetchHomeShopProductList() {
-        val shopId = _homePromotionSliderState.value.selectedHomeShopId ?: return
+    private fun fetchHomeShopProductList(shopId: String) {
         _homePromotionSliderState.update {
             it.copy(loading = true, productList = emptyList(), error = null)
         }
@@ -913,12 +925,18 @@ class HomeViewModel(
                                 it.copy(
                                     loading = false,
                                     productList = emptyList(),
-                                    error = throwable
+                                    error = throwable.takeIf { it !is ServiceNotFoundException }
                                 )
                             }
                         }
                     }
             }
+        }
+    }
+
+    fun retryFetchHomeShopProductList() {
+        _homePromotionSliderState.value.selectedHomeShopId?.let {
+            fetchHomeShopProductList(it)
         }
     }
 

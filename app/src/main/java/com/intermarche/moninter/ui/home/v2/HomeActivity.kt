@@ -346,7 +346,7 @@ class HomeActivity :
                         viewModel.onHomeShopSelected(shopSelected)
                     },
                     retryFetch = {
-                        viewModel.fetchHomeShopProductList()
+                        viewModel.retryFetchHomeShopProductList()
                     },
                     listenerCellProduct = { action: CellProductActions, cell: CellProductModel ->
                         when (action) {

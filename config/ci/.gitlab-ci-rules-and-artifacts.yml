@@ -86,4 +86,5 @@
     when: always
     paths:
       - publish.log
-    expire_in: 1 day
+      - app/build/outputs/*
+    expire_in: 3 mos

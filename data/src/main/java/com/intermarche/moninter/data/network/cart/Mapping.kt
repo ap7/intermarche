@@ -132,7 +132,7 @@ private fun AnimationJson.toDomain() = ShopAnimation(
     images = images.toShopAnimationImages()
 )
 
-private fun List<AnimationActionJson>.toDomain() = map {
+fun List<AnimationActionJson>.toDomain() = map {
     it.toDomain()
 }
 
@@ -180,7 +180,7 @@ fun ValorizationJson.toDomain(): Valorization =
             ?: emptyList()
     )
 
-private fun ShoppingCartJson.ItemLotJson.toDomain(): LotProductItem =
+fun ShoppingCartJson.ItemLotJson.toDomain(): LotProductItem =
     LotProductItem(quantity = quantity, productId = productId, lotType = typeLot)
 
 fun ShoppingCartJson.MetaDataJson.toCheckoutConflicts(): CheckoutConflicts = CheckoutConflicts(

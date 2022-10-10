@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.store.delivery
 
 import android.os.Parcelable
 import androidx.annotation.Keep
+import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.store.Store.AccessMode
@@ -16,6 +17,7 @@ data class DeliveryMethods(
     val isDiscountActive: Boolean = false,
     val deliveryMethods: Map<AccessMode, DeliveryMethod> = mapOf(),
     val shoppingCart: FilledSynchronizedItems? = null,
+    val cart: SynchronizedItems.Cart? = null,
     val conflict: CheckoutConflicts? = null
 ) : Parcelable
 

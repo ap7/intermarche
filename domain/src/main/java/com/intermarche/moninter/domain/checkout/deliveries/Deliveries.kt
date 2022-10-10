@@ -1,0 +1,28 @@
+package com.intermarche.moninter.domain.checkout.deliveries
+
+import android.os.Parcelable
+import androidx.annotation.Keep
+import com.intermarche.moninter.domain.cart.SynchronizedItems
+import com.intermarche.moninter.domain.checkout.CheckoutConflicts
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import kotlinx.parcelize.Parcelize
+
+@Keep
+@Parcelize
+data class Deliveries(
+    val amount: Double,
+    val itemsCount: Int,
+    val discountAmount: Double,
+    val itmDelivery: DeliveryMethods?,
+    val mkpDeliveries: List<MkpDelivery>?,
+    val defaultPaymentTypes: List<DeliveryMethod.PaymentOption.Type>? = null,
+    val conflict: CheckoutConflicts?
+) : Parcelable {
+    @Keep
+    @Parcelize
+    data class MkpDelivery(
+        val cart: SynchronizedItems.Cart,
+        val packages: List<SynchronizedItems.Delivery.Package>
+    ) : Parcelable
+}

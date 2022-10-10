@@ -18,6 +18,7 @@ import com.batch.android.Batch
 import com.bumptech.glide.Glide
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
 import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.data.tag.BatchTagSender.Companion.BATCH_ECOM_ATTRIBUTE_NAME
@@ -352,12 +353,14 @@ class HomeActivity :
                         when (action) {
                             CellProductActions.PRODUCT -> {
                                 showDetailsProduct(cell.product)
+                                tagManager.tagInteractionOnHomeSliderProduct(cell.product.idProduit)
                             }
                             CellProductActions.SHOPPING_LIST -> {
                                 addToShoppingCartList(cell.product)
                             }
                             CellProductActions.ADD_CART -> {
                                 addToShoppingCart(cell.product, false, null)
+                                TagManager.ADD_TO_CART_FROM.HOME_SLIDER_ADD_TO_CART
                             }
                             CellProductActions.ADD_CART_QUANTITY -> {
                                 addToShoppingCart(cell.product, true, null)
@@ -665,5 +668,6 @@ class HomeActivity :
 
     private fun redirectToShop(shopId: String) {
         startActivity(ShopActivity.createIntent(this, shopId))
+        tagManager.tagInteractionOnHomeSliderShop(shopId)
     }
 }

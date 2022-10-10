@@ -1156,6 +1156,7 @@ class TagManager(
     }
 
     @DelicateCoroutinesApi
+    @Suppress("ComplexMethod")
     fun tagAddToCart(
         product: Product,
         newQuantity: Int,
@@ -1197,6 +1198,7 @@ class TagManager(
                     AUTO_COMPLETE -> "ecom_add_to_cart_completion"
                     ADD_TO_CART_FROM.RECOMMENDATION_UNAVAILABLE -> "ecom_add_to_cart_recommandation_unavailable"
                     ADD_TO_CART_FROM.RECOMMENDATION_STEP_1 -> "ecom_add_to_cart_recommandation_step_1"
+                    ADD_TO_CART_FROM.HOME_SLIDER_ADD_TO_CART -> "home_slider_add_to_cart"
                 },
                 extraBundle = bundleArray,
                 singleElement = true
@@ -1888,6 +1890,12 @@ class TagManager(
         tagEvent(INTERACTION_RELAUNCH_ORDER)
     }
 
+    fun tagInteractionOnHomeSliderProduct(productId: String) =
+        tagEvent(appellant = INTERACTION_HOME_SLIDER_PRODUCT, eventLabel = productId)
+
+    fun tagInteractionOnHomeSliderShop(shopId: String) =
+        tagEvent(INTERACTION_HOME_SLIDER_SHOP, shopId)
+
     companion object PDMData {
         const val PDM_FILE_NAME = "tag.json"
         const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
@@ -2040,6 +2048,10 @@ class TagManager(
         // Relaunch order
         private const val INTERACTION_RELAUNCH_ORDER = "interaction_relaunch_order"
         private const val SCREEN_RELAUNCH_ORDER = "screen_relaunch_order"
+
+        // Slider Promotion
+        private const val INTERACTION_HOME_SLIDER_PRODUCT = "interaction_home_slider_product"
+        private const val INTERACTION_HOME_SLIDER_SHOP = "interaction_home_slider_shop"
     }
 
     private enum class StoreLocDisplayModes(val value: String) {
@@ -2062,6 +2074,7 @@ class TagManager(
         HOME("homepage"), RAYON("rayon"), SEARCH("recherche")
     }
 
+    @Suppress("ClassNaming")
     enum class ADD_TO_CART_FROM {
         CLASSIC,
         HISTORIC, POP_DISCOUNT,
@@ -2070,7 +2083,8 @@ class TagManager(
         REGULAR_PRODUCTS,
         AUTO_COMPLETE,
         RECOMMENDATION_UNAVAILABLE,
-        RECOMMENDATION_STEP_1
+        RECOMMENDATION_STEP_1,
+        HOME_SLIDER_ADD_TO_CART
     }
 
     enum class BasketType(val value: String) {

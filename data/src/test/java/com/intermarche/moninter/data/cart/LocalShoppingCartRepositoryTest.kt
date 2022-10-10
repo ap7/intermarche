@@ -643,12 +643,12 @@ class LocalShoppingCartRepositoryTest {
         )
 
         // When
-        repository.setSnapshotAfterSync(
+        repository.setSnapshotAfterSyncBlock(
             validatedItems,
             synchronizedItems,
             isUserConnected,
             cartId = "CART_ID"
-        )
+        ).test()
 
         // FIXME also verify that contents of repository are up to date, and change is notified
 
@@ -747,7 +747,7 @@ class LocalShoppingCartRepositoryTest {
 
         // When
         val test = repository.changes.test()
-        repository.setSnapshotAfterSync(emptyList(), Empty, isUserConnected)
+        repository.setSnapshotAfterSyncBlock(emptyList(), Empty, isUserConnected).test()
 
         // Then
         assertThat(repository.getAll(ITM)).isEmpty()
@@ -777,7 +777,7 @@ class LocalShoppingCartRepositoryTest {
 
         // When
         val test = repository.changes.test()
-        repository.setSnapshotAfterSync(emptyList(), Empty, isUserConnected)
+        repository.setSnapshotAfterSyncBlock(emptyList(), Empty, isUserConnected).test()
 
         // Then
         assertThat(repository.getAll(ITM).size).isEqualTo(0)

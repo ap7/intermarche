@@ -35,6 +35,7 @@ import com.intermarche.moninter.domain.product.getChosenOffer
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.countryLocale
@@ -45,7 +46,6 @@ import com.intermarche.moninter.utils.toZonedDateTime
 import com.intermarche.moninter.utils.tuple
 import io.reactivex.Completable
 import io.reactivex.Single
-import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.PublishSubject
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -93,10 +93,16 @@ class LocalShoppingCartRepository(
 
     override val cartId: String
         get() = dao.cartId ?: kotlin.run {
-            val anonymousCartId = getAnonymousCartId()
+            val anonymousCartId = generateAnonymousCartId()
             dao.cartId = anonymousCartId
             return@run anonymousCartId
         }
+
+    override val serverCartId: String? get() = dao.serverCartId
+
+    override val isAnonymousCartEnabled: Boolean by lazy {
+        FeatureFlippingConfig.isAnonymousCartEnabled()
+    }
 
     override val isPresentAlcoholProduct: Boolean
         get() = dao.isAlcoholPresentProduct
@@ -106,7 +112,7 @@ class LocalShoppingCartRepository(
 
     override val lotListProducts: MutableList<SynchronizedItems.LotProductItem> = mutableListOf()
 
-    private fun getAnonymousCartId(): String {
+    private fun generateAnonymousCartId(): String {
         val currentDate = Calendar.getInstance().time
         val simpleDateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZZZZZ", countryLocale)
         return "Anonymous -${simpleDateFormat.format(currentDate)}"
@@ -140,14 +146,15 @@ class LocalShoppingCartRepository(
         })
     }
 
+    @Suppress("LongMethod", "ComplexMethod")
     private fun reloadDataCompletable(
-        isUserConnected: Boolean = isUserConnectedInit,
+        isPersistedCart: Boolean = (isUserConnectedInit || isAnonymousCartEnabled),
         synchronizedItems: SynchronizedItems? = null
     ): Completable {
         return dao.getAllEvents()
             .subscribeOn(ItmSchedulers.computation())
             .map { events ->
-                if (isUserConnected || firstInit) {
+                if (isPersistedCart || firstInit) {
                     firstInit = false
                     synchronized(cart) {
                         cart.clear()
@@ -323,7 +330,7 @@ class LocalShoppingCartRepository(
                             }
                         )
                     }
-                } else if (!isUserConnected) {
+                } else if (!isPersistedCart) {
                     synchronizedItems?.let {
                         syncedSnapshot.set(null)
                         cart.clear()
@@ -674,13 +681,13 @@ class LocalShoppingCartRepository(
     }
 
     @SuppressLint("CheckResult")
-    override fun getElementsForSync(isUserConnected: Boolean): Single<ElementsForSync> {
+    override fun getElementsForSync(isAlreadyPersistedCart: Boolean): Single<ElementsForSync> {
         return dao.getAllEvents()
             .subscribeOn(ItmSchedulers.computation())
             .map { daoEvents ->
                 val (snapshotDaoEvents, otherEvents) = daoEvents.partition { it.type == SNAPSHOT }
                 var snapshot: CartSnapshot? = null
-                if (lastStateOfUser == isUserConnected) {
+                if (lastStateOfUser == isAlreadyPersistedCart) {
                     snapshot = dao.lastSnapshotDate?.let { date ->
                         dao.snapshotPrice?.let { price ->
                             CartSnapshot(
@@ -696,64 +703,17 @@ class LocalShoppingCartRepository(
                         }
                     }
                 }
-                lastStateOfUser = isUserConnected
+                lastStateOfUser = isAlreadyPersistedCart
                 val cartEvents = otherEvents.map { it.toCartEvent() }
 
                 ElementsForSync(snapshot, cartEvents)
             }
     }
 
-    override fun setSnapshotAfterSync(
-        validatedItems: List<CartEvent>,
-        synchronizedItems: SynchronizedItems,
-        isUserConnected: Boolean,
-        cartId: String?
-    ) {
-        val (newEvents, lastSnapshotDate, isSubstitutable, snapshotPrice, detailsPanier: DetailsPaniers?, isPresentAlcoholProduct) = when (synchronizedItems) {
-            is Empty -> tuple(
-                emptyList<DaoCartEvent>(),
-                null,
-                false,
-                null,
-                null,
-                false
-            )
-            is FilledSynchronizedItems -> {
-                val eventsV2 = getNewSnapshotEvents(synchronizedItems)
-                tuple(
-                    eventsV2,
-                    synchronizedItems.lastSynchronizedDateTime,
-                    synchronizedItems.acceptsSubstitution,
-                    synchronizedItems.amount,
-                    synchronizedItems.detailPaniers,
-                    synchronizedItems.isPresentAlcoholProduct
-                )
-            }
-        }
-
-        dao.replaceSnapshot(
-            validatedEventIds = validatedItems.map { it.id },
-            newEvents = newEvents,
-            lastSnapshotDate = lastSnapshotDate,
-            substitutionStatus = isSubstitutable,
-            snapshotPrice = snapshotPrice,
-            isUserConnected = isUserConnected,
-            detailsPaniers = detailsPanier,
-            cartId = cartId,
-            isPresentAlcoholProduct = isPresentAlcoholProduct
-        )
-            .andThen(reloadDataCompletable(isUserConnected, synchronizedItems))
-            .doOnComplete { onChange.onNext(some(synchronizedItems)) }
-            .subscribeOn(ItmSchedulers.computation())
-            .subscribe({}, {
-                Timber.e(it)
-            })
-    }
-
     override fun setSnapshotAfterSyncBlock(
         validatedItems: List<CartEvent>,
         synchronizedItems: SynchronizedItems,
-        isUserConnected: Boolean,
+        isPersistedCart: Boolean,
         cartId: String?
     ): Single<SynchronizedItems> {
         val (newEvents, lastSnapshotDate, isSubstitutable, snapshotPrice, detailsPanier: DetailsPaniers?, isPresentAlcoholProduct) = when (synchronizedItems) {
@@ -786,11 +746,11 @@ class LocalShoppingCartRepository(
             lastSnapshotDate = lastSnapshotDate,
             substitutionStatus = isSubstitutable,
             snapshotPrice = snapshotPrice,
-            isUserConnected = isUserConnected,
+            isPersistedCart = isPersistedCart,
             detailsPaniers = detailsPanier,
             cartId = cartId,
             isPresentAlcoholProduct = isPresentAlcoholProduct
-        ).andThen(reloadDataCompletable(isUserConnected, synchronizedItems))
+        ).andThen(reloadDataCompletable(isPersistedCart, synchronizedItems))
             .toSingle {
                 onChange.onNext(some(synchronizedItems))
                 synchronizedItems
@@ -833,7 +793,7 @@ class LocalShoppingCartRepository(
      * Drop the basket (on disconnect). Clear the database.
      */
     override fun drop(): Completable {
-        dao.cartId = getAnonymousCartId()
+        dao.cartId = generateAnonymousCartId()
         return dao.clear()
             .subscribeOn(ItmSchedulers.computation())
             .doFinally {

@@ -125,40 +125,46 @@ class NetworkShoppingCartSyncer(
     internal fun forceSyncNow(valorisationNeeded: Boolean): Single<SynchronizedItems> {
         val isUserConnected = onlinePreferences.getAuthProfile() != null
 
-        return getElementsForSync(isUserConnected)
-            .flatMap { (cartSnapshot, events) ->
-                synchronizeAndWriteRepository(
-                    cartSnapshot,
-                    events,
-                    valorisationNeeded,
-                    isUserConnected
+        return getElementsForSync(
+            isAlreadyPersistedCart = (
+                isUserConnected ||
+                    (cartRepository.isAnonymousCartEnabled && cartRepository.serverCartId != null)
                 )
-                    .map { it.toSynchronizedItems() }
-                    .map {
-                        if (isPopupStockPartielEnabled()) {
-                            it.conflict?.stockChanged?.let { ids ->
-                                onlinePreferences.saveStockChanged(ids)
-                            }
-                        }
-                        it
-                    }
-                    .flatMap {
-                        if (!testing) {
-                            cartRepository.setSnapshotAfterSyncBlock(
-                                validatedItems = events,
-                                synchronizedItems = it,
-                                isUserConnected = isUserConnected,
-                                cartId = it.cartId
-                            )
-                        } else {
-                            Single.just(it)
+        ).flatMap { (cartSnapshot, events) ->
+            synchronizeAndWriteRepository(
+                cartSnapshot,
+                events,
+                valorisationNeeded,
+                isUserConnected
+            )
+                .map { it.toSynchronizedItems() }
+                .map {
+                    if (isPopupStockPartielEnabled()) {
+                        it.conflict?.stockChanged?.let { ids ->
+                            onlinePreferences.saveStockChanged(ids)
                         }
                     }
-            }
+                    it
+                }
+                .flatMap {
+                    if (!testing) {
+                        cartRepository.setSnapshotAfterSyncBlock(
+                            validatedItems = events,
+                            synchronizedItems = it,
+                            isPersistedCart = (
+                                isUserConnected || cartRepository.isAnonymousCartEnabled
+                                ),
+                            cartId = it.cartId
+                        )
+                    } else {
+                        Single.just(it)
+                    }
+                }
+        }
     }
 
-    private fun getElementsForSync(isUserConnected: Boolean): Single<ElementsForSync> {
-        return cartRepository.getElementsForSync(isUserConnected)
+    private fun getElementsForSync(isAlreadyPersistedCart: Boolean): Single<ElementsForSync> {
+        return cartRepository.getElementsForSync(isAlreadyPersistedCart)
             .flatMap {
                 clearBasketIfNeeded()
                     .toSingleDefault(it)
@@ -173,6 +179,9 @@ class NetworkShoppingCartSyncer(
     ): Single<ShoppingCartJson> {
         val minimumEventDate = cartSnapshot?.lastSyncDate?.plusSeconds(1)
         val rcId = onlinePreferences.getAuthProfile()?.accountId
+        val anonymousCartId = cartRepository.serverCartId?.takeIf {
+            rcId == null && cartRepository.isAnonymousCartEnabled
+        }
         return storeManager.getStoreOrError()
             .flatMap {
                 cartApi.synchronizeCart(
@@ -180,12 +189,17 @@ class NetworkShoppingCartSyncer(
                     actions = getActions(valorisationNeeded),
                     synchronizeCartRequestJson = SynchronizeCartRequestJson(
                         events = events.map { it.toJson(minimumEventDate) },
-                        lastSynchronizedCart = if (!isUserConnected) null else cartSnapshot?.toJson(
+                        lastSynchronizedCart = if (!isUserConnected && anonymousCartId == null)
+                            null
+                        else cartSnapshot?.toJson(
                             it.id,
                             gson
                         )
                     ),
-                    rcId = rcId
+                    rcId = rcId,
+                    isActiveAnonymousPersistence = cartRepository.isAnonymousCartEnabled,
+                    anonymousCartId = anonymousCartId
+
                 )
             }.subscribeOn(ItmSchedulers.io())
     }

@@ -40,6 +40,7 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
         private const val SNAPSHOT_PRICE = "snapshot price"
         private const val PRICE_FACTOR = 10000.0
         private const val CART_ID = "cart identifier"
+        private const val SERVER_CART_ID = "anonymous_cart_id"
         private const val ALCOHOL_PRESENT_PRODUCT = "alcohol_presesnt_product"
     }
 
@@ -85,6 +86,12 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
         get() = sharedPref.getString(CART_ID, null)
         set(value) {
             sharedPref.edit().putString(CART_ID, value).apply()
+        }
+
+    var serverCartId: String?
+        get() = sharedPref.getString(SERVER_CART_ID, null)
+        set(value) {
+            sharedPref.edit().putString(SERVER_CART_ID, value).apply()
         }
 
     fun insert(event: DaoCartEvent): Completable = Completable.create { emitter ->
@@ -141,17 +148,18 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
         substitutionStatus: Boolean,
         snapshotPrice: Double?,
         detailsPaniers: DetailsPaniers?,
-        isUserConnected: Boolean,
+        isPersistedCart: Boolean,
         cartId: String?,
         isPresentAlcoholProduct: Boolean
     ) = Completable.create { emitter ->
-        wrappedDao.replaceSnapshot(validatedEventIds, newEvents, isUserConnected)
+        wrappedDao.replaceSnapshot(validatedEventIds, newEvents, isPersistedCart)
         writeDetailsPaniers(detailsPaniers)
         writeLastSnapshotDate(lastSnapshotDate)
         writeSubstitutable(substitutionStatus)
         writeSnapshotPrice(snapshotPrice)
         writeIsPresentAlcoholProduct(isPresentAlcoholProduct)
         if (cartId != null) this.cartId = cartId
+        if (isPersistedCart) this.serverCartId = cartId
         emitter.onComplete()
     }
 
@@ -212,9 +220,9 @@ abstract class ShoppingCartItemsDao {
     open fun replaceSnapshot(
         validatedEventIds: List<Long>,
         newEvents: List<DaoCartEvent>,
-        isUserConnected: Boolean
+        isPersistedCart: Boolean
     ) {
-        if (isUserConnected) {
+        if (isPersistedCart) {
             removeEntriesWithType(SNAPSHOT)
             removeEntries(validatedEventIds)
             insertAll(newEvents)

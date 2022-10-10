@@ -62,7 +62,9 @@ class ShoppingCartApiTest {
                 readStringContentFile("shopping_cart_synchronize_request_2.json"),
                 SynchronizeCartRequestJson::class.java
             ),
-            "123"
+            "123",
+            false,
+            null
         )
             .test()
             .assertError {
@@ -93,7 +95,9 @@ class ShoppingCartApiTest {
                 readStringContentFile("shopping_cart_synchronize_request_2.json"),
                 SynchronizeCartRequestJson::class.java
             ),
-            "123"
+            "123",
+            false,
+            null
         )
             .test()
             .assertError {
@@ -124,7 +128,9 @@ class ShoppingCartApiTest {
                 readStringContentFile("shopping_cart_synchronize_request_2.json"),
                 SynchronizeCartRequestJson::class.java
             ),
-            "123"
+            "123",
+            false,
+            null
         )
             .test()
             .assertError {
@@ -155,7 +161,9 @@ class ShoppingCartApiTest {
                 readStringContentFile("shopping_cart_synchronize_request_2.json"),
                 SynchronizeCartRequestJson::class.java
             ),
-            "123"
+            "123",
+            false,
+            null
         )
             .test()
             .assertError {
@@ -186,7 +194,9 @@ class ShoppingCartApiTest {
                 readStringContentFile("shopping_cart_synchronize_request_2.json"),
                 SynchronizeCartRequestJson::class.java
             ),
-            "123"
+            "123",
+            false,
+            null
         )
             .test()
             .assertError {

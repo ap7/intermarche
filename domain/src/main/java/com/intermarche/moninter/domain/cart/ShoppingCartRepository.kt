@@ -110,27 +110,27 @@ interface UserShoppingCartRepository {
  */
 interface SyncingCartRepository {
 
+    val isAnonymousCartEnabled: Boolean
+
+    /**
+     * Get the identifier of the anonymous cart, sended by service.
+     */
+    val serverCartId: String?
+
     /**
      * Get elements that are ready to be synced with distant service
      */
-    fun getElementsForSync(isUserConnected: Boolean): Single<ElementsForSync>
+    fun getElementsForSync(isAlreadyPersistedCart: Boolean): Single<ElementsForSync>
 
     /**
      * Write elements that were reported by sync on distant service.
      * @param validatedItems the items that were acknowledged by the server (and integrated into the snapshot)
      * @param synchronizedItems the contents of the snapshot
      */
-    fun setSnapshotAfterSync(
-        validatedItems: List<CartEvent>,
-        synchronizedItems: SynchronizedItems,
-        isUserConnected: Boolean,
-        cartId: String? = null
-    )
-
     fun setSnapshotAfterSyncBlock(
         validatedItems: List<CartEvent>,
         synchronizedItems: SynchronizedItems,
-        isUserConnected: Boolean,
+        isPersistedCart: Boolean,
         cartId: String? = null
     ): Single<SynchronizedItems>
 

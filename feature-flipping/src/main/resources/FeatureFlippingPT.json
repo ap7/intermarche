@@ -365,6 +365,12 @@
       "name": "Nouveaux créneaux",
       "description": "",
       "isEnabled": false
+    },
+    {
+      "id": "tech_anonymous_cart",
+      "name": "Panier anonyme",
+      "description": "",
+      "isEnabled": false
     }
   ]
 }

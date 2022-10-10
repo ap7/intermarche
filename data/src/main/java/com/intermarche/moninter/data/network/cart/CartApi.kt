@@ -10,12 +10,15 @@ import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface CartApi {
+    @Suppress("LongParameterList")
     @POST("panier/v1/stores/{storeId}/carts")
     fun synchronizeCart(
         @Path("storeId") storeId: String,
         @Query("actions") actions: List<String>,
         @Body synchronizeCartRequestJson: SynchronizeCartRequestJson,
-        @Query("customerId") rcId: String?
+        @Query("customerId") rcId: String?,
+        @Query("isActiveAnonymousPersistence") isActiveAnonymousPersistence: Boolean,
+        @Query("anonymousCartId") anonymousCartId: String?
     ): Single<SynchronizeCartResponseJson.ShoppingCartJson>
 
     @DELETE("panier/v1/customers/{customerId}/carts")

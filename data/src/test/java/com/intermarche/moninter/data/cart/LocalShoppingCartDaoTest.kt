@@ -70,7 +70,7 @@ class LocalShoppingCartDaoTest {
             substitutionStatus = substitutionStatus,
             snapshotPrice = 27.3,
             detailsPaniers = null,
-            isUserConnected = isUserConnected,
+            isPersistedCart = isUserConnected,
             cartId = "CART_ID",
             isPresentAlcoholProduct = isPresentAlcoholProduct
         ).test()

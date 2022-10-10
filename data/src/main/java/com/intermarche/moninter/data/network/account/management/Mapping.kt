@@ -22,6 +22,7 @@ import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressInfo
 import com.intermarche.moninter.domain.account.UserAddresses
 import com.intermarche.moninter.domain.account.UserInfo
+import com.intermarche.moninter.domain.account.asMailInput
 import com.intermarche.moninter.utils.BuildConfig
 import com.intermarche.moninter.utils.DateFormatter
 import org.threeten.bp.LocalDate
@@ -33,18 +34,20 @@ internal fun AccountJson.toAccount(
 ): Account {
     val corporationLocal = corporation?.let {
         if (BuildConfig.FLAVOR == "pt") {
-            if (it.companyName != null && it.nif != null)
-                Account.Corporation(companyName = it.companyName, companyId = it.nif) else null
+            if (it.companyName != null && it.nif != null) {
+                Account.Corporation(companyName = it.companyName, companyId = it.nif)
+            } else null
         } else {
-            if (it.companyName != null && it.siren != null)
-                Account.Corporation(companyName = it.companyName, companyId = it.siren) else null
+            if (it.companyName != null && it.siren != null) {
+                Account.Corporation(companyName = it.companyName, companyId = it.siren)
+            } else null
         }
     }
     val birthDate = birthDate?.let { DateFormatter.parse(it) }
     val isLoyaltyPending = loyaltyCardStatus in arrayOf(STATUS_CARD_ON_GOING, STATUS_CARD_ASKED)
 
     val address =
-        if (address != null && postCode != null && city != null && countries.find { it.code == country } != null)
+        if (address != null && postCode != null && city != null && countries.find { it.code == country } != null) {
             BillingAddress(
                 address,
                 postCode,
@@ -53,7 +56,8 @@ internal fun AccountJson.toAccount(
                 building,
                 sublocality,
                 floor?.toFloor()
-            ) else null
+            )
+        } else null
 
     return Account(
         storeId = storeId,
@@ -62,7 +66,7 @@ internal fun AccountJson.toAccount(
         lastName = lastName,
         firstName = firstName,
         birthDate = birthDate,
-        email = email,
+        email = email.asMailInput(),
         password = password,
         address = address,
         optins = optins?.toOptIns(),
@@ -247,7 +251,7 @@ internal fun UserAddress.toJson() = UserAddressJson(
     firstName = userInfo.firstName,
     lastName = userInfo.lastName,
     mobilePhoneNumber = userInfo.mobilePhoneNumber,
-    homePhoneNumber = userInfo.homePhoneNumber,
+    homePhoneNumber = userInfo.homePhoneNumber
 )
 
 private fun String.toCountry(countries: Map<String, Country>): Country =

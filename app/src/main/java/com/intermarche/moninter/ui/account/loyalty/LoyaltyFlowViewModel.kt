@@ -109,8 +109,9 @@ class LoyaltyFlowViewModel(
             .subscribe(
                 {
                     form.storeId = it
-                }, {
-            }
+                },
+                {
+                }
             )
     }
 
@@ -139,7 +140,7 @@ class LoyaltyFlowViewModel(
             email = if (flowType.withAccountCreation && newEmail != null) {
                 newEmail.asMailInput()
             } else {
-                form.email.asMailInput() orAccountValue userAccount?.email
+                form.email.asMailInput() orAccountValue userAccount?.email.asMailInput()
             }
             password = if (flowType.withAccountCreation && newPassword != null) {
                 newPassword

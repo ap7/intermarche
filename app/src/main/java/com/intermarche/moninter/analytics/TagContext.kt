@@ -194,8 +194,8 @@ class TagContext(
     fun getDataLayer() = GlobalScope.launch(Dispatchers.IO) { fetchDataLayer() }
 
     private fun updateBatchUserProperties(dataLayer: DataLayer) {
-        dataLayer.rucId?.let { rcuId ->
-            batchTagSender.sendRcuId(rcuId)
+        dataLayer.userId?.let {
+            batchTagSender.sendRcId(it)
         }
         dataLayer.storeIdITM?.let {
             batchTagSender.sendUserChosenStoreId(it)

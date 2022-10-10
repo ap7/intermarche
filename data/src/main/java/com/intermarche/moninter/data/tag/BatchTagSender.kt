@@ -72,11 +72,8 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
     }
 
     fun sendRcId(rcId: String) {
+        Batch.User.editor().setIdentifier(rcId).save()
         saveAttribute(BATCH_RC_ID, rcId)
-    }
-
-    fun sendRcuId(rcuId: String) {
-        Batch.User.editor().setIdentifier(rcuId).save()
     }
 
     fun sendUserLastOrderDate(date: Date) {

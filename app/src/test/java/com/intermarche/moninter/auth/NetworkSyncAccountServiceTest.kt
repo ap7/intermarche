@@ -4,7 +4,6 @@ import android.os.Build
 import com.google.gson.Gson
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.data.network.store.StoreApi
-import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
@@ -66,9 +65,6 @@ class NetworkSyncAccountServiceTest {
     @Mock
     lateinit var userSession: UserSession
 
-    @Mock
-    lateinit var batchTagSender: BatchTagSender
-
     private val gson = Gson()
 
     private lateinit var itmConnectService: NetworkSyncAccountService
@@ -110,8 +106,7 @@ class NetworkSyncAccountServiceTest {
             gson = gson,
             authStateManager = authStateManager,
             cartSyncer = cartSyncer,
-            userCacheService = mock(),
-            batchTagSender = batchTagSender
+            userCacheService = mock()
         )
     }
 

@@ -288,8 +288,7 @@ class DataModule {
         cartSyncer: ShoppingCartSyncer,
         accountService: AccountService,
         authStateManager: AuthStateManager,
-        userCacheService: UserCacheService,
-        batchTagSender: BatchTagSender
+        userCacheService: UserCacheService
     ): SyncAccountService {
         return NetworkSyncAccountService(
             accountService = accountService,
@@ -297,8 +296,7 @@ class DataModule {
             gson = gson,
             authStateManager = authStateManager,
             cartSyncer = cartSyncer,
-            userCacheService = userCacheService,
-            batchTagSender = batchTagSender
+            userCacheService = userCacheService
         )
     }
 

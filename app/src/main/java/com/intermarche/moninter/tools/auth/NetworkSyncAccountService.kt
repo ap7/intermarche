@@ -5,7 +5,6 @@ import com.google.gson.Gson
 import com.intermarche.moninter.data.local.UserCacheService
 import com.intermarche.moninter.data.network.account.AuthTokenJson
 import com.intermarche.moninter.data.network.account.decodeJwt
-import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.SyncAccountService
@@ -24,8 +23,7 @@ class NetworkSyncAccountService(
     private val onlinePreferences: OnlinePreferences,
     private val gson: Gson,
     private val authStateManager: AuthStateManager,
-    private val userCacheService: UserCacheService,
-    private val batchTagSender: BatchTagSender
+    private val userCacheService: UserCacheService
 ) : SyncAccountService {
 
     @VisibleForTesting
@@ -33,7 +31,6 @@ class NetworkSyncAccountService(
         authStateManager.observeState()
             .flatMapMaybe { authState ->
                 val authTokenJson = authState.accessToken?.toToken()
-                authTokenJson?.accountId?.let { batchTagSender.sendRcuId(it) }
                 authState.accessToken?.let { Maybe.just(authTokenJson) } ?: Maybe.empty()
             }
             .distinctUntilChanged()

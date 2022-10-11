@@ -4,6 +4,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.CommonConflictFoundException
@@ -87,6 +88,7 @@ class ShoppingCartViewModel(
     private val freeShippingConditionUseCase: FreeShippingConditionUseCase,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val tagManager: TagManager,
+    private val tagContext: TagContext,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : BaseShoppingCartViewModel(
@@ -145,6 +147,8 @@ class ShoppingCartViewModel(
     }
 
     private fun updateStateOnSyncCart() = viewModelScope.launch {
+        tagContext.updateBasketType(getBasketType())
+
         if (shoppingCart.countUniqueMkp > 0) {
             _singleEvent.emit(SingleEvent.ToastOnlinePaymentOnly)
         } else freeShippingConditionUseCase.getAmountRemainingForFreeShipping()?.let {
@@ -745,6 +749,16 @@ class ShoppingCartViewModel(
             _state.value.carts.find { it.sellerId == ITM_SELLER_ID }?.cartHeaderUiState
                 ?.productsCount ?: 0
             ) - QuantityUpdateUseCase.MAXIMUM_ITM_PRODUCTS_COUNT
+    }
+
+    fun getBasketType(): TagManager.BasketType {
+        val isItmPresent = shoppingCart.isItmSellerPresent()
+        val sellerCount = shoppingCart.getSellerCount()
+        return when {
+            !isItmPresent -> TagManager.BasketType.MKP
+            isItmPresent && sellerCount == 1 -> TagManager.BasketType.ITM
+            else -> TagManager.BasketType.MIXTE
+        }
     }
 
     interface Listener : ShoppingCartAnimationsListener

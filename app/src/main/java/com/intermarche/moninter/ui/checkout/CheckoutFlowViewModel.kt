@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.checkout
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -20,16 +19,6 @@ class CheckoutFlowViewModel(
 
     fun getItmItems(): List<ShoppingCart.Item> {
         return shoppingCart.getItems(CartType.ITM).toList()
-    }
-
-    fun getBasketType(): TagManager.BasketType {
-        val isItmPresent = shoppingCart.isItmSellerPresent()
-        val sellerCount = shoppingCart.getSellerCount()
-        return when {
-            !isItmPresent -> TagManager.BasketType.MKP
-            isItmPresent && sellerCount == 1 -> TagManager.BasketType.ITM
-            else -> TagManager.BasketType.MIXTE
-        }
     }
 }
 

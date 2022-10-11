@@ -152,6 +152,7 @@ class ShoppingCartViewModelTest {
             freeShippingConditionUseCase = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase,
             tagManager = mock(),
+            tagContext = mock(),
             backgroundDispatcher = UnconfinedTestDispatcher()
         )
     }
@@ -194,6 +195,7 @@ class ShoppingCartViewModelTest {
             recommendationUseCase = mock(),
             freeShippingConditionUseCase = mock(),
             tagManager = mock(),
+            tagContext = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase
         )
         // then
@@ -248,6 +250,7 @@ class ShoppingCartViewModelTest {
             localPreferences = localPreferences,
             freeShippingConditionUseCase = mock(),
             tagManager = mock(),
+            tagContext = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase
         )
         // when

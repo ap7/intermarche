@@ -271,6 +271,10 @@ class TagContext(
         screensVariables[AUTOPROMO_POSITION_KEY] = postion
     }
 
+    fun updateBasketType(basketType: TagManager.BasketType) {
+        screensVariables[BASKET_TYPE_KEY] = basketType.value
+    }
+
     fun updateCheckoutStep(step: CHECKOUT_STEP) {
         screensVariables[CHECKOUT_STEP_KEY] = step.step
     }
@@ -650,6 +654,7 @@ class TagContext(
         const val THEMATIQUE_NAME_KEY = "thematique_name"
         const val MOBILE_LANDING_KEY = "mobile_landing_key"
         const val CONSUMPTION_TYPE_KEY = "consumption_type"
+        const val BASKET_TYPE_KEY = "basket_type"
 
         // Dimension Variables
         const val PRODUCT_DIMENSION_57 = "dimension57"

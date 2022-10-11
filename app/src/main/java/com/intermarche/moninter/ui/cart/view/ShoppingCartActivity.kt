@@ -309,6 +309,7 @@ class ShoppingCartActivity :
     }
 
     override fun onResume() {
+        tagContext.updateBasketType(viewModel.getBasketType())
         tagContext.updateCheckoutStep(CHECKOUT_STEP.CART)
 
         super.onResume()

@@ -693,8 +693,8 @@ class TagManager(
         }
     }
 
-    fun sendAbortCheckout(basketType: BasketType) {
-        tagEvent(INTERACTION_CHECKOUT_LEAVE, eventLabel = basketType.value)
+    fun sendAbortCheckout() {
+        tagEvent(INTERACTION_CHECKOUT_LEAVE)
         withDynatrace {
             cancelCheckoutRecap()
             cancelCheckoutPayment()

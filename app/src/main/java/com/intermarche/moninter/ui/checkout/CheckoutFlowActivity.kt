@@ -93,7 +93,7 @@ abstract class CheckoutFlowActivity(
         tagContext.updateStoreSelectedSlotDeliveryPartners()
         injector.releaseCheckoutComponent()
         setResult(resultCode)
-        tagManager.sendAbortCheckout(viewModel.getBasketType())
+        tagManager.sendAbortCheckout()
         finish()
         goTo(ShoppingCartActivity.createIntent(this))
     }

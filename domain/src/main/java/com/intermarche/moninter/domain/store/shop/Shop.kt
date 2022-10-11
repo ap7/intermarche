@@ -60,5 +60,7 @@ const val PROMOTION_SHOP_ID = "PROMOTIONS"
 
 @Keep
 const val COMMUNITY_FAMILY_SHOP_ID = "2058"
+@Keep
+const val COMMUNITY_BABY_SHOP_ID = "3877"
 
 fun isPromotionsById(shopId: String) = shopId == PROMOTION_SHOP_ID

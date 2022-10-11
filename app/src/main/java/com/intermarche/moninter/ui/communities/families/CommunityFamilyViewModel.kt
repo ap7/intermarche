@@ -103,7 +103,7 @@ class CommunityFamilyViewModel(private val now: Now) : ViewModel() {
     fun setEditModeIfNeeded(type: CommunityStatusType, listChild: ArrayList<CommunityFamilyChild>) {
         if (type != CommunityStatusType.REGISTRATION) {
             val childrenUIState = listChild.mapIndexed { index, communityFamilyChild ->
-                val date = parse(communityFamilyChild.birthDate, communityDateFormatter)
+                val date = parse(communityFamilyChild.birthDate ?: "", communityDateFormatter)
                 CommunityFamilyChildren.CommunityFamilyChildrenUIState(
                     communityFamilyChild.firstName,
                     communityFamilyChild.lastName,

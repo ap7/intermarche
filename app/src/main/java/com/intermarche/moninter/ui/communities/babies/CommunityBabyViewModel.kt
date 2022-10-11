@@ -6,10 +6,13 @@ import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.community.CommunityBaby
+import com.intermarche.moninter.domain.community.CommunityFamilyChild
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase
+import com.intermarche.moninter.domain.community.CommunityStatusType
 import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.ui.communities.families.attachment.SubscriptionEvent
 import com.intermarche.moninter.utils.DateFormatter
+import com.intermarche.moninter.utils.DateFormatter.communityDateFormatter
 import com.intermarche.moninter.utils.toEpochMilli
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -55,6 +58,20 @@ class CommunityBabyViewModel(
     val editingBaby: StateFlow<CommunityBabyDetailsUiState> = _editingBaby
 
     private var birthDate: LocalDate? = null
+
+    fun updateBabyInfos(baby: CommunityFamilyChild) {
+        val date = baby.birthDate ?: baby.dueDate ?: ""
+        birthDate = DateFormatter.parse(date, communityDateFormatter)
+        birthDate?.let { localDate ->
+            _editingBaby.update {
+                it.copy(
+                    ongoingPregnancy = baby.dueDate != null,
+                    babyName = baby.firstName,
+                    babyBirthDate = DateFormatter.format(localDate)
+                )
+            }
+        }
+    }
 
     fun updatePregnancy() {
         _editingBaby.update {
@@ -109,7 +126,7 @@ class CommunityBabyViewModel(
         }
     }
 
-    fun validBaby() {
+    fun validBaby(type: CommunityStatusType) {
         viewModelScope.launch(backgroundDispatcher) {
             val baby = _editingBaby.value
             val dateFormatted = birthDate?.format(DateFormatter.communityDateFormatter) ?: ""
@@ -118,7 +135,8 @@ class CommunityBabyViewModel(
                     firstName = baby.babyName,
                     dueDate = if (baby.ongoingPregnancy) dateFormatted else "",
                     birthDate = if (!baby.ongoingPregnancy) dateFormatted else "",
-                )
+                ),
+                type
             )
             _singleEvent.emit(
                 if (response.isSuccess) {

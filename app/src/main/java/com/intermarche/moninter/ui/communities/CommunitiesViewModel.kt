@@ -101,6 +101,16 @@ class CommunitiesViewModel(
             }
         } ?: kotlin.run { emptyList() }
     }
+
+    fun getBabyInfos(): CommunityFamilyChild? {
+        return statusResponse.firstOrNull { response ->
+            response.communityType == CommunityType.BABY
+        }?.communityDetails?.children?.firstOrNull()?.let { child ->
+            val birthDate = child.birthDate?.format(communityDateFormatter)
+            val dueDate = child.dueDate?.format(communityDateFormatter)
+            CommunityFamilyChild(child.firstName, child.lastName ?: "", birthDate, dueDate)
+        }
+    }
 }
 
 data class CommunitiesUIState(

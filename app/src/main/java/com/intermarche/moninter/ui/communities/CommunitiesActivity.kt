@@ -9,6 +9,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.community.CommunityStatusType
 import com.intermarche.moninter.domain.community.CommunityType
+import com.intermarche.moninter.domain.store.shop.COMMUNITY_BABY_SHOP_ID
 import com.intermarche.moninter.domain.store.shop.COMMUNITY_FAMILY_SHOP_ID
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
@@ -59,29 +60,44 @@ class CommunitiesActivity :
                 goTo(LoyaltyTosActivity.createIntent(this, true))
             }
             is CommunitiesAction.Update -> {
-                goTo(
+                val intent = if (it.type == CommunityType.BIG_FAMILY) {
                     CommunityFamilyActivity.createIntent(
                         this,
                         CommunityStatusType.UPDATE,
                         viewModel.getFamilyChildren()
                     )
-                )
+                } else {
+                    CommunityBabyActivity.createIntent(
+                        this,
+                        CommunityStatusType.UPDATE,
+                        viewModel.getBabyInfos()
+                    )
+                }
+                goTo(intent)
             }
             is CommunitiesAction.Extend,
             is CommunitiesAction.ExtendAttachment -> {
-                goTo(
+                val intent = if (it.type == CommunityType.BIG_FAMILY) {
                     CommunityFamilyActivity.createIntent(
                         this,
                         CommunityStatusType.EXTENSION,
                         viewModel.getFamilyChildren()
                     )
-                )
+                } else {
+                    CommunityBabyActivity.createIntent(
+                        this,
+                        CommunityStatusType.EXTENSION
+                    )
+                }
+                goTo(intent)
             }
             is CommunitiesAction.Products -> {
+                val idShop = if (it.type == CommunityType.BIG_FAMILY) COMMUNITY_FAMILY_SHOP_ID
+                else COMMUNITY_BABY_SHOP_ID
                 goTo(
                     ShopActivity.createIntent(
                         this,
-                        COMMUNITY_FAMILY_SHOP_ID,
+                        idShop,
                         contextType = Type.ACCOUNT
                     )
                 )
@@ -99,7 +115,11 @@ class CommunitiesActivity :
                         getString(R.string.community_family_signup_title_screen).toSlugify()
                     )
                 } else {
-                    goTo(CommunityBabyActivity.createIntent(this))
+                    goTo(
+                        CommunityBabyActivity.createIntent(
+                            this, CommunityStatusType.REGISTRATION
+                        )
+                    )
                     tagManager.tagEvent(
                         getString(R.string.interaction_community_subscribe),
                         getString(R.string.community_baby_activity_title).toSlugify()

@@ -21,6 +21,11 @@ interface CommunityRepository {
         body: CommunityRequest
     ): Result<CommunityResponse>
 
+    suspend fun patchBabyAdhesion(
+        userId: String,
+        body: CommunityRequest
+    ): Result<CommunityResponse>
+
     suspend fun sendBudgetAdhesion(
         userId: String,
         body: CommunityRequest,

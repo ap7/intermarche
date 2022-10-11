@@ -339,7 +339,13 @@ fun CommunityClosedContent(
         Spacer(modifier = Modifier.height(8.dp))
         uiInfos.refusalExplanation?.let {
             Spacer(modifier = Modifier.width(8.dp))
-            TextContentSR(stringResource(R.string.community_status_refusal_reason, it))
+            TextContentSR(
+                labelAnnotatedString = buildAnnotatedString {
+                    append(stringResource(R.string.community_status_refusal_reason))
+                    pushStyle(SpanStyle(fontWeight = FontWeight.Bold))
+                    append(" $it")
+                }
+            )
         }
         Spacer(modifier = Modifier.height(16.dp))
         OutlinedButton(

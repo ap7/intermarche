@@ -10,9 +10,13 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.community.CommunityFamilyChild
+import com.intermarche.moninter.domain.community.CommunityStatusType
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
+import com.intermarche.moninter.ui.communities.BaseCommunityAttachmentActivity
 import com.intermarche.moninter.ui.communities.CommunitiesActivity
+import com.intermarche.moninter.ui.communities.families.CommunityFamilyActivity
 import com.intermarche.moninter.ui.communities.families.attachment.SubscriptionEvent
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.utils.displaySnackbar
@@ -27,7 +31,14 @@ class CommunityBabyActivity :
     NavigableActivity(R.layout.generic_activity_nocart_compose, Type.ACCOUNT) {
 
     companion object {
-        fun createIntent(source: Context) = source.intentFor<CommunityBabyActivity>()
+        fun createIntent(
+            source: Context,
+            type: CommunityStatusType,
+            infant: CommunityFamilyChild? = null
+        ) = source.intentFor<CommunityBabyActivity>().apply {
+            putExtra(CommunityFamilyActivity.KEY_TYPE_SUBSCRIPTION, type)
+            putExtra(BaseCommunityAttachmentActivity.INTENT_KEY_CHILDREN, infant)
+        }
     }
 
     @Inject
@@ -56,6 +67,12 @@ class CommunityBabyActivity :
                 }
             }
         }
+
+        intent.getParcelableExtra<CommunityFamilyChild>(
+            BaseCommunityAttachmentActivity.INTENT_KEY_CHILDREN
+        )?.let {
+            viewModel.updateBabyInfos(it)
+        }
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -83,7 +100,12 @@ class CommunityBabyActivity :
             }
             CommunityBabyAction.ValidBaby -> {
                 if (!viewModel.hasErrors()) {
-                    viewModel.validBaby()
+                    val type = (
+                        intent.getSerializableExtra(CommunityFamilyActivity.KEY_TYPE_SUBSCRIPTION)
+                            as CommunityStatusType?
+                        )
+                        ?: CommunityStatusType.REGISTRATION
+                    viewModel.validBaby(type)
                 }
             }
             CommunityBabyAction.SeeCGU -> {

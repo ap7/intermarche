@@ -17,7 +17,8 @@ data class CommunityRequest(
 data class CommunityFamilyChild(
     val firstName: String,
     val lastName: String,
-    val birthDate: String
+    val birthDate: String?,
+    val dueDate: String? = null,
 ) : Parcelable
 
 @Parcelize

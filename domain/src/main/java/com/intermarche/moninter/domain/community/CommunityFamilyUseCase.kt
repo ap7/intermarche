@@ -42,16 +42,28 @@ class CommunityFamilyUseCase(
     }
 
     suspend fun adhereToBaby(
-        baby: CommunityBaby
+        baby: CommunityBaby,
+        type: CommunityStatusType
     ): Result<CommunityResponse> {
-        return repo.sendBabyAdhesion(
-            getUserID(),
-            CommunityRequest(
-                COMMUNITY_TYPE_BABY,
-                CommunityStatusType.REGISTRATION.name,
-                infant = baby
+        return if (type == CommunityStatusType.REGISTRATION) {
+            repo.sendBabyAdhesion(
+                getUserID(),
+                CommunityRequest(
+                    COMMUNITY_TYPE_BABY,
+                    type.name,
+                    infant = baby
+                )
             )
-        )
+        } else {
+            repo.patchBabyAdhesion(
+                getUserID(),
+                CommunityRequest(
+                    COMMUNITY_TYPE_BABY,
+                    type.name,
+                    infant = baby
+                )
+            )
+        }
     }
 
     suspend fun adhereToBudget(

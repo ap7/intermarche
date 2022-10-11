@@ -42,7 +42,7 @@ fun CommunityFamilyChild.toData(): CommunityFamilyChildJson {
     return CommunityFamilyChildJson(
         firstName,
         lastName,
-        birthDate
+        birthDate ?: ""
     )
 }
 

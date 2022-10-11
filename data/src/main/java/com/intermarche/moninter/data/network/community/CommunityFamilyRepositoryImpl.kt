@@ -81,6 +81,21 @@ class CommunityFamilyRepositoryImpl(private val api: CommunityApi) : CommunityRe
         }
     }
 
+    override suspend fun patchBabyAdhesion(
+        userId: String,
+        body: CommunityRequest
+    ): Result<CommunityResponse> {
+        return executeSafeApiResponse {
+            api.patchCommunityAdhesion(
+                userId,
+                body.toData(),
+                null
+            )
+        }.mapCatching {
+            it.toDomain()
+        }
+    }
+
     private fun convertInputStreamToPart(
         listFiles: List<Pair<InputStream, String>>
     ): List<MultipartBody.Part> {

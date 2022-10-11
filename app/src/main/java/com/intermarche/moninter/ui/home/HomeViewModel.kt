@@ -136,8 +136,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flowOn
-import kotlinx.coroutines.flow.mapNotNull
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.asFlow
@@ -256,9 +257,9 @@ class HomeViewModel(
     override fun onCreate(owner: LifecycleOwner) {
         super.onCreate(owner)
         viewModelScope.launch {
-            _homePromotionSliderState.mapNotNull {
+            _homePromotionSliderState.map {
                 it.selectedHomeShopId
-            }.distinctUntilChanged().collectLatest {
+            }.distinctUntilChanged().filterNotNull().collectLatest {
                 fetchHomeShopProductList(it)
             }
         }
@@ -859,6 +860,12 @@ class HomeViewModel(
     private fun setHomeShopsAndGalleries(force: Boolean) {
         homeShopsDisposables.clear()
         homeShopsDisposables += getHomeGalleriesInteractor.execute(force)
+            .map {
+                _homePromotionSliderState.update {
+                    homePromotionSliderEmptyState()
+                }
+                it
+            }
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({

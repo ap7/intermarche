@@ -14,5 +14,5 @@ interface RetailMediaRepository {
         userAdId: String
     ): Completable
 
-    fun sendUrlTag(url: String, userAdId: String): Completable
+    fun sendUrlTag(url: String): Completable
 }

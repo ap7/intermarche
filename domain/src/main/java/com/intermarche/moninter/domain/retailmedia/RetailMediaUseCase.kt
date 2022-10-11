@@ -54,7 +54,8 @@ class RetailMediaUseCase(
 
                         val listProduct = withContext(backgroundDispatcher) {
                             fetchProductListFromAds(
-                                retailMediaAd, storeId
+                                retailMediaAd,
+                                storeId
                             ).onErrorReturnItem(emptyList()).await()
                         }
 
@@ -159,9 +160,9 @@ class RetailMediaUseCase(
                     return@flatMap Observable.just(
                         if (retailMediaAd.bannerImageUrl == null ||
                             retailMediaAd.callToAction == null
-                        )
+                        ) {
                             empty()
-                        else Optional(
+                        } else Optional(
                             DisplayFormat(
                                 retailMediaAd = retailMediaAd
                             )
@@ -209,14 +210,7 @@ class RetailMediaUseCase(
     fun sendUrlsTag(url: List<String?>): Completable {
         return Observable.fromIterable(url.filterNot { it.isNullOrBlank() })
             .flatMapCompletable {
-                uniqueIdGenerator.getAdvertisingId()
-                    .onErrorReturn {
-                        Timber.e(it.toString())
-                        ""
-                    }
-                    .flatMapCompletable { userId ->
-                        repository.sendUrlTag(it, userId)
-                    }
+                repository.sendUrlTag(it)
             }
     }
 }

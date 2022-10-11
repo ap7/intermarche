@@ -107,14 +107,13 @@ class RetailMediaRepositoryImp(
         }
     }
 
-    override fun sendUrlTag(url: String, userAdId: String): Completable {
+    override fun sendUrlTag(url: String): Completable {
         return Completable.fromCallable {
             val request = Request.Builder().url(
-                url.replace("dc_rdid=", "dc_rdid=$userAdId")
-                    .replace("dc_lat=", "dc_lat=0")
+                url.replace("dc_lat=;", "dc_lat=0;")
                     .replace(
-                        "tag_for_child_directed_treatment=",
-                        "tag_for_child_directed_treatment=0"
+                        "tag_for_child_directed_treatment=;",
+                        "tag_for_child_directed_treatment=0;"
                     )
             ).build()
             okHttpClient.newCall(request).execute()

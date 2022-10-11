@@ -163,6 +163,7 @@ class ShopActivity :
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 viewModel.redirectToProspectus.collectLatest {
+                    tagManager.tagOpenProspectusFromShop(it.prospectusTitle)
                     goTo(
                         FlutterProspectusActivity.createIntent(
                             this@ShopActivity,

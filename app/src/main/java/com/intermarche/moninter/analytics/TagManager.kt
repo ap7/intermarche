@@ -1896,6 +1896,10 @@ class TagManager(
     fun tagInteractionOnHomeSliderShop(shopId: String) =
         tagEvent(INTERACTION_HOME_SLIDER_SHOP, shopId)
 
+    fun tagOpenProspectusFromShop(shopName: String) {
+        tagEvent(INTERACTION_OPEN_PROSPECTUS_FROM_SHOP, shopName)
+    }
+
     companion object PDMData {
         const val PDM_FILE_NAME = "tag.json"
         const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
@@ -2045,8 +2049,12 @@ class TagManager(
         private const val INTERACTION_STORE_LOCATOR_ITEM_POSITION =
             "interaction_store_locator_list_choose"
 
+        private const val INTERACTION_OPEN_PROSPECTUS_FROM_SHOP =
+            "interaction_open_prospectus_from_shop"
+
         // Relaunch order
-        private const val INTERACTION_RELAUNCH_ORDER = "interaction_relaunch_order"
+        private const
+        val INTERACTION_RELAUNCH_ORDER = "interaction_relaunch_order"
         private const val SCREEN_RELAUNCH_ORDER = "screen_relaunch_order"
 
         // Slider Promotion

@@ -17033,6 +17033,30 @@
           }
         ]
       }
+    },
+    {
+      "technicalName": "interaction_open_prospectus_from_shop",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "engagement"
+          },
+          {
+            "key": "event_action",
+            "value": "feuilleter le prospectus"
+          },
+          {
+            "key": "event_label",
+            "value": "%page_prospectus_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
     }
   ],
   "ecom": [

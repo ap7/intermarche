@@ -6,10 +6,13 @@ import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.communities.BaseCommunityAttachmentActivity
+import com.intermarche.moninter.ui.communities.CommunitiesAction
 import com.intermarche.moninter.ui.communities.families.attachment.SubscriptionEvent
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -32,7 +35,7 @@ class CommunityBudgetActivity : BaseCommunityAttachmentActivity() {
         injector.appComponent().inject(this)
         findViewById<ComposeView>(R.id.generic_compose_view).setContent {
             MonInterTheme {
-                CommunityBudgetActivity(viewModel, listenerAction)
+                CommunityBudgetActivity(viewModel, listenerStatus, listenerAction)
             }
         }
         lifecycleScope.launchWhenStarted {
@@ -45,6 +48,11 @@ class CommunityBudgetActivity : BaseCommunityAttachmentActivity() {
         viewModel.activityNameId.observe(this) {
             setTitle(it)
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.getStatus()
     }
 
     override fun onBackPressed() {
@@ -66,6 +74,23 @@ class CommunityBudgetActivity : BaseCommunityAttachmentActivity() {
             is CommunityBudgetAction.SeeFile -> openFileFromUri(viewModel.getAttachment(it.pos))
             CommunityBudgetAction.SubscribeBudget -> viewModel.goToNextStep()
             CommunityBudgetAction.UploadFile -> addAttachment()
+        }
+    }
+
+    private val listenerStatus: (action: CommunitiesAction) -> Unit = {
+        when (it) {
+            is CommunitiesAction.Extend,
+            is CommunitiesAction.ExtendAttachment,
+            is CommunitiesAction.Update,
+            is CommunitiesAction.Subscribe -> viewModel.goToNextStep()
+            is CommunitiesAction.Products -> goTo(
+                ShopActivity.createIntent(
+                    this,
+                    PROMOTION_SHOP_ID,
+                    contextType = Type.ACCOUNT
+                )
+            )
+            CommunitiesAction.SeeConditions -> goTo(LoyaltyTosActivity.createIntent(this, true))
         }
     }
 

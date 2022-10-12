@@ -32,5 +32,11 @@ interface CommunityRepository {
         files: List<Pair<InputStream, String>>,
     ): Result<CommunityResponse>
 
+    suspend fun patchBudgetAdhesion(
+        userId: String,
+        body: CommunityRequest,
+        files: List<Pair<InputStream, String>>,
+    ): Result<CommunityResponse>
+
     suspend fun getCommunitiesStatus(userId: String): Result<CommunitiesStatusResponse>
 }

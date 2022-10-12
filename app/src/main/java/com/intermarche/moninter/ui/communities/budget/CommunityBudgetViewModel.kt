@@ -7,8 +7,14 @@ import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase
+import com.intermarche.moninter.domain.community.CommunityStatusResponse
+import com.intermarche.moninter.domain.community.CommunityType
+import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.ui.communities.BaseCommunityAttachmentViewModel
+import com.intermarche.moninter.ui.communities.CommunitiesUIState
+import com.intermarche.moninter.ui.communities.CommunitiesUIStateInfos
 import com.intermarche.moninter.ui.communities.families.attachment.SubscriptionEvent
+import com.intermarche.moninter.utils.DateFormatter
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -17,17 +23,21 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.threeten.bp.temporal.ChronoUnit
+import timber.log.Timber
 
 class CommunityBudgetViewModelFactory(
-    private val useCase: CommunityFamilyUseCase
+    private val useCase: CommunityFamilyUseCase,
+    private val now: Now
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return CommunityBudgetViewModel(useCase) as T
+        return CommunityBudgetViewModel(useCase, now) as T
     }
 }
 
 class CommunityBudgetViewModel(
     private val useCase: CommunityFamilyUseCase,
+    private val now: Now,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : BaseCommunityAttachmentViewModel() {
@@ -38,7 +48,50 @@ class CommunityBudgetViewModel(
     private val _budgetForm = MutableStateFlow(CommunityBudgetDetailsUiState())
     val budgetForm: StateFlow<CommunityBudgetDetailsUiState> = _budgetForm
 
+    private val _communityStatus = MutableStateFlow(
+        CommunitiesUIState(
+            CommunitiesUIStateInfos.BUDGET, CommunityType.LIMITED_BUDGET
+        )
+    )
+    val communityStatus: StateFlow<CommunitiesUIState> = _communityStatus
+
     val activityNameId = MutableLiveData(R.string.communities_budget_title)
+
+    private var statusResponse: CommunityStatusResponse? = null
+
+    fun getStatus() {
+        viewModelScope.launch(backgroundDispatcher) {
+            val response = useCase.getBudgetStatus()
+            if (response.isSuccess) {
+                response.getOrNull()?.let { safeResponse ->
+                    statusResponse = safeResponse
+                    _communityStatus.update {
+                        it.copy(
+                            status = safeResponse.status,
+                            refusalExplanation = safeResponse.reasonForRefusal,
+                            validationDate = safeResponse.validationDate?.let {
+                                DateFormatter.format(it)
+                            },
+                            expirationDate = safeResponse.expirationDate?.let {
+                                DateFormatter.format(it)
+                            },
+                            cancellationDate = safeResponse.cancellationDate?.let {
+                                DateFormatter.format(it)
+                            },
+                            remainingDays = safeResponse.expirationDate?.let {
+                                ChronoUnit.DAYS.between(now.localDate(), it).toInt()
+                            },
+                            expiresAfterToday = safeResponse.expirationDate?.let {
+                                it.isAfter(now.localDate())
+                            }
+                        )
+                    }
+                }
+            } else {
+                Timber.e("Error while fetchings status")
+            }
+        }
+    }
 
     fun updateConditions() {
         _budgetForm.update {
@@ -64,7 +117,11 @@ class CommunityBudgetViewModel(
                         val response = useCase.adhereToBudget(
                             listFiles.map {
                                 Pair(it.first, it.third)
-                            }
+                            },
+                            useCase.getApiStatusFromResponse(
+                                statusResponse?.status,
+                                statusResponse?.expirationDate
+                            )
                         )
                         _singleEvent.emit(
                             if (response.isSuccess) {

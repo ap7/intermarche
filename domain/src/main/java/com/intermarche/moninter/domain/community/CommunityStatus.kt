@@ -37,10 +37,8 @@ data class CommunityDetailChildrenResponse(
 enum class CommunityStatus {
     EN_COURS_DE_TRAITEMENT,
     VALIDE,
-    INVALIDE,
     REFUSE,
     CLOTURE,
-    EN_COURS_DE_PROLONGATION,
     ARRIVE_A_EXPIRATION,
     EXPIRE,
     DESINSCRIT,

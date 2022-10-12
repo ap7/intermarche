@@ -63,13 +63,13 @@ class CommunitiesActivity :
                 val intent = if (it.type == CommunityType.BIG_FAMILY) {
                     CommunityFamilyActivity.createIntent(
                         this,
-                        CommunityStatusType.UPDATE,
+                        viewModel.getApiTypeFromCommunityType(CommunityType.BIG_FAMILY),
                         viewModel.getFamilyChildren()
                     )
                 } else {
                     CommunityBabyActivity.createIntent(
                         this,
-                        CommunityStatusType.UPDATE,
+                        viewModel.getApiTypeFromCommunityType(CommunityType.BABY),
                         viewModel.getBabyInfos()
                     )
                 }
@@ -80,13 +80,13 @@ class CommunitiesActivity :
                 val intent = if (it.type == CommunityType.BIG_FAMILY) {
                     CommunityFamilyActivity.createIntent(
                         this,
-                        CommunityStatusType.EXTENSION,
+                        viewModel.getApiTypeFromCommunityType(CommunityType.BIG_FAMILY),
                         viewModel.getFamilyChildren()
                     )
                 } else {
                     CommunityBabyActivity.createIntent(
                         this,
-                        CommunityStatusType.EXTENSION
+                        viewModel.getApiTypeFromCommunityType(CommunityType.BABY)
                     )
                 }
                 goTo(intent)

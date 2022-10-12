@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.community.CommunityFamilyChild
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase
 import com.intermarche.moninter.domain.community.CommunityStatus
 import com.intermarche.moninter.domain.community.CommunityStatusResponse
+import com.intermarche.moninter.domain.community.CommunityStatusType
 import com.intermarche.moninter.domain.community.CommunityType
 import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.utils.DateFormatter.communityDateFormatter
@@ -111,6 +112,10 @@ class CommunitiesViewModel(
             CommunityFamilyChild(child.firstName, child.lastName ?: "", birthDate, dueDate)
         }
     }
+
+    fun getApiTypeFromCommunityType(type: CommunityType): CommunityStatusType {
+        return useCase.getApiTypeFromCommunityType(type, statusResponse)
+    }
 }
 
 data class CommunitiesUIState(
@@ -123,4 +128,5 @@ data class CommunitiesUIState(
     val refusalExplanation: String? = null,
     val remainingDays: Int? = null,
     val pregnancyOngoing: Boolean? = null,
+    val expiresAfterToday: Boolean? = null
 )

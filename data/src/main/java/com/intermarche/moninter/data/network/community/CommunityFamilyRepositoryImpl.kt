@@ -60,6 +60,22 @@ class CommunityFamilyRepositoryImpl(private val api: CommunityApi) : CommunityRe
         }
     }
 
+    override suspend fun patchBudgetAdhesion(
+        userId: String,
+        body: CommunityRequest,
+        files: List<Pair<InputStream, String>>
+    ): Result<CommunityResponse> {
+        return executeSafeApiResponse {
+            api.patchCommunityAdhesion(
+                userId,
+                body.toData(),
+                convertInputStreamToPart(files)
+            )
+        }.mapCatching {
+            it.toDomain()
+        }
+    }
+
     override suspend fun getCommunitiesStatus(userId: String): Result<CommunitiesStatusResponse> {
         return executeSafeApiResponse {
             api.getCommunitiesStatus(userId)

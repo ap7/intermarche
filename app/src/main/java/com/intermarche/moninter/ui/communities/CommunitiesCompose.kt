@@ -138,7 +138,6 @@ fun CommunityCard(
             }
             infos.status?.let {
                 when (it) {
-                    CommunityStatus.EN_COURS_DE_PROLONGATION,
                     CommunityStatus.EN_COURS_DE_TRAITEMENT -> {
                         CommunityProcessingContent()
                     }
@@ -157,7 +156,6 @@ fun CommunityCard(
                             listener,
                         )
                     }
-                    CommunityStatus.INVALIDE,
                     CommunityStatus.REFUSE -> {
                         if (infos.refusalExplanation != null) {
                             CommunityInvalidContent(infos, listener)
@@ -169,7 +167,7 @@ fun CommunityCard(
                         }
                     }
                     CommunityStatus.CLOTURE -> {
-                        CommunityClosedContent(
+                        CommunityInvalidContent(
                             infos,
                             listener,
                         )

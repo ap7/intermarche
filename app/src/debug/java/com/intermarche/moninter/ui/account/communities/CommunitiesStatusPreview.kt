@@ -9,9 +9,9 @@ import com.intermarche.moninter.ui.communities.CommunitiesUIStateInfos
 import com.intermarche.moninter.ui.communities.CommunityCard
 
 val previewData = CommunitiesUIState(
-    CommunitiesUIStateInfos.FAMILY,
-    CommunityType.BIG_FAMILY,
-    CommunityStatus.ARRIVE_A_EXPIRATION,
+    CommunitiesUIStateInfos.BUDGET,
+    CommunityType.LIMITED_BUDGET,
+    CommunityStatus.VALIDE,
     "18/07/2023",
     "18/07/1990",
     "18/07/2022",
@@ -22,42 +22,63 @@ val previewData = CommunitiesUIState(
 @Preview
 @Composable
 fun PreviewCommuBaby() {
-    CommunityCard(CommunitiesUIState(CommunitiesUIStateInfos.FAMILY, CommunityType.BIG_FAMILY)) {
+    CommunityCard(
+        CommunitiesUIState(
+            CommunitiesUIStateInfos.BUDGET,
+            CommunityType.LIMITED_BUDGET
+        )
+    ) {
     }
 }
 
 @Preview
 @Composable
 fun PreviewCommuBabyOnGoing() {
-    CommunityCard(previewData.copy(status = CommunityStatus.EN_COURS_DE_TRAITEMENT)) {}
+    CommunityCard(
+        previewData.copy(
+            status = CommunityStatus.EN_COURS_DE_TRAITEMENT,
+            expirationDate = null,
+            validationDate = null,
+        )
+    ) {}
+}
+
+@Preview
+@Composable
+fun PreviewCommuBabyOnGoingProlong() {
+    CommunityCard(
+        previewData.copy(
+            status = CommunityStatus.EN_COURS_DE_TRAITEMENT,
+        )
+    ) {}
 }
 
 @Preview
 @Composable
 fun PreviewCommuBabyValid() {
-    CommunityCard(previewData.copy(status = CommunityStatus.VALIDE)) {}
+    CommunityCard(
+        previewData.copy(
+            status = CommunityStatus.VALIDE
+        )
+    ) {}
 }
 
 @Preview
 @Composable
 fun PreviewCommuBabyExpireSoon() {
-    CommunityCard(previewData.copy(status = CommunityStatus.ARRIVE_A_EXPIRATION)) {}
+    CommunityCard(
+        previewData.copy(
+            status = CommunityStatus.ARRIVE_A_EXPIRATION
+        )
+    ) {}
 }
 
 @Preview
 @Composable
 fun PreviewCommuBabyExpired() {
-    CommunityCard(previewData.copy(status = CommunityStatus.EXPIRE)) {}
-}
-
-@Preview
-@Composable
-fun PreviewCommuBabyClosedRegular() {
     CommunityCard(
         previewData.copy(
-            cancellationDate = null,
-            status = CommunityStatus.CLOTURE,
-            refusalExplanation = null
+            status = CommunityStatus.EXPIRE
         )
     ) {}
 }
@@ -78,6 +99,7 @@ fun PreviewCommuBabyRefused() {
     CommunityCard(
         previewData.copy(
             status = CommunityStatus.REFUSE,
+            expirationDate = null,
             refusalExplanation = "pièce jointe illisible"
         )
     ) {}
@@ -85,11 +107,46 @@ fun PreviewCommuBabyRefused() {
 
 @Preview
 @Composable
-fun PreviewCommuBabyClosedRefusal() {
+fun PreviewCommuBabyRefusedProlong() {
+    CommunityCard(
+        previewData.copy(
+            status = CommunityStatus.REFUSE,
+            refusalExplanation = "pièce jointe illisible",
+        )
+    ) {}
+}
+
+@Preview
+@Composable
+fun PreviewCommuBabyClosedRefusalNoExpiration() {
     CommunityCard(
         previewData.copy(
             status = CommunityStatus.CLOTURE,
-            refusalExplanation = "pièce jointe illisible"
+            refusalExplanation = "pièce jointe illisible",
+            expirationDate = null
+        )
+    ) {}
+}
+@Preview
+@Composable
+fun PreviewCommuBabyClosedRefusalValid() {
+    CommunityCard(
+        previewData.copy(
+            status = CommunityStatus.CLOTURE,
+            refusalExplanation = "pièce jointe illisible",
+            expiresAfterToday = true
+        )
+    ) {}
+}
+
+@Preview
+@Composable
+fun PreviewCommuBabyClosedRefusalInvalid() {
+    CommunityCard(
+        previewData.copy(
+            status = CommunityStatus.CLOTURE,
+            refusalExplanation = "pièce jointe illisible",
+            expiresAfterToday = false
         )
     ) {}
 }

@@ -1460,9 +1460,10 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideCommunityBudgetViewModelFactory(
-        useCase: CommunityFamilyUseCase
+        useCase: CommunityFamilyUseCase,
+        now: Now
     ): CommunityBudgetViewModelFactory {
-        return CommunityBudgetViewModelFactory(useCase)
+        return CommunityBudgetViewModelFactory(useCase, now)
     }
 
     @Provides

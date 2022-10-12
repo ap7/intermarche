@@ -746,6 +746,8 @@
   <string name="community_status_processing">T_En cours de traitement</string>
   <string name="community_status_processing_title">T_Il nous reste à valider vos pièces justificatives</string>
   <string name="community_status_processing_desc">T_Vous recevrez dans les prochains jours un e-mail pour confirmer votre inscription</string>
+  <string name="community_status_processing_active">T_Vos avantages restent actifs toute la durée du traitement</string>
+  <string name="community_status_processing_active_validated">T_Validée le %1$s</string>
   <string name="community_status_validated">T_Validée</string>
   <string name="community_status_validated_date">T_Validée le %1$s - Expire le %2$s</string>
   <string name="community_status_validated_baby">T_Votre enfant est né ? Renseignez sa date de naissance et son nom !</string>
@@ -765,6 +767,7 @@
   <string name="community_status_refusal">T_Refusée</string>
   <string name="community_status_invalid">T_Invalide</string>
   <string name="community_status_refusal_reason">T_Votre demande a été refusée car</string>
+  <string name="community_status_refusal_extend_reason">T_Votre demande de prolongation a été refusée car</string>
   <string name="community_status_refusal_subscribe_text">T_Refaire une demande d\'inscription</string>
   <string name="community_status_refusal_attachment_text">T_Re-télécharger mes justificatifs</string>
   <string name="community_status_refusal_explanation_text">T_Pour plus d’informations, référez-vous à l’e-mail que vous avez reçu à ce sujet ou contactez le service clients</string>

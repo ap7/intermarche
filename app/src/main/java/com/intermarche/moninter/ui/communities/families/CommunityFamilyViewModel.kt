@@ -227,6 +227,7 @@ class CommunityFamilyViewModel(private val now: Now) : ViewModel() {
     fun getDataForAttachment(): List<CommunityFamilyChild> {
         return _communityFamily.value.children
             .filterIsInstance<CommunityFamilyChildren.CommunityFamilyChildrenUIState>()
+            .filter { it.canEdit }
             .map {
                 CommunityFamilyChild(
                     it.firstName,

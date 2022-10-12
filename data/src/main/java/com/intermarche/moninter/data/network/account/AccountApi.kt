@@ -6,7 +6,6 @@ import com.intermarche.moninter.data.network.account.management.UserAddressesJso
 import com.intermarche.moninter.data.network.account.newsletter.NewsletterOptionsJson
 import com.intermarche.moninter.data.network.account.restPasword.EmailRequestJson
 import com.intermarche.moninter.data.network.account.restPasword.NewPasswordRequestJson
-import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireAnsweredValueJson
 import com.intermarche.moninter.data.network.store.StoreJson
 import com.intermarche.moninter.domain.account.MeansOfPaymentResponse
 import io.reactivex.Completable
@@ -15,6 +14,7 @@ import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.Header
+import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Path
@@ -78,21 +78,15 @@ interface AccountApi {
     @GET("gestiondecompte/v1/accounts/{accountId}/wallets")
     fun getPELWalletUrl(@Path("accountId") accountId: String): Single<MeansOfPaymentResponse>
 
-    /* *****************************************************
-   * Questionnaire Preferences
-     * *****************************************************/
-    @GET("preferences")
-    fun getQuestionnairePreferencesAnswered(): Single<List<SmartConsoPreferencesQuestionnaireAnsweredValueJson>>
-
     @GET("gestiondecompte/v1/moncompte/activation")
     fun activationEmail(@Query("jeton") token: String): Completable
 
-    @GET("gestiondecompte/v1/moncompte/{accountId}/newsletters")
-    fun getNewsletterOptions(@Path("accountId") accountId: String): Single<NewsletterOptionsJson>
+    @GET("profile/v1/profiles/{userId}/newsletters")
+    fun getNewsletterOptions(@Path("userId") accountId: String): Single<NewsletterOptionsJson>
 
-    @POST("gestiondecompte/v1/moncompte/{accountId}/newsletters")
+    @PATCH("profile/v1/profiles/{userId}/newsletters")
     fun updateNewsletterOptions(
-        @Path("accountId") accountId: String,
+        @Path("userId") accountId: String,
         @Body options: NewsletterOptionsJson
     ): Completable
 

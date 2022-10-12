@@ -21,6 +21,7 @@ code_analysis:
   stage: quality
   extends:
     - .rules_quality
+    - .build_cache_pull
   script:
     - ./gradlew detekt ktlinCheck --continue
 

@@ -2,12 +2,6 @@ default:
   image: registry-red.mousquetaires.com/red/app-android-moninter-builder
   tags:
     - mobile
-  cache:
-    key: APP_AND_MONINTER_CACHE_KEY
-    paths:
-      - .android/
-      - .gradle/
-      - $CI_PROJECT_DIR/.pub-cache/
 
 variables:
   GRADLE_OPTS: '-Dorg.gradle.daemon=false -Dkotlin.incremental=false -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=2g -XX:+HeapDumpOnOutOfMemoryError -Dfile.encoding=UTF-8" -Dandroid.enableUnitTestBinaryResource=false'

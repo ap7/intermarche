@@ -4,6 +4,7 @@ build_pt_auto:
     - .rules_pt_auto
     - .rules_pt_nightly_build
     - .artifacts_assemble
+    - .build_cache_pull
   script:
     - ./gradlew assemblePtAuto -P build_number=$CI_PIPELINE_ID --info --stacktrace > assemble.log
 
@@ -20,6 +21,7 @@ build_pt_rc:
     - .rules_pt_rc
     - .rules_pt_nightly_build
     - .artifacts_assemble
+    - .build_cache_pull
   script:
     - ./gradlew compilePtReleaseSources assemblePtRc -P build_number=$CI_PIPELINE_ID --info --stacktrace > assemble.log
 

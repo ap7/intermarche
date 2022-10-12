@@ -16,12 +16,12 @@
 .rules_fr_auto:
   rules:
     - if: &condition_fr_auto
-        $CI_COMMIT_BRANCH == "develop" && ($PIPELINE_TYPE == "FR_AUTO" || $CI_PIPELINE_SOURCE == "push")
+            $CI_COMMIT_BRANCH == "develop" && ($PIPELINE_TYPE == "FR_AUTO" || $CI_PIPELINE_SOURCE == "push")
 
 .rules_fr_rc:
   rules:
     - if: &condition_fr_rc
-        $PIPELINE_TYPE == "FR_RC" || $CI_COMMIT_BRANCH =~ /^release.*/
+            $PIPELINE_TYPE == "FR_RC" || $CI_COMMIT_BRANCH =~ /^release.*/
 
 .rules_update_jira:
   rules:
@@ -34,22 +34,22 @@
 .rules_pt_auto:
   rules:
     - if: &condition_pt_auto
-        $PIPELINE_TYPE == "PT_AUTO"
+            $PIPELINE_TYPE == "PT_AUTO"
 
 .rules_pt_rc:
   rules:
     - if: &condition_pt_rc
-        $PIPELINE_TYPE == "PT_RC"
+            $PIPELINE_TYPE == "PT_RC"
 
 .rules_fr_nightly_build:
   rules:
     - if: &condition_fr_nightly_build
-        $PIPELINE_TYPE == "FR_NIGHTLY_BUILD"
+            $PIPELINE_TYPE == "FR_NIGHTLY_BUILD"
 
 .rules_pt_nightly_build:
   rules:
     - if: &condition_pt_nightly_build
-        $PIPELINE_TYPE == "PT_NIGHTLY_BUILD"
+            $PIPELINE_TYPE == "PT_NIGHTLY_BUILD"
 
 .rules_build_fr_auto:
   rules:
@@ -88,3 +88,17 @@
       - publish.log
       - app/build/outputs/*
     expire_in: 3 mos
+
+.build_cache_pull_push:
+  cache:
+    key: APP_AND_MONINTER_CACHE_KEY
+    paths:
+      - .gradle/
+    policy: pull-push
+
+.build_cache_pull:
+  cache:
+    key: APP_AND_MONINTER_CACHE_KEY
+    paths:
+      - .gradle/
+    policy: pull

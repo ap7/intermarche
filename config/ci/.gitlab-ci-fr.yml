@@ -3,6 +3,7 @@ build_fr_auto:
   extends:
     - .rules_build_fr_auto
     - .artifacts_assemble
+    - .build_cache_pull_push
   script:
     - ./gradlew assembleFrAuto -P build_number=$CI_PIPELINE_ID --info --stacktrace > assemble.log
 
@@ -18,6 +19,7 @@ build_fr_rc:
   extends:
     - .rules_build_fr_rc
     - .artifacts_assemble
+    - .build_cache_pull
   script:
     - echo $BUILD_NUMBER
     - ./gradlew compileFrReleaseSources assembleFrRc -P build_number=$BUILD_NUMBER --info --stacktrace > assemble.log
@@ -29,6 +31,7 @@ build_fr_release:
   extends:
     - .rules_fr_nightly_build
     - .artifacts_assemble
+    - .build_cache_pull
   script:
     - echo $BUILD_NUMBER
     - echo -n ${ANDROID_KEYSTORE} | base64 -d > app/itm.keystore
@@ -48,6 +51,7 @@ build_fr_ct:
   extends:
     - .rules_fr_ct
     - .artifacts_assemble
+    - .build_cache_pull
   script:
     - ./gradlew assembleFrRc -P build_number=$CI_PIPELINE_ID -P default_environment=PREPROD --info --stacktrace > assemble.log
 

@@ -139,7 +139,7 @@ fun CommunityCard(
             infos.status?.let {
                 when (it) {
                     CommunityStatus.EN_COURS_DE_TRAITEMENT -> {
-                        CommunityProcessingContent()
+                        CommunityProcessingContent(infos)
                     }
                     CommunityStatus.VALIDE -> {
                         CommunityValidatedContent(infos, listener)

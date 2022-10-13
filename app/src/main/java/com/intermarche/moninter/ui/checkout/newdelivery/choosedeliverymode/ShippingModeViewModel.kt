@@ -45,7 +45,7 @@ class ShippingModeViewModel(
             remainingAmount == null -> null
             remainingAmount > 0 -> stringRes(
                 R.string.delivery_card_shipping_offered_threshold,
-                PriceFormatter.format(price = remainingAmount)
+                PriceFormatter.format(price = remainingAmount, round = true)
             )
             remainingAmount <= 0 -> stringRes(R.string.delivery_card_shipping_offered)
             else -> null

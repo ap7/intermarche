@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.checkout.newdelivery.choosedeliverymode
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -25,9 +26,11 @@ import androidx.compose.ui.Alignment.Companion.CenterStart
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
@@ -91,6 +94,9 @@ fun DeliveryModeCard(viewModel: DeliveryModeViewModel, modifier: Modifier = Modi
     )
 }
 
+// Breakpoint at 360dp, minus Main column padding (16dp), minus Card inner padding (16dp)
+private const val DELIVERY_MODE_CART_INNER_WIDTH_BREAKPOINT = 360 - 2 * 16 - 2 * 16
+
 @Composable
 fun DeliveryModeCard(
     state: DeliveryModeUiState,
@@ -99,24 +105,32 @@ fun DeliveryModeCard(
     modifier: Modifier
 ) {
     with(state) {
-        Row(
+        BoxWithConstraints(
             modifier = modifier
                 .clip(shape = RoundedCornerShape(8.dp))
                 .background(color = ItmColors.white)
-                .padding(16.dp),
-            horizontalArrangement = spacedBy(12.dp)
+                .padding(16.dp)
         ) {
-            Icon(
-                painterResource(iconRes),
-                contentDescription = "",
-                modifier = Modifier.size(40.dp),
-                tint = ItmColors.grey900
-            )
-            Column {
-                Row {
-                    TextTitle2(labelRes = titleRes, modifier = Modifier.weight(1f))
-                    freeLabel?.let { TagPositive(labelResData = it) }
-                }
+            val iconSize = 40.dp
+            val iconRigntPadding = 12.dp
+            var columnLeftPadding: Dp = 0.dp
+            if (maxWidth >= DELIVERY_MODE_CART_INNER_WIDTH_BREAKPOINT.dp) {
+                Icon(
+                    painterResource(iconRes),
+                    contentDescription = "",
+                    modifier = Modifier.size(iconSize),
+                    tint = ItmColors.grey900
+                )
+                columnLeftPadding = iconSize + iconRigntPadding
+            }
+
+            Column(modifier = Modifier.padding(start = columnLeftPadding)) {
+                TagOnRightOrBelowLayout(
+                    minHorizontalSpacing = 8.dp,
+                    verticalSpacing = 4.dp,
+                    leftContent = { TextTitle2(labelRes = titleRes) },
+                    rightContent = freeLabel?.let { { TagPositive(labelResData = it) } }
+                )
                 Row(verticalAlignment = CenterVertically) {
                     TextContentSR(
                         labelString = storeName,
@@ -131,11 +145,11 @@ fun DeliveryModeCard(
                         )
                     }
                 }
-                Spacer(modifier.height(12.dp))
+                Spacer(Modifier.height(12.dp))
                 TextContentMB(labelResData = timeslotsCountLabel)
                 TextContentMR(labelResData = timeslotsStartLabel)
                 TextContentMR(labelResData = timeslotsEndLabel)
-                Spacer(modifier.height(16.dp))
+                Spacer(Modifier.height(16.dp))
                 Box(modifier = Modifier.fillMaxWidth()) {
                     Row(
                         horizontalArrangement = spacedBy(8.dp),
@@ -172,13 +186,67 @@ fun TagPositive(
 ) {
     Surface(
         shape = RoundedCornerShape(16.dp),
-        modifier = modifier.height(22.dp),
+        modifier = modifier,
         color = ItmColors.green500,
     ) {
         TextContentSB(
             labelResData = labelResData,
             color = ItmColors.white,
-            modifier = Modifier.wrapContentHeight().padding(horizontal = 16.dp),
+            overflow = TextOverflow.Ellipsis,
+            softWrap = true,
+            maxLines = 1,
+            modifier = Modifier
+                .wrapContentHeight()
+                .padding(horizontal = 12.dp, vertical = 4.dp),
         )
+    }
+}
+
+/*
+ * Row layout, with right item aligned Right, when space is enough,
+ * and Column, when horizontal space is missing.
+ */
+@Composable
+private fun TagOnRightOrBelowLayout(
+    modifier: Modifier = Modifier,
+    minHorizontalSpacing: Dp = 0.dp,
+    verticalSpacing: Dp = 0.dp,
+    leftContent: @Composable () -> Unit,
+    rightContent: (@Composable () -> Unit)?
+) {
+    if (rightContent == null)
+        leftContent()
+    else Layout(
+        modifier = modifier,
+        content = {
+            leftContent()
+            rightContent()
+        }
+    ) { measurables, constraints ->
+        val placeableLeft = measurables.first().measure(constraints)
+        val placeableRight = measurables.last().measure(constraints)
+
+        if (
+            (placeableLeft.width + placeableRight.width + minHorizontalSpacing.roundToPx())
+            < constraints.maxWidth
+        ) {
+            val containerHeight = kotlin.math.max(placeableLeft.height, placeableRight.height)
+            layout(constraints.maxWidth, containerHeight) {
+                placeableLeft.place(0, (containerHeight - placeableLeft.height) / 2)
+                placeableRight.place(
+                    x = constraints.maxWidth - placeableRight.width,
+                    y = (containerHeight - placeableRight.height) / 2
+                )
+            }
+        } else {
+            val containerHeight = (
+                placeableLeft.height + placeableRight.height +
+                    verticalSpacing.roundToPx()
+                )
+            layout(constraints.maxWidth, containerHeight) {
+                placeableLeft.place(0, 0)
+                placeableRight.place(0, placeableLeft.height + verticalSpacing.roundToPx())
+            }
+        }
     }
 }

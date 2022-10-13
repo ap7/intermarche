@@ -322,6 +322,29 @@
     <string name="delivery_bag_choice_dialog_description">Proteja o planeta, agora pode vir ao Drive com os seus próprios sacos. Nós tratamos de tudo!</string>
     <string name="delivery_bag_choice_dialog_remember_choice">Lembrar-se da minha escolha para este dispositivo</string>
 
+    <!-- New delivery -->
+    <string name="delivery_mode_screen_title">T_Retrait &amp; créneaux</string>
+    <string name="delivery_mode_title">T_Choisissez un mode de retrait\npour vos courses</string>
+    <string name="delivery_card_title_drive">T_Retrait Drive</string>
+    <string name="delivery_card_title_pickup">T_Drive piéton</string>
+    <string name="delivery_card_title_drive24">T_Consigne</string>
+    <string name="delivery_card_title_shipping">T_Livraison</string>
+    <string name="delivery_card_shipping_offered_threshold">T_Offerte dès %s d’achats</string>
+    <string name="delivery_card_shipping_offered">T_Offerte</string>
+    <string name="delivery_card_change_address_cta">T_Changer</string>
+    <plurals name="delivery_card_timeslots_availables">
+      <item quantity="one">T_%d créneau disponible</item>
+      <item quantity="other">T_%d créneaux disponibles</item>
+    </plurals>
+    <string name="delivery_card_cta">T_Choisir</string>
+    <string name="delivery_card_more_info_cta">T_Infos et tarifs</string>
+    <string name="delivery_card_timeslots_start">T_entre %1$s à %2$s</string>
+    <string name="delivery_card_timeslots_end">T_et %1$s à %2$s</string>
+    <string name="delivery_card_timeslots_date_today">T_aujourd\'hui</string>
+    <string name="delivery_card_timeslots_date_tomorrow">T_demain</string>
+    <string name="delivery_card_timeslots_date_formatter">T_EEEE d MMMM</string>
+    <string name="delivery_card_timeslots_time_formatter">T_HH\'h\'mm</string>
+
     <string name="error_service_unavailable">@string/error_ws</string>
     <string name="error_unexpected">Lamentamos, mas não nos foi possível apresentar a informação.</string>
     <string name="error_operation_failed">Lamentamos, mas não nos foi possível efetuar a operação</string>

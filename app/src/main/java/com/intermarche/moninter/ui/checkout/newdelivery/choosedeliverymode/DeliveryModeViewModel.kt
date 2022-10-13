@@ -68,14 +68,14 @@ open class DeliveryModeViewModel(
         val today = LocalDate.now().toEpochDay()
 
         return when (toEpochDay()) {
-            today -> getStringI18N(R.string.today)
-            today + 1 -> getStringI18N(R.string.tomorrow)
-            else -> format(DateTimeFormatter.ofPattern(getStringI18N(R.string.delivery_card_timeslots_dateformatter)))
+            today -> getStringI18N(R.string.delivery_card_timeslots_date_today)
+            today + 1 -> getStringI18N(R.string.delivery_card_timeslots_date_tomorrow)
+            else -> format(DateTimeFormatter.ofPattern(getStringI18N(R.string.delivery_card_timeslots_date_formatter)))
         }
     }
 
     private fun ZonedDateTime.formatTimeForTimeSlotCard(): String {
-        return format(DateTimeFormatter.ofPattern(getStringI18N(R.string.delivery_card_timeslots_timeformatter)))
+        return format(DateTimeFormatter.ofPattern(getStringI18N(R.string.delivery_card_timeslots_time_formatter)))
     }
 
     fun onClickSelect() {

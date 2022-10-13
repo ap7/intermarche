@@ -345,8 +345,10 @@
     <string name="delivery_card_more_info_cta">Infos et tarifs</string>
     <string name="delivery_card_timeslots_start">entre %1$s à %2$s</string>
     <string name="delivery_card_timeslots_end">et %1$s à %2$s</string>
-    <string name="delivery_card_timeslots_dateformatter">EEEE d MMMM</string>
-    <string name="delivery_card_timeslots_timeformatter">HH\'h\'mm</string>
+    <string name="delivery_card_timeslots_date_today">aujourd\'hui</string>
+    <string name="delivery_card_timeslots_date_tomorrow">demain</string>
+    <string name="delivery_card_timeslots_date_formatter">EEEE d MMMM</string>
+    <string name="delivery_card_timeslots_time_formatter">HH\'h\'mm</string>
 
     <string name="error_service_unavailable">@string/error_ws</string>
     <string name="error_unexpected">Nous sommes désolés, nous n\'avons pas pu afficher l\'information.</string>

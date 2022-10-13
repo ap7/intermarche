@@ -29,9 +29,10 @@ import io.reactivex.rxkotlin.plusAssign
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
+@Suppress("UNCHECKED_CAST")
 class ProductUniversesViewModelFactory(
     private val getUniverses: GetUniversesUseCase,
-    private val getDynamicUiUseCase: GetDynamicUiUseCase,
+    private val getDynamicUiUseCase: GetDynamicUiUseCase
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return ProductUniversesViewModel(
@@ -43,7 +44,7 @@ class ProductUniversesViewModelFactory(
 
 class ProductUniversesViewModel(
     private val getUniverses: GetUniversesUseCase,
-    private val getDynamicUiUseCase: GetDynamicUiUseCase,
+    private val getDynamicUiUseCase: GetDynamicUiUseCase
 ) : ViewModel(), DefaultLifecycleObserver {
     companion object {
         const val NUMBER_OF_UNMISSABLE = 4
@@ -106,6 +107,7 @@ class ProductUniversesViewModel(
             })
     }
 
+    @Suppress("LongMethod")
     private fun setupUniverse(successResult: SuccessResult): Disposable {
         return Observable.just(successResult)
             .map { (shop, categories, failedToRefresh) ->

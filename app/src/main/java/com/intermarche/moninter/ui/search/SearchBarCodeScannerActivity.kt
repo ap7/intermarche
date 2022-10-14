@@ -19,6 +19,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.CornerStatus
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModel
@@ -190,10 +191,18 @@ class SearchBarCodeScannerActivity :
                     } else {
                         displayFragmentError()
                     }
+                    CrashlyticsExceptionReporter.reportNotFatalException(
+                        ScanFailedException(throwable),
+                        "${this::class.simpleName} onNext Scan"
+                    )
                 }
             }
         }, {
             displayFragmentError()
+            CrashlyticsExceptionReporter.reportNotFatalException(
+                ScanFailedException(it),
+                "${this::class.simpleName} onError Scan"
+            )
         })
     }
 
@@ -286,3 +295,5 @@ class SearchBarCodeScannerActivity :
         }
     }
 }
+
+class ScanFailedException(val throwable: Throwable) : Exception(throwable)

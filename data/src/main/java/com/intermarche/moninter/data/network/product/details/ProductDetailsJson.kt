@@ -69,13 +69,16 @@ data class ProductDetailsJson(
 @Keep
 data class RetailerBrandJson(@SerializedName("shopId") val shopId: String? = null)
 
+@Keep
 data class RepairIndexJson(@SerializedName("value") val value: Double?)
 
+@Keep
 data class AlternativeProductJson(
     @SerializedName("origin") val provider: String?,
     @SerializedName("product") val productJson: ProductJson
 )
 
+@Keep
 data class ProductNutritionFactsJson(
     @SerializedName("valEnergieKcal") val energyKCal: Double?,
     @SerializedName("valEnergieKj") val energyKJ: Double?,
@@ -89,6 +92,7 @@ data class ProductNutritionFactsJson(
     @SerializedName("matiereGrasse") val fat: String?
 )
 
+@Keep
 data class ProductCategoriesJson(
     @SerializedName("global") val global: ProductGlobalJson?,
     @SerializedName("renseignementsPratiques") val usefulInfo: ProductUsefulInfoJson?,
@@ -98,11 +102,12 @@ data class ProductCategoriesJson(
     @SerializedName("origine") val origin: Map<String, String?>? = null
 )
 
+@Keep
 data class ProductUsefulInfoJson(
     @SerializedName("emballage") val packaging: String?,
     @SerializedName("infoAvantages") val advantages: String?
 )
-
+@Keep
 data class ProductIngredientsJson(
     @SerializedName("fabricant") val producer: String?,
     @SerializedName("infoPratiques") val notice: String?,
@@ -111,6 +116,7 @@ data class ProductIngredientsJson(
     @SerializedName("infoIngredients") val ingredients: String?
 )
 
+@Keep
 data class ProductGlobalJson(
     @SerializedName("ecoparticipationDeee") val ecoparticipationDeee: Double?,
     @SerializedName("imageMarque") val imageMarque: String?,
@@ -119,6 +125,7 @@ data class ProductGlobalJson(
     @SerializedName("poidsUnite") val weightUnit: Int? = null
 )
 
+@Keep
 data class ProductDetailsExtensionJson(
     @SerializedName("informations") val informations: ProductInformationsJson?,
     @SerializedName("nutrition") val nutrition: ProductNutritionJson?,
@@ -126,16 +133,19 @@ data class ProductDetailsExtensionJson(
     @SerializedName("features") val features: ProductFeaturesJson?
 )
 
+@Keep
 data class ProductInformationsJson(
     @SerializedName("label") val label: String,
     @SerializedName("picto") val pictoUrl: String?,
     @SerializedName("section") val sections: List<ProductInfoSectionsJson>? = emptyList()
 )
 
+@Keep
 data class ProductFeaturesJson(
     @SerializedName("section") val sections: List<ProductInfoSectionsJson>?
 )
 
+@Keep
 data class ProductInfoSectionsJson(
     @SerializedName("id") val id: String,
     @SerializedName("type") val type: String,
@@ -143,34 +153,40 @@ data class ProductInfoSectionsJson(
     @SerializedName("value") val value: String
 )
 
+@Keep
 data class ProductNutritionJson(
     @SerializedName("label") val label: String,
     @SerializedName("picto") val pictoUrl: String?,
     @SerializedName("section") val sections: List<ProductNutritionSectionsJson>?
 )
 
+@Keep
 data class ProductNutriscoreJson(
     @SerializedName("id") val id: String,
     @SerializedName("label") val label: String,
     @SerializedName("detail") val details: ProductNutriscoreDetailsJson?
 )
 
+@Keep
 data class ProductNutriscoreDetailsJson(
     @SerializedName("referenceUnit") val referenceUnit: String,
     @SerializedName("percentage") val percentage: Int,
     @SerializedName("label") val label: String
 )
 
+@Keep
 data class ProductNutritionSectionsJson(
     @SerializedName("type") val type: String,
     @SerializedName("label") val label: String,
     @SerializedName("groups") val groups: List<ProductNutritionGroupsJson>?
 )
 
+@Keep
 data class ProductNutritionGroupsJson(
     @SerializedName("value") val groupValues: List<ProductNutritionSectionsValuesJson>
 )
 
+@Keep
 data class ProductNutritionSectionsValuesJson(
     @SerializedName("label") val label: String,
     @SerializedName("value") val value: String?,
@@ -178,6 +194,7 @@ data class ProductNutritionSectionsValuesJson(
 )
 
 @Parcelize
+@Keep
 data class ProductScoreInnitJson(
     @SerializedName("fit") val fit: Float?,
     @SerializedName("rating") val scoreInnitRatingJson: ScoreInnitRatingJson?,
@@ -189,9 +206,11 @@ data class ProductScoreInnitJson(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class ProductInnitQualificationJson(val key: String?) : Parcelable
 
 @Parcelize
+@Keep
 data class ProductInnitKeyValueJson(
     @SerializedName("key") val key: String?,
     @SerializedName("display") val label: String?,
@@ -200,6 +219,7 @@ data class ProductInnitKeyValueJson(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class ProductInnitLabelsJson(
     @SerializedName("desirable") val desirables: List<ProductInnitKeyValueJson>?,
     @SerializedName("undesirable") val undesirable: List<ProductInnitKeyValueJson>?,
@@ -208,9 +228,11 @@ data class ProductInnitLabelsJson(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class AdditiveLevelJson(@SerializedName("key") val key: String?) : Parcelable
 
 @Parcelize
+@Keep
 data class AdditiveNameJson(
     @SerializedName("key") val key: String?,
     @SerializedName("display") val label: String?,
@@ -218,12 +240,14 @@ data class AdditiveNameJson(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class AdditiveJson(
     @SerializedName("name") val nameJson: AdditiveNameJson?,
     @SerializedName("level") val levelJson: AdditiveLevelJson?
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class ScoreInnitRatingJson(
     @SerializedName("key") val key: String?,
     @SerializedName("display") val display: String?

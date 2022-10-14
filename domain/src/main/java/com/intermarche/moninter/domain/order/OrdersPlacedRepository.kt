@@ -41,11 +41,11 @@ interface PagedOrderPlacedRepository {
         orderStatus: List<String>?
     ): Single<OrderPlacedPageResult>
 
-    fun getOrderInfos(
+    suspend fun getOrderInfos(
         customerID: String,
         subOrderId: String,
         days: String
-    ): Single<OrderPlacedV2Created>
+    ): Result<OrderPlacedV2Created>
 
     suspend fun cancelMkpOrder(
         customerId: String,
@@ -58,4 +58,9 @@ interface PagedOrderPlacedRepository {
         subOrderId: String,
         invoiceId: String
     ): Result<InputStream>
+
+    suspend fun confirmOrderReception(
+        customerId: String,
+        subOrderId: String
+    ): Result<Unit>
 }

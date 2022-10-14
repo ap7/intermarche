@@ -4,7 +4,6 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import androidx.activity.result.contract.ActivityResultContract
-import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.ui.order.mkp.MkpOrderDetailResult.OrderCanceled
 import com.intermarche.moninter.ui.order.mkp.MkpOrderDetailResult.SynchroniseCart
 
@@ -14,9 +13,9 @@ sealed class MkpOrderDetailResult {
 }
 
 class MkpOrderDetailActivityResultContract :
-    ActivityResultContract<OrderPlacedV2Created, MkpOrderDetailResult?>() {
-    override fun createIntent(context: Context, input: OrderPlacedV2Created): Intent =
-        MKPOrderDetailActivity.createIntent(context, input)
+    ActivityResultContract<String, MkpOrderDetailResult?>() {
+    override fun createIntent(context: Context, orderId: String): Intent =
+        MKPOrderDetailActivity.createIntent(context, orderId)
 
     override fun parseResult(resultCode: Int, intent: Intent?): MkpOrderDetailResult? =
         intent?.takeIf {

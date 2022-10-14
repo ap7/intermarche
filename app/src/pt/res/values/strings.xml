@@ -819,6 +819,7 @@
     <string name="order_details_cancellation_dialog_msg">Tem a certeza de que pretende cancelar esta encomenda\u00a0?</string>
     <string name="order_details_cancel_button">T_Annuler la commande</string>
     <string name="order_details_mkp_cancel_button">T_Annuler la commande</string>
+    <string name="order_details_mkp_confirm_order_button">T_Confirmer reception</string>
     <string name="order_details_cancellation_failed">Não foi possível cancelar a sua encomenda</string>
     <string name="order_details_invoice_open_pdf_failed">T_Impossible d\'ouvrir le fichier. Pour visualiser votre facture, installez une application de lecture PDF.</string>
     <string name="order_details_non_cancelable_msg">Já estamos a preparar a sua encomenda. Já não a pode cancelar.</string>

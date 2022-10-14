@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.order
 
+import com.intermarche.moninter.data.network.executeSafeApiCall
 import com.intermarche.moninter.data.network.executeSafeApiResponse
 import com.intermarche.moninter.data.network.order.entity.CancelMkpItemRequest
 import com.intermarche.moninter.data.network.order.entity.CancelMkpOrderRequest
@@ -36,12 +37,14 @@ class PagedOrderPlacedRepositoryImpl(
         }
     }
 
-    override fun getOrderInfos(
+    override suspend fun getOrderInfos(
         customerID: String,
         subOrderId: String,
         days: String
-    ): Single<OrderPlacedV2Created> {
-        return ordersPlacedApi.fetchMkpOrderDetailsOrderPage(customerID, subOrderId).map {
+    ): Result<OrderPlacedV2Created> {
+        return executeSafeApiCall {
+            ordersPlacedApi.fetchMkpOrderDetailsOrderPage(customerID, subOrderId)
+        }.mapCatching {
             it.toDomain(days) as OrderPlacedV2Created
         }
     }
@@ -79,4 +82,13 @@ class PagedOrderPlacedRepositoryImpl(
         }.mapCatching {
             it.byteStream()
         }
+
+    override suspend fun confirmOrderReception(
+        customerId: String,
+        subOrderId: String
+    ): Result<Unit> {
+        return executeSafeApiCall {
+            ordersPlacedApi.confirmOrderReception(customerId, subOrderId)
+        }
+    }
 }

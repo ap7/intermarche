@@ -126,7 +126,7 @@ fun OrderPlacedV2Created.Item.toCartProduct(seller: Seller): Product {
 val OrderPlacedV2Created.Item.decorateLabel: CharSequence
     get() = decorateLabel(label, brandName)
 
-fun OrderPlacedV2Created.toOriginalStringFr(): Int = when (this.status) {
+fun OrderPlacedV2Created.toOriginalStringRes(): Int = when (this.status) {
     PENDING, PENDING_DEBIT, PENDING_DEBIT_PAYMENT, CREATION_IN_PROGRESS -> R.string.status_command_pending
     VALIDATED -> R.string.status_command_validated
     PREPARATION_IN_PROGRESS -> R.string.status_command_preparation_in_progress

@@ -13,7 +13,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.data.OrderHistoryAnalyticsKeys.MoreMenuAction
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.databinding.OrderMkpDetailsItemBinding
-import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.domain.product.Seller
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
@@ -39,10 +38,10 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
         const val EXTRA_SYNC_CART_RESULT = "EXTRA_SYNC_CART_RESULT"
         const val EXTRA_ORDER_CANCELED_RESULT = "EXTRA_ORDER_CANCELED_RESULT"
         const val EXTRA_KEY_MKP = "EXTRA_ORDER"
-        fun createIntent(source: Context, order: OrderPlacedV2Created): Intent {
+        fun createIntent(source: Context, orderId: String): Intent {
             return Intent(source, MKPOrderDetailActivity::class.java)
                 .apply {
-                    putExtra(EXTRA_KEY_MKP, order)
+                    putExtra(EXTRA_KEY_MKP, orderId)
                 }
         }
     }
@@ -51,7 +50,7 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
     lateinit var mkpDetailOrderViewModelFactoryBuilder: MKPOrderDetailViewModelFactoryBuilder
     val viewModel by viewModels<MKPOrderDetailViewModel> {
         mkpDetailOrderViewModelFactoryBuilder.build(
-            intent.getParcelableExtra(EXTRA_KEY_MKP)!!,
+            intent.getStringExtra(EXTRA_KEY_MKP)!!,
         )
     }
     val binding by bind<OrderMkpDetailsItemBinding>(R.id.mkp_view_order_details)
@@ -67,9 +66,13 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
         }
 
         toolbar?.setNavigationOnClickListener { finish() }
-        setTitleInToolbar(getString(R.string.mk_order_details_activity_title, viewModel.order.id))
+        setTitleInToolbar(getString(R.string.mk_order_details_activity_title, viewModel.orderId))
         binding.viewModel = viewModel
         binding.lifecycleOwner = this
+        handleActions()
+    }
+
+    private fun handleActions() {
         viewModel.onEvent.observe(this) { event ->
             when (event) {
                 TypeEventMKPOrderDetail.FetchDetailsEnded -> invalidateOptionsMenu()
@@ -108,6 +111,16 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
                 is TypeEventMKPOrderDetail.NavigateToSellerInfo -> {
                     goTo(MkpSellerInfoActivity.createIntent(this, event.seller))
                 }
+                is TypeEventMKPOrderDetail.ConfirmOrderReceptionError -> {
+                    displaySnackbar(
+                        messageRes = R.string.error_ws,
+                        actionLabelRes = R.string.retry,
+                        duration = Snackbar.LENGTH_LONG,
+                        snackbarType = SnackbarType.ERROR
+                    ) {
+                        viewModel.confirmOrderReception()
+                    }
+                }
             }
         }
     }
@@ -117,7 +130,9 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
         val trackingMenuItem = menu.findItem(R.id.mkp_order_detail_menu_tracking_package)
         trackingMenuItem.isVisible = viewModel.urlTrackingForParcel.get().isNotBlank()
         val invoiceDownloadItem = menu.findItem(R.id.mkp_order_detail_menu_download_invoices)
-        invoiceDownloadItem.isVisible = viewModel.order.invoices.isNotEmpty()
+        invoiceDownloadItem.isVisible = viewModel.order?.invoices?.isNotEmpty() ?: false
+        val vendorPageItem = menu.findItem(R.id.mkp_order_detail_menu_vendor_page)
+        vendorPageItem.isVisible = viewModel.order?.seller?.id?.isNotBlank() ?: false
         return super.onCreateOptionsMenu(menu)
     }
 
@@ -137,12 +152,14 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
 
             R.id.mkp_order_detail_menu_vendor_page -> {
                 tagManager.tagOrderHistoryMoreMenuActionClicked(MoreMenuAction.VendorPage)
-                goTo(
-                    MkpSellerInfoActivity.createIntent(
-                        this,
-                        Seller(viewModel.order.seller.id, viewModel.order.seller.name)
+                viewModel.order?.let {
+                    goTo(
+                        MkpSellerInfoActivity.createIntent(
+                            this,
+                            Seller(it.seller.id, it.seller.name)
+                        )
                     )
-                )
+                }
                 true
             }
 

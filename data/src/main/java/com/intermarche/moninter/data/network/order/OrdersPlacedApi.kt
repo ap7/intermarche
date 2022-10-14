@@ -46,10 +46,10 @@ interface OrdersPlacedApi {
     ): Single<OrderPlacedPageResponseJson>
 
     @GET("commandes/v1/customers/{customerId}/sub_orders/{subOrderId}")
-    fun fetchMkpOrderDetailsOrderPage(
+    suspend fun fetchMkpOrderDetailsOrderPage(
         @Path("customerId") accountId: String,
         @Path("subOrderId") subOrderId: String
-    ): Single<OrderPlacedV2Json>
+    ): OrderPlacedV2Json
 
     @PUT("commandes/v1/customers/{customerId}/sub_orders/{subOrderId}/cancel")
     suspend fun cancelMkpOrder(
@@ -80,4 +80,10 @@ interface OrdersPlacedApi {
     suspend fun downloadItmInvoice(
         @Url invoiceUrl: String
     ): Response<ResponseBody>
+
+    @PUT("commandes/v1/customers/{customerId}/sub_orders/{subOrderId}/receive")
+    suspend fun confirmOrderReception(
+        @Path("customerId") accountId: String,
+        @Path("subOrderId") orderId: String
+    )
 }

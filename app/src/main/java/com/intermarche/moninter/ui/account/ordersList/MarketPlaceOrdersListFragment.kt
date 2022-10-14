@@ -66,7 +66,7 @@ class MarketPlaceOrdersListFragment : BaseFragment() {
         viewModel.userActions.observe(viewLifecycleOwner) {
             when (it) {
                 is ShowMkpOrderDetails -> mkpOrderDetailActivityResultLauncher.launch(
-                    it.orderPlacedV2Created
+                    it.orderPlacedV2Created.id
                 )
                 is GoToPromo -> {
                     tagManager.tagGoToPromosFromEmptyOrderHistory()

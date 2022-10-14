@@ -67,13 +67,6 @@ class OrderPlacedPageUseCaseTest {
         ).willReturn(
             Single.just(orderPlacedPageResultFixture)
         )
-        given(
-            pagedOrderPlacedRepository.getOrderInfos(
-                customerID = ACCOUNT_ID,
-                subOrderId = SUBORDER_ID,
-                days = DAYS
-            )
-        ).willReturn(Single.just(orderPlacedV2CreatedFixture))
     }
 
     @After
@@ -137,44 +130,74 @@ class OrderPlacedPageUseCaseTest {
 
     @Test
     fun testGetOrderMkpDetailsWhenLoggedOutShouldReturnNoAccountFound() {
-        given(userProfile.getAuthProfile()?.accountId).willReturn(null)
+        runTest {
+            given(
+                pagedOrderPlacedRepository.getOrderInfos(
+                    customerID = ACCOUNT_ID,
+                    subOrderId = SUBORDER_ID,
+                    days = DAYS
+                )
+            ).willReturn(Result.success(orderPlacedV2CreatedFixture))
+            given(userProfile.getAuthProfile()?.accountId).willReturn(null)
 
-        val testObserver = useCase.getOrderMkpDetails(SUBORDER_ID, DAYS).test()
-        verifyNoInteractions(pagedOrderPlacedRepository)
-        verify(userProfile).getAuthProfile()
-        testObserver.assertSubscribed().assertError(NoAccountFound::class.java)
+            val result = useCase.getOrderMkpDetails(SUBORDER_ID, DAYS)
+            verifyNoInteractions(pagedOrderPlacedRepository)
+            verify(userProfile).getAuthProfile()
+            Truth.assertThat(result.isFailure).isTrue()
+            Truth.assertThat(result.exceptionOrNull())
+                .isInstanceOf(NoAccountFound::class.java)
+        }
     }
 
     @Test
     fun testGetOrderMkpDetailsWhenRepositoryErrorShouldReturnError() {
-        given(pagedOrderPlacedRepository.getOrderInfos(any(), any(), any())).willReturn(
-            Single.error(IllegalStateException())
-        )
+        runTest {
+            given(
+                pagedOrderPlacedRepository.getOrderInfos(
+                    customerID = ACCOUNT_ID,
+                    subOrderId = SUBORDER_ID,
+                    days = DAYS
+                )
+            ).willReturn(Result.success(orderPlacedV2CreatedFixture))
+            given(pagedOrderPlacedRepository.getOrderInfos(any(), any(), any())).willReturn(
+                Result.failure(IllegalStateException())
+            )
 
-        val testObserver = useCase.getOrderMkpDetails(SUBORDER_ID, DAYS).test()
-        verify(pagedOrderPlacedRepository).getOrderInfos(
-            customerID = ACCOUNT_ID,
-            subOrderId = SUBORDER_ID,
-            days = DAYS
-        )
+            val result = useCase.getOrderMkpDetails(SUBORDER_ID, DAYS)
+            verify(pagedOrderPlacedRepository).getOrderInfos(
+                customerID = ACCOUNT_ID,
+                subOrderId = SUBORDER_ID,
+                days = DAYS
+            )
 
-        verify(userProfile).getAuthProfile()
-        testObserver.assertSubscribed().assertError(IllegalStateException::class.java)
+            verify(userProfile).getAuthProfile()
+            Truth.assertThat(result.isFailure).isTrue()
+            Truth.assertThat(result.exceptionOrNull())
+                .isInstanceOf(IllegalStateException::class.java)
+        }
     }
 
     @Test
     fun testGetOrderMkpDetailsWhenRepositorySuccessShouldReturnData() {
+        runTest {
+            given(
+                pagedOrderPlacedRepository.getOrderInfos(
+                    customerID = ACCOUNT_ID,
+                    subOrderId = SUBORDER_ID,
+                    days = DAYS
+                )
+            ).willReturn(Result.success(orderPlacedV2CreatedFixture))
+            val result = useCase.getOrderMkpDetails(SUBORDER_ID, DAYS)
+            verify(pagedOrderPlacedRepository).getOrderInfos(
+                customerID = ACCOUNT_ID,
+                subOrderId = SUBORDER_ID,
+                days = DAYS
+            )
 
-        val testObserver = useCase.getOrderMkpDetails(SUBORDER_ID, DAYS).test()
-        verify(pagedOrderPlacedRepository).getOrderInfos(
-            customerID = ACCOUNT_ID,
-            subOrderId = SUBORDER_ID,
-            days = DAYS
-        )
-
-        verify(userProfile).getAuthProfile()
-        testObserver.assertSubscribed().assertNoErrors().assertComplete()
-            .assertValue(orderPlacedV2CreatedFixture)
+            verify(userProfile).getAuthProfile()
+            Truth.assertThat(result.isSuccess).isTrue()
+            Truth.assertThat(result.getOrNull()).isEqualTo(orderPlacedV2CreatedFixture)
+        }
     }
 
     @Test

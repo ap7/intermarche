@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools">
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:bind="http://schemas.android.com/tools">
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:background="@color/white"
@@ -10,6 +11,7 @@
         android:layout_width="match_parent">
 
         <androidx.core.widget.NestedScrollView
+            visible="@{viewModel.emptyStateViewHolder==null &amp;&amp; !viewModel.isLoading}"
             android:layout_height="wrap_content"
             android:layout_width="match_parent"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
@@ -20,7 +22,7 @@
 
                 <Button
                     style="@style/AppTheme.Button"
-                    visible="@{!viewModel.canCancelOrder}"
+                    visible="@{!viewModel.canCancelOrder &amp;&amp; !viewModel.canConfirmOrderReception}"
                     android:id="@+id/order_details_relaunch_order"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/value_16dp"
@@ -45,6 +47,22 @@
                     android:layout_marginTop="@dimen/value_16dp"
                     android:layout_width="0dp"
                     android:text="@string/order_details_mkp_cancel_button"
+                    app:layout_constraintEnd_toEndOf="@id/guideline_right"
+                    app:layout_constraintStart_toStartOf="@id/guideline_left"
+                    app:layout_constraintTop_toBottomOf="@id/order_details_relaunch_order"
+                    tools:visibility="visible" />
+
+                <com.intermarche.moninter.ui.widget.LoadingButton
+                    loading="@{viewModel.isConfirmOrderInProgress}"
+                    visible="@{viewModel.canConfirmOrderReception}"
+                    android:onClick="@{()->viewModel.confirmOrderReception()}"
+                    android:id="@+id/order_details_confirm_order_button"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/value_16dp"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_marginTop="@dimen/value_16dp"
+                    android:layout_width="0dp"
+                    android:text="@string/order_details_mkp_confirm_order_button"
                     app:layout_constraintEnd_toEndOf="@id/guideline_right"
                     app:layout_constraintStart_toStartOf="@id/guideline_left"
                     app:layout_constraintTop_toBottomOf="@id/order_details_relaunch_order"
@@ -218,7 +236,8 @@
 
                 <TextView
                     style="@style/AppTheme.TextAppearance"
-                    getCartDetails="@{viewModel.order}"
+                    mkpOrderItemCount="@{viewModel.itemsCount}"
+                    mkpOrderPrice="@{viewModel.price}"
                     android:id="@+id/order_detail_cart_recap"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="@dimen/value_16dp"
@@ -230,7 +249,7 @@
 
                 <TextView
                     style="@style/AppTheme.TextAppearance"
-                    getDeliveryFees="@{viewModel.order}"
+                    getDeliveryFees="@{viewModel.deliveryFees}"
                     visible="@{viewModel.shouldShowDeliveryFees}"
                     android:id="@+id/order_detail_cart_delivery_fee"
                     android:layout_height="wrap_content"
@@ -271,14 +290,14 @@
                     android:layout_height="wrap_content"
                     android:layout_width="wrap_content"
                     app:barrierDirection="bottom"
-                    app:constraint_referenced_ids="order_details_cancel_button,order_details_relaunch_order, order_detail_contact_seller" />
+                    app:constraint_referenced_ids="order_details_cancel_button,order_details_relaunch_order,order_details_confirm_order_button,order_detail_contact_seller" />
 
                 <androidx.constraintlayout.widget.Barrier
                     android:id="@+id/primary_actions_bottom_barrier"
                     android:layout_height="wrap_content"
                     android:layout_width="wrap_content"
                     app:barrierDirection="bottom"
-                    app:constraint_referenced_ids="order_details_cancel_button,order_details_relaunch_order" />
+                    app:constraint_referenced_ids="order_details_cancel_button,order_details_relaunch_order,order_details_confirm_order_button" />
 
                 <androidx.constraintlayout.widget.Group
                     android:id="@+id/order_details_non_cancellable_group"
@@ -323,13 +342,15 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.core.widget.NestedScrollView>
 
+        <include
+            layout="@layout/commons_empty_state"
+            bind:model="@{viewModel.emptyStateViewHolder}" />
+
         <FrameLayout
-            android:id="@+id/invoice_loading_view"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            visible="@{viewModel.isLoadingInvoiceInProgress}"
+            visible="@{viewModel.isLoading}"
             android:visibility="gone"
-            android:background="@color/shade_black_55"
             tools:visibility="visible">
 
             <ProgressBar

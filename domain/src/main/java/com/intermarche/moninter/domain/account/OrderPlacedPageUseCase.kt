@@ -11,7 +11,7 @@ import io.reactivex.Single
 import java.io.InputStream
 
 class OrderPlacedPageUseCase(
-    private val pagedOrderPlacedRepository: PagedOrderPlacedRepository,
+    private val mkpOrdersRepository: PagedOrderPlacedRepository,
     private val userProfile: UserProfile
 ) {
 
@@ -22,24 +22,29 @@ class OrderPlacedPageUseCase(
         orderStatus: List<String>? = null
     ): Single<OrderPlacedPageResult> {
         return userProfile.getAuthProfile()?.accountId?.let {
-            pagedOrderPlacedRepository.getNextPage(it, page, size, catalogType, orderStatus)
+            mkpOrdersRepository.getNextPage(it, page, size, catalogType, orderStatus)
         } ?: Single.error(NoAccountFound())
     }
 
-    fun getOrderMkpDetails(subOrderId: String, days: String): Single<OrderPlacedV2Created> {
+    suspend fun getOrderMkpDetails(subOrderId: String, days: String): Result<OrderPlacedV2Created> {
         return userProfile.getAuthProfile()?.accountId?.let {
-            pagedOrderPlacedRepository.getOrderInfos(it, subOrderId, days)
-        } ?: Single.error(NoAccountFound())
+            mkpOrdersRepository.getOrderInfos(it, subOrderId, days)
+        } ?: Result.failure(NoAccountFound())
     }
 
     suspend fun cancelMkpOrder(order: OrderPlacedV2Created): Result<Unit> {
         return userProfile.getAuthProfile()?.accountId?.let {
-            pagedOrderPlacedRepository.cancelMkpOrder(it, order.id, order.items)
+            mkpOrdersRepository.cancelMkpOrder(it, order.id, order.items)
         } ?: Result.failure(NoAccountFound())
     }
 
     suspend fun downloadInvoice(orderId: String, invoiceId: String): Result<InputStream> =
         userProfile.getAuthProfile()?.accountId?.let {
-            pagedOrderPlacedRepository.downloadMkpInvoice(it, orderId, invoiceId)
+            mkpOrdersRepository.downloadMkpInvoice(it, orderId, invoiceId)
+        } ?: Result.failure(NoAccountFound())
+
+    suspend fun confirmOrderReception(subOrderId: String): Result<Unit> =
+        userProfile.getAuthProfile()?.accountId?.let {
+            mkpOrdersRepository.confirmOrderReception(it, subOrderId)
         } ?: Result.failure(NoAccountFound())
 }

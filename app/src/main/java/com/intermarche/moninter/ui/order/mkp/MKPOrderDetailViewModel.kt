@@ -6,6 +6,8 @@ import android.widget.TextView
 import androidx.databinding.BindingAdapter
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableField
+import androidx.databinding.ObservableInt
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -23,26 +25,27 @@ import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
-import com.intermarche.moninter.domain.order.ORDER_STATUS.PENDING
+import com.intermarche.moninter.domain.order.ORDER_STATUS
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Seller
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.order.local.LocalStorageDelegate
+import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
-import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.rxkotlin.plusAssign
 import java.util.Currency
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
@@ -52,11 +55,11 @@ class MKPOrderDetailViewModelFactoryBuilder(
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val tagManager: TagManager
 ) {
-    fun build(order: OrderPlacedV2Created): Factory {
+    fun build(orderId: String): Factory {
         return object : Factory {
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 return MKPOrderDetailViewModel(
-                    order,
+                    orderId,
                     orderPlacedPagUseCase,
                     localStorageDelegate,
                     quantityUpdateUseCase,
@@ -67,8 +70,9 @@ class MKPOrderDetailViewModelFactoryBuilder(
     }
 }
 
+@Suppress("TooManyFunctions")
 class MKPOrderDetailViewModel(
-    val order: OrderPlacedV2Created,
+    val orderId: String,
     private val orderPlacedPageUseCase: OrderPlacedPageUseCase,
     private val localStorageDelegate: LocalStorageDelegate,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
@@ -77,46 +81,120 @@ class MKPOrderDetailViewModel(
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
 
+    private val _onEvent: MutableLiveData<TypeEventMKPOrderDetail> = MutableLiveData()
+    val onEvent: LiveData<TypeEventMKPOrderDetail> = _onEvent
+
+    var order: OrderPlacedV2Created? = null
+    val deliveryFees = ObservableField(0.0)
     val listItemsBoughtMKP = ObservableArrayList<AutobindedViewModel>()
-    private val disposablesMkpOrderDetails = CompositeDisposable()
     private var lastInvoiceUri: Uri? = null
+    val statusOrderMkp = ObservableInt(R.string.empty)
+    val whereToDeliver = ObservableString("")
+    val customerName = ObservableString("")
+    val customerAddress = ObservableString("")
+    val sellerName = ObservableString("")
+    val shouldShowDeliveryFees = ObservableBoolean(false)
+    val colorBackgroundTop = ObservableInt(ORDER_STATUS.UNKNOWN.color)
+    val dateParcelPrevision = ObservableField<ZonedDateTime>()
+    val shouldShowUserName = ObservableBoolean(false)
+    val shouldShowDateIndicative = ObservableBoolean(false)
+    val whichIconStatus = ObservableInt(R.drawable.ic_commande_enregistree)
+    val urlTrackingForParcel = ObservableString("")
+    val titleWhereToDeliverSection = ObservableInt(R.string.mkp_detail_where_delivery_pdv)
+    val iconForDeliveryMode = ObservableInt(R.drawable.ic_drive)
+    val canCancelOrder = ObservableBoolean(false)
+    val canContactSeller by lazy { FeatureFlippingConfig.isContactMkpSellerEnabled() }
+    val isCancelOrderInProgress = ObservableBoolean(false)
+    val canConfirmOrderReception = ObservableBoolean(false)
+    val isConfirmOrderInProgress = ObservableBoolean(false)
+    val itemsCount = ObservableInt(0)
+    val price = ObservableField(0.0)
+    val isLoading = ObservableBoolean(false)
+    val emptyStateViewHolder = ObservableField<EmptyStateViewModel>()
 
     init {
-        initPackages()
+        fetchOrderDetails()
     }
 
     fun getItemDecoration(context: Context) = listOf(
         DividerItemDecoration(context, DividerItemDecoration.VERTICAL)
     )
 
-    private fun initPackages() {
-        listItemsBoughtMKP.apply {
-            addAll(
-                order.items.map { MKPOrderItemViewHolder(it.toProduct()) }
-            )
-        }
-
-        disposablesMkpOrderDetails += orderPlacedPageUseCase.getOrderMkpDetails(
-            order.id,
-            resources.getString(R.string.days)
-        )
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe(
-                {
-                    it.shippingDetails?.urlTracking?.let { it1 -> urlTrackingForParcel.set(it1) }
+    private fun fetchOrderDetails() {
+        isLoading.set(true)
+        viewModelScope.launch(backgroundDispatcher) {
+            orderPlacedPageUseCase.getOrderMkpDetails(
+                orderId,
+                resources.getString(R.string.days)
+            ).onSuccess {
+                withContext(Dispatchers.Main) {
+                    emptyStateViewHolder.set(null)
+                    displayDetails(it)
+                    isLoading.set(false)
+                }
+            }.onFailure {
+                withContext(Dispatchers.Main) {
+                    emptyStateViewHolder.set(
+                        EmptyStateViewModel(
+                            titleRes = it.toCommonErrorStringRes(),
+                            imageRes = R.drawable.img_warning_connect,
+                            actions = listOf(
+                                ActionViewModel(
+                                    actionRes = R.string.retry,
+                                    onClick = ::fetchOrderDetails
+                                )
+                            )
+                        )
+                    )
+                    Timber.e(it)
+                    isLoading.set(false)
                     _onEvent.value = TypeEventMKPOrderDetail.FetchDetailsEnded
-                }, {
-                Timber.e(it)
-                _onEvent.value = TypeEventMKPOrderDetail.FetchDetailsEnded
+                }
             }
-            )
+        }
+    }
+
+    private fun displayDetails(order: OrderPlacedV2Created) {
+        this.order = order
+        deliveryFees.set(order.shippingDetails?.price)
+        statusOrderMkp.set(order.toOriginalStringRes())
+        whereToDeliver.set(order.shippingDetails?.label ?: "")
+        customerName.set(order.getCustomerName())
+        customerAddress.set(order.getCustomerAddress())
+        sellerName.set(order.seller.name ?: "")
+        shouldShowDeliveryFees.set(order.shippingDetails?.price != null)
+        colorBackgroundTop.set(order.status.color)
+        dateParcelPrevision.set(order.toDatePrevision())
+        shouldShowUserName.set(order.shippingDetails?.shippingTypeEnum != ShippingTypeEnum.RETPDV)
+        shouldShowDateIndicative.set(
+            order.status.shouldShowDateIndicative() && order.isDataAvailableToShowDateIndicative()
+        )
+        whichIconStatus.set(order.whichIconForStatus())
+        titleWhereToDeliverSection.set(order.getTitleForWhereToDeliver())
+        iconForDeliveryMode.set(order.getIconForDeliveryMode())
+        canCancelOrder.set(
+            order.status == ORDER_STATUS.PENDING &&
+                FeatureFlippingConfig.isMkpCancelEnabled()
+        )
+        canConfirmOrderReception.set(
+            order.status in listOf(
+                ORDER_STATUS.DELIVERY_IN_PROGRESS,
+                ORDER_STATUS.PREPARED
+            ) && FeatureFlippingConfig.isConfirmMkpOrderEnabled()
+        )
+        listItemsBoughtMKP.clear()
+        listItemsBoughtMKP.addAll(
+            order.items.map { MKPOrderItemViewHolder(it.toProduct()) }
+        )
+        order.shippingDetails?.urlTracking?.let { it1 -> urlTrackingForParcel.set(it1) }
+        price.set(order.amount)
+        itemsCount.set(order.itemCount)
+        _onEvent.value = TypeEventMKPOrderDetail.FetchDetailsEnded
     }
 
     @OptIn(DelicateCoroutinesApi::class)
     override fun onCleared() {
         super.onCleared()
-        disposablesMkpOrderDetails.clear()
         GlobalScope.launch(backgroundDispatcher) {
             lastInvoiceUri?.let {
                 localStorageDelegate.deleteFile(it)
@@ -124,62 +202,24 @@ class MKPOrderDetailViewModel(
         }
     }
 
-    val statusOrderMkp = order.toOriginalStringFr()
-
-    val whereToDeliver = order.shippingDetails?.label ?: ""
-
-    val customerName = order.getCustomerName()
-
-    val customerAddress = order.getCustomerAddress()
-
-    val sellerName = order.seller.name
-
-    val shouldShowDeliveryFees = order.shippingDetails?.price != null
-
-    val colorBackgroundTop = order.status.color
-
-    val dateParcelPrevision = order.toDatePrevision()
-
-    val shouldShowUserName = order.shippingDetails?.shippingTypeEnum != ShippingTypeEnum.RETPDV
-
-    val shouldShowDateIndicative =
-        order.status.shouldShowDateIndicative() && order.isDataAvailableToShowDateIndicative()
-
-    val whichIconStatus = order.whichIconForStatus()
-
-    var urlTrackingForParcel: ObservableString = ObservableString(
-        order.shippingDetails?.urlTracking ?: ""
-    )
-
-    var titleWhereToDeliverSection = order.getTitleForWhereToDeliver()
-
-    var iconForDeliveryMode = order.getIconForDeliveryMode()
-
-    val canCancelOrder =
-        order.status == PENDING && FeatureFlippingConfig.isMkpCancelEnabled()
-
-    val canContactSeller = FeatureFlippingConfig.isContactMkpSellerEnabled()
-
-    val isCancelOrderInProgress = ObservableBoolean(false)
-    val isLoadingInvoiceInProgress = ObservableBoolean(false)
-
-    private val _onEvent: MutableLiveData<TypeEventMKPOrderDetail> = MutableLiveData()
-    val onEvent: LiveData<TypeEventMKPOrderDetail> = _onEvent
-
     fun openSellerContact() {
-        _onEvent.value = TypeEventMKPOrderDetail.NavigateToSellerContact(
-            order.id,
-            order.seller.id
-        )
+        order?.let {
+            _onEvent.value = TypeEventMKPOrderDetail.NavigateToSellerContact(
+                it.id,
+                it.seller.id
+            )
+        }
     }
 
     fun openSellerMkpInfo() {
-        _onEvent.value = TypeEventMKPOrderDetail.NavigateToSellerInfo(
-            Seller(
-                id = order.seller.id,
-                name = order.seller.name,
+        order?.let {
+            _onEvent.value = TypeEventMKPOrderDetail.NavigateToSellerInfo(
+                Seller(
+                    id = it.seller.id,
+                    name = it.seller.name,
+                )
             )
-        )
+        }
     }
 
     fun makeTheSameOrderAgain() {
@@ -191,66 +231,90 @@ class MKPOrderDetailViewModel(
     }
 
     fun cancelMkpOrder() {
-        isCancelOrderInProgress.set(true)
-        viewModelScope.launch(backgroundDispatcher) {
-            orderPlacedPageUseCase.cancelMkpOrder(order).onSuccess {
-                _onEvent.postValue(TypeEventMKPOrderDetail.CancelMkpOrderSuccess)
-            }.onFailure {
-                _onEvent.postValue(TypeEventMKPOrderDetail.CancelMkpOrderFail)
-            }.also {
-                isCancelOrderInProgress.set(false)
+        order?.let {
+            isCancelOrderInProgress.set(true)
+            viewModelScope.launch(backgroundDispatcher) {
+                orderPlacedPageUseCase.cancelMkpOrder(it).onSuccess {
+                    _onEvent.postValue(TypeEventMKPOrderDetail.CancelMkpOrderSuccess)
+                }.onFailure {
+                    _onEvent.postValue(TypeEventMKPOrderDetail.CancelMkpOrderFail)
+                }.also {
+                    isCancelOrderInProgress.set(false)
+                }
             }
         }
     }
 
     fun downloadLastInvoice() {
-        isLoadingInvoiceInProgress.set(true)
-        viewModelScope.launch(backgroundDispatcher) {
-            lastInvoiceUri?.let {
-                localStorageDelegate.deleteFile(it)
-            }
-            order.invoices.maxByOrNull {
-                it.uploadDate
-            }?.let { invoice ->
-                val response = orderPlacedPageUseCase.downloadInvoice(
-                    orderId = order.id,
-                    invoiceId = invoice.id
-                )
-                response.mapCatching { input ->
-                    localStorageDelegate.saveInvoiceFile(invoice.filename, input)
-                }.onSuccess {
-                    lastInvoiceUri = it
-                    _onEvent.postValue(TypeEventMKPOrderDetail.ShareInvoiceFile(it))
-                }.onFailure {
-                    _onEvent.postValue(TypeEventMKPOrderDetail.DownloadInvoiceError)
+        order?.let { orderDetails ->
+            isLoading.set(true)
+            viewModelScope.launch(backgroundDispatcher) {
+                lastInvoiceUri?.let {
+                    localStorageDelegate.deleteFile(it)
                 }
-            } ?: _onEvent.postValue(TypeEventMKPOrderDetail.DownloadInvoiceError)
-            isLoadingInvoiceInProgress.set(false)
+                orderDetails.invoices.maxByOrNull {
+                    it.uploadDate
+                }?.let { invoice ->
+                    val response = orderPlacedPageUseCase.downloadInvoice(
+                        orderId = orderDetails.id,
+                        invoiceId = invoice.id
+                    )
+                    response.mapCatching { input ->
+                        localStorageDelegate.saveInvoiceFile(invoice.filename, input)
+                    }.onSuccess {
+                        lastInvoiceUri = it
+                        _onEvent.postValue(TypeEventMKPOrderDetail.ShareInvoiceFile(it))
+                    }.onFailure {
+                        _onEvent.postValue(TypeEventMKPOrderDetail.DownloadInvoiceError)
+                    }
+                } ?: _onEvent.postValue(TypeEventMKPOrderDetail.DownloadInvoiceError)
+                isLoading.set(false)
+            }
         }
     }
 
-    fun addProductsToCart() = viewModelScope.launch(backgroundDispatcher) {
-        val productsWithQuantity = order.items.map { orderPlacedItem ->
-            orderPlacedItem.toCartProduct(
-                Seller(
-                    order.seller.id,
-                    order.seller.name,
-                    null,
-                    null
-                )
-            ) to orderPlacedItem.quantity
+    fun confirmOrderReception() {
+        isConfirmOrderInProgress.set(true)
+        viewModelScope.launch(backgroundDispatcher) {
+            orderPlacedPageUseCase.confirmOrderReception(orderId)
+                .onSuccess {
+                    fetchOrderDetails()
+                }
+                .onFailure {
+                    Timber.e(it)
+                    _onEvent.postValue(TypeEventMKPOrderDetail.ConfirmOrderReceptionError)
+                }.also {
+                    isConfirmOrderInProgress.set(false)
+                }
         }
+    }
 
-        quantityUpdateUseCase.addAllToCart(productsWithQuantity)
-        productsWithQuantity.forEach { (product, quantity) ->
-            tagManager.tagAddToCart(
-                product = product,
-                newQuantity = quantity,
-                oldQuantity = 0,
-                form = TagManager.ADD_TO_CART_FROM.HISTORIC
-            )
+    fun addProductsToCart() {
+        order?.let {
+            viewModelScope.launch(backgroundDispatcher) {
+                val productsWithQuantity = it.items.map { orderPlacedItem ->
+                    orderPlacedItem.toCartProduct(
+                        Seller(
+                            it.seller.id,
+                            it.seller.name,
+                            null,
+                            null
+                        )
+                    ) to orderPlacedItem.quantity
+                }
+
+                quantityUpdateUseCase.addAllToCart(productsWithQuantity)
+                productsWithQuantity.forEach { (product, quantity) ->
+                    tagManager.tagAddToCart(
+                        product = product,
+                        newQuantity = quantity,
+                        oldQuantity = 0,
+                        form = TagManager.ADD_TO_CART_FROM.HISTORIC
+                    )
+                }
+                _onEvent.postValue(TypeEventMKPOrderDetail.ReorderSuccess)
+            }
         }
-        _onEvent.postValue(TypeEventMKPOrderDetail.ReorderSuccess)
     }
 
     fun getLayoutManager(context: Context) =
@@ -258,36 +322,36 @@ class MKPOrderDetailViewModel(
 }
 
 @BindingAdapter("getDatePrevision")
-fun getDatePrevision(txtView: TextView, dateCreation2: ZonedDateTime) {
-    txtView.text = txtView.context.getString(
-        R.string.mkp_detail_delivery_time,
-        DateFormatter.formatParcelTag(dateCreation2)
-    )
+fun getDatePrevision(txtView: TextView, creationDate: ZonedDateTime?) {
+    creationDate?.let {
+        txtView.text = txtView.context.getString(
+            R.string.mkp_detail_delivery_time,
+            DateFormatter.formatParcelTag(it)
+        )
+    }
 }
 
-@BindingAdapter("getCartDetails")
-fun getCartDetails(txtView: TextView, order: OrderPlacedV2Created) {
-    if (order.itemCount == 0) {
+@BindingAdapter("mkpOrderItemCount", "mkpOrderPrice")
+fun getCartDetails(txtView: TextView, itemCount: Int, amount: Double) {
+    if (itemCount == 0) {
         txtView.text = txtView.context.getString(R.string.shopping_cart_item_zero_count)
     } else {
         txtView.text = txtView.context.getString(
             R.string.mkp_detail_productnb_price,
             txtView.context.resources.getQuantityString(
                 R.plurals.shopping_cart_item_count,
-                order.itemCount,
-                order.itemCount
+                itemCount,
+                itemCount
             ),
-            PriceFormatter.format(countryLocale, currency, order.amount)
+            PriceFormatter.format(countryLocale, currency, amount)
         )
     }
 }
 
 @BindingAdapter("getDeliveryFees")
-fun getDeliveryFees(txtView: TextView, order: OrderPlacedV2Created) {
-    if (order.shippingDetails?.price != null) {
-        return if (order.shippingDetails?.price.toString()
-            .isBlank() || order.shippingDetails?.price == 0.0
-        ) {
+fun getDeliveryFees(txtView: TextView, price: Double?) {
+    if (price != null) {
+        return if (price == 0.0) {
             txtView.text = ""
         } else {
             txtView.text = txtView.resources.getString(
@@ -295,7 +359,7 @@ fun getDeliveryFees(txtView: TextView, order: OrderPlacedV2Created) {
                 PriceFormatter.format(
                     countryLocale,
                     currency,
-                    order.shippingDetails?.price!!
+                    price
                 )
             )
         }
@@ -317,6 +381,7 @@ sealed class TypeEventMKPOrderDetail {
     object DownloadInvoiceError : TypeEventMKPOrderDetail()
     data class ShareInvoiceFile(val uri: Uri) : TypeEventMKPOrderDetail()
     data class NavigateToSellerInfo(val seller: Seller) : TypeEventMKPOrderDetail()
+    object ConfirmOrderReceptionError : TypeEventMKPOrderDetail()
 }
 
 data class ProductDisplayForRecyclerViewMkp(

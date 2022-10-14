@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Parcelable
 import androidx.activity.result.contract.ActivityResultContract
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant
 import com.intermarche.moninter.ui.store.data.StoreType
@@ -26,6 +27,7 @@ class StoreDetailsActivityResultContract :
 }
 
 @Parcelize
+@Keep
 data class StoreDetailsLauncherParams(
     val storeType: StoreType,
     val store: Store

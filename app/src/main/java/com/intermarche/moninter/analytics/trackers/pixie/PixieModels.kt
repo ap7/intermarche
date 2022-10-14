@@ -1,11 +1,13 @@
 package com.intermarche.moninter.analytics.trackers.pixie
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import kotlinx.android.parcel.Parcelize
 
 @Parcelize
+@Keep
 data class OrderPixieTag(
 
     @SerializedName("order_id") var orderId: String? = null,
@@ -16,6 +18,7 @@ data class OrderPixieTag(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class ProductOrderPixie(
     @SerializedName("id")
     var id: String? = null,
@@ -34,6 +37,7 @@ fun ShoppingCart.Item.toProductOrderPixie(): ProductOrderPixie {
 }
 
 @Parcelize
+@Keep
 data class AddToCartPixie(
     val price: Double,
 

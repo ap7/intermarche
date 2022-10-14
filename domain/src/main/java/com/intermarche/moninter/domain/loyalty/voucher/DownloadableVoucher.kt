@@ -1,10 +1,12 @@
 package com.intermarche.moninter.domain.loyalty.voucher
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import kotlinx.parcelize.Parcelize
 import org.threeten.bp.ZonedDateTime
 
 @Parcelize
+@Keep
 data class DownloadableVoucher(
     val id: String,
     val itmId: String,

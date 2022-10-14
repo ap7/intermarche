@@ -149,25 +149,30 @@ data class DeliveryMethod(
 }
 
 @Parcelize
+@Keep
 data class NextTimeSlot(
     val timeSlot: DeliveryMethod.TimeSlot,
     val accessMode: AccessMode,
     val firstOrderFreeDelivery: Boolean = false,
     val freeDeliveryThresholdAmount: Double? = null,
     val existExtraCost: Boolean = true,
-    val existIncreasedPricing: Boolean = true,
+    val existIncreasedPricing: Boolean = true
 ) : Parcelable
 
+@Keep
 data class Fee(val type: Type, val amount: Amount) {
     enum class Type { PREPARATION, DELIVERY, VOLUME, LOCATION }
 }
 
+@Keep
 data class Amount(val value: Double, val isFree: Boolean = false)
 
+@Keep
 enum class PartnerType {
     INTERNE, COLLABORATIF, PROFESSIONNEL
 }
 
+@Keep
 enum class DeliveryType {
     DOMICILE, DRIVEPIETON, DRIVE, DRIVELIGHT, DRIVESOLO, DRIVE24;
 

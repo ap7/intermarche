@@ -7,7 +7,7 @@ import timber.log.Timber
 class CrashlyticsExceptionReporter : ExceptionReporter {
 
     companion object {
-        fun reportNotFatalException(throwable: Throwable, errorTag: String?) {
+        fun reportNotFatalException(throwable: Throwable, errorTag: String? = null) {
             if (BuildConfig.DEBUG && BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")) {
                 Timber.wtf(throwable, "Unexpected error will be sent to Crashlytics")
             } else {

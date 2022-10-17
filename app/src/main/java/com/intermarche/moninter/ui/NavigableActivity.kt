@@ -54,7 +54,7 @@ abstract class NavigableActivity(
     protected var type: Type,
     private var isRootActivity: Boolean = false,
     private val useNavigableCoordinatorLayout: Boolean = true,
-    remoteConfigFetchEnabled: Boolean = false,
+    remoteConfigFetchEnabled: Boolean = false
 ) : BaseActivity(R.layout.navigable_activity, remoteConfigFetchEnabled = remoteConfigFetchEnabled),
     OnTabSelectedListener {
 
@@ -238,7 +238,7 @@ abstract class NavigableActivity(
         @DrawableRes val drawable: Int,
         val actionSelection: (Activity) -> Unit,
         val enabled: Boolean = true,
-        val tagName: String,
+        val tagName: String
     ) {
         HOME(
             title = R.string.nav_bar_home_page,
@@ -250,7 +250,8 @@ abstract class NavigableActivity(
         ),
         SHELVES(
             title = R.string.nav_bar_shelves,
-            drawable = R.drawable.ic_rayons, {
+            drawable = R.drawable.ic_rayons,
+            {
                 it.goTo(
                     com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity.createIntent(
                         it
@@ -289,7 +290,8 @@ abstract class NavigableActivity(
         LOYALTY(
             enabled = !FeatureFlippingConfig.isRubricageCompteEnabled(),
             title = R.string.nav_bar_loyalty,
-            drawable = R.drawable.ic_loyalty, actionSelection = { source ->
+            drawable = R.drawable.ic_loyalty,
+            actionSelection = { source ->
                 source.goTo(
                     com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity.createIntent(
                         source
@@ -309,7 +311,14 @@ abstract class NavigableActivity(
                 )
             },
             tagName = "compte"
-        )
+        );
+
+        companion object {
+            fun parse(name: String, fallbackValue: Type = SHELVES): Type =
+                kotlin.runCatching {
+                    valueOf(name)
+                }.getOrNull() ?: fallbackValue
+        }
     }
 }
 
@@ -325,7 +334,7 @@ object BottomNavBarHelper {
 fun BottomBarTab(isSelected: Boolean, type: Type) {
     Column(
         Modifier
-            .fillMaxSize(),
+            .fillMaxSize()
     ) {
         if (isSelected) {
             Divider(thickness = 2.dp, color = ItmColors.red500, modifier = Modifier.fillMaxWidth())
@@ -340,8 +349,9 @@ fun BottomBarTab(isSelected: Boolean, type: Type) {
                 painter = painterResource(type.drawable),
                 contentDescription = "",
                 modifier = Modifier.size(24.dp),
-                tint = if (isSelected) ItmColors.red500 else
+                tint = if (isSelected) ItmColors.red500 else {
                     ItmColors.grey400
+                }
             )
             Text(
                 text = stringResource(id = type.title),

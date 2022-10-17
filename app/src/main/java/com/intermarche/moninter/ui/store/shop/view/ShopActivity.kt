@@ -85,7 +85,7 @@ class ShopActivity :
             displayHome: Boolean? = null
         ) = source.intentFor<ShopActivity>().apply {
             putExtra(ARG_SHOP_ID, shopId)
-            putExtra(ARG_CONTEXT_TYPE, contextType)
+            putExtra(ARG_CONTEXT_TYPE, contextType.name)
             putExtra(ARG_AUCTION_ID, auctionId)
             imageUrl?.let { putExtra(ARG_SHOP_IMAGE_URL, it) }
             putExtra(DISPLAY_HOME, displayHome)
@@ -118,9 +118,12 @@ class ShopActivity :
     /*     Life cycle    */
     /* ***************** */
 
+    @SuppressWarnings("LongMethod")
     override fun onCreate(savedInstanceState: Bundle?) {
         // Set nav bar type before super.onCreate, which will actually select the right tab.
-        (intent.getSerializableExtra(ARG_CONTEXT_TYPE) as? Type)?.let { type = it }
+        type = intent?.getStringExtra(ARG_CONTEXT_TYPE)?.let {
+            Type.parse(it)
+        } ?: Type.SHELVES
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         shopId = intent.extras?.getString(ARG_SHOP_ID) ?: ""
@@ -128,7 +131,6 @@ class ShopActivity :
         showHomeAsUp = intent.extras?.getBoolean(DISPLAY_HOME)
         bindings.model = viewModel
         bindings.noEcommerceViewHolder = noEcommerceViewHolder
-
         when (showHomeAsUp) {
             true -> {
                 setDisplayHomeAsUpEnabled(false)
@@ -137,7 +139,6 @@ class ShopActivity :
                 setDisplayHomeAsUpEnabled(true)
             }
         }
-
         bindings.fabFilter.setContent {
             FABFiltersComponent(state = viewModel.filtersFabState) {
                 viewManager.currentFragment?.viewModel?.let {
@@ -149,11 +150,9 @@ class ShopActivity :
                 }
             }
         }
-
         viewModel.currentCategoryProductsCount.observe(this) { (categotyId, productsCount) ->
             viewManager.setTabTitle(categotyId, productsCount)
         }
-
         viewModel.bannerImageRedirectionUrlObserver.observe(
             this,
             Observer {

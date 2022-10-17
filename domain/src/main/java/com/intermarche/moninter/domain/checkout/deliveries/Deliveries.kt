@@ -2,8 +2,10 @@ package com.intermarche.moninter.domain.checkout.deliveries
 
 import android.os.Parcelable
 import androidx.annotation.Keep
+import com.intermarche.moninter.domain.CommonConflictFoundException
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import kotlinx.parcelize.Parcelize
@@ -26,3 +28,10 @@ data class Deliveries(
         val packages: List<SynchronizedItems.Delivery.Package>
     ) : Parcelable
 }
+
+class DeliveriesConflictFoundException(
+    val deliveries: GetDeliveriesUseCase.Deliveries,
+    errorBody: String?,
+    throwable: Throwable,
+    message: String = ""
+) : CommonConflictFoundException(errorBody, throwable, message)

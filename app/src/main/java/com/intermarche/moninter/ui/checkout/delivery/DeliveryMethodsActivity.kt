@@ -111,10 +111,10 @@ class DeliveryMethodsActivity :
         mainViewModel.actionNavigate.observe(this, ::navigate)
         mainViewModel.finishWithResult.observe(
             this,
-            Observer { (resultCode, synchronizedItems) ->
-                synchronizedItems?.let {
+            Observer { (resultCode, deliveries) ->
+                deliveries?.let {
                     val intent = Intent()
-                    intent.putExtra(DELETE_CLOSED_RAYON_RESULT_PARAM, synchronizedItems)
+                    intent.putExtra(DELETE_CLOSED_RAYON_RESULT_PARAM, deliveries)
                     setResult(resultCode, intent)
                 } ?: setResult(resultCode)
                 finish()

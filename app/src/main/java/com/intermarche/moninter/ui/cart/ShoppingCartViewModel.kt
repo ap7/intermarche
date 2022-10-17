@@ -7,10 +7,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.di.BackgroundDispatcher
-import com.intermarche.moninter.domain.CommonConflictFoundException
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
@@ -26,7 +24,6 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
-import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
@@ -34,7 +31,6 @@ import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
-import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.recommendation.RecommendationScope.CART
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
@@ -71,7 +67,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
 import kotlinx.coroutines.rx2.rxSingle
-import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
 @Suppress("LongParameterList", "TooManyFunctions")
@@ -570,37 +565,6 @@ class ShoppingCartViewModel(
             syncCart().onErrorComplete().await()
         }
 
-    private fun shouldShowCheckoutConflictScreen(): Boolean {
-        return shoppingCart.getItems(ITM).any { !it.product.isAvailable }
-    }
-
-    private fun buildCheckoutConflicts(): CommonConflictFoundException {
-        val conflict = CheckoutConflicts(
-            invalidAdvantagesProducts = emptyList(), noStockProducts = emptyList(),
-            unavailableProducts = shoppingCart.getItems(ALL).filter {
-                !it.product.isAvailable
-            }.map {
-                it.product.getIdProduct()
-            }
-        )
-
-        return ShoppingCartConflictFoundException(
-            synchronizedItems = FilledSynchronizedItems(
-                ZonedDateTime.now(),
-                emptyList(),
-                null,
-                null,
-                false,
-                0.0,
-                null,
-                conflict = conflict
-            ),
-            errorBody = null,
-            throwable = Throwable("build checkout conflicts"),
-            message = "build checkout conflicts"
-        )
-    }
-
     fun clearShoppingCart(sellerId: String): Completable {
         clearLiveData.postValue(shoppingCart.getItems(sellerId).toList())
         return shoppingCart.clearSellerCart(sellerId)
@@ -644,14 +608,6 @@ class ShoppingCartViewModel(
         _state.update { it.copy(unavailableServicePromoItems = null) }
     }
 
-    private fun conflictCheck(deliveries: Deliveries): Observable<Deliveries> {
-        return if (shouldShowCheckoutConflictScreen()) {
-            Observable.error(buildCheckoutConflicts())
-        } else {
-            Observable.just(deliveries)
-        }
-    }
-
     fun getDeliveriesObservable(isRetry: Boolean): Observable<Deliveries> {
         return shoppingCart.isStillEventsToProcess().flatMapCompletable {
             if (isRetry || it) shoppingCart.syncBlocking() else Completable.complete()
@@ -659,10 +615,9 @@ class ShoppingCartViewModel(
             rxSingle(backgroundDispatcher) {
                 deliveriesUseCase.getDeliveries().getOrThrow()
             }
-        )
+        ).toObservable()
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
-            .flatMapObservable { conflictCheck(it) }
             .map {
                 deliveries = it
                 it

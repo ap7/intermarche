@@ -2,8 +2,6 @@ package com.intermarche.moninter.data.network.utils
 
 import com.intermarche.moninter.data.network.ErrorJson
 import com.intermarche.moninter.data.network.ItmInterceptor
-import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson
-import com.intermarche.moninter.data.network.cart.toSynchronizedItems
 import com.intermarche.moninter.data.network.getErrorTextValues
 import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.BusinessException
@@ -12,7 +10,6 @@ import com.intermarche.moninter.domain.ConflictNameSoppingListException
 import com.intermarche.moninter.domain.NetworkUnavailableException
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.ServiceUnavailableException
-import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.UnauthorizedException
 import com.intermarche.moninter.domain.UnavailableServiceException
 import com.intermarche.moninter.domain.UnexpectedException
@@ -95,19 +92,6 @@ object GlobalNetworkErrorMapper {
                         ?.get(ConflictNameSoppingListException.NAME_SHOPPING_LIST_KEY)
                 )
             } ?: throw t
-    }.recoverCatching {
-        // New Cart 409 management
-        val error =
-            buildGson().fromJson(
-                errorBody,
-                SynchronizeCartResponseJson.ShoppingCartJson::class.java
-            )
-        ShoppingCartConflictFoundException(
-            error.toSynchronizedItems(),
-            errorBody,
-            t,
-            formatErrorCode(t.code(), errorCode, traceId)
-        )
     }.getOrElse {
         CommonConflictFoundException(
             errorBody,

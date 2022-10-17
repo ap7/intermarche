@@ -17,15 +17,12 @@ import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.data.cart.EmptyShoppingCartException
 import com.intermarche.moninter.domain.BusinessException
-import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.SynchronizedItems
-import com.intermarche.moninter.domain.cart.getMkpPackages
-import com.intermarche.moninter.domain.cart.getTimeSlots
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
+import com.intermarche.moninter.domain.checkout.deliveries.DeliveriesConflictFoundException
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.recommendation.RecommendationScope
@@ -285,13 +282,13 @@ class ShoppingCartActivity :
                     showCumbersomeSnackbar()
                 } else {
                     if (resultCode == DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_CODE) {
-                        data?.getParcelableExtra<SynchronizedItems.FilledSynchronizedItems>(
+                        data?.getParcelableExtra<GetDeliveriesUseCase.Deliveries>(
                             DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_PARAM
                         )
                             ?.let {
                                 handleError(
-                                    ShoppingCartConflictFoundException(
-                                        synchronizedItems = it,
+                                    DeliveriesConflictFoundException(
+                                        deliveries = it,
                                         null,
                                         Throwable("cart conflict")
                                     )
@@ -606,7 +603,6 @@ class ShoppingCartActivity :
                     nextStepIntent = CheckoutAlcoholWarningActivity.createIntent(
                         source = this,
                         nextStep = it,
-                        cartSummary = cartSummary,
                         requestCode = CHECKOUT_REQUEST_CODE
                     )
                 }
@@ -688,7 +684,7 @@ class ShoppingCartActivity :
                     iconId = R.drawable.img_warning
                 )
             }
-            is ShoppingCartConflictFoundException -> manageConflicts(throwable)
+            is DeliveriesConflictFoundException -> manageConflicts(throwable)
 
             is EmptyShoppingCartException -> {} // Empty cart view is explicit enough.
             else -> {
@@ -698,16 +694,11 @@ class ShoppingCartActivity :
     }
 
     @Suppress("ComplexMethod")
-    private fun manageConflicts(throwable: ShoppingCartConflictFoundException) {
-        val conflicts = throwable.synchronizedItems.conflict
-        conflicts?.let {
-            val itmDeliveries = throwable.synchronizedItems.getTimeSlots()
-            val mkpDeliveries = throwable.synchronizedItems.getMkpPackages()
-            val deliveries = GetDeliveriesUseCase.Deliveries(
-                itmDeliveryMethods = itmDeliveries,
-                mkpDeliveryMethods = mkpDeliveries,
-                defaultPaymentTypes = throwable.synchronizedItems.defaultPayments
-            )
+    private fun manageConflicts(throwable: DeliveriesConflictFoundException) {
+        throwable.deliveries.conflict?.let {
+            val itmDeliveries = throwable.deliveries.itmDeliveryMethods
+            val mkpDeliveries = throwable.deliveries.mkpDeliveryMethods
+            val deliveries = throwable.deliveries
             viewModel.deliveries = deliveries
 
             when {
@@ -716,7 +707,7 @@ class ShoppingCartActivity :
                         it.noStockProducts.isEmpty() && it.stockChanged.isEmpty() &&
                         it.unsynchronizedItems.isEmpty() && it.servicePromoUnavailable.isNullOrEmpty()
                     ) -> {
-                    if (itmDeliveries != null || mkpDeliveries.keys.isEmpty()) {
+                    if (itmDeliveries != null || mkpDeliveries?.keys?.isNotEmpty() == true) {
                         resolveNextStep(deliveries, emptyList())
                     } else {
                         displayCommonError(throwable)

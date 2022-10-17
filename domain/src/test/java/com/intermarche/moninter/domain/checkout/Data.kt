@@ -107,8 +107,12 @@ object Data {
     )
 
     val deliveries = GetDeliveriesUseCase.Deliveries(
+        amount = 10.0,
+        itemsCount = 2,
+        discountAmount = 1.0,
         itmDeliveryMethods = deliveryMethods,
-        mkpDeliveryMethods = mapOf(seller to listOf(pkg))
+        mkpDeliveryMethods = mapOf(seller to listOf(pkg)),
+        conflict = null
     )
 
     val filledSynchronizedItems = SynchronizedItems.FilledSynchronizedItems(

@@ -9,7 +9,6 @@ import com.intermarche.moninter.domain.discount.Type
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.getFees
-import io.reactivex.Observable
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.rx2.asFlow
 
@@ -39,19 +38,6 @@ class TotalCommandUseCase(
     val totalCommand = checkoutInfosRepository.checkoutDataObservable.asFlow()
         .map(::computeTotalCommand)
 
-    val totalPayable: Observable<Double> =
-        checkoutInfosRepository.checkoutDataObservable.map(::computeTotalPayable)
-            .distinctUntilChanged()
-
-    val totalPayableValue get() = computeTotalPayable(checkoutInfosRepository.checkoutData)
-
-    val savings: Double
-        get() = shoppingCart.lastValorisationForCarts.value?.values?.sumOf {
-            it.totalDiscount ?: 0.0
-        } ?: 0.0
-
-    val count get() = shoppingCart.getTotalItemsCount()
-
     val sellerCount get() = shoppingCart.getSellerCount()
 
     fun getCartPrice(sellerId: String = ITM_SELLER_ID): Double {
@@ -64,9 +50,10 @@ class TotalCommandUseCase(
         return shoppingCart.getItems(sellerId = sellerId).size
     }
 
-    @Suppress("NestedBlockDepth")
+    @Suppress("NestedBlockDepth", "ComplexMethod")
     private fun computeTotalCommand(checkoutData: CheckoutData): TotalCommand {
-        val total = shoppingCart.getTotalCartsPrice() + savings
+        val savings = checkoutData.deliveries.discountAmount ?: 0.0
+        val total = checkoutData.deliveries.amount + savings
 
         val cashback = - checkoutData.usedLoyalty
         val discount = - (checkoutData.usedDiscount?.computeImmediateAmount(shoppingCart.totalPriceItm) ?: 0.0)
@@ -110,7 +97,7 @@ class TotalCommandUseCase(
 
         return TotalCommand(
             balance = balance,
-            itemsCount = count,
+            itemsCount = checkoutData.deliveries.itemsCount,
             total = total,
             savings = - savings,
 
@@ -152,25 +139,6 @@ class TotalCommandUseCase(
                     userProfile.getAccount()?.isPro == true
                 )
         ) null else cashback
-    }
-
-    @Deprecated("")
-    private fun computeTotalPayable(data: CheckoutData): Double {
-        var total = shoppingCart.getTotalCartsPrice()
-
-        // MKP packages
-        total += data.pickedPackages.values.flatten().sumOf { it.pickedShippingType?.price ?: 0.0 }
-
-        total += getFees(data)
-        // fees.sumByDouble { if (it.amount.isFree) .0 else it.amount.value }
-
-        // itm reductions :
-        total -= data.usedLoyalty
-        total -= data.usedDiscount?.computeImmediateAmount(shoppingCart.totalPriceItm) ?: 0.0
-        if (data.useVouchers == true) {
-            total -= data.usableVouchersAmount
-        }
-        return total
     }
 
     private fun getFees(data: CheckoutData): Double {

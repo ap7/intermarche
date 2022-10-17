@@ -5,7 +5,6 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ElementsForSync
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
-import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
@@ -26,7 +25,6 @@ import org.junit.runner.RunWith
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
-import org.threeten.bp.ZonedDateTime
 
 @RunWith(MockitoJUnitRunner::class)
 class GetDeliveryUseCaseTest {
@@ -45,40 +43,13 @@ class GetDeliveryUseCaseTest {
         itmMinDeliveryAmount: Double = 0.0,
         maxOrderAmount: Double? = null,
         deliveryMethods: List<DeliveryMethod>? = null
-    ): SynchronizedItems.FilledSynchronizedItems {
-        val carts = ArrayList<SynchronizedItems.Cart>()
-        val itmCart = SynchronizedItems.Cart(
-            cartId = null,
-            animations = null,
-            valorization = null,
-            items = emptyList(),
-            acceptsSubstitution = false,
-            cartType = SynchronizedItems.CartType.PDV,
-            amount = 0.0,
-            numberItems = 0,
-            seller = null,
-            conflict = null,
-            delivery = SynchronizedItems.Delivery(
-                catalog = SynchronizedItems.CartType.PDV,
-                timeSlots = buildDeliveryMethodsResponse(
-                    minDeliveryAmount = itmMinDeliveryAmount,
-                    maxOrderAmount = maxOrderAmount,
-                    deliveryMethods = deliveryMethods
-                ),
-                packages = null
+    ): GetDeliveriesUseCase.Deliveries {
+        return Data.deliveries.copy(
+            itmDeliveryMethods = buildDeliveryMethodsResponse(
+                minDeliveryAmount = itmMinDeliveryAmount,
+                maxOrderAmount = maxOrderAmount,
+                deliveryMethods = deliveryMethods
             )
-        )
-        carts.add(itmCart)
-
-        return SynchronizedItems.FilledSynchronizedItems(
-            lastSynchronizedDateTime = ZonedDateTime.now(),
-            items = emptyList(),
-            totalLoyaltyCardBenefit = 0.0,
-            totalDiscount = 0.0,
-            acceptsSubstitution = false,
-            amount = 0.0,
-            animations = emptyList(),
-            carts = carts
         )
     }
 

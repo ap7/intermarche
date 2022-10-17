@@ -2,8 +2,8 @@ package com.intermarche.moninter.data.retailmedia
 
 import com.google.gson.Gson
 import com.intermarche.moninter.data.network.HttpApiFactory
-import com.intermarche.moninter.data.network.cart.readStringContentFile
 import com.intermarche.moninter.data.utils.MockServer
+import com.intermarche.moninter.data.utils.readStringContentFile
 import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.retailmedia.CallToActionRetailMedia
 import com.intermarche.moninter.domain.retailmedia.ProductRetailMedia

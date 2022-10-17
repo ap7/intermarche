@@ -32,8 +32,13 @@ class CheckoutConflictViewModelTest {
     private val locale = Locale.FRANCE
 
     private fun buildViewModel(checkoutConflicts: CheckoutConflicts): CheckoutConflictViewModel {
-        val deliveries =
-            Deliveries(itmDeliveryMethods = DeliveryMethods(conflict = checkoutConflicts))
+        val deliveries = Deliveries(
+            amount = 10.0,
+            itemsCount = 2,
+            discountAmount = 1.0,
+            itmDeliveryMethods = DeliveryMethods(conflict = checkoutConflicts),
+            conflict = checkoutConflicts,
+        )
         return CheckoutConflictViewModel(
             shoppingCart, resources, locale, deliveries,
             tagContext = mock(),

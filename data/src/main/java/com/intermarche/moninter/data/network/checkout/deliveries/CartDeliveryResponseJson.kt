@@ -220,7 +220,7 @@ data class CartDeliveryResponseJson(
             @SerializedName("stocks") val stocks: List<InvalidItemJson>?,
             @SerializedName("partialStocks") val partialStocks: List<InvalidItemJson>?,
             @SerializedName("salesDepartments") val salesDepartments: List<SaleDepartmentJson>?,
-            @SerializedName("volume") val volumeConflict: List<VolumeJson>?,
+            @SerializedName("volume") val volume: List<VolumeJson>?,
             @SerializedName("services") val services: List<ServiceJson>?,
             @SerializedName("deliveryMethods") val deliveryMethods: List<InvalidDeliveryMethodJson>?,
         )
@@ -245,10 +245,11 @@ data class CartDeliveryResponseJson(
 
         @Keep
         data class VolumeJson(
-            @SerializedName("blockedDeliveryMethod") val blockedDeliveryMethod: List<String>?,
-            @SerializedName("authorizedVolume") val authorizedVolume: Double,
+            @SerializedName("deliveryTypeAuthorizedVolume")
+            val deliveryTypeAuthorizedVolume:
+                List<SynchronizeCartResponseJson.ShoppingCartJson.DeliveryTypeAuthorizedVolume>?,
             @SerializedName("cartVolume") val cartVolume: Double,
-            @SerializedName("volumeProducts") val volumeProducts: List<String>?
+            @SerializedName("catalog") val catalog: String?,
         )
 
         @Keep

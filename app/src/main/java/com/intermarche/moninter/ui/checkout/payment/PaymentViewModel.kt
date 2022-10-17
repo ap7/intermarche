@@ -507,7 +507,7 @@ class PaymentViewModel(
 
         val orderRecap = OrderResponse(
             id = orderId,
-            amount = totalCommandUseCase.totalPayableValue,
+            amount = totalCommand.balance,
             paymentType = ONLINE,
             // only one ITM order in this case.
             orders = listOf(
@@ -697,7 +697,7 @@ class PaymentViewModel(
         singleEvent.pushEvent(
             SingleEvent.TagOrderSuccess(
                 itmOrderId = orderRecapUseCase.getItmOrderId() ?: "",
-                totalPrice = totalCommandUseCase.totalPayableValue,
+                totalPrice = orderRecapUseCase.orderRecap?.amount ?: 0.0,
                 orderData = orderRecapUseCase.orderRecap,
                 orderType = orderRecapUseCase.getOrderType(),
                 cartItmItems = orderRecapUseCase.getItmSellerItems(),

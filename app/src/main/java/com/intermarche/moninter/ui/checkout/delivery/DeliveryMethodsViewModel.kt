@@ -11,17 +11,16 @@ import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.UnauthorizedException
 import com.intermarche.moninter.domain.bagmanagement.OwnBagsChoiceUseCase
 import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.RemoveItemsForDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
+import com.intermarche.moninter.domain.checkout.deliveries.DeliveriesConflictFoundException
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.domain.store.Store
@@ -135,7 +134,7 @@ class DeliveryMethodsMainViewModel(
         }
     }
 
-    val finishWithResult = MutableLiveData<Pair<Int, FilledSynchronizedItems?>>()
+    val finishWithResult = MutableLiveData<Pair<Int, GetDeliveriesUseCase.Deliveries?>>()
 
     fun resetAccessMode(accessMode: Store.AccessMode) {
         this.accessMode = accessMode
@@ -175,10 +174,10 @@ class DeliveryMethodsMainViewModel(
         }.onFailure { throwable ->
             progressDeletingVisible.postValue(false)
             when (throwable) {
-                is ShoppingCartConflictFoundException -> {
+                is DeliveriesConflictFoundException -> {
                     finishWithResult.postValue(
                         DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_CODE to
-                            throwable.synchronizedItems
+                            throwable.deliveries
                     )
                 }
                 is UnauthorizedException ->

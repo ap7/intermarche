@@ -15,7 +15,6 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.CheckoutWarningActivityBinding
-import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
@@ -39,18 +38,15 @@ class CheckoutAlcoholWarningActivity : BaseActivity(R.layout.checkout_warning_ac
     companion object {
         private const val NEXT_STEP_PARAM = "NEXT_STEP_PARAM"
         private const val REQUEST_CODE_PARAM = "REQUEST_CODE_PARAM"
-        private const val CART_SUMMARY_PARAM = "CART_SUMMARY_PARAM"
 
         fun createIntent(
             source: Context,
             nextStep: Intent,
             requestCode: Int,
-            cartSummary: ShoppingCartSummary
         ): Intent {
             val intent = source.intentFor<CheckoutAlcoholWarningActivity>()
             intent.putExtra(NEXT_STEP_PARAM, nextStep)
             intent.putExtra(REQUEST_CODE_PARAM, requestCode)
-            intent.putExtra(CART_SUMMARY_PARAM, cartSummary)
             return intent
         }
     }

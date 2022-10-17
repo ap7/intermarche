@@ -186,6 +186,9 @@ class OwnBagsChoiceUseCaseTest {
     private fun getCheckoutDataWithBagManagement(): CheckoutData {
         val checkoutData = Data.checkoutData.copy(
             deliveries = GetDeliveriesUseCase.Deliveries(
+                amount = 0.0,
+                itemsCount = 0,
+                discountAmount = 0.0,
                 itmDeliveryMethods = DeliveryMethods(
                     deliveryMethods = mapOf(
                         Store.AccessMode.DRIVE to Data.deliveryMethod.copy(
@@ -193,7 +196,8 @@ class OwnBagsChoiceUseCaseTest {
                             isMovingForThePlanet = true
                         )
                     )
-                )
+                ),
+                conflict = null
             )
         )
         checkoutData.chosenAccessMode = Store.AccessMode.DRIVE

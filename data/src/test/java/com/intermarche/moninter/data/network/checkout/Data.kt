@@ -3,12 +3,15 @@ package com.intermarche.moninter.data.network.checkout
 import com.intermarche.moninter.data.network.store.delivery.DeliveryMethodJson
 import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
 import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson
+import com.intermarche.moninter.domain.cart.CartSnapshot
+import com.intermarche.moninter.domain.cart.SnapshotItem
 import com.intermarche.moninter.domain.checkout.SmsInfos
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import com.intermarche.moninter.utils.now
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
 import org.threeten.bp.ZonedDateTime
@@ -626,4 +629,14 @@ class Data {
             )
         }
     }
+
+    val cartSnapshot = CartSnapshot(
+        lastSyncDate = now(),
+        syncedItems = listOf(
+            SnapshotItem("ean1", "privateData", true, 2, 100.0, comment = ""),
+            SnapshotItem("ean2", "privateData", true, 1, 75.0, comment = "")
+        ),
+        price = 175.0, detailsPaniers = null,
+        acceptSubstitution = true
+    )
 }

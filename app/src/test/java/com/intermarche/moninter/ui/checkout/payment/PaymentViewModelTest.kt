@@ -100,9 +100,6 @@ class PaymentViewModelTest {
             )
         )
         given(userProfile.observeAccount()).willReturn(Observable.empty())
-        given(totalCommandUseCase.totalPayable).willReturn(Observable.just(20.0))
-        given(totalCommandUseCase.count).willReturn(4)
-        given(totalCommandUseCase.savings).willReturn(0.0)
         given(checkoutAddressesUseCase.getCheckoutAddresses()).willReturn(
             Single.just(
                 Triple(

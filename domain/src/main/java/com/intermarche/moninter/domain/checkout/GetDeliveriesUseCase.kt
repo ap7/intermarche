@@ -8,8 +8,6 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
-import com.intermarche.moninter.domain.cart.getMkpPackages
-import com.intermarche.moninter.domain.cart.getTimeSlots
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
@@ -37,15 +35,8 @@ class GetDeliveriesUseCase(
                 customerId = rcId,
                 storeId = store.id,
                 cartSnapshot = cartSnapshot
-            ).map { filledSynchronizedItems ->
-                validateCart(
-                    Deliveries(
-                        itmDeliveryMethods = filledSynchronizedItems.getTimeSlots(),
-                        mkpDeliveryMethods = filledSynchronizedItems.getMkpPackages(),
-                        defaultPaymentTypes = filledSynchronizedItems.defaultPayments
-                    )
-                )
-            }.getOrThrow()
+            ).map { validateCart(it) }
+                .getOrThrow()
         }
     }
 
@@ -64,9 +55,13 @@ class GetDeliveriesUseCase(
 
     @Parcelize
     data class Deliveries(
+        val amount: Double,
+        val itemsCount: Int,
+        val discountAmount: Double?,
         val itmDeliveryMethods: DeliveryMethods? = null,
         val mkpDeliveryMethods: Map<CartSeller, List<Package>>? = null,
-        val defaultPaymentTypes: List<Type>? = null
+        val defaultPaymentTypes: List<Type>? = null,
+        val conflict: CheckoutConflicts?
     ) : Parcelable
 
     class MinimumOrderAmountNotReachedException(val minDeliveryAmount: Double) : BusinessException()

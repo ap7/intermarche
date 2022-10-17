@@ -414,11 +414,11 @@
     <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.newcart.Data.kt:38</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.newcart.Data.kt:75</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.newcart.Data.kt:87</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.newcart.MappingTest.kt:108</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.newcart.MappingTest.kt:185</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.newcart.MappingTest.kt:186</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.newcart.MappingTest.kt:198</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.newcart.MappingTest.kt:96</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.MappingTest.kt:108</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.MappingTest.kt:185</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.MappingTest.kt:186</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.MappingTest.kt:198</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.data.network.cart.MappingTest.kt:96</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.data.network.checkout.CheckoutRequestJson.kt:111</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.data.network.checkout.CheckoutRequestJson.kt:278</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.data.network.checkout.CheckoutRequestJson.kt:300</ID>

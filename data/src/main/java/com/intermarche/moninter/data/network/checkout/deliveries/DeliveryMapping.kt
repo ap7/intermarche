@@ -12,7 +12,7 @@ fun CartDeliveryResponseJson.toDomain(): Deliveries {
         amount = amount,
         itemsCount = numberItems,
         discountAmount = valuations?.totalDiscount ?: 0.0,
-        itmDelivery = carts?.firstOrNull { it.catalog == CatalogType.PDV }?.toItmDelivery(),
+        itmDelivery = carts?.firstOrNull { it.catalog == CatalogType.PDV }?.toItmDelivery(metaData),
         mkpDeliveries = carts?.filter { it.catalog == CatalogType.MKP }?.map { it.toMkpDelivery() },
         defaultPaymentTypes = defaultPayments?.map { it.paymentType.toPaymentType() } ?: emptyList(),
         conflict = metaData?.toCheckoutConflicts()
@@ -23,11 +23,12 @@ internal fun CartDeliveryResponseJson.MetaDataJson?.toDeliveryMethodError(
     accessMode: Store.AccessMode
 ): Set<DeliveryMethod.Error> {
     val errors = mutableSetOf<DeliveryMethod.Error>()
-    this?.invalid?.volumeConflict?.firstOrNull {
-        it.blockedDeliveryMethod?.any { it == accessMode.value } ?: false
-    }?.authorizedVolume?.let {
-        errors.add(DeliveryMethod.Error.VolumeConflict(it.toInt()))
-    }
+    this?.invalid?.volume?.firstOrNull { it.catalog == CatalogType.PDV.name }
+        ?.deliveryTypeAuthorizedVolume
+        ?.find { it.deliveryType?.toAccessMode() == accessMode }
+        ?.authorizedVolume?.let {
+            errors.add(DeliveryMethod.Error.VolumeConflict(it))
+        }
 
     this?.invalid?.deliveryMethods
         ?.firstOrNull {
@@ -51,7 +52,8 @@ fun CartDeliveryResponseJson.MetaDataJson.toCheckoutConflicts() = CheckoutConfli
     unavailableProducts = invalid?.unavailables?.mapNotNull { it.itemId } ?: emptyList(),
     noStockProducts = invalid?.stocks?.mapNotNull { it.itemId } ?: emptyList(),
     stockChanged = invalid?.partialStocks?.mapNotNull { it.itemId } ?: emptyList(),
-    maxVolumeExceeded = invalid?.volumeConflict?.firstOrNull()?.authorizedVolume?.toInt(),
+    maxVolumeExceeded = invalid?.volume?.firstOrNull { it.catalog == CatalogType.PDV.name }
+        ?.deliveryTypeAuthorizedVolume?.firstOrNull()?.authorizedVolume,
     exceededQuantities = emptyList(),
     servicePromoUnavailable = invalid?.services
         ?.firstOrNull { it.service == "PROMO" && it.catalog == "PDV" }?.items ?: emptyList(),

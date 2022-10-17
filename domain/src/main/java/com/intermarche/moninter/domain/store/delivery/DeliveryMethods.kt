@@ -61,19 +61,27 @@ data class DeliveryMethod(
             .filter { it.status == TimeSlot.Status.AVAILABLE }
     }
 
+    @Keep
     enum class ServiceStatus { ACTIVE, TEMPORARILY_UNAVAILABLE, IS_NOT_SERVED }
 
+    @Keep
     @Parcelize
     data class PaymentOption(
         val type: Type,
         val methods: List<Method>,
         val isExceptional: Boolean = false
     ) : Parcelable {
+        @Keep
         enum class Type { TERMINAL, ONLINE, PICKUP, DELIVERY }
+
+        @Keep
         enum class Method { CARD, CHECK }
+
+        @Keep
         enum class PaymentCard { CB, VISA, MASTERCARD, AMEX }
     }
 
+    @Keep
     @Parcelize
     data class Day(val date: LocalDate, val timeSlots: List<TimeSlot>) : Parcelable {
 
@@ -88,6 +96,7 @@ data class DeliveryMethod(
         }
     }
 
+    @Keep
     @Parcelize
     data class TimeSlot(
         val start: ZonedDateTime,
@@ -101,10 +110,14 @@ data class DeliveryMethod(
         val rayonTimeSlots: List<RayonTimeSlot> = emptyList(),
         val freeShipping: Boolean
     ) : Parcelable {
+        @Keep
         enum class PeriodType { NORMAL, INCREASED, PROMO }
+
+        @Keep
         enum class Status { AVAILABLE, UNAVAILABLE, FULL, HOLIDAY }
     }
 
+    @Keep
     @Parcelize
     data class ServiceProvider(
         val id: String,
@@ -113,6 +126,7 @@ data class DeliveryMethod(
         val deliveryCost: DeliveryCost
     ) : Parcelable
 
+    @Keep
     @Parcelize
     data class ServiceProviderMetaData(
         val idServiceProvider: String,
@@ -122,6 +136,7 @@ data class DeliveryMethod(
         val partnerType: PartnerType?
     ) : Parcelable
 
+    @Keep
     @Parcelize
     data class RayonTimeSlot(
         val id: Int,
@@ -130,6 +145,7 @@ data class DeliveryMethod(
         val open: Boolean?
     ) : Parcelable
 
+    @Keep
     @Parcelize
     data class DeliveryCost(
         val locationFees: Double,
@@ -138,10 +154,13 @@ data class DeliveryMethod(
         val cost: Double
     ) : Parcelable
 
+    @Keep
     sealed class Error() : Parcelable {
+        @Keep
         @Parcelize
         data class VolumeConflict(val authorizedVolume: Int) : Error()
 
+        @Keep
         @Parcelize
         data class AuthorizedPaymentTypes(val authorizedPaymentTypes: List<PaymentOption.Type>) :
             Error()
@@ -159,6 +178,7 @@ data class NextTimeSlot(
 ) : Parcelable
 
 data class Fee(val type: Type, val amount: Amount) {
+    @Keep
     enum class Type { PREPARATION, DELIVERY, VOLUME, LOCATION }
 }
 

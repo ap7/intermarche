@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.res.Resources
 import android.os.Parcelable
 import android.util.SparseArray
+import androidx.annotation.Keep
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.formatQuantityWithUnitWeight
@@ -24,8 +25,9 @@ import kotlinx.android.parcel.RawValue
 class QuantityContent(context: Context) {
     private val resources = context.resources
 
+    @Keep
     @Parcelize
-    class Item(val units: Int, val label: String, val benefit: Benefit? = null) : Parcelable {
+    data class Item(val units: Int, val label: String, val benefit: Benefit? = null) : Parcelable {
 
         override fun toString(): String {
             return label
@@ -35,6 +37,7 @@ class QuantityContent(context: Context) {
             val DeleteItem = Item(0, "")
         }
 
+        @Keep
         @Parcelize
         data class Benefit(val text: @RawValue CharSequence) : Parcelable
     }

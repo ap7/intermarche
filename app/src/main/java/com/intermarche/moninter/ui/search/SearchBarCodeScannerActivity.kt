@@ -7,6 +7,7 @@ import android.media.ToneGenerator
 import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.viewModels
+import androidx.annotation.Keep
 import androidx.databinding.library.baseAdapters.BR
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -296,4 +297,5 @@ class SearchBarCodeScannerActivity :
     }
 }
 
+@Keep
 class ScanFailedException(val throwable: Throwable) : Exception(throwable)

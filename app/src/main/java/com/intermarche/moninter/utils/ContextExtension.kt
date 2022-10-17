@@ -47,7 +47,6 @@ import io.flutter.embedding.engine.FlutterEngineCache
 import io.flutter.embedding.engine.dart.DartExecutor
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
-import timber.log.Timber
 
 inline fun <reified T> Context.intentFor() = Intent(this, T::class.java)
 inline fun <reified T : Activity> Context.startActivity() = startActivity(intentFor<T>())
@@ -377,14 +376,13 @@ fun Context.spToPx(sp: Float): Float {
 fun isAppOnForeground() = ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(RESUMED)
 fun isAppOnBackground() = !isAppOnForeground()
 
-fun Context.getXanderUserAgent(): String? {
-    return try {
-        WebSettings.getDefaultUserAgent(this)
-    } catch (e: java.lang.Exception) {
-        Timber.e("Unable to find a userAgent - Exception: " + e.message)
-        null
-    }
-}
+class XanderUserAgentException(val error: Throwable) : Exception(error)
+
+fun Context.getXanderUserAgent(): String? = kotlin.runCatching {
+    WebSettings.getDefaultUserAgent(this)
+}.onFailure {
+    CrashlyticsExceptionReporter.reportNotFatalException(XanderUserAgentException(it))
+}.getOrNull()
 
 fun Context.cacheFlutterEngine(engineId: String = MonInterApplication.PROSPECTUS_ENGINE) {
     // Flutter

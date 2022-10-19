@@ -1,0 +1,66 @@
+package com.intermarche.moninter.data.network.cart
+
+import com.google.gson.Gson
+import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartRequestJson
+import com.intermarche.moninter.data.network.checkout.toJson
+import com.intermarche.moninter.data.network.executeSafeApiCall
+import com.intermarche.moninter.domain.cart.CartEvent
+import com.intermarche.moninter.domain.cart.CartSnapshot
+import com.intermarche.moninter.domain.cart.ServerCartsRepository
+import com.intermarche.moninter.domain.cart.SynchronizedItems
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+class ServerCartsRepositoryImpl(
+    private val cartApi: CartApi,
+    private val gson: Gson,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+
+) : ServerCartsRepository {
+    override suspend fun getCarts(
+        storeId: String,
+        rcId: String?,
+        anonymousCartId: String?
+    ): Result<SynchronizedItems.FilledSynchronizedItems> = withContext(backgroundDispatcher) {
+        executeSafeApiCall {
+            cartApi.synchronizeCarts(
+                storeId = storeId,
+                actions = emptyList(),
+                synchronizeCartRequestJson = SynchronizeCartRequestJson(
+                    events = emptyList(),
+                    lastSynchronizedCart = null
+                ),
+                rcId = rcId,
+                anonymousCartId = anonymousCartId
+            )
+        }.mapCatching {
+            it.toSynchronizedItems()
+        }
+    }
+
+    override suspend fun synchronizeCarts(
+        storeId: String,
+        rcId: String?,
+        anonymousCartId: String?,
+        valuationNeeded: Boolean,
+        events: List<CartEvent>,
+        cartSnapshot: CartSnapshot?
+    ): Result<SynchronizedItems.FilledSynchronizedItems> = withContext(backgroundDispatcher) {
+        executeSafeApiCall {
+            val minimumEventDate = cartSnapshot?.lastSyncDate?.plusSeconds(1)
+            cartApi.synchronizeCarts(
+                storeId = storeId,
+                actions = if (valuationNeeded) listOf("VALUATION", "ANIMATIONS") else emptyList(),
+                synchronizeCartRequestJson = SynchronizeCartRequestJson(
+                    events = events.map { it.toJson(minimumEventDate) },
+                    lastSynchronizedCart = cartSnapshot?.toJson(storeId, gson)
+                ),
+                rcId = rcId,
+                anonymousCartId = anonymousCartId
+            )
+        }.mapCatching {
+            it.toSynchronizedItems()
+        }
+    }
+}

@@ -21,6 +21,15 @@ interface CartApi {
         @Query("anonymousCartId") anonymousCartId: String?
     ): Single<SynchronizeCartResponseJson.ShoppingCartJson>
 
+    @POST("panier/v1/stores/{storeId}/carts?isActiveAnonymousPersistence=true")
+    suspend fun synchronizeCarts(
+        @Path("storeId") storeId: String,
+        @Query("actions") actions: List<String>,
+        @Body synchronizeCartRequestJson: SynchronizeCartRequestJson,
+        @Query("customerId") rcId: String?,
+        @Query("anonymousCartId") anonymousCartId: String?
+    ): SynchronizeCartResponseJson.ShoppingCartJson
+
     @DELETE("panier/v1/customers/{customerId}/carts")
     fun clearSellerCart(
         @Path("customerId") accountId: String,

@@ -1,0 +1,18 @@
+package com.intermarche.moninter.domain.cart
+
+interface ServerCartsRepository {
+    suspend fun getCarts(
+        storeId: String,
+        rcId: String?,
+        anonymousCartId: String?
+    ): Result<SynchronizedItems.FilledSynchronizedItems>
+
+    suspend fun synchronizeCarts(
+        storeId: String,
+        rcId: String?,
+        anonymousCartId: String?,
+        valuationNeeded: Boolean,
+        events: List<CartEvent>,
+        cartSnapshot: CartSnapshot?
+    ): Result<SynchronizedItems.FilledSynchronizedItems>
+}

@@ -320,7 +320,9 @@
                             android:paddingEnd="@dimen/value_16dp"
                             android:paddingBottom="@dimen/value_8dp"
                             android:id="@+id/section_alternatives"
-                            android:text="@string/product_alternatives_details_header" />
+                            android:text="@string/product_alternatives_details_header"
+                            android:drawableTint="@color/grey900"
+                            />
 
                         <FrameLayout
                             android:id="@+id/product_alternatives_container"

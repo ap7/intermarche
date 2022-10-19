@@ -23,5 +23,13 @@ interface ServerCartsRepository {
         keepAuthenticatedCarts: Boolean
     ): Result<SynchronizedItems.FilledSynchronizedItems>
 
-    suspend fun deleteAnonymousCarts(anonymousCartId: String): Result<Unit>
+    suspend fun deleteCarts(
+        rcId: String,
+        sellerId: String? = null
+    ): Result<Unit>
+
+    suspend fun deleteAnonymousCarts(
+        anonymousCartId: String,
+        sellerId: String? = null
+    ): Result<Unit>
 }

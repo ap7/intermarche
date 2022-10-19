@@ -95,7 +95,7 @@ class MergeCartsOnAuthUseCaseTest {
         useCase.shouldAskForMergeChoice()
 
         // Then
-        verify(serverCartsRepository, never()).deleteAnonymousCarts(any())
+        verify(serverCartsRepository, never()).deleteAnonymousCarts(any(), any())
         verify(serverCartsRepository).getCarts(any(), any(), any())
         verify(shoppingCartRepository).updateCartsSnapshot(
             eq(emptyList()),
@@ -317,7 +317,7 @@ class MergeCartsOnAuthUseCaseTest {
         useCase.continueWithConnectedCart()
 
         // Then
-        verify(serverCartsRepository).deleteAnonymousCarts(eq("anonymousCartId"))
+        verify(serverCartsRepository).deleteAnonymousCarts(eq("anonymousCartId"), any())
     }
 
     @Test

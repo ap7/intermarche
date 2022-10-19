@@ -20,6 +20,7 @@ import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.ShoppingCartsUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -102,6 +103,9 @@ class ShoppingCartViewModelTest {
     @Mock
     private lateinit var quantityUpdateUseCase: QuantityUpdateUseCase
 
+    @Mock
+    private lateinit var shoppingCartsUseCase: ShoppingCartsUseCase
+
     private lateinit var resources: AndroidResources
 
     val productData = Data().domain
@@ -151,6 +155,7 @@ class ShoppingCartViewModelTest {
             localPreferences = localPreferences,
             freeShippingConditionUseCase = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase,
+            shoppingCartsUseCase = shoppingCartsUseCase,
             tagManager = mock(),
             tagContext = mock(),
             backgroundDispatcher = UnconfinedTestDispatcher()
@@ -192,6 +197,7 @@ class ShoppingCartViewModelTest {
             productCategoryRepository = universeRepository,
             onlinePreferences = mock(),
             localPreferences = localPreferences,
+            shoppingCartsUseCase = shoppingCartsUseCase,
             recommendationUseCase = mock(),
             freeShippingConditionUseCase = mock(),
             tagManager = mock(),
@@ -247,6 +253,7 @@ class ShoppingCartViewModelTest {
             productCategoryRepository = universeRepository,
             onlinePreferences = mock(),
             recommendationUseCase = mock(),
+            shoppingCartsUseCase = shoppingCartsUseCase,
             localPreferences = localPreferences,
             freeShippingConditionUseCase = mock(),
             tagManager = mock(),

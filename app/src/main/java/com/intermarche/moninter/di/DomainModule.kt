@@ -61,6 +61,7 @@ import com.intermarche.moninter.domain.cart.ServerCartsRepository
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.cart.ShoppingCartsUseCase
 import com.intermarche.moninter.domain.cart.SubstitutionUseCase
 import com.intermarche.moninter.domain.checkout.DeliveriesRepository
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
@@ -1045,5 +1046,18 @@ class DomainModule {
         cartsSyncerJobsRepository = cartsSyncerJobsRepository,
         appScope = GlobalScope,
         syncer = syncer
+    )
+
+    @Provides
+    fun provideShoppingCartsUseCase(
+        shoppingCartRepository: ShoppingCartRepository,
+        cartsSyncerJobsRepository: CartsSyncerJobsRepository,
+        serverCartsRepository: ServerCartsRepository,
+        onlinePreferences: OnlinePreferences,
+    ) = ShoppingCartsUseCase(
+        shoppingCartRepository = shoppingCartRepository,
+        cartsSyncerJobsRepository = cartsSyncerJobsRepository,
+        onlinePreferences = onlinePreferences,
+        serverCartsRepository = serverCartsRepository
     )
 }

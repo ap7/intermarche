@@ -7,7 +7,6 @@ import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
 import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY_MKP
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
-import com.intermarche.moninter.data.network.cart.CartApi
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.CartEvent
 import com.intermarche.moninter.domain.cart.CartEventType
@@ -66,7 +65,6 @@ class LocalShoppingCartRepository(
     private val productConverter: ProductToDatabaseEntityConverter,
     var isUserConnectedInit: Boolean,
     private val onlinePreferences: OnlinePreferences,
-    private val cartApi: CartApi,
     private val exceptionReporter: ExceptionReporter,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ShoppingCartRepository {
@@ -901,32 +899,10 @@ class LocalShoppingCartRepository(
             .onErrorComplete()
     }
 
-    /**
-     * Clear the basket (user action). Adds a CLEAR_BASKET event with it's sellerId on the stack of events.
-     */
-    override fun clearSellerCart(isUserConnected: Boolean, sellerId: String): Completable {
-        return if (!isUserConnected) {
-            Completable.create { emitter ->
-                dao.removeSellerEvents(sellerId)
-                cart.remove(sellerId)
-                onChange.onNext(empty())
-                emitter.onComplete()
-            }
-                .subscribeOn(ItmSchedulers.computation())
-        } else {
-            clearOnlineCart(sellerId)
-        }
-    }
-
-    private fun clearOnlineCart(sellerId: String): Completable {
-        val accountId = onlinePreferences.getAuthProfile()?.accountId ?: ""
-        return cartApi.clearSellerCart(accountId = accountId, sellerId = sellerId)
-            .doOnComplete {
-                dao.removeSellerEvents(sellerId)
-                cart.remove(sellerId)
-                onChange.onNext(empty())
-            }
-            .subscribeOn(ItmSchedulers.computation())
+    override suspend fun clearSellerCart(sellerId: String) = withContext(backgroundDispatcher) {
+        dao.removeSellerEvents(sellerId)
+        cart.remove(sellerId)
+        onChange.onNext(empty())
     }
 
     override fun getTotalItems(): Int {

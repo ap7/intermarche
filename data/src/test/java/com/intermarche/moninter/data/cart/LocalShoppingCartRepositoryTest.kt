@@ -7,7 +7,6 @@ import com.intermarche.moninter.data.cart.DaoCartEventType.COMMENT
 import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
-import com.intermarche.moninter.data.network.cart.CartApi
 import com.intermarche.moninter.data.network.product.Data
 import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.cart.CartEvent
@@ -52,7 +51,6 @@ import org.mockito.ArgumentMatchers
 import org.mockito.Mock
 import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
-import org.mockito.internal.verification.Times
 import org.mockito.junit.MockitoJUnitRunner
 import org.threeten.bp.ZonedDateTime
 
@@ -65,16 +63,12 @@ class LocalShoppingCartRepositoryTest {
             productConverter = converter,
             isUserConnectedInit = true,
             onlinePreferences = mock(),
-            cartApi = cartApi,
             exceptionReporter = exceptionReporter
         )
     }
 
     @Mock
     private lateinit var dao: LocalShoppingCartDao
-
-    @Mock
-    private lateinit var cartApi: CartApi
 
     @Mock
     private lateinit var converter: ProductToDatabaseEntityConverter
@@ -805,27 +799,6 @@ class LocalShoppingCartRepositoryTest {
         assertThat(repository["product1"]).isNull()
         assertThat(repository.getAll(ITM)).isEmpty()
         verify(dao).clear()
-        test.assertValueCount(1)
-    }
-
-    @Test
-    fun should_not_append_a_clear_event_when_clear_is_called_when_user_not_connected() {
-        val isUserConnected = false
-        // Given
-        given(dao.getAllEvents()).willReturn(Single.just(emptyList()))
-        repository.addProductToCart(defaultProduct.copy(itemId = "product1"), 1, {})
-        repository.addProductToCart(defaultProduct.copy(itemId = "product2"), 1, {})
-        repository.addProductToCart(defaultProduct.copy(itemId = "product3"), 2, {})
-        repository.addProductToCart(defaultProduct.copy(itemId = "product3"), 0, {})
-
-        // When
-        val test = repository.changes.test()
-        repository.clearSellerCart(isUserConnected, ITM_SELLER_ID).test()
-
-        // Then
-        assertThat(repository.getAll(ITM)).isEmpty()
-        verify(dao, Times(3)).insert(argThat { it.type == QUANTITY })
-        verify(dao).removeSellerEvents(ITM_SELLER_ID)
         test.assertValueCount(1)
     }
 

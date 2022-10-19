@@ -433,7 +433,6 @@ class DataModule {
         localShoppingCartDao: LocalShoppingCartDao,
         converter: ProductToDatabaseEntityConverter,
         onlinePreferences: OnlinePreferences,
-        cartApi: CartApi,
         exceptionReporter: ExceptionReporter
     ): ShoppingCartRepository {
         return LocalShoppingCartRepository(
@@ -441,7 +440,6 @@ class DataModule {
             converter,
             isUserConnectedInit = onlinePreferences.containsAccount(),
             onlinePreferences = onlinePreferences,
-            cartApi = cartApi,
             exceptionReporter = exceptionReporter,
         )
     }

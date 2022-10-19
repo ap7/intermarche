@@ -21,6 +21,7 @@ import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.ShoppingCartsUseCase
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
@@ -67,6 +68,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
 import kotlinx.coroutines.rx2.rxSingle
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 
 @Suppress("LongParameterList", "TooManyFunctions")
@@ -82,6 +84,7 @@ class ShoppingCartViewModel(
     private val localPreferences: LocalPreferences,
     private val freeShippingConditionUseCase: FreeShippingConditionUseCase,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
+    private val shoppingCartsUseCase: ShoppingCartsUseCase,
     private val tagManager: TagManager,
     private val tagContext: TagContext,
     @BackgroundDispatcher
@@ -417,11 +420,7 @@ class ShoppingCartViewModel(
                     primaryAction = {
                         viewModelScope.launch(backgroundDispatcher) {
                             dismissDialog()
-                            kotlin.runCatching { clearShoppingCart(sellerId).await() }
-                                .onFailure {
-                                    Timber.e(it)
-                                    _singleEvent.emit(SingleEvent.ToastCommonError(it))
-                                }
+                            clearShoppingCart(sellerId)
                         }
                     },
                     secondaryActionLabelRes = R.string.cancel,
@@ -565,9 +564,13 @@ class ShoppingCartViewModel(
             syncCart().onErrorComplete().await()
         }
 
-    fun clearShoppingCart(sellerId: String): Completable {
-        clearLiveData.postValue(shoppingCart.getItems(sellerId).toList())
-        return shoppingCart.clearSellerCart(sellerId)
+    private suspend fun clearShoppingCart(sellerId: String) = withContext(backgroundDispatcher) {
+        shoppingCartsUseCase.clearSellerCart(sellerId).onSuccess {
+            clearLiveData.postValue(it)
+        }.onFailure {
+            Timber.e(it)
+            _singleEvent.emit(SingleEvent.ToastCommonError(it))
+        }
     }
 
     fun addOrUpdateComment(product: Product, comment: String) = viewModelScope.launch(backgroundDispatcher) {

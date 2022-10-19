@@ -191,19 +191,6 @@ class ShoppingCart(
             .filter { it.value.isNotEmpty() }.keys.any { it.id == ITM_SELLER_ID }
     }
 
-    fun clearSellerCart(cartSellerId: String): Completable {
-        if (cartSellerId == ITM_SELLER_ID) {
-            lotListProducts?.clear()
-        }
-        return shoppingCartRepository.clearSellerCart(
-            isUserConnected = userSession.isSignedIn(),
-            sellerId = cartSellerId
-        )
-            .andThen {
-                syncCart()
-            }
-    }
-
     fun updateCartSubstitution(acceptsSubstitution: Boolean, withSync: Boolean = true) {
         shoppingCartRepository.updateCartSubstitution(acceptsSubstitution) {
             if (withSync) {

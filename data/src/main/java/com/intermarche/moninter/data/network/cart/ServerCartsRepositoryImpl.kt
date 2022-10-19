@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.cart
 import com.google.gson.Gson
 import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartRequestJson
 import com.intermarche.moninter.data.network.checkout.toJson
+import com.intermarche.moninter.data.network.executeNoBodyApiResponse
 import com.intermarche.moninter.data.network.executeSafeApiCall
 import com.intermarche.moninter.domain.cart.CartEvent
 import com.intermarche.moninter.domain.cart.CartSnapshot
@@ -81,11 +82,24 @@ class ServerCartsRepositoryImpl(
         }.mapCatching { it.toSynchronizedItems() }
     }
 
-    override suspend fun deleteAnonymousCarts(
-        anonymousCartId: String
+    override suspend fun deleteCarts(
+        rcId: String,
+        sellerId: String?
     ): Result<Unit> = withContext(backgroundDispatcher) {
-        executeSafeApiCall {
-            cartApi.deleteAnonymousCarts(anonymousCartId = anonymousCartId)
+        executeNoBodyApiResponse {
+            cartApi.deleteCarts(accountId = rcId, sellerId = sellerId)
+        }
+    }
+
+    override suspend fun deleteAnonymousCarts(
+        anonymousCartId: String,
+        sellerId: String?
+    ): Result<Unit> = withContext(backgroundDispatcher) {
+        executeNoBodyApiResponse {
+            cartApi.deleteAnonymousCarts(
+                anonymousCartId = anonymousCartId,
+                sellerId = sellerId
+            )
         }
     }
 }

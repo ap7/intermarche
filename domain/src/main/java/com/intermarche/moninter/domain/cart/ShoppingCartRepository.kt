@@ -94,7 +94,7 @@ interface UserShoppingCartRepository {
 
     fun addOrUpdateComment(product: Product, comment: String): Item
 
-    fun clearSellerCart(isUserConnected: Boolean, sellerId: String): Completable
+    suspend fun clearSellerCart(sellerId: String)
 
     // Get new cart total items count
     fun getTotalItems(): Int

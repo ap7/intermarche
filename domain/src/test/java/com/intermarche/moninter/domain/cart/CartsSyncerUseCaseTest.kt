@@ -91,8 +91,15 @@ class CartsSyncerUseCaseTest {
             keepAuthenticatedCarts: Boolean
         ): Result<SynchronizedItems.FilledSynchronizedItems> = Result.failure(NotImplementedError())
 
-        override suspend fun deleteAnonymousCarts(anonymousCartId: String): Result<Unit> =
-            Result.failure(NotImplementedError())
+        override suspend fun deleteCarts(
+            rcId: String,
+            sellerId: String?
+        ): Result<Unit> = Result.failure(NotImplementedError())
+
+        override suspend fun deleteAnonymousCarts(
+            anonymousCartId: String,
+            sellerId: String?
+        ): Result<Unit> = Result.failure(NotImplementedError())
     }
     @Mock private lateinit var cartsSyncerJobsRepository: CartsSyncerJobsRepository
 

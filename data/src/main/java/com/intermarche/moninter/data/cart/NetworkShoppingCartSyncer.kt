@@ -25,6 +25,7 @@ import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.SingleSubject
+import kotlinx.coroutines.rx2.rxCompletable
 import timber.log.Timber
 
 @Deprecated("Delete with FF isAnonymousCartEnabled")
@@ -197,8 +198,9 @@ class NetworkShoppingCartSyncer(
         val authProfile = onlinePreferences.getAuthProfile()
 
         return if (cartRepository.popDeleteRemoteCartOnNextSync() && authProfile != null) {
-            cartApi.clearSellerCart(authProfile.accountId, null)
-                .subscribeOn(ItmSchedulers.io())
+            rxCompletable {
+                cartApi.deleteCarts(authProfile.accountId, null)
+            }.subscribeOn(ItmSchedulers.io())
         } else Completable.complete()
     }
 }

@@ -66,6 +66,7 @@ import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.cart.ShoppingCartsUseCase
 import com.intermarche.moninter.domain.cart.SubstitutionUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase
@@ -528,6 +529,7 @@ class AppModule(private val application: Application) {
         localPreferences: LocalPreferences,
         freeShippingConditionUseCase: FreeShippingConditionUseCase,
         quantityUpdateUseCase: QuantityUpdateUseCase,
+        shoppingCartsUseCase: ShoppingCartsUseCase,
         tagManager: TagManager,
         tagContext: TagContext
     ): ShoppingCartViewModel {
@@ -543,6 +545,7 @@ class AppModule(private val application: Application) {
             localPreferences = localPreferences,
             freeShippingConditionUseCase = freeShippingConditionUseCase,
             quantityUpdateUseCase = quantityUpdateUseCase,
+            shoppingCartsUseCase = shoppingCartsUseCase,
             tagManager = tagManager,
             tagContext = tagContext
         )

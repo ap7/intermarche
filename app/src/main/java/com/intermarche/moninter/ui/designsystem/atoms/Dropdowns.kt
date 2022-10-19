@@ -72,7 +72,7 @@ fun <E> ItmDropdownOutlinedField(
                 DropdownMenuItem(onClick = {
                     onSelectOption(key)
                 }) {
-                    TextContentMR(labelResData = labelResData)
+                    TextContentMR(labelResData = label)
                 }
             }
         }

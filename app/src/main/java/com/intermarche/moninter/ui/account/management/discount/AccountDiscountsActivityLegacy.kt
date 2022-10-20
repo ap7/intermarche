@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.management.discount
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.view.MenuItem
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.discount.BenefitCode
@@ -78,6 +79,17 @@ class AccountDiscountsActivityLegacy :
         }
 
         bindTitleToFragment(R.id.fragment_placeholder)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return if (item.itemId == android.R.id.home) {
+            onBackPressed()
+            true
+        } else return super.onOptionsItemSelected(item)
+    }
+
+    override fun onBackPressed() {
+        handleBack(AccountAdvantagesActivity.createIntent(this))
     }
 
     override fun onResume() {

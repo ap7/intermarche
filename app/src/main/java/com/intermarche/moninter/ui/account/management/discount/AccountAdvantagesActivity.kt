@@ -64,7 +64,7 @@ class AccountAdvantagesActivity :
             }
         }
         viewModel.updateOptionsMenu.observe(this) { invalidateOptionsMenu() }
-        viewModel.signedOutRedirection.observe(this) { goToAccount() }
+        viewModel.signedOutRedirection.observe(this) { onBackPressed() }
     }
 
     override fun onResume() {
@@ -104,11 +104,7 @@ class AccountAdvantagesActivity :
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
             android.R.id.home -> {
-                if (isTaskRoot) {
-                    goToAccount()
-                } else {
-                    super.onBackPressed()
-                }
+                onBackPressed()
                 true
             }
             R.id.loyalty_delete_menu_item_delete -> {
@@ -135,9 +131,8 @@ class AccountAdvantagesActivity :
         }
     }
 
-    private fun goToAccount() {
-        goTo(AccountActivity.createIntent(this))
-        finish()
+    override fun onBackPressed() {
+        handleBack(AccountActivity.createIntent(this))
     }
 }
 

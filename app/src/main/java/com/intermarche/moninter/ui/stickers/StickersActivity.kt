@@ -22,6 +22,7 @@ import com.intermarche.moninter.databinding.StickersActivityBinding
 import com.intermarche.moninter.system.event.EmptyEventObserver
 import com.intermarche.moninter.system.event.EventObserver
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.stickers.ShareStickersActivity.Companion.ARG_RESULT_MESSAGE
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
@@ -89,7 +90,7 @@ class StickersActivity : NavigableActivity(
                 displaySnackbar(it)
             }
         )
-        viewModel.actionFinish.observe(this, Observer { if (it) finish() })
+        viewModel.actionFinish.observe(this, Observer { if (it) onBackPressed() })
         viewModel.actionOpenUrl.observe(this, EventObserver { openCustomTab(it) })
         viewModel.actionGoToShop.observe(
             this,
@@ -169,7 +170,10 @@ class StickersActivity : NavigableActivity(
     }
 
     override fun onBackPressed() {
-        if (viewModel.isShowManualOnStart) {
+        if (isTaskRoot) {
+            goTo(AccountAdvantagesActivity.createIntent(this))
+            super.onBackPressed()
+        } else if (viewModel.isShowManualOnStart) {
             finish()
         } else {
             super.onBackPressed()
@@ -183,6 +187,7 @@ class StickersActivity : NavigableActivity(
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
+            android.R.id.home -> onBackPressed()
             R.id.manual -> {
                 tagManager.tagEvent(
                     getString(R.string.interaction_stickers_open_manual),

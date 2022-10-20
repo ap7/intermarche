@@ -34,6 +34,8 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
+import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivityLegacy
+import com.intermarche.moninter.ui.account.management.discount.DiscountLegacyFragmentDisplay
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity
@@ -56,6 +58,7 @@ import com.intermarche.moninter.ui.prospectus.view.FlutterProspectusActivity
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
+import com.intermarche.moninter.ui.stickers.StickersActivity
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.details.StoreDetailsActivityResultContract
 import com.intermarche.moninter.ui.store.details.StoreDetailsLauncherParams
@@ -201,6 +204,15 @@ class UriToIntentMapper(
                     )
                     it.startsWith(LOYALTY_PATH, ignoreCase = true) -> manageLoyalty(uri, emitter)
                     it.startsWith(BILAN_CONSO_RECAP_PATH) -> manageBilanConso(emitter)
+                    it.matches(ACCOUNT_STICKERS_PATH.toRegex()) -> emitter.onSuccess(
+                        StickersActivity.createIntent(activity)
+                    )
+                    it.matches(ACCOUNT_VOUCHER_PATH.toRegex()) -> emitter.onSuccess(
+                        AccountDiscountsActivityLegacy.createIntent(
+                            activity,
+                            DiscountLegacyFragmentDisplay.Coupons
+                        )
+                    )
                     it.startsWith(ACCOUNT_PATH, ignoreCase = true) -> emitter.onSuccess(
                         AccountActivity.createIntent(activity)
                     )

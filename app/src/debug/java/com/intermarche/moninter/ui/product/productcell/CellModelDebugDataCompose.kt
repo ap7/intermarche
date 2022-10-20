@@ -303,7 +303,7 @@ val listenerCell: (actions: CellProductActions, cellProductModel: CellProductMod
 fun ListCellProducts(
     listProducts: List<CellProductModel>,
     isUserConnected: Boolean,
-    listener: (CellProductActions, CellProductModel) -> Unit
+    listener: (CellProductActions, CellProductModel) -> Unit,
 ) {
     LazyColumn {
         items(listProducts) { product ->
@@ -343,7 +343,10 @@ private fun PreviewRenderings() {
     MonInterTheme {
         LazyColumn {
             items(CellProductCartRendering.values()) {
-                CellProduct(buildCellProductModel(it), { _, _ -> })
+                CellProduct(
+                    state = buildCellProductModel(it),
+                    listener = { _, _ -> }
+                )
             }
         }
     }

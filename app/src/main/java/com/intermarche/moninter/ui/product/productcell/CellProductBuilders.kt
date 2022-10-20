@@ -5,6 +5,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.getUnitsPerWeight
@@ -20,9 +21,13 @@ import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ui.cart.decoratePriceBeforeDiscount
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel
 import com.intermarche.moninter.ui.product.getScoreColor
+import com.intermarche.moninter.ui.product.productcell.CellProductActions.COMMENT
+import com.intermarche.moninter.ui.product.productcell.CellProductActions.DELETE
+import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering.CART
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.formatOrigin
 import com.intermarche.moninter.ui.shared.views.product.getDeliveryLabel
+import com.intermarche.moninter.utils.ComposePackagePrivate
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.formatCDNImageUrl
@@ -70,15 +75,16 @@ fun CellProduct(
     }
 }
 
+@OptIn(ComposePackagePrivate::class)
 @Composable
-fun CellProduct(
+fun CartCellProduct(
     item: ShoppingCart.Item,
     listener: (CellProductActions, ShoppingCart.Item) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
-    CellProduct(
+    CartCellProduct(
         state = item.product.toCellProductUiState(
-            cartRendering = CellProductCartRendering.CART,
+            cartRendering = CART,
             quantityLabel = item.getQuantityLabel(),
             quantity = item.quantityIncrementCount,
             strikeThroughPrice = item
@@ -90,21 +96,22 @@ fun CellProduct(
         ),
         listener = { action, _ -> listener(action, item) },
         listActionsOverflow = arrayListOf(
-            stringResource(R.string.add_comment_to_picker)
-                to { listener(CellProductActions.COMMENT, item) },
-            stringResource(R.string.remove_cart_item)
-                to { listener(CellProductActions.DELETE, item) }
+            stringResource(string.add_comment_to_picker)
+                to { listener(COMMENT, item) },
+            stringResource(string.remove_cart_item)
+                to { listener(DELETE, item) }
         ),
         modifier = modifier
     )
 }
 
+@OptIn(ComposePackagePrivate::class)
 @Composable
 fun CellProductReadOnly(
     item: ShoppingCart.Item,
-    cartRendering: CellProductCartRendering = CellProductCartRendering.CUMBERSOME
+    cartRendering: CellProductCartRendering = CellProductCartRendering.CUMBERSOME,
 ) {
-    CellProduct(
+    CartCellProduct(
         state = item.product.toCellProductUiState(
             cartRendering = cartRendering,
             quantityLabel = item.getQuantityLabel(countryLocale),
@@ -125,7 +132,7 @@ fun Product.toCellProductUiState(
     price: String,
     shoppingListAllowed: Boolean = false,
     customOffer: Boolean = false,
-    hasComment: Boolean = false
+    hasComment: Boolean = false,
 ): CellProductUiState {
     val pictos = pictosToQuickView().map { it.imageUrl }
     return CellProductUiState(

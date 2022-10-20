@@ -79,7 +79,7 @@ import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
-import com.intermarche.moninter.ui.product.productcell.CellProduct
+import com.intermarche.moninter.ui.product.productcell.CartCellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import kotlin.math.min
 import kotlinx.coroutines.launch
@@ -295,7 +295,7 @@ fun FilledCartView(
                         }
 
                         items(items = items) { item ->
-                            CellProduct(
+                            CartCellProduct(
                                 item = item,
                                 listener = listener
                             )
@@ -533,7 +533,7 @@ internal fun UnavailableItems(
             )
         } else {
             items.forEachIndexed { index, item ->
-                CellProduct(
+                CartCellProduct(
                     item = item,
                     listener = listener,
                     modifier = Modifier.padding(vertical = 8.dp)

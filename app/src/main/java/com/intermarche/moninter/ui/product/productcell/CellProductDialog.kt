@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.utils.ComposePackagePrivate
 import com.intermarche.moninter.utils.PriceFormatter
 
 @Composable
@@ -32,6 +33,7 @@ fun CellProductForDialogs(item: ShoppingCart.Item) {
     )
 }
 
+@OptIn(ComposePackagePrivate::class)
 @Composable
 fun CellProductForDialogs(model: CellProductUiState) {
     Row(
@@ -57,7 +59,11 @@ fun CellProductForDialogs(model: CellProductUiState) {
                 conditioning = model.conditioning,
                 isAvailable = true
             )
-            Spacer(modifier = Modifier.weight(1f).defaultMinSize(minHeight = 8.dp))
+            Spacer(
+                modifier = Modifier
+                    .weight(1f)
+                    .defaultMinSize(minHeight = 8.dp)
+            )
             QuantityOrdered(
                 quantityLabel = model.quantityLabel,
                 modifier = Modifier.align(Alignment.End)

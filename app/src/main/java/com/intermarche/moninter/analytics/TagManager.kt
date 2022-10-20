@@ -1785,7 +1785,6 @@ class TagManager(
         )
     }
 
-    @OptIn(DelicateCoroutinesApi::class)
     fun tagSearchStoreScreen(pdvIsPresent: Boolean) {
         tagScreenView(
             if (pdvIsPresent) SCREEN_SEARCH_STORE_SCREEN_WITH_LOCAL_PDV else {

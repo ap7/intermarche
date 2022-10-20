@@ -377,6 +377,12 @@
       "name": "Confirmer reception",
       "description": "",
       "isEnabled": false
+    },
+    {
+      "id": "tech_product_tile_redesign",
+      "name": "nouvelle tuile produit",
+      "description": "",
+      "isEnabled": false
     }
   ]
 }

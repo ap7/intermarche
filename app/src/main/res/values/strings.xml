@@ -761,20 +761,23 @@
 
     <string name="community_status_processing">En cours de traitement</string>
     <string name="community_status_processing_title">Il nous reste à valider vos pièces justificatives</string>
-    <string name="community_status_processing_desc">Vous recevrez dans les prochains jours un e-mail pour confirmer votre inscription</string>
-    <string name="community_status_processing_active">Vos avantages restent actifs toute la durée du traitement</string>
+    <string name="community_status_processing_desc">Vous recevrez dans les prochains jours un e-mail suite au traitement de votre demande d\'inscription</string>
+    <string name="community_status_processing_prolong_desc">Vous recevrez dans les prochains jours un e-mail suite au traitement de votre demande de prolongation d\'inscription.</string>
+    <string name="community_status_baby_processing_desc">Vous allez recevoir un e-mail suite au traitement de votre demande d\'inscription.</string>
+    <string name="community_status_baby_processing_prolong_desc">Votre demande est finalisée. Vous recevrez un e-mail dès la prolongation de vos avantages.</string>
+    <string name="community_status_processing_active">Vous bénéficiez toujours de vos avantages tant que votre demande est en cours de traitement.</string>
     <string name="community_status_processing_active_validated">Validée le %1$s</string>
     <string name="community_status_validated">Validée</string>
     <string name="community_status_validated_date">Validée le %1$s - Expire le %2$s</string>
-    <string name="community_status_validated_baby">Votre enfant est né ? Renseignez sa date de naissance et son nom !</string>
+    <string name="community_status_validated_baby">Votre enfant est né ? Renseignez sa date de naissance et son nom.</string>
     <string name="community_status_see_products">Voir les produits</string>
     <string name="community_status_expire_soon">Arrive à expiration</string>
     <string name="community_status_expire_soon_date">Expire le %s</string>
     <string name="community_status_expire_soon_extend">Prolonger mon inscription</string>
-    <string name="community_status_expire_soon_remaining">%d jours restants : pour continuer à bénéficier des avantages de votre communauté, prolongez votre inscription</string>
-    <string name="community_status_expire_soon_baby">Vous pouvez prolonger votre inscription si vous attendez un nouvel enfant</string>
+    <string name="community_status_expire_soon_remaining">%d jours restants : pour continuer à bénéficier des avantages de votre communauté, prolongez votre inscription.</string>
+    <string name="community_status_expire_soon_baby">Vous pouvez prolonger votre inscription si vous avez eu ou attendez un nouvel enfant</string>
     <string name="community_status_expired">Expirée</string>
-    <string name="community_status_date_expired">A expirée le %s</string>
+    <string name="community_status_date_expired">A expiré le %s</string>
     <string name="community_status_expired_extend">Refaire une demande d\'inscription</string>
     <string name="community_status_expired_incentive">Pour bénéficier à nouveau de vos avantages, renouvelez vos pièces justificatives</string>
     <string name="community_status_terminated">Désinscrit</string>
@@ -786,8 +789,16 @@
     <string name="community_status_refusal_extend_reason">Votre demande de prolongation a été refusée car</string>
     <string name="community_status_refusal_subscribe_text">Refaire une demande d\'inscription</string>
     <string name="community_status_refusal_attachment_text">Re-télécharger mes justificatifs</string>
-    <string name="community_status_refusal_explanation_text">Pour plus d’informations, référez-vous à l’e-mail que vous avez reçu à ce sujet ou contactez le service clients</string>
+    <string name="community_status_refusal_explanation_text">Pour plus d’informations, référez-vous à l’e-mail que vous avez reçu à ce sujet ou contactez le service client.</string>
     <string name="community_status_closed">Cloturée</string>
+    <string name="community_status_unsubscribe_text">Me désinscrire</string>
+    <string name="community_status_unsubscribe_title_family">Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté familles nombreuses ?</string>
+    <string name="community_status_unsubscribe_title_baby">Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté bébés ?</string>
+    <string name="community_status_unsubscribe_title_budget">Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté petits budgets ?</string>
+    <string name="community_status_unsubscribe_message">En cas de désinscription, les informations enregistrées seront supprimées, les avantages désactivés, sans résilier la carte de fidélité.</string>
+    <string name="community_status_unsubscribe_family">Vous n\'êtes plus inscrit à la communauté familles nombreuses</string>
+    <string name="community_status_unsubscribe_baby">Vous n\'êtes plus inscrit à la communauté bébés</string>
+    <string name="community_status_unsubscribe_budget">Vous n\'êtes plus inscrit à la communauté petit budgets</string>
 
     <string name="communities_budget_title">L\'avantage petits budgets</string>
     <string name="communities_budget_desc">5% en avantage carte tous les jours sur toutes vos courses en magasin et en ligne hors boissons alcoolisées</string>
@@ -850,6 +861,7 @@
     <string name="community_family_attachment_upload_error_already_added">Un fichier avec le même nom existe déjà</string>
     <string name="community_family_attachment_upload_error_generic">Une erreur est survenue, veuillez réessayer</string>
     <string name="community_family_attachment_valid_cta">M’inscrire</string>
+    <string name="community_family_attachment_update_cta">Enregistrer</string>
     <string name="community_family_attachment_valid_cta_conditions">En cliquant sur « M’inscrire », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
     <string name="community_family_attachment_valid_cta_conditions_link">Voir les Conditions Générales d\'Utilisation</string>
     <string name="community_family_attachment_size_suffix">.ko</string>

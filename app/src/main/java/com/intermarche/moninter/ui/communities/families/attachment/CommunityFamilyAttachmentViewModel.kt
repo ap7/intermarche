@@ -8,7 +8,7 @@ import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.community.CommunityFamilyChild
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase
 import com.intermarche.moninter.domain.community.CommunityStatusType
-import com.intermarche.moninter.ui.communities.BaseCommunityAttachmentViewModel
+import com.intermarche.moninter.ui.communities.CommunityBaseViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -27,7 +27,7 @@ class CommunityFamilyAttachmentViewModel(
     private val useCase: CommunityFamilyUseCase,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
-) : BaseCommunityAttachmentViewModel() {
+) : CommunityBaseViewModel(useCase) {
 
     private val _singleEvent = MutableSharedFlow<SubscriptionEvent>()
     val singleEvent: SharedFlow<SubscriptionEvent> = _singleEvent

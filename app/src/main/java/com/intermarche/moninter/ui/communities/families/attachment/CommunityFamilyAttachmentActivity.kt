@@ -9,9 +9,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.community.CommunityFamilyChild
 import com.intermarche.moninter.domain.community.CommunityStatusType
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
-import com.intermarche.moninter.ui.communities.BaseCommunityAttachmentActivity
 import com.intermarche.moninter.ui.communities.CommunitiesActivity
-import com.intermarche.moninter.ui.communities.families.CommunityFamilyActivity
+import com.intermarche.moninter.ui.communities.CommunityBaseActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
@@ -20,7 +19,7 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.openFileFromUri
 import javax.inject.Inject
 
-class CommunityFamilyAttachmentActivity : BaseCommunityAttachmentActivity() {
+class CommunityFamilyAttachmentActivity : CommunityBaseActivity() {
 
     companion object {
         fun createIntent(
@@ -29,7 +28,7 @@ class CommunityFamilyAttachmentActivity : BaseCommunityAttachmentActivity() {
             type: CommunityStatusType
         ) =
             source.intentFor<CommunityFamilyAttachmentActivity>().apply {
-                putExtra(CommunityFamilyActivity.KEY_TYPE_SUBSCRIPTION, type)
+                putExtra(KEY_TYPE_SUBSCRIPTION, type)
                 putParcelableArrayListExtra(INTENT_KEY_CHILDREN, ArrayList(children))
             }
     }
@@ -57,7 +56,12 @@ class CommunityFamilyAttachmentActivity : BaseCommunityAttachmentActivity() {
                 if (it is SubscriptionEvent.SubscriptionFailure) {
                     displaySnackbar(it.errorMessage)
                 } else {
-                    goTo(CommunitiesActivity.createIntent(this@CommunityFamilyAttachmentActivity))
+                    goTo(
+                        CommunitiesActivity.createIntent(
+                            this@CommunityFamilyAttachmentActivity,
+                            false
+                        )
+                    )
                 }
             }
         }
@@ -77,9 +81,7 @@ class CommunityFamilyAttachmentActivity : BaseCommunityAttachmentActivity() {
             CommunityFamilyAttachmentAction.ValidateAttachments -> {
                 viewModel.validateSubscription(
                     (
-                        intent.getSerializableExtra(
-                            CommunityFamilyActivity.KEY_TYPE_SUBSCRIPTION
-                        ) as CommunityStatusType?
+                        intent.getSerializableExtra(KEY_TYPE_SUBSCRIPTION) as CommunityStatusType?
                         ) ?: CommunityStatusType.REGISTRATION
                 )
             }
@@ -91,7 +93,7 @@ class CommunityFamilyAttachmentActivity : BaseCommunityAttachmentActivity() {
         }
     }
 
-    override fun getBaseCommunityAttachmentViewModel() = viewModel
+    override fun getBaseCommunityViewModel() = viewModel
 }
 
 sealed class CommunityFamilyAttachmentAction {

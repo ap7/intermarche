@@ -8,9 +8,10 @@ import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.community.CommunityFamilyChild
+import com.intermarche.moninter.domain.community.CommunityFamilyUseCase
+import com.intermarche.moninter.domain.community.CommunityStatus
 import com.intermarche.moninter.domain.community.CommunityStatusType
-import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.communities.BaseCommunityAttachmentActivity
+import com.intermarche.moninter.ui.communities.CommunityBaseActivity
 import com.intermarche.moninter.ui.communities.families.attachment.CommunityFamilyAttachmentActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.utils.goTo
@@ -20,21 +21,20 @@ import com.intermarche.moninter.utils.showDatePicker
 import com.intermarche.moninter.utils.toEpochMilli
 import javax.inject.Inject
 
-class CommunityFamilyActivity :
-    NavigableActivity(R.layout.generic_activity_nocart_compose, Type.ACCOUNT) {
+class CommunityFamilyActivity : CommunityBaseActivity() {
 
     companion object {
-        const val KEY_TYPE_SUBSCRIPTION = "KEY_TYPE_SUBSCRIPTION"
-
         fun createIntent(
             source: Context,
+            status: CommunityStatus,
             type: CommunityStatusType,
             listChildren: List<CommunityFamilyChild> = emptyList()
         ) =
             source.intentFor<CommunityFamilyActivity>().apply {
                 putExtra(KEY_TYPE_SUBSCRIPTION, type)
+                putExtra(KEY_STATUS_SUBSCRIPTION, status)
                 putParcelableArrayListExtra(
-                    BaseCommunityAttachmentActivity.INTENT_KEY_CHILDREN,
+                    INTENT_KEY_CHILDREN,
                     ArrayList(listChildren)
                 )
             }
@@ -47,8 +47,8 @@ class CommunityFamilyActivity :
     private var datePickerDialog: DatePickerDialog? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
+        super.onCreate(savedInstanceState)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         findViewById<ComposeView>(R.id.generic_compose_view).setContent {
             MonInterTheme {
@@ -58,7 +58,7 @@ class CommunityFamilyActivity :
         viewModel.setEditModeIfNeeded(
             (intent.getSerializableExtra(KEY_TYPE_SUBSCRIPTION) as CommunityStatusType?)
                 ?: CommunityStatusType.REGISTRATION,
-            intent.getParcelableArrayListExtra(BaseCommunityAttachmentActivity.INTENT_KEY_CHILDREN)
+            intent.getParcelableArrayListExtra(CommunityBaseActivity.INTENT_KEY_CHILDREN)
                 ?: arrayListOf()
         )
     }
@@ -130,6 +130,10 @@ class CommunityFamilyActivity :
     val listener = DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
         viewModel.updateBirthDate(year, monthOfYear, dayOfMonth)
     }
+
+    override fun getBaseCommunityViewModel() = viewModel
+
+    override fun getCancelCommunityType() = CommunityFamilyUseCase.COMMUNITY_TYPE_FAMILY
 }
 
 sealed class CommunityFamilyAction {

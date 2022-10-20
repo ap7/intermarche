@@ -46,24 +46,28 @@ class CommunitiesViewModel(
     )
     val communityFamily: StateFlow<CommunitiesUIState> = _communityFamily
 
+    private val _communityBudget = MutableStateFlow(
+        CommunitiesUIState(CommunitiesUIStateInfos.BUDGET, CommunityType.LIMITED_BUDGET)
+    )
+    val communityBudget: StateFlow<CommunitiesUIState> = _communityBudget
+
     private val statusResponse: ArrayList<CommunityStatusResponse> = arrayListOf()
 
     fun getStatus() {
         viewModelScope.launch(backgroundDispatcher) {
-            val response = useCase.getFamilyAndBabyStatus()
+            val response = useCase.getAllStatuses()
             if (response.isSuccess) {
                 response.getOrNull()?.let { listResponse ->
                     statusResponse.clear()
                     statusResponse.addAll(listResponse)
-                    listResponse.firstOrNull { response ->
-                        response.communityType == CommunityType.BABY
-                    }?.let { matchingResponse ->
+                    getResponse(CommunityType.BABY)?.let { matchingResponse ->
                         updateCommunityStatus(matchingResponse, _communityBaby)
                     }
-                    listResponse.firstOrNull { response ->
-                        response.communityType == CommunityType.BIG_FAMILY
-                    }?.let { matchingResponse ->
+                    getResponse(CommunityType.BIG_FAMILY)?.let { matchingResponse ->
                         updateCommunityStatus(matchingResponse, _communityFamily)
+                    }
+                    getResponse(CommunityType.LIMITED_BUDGET)?.let { matchingResponse ->
+                        updateCommunityStatus(matchingResponse, _communityBudget)
                     }
                 }
             } else {
@@ -87,15 +91,16 @@ class CommunitiesViewModel(
                 remainingDays = matchingResponse.expirationDate?.let {
                     ChronoUnit.DAYS.between(now.localDate(), it).toInt()
                 },
-                pregnancyOngoing = matchingResponse.communityDetails?.children?.firstOrNull()?.dueDate?.let { true }
+                pregnancyOngoing = matchingResponse.communityDetails?.children?.firstOrNull()?.dueDate?.let { true },
+                expiresAfterToday = matchingResponse.expirationDate?.let {
+                    it.isAfter(now.localDate())
+                }
             )
         }
     }
 
     fun getFamilyChildren(): List<CommunityFamilyChild> {
-        return statusResponse.firstOrNull { response ->
-            response.communityType == CommunityType.BIG_FAMILY
-        }?.let {
+        return getResponse(CommunityType.BIG_FAMILY)?.let {
             it.communityDetails?.children?.map { child ->
                 val birthDate = child.birthDate?.format(communityDateFormatter) ?: ""
                 CommunityFamilyChild(child.firstName, child.lastName ?: "", birthDate)
@@ -104,18 +109,22 @@ class CommunitiesViewModel(
     }
 
     fun getBabyInfos(): CommunityFamilyChild? {
-        return statusResponse.firstOrNull { response ->
-            response.communityType == CommunityType.BABY
-        }?.communityDetails?.children?.firstOrNull()?.let { child ->
-            val birthDate = child.birthDate?.format(communityDateFormatter)
-            val dueDate = child.dueDate?.format(communityDateFormatter)
-            CommunityFamilyChild(child.firstName, child.lastName ?: "", birthDate, dueDate)
-        }
+        return getResponse(CommunityType.BABY)?.communityDetails?.children?.firstOrNull()
+            ?.let { child ->
+                val birthDate = child.birthDate?.format(communityDateFormatter)
+                val dueDate = child.dueDate?.format(communityDateFormatter)
+                CommunityFamilyChild(child.firstName, child.lastName ?: "", birthDate, dueDate)
+            }
     }
 
     fun getApiTypeFromCommunityType(type: CommunityType): CommunityStatusType {
-        return useCase.getApiTypeFromCommunityType(type, statusResponse)
+        return useCase.getApiTypeFromCommunityType(getResponse(type))
     }
+
+    fun getCommunityStatus(type: CommunityType) =
+        getResponse(type)?.status ?: CommunityStatus.INCONNU
+
+    fun getResponse(type: CommunityType) = statusResponse.firstOrNull { it.communityType == type }
 }
 
 data class CommunitiesUIState(

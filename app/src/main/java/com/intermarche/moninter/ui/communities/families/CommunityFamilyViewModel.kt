@@ -4,8 +4,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.community.CommunityFamilyChild
+import com.intermarche.moninter.domain.community.CommunityFamilyUseCase
 import com.intermarche.moninter.domain.community.CommunityStatusType
 import com.intermarche.moninter.domain.utils.Now
+import com.intermarche.moninter.ui.communities.CommunityBaseViewModel
 import com.intermarche.moninter.ui.communities.families.CommunityFamilyViewModel.Companion.MIN_CHILDREN_NECESSARY
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.DateFormatter.communityDateFormatter
@@ -18,15 +20,19 @@ import kotlinx.coroutines.flow.update
 import org.threeten.bp.LocalDate
 
 class CommunityFamilyViewModelFactory(
-    private val now: Now
+    private val now: Now,
+    private val useCase: CommunityFamilyUseCase
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return CommunityFamilyViewModel(now) as T
+        return CommunityFamilyViewModel(now, useCase) as T
     }
 }
 
 @Suppress("TooManyFunctions")
-class CommunityFamilyViewModel(private val now: Now) : ViewModel() {
+class CommunityFamilyViewModel(
+    private val now: Now,
+    useCase: CommunityFamilyUseCase
+) : CommunityBaseViewModel(useCase) {
 
     companion object {
         const val MIN_CHILDREN_NECESSARY = 3

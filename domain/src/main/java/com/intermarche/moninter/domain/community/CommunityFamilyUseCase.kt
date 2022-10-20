@@ -94,46 +94,33 @@ class CommunityFamilyUseCase(
 
     private fun getUserID() = userProfile.getAuthProfile()?.accountId ?: ""
 
-    suspend fun getFamilyAndBabyStatus(): Result<List<CommunityStatusResponse>> {
+    suspend fun getAllStatuses(): Result<List<CommunityStatusResponse>> {
         return repo.getCommunitiesStatus(getUserID()).map {
-            it.communities.filter { status ->
-                status.communityType == CommunityType.BIG_FAMILY ||
-                    status.communityType == CommunityType.BABY
-            }
+            it.communities
         }
     }
 
-    suspend fun getBudgetStatus(): Result<CommunityStatusResponse?> {
-        return repo.getCommunitiesStatus(getUserID()).map {
-            it.communities.firstOrNull { status ->
-                status.communityType == CommunityType.LIMITED_BUDGET
-            }
-        }
-    }
-
-    fun getApiStatusFromResponse(
+    private fun getApiStatusFromResponse(
         status: CommunityStatus?,
         expiration: LocalDate?
     ): CommunityStatusType {
         return when (status) {
             CommunityStatus.VALIDE -> CommunityStatusType.UPDATE
-            CommunityStatus.REFUSE -> if (expiration != null) CommunityStatusType.EXTENSION
-            else CommunityStatusType.UPDATE
-            CommunityStatus.EN_COURS_DE_TRAITEMENT,
-            CommunityStatus.ARRIVE_A_EXPIRATION,
-            CommunityStatus.EXPIRE,
-            CommunityStatus.CLOTURE,
-            CommunityStatus.DESINSCRIT -> CommunityStatusType.EXTENSION
-            CommunityStatus.INCONNU,
-            null -> CommunityStatusType.REGISTRATION
+            CommunityStatus.REFUSE -> if (expiration != null) CommunityStatusType.UPDATE
+            else CommunityStatusType.EXTENSION
+            CommunityStatus.ARRIVE_A_EXPIRATION -> CommunityStatusType.EXTENSION
+            else -> CommunityStatusType.REGISTRATION
         }
     }
 
-    fun getApiTypeFromCommunityType(
-        type: CommunityType,
-        response: List<CommunityStatusResponse>
-    ): CommunityStatusType {
-        val matchingResponse = response.firstOrNull { it.communityType == type }
-        return getApiStatusFromResponse(matchingResponse?.status, matchingResponse?.expirationDate)
+    fun getApiTypeFromCommunityType(response: CommunityStatusResponse?): CommunityStatusType {
+        return getApiStatusFromResponse(response?.status, response?.expirationDate)
+    }
+
+    suspend fun deleteCommunityMembership(type: String): Result<CommunityResponse> {
+        return repo.deleteCommunityAdhesion(
+            getUserID(),
+            type
+        )
     }
 }

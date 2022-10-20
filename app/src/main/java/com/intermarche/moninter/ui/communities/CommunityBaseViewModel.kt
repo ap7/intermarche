@@ -3,15 +3,25 @@ package com.intermarche.moninter.ui.communities
 import android.database.Cursor
 import android.net.Uri
 import android.provider.OpenableColumns
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
+import com.intermarche.moninter.di.BackgroundDispatcher
+import com.intermarche.moninter.domain.community.CommunityFamilyUseCase
 import java.io.InputStream
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
-open class BaseCommunityAttachmentViewModel : ViewModel() {
-
+open class CommunityBaseViewModel(
+    private val useCase: CommunityFamilyUseCase,
+    @BackgroundDispatcher
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+) : ViewModel() {
     companion object {
         const val B_TO_KB = 1000
         const val FILE_MAX_SIZE = 10000
@@ -21,6 +31,8 @@ open class BaseCommunityAttachmentViewModel : ViewModel() {
 
     protected val protectedAttachmentFiles = MutableStateFlow(CommunityAttachmentState())
     val attachmentFiles: StateFlow<CommunityAttachmentState> = protectedAttachmentFiles
+
+    val communityCancelation = MutableLiveData<Pair<Boolean, String>>()
 
     fun addAttachment(uri: Uri, cursor: Cursor?, unsafeInputStream: InputStream?) {
         unsafeInputStream?.let { inputStream ->
@@ -73,6 +85,15 @@ open class BaseCommunityAttachmentViewModel : ViewModel() {
             val newList = it.attachmentsInfos.toMutableList()
             newList.removeAt(pos)
             it.copy(attachmentsInfos = newList, validateEnabled = listFiles.isNotEmpty())
+        }
+    }
+
+    fun cancelCommunity(cancelCommunityType: String) {
+        viewModelScope.launch(backgroundDispatcher) {
+            val result = useCase.deleteCommunityMembership(cancelCommunityType)
+            if (result.isSuccess) {
+                communityCancelation.postValue(true to cancelCommunityType)
+            }
         }
     }
 }

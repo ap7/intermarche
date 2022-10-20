@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.community.CommunityFamilyChild
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase
 import com.intermarche.moninter.domain.community.CommunityStatusType
 import com.intermarche.moninter.domain.utils.Now
+import com.intermarche.moninter.ui.communities.CommunityBaseViewModel
 import com.intermarche.moninter.ui.communities.families.attachment.SubscriptionEvent
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.DateFormatter.communityDateFormatter
@@ -39,8 +40,7 @@ class CommunityBabyViewModel(
     private val useCase: CommunityFamilyUseCase,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
-) :
-    ViewModel() {
+) : CommunityBaseViewModel(useCase) {
 
     companion object {
         const val PREGNANCY_DURATION = 9L
@@ -67,7 +67,8 @@ class CommunityBabyViewModel(
                 it.copy(
                     ongoingPregnancy = baby.dueDate != null,
                     babyName = baby.firstName,
-                    babyBirthDate = DateFormatter.format(localDate)
+                    babyBirthDate = DateFormatter.format(localDate),
+                    update = true
                 )
             }
         }
@@ -197,5 +198,6 @@ data class CommunityBabyDetailsUiState(
     val babyName: String = "",
     val nameError: Boolean = false,
     val babyBirthDate: String = "",
-    val dateErrorMessage: Int? = null
+    val dateErrorMessage: Int? = null,
+    val update: Boolean = false
 )

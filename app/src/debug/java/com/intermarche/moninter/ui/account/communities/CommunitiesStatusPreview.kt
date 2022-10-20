@@ -36,6 +36,8 @@ fun PreviewCommuBaby() {
 fun PreviewCommuBabyOnGoing() {
     CommunityCard(
         previewData.copy(
+            uiState = CommunitiesUIStateInfos.BABY,
+            type = CommunityType.BABY,
             status = CommunityStatus.EN_COURS_DE_TRAITEMENT,
             expirationDate = null,
             validationDate = null,
@@ -46,6 +48,30 @@ fun PreviewCommuBabyOnGoing() {
 @Preview
 @Composable
 fun PreviewCommuBabyOnGoingProlong() {
+    CommunityCard(
+        previewData.copy(
+            uiState = CommunitiesUIStateInfos.BABY,
+            type = CommunityType.BABY,
+            status = CommunityStatus.EN_COURS_DE_TRAITEMENT,
+        )
+    ) {}
+}
+
+@Preview
+@Composable
+fun PreviewCommuBudgetOnGoing() {
+    CommunityCard(
+        previewData.copy(
+            status = CommunityStatus.EN_COURS_DE_TRAITEMENT,
+            expirationDate = null,
+            validationDate = null,
+        )
+    ) {}
+}
+
+@Preview
+@Composable
+fun PreviewCommuBudgetOnGoingProlong() {
     CommunityCard(
         previewData.copy(
             status = CommunityStatus.EN_COURS_DE_TRAITEMENT,
@@ -127,6 +153,7 @@ fun PreviewCommuBabyClosedRefusalNoExpiration() {
         )
     ) {}
 }
+
 @Preview
 @Composable
 fun PreviewCommuBabyClosedRefusalValid() {

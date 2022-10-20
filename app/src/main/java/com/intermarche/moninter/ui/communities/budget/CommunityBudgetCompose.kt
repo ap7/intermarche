@@ -28,10 +28,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.community.CommunityType
 import com.intermarche.moninter.ui.communities.CommunitiesAction
-import com.intermarche.moninter.ui.communities.CommunitiesUIState
-import com.intermarche.moninter.ui.communities.CommunitiesUIStateInfos
+import com.intermarche.moninter.ui.communities.CommunitiesViewModel
 import com.intermarche.moninter.ui.communities.CommunityCard
 import com.intermarche.moninter.ui.communities.budget.attachment.CommunityBudgetAttachmentScreen
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCheckBox
@@ -44,9 +42,10 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 
 @Composable
 fun CommunityBudgetHubScreen(
-    communityStatus: CommunitiesUIState,
+    viewModel: CommunitiesViewModel,
     listenerCommunitiesStatus: (action: CommunitiesAction) -> Unit
 ) {
+    val communityStatus = viewModel.communityBudget.collectAsState()
     Box(
         modifier = Modifier
             .background(blueGrey)
@@ -54,24 +53,19 @@ fun CommunityBudgetHubScreen(
             .fillMaxHeight()
             .padding(horizontal = 16.dp, vertical = 8.dp)
     ) {
-        CommunityCard(communityStatus, listenerCommunitiesStatus)
+        CommunityCard(communityStatus.value, listenerCommunitiesStatus)
     }
 }
 
 @Composable
 fun CommunityBudgetActivity(
     viewModel: CommunityBudgetViewModel,
-    listenerCommunitiesStatus: (action: CommunitiesAction) -> Unit,
     listenerCommunitiesAction: (action: CommunityBudgetAction) -> Unit
 ) {
     val formData = viewModel.budgetForm.collectAsState()
     val attachmentData = viewModel.attachmentFiles.collectAsState()
-    val communityStatus = viewModel.communityStatus.collectAsState()
 
     when (formData.value.screenState) {
-        CommunityBudgetScreenState.HUB -> {
-            CommunityBudgetHubScreen(communityStatus.value, listenerCommunitiesStatus)
-        }
         CommunityBudgetScreenState.CONDITIONS -> {
             CommunityBudgetConditionsScreen(formData.value, listenerCommunitiesAction)
         }
@@ -175,14 +169,6 @@ fun CommunityBudgetConditionsScreen(
                 )
             }
         }
-    }
-}
-
-@Preview
-@Composable
-fun PreviewBudgetHub() {
-    CommunityBudgetHubScreen(CommunitiesUIState(CommunitiesUIStateInfos.BUDGET, CommunityType.LIMITED_BUDGET)) {
-        // Later
     }
 }
 

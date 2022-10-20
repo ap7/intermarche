@@ -1,4 +1,5 @@
 @file:Suppress("TooManyFunctions")
+
 package com.intermarche.moninter.ui.communities
 
 import androidx.compose.foundation.BorderStroke
@@ -40,7 +41,6 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.orange500
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
-import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 
@@ -167,9 +167,20 @@ fun CommunityProcessingContent(uiInfos: CommunitiesUIState) {
             }
         }
         Spacer(modifier = Modifier.height(24.dp))
-        TextContentMR(labelRes = R.string.community_status_processing_title)
-        Spacer(modifier = Modifier.height(16.dp))
-        TextContentMB(labelRes = R.string.community_status_processing_desc)
+        val wording = if (uiInfos.type == CommunityType.BABY) {
+            if (uiInfos.expirationDate != null) {
+                R.string.community_status_baby_processing_prolong_desc
+            } else {
+                R.string.community_status_baby_processing_desc
+            }
+        } else {
+            if (uiInfos.expirationDate != null) {
+                R.string.community_status_processing_prolong_desc
+            } else {
+                R.string.community_status_processing_desc
+            }
+        }
+        TextContentMB(labelRes = wording)
     }
     if (uiInfos.expirationDate != null) {
         CommunityStatusInfosFooter(R.string.community_status_processing_active)

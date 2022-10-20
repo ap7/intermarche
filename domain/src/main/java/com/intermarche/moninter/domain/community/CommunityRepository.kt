@@ -35,7 +35,12 @@ interface CommunityRepository {
     suspend fun patchBudgetAdhesion(
         userId: String,
         body: CommunityRequest,
-        files: List<Pair<InputStream, String>>,
+        files: List<Pair<InputStream, String>>
+    ): Result<CommunityResponse>
+
+    suspend fun deleteCommunityAdhesion(
+        userId: String,
+        communityType: String
     ): Result<CommunityResponse>
 
     suspend fun getCommunitiesStatus(userId: String): Result<CommunitiesStatusResponse>

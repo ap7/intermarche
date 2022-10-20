@@ -748,6 +748,7 @@
   <string name="community_family_attachment_upload_error_already_added">T_Un fichier avec le même nom existe déjà</string>
   <string name="community_family_attachment_upload_error_generic">T_Une erreur est survenue, veuillez réessayer</string>
   <string name="community_family_attachment_valid_cta">T_M’inscrire</string>
+  <string name="community_family_attachment_update_cta">T_Enregistrer</string>
   <string name="community_family_attachment_valid_cta_conditions">T_En cliquant sur « M’inscrire », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
   <string name="community_family_attachment_valid_cta_conditions_link">T_Voir les Conditions Générales d\'Utilisation</string>
   <string name="community_family_attachment_size_suffix">T_.ko</string>
@@ -769,6 +770,9 @@
   <string name="community_status_processing">T_En cours de traitement</string>
   <string name="community_status_processing_title">T_Il nous reste à valider vos pièces justificatives</string>
   <string name="community_status_processing_desc">T_Vous recevrez dans les prochains jours un e-mail pour confirmer votre inscription</string>
+  <string name="community_status_processing_prolong_desc">T_Vous recevrez dans les prochains jours un e-mail suite au traitement de votre demande d\'inscription</string>
+  <string name="community_status_baby_processing_desc">T_Vous allez recevoir un e-mail suite au traitement de votre demande d\'inscription.</string>
+  <string name="community_status_baby_processing_prolong_desc">T_Votre demande est finalisée. Vous recevrez un e-mail dès la prolongation de vos avantages.</string>
   <string name="community_status_processing_active">T_Vos avantages restent actifs toute la durée du traitement</string>
   <string name="community_status_processing_active_validated">T_Validée le %1$s</string>
   <string name="community_status_validated">T_Validée</string>
@@ -781,7 +785,7 @@
   <string name="community_status_expire_soon_remaining">T_%d jours restants : pour continuer à bénéficier des avantages de votre communauté, prolongez votre inscription</string>
   <string name="community_status_expire_soon_baby">T_Vous pouvez prolonger votre inscription si vous attendez un nouvel enfant</string>
   <string name="community_status_expired">T_Expirée</string>
-  <string name="community_status_date_expired">T_A expirée le %s</string>
+  <string name="community_status_date_expired">T_A expiré le %s</string>
   <string name="community_status_expired_extend">T_Refaire une demande d\'inscription</string>
   <string name="community_status_expired_incentive">T_Pour bénéficier à nouveau de vos avantages, renouvelez vos pièces justificatives</string>
   <string name="community_status_terminated">T_Désinscrit</string>
@@ -796,6 +800,14 @@
   <string name="community_status_refusal_explanation_text">T_Pour plus d’informations, référez-vous à l’e-mail que vous avez reçu à ce sujet ou contactez le service clients</string>
   <string name="community_status_refusal_explanation_text">T_Pour plus d’informations, référez-vous à l’e-mail que vous avez reçu à ce sujet.</string>
   <string name="community_status_closed">T_Cloturée</string>
+  <string name="community_status_unsubscribe_text">T_Me désinscrire</string>
+  <string name="community_status_unsubscribe_title_family">Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté familles nombreuses ?</string>
+  <string name="community_status_unsubscribe_title_baby">Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté bébés ?</string>
+  <string name="community_status_unsubscribe_title_budget">Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté petits budgets ?</string>
+  <string name="community_status_unsubscribe_message">T_En cas de désinscription, les informations enregistrées seront supprimées, les avantages désactivés, sans résilier la carte de fidélité.</string>
+  <string name="community_status_unsubscribe_family">T_Vous n\'êtes plus inscrit à la communauté familles nombreuses</string>
+  <string name="community_status_unsubscribe_baby">T_Vous n\'êtes plus inscrit à la communauté bébés</string>
+  <string name="community_status_unsubscribe_budget">T_Vous n\'êtes plus inscrit à la communauté petit budgets</string>
 
 
   <!-- Orders -->

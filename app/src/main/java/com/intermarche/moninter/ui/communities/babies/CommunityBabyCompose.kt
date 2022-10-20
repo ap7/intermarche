@@ -148,8 +148,10 @@ fun CommunityBabyScreen(
                     )
                 }
                 Spacer(modifier = Modifier.height(44.dp))
+                val wording = if (uiState.update) R.string.community_family_attachment_update_cta
+                else R.string.community_family_attachment_valid_cta
                 PrimaryButton(
-                    labelRes = R.string.community_family_attachment_valid_cta,
+                    labelRes = wording,
                     onClick = {
                         listenerAction.invoke(CommunityBabyAction.ValidBaby)
                     },

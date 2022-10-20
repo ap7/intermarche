@@ -11,12 +11,12 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.community.CommunityFamilyChild
+import com.intermarche.moninter.domain.community.CommunityFamilyUseCase
+import com.intermarche.moninter.domain.community.CommunityStatus
 import com.intermarche.moninter.domain.community.CommunityStatusType
-import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
-import com.intermarche.moninter.ui.communities.BaseCommunityAttachmentActivity
 import com.intermarche.moninter.ui.communities.CommunitiesActivity
-import com.intermarche.moninter.ui.communities.families.CommunityFamilyActivity
+import com.intermarche.moninter.ui.communities.CommunityBaseActivity
 import com.intermarche.moninter.ui.communities.families.attachment.SubscriptionEvent
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.utils.displaySnackbar
@@ -27,17 +27,18 @@ import com.intermarche.moninter.utils.showDatePicker
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 
-class CommunityBabyActivity :
-    NavigableActivity(R.layout.generic_activity_nocart_compose, Type.ACCOUNT) {
+class CommunityBabyActivity : CommunityBaseActivity() {
 
     companion object {
         fun createIntent(
             source: Context,
+            status: CommunityStatus,
             type: CommunityStatusType,
             infant: CommunityFamilyChild? = null
         ) = source.intentFor<CommunityBabyActivity>().apply {
-            putExtra(CommunityFamilyActivity.KEY_TYPE_SUBSCRIPTION, type)
-            putExtra(BaseCommunityAttachmentActivity.INTENT_KEY_CHILDREN, infant)
+            putExtra(KEY_TYPE_SUBSCRIPTION, type)
+            putExtra(KEY_STATUS_SUBSCRIPTION, status)
+            putExtra(INTENT_KEY_CHILDREN, infant)
         }
     }
 
@@ -48,8 +49,8 @@ class CommunityBabyActivity :
     private var datePickerDialog: DatePickerDialog? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
+        super.onCreate(savedInstanceState)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         findViewById<ComposeView>(R.id.generic_compose_view).setContent {
             MonInterTheme {
@@ -62,18 +63,22 @@ class CommunityBabyActivity :
                     if (it is SubscriptionEvent.SubscriptionFailure) {
                         displaySnackbar(it.errorMessage)
                     } else {
-                        goTo(CommunitiesActivity.createIntent(this@CommunityBabyActivity))
+                        goTo(CommunitiesActivity.createIntent(this@CommunityBabyActivity, false))
                     }
                 }
             }
         }
 
         intent.getParcelableExtra<CommunityFamilyChild>(
-            BaseCommunityAttachmentActivity.INTENT_KEY_CHILDREN
+            CommunityBaseActivity.INTENT_KEY_CHILDREN
         )?.let {
             viewModel.updateBabyInfos(it)
         }
     }
+
+    override fun getBaseCommunityViewModel() = viewModel
+
+    override fun getCancelCommunityType() = CommunityFamilyUseCase.COMMUNITY_TYPE_BABY
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return if (item.itemId == android.R.id.home) {
@@ -101,7 +106,7 @@ class CommunityBabyActivity :
             CommunityBabyAction.ValidBaby -> {
                 if (!viewModel.hasErrors()) {
                     val type = (
-                        intent.getSerializableExtra(CommunityFamilyActivity.KEY_TYPE_SUBSCRIPTION)
+                        intent.getSerializableExtra(KEY_TYPE_SUBSCRIPTION)
                             as CommunityStatusType?
                         )
                         ?: CommunityStatusType.REGISTRATION

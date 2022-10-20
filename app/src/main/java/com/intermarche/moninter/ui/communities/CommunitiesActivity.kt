@@ -1,22 +1,34 @@
 package com.intermarche.moninter.ui.communities
 
+import android.app.Activity
 import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
+import androidx.activity.result.ActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.util.toSlugify
+import com.intermarche.moninter.domain.community.CommunityFamilyUseCase.Companion.COMMUNITY_TYPE_BABY
+import com.intermarche.moninter.domain.community.CommunityFamilyUseCase.Companion.COMMUNITY_TYPE_BUDGET
+import com.intermarche.moninter.domain.community.CommunityStatus
 import com.intermarche.moninter.domain.community.CommunityStatusType
 import com.intermarche.moninter.domain.community.CommunityType
 import com.intermarche.moninter.domain.store.shop.COMMUNITY_BABY_SHOP_ID
 import com.intermarche.moninter.domain.store.shop.COMMUNITY_FAMILY_SHOP_ID
+import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.NavigationBehaviour.onBackPressed
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
+import com.intermarche.moninter.ui.communities.CommunityBaseActivity.Companion.KEY_TYPE_SUBSCRIPTION
 import com.intermarche.moninter.ui.communities.babies.CommunityBabyActivity
+import com.intermarche.moninter.ui.communities.budget.CommunityBudgetActivity
+import com.intermarche.moninter.ui.communities.budget.CommunityBudgetHubScreen
 import com.intermarche.moninter.ui.communities.families.CommunityFamilyActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -26,22 +38,48 @@ class CommunitiesActivity :
     NavigableActivity(R.layout.generic_activity_nocart_compose, Type.ACCOUNT) {
 
     companion object {
-        fun createIntent(source: Context) = source.intentFor<CommunitiesActivity>()
+        const val BUDGET_ONLY_COMMUNITY = "budget_community"
+
+        fun createIntent(
+            source: Context,
+            budget: Boolean
+        ) = source.intentFor<CommunitiesActivity>().apply {
+            putExtra(BUDGET_ONLY_COMMUNITY, budget)
+        }
     }
 
     @Inject
     lateinit var viewModelFactory: CommunitiesViewModelFactory
     private val viewModel by viewModels<CommunitiesViewModel> { viewModelFactory }
 
+    private val startForResult = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result: ActivityResult ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val wording = when (result.data?.getStringExtra(KEY_TYPE_SUBSCRIPTION)) {
+                COMMUNITY_TYPE_BABY -> R.string.community_status_unsubscribe_baby
+                COMMUNITY_TYPE_BUDGET -> R.string.community_status_unsubscribe_budget
+                else -> R.string.community_status_unsubscribe_family
+            }
+            displaySnackbar(wording)
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        val budgetOnly = intent.getBooleanExtra(BUDGET_ONLY_COMMUNITY, false)
         findViewById<ComposeView>(R.id.generic_compose_view).setContent {
             MonInterTheme {
-                CommunitiesScreen(viewModel, listenerCommunitiesAction)
+                if (budgetOnly) {
+                    CommunityBudgetHubScreen(viewModel, listenerCommunitiesAction)
+                } else {
+                    CommunitiesScreen(viewModel, listenerCommunitiesAction)
+                }
             }
         }
+        if (budgetOnly) setTitle(R.string.communities_budget_title)
     }
 
     override fun onResume() {
@@ -60,40 +98,55 @@ class CommunitiesActivity :
                 goTo(LoyaltyTosActivity.createIntent(this, true))
             }
             is CommunitiesAction.Update -> {
-                val intent = if (it.type == CommunityType.BIG_FAMILY) {
-                    CommunityFamilyActivity.createIntent(
+                val intent = when (it.type) {
+                    CommunityType.BIG_FAMILY -> CommunityFamilyActivity.createIntent(
                         this,
+                        viewModel.getCommunityStatus(CommunityType.BIG_FAMILY),
                         viewModel.getApiTypeFromCommunityType(CommunityType.BIG_FAMILY),
                         viewModel.getFamilyChildren()
                     )
-                } else {
-                    CommunityBabyActivity.createIntent(
+                    CommunityType.BABY -> CommunityBabyActivity.createIntent(
                         this,
+                        viewModel.getCommunityStatus(CommunityType.BABY),
                         viewModel.getApiTypeFromCommunityType(CommunityType.BABY),
                         viewModel.getBabyInfos()
                     )
+                    CommunityType.LIMITED_BUDGET -> CommunityBudgetActivity.createIntent(
+                        this,
+                        viewModel.getCommunityStatus(CommunityType.LIMITED_BUDGET),
+                        viewModel.getApiTypeFromCommunityType(CommunityType.LIMITED_BUDGET),
+                    )
                 }
-                goTo(intent)
+                startForResult.launch(intent)
             }
             is CommunitiesAction.Extend,
             is CommunitiesAction.ExtendAttachment -> {
-                val intent = if (it.type == CommunityType.BIG_FAMILY) {
-                    CommunityFamilyActivity.createIntent(
+                val intent = when (it.type) {
+                    CommunityType.BIG_FAMILY -> CommunityFamilyActivity.createIntent(
                         this,
+                        viewModel.getCommunityStatus(CommunityType.BIG_FAMILY),
                         viewModel.getApiTypeFromCommunityType(CommunityType.BIG_FAMILY),
                         viewModel.getFamilyChildren()
                     )
-                } else {
-                    CommunityBabyActivity.createIntent(
+                    CommunityType.BABY -> CommunityBabyActivity.createIntent(
                         this,
+                        viewModel.getCommunityStatus(CommunityType.BABY),
                         viewModel.getApiTypeFromCommunityType(CommunityType.BABY)
                     )
+                    CommunityType.LIMITED_BUDGET -> CommunityBudgetActivity.createIntent(
+                        this,
+                        viewModel.getCommunityStatus(CommunityType.LIMITED_BUDGET),
+                        viewModel.getApiTypeFromCommunityType(CommunityType.LIMITED_BUDGET),
+                    )
                 }
-                goTo(intent)
+                startForResult.launch(intent)
             }
             is CommunitiesAction.Products -> {
-                val idShop = if (it.type == CommunityType.BIG_FAMILY) COMMUNITY_FAMILY_SHOP_ID
-                else COMMUNITY_BABY_SHOP_ID
+                val idShop = when (it.type) {
+                    CommunityType.BIG_FAMILY -> COMMUNITY_FAMILY_SHOP_ID
+                    CommunityType.BABY -> COMMUNITY_BABY_SHOP_ID
+                    CommunityType.LIMITED_BUDGET -> PROMOTION_SHOP_ID
+                }
                 goTo(
                     ShopActivity.createIntent(
                         this,
@@ -103,27 +156,42 @@ class CommunitiesActivity :
                 )
             }
             is CommunitiesAction.Subscribe -> {
-                if (it.type == CommunityType.BIG_FAMILY) {
-                    goTo(
-                        CommunityFamilyActivity.createIntent(
-                            this,
-                            CommunityStatusType.REGISTRATION
+                when (it.type) {
+                    CommunityType.BIG_FAMILY -> {
+                        goTo(
+                            CommunityFamilyActivity.createIntent(
+                                this,
+                                CommunityStatus.INCONNU,
+                                CommunityStatusType.REGISTRATION
+                            )
                         )
-                    )
-                    tagManager.tagEvent(
-                        getString(R.string.interaction_community_subscribe),
-                        getString(R.string.community_family_signup_title_screen).toSlugify()
-                    )
-                } else {
-                    goTo(
-                        CommunityBabyActivity.createIntent(
-                            this, CommunityStatusType.REGISTRATION
+                        tagManager.tagEvent(
+                            getString(R.string.interaction_community_subscribe),
+                            getString(R.string.community_family_signup_title_screen).toSlugify()
                         )
-                    )
-                    tagManager.tagEvent(
-                        getString(R.string.interaction_community_subscribe),
-                        getString(R.string.community_baby_activity_title).toSlugify()
-                    )
+                    }
+                    CommunityType.BABY -> {
+                        goTo(
+                            CommunityBabyActivity.createIntent(
+                                this,
+                                CommunityStatus.INCONNU,
+                                CommunityStatusType.REGISTRATION
+                            )
+                        )
+                        tagManager.tagEvent(
+                            getString(R.string.interaction_community_subscribe),
+                            getString(R.string.community_baby_activity_title).toSlugify()
+                        )
+                    }
+                    CommunityType.LIMITED_BUDGET -> {
+                        goTo(
+                            CommunityBudgetActivity.createIntent(
+                                this,
+                                CommunityStatus.INCONNU,
+                                CommunityStatusType.REGISTRATION
+                            )
+                        )
+                    }
                 }
             }
         }

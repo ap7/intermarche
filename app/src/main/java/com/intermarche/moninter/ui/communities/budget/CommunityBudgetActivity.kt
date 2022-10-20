@@ -6,13 +6,13 @@ import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
+import com.intermarche.moninter.domain.community.CommunityFamilyUseCase
+import com.intermarche.moninter.domain.community.CommunityStatus
+import com.intermarche.moninter.domain.community.CommunityStatusType
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
-import com.intermarche.moninter.ui.communities.BaseCommunityAttachmentActivity
-import com.intermarche.moninter.ui.communities.CommunitiesAction
+import com.intermarche.moninter.ui.communities.CommunityBaseActivity
 import com.intermarche.moninter.ui.communities.families.attachment.SubscriptionEvent
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -20,10 +20,17 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.openFileFromUri
 import javax.inject.Inject
 
-class CommunityBudgetActivity : BaseCommunityAttachmentActivity() {
+class CommunityBudgetActivity : CommunityBaseActivity() {
 
     companion object {
-        fun createIntent(source: Context) = source.intentFor<CommunityBudgetActivity>()
+        fun createIntent(
+            source: Context,
+            status: CommunityStatus,
+            type: CommunityStatusType
+        ) = source.intentFor<CommunityBudgetActivity>().apply {
+            putExtra(KEY_TYPE_SUBSCRIPTION, type)
+            putExtra(KEY_STATUS_SUBSCRIPTION, status)
+        }
     }
 
     @Inject
@@ -31,11 +38,11 @@ class CommunityBudgetActivity : BaseCommunityAttachmentActivity() {
     private val viewModel by viewModels<CommunityBudgetViewModel> { viewModelFactory }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
+        super.onCreate(savedInstanceState)
         findViewById<ComposeView>(R.id.generic_compose_view).setContent {
             MonInterTheme {
-                CommunityBudgetActivity(viewModel, listenerStatus, listenerAction)
+                CommunityBudgetActivity(viewModel, listenerAction)
             }
         }
         lifecycleScope.launchWhenStarted {
@@ -50,11 +57,6 @@ class CommunityBudgetActivity : BaseCommunityAttachmentActivity() {
         }
     }
 
-    override fun onResume() {
-        super.onResume()
-        viewModel.getStatus()
-    }
-
     override fun onBackPressed() {
         if (viewModel.goToPreviousStepOrBack()) super.onBackPressed()
         else {
@@ -63,8 +65,17 @@ class CommunityBudgetActivity : BaseCommunityAttachmentActivity() {
     }
 
     private val listenerAction: (action: CommunityBudgetAction) -> Unit = {
+
         when (it) {
-            CommunityBudgetAction.ValidConditions -> viewModel.goToNextStep()
+            CommunityBudgetAction.SubscribeBudget,
+            CommunityBudgetAction.ValidConditions -> {
+                val type = (
+                    intent.getSerializableExtra(KEY_TYPE_SUBSCRIPTION)
+                        as CommunityStatusType?
+                    )
+                    ?: CommunityStatusType.REGISTRATION
+                viewModel.goToNextStep(type)
+            }
             CommunityBudgetAction.UpdateConditionCheckbox -> viewModel.updateConditions()
             CommunityBudgetAction.CGU -> {
                 goTo(LoyaltyTosActivity.createIntent(this, true))
@@ -72,29 +83,13 @@ class CommunityBudgetActivity : BaseCommunityAttachmentActivity() {
             is CommunityBudgetAction.DeleteFile -> viewModel.deleteAttachment(it.pos)
             CommunityBudgetAction.HelpRatio -> {}
             is CommunityBudgetAction.SeeFile -> openFileFromUri(viewModel.getAttachment(it.pos))
-            CommunityBudgetAction.SubscribeBudget -> viewModel.goToNextStep()
             CommunityBudgetAction.UploadFile -> addAttachment()
         }
     }
 
-    private val listenerStatus: (action: CommunitiesAction) -> Unit = {
-        when (it) {
-            is CommunitiesAction.Extend,
-            is CommunitiesAction.ExtendAttachment,
-            is CommunitiesAction.Update,
-            is CommunitiesAction.Subscribe -> viewModel.goToNextStep()
-            is CommunitiesAction.Products -> goTo(
-                ShopActivity.createIntent(
-                    this,
-                    PROMOTION_SHOP_ID,
-                    contextType = Type.ACCOUNT
-                )
-            )
-            CommunitiesAction.SeeConditions -> goTo(LoyaltyTosActivity.createIntent(this, true))
-        }
-    }
+    override fun getBaseCommunityViewModel() = viewModel
 
-    override fun getBaseCommunityAttachmentViewModel() = viewModel
+    override fun getCancelCommunityType() = CommunityFamilyUseCase.COMMUNITY_TYPE_BUDGET
 }
 
 sealed class CommunityBudgetAction {

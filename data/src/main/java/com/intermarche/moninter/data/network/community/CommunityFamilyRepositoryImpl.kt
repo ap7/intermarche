@@ -76,6 +76,20 @@ class CommunityFamilyRepositoryImpl(private val api: CommunityApi) : CommunityRe
         }
     }
 
+    override suspend fun deleteCommunityAdhesion(
+        userId: String,
+        communityType: String
+    ): Result<CommunityResponse> {
+        return executeSafeApiResponse {
+            api.deleteCommunityStatus(
+                userId,
+                communityType
+            )
+        }.mapCatching {
+            it.toDomain()
+        }
+    }
+
     override suspend fun getCommunitiesStatus(userId: String): Result<CommunitiesStatusResponse> {
         return executeSafeApiResponse {
             api.getCommunitiesStatus(userId)

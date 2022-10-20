@@ -7,14 +7,13 @@ import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase
-import com.intermarche.moninter.domain.community.CommunityStatusResponse
+import com.intermarche.moninter.domain.community.CommunityStatusType
 import com.intermarche.moninter.domain.community.CommunityType
 import com.intermarche.moninter.domain.utils.Now
-import com.intermarche.moninter.ui.communities.BaseCommunityAttachmentViewModel
 import com.intermarche.moninter.ui.communities.CommunitiesUIState
 import com.intermarche.moninter.ui.communities.CommunitiesUIStateInfos
+import com.intermarche.moninter.ui.communities.CommunityBaseViewModel
 import com.intermarche.moninter.ui.communities.families.attachment.SubscriptionEvent
-import com.intermarche.moninter.utils.DateFormatter
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -23,8 +22,6 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import org.threeten.bp.temporal.ChronoUnit
-import timber.log.Timber
 
 class CommunityBudgetViewModelFactory(
     private val useCase: CommunityFamilyUseCase,
@@ -40,7 +37,7 @@ class CommunityBudgetViewModel(
     private val now: Now,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
-) : BaseCommunityAttachmentViewModel() {
+) : CommunityBaseViewModel(useCase) {
 
     private val _singleEvent = MutableSharedFlow<SubscriptionEvent>()
     val singleEvent: SharedFlow<SubscriptionEvent> = _singleEvent
@@ -57,42 +54,6 @@ class CommunityBudgetViewModel(
 
     val activityNameId = MutableLiveData(R.string.communities_budget_title)
 
-    private var statusResponse: CommunityStatusResponse? = null
-
-    fun getStatus() {
-        viewModelScope.launch(backgroundDispatcher) {
-            val response = useCase.getBudgetStatus()
-            if (response.isSuccess) {
-                response.getOrNull()?.let { safeResponse ->
-                    statusResponse = safeResponse
-                    _communityStatus.update {
-                        it.copy(
-                            status = safeResponse.status,
-                            refusalExplanation = safeResponse.reasonForRefusal,
-                            validationDate = safeResponse.validationDate?.let {
-                                DateFormatter.format(it)
-                            },
-                            expirationDate = safeResponse.expirationDate?.let {
-                                DateFormatter.format(it)
-                            },
-                            cancellationDate = safeResponse.cancellationDate?.let {
-                                DateFormatter.format(it)
-                            },
-                            remainingDays = safeResponse.expirationDate?.let {
-                                ChronoUnit.DAYS.between(now.localDate(), it).toInt()
-                            },
-                            expiresAfterToday = safeResponse.expirationDate?.let {
-                                it.isAfter(now.localDate())
-                            }
-                        )
-                    }
-                }
-            } else {
-                Timber.e("Error while fetchings status")
-            }
-        }
-    }
-
     fun updateConditions() {
         _budgetForm.update {
             val newCheckedValue = !it.conditionsChecked
@@ -103,7 +64,7 @@ class CommunityBudgetViewModel(
         }
     }
 
-    fun goToNextStep() {
+    fun goToNextStep(type: CommunityStatusType) {
         viewModelScope.launch(backgroundDispatcher) {
             if (!checkErrors()) {
                 when (_budgetForm.value.screenState) {
@@ -118,10 +79,7 @@ class CommunityBudgetViewModel(
                             listFiles.map {
                                 Pair(it.first, it.third)
                             },
-                            useCase.getApiStatusFromResponse(
-                                statusResponse?.status,
-                                statusResponse?.expirationDate
-                            )
+                            type
                         )
                         _singleEvent.emit(
                             if (response.isSuccess) {
@@ -132,11 +90,6 @@ class CommunityBudgetViewModel(
                                 )
                             }
                         )
-                    }
-                    CommunityBudgetScreenState.HUB -> {
-                        _budgetForm.update {
-                            it.copy(screenState = CommunityBudgetScreenState.CONDITIONS)
-                        }
                     }
                 }
             }
@@ -161,20 +114,13 @@ class CommunityBudgetViewModel(
                     true
                 } else false
             }
-            CommunityBudgetScreenState.HUB -> false
         }
     }
 
     fun goToPreviousStepOrBack(): Boolean {
         return when (_budgetForm.value.screenState) {
-            CommunityBudgetScreenState.HUB -> {
-                true
-            }
             CommunityBudgetScreenState.CONDITIONS -> {
-                _budgetForm.update {
-                    it.copy(screenState = CommunityBudgetScreenState.HUB)
-                }
-                false
+                true
             }
             CommunityBudgetScreenState.ATTACHMENT -> {
                 _budgetForm.update {
@@ -189,11 +135,10 @@ class CommunityBudgetViewModel(
 data class CommunityBudgetDetailsUiState(
     val conditionsChecked: Boolean = false,
     val conditionsError: Boolean = false,
-    val screenState: CommunityBudgetScreenState = CommunityBudgetScreenState.HUB,
+    val screenState: CommunityBudgetScreenState = CommunityBudgetScreenState.CONDITIONS,
 )
 
 enum class CommunityBudgetScreenState {
-    HUB,
     CONDITIONS,
     ATTACHMENT
 }

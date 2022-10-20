@@ -24,7 +24,6 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.communities.CommunitiesActivity
-import com.intermarche.moninter.ui.communities.budget.CommunityBudgetActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.offers.CustomOffersActivity
 import com.intermarche.moninter.ui.openCustomTab
@@ -267,7 +266,7 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
     object SeeCommunityLowBudgetLink : FidelityActions(true) {
         override fun action(activity: Activity) {
             if (FeatureFlippingConfig.isCommunautePetitsBudgetsEnabled()) {
-                activity.goTo(CommunityBudgetActivity.createIntent(activity))
+                activity.goTo(CommunitiesActivity.createIntent(activity, true))
             } else {
                 activity.openCustomTab(
                     Uri.parse(activity.getString(R.string.loyalty_low_budget_url))
@@ -285,7 +284,7 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
 
     object SeeCommunitiesLink : FidelityActions() {
         override fun action(activity: Activity) {
-            activity.goTo(CommunitiesActivity.createIntent(activity))
+            activity.goTo(CommunitiesActivity.createIntent(activity, false))
         }
 
         override fun tracking(activity: Activity, tagManager: TagManager) {

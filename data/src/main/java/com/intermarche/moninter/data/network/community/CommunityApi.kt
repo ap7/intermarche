@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.community
 
 import okhttp3.MultipartBody
 import retrofit2.Response
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.Multipart
 import retrofit2.http.PATCH
@@ -17,6 +18,12 @@ interface CommunityApi {
         @Path("userId") userId: String,
         @Part("request") request: CommunityFamilyRequestJson,
         @Part files: List<MultipartBody.Part>?,
+    ): Response<CommunityFamilyResponseJson>
+
+    @DELETE("/communities/v1/customers/{userId}/memberships/{type}")
+    suspend fun deleteCommunityStatus(
+        @Path("userId") userId: String,
+        @Path("type") type: String,
     ): Response<CommunityFamilyResponseJson>
 
     @Multipart

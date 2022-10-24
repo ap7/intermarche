@@ -3,12 +3,9 @@ package com.intermarche.moninter.domain.cart
 import android.content.SharedPreferences
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
-import com.intermarche.moninter.data.cart.EmptyShoppingCartException
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.domain.cart.SynchronizedItems.Empty
-import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.product.Data
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.computePrice
@@ -20,17 +17,13 @@ import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
-import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.now
-import com.intermarche.moninter.utils.toJavaArrayList
-import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.isNull
-import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
@@ -43,6 +36,12 @@ class ShoppingCartTest {
     lateinit var syncer: ShoppingCartSyncer
 
     @Mock
+    lateinit var cartsSyncerJobsRepository: CartsSyncerJobsRepository
+
+    @Mock
+    lateinit var cartsSyncerUseCase: CartsSyncerUseCase
+
+    @Mock
     lateinit var userSession: UserSession
 
     @Mock
@@ -51,7 +50,9 @@ class ShoppingCartTest {
         ShoppingCart(
             shoppingCartRepository = cartRepository,
             syncer = syncer,
-            userSession = userSession
+            userSession = userSession,
+            cartsSyncerJobsRepository = cartsSyncerJobsRepository,
+            cartsSyncerUseCase = cartsSyncerUseCase
         )
     }
     val syncCartAction = {
@@ -67,6 +68,7 @@ class ShoppingCartTest {
     fun setUp() {
         ItmSchedulers.initForTests()
         FeatureFlippingLocal.init(sharedPreferences)
+
         // given(syncer.valorizationNeeded).willReturn(BehaviorSubject.createDefault(false))
     }
 
@@ -157,50 +159,6 @@ class ShoppingCartTest {
 
         // Then
         assertThat(item).isEqualTo(expectedItem)
-    }
-
-    @Test
-    fun should_return_cartEmptyException_when_cart_is_empty() {
-        given(syncer.runSync()).willReturn(Single.just(Empty))
-
-        // When
-        val test = localShoppingCart.syncBlocking().test()
-
-        // Then
-        verify(syncer).runSync()
-        test.assertError(EmptyShoppingCartException::class.java)
-    }
-
-    @Test
-    fun should_keep_only_relevant_items_when_syncingForCheckout() {
-
-        val item1 =
-            defaultProduct.copy(idProduit = "ean1").toItem(quantity = 0) // Item with quantity 0
-        val item2 = defaultProduct.copy(idProduit = "ean2", isAvailableInStore = false)
-            .toItem(quantity = 1) // Not available in store
-        val item3 = defaultProduct.copy(idProduit = "ean3")
-            .toItem(quantity = 1) // Normal product, will be kept
-        val item4 = defaultProduct.copy(idProduit = "ean4", stock = 0)
-            .toItem(quantity = 1) // No stock, will be kept
-
-        val filledSynchronizedItems = FilledSynchronizedItems(
-            lastSynchronizedDateTime = now(),
-            items = listOf(item1, item2, item3, item4).toJavaArrayList(),
-            totalLoyaltyCardBenefit = 1.0,
-            acceptsSubstitution = true,
-            totalDiscount = 2.0,
-            amount = 3.0,
-            animations = emptyList(),
-            collectors = emptyList(),
-            conflict = mock()
-        )
-        given(syncer.runSync()).willReturn(Single.just(filledSynchronizedItems))
-
-        // When
-        val test = localShoppingCart.syncBlocking().test()
-
-        // Then
-        verify(syncer).runSync()
     }
 
     /* *********************************************

@@ -52,9 +52,12 @@ import com.intermarche.moninter.domain.bilanconso.ProductsByScoreUseCase
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.cart.CartsStateUseCase
+import com.intermarche.moninter.domain.cart.CartsSyncerJobsRepository
+import com.intermarche.moninter.domain.cart.CartsSyncerUseCase
 import com.intermarche.moninter.domain.cart.CheckCartBeforeAuthUseCase
 import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
+import com.intermarche.moninter.domain.cart.ServerCartsRepository
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -166,6 +169,7 @@ import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import dagger.Module
 import dagger.Provides
 import javax.inject.Singleton
+import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.GlobalScope
 
 @Suppress("LargeClass", "TooManyFunctions")
@@ -196,10 +200,10 @@ class DomainModule {
     fun provideSaveUserDriveStoreInteractor(
         userProfile: UserProfile,
         storesManager: UserStoresManager,
-        cartSyncer: ShoppingCartSyncer,
-        storeRepository: StoreRepository
+        storeRepository: StoreRepository,
+        cartsSyncerJobsRepository: CartsSyncerJobsRepository
     ): SaveUserDriveStoreInteractor {
-        return SaveUserDriveStoreInteractor(userProfile, storesManager, cartSyncer, storeRepository)
+        return SaveUserDriveStoreInteractor(userProfile, storesManager, storeRepository, cartsSyncerJobsRepository)
     }
 
     @Provides
@@ -256,12 +260,16 @@ class DomainModule {
     fun provideShoppingCart(
         localShoppingCartRepository: ShoppingCartRepository,
         shoppingCartSyncer: ShoppingCartSyncer,
-        userSession: UserSession
+        userSession: UserSession,
+        cartsSyncerJobsRepository: CartsSyncerJobsRepository,
+        cartsSyncerUseCase: CartsSyncerUseCase
     ): ShoppingCart {
         return ShoppingCart(
             localShoppingCartRepository,
             shoppingCartSyncer,
-            userSession
+            userSession,
+            cartsSyncerJobsRepository,
+            cartsSyncerUseCase
         )
     }
 
@@ -734,14 +742,14 @@ class DomainModule {
     fun provideManageAuthUseCase(
         authStateManager: AuthStateManager,
         syncAccountService: SyncAccountService,
-        cartSyncer: ShoppingCartSyncer,
-        urlEnvConfig: UrlEnvConfig
+        urlEnvConfig: UrlEnvConfig,
+        cartsSyncerJobsRepository: CartsSyncerJobsRepository
     ): ManageAuthUseCase {
         return ManageAuthUseCase(
             authStateManager,
             syncAccountService,
             urlEnvConfig.itmConnectBaseUrl,
-            cartSyncer
+            cartsSyncerJobsRepository
         )
     }
 
@@ -902,8 +910,8 @@ class DomainModule {
     fun provideQuantityUpdateUseCase(
         shoppingCartRepository: ShoppingCartRepository,
         userSession: UserSession,
-        syncer: ShoppingCartSyncer
-    ) = QuantityUpdateUseCase(shoppingCartRepository, userSession, syncer)
+        cartsSyncerJobsRepository: CartsSyncerJobsRepository
+    ) = QuantityUpdateUseCase(shoppingCartRepository, userSession, cartsSyncerJobsRepository)
 
     @Provides
     fun provideItmOrdersUseCase(
@@ -916,8 +924,8 @@ class DomainModule {
     @Singleton
     fun provideSubstitutionUseCase(
         shoppingCartRepository: ShoppingCartRepository,
-        syncer: ShoppingCartSyncer
-    ) = SubstitutionUseCase(shoppingCartRepository, syncer)
+        cartsSyncerJobsRepository: CartsSyncerJobsRepository
+    ) = SubstitutionUseCase(shoppingCartRepository, cartsSyncerJobsRepository)
 
     @Provides
     @Singleton
@@ -1006,5 +1014,25 @@ class DomainModule {
         shoppingCartRepository = shoppingCartRepository,
         storesManager = userStoresManager,
         appScope = GlobalScope
+    )
+
+    @OptIn(DelicateCoroutinesApi::class)
+    @Singleton
+    @Provides
+    fun provideCartsSyncerUseCase(
+        userStoreManager: UserStoresManager,
+        onlinePreferences: OnlinePreferences,
+        cartRepository: ShoppingCartRepository,
+        serverCartsRepository: ServerCartsRepository,
+        cartsSyncerJobsRepository: CartsSyncerJobsRepository,
+        syncer: ShoppingCartSyncer
+    ) = CartsSyncerUseCase(
+        userStoreManager = userStoreManager,
+        onlinePreferences = onlinePreferences,
+        cartRepository = cartRepository,
+        serverCartsRepository = serverCartsRepository,
+        cartsSyncerJobsRepository = cartsSyncerJobsRepository,
+        appScope = GlobalScope,
+        syncer = syncer
     )
 }

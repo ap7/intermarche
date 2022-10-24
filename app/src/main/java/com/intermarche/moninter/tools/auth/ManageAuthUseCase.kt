@@ -3,7 +3,7 @@ package com.intermarche.moninter.tools.auth
 import android.net.Uri
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.domain.account.SyncAccountService
-import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.cart.CartsSyncerJobsRepository
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase.Companion.AUTHORIZATION_ENDPOINT
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase.Companion.END_SESSION_ENDPOINT
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase.Companion.REGISTRATION_ENDPOINT
@@ -17,7 +17,7 @@ class ManageAuthUseCase(
     private val authStateManager: AuthStateManager,
     private val syncAccountService: SyncAccountService,
     private val itmConnectBaseUrl: String,
-    private val cartSyncer: ShoppingCartSyncer
+    private val cartsSyncerJobsRepository: CartsSyncerJobsRepository
 ) {
 
     companion object {
@@ -38,7 +38,7 @@ class ManageAuthUseCase(
 
     fun loadDataOnConnect(): Completable {
         return syncAccountService.syncUserInfo()
-            .doOnComplete { cartSyncer.notifyChange() }
+            .doOnComplete { cartsSyncerJobsRepository.notifyChange() }
     }
 }
 

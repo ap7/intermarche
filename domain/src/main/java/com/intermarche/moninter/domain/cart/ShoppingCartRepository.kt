@@ -143,4 +143,14 @@ interface SyncingCartRepository {
     fun popDeleteRemoteCartOnNextSync(): Boolean
 
     fun clearSellersCarts(sellersIds: List<String> = emptyList()): Completable
+
+    suspend fun getCartsEvents(): List<CartEvent>
+
+    suspend fun getCartsSnapshot(): CartSnapshot?
+
+    suspend fun updateCartsSnapshot(
+        validatedItems: List<CartEvent>,
+        synchronizedItems: SynchronizedItems.FilledSynchronizedItems,
+        cartId: String?
+    )
 }

@@ -52,7 +52,11 @@ import java.util.Calendar
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ConcurrentMap
 import java.util.concurrent.atomic.AtomicReference
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.rx2.await
+import kotlinx.coroutines.withContext
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
@@ -62,7 +66,8 @@ class LocalShoppingCartRepository(
     var isUserConnectedInit: Boolean,
     private val onlinePreferences: OnlinePreferences,
     private val cartApi: CartApi,
-    private val exceptionReporter: ExceptionReporter
+    private val exceptionReporter: ExceptionReporter,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ShoppingCartRepository {
     companion object {
         private const val DEFAULT_ACCEPT_SUBSTITUTION = true
@@ -680,6 +685,28 @@ class LocalShoppingCartRepository(
         }
     }
 
+    override suspend fun getCartsEvents(): List<CartEvent> = withContext(backgroundDispatcher) {
+        dao.getUpdateEvents().map { it.toCartEvent() }
+    }
+
+    override suspend fun getCartsSnapshot(): CartSnapshot? = withContext(backgroundDispatcher) {
+        val lastSyncDate = dao.lastSnapshotDate
+        val price = dao.snapshotPrice
+
+        if (lastSyncDate != null && price != null) {
+            CartSnapshot(
+                lastSyncDate = lastSyncDate,
+                syncedItems = dao.getSnapshotEvents().map {
+                    val product = productConverter.fromJson(it.productJson)
+                    it.toItem(product.marketPlace)
+                },
+                acceptSubstitution = dao.substitutable,
+                price = price,
+                detailsPaniers = dao.detailsPanier
+            )
+        } else null
+    }
+
     @SuppressLint("CheckResult")
     override fun getElementsForSync(isAlreadyPersistedCart: Boolean): Single<ElementsForSync> {
         return dao.getAllEvents()
@@ -708,6 +735,26 @@ class LocalShoppingCartRepository(
 
                 ElementsForSync(snapshot, cartEvents)
             }
+    }
+
+    override suspend fun updateCartsSnapshot(
+        validatedItems: List<CartEvent>,
+        synchronizedItems: FilledSynchronizedItems,
+        cartId: String?
+    ) = withContext(backgroundDispatcher) {
+        synchronizedItems.conflict?.exceededQuantities?.let(::saveExceededQuantities)
+        dao.replaceSnapshot(
+            validatedEventIds = validatedItems.map { it.id },
+            newEvents = getNewSnapshotEvents(synchronizedItems),
+            lastSnapshotDate = synchronizedItems.lastSynchronizedDateTime,
+            substitutionStatus = synchronizedItems.acceptsSubstitution,
+            snapshotPrice = synchronizedItems.amount,
+            isPersistedCart = true,
+            detailsPaniers = synchronizedItems.detailPaniers,
+            cartId = cartId,
+            isPresentAlcoholProduct = synchronizedItems.isPresentAlcoholProduct
+        ).andThen(reloadDataCompletable(true, synchronizedItems)).await()
+        onChange.onNext(some(synchronizedItems))
     }
 
     override fun setSnapshotAfterSyncBlock(

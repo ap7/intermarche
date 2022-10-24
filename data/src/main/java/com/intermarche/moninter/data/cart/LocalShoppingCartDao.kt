@@ -128,6 +128,10 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
         emitter.onSuccess(sortedEvents)
     }
 
+    suspend fun getUpdateEvents(): List<DaoCartEvent> = wrappedDao.getUpdateEvents()
+
+    suspend fun getSnapshotEvents(): List<DaoCartEvent> = wrappedDao.getSnapshotEvents()
+
     fun isStillEventsToProcess(): Single<Boolean> = Single.create {
         val events = wrappedDao.getAllEvents().filter { it.type != SNAPSHOT }
         it.onSuccess(!events.isNullOrEmpty())
@@ -215,6 +219,12 @@ abstract class ShoppingCartItemsDao {
 
     @Query("SELECT * FROM dao_cart_event WHERE item_id IS NOT NULL AND seller_id = :sellerId AND type = :type")
     abstract fun getSellerEvents(sellerId: String, type: DaoCartEventType): List<DaoCartEvent>
+
+    @Query("SELECT * FROM dao_cart_event WHERE item_id IS NOT NULL AND type != 'SNAPSHOT' ORDER BY id ASC")
+    abstract suspend fun getUpdateEvents(): List<DaoCartEvent>
+
+    @Query("SELECT * FROM dao_cart_event WHERE item_id IS NOT NULL AND type = 'SNAPSHOT'")
+    abstract suspend fun getSnapshotEvents(): List<DaoCartEvent>
 
     @Transaction
     open fun replaceSnapshot(

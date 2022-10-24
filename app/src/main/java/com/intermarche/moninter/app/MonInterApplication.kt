@@ -37,6 +37,7 @@ import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.app.data.SmartConsoRefreshStrategy
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.StartAppWorker
+import com.intermarche.moninter.domain.cart.CartsSyncerUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
@@ -331,6 +332,9 @@ class MonInterApplication : BuildTypeApplication() {
 
         @Inject
         lateinit var cartSyncer: ShoppingCartSyncer
+
+        @Inject
+        lateinit var cartsSyncerUseCase: CartsSyncerUseCase
 
         @Inject
         @JvmField

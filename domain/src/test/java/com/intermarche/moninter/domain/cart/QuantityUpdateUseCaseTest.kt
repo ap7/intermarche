@@ -35,7 +35,7 @@ class QuantityUpdateUseCaseTest {
     lateinit var userSession: UserSession
 
     @Mock
-    lateinit var syncer: ShoppingCartSyncer
+    lateinit var cartSyncerJobRepository: CartsSyncerJobsRepository
 
     lateinit var useCase: QuantityUpdateUseCase
 
@@ -47,7 +47,7 @@ class QuantityUpdateUseCaseTest {
     fun setUp() {
         given(shoppingCartRepository.addToCartEvent)
             .willReturn(MutableSharedFlow<Pair<Product, Int>>())
-        useCase = QuantityUpdateUseCase(shoppingCartRepository, userSession, syncer)
+        useCase = QuantityUpdateUseCase(shoppingCartRepository, userSession, cartSyncerJobRepository)
     }
 
     @Test
@@ -71,10 +71,10 @@ class QuantityUpdateUseCaseTest {
         // When
         runTest {
             useCase.addToCart(product, quantity)
-        }
 
-        // Then
-        verify(syncer).runSync()
+            // Then
+            verify(cartSyncerJobRepository).runSync()
+        }
     }
 
     @Test(expected = RuntimeException::class)
@@ -128,10 +128,10 @@ class QuantityUpdateUseCaseTest {
         // When
         runTest {
             useCase.addToCart(product, quantity)
-        }
 
-        // Then
-        verify(syncer).runSync()
+            // Then
+            verify(cartSyncerJobRepository).runSync()
+        }
     }
 
     @Test
@@ -155,10 +155,10 @@ class QuantityUpdateUseCaseTest {
         // When
         runTest {
             useCase.addToCart(product, quantity)
-        }
 
-        // Then
-        verify(syncer).runSync()
+            // Then
+            verify(cartSyncerJobRepository).runSync()
+        }
     }
 
     fun Product.fixtureLotPICNIC() = copy(
@@ -209,17 +209,17 @@ class QuantityUpdateUseCaseTest {
         // When
         runTest {
             useCase.addToCart(product, quantity)
+
+            // Then
+            verify(cartSyncerJobRepository).runSync()
+            assertEquals(4, productsCount["2060"])
+            assertEquals(2, productsCount["27207"])
+            assertEquals(2, productsCount["75527"])
+
+            assertEquals(quantity, lotListProducts[0].quantity)
+            assertEquals(product.idProduit, lotListProducts[0].productId)
+            assertEquals(Product.LotType.PICNIC, lotListProducts[0].lotType)
         }
-
-        // Then
-        verify(syncer).runSync()
-        assertEquals(4, productsCount["2060"])
-        assertEquals(2, productsCount["27207"])
-        assertEquals(2, productsCount["75527"])
-
-        assertEquals(quantity, lotListProducts[0].quantity)
-        assertEquals(product.idProduit, lotListProducts[0].productId)
-        assertEquals(Product.LotType.PICNIC, lotListProducts[0].lotType)
     }
 
     @Test
@@ -279,13 +279,13 @@ class QuantityUpdateUseCaseTest {
         // When
         runTest {
             useCase.addAllToCart(allProducts)
-        }
 
-        // Then
-        verify(syncer).runSync()
-        assertEquals(2, productsCount["1"])
-        assertEquals(4, productsCount["2"])
-        assertEquals(5, productsCount["3"])
+            // Then
+            verify(cartSyncerJobRepository).runSync()
+            assertEquals(2, productsCount["1"])
+            assertEquals(4, productsCount["2"])
+            assertEquals(5, productsCount["3"])
+        }
     }
 
     @Test
@@ -313,10 +313,10 @@ class QuantityUpdateUseCaseTest {
         // When
         runTest {
             useCase.removeItemFromCart(itemId)
-        }
 
-        // Then
-        verify(syncer).runSync()
+            // Then
+            verify(cartSyncerJobRepository).runSync()
+        }
     }
 
     @Test
@@ -329,10 +329,10 @@ class QuantityUpdateUseCaseTest {
         // When
         runTest {
             useCase.removeItemFromCart(itemId)
-        }
 
-        // Then
-        verify(syncer, times(0)).runSync()
+            // Then
+            verify(cartSyncerJobRepository, times(0)).runSync()
+        }
     }
 
     @Test

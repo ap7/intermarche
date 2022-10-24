@@ -28,6 +28,7 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.Disposable
 import io.reactivex.subjects.BehaviorSubject
+import kotlinx.coroutines.rx2.rxSingle
 import kotlinx.parcelize.Parcelize
 import timber.log.Timber
 
@@ -39,6 +40,8 @@ class ShoppingCart(
     private val shoppingCartRepository: UserShoppingCartRepository,
     private val syncer: ShoppingCartSyncer,
     private val userSession: UserSession,
+    private val cartsSyncerJobsRepository: CartsSyncerJobsRepository,
+    private val cartsSyncerUseCase: CartsSyncerUseCase
 ) : Iterable<Item> {
 
     /**
@@ -332,7 +335,7 @@ class ShoppingCart(
                     }
                 )
         } else {
-            syncer.notifyChange()
+            cartsSyncerJobsRepository.notifyChange()
         }
     }
 
@@ -369,19 +372,20 @@ class ShoppingCart(
     }
 
     fun syncBlocking(): Completable {
-        return syncer.runSync()
-            .map { syncedItems ->
-                if (syncedItems is FilledSynchronizedItems) {
-                    detailsPaniers = syncedItems.detailPaniers
-                    syncedItems.lotProductsList?.let {
-                        lotListProducts?.clear()
-                        lotListProducts?.addAll(it)
-                    }
-                    updateValorisationValues(syncedItems)
-                } else {
-                    throw EmptyShoppingCartException()
+        return rxSingle {
+            cartsSyncerUseCase.synchronizeCartsWithValuation().getOrThrow()
+        }.map { syncedItems ->
+            if (syncedItems is FilledSynchronizedItems) {
+                detailsPaniers = syncedItems.detailPaniers
+                syncedItems.lotProductsList?.let {
+                    lotListProducts?.clear()
+                    lotListProducts?.addAll(it)
                 }
-            }.toCompletable()
+                updateValorisationValues(syncedItems)
+            } else {
+                throw EmptyShoppingCartException()
+            }
+        }.toCompletable()
     }
 
     fun popExceededQuantities(): List<Item> = shoppingCartRepository.popExceededQuantities()

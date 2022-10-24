@@ -1,7 +1,7 @@
 package com.intermarche.moninter.domain.store
 
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.cart.CartsSyncerJobsRepository
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import io.reactivex.Completable
@@ -13,8 +13,8 @@ import io.reactivex.Single
 class SaveUserDriveStoreInteractor(
     private val userProfile: UserProfile,
     private val storesManager: UserStoresManager,
-    private val cartSyncer: ShoppingCartSyncer,
-    private val storeRepository: StoreRepository
+    private val storeRepository: StoreRepository,
+    private val cartsSyncerJobsRepository: CartsSyncerJobsRepository
 ) {
 
     fun execute(
@@ -30,7 +30,7 @@ class SaveUserDriveStoreInteractor(
 
         return storesManager.saveStore(driveStore).doOnComplete {
             onComplete?.invoke()
-            cartSyncer.notifyChange()
+            cartsSyncerJobsRepository.notifyChange()
         }
     }
 
@@ -40,7 +40,7 @@ class SaveUserDriveStoreInteractor(
         }
 
         return storesManager.saveStoreToLocalStorage(store).doOnComplete {
-            cartSyncer.notifyChange()
+            cartsSyncerJobsRepository.notifyChange()
         }
     }
 

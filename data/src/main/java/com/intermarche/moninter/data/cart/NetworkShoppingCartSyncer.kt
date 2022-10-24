@@ -17,6 +17,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SyncingCartRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isPopupStockPartielEnabled
 import io.reactivex.Completable
 import io.reactivex.Single
@@ -26,6 +27,7 @@ import io.reactivex.subjects.PublishSubject
 import io.reactivex.subjects.SingleSubject
 import timber.log.Timber
 
+@Deprecated("Delete with FF isAnonymousCartEnabled")
 class NetworkShoppingCartSyncer(
     private val cartRepository: SyncingCartRepository,
     private val storeManager: UserStoresManager,
@@ -59,12 +61,14 @@ class NetworkShoppingCartSyncer(
                 checkForRsync()
             })
 
-        // Schedule an update when network is up again
-        compositeDisposable += networkInfoStream.observeNetworkInfo()
-            .filter { it.isConnected }
-            .subscribe({ notifyChange() }, {
-                Timber.e(it)
-            })
+        if (!FeatureFlippingConfig.isAnonymousCartEnabled()) {
+            // Schedule an update when network is up again
+            compositeDisposable += networkInfoStream.observeNetworkInfo()
+                .filter { it.isConnected }
+                .subscribe({ notifyChange() }, {
+                    Timber.e(it)
+                })
+        }
     }
 
     private fun checkForRsync() {

@@ -79,7 +79,7 @@ dependencies {
 
 
     implementation "androidx.room:room-rxjava2:$androidx_room_version"
-    implementation "androidx.room:room-rxjava2:$androidx_room_version"
+    implementation "androidx.room:room-ktx:$androidx_room_version"
     implementation "com.dynatrace.agent:agent-android:$dynatrace_version@aar"
     implementation "com.github.bumptech.glide:glide:$glide_version"
     implementation "com.github.imangazalievm:slugify:$slugify_version"

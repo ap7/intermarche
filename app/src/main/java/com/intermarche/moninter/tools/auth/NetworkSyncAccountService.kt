@@ -9,7 +9,6 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.auth.AuthProfile
-import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Completable
 import io.reactivex.Maybe
@@ -19,7 +18,6 @@ import timber.log.Timber
 @Suppress("LongParameterList")
 class NetworkSyncAccountService(
     private val accountService: AccountService,
-    private val cartSyncer: ShoppingCartSyncer,
     private val onlinePreferences: OnlinePreferences,
     private val gson: Gson,
     private val authStateManager: AuthStateManager,
@@ -65,7 +63,6 @@ class NetworkSyncAccountService(
                 onlinePreferences.saveAuthProfile(
                     AuthProfile(accountId = accountId)
                 )
-                cartSyncer.notifyChange()
             }.ignoreElement()
     }
 

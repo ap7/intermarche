@@ -2,12 +2,11 @@ package com.intermarche.moninter.domain.cart
 
 import com.intermarche.moninter.domain.product.Product
 import kotlin.coroutines.resume
-import kotlinx.coroutines.rx2.await
 import kotlinx.coroutines.suspendCancellableCoroutine
 
 class SubstitutionUseCase(
     private val shoppingCartRepository: UserShoppingCartRepository,
-    private val syncer: ShoppingCartSyncer,
+    private val cartsSyncerJobsRepository: CartsSyncerJobsRepository
 ) {
 
     suspend fun updateSubstitutionStatuses(
@@ -29,9 +28,8 @@ class SubstitutionUseCase(
         toUpdate.forEach { (product, substitutable) ->
             internalUpdateSubstitution(product, substitutable)
         }
-        kotlin.runCatching {
-            syncer.runSync().onErrorReturn { SynchronizedItems.Empty }.await()
-        }
+
+        cartsSyncerJobsRepository.runSync()
     }
 
     private suspend fun internalUpdateCartSubstitution(substitutable: Boolean) {

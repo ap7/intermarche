@@ -73,6 +73,8 @@ import com.intermarche.moninter.data.network.bilanconso.BilanConsoApi
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoReportsRepositoryImp
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoSavingsRepositoryImp
 import com.intermarche.moninter.data.network.cart.CartApi
+import com.intermarche.moninter.data.network.cart.CartsSyncerJobsRepositoryImpl
+import com.intermarche.moninter.data.network.cart.ServerCartsRepositoryImpl
 import com.intermarche.moninter.data.network.checkout.CheckoutTunnelApi
 import com.intermarche.moninter.data.network.checkout.DeliveriesRepositoryImpl
 import com.intermarche.moninter.data.network.checkout.OrderErrorMapper
@@ -167,6 +169,8 @@ import com.intermarche.moninter.domain.auth.AuthStateRepository
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReportsRepository
 import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
+import com.intermarche.moninter.domain.cart.CartsSyncerJobsRepository
+import com.intermarche.moninter.domain.cart.ServerCartsRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.DeliveriesRepository
@@ -264,6 +268,7 @@ import dagger.Module
 import dagger.Provides
 import java.io.File
 import javax.inject.Singleton
+import kotlinx.coroutines.GlobalScope
 import okhttp3.OkHttpClient
 import org.threeten.bp.Duration
 import org.threeten.bp.temporal.ChronoUnit
@@ -285,7 +290,6 @@ class DataModule {
     fun provideItmConnectService(
         onlinePreferences: OnlinePreferences,
         gson: Gson,
-        cartSyncer: ShoppingCartSyncer,
         accountService: AccountService,
         authStateManager: AuthStateManager,
         userCacheService: UserCacheService
@@ -295,7 +299,6 @@ class DataModule {
             onlinePreferences = onlinePreferences,
             gson = gson,
             authStateManager = authStateManager,
-            cartSyncer = cartSyncer,
             userCacheService = userCacheService
         )
     }
@@ -439,7 +442,7 @@ class DataModule {
             isUserConnectedInit = onlinePreferences.containsAccount(),
             onlinePreferences = onlinePreferences,
             cartApi = cartApi,
-            exceptionReporter = exceptionReporter
+            exceptionReporter = exceptionReporter,
         )
     }
 
@@ -1464,4 +1467,18 @@ class DataModule {
         } else {
             GooglePlaceSearchRepository(placeSearch = placeSearch)
         }
+
+    @Provides
+    fun provideServerCartsRepository(
+        cartApi: CartApi,
+        gson: Gson,
+    ): ServerCartsRepository = ServerCartsRepositoryImpl(
+        cartApi = cartApi,
+        gson = gson
+    )
+
+    @Provides
+    @Singleton
+    fun provideCartSyncerJobRepository(): CartsSyncerJobsRepository =
+        CartsSyncerJobsRepositoryImpl(appScope = GlobalScope)
 }

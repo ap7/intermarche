@@ -105,7 +105,6 @@ class NetworkSyncAccountServiceTest {
             onlinePreferences = onlinePreferences,
             gson = gson,
             authStateManager = authStateManager,
-            cartSyncer = cartSyncer,
             userCacheService = mock()
         )
     }
@@ -132,8 +131,6 @@ class NetworkSyncAccountServiceTest {
         // then
         itmConnectService.syncUserInfo().test()
             .assertComplete()
-
-        verify(cartSyncer).notifyChange()
     }
 
     @Test

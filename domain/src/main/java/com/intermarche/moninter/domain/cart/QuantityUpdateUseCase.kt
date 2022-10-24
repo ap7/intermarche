@@ -4,13 +4,12 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.hasPicnicLotProducts
 import kotlin.coroutines.resume
-import kotlinx.coroutines.rx2.await
 import kotlinx.coroutines.suspendCancellableCoroutine
 
 class QuantityUpdateUseCase(
     private val shoppingCartRepository: UserShoppingCartRepository,
     private val userSession: UserSession,
-    private val syncer: ShoppingCartSyncer
+    private val cartsSyncerJobsRepository: CartsSyncerJobsRepository
 ) {
     companion object {
         const val MAXIMUM_ITM_PRODUCTS_COUNT = 244
@@ -23,12 +22,12 @@ class QuantityUpdateUseCase(
     ) {
         val productToAdd = offerId?.let { product.copy(itemId = it) } ?: product
         addToCartNoSync(productToAdd, toAddQuantity)
-        syncCart()
+        cartsSyncerJobsRepository.runSync()
     }
 
     suspend fun addAllToCart(items: Collection<Pair<Product, Int>>) {
         addAllToCartNoSync(items)
-        syncCart()
+        cartsSyncerJobsRepository.runSync()
     }
 
     suspend fun addToCartNoSync(
@@ -125,9 +124,5 @@ class QuantityUpdateUseCase(
                     continuation.resume(Unit)
                 }
         }
-    }
-
-    private suspend fun syncCart() {
-        kotlin.runCatching { syncer.runSync().await() }
     }
 }

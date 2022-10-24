@@ -1,7 +1,7 @@
 package com.intermarche.moninter.domain.store
 
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.cart.CartsSyncerJobsRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
@@ -11,6 +11,7 @@ import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import io.reactivex.Completable
 import io.reactivex.Single
+import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -29,7 +30,7 @@ class SaveUserDriveStoreInteractorTest {
     lateinit var storesManager: UserStoresManager
 
     @Mock
-    lateinit var cartSyncer: ShoppingCartSyncer
+    lateinit var cartSyncer: CartsSyncerJobsRepository
 
     @Mock
     lateinit var storeRepository: StoreRepository
@@ -39,11 +40,11 @@ class SaveUserDriveStoreInteractorTest {
     @Before
     fun setUp() {
         interactor =
-            SaveUserDriveStoreInteractor(userProfile, storesManager, cartSyncer, storeRepository)
+            SaveUserDriveStoreInteractor(userProfile, storesManager, storeRepository, cartSyncer)
     }
 
     @Test
-    fun should_simply_save_to_local_preferences_when_user_is_not_authenticated() {
+    fun should_simply_save_to_local_preferences_when_user_is_not_authenticated() = runTest {
         // Given
         given(storesManager.saveStore(any())).willReturn(Completable.complete())
 

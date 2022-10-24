@@ -49,9 +49,8 @@ class FavouriteProductsItemViewModelTest {
         resources = AndroidResources(RuntimeEnvironment.application)
         viewModel = ProductItemViewModel(
             cellModel = productCellModel,
-            listener = listener,
-            expandedViews = mutableSetOf(),
-            resources = resources
+            resources = resources,
+            listener = listener
         )
     }
 
@@ -62,9 +61,8 @@ class FavouriteProductsItemViewModelTest {
         // when
         viewModel = ProductItemViewModel(
             cellModel = productCellModel,
-            listener = listener,
-            expandedViews = mutableSetOf(),
-            resources = resources
+            resources = resources,
+            listener = listener
         )
         // then
         assertThat(viewModel.isProductInCart.get()).isTrue()
@@ -78,107 +76,11 @@ class FavouriteProductsItemViewModelTest {
         // when
         viewModel = ProductItemViewModel(
             cellModel = productCellModel,
-            listener = listener,
-            expandedViews = mutableSetOf(),
-            resources = resources
+            resources = resources,
+            listener = listener
         )
         // then
         assertThat(viewModel.isProductInCart.get()).isFalse()
-    }
-
-    @Test
-    fun should_benefit_description_be_visible_when_present_and_expanded() {
-        // given
-        val productCellModel = productCellModel.copy(benefitDescription = "description")
-
-        // when
-        viewModel = ProductItemViewModel(
-            cellModel = productCellModel,
-            listener = listener,
-            expandedViews = mutableSetOf(productCellModel.product.idProduit), resources = resources
-        )
-        // then
-        assertThat(viewModel.isBenefitDescriptionVisible.get()).isTrue()
-    }
-
-    @Test
-    fun should_benefit_description_be_invisible_when_present_and_collapsed() {
-        // given
-        val productCellModel = productCellModel.copy(benefitDescription = "description")
-
-        // when
-        viewModel = ProductItemViewModel(
-            cellModel = productCellModel,
-            listener = listener,
-            expandedViews = mutableSetOf(),
-            resources = resources
-        )
-        // then
-        assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
-    }
-
-    @Test
-    fun should_benefit_description_be_invisible_when_not_present_and_collapsed() {
-        // given
-        val productCellModel = productCellModel.copy(benefitDescription = null)
-
-        // when
-        viewModel = ProductItemViewModel(
-            cellModel = productCellModel,
-            listener = listener,
-            expandedViews = mutableSetOf(),
-            resources = resources
-        )
-        // then
-        assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
-    }
-
-    @Test
-    fun should_benefit_description_be_invisible_when_empty_and_expanded() {
-        // given
-        val productCellModel = productCellModel.copy(benefitDescription = "")
-
-        // when
-        viewModel = ProductItemViewModel(
-            cellModel = productCellModel,
-            listener = listener,
-            expandedViews = mutableSetOf(productCellModel.product.idProduit),
-            resources = resources
-        )
-        // then
-        assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
-    }
-
-    @Test
-    fun should_benefit_description_be_invisible_when_null_and_expanded() {
-        // given
-        val productCellModel = productCellModel.copy(benefitDescription = null)
-
-        // when
-        viewModel = ProductItemViewModel(
-            cellModel = productCellModel,
-            listener = listener,
-            expandedViews = mutableSetOf(productCellModel.product.idProduit),
-            resources = resources
-        )
-        // then
-        assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
-    }
-
-    @Test
-    fun should_benefit_description_be_invisible_when_blank_and_expanded() {
-        // given
-        val productCellModel = productCellModel.copy(benefitDescription = "    ")
-
-        // when
-        viewModel = ProductItemViewModel(
-            cellModel = productCellModel,
-            listener = listener,
-            expandedViews = mutableSetOf(productCellModel.product.idProduit),
-            resources = resources
-        )
-        // then
-        assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
     }
 
     @Test
@@ -189,9 +91,8 @@ class FavouriteProductsItemViewModelTest {
         // when
         viewModel = ProductItemViewModel(
             cellModel = productCellModel,
-            listener = listener,
-            expandedViews = mutableSetOf(productCellModel.product.idProduit),
-            resources = resources
+            resources = resources,
+            listener = listener
         )
         // then
         assertThat(viewModel.hasVolume).isTrue()
@@ -204,9 +105,8 @@ class FavouriteProductsItemViewModelTest {
         // when
         viewModel = ProductItemViewModel(
             cellModel = productCellModel,
-            listener = listener,
-            expandedViews = mutableSetOf(productCellModel.product.idProduit),
-            resources = resources
+            resources = resources,
+            listener = listener
         )
         // then
         assertThat(viewModel.hasVolume).isFalse()
@@ -217,9 +117,8 @@ class FavouriteProductsItemViewModelTest {
         // given
         viewModel = ProductItemViewModel(
             cellModel = productCellModel,
-            listener = listener,
-            expandedViews = mutableSetOf(),
-            resources = resources
+            resources = resources,
+            listener = listener
         )
         // when
         viewModel.onShoppingCartClick()
@@ -232,9 +131,8 @@ class FavouriteProductsItemViewModelTest {
         // given
         viewModel = ProductItemViewModel(
             cellModel = productCellModel,
-            listener = listener,
-            expandedViews = mutableSetOf(),
-            resources = resources
+            resources = resources,
+            listener = listener
         )
         // when
         viewModel.onShoppingCartQuantityClick()
@@ -270,9 +168,8 @@ class FavouriteProductsItemViewModelTest {
 
         viewModel = ProductItemViewModel(
             cellModel = productCellModelWithQuality,
-            listener = listener,
-            expandedViews = mutableSetOf(productWithPictoQuality.idProduit),
-            resources = resources
+            resources = resources,
+            listener = listener
         )
 
         // when
@@ -283,7 +180,6 @@ class FavouriteProductsItemViewModelTest {
         assertThat(viewModel.urlPicto1).isNotEqualTo(notQualityPictogram.imageUrl)
         assertThat(viewModel.urlPicto2).isEqualTo("")
         assertThat(viewModel.urlPicto3).isEqualTo("")
-        assertThat(viewModel.hasPictogramsShown).isEqualTo(true)
     }
 
     @Test
@@ -328,9 +224,8 @@ class FavouriteProductsItemViewModelTest {
 
         viewModel = ProductItemViewModel(
             cellModel = productCellModelWithQuality,
-            listener = listener,
-            expandedViews = mutableSetOf(productWithPictoQuality.idProduit),
-            resources = resources
+            resources = resources,
+            listener = listener
         )
 
         // when
@@ -392,9 +287,8 @@ class FavouriteProductsItemViewModelTest {
 
         viewModel = ProductItemViewModel(
             cellModel = productCellModelWithQuality,
-            listener = listener,
-            expandedViews = mutableSetOf(productWithPictoQuality.idProduit),
-            resources = resources
+            resources = resources,
+            listener = listener
         )
 
         // when
@@ -456,9 +350,8 @@ class FavouriteProductsItemViewModelTest {
 
         viewModel = ProductItemViewModel(
             cellModel = productCellModelWithQuality,
-            listener = listener,
-            expandedViews = mutableSetOf(productWithPictoQuality.idProduit),
-            resources = resources
+            resources = resources,
+            listener = listener
         )
 
         // when

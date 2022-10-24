@@ -118,7 +118,6 @@ class AlternativeViewModel(
         newItems.addAll(
             alternativeProductsList.map {
                 ProductItemViewModel(
-                    isInSlider = true,
                     cellModel = it.toCellModel(
                         shoppingCart[it.getIdProduct()],
                         countryLocale,
@@ -126,7 +125,8 @@ class AlternativeViewModel(
                     ),
                     resources = resources,
                     listener = productListener,
-                    isUserConnected = isUserConnected
+                    isUserConnected = isUserConnected,
+                    isInSlider = true
                 )
             }
         )

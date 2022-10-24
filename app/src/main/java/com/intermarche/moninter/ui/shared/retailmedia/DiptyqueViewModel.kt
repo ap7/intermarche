@@ -66,7 +66,6 @@ class DiptyqueV1ViewModel(
                         resources = androidResources
                     ),
                     resources = androidResources,
-                    isUserConnected = it.second,
                     listener = object : FavouriteProductsViewModel.ProductRegularListener {
                         override fun onShoppingCartClick(
                             model: CellProductModel,
@@ -107,7 +106,8 @@ class DiptyqueV1ViewModel(
                                 productItemViewModel
                             )
                         }
-                    }
+                    },
+                    isUserConnected = it.second
                 )
             }.subscribe({
                 productItemViewModel.set(it)

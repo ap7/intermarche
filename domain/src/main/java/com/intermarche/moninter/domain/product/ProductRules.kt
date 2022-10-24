@@ -108,9 +108,11 @@ fun Product.getQuantity(incrementCount: Int) =
     resolveQuantity(firstQuantityIncrement, quantityIncrement, incrementCount)
 
 fun resolveQuantity(firstQuantityIncrement: Int, quantityIncrement: Int, incrementCount: Int) =
-    if (incrementCount == 0)
-        0 else
+    if (incrementCount == 0) {
+        0
+    } else {
         firstQuantityIncrement + (quantityIncrement * (incrementCount - 1))
+    }
 
 fun Product.getProductLabelTracking(): List<ProductLabelTracking>? {
     val productLabelTrackingList = mutableListOf<ProductLabelTracking>()

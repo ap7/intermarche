@@ -269,9 +269,6 @@ open class ProductDetailsViewModel(
                     resources = resources
                 ),
                 resources = resources,
-                isEditable = false,
-                readOnly = true,
-                expandedViews = mutableSetOf(),
                 listener = object :
                     FavouriteProductsViewModel.BaseProductsListListener {
                     override fun onShowDetails(
@@ -279,7 +276,8 @@ open class ProductDetailsViewModel(
                     ) {
                         onLotProductCompositionClick.value = product
                     }
-                }
+                },
+                readOnly = true
             )
         }.map {
             it.isAddToListVisible = false

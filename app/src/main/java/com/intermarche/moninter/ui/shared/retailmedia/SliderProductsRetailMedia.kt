@@ -45,7 +45,6 @@ abstract class SliderProductsRetailMedia(
             .map { pair ->
                 format.products.map {
                     ProductItemViewModel(
-                        isInSlider = true,
                         cellModel = it.toCellModel(
                             item = shoppingCart[it.getIdProduct()],
                             locale = countryLocale,
@@ -95,6 +94,7 @@ abstract class SliderProductsRetailMedia(
                         },
                         isUserConnected = pair.second,
                         layout = R.layout.quadriptique_list_item,
+                        isInSlider = true,
                         invisibleFrancoScore = format.products.any { product ->
                             product.francoScore != null
                         }

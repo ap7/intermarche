@@ -119,7 +119,6 @@ class RecommendationListViewModel(
                             locale = countryLocale,
                             resources = androidResources
                         ),
-                        expandedViews = mutableSetOf(),
                         resources = androidResources,
                         listener = this,
                         isUserConnected = userSession.isSignedIn(),

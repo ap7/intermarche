@@ -71,7 +71,12 @@ import io.reactivex.rxkotlin.plusAssign
 import java.util.Locale
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
@@ -120,10 +125,6 @@ class FavouriteProductsViewModel(
         fun onRecommendationClick(product: Product)
     }
 
-    interface FavoriteCheckListener {
-        fun onCheckStateChanged()
-    }
-
     interface BaseProductsListListener {
         fun onShowDetails(
             productItemViewModel: ProductItemViewModel
@@ -165,7 +166,9 @@ class FavouriteProductsViewModel(
     val isSearchAvailable = ObservableBoolean(true)
     var visibilityPullToRefresh = ObservableBoolean(true)
     var listener: FavouriteProductsListener? = null
-    private val viewsExpanded = mutableSetOf<String>()
+
+    private val _onSelectionChanged: MutableSharedFlow<Unit> =
+        MutableSharedFlow(extraBufferCapacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -193,51 +196,49 @@ class FavouriteProductsViewModel(
     var headerListener = object : FavouriteProductsHeaderListener {
         override fun onEditClicked() {
             visibilityPullToRefresh.set(false)
-            productsViewModel.forEach {
-                if (it is ProductItemViewModel) {
-                    it.isEditMode.postValue(true)
-                }
+            productsViewModel.filterIsInstance(ProductItemViewModel::class.java).forEach {
+                it.selectionEnable.set(true)
             }
         }
 
         override fun onCancelEditClicked() {
-            productsViewModel.forEach {
-                if (it is ProductItemViewModel) {
-                    it.isEditMode.postValue(false)
-                    it.isEnabled.postValue(false)
-                }
+            productsViewModel.filterIsInstance(ProductItemViewModel::class.java).forEach {
+                it.selectionEnable.set(false)
+                it.selected.set(false)
             }
             visibilityPullToRefresh.set(true)
         }
 
         override fun onRemoveClicked() {
-            val products = mutableListOf<Product>()
-            productsViewModel.filter { it is ProductItemViewModel && it.isEnabled.value ?: false }
-                .map {
-                    products.add((it as ProductItemViewModel).cellModel.product)
-                }
+            val productsToDelete =
+                productsViewModel.filterIsInstance(ProductItemViewModel::class.java)
+                    .filter { it.selected.get() }
+                    .map {
+                        it.cellModel.product
+                    }
 
             if (isFavouriteListDetails) {
-                deleteProductsFromShoppingList(products)
-            } else removeUsualProductsByID(products.map { it.idProduit })
+                deleteProductsFromShoppingList(productsToDelete)
+            } else removeUsualProductsByID(productsToDelete.map { it.idProduit })
         }
     }
 
-    val checkedStateObserver = ObservableBoolean(false)
-
-    private val checkedStateListener = object : FavoriteCheckListener {
-        override fun onCheckStateChanged() {
-            checkedStateObserver.set(
-                productsViewModel.filterIsInstance<ProductItemViewModel>().any {
-                    it.isEnabled.value ?: false
-                }
-            )
-        }
-    }
-
+    @OptIn(ExperimentalCoroutinesApi::class)
     override fun onCreate(owner: LifecycleOwner) {
         super.onCreate(owner)
         initContent()
+        viewModelScope.launch(Dispatchers.IO) {
+            _onSelectionChanged.mapLatest {
+                productsViewModel.filterIsInstance(ProductItemViewModel::class.java)
+                    .any {
+                        it.selected.get()
+                    }
+            }.collectLatest {
+                withContext(Dispatchers.Main) {
+                    headerListViewModel.get()?.checkedStateObserver?.set(it)
+                }
+            }
+        }
     }
 
     fun initContent() {
@@ -259,16 +260,22 @@ class FavouriteProductsViewModel(
     }
 
     fun checkUserSession() {
-        visibilityPullToRefresh.set(userSession.isSignedIn())
-        if (!userSession.isSignedIn()) {
-            displayNotSignedInState()
-        } else {
-            if (productsViewModel.isEmpty()) {
-                observeProducts()
+        viewModelScope.launch {
+            val isUserSignedIn = withContext(backgroundDispatcher) {
+                userSession.isSignedIn()
             }
-            headerListViewModel.get()?.let {
-                if (it.isEditMode.get()) {
-                    visibilityPullToRefresh.set(false)
+
+            visibilityPullToRefresh.set(userSession.isSignedIn())
+            if (!isUserSignedIn) {
+                displayNotSignedInState()
+            } else {
+                if (productsViewModel.isEmpty()) {
+                    observeProducts()
+                }
+                headerListViewModel.get()?.let {
+                    if (it.isEditMode.get()) {
+                        visibilityPullToRefresh.set(false)
+                    }
                 }
             }
         }
@@ -315,20 +322,21 @@ class FavouriteProductsViewModel(
                         )
                     }
                 }
-                productsViewModel.filter {
-                    it is ProductItemViewModel
-                }.forEach { usualProductViewModel ->
-                    val containsInShoppingCart = shoppingCart.any {
-                        (usualProductViewModel is ProductItemViewModel) &&
-                            (it.product.idProduit == usualProductViewModel.cellModel.product.idProduit)
+                productsViewModel.filterIsInstance<ProductItemViewModel>()
+                    .forEach { usualProductViewModel ->
+                        val containsInShoppingCart = shoppingCart.any {
+                            (
+                                it.product.idProduit ==
+                                    usualProductViewModel.cellModel.product.idProduit
+                                )
+                        }
+                        if (!containsInShoppingCart) {
+                            usualProductViewModel.quantityInCart.set(0)
+                            usualProductViewModel.isProductInCart.set(
+                                false
+                            )
+                        }
                     }
-                    if (!containsInShoppingCart) {
-                        (usualProductViewModel as ProductItemViewModel).quantityInCart.set(0)
-                        usualProductViewModel.isProductInCart.set(
-                            false
-                        )
-                    }
-                }
             }, {
                 Timber.e(it.toString())
                 CrashlyticsExceptionReporter.reportNotFatalException(
@@ -425,7 +433,9 @@ class FavouriteProductsViewModel(
         )
         totalItemsText.set(
             resources.getString(
-                if (it.size > 1) R.string.favourite_shopping_list_details_total_products_number_plural else R.string.favourite_shopping_list_details_total_products_number,
+                if (it.size > 1) {
+                    R.string.favourite_shopping_list_details_total_products_number_plural
+                } else R.string.favourite_shopping_list_details_total_products_number,
                 allShoppingListProducts.size
             )
         )
@@ -496,8 +506,7 @@ class FavouriteProductsViewModel(
                     true,
                     headerListener,
                     isFavouriteListDetails,
-                    listName,
-                    checkedStateObserver
+                    listName
                 )
             )
             productsViewModel.addAll(computeItemList(pair.first, pair.second))
@@ -526,31 +535,33 @@ class FavouriteProductsViewModel(
     private fun removeUsualProductsByID(products: List<String>) {
         productsDisposable.clear()
 
-        userProfile.getAuthProfile()?.let {
-            productsDisposable += usualProductsRepository.deleteUsualProducts(
+        productsDisposable += Single.fromCallable {
+            userProfile.getAuthProfile()
+        }.flatMapCompletable {
+            usualProductsRepository.deleteUsualProducts(
                 accountId = it.accountId,
                 products = products
             )
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe { isLoading.set(true) }
-                .doFinally {
-                    visibilityPullToRefresh.set(true)
-                    isLoading.set(false)
-                }
-                .subscribe({
-                    onRefresh()
-                }, {
-                    listener?.onDeleteProductsError()
-                })
-        }
+        }.subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .doOnSubscribe { isLoading.set(true) }
+            .doFinally {
+                visibilityPullToRefresh.set(true)
+                isLoading.set(false)
+            }
+            .subscribe({
+                onRefresh()
+            }, {
+                listener?.onDeleteProductsError()
+            })
     }
 
     private fun updateCellItemQuantity(product: Product, newQuantity: Int) {
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
                 val itemProductViewModel = productsViewModel.firstOrNull {
-                    (it is ProductItemViewModel) && (it.cellModel.product.idProduit == product.idProduit)
+                    (it is ProductItemViewModel) &&
+                        (it.cellModel.product.idProduit == product.idProduit)
                 }
                 if (itemProductViewModel is ProductItemViewModel) {
                     itemProductViewModel.quantityInCart.set(newQuantity)
@@ -572,7 +583,9 @@ class FavouriteProductsViewModel(
                 val productsGrouped = first.groupBy { it.product.universeId }
                 val productsWithoutUniverses = second
                 val resultList = mutableListOf<AutobindedViewModel>()
-                if (!productLocalPreferences.userHasClosedUsualProductsTutorial && !isFavouriteListDetails) {
+                if (!productLocalPreferences.userHasClosedUsualProductsTutorial &&
+                    !isFavouriteListDetails
+                ) {
                     resultList.add(
                         TutorialViewModel(
                             titleRes = R.string.usual_products_tutorial_title,
@@ -650,11 +663,10 @@ class FavouriteProductsViewModel(
         return this.map {
             ProductItemViewModel(
                 cellModel = it,
-                expandedViews = viewsExpanded,
+                resources = resources,
                 listener = listener,
                 isUserConnected = userSession.isSignedIn(),
-                checkedStateListener = checkedStateListener,
-                resources = resources
+                onSelectionChanged = _onSelectionChanged
             )
         }
     }
@@ -866,11 +878,11 @@ class UsualProductHeaderViewModel(
     var listener: FavouriteProductsHeaderListener,
     isFavouriteListDetails: Boolean,
     listName: String,
-    val checkedStateObserver: ObservableBoolean,
     override val layout: Int = R.layout.usual_product_list_header,
     override val variable: Int = BR.model
 ) : AutobindedViewModel, BaseObservable() {
 
+    val checkedStateObserver = ObservableBoolean(false)
     var labelNbrProducts: ObservableString =
         ObservableString(if (isFavouriteListDetails) listName else "$nbrProducts Produits")
     var isEditMode: ObservableBoolean = ObservableBoolean(false)

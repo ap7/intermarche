@@ -168,7 +168,9 @@ class FavouriteProductsViewModelTest {
         Shadows.shadowOf(Looper.getMainLooper()).idle()
         assertThat(viewModel.productsViewModel).hasSize(2)
         assertThat(viewModel.productsViewModel[0]).isInstanceOf(ProductHeaderViewModel::class.java)
-        assertThat((viewModel.productsViewModel[0] as ProductHeaderViewModel).title).isEqualTo("promotions (1)")
+        assertThat((viewModel.productsViewModel[0] as ProductHeaderViewModel).title).isEqualTo(
+            "promotions (1)"
+        )
     }
 
     @Test
@@ -186,7 +188,9 @@ class FavouriteProductsViewModelTest {
         assertThat(emptyState.imageRes).isEqualTo(R.drawable.img_usual_products)
         assertThat(emptyState.infoRes).isEqualTo(R.string.usual_products_empty_state_msg)
         assertThat(emptyState.actions.size).isEqualTo(1)
-        assertThat(emptyState.actions[0].actionRes).isEqualTo(R.string.usual_products_empty_state_action)
+        assertThat(emptyState.actions[0].actionRes).isEqualTo(
+            R.string.usual_products_empty_state_action
+        )
     }
 
     @Test
@@ -202,9 +206,15 @@ class FavouriteProductsViewModelTest {
         assertThat(emptyState.imageRes).isEqualTo(R.drawable.img_usual_products)
         assertThat(emptyState.infoRes).isEqualTo(R.string.usual_products_not_signed_state_msg)
         assertThat(emptyState.actions.size).isEqualTo(2)
-        assertThat(emptyState.actions[0].actionRes).isEqualTo(R.string.usual_products_not_signed_state_sign_in)
-        assertThat(emptyState.actions[1].actionRes).isEqualTo(R.string.usual_products_not_signed_state_sign_up)
-        assertThat(emptyState.actions[1].actionDescriptionRes).isEqualTo(R.string.usual_products_not_signed_state_sign_up_desc)
+        assertThat(emptyState.actions[0].actionRes).isEqualTo(
+            R.string.usual_products_not_signed_state_sign_in
+        )
+        assertThat(emptyState.actions[1].actionRes).isEqualTo(
+            R.string.usual_products_not_signed_state_sign_up
+        )
+        assertThat(emptyState.actions[1].actionDescriptionRes).isEqualTo(
+            R.string.usual_products_not_signed_state_sign_up_desc
+        )
     }
 
     @Test
@@ -271,7 +281,7 @@ class FavouriteProductsViewModelTest {
         verify(quantityUpdateUseCase).addToCart(
             eq(product),
             eq(2),
-            ArgumentMatchers.isNull(),
+            ArgumentMatchers.isNull()
         )
     }
 

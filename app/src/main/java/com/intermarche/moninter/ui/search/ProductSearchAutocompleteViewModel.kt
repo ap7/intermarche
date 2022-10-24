@@ -375,7 +375,6 @@ class ProductSearchAutocompleteViewModel(
                     locale = countryLocale,
                     resources = androidResources
                 ),
-                expandedViews = mutableSetOf(),
                 resources = androidResources,
                 listener = productCellListener,
                 isUserConnected = userSession.isSignedIn()

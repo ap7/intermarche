@@ -25,7 +25,7 @@
             type="Boolean" />
     </data>
 
-    <androidx.appcompat.widget.LinearLayoutCompat
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:alpha='@{alpha ?? 1.0f}'
@@ -47,11 +47,26 @@
             app:layout_constraintTop_toTopOf="parent"
             tools:visibility="visible" />
 
-        <androidx.compose.ui.platform.ComposeView
-            android:layout_width="match_parent"
-            bindCell="@{model}"
+        <androidx.appcompat.widget.AppCompatCheckBox
+            android:layout_width="wrap_content"
+            app:layout_constraintTop_toBottomOf="@id/drag"
+            android:id="@+id/selected"
+            android:checked="@={model.selected}"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginStart="@dimen/value_8dp"
+            app:layout_constraintBottom_toBottomOf="@id/product_cell"
+            visible="@{model.selectionEnable}"
             android:layout_height="wrap_content" />
-    </androidx.appcompat.widget.LinearLayoutCompat>
+
+        <androidx.compose.ui.platform.ComposeView
+            bindCell="@{model}"
+            android:id="@+id/product_cell"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/selected"
+            app:layout_constraintTop_toBottomOf="@id/drag" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 
 </layout>

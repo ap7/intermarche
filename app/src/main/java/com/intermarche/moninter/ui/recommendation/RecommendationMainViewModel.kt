@@ -79,11 +79,7 @@ class RecommendationMainViewModel(
                 locale = countryLocale,
                 resources = androidResources
             ),
-            expandedViews = mutableSetOf(),
             resources = androidResources,
-            isUserConnected = userSession.isSignedIn(),
-            showSimilarProducts = false,
-            readOnly = false,
             listener = object : FavouriteProductsViewModel.ProductRegularListener {
                 override fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {
                 }
@@ -105,7 +101,10 @@ class RecommendationMainViewModel(
                     productItemViewModel: ProductItemViewModel
                 ) {
                 }
-            }
+            },
+            readOnly = false,
+            isUserConnected = userSession.isSignedIn(),
+            showSimilarProducts = false
         )
     }
 

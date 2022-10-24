@@ -80,6 +80,7 @@ fun CellProductSlider(
 
 @OptIn(ComposePackagePrivate::class)
 @Composable
+@Suppress("ComplexMethod")
 internal fun CellProduct(
     modifier: Modifier = Modifier,
     state: CellProductUiState,
@@ -101,25 +102,27 @@ internal fun CellProduct(
                     if (state.scoreColor != null && state.renderingMode !in listOf(CART, SLIDER)) {
                         this.leftRectBorder(4.dp, SolidColor(state.scoreColor))
                     } else this
-                }
+                }.padding(8.dp)
         ) {
             with(state) {
                 Column(
                     modifier = Modifier
                         .width(100.dp)
-                        .padding(bottom = 8.dp, top = 4.dp, start = 8.dp)
                         .fillMaxHeight(),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     scoreInnit?.let {
                         ProductInnitScoreBadge(scoreInnit = scoreInnit)
                     }
                     ProductImage(
                         imageUrl = imageUrl,
-                        volumeLabel = volumeLabel,
-                        modifier = Modifier.padding(top = 4.dp)
-
+                        volumeLabel = volumeLabel
                     )
+                    if (state.shouldDisplayPrice()) {
+                        state.benefit?.let {
+                            BenefitCard(benefit = it)
+                        }
+                    }
                     category?.let {
                         Text(
                             text = stringResource(string.product_cell_category, it),
@@ -169,13 +172,17 @@ internal fun CellProduct(
                     )
 
                     Pictos(state = state, modifier = Modifier.padding(top = 8.dp, end = 8.dp))
-
-                    // Benefit and price
-                    BenefitAndPrice(
-                        state = state,
-                        listener = listener,
-                        modifier = Modifier.padding(top = 8.dp, end = 8.dp, bottom = 4.dp)
-                    )
+                    Spacer(Modifier.height(8.dp))
+                    Row(
+                        modifier.align(Alignment.End),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        state.price?.let {
+                            CellPrice(state.price)
+                        }
+                        Quantity(state, listener)
+                    }
 
                     if (state.customOffer) {
                         Text(

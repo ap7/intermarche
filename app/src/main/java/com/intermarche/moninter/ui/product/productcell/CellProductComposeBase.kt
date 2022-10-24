@@ -51,7 +51,7 @@ internal fun CartCellProduct(
     modifier: Modifier = Modifier,
     state: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
-    listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf(),
+    listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf()
 ) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -75,7 +75,7 @@ internal fun CartCellProduct(
 @Composable
 internal fun ProductCellLeftColumn(
     modifier: Modifier = Modifier,
-    state: CellProductUiState,
+    state: CellProductUiState
 ) {
     Column(
         modifier = Modifier
@@ -121,7 +121,7 @@ internal fun ProductCellLeftColumn(
 internal fun ProductCellRightColumn(
     state: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
-    listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf(),
+    listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf()
 ) {
     Column(Modifier.fillMaxSize()) {
         state.apply {
@@ -156,7 +156,7 @@ internal fun ProductCellRightColumn(
             Pictos(state = state, modifier = Modifier.padding(top = 8.dp, end = 8.dp))
 
             // Benefit and price
-            BenefitAndPrice(
+            CartBenefitAndPrice(
                 state = state,
                 listener = listener,
                 modifier = Modifier.padding(top = 8.dp, end = 8.dp, bottom = 4.dp)
@@ -179,10 +179,10 @@ internal fun ProductCellRightColumn(
 
 @ComposePackagePrivate
 @Composable
-internal fun BenefitAndPrice(
+internal fun CartBenefitAndPrice(
     state: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     Row(verticalAlignment = Alignment.Bottom, modifier = modifier.fillMaxWidth()) {
         if (state.shouldDisplayPrice()) {
@@ -193,7 +193,7 @@ internal fun BenefitAndPrice(
 
         Spacer(modifier = Modifier.weight(1f))
         if (state.shouldDisplayPrice()) {
-            state.price?.let { Price(it) }
+            state.price?.let { CartPrice(it) }
         }
 
         Quantity(model = state, listener = listener, modifier = Modifier.padding(start = 8.dp))
@@ -204,7 +204,7 @@ internal fun BenefitAndPrice(
 @Composable
 internal fun Pictos(
     state: CellProductUiState,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = modifier) {
         listOf(state.pictoUrl1, state.pictoUrl2).forEach { url ->
@@ -267,7 +267,7 @@ internal fun PictoCollector(collector: Product.Collector, modifier: Modifier = M
 @Suppress("UnnecessaryComposedModifier")
 internal fun Modifier.leftRectBorder(
     sizeStroke: Dp,
-    brush: Brush = SolidColor(Color.Black),
+    brush: Brush = SolidColor(Color.Black)
 ): Modifier = composed(factory = {
     this.then(
         Modifier.drawWithCache {
@@ -284,7 +284,7 @@ internal fun Modifier.leftRectBorder(
 internal fun Origin(
     productOrigin: String,
     modifier: Modifier = Modifier,
-    isAvailable: Boolean = true,
+    isAvailable: Boolean = true
 ) {
     if (productOrigin.isNotBlank()) {
         Text(

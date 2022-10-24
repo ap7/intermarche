@@ -295,13 +295,13 @@
     <string name="delivery_slot_picker_list_header_full">Cheio</string>
     <string name="delivery_slot_picker_list_header_unavailable">Indisponível</string>
     <plurals name="shopping_cart_unavailable_products_title">
-      <item quantity="one">T_%s produit indisponible</item>
-      <item quantity="other">T_%s produits indisponibles</item>
+        <item quantity="one">T_%s produit indisponible</item>
+        <item quantity="other">T_%s produits indisponibles</item>
     </plurals>
-  <plurals name="shopping_cart_unavailable_products_message">
-    <item quantity="one">T_Le produit suivant est indisponible. Si vous le souhaitez, remplacez-le par un produit similaire.</item>
-    <item quantity="other">T_Les produits suivants sont indisponibles. Si vous le souhaitez, remplacez-les par des produits similaires.</item>
-  </plurals>
+    <plurals name="shopping_cart_unavailable_products_message">
+        <item quantity="one">T_Le produit suivant est indisponible. Si vous le souhaitez, remplacez-le par un produit similaire.</item>
+        <item quantity="other">T_Les produits suivants sont indisponibles. Si vous le souhaitez, remplacez-les par des produits similaires.</item>
+    </plurals>
     <string name="shopping_cart_unavailable_product_delete_all_cta">@string/delete_all</string>
 
     <string name="delivery_slot_picker_loyalty_warning">Atenção</string>
@@ -333,8 +333,8 @@
     <string name="delivery_card_shipping_offered">T_Offerte</string>
     <string name="delivery_card_change_address_cta">T_Changer</string>
     <plurals name="delivery_card_timeslots_availables">
-      <item quantity="one">T_%d créneau disponible</item>
-      <item quantity="other">T_%d créneaux disponibles</item>
+        <item quantity="one">T_%d créneau disponible</item>
+        <item quantity="other">T_%d créneaux disponibles</item>
     </plurals>
     <string name="delivery_card_cta">T_Choisir</string>
     <string name="delivery_card_more_info_cta">T_Infos et tarifs</string>
@@ -622,30 +622,30 @@
     <string name="advantages_explanation_cta">T_Voir mes avantages carte</string>
     <string name="advantages_current_store">T_Dans le magasin sélectionné</string>
 
-  <plurals name="advantages_v2_explanation_remaining_visits">
-    <item quantity="one">T_Plus qu\'</item>
-    <item quantity="other">T_Encore</item>
-  </plurals>
-  <plurals name="advantages_v2_explanation_remaining_visits_nb">
-    <item quantity="one">T_une visite</item>
-    <item quantity="other">T_%d visites</item>
-  </plurals>
-  <plurals name="advantages_v2_explanation_remaining_visits_formatter">
-    <item quantity="one">T_%1$s%2$s</item>
-    <item quantity="other">T_%1$s %2$s</item>
-  </plurals>
-  <string name="advantages_v2_explanation_benefit_goal">T_pour bénéficier de </string>
-  <string name="advantages_v2_explanation_benefit_before">T_Bravo ! Vous allez bénéficier jusqu\'à la fin du mois de</string>
-  <string name="advantages_v2_explanation_benefit_achieved">T_Bravo ! Vous bénéficiez jusqu\'à la fin du mois de</string>
-  <string name="advantages_v2_explanation_benefit_brands">T_%1$d\%% sur tous les produits de nos marques Pâturages, Monique Ranou, Paquito et Chabrior</string>
-  <string name="advantages_v2_explanation_benefit_brand_suffix">T_dès 3 produits achetés en magasin.</string>
-  <string name="advantages_v2_explanation_generic">T_%1$s %2$s</string>
+    <plurals name="advantages_v2_explanation_remaining_visits">
+        <item quantity="one">T_Plus qu\'</item>
+        <item quantity="other">T_Encore</item>
+    </plurals>
+    <plurals name="advantages_v2_explanation_remaining_visits_nb">
+        <item quantity="one">T_une visite</item>
+        <item quantity="other">T_%d visites</item>
+    </plurals>
+    <plurals name="advantages_v2_explanation_remaining_visits_formatter">
+        <item quantity="one">T_%1$s%2$s</item>
+        <item quantity="other">T_%1$s %2$s</item>
+    </plurals>
+    <string name="advantages_v2_explanation_benefit_goal">T_pour bénéficier de </string>
+    <string name="advantages_v2_explanation_benefit_before">T_Bravo ! Vous allez bénéficier jusqu\'à la fin du mois de</string>
+    <string name="advantages_v2_explanation_benefit_achieved">T_Bravo ! Vous bénéficiez jusqu\'à la fin du mois de</string>
+    <string name="advantages_v2_explanation_benefit_brands">T_%1$d\%% sur tous les produits de nos marques Pâturages, Monique Ranou, Paquito et Chabrior</string>
+    <string name="advantages_v2_explanation_benefit_brand_suffix">T_dès 3 produits achetés en magasin.</string>
+    <string name="advantages_v2_explanation_generic">T_%1$s %2$s</string>
 
-  <string name="advantages_explanation_text1_v2">T_Des euros à cumuler sur votre carte de fidélité</string>
-  <string name="advantages_explanation_text2_v2">T_Jusqu’à 10 % en avantage carte tous les jours sur les fruits et légumes</string>
-  <string name="advantages_explanation_text3_v2">T_10 % en avantage carte tous les jours avec les communautés bébés et familles nombreuses</string>
-  <string name="advantages_explanation_text4_v2">T_5 % en avantage carte tous les jours sur toutes vos courses avec l’avantage petits budgets</string>
-  <string name="advantages_explanation_text5_v2">T_Des offres personnalisées rien que pour vous</string>
+    <string name="advantages_explanation_text1_v2">T_Des euros à cumuler sur votre carte de fidélité</string>
+    <string name="advantages_explanation_text2_v2">T_Jusqu’à 10 % en avantage carte tous les jours sur les fruits et légumes</string>
+    <string name="advantages_explanation_text3_v2">T_10 % en avantage carte tous les jours avec les communautés bébés et familles nombreuses</string>
+    <string name="advantages_explanation_text4_v2">T_5 % en avantage carte tous les jours sur toutes vos courses avec l’avantage petits budgets</string>
+    <string name="advantages_explanation_text5_v2">T_Des offres personnalisées rien que pour vous</string>
 
     <string name="custom_offers_fav_error">T_Une erreur est survenue, veuillez réessayer</string>
     <string name="custom_offers_fav">T_L\'offre a bien été ajoutée à vos coups de coeur.</string>
@@ -656,7 +656,7 @@
         <item quantity="other">T_%d jours restant</item>
     </plurals>
     <string name="custom_offers_offers_remaining">T_Offre valable %1$d fois dans la limite des %2$d bons disponibles</string>
-  <string name="custom_offers_offers_remaining_uses">T_Offre valable %1$d fois dans la limite des %2$d bons disponibles</string>
+    <string name="custom_offers_offers_remaining_uses">T_Offre valable %1$d fois dans la limite des %2$d bons disponibles</string>
     <plurals name="custom_offers_products_offers">
         <item quantity="one">T_Voir le produit</item>
         <item quantity="other">T_Voir les %d produits</item>
@@ -666,15 +666,15 @@
     <string name="custom_offers_discount_type_immediate">T_de remise immédiate</string>
     <string name="custom_offers_discount_type_loyalty">T_en avantage carte</string>
     <string name="custom_offers_discount_type_package">T_sur le %dè acheté</string>
-  <string name="custom_offers_empty_title">T_Encore un peu de patience</string>
-  <string name="custom_offers_empty_message">T_Il n’y a pas encore d’offres qui correspondent à vos habitudes d’achat. Revenez un peu plus tard et, en attendant, découvrez nos autres promotions. Plus vous utiliserez votre carte de fidélité, plus nous pourrons connaître vos préférences et vous proposer des offres adaptées.</string>
-  <string name="custom_offers_holidays_empty_title">T_Encore un peu de patience</string>
-  <string name="custom_offers_holidays_empty_message">T_Il n’y a pas encore d’offres qui correspondent à vos habitudes d’achat. Revenez un peu plus tard et, en attendant, découvrez nos autres promotions. Plus vous utiliserez votre carte de fidélité, plus nous pourrons connaître vos préférences et vous proposer des offres adaptées.</string>
-  <string name="custom_offers_holidays_empty_message_cta">T_Voir toutes les promotions</string>
-  <string name="custom_offers_empty_cta_message">T_Voir toutes les promotions</string>
-  <string name="custom_offers_optout_empty_title">T_Les offres personnalisées ne sont pas activées.</string>
-  <string name="custom_offers_optout_empty_message">T_Autorisez au préalable la navigation digitale personnalisée dans votre compte pour accéder aux offres personnalisées comme il vous plaît.</string>
-  <string name="custom_offers_optout_empty_message_cta">T_Modifier mes préférences</string>
+    <string name="custom_offers_empty_title">T_Encore un peu de patience</string>
+    <string name="custom_offers_empty_message">T_Il n’y a pas encore d’offres qui correspondent à vos habitudes d’achat. Revenez un peu plus tard et, en attendant, découvrez nos autres promotions. Plus vous utiliserez votre carte de fidélité, plus nous pourrons connaître vos préférences et vous proposer des offres adaptées.</string>
+    <string name="custom_offers_holidays_empty_title">T_Encore un peu de patience</string>
+    <string name="custom_offers_holidays_empty_message">T_Il n’y a pas encore d’offres qui correspondent à vos habitudes d’achat. Revenez un peu plus tard et, en attendant, découvrez nos autres promotions. Plus vous utiliserez votre carte de fidélité, plus nous pourrons connaître vos préférences et vous proposer des offres adaptées.</string>
+    <string name="custom_offers_holidays_empty_message_cta">T_Voir toutes les promotions</string>
+    <string name="custom_offers_empty_cta_message">T_Voir toutes les promotions</string>
+    <string name="custom_offers_optout_empty_title">T_Les offres personnalisées ne sont pas activées.</string>
+    <string name="custom_offers_optout_empty_message">T_Autorisez au préalable la navigation digitale personnalisée dans votre compte pour accéder aux offres personnalisées comme il vous plaît.</string>
+    <string name="custom_offers_optout_empty_message_cta">T_Modifier mes préférences</string>
 
     <string name="loyalty_state_waiting_association_title">A associação do seu cartão está em curso</string>
     <string name="loyalty_state_waiting_association_message">Estamos a associar o seu cartão de fidelidade à conta Intermarché. Esta operação pode levar alguns minutos.</string>
@@ -729,108 +729,108 @@
     <string name="communities_family_conditions_3">T_Fournir une attestation d’hébergement si le nom des enfants est diffèrent du titulaire de la carte de fidélité</string>
     <string name="communities_family_explanation">T_(2) Offre réservée aux familles nombreuses (3 enfants et plus, dont au moins un enfant âgé de moins de 18 ans), possédant la carte de fidélité Intermarché et inscrites à la communauté Intermarché familles nombreuses. Tous les jours, 10 % du montant de vos achats sur les marques Pâturages, Chabrior et Paquito (hors fromages à poids variable vendus en libre-service) crédités sur votre carte de fidélité dans la limite de 20 euros maximum par mois et par carte. Offre non cumulable avec toute autre offre promotionnelle ou avantage fidélité.</string>
 
-  <string name="community_family_signup_title_screen">T_Intermarché familles nombreuses</string>
-  <string name="community_family_signup_title">T_Inscription à la communauté familles nombreuses</string>
-  <string name="community_family_signup_subtitle">T_Identité des enfants :</string>
-  <string name="community_family_signup_minor">T_Au moins un des enfants doit être mineur.</string>
-  <string name="community_family_signup_add">T_Ajouter un enfant</string>
-  <string name="community_family_signup_continue">T_Continuer</string>
+    <string name="community_family_signup_title_screen">T_Intermarché familles nombreuses</string>
+    <string name="community_family_signup_title">T_Inscription à la communauté familles nombreuses</string>
+    <string name="community_family_signup_subtitle">T_Identité des enfants :</string>
+    <string name="community_family_signup_minor">T_Au moins un des enfants doit être mineur.</string>
+    <string name="community_family_signup_add">T_Ajouter un enfant</string>
+    <string name="community_family_signup_continue">T_Continuer</string>
 
-  <string name="community_family_child_first">T_Premier enfant</string>
-  <string name="community_family_child_second">T_Deuxième enfant</string>
-  <string name="community_family_child_third">T_Troisième enfant</string>
-  <string name="community_family_child_other">T_Enfant supplémentaire</string>
-  <string name="community_family_child_other_subtitle">T_Enfant supplémentaire</string>
+    <string name="community_family_child_first">T_Premier enfant</string>
+    <string name="community_family_child_second">T_Deuxième enfant</string>
+    <string name="community_family_child_third">T_Troisième enfant</string>
+    <string name="community_family_child_other">T_Enfant supplémentaire</string>
+    <string name="community_family_child_other_subtitle">T_Enfant supplémentaire</string>
 
-  <string name="community_family_not_enough_children">T_Vous devez renseigner l’identité d’au moins 3 enfants pour vous inscrire.</string>
-  <string name="community_family_no_minor">T_Au moins un des enfant doit être mineur.</string>
+    <string name="community_family_not_enough_children">T_Vous devez renseigner l’identité d’au moins 3 enfants pour vous inscrire.</string>
+    <string name="community_family_no_minor">T_Au moins un des enfant doit être mineur.</string>
 
-  <string name="community_family_child_title">T_Indiquez l\'identité du %s :</string>
-  <string name="community_family_child_title_alternate">T_Indiquez l\'identité de l\'enfant :</string>
-  <string name="community_family_child_name">T_Nom*</string>
-  <string name="community_family_child_firstname">T_Prénom*</string>
-  <string name="community_family_child_birthdate">T_Date de naissance*</string>
-  <string name="community_family_child_mandatory">T_*Champs obligatoire</string>
-  <string name="community_family_child_error">T_Veuillez renseigner ce champs</string>
-  <string name="community_family_child_validate">T_Valider</string>
+    <string name="community_family_child_title">T_Indiquez l\'identité du %s :</string>
+    <string name="community_family_child_title_alternate">T_Indiquez l\'identité de l\'enfant :</string>
+    <string name="community_family_child_name">T_Nom*</string>
+    <string name="community_family_child_firstname">T_Prénom*</string>
+    <string name="community_family_child_birthdate">T_Date de naissance*</string>
+    <string name="community_family_child_mandatory">T_*Champs obligatoire</string>
+    <string name="community_family_child_error">T_Veuillez renseigner ce champs</string>
+    <string name="community_family_child_validate">T_Valider</string>
 
-  <string name="community_family_attachment_title">T_Transmettez-nous vos pièces justificatives :</string>
-  <string name="community_family_attachment_text1">T_•\t\t\tLivret de famille ou actes de naissance</string>
-  <string name="community_family_attachment_text2">T_•\t\t\tAttestation d’hébergement\n(si le nom des enfants est différent du titulaire de la carte de fidélité)</string>
-  <string name="community_family_attachment_model">T_Télécharger un modèle d’attestation</string>
-  <string name="community_family_attachment_upload_cta">T_Choisir un fichier</string>
-  <string name="community_family_attachment_upload_allowed">T_Formats acceptés : PDF, PNG, JPG.\nTaille de fichiers : 2 Mo maximum.</string>
-  <string name="community_family_attachment_upload_error_type">T_Ce format de fichier n’est pas accepté.</string>
-  <string name="community_family_attachment_upload_error_size">T_Votre fichier dépasse la limite autorisée de 2 Mo.</string>
-  <string name="community_family_attachment_upload_error_already_added">T_Un fichier avec le même nom existe déjà</string>
-  <string name="community_family_attachment_upload_error_generic">T_Une erreur est survenue, veuillez réessayer</string>
-  <string name="community_family_attachment_valid_cta">T_Valider</string>
-  <string name="community_family_attachment_update_cta">T_Valider</string>
-  <string name="community_family_attachment_valid_cta_conditions">T_En cliquant sur « Valider », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
-  <string name="community_family_attachment_valid_cta_conditions_link">T_Voir les Conditions Générales d\'Utilisation</string>
-  <string name="community_family_attachment_size_suffix">T_.ko</string>
+    <string name="community_family_attachment_title">T_Transmettez-nous vos pièces justificatives :</string>
+    <string name="community_family_attachment_text1">T_•\t\t\tLivret de famille ou actes de naissance</string>
+    <string name="community_family_attachment_text2">T_•\t\t\tAttestation d’hébergement\n(si le nom des enfants est différent du titulaire de la carte de fidélité)</string>
+    <string name="community_family_attachment_model">T_Télécharger un modèle d’attestation</string>
+    <string name="community_family_attachment_upload_cta">T_Choisir un fichier</string>
+    <string name="community_family_attachment_upload_allowed">T_Formats acceptés : PDF, PNG, JPG.\nTaille de fichiers : 2 Mo maximum.</string>
+    <string name="community_family_attachment_upload_error_type">T_Ce format de fichier n’est pas accepté.</string>
+    <string name="community_family_attachment_upload_error_size">T_Votre fichier dépasse la limite autorisée de 2 Mo.</string>
+    <string name="community_family_attachment_upload_error_already_added">T_Un fichier avec le même nom existe déjà</string>
+    <string name="community_family_attachment_upload_error_generic">T_Une erreur est survenue, veuillez réessayer</string>
+    <string name="community_family_attachment_valid_cta">T_Valider</string>
+    <string name="community_family_attachment_update_cta">T_Valider</string>
+    <string name="community_family_attachment_valid_cta_conditions">T_En cliquant sur « Valider », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
+    <string name="community_family_attachment_valid_cta_conditions_link">T_Voir les Conditions Générales d\'Utilisation</string>
+    <string name="community_family_attachment_size_suffix">T_.ko</string>
   <string name="community_family_conditions_explanation">T_Tous les champs sont obligatoires. A défaut, votre demande d’inscription ne sera pas prise en compte. Le responsable de traitement est ITM ALIMENTAIRE INTERNATIONAL, dont le siège social est situé 24 rue Auguste Chabrières 75015 PARIS.\n\nVos données à caractère personnel sont traitées dans le cadre de votre adhésion aux communautés et aux avantages du programme de fidélité sélectionnés par vos soins, des échanges d’informations entre nous, et la gestion de vos demandes d’exercice de droits.\n\nVous et vos enfants renseignés, disposez d’un droit d’accès, de rectification, d’effacement de vos données à caractère personnel, d’un droit à la limitation du traitement, d’un droit d’opposition, d’un droit à la portabilité de vos données et du droit de définir des directives relatives à la conservation, à l\'effacement et à la communication de vos données à caractère personnel après votre décès. Il est précisé que si l’un de vos enfants exerce l’un de ses droits ayant pour conséquence le retrait de ses données, nous pouvons être amené à ne plus vous accorder les avantages liés aux communautés si les conditions d’éligibilité ne sont plus réunies.\n\nPour en savoir plus sur les traitements de vos données et sur la gestion de vos droits :</string>
   <string name="community_family_conditions_explanation_click">T_Cliquez ici</string>
 
-  <string name="community_baby_activity_title">T_Intermarché bébés</string>
-  <string name="community_baby_title">T_Inscription à la communauté bébé</string>
-  <string name="community_baby_mandatory">T_Tous les champs sont obligatoires.</string>
-  <string name="community_baby_optional">T_Facultatif</string>
-  <string name="community_baby_error">T_Veuillez renseigner ce champ.</string>
-  <string name="community_baby_pregnancy_check">T_C’est une grossesse en cours.</string>
-  <string name="community_baby_baby_hint">T_Prénom de l’enfant</string>
-  <string name="community_baby_birth_date">T_Date de naissance</string>
-  <string name="community_baby_pregnancy_date">T_Date du terme</string>
-  <string name="community_baby_cgu">T_En cliquant sur « Valider », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
-  <string name="community_baby_cgu_cta">T_Voir les Conditions Générales d\'Utilisation</string>
-  <string name="communities_baby_error_birth">T_La date de naissance doit être de moins de 2 ans et de plus d\'un jour</string>
-  <string name="communities_baby_error_pregnancy">T_La date de terme doit être d\'au moins un jour et de neuf mois maximum</string>
+    <string name="community_baby_activity_title">T_Intermarché bébés</string>
+    <string name="community_baby_title">T_Inscription à la communauté bébé</string>
+    <string name="community_baby_mandatory">T_Tous les champs sont obligatoires.</string>
+    <string name="community_baby_optional">T_Facultatif</string>
+    <string name="community_baby_error">T_Veuillez renseigner ce champ.</string>
+    <string name="community_baby_pregnancy_check">T_C’est une grossesse en cours.</string>
+    <string name="community_baby_baby_hint">T_Prénom de l’enfant</string>
+    <string name="community_baby_birth_date">T_Date de naissance</string>
+    <string name="community_baby_pregnancy_date">T_Date du terme</string>
+    <string name="community_baby_cgu">T_En cliquant sur « Valider », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
+    <string name="community_baby_cgu_cta">T_Voir les Conditions Générales d\'Utilisation</string>
+    <string name="communities_baby_error_birth">T_La date de naissance doit être de moins de 2 ans et de plus d\'un jour</string>
+    <string name="communities_baby_error_pregnancy">T_La date de terme doit être d\'au moins un jour et de neuf mois maximum</string>
   <string name="community_baby_conditions_explanation">T_Tous les champs sont obligatoires. A défaut, votre demande d’inscription ne sera pas prise en compte. Le responsable de traitement est ITM ALIMENTAIRE INTERNATIONAL, dont le siège social est situé 24 rue Auguste Chabrières 75015 PARIS.\n\nVos données à caractère personnel sont traitées dans le cadre de l’adhésion aux communautés et des avantages du programme de fidélité sélectionnés par vos soins, des échanges d’informations entre nous, et la gestion de vos demandes d’exercice de droits.\n\nVous disposez d’un droit d’accès, de rectification, d’effacement de vos données à caractère personnel, d’un droit à la limitation du traitement, d’un droit d’opposition, d’un droit à la portabilité de vos données et du droit de définir des directives relatives à la conservation, à l\'effacement et à la communication de vos données à caractère personnel après votre décès. Pour en savoir plus sur les traitements de vos données et sur la gestion de vos droits :</string>
 
-  <string name="community_status_processing">T_En cours de traitement</string>
-  <string name="community_status_processing_title">T_Il nous reste à valider vos pièces justificatives</string>
-  <string name="community_status_processing_desc">T_Vous recevrez dans les prochains jours un e-mail pour confirmer votre inscription</string>
-  <string name="community_status_processing_prolong_desc">T_Vous recevrez dans les prochains jours un e-mail suite au traitement de votre demande d\'inscription</string>
-  <string name="community_status_baby_processing_desc">T_Vous allez recevoir un e-mail suite au traitement de votre demande d\'inscription.</string>
-  <string name="community_status_baby_processing_prolong_desc">T_Votre demande est finalisée. Vous recevrez un e-mail dès la prolongation de vos avantages.</string>
-  <string name="community_status_processing_active">T_Vos avantages restent actifs toute la durée du traitement</string>
-  <string name="community_status_processing_active_validated">T_Validée le %1$s</string>
-  <string name="community_status_validated">T_Validée</string>
-  <string name="community_status_validated_date">T_Validée le %1$s - Expire le %2$s</string>
-  <string name="community_status_validated_baby">T_Votre enfant est né ? Renseignez sa date de naissance et son nom !</string>
-  <string name="community_status_see_products">T_Voir les produits</string>
-  <string name="community_status_expire_soon">T_Arrive à expiration</string>
-  <string name="community_status_expire_soon_date">T_Expire le %s</string>
-  <string name="community_status_expire_soon_extend">T_Prolonger mon inscription</string>
-  <string name="community_status_expire_soon_remaining">T_%d jours restants : pour continuer à bénéficier des avantages de votre communauté, prolongez votre inscription</string>
-  <string name="community_status_expire_soon_baby">T_Vous pouvez prolonger votre inscription si vous attendez un nouvel enfant</string>
-  <string name="community_status_expired">T_Expirée</string>
-  <string name="community_status_date_expired">T_A expiré le %s</string>
-  <string name="community_status_expired_extend">T_Refaire une demande d\'inscription</string>
-  <string name="community_status_expired_incentive">T_Pour bénéficier à nouveau de vos avantages, renouvelez vos pièces justificatives</string>
-  <string name="community_status_terminated">T_Désinscrit</string>
-  <string name="community_status_terminated_date">T_Désinscrit le %s</string>
-  <string name="community_status_terminated_extend">T_Refaire une demande d\'inscription</string>
-  <string name="community_status_refusal">T_Refusée</string>
-  <string name="community_status_invalid">T_Invalide</string>
-  <string name="community_status_refusal_reason">T_Votre demande a été refusée car</string>
-  <string name="community_status_refusal_extend_reason">T_Votre demande de prolongation a été refusée car</string>
-  <string name="community_status_refusal_subscribe_text">T_Refaire une demande d\'inscription</string>
-  <string name="community_status_refusal_attachment_text">T_Re-télécharger mes justificatifs</string>
-  <string name="community_status_refusal_explanation_text">T_Pour plus d’informations, référez-vous à l’e-mail que vous avez reçu à ce sujet ou contactez le service clients</string>
-  <string name="community_status_refusal_explanation_text">T_Pour plus d’informations, référez-vous à l’e-mail que vous avez reçu à ce sujet.</string>
-  <string name="community_status_closed">T_Cloturée</string>
-  <string name="community_status_unsubscribe_text">T_Me désinscrire</string>
-  <string name="community_status_unsubscribe_title_family">Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté familles nombreuses ?</string>
-  <string name="community_status_unsubscribe_title_baby">Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté bébés ?</string>
-  <string name="community_status_unsubscribe_title_budget">Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté petits budgets ?</string>
-  <string name="community_status_unsubscribe_message">T_En cas de désinscription, les informations enregistrées seront supprimées, les avantages désactivés, sans résilier la carte de fidélité.</string>
-  <string name="community_status_unsubscribe_family">T_Vous n\'êtes plus inscrit à la communauté familles nombreuses</string>
-  <string name="community_status_unsubscribe_baby">T_Vous n\'êtes plus inscrit à la communauté bébés</string>
-  <string name="community_status_unsubscribe_budget">T_Vous n\'êtes plus inscrit à la communauté petit budgets</string>
+    <string name="community_status_processing">T_En cours de traitement</string>
+    <string name="community_status_processing_title">T_Il nous reste à valider vos pièces justificatives</string>
+    <string name="community_status_processing_desc">T_Vous recevrez dans les prochains jours un e-mail pour confirmer votre inscription</string>
+    <string name="community_status_processing_prolong_desc">T_Vous recevrez dans les prochains jours un e-mail suite au traitement de votre demande d\'inscription</string>
+    <string name="community_status_baby_processing_desc">T_Vous allez recevoir un e-mail suite au traitement de votre demande d\'inscription.</string>
+    <string name="community_status_baby_processing_prolong_desc">T_Votre demande est finalisée. Vous recevrez un e-mail dès la prolongation de vos avantages.</string>
+    <string name="community_status_processing_active">T_Vos avantages restent actifs toute la durée du traitement</string>
+    <string name="community_status_processing_active_validated">T_Validée le %1$s</string>
+    <string name="community_status_validated">T_Validée</string>
+    <string name="community_status_validated_date">T_Validée le %1$s - Expire le %2$s</string>
+    <string name="community_status_validated_baby">T_Votre enfant est né ? Renseignez sa date de naissance et son nom !</string>
+    <string name="community_status_see_products">T_Voir les produits</string>
+    <string name="community_status_expire_soon">T_Arrive à expiration</string>
+    <string name="community_status_expire_soon_date">T_Expire le %s</string>
+    <string name="community_status_expire_soon_extend">T_Prolonger mon inscription</string>
+    <string name="community_status_expire_soon_remaining">T_%d jours restants : pour continuer à bénéficier des avantages de votre communauté, prolongez votre inscription</string>
+    <string name="community_status_expire_soon_baby">T_Vous pouvez prolonger votre inscription si vous attendez un nouvel enfant</string>
+    <string name="community_status_expired">T_Expirée</string>
+    <string name="community_status_date_expired">T_A expiré le %s</string>
+    <string name="community_status_expired_extend">T_Refaire une demande d\'inscription</string>
+    <string name="community_status_expired_incentive">T_Pour bénéficier à nouveau de vos avantages, renouvelez vos pièces justificatives</string>
+    <string name="community_status_terminated">T_Désinscrit</string>
+    <string name="community_status_terminated_date">T_Désinscrit le %s</string>
+    <string name="community_status_terminated_extend">T_Refaire une demande d\'inscription</string>
+    <string name="community_status_refusal">T_Refusée</string>
+    <string name="community_status_invalid">T_Invalide</string>
+    <string name="community_status_refusal_reason">T_Votre demande a été refusée car</string>
+    <string name="community_status_refusal_extend_reason">T_Votre demande de prolongation a été refusée car</string>
+    <string name="community_status_refusal_subscribe_text">T_Refaire une demande d\'inscription</string>
+    <string name="community_status_refusal_attachment_text">T_Re-télécharger mes justificatifs</string>
+    <string name="community_status_refusal_explanation_text">T_Pour plus d’informations, référez-vous à l’e-mail que vous avez reçu à ce sujet ou contactez le service clients</string>
+    <string name="community_status_refusal_explanation_text">T_Pour plus d’informations, référez-vous à l’e-mail que vous avez reçu à ce sujet.</string>
+    <string name="community_status_closed">T_Cloturée</string>
+    <string name="community_status_unsubscribe_text">T_Me désinscrire</string>
+    <string name="community_status_unsubscribe_title_family">Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté familles nombreuses ?</string>
+    <string name="community_status_unsubscribe_title_baby">Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté bébés ?</string>
+    <string name="community_status_unsubscribe_title_budget">Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté petits budgets ?</string>
+    <string name="community_status_unsubscribe_message">T_En cas de désinscription, les informations enregistrées seront supprimées, les avantages désactivés, sans résilier la carte de fidélité.</string>
+    <string name="community_status_unsubscribe_family">T_Vous n\'êtes plus inscrit à la communauté familles nombreuses</string>
+    <string name="community_status_unsubscribe_baby">T_Vous n\'êtes plus inscrit à la communauté bébés</string>
+    <string name="community_status_unsubscribe_budget">T_Vous n\'êtes plus inscrit à la communauté petit budgets</string>
 
 
-  <!-- Orders -->
+    <!-- Orders -->
     <string name="order_reminder_add_event">T_Ajouter au calendrier</string>
     <string name="itm_order_reminder_event_title">Encomenda Drive Intermarché</string>
 
@@ -870,14 +870,14 @@
     <string name="order_recap_status_title_time_out">A SUA ENCOMENDA FOI REGISTADA PARCIALMENTE.</string>
     <string name="order_recap_status_title_all_ko">NÃO FOI POSSÍVEL CONCLUIR A SUA ENCOMENDA</string>
 
-  <string name="order_recap_status_desc_success_drive_online">T_Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Celle-ci sera débitée lorsque vous viendrez la récupérer en Drive.</string>
-  <string name="order_recap_status_desc_success_drive_mkp">T_Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Celle-ci sera débitée lorsque vous viendrez la récupérer en Drive.\n\nPour les produits achetés auprès de nos vendeurs partenaires, vous allez recevoir un e-mail de confirmation de la part de chaque vendeur. Une fois validée, chaque commande fera l’objet d’un débit séparé.</string>
-  <string name="order_recap_status_desc_success_drive_terminal">T_Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Vous règlerez directement en magasin lorsque vous viendrez récupérer votre commande.\n\nLors du retrait de votre commande, voici les moyens de paiement qui seront acceptés : %s.</string>
-  <string name="order_recap_status_desc_success_lad_online">T_Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Celle-ci sera débitée au moment de la livraison.</string>
-  <string name="order_recap_status_desc_success_lad_mkp">T_Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Celle-ci sera débitée au moment de la livraison.\n\nPour les produits achetés auprès de nos vendeurs partenaires, vous allez recevoir un e-mail de confirmation de la part de chaque vendeur. Une fois validée, chaque commande fera l’objet d’un débit séparé.</string>
-  <string name="order_recap_status_desc_success_lad_delivery">T_Vous allez recevoir un e-mail avec le récapitulatif de votre commande.\n\nVous réglerez directement le vendeur par %s à la réception de votre commande.</string>
-  <string name="order_recap_status_desc_success_lad_delivery_separator">T_ ou </string>
-  <string name="order_recap_status_desc_success_mkp">T_Vous allez recevoir un e-mail de confirmation de la part de chaque vendeur partenaire. Une fois validée, chaque commande fera l’objet d’un débit séparé.</string>
+    <string name="order_recap_status_desc_success_drive_online">T_Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Celle-ci sera débitée lorsque vous viendrez la récupérer en Drive.</string>
+    <string name="order_recap_status_desc_success_drive_mkp">T_Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Celle-ci sera débitée lorsque vous viendrez la récupérer en Drive.\n\nPour les produits achetés auprès de nos vendeurs partenaires, vous allez recevoir un e-mail de confirmation de la part de chaque vendeur. Une fois validée, chaque commande fera l’objet d’un débit séparé.</string>
+    <string name="order_recap_status_desc_success_drive_terminal">T_Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Vous règlerez directement en magasin lorsque vous viendrez récupérer votre commande.\n\nLors du retrait de votre commande, voici les moyens de paiement qui seront acceptés : %s.</string>
+    <string name="order_recap_status_desc_success_lad_online">T_Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Celle-ci sera débitée au moment de la livraison.</string>
+    <string name="order_recap_status_desc_success_lad_mkp">T_Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Celle-ci sera débitée au moment de la livraison.\n\nPour les produits achetés auprès de nos vendeurs partenaires, vous allez recevoir un e-mail de confirmation de la part de chaque vendeur. Une fois validée, chaque commande fera l’objet d’un débit séparé.</string>
+    <string name="order_recap_status_desc_success_lad_delivery">T_Vous allez recevoir un e-mail avec le récapitulatif de votre commande.\n\nVous réglerez directement le vendeur par %s à la réception de votre commande.</string>
+    <string name="order_recap_status_desc_success_lad_delivery_separator">T_ ou </string>
+    <string name="order_recap_status_desc_success_mkp">T_Vous allez recevoir un e-mail de confirmation de la part de chaque vendeur partenaire. Une fois validée, chaque commande fera l’objet d’un débit séparé.</string>
 
     <string name="order_recap_status_desc_partial_fail">Houve um problema num ou em vários dos seus carrinhos. Infelizmente, não foi possível concluir algumas encomendas. Estes carrinhos não serão debitados. Mas a boa notícia é que os outros carrinhos foram registados corretamente. Receberá um e-mail de confirmação relativamente aos mesmos.</string>
     <string name="order_recap_status_desc_all_ko">Houve um problema no seu carrinho. Infelizmente, a encomenda não foi validada. Este carrinho não será debitado. Por favor, volte a fazer a sua encomenda.</string>
@@ -895,7 +895,7 @@
     <string name="order_recap_mkp_drive_fee_title">dos quais taxa de recolha</string>
 
     <string name="order_recap_reminder_add_event">Adicionar ao meu calendário</string>
-  <string name="order_recap_drive_demat_message">T_ Vous allez recevoir un SMS avec un lien qui vous permettra, lorsque votre commande sera prête, d’annoncer votre arrivée au Drive en scannant un QR code.</string>
+    <string name="order_recap_drive_demat_message">T_ Vous allez recevoir un SMS avec un lien qui vous permettra, lorsque votre commande sera prête, d’annoncer votre arrivée au Drive en scannant un QR code.</string>
     <!-- Order Recap content description -->
     <string name="cart_image_content_description">imagem de carrinho</string>
 
@@ -1019,10 +1019,10 @@
     <string name="payment_min_amount_dialog_error_msg">O montante do seu carrinho não atinge o mínimo autorizado de %s. Por favor, complete a sua encomenda</string>
     <string name="payment_online_error_fallback_title">Não foi possível concluir o seu pagamento</string>
     <string name="payment_online_error_fallback_msg">Devido a um problema no pagamento online, o seu pagamento não pôde ser concluído. Recomendamos:</string>
-  <string name="payment_online_error_fallback_store_msg">T_Si vous le souhaitez, vous pouvez choisir de régler exceptionnellement en magasin (%s) lorsque vous viendrez récupérer votre commande.\nSinon, réessayez.</string>
-  <string name="payment_method_check">T_chèque</string>
-  <string name="payment_method_card">T_CB</string>
-  <string name="payment_online_error_fallback_store_cta">T_Payer directement en magasin</string>
+    <string name="payment_online_error_fallback_store_msg">T_Si vous le souhaitez, vous pouvez choisir de régler exceptionnellement en magasin (%s) lorsque vous viendrez récupérer votre commande.\nSinon, réessayez.</string>
+    <string name="payment_method_check">T_chèque</string>
+    <string name="payment_method_card">T_CB</string>
+    <string name="payment_online_error_fallback_store_cta">T_Payer directement en magasin</string>
 
     <string name="payment_online_error_fallback_retry_cta">Tente o pagamento Online novamente</string>
     <string name="payment_online_error_fallback_warning">Devido a um problema no pagamento online, recomendamos o pagamento na receção.</string>
@@ -1052,15 +1052,15 @@
     </plurals>
     <string name="quantity_picker_title">Quantidade</string>
     <string name="quantity_picker_benefit_bundle_discount"><![CDATA[<font color="#fff35f">%s</font><br />DE DESCONTO]]></string>
-  <string name="benefit_bundle_discount_right1">T_SUR LE\n</string>
-  <string name="benefit_bundle_discount_right2">T_ÈME</string>
+    <string name="benefit_bundle_discount_right1">T_SUR LE\n</string>
+    <string name="benefit_bundle_discount_right2">T_ÈME</string>
 
-  <plurals name="benefit_bundle_discount_unit_left">
-    <item quantity="one">T_OFFERT</item>
-    <item quantity="other">T_OFFERTS</item>
-  </plurals>
+    <plurals name="benefit_bundle_discount_unit_left">
+        <item quantity="one">T_OFFERT</item>
+        <item quantity="other">T_OFFERTS</item>
+    </plurals>
 
-  <string name="scan_loyalty_card_title">Digitalizar o meu cartão</string>
+    <string name="scan_loyalty_card_title">Digitalizar o meu cartão</string>
 
     <!-- Filters -->
     <string name="productsfilters_sort_title">Ordenar por</string>
@@ -1301,47 +1301,47 @@
     <string name="store_locator_fuel">Combustível</string>
     <plurals name="store_locator_list_header_nb_results">
         <item quantity="zero">%d lojas</item>
-      <item quantity="one">%d loja</item>
-      <item quantity="other">%d lojas</item>
+        <item quantity="one">%d loja</item>
+        <item quantity="other">%d lojas</item>
     </plurals>
-  <string name="store_locator_menu_my_location">A minha localização</string>
-  <string name="store_locator_permission_rationale_msg">A aplicação precisa de aceder à sua localização</string>
-  <string name="store_locator_permission_rationale_message">T_Autorisation refusée. Vous pouvez activer la géolocalisation.</string>
-  <string name="store_locator_permission_rationale_action_label">@string/modify</string>
-  <string name="store_locator_permission_go_to_param_action_label">T_Paramètres</string>
-  <string name="store_locator_search_hint">Procure uma morada, um local</string>
-  <string name="store_locator_search_address_hint">T_1 rue des Dames 75001 Paris</string>
-  <string name="store_locator_map_zone_search_label">T_Zone géographique de la carte</string>
-  <string name="store_locator_around_me_search_label">@string/store_locator_around_me</string>
-  <string name="store_locator_map_zone_search_button_label">T_Chercher dans cette zone</string>
+    <string name="store_locator_menu_my_location">A minha localização</string>
+    <string name="store_locator_permission_rationale_msg">A aplicação precisa de aceder à sua localização</string>
+    <string name="store_locator_permission_rationale_message">T_Autorisation refusée. Vous pouvez activer la géolocalisation.</string>
+    <string name="store_locator_permission_rationale_action_label">@string/modify</string>
+    <string name="store_locator_permission_go_to_param_action_label">T_Paramètres</string>
+    <string name="store_locator_search_hint">Procure uma morada, um local</string>
+    <string name="store_locator_search_address_hint">T_1 rue des Dames 75001 Paris</string>
+    <string name="store_locator_map_zone_search_label">T_Zone géographique de la carte</string>
+    <string name="store_locator_around_me_search_label">@string/store_locator_around_me</string>
+    <string name="store_locator_map_zone_search_button_label">T_Chercher dans cette zone</string>
 
-  <string name="store_locator_services">SERVIÇOS</string>
-  <string name="store_locator_store_update_toast">Alteração de loja efetuada com sucesso</string>
-  <string name="store_locator_header_favorite">As minhas lojas</string>
-  <string name="store_locator_ecommerce_only">Apenas compras online</string>
-  <string name="store_locator_ecommerce_not_available">Apenas compras na loja</string>
-  <string name="store_locator_around_me">T_Autour de moi</string>
-  <string name="store_locator_change_view_mode_liste">T_Liste</string>
-  <string name="store_locator_change_view_mode_map">T_Carte</string>
-  <string name="store_locator_no_suggestion_result">T_Aucun résultat trouvé</string>
-  <string name="store_locator_quick_filter_shipping">T_Livraison</string>
-  <string name="store_locator_quick_filter_drive">T_Drive</string>
-  <string name="store_locator_result_empty_title">T_Aucun magasin ne livre à cette adresse.</string>
-  <string name="store_locator_result_empty_description">T_Pour faire vos courses chez Intermarché, choisissez le Drive.</string>
-  <string name="store_locator_result_error_title">@string/error_title</string>
-  <string name="store_locator_play_service_error_title">T_Le service de localisation n’est pas accessible sur votre téléphone.</string>
-  <string name="store_locator_play_service_error_content">T_Merci de saisir directement votre ville ou code postal.</string>
-  <string name="store_locator_play_service_error_action">@string/understood</string>
+    <string name="store_locator_services">SERVIÇOS</string>
+    <string name="store_locator_store_update_toast">Alteração de loja efetuada com sucesso</string>
+    <string name="store_locator_header_favorite">As minhas lojas</string>
+    <string name="store_locator_ecommerce_only">Apenas compras online</string>
+    <string name="store_locator_ecommerce_not_available">Apenas compras na loja</string>
+    <string name="store_locator_around_me">T_Autour de moi</string>
+    <string name="store_locator_change_view_mode_liste">T_Liste</string>
+    <string name="store_locator_change_view_mode_map">T_Carte</string>
+    <string name="store_locator_no_suggestion_result">T_Aucun résultat trouvé</string>
+    <string name="store_locator_quick_filter_shipping">T_Livraison</string>
+    <string name="store_locator_quick_filter_drive">T_Drive</string>
+    <string name="store_locator_result_empty_title">T_Aucun magasin ne livre à cette adresse.</string>
+    <string name="store_locator_result_empty_description">T_Pour faire vos courses chez Intermarché, choisissez le Drive.</string>
+    <string name="store_locator_result_error_title">@string/error_title</string>
+    <string name="store_locator_play_service_error_title">T_Le service de localisation n’est pas accessible sur votre téléphone.</string>
+    <string name="store_locator_play_service_error_content">T_Merci de saisir directement votre ville ou code postal.</string>
+    <string name="store_locator_play_service_error_action">@string/understood</string>
 
-  <!--change store dialog-->
-  <string name="change_store_dialog_title">Alteração de loja</string>
-  <string name="change_store_dialog_mesage">Está prestes a alterar a loja. O seu carrinho pode ser alterado em função da disponibilidade dos produtos e respetivos preços.</string>
-  <string name="change_store_dialog_stay">Manter</string>
-  <string name="change_store_dialog_change">Alterar</string>
+    <!--change store dialog-->
+    <string name="change_store_dialog_title">Alteração de loja</string>
+    <string name="change_store_dialog_mesage">Está prestes a alterar a loja. O seu carrinho pode ser alterado em função da disponibilidade dos produtos e respetivos preços.</string>
+    <string name="change_store_dialog_stay">Manter</string>
+    <string name="change_store_dialog_change">Alterar</string>
 
-  <string name="universe_products_list_header_other_categories">Outros (%1$d)</string>
-  <string name="universe_products_list_header">%1$s (%2$d)</string>
-  <string name="universe_products_list_header_with_availability">%1$s (%2$d/%3$d)</string>
+    <string name="universe_products_list_header_other_categories">Outros (%1$d)</string>
+    <string name="universe_products_list_header">%1$s (%2$d)</string>
+    <string name="universe_products_list_header_with_availability">%1$s (%2$d/%3$d)</string>
     <string name="label_to_remove_from_store_name">Intermarché</string>
 
     <!-- Usual products -->
@@ -1453,30 +1453,30 @@
     <string name="shopping_cart_error_field_required">Este campo é obrigatório</string>
     <string name="shopping_cart_number_product">número dos produtos</string>
 
-  <plurals name="shopping_cart_validate_cta">
-    <item quantity="one">Valider mon panier (%s)</item>
-    <item quantity="other">Valider mes paniers (%s)</item>
-  </plurals>
-  <plurals name="exceededitems_products_count">
-    <item quantity="one">1 produit retiré</item>
-    <item quantity="other">%d produits retirés</item>
-  </plurals>
+    <plurals name="shopping_cart_validate_cta">
+        <item quantity="one">Valider mon panier (%s)</item>
+        <item quantity="other">Valider mes paniers (%s)</item>
+    </plurals>
+    <plurals name="exceededitems_products_count">
+        <item quantity="one">1 produit retiré</item>
+        <item quantity="other">%d produits retirés</item>
+    </plurals>
 
-  <plurals name="exceededitems_message">
-    <item quantity="one">En raison d’un dépassement de la quantité maximum commandable, le produit suivant a été retiré de votre panier.</item>
-    <item quantity="other">En raison d’un dépassement de la quantité maximum commandable, les produits suivants ont été retirés de votre panier.</item>
-  </plurals>
+    <plurals name="exceededitems_message">
+        <item quantity="one">En raison d’un dépassement de la quantité maximum commandable, le produit suivant a été retiré de votre panier.</item>
+        <item quantity="other">En raison d’un dépassement de la quantité maximum commandable, les produits suivants ont été retirés de votre panier.</item>
+    </plurals>
 
-  <string name="shopping_cart_unavailable_service_promo_title">T_Promotions indisponibles</string>
-  <plurals name="shopping_cart_unavailable_service_promo_message">
-    <item quantity="one">T_Un problème technique est survenu et nos promotions sont temporairement indisponibles.\nSi vous le souhaitez, vous pouvez toujours acheter ce produit mais malheureusement, la promotion ne pourra pas être appliquée. Sinon, nous vous invitons à modifier votre panier.</item>
-    <item quantity="other">T_Un problème technique est survenu et nos promotions sont temporairement indisponibles.\nSi vous le souhaitez, vous pouvez toujours acheter ces produits mais malheureusement, les promotions ne pourront pas être appliquées. Sinon, nous vous invitons à modifier votre panier.</item>
-  </plurals>
-  <plurals name="shopping_cart_unavailable_service_promo_cta">
-    <item quantity="one">T_Conserver le produit</item>
-    <item quantity="other">T_Conserver les produits</item>
-  </plurals>
-  <string name="shopping_cart_unavailable_service_promo_cancel">T_Modifier mon panier</string>
+    <string name="shopping_cart_unavailable_service_promo_title">T_Promotions indisponibles</string>
+    <plurals name="shopping_cart_unavailable_service_promo_message">
+        <item quantity="one">T_Un problème technique est survenu et nos promotions sont temporairement indisponibles.\nSi vous le souhaitez, vous pouvez toujours acheter ce produit mais malheureusement, la promotion ne pourra pas être appliquée. Sinon, nous vous invitons à modifier votre panier.</item>
+        <item quantity="other">T_Un problème technique est survenu et nos promotions sont temporairement indisponibles.\nSi vous le souhaitez, vous pouvez toujours acheter ces produits mais malheureusement, les promotions ne pourront pas être appliquées. Sinon, nous vous invitons à modifier votre panier.</item>
+    </plurals>
+    <plurals name="shopping_cart_unavailable_service_promo_cta">
+        <item quantity="one">T_Conserver le produit</item>
+        <item quantity="other">T_Conserver les produits</item>
+    </plurals>
+    <string name="shopping_cart_unavailable_service_promo_cancel">T_Modifier mon panier</string>
 
 
     <string name="substitution_all_title">Produtos substituíveis (%d)</string>
@@ -1527,31 +1527,31 @@
     <string name="checkout_conflict_dialog_tunel2_title">Pequena alteração no seu carrinho</string>
     <string name="checkout_conflict_dialog_tunel2_msg">Alguns produtos do seu carrinho já não estão disponíveis ou o seu preço mudou. Verifique o seu carrinho para realizar a encomenda.</string>
     <string name="checkout_conflict_dialog_tunel2_cta">Verificar o meu carrinho</string>
-  <string name="checkout_commun_error_action_cta">Ver o meu carrinho</string>
+    <string name="checkout_commun_error_action_cta">Ver o meu carrinho</string>
 
 
-  <!-- Account -->
-  <string name="account_login_title">Já está registado\u00a0?</string>
-  <string name="account_login_description">Inicie sessão na sua conta para aceder a todas as funcionalidades da sua aplicação!</string>
-  <string name="account_login_connect">Iniciar sessão</string>
-  <string name="account_login_help">Precisa de ajuda\u00a0?</string>
-  <string name="account_login_go_to_help">Aceder ao serviço pós-venda</string>
+    <!-- Account -->
+    <string name="account_login_title">Já está registado\u00a0?</string>
+    <string name="account_login_description">Inicie sessão na sua conta para aceder a todas as funcionalidades da sua aplicação!</string>
+    <string name="account_login_connect">Iniciar sessão</string>
+    <string name="account_login_help">Precisa de ajuda\u00a0?</string>
+    <string name="account_login_go_to_help">Aceder ao serviço pós-venda</string>
 
-  <string name="account_login_blocked_title">Votre compte est bloqué suite à une erreur technique.</string>
-  <string name="account_login_blocked_message_prefix">"Pour résoudre ce problème, contactez-nous au "</string>
-  <string name="account_login_blocked_message_suffix">", du lundi au samedi de 8h à 20h."</string>
-  <string name="account_sav_phone_number">0\u00a0805\u00a0101\u00a0115</string>
-  <string name="account_sav_phone_number_uri">tel:0805101115</string>
-  <string name="account_register_title">Novo cliente\u00a0?</string>
-  <string name="account_register_description">Registe-se para usufruir de todas as vantagens Intermarché. É rápido e gratuito.</string>
-  <string name="account_register_connect">Criar a minha conta</string>
+    <string name="account_login_blocked_title">Votre compte est bloqué suite à une erreur technique.</string>
+    <string name="account_login_blocked_message_prefix">"Pour résoudre ce problème, contactez-nous au "</string>
+    <string name="account_login_blocked_message_suffix">", du lundi au samedi de 8h à 20h."</string>
+    <string name="account_sav_phone_number">0\u00a0805\u00a0101\u00a0115</string>
+    <string name="account_sav_phone_number_uri">tel:0805101115</string>
+    <string name="account_register_title">Novo cliente\u00a0?</string>
+    <string name="account_register_description">Registe-se para usufruir de todas as vantagens Intermarché. É rápido e gratuito.</string>
+    <string name="account_register_connect">Criar a minha conta</string>
 
-  <string name="account_profile_title">O meu perfil</string>
-  <string name="account_profile_company_name">Designação da sociedade</string>
-  <string name="account_profile_company_id">NIF</string>
-  <string name="account_profile_lastname">Apelido</string>
-  <string name="account_profile_firstname">Nome próprio</string>
-  <string name="account_profile_phone">Número de telefone</string>
+    <string name="account_profile_title">O meu perfil</string>
+    <string name="account_profile_company_name">Designação da sociedade</string>
+    <string name="account_profile_company_id">NIF</string>
+    <string name="account_profile_lastname">Apelido</string>
+    <string name="account_profile_firstname">Nome próprio</string>
+    <string name="account_profile_phone">Número de telefone</string>
     <string name="account_profile_cell_phone">Número de telemóvel</string>
     <string name="account_profile_gender">Forma de tratamento</string>
     <string name="account_profile_birthdate">Data de nascimento</string>
@@ -1690,29 +1690,29 @@
     <string name="account_contact_form_detail_product_expiration_date">Data-limite de consumo</string>
     <string name="account_contact_form_detail_reason">Explique-nos o seu pedido</string>
     <string name="account_contact_form_detail_attach_file">Anexar um ficheiro</string>
-  <string name="account_contact_form_detail_send_cta">Enviar</string>
-  <string name="account_contact_form_detail_barcode_scan">Digitalizar código de barras</string>
-  <string name="account_contact_form_detail_barcode_scan_fid">Digitalizar o meu cartão</string>
-  <string name="account_contact_form_detail_pick_file">Escolha um ficheiro</string>
-  <string name="account_contact_form_detail_upload_file">Anexar um ficheiro</string>
-  <string name="account_contact_form_detail_upload_file_restrictions">lista de ficheiros aceites:\n.pdf, .png, .jpg e .txt\nTamanho máximo do anexo: 2 MB</string>
-  <string name="account_contact_form_detail_delete_file_image_desc">botão eliminar o ficheiro carregado</string>
+    <string name="account_contact_form_detail_send_cta">Enviar</string>
+    <string name="account_contact_form_detail_barcode_scan">Digitalizar código de barras</string>
+    <string name="account_contact_form_detail_barcode_scan_fid">Digitalizar o meu cartão</string>
+    <string name="account_contact_form_detail_pick_file">Escolha um ficheiro</string>
+    <string name="account_contact_form_detail_upload_file">Anexar um ficheiro</string>
+    <string name="account_contact_form_detail_upload_file_restrictions">lista de ficheiros aceites:\n.pdf, .png, .jpg e .txt\nTamanho máximo do anexo: 2 MB</string>
+    <string name="account_contact_form_detail_delete_file_image_desc">botão eliminar o ficheiro carregado</string>
 
-  <string name="account_credentials_modify_email_title">T_Modification de votre email.</string>
-  <string name="account_credentials_modify_email_desc">O seu novo e-mail apenas será considerado após ter sido verificado através da ligação enviada para a caixa de entrada associada ao endereço.</string>
-  <string name="account_credentials_used_email_error_title">T_Cette adresse e-mail est déjà associée à un compte.</string>
-  <string name="account_credentials_used_email_error_desc">T_Veuillez saisir une nouvelle adresse e-mail ou connectez-vous avec cette adresse.</string>
-  <string name="account_credentials_used_email_error_action">@string/understood</string>
-  <string name="account_credentials_send_link">Enviar ligação</string>
-  <string name="account_credentials_error_same_email">E-mail idêntico</string>
-  <string name="account_credentials_error_message">@string/error_ws</string>
-  <string name="account_credentials_error_retry">Tentar novamente</string>
+    <string name="account_credentials_modify_email_title">T_Modification de votre email.</string>
+    <string name="account_credentials_modify_email_desc">O seu novo e-mail apenas será considerado após ter sido verificado através da ligação enviada para a caixa de entrada associada ao endereço.</string>
+    <string name="account_credentials_used_email_error_title">T_Cette adresse e-mail est déjà associée à un compte.</string>
+    <string name="account_credentials_used_email_error_desc">T_Veuillez saisir une nouvelle adresse e-mail ou connectez-vous avec cette adresse.</string>
+    <string name="account_credentials_used_email_error_action">@string/understood</string>
+    <string name="account_credentials_send_link">Enviar ligação</string>
+    <string name="account_credentials_error_same_email">E-mail idêntico</string>
+    <string name="account_credentials_error_message">@string/error_ws</string>
+    <string name="account_credentials_error_retry">Tentar novamente</string>
 
 
-  <string name="account_credentials_success_title">Alteração do seu e-mail</string>
-  <string name="account_credentials_success_message_title">As alterações efetuadas foram registadas para todos os programas e serviços do Intermarché.</string>
-  <string name="account_credentials_success_body">Foi-lhe enviado um e-mail para o endereço %s. Clique na ligação contida nesse e-mail para concluir a alteração. Esta ligação é válida apenas durante 7 dias. Após esse prazo, será mantido o endereço anterior.</string>
-  <string name="account_credentials_success_footer">Caso não receba este e-mail, poderá iniciar sessão a qualquer momento com o seu endereço anterior.</string>
+    <string name="account_credentials_success_title">Alteração do seu e-mail</string>
+    <string name="account_credentials_success_message_title">As alterações efetuadas foram registadas para todos os programas e serviços do Intermarché.</string>
+    <string name="account_credentials_success_body">Foi-lhe enviado um e-mail para o endereço %s. Clique na ligação contida nesse e-mail para concluir a alteração. Esta ligação é válida apenas durante 7 dias. Após esse prazo, será mantido o endereço anterior.</string>
+    <string name="account_credentials_success_footer">Caso não receba este e-mail, poderá iniciar sessão a qualquer momento com o seu endereço anterior.</string>
     <string name="account_credentials_success_submit">@string/common_continue</string>
     <string name="account_credentials_password_save">@string/save</string>
     <string name="account_address_edit_need_rectification">T_Cette adresse a besoin de précisions. Cliquez dessus pour la vérifier.</string>
@@ -1889,9 +1889,9 @@
     <string name="product_cell_origine">Origem: %1$s%2$s</string>
     <string name="product_cell_category">CAT. %1$s</string>
     <string name="product_cell_similar_products">Produtos semelhantes</string>
-  <string name="product_cell_mkp_seller_prefix">T_Vendu par</string>
+    <string name="product_cell_mkp_seller_prefix">T_Vendu par</string>
 
-  <string name="product_details_delivery_free_text">Grátis a partir de %s de compra com este parceiro</string>
+    <string name="product_details_delivery_free_text">Grátis a partir de %s de compra com este parceiro</string>
     <string name="product_details_section_infos">Informações</string>
     <string name="product_details_section_nutrition">Nutrição</string>
     <string name="product_details_section_alternate">Produtos alternativos</string>
@@ -2442,7 +2442,7 @@
     <string name="smart_conso_modify">Alterar</string>
     <string name="smart_conso_optin_uncheck_dialog_title">Tem a certeza de que pretende recusar a utilização dos seus dados?</string>
     <string name="smart_conso_preferences_delet_dialog_title">Tem a certeza de que pretende apagar as suas respostas?</string>
-  <string name="smart_conso_preferences_fetch_fail">T_Une erreur est survenue, veuillez réessayer.</string>
+    <string name="smart_conso_preferences_fetch_fail">T_Une erreur est survenue, veuillez réessayer.</string>
     <string name="smart_conso_optin_uncheck_dialog_message">Ao não aceitar que os seus dados relativos a preferências alimentares sejam utilizados, perderá todas as respostas já dadas e, por conseguinte, a personalização da sua pontuação.</string>
     <string name="smart_conso_preferences_delet_dialog_message">Ao confirmar a reposição das perguntas, perderá todas as respostas já dadas e, por conseguinte, a personalização da sua pontuação.</string>
     <string name="smart_conso_optin_uncheck_dialog_button_text">Confirmar</string>
@@ -2543,23 +2543,23 @@
     <string name="product_alternatives_suggestion_text">Porque comer melhor é, acima de tudo, escolher melhor</string>
     <string name="flash_sale">Venda flash</string>
 
-  <string name="checkout_footer_subtotal">T_Sous total</string>
-  <string name="checkout_footer_total_to_pay">T_Total à payer</string>
-  <string name="checkout_footer_items_count">T_Total articles (%d)</string>
-  <string name="checkout_footer_preparationcost">T_Total frais de préparation</string>
-  <string name="checkout_footer_shippingcost">T_Total frais d’expédition</string>
-  <string name="checkout_footer_hoosingcost">T_Frais d’étage</string>
-  <string name="checkout_footer_volumecost">T_Liquides lourds</string>
-  <string name="checkout_footer_voucher">T_Bon(s) d’achat</string>
-  <string name="checkout_footer_discount">T_Réduction</string>
-  <string name="checkout_footer_cashback">T_Cagnotte utilisée</string>
-  <string name="checkout_footer_savings">T_Remise immédiate</string>
+    <string name="checkout_footer_subtotal">T_Sous total</string>
+    <string name="checkout_footer_total_to_pay">T_Total à payer</string>
+    <string name="checkout_footer_items_count">T_Total articles (%d)</string>
+    <string name="checkout_footer_preparationcost">T_Total frais de préparation</string>
+    <string name="checkout_footer_shippingcost">T_Total frais d’expédition</string>
+    <string name="checkout_footer_hoosingcost">T_Frais d’étage</string>
+    <string name="checkout_footer_volumecost">T_Liquides lourds</string>
+    <string name="checkout_footer_voucher">T_Bon(s) d’achat</string>
+    <string name="checkout_footer_discount">T_Réduction</string>
+    <string name="checkout_footer_cashback">T_Cagnotte utilisée</string>
+    <string name="checkout_footer_savings">T_Remise immédiate</string>
 
-  <string name="checkout_footer_total_expanded">T_Total</string>
-  <string name="checkout_footer_include_tva">T_(TVA incluse)</string>
+    <string name="checkout_footer_total_expanded">T_Total</string>
+    <string name="checkout_footer_include_tva">T_(TVA incluse)</string>
 
 
-  <string name="op_cart_header_cart_number">%1$s/%2$s</string>
+    <string name="op_cart_header_cart_number">%1$s/%2$s</string>
     <plurals name="op_cart_header_product_number">
         <item quantity="one">%1$d produto</item>
         <item quantity="other">%1$d produtos</item>
@@ -2993,8 +2993,12 @@
 
     !--mdd-->
     <string name="see_all_mdd_products">T_Voir les produits </string>
+    <!--home_slider_promo-->
 
     <string name="home_promo_shops_slider_title">T_Promotions</string>
     <string name="home_promo_shops_card_see_more_products">T_Voir plus de produits</string>
+
+    <!--new cell product-->
+    <string name="old_price_prefix">au lieu de %s</string>
 </resources>
 

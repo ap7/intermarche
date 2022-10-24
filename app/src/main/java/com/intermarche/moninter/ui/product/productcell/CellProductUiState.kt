@@ -42,5 +42,5 @@ data class ProductPriceModel(
     val hasBenefit: Boolean,
     val price: String,
     val strikeThroughPrice: String?,
-    val pricePerUnit: String?,
+    val pricePerUnit: String?
 )

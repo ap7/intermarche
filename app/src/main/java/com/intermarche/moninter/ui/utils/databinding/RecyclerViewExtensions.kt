@@ -92,7 +92,6 @@ fun autobind(
     itemsAnimationRes: Int? = null,
     layoutManagerType: LayoutManagerTypes? = null
 ) {
-
     if (recycler.adapter == null || recycler.adapter !is AutobindedViewModelAdapter) {
         recycler.adapter = AutobindedViewModelAdapter(recycler.context)
     }
@@ -120,8 +119,9 @@ fun autobind(
     (recycler.adapter as? AutobindedViewModelAdapter)?.apply {
         onItemClickListener?.let { setOnItemClickListener(it) }
         setItemsAnimation(
-            if (itemsAnimationRes != null && itemsAnimationRes > 0)
-                AnimationUtils.loadAnimation(recycler.context, itemsAnimationRes) else null
+            if (itemsAnimationRes != null && itemsAnimationRes > 0) {
+                AnimationUtils.loadAnimation(recycler.context, itemsAnimationRes)
+            } else null
         )
         replaceData(autobindedViewModels.orEmpty(), adaptPagingUpdate)
     }
@@ -168,30 +168,6 @@ fun setBasicItemDecoration(recycler: RecyclerView, verticalSapceDp: Int?, horizo
                 }
             }
         })
-    }
-}
-
-@BindingAdapter("flagShipAutoBind")
-fun flagShipAutoBind(
-    recycler: RecyclerView,
-    autobindedViewModels: List<AutobindedViewModel>?
-) {
-    recycler.adapter?.let {
-        val newLayoutManager = if (autobindedViewModels?.size ?: 1 == 2) GridLayoutManager(
-            recycler.context,
-            2
-        ) else LinearLayoutManager(recycler.context, RecyclerView.HORIZONTAL, false)
-        if (!sameLayoutManger(newLayoutManager, recycler.layoutManager)) {
-            recycler.layoutManager = newLayoutManager
-        }
-    } ?: kotlin.run {
-        recycler.layoutManager =
-            LinearLayoutManager(recycler.context, RecyclerView.HORIZONTAL, false)
-        recycler.adapter = AutobindedViewModelAdapter(recycler.context)
-    }
-    val adapter = recycler.adapter
-    (adapter as AutobindedViewModelAdapter).apply {
-        this.replaceData(autobindedViewModels.orEmpty(), false)
     }
 }
 
@@ -276,7 +252,11 @@ fun captureFirstPosition(view: RecyclerView): Int {
     return when (val layoutManager = view.layoutManager) {
         is GridLayoutManager -> layoutManager.findFirstVisibleItemPosition()
         is LinearLayoutManager -> layoutManager.findFirstVisibleItemPosition()
-        else -> 0.also { Timber.e("Could not find item position for unknown manager type ${layoutManager?.javaClass}") }
+        else -> 0.also {
+            Timber.e(
+                "Could not find item position for unknown manager type ${layoutManager?.javaClass}"
+            )
+        }
     }
 }
 
@@ -286,7 +266,11 @@ fun captureLastPosition(view: RecyclerView): Int {
     return when (layoutManager) {
         is GridLayoutManager -> layoutManager.findLastVisibleItemPosition()
         is LinearLayoutManager -> layoutManager.findLastVisibleItemPosition()
-        else -> 0.also { Timber.e("Could not find item position for unknown manager type ${layoutManager?.javaClass}") }
+        else -> 0.also {
+            Timber.e(
+                "Could not find item position for unknown manager type ${layoutManager?.javaClass}"
+            )
+        }
     }
 }
 

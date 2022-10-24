@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.recommendation
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import android.view.ViewGroup
 import androidx.activity.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -22,12 +21,9 @@ import com.intermarche.moninter.ui.cart.view.ProductReplacementLegacyFragment
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
-import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
-import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
@@ -96,10 +92,11 @@ class RecommendationActivity :
             .replace(
                 R.id.list_recommendation_fragment,
                 if (isReplaceScope) {
-                    if (!FeatureFlippingConfig.isT2sFluxIndispoEnabled())
+                    if (!FeatureFlippingConfig.isT2sFluxIndispoEnabled()) {
                         ProductReplacementLegacyFragment.newInstance(
                             productUnavailable
-                        ) else RecommendationProductListFragment.newInstance(
+                        )
+                    } else RecommendationProductListFragment.newInstance(
                         viewModel.productId
                             ?: "",
                         PRODUCT_CART,
@@ -180,26 +177,6 @@ class RecommendationActivity :
             viewModel.getShoppingCartItemQuantity(product = product, offerId = offerId),
             offerId = offerId,
             isProductReplace = true
-        )
-    }
-
-    override fun onShowDetails(
-        productItemViewModel: ProductItemViewModel,
-        view: ViewGroup
-    ) {
-        val product = productItemViewModel.cellModel.product
-        val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view)
-        this.window.applyDefaultTransitions()
-        tagManager.sendProductClickECom(product, productItemViewModel.cellModel.quantity)
-        startActivity(
-            ProductDetailsActivity.createIntent(
-                this,
-                product,
-                null,
-                quantityTextInitial = if (productItemViewModel.isProductInCart.get())
-                    productItemViewModel.quantityLabel.get() else ""
-            ),
-            activityOptions.toBundle()
         )
     }
 }

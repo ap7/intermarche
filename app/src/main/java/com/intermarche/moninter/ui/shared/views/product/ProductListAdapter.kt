@@ -15,19 +15,17 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.DiptyqueLayoutBinding
 import com.intermarche.moninter.databinding.DiptyqueV2LayoutBinding
-import com.intermarche.moninter.databinding.ProductListItemBinding
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
-import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.FlashSale
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
-import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.LuckyCartBannerCompose
-import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.product.productcell.CellProduct
+import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV1ViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV2ViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueViewModel
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.DisplayRetailMediaCompose
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DIPTYQUE_BANNER_POSITION
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DIPTYQUE_BANNER_SEARCH_POSITION
@@ -46,8 +44,7 @@ import org.threeten.bp.ZonedDateTime
 @Suppress("LongParameterList", "TooManyFunctions")
 class ProductListAdapter(
     private val context: Context,
-    private var itemCallBacks: ItemCallBacks?,
-    private val isProductReplace: Boolean,
+    private val listener: (CellProductActions, CellProductModel) -> Unit,
     private val isUserConnected: Boolean,
     private val tagManager: TagManager,
     private val luckyCartClickListener: LuckyCartClickListener,
@@ -136,24 +133,15 @@ class ProductListAdapter(
             is LuckyCartViewHolder -> {
                 holder.bind(luckyCartBanner)
             }
-            is GenericAutobindedViewHolder -> {
+            is ComposeCellProductViewHolder -> {
                 val model = getItem(position)
                 if (model is CellProductModel) {
-                    val viewModel = ProductItemViewModel(
-                        cellModel = model,
-                        listener = addOnProductClickListener(
-                            itemClickListener = itemCallBacks,
-                            position = position
-                        ),
-                        resources = AndroidResources(context),
-                        isUserConnected = isUserConnected,
-                        isProductReplace = isProductReplace
-                    )
-                    holder.data = viewModel
-                } else {
-                    (model as? AutobindedViewModel)?.let {
-                        holder.data = it
-                    }
+                    holder.bind(productModel = model, isUserConnected)
+                }
+            }
+            is GenericAutobindedViewHolder -> {
+                (getItem(position) as? AutobindedViewModel)?.let {
+                    holder.data = it
                 }
             }
             is DisplayViewHolder -> {
@@ -193,7 +181,14 @@ class ProductListAdapter(
                 } ?: createErrorHolder(inflater = inflater, parent = parent)
             }
             ViewType.PRODUCT.ordinal -> {
-                GenericAutobindedViewHolder(ProductListItemBinding.inflate(inflater, parent, false))
+                ComposeCellProductViewHolder(
+                    inflater.inflate(
+                        R.layout.compose_view_container,
+                        parent,
+                        false
+                    ),
+                    listener
+                )
             }
             ViewType.DIPTYQUEV1.ordinal -> {
                 GenericAutobindedViewHolder(DiptyqueLayoutBinding.inflate(inflater, parent, false))
@@ -394,22 +389,6 @@ class ProductListAdapter(
     /*  ItemCallBacks */
     /* ******************** */
 
-    interface ItemCallBacks {
-        fun onShoppingCartClick(model: CellProductModel)
-        fun onShoppingCartQuantityClick(model: CellProductModel)
-        fun onQuickViewOpen(position: Int, product: Product)
-        fun onQuickViewClose(position: Int)
-        fun onShowDetails(
-            productItemViewModel: ProductItemViewModel,
-            view: ViewGroup,
-            position: Int
-        )
-
-        fun onAddToShoppingListClick(product: Product)
-        fun onFlashSaleFinished(productId: String)
-        fun onRecommendationClick(product: Product)
-    }
-
     interface LuckyCartClickListener {
         fun onAdClicked(luckyCartAd: LuckyCartAd)
     }
@@ -448,6 +427,19 @@ class ProductListAdapter(
                     tagManager = tagManager,
                     fromCalled = fromCalled
                 )
+            }
+        }
+    }
+
+    class ComposeCellProductViewHolder(
+        val view: View,
+        private val listener: (CellProductActions, CellProductModel) -> Unit
+    ) : ViewHolder(view) {
+        fun bind(productModel: CellProductModel, isUserConnected: Boolean) {
+            (view as? ComposeView)?.setContent {
+                MonInterTheme {
+                    CellProduct(productModel, isUserConnected, listener)
+                }
             }
         }
     }
@@ -504,44 +496,6 @@ class ProductListAdapter(
     }
 
     companion object {
-        private fun addOnProductClickListener(
-            itemClickListener: ItemCallBacks?,
-            position: Int
-        ): FavouriteProductsViewModel.ProductRegularListener {
-            return object : FavouriteProductsViewModel.ProductRegularListener {
-
-                override fun onShoppingCartQuantityClick(
-                    model: CellProductModel,
-                    auctionId: String?
-                ) {
-                    itemClickListener?.onShoppingCartQuantityClick(model)
-                }
-
-                override fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {
-                    itemClickListener?.onShoppingCartClick(model)
-                }
-
-                override fun onShowDetails(
-                    productItemViewModel: ProductItemViewModel,
-                    productCellLayout: ViewGroup
-                ) {
-                    itemClickListener?.onShowDetails(
-                        productItemViewModel,
-                        productCellLayout,
-                        position
-                    )
-                }
-
-                override fun onAddToFavouriteListClick(product: Product) {
-                    itemClickListener?.onAddToShoppingListClick(product)
-                }
-
-                override fun onRecommendationClick(product: Product) {
-                    itemClickListener?.onRecommendationClick(product)
-                }
-            }
-        }
-
         fun bindFlashSale(
             hide: () -> Unit,
             show: () -> Unit,

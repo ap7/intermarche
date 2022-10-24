@@ -16,6 +16,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter
@@ -31,19 +32,22 @@ import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 
 @SuppressLint("ClickableViewAccessibility")
+@Suppress("TooManyFunctions")
 class SearchViewManager(
     rootView: View,
     callbacks: ProductListViewManager.Callbacks,
     private val initalQuery: String = "",
     private val firstSubmit: Boolean = true,
     isUserConnected: Boolean,
-    tagContext: TagContext,
     private val tagManager: TagManager,
-    luckyCartClickListener: ProductListAdapter.LuckyCartClickListener?
+    luckyCartClickListener: ProductListAdapter.LuckyCartClickListener?,
+    private val listener: (CellProductActions, CellProductModel) -> Unit
 ) {
 
     private val searchView by rootView.bindView<SearchView>(R.id.search_toolbar_searchview)
-    private val shoppingCartView by rootView.bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
+    private val shoppingCartView by rootView.bindView<ToolbarShoppingCartSummary>(
+        R.id.toolbar_shopping_cart_summary
+    )
     private val searchTermsView by rootView.bindView<TextView>(R.id.search_terms)
     private val completionLayout by rootView.bindView<RecyclerView>(R.id.search_completion_layout)
     private val searchButton by rootView.bindView<ImageButton>(R.id.search_toggle_button)
@@ -64,11 +68,11 @@ class SearchViewManager(
             headerView,
             progressBar,
             callbacks,
-            tagContext = tagContext,
             tagManager = tagManager,
             isUserConnected = isUserConnected,
             luckyCartClickListener = luckyCartClickListener,
-            isInSearch = true
+            isInSearch = true,
+            listener = listener
         )
     }
 

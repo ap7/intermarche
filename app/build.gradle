@@ -134,6 +134,7 @@ android {
 
         auto {
             initWith(buildTypes.debug)
+            debuggable false
             versionNameSuffix = checkVersionNumber("", buildNumber)
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
 
@@ -151,6 +152,7 @@ android {
             initWith(buildTypes.debug)
             minifyEnabled true
             shrinkResources true
+            debuggable false
             proguardFiles getDefaultProguardFile(
                     'proguard-android-optimize.txt'),
                     'proguard-rules.pro'
@@ -250,6 +252,7 @@ dependencies {
     implementation project(':feature-flipping')
     implementation project(':i-annotation')
     implementation(project(':tools:debugger'))
+    implementation "dev.chrisbanes.snapper:snapper:$compose_snap_version"
 
     // Partners
     implementation "com.adjust.sdk:adjust-android:$adjust_version"

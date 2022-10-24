@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.search.scanResult
 
-import android.view.ViewGroup
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableFloat
@@ -49,7 +48,7 @@ class ProductQuickViewViewModelFactory(
     private val tagContext: TagContext,
     private val resources: AndroidResources,
     private val quickViewUseCase: QuickViewUseCase,
-    private val quantityUpdateUseCase: QuantityUpdateUseCase,
+    private val quantityUpdateUseCase: QuantityUpdateUseCase
 ) {
     fun supply(productDetails: ProductDetails): ProductQuickViewViewModel {
         return ProductQuickViewViewModel(
@@ -99,8 +98,7 @@ abstract class BaseProductInteractionViewModel(
     }
 
     override fun onShowDetails(
-        productItemViewModel: ProductItemViewModel,
-        productCellLayout: ViewGroup
+        productItemViewModel: ProductItemViewModel
     ) {
         onShowDetails.value = productItemViewModel.cellModel.product
     }
@@ -115,15 +113,16 @@ open class ProductQuickViewViewModel(
     private val resources: AndroidResources,
     val productDetails: ProductDetails,
     private val quickViewUseCase: QuickViewUseCase,
-    quantityUpdateUseCase: QuantityUpdateUseCase,
+    quantityUpdateUseCase: QuantityUpdateUseCase
 ) : BaseProductInteractionViewModel(shoppingCart, quantityUpdateUseCase, tagContext) {
     val priceVisibility: ObservableBoolean =
         ObservableBoolean(
-            if (productDetails.isFromZoom)
+            if (productDetails.isFromZoom) {
                 !(
                     productDetails.product.idProduit.isBlank() &&
                         productDetails.product.addToCartRules?.addToCart == false
-                    ) else false
+                    )
+            } else false
         )
 
     private val compositeSubscription = CompositeDisposable()

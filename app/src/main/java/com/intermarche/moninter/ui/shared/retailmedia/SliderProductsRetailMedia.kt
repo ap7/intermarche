@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.shared.retailmedia
 
-import android.view.ViewGroup
 import androidx.databinding.ObservableArrayList
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
@@ -46,7 +45,7 @@ abstract class SliderProductsRetailMedia(
             .map { pair ->
                 format.products.map {
                     ProductItemViewModel(
-                        isInQuadriptique = true,
+                        isInSlider = true,
                         cellModel = it.toCellModel(
                             item = shoppingCart[it.getIdProduct()],
                             locale = countryLocale,
@@ -87,12 +86,10 @@ abstract class SliderProductsRetailMedia(
                             }
 
                             override fun onShowDetails(
-                                productItemViewModel: ProductItemViewModel,
-                                productCellLayout: ViewGroup
+                                productItemViewModel: ProductItemViewModel
                             ) {
                                 productListener?.onShowDetails(
-                                    productItemViewModel,
-                                    productCellLayout
+                                    productItemViewModel
                                 )
                             }
                         },

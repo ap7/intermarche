@@ -219,8 +219,7 @@ data class FlashSale(
         if (now.isAfter(expirationDate)) return false
         return when (type) {
             PLUSIEURS_JOURS -> true
-            CHAQUE_JOUR -> endCalendar.isAfter(now) && startCalendar.isAfter(now)
-            PLUSIEURS_HEURES -> endCalendar.isAfter(now) && startCalendar.isBefore(now)
+            CHAQUE_JOUR, PLUSIEURS_HEURES -> endCalendar.isAfter(now) && startCalendar.isBefore(now)
             null -> false
         }
     }

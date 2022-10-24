@@ -9,15 +9,12 @@ import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
-import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
-import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
+import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueViewModel
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.widget.FilterChip
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.convertDpToPixel
@@ -36,13 +33,12 @@ class ProductListViewManager(
     private val callbacks: Callbacks?,
     filterEnabled: Boolean = true,
     private val headerEnabled: Boolean = true,
-    private val tagContext: TagContext,
     private val tagManager: TagManager,
-    private val isProductReplace: Boolean = false,
     private val isUserConnected: Boolean,
     private val luckyCartClickListener: ProductListAdapter.LuckyCartClickListener?,
-    private val isInSearch: Boolean = false
-) : ProductListAdapter.ItemCallBacks, RefreshCallbacks, RecyclerView.OnScrollListener() {
+    private val isInSearch: Boolean = false,
+    private val listener: (CellProductActions, CellProductModel) -> Unit
+) : RefreshCallbacks, RecyclerView.OnScrollListener() {
 
     companion object {
         private const val STATE_RECYCLER_VIEW = "ProductListViewManager-recycler.view"
@@ -59,8 +55,7 @@ class ProductListViewManager(
     private val productsAdapter by unsafeLazy {
         ProductListAdapter(
             recyclerView.context,
-            this,
-            isProductReplace,
+            listener = listener,
             isUserConnected,
             tagManager = tagManager,
             object : ProductListAdapter.LuckyCartClickListener {
@@ -227,23 +222,6 @@ class ProductListViewManager(
 /*      Adapter      */
 /* ***************** */
 
-    override fun onQuickViewOpen(position: Int, product: Product) {
-        recyclerView.postDelayed({ recyclerView.scrollToPosition(position) }, 10)
-        callbacks?.onQuickViewOpened(product)
-    }
-
-    override fun onQuickViewClose(position: Int) {
-        recyclerView.postDelayed({ recyclerView.scrollToPosition(position) }, 10)
-    }
-
-    override fun onShoppingCartClick(model: CellProductModel) {
-        callbacks?.onShoppingCartClick(model, null)
-    }
-
-    override fun onShoppingCartQuantityClick(model: CellProductModel) {
-        callbacks?.onShoppingCartQuantityClick(model, null)
-    }
-
     override fun onLoadNext(nextPosition: Int) {
         callbacks?.onNextPageRequested()
     }
@@ -254,36 +232,14 @@ class ProductListViewManager(
         callbacks?.onRetryRequested()
     }
 
-    override fun onShowDetails(
-        productItemViewModel: ProductItemViewModel,
-        view: ViewGroup,
-        position: Int
-    ) {
-        tagContext.updateProductProperties(productItemViewModel.cellModel.product, position)
-        callbacks?.onShowDetails(productItemViewModel, view)
-    }
-
-    override fun onAddToShoppingListClick(product: Product) {
-        callbacks?.onAddToFavouriteListClick(product)
-    }
-
-    override fun onFlashSaleFinished(productId: String) {
-        callbacks?.onFlashSaleFinished(productId)
-    }
-
-    override fun onRecommendationClick(product: Product) {
-        callbacks?.onRecommendationClick(product)
-    }
-
 /* ***************** */
 /*     Callbacks     */
 /* ***************** */
 
-    interface Callbacks : FavouriteProductsViewModel.ProductRegularListener {
+    interface Callbacks {
         fun onFilterDelete(filter: Query.Filter)
         fun onNextPageRequested()
         fun onRetryRequested()
-        fun onQuickViewOpened(product: Product)
         fun onFlashSaleFinished(productId: String)
     }
 

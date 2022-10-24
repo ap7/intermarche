@@ -59,7 +59,7 @@
             <View
                 android:id="@+id/score_border"
                 resolveScoreBorderColor="@{model.productScoreInnit}"
-                visible="@{model.productScoreInnit!=null &amp;&amp; !model.isInQuadriptique}"
+                visible="@{model.productScoreInnit!=null &amp;&amp; !model.inSlider}"
                 android:layout_width="4dp"
                 android:layout_height="match_parent" />
 
@@ -149,7 +149,7 @@
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/score_container"
-                    tools:visibility="gone" />
+                    tools:visibility="visible" />
 
 
                 <ImageView
@@ -445,7 +445,7 @@
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/score_container"
                     visible="@{model.productScoreInnit!=null}"
-                    whenNotVisible='@{model.isInQuadriptique?"invisible":"gone"}'
+                    whenNotVisible='@{model.inSlider?"invisible":"gone"}'
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_4dp"

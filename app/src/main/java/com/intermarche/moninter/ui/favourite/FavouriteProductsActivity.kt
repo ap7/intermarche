@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
-import android.view.ViewGroup
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
@@ -36,7 +35,6 @@ import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
-import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
@@ -158,7 +156,8 @@ class FavouriteProductsActivity :
         override fun onRecommendationClick(product: Product) {
             goTo(
                 RecommendationActivity.createIntent(
-                    this@FavouriteProductsActivity, product,
+                    this@FavouriteProductsActivity,
+                    product,
                     screenName = RecommendationScreenTag.SHOPPING_LIST
                 )
             )
@@ -175,7 +174,6 @@ class FavouriteProductsActivity :
 
         override fun sendScreenStatus(status: ScreenStatus) {
             when (status) {
-
                 USER_CONNECTED_WITHOUT_ECOMMERCE ->
                     tagManager.sendFavouriteProductsViewWhenUserConnectedAndPdvWithoutEcommerce()
 
@@ -239,22 +237,17 @@ class FavouriteProductsActivity :
         }
 
         override fun onShowDetails(
-            productItemViewModel: ProductItemViewModel,
-            productCellLayout: ViewGroup
+            productItemViewModel: ProductItemViewModel
         ) {
-            val activityOptions = ProductDetailsActivity.makeTransitionAnimations(
-                this@FavouriteProductsActivity,
-                productCellLayout
-            )
-            this@FavouriteProductsActivity.window.applyDefaultTransitions()
             startActivity(
                 ProductDetailsActivity.createIntent(
                     this@FavouriteProductsActivity,
-                    productItemViewModel.cellModel.product, FROM_FAVOURITE,
-                    quantityTextInitial = if (productItemViewModel.isProductInCart.get())
-                        productItemViewModel.quantityLabel.get() else ""
-                ),
-                activityOptions.toBundle()
+                    productItemViewModel.cellModel.product,
+                    FROM_FAVOURITE,
+                    quantityTextInitial = if (productItemViewModel.isProductInCart.get()) {
+                        productItemViewModel.quantityLabel.get() ?: ""
+                    } else ""
+                )
             )
         }
 

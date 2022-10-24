@@ -1188,3 +1188,13 @@ fun BaseActivity.addToShoppingCartList(product: Product) {
         fragmentManager = supportFragmentManager
     )
 }
+
+fun BaseFragment.addToShoppingCartList(product: Product) {
+    tagManager.sendAddToSHoppingListInteractionEvent(
+        product.idProduit
+    )
+    ChooseBetweenShoppingListsDialogFragment.newInstance(
+        product = product,
+        fragmentManager = parentFragmentManager
+    )
+}

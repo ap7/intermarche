@@ -5,6 +5,7 @@ import android.text.Spannable
 import android.text.SpannableStringBuilder
 import android.text.style.TextAppearanceSpan
 import androidx.annotation.VisibleForTesting
+import androidx.compose.ui.text.AnnotatedString
 import androidx.core.text.bold
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
@@ -43,6 +44,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.DividerViewHolder
@@ -155,6 +157,7 @@ class ProductSearchAutocompleteViewModel(
             productItems.firstOrNull { it.product.idProduit == holder.cellModel.product.idProduit }
                 ?.let {
                     holder.isProductInCart.set(it.quantityIncrementCount > 0)
+                    holder.quantityInCart.set(it.quantityIncrementCount)
                     holder.quantityLabel.set(
                         quantityLabel(
                             holder.cellModel.product,
@@ -163,6 +166,7 @@ class ProductSearchAutocompleteViewModel(
                         )
                     )
                 } ?: kotlin.run {
+                holder.quantityInCart.set(0)
                 holder.isProductInCart.set(false)
             }
         }
@@ -364,7 +368,6 @@ class ProductSearchAutocompleteViewModel(
     }
 
     private fun getProductsModels(products: List<Product>?): List<ProductItemViewModel>? {
-
         return products?.map { product ->
 
             ProductItemViewModel(
@@ -464,7 +467,7 @@ class ProductSearchAutocompleteViewModel(
  */
 data class SearchSuggestionPropositionsViewHolder(
     private val searchTerm: String,
-    @VisibleForTesting val suggestion: String,
+    @get:VisibleForTesting val suggestion: String,
     private val onChoose: (String) -> Unit,
     override val layout: Int = R.layout.search_suggestion_proposition,
     override val variable: Int = BR.model
@@ -629,3 +632,9 @@ class ProductSearchAutocompleteViewModelFactory(
         userSession
     )
 }
+
+data class AutoCompleteState(
+    val productsCell: List<CellProductModel>,
+    val propositionsModels: List<AnnotatedString>,
+    val categoriesModels: List<AnnotatedString>
+)

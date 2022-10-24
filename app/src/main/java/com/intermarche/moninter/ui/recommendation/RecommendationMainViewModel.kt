@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.recommendation
 
-import android.view.ViewGroup
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -49,6 +48,7 @@ class RecommendationMainViewModelFactoryBuilder(
         }
     }
 }
+
 @Suppress("LongParameterList")
 class RecommendationMainViewModel(
     product: Product?,
@@ -102,8 +102,7 @@ class RecommendationMainViewModel(
                 }
 
                 override fun onShowDetails(
-                    productItemViewModel: ProductItemViewModel,
-                    productCellLayout: ViewGroup
+                    productItemViewModel: ProductItemViewModel
                 ) {
                 }
             }

@@ -119,7 +119,7 @@
                     android:layout_below="@+id/headerContainer"
                     android:clipChildren="false"
                     android:transitionGroup="false"
-                    tools:listitem="@layout/product_list_item" />
+                    tools:listitem="@layout/product_list_item_old" />
             </RelativeLayout>
         </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 

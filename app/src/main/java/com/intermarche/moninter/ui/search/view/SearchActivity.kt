@@ -5,7 +5,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Parcelable
 import android.view.View
-import android.view.ViewGroup
 import androidx.appcompat.widget.SearchView.OnQueryTextListener
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
@@ -48,6 +47,7 @@ import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FAVOURITE
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SEARCH
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
+import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
@@ -76,7 +76,6 @@ import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragmentLi
 import com.intermarche.moninter.ui.shared.views.product.filter.showFilterFragment
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
-import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.clickhandler.handleLuckyCartClick
 import com.intermarche.moninter.ui.utils.clickhandler.handleShopRedirection
 import com.intermarche.moninter.ui.utils.clickhandler.onGallerieSelected
@@ -209,14 +208,46 @@ class SearchActivity :
             this,
             initialQuery,
             isUserConnected = viewModel.userSession.isSignedIn(),
-            tagContext = tagContext,
             tagManager = tagManager,
             luckyCartClickListener = object : ProductListAdapter.LuckyCartClickListener {
                 override fun onAdClicked(luckyCartAd: LuckyCartAd) {
                     this@SearchActivity.handleLuckyCartClick(luckyCartAd)
                 }
             }
-        )
+        ) { cellProductActions, cellProductModel ->
+            when (cellProductActions) {
+                CellProductActions.PRODUCT -> {
+                    goTo(
+                        ProductDetailsActivity.createIntent(
+                            this,
+                            cellProductModel.product,
+                            null
+                        )
+                    )
+                }
+                CellProductActions.SHOPPING_LIST -> {
+                    addToShoppingCartList(
+                        product = cellProductModel.product
+                    )
+                }
+                CellProductActions.ADD_CART -> {
+                    onShoppingCartClick(cellProductModel, null)
+                }
+                CellProductActions.ADD_CART_QUANTITY -> onShoppingCartQuantityClick(
+                    cellProductModel,
+                    null
+                )
+                CellProductActions.ALTERNATIVES -> onRecommendationClick(
+                    cellProductModel.product
+                )
+                CellProductActions.DELETE -> {
+                    // Nothing to Do
+                }
+                CellProductActions.COMMENT -> {
+                    // Nothing to Do
+                }
+            }
+        }
 
         autocompleteViewModel = getViewModel { autocompleteViewModelFactory.supply() }
         autocompleteViewModel.productCellListener = getProductCellListener()
@@ -385,25 +416,18 @@ class SearchActivity :
             }
 
             override fun onShowDetails(
-                productItemViewModel: ProductItemViewModel,
-                productCellLayout: ViewGroup
+                productItemViewModel: ProductItemViewModel
             ) {
                 tagManager.tagEvent(
                     getString(R.string.interaction_search_product_product_item),
                     productItemViewModel.cellModel.product.idProduit
                 )
-                val activityOptions = ProductDetailsActivity.makeTransitionAnimations(
-                    this@SearchActivity,
-                    productCellLayout
-                )
-                this@SearchActivity.window.applyDefaultTransitions()
                 startActivity(
                     ProductDetailsActivity.createIntent(
                         this@SearchActivity,
                         productItemViewModel.cellModel.product,
                         FROM_FAVOURITE
-                    ),
-                    activityOptions.toBundle()
+                    )
                 )
             }
         }
@@ -588,12 +612,10 @@ class SearchActivity :
             }
 
             override fun onShowDetails(
-                productItemViewModel: ProductItemViewModel,
-                productCellLayout: ViewGroup
+                productItemViewModel: ProductItemViewModel
             ) {
                 this@SearchActivity.onShowDetails(
-                    productItemViewModel,
-                    productCellLayout
+                    productItemViewModel
                 )
             }
         }
@@ -901,7 +923,7 @@ class SearchActivity :
         viewModel.removeFlashSaleFromShoppingCart(productId)
     }
 
-    override fun onRecommendationClick(product: Product) {
+    fun onRecommendationClick(product: Product) {
         goTo(
             RecommendationActivity.createIntent(
                 this@SearchActivity,
@@ -911,7 +933,7 @@ class SearchActivity :
         )
     }
 
-    override fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {
+    fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {
         updateMarketPlacePriceLocal(model.product)
         dialog = addToShoppingCart(
             model.product,
@@ -936,14 +958,10 @@ class SearchActivity :
         tagManager.sendAddToCartFromSearch(model.product)
     }
 
-    override fun onShoppingCartQuantityClick(model: CellProductModel, auctionId: String?) {
+    fun onShoppingCartQuantityClick(model: CellProductModel, auctionId: String?) {
         showQuantityPicker(model.product, auctionId)
         tagManager.sendUsedQuantityPicker()
         tagManager.sendAddToCartFromSearch(model.product)
-    }
-
-    override fun onQuickViewOpened(product: Product) {
-        tagManager.sendQuickViewOpenedFromSearch(product)
     }
 
     override fun onNextPageRequested() {
@@ -958,12 +976,9 @@ class SearchActivity :
         viewModel.removeFilter(filter)
     }
 
-    override fun onShowDetails(
-        productItemViewModel: ProductItemViewModel,
-        view: ViewGroup
+    fun onShowDetails(
+        productItemViewModel: ProductItemViewModel
     ) {
-        val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view)
-        this.window.applyDefaultTransitions()
         tagManager.sendProductClickECom(
             productItemViewModel.cellModel.product,
             productItemViewModel.cellModel.quantity
@@ -973,12 +988,11 @@ class SearchActivity :
                 this,
                 productItemViewModel.cellModel.product,
                 FROM_SEARCH
-            ),
-            activityOptions.toBundle()
+            )
         )
     }
 
-    override fun onAddToFavouriteListClick(product: Product) {
+    fun onAddToFavouriteListClick(product: Product) {
         addToShoppingCartList(product)
     }
 

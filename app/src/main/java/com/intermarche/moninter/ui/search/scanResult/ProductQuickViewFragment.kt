@@ -9,8 +9,10 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.ViewGroup.MarginLayoutParams
 import android.widget.FrameLayout
+import android.widget.LinearLayout
 import androidx.core.view.get
 import androidx.databinding.DataBindingUtil
+import androidx.databinding.ViewDataBinding
 import androidx.lifecycle.Observer
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_COLLAPSED
@@ -18,11 +20,11 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_DRAGGIN
 import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_EXPANDED
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
-import com.intermarche.moninter.databinding.ProductQuickViewLayoutBinding
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModel
@@ -31,6 +33,7 @@ import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.handleSearchType
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROSPECTUS
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
+import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
@@ -46,7 +49,8 @@ import javax.inject.Inject
 import kotlin.properties.Delegates
 
 class ProductQuickViewFragment : BottomSheetDialogFragment() {
-    lateinit var binding: ProductQuickViewLayoutBinding
+
+    lateinit var binding: ViewDataBinding
 
     @Inject
     lateinit var productQuickViewViewModelFactory: ProductQuickViewViewModelFactory
@@ -125,17 +129,26 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
         savedInstanceState: Bundle?
     ): View? {
         binding =
-            DataBindingUtil.inflate(inflater, R.layout.product_quick_view_layout, container, false)
-        binding.model = viewModel
-        binding.shoppingCartToolbarViewModel = shoppingCartToolbarViewModel
+            DataBindingUtil.inflate(
+                inflater,
+                if (CellProductRenderChooser.isProductCellRedesignEnabled) {
+                    R.layout.product_quick_vew_new_layout
+                } else R.layout.product_quick_view_layout,
+                container,
+                false
+            )
+        binding.setVariable(BR.model, viewModel)
+        binding.setVariable(BR.shoppingCartToolbarViewModel, shoppingCartToolbarViewModel)
+
         dialog?.setOnShowListener {
             (it as? BottomSheetDialog)?.behavior?.let { bottomSheetBehavior ->
                 behavior = bottomSheetBehavior
                 bottomSheetBehavior.state = BottomSheetBehavior.STATE_COLLAPSED
                 previousState = STATE_COLLAPSED
                 bottomSheetBehavior.peekHeight = 0
-                binding.scanResultRoot.viewTreeObserver.addOnGlobalLayoutListener {
-                    val heightQuickView = binding.scanResultRoot[0].bottom
+                val scanRoot = binding.root.findViewById<LinearLayout>(R.id.scan_result_root)
+                scanRoot.viewTreeObserver.addOnGlobalLayoutListener {
+                    val heightQuickView = scanRoot[0].bottom
                     bottomSheetBehavior.peekHeight = heightQuickView
                     if (heightQuickView > 0 && childFragmentManager.findFragmentByTag(
                             ScanProductDetailsFragment.TAG
@@ -154,7 +167,7 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                                 ScanProductDetailsFragment.TAG
                             )
                             .commit()
-                        binding.productDetailsFragment.show(false)
+                        binding.root.findViewById<FrameLayout>(R.id.product_details_fragment).show()
                     }
                 }
 
@@ -183,9 +196,9 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                         }
 
                         private fun correctSlideOffset(slideOffset: Float): Float {
-                            return if (slideOffset > 1.0f)
+                            return if (slideOffset > 1.0f) {
                                 1.0f
-                            else {
+                            } else {
                                 if (slideOffset < 0.0) 0.0F else slideOffset
                             }
                         }
@@ -202,7 +215,9 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                                     }
                                     previousState = newState
                                     (activity as? BaseActivity)?.let { baseActivity ->
-                                        baseActivity.setSupportActionBar(bottomSheet.findViewById(R.id.toolbar_scan))
+                                        baseActivity.setSupportActionBar(
+                                            bottomSheet.findViewById(R.id.toolbar_scan)
+                                        )
                                         baseActivity.displayUpAsBack(true)
                                     }
                                 }
@@ -314,14 +329,13 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
             activity?.let {
                 startActivity(
                     RecommendationActivity.createIntent(
-                        it, product,
+                        it,
+                        product,
                         screenName = RecommendationScreenTag.SCAN
                     )
                 )
             }
         }
-
-        binding.quickView.productCell.background = null
     }
 
     private fun showFeedbackDialog() {
@@ -342,7 +356,9 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
     }
 
     override fun onDismiss(dialog: DialogInterface) {
-        (activity as? SearchBarCodeScannerActivity)?.onBottomSheetStatusChanged(BottomSheetBehavior.STATE_HIDDEN)
+        (activity as? SearchBarCodeScannerActivity)?.onBottomSheetStatusChanged(
+            BottomSheetBehavior.STATE_HIDDEN
+        )
         super.onCancel(dialog)
     }
 

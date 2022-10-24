@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.shared.retailmedia
 
-import android.view.ViewGroup
 import androidx.databinding.ObservableField
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
@@ -102,12 +101,10 @@ class DiptyqueV1ViewModel(
                         }
 
                         override fun onShowDetails(
-                            productItemViewModel: ProductItemViewModel,
-                            productCellLayout: ViewGroup
+                            productItemViewModel: ProductItemViewModel
                         ) {
                             productListener?.onShowDetails(
-                                productItemViewModel,
-                                productCellLayout
+                                productItemViewModel
                             )
                         }
                     }

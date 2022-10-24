@@ -52,7 +52,7 @@
         </com.google.android.material.appbar.AppBarLayout>
 
         <include
-            layout="@layout/product_list_item"
+            layout="@layout/product_list_item_old"
             model="@{model.toReplaceItemViewModel}" />
         <!-- TODO style -->
         <TextView

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.product.productcell
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -24,6 +25,7 @@ import com.intermarche.moninter.ui.product.getScoreColor
 import com.intermarche.moninter.ui.product.productcell.CellProductActions.COMMENT
 import com.intermarche.moninter.ui.product.productcell.CellProductActions.DELETE
 import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering.CART
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.formatOrigin
 import com.intermarche.moninter.ui.shared.views.product.getDeliveryLabel
@@ -39,7 +41,9 @@ fun CellProduct(
     listener: (CellProductActions, CellProductModel) -> Unit,
     listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf(),
     cartRendering: CellProductCartRendering = CellProductCartRendering.SHELF,
-    customOffer: Boolean = false
+    customOffer: Boolean = false,
+    quantityLabel: String? = null,
+    quantity: Int? = null
 ) {
     val overflowActions = arrayListOf<Pair<String, () -> Unit>>()
     if (!cellModel.product.isMarketPlace && shoppingListAllowed) {
@@ -53,8 +57,8 @@ fun CellProduct(
     overflowActions.addAll(listActionsOverflow)
     val state = cellModel.product.toCellProductUiState(
         cartRendering = cartRendering,
-        quantityLabel = cellModel.quantityLabel,
-        quantity = cellModel.quantity,
+        quantityLabel = quantityLabel ?: cellModel.quantityLabel,
+        quantity = quantity ?: cellModel.quantity,
         shoppingListAllowed = shoppingListAllowed,
         strikeThroughPrice = cellModel.priceOrigin?.toString(),
         price = cellModel.price.toString(),
@@ -80,7 +84,7 @@ fun CellProduct(
 fun CartCellProduct(
     item: ShoppingCart.Item,
     listener: (CellProductActions, ShoppingCart.Item) -> Unit,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     CartCellProduct(
         state = item.product.toCellProductUiState(
@@ -109,7 +113,7 @@ fun CartCellProduct(
 @Composable
 fun CellProductReadOnly(
     item: ShoppingCart.Item,
-    cartRendering: CellProductCartRendering = CellProductCartRendering.CUMBERSOME,
+    cartRendering: CellProductCartRendering = CellProductCartRendering.CUMBERSOME
 ) {
     CartCellProduct(
         state = item.product.toCellProductUiState(
@@ -132,7 +136,7 @@ fun Product.toCellProductUiState(
     price: String,
     shoppingListAllowed: Boolean = false,
     customOffer: Boolean = false,
-    hasComment: Boolean = false,
+    hasComment: Boolean = false
 ): CellProductUiState {
     val pictos = pictosToQuickView().map { it.imageUrl }
     return CellProductUiState(
@@ -174,5 +178,42 @@ fun Product.toCellProductUiState(
         collector = collector,
         unitsPerWeight = getUnitsPerWeight(getQuantity(quantity)),
         hasComment = hasComment
+    )
+}
+
+@Composable
+fun ProductItemViewCompose(
+    productItemViewModel: ProductItemViewModel
+) {
+    val quantityLabelState = productItemViewModel.quantityLabelState.collectAsState()
+    val quantityInCartState = productItemViewModel.quantityInCartState.collectAsState()
+    CellProduct(
+        cellModel = productItemViewModel.cellModel,
+        quantityLabel = quantityLabelState.value,
+        quantity = quantityInCartState.value,
+        shoppingListAllowed = productItemViewModel.isUserConnected,
+        cartRendering = if (productItemViewModel.isInSlider) {
+            CellProductCartRendering.SLIDER
+        } else CellProductCartRendering.SHELF,
+        listener = { cellProductActions, cellProductModel ->
+            when (cellProductActions) {
+                CellProductActions.PRODUCT ->
+                    productItemViewModel.listener?.onShowDetails(
+                        productItemViewModel
+                    )
+                CellProductActions.SHOPPING_LIST ->
+                    productItemViewModel.onAddToShoppingListCLick()
+                CellProductActions.ADD_CART ->
+                    productItemViewModel.onShoppingCartClick()
+                CellProductActions.ADD_CART_QUANTITY ->
+                    productItemViewModel.onShoppingCartQuantityClick()
+                CellProductActions.ALTERNATIVES ->
+                    productItemViewModel.onRecommendationClick()
+                DELETE -> {
+                }
+                COMMENT -> {
+                }
+            }
+        }
     )
 }

@@ -5,7 +5,6 @@ import android.app.ActivityOptions
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.transition.Transition
 import android.view.MenuItem
 import android.view.View
 import android.view.View.VISIBLE
@@ -157,7 +156,6 @@ class ProductDetailsActivity :
     private var customOffer: CustomOffer? = null
     private var sendTag = false
     override val bindings by bind<ProductDetailsActivityBinding>(R.id.product_details_activity)
-    private var transition: Transition? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         this.window.applyDefaultTransitions()
@@ -188,14 +186,15 @@ class ProductDetailsActivity :
         }
         product = intent.getParcelableExtra(EXTRA_PRODUCT) ?: return finish()
         contentSquareScreenName = product.getScoreInnit()?.let {
-            if (product.getScoreInnitType() == STANDARD)
-                INNIT_PRODUCT_DETAILS_SCREEN_NAME else
+            if (product.getScoreInnitType() == STANDARD) {
+                INNIT_PRODUCT_DETAILS_SCREEN_NAME
+            } else {
                 INNIT_PRODUCT_DETAILS_CUSTOM_SCORE_SCREEN_NAME
+            }
         }
             ?: if (product.isMarketPlace) MKP_PRODUCT_DETAILS_SCREEN_NAME else ITM_PRODUCT_DETAILS_SCREEN_NAME
         tagContext.updatePageBrand(product.brand)
         val openedFrom: OpenedFrom? = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom?
-        transition = window.sharedElementEnterTransition
 
         viewModel = getViewModel {
             productDetailsViewModelFactory.supply(
@@ -209,12 +208,10 @@ class ProductDetailsActivity :
                 customOffer = customOffer
             )
         }
-        if (openedFrom?.hasTransition != true || savedInstanceState != null) {
-            viewModel.initViewModel()
-        } else {
-            transition?.addListener(viewModel)
-        }
+
         bindings.model = viewModel
+        viewModel.initViewModel()
+
         when (openedFrom) {
             FROM_SEARCH -> tagManager.sendProductDetailsFromSearch()
             FROM_PRODUCT_FAMILY -> {
@@ -230,9 +227,6 @@ class ProductDetailsActivity :
             OpenedFrom.FROM_SHOP, OpenedFrom.FROM_FAVOURITE, FROM_SCAN_DEEPLINK,
             OpenedFrom.FROM_CART, OpenedFrom.FROM_FLAGSHIP, OpenedFrom.FROM_PROSPECTUS,
             OpenedFrom.FROM_CUSTOM_OFFERS, null -> Unit
-        }
-        viewModel.onTransitionEnd.observe(this) {
-            removeListenerTransition()
         }
     }
 
@@ -256,18 +250,6 @@ class ProductDetailsActivity :
     override fun onPause() {
         super.onPause()
         dialog?.dismiss()
-    }
-
-    override fun onDestroy() {
-        removeListenerTransition()
-        super.onDestroy()
-    }
-
-    private fun removeListenerTransition() {
-        if (transition != null) {
-            transition?.removeListener(viewModel)
-            transition = null
-        }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -345,15 +327,15 @@ class ProductDetailsActivity :
     //endregion
 }
 
-enum class OpenedFrom(val hasTransition: Boolean) {
-    FROM_SEARCH(true),
-    FROM_PRODUCT_FAMILY(true),
-    FROM_SHOP(true),
-    FROM_PROMOTION(true),
-    FROM_FAVOURITE(true),
-    FROM_SCAN_DEEPLINK(false),
-    FROM_CART(false),
-    FROM_FLAGSHIP(false),
-    FROM_PROSPECTUS(false),
-    FROM_CUSTOM_OFFERS(false),
+enum class OpenedFrom {
+    FROM_SEARCH,
+    FROM_PRODUCT_FAMILY,
+    FROM_SHOP,
+    FROM_PROMOTION,
+    FROM_FAVOURITE,
+    FROM_SCAN_DEEPLINK,
+    FROM_CART,
+    FROM_FLAGSHIP,
+    FROM_PROSPECTUS,
+    FROM_CUSTOM_OFFERS,
 }

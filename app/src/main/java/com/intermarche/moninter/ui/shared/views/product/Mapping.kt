@@ -137,7 +137,7 @@ fun Benefit.toDescription(locale: Locale): String = when (this) {
 
 fun Product.toCellModel(
     item: ShoppingCart.Item? = null,
-    locale: Locale,
+    locale: Locale = countryLocale,
     resources: AndroidResources,
     lotListProducts: List<LotProductItem>? = null
 ): CellProductModel {

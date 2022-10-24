@@ -32,7 +32,7 @@ class ProductListAdapterTest : TestCase() {
     @Before
     fun setup() {
         productListAdapter =
-            ProductListAdapter(mock(), mock(), false, false, mock(), mock(), false, mock())
+            ProductListAdapter(mock(), mock(), false, mock(), mock(), false, mock())
 
         activityController = Robolectric.buildActivity(Activity::class.java)
         activity = activityController.get()

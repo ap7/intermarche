@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.intermarche.moninter.R" />
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel" />
+
+        <variable
+            name="visible"
+            type="Boolean" />
+
+        <variable
+            name="alpha"
+            type="Float" />
+
+
+        <variable
+            name="dragVisible"
+            type="Boolean" />
+    </data>
+
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:alpha='@{alpha ?? 1.0f}'
+        android:orientation="vertical"
+        app:backgroundResource="@{dragVisible != true ? R.color.white : 0}">
+
+        <FrameLayout
+            android:id="@+id/drag"
+            visible="@{dragVisible ?? false}"
+            android:layout_width="@dimen/value_40dp"
+            android:layout_height="5dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/value_8dp"
+            android:layout_marginBottom="@dimen/value_8dp"
+            android:background="@drawable/shape_drag_buttom_sheet"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:visibility="visible" />
+
+        <androidx.compose.ui.platform.ComposeView
+            android:layout_width="match_parent"
+            bindCell="@{model}"
+            android:layout_height="wrap_content" />
+    </androidx.appcompat.widget.LinearLayoutCompat>
+
+
+</layout>
+

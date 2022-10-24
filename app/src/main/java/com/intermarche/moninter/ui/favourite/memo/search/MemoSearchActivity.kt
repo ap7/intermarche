@@ -4,20 +4,17 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
-import android.view.ViewGroup
 import androidx.activity.viewModels
 import androidx.viewpager.widget.ViewPager
 import com.google.android.material.tabs.TabLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ActivityMemoSearchBinding
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.product.details.OpenedFrom
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.view.BaseProductFamiliesActivity
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragmentListener
-import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
@@ -61,29 +58,24 @@ class MemoSearchActivity :
         } ?: finish()
     }
 
-    override fun onShowDetails(
-        productItemViewModel: ProductItemViewModel,
-        view: ViewGroup
+    fun onShowDetails(
+        cellProductModel: CellProductModel
     ) {
-        val product = productItemViewModel.cellModel.product
-        val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view)
-        this.window.applyDefaultTransitions()
-        tagManager.sendProductClickECom(product, productItemViewModel.cellModel.quantity)
+        tagManager.sendProductClickECom(cellProductModel.product, cellProductModel.quantity)
         startActivity(
             ProductDetailsActivity.createIntent(
                 this,
-                product,
-                OpenedFrom.FROM_SEARCH,
-                quantityTextInitial = if (productItemViewModel.isProductInCart.get())
-                    productItemViewModel.quantityLabel.get() else ""
-            ),
-            activityOptions.toBundle()
+                cellProductModel.product,
+                null
+            )
         )
     }
 
     override fun getCurrentFragment(): BaseListProductFragment<*>? {
         return if (::viewPager.isInitialized && ::adapter.isInitialized) {
-            supportFragmentManager.findFragmentByTag("android:switcher:" + R.id.pager + ":" + viewPager.currentItem) as? MemoSearchFragment
+            supportFragmentManager.findFragmentByTag(
+                "android:switcher:" + R.id.pager + ":" + viewPager.currentItem
+            ) as? MemoSearchFragment
         } else {
             null
         }

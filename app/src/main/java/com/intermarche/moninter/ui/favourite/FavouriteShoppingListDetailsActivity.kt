@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
-import android.view.ViewGroup
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
@@ -33,7 +32,6 @@ import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenS
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.countryLocale
@@ -144,7 +142,9 @@ class FavouriteShoppingListDetailsActivity :
                 tagManager.sendAddToCartFromShoppingList(model.product)
             },
             from = TagManager.ADD_TO_CART_FROM.SHOPPING_LIST,
-            isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(model.product)
+            isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
+                model.product
+            )
         )
     }
 
@@ -153,20 +153,17 @@ class FavouriteShoppingListDetailsActivity :
     }
 
     override fun onShowDetails(
-        productItemViewModel: ProductItemViewModel,
-        productCellLayout: ViewGroup
+        productItemViewModel: ProductItemViewModel
     ) {
-        val activityOptions =
-            ProductDetailsActivity.makeTransitionAnimations(this, productCellLayout)
-        this.window.applyDefaultTransitions()
         startActivity(
             ProductDetailsActivity.createIntent(
                 this,
                 productItemViewModel.cellModel.product,
                 FROM_FAVOURITE,
-                quantityTextInitial = if (productItemViewModel.isProductInCart.get()) productItemViewModel.quantityLabel.get() else ""
-            ),
-            activityOptions.toBundle()
+                quantityTextInitial = if (productItemViewModel.isProductInCart.get()) {
+                    productItemViewModel.quantityLabel.get() ?: ""
+                } else ""
+            )
         )
     }
 
@@ -190,13 +187,14 @@ class FavouriteShoppingListDetailsActivity :
             dialog = showAlertDialog {
                 setTitle(R.string.add_all_items_popup_title)
                 setMessage(
-                    if (filteredProducts.all { !it.isAvailable })
+                    if (filteredProducts.all { !it.isAvailable }) {
                         getString(R.string.add_all_items_popup_value_only_unavailable_products)
-                    else getString(
+                    } else getString(
                         if (filteredProducts.none { !it.isAvailable }) {
                             if (filteredProductsPair.second) R.string.add_all_items_popup_value_only_available_products_clean else R.string.add_all_items_popup_value_only_available_products
-                        } else
-                            R.string.add_all_items_popup_value,
+                        } else {
+                            R.string.add_all_items_popup_value
+                        },
                         PriceFormatter.format(
                             locale = countryLocale,
                             currency = Currency.getInstance("EUR"),
@@ -204,7 +202,9 @@ class FavouriteShoppingListDetailsActivity :
                         )
                     )
                 )
-                setPositiveButton(if (filteredProductsPair.second) R.string.add_all_items_popup_button_add else R.string.ok) { dialog, _ ->
+                setPositiveButton(
+                    if (filteredProductsPair.second) R.string.add_all_items_popup_button_add else R.string.ok
+                ) { dialog, _ ->
                     dialog.dismiss()
                     viewModel.addAllProductsToCart(filteredProducts)
                 }

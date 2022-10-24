@@ -17,6 +17,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.countryLocale
@@ -116,8 +117,13 @@ class AlternativeViewModel(
         val newItems: MutableList<AutobindedViewModel> = mutableListOf()
         newItems.addAll(
             alternativeProductsList.map {
-                AlternativeProductItemViewHolder(
-                    it.toCellModel(shoppingCart[it.getIdProduct()], countryLocale, resources),
+                ProductItemViewModel(
+                    isInSlider = true,
+                    cellModel = it.toCellModel(
+                        shoppingCart[it.getIdProduct()],
+                        countryLocale,
+                        resources
+                    ),
                     resources = resources,
                     listener = productListener,
                     isUserConnected = isUserConnected

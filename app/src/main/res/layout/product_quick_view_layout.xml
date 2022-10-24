@@ -22,7 +22,7 @@
         android:layout_height="match_parent">
 
         <include
-            layout="@layout/product_list_item"
+            layout="@layout/product_list_item_old"
             android:id="@+id/quick_view"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

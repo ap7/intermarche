@@ -2,8 +2,8 @@ package com.intermarche.moninter.ui.home.v3.homepromotion
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.LocalOverscrollConfiguration
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.LocalOverScrollConfiguration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -84,7 +84,7 @@ fun HomePromotionSliderComposable(
                 } else {
                     if (shopsState.productList.isNotEmpty()) {
                         CompositionLocalProvider(
-                            LocalOverScrollConfiguration provides null
+                            LocalOverscrollConfiguration provides null
                         ) {
                             LazyRow(
                                 modifier = Modifier.fillMaxWidth(),

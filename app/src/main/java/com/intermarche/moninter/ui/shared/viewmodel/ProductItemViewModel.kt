@@ -3,12 +3,16 @@ package com.intermarche.moninter.ui.shared.viewmodel
 import android.content.Context
 import android.os.CountDownTimer
 import android.view.View
-import android.view.ViewGroup
+import androidx.compose.ui.platform.ComposeView
 import androidx.databinding.BaseObservable
 import androidx.databinding.Bindable
+import androidx.databinding.BindingAdapter
+import androidx.databinding.Observable
+import androidx.databinding.Observable.OnPropertyChangedCallback
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
+import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toVolumeLabel
@@ -18,7 +22,7 @@ import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.isRecommendable
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.tools.databinding.ObservableString
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.product.FlashSaleViewModel
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel.Companion.FRANCO_SCORE_IMAGE_URL_PATH
@@ -26,11 +30,14 @@ import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel.Compa
 import com.intermarche.moninter.ui.product.details.getCountDownTimerFlashSale
 import com.intermarche.moninter.ui.product.formattedScore
 import com.intermarche.moninter.ui.product.productInfoUnavailableType
+import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
+import com.intermarche.moninter.ui.product.productcell.ProductItemViewCompose
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.android.toCategoryFormat
 import com.intermarche.moninter.utils.formatCDNImageUrl
+import kotlinx.coroutines.flow.MutableStateFlow
 
 open class ProductItemViewModel(
     val cellModel: CellProductModel,
@@ -39,17 +46,23 @@ open class ProductItemViewModel(
     val expandedViews: MutableSet<String> = mutableSetOf(),
     val isEditable: Boolean = false,
     val readOnly: Boolean = false,
-    private val isUserConnected: Boolean = false,
+    val isUserConnected: Boolean = false,
     val checkedStateListener: FavouriteProductsViewModel.FavoriteCheckListener? = null,
     val isMatchParent: Boolean = false,
-    override val layout: Int = R.layout.product_list_item,
+    override val layout: Int = if (CellProductRenderChooser.isProductCellRedesignEnabled) {
+        if (isEditable) {
+            R.layout.product_list_item_new
+        } else {
+            R.layout.compose_view_cell_product_binded
+        }
+    } else R.layout.product_list_item_old,
     override val variable: Int = BR.model,
     val mentionProspectusVisibility: Boolean = false,
     val addToCartVisibility: ObservableBoolean = ObservableBoolean(true),
     val priceVisibility: ObservableBoolean = ObservableBoolean(false),
     val showSimilarProducts: Boolean = true,
     val isProductReplace: Boolean = false,
-    val isInQuadriptique: Boolean = false,
+    val isInSlider: Boolean = false,
     val invisibleFrancoScore: Boolean = false
 ) : AutobindedViewModel, BaseObservable() {
 
@@ -59,8 +72,14 @@ open class ProductItemViewModel(
 
     var isAvailable = cellModel.product.productInfoUnavailableType == null
     val productInfoUnavailableType = cellModel.product.productInfoUnavailableType
-    var isProductInCart = ObservableBoolean(cellModel.quantity != 0)
-    var quantityLabel: ObservableString = ObservableString(cellModel.quantityLabel)
+    val quantityInCart: ObservableInt = ObservableInt(cellModel.quantity)
+    val quantityInCartState: MutableStateFlow<Int> = MutableStateFlow(cellModel.quantity)
+
+    var isProductInCart: ObservableBoolean = ObservableBoolean(cellModel.quantity != 0)
+
+    var quantityLabel: ObservableField<String> = ObservableField(cellModel.quantityLabel)
+    var quantityLabelState: MutableStateFlow<String> = MutableStateFlow(cellModel.quantityLabel)
+
     val regularPictoQuality: ObservableField<String?> =
         ObservableField(
             cellModel.product.pictograms.firstOrNull { pictogram ->
@@ -98,14 +117,18 @@ open class ProductItemViewModel(
     val benefit: UiBenefit? = cellModel.benefit
     val hasBenefit: Boolean = cellModel.product.hasBenefit
     var isBenefitDescriptionVisible = ObservableBoolean(
-        !cellModel.benefitDescription.isNullOrBlank() && expandedViews.contains(cellModel.product.idProduit)
+        !cellModel.benefitDescription.isNullOrBlank() && expandedViews.contains(
+            cellModel.product.idProduit
+        )
     )
     val imageUrl: String? = cellModel.product.imageUrl
     val volume: String? = cellModel.product.toVolumeLabel()
     val hasVolume: Boolean? = !cellModel.product.toVolumeLabel().isNullOrEmpty()
     val conditioning: CharSequence = cellModel.product.conditioning ?: ""
     val urlPicto1 =
-        if (cellModel.pictogramsToQuickView.size > 0) cellModel.pictogramsToQuickView[0].imageUrl else ""
+        if (cellModel.pictogramsToQuickView.size > 0) {
+            cellModel.pictogramsToQuickView[0].imageUrl
+        } else ""
     val urlPicto2 =
         if (cellModel.pictogramsToQuickView.size > 1) cellModel.pictogramsToQuickView[1].imageUrl else ""
     val urlPicto3 =
@@ -137,9 +160,21 @@ open class ProductItemViewModel(
         )
 
     init {
+        quantityInCart.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
+            override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
+                quantityInCartState.value = quantityInCart.get()
+            }
+        })
+        quantityLabel.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
+            override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
+                quantityLabelState.value = quantityLabel.get() ?: ""
+            }
+        })
+
         countDownTimerFlashSale = cellModel.product.benefits.firstOrNull()?.let {
             it.getCountDownTimerFlashSale(
-                flashSaleViewModel, onFinished = {
+                flashSaleViewModel,
+                onFinished = {
                     countDownTimerFlashSale?.cancel()
                     flashSaleViewModel.isFlashSale.set(false)
                 },
@@ -155,9 +190,9 @@ open class ProductItemViewModel(
 
     var isAddToListVisible = listener != null
 
-    var isEnabled = ObservableBoolean(false)
+    var isEnabled = MutableLiveData(false)
 
-    var isEditMode = ObservableBoolean(isEditable)
+    var isEditMode = MutableLiveData(isEditable)
 
     fun onAddToShoppingListCLick() {
         if (listener is FavouriteProductsViewModel.ProductRegularListener) {
@@ -173,7 +208,7 @@ open class ProductItemViewModel(
     }
 
     fun onCheckedChanged(checked: Boolean) {
-        isEnabled.set(checked)
+        isEnabled.postValue(checked)
         checkedStateListener?.onCheckStateChanged()
     }
 
@@ -209,8 +244,9 @@ open class ProductItemViewModel(
         }
     }
 
+    @Suppress("UnusedPrivateMember")
     fun onProductClicked(view: View) {
-        listener?.onShowDetails(this, view as ViewGroup)
+        listener?.onShowDetails(this)
     }
 
     override fun onCleared() {
@@ -226,5 +262,14 @@ open class ProductItemViewModel(
         USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY,
         USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY,
         USER_NOT_CONNECTED
+    }
+}
+
+@BindingAdapter("bindCell")
+fun bindCell(view: View, productItemViewModel: ProductItemViewModel) {
+    (view as? ComposeView)?.setContent {
+        MonInterTheme {
+            ProductItemViewCompose(productItemViewModel)
+        }
     }
 }

@@ -21,9 +21,10 @@ import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
+import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
@@ -45,7 +46,7 @@ import timber.log.Timber
 @Suppress("TooManyFunctions")
 abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
     @LayoutRes val layoutId: Int,
-    val isReplace: Boolean = false,
+    val isReplace: Boolean = false
 ) : BaseFragment(), ProductListViewManager.Callbacks {
 
     abstract var viewModelFactory: T
@@ -90,6 +91,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
         return inflater.inflate(layoutId, container, false)
     }
 
+    @Suppress("LongMethod")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         recyclerView = view.findViewById(R.id.product_list_recyclerview)
         viewModel.resetListState.observe(viewLifecycleOwner) {
@@ -123,16 +125,47 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
             this,
             filterEnabled = true,
             headerEnabled = true,
-            tagContext = tagContext,
             tagManager = tagManager,
-            isProductReplace = isReplace,
             isUserConnected = viewModel.userSession.isSignedIn(),
             object : ProductListAdapter.LuckyCartClickListener {
                 override fun onAdClicked(luckyCartAd: LuckyCartAd) {
                     activity?.handleLuckyCartClick(luckyCartAd)
                 }
             }
-        )
+        ) { cellProductActions, cellProductModel ->
+            when (cellProductActions) {
+                CellProductActions.PRODUCT -> {
+                    activity?.goTo(
+                        ProductDetailsActivity.createIntent(
+                            requireContext(),
+                            cellProductModel.product,
+                            null
+                        )
+                    )
+                }
+                CellProductActions.SHOPPING_LIST -> {
+                    (activity as? BaseActivity)?.addToShoppingCartList(
+                        product = cellProductModel.product
+                    )
+                }
+                CellProductActions.ADD_CART -> {
+                    onShoppingCartClick(cellProductModel, null)
+                }
+                CellProductActions.ADD_CART_QUANTITY -> onShoppingCartQuantityClick(
+                    cellProductModel,
+                    null
+                )
+                CellProductActions.ALTERNATIVES -> onRecommendationClick(
+                    cellProductModel.product
+                )
+                CellProductActions.DELETE -> {
+                    // Nothing to Do
+                }
+                CellProductActions.COMMENT -> {
+                    // Nothing to Do
+                }
+            }
+        }
     }
 
     private fun setupBanner() {
@@ -140,7 +173,9 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
             .subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
             .subscribe({ banner ->
                 productListViewManager.setLuckyCartBanner(
-                    banner, luckyCartPosition, luckyCartRepeatAfter
+                    banner,
+                    luckyCartPosition,
+                    luckyCartRepeatAfter
                 )
             }, {
                 Timber.i(it)
@@ -169,7 +204,8 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
             }, {
                 Timber.e(it)
                 CrashlyticsExceptionReporter.reportNotFatalException(
-                    it, "${this::class.java.simpleName}.productList()"
+                    it,
+                    "${this::class.java.simpleName}.productList()"
                 )
             })
 
@@ -220,11 +256,15 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
     }
 
     abstract fun sendAddToCart(product: Product)
-    override fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {
+    fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {
         dialog = activity?.addToShoppingCart(
-            model.product, tagManager = tagManager, action = { quantity ->
+            model.product,
+            tagManager = tagManager,
+            action = { quantity ->
                 viewModel.updateItemQuantity(
-                    model.product, quantity, offerId = model.product.marketPlace?.offerId
+                    model.product,
+                    quantity,
+                    offerId = model.product.marketPlace?.offerId
                 )
             },
             isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
@@ -235,32 +275,30 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
         sendAddToCart(model.product)
     }
 
-    override fun onShoppingCartQuantityClick(model: CellProductModel, auctionId: String?) {
+    fun onShoppingCartQuantityClick(model: CellProductModel, auctionId: String?) {
         delegate?.showQuantityPicker(model.product, model.offerId, auctionId = auctionId)
         tagManager.sendUsedQuantityPicker()
         sendAddToCart(model.product)
-    }
-
-    override fun onQuickViewOpened(product: Product) {
-        // Nothing to show
     }
 
     override fun onFlashSaleFinished(productId: String) {
         viewModel.removeFlashSaleFromShoppingCart(productId)
     }
 
-    override fun onRecommendationClick(product: Product) {
+    fun onRecommendationClick(product: Product) {
         activity?.let {
             goTo(
                 RecommendationActivity.createIntent(
-                    it, product, screenName = recommendationScreenTag
+                    it,
+                    product,
+                    screenName = recommendationScreenTag
                 )
             )
         }
     }
 
-    override fun onAddToFavouriteListClick(product: Product) {
-        (activity as? BaseActivity)?.addToShoppingCartList(product = product)
+    fun onAddToFavouriteListClick(product: Product) {
+        addToShoppingCartList(product = product)
     }
 
     override fun onNextPageRequested() {
@@ -275,22 +313,11 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
         viewModel.removeFilter(filter)
     }
 
-    override fun onShowDetails(
-        productItemViewModel: ProductItemViewModel,
-        productCellLayout: ViewGroup
-    ) {
-        delegate?.onShowDetails(productItemViewModel, productCellLayout)
-    }
-
     /* ***************** */
     /*      Delegate     */
     /* ***************** */
 
     interface Delegate {
         fun showQuantityPicker(product: Product, offerId: String?, auctionId: String?)
-        fun onShowDetails(
-            productItemViewModel: ProductItemViewModel,
-            view: ViewGroup
-        )
     }
 }

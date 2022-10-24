@@ -1,13 +1,13 @@
 package com.intermarche.moninter.ui.favourite
 
 import android.content.Context
-import android.view.ViewGroup
 import androidx.databinding.BaseObservable
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.viewModelScope
 import androidx.recyclerview.widget.DividerItemDecoration
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
@@ -73,6 +73,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 
 @Suppress("TooManyFunctions", "LongParameterList", "LargeClass")
@@ -125,8 +126,7 @@ class FavouriteProductsViewModel(
 
     interface BaseProductsListListener {
         fun onShowDetails(
-            productItemViewModel: ProductItemViewModel,
-            productCellLayout: ViewGroup
+            productItemViewModel: ProductItemViewModel
         )
     }
 
@@ -184,6 +184,8 @@ class FavouriteProductsViewModel(
     val allShoppingListProducts = ArrayList<Product>()
     val availableShoppingListProducts = ObservableArrayList<Product>()
     var listDetailsListener: ListDetailsListener? = null
+
+    var universes: List<ProductCategory> = emptyList()
     fun onAddAllItemsClick() {
         listDetailsListener?.onAddAllItems()
     }
@@ -193,7 +195,7 @@ class FavouriteProductsViewModel(
             visibilityPullToRefresh.set(false)
             productsViewModel.forEach {
                 if (it is ProductItemViewModel) {
-                    it.isEditMode.set(true)
+                    it.isEditMode.postValue(true)
                 }
             }
         }
@@ -201,8 +203,8 @@ class FavouriteProductsViewModel(
         override fun onCancelEditClicked() {
             productsViewModel.forEach {
                 if (it is ProductItemViewModel) {
-                    it.isEditMode.set(false)
-                    it.isEnabled.set(false)
+                    it.isEditMode.postValue(false)
+                    it.isEnabled.postValue(false)
                 }
             }
             visibilityPullToRefresh.set(true)
@@ -210,9 +212,10 @@ class FavouriteProductsViewModel(
 
         override fun onRemoveClicked() {
             val products = mutableListOf<Product>()
-            productsViewModel.filter { it is ProductItemViewModel && it.isEnabled.get() }.map {
-                products.add((it as ProductItemViewModel).cellModel.product)
-            }
+            productsViewModel.filter { it is ProductItemViewModel && it.isEnabled.value ?: false }
+                .map {
+                    products.add((it as ProductItemViewModel).cellModel.product)
+                }
 
             if (isFavouriteListDetails) {
                 deleteProductsFromShoppingList(products)
@@ -224,10 +227,9 @@ class FavouriteProductsViewModel(
 
     private val checkedStateListener = object : FavoriteCheckListener {
         override fun onCheckStateChanged() {
-
             checkedStateObserver.set(
                 productsViewModel.filterIsInstance<ProductItemViewModel>().any {
-                    it.isEnabled.get()
+                    it.isEnabled.value ?: false
                 }
             )
         }
@@ -303,7 +305,8 @@ class FavouriteProductsViewModel(
             .subscribe({
                 it.forEach { shoppingCartItem ->
                     val itemViewModel = productsViewModel.firstOrNull {
-                        it is ProductItemViewModel && shoppingCartItem.product.idProduit == it.cellModel.product.idProduit
+                        it is ProductItemViewModel &&
+                            shoppingCartItem.product.idProduit == it.cellModel.product.idProduit
                     }
                     if (itemViewModel is ProductItemViewModel) {
                         updateCellItemQuantity(
@@ -316,10 +319,14 @@ class FavouriteProductsViewModel(
                     it is ProductItemViewModel
                 }.forEach { usualProductViewModel ->
                     val containsInShoppingCart = shoppingCart.any {
-                        (usualProductViewModel is ProductItemViewModel) && (it.product.idProduit == usualProductViewModel.cellModel.product.idProduit)
+                        (usualProductViewModel is ProductItemViewModel) &&
+                            (it.product.idProduit == usualProductViewModel.cellModel.product.idProduit)
                     }
                     if (!containsInShoppingCart) {
-                        (usualProductViewModel as ProductItemViewModel).isProductInCart.set(false)
+                        (usualProductViewModel as ProductItemViewModel).quantityInCart.set(0)
+                        usualProductViewModel.isProductInCart.set(
+                            false
+                        )
                     }
                 }
             }, {
@@ -438,6 +445,7 @@ class FavouriteProductsViewModel(
                             productCategoryRepository.observeUniverses()
                         )
                             .map { (products, universes) ->
+                                this.universes = universes
                                 products to universes
                             }
                     storeStatus is StorePresent -> Observable.error(NotECommerceStoreException)
@@ -533,19 +541,25 @@ class FavouriteProductsViewModel(
                 .subscribe({
                     onRefresh()
                 }, {
-
                     listener?.onDeleteProductsError()
                 })
         }
     }
 
     private fun updateCellItemQuantity(product: Product, newQuantity: Int) {
-        val itemProductViewModel = productsViewModel.firstOrNull {
-            (it is ProductItemViewModel) && (it.cellModel.product.idProduit == product.idProduit)
-        }
-        if (itemProductViewModel is ProductItemViewModel) {
-            itemProductViewModel.isProductInCart.set(newQuantity > 0)
-            itemProductViewModel.quantityLabel.set(quantityLabel(product, newQuantity, locale))
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                val itemProductViewModel = productsViewModel.firstOrNull {
+                    (it is ProductItemViewModel) && (it.cellModel.product.idProduit == product.idProduit)
+                }
+                if (itemProductViewModel is ProductItemViewModel) {
+                    itemProductViewModel.quantityInCart.set(newQuantity)
+                    itemProductViewModel.isProductInCart.set(newQuantity > 0)
+                    itemProductViewModel.quantityLabel.set(
+                        quantityLabel(product, newQuantity, locale)
+                    )
+                }
+            }
         }
     }
 
@@ -553,7 +567,6 @@ class FavouriteProductsViewModel(
         productCellModels: List<CellProductModel>,
         universes: List<ProductCategory>
     ): MutableList<AutobindedViewModel> {
-
         productCellModels.partition { cell -> universes.any { it.id == cell.product.universeId } }
             .run {
                 val productsGrouped = first.groupBy { it.product.universeId }
@@ -580,8 +593,12 @@ class FavouriteProductsViewModel(
                                             universe.name,
                                             it.size
                                         ),
-                                        true, universe, onSeeUniverseClick = { productCategory ->
-                                            listDetailsListener?.onGoToUniverseClick(productCategory)
+                                        true,
+                                        universe,
+                                        onSeeUniverseClick = { productCategory ->
+                                            listDetailsListener?.onGoToUniverseClick(
+                                                productCategory
+                                            )
                                         }
                                     )
                                 )

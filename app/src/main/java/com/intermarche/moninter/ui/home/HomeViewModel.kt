@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.home
 
 import android.content.Context
 import android.net.Uri
-import android.view.ViewGroup
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.DefaultLifecycleObserver
@@ -980,8 +979,7 @@ class HomeViewModel(
     }
 
     override fun onShowDetails(
-        productItemViewModel: ProductItemViewModel,
-        productCellLayout: ViewGroup
+        productItemViewModel: ProductItemViewModel
     ) {
         onShowProductDetails.value = productItemViewModel.cellModel.product
     }

@@ -65,7 +65,7 @@ fun CellProductSlider(
     state: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
     listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf(),
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     Card(
         elevation = 4.dp,
@@ -84,15 +84,19 @@ internal fun CellProduct(
     modifier: Modifier = Modifier,
     state: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
-    listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf(),
+    listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf()
 ) {
     if (CellProductRenderChooser.isProductCellRedesignEnabled) {
         if (state.renderingMode == CART) {
-            throw UnsupportedOperationException("CellProductDecorated is not designed for Cart Items.")
+            throw UnsupportedOperationException(
+                "CellProductDecorated is not designed for Cart Items."
+            )
         }
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = modifier.fillMaxWidth().background(ItmColors.white).height(Min)
+            modifier = modifier.fillMaxWidth().background(
+                ItmColors.blueGrey
+            ).height(Min)
                 .clickable { listener.invoke(PRODUCT, state) }.run {
                     if (state.scoreColor != null && state.renderingMode !in listOf(CART, SLIDER)) {
                         this.leftRectBorder(4.dp, SolidColor(state.scoreColor))
@@ -218,7 +222,7 @@ fun ProductImage(
     imageUrl: String?,
     modifier: Modifier = Modifier,
     volumeLabel: String? = null,
-    size: Dp = 100.dp,
+    size: Dp = 100.dp
 ) {
     Box(contentAlignment = Alignment.Center, modifier = modifier) {
         LoadImage(
@@ -250,7 +254,7 @@ fun ProductImage(
 @Composable
 internal fun ProductInnitScoreBadge(
     scoreInnit: ProductScoreInnit,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     Box(
         modifier = modifier
@@ -310,7 +314,7 @@ internal fun ProductInnitScoreBadge(
 fun DescriptionRow(
     state: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
-    listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf(),
+    listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf()
 ) {
     state.apply {
         Row {
@@ -348,7 +352,7 @@ fun Description(
     label: String,
     conditioning: String?,
     modifier: Modifier = Modifier,
-    isAvailable: Boolean = true,
+    isAvailable: Boolean = true
 ) {
     Column(modifier = modifier) {
         // Brand and Label
@@ -375,7 +379,7 @@ private fun BrandAndLabel(
     brand: String?,
     label: String,
     modifier: Modifier = Modifier,
-    isAvailable: Boolean = true,
+    isAvailable: Boolean = true
 ) {
     val colorText = if (isAvailable) grey900 else grey400
     Column(modifier = modifier.fillMaxWidth()) {
@@ -411,7 +415,7 @@ fun Actions(
     state: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
     listActionsOverflow: List<Pair<String, () -> Unit>>,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     state.apply {
         when {
@@ -443,7 +447,7 @@ fun Actions(
 @Composable
 fun MarketPlaceSeller(
     seller: String,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     Text(
         text = buildAnnotatedString {
@@ -467,7 +471,7 @@ fun MarketPlaceSeller(
 @Composable
 fun MarketPlaceDelivery(
     text: String,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     Text(
         text = text,

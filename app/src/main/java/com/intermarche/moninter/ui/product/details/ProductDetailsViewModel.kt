@@ -6,8 +6,6 @@ import android.os.Handler
 import android.os.Looper
 import android.text.Spannable
 import android.text.Spanned
-import android.transition.Transition.TransitionListener
-import android.view.ViewGroup
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
@@ -184,8 +182,7 @@ open class ProductDetailsViewModel(
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext),
-    DefaultLifecycleObserver,
-    TransitionListener {
+    DefaultLifecycleObserver {
 
     val productUnavailable = (
         (
@@ -255,30 +252,6 @@ open class ProductDetailsViewModel(
     val importantPictoViewModel: ImportantPictoViewModel? =
         product.chooseImportantPictoAsViewModel()
 
-    private val _onTransitionEnd: MutableLiveData<Unit> = MutableLiveData()
-    val onTransitionEnd = _onTransitionEnd
-
-    override fun onTransitionEnd(transition: android.transition.Transition?) {
-        initViewModel()
-        _onTransitionEnd.value = Unit
-    }
-
-    override fun onTransitionResume(transition: android.transition.Transition?) {
-        // Nothing to do
-    }
-
-    override fun onTransitionPause(transition: android.transition.Transition?) {
-        // Nothing to do
-    }
-
-    override fun onTransitionCancel(transition: android.transition.Transition?) {
-        // Nothing to do
-    }
-
-    override fun onTransitionStart(transition: android.transition.Transition?) {
-        // Nothing to do
-    }
-
     private fun manageLotProductsDisplay(productDetails: ProductDetails) {
         val lotProductsList =
             if (productDetails.product.productsLotList.isNullOrEmpty()) {
@@ -302,8 +275,7 @@ open class ProductDetailsViewModel(
                 listener = object :
                     FavouriteProductsViewModel.BaseProductsListListener {
                     override fun onShowDetails(
-                        productItemViewModel: ProductItemViewModel,
-                        productCellLayout: ViewGroup
+                        productItemViewModel: ProductItemViewModel
                     ) {
                         onLotProductCompositionClick.value = product
                     }
@@ -812,8 +784,7 @@ open class ProductDetailsViewModel(
                             }
 
                             override fun onShowDetails(
-                                productItemViewModel: ProductItemViewModel,
-                                productCellLayout: ViewGroup
+                                productItemViewModel: ProductItemViewModel
                             ) {
                                 sendAlternativeProductInteraction()
                                 onShowDetails.value = productItemViewModel.cellModel.product

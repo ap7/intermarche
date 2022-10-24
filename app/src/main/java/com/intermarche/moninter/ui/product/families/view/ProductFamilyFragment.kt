@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.product.families.view
 
 import android.os.Bundle
-import android.view.ViewGroup
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
@@ -18,6 +17,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
+import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFactory
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
@@ -35,6 +35,7 @@ import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.utils.clickhandler.handleShopRedirection
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.getXanderUserAgent
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -105,9 +106,9 @@ class ProductFamilyFragment :
             thirdCategoryId = family.id.toString(),
             filterId = selectedFilters.firstOrNull()?.id,
             userAgent = userAgent,
-            placementID = if (BuildConfig.DEBUG)
+            placementID = if (BuildConfig.DEBUG) {
                 BannerConfig.FAMILY_PLACEMENT_ID_DEBUG
-            else BannerConfig.FAMILY_PLACEMENT_ID_RELEASE
+            } else BannerConfig.FAMILY_PLACEMENT_ID_RELEASE
         )
     }
 
@@ -118,9 +119,9 @@ class ProductFamilyFragment :
             val diptyqueRequest = buildRetailMediaRequest(selectedFilters)
             val displayRequest =
                 diptyqueRequest.copy(
-                    placementID = if (BuildConfig.DEBUG)
+                    placementID = if (BuildConfig.DEBUG) {
                         BannerConfig.DISPLAY_PLACEMENT_ID_DEBUG
-                    else BannerConfig.DISPLAY_PLACEMENT_ID_RELEASE
+                    } else BannerConfig.DISPLAY_PLACEMENT_ID_RELEASE
                 )
             compositeDisposable += safeActivityViewModel.fetchRetailMedia(
                 if (FeatureFlippingConfig.isDisplayHelenaEnabled()) listOf(
@@ -168,12 +169,14 @@ class ProductFamilyFragment :
             }
 
             override fun onShowDetails(
-                productItemViewModel: ProductItemViewModel,
-                productCellLayout: ViewGroup
+                productItemViewModel: ProductItemViewModel
             ) {
-                this@ProductFamilyFragment.onShowDetails(
-                    productItemViewModel,
-                    productCellLayout
+                activity?.goTo(
+                    ProductDetailsActivity.createIntent(
+                        requireContext(),
+                        productItemViewModel.cellModel.product,
+                        null
+                    )
                 )
             }
         }

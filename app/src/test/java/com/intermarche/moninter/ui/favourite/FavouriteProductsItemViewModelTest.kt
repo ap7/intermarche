@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.favourite
 
 import android.content.SharedPreferences
 import android.os.Build
-import android.view.ViewGroup
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.Product
@@ -277,7 +276,7 @@ class FavouriteProductsItemViewModelTest {
         )
 
         // when
-        viewModel.onProductClicked(mock<ViewGroup>())
+        viewModel.onProductClicked(mock())
 
         // then
         assertThat(viewModel.urlPicto1).isEqualTo(qualityPictogram.imageUrl)

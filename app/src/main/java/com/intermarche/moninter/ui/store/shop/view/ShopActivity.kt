@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.store.shop.view
 import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
-import android.view.ViewGroup
 import androidx.activity.viewModels
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
@@ -15,7 +14,6 @@ import com.intermarche.moninter.databinding.ProductShopActivityBinding
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.shop.Shop
-import com.intermarche.moninter.domain.store.shop.isPromotionsById
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -27,15 +25,11 @@ import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFra
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.openCustomTab
-import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROMOTION
-import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SHOP
-import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.ui.prospectus.view.FlutterProspectusActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersComponent
 import com.intermarche.moninter.ui.shared.views.product.filter.showFilterFragment
 import com.intermarche.moninter.ui.store.data.StoreType
@@ -43,7 +37,6 @@ import com.intermarche.moninter.ui.store.shop.ShopViewModel
 import com.intermarche.moninter.ui.store.shop.ShopViewModelFactory
 import com.intermarche.moninter.ui.store.shop.defaultList.ShopProductDefaultListFragment
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
-import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hide
@@ -349,29 +342,6 @@ class ShopActivity :
     /* ****************************************
      * Details
      * ****************************************/
-    override fun onShowDetails(
-        productItemViewModel: ProductItemViewModel,
-        view: ViewGroup
-    ) {
-        tagManager.sendProductClickECom(
-            product = productItemViewModel.cellModel.product,
-            quantity = productItemViewModel.cellModel.quantity
-        )
-        val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view)
-        this.window.applyDefaultTransitions()
-        val openFrom = if (isPromotionsById(shopId)) FROM_PROMOTION else FROM_SHOP
-        startActivity(
-            ProductDetailsActivity.createIntent(
-                this,
-                productItemViewModel.cellModel.product,
-                openFrom,
-                quantityTextInitial = if (productItemViewModel.isProductInCart.get()) {
-                    productItemViewModel.quantityLabel.get()
-                } else ""
-            ),
-            activityOptions.toBundle()
-        )
-    }
 
     override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
         displayConfirmationSnackBar(this, shoppingListItem)

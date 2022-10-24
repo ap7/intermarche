@@ -17,7 +17,7 @@
         android:layout_height="match_parent">
 
         <include
-            layout="@layout/product_list_item"
+            layout="@layout/product_list_item_old"
             app:model="@{model}" />
 
     </FrameLayout>

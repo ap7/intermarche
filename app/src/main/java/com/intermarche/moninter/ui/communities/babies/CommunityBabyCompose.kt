@@ -28,6 +28,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.communities.CommunitiesConditionsText
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCheckBox
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
@@ -159,6 +160,14 @@ fun CommunityBabyScreen(
                 )
             }
         }
+        CommunitiesConditionsText(
+            uiState.conditionsExtended,
+            R.string.community_baby_conditions_explanation, {
+                listenerAction.invoke(CommunityBabyAction.ExtendConditionsText)
+            }, {
+            listenerAction.invoke(CommunityBabyAction.ClickConditionsLink)
+        }
+        )
         TextContentSR(
             stringResource(R.string.community_family_attachment_valid_cta_conditions),
             modifier = Modifier.padding(16.dp)
@@ -184,4 +193,12 @@ fun PreviewBaby() {
     ) {
         // Later
     }
+}
+
+@Preview
+@Composable
+fun PreviewBabyExtended() {
+    CommunityBabyScreen(
+        CommunityBabyDetailsUiState(conditionsExtended = true)
+    ) { }
 }

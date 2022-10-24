@@ -23,6 +23,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.community.CommunityStatus
@@ -32,6 +34,9 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
+
+const val COMMUNITY_CONDITIONS_MIN_LINES = 2
+const val COMMUNITY_CONDITIONS_MAX_LINES = 99
 
 @Composable
 fun CommunitiesScreen(
@@ -67,8 +72,6 @@ fun Communities(
             CommunityCard(baby, listenerCommunitiesAction)
             Spacer(modifier = Modifier.height(32.dp))
             CommunityCard(family, listenerCommunitiesAction)
-            Spacer(modifier = Modifier.height(8.dp))
-            TextContentSR(labelRes = R.string.communities_consentment)
             Spacer(modifier = Modifier.height(24.dp))
             Box(
                 modifier = Modifier
@@ -201,5 +204,51 @@ fun CommunityCardEdit(uiState: CommunitiesUIState, listener: (action: Communitie
                     }
             )
         }
+    }
+}
+
+@Composable
+fun CommunitiesConditionsText(
+    extended: Boolean,
+    wording: Int,
+    listenerExpand: () -> Unit,
+    listenerClick: () -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(end = 16.dp)
+            .clickable {
+                listenerExpand.invoke()
+            }
+    ) {
+        val maxLines = if (extended) COMMUNITY_CONDITIONS_MAX_LINES
+        else COMMUNITY_CONDITIONS_MIN_LINES
+        Column {
+            TextContentSR(
+                stringResource(wording),
+                maxLines = maxLines,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier
+                    .padding(start = 16.dp, end = 32.dp)
+            )
+            if (extended) {
+                TextContentSB(
+                    stringResource(R.string.community_family_conditions_explanation_click),
+                    modifier = Modifier
+                        .padding(start = 16.dp, end = 32.dp)
+                        .clickable {
+                            listenerClick.invoke()
+                        }
+                )
+            }
+        }
+        val arrow =
+            if (extended) R.drawable.ic_arrow_up else R.drawable.ic_arrow_down
+        Image(
+            painter = painterResource(arrow),
+            contentDescription = null,
+            modifier = Modifier.align(Alignment.CenterEnd)
+        )
     }
 }

@@ -29,6 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.communities.CommunitiesConditionsText
 import com.intermarche.moninter.ui.communities.CommunityAttachmentState
 import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
@@ -229,6 +230,14 @@ fun CommunityFamilyAttachementScreen(
                 )
             }
         }
+        CommunitiesConditionsText(
+            uiState.conditionsExtended,
+            R.string.community_family_conditions_explanation, {
+                listenerAction.invoke(CommunityFamilyAttachmentAction.ExtendConditionsText)
+            }, {
+            listenerAction.invoke(CommunityFamilyAttachmentAction.ExtendConditionsText)
+        }
+        )
         TextContentSR(
             stringResource(R.string.community_family_attachment_valid_cta_conditions),
             modifier = Modifier.padding(16.dp)

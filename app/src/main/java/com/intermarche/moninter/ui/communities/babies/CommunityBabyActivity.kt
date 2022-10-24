@@ -116,6 +116,8 @@ class CommunityBabyActivity : CommunityBaseActivity() {
             CommunityBabyAction.SeeCGU -> {
                 goTo(LoyaltyTosActivity.createIntent(this, true))
             }
+            CommunityBabyAction.ExtendConditionsText -> viewModel.updateBabyConditionsVisibility()
+            CommunityBabyAction.ClickConditionsLink -> goToCookies()
         }
     }
 
@@ -133,6 +135,8 @@ class CommunityBabyActivity : CommunityBaseActivity() {
 sealed class CommunityBabyAction {
     object UpdatePregnancy : CommunityBabyAction()
     class UpdateBabyName(val value: String) : CommunityBabyAction()
+    object ExtendConditionsText : CommunityBabyAction()
+    object ClickConditionsLink : CommunityBabyAction()
     object DisplayDate : CommunityBabyAction()
     object ValidBaby : CommunityBabyAction()
     object SeeCGU : CommunityBabyAction()

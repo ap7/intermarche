@@ -746,7 +746,6 @@
     <!-- Communities -->
     <string name="communities_title">Les communautés</string>
     <string name="communities_explanation">Une communauté vous intéresse ? Découvrez les avantages des communautés et les conditions d’inscription.</string>
-    <string name="communities_consentment">En cliquant sur « M’inscrire », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
     <string name="communities_consentment_link">Voir les Conditions Générales d\'Utilisation</string>
 
     <string name="communities_cta">M’inscrire</string>
@@ -815,7 +814,7 @@
     <string name="communities_budget_attachment_info2">•\t\t\tJustificatif d\'identité (carte d\'identité, passeport ou permis de conduire)</string>
     <string name="communities_budget_attachment_ratio_help">Comment obtenir le quotient familial ?</string>
     <string name="communities_budget_attachment_pick_file">Choisir un fichier</string>
-    <string name="communities_budget_attachment_subscribe">M\'inscrire</string>
+    <string name="communities_budget_attachment_subscribe">Valider</string>
     <string name="communities_budget_attachment_quantity">1 fichier minimum</string>
 
     <string name="communities_family_title">Intermarché\nfamilles nombreuses</string>
@@ -860,12 +859,13 @@
     <string name="community_family_attachment_upload_error_size">Votre fichier dépasse la limite autorisée de 10 Mo.</string>
     <string name="community_family_attachment_upload_error_already_added">Un fichier avec le même nom existe déjà</string>
     <string name="community_family_attachment_upload_error_generic">Une erreur est survenue, veuillez réessayer</string>
-    <string name="community_family_attachment_valid_cta">M’inscrire</string>
-    <string name="community_family_attachment_update_cta">Enregistrer</string>
-    <string name="community_family_attachment_valid_cta_conditions">En cliquant sur « M’inscrire », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
+    <string name="community_family_attachment_valid_cta">Valider</string>
+    <string name="community_family_attachment_update_cta">Valider</string>
+    <string name="community_family_attachment_valid_cta_conditions">En cliquant sur « Valider », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
     <string name="community_family_attachment_valid_cta_conditions_link">Voir les Conditions Générales d\'Utilisation</string>
     <string name="community_family_attachment_size_suffix">.ko</string>
-
+    <string name="community_family_conditions_explanation">Tous les champs sont obligatoires. A défaut, votre demande d’inscription ne sera pas prise en compte. Le responsable de traitement est ITM ALIMENTAIRE INTERNATIONAL, dont le siège social est situé 24 rue Auguste Chabrières 75015 PARIS.\n\nVos données à caractère personnel sont traitées dans le cadre de votre adhésion aux communautés et aux avantages du programme de fidélité sélectionnés par vos soins, des échanges d’informations entre nous, et la gestion de vos demandes d’exercice de droits.\n\nVous et vos enfants renseignés, disposez d’un droit d’accès, de rectification, d’effacement de vos données à caractère personnel, d’un droit à la limitation du traitement, d’un droit d’opposition, d’un droit à la portabilité de vos données et du droit de définir des directives relatives à la conservation, à l\'effacement et à la communication de vos données à caractère personnel après votre décès. Il est précisé que si l’un de vos enfants exerce l’un de ses droits ayant pour conséquence le retrait de ses données, nous pouvons être amené à ne plus vous accorder les avantages liés aux communautés si les conditions d’éligibilité ne sont plus réunies.\n\nPour en savoir plus sur les traitements de vos données et sur la gestion de vos droits :</string>
+    <string name="community_family_conditions_explanation_click">Cliquez ici</string>
     <string name="community_baby_activity_title">Intermarché bébés</string>
     <string name="community_baby_title">Inscription à la communauté bébé</string>
     <string name="community_baby_mandatory">Tous les champs sont obligatoires.</string>
@@ -875,8 +875,9 @@
     <string name="community_baby_baby_hint">Prénom de l’enfant</string>
     <string name="community_baby_birth_date">Date de naissance</string>
     <string name="community_baby_pregnancy_date">Date du terme</string>
-    <string name="community_baby_cgu">En cliquant sur « M’inscrire », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
+    <string name="community_baby_cgu">En cliquant sur « Valider », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
     <string name="community_baby_cgu_cta">Voir les Conditions Générales d\'Utilisation</string>
+    <string name="community_baby_conditions_explanation">Tous les champs sont obligatoires. A défaut, votre demande d’inscription ne sera pas prise en compte. Le responsable de traitement est ITM ALIMENTAIRE INTERNATIONAL, dont le siège social est situé 24 rue Auguste Chabrières 75015 PARIS.\n\nVos données à caractère personnel sont traitées dans le cadre de l’adhésion aux communautés et des avantages du programme de fidélité sélectionnés par vos soins, des échanges d’informations entre nous, et la gestion de vos demandes d’exercice de droits.\n\nVous disposez d’un droit d’accès, de rectification, d’effacement de vos données à caractère personnel, d’un droit à la limitation du traitement, d’un droit d’opposition, d’un droit à la portabilité de vos données et du droit de définir des directives relatives à la conservation, à l\'effacement et à la communication de vos données à caractère personnel après votre décès. Pour en savoir plus sur les traitements de vos données et sur la gestion de vos droits :</string>
 
 
     <!-- Orders -->

@@ -38,8 +38,8 @@ class CommunityFamilyAttachmentActivity : CommunityBaseActivity() {
     private val viewModel by viewModels<CommunityFamilyAttachmentViewModel> { viewModelFactory }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
+        super.onCreate(savedInstanceState)
         findViewById<ComposeView>(R.id.generic_compose_view).setContent {
             MonInterTheme {
                 CommunityFamilyAttachmentActivity(viewModel, listenerAction)
@@ -90,6 +90,8 @@ class CommunityFamilyAttachmentActivity : CommunityBaseActivity() {
             CommunityFamilyAttachmentAction.SeeCGU -> {
                 goTo(LoyaltyTosActivity.createIntent(this, true))
             }
+            CommunityFamilyAttachmentAction.ExtendConditionsText -> viewModel.updateTextConditionsVisibility()
+            CommunityFamilyAttachmentAction.SeeConditionsLink -> goToCookies()
         }
     }
 
@@ -103,4 +105,6 @@ sealed class CommunityFamilyAttachmentAction {
     object SeeCGU : CommunityFamilyAttachmentAction()
     class DeleteAttachment(val pos: Int) : CommunityFamilyAttachmentAction()
     class SeeAttachment(val pos: Int) : CommunityFamilyAttachmentAction()
+    object ExtendConditionsText : CommunityFamilyAttachmentAction()
+    object SeeConditionsLink : CommunityFamilyAttachmentAction()
 }

@@ -35,6 +35,7 @@ class CommunityBabyViewModelFactory(
     }
 }
 
+@Suppress("TooManyFunctions")
 class CommunityBabyViewModel(
     private val now: Now,
     private val useCase: CommunityFamilyUseCase,
@@ -91,6 +92,10 @@ class CommunityBabyViewModel(
                 nameError = value.isBlank() && !it.ongoingPregnancy
             )
         }
+    }
+
+    fun updateBabyConditionsVisibility() {
+        _editingBaby.update { it.copy(conditionsExtended = !it.conditionsExtended) }
     }
 
     fun updateBirthDate(year: Int, monthOfYear: Int, dayOfMonth: Int) {
@@ -199,5 +204,6 @@ data class CommunityBabyDetailsUiState(
     val nameError: Boolean = false,
     val babyBirthDate: String = "",
     val dateErrorMessage: Int? = null,
-    val update: Boolean = false
+    val update: Boolean = false,
+    val conditionsExtended: Boolean = false
 )

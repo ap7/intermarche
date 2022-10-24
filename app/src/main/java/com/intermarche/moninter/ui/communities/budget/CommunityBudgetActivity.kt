@@ -84,6 +84,8 @@ class CommunityBudgetActivity : CommunityBaseActivity() {
             CommunityBudgetAction.HelpRatio -> {}
             is CommunityBudgetAction.SeeFile -> openFileFromUri(viewModel.getAttachment(it.pos))
             CommunityBudgetAction.UploadFile -> addAttachment()
+            CommunityBudgetAction.ExtendConditionsText -> viewModel.updateTextConditionsVisibility()
+            CommunityBudgetAction.ClickConditionsLink -> goToCookies()
         }
     }
 
@@ -96,6 +98,8 @@ sealed class CommunityBudgetAction {
     object UpdateConditionCheckbox : CommunityBudgetAction()
     object ValidConditions : CommunityBudgetAction()
     object HelpRatio : CommunityBudgetAction()
+    object ExtendConditionsText : CommunityBudgetAction()
+    object ClickConditionsLink : CommunityBudgetAction()
     object UploadFile : CommunityBudgetAction()
     class SeeFile(val pos: Int) : CommunityBudgetAction()
     class DeleteFile(val pos: Int) : CommunityBudgetAction()

@@ -96,10 +96,17 @@ open class CommunityBaseViewModel(
             }
         }
     }
+
+    fun updateTextConditionsVisibility() {
+        protectedAttachmentFiles.update {
+            it.copy(conditionsExtended = !it.conditionsExtended)
+        }
+    }
 }
 
 data class CommunityAttachmentState(
     val attachmentsInfos: List<Pair<String, Int>> = emptyList(),
     val errorWording: Int? = null,
-    val validateEnabled: Boolean = false
+    val validateEnabled: Boolean = false,
+    val conditionsExtended: Boolean = false
 )

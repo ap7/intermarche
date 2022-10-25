@@ -67,7 +67,6 @@
                 android:id="@+id/product_cell"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/colorAccent"
                 android:paddingBottom="@dimen/value_8dp"
                 tools:ignore="RtlSymmetry">
 
@@ -249,7 +248,7 @@
                     android:paddingBottom="@dimen/value_16dp"
                     android:src="@drawable/ic_add_to_list"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="@+id/search_result_cell_description" />
+                    app:layout_constraintTop_toTopOf="@+id/search_result_cell_brand" />
 
                 <LinearLayout
                     android:id="@+id/pictos_container"

@@ -43,7 +43,6 @@ open class ProductItemViewModel(
     val listener: FavouriteProductsViewModel.BaseProductsListListener?,
     val readOnly: Boolean = false,
     val isUserConnected: Boolean = false,
-    val isMatchParent: Boolean = false,
     override val layout: Int = if (CellProductRenderChooser.isProductCellRedesignEnabled) {
         R.layout.compose_view_cell_product_binded
     } else R.layout.product_list_item_old,

@@ -29,7 +29,7 @@ data class CellProductModel(
     val productOrigin: String,
     val marketPlaceSeller: String?,
     val offerId: String? = null,
-    val marketPlaceDelivery: String?,
+    val marketPlaceDelivery: String?
 ) : ItemListModels {
 
     override fun equals(other: Any?): Boolean {

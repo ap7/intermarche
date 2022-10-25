@@ -15,17 +15,23 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.DiptyqueLayoutBinding
 import com.intermarche.moninter.databinding.DiptyqueV2LayoutBinding
+import com.intermarche.moninter.databinding.ProductListItemOldBinding
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.FlashSale
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.LuckyCartBannerCompose
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
+import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV1ViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV2ViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.DisplayRetailMediaCompose
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DIPTYQUE_BANNER_POSITION
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DIPTYQUE_BANNER_SEARCH_POSITION
@@ -49,7 +55,8 @@ class ProductListAdapter(
     private val tagManager: TagManager,
     private val luckyCartClickListener: LuckyCartClickListener,
     private val isSearch: Boolean = false,
-    private val onErrorAction: (Int) -> Unit
+    private val onErrorAction: (Int) -> Unit,
+    private val resource: AndroidResources = AndroidResources(context)
 ) : RecyclerView.Adapter<ViewHolder>() {
 
     enum class ViewType {
@@ -140,8 +147,45 @@ class ProductListAdapter(
                 }
             }
             is GenericAutobindedViewHolder -> {
-                (getItem(position) as? AutobindedViewModel)?.let {
-                    holder.data = it
+                val item = getItem(position)
+                if (item is CellProductModel) {
+                    holder.data = ProductItemViewModel(
+                        cellModel = item,
+                        resources = resource,
+                        isUserConnected = isUserConnected,
+                        listener = object :
+                            FavouriteProductsViewModel.ProductRegularListener {
+                            override fun onShoppingCartClick(
+                                model: CellProductModel,
+                                auctionId: String?
+                            ) {
+                                listener.invoke(CellProductActions.ADD_CART, model)
+                            }
+
+                            override fun onShoppingCartQuantityClick(
+                                model: CellProductModel,
+                                auctionId: String?
+                            ) {
+                                listener.invoke(CellProductActions.ADD_CART_QUANTITY, model)
+                            }
+
+                            override fun onAddToFavouriteListClick(product: Product) {
+                                listener.invoke(CellProductActions.SHOPPING_LIST, item)
+                            }
+
+                            override fun onRecommendationClick(product: Product) {
+                                listener.invoke(CellProductActions.ALTERNATIVES, item)
+                            }
+
+                            override fun onShowDetails(productItemViewModel: ProductItemViewModel) {
+                                listener.invoke(CellProductActions.PRODUCT, item)
+                            }
+                        }
+                    )
+                } else {
+                    (getItem(position) as? AutobindedViewModel)?.let {
+                        holder.data = it
+                    }
                 }
             }
             is DisplayViewHolder -> {
@@ -164,7 +208,7 @@ class ProductListAdapter(
         return displayedModels.size
     }
 
-    @Suppress("LongMethod")
+    @Suppress("LongMethod", "ComplexMethod")
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val inflater = LayoutInflater.from(context)
         return when (viewType) {
@@ -181,14 +225,24 @@ class ProductListAdapter(
                 } ?: createErrorHolder(inflater = inflater, parent = parent)
             }
             ViewType.PRODUCT.ordinal -> {
-                ComposeCellProductViewHolder(
-                    inflater.inflate(
-                        R.layout.compose_view_container,
-                        parent,
-                        false
-                    ),
-                    listener
-                )
+                if (CellProductRenderChooser.isProductCellRedesignEnabled) {
+                    ComposeCellProductViewHolder(
+                        inflater.inflate(
+                            R.layout.compose_view_container,
+                            parent,
+                            false
+                        ),
+                        listener
+                    )
+                } else {
+                    GenericAutobindedViewHolder(
+                        ProductListItemOldBinding.inflate(
+                            inflater,
+                            parent,
+                            false
+                        )
+                    )
+                }
             }
             ViewType.DIPTYQUEV1.ordinal -> {
                 GenericAutobindedViewHolder(DiptyqueLayoutBinding.inflate(inflater, parent, false))

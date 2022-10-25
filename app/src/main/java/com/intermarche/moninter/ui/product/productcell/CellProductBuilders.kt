@@ -162,12 +162,12 @@ fun Product.toCellProductUiState(
         hasAlternatives = hasAlternatives ?: false,
         quantityLabel = quantityLabel,
         quantity = quantity,
-        price = ProductPriceModel(
+        price = if (isAvailable) ProductPriceModel(
             hasBenefit = hasBenefit,
             price = price,
             strikeThroughPrice = strikeThroughPrice,
             pricePerUnit = toPricePerUnitLabel(countryLocale)
-        ),
+        ) else null,
         customOffer = customOffer,
         francoScoreUrl = francoScore?.let {
             formatCDNImageUrl(

@@ -47,7 +47,9 @@ import com.intermarche.moninter.domain.product.details.isAvoidableScore
 import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey400
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey600
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
+import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
 import com.intermarche.moninter.ui.designsystem.foundations.SmartConsoColors
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
@@ -92,9 +94,8 @@ internal fun CellProduct(
             )
         }
         Column(
-            modifier = modifier.fillMaxWidth().background(
-                ItmColors.blueGrey
-            ).clickable { listener.invoke(PRODUCT, state) }.padding(8.dp),
+            modifier = modifier.fillMaxWidth().clickable { listener.invoke(PRODUCT, state) }
+                .padding(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             FlashSaleBloc(state.highlightBenefit, state.benefit)
@@ -115,35 +116,46 @@ internal fun CellProduct(
                             volumeLabel = volumeLabel,
                             size = NEW_IMAGE_SIZE
                         )
+                    }
+
+                    Column(Modifier.fillMaxSize()) {
+                        state.brand?.let {
+                            Text(
+                                text = state.brand,
+                                style = marque
+                            )
+                        }
+                        Text(
+                            state.label,
+                            style = description
+                        )
 
                         category?.let {
                             Text(
                                 text = stringResource(string.product_cell_category, it),
                                 modifier = Modifier.fillMaxWidth(),
-                                textAlign = TextAlign.Center,
-                                fontSize = 10.sp
+                                style = description
                             )
                         }
-                    }
-
-                    Column(Modifier.fillMaxSize()) {
-                        DescriptionRow(
-                            state = state,
-                            listener = listener,
-                            listActionsOverflow = listActionsOverflow
-                        )
+                        state.conditioning?.let {
+                            Text(
+                                it,
+                                style = conditionnement
+                            )
+                        }
+                        Spacer(Modifier.height(16.dp))
+                        state.productOrigin.takeIf { it.isNotBlank() }?.let {
+                            Text(
+                                text = it,
+                                style = paysOrigine24
+                            )
+                        }
                         if (!isAvailable) {
-                            Spacer(modifier = Modifier.height(4.dp))
                             UnavailableProductText()
                         }
-                        Origin(
-                            productOrigin = productOrigin,
-                            modifier = Modifier.padding(end = 8.dp),
-                            isAvailable = isAvailable
-                        )
 
                         marketPlaceSeller?.let {
-                            MarketPlaceSeller(it, Modifier.padding(top = 12.dp))
+                            MarketPlaceSeller(it)
                         }
 
                         marketPlaceDelivery?.let {
@@ -192,8 +204,6 @@ fun BenefitPrice(
     listener: (CellProductActions, CellProductUiState) -> Unit
 ) {
     val benefit = state.benefit.takeIf { it !is CurrentlyBenefit }
-    val priceModel = state.price
-    if (benefit == null && priceModel == null) return
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -214,13 +224,15 @@ fun BenefitPrice(
                 Spacer(Modifier.width(8.dp))
                 Quantity(state, listener)
             }
+        } ?: kotlin.run {
+            Quantity(state, listener)
         }
     }
 }
 
 @ComposePackagePrivate
 @Composable
-fun UnavailableProductText() {
+fun CartUnavailableProductText() {
     Text(
         text = stringResource(id = R.string.unavailable),
         fontFamily = intermarcheFont,
@@ -230,6 +242,20 @@ fun UnavailableProductText() {
         modifier = Modifier
             .background(color = ItmColors.grey200, RoundedCornerShape(100.dp))
             .padding(4.dp)
+    )
+}
+
+@ComposePackagePrivate
+@Composable
+fun UnavailableProductText() {
+    Text(
+        text = stringResource(id = R.string.unavailable),
+        fontFamily = intermarcheFont,
+        color = ItmColors.grey700,
+        style = ItmTextStyles.buttonS,
+        modifier = Modifier
+            .background(color = ItmColors.grey200, RoundedCornerShape(percent = 50))
+            .padding(horizontal = 12.dp, vertical = 4.dp)
     )
 }
 
@@ -463,6 +489,38 @@ fun Actions(
 @ComposePackagePrivate
 @Composable
 fun MarketPlaceSeller(
+    seller: String
+) {
+    Text(
+        text = buildAnnotatedString {
+            withStyle(style = SpanStyle(color = grey600)) {
+                append(stringResource(R.string.product_cell_mkp_seller_prefix))
+                // Trailing space are trimed from xml.
+                append(" ")
+            }
+
+            withStyle(style = SpanStyle(color = ItmColors.red500, fontWeight = FontWeight.W700)) {
+                append(seller)
+            }
+        },
+        style = mkpR12
+    )
+}
+
+@Composable
+fun MarketPlaceDelivery(
+    text: String
+) {
+    Text(
+        text = text,
+        style = mkpR12,
+        color = grey600
+    )
+}
+
+@ComposePackagePrivate
+@Composable
+fun CartMarketPlaceSeller(
     seller: String,
     modifier: Modifier = Modifier
 ) {
@@ -486,7 +544,7 @@ fun MarketPlaceSeller(
 }
 
 @Composable
-fun MarketPlaceDelivery(
+fun CartMarketPlaceDelivery(
     text: String,
     modifier: Modifier = Modifier
 ) {

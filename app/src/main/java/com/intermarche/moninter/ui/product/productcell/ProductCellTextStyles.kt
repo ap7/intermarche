@@ -2,8 +2,11 @@ package com.intermarche.moninter.ui.product.productcell
 
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
+import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 
 // styleName: tuile produit/LV-VF-MOMENT-12;
 val moment = TextStyle(
@@ -50,9 +53,54 @@ val riBc19 = TextStyle(
     lineHeight = 22.8.sp
 )
 
-val lvVfMoment12 = TextStyle(
-    fontFamily = intermarcheFont,
-    fontSize = 12.sp,
+val marque = TextStyle(
+    fontFamily = opensansFont,
+    fontSize = 14.sp,
     fontWeight = FontWeight.Bold,
+    color = ItmColors.grey700,
+    lineHeight = 24.sp
+)
+
+val description = TextStyle(
+    fontFamily = opensansFont,
+    fontSize = 14.sp,
+    fontWeight = FontWeight.Normal,
+    color = ItmColors.grey900,
+    lineHeight = 24.sp
+)
+
+val conditionnement = TextStyle(
+    fontFamily = opensansFont,
+    fontSize = 14.sp,
+    fontWeight = FontWeight.Normal,
+    color = ItmColors.grey700,
+    lineHeight = 24.sp
+)
+val paysOrigine24 = TextStyle(
+    fontFamily = opensansFont,
+    fontSize = 24.sp,
+    fontWeight = FontWeight.W300,
+    color = ItmColors.grey300,
+    lineHeight = 24.sp,
+    letterSpacing = (-0.05).em
+)
+
+val mkpR14 = TextStyle(
+    fontFamily = opensansFont,
+    fontSize = 14.sp,
+    fontWeight = FontWeight.W400,
+    lineHeight = 16.sp
+)
+val mkpB14 = TextStyle(
+    fontFamily = opensansFont,
+    fontSize = 14.sp,
+    fontWeight = FontWeight.W700,
+    lineHeight = 16.sp
+)
+
+val mkpR12 = TextStyle(
+    fontFamily = opensansFont,
+    fontSize = 12.sp,
+    fontWeight = FontWeight.W400,
     lineHeight = 16.sp
 )

@@ -132,7 +132,7 @@ internal fun ProductCellRightColumn(
             )
             if (!isAvailable) {
                 Spacer(modifier = Modifier.height(4.dp))
-                UnavailableProductText()
+                CartUnavailableProductText()
             }
             Origin(
                 productOrigin = productOrigin,
@@ -140,11 +140,11 @@ internal fun ProductCellRightColumn(
                 isAvailable = isAvailable
             )
             marketPlaceSeller?.let {
-                MarketPlaceSeller(it, Modifier.padding(top = 12.dp))
+                CartMarketPlaceSeller(it, Modifier.padding(top = 12.dp))
             }
 
             marketPlaceDelivery?.let {
-                MarketPlaceDelivery(text = it)
+                CartMarketPlaceDelivery(text = it)
             }
 
             Spacer(

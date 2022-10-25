@@ -29,9 +29,9 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isPopupStockPartielEnabled
 import io.reactivex.Completable
 import io.reactivex.Single
+import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
-import io.reactivex.subjects.PublishSubject
 import io.reactivex.subjects.SingleSubject
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
@@ -44,11 +44,8 @@ class NetworkShoppingCartSyncer(
     private val onlinePreferences: OnlinePreferences,
     private val gson: Gson
 ) : ShoppingCartSyncer() {
-
-    private val needsUpdate = PublishSubject.create<SingleSubject<SynchronizedItems>>()
-    private var needRsync: SingleSubject<SynchronizedItems>? = null
-
-    private var syncInProgress: SingleSubject<SynchronizedItems>? = null
+    private var syncInProgressDisposable: Disposable? = null
+    private val waitingResults: MutableList<SingleSubject<SynchronizedItems>> = mutableListOf()
     var testing = false
 
     override val valorizationNeeded: BehaviorSubject<Boolean> =
@@ -57,18 +54,6 @@ class NetworkShoppingCartSyncer(
         BehaviorSubject.create<Boolean>().apply { onNext(false) }
 
     override fun initialize() {
-        compositeDisposable.clear()
-        compositeDisposable += needsUpdate
-            .switchMapSingle { processSync(it) }
-            .subscribeOn(ItmSchedulers.computation())
-            .observeOn(ItmSchedulers.computation())
-            .subscribe({
-                checkForRsync()
-            }, {
-                Timber.e(it)
-                checkForRsync()
-            })
-
         // Schedule an update when network is up again
         compositeDisposable += networkInfoStream.observeNetworkInfo()
             .filter { it.isConnected }
@@ -77,29 +62,42 @@ class NetworkShoppingCartSyncer(
             })
     }
 
-    private fun checkForRsync() {
-        syncInProgress = null
-        needRsync?.let {
-            syncInProgress = it
-            needsUpdate.onNext(it)
-            needRsync = null
-        }
-    }
-
     override fun notifyChange() {
-        runSync()
+        runSync().subscribe({}, { Timber.e(it) })
     }
 
     override fun runSync(): Single<SynchronizedItems> {
-        var result = SingleSubject.create<SynchronizedItems>()
-        if (syncInProgress == null) {
-            syncInProgress = result
-            needsUpdate.onNext(result)
-        } else {
-            result = needRsync ?: result
-            needRsync = result
+        val result = SingleSubject.create<SynchronizedItems>()
+
+        synchronized(this) {
+            syncInProgressDisposable?.dispose()
+
+            waitingResults.add(result)
+            syncInProgressDisposable = doSync()
+                .subscribeOn(ItmSchedulers.io())
+                .subscribe({}, { Timber.e(it) })
         }
         return result
+    }
+
+    @Suppress("TooGenericExceptionCaught", "SwallowedException")
+    private fun doSync(): Completable {
+        return try {
+            forceSyncNow(valorizationNeeded.value ?: false)
+                .doOnSuccess { synchronizedItems ->
+                    synchronized(this) {
+                        waitingResults.forEach { it.onSuccess(synchronizedItems) }
+                        syncInProgressDisposable = null
+                    }
+                }.doOnError { e ->
+                    synchronized(this) {
+                        waitingResults.forEach { it.onError(e) }
+                        syncInProgressDisposable = null
+                    }
+                }.ignoreElement().onErrorComplete()
+        } catch (e: Exception) {
+            Completable.complete()
+        }
     }
 
     override fun clearData(): Completable {
@@ -113,14 +111,6 @@ class NetworkShoppingCartSyncer(
     /* *********************************************
      * Core business
      * *********************************************/
-
-    // Use a Single<Unit> because RX does not support switchMapCompletable()
-    private fun processSync(result: SingleSubject<SynchronizedItems>): Single<Unit> =
-        forceSyncNow(valorizationNeeded.value ?: false)
-            .map { result.onSuccess(it) }
-            .onErrorReturn {
-                result.onError(it)
-            }
 
     internal fun forceSyncNow(valorisationNeeded: Boolean): Single<SynchronizedItems> {
         val isUserConnected = onlinePreferences.getAuthProfile() != null

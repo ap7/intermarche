@@ -36,7 +36,7 @@ import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.once
-import com.intermarche.moninter.utils.twice
+import com.intermarche.moninter.utils.times
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
 import java.util.concurrent.TimeUnit.MILLISECONDS
@@ -255,13 +255,13 @@ class NetworkShoppingCartSyncerTest {
             AuthProfile("accountId")
         )
         given(shoppingCartRepository.getElementsForSync(true)).willReturn(
-            Single.just(ElementsForSync(cartSnapshot, events))
-        )
-        given(cartApi.synchronizeCart(any(), any(), any(), any())).willReturn(
             Single.timer(
                 500,
                 MILLISECONDS
-            ).map { shoppingCartData.responseCart1 }
+            ).map { ElementsForSync(cartSnapshot, events) }
+        )
+        given(cartApi.synchronizeCart(any(), any(), any(), any())).willReturn(
+            Single.just(shoppingCartData.responseCart1)
         )
 
         // When
@@ -273,7 +273,7 @@ class NetworkShoppingCartSyncerTest {
         Thread.sleep(1000)
 
         // Then
-        verify(cartApi, twice()).synchronizeCart(
+        verify(cartApi, once()).synchronizeCart(
             eq(store.id), any(),
             argThat {
                 it.events.size == 2
@@ -281,7 +281,7 @@ class NetworkShoppingCartSyncerTest {
             any()
         )
 
-        verify(shoppingCartRepository, atMost(2)).getElementsForSync(true)
+        verify(shoppingCartRepository, times(5)).getElementsForSync(true)
     }
 
     @Test

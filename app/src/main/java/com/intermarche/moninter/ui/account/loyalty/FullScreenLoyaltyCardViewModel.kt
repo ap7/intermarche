@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import timber.log.Timber
 
 class FullScreenLoyaltyCardViewModelFactory(
     val useCase: AccountAdvantagesUseCase,
@@ -27,7 +28,7 @@ class FullScreenLoyaltyCardViewModel(
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
 
-    val walletActivationUrl = MutableLiveData<String>()
+    val walletActivationUrl = MutableLiveData<String?>()
     val userData = MutableLiveData<FullScreenCardLoyaltyInfos>()
     val finishScreen = MutableLiveData<Boolean>()
 
@@ -56,6 +57,9 @@ class FullScreenLoyaltyCardViewModel(
                 useCase.getWalletActivationID(userProfile.getAuthProfile()?.accountId ?: "")
             walletData.getOrNull()?.redirectUrl?.let {
                 walletActivationUrl.postValue(it)
+            } ?: kotlin.run {
+                walletActivationUrl.postValue(null)
+                Timber.e("Error while handling captain wallet response")
             }
         }
     }

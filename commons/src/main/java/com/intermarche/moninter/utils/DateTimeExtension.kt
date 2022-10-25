@@ -4,11 +4,6 @@ import java.text.DecimalFormat
 import java.text.NumberFormat
 import java.util.Calendar
 import java.util.Date
-import java.util.concurrent.TimeUnit
-import java.util.concurrent.TimeUnit.DAYS
-import java.util.concurrent.TimeUnit.HOURS
-import java.util.concurrent.TimeUnit.MINUTES
-import java.util.concurrent.TimeUnit.SECONDS
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.Instant
 import org.threeten.bp.LocalDate
@@ -92,28 +87,6 @@ fun ZonedDateTime.toCalendar(): Calendar {
         this.hour, this.minute, this.second
     )
     return calendar
-}
-
-fun Long.milliSecondsToTime(daysNeeded: Boolean = false): Map<TimeUnit, Long> {
-    val mutableMap = mutableMapOf<TimeUnit, Long>()
-    var remainingDays: Long = 0
-    if (daysNeeded) {
-        remainingDays = TimeUnit.MILLISECONDS.toDays(this)
-        mutableMap[DAYS] = remainingDays
-    }
-    val remainingHour = TimeUnit.MILLISECONDS.toHours(this) - DAYS.toHours(remainingDays)
-    mutableMap[HOURS] = remainingHour
-    val remainingMinutes = TimeUnit.MILLISECONDS.toMinutes(this) - HOURS.toMinutes(
-        remainingHour
-    ) - DAYS.toMinutes(remainingDays)
-    mutableMap[MINUTES] = remainingMinutes
-    val remainingSeconds =
-        TimeUnit.MILLISECONDS.toSeconds(this) - HOURS.toSeconds(remainingHour) -
-            MINUTES.toSeconds(
-                remainingMinutes
-            ) - DAYS.toSeconds(remainingDays)
-    mutableMap[SECONDS] = remainingSeconds
-    return mutableMap
 }
 
 fun DayOfWeek?.getLabel() =

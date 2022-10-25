@@ -292,7 +292,7 @@ fun setVisibleRecyclerView(view: View, visibleRecyclerView: Boolean) {
 fun setItemTouchHelper(
     view: RecyclerView,
     itemTouchHelper: ItemTouchHelper?,
-    attach: Boolean = true
+    attach: Boolean = true,
 ) {
     itemTouchHelper?.let {
         itemTouchHelper.attachToRecyclerView(if (attach) view else null)

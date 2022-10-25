@@ -120,7 +120,8 @@ private fun BenefitTwoPart(
     textColor: Color = ItmColors.grey900
 ) {
     Row(
-        modifier = Modifier.width(NEW_IMAGE_SIZE)
+        modifier = Modifier
+            .width(NEW_IMAGE_SIZE)
             .wrapContentHeight()
             .defaultMinSize(minHeight = 40.dp)
             .background(shape = RoundedCornerShape(4.dp), color = backgroundColor)

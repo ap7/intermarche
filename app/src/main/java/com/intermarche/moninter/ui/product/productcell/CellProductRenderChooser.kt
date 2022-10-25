@@ -18,9 +18,14 @@ object CellProductRenderChooser {
     init {
         val lifecycle = ProcessLifecycleOwner.get().lifecycle
         lifecycle.coroutineScope.launch(Dispatchers.IO) {
+            updateFeatureFlippingValue()
             lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                isProductCellRedesignEnabled = FeatureFlippingConfig.isProductTileRedesignEnabled()
+                updateFeatureFlippingValue()
             }
         }
+    }
+
+    private fun updateFeatureFlippingValue() {
+        isProductCellRedesignEnabled = FeatureFlippingConfig.isProductTileRedesignEnabled()
     }
 }

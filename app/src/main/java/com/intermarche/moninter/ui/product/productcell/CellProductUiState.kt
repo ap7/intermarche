@@ -4,7 +4,9 @@ import androidx.compose.ui.graphics.Color
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
+import javax.annotation.concurrent.Immutable
 
+@Immutable
 data class CellProductUiState(
     val renderingMode: CellProductCartRendering,
     val idProduit: String,
@@ -22,6 +24,7 @@ data class CellProductUiState(
     val pictoUrl2: String?,
 
     val benefit: Benefit?,
+    val highlightBenefit: HighlightBenefit? = null,
     val isMarketPlace: Boolean,
     val hasAlternatives: Boolean,
     val quantityLabel: String,
@@ -38,6 +41,10 @@ data class CellProductUiState(
     val hasComment: Boolean = false
 )
 
+@Immutable
+data class HighlightBenefit(val label: String, val isFlashSale: Boolean)
+
+@Immutable
 data class ProductPriceModel(
     val hasBenefit: Boolean,
     val price: String,

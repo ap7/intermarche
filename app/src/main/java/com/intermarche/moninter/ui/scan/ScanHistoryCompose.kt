@@ -10,10 +10,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.Divider
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -31,6 +31,7 @@ import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
+import kotlinx.coroutines.flow.asStateFlow
 
 @Composable
 fun ScanHistoryActivityList(
@@ -38,7 +39,7 @@ fun ScanHistoryActivityList(
     listenerDelete: () -> Unit,
     listener: (CellProductActions, CellProductModel) -> Unit
 ) {
-    val listProductsState = viewmodel.listCellProductsScanned.observeAsState()
+    val listProductsState = viewmodel.listCellProductsScanned.asStateFlow().collectAsState()
     val loadingState = viewmodel.loading.observeAsState()
 
     ScanHistoryList(
@@ -124,7 +125,6 @@ fun CreateScanHistoryHeader(
             .background(ItmColors.grey100)
             .padding(DP_12)
     ) {
-        val resources = LocalContext.current.resources
         val text = quantityStringResource(
             R.plurals.product_list_header_results_nbr, listProducts.size, listProducts.size
         )

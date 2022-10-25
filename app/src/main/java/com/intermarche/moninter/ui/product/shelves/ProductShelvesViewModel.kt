@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.product.shelves
 
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.ViewModel
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -13,15 +12,13 @@ import io.reactivex.Observable
 @Suppress("LongParameterList")
 class ProductShelvesViewModelFactory(
     private val repository: ProductCategoryRepository,
-    private val shoppingCart: ShoppingCart,
     private val storesManager: UserStoresManager
 ) {
-    fun supply() = ProductShelvesViewModel(repository, shoppingCart, storesManager)
+    fun supply() = ProductShelvesViewModel(repository, storesManager)
 }
 
 class ProductShelvesViewModel(
     private val repository: ProductCategoryRepository,
-    private val shoppingCart: ShoppingCart,
     private val storesManager: UserStoresManager
 ) : ViewModel() {
 

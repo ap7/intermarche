@@ -20,6 +20,8 @@ import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
 import timber.log.Timber
 
 class ScanHistoryViewModelFactory(
@@ -54,42 +56,42 @@ class ScanHistoryViewModel(
 
     private val compositeDisposable = CompositeDisposable()
 
-    val listCellProductsScanned = MutableLiveData<List<CellProductModel>>()
+    val listCellProductsScanned = MutableStateFlow<List<CellProductModel>?>(null)
     val loading = MutableLiveData(true)
-    var listProductDetails: ArrayList<Product>? = null
+    var listProductDetails: ArrayList<Product> = arrayListOf()
 
     init {
         observeCartUpdates()
+        getAllProductDetailsFromLastScanned()
     }
 
-    fun getAllProductDetailsFromLastScanned() {
-        scanHistoryUseCase
-            .getScannedProductsDetails()?.apply {
-                compositeDisposable += this.subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .doFinally {
-                        loading.value = false
-                    }
-                    .subscribe({ listProducts ->
-                        listProductDetails = arrayListOf()
-                        listProductDetails?.addAll(listProducts)
-                        listCellProductsScanned.value = mapProductsToCellModel()
-                    }, {
-                        Timber.d("Error while fetching scanned products")
-                        listCellProductsScanned.value = arrayListOf()
-                    })
+    private fun getAllProductDetailsFromLastScanned() {
+        compositeDisposable += scanHistoryUseCase
+            .getScannedProductsDetails().subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .doFinally {
+                loading.value = false
             }
+            .subscribe({ listProducts ->
+                listProductDetails.clear()
+                listProductDetails.addAll(listProducts)
+                listCellProductsScanned.update { mapProductsToCellModel() }
+            }, {
+                Timber.d("Error while fetching scanned products")
+                listProductDetails.clear()
+                listCellProductsScanned.update {
+                    arrayListOf()
+                }
+            })
     }
 
     fun isUserSignedIn() = userSession.isSignedIn()
 
     fun deleteEan(ean: String) {
-        listProductDetails?.firstOrNull { it.idProduit == ean }?.let {
-            listProductDetails?.remove(it)
+        listProductDetails.removeAll { it.idProduit == ean }
+        listCellProductsScanned.update { list ->
+            list?.filter { it.product.idProduit != ean }
         }
-        listCellProductsScanned.value =
-            listCellProductsScanned.value?.filter { it.product.idProduit != ean }?.toMutableList()
-                ?: arrayListOf()
         scanHistoryUseCase.deleteEan(ean)
     }
 
@@ -117,12 +119,12 @@ class ScanHistoryViewModel(
     }
 
     private fun mapProductsToCellModel(): List<CellProductModel> {
-        return listProductDetails?.map { detail ->
+        return listProductDetails.map { detail ->
             detail.toCellModel(
                 shoppingCart[detail.getIdProduct()],
                 countryLocale,
                 resources
             )
-        } ?: arrayListOf()
+        }
     }
 }

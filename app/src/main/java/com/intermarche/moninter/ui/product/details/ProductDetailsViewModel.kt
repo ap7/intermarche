@@ -55,6 +55,7 @@ import com.intermarche.moninter.domain.product.details.ProductNutrition
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.CUSTOM
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
+import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
 import com.intermarche.moninter.domain.product.details.hasNoAlimentaryLegalMention
 import com.intermarche.moninter.domain.product.getBenefitList
 import com.intermarche.moninter.domain.product.getIdProduct
@@ -88,6 +89,7 @@ import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.Companion.bindFlashSale
 import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
+import com.intermarche.moninter.ui.shared.views.product.formatFlashSaleRemainingTime
 import com.intermarche.moninter.ui.shared.views.product.formatOrigin
 import com.intermarche.moninter.ui.shared.views.product.getLabel
 import com.intermarche.moninter.ui.shared.views.product.lotProductToCellModel
@@ -104,10 +106,6 @@ import com.intermarche.moninter.utils.formatCDNImageUrl
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.util.concurrent.TimeUnit.DAYS
-import java.util.concurrent.TimeUnit.HOURS
-import java.util.concurrent.TimeUnit.MINUTES
-import java.util.concurrent.TimeUnit.SECONDS
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -1405,6 +1403,12 @@ fun Benefit?.getCountDownTimerFlashSale(
     product: Product
 ): CountDownTimer? {
     return this?.flashSale?.let {
+        val needDays = it.type == PLUSIEURS_JOURS
+        val endDate = if (needDays) {
+            expirationDate
+        } else {
+            it.endCalendar
+        }
         bindFlashSale(
             hide =
             {
@@ -1420,29 +1424,14 @@ fun Benefit?.getCountDownTimerFlashSale(
                     )
                 )
             },
-            update = { remainingTime, needDay ->
-                if (needDay) {
+            update = {
+                endDate?.let { zonedEndDate ->
                     flashSaleViewModel.flashSaleChronoText.set(
-                        resources.getString(
-                            R.string.flash_chrono_withDay,
-                            remainingTime[DAYS] as Long,
-                            remainingTime[HOURS] as Long,
-                            remainingTime[MINUTES] as Long,
-                            remainingTime[SECONDS] as Long
-                        )
-                    )
-                } else {
-                    flashSaleViewModel.flashSaleChronoText.set(
-                        resources.getString(
-                            R.string.flash_chrono_withoutDay,
-                            remainingTime[HOURS] as Long,
-                            remainingTime[MINUTES] as Long,
-                            remainingTime[SECONDS] as Long
-                        )
+                        formatFlashSaleRemainingTime(zonedEndDate, needDays, resources)
                     )
                 }
             },
-            exprationDate = expirationDate,
+            expirationDate = expirationDate,
             flashSale = it,
             onFinished = {
                 flashSaleViewModel.isFlashSale.set(false)

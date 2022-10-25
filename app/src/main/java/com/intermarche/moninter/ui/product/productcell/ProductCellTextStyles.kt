@@ -5,6 +5,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 
+// styleName: tuile produit/LV-VF-MOMENT-12;
+val moment = TextStyle(
+    fontFamily = intermarcheFont,
+    fontWeight = FontWeight.Bold,
+    fontSize = 12.sp,
+    lineHeight = 16.sp
+)
 val price = TextStyle(
     fontSize = 24.sp,
     fontFamily = intermarcheFont,

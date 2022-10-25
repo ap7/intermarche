@@ -172,16 +172,18 @@ open class ProductItemViewModel(
             }
         })
 
-        countDownTimerFlashSale = cellModel.product.benefits.firstOrNull()?.let {
-            it.getCountDownTimerFlashSale(
-                flashSaleViewModel,
-                onFinished = {
-                    countDownTimerFlashSale?.cancel()
-                    flashSaleViewModel.isFlashSale.set(false)
-                },
-                product = cellModel.product,
-                resources = resources
-            )
+        if (!CellProductRenderChooser.isProductCellRedesignEnabled) {
+            countDownTimerFlashSale = cellModel.product.benefits.firstOrNull()?.let {
+                it.getCountDownTimerFlashSale(
+                    flashSaleViewModel,
+                    onFinished = {
+                        countDownTimerFlashSale?.cancel()
+                        flashSaleViewModel.isFlashSale.set(false)
+                    },
+                    product = cellModel.product,
+                    resources = resources
+                )
+            }
         }
     }
 

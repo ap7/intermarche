@@ -12,14 +12,18 @@ class ScanHistoryUseCase(
     val productRepository: ProductDetailsRepository,
     val scoreLevelsRepository: ScoreLevelsRepository,
     val storesManager: UserStoresManager,
-    val userProfile: UserProfile
+    val userProfile: UserProfile,
 ) {
 
-    fun getScannedProductsDetails(): Single<List<Product>>? {
+    fun getScannedProductsDetails(): Single<List<Product>> {
         return storesManager.getStoreOrError()
             .flatMap { store ->
                 scanRepository.getScannedEan().flatMap { listEans ->
-                    scanRepository.getProductsDetails(store.id, listEans)
+                    if (listEans.isEmpty()) {
+                        Single.just(emptyList())
+                    } else {
+                        scanRepository.getProductsDetails(store.id, listEans)
+                    }
                 }
             }
     }

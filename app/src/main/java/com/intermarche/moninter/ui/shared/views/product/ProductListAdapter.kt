@@ -40,11 +40,9 @@ import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DISPLAY_BAN
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.databinding.GenericAutobindedViewHolder
 import com.intermarche.moninter.ui.utils.databinding.wording
-import com.intermarche.moninter.utils.milliSecondsToTime
 import com.intermarche.moninter.utils.toCalendar
 import com.intermarche.moninter.utils.toJavaArrayList
 import java.util.Calendar
-import java.util.concurrent.TimeUnit
 import org.threeten.bp.ZonedDateTime
 
 @Suppress("LongParameterList", "TooManyFunctions")
@@ -553,39 +551,36 @@ class ProductListAdapter(
         fun bindFlashSale(
             hide: () -> Unit,
             show: () -> Unit,
-            update: (Map<TimeUnit, Long>, needDay: Boolean) -> Unit,
+            update: () -> Unit,
             onFinished: () -> Unit,
-            exprationDate: ZonedDateTime?,
+            expirationDate: ZonedDateTime?,
             flashSale: FlashSale
         ): CountDownTimer? {
             val endFlashSale = flashSale.endCalendar?.toCalendar()
             val now = Calendar.getInstance()
-            if (flashSale.isValid(exprationDate)) {
+            return if (flashSale.isValid(expirationDate)) {
                 val endDateInMillis =
-                    if (flashSale.type == PLUSIEURS_JOURS) exprationDate?.toCalendar()?.timeInMillis
+                    if (flashSale.type == PLUSIEURS_JOURS) expirationDate?.toCalendar()?.timeInMillis
                     else endFlashSale?.timeInMillis
                 if (endDateInMillis == null) {
                     hide.invoke()
-                    return null
+                    null
                 } else {
                     show.invoke()
-                    return object : CountDownTimer(endDateInMillis - now.timeInMillis, 1000) {
+                    object : CountDownTimer(endDateInMillis - now.timeInMillis, 1000) {
+
                         override fun onFinish() {
                             onFinished.invoke()
                         }
 
                         override fun onTick(millisUntilFinished: Long) {
-                            val remainingTime =
-                                millisUntilFinished.milliSecondsToTime(
-                                    flashSale.type == PLUSIEURS_JOURS
-                                )
-                            update.invoke(remainingTime, flashSale.type == PLUSIEURS_JOURS)
+                            update.invoke()
                         }
                     }.start()
                 }
             } else {
                 hide.invoke()
-                return null
+                null
             }
         }
     }

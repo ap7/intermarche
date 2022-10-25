@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.product.shelves
 
 import com.intermarche.moninter.domain.LocalPreferences
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.user.StorePresent
@@ -22,7 +21,6 @@ import org.junit.Test
 class ProductShelvesViewModelTest {
 
     private lateinit var locale: Locale
-    private lateinit var shoppingCart: ShoppingCart
     private lateinit var repository: ProductCategoryRepository
     private lateinit var viewModel: ProductShelvesViewModel
     private lateinit var localPreferences: LocalPreferences
@@ -36,10 +34,9 @@ class ProductShelvesViewModelTest {
         storeData = storeData()
         repository = mock()
         locale = Locale.FRANCE
-        shoppingCart = mock()
         localPreferences = mock()
         storesManager = mock()
-        viewModel = ProductShelvesViewModel(repository, shoppingCart, storesManager)
+        viewModel = ProductShelvesViewModel(repository, storesManager)
     }
 
     @Test

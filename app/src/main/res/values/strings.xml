@@ -1888,6 +1888,7 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="benefit_currently_text_right"><![CDATA[<font color="#d0021b"><b>En ce moment !</b></font>]]></string>
     <string name="benefit_prospectus_description">Offre valable jusqu’au %s.</string>
     <string name="benefit_currently_text_right_no_html">En ce moment !</string>
+    <string name="benefit_currently_highlighted_text">@string/benefit_currently_text_right_no_html</string>
     <string name="home_shop_title_legacy">Offres du moment</string>
     <string name="home_gallerys_title">Exclusivités</string>
     <string name="home_shop_promotions">Toutes nos promos</string>

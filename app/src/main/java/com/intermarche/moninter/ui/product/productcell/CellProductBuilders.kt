@@ -62,7 +62,8 @@ fun CellProduct(
         shoppingListAllowed = shoppingListAllowed,
         strikeThroughPrice = cellModel.priceOrigin?.toString(),
         price = cellModel.price.toString(),
-        customOffer = customOffer
+        customOffer = customOffer,
+        highlightBenefit = cellModel.highlightBenefit
     )
     if (cartRendering == CellProductCartRendering.SLIDER) {
         CellProductSlider(
@@ -136,7 +137,8 @@ fun Product.toCellProductUiState(
     price: String,
     shoppingListAllowed: Boolean = false,
     customOffer: Boolean = false,
-    hasComment: Boolean = false
+    hasComment: Boolean = false,
+    highlightBenefit: HighlightBenefit? = null
 ): CellProductUiState {
     val pictos = pictosToQuickView().map { it.imageUrl }
     return CellProductUiState(
@@ -177,7 +179,8 @@ fun Product.toCellProductUiState(
         marketPlaceDelivery = getDeliveryLabel(),
         collector = collector,
         unitsPerWeight = getUnitsPerWeight(getQuantity(quantity)),
-        hasComment = hasComment
+        hasComment = hasComment,
+        highlightBenefit = highlightBenefit
     )
 }
 

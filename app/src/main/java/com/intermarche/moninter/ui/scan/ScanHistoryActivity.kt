@@ -38,14 +38,9 @@ class ScanHistoryActivity :
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
-        onStartRequest()
-    }
-
-    private fun onStartRequest() {
         bindings.genericComposeView.setContent {
             ScanHistoryActivityList(viewModel, listenerDeleteAll, listenerCellActions)
         }
-        viewModel.getAllProductDetailsFromLastScanned()
     }
 
     override fun onQuantityItemPicked(
@@ -81,11 +76,13 @@ class ScanHistoryActivity :
                 CellProductActions.PRODUCT -> {
                     startActivity(
                         ProductDetailsActivity.createIntent(
-                            this,
-                            cellProductModel.product,
-                            null, null,
-                            null, null,
-                            ""
+                            context = this,
+                            product = cellProductModel.product,
+                            from = null,
+                            universeName = null,
+                            shelfName = null,
+                            familyName = null,
+                            quantityTextInitial = ""
                         )
                     )
                 }

@@ -97,6 +97,7 @@ internal fun CellProduct(
             ).clickable { listener.invoke(PRODUCT, state) }.padding(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            FlashSaleBloc(state.highlightBenefit, state.benefit)
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {

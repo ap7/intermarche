@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.shared.views.product
 
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
+import com.intermarche.moninter.ui.product.productcell.HighlightBenefit
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 
@@ -29,12 +30,14 @@ data class CellProductModel(
     val productOrigin: String,
     val marketPlaceSeller: String?,
     val offerId: String? = null,
-    val marketPlaceDelivery: String?
+    val marketPlaceDelivery: String?,
+    val highlightBenefit: HighlightBenefit? = null
 ) : ItemListModels {
 
     override fun equals(other: Any?): Boolean {
         if (other == null || other !is CellProductModel) return false
-        return other.product == product && other.quantity == quantity
+        return other.product == product && other.quantity == quantity &&
+            other.highlightBenefit == highlightBenefit
     }
 
     override fun hashCode(): Int {

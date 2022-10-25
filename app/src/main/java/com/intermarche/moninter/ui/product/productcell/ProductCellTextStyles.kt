@@ -28,3 +28,24 @@ val priceByUnit = TextStyle(
     fontWeight = FontWeight.Normal,
     lineHeight = 16.sp
 )
+
+val riBc12 = TextStyle(
+    fontFamily = intermarcheFont,
+    fontSize = 12.sp,
+    fontWeight = FontWeight.Bold,
+    lineHeight = 12.sp
+)
+
+val riBc19 = TextStyle(
+    fontFamily = intermarcheFont,
+    fontSize = 19.sp,
+    fontWeight = FontWeight.Bold,
+    lineHeight = 22.8.sp
+)
+
+val lvVfMoment12 = TextStyle(
+    fontFamily = intermarcheFont,
+    fontSize = 12.sp,
+    fontWeight = FontWeight.Bold,
+    lineHeight = 16.sp
+)

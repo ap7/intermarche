@@ -1,12 +1,16 @@
 package com.intermarche.moninter.ui.product.productcell
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
@@ -40,8 +44,98 @@ import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
 
+private fun formatBenefitValue(isAmount: Boolean, value: Double): String {
+    return if (isAmount) PriceFormatter.format(
+        locale = countryLocale,
+        currency = currency,
+        price = value,
+        round = true
+    ) else "${value.toInt()} %"
+}
+
 @Composable
 fun BenefitCard(benefit: Benefit) {
+    when (benefit) {
+        is CurrentlyBenefit,
+        is GoodDealBenefit -> {
+        }
+        is ImmediateReduction -> {
+            val value = benefit.value ?: benefit.amount
+            BenefitTwoPart(
+                textRight = stringResource(R.string.benefit_immediate_reduction_text),
+                textLeft = formatBenefitValue(benefit.type == BenefitType.AMOUNT, value),
+                backgroundColor = ItmColors.yellow500,
+                textColor = ItmColors.grey900
+            )
+        }
+        is LoyaltyCardBenefit -> {
+            val value = benefit.value ?: benefit.amount
+            BenefitTwoPart(
+                textRight = quantityStringResource(
+                    R.plurals.benefit_loyalty_card_text,
+                    benefit.amount.toInt()
+                ),
+                textLeft = formatBenefitValue(benefit.type == BenefitType.AMOUNT, value),
+                backgroundColor = ItmColors.conifer500,
+                textColor = ItmColors.white
+            )
+        }
+        is BundleDiscount -> {
+            when (benefit.type) {
+                BundleDiscount.Type.UNIT -> {
+                    BenefitTwoPart(
+                        textRight = quantityStringResource(
+                            R.plurals.benefit_bundle_discount_unit_left,
+                            benefit.freeUnits
+                        ),
+                        textLeft = "${benefit.paidUnits}+${benefit.freeUnits}"
+                    )
+                }
+                else -> {
+                    val value = benefit.value ?: benefit.amount
+
+                    BenefitTwoPart(
+                        textLeft = "-${
+                        formatBenefitValue(
+                            isAmount = benefit.type == BundleDiscount.Type.AMOUNT,
+                            value = value
+                        )
+                        }",
+                        textRight = stringResource(
+                            R.string.benefit_bundle_discount_text_right,
+                            benefit.bundleSize
+                        )
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BenefitTwoPart(
+    textRight: String,
+    textLeft: String,
+    backgroundColor: Color = ItmColors.yellow500,
+    textColor: Color = ItmColors.grey900
+) {
+    Row(
+        modifier = Modifier.width(NEW_IMAGE_SIZE)
+            .wrapContentHeight()
+            .defaultMinSize(minHeight = 40.dp)
+            .background(shape = RoundedCornerShape(4.dp), color = backgroundColor)
+            .padding(horizontal = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
+    ) {
+        Text(text = textLeft, style = riBc19, color = textColor)
+        Spacer(Modifier.width(4.dp))
+        Text(text = textRight, style = riBc12, color = textColor)
+    }
+}
+
+@Composable
+fun BenefitCardOld(benefit: Benefit) {
     when (benefit) {
         is CurrentlyBenefit,
         is GoodDealBenefit ->
@@ -57,22 +151,24 @@ fun BenefitCard(benefit: Benefit) {
                     color = ItmColors.red500,
                     fontSize = 12.fixedTextUnit(),
                     fontFamily = intermarcheFont,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.Bold
                 )
             }
         is ImmediateReduction -> {
-            BenefitTwoParts(
+            BenefitTwoPartsOld(
                 backgroundColor = ItmColors.red500,
                 leftText = percentageOrAmountLeftText(
                     isAmount = benefit.type == BenefitType.AMOUNT,
                     value = benefit.value ?: benefit.amount
                 ),
-                rightText = AnnotatedString(stringResource(R.string.benefit_immediate_reduction_text)),
+                rightText = AnnotatedString(
+                    stringResource(R.string.benefit_immediate_reduction_text)
+                ),
                 leftTextWidth = 36.dp
             )
         }
         is LoyaltyCardBenefit -> {
-            BenefitTwoParts(
+            BenefitTwoPartsOld(
                 backgroundColor = ItmColors.conifer500,
                 leftText = percentageOrAmountLeftText(
                     isAmount = benefit.type == BenefitType.AMOUNT,
@@ -89,7 +185,7 @@ fun BenefitCard(benefit: Benefit) {
         }
         is BundleDiscount -> when (benefit.type) {
             BundleDiscount.Type.UNIT ->
-                BenefitTwoParts(
+                BenefitTwoPartsOld(
                     backgroundColor = ItmColors.purple500,
                     leftText = buildAnnotatedString {
                         withStyle(SpanStyle(fontSize = 17.fixedTextUnit())) {
@@ -117,7 +213,7 @@ fun BenefitCard(benefit: Benefit) {
                     },
                     leftTextWidth = 48.dp
                 )
-            else -> BenefitTwoParts(
+            else -> BenefitTwoPartsOld(
                 backgroundColor = ItmColors.purple500,
                 leftText = percentageOrAmountLeftText(
                     isAmount = benefit.type == BundleDiscount.Type.AMOUNT,
@@ -140,7 +236,7 @@ fun BenefitCard(benefit: Benefit) {
 }
 
 @Composable
-private fun BenefitTwoParts(
+private fun BenefitTwoPartsOld(
     backgroundColor: Color,
     leftText: AnnotatedString,
     rightText: AnnotatedString,
@@ -179,7 +275,11 @@ private fun BenefitTwoParts(
 }
 
 @Composable
-private fun percentageOrAmountLeftText(isAmount: Boolean, value: Double, prefix: String? = null): AnnotatedString {
+private fun percentageOrAmountLeftText(
+    isAmount: Boolean,
+    value: Double,
+    prefix: String? = null
+): AnnotatedString {
     return buildAnnotatedString {
         withStyle(SpanStyle(fontSize = if (isAmount) 12.fixedTextUnit() else 17.fixedTextUnit())) {
             prefix?.let { append(prefix) }

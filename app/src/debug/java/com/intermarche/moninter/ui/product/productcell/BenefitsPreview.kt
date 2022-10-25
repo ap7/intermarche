@@ -110,6 +110,30 @@ fun PresentBenefits() {
                 benefitAcPct,
                 benefitAcDevice
             ).forEach {
+                BenefitCardOld(it)
+            }
+        }
+    }
+}
+
+@Composable
+@Preview
+fun PresentBenefitsV2() {
+    MonInterTheme {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+            modifier = Modifier.padding(16.dp)
+        ) {
+            listOf(
+                benefitLvPct,
+                benefitLvDevise,
+                benefitLvUnite,
+                benefitRIPct,
+                benefitRiDevise,
+                benefitNow,
+                benefitAcPct,
+                benefitAcDevice
+            ).forEach {
                 BenefitCard(it)
             }
         }

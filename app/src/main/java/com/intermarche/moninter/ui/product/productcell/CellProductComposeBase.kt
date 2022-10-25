@@ -185,9 +185,13 @@ internal fun CartBenefitAndPrice(
     modifier: Modifier = Modifier
 ) {
     Row(verticalAlignment = Alignment.Bottom, modifier = modifier.fillMaxWidth()) {
-        if (state.shouldDisplayPrice()) {
+        if (state.shouldDisplayPrice() && state.renderingMode == CellProductCartRendering.CART) {
             state.benefit?.let {
-                BenefitCard(benefit = it)
+                if (CellProductRenderChooser.isProductCellRedesignEnabled) {
+                    BenefitCard(benefit = it)
+                } else {
+                    BenefitCardOld(it)
+                }
             }
         }
 

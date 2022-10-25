@@ -1934,6 +1934,17 @@ class TagManager(
         const val SCREEN_REPORTS_EMPTY = "screen_details_conso_empty"
         const val SCREEN_REPORTS_STANDART = "screen_details_conso_pref"
         const val SCREEN_REPORTS_CUSTOM = "screen_details_conso_pref_custom"
+
+        const val SCREEN_REPORTS_DETAILS_CUSTOM = "ma_consommation_en_detail_sans_personnalisation"
+        const val SCREEN_REPORTS_DETAILS_0 = "ma_consommation_en_detail_0_conso"
+        const val SCREEN_REPORTS_DETAILS_ERROR = "ma_consommation_en_detail_erreur"
+        const val SCREEN_REPORTS_DETAILS_PRODUCTS_0 = "ma_consommation_en_detail_produits_0"
+        const val SCREEN_REPORTS_DETAILS_PRODUCTS = "ma_consommation_en_detail_produits"
+        const val SCREEN_REPORTS_DETAILS_PRODUCTS_ALT =
+            "ma_consommation_en_detail_produits_similaires"
+        const val SCREEN_REPORTS_DETAILS_PRODUCTS_ALT_0 =
+            "ma_consommation_en_detail_produits_similaires_0"
+
         const val SCREEN_REPORTS_INNIT = "innit"
         const val SCREEN_SCAN_RESULT_AVAILABLE = "screen_scan_result_available"
         const val SCREEN_SCAN_RESULT_SOON = "screen_scan_result_availablesoon"

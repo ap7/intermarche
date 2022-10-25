@@ -7,6 +7,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_REPORTS_DETAILS_0
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_REPORTS_DETAILS_CUSTOM
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReports
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
@@ -82,6 +84,12 @@ class BilanConsoReportsViewModel(
                         .subscribe({ report ->
                             currentReports = report
                             scorePerso.set(report.customScore)
+                            if (!report.customScore) {
+                                trackingScreen.postValue(SCREEN_REPORTS_DETAILS_CUSTOM)
+                            }
+                            if (report.reports.sumOf { it.reports.size } == 0) {
+                                trackingScreen.postValue(SCREEN_REPORTS_DETAILS_0)
+                            }
                             prepareTabs()
                         }, {
                             Timber.e(it)

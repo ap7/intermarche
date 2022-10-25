@@ -62,7 +62,14 @@ class BilanConsoProductByScoreActivity :
                 listenerCellActions
             )
         }
+        viewModel.trackingScreen.observe(this) {
+            tagManager.tagScreenView(it)
+        }
         startRequest()
+    }
+
+    override fun sendScreenTag() {
+        // Let the viewModel handles the screen view logic
     }
 
     private fun startRequest() {

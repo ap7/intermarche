@@ -4,6 +4,9 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_REPORTS_DETAILS_ERROR
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_REPORTS_DETAILS_PRODUCTS
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_REPORTS_DETAILS_PRODUCTS_0
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReportEntry
 import com.intermarche.moninter.domain.bilanconso.ProductsByScoreUseCase
@@ -50,6 +53,7 @@ class BilanConsoProductByScoreViewModel(
     val listCellProductsByScore = MutableLiveData<List<CellProductModel>?>()
     val loading = MutableLiveData(true)
     val displayHeader = MutableLiveData(!useCase.getWarningMessageDisplayState())
+    val trackingScreen: MutableLiveData<String> = MutableLiveData()
 
     val error = MutableLiveData<Throwable?>()
 
@@ -82,9 +86,13 @@ class BilanConsoProductByScoreViewModel(
                         resources
                     )
                 }
+                val trackingValue = if (listProducts.isEmpty()) SCREEN_REPORTS_DETAILS_PRODUCTS_0
+                else SCREEN_REPORTS_DETAILS_PRODUCTS
+                trackingScreen.postValue(trackingValue)
             }, {
                 listCellProductsByScore.value = null
                 error.value = it
+                trackingScreen.postValue(SCREEN_REPORTS_DETAILS_ERROR)
             })
     }
 

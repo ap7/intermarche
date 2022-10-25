@@ -4,6 +4,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.bilanconso.AlternativesProductSource
 import com.intermarche.moninter.domain.bilanconso.AlternativesProductUseCase
@@ -57,6 +58,8 @@ class AlternativesProductViewModel(
     val loading = MutableLiveData(true)
     val error = MutableLiveData<Throwable?>()
 
+    val trackingScreen: MutableLiveData<String> = MutableLiveData()
+
     fun getAlternativesFromProduct(product: Product?, source: AlternativesProductSource?) {
         product?.let {
             mainProduct.value = createCellModel(it)
@@ -75,6 +78,11 @@ class AlternativesProductViewModel(
                 loading.value = false
             }
             ?.subscribe({
+                val trackingValue = if (it.isEmpty()) {
+                    TagManager.SCREEN_REPORTS_DETAILS_PRODUCTS_ALT_0
+                } else TagManager.SCREEN_REPORTS_DETAILS_PRODUCTS_ALT
+                trackingScreen.postValue(trackingValue)
+
                 listCellProductsAlternatives.value = it.map { alternative ->
                     createCellModel(alternative)
                 }

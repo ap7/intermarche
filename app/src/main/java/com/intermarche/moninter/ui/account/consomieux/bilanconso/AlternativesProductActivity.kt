@@ -56,6 +56,13 @@ class AlternativesProductActivity :
         }
         setTitleInToolbar(intent.getStringExtra(TITLE_PAGE) ?: "")
         onStartRequest()
+        viewModel.trackingScreen.observe(this) {
+            tagManager.tagScreenView(it)
+        }
+    }
+
+    override fun sendScreenTag() {
+        // Let the viewModel handles the screen view logic
     }
 
     private fun onStartRequest() {

@@ -1521,7 +1521,7 @@ class TagManager(
                 Usabilla.customVariables["user_account_type"] = it
             }
 
-            dataLayer.rucId?.let {
+            dataLayer.rcuId?.let {
                 Usabilla.customVariables["rcu_id"] = it
             }
         }

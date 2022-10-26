@@ -27,7 +27,7 @@ data class DataLayer(
     val userNewsletterSubscription: String? = null,
     val userSegRfm: Int? = null,
     val userEmail: String? = null,
-    val rucId: String? = null,
+    val rcuId: String? = null,
     val userIdRcuSha256: String? = null,
     val userIdSha256: String? = null,
     val userLastOrderDate: String? = null,

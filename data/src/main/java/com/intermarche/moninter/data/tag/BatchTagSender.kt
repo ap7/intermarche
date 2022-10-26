@@ -71,8 +71,11 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
         } ?: Batch.User.editor().removeAttribute(BATCH_SMART_CONSO_IN).save()
     }
 
+    fun sendClientIdentifier(rcuId: String) {
+        Batch.User.editor().setIdentifier(rcuId).save()
+    }
+
     fun sendRcId(rcId: String) {
-        Batch.User.editor().setIdentifier(rcId).save()
         saveAttribute(BATCH_RC_ID, rcId)
     }
 

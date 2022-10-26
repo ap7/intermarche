@@ -236,7 +236,7 @@ internal fun PictoCollector(collector: Product.Collector, modifier: Modifier = M
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         modifier = modifier
-            .height(20.dp)
+            .height(24.dp)
             .semantics {
                 contentDescription = "${collector.collectorPoint} ${collector.collectorLabel}"
             }
@@ -247,7 +247,7 @@ internal fun PictoCollector(collector: Product.Collector, modifier: Modifier = M
             imageUrl = collector.collectorIcon,
             modifier = Modifier
                 .width(32.dp)
-                .height(CART_PICTO_HEIGHT)
+                .height(COLLECTOR_WIDTH)
         )
 
         Text(

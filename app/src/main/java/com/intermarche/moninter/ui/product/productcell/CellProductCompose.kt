@@ -171,6 +171,10 @@ internal fun CellProduct(
                         }
                         if (!isAvailable) {
                             UnavailableProductText()
+                        } else {
+                            collector?.let {
+                                PictoCollector(it)
+                            }
                         }
 
                         marketPlaceSeller?.let {
@@ -637,6 +641,7 @@ enum class CellProductActions {
 
 val CART_PICTO_HEIGHT = 24.dp
 val PICTO_SIZE = 24.dp
+val COLLECTOR_WIDTH = 24.dp
 
 val NEW_IMAGE_SIZE = 140.dp
 val OLD_IMAGE_SIZE = 100.dp

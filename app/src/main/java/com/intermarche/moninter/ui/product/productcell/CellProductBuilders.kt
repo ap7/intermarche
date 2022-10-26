@@ -140,7 +140,7 @@ fun Product.toCellProductUiState(
     hasComment: Boolean = false,
     highlightBenefit: HighlightBenefit? = null
 ): CellProductUiState {
-    val pictos = pictosToQuickView().map { it.imageUrl }
+    val pictos = pictosToQuickView()
     return CellProductUiState(
         renderingMode = cartRendering,
         idProduit = idProduit,
@@ -156,8 +156,9 @@ fun Product.toCellProductUiState(
         productOrigin = productOrigin.formatOrigin(),
         pictoUrl1 = pictos.getOrNull(0),
         pictoUrl2 = pictos.getOrNull(1),
+        pictos = pictos,
         benefit = benefit,
-        shoppingListAllowed = shoppingListAllowed,
+        shoppingListAllowed = shoppingListAllowed && !isMarketPlace,
         isMarketPlace = isMarketPlace,
         hasAlternatives = hasAlternatives ?: false,
         quantityLabel = quantityLabel,

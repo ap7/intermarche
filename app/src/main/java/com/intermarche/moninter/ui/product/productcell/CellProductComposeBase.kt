@@ -89,7 +89,7 @@ internal fun ProductCellLeftColumn(
                 ProductInnitScoreBadge(scoreInnit = scoreInnit)
             }
 
-            ProductImage(
+            CartProductImage(
                 imageUrl = imageUrl,
                 volumeLabel = volumeLabel,
                 modifier = Modifier.padding(top = 4.dp)
@@ -218,7 +218,7 @@ internal fun Pictos(
                     previewPlaceHolder = R.drawable.ic_qualification_placeholder,
                     modifier = Modifier
                         .width(32.dp)
-                        .height(PICTO_HEIGHT)
+                        .height(CART_PICTO_HEIGHT)
                 )
             }
         }
@@ -247,7 +247,7 @@ internal fun PictoCollector(collector: Product.Collector, modifier: Modifier = M
             imageUrl = collector.collectorIcon,
             modifier = Modifier
                 .width(32.dp)
-                .height(PICTO_HEIGHT)
+                .height(CART_PICTO_HEIGHT)
         )
 
         Text(

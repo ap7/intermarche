@@ -22,7 +22,7 @@ data class CellProductUiState(
     val productOrigin: String,
     val pictoUrl1: String?,
     val pictoUrl2: String?,
-
+    val pictos: List<String> = emptyList(),
     val benefit: Benefit?,
     val highlightBenefit: HighlightBenefit? = null,
     val isMarketPlace: Boolean,

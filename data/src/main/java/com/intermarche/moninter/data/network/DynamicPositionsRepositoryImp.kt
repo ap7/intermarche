@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network
 
+import androidx.annotation.Keep
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.DynamicPositionsRepository
@@ -47,11 +48,13 @@ class DynamicPositionsRepositoryImp(
     }
 }
 
+@Keep
 data class BlockPositionJson(
     @SerializedName("id") val id: String,
     @SerializedName("position") val position: Int
 )
 
+@Keep
 data class DynamicPositionJson(
     @SerializedName("blocks") val blocks: List<BlockPositionJson>? = emptyList()
 )

@@ -29,7 +29,7 @@ fun DataLayerJson.toDomain(store: Store, account: Account?): DataLayer {
         userEmail = account?.email,
         userNewsletterSubscription = userNewsletterSubscription,
         userSegRfm = userSegRfm,
-        rucId = rcuId,
+        rcuId = rcuId,
         userIdRcuSha256 = userIdRcuSha256,
         userIdSha256 = userIdSha256,
         userBirthdate = account?.birthDate,

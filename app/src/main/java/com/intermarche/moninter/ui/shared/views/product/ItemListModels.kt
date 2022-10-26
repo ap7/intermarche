@@ -26,7 +26,7 @@ data class CellProductModel(
     val benefit: UiBenefit?,
     val benefitDescription: String?,
     val importantPictoViewModel: ImportantPictoViewModel?,
-    val pictogramsToQuickView: List<Product.Pictogram>,
+    val pictogramsToQuickView: List<String>,
     val productOrigin: String,
     val marketPlaceSeller: String?,
     val offerId: String? = null,

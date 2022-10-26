@@ -117,15 +117,15 @@ open class ProductItemViewModel(
     val conditioning: CharSequence = cellModel.product.conditioning ?: ""
     val urlPicto1 =
         if (cellModel.pictogramsToQuickView.size > 0) {
-            cellModel.pictogramsToQuickView[0].imageUrl
+            cellModel.pictogramsToQuickView[0]
         } else ""
     val urlPicto2 =
         if (cellModel.pictogramsToQuickView.size > 1) {
-            cellModel.pictogramsToQuickView[1].imageUrl
+            cellModel.pictogramsToQuickView[1]
         } else ""
     val urlPicto3 =
         if (cellModel.pictogramsToQuickView.size > 2) {
-            cellModel.pictogramsToQuickView[2].imageUrl
+            cellModel.pictogramsToQuickView[2]
         } else ""
     val deliveryVisibility = cellModel.marketPlaceDelivery != null
     val mkpDelivery = cellModel.marketPlaceDelivery

@@ -45,7 +45,7 @@ fun CellProductForDialogs(model: CellProductUiState) {
             .height(IntrinsicSize.Min)
             .padding(vertical = 8.dp, horizontal = 16.dp)
     ) {
-        ProductImage(
+        CartProductImage(
             imageUrl = model.imageUrl,
             size = 64.dp
         )

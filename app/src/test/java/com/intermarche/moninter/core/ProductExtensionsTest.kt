@@ -29,7 +29,7 @@ import org.robolectric.annotation.Config
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class ProductExtensionsTest {
 
-    private val resources = AndroidResources(RuntimeEnvironment.application)
+    private val resources = AndroidResources(RuntimeEnvironment.getApplication())
 
     private val productData = ProductData()
 

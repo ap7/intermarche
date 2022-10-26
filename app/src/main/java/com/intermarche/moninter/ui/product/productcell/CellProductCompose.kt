@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -94,30 +93,50 @@ internal fun CellProduct(
             )
         }
         Column(
-            modifier = modifier.fillMaxWidth().clickable { listener.invoke(PRODUCT, state) }
+            modifier = modifier.fillMaxSize().clickable { listener.invoke(PRODUCT, state) }
                 .padding(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             FlashSaleBloc(state.highlightBenefit, state.benefit)
+            if (state.scoreInnit != null ||
+                state.pictos.isNotEmpty() ||
+                state.shoppingListAllowed
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().wrapContentHeight(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        state.scoreInnit?.let {
+                            ProductInnitScoreBadge(scoreInnit = state.scoreInnit)
+                        }
+                        PictosProductCompose(state.pictos)
+                    }
+                    if (state.shoppingListAllowed) {
+                        Image(
+                            painter = painterResource(id = R.drawable.ic_add_to_list),
+                            contentScale = ContentScale.Inside,
+                            contentDescription = stringResource(
+                                R.string.product_details_add_to_list_image_content_description
+                            ),
+                            modifier = modifier
+                                .size(32.dp)
+                                .clickable {
+                                    listener.invoke(CellProductActions.SHOPPING_LIST, state)
+                                }
+                        )
+                    }
+                }
+            }
             Row(
+                modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 with(state) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxHeight(),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        scoreInnit?.let {
-                            ProductInnitScoreBadge(scoreInnit = scoreInnit)
-                        }
-                        ProductImage(
-                            imageUrl = imageUrl,
-                            volumeLabel = volumeLabel,
-                            size = NEW_IMAGE_SIZE
-                        )
-                    }
-
+                    ProductImage(state.imageUrl, state.volumeLabel)
                     Column(Modifier.fillMaxSize()) {
                         state.brand?.let {
                             Text(
@@ -167,8 +186,6 @@ internal fun CellProduct(
                                 .padding(8.dp)
                                 .weight(1f)
                         )
-
-                        Pictos(state = state, modifier = Modifier.padding(top = 8.dp, end = 8.dp))
                         Spacer(Modifier.height(8.dp))
 
                         if (state.customOffer) {
@@ -179,9 +196,7 @@ internal fun CellProduct(
                                 fontWeight = FontWeight.Normal,
                                 fontSize = 10.sp
                             )
-                            Spacer(modifier = Modifier.height(12.dp))
                         }
-                        Spacer(modifier = Modifier.height(4.dp))
                     }
                 }
             }
@@ -194,6 +209,25 @@ internal fun CellProduct(
             listActionsOverflow = listActionsOverflow,
             modifier = modifier
         )
+    }
+}
+
+@Suppress("FunctionNaming")
+@ComposePackagePrivate
+@Composable
+internal fun PictosProductCompose(
+    pictos: List<String>,
+    modifier: Modifier = Modifier
+) {
+    Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = modifier) {
+        pictos.forEach { url ->
+            LoadImage(
+                imageUrl = url,
+                previewPlaceHolder = R.drawable.ic_qualification_placeholder,
+                modifier = Modifier
+                    .size(PICTO_SIZE)
+            )
+        }
     }
 }
 
@@ -261,7 +295,37 @@ fun UnavailableProductText() {
 
 @ComposePackagePrivate
 @Composable
-fun ProductImage(
+fun ProductImage(imageUrl: String?, volumeLabel: String?) {
+    Box(Modifier.width(NEW_IMAGE_SIZE)) {
+        LoadImage(
+            imageUrl = imageUrl,
+            placeHolder = R.drawable.bg_product_placeholder,
+            error = R.drawable.ic_product_no_visual,
+            modifier = Modifier.size(NEW_IMAGE_SIZE),
+            previewPlaceHolder = R.drawable.ic_product_no_visual
+        )
+
+        volumeLabel?.let {
+            Text(
+                text = it,
+                textAlign = TextAlign.Center,
+                fontFamily = intermarcheFont,
+                fontWeight = FontWeight.Normal,
+                fontSize = 10.sp,
+                modifier = Modifier
+                    .width(40.dp)
+                    .align(Alignment.BottomStart)
+                    .border(1.dp, color = grey900, RoundedCornerShape(4.dp))
+                    .background(color = Color.White)
+                    .padding(vertical = 2.dp)
+            )
+        }
+    }
+}
+
+@ComposePackagePrivate
+@Composable
+fun CartProductImage(
     imageUrl: String?,
     modifier: Modifier = Modifier,
     volumeLabel: String? = null,
@@ -571,7 +635,8 @@ enum class CellProductActions {
     PRODUCT, SHOPPING_LIST, ADD_CART, ADD_CART_QUANTITY, ALTERNATIVES, DELETE, COMMENT
 }
 
-val PICTO_HEIGHT = 24.dp
+val CART_PICTO_HEIGHT = 24.dp
+val PICTO_SIZE = 24.dp
 
 val NEW_IMAGE_SIZE = 140.dp
 val OLD_IMAGE_SIZE = 100.dp

@@ -114,12 +114,14 @@ data class Store(
     ) : Parcelable
 
     @Parcelize
+    @Keep
     data class DateSlot(
         val from: LocalDate,
         val to: LocalDate
     ) : Parcelable
 
     @Parcelize
+    @Keep
     data class GeoIdentity(
         val region: String,
         val departmentCode: String,
@@ -142,6 +144,7 @@ data class Store(
 }
 
 @Parcelize
+@Keep
 data class StoreNews(
     val beginDate: ZonedDateTime,
     val endDate: ZonedDateTime,

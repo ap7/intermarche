@@ -47,12 +47,13 @@ interface PaymentBenefit : Parcelable {
 }
 
 @Parcelize
+@Keep
 data class TermsOfUse(
     val minAmount: Double? = null,
     val products: String? = null,
     val accessMode: AccessMode
 ) : Parcelable {
-
+    @Keep
     enum class AccessMode { ALL, SHIPPING, PICKUP, DRIVE, DRIVELIGHT, DRIVESOLO, DRIVE24 }
 }
 

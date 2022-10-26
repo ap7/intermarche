@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.offers
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -297,6 +298,7 @@ data class CustomOffersUIData(
 )
 
 @Parcelize
+@Keep
 data class CustomOfferUIData(
     val image: String,
     val discountValue: Pair<String, Int>,

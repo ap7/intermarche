@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.account
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import io.reactivex.Completable
 import io.reactivex.Single
@@ -14,6 +15,7 @@ interface AccountService {
     fun getPELWalletUrl(accountId: String): Single<MeansOfPaymentResponse>
 }
 
+@Keep
 data class MeansOfPaymentResponse(@SerializedName("redirectURL") val redirectURL: String)
 
 class UpdateAccountException(

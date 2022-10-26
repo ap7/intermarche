@@ -12,6 +12,7 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.shared.views.BarcodeView
 import com.intermarche.moninter.ui.utils.databinding.wording
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -36,7 +37,11 @@ class FullScreenLoyaltyCardActivity : BaseActivity() {
         injector.appComponent().inject(this)
 
         viewModel.walletActivationUrl.observe(this) {
-            openCustomTab(it)
+            it?.let {
+                openCustomTab(it)
+            } ?: kotlin.run {
+                displaySnackbar(R.string.error_tech_message)
+            }
         }
         viewModel.userData.observe(this) { infos ->
             findViewById<BarcodeView>(R.id.kiwi_barcode).code = infos.cardNumber

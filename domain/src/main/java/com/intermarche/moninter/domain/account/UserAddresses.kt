@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.account
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.account.Account.Country
 import kotlinx.parcelize.Parcelize
 
@@ -10,6 +11,7 @@ data class UserAddresses(
 )
 
 @Parcelize
+@Keep
 data class BillingAddress(
     val address: String,
     val zipCode: String,
@@ -21,6 +23,7 @@ data class BillingAddress(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class UserAddress(
     val id: Int = ID_ADDRESS_IN_CREATION,
     val label: String,
@@ -38,6 +41,7 @@ data class UserAddress(
 }
 
 @Parcelize
+@Keep
 data class UserAddressInfo(
     val floor: Floor? = null,
     val building: String? = null,
@@ -56,6 +60,7 @@ data class UserAddressInfo(
 ) : Parcelable
 
 @Parcelize
+@Keep
 data class UserInfo(
     val firstName: String,
     val lastName: String,

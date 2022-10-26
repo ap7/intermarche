@@ -183,7 +183,7 @@ class DeliveryMethodsMainViewModel(
                 is UnauthorizedException ->
                     Timber.d("Token initialize failed, user will be logged out")
                 else -> {
-                    finishWithResult.setValue(Pair(Activity.RESULT_CANCELED, null))
+                    finishWithResult.postValue(Pair(Activity.RESULT_CANCELED, null))
                 }
             }
         }

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.checkout
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
@@ -13,6 +14,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
+@Keep
 data class OrderData(
     val amount: Double?,
     val billingAddress: BillingAddress?,

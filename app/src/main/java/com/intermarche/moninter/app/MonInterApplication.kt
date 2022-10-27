@@ -146,8 +146,9 @@ class MonInterApplication : BuildTypeApplication() {
         }
 
         Philology.init(object : PhilologyRepositoryFactory {
-            override fun getPhilologyRepository(locale: Locale): PhilologyRepository? {
-                return PhilologyRepositoryImp
+            val repository by lazy { PhilologyRepositoryImp(this@MonInterApplication) }
+            override fun getPhilologyRepository(locale: Locale): PhilologyRepository {
+                return repository
             }
         })
 

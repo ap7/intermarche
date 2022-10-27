@@ -23,7 +23,7 @@ interface CommunityApi {
     @DELETE("/communities/v1/customers/{userId}/memberships/{type}")
     suspend fun deleteCommunityStatus(
         @Path("userId") userId: String,
-        @Path("type") type: String,
+        @Path("communityType") type: String,
     ): Response<CommunityFamilyResponseJson>
 
     @Multipart

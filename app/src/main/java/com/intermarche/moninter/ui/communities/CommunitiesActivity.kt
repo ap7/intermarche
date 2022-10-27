@@ -26,6 +26,7 @@ import com.intermarche.moninter.ui.communities.babies.CommunityBabyActivity
 import com.intermarche.moninter.ui.communities.budget.CommunityBudgetActivity
 import com.intermarche.moninter.ui.communities.budget.CommunityBudgetHubScreen
 import com.intermarche.moninter.ui.communities.families.CommunityFamilyActivity
+import com.intermarche.moninter.ui.communities.families.attachment.CommunityFamilyAttachmentActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.displaySnackbar
@@ -97,42 +98,37 @@ class CommunitiesActivity :
             CommunitiesAction.SeeConditions -> {
                 goTo(LoyaltyTosActivity.createIntent(this, true))
             }
-            is CommunitiesAction.Update -> {
-                val intent = when (it.type) {
-                    CommunityType.BIG_FAMILY -> CommunityFamilyActivity.createIntent(
-                        this,
-                        viewModel.getCommunityStatus(CommunityType.BIG_FAMILY),
-                        viewModel.getApiTypeFromCommunityType(CommunityType.BIG_FAMILY),
-                        viewModel.getFamilyChildren()
-                    )
-                    CommunityType.BABY -> CommunityBabyActivity.createIntent(
-                        this,
-                        viewModel.getCommunityStatus(CommunityType.BABY),
-                        viewModel.getApiTypeFromCommunityType(CommunityType.BABY),
-                        viewModel.getBabyInfos()
-                    )
-                    CommunityType.LIMITED_BUDGET -> CommunityBudgetActivity.createIntent(
-                        this,
-                        viewModel.getCommunityStatus(CommunityType.LIMITED_BUDGET),
-                        viewModel.getApiTypeFromCommunityType(CommunityType.LIMITED_BUDGET),
-                    )
-                }
-                startForResult.launch(intent)
-            }
+            is CommunitiesAction.Update,
             is CommunitiesAction.Extend,
             is CommunitiesAction.ExtendAttachment -> {
                 val intent = when (it.type) {
-                    CommunityType.BIG_FAMILY -> CommunityFamilyActivity.createIntent(
-                        this,
-                        viewModel.getCommunityStatus(CommunityType.BIG_FAMILY),
-                        viewModel.getApiTypeFromCommunityType(CommunityType.BIG_FAMILY),
-                        viewModel.getFamilyChildren()
-                    )
-                    CommunityType.BABY -> CommunityBabyActivity.createIntent(
-                        this,
-                        viewModel.getCommunityStatus(CommunityType.BABY),
-                        viewModel.getApiTypeFromCommunityType(CommunityType.BABY)
-                    )
+                    CommunityType.BIG_FAMILY -> {
+                        val status = viewModel.getCommunityStatus(CommunityType.BIG_FAMILY)
+                        if (status == CommunityStatus.REFUSE) {
+                            CommunityFamilyAttachmentActivity.createIntent(
+                                this,
+                                viewModel.getFamilyChildren(),
+                                viewModel.getApiTypeFromCommunityType(CommunityType.BIG_FAMILY)
+                            )
+                        } else {
+                            CommunityFamilyActivity.createIntent(
+                                this,
+                                viewModel.getCommunityStatus(CommunityType.BIG_FAMILY),
+                                viewModel.getApiTypeFromCommunityType(CommunityType.BIG_FAMILY),
+                                viewModel.getFamilyChildren()
+                            )
+                        }
+                    }
+                    CommunityType.BABY -> {
+                        val babyInfos = if (it is CommunitiesAction.Update)
+                            viewModel.getBabyInfos() else null
+                        CommunityBabyActivity.createIntent(
+                            this,
+                            viewModel.getCommunityStatus(CommunityType.BABY),
+                            viewModel.getApiTypeFromCommunityType(CommunityType.BABY),
+                            babyInfos
+                        )
+                    }
                     CommunityType.LIMITED_BUDGET -> CommunityBudgetActivity.createIntent(
                         this,
                         viewModel.getCommunityStatus(CommunityType.LIMITED_BUDGET),

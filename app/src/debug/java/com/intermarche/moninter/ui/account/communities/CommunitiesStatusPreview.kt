@@ -161,7 +161,7 @@ fun PreviewCommuBabyClosedRefusalValid() {
         previewData.copy(
             status = CommunityStatus.CLOTURE,
             refusalExplanation = "pièce jointe illisible",
-            expiresAfterToday = true
+            validSubscription = true
         )
     ) {}
 }
@@ -173,7 +173,7 @@ fun PreviewCommuBabyClosedRefusalInvalid() {
         previewData.copy(
             status = CommunityStatus.CLOTURE,
             refusalExplanation = "pièce jointe illisible",
-            expiresAfterToday = false
+            validSubscription = false
         )
     ) {}
 }

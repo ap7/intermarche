@@ -194,6 +194,7 @@ class AccountAdvantagesViewModel(
                 _loyaltyState.emit(State.Success(loyalty))
                 visitsInfosData.postValue(visits)
             }.onFailure {
+                _loyaltyState.emit(State.Error(it, null))
                 Timber.e("Error while fetching loyalty infos")
             }
         }

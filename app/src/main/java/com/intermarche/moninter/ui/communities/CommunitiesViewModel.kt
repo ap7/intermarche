@@ -92,7 +92,7 @@ class CommunitiesViewModel(
                     ChronoUnit.DAYS.between(now.localDate(), it).toInt()
                 },
                 pregnancyOngoing = matchingResponse.communityDetails?.children?.firstOrNull()?.dueDate?.let { true },
-                expiresAfterToday = matchingResponse.expirationDate?.let {
+                validSubscription = matchingResponse.expirationDate?.let {
                     it.isAfter(now.localDate())
                 }
             )
@@ -137,5 +137,5 @@ data class CommunitiesUIState(
     val refusalExplanation: String? = null,
     val remainingDays: Int? = null,
     val pregnancyOngoing: Boolean? = null,
-    val expiresAfterToday: Boolean? = null
+    val validSubscription: Boolean? = null
 )

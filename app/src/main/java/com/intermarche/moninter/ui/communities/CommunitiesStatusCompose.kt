@@ -347,24 +347,33 @@ fun CommunityInvalidContent(
             } else {
                 when {
                     uiInfos.expirationDate == null -> R.string.community_status_invalid
-                    uiInfos.expiresAfterToday == true -> {
+                    uiInfos.validSubscription == true -> {
                         color = ItmColors.green500
                         R.string.community_status_validated
                     }
-                    uiInfos.expiresAfterToday == false -> R.string.community_status_expired
+                    uiInfos.validSubscription == false -> R.string.community_status_expired
                     else -> R.string.community_status_refusal
                 }
             }
             CommunityStatusDot(color, wording)
         }
         if (uiInfos.validationDate != null && uiInfos.expirationDate != null) {
-            CommunityStatusDate(
-                stringResource(
-                    R.string.community_status_validated_date,
-                    uiInfos.validationDate,
-                    uiInfos.expirationDate
+            if (uiInfos.validSubscription == true) {
+                CommunityStatusDate(
+                    stringResource(
+                        R.string.community_status_validated_date,
+                        uiInfos.validationDate,
+                        uiInfos.expirationDate
+                    )
                 )
-            )
+            } else {
+                CommunityStatusDate(
+                    stringResource(
+                        R.string.community_status_date_expired,
+                        uiInfos.expirationDate
+                    )
+                )
+            }
         }
         Spacer(modifier = Modifier.height(8.dp))
         uiInfos.refusalExplanation?.let {

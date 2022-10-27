@@ -768,7 +768,7 @@
     <string name="community_status_processing_active_validated">Validée le %1$s</string>
     <string name="community_status_validated">Validée</string>
     <string name="community_status_validated_date">Validée le %1$s - Expire le %2$s</string>
-    <string name="community_status_validated_baby">Votre enfant est né ? Renseignez sa date de naissance et son nom.</string>
+    <string name="community_status_validated_baby">Votre enfant est né ? Renseignez sa date de naissance et son prénom.</string>
     <string name="community_status_see_products">Voir les produits</string>
     <string name="community_status_expire_soon">Arrive à expiration</string>
     <string name="community_status_expire_soon_date">Expire le %s</string>

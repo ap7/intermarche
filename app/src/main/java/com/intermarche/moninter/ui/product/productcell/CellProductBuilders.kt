@@ -20,7 +20,6 @@ import com.intermarche.moninter.domain.product.getQuantity
 import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ui.cart.decoratePriceBeforeDiscount
-import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel
 import com.intermarche.moninter.ui.product.getScoreColor
 import com.intermarche.moninter.ui.product.productcell.CellProductActions.COMMENT
 import com.intermarche.moninter.ui.product.productcell.CellProductActions.DELETE
@@ -32,7 +31,6 @@ import com.intermarche.moninter.ui.shared.views.product.getDeliveryLabel
 import com.intermarche.moninter.utils.ComposePackagePrivate
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
-import com.intermarche.moninter.utils.formatCDNImageUrl
 
 @Composable
 fun CellProduct(
@@ -170,12 +168,6 @@ fun Product.toCellProductUiState(
             pricePerUnit = toPricePerUnitLabel(countryLocale)
         ) else null,
         customOffer = customOffer,
-        francoScoreUrl = francoScore?.let {
-            formatCDNImageUrl(
-                ProductDetailsViewModel.FRANCO_SCORE_REPO,
-                "${ProductDetailsViewModel.FRANCO_SCORE_IMAGE_URL_PATH}$it"
-            )
-        },
         marketPlaceSeller = marketPlace?.seller?.name,
         marketPlaceDelivery = getDeliveryLabel(),
         collector = collector,

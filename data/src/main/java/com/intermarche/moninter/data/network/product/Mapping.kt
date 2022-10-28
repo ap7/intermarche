@@ -121,7 +121,6 @@ internal fun ProductJson.toProduct(
         provider = provider,
         strikethroughPrice = mapStrikethroughPrice(hasDiscount),
         category = category,
-        francoScore = francoScore,
         tracking = tracking?.toDomain() ?: trackingCode?.let {
             Tracking(type = "PREDIGGO", code = it)
         }

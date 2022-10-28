@@ -33,7 +33,6 @@ data class CellProductUiState(
 
     val price: ProductPriceModel?,
     val customOffer: Boolean,
-    val francoScoreUrl: String?,
     val marketPlaceSeller: String?,
     val marketPlaceDelivery: String?,
     val collector: Product.Collector?,

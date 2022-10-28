@@ -64,7 +64,6 @@ data class ProductJson(
     @SerializedName("categorie") val category: String? = null,
     @Deprecated("20210929 - replaced by tracking field en structure ECITM-16852")
     @SerializedName("trackingCode") val trackingCode: String? = null,
-    @SerializedName("francoScore") val francoScore: Int? = null,
     @SerializedName("tracking") val tracking: TrackingJson? = null
 ) : Parcelable {
 

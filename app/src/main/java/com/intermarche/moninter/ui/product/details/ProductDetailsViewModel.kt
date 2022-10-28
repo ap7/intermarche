@@ -237,9 +237,6 @@ open class ProductDetailsViewModel(
 
     val imageUrlEnergyClass = ObservableField<String?>()
     val imageUrlRepairIndex = ObservableField<String?>()
-    val francoScoreImageUrl =
-        ObservableField<String?>(buildFrancoScoreImageUrl(product.francoScore))
-    val francoScoreVisibility: ObservableBoolean = ObservableBoolean(product.francoScore != null)
     /* ****************************************
     * Exposed dynamic vals
    * ****************************************/
@@ -289,8 +286,6 @@ open class ProductDetailsViewModel(
         const val ID_PICTO_JACKPOT = 29
         const val REPAIRABILITY_CDN_REPO = "repairability/"
         const val ENERGY_CDN_REPO = "energy/"
-        const val FRANCO_SCORE_REPO = "Labels-Francoscore/"
-        const val FRANCO_SCORE_IMAGE_URL_PATH = "FRANCOSCORE_"
         const val CATEGORY_QUALITY_LOCAL_PRODUCER = "34"
     }
     /* ****************************************
@@ -819,12 +814,6 @@ open class ProductDetailsViewModel(
         loadDetails()
     }
 
-    private fun buildFrancoScoreImageUrl(francoScore: Int?): String? {
-        return if (francoScore != null) {
-            formatCDNImageUrl(FRANCO_SCORE_REPO, "$FRANCO_SCORE_IMAGE_URL_PATH$francoScore")
-        } else null
-    }
-
     private fun buildLocalProducerSectionInfo(): Boolean {
         val localProducerImageUrl = product.pictograms.firstOrNull {
             it.idCategory == QUALITY_LOCAL_PRODUCER.id
@@ -857,10 +846,6 @@ open class ProductDetailsViewModel(
 
     private fun setDetails(productDetails: ProductDetails) {
         setAlternativeProducts(productDetails)
-        if (francoScoreImageUrl.get() == null && productDetails.product.francoScore != null) {
-            francoScoreImageUrl.set(buildFrancoScoreImageUrl(productDetails.product.francoScore))
-            francoScoreVisibility.set(true)
-        }
         imageUrlEnergyClass.set(
             formatCDNImageUrl(
                 cdnRepo = ENERGY_CDN_REPO,

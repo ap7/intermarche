@@ -104,14 +104,6 @@ internal fun ProductCellLeftColumn(
                     fontSize = 10.sp
                 )
             }
-            if (francoScoreUrl != null && state.renderingMode != CART) {
-                LoadImage(
-                    imageUrl = francoScoreUrl,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(50.dp)
-                )
-            }
         }
     }
 }

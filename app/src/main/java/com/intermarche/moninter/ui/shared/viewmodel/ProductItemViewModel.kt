@@ -22,8 +22,6 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.product.FlashSaleViewModel
-import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel.Companion.FRANCO_SCORE_IMAGE_URL_PATH
-import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel.Companion.FRANCO_SCORE_REPO
 import com.intermarche.moninter.ui.product.details.getCountDownTimerFlashSale
 import com.intermarche.moninter.ui.product.formattedScore
 import com.intermarche.moninter.ui.product.productInfoUnavailableType
@@ -33,7 +31,6 @@ import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.android.toCategoryFormat
-import com.intermarche.moninter.utils.formatCDNImageUrl
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -95,11 +92,6 @@ open class ProductItemViewModel(
                 )
             }.size
         )
-    val francoScoreImageUrl = cellModel.product.francoScore?.let {
-        formatCDNImageUrl(FRANCO_SCORE_REPO, "$FRANCO_SCORE_IMAGE_URL_PATH$it")
-    }
-    val francoScoreVisibility: ObservableBoolean =
-        ObservableBoolean(cellModel.product.francoScore != null)
     val description: CharSequence = cellModel.description
     val brand: String? = cellModel.product.brand
     val label: String = cellModel.product.label

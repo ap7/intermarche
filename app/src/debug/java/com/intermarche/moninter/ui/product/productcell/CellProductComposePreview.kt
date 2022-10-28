@@ -43,7 +43,6 @@ val cellProductFixtureEmpty = CellProductUiState(
     quantity = 0,
     price = null,
     customOffer = false,
-    francoScoreUrl = null,
     marketPlaceDelivery = null,
     marketPlaceSeller = null,
     collector = null,
@@ -323,10 +322,6 @@ fun CellProductUiState.fixtureCollector() = copy(
     )
 )
 
-fun CellProductUiState.fixtureFrancoScore() = copy(
-    francoScoreUrl = "https://ecorct5-img1.intermarche.com/fr/Ressources/images/Labels-Francoscore/FRANCOSCORE_32.png"
-)
-
 fun CellProductUiState.fixtureBio() = copy(
     label = "$label, label Bio",
     pictoUrl1 = "https://ecorct5-img1.intermarche.com/fr/Ressources/images/publication/27189.png"
@@ -369,7 +364,6 @@ val cellProductFixtureMax = cellProductFixtureEmpty
     .fixtureBasic()
     .fixturePUV()
     .fixtureQuali2()
-    .fixtureFrancoScore()
     .fixtureFlash()
     .fixtureScoreInnit()
     .fixturePriceMax()

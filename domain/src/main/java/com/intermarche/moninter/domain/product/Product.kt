@@ -62,7 +62,6 @@ data class Product(
     val category: String? = null,
     @Transient val addToCartRules: AddToCartRules? = null,
     @Transient val description: String? = null,
-    val francoScore: Int? = null,
     val tracking: Tracking? = null
 ) : Parcelable, BaseScoreInnitObject(
     customProductScoreInnit = customProductScoreInnit,

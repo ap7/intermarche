@@ -2,25 +2,17 @@ package com.intermarche.moninter.ui.home
 
 import android.graphics.Rect
 import android.view.View
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
@@ -35,7 +27,6 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.retailmedia.Quadriptique
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
@@ -47,9 +38,6 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModelAdapter
 import com.intermarche.moninter.utils.dpToPx
 import dev.chrisbanes.snapper.ExperimentalSnapperApi
-import dev.chrisbanes.snapper.SnapOffsets
-import dev.chrisbanes.snapper.rememberSnapperFlingBehavior
-import kotlinx.coroutines.launch
 
 @Suppress("LongParameterList")
 class QuadriptiqueViewModel(
@@ -130,69 +118,18 @@ fun bindSlider(
 @OptIn(ExperimentalSnapperApi::class)
 @Composable
 fun QuadriptiqueProductPager(productItemViewModels: List<ProductItemViewModel>) {
-    val pagerState = rememberLazyListState()
-    val currentItem = remember {
-        derivedStateOf {
-            if (pagerState.firstVisibleItemScrollOffset > 1) {
-                pagerState.firstVisibleItemIndex + 1
-            } else pagerState.firstVisibleItemIndex
-        }
-    }
     Column(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.Center
     ) {
-        val coroutineScope = rememberCoroutineScope()
-        LazyRow(
-            modifier = Modifier.fillMaxWidth(),
-            state = pagerState,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-            contentPadding = PaddingValues(horizontal = 16.dp),
-            flingBehavior = rememberSnapperFlingBehavior(
-                lazyListState = pagerState,
-                snapOffsetForItem = SnapOffsets.Start
-            )
+        Row(
+            modifier = Modifier.fillMaxWidth()
+                .horizontalScroll(rememberScrollState())
+                .height(IntrinsicSize.Max).padding(horizontal = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            items(productItemViewModels, key = { item: ProductItemViewModel ->
-                item.cellModel.product.itemId ?: item.cellModel.product.idProduit
-            }) {
+            productItemViewModels.forEach {
                 ProductItemViewCompose(it)
-            }
-        }
-        if (productItemViewModels.size > 1) {
-            Spacer(Modifier.height(8.dp))
-            Box(
-                modifier = Modifier.fillMaxWidth(),
-                contentAlignment = Alignment.Center
-            ) {
-                LazyRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    items(productItemViewModels.size) {
-                        Box(
-                            Modifier.padding(vertical = 8.dp)
-                                .size(16.dp)
-                                .background(ItmColors.white, CircleShape)
-                                .clickable {
-                                    if (it != currentItem.value) {
-                                        coroutineScope.launch {
-                                            pagerState.scrollToItem(it)
-                                        }
-                                    }
-                                },
-                            contentAlignment = Alignment.Center
-                        ) {
-                            if (it == currentItem.value) {
-                                Box(
-                                    modifier = Modifier.size(8.dp).background(
-                                        ItmColors.red500,
-                                        CircleShape
-                                    )
-                                )
-                            }
-                        }
-                    }
-                }
             }
         }
     }

@@ -58,6 +58,7 @@ import com.intermarche.moninter.ui.product.getScoreColor
 import com.intermarche.moninter.ui.product.productcell.CellProductActions.PRODUCT
 import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering.ALTERNATIVES_HISTORY
 import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering.CART
+import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering.SLIDER
 import com.intermarche.moninter.utils.ComposePackagePrivate
 
 @Composable
@@ -70,8 +71,7 @@ fun CellProductSlider(
     Card(
         elevation = 4.dp,
         modifier = modifier
-            .width(350.dp)
-            .height(200.dp),
+            .width(360.dp),
         shape = RoundedCornerShape(8.dp)
     ) {
         CellProduct(state = state, listener = listener, listActionsOverflow = listActionsOverflow)
@@ -137,7 +137,9 @@ internal fun CellProduct(
                 }
             }
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().run {
+                    if (state.renderingMode == SLIDER) this.weight(1.0F) else this
+                },
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 with(state) {

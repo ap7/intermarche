@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
+import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
@@ -72,6 +73,7 @@ class RecommendationMainViewModel(
     val addToShoppingListLiveData: LiveData<Unit> = _addToShoppingListLiveData
 
     val productId = product?.itemId
+    val isProductCellRedesignEnabled = CellProductRenderChooser.isProductCellRedesignEnabled
     val toReplaceItemViewModel = product?.let {
         ProductItemViewModel(
             it.toCellModel(

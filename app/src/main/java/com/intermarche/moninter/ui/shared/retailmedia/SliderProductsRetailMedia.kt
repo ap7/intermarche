@@ -93,8 +93,8 @@ abstract class SliderProductsRetailMedia(
                             }
                         },
                         isUserConnected = pair.second,
-                        layout = R.layout.quadriptique_list_item,
                         isInSlider = true,
+                        layout = R.layout.quadriptique_list_item,
                         invisibleFrancoScore = format.products.any { product ->
                             product.francoScore != null
                         }

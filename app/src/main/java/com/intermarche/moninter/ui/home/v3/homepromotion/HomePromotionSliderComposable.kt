@@ -4,16 +4,17 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.LocalOverscrollConfiguration
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
@@ -86,58 +87,42 @@ fun HomePromotionSliderComposable(
                         CompositionLocalProvider(
                             LocalOverscrollConfiguration provides null
                         ) {
-                            LazyRow(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                contentPadding = PaddingValues(horizontal = 16.dp)
+                            Row(
+                                modifier = Modifier.fillMaxWidth()
+                                    .horizontalScroll(rememberScrollState())
+                                    .height(IntrinsicSize.Max).padding(horizontal = 8.dp),
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
-                                /***
-                                 * Card visual shop to see more product
-                                 */
                                 shopsState.selectedHomeShopId?.let { shopId ->
                                     shopsState.homeShops.firstOrNull { item ->
                                         item.shopId == shopId
                                     }?.let { selectedShop ->
-                                        item {
-                                            HomeVisualShop(
-                                                shopId = shopId,
-                                                shopTitle = selectedShop.title,
-                                                imageUrl = selectedShop.images.mainImageUrl,
-                                                onVisualShopClick = {
-                                                    onHomeShopRedirection(it)
-                                                }
+                                        HomeVisualShop(
+                                            shopId = shopId,
+                                            shopTitle = selectedShop.title,
+                                            imageUrl = selectedShop.images.mainImageUrl,
+                                            onVisualShopClick = {
+                                                onHomeShopRedirection(it)
+                                            }
 
-                                            )
-                                        }
+                                        )
                                     }
                                 }
-
-                                /***
-                                 * Slider that contain 5 products
-                                 */
-                                items(shopsState.productList, key = {
-                                    it.product.itemId ?: it.product.idProduit
-                                }) { productCell ->
+                                shopsState.productList.forEach {
                                     CellProduct(
-                                        cellModel = productCell,
+                                        cellModel = it,
                                         shoppingListAllowed = shopsState.isAddToShoListAllowed,
                                         cartRendering = CellProductCartRendering.SLIDER,
                                         listener = listenerCellProduct
                                     )
                                 }
-
-                                /***
-                                 * Card to see more product
-                                 */
-                                item {
-                                    shopsState.selectedHomeShopId?.let { shopId ->
-                                        HomeShopCardSeeMoreProduct(
-                                            shopId = shopId,
-                                            onSeeMoreProductClick = {
-                                                onHomeShopRedirection(it)
-                                            }
-                                        )
-                                    }
+                                shopsState.selectedHomeShopId?.let { shopId ->
+                                    HomeShopCardSeeMoreProduct(
+                                        shopId = shopId,
+                                        onSeeMoreProductClick = {
+                                            onHomeShopRedirection(it)
+                                        }
+                                    )
                                 }
                             }
                         }

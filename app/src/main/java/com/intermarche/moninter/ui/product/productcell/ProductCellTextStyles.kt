@@ -8,6 +8,14 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 
+// styleName: action/button/button-L
+val actionButtonL = TextStyle(
+    fontFamily = opensansFont,
+    fontWeight = FontWeight.Bold,
+    fontSize = 16.sp,
+    lineHeight = 24.sp
+)
+
 // styleName: tuile produit/LV-VF-MOMENT-12;
 val moment = TextStyle(
     fontFamily = intermarcheFont,

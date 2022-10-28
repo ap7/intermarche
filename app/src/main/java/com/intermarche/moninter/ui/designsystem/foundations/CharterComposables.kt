@@ -57,12 +57,12 @@ fun MonInterTheme(content: @Composable () -> Unit) {
             h6 = TextStyle(
                 fontFamily = intermarcheFont,
                 fontWeight = FontWeight.Bold,
-                fontSize = 16.sp,
+                fontSize = 16.sp
             ),
             // Used in TextField Label, when field empty.
             subtitle1 = ItmTextStyles.contentLR,
             // Used for label, on top of textFields
-            caption = ItmTextStyles.contentSSB,
+            caption = ItmTextStyles.contentSSB
         ),
         content = content
     )

@@ -56,6 +56,7 @@ import com.intermarche.moninter.ui.designsystem.organisms.MoreMenu
 import com.intermarche.moninter.ui.product.formattedScore
 import com.intermarche.moninter.ui.product.getScoreColor
 import com.intermarche.moninter.ui.product.productcell.CellProductActions.PRODUCT
+import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering.ALTERNATIVES_HISTORY
 import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering.CART
 import com.intermarche.moninter.utils.ComposePackagePrivate
 
@@ -93,7 +94,9 @@ internal fun CellProduct(
             )
         }
         Column(
-            modifier = modifier.fillMaxSize().clickable { listener.invoke(PRODUCT, state) }
+            modifier = modifier
+                .fillMaxSize()
+                .clickable { listener.invoke(PRODUCT, state) }
                 .padding(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
@@ -103,7 +106,9 @@ internal fun CellProduct(
                 state.shoppingListAllowed
             ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth().wrapContentHeight(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .wrapContentHeight(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -204,7 +209,8 @@ internal fun CellProduct(
                     }
                 }
             }
-            BenefitPrice(state, listener)
+            BenefitPrice(state = state, listener = listener)
+            SimilarBlocCompose(model = state, listener = listener)
         }
     } else {
         CartCellProduct(
@@ -253,7 +259,8 @@ fun BenefitPrice(
             Spacer(Modifier.width(NEW_IMAGE_SIZE))
         }
 
-        state.price?.let {
+        // TODO check condition here for isAvailible?
+        state.price?.takeUnless { state.renderingMode == ALTERNATIVES_HISTORY }?.let {
             Row(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
@@ -627,10 +634,11 @@ fun CartMarketPlaceDelivery(
 }
 
 fun CellProductUiState.shouldDisplayPrice(): Boolean {
-    val renderingModeValid = renderingMode != CellProductCartRendering.ALTERNATIVES_HISTORY
+    val renderingModeValid = renderingMode != ALTERNATIVES_HISTORY
     return isAvailable && renderingModeValid && price != null
 }
 
+// FIXME : Delete if not needed ALTERNATIVES rendering
 enum class CellProductCartRendering {
     NONE, SHELF, CART, ALTERNATIVES, ALTERNATIVES_HISTORY, HISTORY, CUMBERSOME, SCAN_HISTORY, SLIDER
 }

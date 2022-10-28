@@ -78,7 +78,9 @@ private fun ShelfQuantity(
             isAvailable ->
                 AddToCart(model = model, listener = listener, modifier = modifier)
             else ->
-                Alternatives(model = model, listener = listener, modifier = modifier)
+                if (!CellProductRenderChooser.isProductCellRedesignEnabled) {
+                    Alternatives(model = model, listener = listener, modifier = modifier)
+                }
         }
     }
 }
@@ -176,6 +178,7 @@ fun Alternatives(
     listener: (CellProductActions, CellProductUiState) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    // TODO check renderer and change call!
     ItemQuantityIcon(iconRes = R.drawable.ic_substitution, {
         listener.invoke(
             CellProductActions.ALTERNATIVES,

@@ -14,6 +14,7 @@ appdistrib_fr_auto:
     - .rules_fr_auto
     - .rules_tags_small
     - .rules_env_dev
+    - .bin_cache_pull_push
   script:
     - ./gradlew appDistributionUploadFrAuto --serviceCredentialsFile=app/dev-fr.json --groups=team-mobile --appId=1:961318148718:android:86893a39c4a793e462247f
 
@@ -49,6 +50,7 @@ appdistrib_fr_rc:
   extends:
     - .rules_fr_rc
     - .rules_tags_small
+    - .bin_cache_pull
     - .rules_env_rc
   script:
     - ./gradlew appDistributionUploadFrRc --serviceCredentialsFile=app/recette-fr.json --groups=team-mobile,homologateurs-tnr --appId=1:1053044486004:android:5655a240d7b07834078621
@@ -69,6 +71,7 @@ appdistrib_fr_ct:
     - .rules_fr_ct
     - .artifacts_assemble
     - .rules_tags_small
+    - .bin_cache_pull
     - .rules_env_rc
   script:
     - ./gradlew appDistributionUploadFrRc --serviceCredentialsFile=app/recette-fr.json --groups=tests-de-charge --appId=1:1053044486004:android:5655a240d7b07834078621
@@ -79,6 +82,7 @@ publish_fr_release:
     - .rules_fr_rc
     - .artifacts_publish
     - .rules_tags_medium
+    - .build_cache_pull
   script:
     - echo -n ${ANDROID_KEYSTORE} | base64 -d > app/itm.keystore
     - |

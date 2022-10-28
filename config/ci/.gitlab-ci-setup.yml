@@ -3,6 +3,7 @@ get_build_number:
   extends:
     - .rules_fr_rc
     - .rules_tags_small
+    - .bin_cache_pull
   script:
     - |
       versionFull=$(./gradlew -q getAppVersionName)

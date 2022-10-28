@@ -5,6 +5,7 @@ debug_tests:
   extends:
     - .rules_quality
     - .rules_tags_large
+    - .build_cache_pull
   script:
     - ./gradlew clean testFrDebugUnitTest
     - ls -R | grep test-results
@@ -32,6 +33,7 @@ sonar:
   extends:
     - .rules_quality
     - .rules_tags_large
+    - .build_cache_pull
   script:
     - |
       version=$(./gradlew -q getAppVersionName)

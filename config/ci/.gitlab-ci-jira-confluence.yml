@@ -3,6 +3,7 @@ update_jira:
   extends:
     - .rules_update_jira
     - .rules_tags_small
+    - .bin_cache_pull
   script:
     - |
       version=$(./gradlew -q getAppVersionName)
@@ -17,6 +18,7 @@ update_confluence:
   extends:
     - .rules_fr_rc
     - .rules_tags_small
+    - .bin_cache_pull
   script:
     - |
       version=$(./gradlew -q getAppVersionName)

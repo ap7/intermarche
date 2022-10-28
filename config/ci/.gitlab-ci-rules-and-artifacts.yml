@@ -89,7 +89,7 @@
       - app/build/outputs/*
     expire_in: 3 mos
 
-.build_cache_pull_push:
+.build_cache_pull_push: #cache all app dep.
   cache:
     key: APP_AND_MONINTER_CACHE_KEY
     paths:
@@ -99,6 +99,20 @@
 .build_cache_pull:
   cache:
     key: APP_AND_MONINTER_CACHE_KEY
+    paths:
+      - .gradle/
+    policy: pull
+
+.bin_cache_pull_push:
+  cache:
+    key: GRADLE_BIN_CACHE_KEY
+    paths:
+      - .gradle/
+    policy: pull-push
+
+.bin_cache_pull: #small cache dep to avoid download gradle bin.
+  cache:
+    key: GRADLE_BIN_CACHE_KEY
     paths:
       - .gradle/
     policy: pull

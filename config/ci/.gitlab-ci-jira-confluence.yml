@@ -2,6 +2,7 @@ update_jira:
   stage: update_jira
   extends:
     - .rules_update_jira
+    - .rules_tags_small
   script:
     - |
       version=$(./gradlew -q getAppVersionName)
@@ -15,6 +16,7 @@ update_confluence:
   stage: update_confluence
   extends:
     - .rules_fr_rc
+    - .rules_tags_small
   script:
     - |
       version=$(./gradlew -q getAppVersionName)
@@ -24,6 +26,7 @@ teams_notification:
   stage: teams_notification
   extends:
     - .rules_teams_notification
+    - .rules_tags_small
   script:
     - curl "https://gitlab-ecommerce.intermarche.com/api/v4/projects/166/pipelines/$CI_PIPELINE_ID/jobs?private_token=$GITLAB_PRIVATE_TOKEN&scope[]=failed" > failed_jobs.json
     - ./teams.sh

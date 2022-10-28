@@ -4,13 +4,16 @@ build_fr_auto:
     - .rules_build_fr_auto
     - .artifacts_assemble
     - .build_cache_pull_push
+    - .rules_tags_large
   script:
     - ./gradlew assembleFrAuto -P build_number=$CI_PIPELINE_ID --info --stacktrace > assemble.log
 
 appdistrib_fr_auto:
-  stage: upload_app_distrib
+  stage: deploy
   extends:
     - .rules_fr_auto
+    - .rules_tags_small
+    - .rules_env_dev
   script:
     - ./gradlew appDistributionUploadFrAuto --serviceCredentialsFile=app/dev-fr.json --groups=team-mobile --appId=1:961318148718:android:86893a39c4a793e462247f
 
@@ -20,6 +23,7 @@ build_fr_rc:
     - .rules_build_fr_rc
     - .artifacts_assemble
     - .build_cache_pull
+    - .rules_tags_large
   script:
     - echo $BUILD_NUMBER
     - ./gradlew compileFrReleaseSources assembleFrRc -P build_number=$BUILD_NUMBER --info --stacktrace > assemble.log
@@ -32,6 +36,7 @@ build_fr_release:
     - .rules_fr_nightly_build
     - .artifacts_assemble
     - .build_cache_pull
+    - .rules_tags_large
   script:
     - echo $BUILD_NUMBER
     - echo -n ${ANDROID_KEYSTORE} | base64 -d > app/itm.keystore
@@ -40,9 +45,11 @@ build_fr_release:
     - get_build_number
 
 appdistrib_fr_rc:
-  stage: upload_app_distrib
+  stage: deploy
   extends:
     - .rules_fr_rc
+    - .rules_tags_small
+    - .rules_env_rc
   script:
     - ./gradlew appDistributionUploadFrRc --serviceCredentialsFile=app/recette-fr.json --groups=team-mobile,homologateurs-tnr --appId=1:1053044486004:android:5655a240d7b07834078621
 
@@ -52,13 +59,17 @@ build_fr_ct:
     - .rules_fr_ct
     - .artifacts_assemble
     - .build_cache_pull
+    - .rules_tags_large
   script:
     - ./gradlew assembleFrRc -P build_number=$CI_PIPELINE_ID -P default_environment=PREPROD --info --stacktrace > assemble.log
 
 appdistrib_fr_ct:
-  stage: upload_app_distrib
+  stage: deploy
   extends:
     - .rules_fr_ct
+    - .artifacts_assemble
+    - .rules_tags_small
+    - .rules_env_rc
   script:
     - ./gradlew appDistributionUploadFrRc --serviceCredentialsFile=app/recette-fr.json --groups=tests-de-charge --appId=1:1053044486004:android:5655a240d7b07834078621
 
@@ -67,6 +78,7 @@ publish_fr_release:
   extends:
     - .rules_fr_rc
     - .artifacts_publish
+    - .rules_tags_medium
   script:
     - echo -n ${ANDROID_KEYSTORE} | base64 -d > app/itm.keystore
     - |

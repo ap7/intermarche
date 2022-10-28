@@ -1,7 +1,7 @@
 default:
   image: registry-red.mousquetaires.com/red/app-android-moninter-builder
   tags:
-    - mobile
+    - small
 
 variables:
   GRADLE_OPTS: '-Dorg.gradle.daemon=false -Dkotlin.incremental=false -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=2g -XX:+HeapDumpOnOutOfMemoryError -Dfile.encoding=UTF-8" -Dandroid.enableUnitTestBinaryResource=false'
@@ -22,7 +22,7 @@ stages:
   - setup
   - quality
   - build
-  - upload_app_distrib
+  - deploy #this will upload to app distrib name changed for JIRA INTEGRATION
   - release
   - update_jira
   - update_confluence

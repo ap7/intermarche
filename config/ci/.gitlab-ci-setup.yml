@@ -2,6 +2,7 @@ get_build_number:
   stage: setup
   extends:
     - .rules_fr_rc
+    - .rules_tags_small
   script:
     - |
       versionFull=$(./gradlew -q getAppVersionName)

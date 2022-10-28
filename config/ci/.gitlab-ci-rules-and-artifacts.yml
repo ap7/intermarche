@@ -102,3 +102,23 @@
     paths:
       - .gradle/
     policy: pull
+
+.rules_tags_large:
+  tags:
+    - large
+
+.rules_tags_small:
+  tags:
+    - small
+
+.rules_tags_medium:
+  tags:
+    - medium
+
+.rules_env_dev:
+  environment:
+    name: DEV
+
+.rules_env_rc:
+  environment:
+    name: RC

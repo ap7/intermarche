@@ -4,6 +4,7 @@ debug_tests:
   stage: quality
   extends:
     - .rules_quality
+    - .rules_tags_large
   script:
     - ./gradlew clean testFrDebugUnitTest
     - ls -R | grep test-results
@@ -22,6 +23,7 @@ code_analysis:
   extends:
     - .rules_quality
     - .build_cache_pull
+    - .rules_tags_small
   script:
     - ./gradlew detekt ktlinCheck --continue
 
@@ -29,6 +31,7 @@ sonar:
   stage: quality
   extends:
     - .rules_quality
+    - .rules_tags_large
   script:
     - |
       version=$(./gradlew -q getAppVersionName)

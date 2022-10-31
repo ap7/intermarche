@@ -9,7 +9,7 @@ update_jira:
       version=$(./gradlew -q getAppVersionName)
       RESULT=$(git log --no-merges -n 1 | grep -o "(.*)")
       data="{\"update\":{\"labels\":[{\"add\":\"${version}_$CI_PIPELINE_ID\"}]}}"
-      echo $RESULT | awk -v RS="(" -v FS=")" 'NR>1{ print $1 }' | while read jira; do curl -v -u 'mathieu.lecoupeur-ext@mousquetaires.com:nFU8opH7lLqXSEROaGxT27AA' -X PUT --data ${data} -H 'Content-Type: application/json' https://mousquetaires.atlassian.net/rest/api/3/issue/${jira}
+      echo $RESULT | awk -v RS="(" -v FS=")" 'NR>1{ print $1 }' | while read jira; do curl -v -u 'mohamedmalek.chouchene@mousquetaires.com:4mHjlhPS1PX83luEhM0C5D8C' -X PUT --data ${data} -H 'Content-Type: application/json' https://mousquetaires.atlassian.net/rest/api/3/issue/${jira}
       done
   allow_failure: true
 

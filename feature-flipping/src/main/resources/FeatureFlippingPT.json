@@ -112,7 +112,7 @@
       "id": "entree_consomieux",
       "name": "Entrée Consomieux",
       "description": "",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "fiche_carburant",
@@ -328,7 +328,7 @@
       "id": "consomieux_periode",
       "name": "Consomieux période",
       "description": "",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "wording_avantages_carte",
@@ -341,6 +341,18 @@
       "name": "new store locator",
       "description": "",
       "isEnabled": true
+    },
+    {
+      "id": "store_locator_DQE_search",
+      "name": "use DQE for store locator address search",
+      "description": "",
+      "isEnabled": true
+    },
+    {
+      "id": "tech_store_locator_zoned_search",
+      "name": "new store locator zoned search",
+      "description": "",
+      "isEnabled": false
     },
     {
       "id": "mat_en_vacances",

@@ -636,8 +636,11 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun providePagedOrderPlacedRepository(api: OrdersPlacedApi): PagedOrderPlacedRepository {
-        return PagedOrderPlacedRepositoryImpl(api, getStringI18N(R.string.days))
+    fun providePagedOrderPlacedRepository(
+        api: OrdersPlacedApi,
+        gson: Gson
+    ): PagedOrderPlacedRepository {
+        return PagedOrderPlacedRepositoryImpl(api, gson, getStringI18N(R.string.days))
     }
 
     @Provides

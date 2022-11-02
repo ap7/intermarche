@@ -13,6 +13,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.data.OrderHistoryAnalyticsKeys.MoreMenuAction
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.databinding.OrderMkpDetailsItemBinding
+import com.intermarche.moninter.domain.order.OrderAlreadyConfirmedException
 import com.intermarche.moninter.domain.product.Seller
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
@@ -25,6 +26,7 @@ import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.CancelMkpOr
 import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.ReorderSuccess
 import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactActivity
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.displayPdfFileOrShowError
 import com.intermarche.moninter.utils.displaySnackbar
@@ -72,6 +74,7 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
         handleActions()
     }
 
+    @Suppress("LongMethod")
     private fun handleActions() {
         viewModel.onEvent.observe(this) { event ->
             when (event) {
@@ -112,8 +115,18 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
                     goTo(MkpSellerInfoActivity.createIntent(this, event.seller))
                 }
                 is TypeEventMKPOrderDetail.ConfirmOrderReceptionError -> {
-                    displaySnackbar(
-                        messageRes = R.string.error_ws,
+                    if (event.throwable is OrderAlreadyConfirmedException) {
+                        showAlertDialog {
+                            setTitle(R.string.order_details_mkp_confirm_order_error_title)
+                            setMessage(R.string.order_details_mkp_confirm_order_error_message)
+                            setPositiveButton(R.string.close_dialog) { dialog, _ ->
+                                dialog.dismiss()
+                            }
+                        }
+                    } else displaySnackbar(
+                        messageRes = event.throwable.toCommonErrorStringRes(
+                            specificMessageRes = R.string.error_tech_message
+                        ),
                         actionLabelRes = R.string.retry,
                         duration = Snackbar.LENGTH_LONG,
                         snackbarType = SnackbarType.ERROR

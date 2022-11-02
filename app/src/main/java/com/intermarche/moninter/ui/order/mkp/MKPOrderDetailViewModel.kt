@@ -282,7 +282,9 @@ class MKPOrderDetailViewModel(
                 }
                 .onFailure {
                     Timber.e(it)
-                    _onEvent.postValue(TypeEventMKPOrderDetail.ConfirmOrderReceptionError)
+                    _onEvent.postValue(
+                        TypeEventMKPOrderDetail.ConfirmOrderReceptionError(it)
+                    )
                 }.also {
                     isConfirmOrderInProgress.set(false)
                 }
@@ -381,7 +383,7 @@ sealed class TypeEventMKPOrderDetail {
     object DownloadInvoiceError : TypeEventMKPOrderDetail()
     data class ShareInvoiceFile(val uri: Uri) : TypeEventMKPOrderDetail()
     data class NavigateToSellerInfo(val seller: Seller) : TypeEventMKPOrderDetail()
-    object ConfirmOrderReceptionError : TypeEventMKPOrderDetail()
+    data class ConfirmOrderReceptionError(val throwable: Throwable) : TypeEventMKPOrderDetail()
 }
 
 data class ProductDisplayForRecyclerViewMkp(

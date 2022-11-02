@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.UnexpectedException
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created.Item
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.mock
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.After
@@ -52,7 +53,7 @@ class PagedOrderPlacedRepositoryImplTest {
 
     @Before
     fun setUp() {
-        repository = PagedOrderPlacedRepositoryImpl(ordersPlacedApi, "days")
+        repository = PagedOrderPlacedRepositoryImpl(ordersPlacedApi, mock(), "days")
     }
 
     @After

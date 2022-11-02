@@ -64,3 +64,5 @@ interface PagedOrderPlacedRepository {
         subOrderId: String
     ): Result<Unit>
 }
+
+class OrderAlreadyConfirmedException : Throwable()

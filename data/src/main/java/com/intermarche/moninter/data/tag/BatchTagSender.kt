@@ -17,6 +17,7 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
         const val BATCH_ECOM_ATTRIBUTE_NAME = "magasin_ecommerce"
         const val BATCH_SMART_CONSO_IN = "consentement_smartconso"
         const val BATCH_RC_ID = "rc_id"
+        const val BATCH_USER_LOGGED_IN = "utilisateur_connecte"
         const val BATCH_USER_LAST_ORDER_DATE = "date_derniere_commande"
         const val BATCH_ORDERS_IN_MONTH = "nb_commandes_mois"
         const val BATCH_CHOSEN_STORE_ID = "id_magasin_choisi"
@@ -58,7 +59,19 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
     }
 
     fun resetAppData() {
-        Batch.User.editor().clearAttributes()
+        val attributesList = listOf(
+            BATCH_RC_ID,
+            BATCH_USER_LAST_ORDER_DATE,
+            BATCH_ORDERS_IN_MONTH,
+            BATCH_USER_FIRSTNAME,
+            BATCH_USER_BIRTHDATE,
+            BATCH_USER_LOYALTY_AMOUNT,
+            BATCH_USER_LOYALTY_VISITS,
+            BATCH_USER_LOYALTY_AMOUNT_TEMP
+        )
+        attributesList.forEach {
+            removeAttribute(it)
+        }
     }
 
     fun sendUserPushOptin() {
@@ -77,6 +90,10 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
 
     fun sendRcId(rcId: String) {
         saveAttribute(BATCH_RC_ID, rcId)
+    }
+
+    fun sendUserIsLoggedIn(isLoggedIn: Boolean) {
+        saveAttribute(BATCH_USER_LOGGED_IN, isLoggedIn)
     }
 
     fun sendUserLastOrderDate(date: Date) {
@@ -125,24 +142,6 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
         attributesList.forEach {
             removeAttribute(it)
         }
-    }
-
-    fun resetOnSignOut() {
-        val attributesList = listOf(
-            BATCH_RC_ID,
-            BATCH_USER_LAST_ORDER_DATE,
-            BATCH_ORDERS_IN_MONTH,
-            BATCH_USER_FIRSTNAME,
-            BATCH_USER_BIRTHDATE,
-            BATCH_USER_LOYALTY_CARD,
-            BATCH_USER_LOYALTY_AMOUNT,
-            BATCH_USER_LOYALTY_VISITS,
-            BATCH_USER_LOYALTY_AMOUNT_TEMP
-        )
-        attributesList.forEach {
-            removeAttribute(it)
-        }
-        Batch.User.editor().setIdentifier(null).save()
     }
 
     /**

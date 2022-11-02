@@ -200,6 +200,7 @@ class TagContext(
         dataLayer.userId?.let {
             batchTagSender.sendRcId(it)
         }
+        batchTagSender.sendUserIsLoggedIn(dataLayer.userId?.isBlank() == false)
         dataLayer.storeIdITM?.let {
             batchTagSender.sendUserChosenStoreId(it)
         }
@@ -222,7 +223,7 @@ class TagContext(
     }
 
     fun resetBatchAttributesOnSignOut() {
-        batchTagSender.resetOnSignOut()
+        batchTagSender.resetAppData()
     }
 
     fun updateFaqEntry(faqTitle: String) {

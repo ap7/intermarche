@@ -7,6 +7,7 @@ import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
+import com.intermarche.moninter.ui.designsystem.foundations.opensansFontCondensed
 
 // styleName: action/button/button-L
 val actionButtonL = TextStyle(
@@ -66,15 +67,15 @@ val marque = TextStyle(
     fontSize = 14.sp,
     fontWeight = FontWeight.Bold,
     color = ItmColors.grey700,
-    lineHeight = 24.sp
+    lineHeight = 16.sp
 )
 
 val description = TextStyle(
     fontFamily = opensansFont,
-    fontSize = 14.sp,
+    fontSize = 16.sp,
     fontWeight = FontWeight.Normal,
     color = ItmColors.grey900,
-    lineHeight = 24.sp
+    lineHeight = 16.sp
 )
 
 val conditionnement = TextStyle(
@@ -82,10 +83,10 @@ val conditionnement = TextStyle(
     fontSize = 14.sp,
     fontWeight = FontWeight.Normal,
     color = ItmColors.grey700,
-    lineHeight = 24.sp
+    lineHeight = 16.sp
 )
 val paysOrigine24 = TextStyle(
-    fontFamily = opensansFont,
+    fontFamily = opensansFontCondensed,
     fontSize = 24.sp,
     fontWeight = FontWeight.W300,
     color = ItmColors.grey300,

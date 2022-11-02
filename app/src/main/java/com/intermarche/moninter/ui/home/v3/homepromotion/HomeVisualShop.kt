@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.home.v3
 import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
@@ -35,18 +34,23 @@ fun HomeVisualShop(
     Card(
         elevation = SHOP_CARD_ELEVATION,
         shape = RoundedCornerShape(SHOP_CARD_ROUNDED_CORNER_SHAPE),
-        modifier = Modifier.width(SHOP_CARD_WIDTH).defaultMinSize(minHeight = SHOP_CARD_HEIGHT)
+        modifier = Modifier
+            .width(SHOP_CARD_WIDTH)
+            .defaultMinSize(minHeight = SHOP_CARD_HEIGHT)
     ) {
         Column(
             modifier = Modifier
                 .clickable {
                     onVisualShopClick(shopId)
                 }
-                .fillMaxWidth(),
+                .fillMaxSize(),
             verticalArrangement = Arrangement.Center
         ) {
             LoadImage(
-                modifier = Modifier.fillMaxWidth().height(128.dp).padding(8.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(128.dp)
+                    .padding(8.dp),
                 imageUrl = imageUrl,
                 placeHolder = R.drawable.bg_product_placeholder,
                 error = R.drawable.ic_product_error,
@@ -54,19 +58,16 @@ fun HomeVisualShop(
                 previewPlaceHolder = R.drawable.ic_product_error
             )
 
-            Box(
-                modifier = Modifier.fillMaxSize()
-                    .weight(1.0F)
-                    .padding(8.dp)
-            ) {
-                TextContentLSB(
-                    labelString = shopTitle,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.align(Alignment.Center),
-                    overflow = TextOverflow.Ellipsis,
-                    maxLines = 3
-                )
-            }
+            TextContentLSB(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .align(Alignment.CenterHorizontally)
+                    .padding(8.dp),
+                labelString = shopTitle,
+                textAlign = TextAlign.Center,
+                overflow = TextOverflow.Ellipsis,
+                maxLines = 3
+            )
         }
     }
 }

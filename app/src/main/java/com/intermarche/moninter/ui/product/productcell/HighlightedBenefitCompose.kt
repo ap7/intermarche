@@ -49,7 +49,7 @@ fun FlashSaleBloc(highlightBenefit: HighlightBenefit?, benefit: Benefit?) {
                     color = ItmColors.orange500,
                     shape = RoundedCornerShape(4.dp)
                 )
-                .padding(8.dp),
+                .padding(4.dp),
             text = it.label,
             textAlign = TextAlign.Center,
             style = moment,

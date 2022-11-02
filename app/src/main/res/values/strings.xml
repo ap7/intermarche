@@ -3146,6 +3146,6 @@ déjà associé à mon compte</string>
     <string name="home_promo_shops_card_see_more_products">Voir plus de produits</string>
     <!--new cell product-->
     <string name="old_price_prefix">au lieu de %s</string>
-    <string name="benefit_bundle_discount_text_right">SUR LE %s ÈME</string>
+    <string name="benefit_bundle_discount_text_right">SUR LE %sÈME</string>
 </resources>
 

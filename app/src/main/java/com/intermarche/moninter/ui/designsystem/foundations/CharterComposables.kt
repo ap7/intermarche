@@ -30,6 +30,11 @@ val opensansFont = FontFamily(
     Font(R.font.opensans_semibold, FontWeight.SemiBold),
     Font(R.font.opensans_bold, FontWeight.Bold)
 )
+val opensansFontCondensed by lazy {
+    FontFamily(
+        Font(R.font.opensans_condensed_light, FontWeight.Light)
+    )
+}
 
 @Composable
 fun MonInterTheme(content: @Composable () -> Unit) {

@@ -50,7 +50,7 @@ private fun formatBenefitValue(isAmount: Boolean, value: Double): String {
         currency = currency,
         price = value,
         round = true
-    ) else "${value.toInt()} %"
+    ) else "${value.toInt()}%"
 }
 
 @Composable

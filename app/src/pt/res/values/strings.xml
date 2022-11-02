@@ -676,16 +676,16 @@
     <string name="custom_offers_optout_empty_message">T_Autorisez au préalable la navigation digitale personnalisée dans votre compte pour accéder aux offres personnalisées comme il vous plaît.</string>
     <string name="custom_offers_optout_empty_message_cta">T_Modifier mes préférences</string>
 
-    <string name="loyalty_state_waiting_association_title">A associação do seu cartão está em curso</string>
-    <string name="loyalty_state_waiting_association_message">Estamos a associar o seu cartão de fidelidade à conta Intermarché. Esta operação pode levar alguns minutos.</string>
+  <string name="loyalty_state_waiting_association_title">A associação do seu cartão está em curso</string>
+  <string name="loyalty_state_waiting_association_message">Estamos a associar o seu cartão de fidelidade à conta Intermarché. Esta operação pode levar alguns minutos.</string>
 
-    <string name="loyalty_exceed_error_dialog_message">O montante do saldo creditado no seu cartão de fidelidade não parece estar atualizado. Introduza novamente o montante do saldo que pretende utilizar.</string>
+  <string name="loyalty_exceed_error_dialog_message">O montante do saldo creditado no seu cartão de fidelidade não parece estar atualizado. Introduza novamente o montante do saldo que pretende utilizar.</string>
 
-    <string name="associate_loyalty_card_title">Associar o meu cartão</string>
-    <string name="activate_loyalty_card_title">Ativar o meu cartão</string>
-    <string name="menu_action_sopping_cart">Carrinho</string>
+  <string name="associate_loyalty_card_title">Associar o meu cartão</string>
+  <string name="activate_loyalty_card_title">Ativar o meu cartão</string>
+  <string name="menu_action_sopping_cart">Carrinho</string>
 
-    <string name="nav_bar_account">Conta</string>
+  <string name="nav_bar_account">Conta</string>
   <string name="nav_bar_loyalty">Fidelidade</string>
   <string name="nav_bar_quick_shopping">As minhas listas</string>
   <string name="nav_bar_shelves">Secções</string>
@@ -704,23 +704,23 @@
   <string name="communities_baby_conditions_1">T_Être futur parent ou s’occuper d’un enfant de moins de 2 ans</string>
   <string name="communities_baby_explanation">T_(1) Offre réservée aux clients possédant la carte de fidélité Intermarché et inscrits à la communauté Intermarché bébés. Tous les jours, 10 % sur les rayons bébé : alimentation bébé (excepté le lait 1er âge), hygiène bébé, coton et couches, petite et grosse puériculture, chaussures pour bébé, layette bébé, crédités sur votre carte de fidélité dans la limite de 30 euros maximum par mois et par carte. Offre non cumulable avec toute autre offre promotionnelle ou avantage fidélité.</string>
 
-    <string name="communities_budget_title">T_L\'avantage petits budgets</string>
-    <string name="communities_budget_desc">T_5% en avantage carte tous les jours sur toutes vos courses en magasin et en ligne hors boissons alcoolisées</string>
-    <string name="communities_budget_title_subscription">T_Inscription à l\'avantage petits budgets</string>
-    <string name="communities_budget_title_check">T_Je confirme les informations suivantes</string>
-    <string name="communities_budget_title_check_condition_1">T_Le montant de mon quotient familial est inférieur ou égal à 850 €.</string>
-    <string name="communities_budget_title_check_condition_2">T_Mon attestation de quotient familial CAF ou MSA date de moins d\'un mois.</string>
-    <string name="communities_budget_title_check_condition_3">T_Mon nom est bien mentionné sur l\'attestation du quotient familial CAF ou MSA fournie et identique à celui renseigné sur ma carte de fidélité.</string>
-    <string name="communities_budget_title_check_condition_error">T_Merci de bien vouloir confirmer ces informations</string>
-    <string name="communities_budget_title_check_condition_next">T_Suivant</string>
-    <string name="communities_budget_attachment_title">T_Pièces justificatives</string>
-    <string name="communities_budget_attachment_desc">T_Transmettez-nous vos pièces justificatives :</string>
-    <string name="communities_budget_attachment_info1">T_•\t\t\tJustificatif de quotient familial CAF ou MSA daté de moins d’un mois</string>
-    <string name="communities_budget_attachment_info2">T_•\t\t\tJustificatif d\'identité (carte d\'identité, passeport ou permis de conduire)</string>
-    <string name="communities_budget_attachment_ratio_help">T_Comment obtenir le quotient familial ?</string>
-    <string name="communities_budget_attachment_pick_file">T_Choisir un fichier</string>
-    <string name="communities_budget_attachment_subscribe">T_Valider</string>
-    <string name="communities_budget_attachment_quantity">T_1 fichier minimum</string>
+  <string name="communities_budget_title">T_L\'avantage petits budgets</string>
+  <string name="communities_budget_desc">T_5% en avantage carte tous les jours sur toutes vos courses en magasin et en ligne hors boissons alcoolisées</string>
+  <string name="communities_budget_title_subscription">T_Inscription à l\'avantage petits budgets</string>
+  <string name="communities_budget_title_check">T_Je confirme les informations suivantes</string>
+  <string name="communities_budget_title_check_condition_1">T_Le montant de mon quotient familial est inférieur ou égal à 850 €.</string>
+  <string name="communities_budget_title_check_condition_2">T_Mon attestation de quotient familial CAF ou MSA date de moins d\'un mois.</string>
+  <string name="communities_budget_title_check_condition_3">T_Mon nom est bien mentionné sur l\'attestation du quotient familial CAF ou MSA fournie et identique à celui renseigné sur ma carte de fidélité.</string>
+  <string name="communities_budget_title_check_condition_error">T_Merci de bien vouloir confirmer ces informations</string>
+  <string name="communities_budget_title_check_condition_next">T_Suivant</string>
+  <string name="communities_budget_attachment_title">T_Pièces justificatives</string>
+  <string name="communities_budget_attachment_desc">T_Transmettez-nous vos pièces justificatives :</string>
+  <string name="communities_budget_attachment_info1">T_•\t\t\tJustificatif de quotient familial CAF ou MSA daté de moins d’un mois</string>
+  <string name="communities_budget_attachment_info2">T_•\t\t\tJustificatif d\'identité (carte d\'identité, passeport ou permis de conduire)</string>
+  <string name="communities_budget_attachment_ratio_help">T_Comment obtenir le quotient familial ?</string>
+  <string name="communities_budget_attachment_pick_file">T_Choisir un fichier</string>
+  <string name="communities_budget_attachment_subscribe">T_Valider</string>
+  <string name="communities_budget_attachment_quantity">T_1 fichier minimum</string>
 
   <string name="communities_family_title">T_Intermarché familles nombreuses</string>
   <string name="communities_family_desc">T_10 % en avantage carte sur les produits Pâturages, Chabrior et Paquito (2)</string>
@@ -742,13 +742,13 @@
   <string name="community_family_child_other">T_Enfant supplémentaire</string>
   <string name="community_family_child_other_subtitle">T_Enfant supplémentaire</string>
 
-    <string name="community_family_not_enough_children">T_Vous devez renseigner l’identité d’au moins 3 enfants pour vous inscrire.</string>
-    <string name="community_family_no_minor">T_Au moins un des enfant doit être mineur.</string>
+  <string name="community_family_not_enough_children">T_Vous devez renseigner l’identité d’au moins 3 enfants pour vous inscrire.</string>
+  <string name="community_family_no_minor">T_Au moins un des enfant doit être mineur.</string>
 
-    <string name="community_family_child_title">T_Indiquez l\'identité du %s :</string>
-    <string name="community_family_child_title_alternate">T_Indiquez l\'identité de l\'enfant :</string>
-    <string name="community_family_child_name">T_Nom*</string>
-    <string name="community_family_child_firstname">T_Prénom*</string>
+  <string name="community_family_child_title">T_Indiquez l\'identité du %s :</string>
+  <string name="community_family_child_title_alternate">T_Indiquez l\'identité de l\'enfant :</string>
+  <string name="community_family_child_name">T_Nom*</string>
+  <string name="community_family_child_firstname">T_Prénom*</string>
   <string name="community_family_child_birthdate">T_Date de naissance*</string>
   <string name="community_family_child_mandatory">T_*Champs obligatoire</string>
   <string name="community_family_child_error">T_Veuillez renseigner ce champs</string>
@@ -769,8 +769,8 @@
   <string name="community_family_attachment_valid_cta_conditions">T_En cliquant sur « Valider », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
   <string name="community_family_attachment_valid_cta_conditions_link">T_Voir les Conditions Générales d\'Utilisation</string>
   <string name="community_family_attachment_size_suffix">T_.ko</string>
-    <string name="community_family_conditions_explanation">T_Tous les champs sont obligatoires. A défaut, votre demande d’inscription ne sera pas prise en compte. Le responsable de traitement est ITM ALIMENTAIRE INTERNATIONAL, dont le siège social est situé 24 rue Auguste Chabrières 75015 PARIS.\n\nVos données à caractère personnel sont traitées dans le cadre de votre adhésion aux communautés et aux avantages du programme de fidélité sélectionnés par vos soins, des échanges d’informations entre nous, et la gestion de vos demandes d’exercice de droits.\n\nVous et vos enfants renseignés, disposez d’un droit d’accès, de rectification, d’effacement de vos données à caractère personnel, d’un droit à la limitation du traitement, d’un droit d’opposition, d’un droit à la portabilité de vos données et du droit de définir des directives relatives à la conservation, à l\'effacement et à la communication de vos données à caractère personnel après votre décès. Il est précisé que si l’un de vos enfants exerce l’un de ses droits ayant pour conséquence le retrait de ses données, nous pouvons être amené à ne plus vous accorder les avantages liés aux communautés si les conditions d’éligibilité ne sont plus réunies.\n\nPour en savoir plus sur les traitements de vos données et sur la gestion de vos droits :</string>
-    <string name="community_family_conditions_explanation_click">T_Cliquez ici</string>
+  <string name="community_family_conditions_explanation">T_Tous les champs sont obligatoires. A défaut, votre demande d’inscription ne sera pas prise en compte. Le responsable de traitement est ITM ALIMENTAIRE INTERNATIONAL, dont le siège social est situé 24 rue Auguste Chabrières 75015 PARIS.\n\nVos données à caractère personnel sont traitées dans le cadre de votre adhésion aux communautés et aux avantages du programme de fidélité sélectionnés par vos soins, des échanges d’informations entre nous, et la gestion de vos demandes d’exercice de droits.\n\nVous et vos enfants renseignés, disposez d’un droit d’accès, de rectification, d’effacement de vos données à caractère personnel, d’un droit à la limitation du traitement, d’un droit d’opposition, d’un droit à la portabilité de vos données et du droit de définir des directives relatives à la conservation, à l\'effacement et à la communication de vos données à caractère personnel après votre décès. Il est précisé que si l’un de vos enfants exerce l’un de ses droits ayant pour conséquence le retrait de ses données, nous pouvons être amené à ne plus vous accorder les avantages liés aux communautés si les conditions d’éligibilité ne sont plus réunies.\n\nPour en savoir plus sur les traitements de vos données et sur la gestion de vos droits :</string>
+  <string name="community_family_conditions_explanation_click">T_Cliquez ici</string>
 
   <string name="community_baby_activity_title">T_Intermarché bébés</string>
   <string name="community_baby_title">T_Inscription à la communauté bébé</string>
@@ -785,22 +785,22 @@
   <string name="community_baby_cgu_cta">T_Voir les Conditions Générales d\'Utilisation</string>
   <string name="communities_baby_error_birth">T_La date de naissance doit être de moins de 2 ans et de plus d\'un jour</string>
   <string name="communities_baby_error_pregnancy">T_La date de terme doit être d\'au moins un jour et de neuf mois maximum</string>
-    <string name="community_baby_conditions_explanation">T_Tous les champs sont obligatoires. A défaut, votre demande d’inscription ne sera pas prise en compte. Le responsable de traitement est ITM ALIMENTAIRE INTERNATIONAL, dont le siège social est situé 24 rue Auguste Chabrières 75015 PARIS.\n\nVos données à caractère personnel sont traitées dans le cadre de l’adhésion aux communautés et des avantages du programme de fidélité sélectionnés par vos soins, des échanges d’informations entre nous, et la gestion de vos demandes d’exercice de droits.\n\nVous disposez d’un droit d’accès, de rectification, d’effacement de vos données à caractère personnel, d’un droit à la limitation du traitement, d’un droit d’opposition, d’un droit à la portabilité de vos données et du droit de définir des directives relatives à la conservation, à l\'effacement et à la communication de vos données à caractère personnel après votre décès. Pour en savoir plus sur les traitements de vos données et sur la gestion de vos droits :</string>
+  <string name="community_baby_conditions_explanation">T_Tous les champs sont obligatoires. A défaut, votre demande d’inscription ne sera pas prise en compte. Le responsable de traitement est ITM ALIMENTAIRE INTERNATIONAL, dont le siège social est situé 24 rue Auguste Chabrières 75015 PARIS.\n\nVos données à caractère personnel sont traitées dans le cadre de l’adhésion aux communautés et des avantages du programme de fidélité sélectionnés par vos soins, des échanges d’informations entre nous, et la gestion de vos demandes d’exercice de droits.\n\nVous disposez d’un droit d’accès, de rectification, d’effacement de vos données à caractère personnel, d’un droit à la limitation du traitement, d’un droit d’opposition, d’un droit à la portabilité de vos données et du droit de définir des directives relatives à la conservation, à l\'effacement et à la communication de vos données à caractère personnel après votre décès. Pour en savoir plus sur les traitements de vos données et sur la gestion de vos droits :</string>
 
   <string name="community_status_processing">T_En cours de traitement</string>
   <string name="community_status_processing_title">T_Il nous reste à valider vos pièces justificatives</string>
   <string name="community_status_processing_desc">T_Vous recevrez dans les prochains jours un e-mail pour confirmer votre inscription</string>
   <string name="community_status_processing_prolong_desc">T_Vous recevrez dans les prochains jours un e-mail suite au traitement de votre demande d\'inscription</string>
-    <string name="community_status_baby_processing_desc">T_Vous allez recevoir un e-mail suite au traitement de votre demande d\'inscription.</string>
-    <string name="community_status_baby_processing_prolong_desc">T_Votre demande est finalisée. Vous recevrez un e-mail dès la prolongation de vos avantages.</string>
-    <string name="community_status_processing_active">T_Vos avantages restent actifs toute la durée du traitement</string>
-    <string name="community_status_processing_active_validated">T_Validée le %1$s</string>
-    <string name="community_status_validated">T_Validée</string>
-    <string name="community_status_validated_date">T_Validée le %1$s - Expire le %2$s</string>
-    <string name="community_status_validated_baby">T_Votre enfant est né ? Renseignez sa date de naissance et son nom !</string>
-    <string name="community_status_see_products">T_Voir les produits</string>
-    <string name="community_status_expire_soon">T_Arrive à expiration</string>
-    <string name="community_status_expire_soon_date">T_Expire le %s</string>
+  <string name="community_status_baby_processing_desc">T_Vous allez recevoir un e-mail suite au traitement de votre demande d\'inscription.</string>
+  <string name="community_status_baby_processing_prolong_desc">T_Votre demande est finalisée. Vous recevrez un e-mail dès la prolongation de vos avantages.</string>
+  <string name="community_status_processing_active">T_Vos avantages restent actifs toute la durée du traitement</string>
+  <string name="community_status_processing_active_validated">T_Validée le %1$s</string>
+  <string name="community_status_validated">T_Validée</string>
+  <string name="community_status_validated_date">T_Validée le %1$s - Expire le %2$s</string>
+  <string name="community_status_validated_baby">T_Votre enfant est né ? Renseignez sa date de naissance et son nom !</string>
+  <string name="community_status_see_products">T_Voir les produits</string>
+  <string name="community_status_expire_soon">T_Arrive à expiration</string>
+  <string name="community_status_expire_soon_date">T_Expire le %s</string>
     <string name="community_status_expire_soon_extend">T_Prolonger mon inscription</string>
     <string name="community_status_expire_soon_remaining">T_%d jours restants : pour continuer à bénéficier des avantages de votre communauté, prolongez votre inscription</string>
     <string name="community_status_expire_soon_baby">T_Vous pouvez prolonger votre inscription si vous attendez un nouvel enfant</string>
@@ -3003,7 +3003,7 @@
 
     <!--new cell product-->
     <string name="old_price_prefix">T_au lieu de %s</string>
-    <string name="benefit_bundle_discount_text_right">T_SUR LE %s ÈME</string>
+  <string name="benefit_bundle_discount_text_right">T_SUR LE %sÈME</string>
 
 </resources>
 

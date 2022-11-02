@@ -51,6 +51,7 @@ import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.mobileLanding.MobileLandingActivity
 import com.intermarche.moninter.ui.notification.NotificationCenterActivity
+import com.intermarche.moninter.ui.offers.CustomOffersActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
@@ -206,6 +207,9 @@ class UriToIntentMapper(
                     it.startsWith(BILAN_CONSO_RECAP_PATH) -> manageBilanConso(emitter)
                     it.matches(ACCOUNT_STICKERS_PATH.toRegex()) -> emitter.onSuccess(
                         StickersActivity.createIntent(activity)
+                    )
+                    it.matches(ACCOUNT_CUSTOM_OFFERS_PATH.toRegex()) -> emitter.onSuccess(
+                        CustomOffersActivity.createIntent(activity)
                     )
                     it.matches(ACCOUNT_VOUCHER_PATH.toRegex()) -> emitter.onSuccess(
                         AccountDiscountsActivityLegacy.createIntent(

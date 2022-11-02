@@ -11,6 +11,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.commit
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
+import com.intermarche.moninter.domain.account.InvalidCardException
 import com.intermarche.moninter.domain.account.UpdateAccountException
 import com.intermarche.moninter.domain.account.UpdateAccountException.Companion.ERROR_LINKED
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -219,6 +220,12 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
                 Pair(
                     R.string.loyalty_validate_error_already_linked_title,
                     R.string.loyalty_validate_error_already_linked
+                )
+            }
+            throwable is InvalidCardException -> {
+                Pair(
+                    R.string.loyalty_validate_error_already_linked_title,
+                    R.string.loyalty_validate_error_already_associated_title
                 )
             }
             isLinkingOperation -> {

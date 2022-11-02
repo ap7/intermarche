@@ -35,4 +35,10 @@ class InvalidEmailException : Exception() {
     }
 }
 
+class InvalidCardException : Exception() {
+    companion object {
+        const val ERROR_CARD_ALREADY_USED_CODE = "LOYALTY_CARD_ALREADY_ASSOCIATED"
+    }
+}
+
 class AlreadyUsedEmailException : Exception()

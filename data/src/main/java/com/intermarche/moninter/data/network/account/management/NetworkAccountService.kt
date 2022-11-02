@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.AlreadyUsedEmailException
+import com.intermarche.moninter.domain.account.InvalidCardException
 import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.account.MeansOfPaymentResponse
 import com.intermarche.moninter.domain.account.UpdateAccountException
@@ -100,6 +101,7 @@ class NetworkAccountService(
                         return it.firstOrNull()?.let { errorJson ->
                             val exception = when (errorJson.code) {
                                 InvalidEmailException.ERROR_CODE -> InvalidEmailException()
+                                InvalidCardException.ERROR_CARD_ALREADY_USED_CODE -> InvalidCardException()
                                 InvalidEmailException.ERROR_EMAIL_ALREADY_USED_CODE -> {
                                     AlreadyUsedEmailException()
                                 }

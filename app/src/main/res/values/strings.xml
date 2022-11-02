@@ -547,6 +547,7 @@
     <string name="loyalty_validate_error_already_linked_title">Informations</string>
     <string name="loyalty_form_error_dialog_unkown_title">@string/error_ws</string>
     <string name="loyalty_form_title">Nouvelle carte</string>
+    <string name="loyalty_validate_error_already_associated_title">La carte est déjà rattachée à un autre compte, veuillez contacter le service client.</string>
     <string name="loyalty_linking_button">@string/validate</string>
     <string name="loyalty_linking_card_number">Numéro de carte de fidélité</string>
     <string name="loyalty_linking_content_msg">Votre carte de fidélité est rattachée à vos nom, prénom et date de naissance. Si vous les modifiez, elle ne sera plus associée à votre compte et vous ne pourrez plus profiter de ses avantages en ligne.</string>

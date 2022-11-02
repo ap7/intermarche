@@ -8,6 +8,7 @@ import androidx.databinding.library.baseAdapters.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.resources
 import com.intermarche.moninter.domain.cart.CatalogType
+import com.intermarche.moninter.domain.cart.ShippingTypeEnum
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.checkout.OrderResponse
 import com.intermarche.moninter.domain.checkout.OrderResponse.OrderStatus.SENT_BO
@@ -74,7 +75,14 @@ class SellerOrderRecapViewHolder(
         else PriceFormatter.format(price = it)
     }
 
-    val hasDeliveryFees = order.deliveryType == Store.AccessMode.SHIPPING
+    val hasDeliveryFees = (
+        order.catalog == CatalogType.PDV &&
+            order.deliveryType == Store.AccessMode.SHIPPING
+        ) ||
+        (
+            order.catalog == CatalogType.MKP &&
+                order.mkpShippingType?.type != ShippingTypeEnum.RETPDV
+            )
 
     fun getDeliveryFeeAmount(context: Context) = order.deliveryCost?.toPriceWithFreeMention(context)
     fun getDeliveryFeeTextColor(context: Context, isEnabled: Boolean) =
@@ -88,15 +96,9 @@ class SellerOrderRecapViewHolder(
     val hasFloorFees = housingExtraCostValue > 0.0
     val housingExtraCost = PriceFormatter.format(price = housingExtraCostValue)
 
-    private val deliveryTotalCost = (
-        (order.deliveryCost ?: 0.0) +
-            volumeExtraCostValue +
-            housingExtraCostValue
-        )
+    val totalItemAmount = PriceFormatter.format(price = order.amount)
 
-    val totalItemAmount = PriceFormatter.format(price = (order.amount ?: 0.0) - deliveryTotalCost)
-
-    val paidAmount = PriceFormatter.format(price = (order.paidAmount ?: 0.0) - cashbackValue)
+    val paidAmount = PriceFormatter.format(price = order.paidAmount)
 
     init {
         getSellerRecapInfo()
@@ -119,15 +121,12 @@ class SellerOrderRecapViewHolder(
                 )
             }
         } else {
-            val shippingType = order.selectedPackage?.pickedShippingType
-            val sellerPickedPackage = order.selectedPackage
-            if (shippingType != null && sellerPickedPackage != null) {
+            order.mkpShippingType?.let {
                 recapItems.add(
                     ShippingPackageItemViewModel(
                         packId = 1,
-                        timeToShip = sellerPickedPackage.totalDeliveryTime
-                            ?: sellerPickedPackage.leadTimeToShip,
-                        shippingType = shippingType,
+                        timeToShip = null,
+                        shippingType = it,
                         isEnabled = isOrderSuccessful,
                         isOrderRecapView = true,
                         days = resources.getString(R.string.days)

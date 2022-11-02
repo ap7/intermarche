@@ -35,19 +35,18 @@ data class OrderResponse(
         val status: OrderStatus?,
         val catalog: CatalogType?,
         val seller: CartSeller,
-        val amount: Double?,
-        val paidAmount: Double?,
+        val amount: Double,
+        val paidAmount: Double,
         val totalBriAmount: Double?,
         val usedLoyaltyAmount: Double?,
         val voucherAmount: Double?,
         val discountCodeAmount: Double?,
-        val valuations: Valorization?,
-        val itemsCount: Int?,
+        val itemsCount: Int,
         val deliveryType: AccessMode?,
+        val mkpShippingType: Package.ShippingType?,
         val deliveryCost: Double?,
         val volumeExtraCost: Double?,
         val housingExtraCost: Double?,
-        val selectedPackage: Package?
     ) : Parcelable
 
     @Keep

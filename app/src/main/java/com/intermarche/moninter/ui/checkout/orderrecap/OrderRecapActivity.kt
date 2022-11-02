@@ -211,22 +211,17 @@ class OrderRecapActivity :
                     orderId = order.id,
                     orderTotalValue = order.amount,
                     orderPreparationFee = 0.0,
-                    orderDeliveryValue = order.selectedPackage?.pickedShippingType?.price
-                        ?: 0.0,
+                    orderDeliveryValue = order.mkpShippingType?.price ?: 0.0,
                     orderDeliveryExtraCost = 0.0,
                     orderDiscountCodeValue = 0.0,
                     orderCouponValue = 0.0,
                     orderRefundValue = 0.0,
                     orderPaymentOption = if (recapViewModel.paymentMethodUseCase.getSelectedPaymentOption()?.type == ONLINE) "CB" else "borne",
-                    orderSlotTime = (
-                        order.selectedPackage?.totalDeliveryTime
-                            ?: order.selectedPackage?.leadTimeToShip
-                        )?.let {
+                    orderSlotTime = order.mkpShippingType?.totalDeliveryTime?.let {
                         formatDeliveryDatePackages(it, true, days = resources.getString(R.string.days))
                     },
-                    orderServiceType = order.selectedPackage?.pickedShippingType?.name,
-                    orderProductQuantity = order.itemsCount
-                        ?: 0,
+                    orderServiceType = order.mkpShippingType?.name,
+                    orderProductQuantity = order.itemsCount,
                     orderItemQuantity = recapViewModel.orderRecapUseCase.getMkpSellerItems(order.seller.id)
                         .sumOf { it.quantityIncrementCount },
                     pickedDeliveryPartner = "",

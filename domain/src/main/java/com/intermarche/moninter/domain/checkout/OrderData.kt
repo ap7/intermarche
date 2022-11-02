@@ -35,13 +35,15 @@ data class OrderData(
 
 fun OrderData.isShippingMode(): Boolean {
     return orders?.any {
-        it.deliveryType == SHIPPING || it.selectedPackage?.pickedShippingType?.type != null && it.selectedPackage.pickedShippingType.type != ShippingTypeEnum.RETPDV
+        it.deliveryType == SHIPPING ||
+            it.mkpShippingType?.type != null && it.mkpShippingType.type != ShippingTypeEnum.RETPDV
     } ?: false
 }
 
 fun OrderData.isDriveMode(): Boolean {
     return orders?.any {
-        it.deliveryType != null && it.deliveryType != SHIPPING || it.selectedPackage?.pickedShippingType?.type == ShippingTypeEnum.RETPDV
+        it.deliveryType != null && it.deliveryType != SHIPPING ||
+            it.mkpShippingType?.type == ShippingTypeEnum.RETPDV
     } ?: false
 }
 

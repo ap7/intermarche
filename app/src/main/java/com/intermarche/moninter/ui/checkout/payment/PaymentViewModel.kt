@@ -523,14 +523,12 @@ class PaymentViewModel(
                     usedLoyaltyAmount = cashbackAmount,
                     voucherAmount = vouchersAmount,
                     discountCodeAmount = discountAmount,
-                    valuations = null, // Unused in PaymentRecap
-
                     itemsCount = totalCommandUseCase.getProductCount(ITM_SELLER_ID),
                     deliveryType = chooseDeliveryUseCase.getChosenAccessMode(),
                     deliveryCost = totalCommand.preparationCost ?: totalCommand.shippingCost,
                     volumeExtraCost = totalCommand.volumeCost,
                     housingExtraCost = totalCommand.housingCost,
-                    selectedPackage = null, // PDV delivery.
+                    mkpShippingType = null
                 )
             ),
             billingAddress = addressesViewModel.get()?.billingAddress,

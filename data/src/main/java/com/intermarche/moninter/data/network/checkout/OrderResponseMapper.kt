@@ -23,7 +23,6 @@ import com.intermarche.moninter.data.network.checkout.OfflineOrderResponseJson.O
 import com.intermarche.moninter.data.network.store.delivery.toPaymentType
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
-import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package.ShippingType
 import com.intermarche.moninter.domain.checkout.OrderResponse
 import com.intermarche.moninter.domain.checkout.OrderResponse.Order
@@ -62,38 +61,45 @@ private fun SmsInfosJson.toSmsInfo(): SmsInfos {
 }
 
 fun OrderJson.toOrder(): Order {
+    val totalDeliveryCost = (
+        (deliveryCost ?: selectedShippingPrice ?: 0.0) +
+            (volumeExtraCost ?: 0.0) +
+            (housingExtraCost ?: 0.0)
+        )
+
+    val consolidatedPaidAmount = (paidAmount ?: 0.0) - (usedLoyaltyAmount ?: 0.0)
+
+    val consolidatedAmount = (
+        (amount ?: 0.0) -
+            totalDeliveryCost +
+            (valuations?.totalDiscount?.takeIf { totalBriAmount == null } ?: 0.0)
+        )
+
     return Order(
         id = id,
         backOfficeOrderId = backOfficeOrderId,
         status = status?.toOrderStatus(),
         catalog = catalog,
         seller = seller.toSeller(),
-        amount = amount,
-        paidAmount = paidAmount,
-        totalBriAmount = totalBriAmount,
+        amount = consolidatedAmount,
+        paidAmount = consolidatedPaidAmount,
+        totalBriAmount = totalBriAmount ?: valuations?.totalDiscount,
         usedLoyaltyAmount = usedLoyaltyAmount,
         voucherAmount = voucherAmount,
-        valuations = valuations?.toDomain(),
         discountCodeAmount = discountCodeAmount,
-        itemsCount = itemsNumber,
-
-        deliveryType = deliveryType?.let {
-            it.toAccessMode()
-        },
-        deliveryCost = deliveryCost,
+        itemsCount = itemsNumber ?: 0,
+        deliveryType = deliveryType?.toAccessMode(),
+        deliveryCost = deliveryCost ?: selectedShippingPrice,
         volumeExtraCost = volumeExtraCost,
         housingExtraCost = housingExtraCost,
-        selectedPackage = Package(
-            leadTimeToShip = leadTimeToShip,
-            totalDeliveryTime = null,
-            allowedShippingTypes = emptyList(),
-            items = emptyList(),
-            pickedShippingType = ShippingType(
-                shippingTypeToEnum(selectedShippingType ?: ""),
-                selectedShippingName,
-                selectedShippingPrice
+        mkpShippingType = selectedShippingType?.let {
+            ShippingType(
+                type = shippingTypeToEnum(selectedShippingType),
+                name = selectedShippingName,
+                price = selectedShippingPrice,
+                totalDeliveryTime = leadTimeToShip
             )
-        ),
+        }
     )
 }
 

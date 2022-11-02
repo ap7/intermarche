@@ -109,7 +109,7 @@ private fun ShippingTypeJson.toDomain() = ShippingType(
     totalDeliveryTime = null
 )
 
-fun shippingTypeToEnum(id: String): ShippingTypeEnum? {
+fun shippingTypeToEnum(id: String?): ShippingTypeEnum? {
     return when (id) {
         ShippingTypeEnum.STD.name -> ShippingTypeEnum.STD
         ShippingTypeEnum.ETG.name -> ShippingTypeEnum.ETG

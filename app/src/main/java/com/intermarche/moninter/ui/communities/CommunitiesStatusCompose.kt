@@ -115,7 +115,7 @@ fun CommunityStatusCTA(labelRes: Int, listener: () -> Unit) {
     OutlinedButton(
         onClick = { listener.invoke() },
         border = BorderStroke(1.dp, grey900),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(8.dp),
         colors = ButtonDefaults.outlinedButtonColors(contentColor = grey900),
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -238,7 +238,7 @@ fun CommunityExpireSoonContent(
         OutlinedButton(
             onClick = { listener.invoke(CommunitiesAction.Products(uiInfos.type)) },
             border = BorderStroke(0.dp, white),
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(8.dp),
             colors = ButtonDefaults.outlinedButtonColors(contentColor = grey900),
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -356,17 +356,9 @@ fun CommunityInvalidContent(
                 }
             }
             CommunityStatusDot(color, wording)
-        }
-        if (uiInfos.validationDate != null && uiInfos.expirationDate != null) {
-            if (uiInfos.validSubscription == true) {
-                CommunityStatusDate(
-                    stringResource(
-                        R.string.community_status_validated_date,
-                        uiInfos.validationDate,
-                        uiInfos.expirationDate
-                    )
-                )
-            } else {
+            if (uiInfos.expirationDate != null &&
+                uiInfos.validSubscription != true
+            ) {
                 CommunityStatusDate(
                     stringResource(
                         R.string.community_status_date_expired,
@@ -374,6 +366,18 @@ fun CommunityInvalidContent(
                     )
                 )
             }
+        }
+        if (uiInfos.validationDate != null &&
+            uiInfos.expirationDate != null &&
+            uiInfos.validSubscription == true
+        ) {
+            CommunityStatusDate(
+                stringResource(
+                    R.string.community_status_validated_date,
+                    uiInfos.validationDate,
+                    uiInfos.expirationDate
+                )
+            )
         }
         Spacer(modifier = Modifier.height(8.dp))
         uiInfos.refusalExplanation?.let {

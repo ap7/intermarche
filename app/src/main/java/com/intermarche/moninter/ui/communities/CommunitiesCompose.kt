@@ -69,8 +69,9 @@ fun Communities(
         ) {
             Spacer(modifier = Modifier.height(16.dp))
             TextContentSR(labelRes = R.string.communities_explanation)
+            Spacer(modifier = Modifier.height(16.dp))
             CommunityCard(baby, listenerCommunitiesAction)
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(16.dp))
             CommunityCard(family, listenerCommunitiesAction)
             Spacer(modifier = Modifier.height(24.dp))
             Box(

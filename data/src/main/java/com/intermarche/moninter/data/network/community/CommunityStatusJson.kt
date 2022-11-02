@@ -41,7 +41,10 @@ data class CommunityDetailsStatusResponseJson(
 data class CommunityDetailChildrenResponseJson(
     @SerializedName("firstName") val firstName: String?,
     @SerializedName("lastName") val lastName: String?,
-    @SerializedName("birthDate") val birthDate: String?,
+    @SerializedName(
+        "birthDate",
+        alternate = ["birthdate"]
+    ) val birthDate: String?,
     @SerializedName("dueDate") val dueDate: String?,
     @SerializedName("validationStatus") val validationStatus: String?
 )

@@ -61,16 +61,20 @@ class CommunityBabyViewModel(
     private var birthDate: LocalDate? = null
 
     fun updateBabyInfos(baby: CommunityFamilyChild) {
-        val date = baby.birthDate ?: baby.dueDate ?: ""
-        birthDate = DateFormatter.parse(date, communityDateFormatter)
-        birthDate?.let { localDate ->
-            _editingBaby.update {
-                it.copy(
-                    ongoingPregnancy = baby.dueDate != null,
-                    babyName = baby.firstName,
-                    babyBirthDate = DateFormatter.format(localDate),
-                    update = true
-                )
+        viewModelScope.launch(backgroundDispatcher) {
+            val date = baby.birthDate ?: baby.dueDate
+            date?.let {
+                birthDate = DateFormatter.parse(date, communityDateFormatter)
+                birthDate?.let { localDate ->
+                    _editingBaby.update {
+                        it.copy(
+                            ongoingPregnancy = baby.dueDate != null,
+                            babyName = baby.firstName,
+                            babyBirthDate = DateFormatter.format(localDate),
+                            update = true
+                        )
+                    }
+                }
             }
         }
     }

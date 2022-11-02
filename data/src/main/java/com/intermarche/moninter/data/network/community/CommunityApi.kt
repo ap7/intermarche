@@ -9,6 +9,7 @@ import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.Part
 import retrofit2.http.Path
+import retrofit2.http.Query
 
 interface CommunityApi {
 
@@ -20,10 +21,10 @@ interface CommunityApi {
         @Part files: List<MultipartBody.Part>?,
     ): Response<CommunityFamilyResponseJson>
 
-    @DELETE("/communities/v1/customers/{userId}/memberships/{type}")
+    @DELETE("/communities/v1/customers/{userId}/memberships")
     suspend fun deleteCommunityStatus(
         @Path("userId") userId: String,
-        @Path("communityType") type: String,
+        @Query("communityType") type: String,
     ): Response<CommunityFamilyResponseJson>
 
     @Multipart

@@ -51,6 +51,7 @@ fun ShoppingCartJson.toSynchronizedItems() = SynchronizedItems.FilledSynchronize
     totalDiscount = if (valorization?.discountStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalDiscount else null,
     acceptsSubstitution = carts?.firstOrNull { it.cartType == PDV }?.acceptsSubstitution ?: true,
     amount = amount,
+    itemsCount = numberItems,
     conflict = metaData?.toCheckoutConflicts(),
     animations = animations?.map { it.toDomain() },
     collectors = valorization?.collectors?.map {

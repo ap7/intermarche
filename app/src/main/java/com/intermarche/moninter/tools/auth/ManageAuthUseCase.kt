@@ -3,21 +3,18 @@ package com.intermarche.moninter.tools.auth
 import android.net.Uri
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.domain.account.SyncAccountService
-import com.intermarche.moninter.domain.cart.CartsSyncerJobsRepository
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase.Companion.AUTHORIZATION_ENDPOINT
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase.Companion.END_SESSION_ENDPOINT
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase.Companion.REGISTRATION_ENDPOINT
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase.Companion.TOKEN_ENDPOINT
 import io.reactivex.Completable
-import io.reactivex.Single
 import net.openid.appauth.AuthState
 import net.openid.appauth.AuthorizationServiceConfiguration
 
 class ManageAuthUseCase(
     private val authStateManager: AuthStateManager,
     private val syncAccountService: SyncAccountService,
-    private val itmConnectBaseUrl: String,
-    private val cartsSyncerJobsRepository: CartsSyncerJobsRepository
+    private val itmConnectBaseUrl: String
 ) {
 
     companion object {
@@ -29,16 +26,14 @@ class ManageAuthUseCase(
         const val REGISTRATION_ENDPOINT = "/clients-registrations/openid-connect"
     }
 
-    fun updateServiceConfiguration(): Single<AuthorizationServiceConfiguration> =
-        Single.fromCallable {
-            createWithItmConfig(itmConnectBaseUrl).also {
-                authStateManager.replace(AuthState(it))
-            }
+    fun updateServiceConfiguration(): AuthorizationServiceConfiguration {
+        return createWithItmConfig(itmConnectBaseUrl).also {
+            authStateManager.replace(AuthState(it))
         }
+    }
 
     fun loadDataOnConnect(): Completable {
         return syncAccountService.syncUserInfo()
-            .doOnComplete { cartsSyncerJobsRepository.notifyChange() }
     }
 }
 

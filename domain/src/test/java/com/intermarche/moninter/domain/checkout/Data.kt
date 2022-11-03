@@ -122,6 +122,7 @@ object Data {
         totalDiscount = 0.0,
         acceptsSubstitution = false,
         amount = 0.0,
+        itemsCount = 0,
         animations = emptyList(),
         carts = listOf(itmCart)
     )

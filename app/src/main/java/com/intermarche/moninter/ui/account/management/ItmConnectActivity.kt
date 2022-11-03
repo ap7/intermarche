@@ -6,14 +6,18 @@ import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.LaunchChromeCustomTabFromIntent
+import com.intermarche.moninter.ui.account.management.ItmConnectViewModel.SingleEvent.LaunchChromeCustomTabFromIntent
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 
 class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
 
@@ -70,7 +74,11 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
             }
         }
 
-        viewModel.redirectionAction.observe(this, ::onRedirection)
+        lifecycleScope.launch {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.singleEvent.collect(::onRedirection)
+            }
+        }
 
         viewModel.checkLocalCart()
     }
@@ -81,7 +89,7 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
                 viewModel.handleItmConnectResponse(it)
             } ?: viewModel.showGlobalTechnicalError()
         } else {
-            onRedirection(ItmConnectRedirections.FinishWithCanceled)
+            onRedirection(ItmConnectViewModel.SingleEvent.FinishWithCanceled)
         }
         super.onActivityResult(requestCode, resultCode, data)
     }
@@ -98,10 +106,10 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
 // Private
 // ================================================
 
-    private fun onRedirection(redirection: ItmConnectRedirections) {
+    private fun onRedirection(redirection: ItmConnectViewModel.SingleEvent) {
         when (redirection) {
             is LaunchChromeCustomTabFromIntent -> goTo(redirection.intent, AUTH_REQUEST_CODE)
-            is ItmConnectRedirections.FinishWithSuccess -> {
+            is ItmConnectViewModel.SingleEvent.FinishWithSuccess -> {
                 tagManager.tagEvent(
                     appellant = getString(R.string.interaction_signin_sign_in),
                     eventLabel = getString(R.string.event_label_succes)
@@ -109,14 +117,14 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
                 setResult(RESULT_OK)
                 finish()
             }
-            is ItmConnectRedirections.FinishWithFailure -> {
+            is ItmConnectViewModel.SingleEvent.FinishWithFailure -> {
                 tagManager.tagEvent(
                     appellant = getString(R.string.interaction_signin_sign_in),
                     eventLabel = getString(R.string.event_label_fail)
                 )
                 finish()
             }
-            is ItmConnectRedirections.FinishWithCanceled -> {
+            is ItmConnectViewModel.SingleEvent.FinishWithCanceled -> {
                 setResult(RESULT_CANCELED)
                 finish()
             }

@@ -573,6 +573,7 @@ class MappingTest {
             totalDiscount = 2.02,
             acceptsSubstitution = true,
             amount = 7.43,
+            itemsCount = 0,
             animations = emptyList(),
             lotProductsList = emptyList()
         )
@@ -666,6 +667,7 @@ class MappingTest {
             totalDiscount = null,
             acceptsSubstitution = true,
             amount = 7.43,
+            itemsCount = 0,
             animations = null,
             lotProductsList = emptyList()
         )

@@ -1937,6 +1937,21 @@ en cours</string>
     <string name="delete_local_cart_before_auth_cta_remote">Continuer avec le panier
 déjà associé à mon compte</string>
 
+    <string name="merge_carts_on_auth_dialog_title">Il semble que vous avez 2 paniers
+en cours</string>
+    <string name="merge_carts_on_auth_dialog_msg">Quel panier souhaitez vous garder ?</string>
+
+    <string name="merge_carts_on_auth_cta_fusion">Fusionner mes 2 paniers</string>
+    <string name="merge_carts_on_auth_cta_local">Continuer avec mon panier
+en cours</string>
+    <plurals name="merge_carts_on_auth_carts_details">
+        <item quantity="one">%1$d produit pour un total de %2$s</item>
+        <item quantity="other">%1$d produits pour un total de %2$s</item>
+    </plurals>
+    <string name="merge_carts_on_auth_carts_details">%1$d produits pour un total de %2$s</string>
+
+    <string name="merge_carts_on_auth_cta_remote">Reprendre le panier sauvegardé</string>
+
     <!-- Onboarding -->
     <string name="onboarding_cta_next">Lire la suite</string>
     <string name="onboarding_cta_skip"><u>Passer</u></string>

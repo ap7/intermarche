@@ -32,6 +32,7 @@ sealed class SynchronizedItems {
         val totalDiscount: Double?,
         val acceptsSubstitution: Boolean,
         val amount: Double,
+        val itemsCount: Int,
         val animations: List<ShopAnimation>?,
         val collectors: List<Collector> = emptyList(),
         val cartId: String? = null,

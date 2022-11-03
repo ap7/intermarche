@@ -31,6 +31,7 @@ class Data {
             totalDiscount = 2.00,
             acceptsSubstitution = true,
             amount = 7.43,
+            itemsCount = 1,
             animations = emptyList(),
             collectors = emptyList(),
             conflict = mock()

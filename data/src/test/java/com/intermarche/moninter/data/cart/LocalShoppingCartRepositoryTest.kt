@@ -620,6 +620,7 @@ class LocalShoppingCartRepositoryTest {
             null,
             true,
             127.5,
+            itemsCount = 1,
             emptyList(),
             emptyList(),
             conflict = mock(),

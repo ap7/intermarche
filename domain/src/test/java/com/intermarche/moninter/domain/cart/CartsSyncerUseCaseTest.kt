@@ -81,6 +81,16 @@ class CartsSyncerUseCaseTest {
             synchronizeCartsCalls++
             return synchronizeCartsResponses[synchronizeCartsCalls - 1].await()
         }
+
+        override suspend fun merge(
+            storeId: String,
+            rcId: String,
+            anonymousCartId: String,
+            keepAuthenticatedCarts: Boolean
+        ): Result<SynchronizedItems.FilledSynchronizedItems> = Result.failure(NotImplementedError())
+
+        override suspend fun deleteAnonymousCarts(anonymousCartId: String): Result<Unit> =
+            Result.failure(NotImplementedError())
     }
     @Mock private lateinit var cartsSyncerJobsRepository: CartsSyncerJobsRepository
 

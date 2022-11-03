@@ -30,9 +30,22 @@ interface CartApi {
         @Query("anonymousCartId") anonymousCartId: String?
     ): SynchronizeCartResponseJson.ShoppingCartJson
 
+    @POST("panier/v1/stores/{storeId}/merge")
+    suspend fun merge(
+        @Path("storeId") storeId: String,
+        @Query("customerId") rcId: String,
+        @Query("anonymousCartId") anonymousCartId: String,
+        @Query("keepAuthenticatedCarts") keepAuthenticatedCarts: Boolean
+    ): SynchronizeCartResponseJson.ShoppingCartJson
+
     @DELETE("panier/v1/customers/{customerId}/carts")
     fun clearSellerCart(
         @Path("customerId") accountId: String,
         @Query("sellerId") sellerId: String?
     ): Completable
+
+    @DELETE("/v1/anonymous_carts/{anonymousCartId}")
+    suspend fun deleteAnonymousCarts(
+        @Path("anonymousCartId") anonymousCartId: String
+    )
 }

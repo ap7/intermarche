@@ -1,26 +1,31 @@
 package com.intermarche.moninter.ui.account.management
 
 import android.content.Intent
+import android.content.SharedPreferences
 import android.os.Build
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import androidx.browser.customtabs.CustomTabsIntent
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.domain.cart.CheckCartBeforeAuthUseCase
+import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.tools.log.ExceptionReporter
-import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.LaunchChromeCustomTabFromIntent
+import com.intermarche.moninter.ui.account.management.ItmConnectViewModel.SingleEvent.LaunchChromeCustomTabFromIntent
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.once
 import io.reactivex.Completable
-import io.reactivex.Single
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import net.openid.appauth.AuthorizationResponse.EXTRA_RESPONSE
 import net.openid.appauth.AuthorizationService
@@ -35,6 +40,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.BDDMockito
 import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
 import org.robolectric.RobolectricTestRunner
@@ -52,13 +58,17 @@ class ItmConnectViewModelTest {
 
     @ExperimentalCoroutinesApi
     @get:Rule
-    var coroutinesTestRule = CoroutinesTestRule()
+    var coroutinesTestRule = CoroutinesTestRule(testDispatcher)
 
     private lateinit var manageAuthUseCase: ManageAuthUseCase
     private lateinit var authStateManager: AuthStateManager
     private lateinit var authorizationService: AuthorizationService
     private lateinit var exceptionReporter: ExceptionReporter
-    private lateinit var checkCartBeforeAuthUseCase: CheckCartBeforeAuthUseCase
+    private lateinit var mergeCartsOnAuthUseCase: MergeCartsOnAuthUseCase
+
+    private var config = mock<AuthorizationServiceConfiguration>()
+
+    private lateinit var sharedPreferences: SharedPreferences
 
     private lateinit var viewModel: ItmConnectViewModel
 
@@ -78,14 +88,24 @@ class ItmConnectViewModelTest {
         authStateManager = mock()
         authorizationService = mock()
         exceptionReporter = mock()
-        checkCartBeforeAuthUseCase = mock()
+        mergeCartsOnAuthUseCase = mock()
+        sharedPreferences = mock()
+
+        FeatureFlippingLocal.init(sharedPreferences)
+
+        BDDMockito.given(
+            sharedPreferences.getBoolean(
+                eq(FeatureFlippingConfig.getAnonymousCartId()),
+                any()
+            )
+        ).willReturn(false)
 
         viewModel = ItmConnectViewModel(
             manageAuthUseCase,
             authStateManager,
             authorizationService,
             exceptionReporter,
-            checkCartBeforeAuthUseCase,
+            mergeCartsOnAuthUseCase,
             testDispatcher
         )
     }
@@ -94,8 +114,7 @@ class ItmConnectViewModelTest {
     fun should_fetch_config_and_build_intent_when_start_dance() =
         runTest(testDispatcher) {
             // Given
-            val config = mock<AuthorizationServiceConfiguration>()
-            given(manageAuthUseCase.updateServiceConfiguration()).willReturn(Single.just(config))
+            given(manageAuthUseCase.updateServiceConfiguration()).willReturn(config)
 
             val intent = Intent()
             val builder = CustomTabsIntent.Builder()
@@ -104,23 +123,33 @@ class ItmConnectViewModelTest {
                 intent
             )
 
-            given(checkCartBeforeAuthUseCase.isLocalCartEmpty()).willReturn(true)
+            given(mergeCartsOnAuthUseCase.isLocalCartEmpty()).willReturn(true)
+
+            var collected = false
+            val job = launch {
+                viewModel.singleEvent.collect { event ->
+                    assertTrue(event is LaunchChromeCustomTabFromIntent)
+                    assertEquals(
+                        intent,
+                        (event as LaunchChromeCustomTabFromIntent).intent
+                    )
+                    collected = true
+                }
+            }
 
             // When
             viewModel.checkLocalCart()
 
             // Then
-            assertTrue(viewModel.redirectionAction.getEventValue() is LaunchChromeCustomTabFromIntent)
-            assertEquals(
-                intent,
-                (viewModel.redirectionAction.getEventValue() as LaunchChromeCustomTabFromIntent).intent
-            )
+            runCurrent()
+            assertTrue(collected)
+            job.cancel()
         }
 
     @Test
     fun should_show_check_local_cart() = runTest(testDispatcher) {
         // Given
-        given(checkCartBeforeAuthUseCase.isLocalCartEmpty()).willReturn(false)
+        given(mergeCartsOnAuthUseCase.isLocalCartEmpty()).willReturn(false)
 
         // When
         viewModel.checkLocalCart()
@@ -132,9 +161,9 @@ class ItmConnectViewModelTest {
     @Test
     fun should_do_nothing_when_fusion_carts_selected() = runTest(testDispatcher) {
         // Given
-        given(manageAuthUseCase.updateServiceConfiguration()).willReturn(Single.error(Exception()))
+        given(manageAuthUseCase.updateServiceConfiguration()).willReturn(config)
 
-        given(checkCartBeforeAuthUseCase.isLocalCartEmpty()).willReturn(false)
+        given(mergeCartsOnAuthUseCase.isLocalCartEmpty()).willReturn(false)
         viewModel.checkLocalCart()
         viewModel.onSelectOption(ItmConnectUiState.LocalCartOptions.FUSION)
 
@@ -143,20 +172,20 @@ class ItmConnectViewModelTest {
 
         // Then
         assertFalse(viewModel.state.value.checkLocalCart)
-        verify(checkCartBeforeAuthUseCase, never()).deleteRemoteCartAfterLogin()
-        verify(checkCartBeforeAuthUseCase, never()).deleteLocalCartAndEvents()
+        verify(mergeCartsOnAuthUseCase, never()).deleteRemoteCartAfterLogin()
+        verify(mergeCartsOnAuthUseCase, never()).deleteLocalCartAndEvents()
     }
 
     @Test
     fun should_clear_local_events_when_keep_remote_selected() = runTest(testDispatcher) {
         // Given
-        given(manageAuthUseCase.updateServiceConfiguration()).willReturn(Single.error(Exception()))
+        given(manageAuthUseCase.updateServiceConfiguration()).willReturn(config)
 
-        given(checkCartBeforeAuthUseCase.isLocalCartEmpty()).willReturn(false)
+        given(mergeCartsOnAuthUseCase.isLocalCartEmpty()).willReturn(false)
         viewModel.checkLocalCart()
         viewModel.onSelectOption(ItmConnectUiState.LocalCartOptions.KEEP_REMOTE)
 
-        given(checkCartBeforeAuthUseCase.deleteLocalCartAndEvents())
+        given(mergeCartsOnAuthUseCase.deleteLocalCartAndEvents())
             .willReturn(Completable.complete())
 
         // When
@@ -164,15 +193,15 @@ class ItmConnectViewModelTest {
 
         // Then
         assertFalse(viewModel.state.value.checkLocalCart)
-        verify(checkCartBeforeAuthUseCase, never()).deleteRemoteCartAfterLogin()
+        verify(mergeCartsOnAuthUseCase, never()).deleteRemoteCartAfterLogin()
     }
 
     @Test
     fun should_mark_remove_distant_when_keep_local_selected() = runTest(testDispatcher) {
         // Given
-        given(manageAuthUseCase.updateServiceConfiguration()).willReturn(Single.error(Exception()))
+        given(manageAuthUseCase.updateServiceConfiguration()).willReturn(config)
 
-        given(checkCartBeforeAuthUseCase.isLocalCartEmpty()).willReturn(false)
+        given(mergeCartsOnAuthUseCase.isLocalCartEmpty()).willReturn(false)
         viewModel.checkLocalCart()
         viewModel.onSelectOption(ItmConnectUiState.LocalCartOptions.KEEP_LOCAL)
 
@@ -181,8 +210,8 @@ class ItmConnectViewModelTest {
 
         // Then
         assertFalse(viewModel.state.value.checkLocalCart)
-        verify(checkCartBeforeAuthUseCase, once()).deleteRemoteCartAfterLogin()
-        verify(checkCartBeforeAuthUseCase, never()).deleteLocalCartAndEvents()
+        verify(mergeCartsOnAuthUseCase, once()).deleteRemoteCartAfterLogin()
+        verify(mergeCartsOnAuthUseCase, never()).deleteLocalCartAndEvents()
     }
 
     @Test

@@ -149,6 +149,7 @@ class MappingTest {
             totalDiscount = 2.02,
             acceptsSubstitution = true,
             amount = 349.55,
+            itemsCount = 2,
             animations = emptyList(),
             collectors = emptyList(),
             cartId = null,

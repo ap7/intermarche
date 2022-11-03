@@ -7,31 +7,33 @@ import androidx.lifecycle.ViewModelProvider.Factory
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.network.account.management.AccountNotFoundException
+import com.intermarche.moninter.data.util.runSuspendCatching
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.NetworkUnavailableException
 import com.intermarche.moninter.domain.TechnicalException
-import com.intermarche.moninter.domain.cart.CheckCartBeforeAuthUseCase
-import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.system.event.LiveEvent
+import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.tools.log.ExceptionReporter
-import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.FinishWithSuccess
-import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.LaunchChromeCustomTabFromIntent
 import com.intermarche.moninter.ui.account.management.ItmConnectUiState.LocalCartOptions.FUSION
 import com.intermarche.moninter.ui.account.management.ItmConnectUiState.LocalCartOptions.KEEP_LOCAL
 import com.intermarche.moninter.ui.account.management.ItmConnectUiState.LocalCartOptions.KEEP_REMOTE
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
+import com.intermarche.moninter.ui.designsystem.utils.quantityStringRes
 import com.intermarche.moninter.ui.shared.entities.DialogUIState
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.rxkotlin.plusAssign
+import com.intermarche.moninter.utils.PriceFormatter
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
+import kotlinx.coroutines.withContext
 import net.openid.appauth.AuthorizationException
 import net.openid.appauth.AuthorizationRequest
 import net.openid.appauth.AuthorizationResponse
@@ -39,37 +41,60 @@ import net.openid.appauth.AuthorizationService
 import net.openid.appauth.AuthorizationServiceConfiguration
 import net.openid.appauth.ResponseTypeValues
 
+@Suppress("TooManyFunctions")
 class ItmConnectViewModel(
     private val manageAuthUseCase: ManageAuthUseCase,
     private val authStateManager: AuthStateManager,
     private val authorizationService: AuthorizationService,
     private val crashlyticsExceptionReporter: ExceptionReporter,
-    private val checkCartBeforeAuthUseCase: CheckCartBeforeAuthUseCase,
+    private val mergeCartsOnAuthUseCase: MergeCartsOnAuthUseCase,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
     private val _state: MutableStateFlow<ItmConnectUiState> = MutableStateFlow(
-        ItmConnectUiState(
-            options = listOf(
-                FUSION to R.string.delete_local_cart_before_auth_cta_fusion,
-                KEEP_LOCAL to R.string.delete_local_cart_before_auth_cta_local,
-                KEEP_REMOTE to R.string.delete_local_cart_before_auth_cta_remote
-            )
-        )
+        ItmConnectUiState()
     )
 
     val state: StateFlow<ItmConnectUiState> = _state
 
-    private val _redirectionAction = LiveEvent<ItmConnectRedirections>()
-    val redirectionAction = _redirectionAction
+    sealed class SingleEvent {
+        class LaunchChromeCustomTabFromIntent(val intent: Intent) : SingleEvent()
+        object FinishWithSuccess : SingleEvent()
+        object FinishWithFailure : SingleEvent()
+        object FinishWithCanceled : SingleEvent()
+    }
 
-    private val disposable = CompositeDisposable()
+    private val _singleEvent = MutableSharedFlow<SingleEvent>()
+    val singleEvent: SharedFlow<SingleEvent> = _singleEvent
 
+    @Deprecated("Replace with startDance when FF isAnonymousCartEnable")
     fun checkLocalCart() = viewModelScope.launch {
-        if (checkCartBeforeAuthUseCase.isLocalCartEmpty()) {
+        if (
+            FeatureFlippingConfig.isAnonymousCartEnabled() ||
+            mergeCartsOnAuthUseCase.isLocalCartEmpty()
+        ) {
             startDance()
         } else {
-            _state.update { it.copy(checkLocalCart = true) }
+            _state.update {
+                it.copy(
+                    isLegacyMergeCarts = true,
+                    checkLocalCart = true,
+                    options = listOf(
+                        ItmConnectUiState.MergeCartOption(
+                            type = FUSION,
+                            label = R.string.delete_local_cart_before_auth_cta_fusion
+                        ),
+                        ItmConnectUiState.MergeCartOption(
+                            type = KEEP_LOCAL,
+                            label = R.string.delete_local_cart_before_auth_cta_local
+                        ),
+                        ItmConnectUiState.MergeCartOption(
+                            type = KEEP_REMOTE,
+                            label = R.string.delete_local_cart_before_auth_cta_remote
+                        )
+                    )
+                )
+            }
         }
     }
 
@@ -78,49 +103,63 @@ class ItmConnectViewModel(
     }
 
     fun onValidateLocalCartChoice() = viewModelScope.launch(backgroundDispatcher) {
-        _state.update { it.copy(checkLocalCart = false) }
 
-        when (_state.value.selectedLocalCartOption) {
-            FUSION -> {}
-            KEEP_LOCAL ->
-                checkCartBeforeAuthUseCase.deleteRemoteCartAfterLogin()
-            KEEP_REMOTE ->
-                checkCartBeforeAuthUseCase.deleteLocalCartAndEvents().onErrorComplete().await()
+        if (FeatureFlippingConfig.isAnonymousCartEnabled()) {
+            _state.update {
+                it.copy(
+                    checkLocalCart = false,
+                    isLoading = true
+                )
+            }
+            when (_state.value.selectedLocalCartOption) {
+                FUSION ->
+                    mergeCartsOnAuthUseCase.keepAllCarts()
+                KEEP_LOCAL ->
+                    mergeCartsOnAuthUseCase.continueWithAnonymousCart()
+                KEEP_REMOTE ->
+                    mergeCartsOnAuthUseCase.continueWithConnectedCart()
+            }
+            _singleEvent.emit(SingleEvent.FinishWithSuccess)
+        } else {
+            _state.update { it.copy(checkLocalCart = false) }
+            when (_state.value.selectedLocalCartOption) {
+                FUSION -> {}
+                KEEP_LOCAL ->
+                    mergeCartsOnAuthUseCase.deleteRemoteCartAfterLogin()
+                KEEP_REMOTE ->
+                    mergeCartsOnAuthUseCase.deleteLocalCartAndEvents().onErrorComplete()
+                        .await()
+            }
+            startDance()
         }
-        startDance()
     }
 
-    private fun startDance() {
+    private fun startDance() = viewModelScope.launch(backgroundDispatcher) {
         _state.update { it.copy(isLoading = true) }
-        disposable += manageAuthUseCase.updateServiceConfiguration()
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .map(::getItmConnectIntent)
-            .subscribe({
-                _state.update { state ->
-                    state.copy(
-                        isLoading = false,
-                        error = null
-                    )
-                }
-                _redirectionAction.pushEvent(LaunchChromeCustomTabFromIntent(it))
-            }, { throwable ->
-                kotlin.runCatching {
-                    crashlyticsExceptionReporter.reportException(
-                        ItmConnectConfigException(throwable)
-                    )
-                }
-                _state.update { state ->
-                    state.copy(
-                        isLoading = false,
-                        error = prepareErrorDialogUiState(
-                            message = throwable.toCommonErrorStringRes(
-                                specificMessageRes = R.string.error_tech_message
-                            )
+
+        runSuspendCatching {
+            val authConfig = manageAuthUseCase.updateServiceConfiguration()
+            val intent = getItmConnectIntent(authConfig)
+            _state.update { state ->
+                state.copy(
+                    isLoading = false,
+                    error = null
+                )
+            }
+            _singleEvent.emit(SingleEvent.LaunchChromeCustomTabFromIntent(intent))
+        }.onFailure { throwable ->
+            crashlyticsExceptionReporter.reportException(ItmConnectConfigException(throwable))
+            _state.update { state ->
+                state.copy(
+                    isLoading = false,
+                    error = prepareErrorDialogUiState(
+                        message = throwable.toCommonErrorStringRes(
+                            specificMessageRes = R.string.error_tech_message
                         )
                     )
-                }
-            })
+                )
+            }
+        }
     }
 
     fun handleItmConnectResponse(data: Intent) {
@@ -201,57 +240,94 @@ class ItmConnectViewModel(
     }
 
     private fun fetchAccount() {
-        _state.update {
-            it.copy(
-                isLoading = true,
-                error = null
-            )
-        }
-        disposable += manageAuthUseCase.loadDataOnConnect()
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe(
-                {
-                    _state.update {
-                        it.copy(
+        viewModelScope.launch(backgroundDispatcher) {
+            _state.update {
+                it.copy(
+                    isLoading = true,
+                    error = null
+                )
+            }
+
+            runSuspendCatching {
+                manageAuthUseCase.loadDataOnConnect().await()
+            }.mapCatching {
+                if (FeatureFlippingConfig.isAnonymousCartEnabled()) {
+                    handleCarts()
+                } else {
+                    mergeCartsOnAuthUseCase.syncCarts()
+                    _singleEvent.emit(SingleEvent.FinishWithSuccess)
+                }
+            }.onSuccess {
+                _state.update {
+                    it.copy(
+                        isLoading = false,
+                        error = null
+                    )
+                }
+            }.onFailure { throwable ->
+                crashlyticsExceptionReporter.reportException(FetchAccountFailAfterLogin(throwable))
+
+                if (throwable is AccountNotFoundException) {
+                    _state.update { state ->
+                        state.copy(
                             isLoading = false,
-                            error = null
+                            error = null,
+                            showAccountBlockedDialog = true
                         )
                     }
-                    _redirectionAction.pushEvent(FinishWithSuccess)
-                },
-                { throwable ->
-                    kotlin.runCatching {
-                        crashlyticsExceptionReporter
-                            .reportException(FetchAccountFailAfterLogin(throwable))
-                    }
-
-                    if (throwable is AccountNotFoundException) {
-                        _state.update { state ->
-                            state.copy(
-                                isLoading = false,
-                                error = null,
-                                showAccountBlockedDialog = true
-                            )
-                        }
-                    } else {
-                        _state.update { state ->
-                            state.copy(
-                                isLoading = false,
-                                error = prepareErrorDialogUiState(
-                                    message = throwable.toCommonErrorStringRes(
-                                        specificMessageRes = R.string.error_tech_message
-                                    ),
-                                    onRetry = {
-                                        fetchAccount()
-                                    }
+                } else {
+                    _state.update { state ->
+                        state.copy(
+                            isLoading = false,
+                            error = prepareErrorDialogUiState(
+                                message = throwable.toCommonErrorStringRes(
+                                    specificMessageRes = R.string.error_tech_message
                                 ),
-                                showAccountBlockedDialog = false
-                            )
-                        }
+                                onRetry = ::fetchAccount
+                            ),
+                            showAccountBlockedDialog = false
+                        )
                     }
                 }
-            )
+            }
+        }
+    }
+
+    private suspend fun handleCarts() {
+        mergeCartsOnAuthUseCase.shouldAskForMergeChoice()?.let { mergeInfos ->
+            _state.update {
+                it.copy(
+                    isLegacyMergeCarts = false,
+                    checkLocalCart = true,
+                    options = listOf(
+                        ItmConnectUiState.MergeCartOption(
+                            type = KEEP_LOCAL,
+                            label = R.string.merge_carts_on_auth_cta_local,
+                            details = quantityStringRes(
+                                R.plurals.merge_carts_on_auth_carts_details,
+                                mergeInfos.anonymousCartsItemsCount,
+                                mergeInfos.anonymousCartsItemsCount,
+                                PriceFormatter.format(price = mergeInfos.anonymousCartsAmount)
+                            )
+                        ),
+                        ItmConnectUiState.MergeCartOption(
+                            type = KEEP_REMOTE,
+                            label = R.string.merge_carts_on_auth_cta_remote,
+                            details = quantityStringRes(
+                                R.plurals.merge_carts_on_auth_carts_details,
+                                mergeInfos.connectedCartsItemsCount,
+                                mergeInfos.connectedCartsItemsCount,
+                                PriceFormatter.format(price = mergeInfos.connectedCartsAmount)
+                            )
+                        ),
+                        ItmConnectUiState.MergeCartOption(
+                            type = FUSION,
+                            label = R.string.merge_carts_on_auth_cta_fusion,
+                        )
+                    )
+                )
+            }
+        } ?: run { _singleEvent.emit(SingleEvent.FinishWithSuccess) }
     }
 
     fun showGlobalTechnicalError() {
@@ -268,22 +344,27 @@ class ItmConnectViewModel(
     // Private
     // ================================================
 
-    private fun getItmConnectIntent(authServiceConfig: AuthorizationServiceConfiguration): Intent {
-        val authRequestBuilder = AuthorizationRequest.Builder(
-            authServiceConfig,
-            ManageAuthUseCase.AUTH_CLIENT_ID,
-            ResponseTypeValues.CODE,
-            Uri.parse(ManageAuthUseCase.AUTH_REDIRECT_URI)
-        ).setScope("offline_access")
-        val builder = authorizationService.createCustomTabsIntentBuilder()
-        builder.setShowTitle(true)
+    private suspend fun getItmConnectIntent(authServiceConfig: AuthorizationServiceConfiguration): Intent {
+        return withContext(Dispatchers.Main) {
+            val authRequestBuilder = AuthorizationRequest.Builder(
+                authServiceConfig,
+                ManageAuthUseCase.AUTH_CLIENT_ID,
+                ResponseTypeValues.CODE,
+                Uri.parse(ManageAuthUseCase.AUTH_REDIRECT_URI)
+            ).setScope("offline_access")
+            val builder = authorizationService.createCustomTabsIntentBuilder()
+            builder.setShowTitle(true)
 
-        return authorizationService.getAuthorizationRequestIntent(
-            authRequestBuilder.build(),
-            builder.build()
-        )
+            authorizationService.getAuthorizationRequestIntent(
+                authRequestBuilder.build(),
+                builder.build()
+            )
+        }
     }
 
+    private fun finishWithFailure() = viewModelScope.launch {
+        _singleEvent.emit(SingleEvent.FinishWithFailure)
+    }
     private fun prepareErrorDialogUiState(message: Int, onRetry: (() -> Unit)? = null):
         DialogUIState {
         return onRetry?.let {
@@ -291,25 +372,15 @@ class ItmConnectViewModel(
                 titleRes = R.string.error_title,
                 messageRes = message,
                 primaryActionLabelRes = R.string.retry,
-                primaryAction = {
-                    it.invoke()
-                },
+                primaryAction = it,
                 secondaryActionLabelRes = R.string.quitter,
-                secondaryAction = {
-                    _redirectionAction.pushEvent(
-                        ItmConnectRedirections.FinishWithFailure
-                    )
-                }
+                secondaryAction = ::finishWithFailure
             )
         } ?: DialogUIState(
             titleRes = R.string.error_title,
             messageRes = message,
             primaryActionLabelRes = R.string.quitter,
-            primaryAction = {
-                _redirectionAction.pushEvent(
-                    ItmConnectRedirections.FinishWithFailure
-                )
-            }
+            primaryAction = ::finishWithFailure
         )
     }
 }
@@ -321,22 +392,23 @@ fun AuthorizationException.toItmError(): Exception = when (this) {
     else -> TechnicalException()
 }
 
-sealed class ItmConnectRedirections {
-    class LaunchChromeCustomTabFromIntent(val intent: Intent) : ItmConnectRedirections()
-    object FinishWithSuccess : ItmConnectRedirections()
-    object FinishWithFailure : ItmConnectRedirections()
-    object FinishWithCanceled : ItmConnectRedirections()
-}
-
 data class ItmConnectUiState(
     val isLoading: Boolean = false,
     val error: DialogUIState? = null,
     val checkLocalCart: Boolean = false,
-    val options: List<Pair<LocalCartOptions, Int>> = emptyList(),
+    val options: List<MergeCartOption> = emptyList(),
     val selectedLocalCartOption: LocalCartOptions = FUSION,
-    val showAccountBlockedDialog: Boolean = false
+    val showAccountBlockedDialog: Boolean = false,
+    @Deprecated("Delete with FF isAnonymousCartEnabled")
+    val isLegacyMergeCarts: Boolean = true
 ) {
     enum class LocalCartOptions { FUSION, KEEP_LOCAL, KEEP_REMOTE }
+
+    data class MergeCartOption(
+        val type: LocalCartOptions,
+        val label: Int,
+        val details: LabelHolder? = null
+    )
 }
 
 class ItmConnectViewModelFactory(
@@ -344,7 +416,7 @@ class ItmConnectViewModelFactory(
     private val authStateManager: AuthStateManager,
     private val authorizationService: AuthorizationService,
     private val crashlyticsExceptionReporter: ExceptionReporter,
-    private val checkCartBeforeAuthUseCase: CheckCartBeforeAuthUseCase
+    private val mergeCartsOnAuthUseCase: MergeCartsOnAuthUseCase
 ) : Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return ItmConnectViewModel(
@@ -352,7 +424,7 @@ class ItmConnectViewModelFactory(
             authStateManager,
             authorizationService,
             crashlyticsExceptionReporter,
-            checkCartBeforeAuthUseCase
+            mergeCartsOnAuthUseCase
         ) as T
     }
 }

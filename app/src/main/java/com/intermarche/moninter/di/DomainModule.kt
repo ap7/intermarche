@@ -54,8 +54,8 @@ import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.cart.CartsStateUseCase
 import com.intermarche.moninter.domain.cart.CartsSyncerJobsRepository
 import com.intermarche.moninter.domain.cart.CartsSyncerUseCase
-import com.intermarche.moninter.domain.cart.CheckCartBeforeAuthUseCase
 import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
+import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ServerCartsRepository
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -743,13 +743,11 @@ class DomainModule {
         authStateManager: AuthStateManager,
         syncAccountService: SyncAccountService,
         urlEnvConfig: UrlEnvConfig,
-        cartsSyncerJobsRepository: CartsSyncerJobsRepository
     ): ManageAuthUseCase {
         return ManageAuthUseCase(
             authStateManager,
             syncAccountService,
             urlEnvConfig.itmConnectBaseUrl,
-            cartsSyncerJobsRepository
         )
     }
 
@@ -785,8 +783,20 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideCheckCartBeforeAuthUseCase(shoppingCartRepository: ShoppingCartRepository) =
-        CheckCartBeforeAuthUseCase(shoppingCartRepository)
+    fun provideCheckCartBeforeAuthUseCase(
+        shoppingCartRepository: ShoppingCartRepository,
+        serverCartsRepository: ServerCartsRepository,
+        userStoreManager: UserStoresManager,
+        onlinePreferences: OnlinePreferences,
+        cartsSyncerJobsRepository: CartsSyncerJobsRepository
+    ) =
+        MergeCartsOnAuthUseCase(
+            shoppingCartRepository = shoppingCartRepository,
+            serverCartsRepository = serverCartsRepository,
+            userStoreManager = userStoreManager,
+            onlinePreferences = onlinePreferences,
+            cartsSyncerJobsRepository = cartsSyncerJobsRepository
+        )
 
     @Provides
     @Singleton

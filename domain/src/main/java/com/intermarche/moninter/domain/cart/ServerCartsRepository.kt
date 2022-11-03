@@ -15,4 +15,13 @@ interface ServerCartsRepository {
         events: List<CartEvent>,
         cartSnapshot: CartSnapshot?
     ): Result<SynchronizedItems.FilledSynchronizedItems>
+
+    suspend fun merge(
+        storeId: String,
+        rcId: String,
+        anonymousCartId: String,
+        keepAuthenticatedCarts: Boolean
+    ): Result<SynchronizedItems.FilledSynchronizedItems>
+
+    suspend fun deleteAnonymousCarts(anonymousCartId: String): Result<Unit>
 }

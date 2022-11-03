@@ -63,4 +63,28 @@ class ServerCartsRepositoryImpl(
             it.toSynchronizedItems()
         }
     }
+
+    override suspend fun merge(
+        storeId: String,
+        rcId: String,
+        anonymousCartId: String,
+        keepAuthenticatedCarts: Boolean
+    ): Result<SynchronizedItems.FilledSynchronizedItems> = withContext(backgroundDispatcher) {
+        executeSafeApiCall {
+            cartApi.merge(
+                storeId = storeId,
+                rcId = rcId,
+                anonymousCartId = anonymousCartId,
+                keepAuthenticatedCarts = keepAuthenticatedCarts
+            )
+        }.mapCatching { it.toSynchronizedItems() }
+    }
+
+    override suspend fun deleteAnonymousCarts(
+        anonymousCartId: String
+    ): Result<Unit> = withContext(backgroundDispatcher) {
+        executeSafeApiCall {
+            cartApi.deleteAnonymousCarts(anonymousCartId = anonymousCartId)
+        }
+    }
 }

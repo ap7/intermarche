@@ -258,6 +258,7 @@ internal fun StoreDeliveryJson.ShoppingCartJson.toSynchronizedItems() =
         ) valorization.totalDiscount else null,
         acceptsSubstitution = acceptsSubstitution ?: true,
         amount = detailPaniers?.pdvCartJson?.montantTotalPanier ?: totalPrice ?: 0.0,
+        itemsCount = products.size,
         conflict = metaData?.invalid?.toCheckoutConflicts(),
         animations = animations?.map { it.toShopAnimation() },
         collectors = valorization?.collectors?.map {

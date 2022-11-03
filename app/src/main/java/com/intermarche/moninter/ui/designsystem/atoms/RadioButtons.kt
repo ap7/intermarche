@@ -5,6 +5,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
@@ -72,16 +73,13 @@ fun ItmRadioButton(
 @Composable
 fun ItmOutlinedRadioButton(
     isSelected: Boolean,
-    labelString: String? = null,
-    @StringRes labelRes: Int? = null,
-    labelAnnotatedString: AnnotatedString? = null,
-    labelResData: LabelHolder? = null,
     onSelected: () -> Unit,
     modifier: Modifier = Modifier,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    content: @Composable (RowScope.() -> Unit)
 ) {
     Row(
-        verticalAlignment = Alignment.Top,
+        verticalAlignment = CenterVertically,
         horizontalArrangement = spacedBy(16.dp),
         modifier = modifier
             .border(
@@ -104,6 +102,27 @@ fun ItmOutlinedRadioButton(
             enabled = enabled,
             onClick = null // null recommended for accessibility with screenreaders
         )
+        content()
+    }
+}
+
+@Composable
+fun ItmOutlinedRadioButton(
+    isSelected: Boolean,
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
+    onSelected: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true
+) {
+    ItmOutlinedRadioButton(
+        isSelected = isSelected,
+        onSelected = onSelected,
+        modifier = modifier,
+        enabled = enabled
+    ) {
         TextContentLR(
             labelString, labelRes, labelAnnotatedString, labelResData,
             color = ItmColors.grey900,

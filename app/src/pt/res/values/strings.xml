@@ -1829,6 +1829,21 @@
     <string name="delete_local_cart_before_auth_dialog_title">Atenção!</string>
     <string name="delete_local_cart_before_auth_dialog_msg">Caso já exista um carrinho associado à sua conta, o mesmo será fundido com os últimos produtos que adicionou. Pretende fundir os seus carrinhos? Caso contrário, os produtos que adicionou sem ter a sessão iniciada não serão mantidos.</string>
 
+    <string name="merge_carts_on_auth_dialog_title">T_Il semble que vous avez 2 paniers
+    en cours</string>
+    <string name="merge_carts_on_auth_dialog_msg">T_Quel panier souhaitez vous garder ?</string>
+
+    <string name="merge_carts_on_auth_cta_fusion">T_Fusionner mes 2 paniers</string>
+    <string name="merge_carts_on_auth_cta_local">T_Continuer avec mon panier
+    en cours</string>
+    <plurals name="merge_carts_on_auth_carts_details">
+    <item quantity="one">T_%1$d produit pour un total de %2$s</item>
+    <item quantity="other">T_%1$d produits pour un total de %2$s</item>
+    </plurals>
+    <string name="merge_carts_on_auth_carts_details">T_%1$d produits pour un total de %2$s</string>
+
+    <string name="merge_carts_on_auth_cta_remote">T_Reprendre le panier sauvegardé</string>
+
 
     <!-- Onboarding -->
     <string name="onboarding_cta_next">Ler mais</string>

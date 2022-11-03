@@ -61,8 +61,8 @@ import com.intermarche.moninter.domain.bilanconso.ProductsByScoreUseCase
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.cart.CartsStateUseCase
-import com.intermarche.moninter.domain.cart.CheckCartBeforeAuthUseCase
 import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
+import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -725,14 +725,14 @@ class AppModule(private val application: Application) {
         authStateManager: AuthStateManager,
         authorizationService: AuthorizationService,
         exceptionReporter: ExceptionReporter,
-        checkCartBeforeAuthUseCase: CheckCartBeforeAuthUseCase
+        mergeCartsOnAuthUseCase: MergeCartsOnAuthUseCase
     ): ItmConnectViewModelFactory {
         return ItmConnectViewModelFactory(
             manageAuthUseCase = manageAuthUseCase,
             authStateManager = authStateManager,
             authorizationService = authorizationService,
             crashlyticsExceptionReporter = exceptionReporter,
-            checkCartBeforeAuthUseCase = checkCartBeforeAuthUseCase
+            mergeCartsOnAuthUseCase = mergeCartsOnAuthUseCase
         )
     }
 

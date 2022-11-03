@@ -1,8 +1,10 @@
 package com.intermarche.moninter.ui.recommendation
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -40,12 +42,37 @@ class RecommendationActivity :
     ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback,
     BaseListProductFragment.Delegate {
 
+    class ResultContract(
+        private val isReplaceScope: Boolean,
+        private val screenName: RecommendationScreenTag?
+    ) : ActivityResultContract<Product, Product?>() {
+        override fun createIntent(
+            context: Context,
+            input: Product
+        ): Intent {
+            return Companion.createIntent(
+                source = context,
+                product = input,
+                isReplaceScope = isReplaceScope,
+                screenName = screenName
+            )
+        }
+
+        override fun parseResult(resultCode: Int, intent: Intent?): Product? {
+            return if (resultCode == Activity.RESULT_OK) {
+                intent?.getParcelableExtra<Product>(
+                    ProductReplacementLegacyFragment.ARG_NEW_PRODUCT
+                )
+            } else null
+        }
+    }
+
     companion object {
         private const val PRODUCT_KEY = "product"
         private const val IS_REPLACE_SCOPE_KEY = "is_replace_scope_key"
         private const val SCREEN_TAG_NAME_KEY = "screen_tag_name_key"
         fun createIntent(
-            source: Activity,
+            source: Context,
             product: Product,
             isReplaceScope: Boolean = false,
             screenName: RecommendationScreenTag?

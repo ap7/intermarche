@@ -1,8 +1,10 @@
 package com.intermarche.moninter.ui.checkout.conflicts
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import androidx.activity.result.contract.ActivityResultContract
 import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.DividerItemDecoration
@@ -44,22 +46,27 @@ class CheckoutConflictActivity :
     private val bindings by bind<CheckoutConflictActivityBinding>(R.id.checkout_conflict_activity)
     private var conflictAdapter: CheckoutConflictAdapter? = null
 
-    companion object {
-        const val DELIVERIES_PARAM = "deliveries"
-        const val CHECKOUT_CONFLICTS_PARAM = "checkout_conflicts"
-        private const val REPLACE_REQUEST_CODE = 170
-        const val CODE_GO_TO_DELIVERY_METHODS = 171
-
-        fun createIntent(
-            source: Activity,
-            conflicts: CheckoutConflicts? = null,
-            deliveries: Deliveries? = null
-        ): Intent {
-            val intent = source.intentFor<CheckoutConflictActivity>()
-            intent.putExtra(CHECKOUT_CONFLICTS_PARAM, conflicts)
-            intent.putExtra(DELIVERIES_PARAM, deliveries)
+    class ResultContract : ActivityResultContract<Deliveries, Boolean?>() {
+        override fun createIntent(context: Context, input: Deliveries): Intent {
+            val intent = context.intentFor<CheckoutConflictActivity>()
+            intent.putExtra(CHECKOUT_CONFLICTS_PARAM, input.conflict)
+            intent.putExtra(DELIVERIES_PARAM, input)
             return intent
         }
+
+        override fun parseResult(resultCode: Int, intent: Intent?): Boolean? {
+            return when (resultCode) {
+                Activity.RESULT_OK -> true
+                CODE_GO_TO_DELIVERY_METHODS -> false
+                else -> null
+            }
+        }
+    }
+    companion object {
+        private const val DELIVERIES_PARAM = "deliveries"
+        private const val CHECKOUT_CONFLICTS_PARAM = "checkout_conflicts"
+        const val REPLACE_REQUEST_CODE = 170
+        private const val CODE_GO_TO_DELIVERY_METHODS = 171
     }
 
     /* ******************* */

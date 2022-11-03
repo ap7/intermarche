@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
@@ -93,11 +94,7 @@ class ShoppingCartActivity :
     companion object {
         internal const val CLEAR_CART_DIALOG_SCREEN_TAG = "alert_cart_delete"
         internal const val MINIMUM_CART_DIALOG_SCREEN_TAG = "alert_cart_minimum_not_reached"
-        internal const val AUTH_REQUEST_CODE = 150
         internal const val CHECKOUT_REQUEST_CODE = 160
-        internal const val REPLACE_REQUEST_CODE = 170
-        internal const val COMPLETE_FORM_REQUEST_CODE = 15
-        internal const val COMPLETE_CONFLICT_DELETION_CODE = 140
         internal const val RECOMMENDATION_FRAGMENT_TAG = "recommendation_fragment_tag"
         const val EXTRA_PAYMENT_ERROR = "extra-payment-error"
 
@@ -211,19 +208,14 @@ class ShoppingCartActivity :
             ShoppingCartViewModel.SingleEvent.GoToFavourite ->
                 goTo(FavouriteActivity.createIntent(this@ShoppingCartActivity))
             ShoppingCartViewModel.SingleEvent.GoToAuthentication ->
-                goTo(AuthenticationActivity.createIntent(this@ShoppingCartActivity), AUTH_REQUEST_CODE)
+                authenticationLauncher.launch(
+                    AuthenticationActivity.createIntent(this@ShoppingCartActivity)
+                )
             ShoppingCartViewModel.SingleEvent.GoToCompleteAccount ->
                 showAccountCompletionDialog()
             is ShoppingCartViewModel.SingleEvent.GoToCheckoutConflict -> {
                 tagManager.tagCartUnavailableProducts()
-                goTo(
-                    CheckoutConflictActivity.createIntent(
-                        this@ShoppingCartActivity,
-                        deliveries = singleEvent.deliveries,
-                        conflicts = singleEvent.conflicts
-                    ),
-                    COMPLETE_CONFLICT_DELETION_CODE
-                )
+                checkoutConflictLauncher.launch(singleEvent.deliveries)
             }
             is ShoppingCartViewModel.SingleEvent.GoToRecommendations ->
                 showRecommendations(singleEvent.recommendedProducts)
@@ -247,8 +239,8 @@ class ShoppingCartActivity :
     }
 
     private fun checkPaymentError(intent: Intent?) {
-        intent?.getIntExtra(EXTRA_PAYMENT_ERROR, ShoppingCartActivity.ERROR_RES_UNAVAILABLE)?.let {
-            if (it != ShoppingCartActivity.ERROR_RES_UNAVAILABLE) {
+        intent?.getIntExtra(EXTRA_PAYMENT_ERROR, ERROR_RES_UNAVAILABLE)?.let {
+            if (it != ERROR_RES_UNAVAILABLE) {
                 displaySnackbar(
                     messageRes = it,
                     duration = Snackbar.LENGTH_LONG,
@@ -258,71 +250,71 @@ class ShoppingCartActivity :
         }
     }
 
-    @Suppress("LongMethod", "ComplexMethod", "NestedBlockDepth",)
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        when (requestCode) {
+    private val checkoutConflictLauncher = registerForActivityResult(CheckoutConflictActivity.ResultContract()) { forceSync ->
+        forceSync?.let { viewModel.validate(it) }
+    }
 
-            COMPLETE_CONFLICT_DELETION_CODE ->
-                when (resultCode) {
-                    Activity.RESULT_OK -> viewModel.validate(forceSync = true)
-                    CheckoutConflictActivity.CODE_GO_TO_DELIVERY_METHODS ->
-                        viewModel.validate(forceSync = false)
+    private val authenticationLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) {
+        if (it.resultCode == Activity.RESULT_OK) {
+            tagManager.sendSignInSuccess()
+            it.data?.let {
+                val hasCartChanged = it.getBooleanExtra(
+                    AuthenticationActivity.NEED_CART_CHANGED_NOTIFICATION,
+                    false
+                )
+                val hasToChangeStore =
+                    it.getBooleanExtra(AuthenticationActivity.NEED_STORE_CHANGED, false)
+
+                when {
+                    // SOUNDS LIKE THERE IS A BUG WHEN CART HAS CHANGED,
+                    // THIS IS NEVER CALLED
+                    !hasToChangeStore && hasCartChanged -> showCartChangedDialog()
+                    !hasToChangeStore && !hasCartChanged -> {
+                        viewModel.validate(forceSync = true)
+                    }
                     else -> {}
                 }
-
-            AUTH_REQUEST_CODE ->
-                if (resultCode == Activity.RESULT_OK) {
-                    tagManager.sendSignInSuccess()
-                    data?.let {
-                        val hasCartChanged = it.getBooleanExtra(
-                            AuthenticationActivity.NEED_CART_CHANGED_NOTIFICATION,
-                            false
-                        )
-                        val hasToChangeStore =
-                            it.getBooleanExtra(AuthenticationActivity.NEED_STORE_CHANGED, false)
-
-                        when {
-                            // SOUNDS LIKE THERE IS A BUG WHEN CART HAS CHANGED,
-                            // THIS IS NEVER CALLED
-                            !hasToChangeStore && hasCartChanged -> showCartChangedDialog()
-                            !hasToChangeStore && !hasCartChanged -> {
-                                viewModel.validate(forceSync = true)
-                            }
-                            else -> {}
-                        }
-                    }
-                }
-
-            REPLACE_REQUEST_CODE -> {
-                if (resultCode != Activity.RESULT_OK) return
-//                data?.getParcelableExtra<Product>(ProductReplacementLegacyFragment.ARG_NEW_PRODUCT)
-//                    ?.let { newProduct -> shoppingCartView.scrollToProduct(newProduct.idProduit) }
-
-                displaySnackbar(
-                    messageRes = R.string.product_replace_success,
-                    duration = Snackbar.LENGTH_LONG,
-                    view = getSnackBarContainer()
-                )
-            }
-
-            COMPLETE_FORM_REQUEST_CODE -> {
-                if (resultCode == Activity.RESULT_OK) {
-                    viewModel.validate()
-                } else {
-                    showAccountCompletionFailedSnackBar()
-                }
-            }
-            CHECKOUT_REQUEST_CODE -> {
-                recommendationContainer?.go()
-                viewModel.onCheckoutResult(
-                    resultCode = resultCode,
-                    deliveries = data?.getParcelableExtra<Deliveries>(
-                        DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_PARAM
-                    )
-                )
             }
         }
+    }
+
+    private val replaceProductLauncher = registerForActivityResult(
+        RecommendationActivity.ResultContract(
+            isReplaceScope = true, screenName = RecommendationScreenTag.CART
+        )
+    ) { newProduct ->
+        newProduct?.let {
+            displaySnackbar(
+                messageRes = R.string.product_replace_success,
+                duration = Snackbar.LENGTH_LONG,
+                view = getSnackBarContainer()
+            )
+        }
+    }
+
+    private val accountCompletionActivityLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) {
+        when (it.resultCode) {
+            RESULT_OK ->
+                viewModel.validate()
+            else ->
+                showAccountCompletionFailedSnackBar()
+        }
+    }
+
+    private val checkoutLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        recommendationContainer?.go()
+        viewModel.onCheckoutResult(
+            resultCode = result.resultCode,
+            deliveries = result.data?.getParcelableExtra<Deliveries>(
+                DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_PARAM
+            )
+        )
     }
 
     override fun onStart() {
@@ -438,15 +430,7 @@ class ShoppingCartActivity :
     }
 
     internal fun replaceProduct(shoppingCartItem: ShoppingCart.Item) {
-        goTo(
-            RecommendationActivity.createIntent(
-                this,
-                shoppingCartItem.product,
-                true,
-                RecommendationScreenTag.CART
-            ),
-            REPLACE_REQUEST_CODE
-        )
+        replaceProductLauncher.launch(shoppingCartItem.product)
     }
 
 /* ******************* */
@@ -501,8 +485,7 @@ class ShoppingCartActivity :
                 requestCode = CHECKOUT_REQUEST_CODE
             )
         }
-
-        goTo(nextStepIntent, CHECKOUT_REQUEST_CODE)
+        checkoutLauncher.launch(nextStepIntent)
     }
 
     internal fun onSubstitutionClicked() {
@@ -514,7 +497,9 @@ class ShoppingCartActivity :
     }
 
     private fun startAccountCompletionFlow() {
-        goTo(AccountCompletionActivity.createIntent(this), COMPLETE_FORM_REQUEST_CODE)
+        accountCompletionActivityLauncher.launch(
+            AccountCompletionActivity.createIntent(this)
+        )
     }
 
     private fun displayCommonError(throwable: Throwable) {

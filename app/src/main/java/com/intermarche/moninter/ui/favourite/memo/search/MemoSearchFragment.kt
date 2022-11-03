@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -84,7 +85,8 @@ class MemoSearchListViewModelFactory(
     private val luckyCartUseCase: LuckyCartUseCase,
     val localPreferences: LocalPreferences,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
-    val tagManager: TagManager
+    val tagManager: TagManager,
+    private val getShopUseCase: GetShopUseCase
 ) : ProductListViewModelFactory {
     override fun supply(): BaseViewModelProductList {
         return BaseViewModelProductList(
@@ -101,6 +103,7 @@ class MemoSearchListViewModelFactory(
             localPreferences = localPreferences,
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,
+            getShopUseCase = getShopUseCase
         )
     }
 }

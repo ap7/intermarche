@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -35,7 +36,8 @@ class ProductListViewModel(
     localPreferences: LocalPreferences,
     tagManager: TagManager,
     quantityUpdateUseCase: QuantityUpdateUseCase,
-    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    getShopUseCase: GetShopUseCase
 ) : BaseViewModelProductList(
     productSearchRepository,
     shoppingCart,
@@ -50,7 +52,8 @@ class ProductListViewModel(
     localPreferences,
     tagManager = tagManager,
     quantityUpdateUseCase = quantityUpdateUseCase,
-    backgroundDispatcher = backgroundDispatcher
+    backgroundDispatcher = backgroundDispatcher,
+    getShopUseCase = getShopUseCase
 ) {
 
     override fun onProductListUpdated(productList: ProductList): ProductList {
@@ -73,6 +76,7 @@ class ProductListViewModelFamilyFactory(
     private val localPreferences: LocalPreferences,
     private val tagManager: TagManager,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
+    private val getShopUseCase: GetShopUseCase
 ) : ProductListViewModelFactory {
     override fun supply(): BaseViewModelProductList {
         return ProductListViewModel(
@@ -88,7 +92,8 @@ class ProductListViewModelFamilyFactory(
             modeFilter = CATEGORY,
             localPreferences = localPreferences,
             tagManager = tagManager,
-            quantityUpdateUseCase = quantityUpdateUseCase
+            quantityUpdateUseCase = quantityUpdateUseCase,
+            getShopUseCase = getShopUseCase
         )
     }
 }

@@ -495,8 +495,8 @@ class SearchActivity :
                             if (productList.lastPageIndex == productList.totPageCount) {
                                 searchViewManager.productListViewManager.fullScrolled = true
                             }
-                            productList.redirectionShopId?.let {
-                                goTo(ShopActivity.createIntent(this, shopId = it))
+                            productList.redirectionShop?.let {
+                                goTo(ShopActivity.createIntent(this, shopId = it.shopId))
                                 finish()
                             } ?: kotlin.run {
                                 tagContext.updateSearchResult(

@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
+import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
@@ -35,6 +36,7 @@ class ProductListViewModelShopFactory(
     val localPreferences: LocalPreferences,
     val tagManager: TagManager,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
+    private val getShopUseCase: GetShopUseCase
 ) : ProductListViewModelFactory {
     override fun supply(): BaseViewModelProductList {
         return BaseViewModelProductList(
@@ -50,7 +52,8 @@ class ProductListViewModelShopFactory(
             modeFilter = CATEGORY,
             localPreferences = localPreferences,
             tagManager = tagManager,
-            quantityUpdateUseCase = quantityUpdateUseCase
+            quantityUpdateUseCase = quantityUpdateUseCase,
+            getShopUseCase = getShopUseCase
         )
     }
 }

@@ -5,6 +5,7 @@ import com.intermarche.moninter.domain.product.Sort.DEFAULT
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
+import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 
@@ -22,7 +23,8 @@ data class ProductListResult(
     val totPageCount: Int,
     val recalculatedTotalItemCount: Int = totalProductCount,
     val containsAlcohol: Boolean,
-    val redirectionShopId: String? = null
+    val redirectionShopId: String? = null,
+    val redirectionShop: Shop? = null
 )
 
 fun ProductList.addPage(
@@ -40,7 +42,9 @@ fun ProductList.addPage(
         )
         else -> {
             exceptionReporter?.reportException(
-                IndexOutOfBoundsException("Paging problem, requested $newPageIndex when previous page was $previousPageIndex.")
+                IndexOutOfBoundsException(
+                    "Paging problem, requested $newPageIndex when previous page was $previousPageIndex."
+                )
             )
             if (this == ProductList.EMPTY_PRODUCT_LIST) newPage else this
         }
@@ -53,5 +57,7 @@ fun Query.toSort() = when {
     sortCriteria == Query.SortCriteria.PRICE && sortOrder == Query.SortOrder.DESCENDING -> Sort.PRICE_DESCENDING
     sortCriteria == Query.SortCriteria.PRICE_PER_KILO && sortOrder == Query.SortOrder.ASCENDING -> Sort.PRICE_PER_KILO_ASCENDING
     sortCriteria == Query.SortCriteria.PRICE_PER_KILO && sortOrder == Query.SortOrder.DESCENDING -> Sort.PRICE_PER_KILO_DESCENDING
-    else -> throw IllegalArgumentException("Unknown sort sortCriteria=$sortCriteria sortOrder=$sortOrder")
+    else -> throw IllegalArgumentException(
+        "Unknown sort sortCriteria=$sortCriteria sortOrder=$sortOrder"
+    )
 }

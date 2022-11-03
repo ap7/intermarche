@@ -74,7 +74,8 @@ class ShopProductListViewModelTest {
             modeFilter = CATEGORY,
             localPreferences = mock(),
             tagManager = mock(),
-            quantityUpdateUseCase = quantityUpdateUseCase
+            quantityUpdateUseCase = quantityUpdateUseCase,
+            getShopUseCase = mock()
         )
     }
 

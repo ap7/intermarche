@@ -488,7 +488,8 @@ class AppModule(private val application: Application) {
         onlinePreferences: OnlinePreferences,
         tagManager: TagManager,
         quantityUpdateUseCase: QuantityUpdateUseCase,
-        cartsStateUseCase: CartsStateUseCase
+        cartsStateUseCase: CartsStateUseCase,
+        getShopUseCase: GetShopUseCase
     ): SearchViewModelFactory {
         return SearchViewModelFactory(
             networkInfoStream,
@@ -507,7 +508,8 @@ class AppModule(private val application: Application) {
             onlinePreferences = onlinePreferences,
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,
-            cartsStateUseCase = cartsStateUseCase
+            cartsStateUseCase = cartsStateUseCase,
+            getShopUseCase = getShopUseCase
         )
     }
 
@@ -686,7 +688,8 @@ class AppModule(private val application: Application) {
         luckyCartUseCase: LuckyCartUseCase,
         quantityUpdateUseCase: QuantityUpdateUseCase,
         localPreferences: LocalPreferences,
-        tagManager: TagManager
+        tagManager: TagManager,
+        getShopUseCase: GetShopUseCase
     ): ProductListViewModelFamilyFactory {
         return ProductListViewModelFamilyFactory(
             productSearchRepository = productSearchRepository,
@@ -700,7 +703,8 @@ class AppModule(private val application: Application) {
             luckyCartUseCase = luckyCartUseCase,
             localPreferences = localPreferences,
             tagManager = tagManager,
-            quantityUpdateUseCase = quantityUpdateUseCase
+            quantityUpdateUseCase = quantityUpdateUseCase,
+            getShopUseCase = getShopUseCase
         )
     }
 
@@ -1022,7 +1026,8 @@ class AppModule(private val application: Application) {
         remoteParamsUseCase: RemoteParamsUseCase,
         localPreferences: LocalPreferences,
         tagManager: TagManager,
-        quantityUpdateUseCase: QuantityUpdateUseCase
+        quantityUpdateUseCase: QuantityUpdateUseCase,
+        getShopUseCase: GetShopUseCase
     ): ProductListViewModelShopFactory {
         return ProductListViewModelShopFactory(
             shopRepository,
@@ -1037,7 +1042,8 @@ class AppModule(private val application: Application) {
             remoteParamsUseCase = remoteParamsUseCase,
             localPreferences = localPreferences,
             tagManager = tagManager,
-            quantityUpdateUseCase = quantityUpdateUseCase
+            quantityUpdateUseCase = quantityUpdateUseCase,
+            getShopUseCase = getShopUseCase
         )
     }
 
@@ -1056,7 +1062,8 @@ class AppModule(private val application: Application) {
         luckyCartUseCase: LuckyCartUseCase,
         localPreferences: LocalPreferences,
         tagManager: TagManager,
-        quantityUpdateUseCase: QuantityUpdateUseCase
+        quantityUpdateUseCase: QuantityUpdateUseCase,
+        getShopUseCase: GetShopUseCase
     ): MemoSearchListViewModelFactory {
         return MemoSearchListViewModelFactory(
             productSearchRepository,
@@ -1070,7 +1077,8 @@ class AppModule(private val application: Application) {
             luckyCartUseCase = luckyCartUseCase,
             localPreferences = localPreferences,
             tagManager = tagManager,
-            quantityUpdateUseCase = quantityUpdateUseCase
+            quantityUpdateUseCase = quantityUpdateUseCase,
+            getShopUseCase = getShopUseCase
         )
     }
 

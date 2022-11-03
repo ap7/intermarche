@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.OpeningDay
+import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
@@ -58,6 +59,7 @@ class ProductListViewModelTest {
     private val storesManager: UserStoresManager = mock()
     private val adsFactory: LuckyCartUseCase = mock()
     private val quantityUpdateUseCase: QuantityUpdateUseCase = mock()
+    private val getShopUseCase: GetShopUseCase = mock()
 
     private val testDispatcher = UnconfinedTestDispatcher()
 
@@ -86,7 +88,8 @@ class ProductListViewModelTest {
             localPreferences = mock(),
             tagManager = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase,
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
+            getShopUseCase = getShopUseCase
         )
     }
 

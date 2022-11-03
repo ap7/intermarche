@@ -24,6 +24,7 @@ import com.intermarche.moninter.domain.retailmedia.RetailMediaAdFormat
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
 import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
+import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -67,7 +68,8 @@ class SearchViewModelFactory(
     private val onlinePreferences: OnlinePreferences,
     private val tagManager: TagManager,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
-    private val cartsStateUseCase: CartsStateUseCase
+    private val cartsStateUseCase: CartsStateUseCase,
+    private val getShopUseCase: GetShopUseCase
 ) {
     fun supply(): SearchViewModel {
         return SearchViewModel(
@@ -88,7 +90,8 @@ class SearchViewModelFactory(
             onlinePreferences = onlinePreferences,
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,
-            cartsStateUseCase = cartsStateUseCase
+            cartsStateUseCase = cartsStateUseCase,
+            getShopUseCase = getShopUseCase
         )
     }
 }
@@ -112,7 +115,8 @@ class SearchViewModel(
     val onlinePreferences: OnlinePreferences,
     val tagManager: TagManager,
     quantityUpdateUseCase: QuantityUpdateUseCase,
-    private val cartsStateUseCase: CartsStateUseCase
+    private val cartsStateUseCase: CartsStateUseCase,
+    private val getShopUseCase: GetShopUseCase
 ) : BaseViewModelProductList(
     productListRepository = productSearchRepository,
     shoppingCart = shoppingCart,
@@ -126,7 +130,8 @@ class SearchViewModel(
     modeFilter = modeFilter,
     localPreferences = localPreferences,
     tagManager = tagManager,
-    quantityUpdateUseCase = quantityUpdateUseCase
+    quantityUpdateUseCase = quantityUpdateUseCase,
+    getShopUseCase = getShopUseCase
 ) {
 
     private val luckyCartDisposable: CompositeDisposable = CompositeDisposable()

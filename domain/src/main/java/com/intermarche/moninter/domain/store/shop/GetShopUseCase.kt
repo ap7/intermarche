@@ -23,7 +23,9 @@ class GetShopUseCase(
                         it.id,
                         shopId,
                         imageUrl,
-                        catalogType = if (onlyItmProductsOptin) listOf(CatalogType.PDV) else defaultCatalogType
+                        catalogType = if (onlyItmProductsOptin) {
+                            listOf(CatalogType.PDV)
+                        } else defaultCatalogType
                     )
                 }
         }

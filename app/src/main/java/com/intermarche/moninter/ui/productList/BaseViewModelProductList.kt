@@ -24,6 +24,7 @@ import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.shop.BaseProductListRepository
+import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.RequestState
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -67,7 +68,8 @@ open class BaseViewModelProductList(
     open val localPreferences: LocalPreferences,
     private val tagManager: TagManager,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    private val getShopUseCase: GetShopUseCase
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext),
     FiltrableProductListUseCase {
     /**
@@ -170,9 +172,9 @@ open class BaseViewModelProductList(
                                     val showFilter = if (selectedFiltersCount > 0) true else {
                                         productList.size > 2
                                     }
-                                    val refineState = if (!showFilter)
+                                    val refineState = if (!showFilter) {
                                         RefineFABState.NoRefine
-                                    else
+                                    } else {
                                         RefineFABState.RefineAvailable(
                                             selectedFiltersCount,
                                             (
@@ -181,6 +183,7 @@ open class BaseViewModelProductList(
                                                 )?.expanded
                                                 ?: true
                                         )
+                                    }
 
                                     filtersFabState.postValue(refineState)
 
@@ -196,6 +199,9 @@ open class BaseViewModelProductList(
                                     )
                                 }
                         }
+                        .flatMap {
+                            handleShopRedirection(it)
+                        }
                         .mapStateWithRetry(retry)
                 }
                 .doOnError { Timber.e(it) }
@@ -206,16 +212,42 @@ open class BaseViewModelProductList(
                 )
         }
 
+    private fun handleShopRedirection(productListResult: ProductListResult):
+        Observable<ProductListResult> {
+        return productListResult.redirectionShopId?.let {
+            getShopUseCase.execute(it, null)
+                .map { shop ->
+                    if (shop.defaultCategoryProducts.isNotEmpty()) {
+                        productListResult.copy(
+                            redirectionShop = shop
+                        )
+                    } else {
+                        productListResult.copy(
+                            products = emptyList(),
+                            redirectionShop = null,
+                            redirectionShopId = null
+                        )
+                    }
+                }.onErrorReturn {
+                    productListResult.copy(
+                        products = emptyList(),
+                        redirectionShop = null,
+                        redirectionShopId = null
+                    )
+                }.toObservable()
+        } ?: Observable.just(productListResult)
+    }
+
     fun setCategory(
         shopId: String,
-        categoryId: String,
+        categoryId: String
     ) {
         isShop = true
         var currentQueryParams = queryParams.value
         if (currentQueryParams is InValidQueryParams) {
             currentQueryParams = QueryParamsShop(
                 shopId = shopId,
-                categoryId = categoryId,
+                categoryId = categoryId
             )
         } else {
             if (currentQueryParams is QueryParamsShop) {
@@ -234,7 +266,7 @@ open class BaseViewModelProductList(
         var currentQueryParams = queryParams.value
         if (currentQueryParams is InValidQueryParams) {
             currentQueryParams = QueryParamsProducts(
-                categoryId = categoryId,
+                categoryId = categoryId
             )
             queryParams.accept(currentQueryParams)
         }
@@ -246,7 +278,7 @@ open class BaseViewModelProductList(
         if (currentQueryParams is InValidQueryParams) {
             currentQueryParams =
                 QueryParamsSearch(
-                    searchText = query,
+                    searchText = query
                 )
             queryParams.accept(currentQueryParams)
         } else {

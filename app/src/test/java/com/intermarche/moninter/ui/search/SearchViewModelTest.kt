@@ -29,6 +29,8 @@ import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
 import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
 import com.intermarche.moninter.domain.retailmedia.TemplateRetailMediaFormat
+import com.intermarche.moninter.domain.store.shop.GetShopUseCase
+import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
@@ -131,6 +133,9 @@ class SearchViewModelTest {
     @Mock
     private lateinit var cartsStateUseCase: CartsStateUseCase
 
+    @Mock
+    private lateinit var getShopUseCase: GetShopUseCase
+
     private val productData = ProductData()
     private val storeData = StoreData()
     private lateinit var searchViewModel: SearchViewModel
@@ -145,7 +150,9 @@ class SearchViewModelTest {
         MockitoAnnotations.initMocks(SearchViewModelTest::class.java)
         shoppingCart = mock()
         givenCart(emptyList())
-        given(storesManager.getStoreOrError()).willReturn(Single.just(storeData.domain.store.copy(id = "pdvId")))
+        given(storesManager.getStoreOrError()).willReturn(
+            Single.just(storeData.domain.store.copy(id = "pdvId"))
+        )
         val mockPref = mock<SharedPreferences>()
         FeatureFlippingLocal.init(mockPref)
         given(cartsStateUseCase.cartsState).willReturn(mockCartsState)
@@ -168,7 +175,8 @@ class SearchViewModelTest {
             localPreferences = mock(),
             tagManager = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase,
-            cartsStateUseCase = cartsStateUseCase
+            cartsStateUseCase = cartsStateUseCase,
+            getShopUseCase = getShopUseCase
         )
         FeatureFlippingLocal.init(mockPreferences)
     }
@@ -209,7 +217,9 @@ class SearchViewModelTest {
         searchViewModel.filters = listOf<Query.Filter>(QueryFixtures.filter11)
         given(
             productSearchRepository.getProductByQuery(
-                any(), any(), any()
+                any(),
+                any(),
+                any()
             )
         ).will {
             Single.create<ProductList> { emitter ->
@@ -376,7 +386,11 @@ class SearchViewModelTest {
     fun should_observe_error_when_error_in_search() {
         // Given
         given(productSearchRepository.getProductByQuery(any(), any(), any())).will {
-            Single.create<List<Product>> { emitter -> emitter.onError(NetworkUnavailableException("message")) }
+            Single.create<List<Product>> { emitter ->
+                emitter.onError(
+                    NetworkUnavailableException("message")
+                )
+            }
         }
         val observer = searchViewModel.productListSubject.test()
         // When
@@ -393,7 +407,11 @@ class SearchViewModelTest {
     fun should_retry_search() {
         // Given
         given(productSearchRepository.getProductByQuery(any(), any(), any())).will {
-            Single.create<List<Product>> { emitter -> emitter.onError(NetworkUnavailableException("message")) }
+            Single.create<List<Product>> { emitter ->
+                emitter.onError(
+                    NetworkUnavailableException("message")
+                )
+            }
         }
         val observer = searchViewModel.productListSubject.test()
         // When
@@ -647,7 +665,11 @@ class SearchViewModelTest {
 
         verify(productSearchRepository).getProductByQuery(
             any(),
-            argThat { it.pageIndex == 1 && it.text == "query" && it.filters == listOf(QueryFixtures.filter11) },
+            argThat {
+                it.pageIndex == 1 && it.text == "query" && it.filters == listOf(
+                    QueryFixtures.filter11
+                )
+            },
             any()
         )
     }
@@ -755,11 +777,13 @@ class SearchViewModelTest {
             ),
             productsRetailMedia = listOf(
                 ProductRetailMedia(
-                    productIds = listOf("1", "2", "3"), callToAction = null
+                    productIds = listOf("1", "2", "3"),
+                    callToAction = null
                 ),
                 ProductRetailMedia(
-                    productIds = listOf("5", "6", "7"), callToAction = null
-                ),
+                    productIds = listOf("5", "6", "7"),
+                    callToAction = null
+                )
             )
         )
         val product = mockedRandomProductFixedEan(1)
@@ -778,7 +802,7 @@ class SearchViewModelTest {
                         userAgent = "userAgent",
                         placementID = BannerConfig.DISPLAY_PLACEMENT_ID_DEBUG
                     )
-                ),
+                )
 
             )
         ).willReturn(
@@ -838,11 +862,13 @@ class SearchViewModelTest {
             ),
             productsRetailMedia = listOf(
                 ProductRetailMedia(
-                    productIds = listOf("1", "2", "3"), callToAction = null
+                    productIds = listOf("1", "2", "3"),
+                    callToAction = null
                 ),
                 ProductRetailMedia(
-                    productIds = listOf("5", "6", "7"), callToAction = null
-                ),
+                    productIds = listOf("5", "6", "7"),
+                    callToAction = null
+                )
             )
         )
         val product = mockedRandomProductFixedEan(1)
@@ -872,6 +898,157 @@ class SearchViewModelTest {
             .assertValueCount(1)
             .assertValueAt(0) {
                 it is DiptyqueV1
+            }
+    }
+
+    @Test
+    fun should_return_shop_in_result_when_it_is_not_empty() {
+        val product = productData.domain.product
+        val product1 = product.copy(idProduit = "firstProduct")
+        val product2 = product.copy(idProduit = "secondProduct")
+        val product3 = product.copy(idProduit = "thirdProduct")
+        given(
+            productSearchRepository.getProductByQuery(
+                any(),
+                argThat { it.pageIndex == 1 },
+                any()
+            )
+        )
+            .willReturn(
+                Single.just(
+                    ProductList(
+                        totalCount = 3,
+                        lastPageIndex = 1,
+                        filters = emptyList(),
+                        totalPageCount = 3,
+                        products = listOf(product1, product2, product3),
+                        itemsByPage = 20,
+                        containsAlcohol = false,
+                        redirectionShopId = "1233"
+                    )
+                )
+            )
+
+        given(getShopUseCase.execute("1233", null)).willReturn(
+            Single.just(
+                Shop(
+                    shopId = "1233",
+                    title = "test",
+                    imageUrl = null,
+                    categories = emptyList(),
+                    defaultCategoryProducts = listOf(product),
+                    images = Shop.ShopImg(null, null)
+                )
+            )
+        )
+        val observer = searchViewModel.productListSubject.test()
+
+        searchViewModel.setSearchQuery("test")
+        observer.assertNotComplete()
+            .assertNoErrors()
+            .assertValueCount(2)
+            .assertValueAt(0) { it.loading }
+            .assertValueAt(1) {
+                it.success && it.asSuccess().data.redirectionShop?.shopId == "1233"
+            }
+    }
+
+    @Test
+    fun should_ignore_error_in_shop() {
+        val product = productData.domain.product
+        val product1 = product.copy(idProduit = "firstProduct")
+        val product2 = product.copy(idProduit = "secondProduct")
+        val product3 = product.copy(idProduit = "thirdProduct")
+        given(
+            productSearchRepository.getProductByQuery(
+                any(),
+                argThat { it.pageIndex == 1 },
+                any()
+            )
+        )
+            .willReturn(
+                Single.just(
+                    ProductList(
+                        totalCount = 3,
+                        lastPageIndex = 1,
+                        filters = emptyList(),
+                        totalPageCount = 3,
+                        products = listOf(product1, product2, product3),
+                        itemsByPage = 20,
+                        containsAlcohol = false,
+                        redirectionShopId = "1233"
+                    )
+                )
+            )
+
+        given(getShopUseCase.execute("1233", null)).willReturn(
+            Single.error(
+                Throwable("Fake error")
+            )
+        )
+        val observer = searchViewModel.productListSubject.test()
+
+        searchViewModel.setSearchQuery("test")
+        observer.assertNotComplete()
+            .assertNoErrors()
+            .assertValueCount(2)
+            .assertValueAt(0) { it.loading }
+            .assertValueAt(1) {
+                it.success && it.asSuccess().data.redirectionShop?.shopId == null &&
+                    it.asSuccess().data.redirectionShop == null
+            }
+    }
+
+    @Test
+    fun should_return_empty_result_when_redirection_shop_is_empty() {
+        val product = productData.domain.product
+        val product1 = product.copy(idProduit = "firstProduct")
+        val product2 = product.copy(idProduit = "secondProduct")
+        val product3 = product.copy(idProduit = "thirdProduct")
+        given(
+            productSearchRepository.getProductByQuery(
+                any(),
+                argThat { it.pageIndex == 1 },
+                any()
+            )
+        )
+            .willReturn(
+                Single.just(
+                    ProductList(
+                        totalCount = 3,
+                        lastPageIndex = 1,
+                        filters = emptyList(),
+                        totalPageCount = 3,
+                        products = listOf(product1, product2, product3),
+                        itemsByPage = 20,
+                        containsAlcohol = false,
+                        redirectionShopId = "1233"
+                    )
+                )
+            )
+
+        given(getShopUseCase.execute("1233", null)).willReturn(
+            Single.just(
+                Shop(
+                    shopId = "1233",
+                    title = "test",
+                    imageUrl = null,
+                    categories = emptyList(),
+                    defaultCategoryProducts = emptyList(),
+                    images = Shop.ShopImg(null, null)
+                )
+            )
+        )
+        val observer = searchViewModel.productListSubject.test()
+
+        searchViewModel.setSearchQuery("test")
+        observer.assertNotComplete()
+            .assertNoErrors()
+            .assertValueCount(2)
+            .assertValueAt(0) { it.loading }
+            .assertValueAt(1) {
+                it.success && it.asSuccess().data.products.isEmpty() &&
+                    it.asSuccess().data.redirectionShop == null
             }
     }
 

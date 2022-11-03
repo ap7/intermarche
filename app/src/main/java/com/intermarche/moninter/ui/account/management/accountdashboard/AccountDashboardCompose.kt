@@ -10,6 +10,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -331,7 +332,8 @@ fun AccountDashboardHeader(
                             Column(
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 modifier = Modifier
-                                    .fillMaxWidth()
+                                    .width(IntrinsicSize.Max)
+                                    .padding(horizontal = 8.dp)
                             ) {
                                 val isNotPro =
                                     headerStateObserver.data.loyaltyStatus !is LoyaltyStatus.Pro
@@ -353,7 +355,7 @@ fun AccountDashboardHeader(
                                         Card(
                                             shape = RoundedCornerShape(8.dp),
                                             modifier = Modifier
-                                                .width(180.dp)
+                                                .fillMaxWidth()
                                                 .align(Alignment.BottomCenter)
                                                 .clickable {
                                                     actionListener.invoke(
@@ -394,7 +396,7 @@ fun AccountDashboardHeader(
                                             shape = RoundedCornerShape(8.dp),
                                             border = BorderStroke(1.dp, grey900),
                                             modifier = Modifier
-                                                .width(180.dp)
+                                                .fillMaxWidth()
                                                 .padding(top = 8.dp)
                                                 .clickable {
                                                     actionListener.invoke(

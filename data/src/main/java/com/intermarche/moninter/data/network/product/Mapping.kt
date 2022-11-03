@@ -28,6 +28,7 @@ import com.intermarche.moninter.domain.product.filterOut
 import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.utils.buildGson
+import com.intermarche.moninter.utils.capitalize
 import com.intermarche.moninter.utils.nullIfEmpty
 import com.intermarche.moninter.utils.toZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
@@ -69,7 +70,7 @@ internal fun ProductJson.toProduct(
         brand = brand.nullIfEmpty(),
         label = label ?: "",
         idProduitNtf = productIdNtf,
-        conditioning = packaging,
+        conditioning = packaging?.capitalize(),
         volume = weightVolume ?: 0,
         initialPrice = initialPrice,
         pricePerUnit = pricePerUnit,

@@ -174,7 +174,7 @@ class MappingTest {
                                 itemParentId = "itemParentId",
                                 brand = "Top Budget",
                                 label = "Pommes rissolées",
-                                conditioning = "le sachet de 1 kg",
+                                conditioning = "Le sachet de 1 kg",
                                 volume = 1000,
                                 initialPrice = 0.79,
                                 pricePerUnit = 0.79,

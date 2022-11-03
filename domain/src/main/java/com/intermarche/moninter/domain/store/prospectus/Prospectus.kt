@@ -18,12 +18,14 @@ data class Prospectus(
     @SerializedName("hasFilter") var hasFilter: Boolean = false
 ) : Parcelable {
     @Parcelize
+    @Keep
     data class ProspectusPage(
         val pageImageUrl: String,
         val position: Int,
         val zooms: List<Zoom> = emptyList()
     ) : Parcelable {
         @Parcelize
+        @Keep
         data class Zoom(
             val x: Int,
             val y: Int,

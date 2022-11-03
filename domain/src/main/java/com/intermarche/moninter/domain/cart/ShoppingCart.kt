@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.cart
 
 import android.annotation.SuppressLint
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.intermarche.moninter.data.cart.EmptyShoppingCartException
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ALL
@@ -396,6 +397,7 @@ class ShoppingCart(
     override fun iterator(): Iterator<Item> = getItems(ITM).iterator()
 
     @Parcelize
+    @Keep
     data class Item(
         val product: Product,
         val quantityIncrementCount: Int,
@@ -408,6 +410,7 @@ class ShoppingCart(
     ) : Parcelable
 
     @Parcelize
+    @Keep
     data class Collector(
         val collectorId: Int,
         val collectorLibelle: String,

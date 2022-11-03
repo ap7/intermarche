@@ -88,7 +88,6 @@ val Store.decorateStoreNameWithBold: Spannable
         }
 
 private fun Store.openTimeSlot(currentTime: LocalDateTime): TimeSlot? {
-
     var timeSlotResult: TimeSlot?
 
     // check if it's an exceptional opening
@@ -177,6 +176,7 @@ fun Store.getNextSlot(currentDate: LocalDate, diffDaysArg: Long): Quadruple {
     return Quadruple(nextSlotDate, nextTimeSlotResult, wordingResult, diffDays)
 }
 
+@Suppress("ComplexMethod", "NestedBlockDepth")
 private fun Store.nextOpenTimeSlot(currentTime: LocalDateTime): Pair<TimeSlot?, String> {
     // returns opening hour for the current day if it's currently BEFORE opening (same day) -> CASE 1
     // returns "tomorrow" + opening hour for tomorrow if the current hour is AFTER closing -> CASE 2
@@ -232,7 +232,10 @@ private fun Store.nextOpenTimeSlot(currentTime: LocalDateTime): Pair<TimeSlot?, 
             val opening: LocalDate = dateFrom
             if (opening.isBefore(nextSlotDate)) {
                 val nextOpeningDay =
-                    Store.OpeningDay(opening.dayOfWeek, exceptionalOpening.slots as List<TimeSlot>)
+                    Store.OpeningDay(
+                        opening.dayOfWeek,
+                        exceptionalOpening.slots?.filterNotNull() ?: emptyList()
+                    )
                 wordingResult = if (currentTime.plusDays(1)
                     .toLocalDate() == opening
                 ) resources.getString(R.string.tomorrow)
@@ -255,7 +258,6 @@ fun timeSlotOpenDate(timeSlot: TimeSlot): ZonedDateTime {
 }
 
 fun Store.computeOpenTillMessage(context: Context, now: Long, withFont: Boolean = false): String? {
-
     val state = computeState(now)
 
     return when (state.first) {
@@ -277,7 +279,6 @@ fun Store.computeOpenTillMessage(context: Context, now: Long, withFont: Boolean 
 }
 
 fun Store.computeOpenTillMessage(context: Context): StoreOpenTillMessageUi? {
-
     val state = computeState(System.currentTimeMillis())
 
     return when (state.first) {

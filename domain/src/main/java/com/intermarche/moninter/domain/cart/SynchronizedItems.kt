@@ -129,6 +129,7 @@ sealed class SynchronizedItems {
         val packages: List<Package>?
     ) : Parcelable {
         @Parcelize
+        @Keep
         data class Package(
             val id: UUID = UUID.randomUUID(),
             val leadTimeToShip: Int? = null,
@@ -138,6 +139,7 @@ sealed class SynchronizedItems {
             val items: List<PackageItem>
         ) : Parcelable {
             @Parcelize
+            @Keep
             data class ShippingType(
                 val type: ShippingTypeEnum?,
                 val name: String?,
@@ -146,6 +148,7 @@ sealed class SynchronizedItems {
             ) : Parcelable
 
             @Parcelize
+            @Keep
             data class PackageItem(
                 val id: String,
                 val catalog: CartType?,

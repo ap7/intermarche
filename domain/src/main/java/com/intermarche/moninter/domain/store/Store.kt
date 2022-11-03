@@ -108,6 +108,7 @@ data class Store(
     }
 
     @Parcelize
+    @Keep
     data class TimeSlot(
         val from: LocalTime,
         val to: LocalTime
@@ -153,6 +154,7 @@ data class StoreNews(
     val highestPriority: Boolean
 ) : Parcelable
 
+@Keep
 data class City(
     val city: String,
     val postalCode: String

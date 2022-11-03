@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.account
 
 import android.os.Parcelable
+import androidx.annotation.Keep
 import kotlinx.parcelize.Parcelize
 import org.threeten.bp.LocalDate
 
@@ -51,6 +52,7 @@ data class Account(
     }
 
     @Parcelize
+    @Keep
     class Country(val code: String, val label: String) : Parcelable {
 
         companion object {

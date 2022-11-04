@@ -169,6 +169,7 @@ private val Floor.serverValue: String?
         FLOOR_10_PLUS -> "10ème étage"
     }
 
+@Suppress("ComplexMethod")
 private fun String.toFloor(): Floor? = when (this.lowercase()) {
     "rez de chaussée" -> GROUND
     "1er étage" -> FLOOR_1
@@ -181,6 +182,7 @@ private fun String.toFloor(): Floor? = when (this.lowercase()) {
     "8ème étage" -> FLOOR_8
     "9ème étage" -> FLOOR_9
     "10ème étage" -> FLOOR_10_PLUS
+    "" -> null
     else -> null.also { Timber.wtf("Unknown floor value $this") }
 }
 
@@ -202,7 +204,7 @@ internal fun UserAddressJson.asUserAddress(countries: Map<String, Country>): Use
         isMainAddress = isMainAddress ?: false,
         label = label ?: "",
         addressInfo = UserAddressInfo(
-            floor = address1?.toFloor(),
+            floor = if (isFlat == true) address1?.toFloor() else null,
             building = address2,
             mainAddress = address3,
             postBox = address4,
@@ -233,7 +235,7 @@ internal fun UserAddressJson.toBillingAddress(countries: Map<String, Country>) =
 
 internal fun UserAddress.toJson() = UserAddressJson(
     id = id,
-    address1 = addressInfo.floor?.serverValue,
+    address1 = addressInfo.floor?.serverValue ?: "",
     address2 = addressInfo.building,
     address3 = addressInfo.mainAddress,
     address4 = addressInfo.postBox,

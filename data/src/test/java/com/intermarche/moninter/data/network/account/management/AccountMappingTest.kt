@@ -67,7 +67,7 @@ class AccountMappingTest {
         assertThat(shippingAddresses[0].id).isEqualTo(address2Json.id)
         assertThat(shippingAddresses[0].label).isEqualTo(address2Json.label)
         assertThat(shippingAddresses[0].isMainAddress).isFalse()
-        assertThat(shippingAddresses[0].addressInfo.floor).isEqualTo(Floor.GROUND)
+        assertThat(shippingAddresses[0].addressInfo.floor).isNull()
         assertThat(shippingAddresses[0].addressInfo.building).isNull()
         assertThat(shippingAddresses[0].addressInfo.mainAddress).isNull()
         assertThat(shippingAddresses[0].addressInfo.postBox).isNull()

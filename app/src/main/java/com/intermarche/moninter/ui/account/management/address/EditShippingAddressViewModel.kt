@@ -323,7 +323,8 @@ class EditShippingAddressViewModel(
         _state.update {
             it.copy(
                 isFlat = isFlat,
-                isFlatError = false
+                isFlatError = false,
+                floorSelectedOption = if (isFlat) it.floorSelectedOption else null
             )
         }
     }

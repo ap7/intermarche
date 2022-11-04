@@ -7,11 +7,11 @@ import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationManager
 import androidx.core.location.LocationManagerCompat
-import com.intermarche.moninter.data.util.runSuspendCatching
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.utils.isPermissionGranted
+import com.intermarche.moninter.utils.runSuspendCatching
 import io.reactivex.Maybe
 import io.reactivex.Single
 import kotlinx.coroutines.CoroutineDispatcher

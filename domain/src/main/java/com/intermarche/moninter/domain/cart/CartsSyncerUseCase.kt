@@ -1,9 +1,11 @@
 package com.intermarche.moninter.domain.cart
 
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.TechnicalException
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.utils.runSuspendCatching
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -80,26 +82,18 @@ class CartsSyncerUseCase(
 
     private var lastCartId: String? = null
 
-    private suspend fun getCartsSnapshot(rcId: String?, anonymousCartId: String?): CartSnapshot? {
-        var skipSnapshotOnFirstSync = false
-
-        if (rcId != null) {
-            if (lastCartId != rcId) {
-                lastCartId = rcId
-                skipSnapshotOnFirstSync = true
-            }
-        } else if (anonymousCartId == null) {
-            skipSnapshotOnFirstSync = true
-        } else if (anonymousCartId != lastCartId) {
-            lastCartId = anonymousCartId
-            skipSnapshotOnFirstSync = true
+    private suspend fun getCartsSnapshot(rcId: String?): CartSnapshot? {
+        return if (rcId != null && rcId == lastCartId) {
+            cartRepository.getCartsSnapshot()
+        } else {
+            lastCartId = rcId
+            null
         }
-        return if (!skipSnapshotOnFirstSync) cartRepository.getCartsSnapshot() else null
     }
 
     private suspend fun synchronizeCarts(
         valuationNeeded: Boolean
-    ): Result<SynchronizedItems.FilledSynchronizedItems> {
+    ): Result<SynchronizedItems.FilledSynchronizedItems> = runSuspendCatching {
 
         val rcId = onlinePreferences.getAuthProfile()?.accountId
         val anonymousCartId = cartRepository.serverCartId?.takeIf { rcId == null }
@@ -107,9 +101,9 @@ class CartsSyncerUseCase(
         val store = userStoreManager.getStoreOrError().await()
 
         val events = cartRepository.getCartsEvents()
-        val cartSnapshot = getCartsSnapshot(rcId, anonymousCartId)
+        val cartSnapshot = getCartsSnapshot(rcId)
 
-        return serverCartsRepository.synchronizeCarts(
+        serverCartsRepository.synchronizeCarts(
             storeId = store.id,
             rcId = rcId,
             anonymousCartId = anonymousCartId,
@@ -121,8 +115,12 @@ class CartsSyncerUseCase(
                 validatedItems = events,
                 synchronizedItems = it,
                 cartId = it.cartId
-            )
+            ).getOrThrow()
             it
-        }
+        }.onFailure { throwable ->
+            if (throwable is ServiceNotFoundException) {
+                cartRepository.clearCartsSnapshot()
+            }
+        }.getOrThrow()
     }
 }

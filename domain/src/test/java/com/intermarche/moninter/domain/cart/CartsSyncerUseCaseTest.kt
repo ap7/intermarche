@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.cart
 
 import android.content.SharedPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
@@ -24,6 +25,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
+import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
@@ -253,7 +255,7 @@ class CartsSyncerUseCaseTest {
     }
 
     @Test
-    fun should_not_send_cart_snapshot_on_first_sync() = appScope.runTest {
+    fun should_not_send_cart_snapshot_on_first_connected_sync() = appScope.runTest {
         // Given
         givenOkSynchronizeCarts()
 
@@ -275,7 +277,7 @@ class CartsSyncerUseCaseTest {
     }
 
     @Test
-    fun should_not_send_cart_snapshot_on_first_sync_with_other_cart() = appScope.runTest {
+    fun should_not_send_cart_snapshot_anonymous_syncs() = appScope.runTest {
         // Given
         givenOkSynchronizeCarts()
         expectedRcId = null
@@ -297,11 +299,6 @@ class CartsSyncerUseCaseTest {
 
         assertTrue(res1.isCompleted)
 
-        expectedRcId = "accountId"
-        expectedAnonymousCartId = null
-        given(onlinePreferences.getAuthProfile())
-            .willReturn(com.intermarche.moninter.domain.account.Data.authProfile)
-
         val res2 = launch { useCase.runSync() }
         runCurrent()
 
@@ -315,7 +312,7 @@ class CartsSyncerUseCaseTest {
     }
 
     @Test
-    fun should_send_cart_snapshot_after_first_sync() = appScope.runTest {
+    fun should_send_cart_snapshot_after_first_connected_sync() = appScope.runTest {
         // Given
         givenOkSynchronizeCarts()
 
@@ -344,5 +341,21 @@ class CartsSyncerUseCaseTest {
 
         runCurrent()
         assertTrue(res2.isCompleted)
+    }
+
+    @Test
+    fun should_clean_anonymousCartId_on_404() = appScope.runTest {
+        // Given
+        givenOkSynchronizeCarts()
+
+        // When
+        val res = launch { useCase.runSync() }
+
+        synchronizeCartsResponses[0].complete(Result.failure(ServiceNotFoundException(null, Throwable())))
+
+        runCurrent()
+
+        // Then
+        verify(cartRepository).clearCartsSnapshot()
     }
 }

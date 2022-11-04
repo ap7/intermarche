@@ -40,6 +40,7 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.empty
+import com.intermarche.moninter.utils.runSuspendCatching
 import com.intermarche.moninter.utils.some
 import com.intermarche.moninter.utils.toEpochMilli
 import com.intermarche.moninter.utils.toZonedDateTime
@@ -741,20 +742,41 @@ class LocalShoppingCartRepository(
         validatedItems: List<CartEvent>,
         synchronizedItems: FilledSynchronizedItems,
         cartId: String?
-    ) = withContext(backgroundDispatcher) {
-        synchronizedItems.conflict?.exceededQuantities?.let(::saveExceededQuantities)
-        dao.replaceSnapshot(
-            validatedEventIds = validatedItems.map { it.id },
-            newEvents = getNewSnapshotEvents(synchronizedItems),
-            lastSnapshotDate = synchronizedItems.lastSynchronizedDateTime,
-            substitutionStatus = synchronizedItems.acceptsSubstitution,
-            snapshotPrice = synchronizedItems.amount,
-            isPersistedCart = true,
-            detailsPaniers = synchronizedItems.detailPaniers,
-            cartId = cartId,
-            isPresentAlcoholProduct = synchronizedItems.isPresentAlcoholProduct
-        ).andThen(reloadDataCompletable(true, synchronizedItems)).await()
-        onChange.onNext(some(synchronizedItems))
+    ): Result<Unit> = withContext(backgroundDispatcher) {
+        runSuspendCatching {
+            synchronizedItems.conflict?.exceededQuantities?.let(::saveExceededQuantities)
+            dao.replaceSnapshot(
+                validatedEventIds = validatedItems.map { it.id },
+                newEvents = getNewSnapshotEvents(synchronizedItems),
+                lastSnapshotDate = synchronizedItems.lastSynchronizedDateTime,
+                substitutionStatus = synchronizedItems.acceptsSubstitution,
+                snapshotPrice = synchronizedItems.amount,
+                isPersistedCart = true,
+                detailsPaniers = synchronizedItems.detailPaniers,
+                cartId = cartId,
+                isPresentAlcoholProduct = synchronizedItems.isPresentAlcoholProduct
+            ).andThen(reloadDataCompletable(true, synchronizedItems)).await()
+            onChange.onNext(some(synchronizedItems))
+        }
+    }
+
+    override suspend fun clearCartsSnapshot(): Result<Unit> = withContext(backgroundDispatcher) {
+        runSuspendCatching {
+            popExceededQuantities()
+
+            dao.replaceSnapshot(
+                validatedEventIds = emptyList(),
+                newEvents = emptyList(),
+                lastSnapshotDate = null,
+                substitutionStatus = true,
+                snapshotPrice = null,
+                isPersistedCart = true,
+                detailsPaniers = null,
+                cartId = null,
+                isPresentAlcoholProduct = false
+            ).andThen(reloadDataCompletable(false, null)).await()
+            onChange.onNext(some(Empty))
+        }
     }
 
     override fun setSnapshotAfterSyncBlock(

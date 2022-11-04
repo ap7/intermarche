@@ -1,8 +1,8 @@
 package com.intermarche.moninter.data.network
 
 import com.intermarche.moninter.data.network.utils.GlobalNetworkErrorMapper
-import com.intermarche.moninter.data.util.recoverSuspendCatching
-import com.intermarche.moninter.data.util.runSuspendCatching
+import com.intermarche.moninter.utils.recoverSuspendCatching
+import com.intermarche.moninter.utils.runSuspendCatching
 import kotlin.contracts.ExperimentalContracts
 import retrofit2.HttpException
 import retrofit2.Response

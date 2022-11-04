@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.store.storeLocator.address.search.repository
 
 import com.intermarche.moninter.BuildConfig
-import com.intermarche.moninter.data.util.runSuspendCatching
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
@@ -10,6 +9,7 @@ import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.domain.store.storeLocator.SearchAddressSuggestionRepository
 import com.intermarche.moninter.domain.store.storeLocator.data.StoreAutoCompleteAddress
 import com.intermarche.moninter.domain.utils.LocationSource
+import com.intermarche.moninter.utils.runSuspendCatching
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

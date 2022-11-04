@@ -44,7 +44,6 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.EVENT_LABEL_KEY
 import com.intermarche.moninter.analytics.TagManager.PDMData.PREFIX_GA
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
 import com.intermarche.moninter.data.tag.BatchTagSender
-import com.intermarche.moninter.data.util.runSuspendCatching
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -86,6 +85,7 @@ import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.ZONE_ID_UTC
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.nullIfEmpty
+import com.intermarche.moninter.utils.runSuspendCatching
 import com.intermarche.moninter.utils.toDate
 import java.security.MessageDigest
 import java.util.Collections

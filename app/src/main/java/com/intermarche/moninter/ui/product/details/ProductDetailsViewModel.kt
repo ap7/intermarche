@@ -26,7 +26,6 @@ import com.intermarche.moninter.core.formatQuantity
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
-import com.intermarche.moninter.data.util.runSuspendCatching
 import com.intermarche.moninter.domain.DynamicPositionsRepository
 import com.intermarche.moninter.domain.NetworkBaseException
 import com.intermarche.moninter.domain.UserSession
@@ -103,6 +102,7 @@ import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withStrikethrough
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.formatCDNImageUrl
+import com.intermarche.moninter.utils.runSuspendCatching
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign

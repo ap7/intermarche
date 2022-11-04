@@ -1,4 +1,4 @@
-package com.intermarche.moninter.data.util
+package com.intermarche.moninter.utils
 
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.InvocationKind

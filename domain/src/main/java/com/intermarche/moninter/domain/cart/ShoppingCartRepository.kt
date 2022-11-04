@@ -152,5 +152,7 @@ interface SyncingCartRepository {
         validatedItems: List<CartEvent>,
         synchronizedItems: SynchronizedItems.FilledSynchronizedItems,
         cartId: String?
-    )
+    ): Result<Unit>
+
+    suspend fun clearCartsSnapshot(): Result<Unit>
 }

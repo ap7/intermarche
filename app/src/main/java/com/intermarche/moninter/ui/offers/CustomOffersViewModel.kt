@@ -7,7 +7,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.util.runSuspendCatching
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
 import com.intermarche.moninter.domain.account.LoyaltyStatus
@@ -20,6 +19,7 @@ import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.designsystem.molecules.SnackBarComposeDataHolder
 import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.ui.toState
+import com.intermarche.moninter.utils.runSuspendCatching
 import kotlinx.android.parcel.Parcelize
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers

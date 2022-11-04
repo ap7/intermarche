@@ -13,7 +13,7 @@ import com.google.android.gms.location.Granularity.GRANULARITY_PERMISSION_LEVEL
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import com.google.android.gms.tasks.CancellationTokenSource
-import com.intermarche.moninter.data.util.runSuspendCatching
+import com.intermarche.moninter.utils.runSuspendCatching
 import io.reactivex.Maybe
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers

@@ -49,6 +49,8 @@ class CommunityBudgetActivity : CommunityBaseActivity() {
             viewModel.singleEvent.collect {
                 if (it is SubscriptionEvent.SubscriptionFailure) {
                     displaySnackbar(it.errorMessage)
+                } else {
+                    finish()
                 }
             }
         }

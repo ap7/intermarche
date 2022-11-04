@@ -113,14 +113,17 @@ fun CommunityBudgetConditionsScreen(
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.clickable {
-                        listenerAction.invoke(CommunityBudgetAction.UpdateConditionCheckbox)
+                        if (!uiState.editMode) {
+                            listenerAction.invoke(CommunityBudgetAction.UpdateConditionCheckbox)
+                        }
                     }
                 ) {
                     ItmCheckBox(
                         checked = uiState.conditionsChecked,
                         onCheckedChange = {
                             listenerAction.invoke(CommunityBudgetAction.UpdateConditionCheckbox)
-                        }
+                        },
+                        enabled = !uiState.editMode
                     )
                     TextContentLR(
                         stringResource(id = R.string.communities_budget_title_check)
@@ -165,7 +168,8 @@ fun CommunityBudgetConditionsScreen(
                     onClick = {
                         listenerAction.invoke(CommunityBudgetAction.ValidConditions)
                     },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = !uiState.editMode
                 )
             }
         }

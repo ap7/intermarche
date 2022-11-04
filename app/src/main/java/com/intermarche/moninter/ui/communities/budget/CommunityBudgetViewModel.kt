@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase
+import com.intermarche.moninter.domain.community.CommunityStatus
 import com.intermarche.moninter.domain.community.CommunityStatusType
 import com.intermarche.moninter.domain.community.CommunityType
 import com.intermarche.moninter.domain.utils.Now
@@ -130,12 +131,24 @@ class CommunityBudgetViewModel(
             }
         }
     }
+
+    fun setEditModeIfNeeded(communityStatus: CommunityStatus?) {
+        if (communityStatus == CommunityStatus.VALIDE) {
+            _budgetForm.update {
+                it.copy(
+                    conditionsChecked = true,
+                    editMode = true
+                )
+            }
+        }
+    }
 }
 
 data class CommunityBudgetDetailsUiState(
     val conditionsChecked: Boolean = false,
     val conditionsError: Boolean = false,
     val screenState: CommunityBudgetScreenState = CommunityBudgetScreenState.CONDITIONS,
+    val editMode: Boolean = false
 )
 
 enum class CommunityBudgetScreenState {

@@ -10,7 +10,8 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 fun ItmCheckBox(
     checked: Boolean,
     onCheckedChange: ((Boolean) -> Unit)?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true
 ) {
     Checkbox(
         checked = checked,
@@ -18,6 +19,7 @@ fun ItmCheckBox(
         onCheckedChange = {
             onCheckedChange?.invoke(it)
         },
+        enabled = enabled,
         modifier = modifier
     )
 }

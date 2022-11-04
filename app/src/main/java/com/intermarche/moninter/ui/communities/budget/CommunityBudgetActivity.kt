@@ -55,6 +55,7 @@ class CommunityBudgetActivity : CommunityBaseActivity() {
         viewModel.activityNameId.observe(this) {
             setTitle(it)
         }
+        viewModel.setEditModeIfNeeded((intent.getSerializableExtra(KEY_STATUS_SUBSCRIPTION) as CommunityStatus?))
     }
 
     override fun onBackPressed() {

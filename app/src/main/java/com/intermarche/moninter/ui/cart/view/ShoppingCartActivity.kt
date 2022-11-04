@@ -164,8 +164,8 @@ class ShoppingCartActivity :
                             actionLabelRes = R.string.modify,
                             duration = 3000,
                             snackbarType = SnackbarType.ERROR,
-                            view = getSnackBarContainer()
-                        ) { viewModel.updateCartItmSubstition(false) }
+                            view = getSnackBarContainer(),
+                        ) { onSubstitutionClicked() }
                         viewModel.updateAlertUserSubstitutionTimesCount()
                     }
                     is ShoppingCartViewModel.SingleEvent.ToastAlmostFreeShipping ->

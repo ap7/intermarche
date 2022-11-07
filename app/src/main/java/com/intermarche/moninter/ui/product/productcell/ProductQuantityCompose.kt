@@ -30,7 +30,9 @@ import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
+import com.intermarche.moninter.utils.ComposePackagePrivate
 
+@OptIn(ComposePackagePrivate::class)
 @Composable
 fun Quantity(
     model: CellProductUiState,
@@ -47,14 +49,8 @@ fun Quantity(
             CellProductCartRendering.CART ->
                 CartQuantity(model = model, listener = listener, modifier = modifier)
 
-            CellProductCartRendering.ALTERNATIVES ->
-                AlternativesQuantity(model = model, listener = listener, modifier = modifier)
-
             CellProductCartRendering.ALTERNATIVES_HISTORY ->
-                Row(modifier = modifier, horizontalArrangement = spacedBy(8.dp)) {
-                    QuantityOrdered(quantityLabel = model.quantityLabel)
-                    Alternatives(model = model, listener = listener)
-                }
+                AlternativeHistoryOldBlocCompose(modifier, model, listener)
 
             CellProductCartRendering.HISTORY,
             CellProductCartRendering.CUMBERSOME ->
@@ -79,7 +75,11 @@ private fun ShelfQuantity(
                 AddToCart(model = model, listener = listener, modifier = modifier)
             else ->
                 if (!CellProductRenderChooser.isProductCellRedesignEnabled) {
-                    Alternatives(model = model, listener = listener, modifier = modifier)
+                    SimilarProductBtnCompose(
+                        model = model,
+                        listener = listener,
+                        modifier = modifier
+                    )
                 }
         }
     }
@@ -99,22 +99,11 @@ private fun CartQuantity(
                 AddToCart(model = model, listener = listener, modifier = modifier)
             else ->
                 Row(modifier = modifier, horizontalArrangement = spacedBy(16.dp)) {
-                    Alternatives(model = model, listener = listener)
+                    SimilarProductBtnCompose(model = model, listener = listener)
                     QuantityOrdered(quantityLabel = model.quantityLabel)
                     IconDeleteItem(model = model, listener = listener)
                 }
         }
-    }
-}
-
-@Composable
-private fun AlternativesQuantity(
-    model: CellProductUiState,
-    listener: (CellProductActions, CellProductUiState) -> Unit,
-    modifier: Modifier = Modifier
-) {
-    if (model.hasAlternatives) {
-        Alternatives(model = model, listener = listener, modifier = modifier)
     }
 }
 
@@ -150,8 +139,9 @@ private fun Modifier.cartQuantityModifier() =
         .width(44.dp)
         .clip(RoundedCornerShape(4.dp))
 
+@ComposePackagePrivate
 @Composable
-private fun ItemQuantityIcon(
+internal fun ItemQuantityIcon(
     @DrawableRes iconRes: Int,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -172,13 +162,13 @@ private fun ItemQuantityIcon(
     }
 }
 
+@OptIn(ComposePackagePrivate::class)
 @Composable
-fun Alternatives(
+fun SimilarProductBtnCompose(
     model: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    // TODO check renderer and change call!
     ItemQuantityIcon(iconRes = R.drawable.ic_substitution, {
         listener.invoke(
             CellProductActions.ALTERNATIVES,
@@ -187,6 +177,7 @@ fun Alternatives(
     }, modifier = modifier)
 }
 
+@OptIn(ComposePackagePrivate::class)
 @Composable
 fun AddToCart(
     model: CellProductUiState,

@@ -39,7 +39,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.product.CurrentlyBenefit
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.domain.product.details.isAvoidableScore
@@ -56,9 +55,6 @@ import com.intermarche.moninter.ui.designsystem.organisms.MoreMenu
 import com.intermarche.moninter.ui.product.formattedScore
 import com.intermarche.moninter.ui.product.getScoreColor
 import com.intermarche.moninter.ui.product.productcell.CellProductActions.PRODUCT
-import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering.ALTERNATIVES_HISTORY
-import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering.CART
-import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering.SLIDER
 import com.intermarche.moninter.utils.ComposePackagePrivate
 
 @Composable
@@ -88,7 +84,7 @@ internal fun CellProduct(
     listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf()
 ) {
     if (CellProductRenderChooser.isProductCellRedesignEnabled) {
-        if (state.renderingMode == CART) {
+        if (state.renderingMode == CellProductCartRendering.CART) {
             throw UnsupportedOperationException(
                 "CellProductDecorated is not designed for Cart Items."
             )
@@ -138,7 +134,11 @@ internal fun CellProduct(
             }
             Row(
                 modifier = Modifier.fillMaxWidth().run {
-                    if (state.renderingMode == SLIDER) this.weight(1.0F) else this
+                    if (state.renderingMode == CellProductCartRendering.SLIDER) {
+                        this.weight(1.0F)
+                    } else {
+                        this
+                    }
                 },
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
@@ -158,7 +158,7 @@ internal fun CellProduct(
 
                         category?.let {
                             Text(
-                                text = stringResource(string.product_cell_category, it),
+                                text = stringResource(R.string.product_cell_category, it),
                                 modifier = Modifier.fillMaxWidth(),
                                 style = description
                             )
@@ -201,7 +201,7 @@ internal fun CellProduct(
 
                         if (state.customOffer) {
                             Text(
-                                text = stringResource(string.advantages_custom_offer_subtext),
+                                text = stringResource(R.string.advantages_custom_offer_subtext),
                                 color = grey900,
                                 fontFamily = opensansFont,
                                 fontWeight = FontWeight.Normal,
@@ -211,8 +211,16 @@ internal fun CellProduct(
                     }
                 }
             }
-            BenefitPrice(state = state, listener = listener)
-            SimilarBlocCompose(model = state, listener = listener)
+            if (state.renderingMode == CellProductCartRendering.ALTERNATIVES_HISTORY) {
+                AlternativeHistoryBlocCompose(model = state, listener = listener)
+            } else {
+                BenefitPrice(state = state, listener = listener)
+            }
+            SimilarBlocCompose(
+                modifier = modifier.fillMaxWidth(),
+                model = state,
+                listener = listener
+            )
         }
     } else {
         CartCellProduct(
@@ -261,8 +269,7 @@ fun BenefitPrice(
             Spacer(Modifier.width(NEW_IMAGE_SIZE))
         }
 
-        // TODO check condition here for isAvailible?
-        state.price?.takeUnless { state.renderingMode == ALTERNATIVES_HISTORY }?.let {
+        state.price?.let {
             Row(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
@@ -636,13 +643,12 @@ fun CartMarketPlaceDelivery(
 }
 
 fun CellProductUiState.shouldDisplayPrice(): Boolean {
-    val renderingModeValid = renderingMode != ALTERNATIVES_HISTORY
+    val renderingModeValid = renderingMode != CellProductCartRendering.ALTERNATIVES_HISTORY
     return isAvailable && renderingModeValid && price != null
 }
 
-// FIXME : Delete if not needed ALTERNATIVES rendering
 enum class CellProductCartRendering {
-    NONE, SHELF, CART, ALTERNATIVES, ALTERNATIVES_HISTORY, HISTORY, CUMBERSOME, SCAN_HISTORY, SLIDER
+    NONE, SHELF, CART, ALTERNATIVES_HISTORY, HISTORY, CUMBERSOME, SCAN_HISTORY, SLIDER
 }
 
 enum class CellProductActions {

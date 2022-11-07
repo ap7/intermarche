@@ -648,34 +648,34 @@
     <string name="advantages_explanation_text4_v2">T_5 % en avantage carte tous les jours sur toutes vos courses avec l’avantage petits budgets</string>
     <string name="advantages_explanation_text5_v2">T_Des offres personnalisées rien que pour vous</string>
 
-    <string name="custom_offers_fav_error">T_Une erreur est survenue, veuillez réessayer</string>
-    <string name="custom_offers_fav">T_L\'offre a bien été ajoutée à vos coups de coeur.</string>
-    <string name="custom_offers_unfav">T_L\'offre a bien été retirée de vos coups de coeur.</string>
+  <string name="custom_offers_fav_error">T_Une erreur est survenue, veuillez réessayer</string>
+  <string name="custom_offers_fav">T_L\'offre a bien été ajoutée à vos coups de coeur.</string>
+  <string name="custom_offers_unfav">T_L\'offre a bien été retirée de vos coups de coeur.</string>
 
-    <plurals name="custom_offers_days_remaining">
-        <item quantity="one">T_%d jour restant</item>
-        <item quantity="other">T_%d jours restant</item>
-    </plurals>
-    <string name="custom_offers_offers_remaining">T_Offre valable %1$d fois dans la limite des %2$d bons disponibles</string>
-    <string name="custom_offers_offers_remaining_uses">T_Offre valable %1$d fois dans la limite des %2$d bons disponibles</string>
-    <plurals name="custom_offers_products_offers">
-        <item quantity="one">T_Voir le produit</item>
-        <item quantity="other">T_Voir les %d produits</item>
-    </plurals>
-    <string name="custom_offers_discount_value_percentage">T_%s\%%</string>
-    <string name="custom_offers_discount_value_currency">T_%s</string>
-    <string name="custom_offers_discount_type_immediate">T_de remise immédiate</string>
-    <string name="custom_offers_discount_type_loyalty">T_en avantage carte</string>
-    <string name="custom_offers_discount_type_package">T_sur le %dè acheté</string>
-    <string name="custom_offers_empty_title">T_Encore un peu de patience</string>
-    <string name="custom_offers_empty_message">T_Il n’y a pas encore d’offres qui correspondent à vos habitudes d’achat. Revenez un peu plus tard et, en attendant, découvrez nos autres promotions. Plus vous utiliserez votre carte de fidélité, plus nous pourrons connaître vos préférences et vous proposer des offres adaptées.</string>
-    <string name="custom_offers_holidays_empty_title">T_Encore un peu de patience</string>
-    <string name="custom_offers_holidays_empty_message">T_Il n’y a pas encore d’offres qui correspondent à vos habitudes d’achat. Revenez un peu plus tard et, en attendant, découvrez nos autres promotions. Plus vous utiliserez votre carte de fidélité, plus nous pourrons connaître vos préférences et vous proposer des offres adaptées.</string>
-    <string name="custom_offers_holidays_empty_message_cta">T_Voir toutes les promotions</string>
-    <string name="custom_offers_empty_cta_message">T_Voir toutes les promotions</string>
-    <string name="custom_offers_optout_empty_title">T_Les offres personnalisées ne sont pas activées.</string>
-    <string name="custom_offers_optout_empty_message">T_Autorisez au préalable la navigation digitale personnalisée dans votre compte pour accéder aux offres personnalisées comme il vous plaît.</string>
-    <string name="custom_offers_optout_empty_message_cta">T_Modifier mes préférences</string>
+  <plurals name="custom_offers_days_remaining">
+    <item quantity="one">T_%d jour restant</item>
+    <item quantity="other">T_%d jours restant</item>
+  </plurals>
+  <string name="custom_offers_offers_remaining">T_Offre valable %1$d fois dans la limite des %2$d bons disponibles</string>
+  <string name="custom_offers_offers_remaining_uses">T_Offre valable %1$d fois dans la limite des %2$d bons disponibles</string>
+  <plurals name="custom_offers_products_offers">
+    <item quantity="one">T_Voir le produit</item>
+    <item quantity="other">T_Voir les %d produits</item>
+  </plurals>
+  <string name="custom_offers_discount_value_percentage">T_%s\%%</string>
+  <string name="custom_offers_discount_value_currency">T_%s</string>
+  <string name="custom_offers_discount_type_immediate">T_de remise immédiate</string>
+  <string name="custom_offers_discount_type_loyalty">T_en avantage carte</string>
+  <string name="custom_offers_discount_type_package">T_sur le %dè acheté</string>
+  <string name="custom_offers_empty_title">T_Encore un peu de patience</string>
+  <string name="custom_offers_empty_message">T_Il n’y a pas encore d’offres qui correspondent à vos habitudes d’achat. Revenez un peu plus tard et, en attendant, découvrez nos autres promotions. Plus vous utiliserez votre carte de fidélité, plus nous pourrons connaître vos préférences et vous proposer des offres adaptées.</string>
+  <string name="custom_offers_holidays_empty_title">T_Encore un peu de patience</string>
+  <string name="custom_offers_holidays_empty_message">T_Il n’y a pas encore d’offres qui correspondent à vos habitudes d’achat. Revenez un peu plus tard et, en attendant, découvrez nos autres promotions. Plus vous utiliserez votre carte de fidélité, plus nous pourrons connaître vos préférences et vous proposer des offres adaptées.</string>
+  <string name="custom_offers_holidays_empty_message_cta">T_Voir toutes les promotions</string>
+  <string name="custom_offers_empty_cta_message">T_Voir toutes les promotions</string>
+  <string name="custom_offers_optout_empty_title">T_Les offres personnalisées ne sont pas activées.</string>
+  <string name="custom_offers_optout_empty_message">T_Autorisez au préalable la navigation digitale personnalisée dans votre compte pour accéder aux offres personnalisées comme il vous plaît.</string>
+  <string name="custom_offers_optout_empty_message_cta">T_Modifier mes préférences</string>
 
   <string name="loyalty_state_waiting_association_title">A associação do seu cartão está em curso</string>
   <string name="loyalty_state_waiting_association_message">Estamos a associar o seu cartão de fidelidade à conta Intermarché. Esta operação pode levar alguns minutos.</string>
@@ -802,36 +802,36 @@
   <string name="community_status_see_products">T_Voir les produits</string>
   <string name="community_status_expire_soon">T_Arrive à expiration</string>
   <string name="community_status_expire_soon_date">T_Expire le %s</string>
-    <string name="community_status_expire_soon_extend">T_Prolonger mon inscription</string>
-    <string name="community_status_expire_soon_remaining">T_%d jours restants : pour continuer à bénéficier des avantages de votre communauté, prolongez votre inscription</string>
-    <string name="community_status_expire_soon_baby">T_Vous pouvez prolonger votre inscription si vous attendez un nouvel enfant</string>
-    <string name="community_status_expired">T_Expirée</string>
-    <string name="community_status_date_expired">T_A expiré le %s</string>
-    <string name="community_status_expired_extend">T_Refaire une demande d\'inscription</string>
-    <string name="community_status_expired_incentive">T_Pour bénéficier à nouveau de vos avantages, renouvelez vos pièces justificatives</string>
-    <string name="community_status_terminated">T_Désinscrit</string>
-    <string name="community_status_terminated_date">T_Désinscrit le %s</string>
-    <string name="community_status_terminated_extend">T_Refaire une demande d\'inscription</string>
-    <string name="community_status_refusal">T_Refusée</string>
-    <string name="community_status_invalid">T_Invalide</string>
-    <string name="community_status_refusal_reason">T_Votre demande a été refusée car</string>
-    <string name="community_status_refusal_extend_reason">T_Votre demande de prolongation a été refusée car</string>
-    <string name="community_status_refusal_subscribe_text">T_Refaire une demande d\'inscription</string>
-    <string name="community_status_refusal_attachment_text">T_Re-télécharger mes justificatifs</string>
-    <string name="community_status_refusal_explanation_text">T_Pour plus d’informations, référez-vous à l’e-mail que vous avez reçu à ce sujet ou contactez le service clients</string>
-    <string name="community_status_refusal_explanation_text">T_Pour plus d’informations, référez-vous à l’e-mail que vous avez reçu à ce sujet.</string>
-    <string name="community_status_closed">T_Cloturée</string>
-    <string name="community_status_unsubscribe_text">T_Me désinscrire</string>
-    <string name="community_status_unsubscribe_title_family">Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté familles nombreuses ?</string>
-    <string name="community_status_unsubscribe_title_baby">Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté bébés ?</string>
-    <string name="community_status_unsubscribe_title_budget">Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté petits budgets ?</string>
-    <string name="community_status_unsubscribe_message">T_En cas de désinscription, les informations enregistrées seront supprimées, les avantages désactivés, sans résilier la carte de fidélité.</string>
-    <string name="community_status_unsubscribe_family">T_Vous n\'êtes plus inscrit à la communauté familles nombreuses</string>
-    <string name="community_status_unsubscribe_baby">T_Vous n\'êtes plus inscrit à la communauté bébés</string>
-    <string name="community_status_unsubscribe_budget">T_Vous n\'êtes plus inscrit à la communauté petit budgets</string>
+  <string name="community_status_expire_soon_extend">T_Prolonger mon inscription</string>
+  <string name="community_status_expire_soon_remaining">T_%d jours restants : pour continuer à bénéficier des avantages de votre communauté, prolongez votre inscription</string>
+  <string name="community_status_expire_soon_baby">T_Vous pouvez prolonger votre inscription si vous attendez un nouvel enfant</string>
+  <string name="community_status_expired">T_Expirée</string>
+  <string name="community_status_date_expired">T_A expiré le %s</string>
+  <string name="community_status_expired_extend">T_Refaire une demande d\'inscription</string>
+  <string name="community_status_expired_incentive">T_Pour bénéficier à nouveau de vos avantages, renouvelez vos pièces justificatives</string>
+  <string name="community_status_terminated">T_Désinscrit</string>
+  <string name="community_status_terminated_date">T_Désinscrit le %s</string>
+  <string name="community_status_terminated_extend">T_Refaire une demande d\'inscription</string>
+  <string name="community_status_refusal">T_Refusée</string>
+  <string name="community_status_invalid">T_Invalide</string>
+  <string name="community_status_refusal_reason">T_Votre demande a été refusée car</string>
+  <string name="community_status_refusal_extend_reason">T_Votre demande de prolongation a été refusée car</string>
+  <string name="community_status_refusal_subscribe_text">T_Refaire une demande d\'inscription</string>
+  <string name="community_status_refusal_attachment_text">T_Re-télécharger mes justificatifs</string>
+  <string name="community_status_refusal_explanation_text">T_Pour plus d’informations, référez-vous à l’e-mail que vous avez reçu à ce sujet ou contactez le service clients</string>
+  <string name="community_status_refusal_explanation_text">T_Pour plus d’informations, référez-vous à l’e-mail que vous avez reçu à ce sujet.</string>
+  <string name="community_status_closed">T_Cloturée</string>
+  <string name="community_status_unsubscribe_text">T_Me désinscrire</string>
+  <string name="community_status_unsubscribe_title_family">Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté familles nombreuses ?</string>
+  <string name="community_status_unsubscribe_title_baby">Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté bébés ?</string>
+  <string name="community_status_unsubscribe_title_budget">Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté petits budgets ?</string>
+  <string name="community_status_unsubscribe_message">T_En cas de désinscription, les informations enregistrées seront supprimées, les avantages désactivés, sans résilier la carte de fidélité.</string>
+  <string name="community_status_unsubscribe_family">T_Vous n\'êtes plus inscrit à la communauté familles nombreuses</string>
+  <string name="community_status_unsubscribe_baby">T_Vous n\'êtes plus inscrit à la communauté bébés</string>
+  <string name="community_status_unsubscribe_budget">T_Vous n\'êtes plus inscrit à la communauté petit budgets</string>
 
 
-    <!-- Orders -->
+  <!-- Orders -->
     <string name="order_reminder_add_event">T_Ajouter au calendrier</string>
     <string name="itm_order_reminder_event_title">Encomenda Drive Intermarché</string>
 
@@ -1908,6 +1908,7 @@
     <string name="product_cell_origine">Origem: %1$s%2$s</string>
     <string name="product_cell_category">CAT. %1$s</string>
     <string name="product_cell_similar_products">Produtos semelhantes</string>
+  <string name="product_cell_alternatifs_products">Produtos alternativos</string>
     <string name="product_cell_mkp_seller_prefix">T_Vendu par</string>
 
     <string name="product_details_delivery_free_text">Grátis a partir de %s de compra com este parceiro</string>

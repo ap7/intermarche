@@ -101,10 +101,11 @@ open class ProductDetailsFragment : BaseFragment() {
     fun scrollToTopOfView(view: View?) {
         if (view == null) return
         val offset =
-            if (binding.navBarSectionsProduct.height != 0)
+            if (binding.navBarSectionsProduct.height != 0) {
                 binding.navBarSectionsProduct.height
-            else
+            } else {
                 context?.convertDpToPixel(48) ?: 0
+            }
         binding.scrollView.smoothScrollBy(
             0,
             binding.scrollView.getTopCoordinateOfChild(view) - binding.scrollView.scrollY - offset
@@ -163,6 +164,7 @@ open class ProductDetailsFragment : BaseFragment() {
             container,
             false
         )
+
         binding.model = viewModel
         if (this is ScanProductDetailsFragment) {
             viewModel.initViewModel()
@@ -548,6 +550,7 @@ open class ProductDetailsFragment : BaseFragment() {
                 }
             }
         )
+
         return binding.root
     }
 

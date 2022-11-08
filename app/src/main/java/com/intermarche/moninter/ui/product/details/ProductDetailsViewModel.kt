@@ -6,6 +6,10 @@ import android.os.Handler
 import android.os.Looper
 import android.text.Spannable
 import android.text.Spanned
+import android.view.View
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.platform.ComposeView
+import androidx.databinding.BindingAdapter
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
@@ -46,6 +50,7 @@ import com.intermarche.moninter.domain.product.QualityLabel
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.Seller
 import com.intermarche.moninter.domain.product.SimilarOffer
+import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.benefitList
 import com.intermarche.moninter.domain.product.details.BIO_KEY_JSON
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
@@ -68,6 +73,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.offers.CustomOfferUIData
@@ -79,6 +85,9 @@ import com.intermarche.moninter.ui.product.ProductInfoUnavailableType.PRODUCT_ST
 import com.intermarche.moninter.ui.product.ScoreInnitViewModel
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROSPECTUS
 import com.intermarche.moninter.ui.product.productInfoUnavailableType
+import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
+import com.intermarche.moninter.ui.product.productcell.FlashSaleBloc
+import com.intermarche.moninter.ui.product.productcell.HighlightBenefit
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.observeEcommerceAvailable
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
@@ -92,6 +101,7 @@ import com.intermarche.moninter.ui.shared.views.product.formatFlashSaleRemaining
 import com.intermarche.moninter.ui.shared.views.product.formatOrigin
 import com.intermarche.moninter.ui.shared.views.product.getLabel
 import com.intermarche.moninter.ui.shared.views.product.lotProductToCellModel
+import com.intermarche.moninter.ui.shared.views.product.mapHighlightBenefit
 import com.intermarche.moninter.ui.shared.views.product.toDescription
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.widget.ItemSeparatorViewModel
@@ -334,6 +344,10 @@ open class ProductDetailsViewModel(
     private var benefits = emptyList<Benefit>()
     var hasBenefit: ObservableBoolean = ObservableBoolean(false)
     var hasCustomOffer: ObservableBoolean = ObservableBoolean(false)
+
+    val highlightBenefit: MutableStateFlow<HighlightBenefit?> =
+        MutableStateFlow(product.benefit?.mapHighlightBenefit(resources))
+    val promoAtheMomentVisibility = CellProductRenderChooser.isProductCellRedesignEnabled
     val benefitUi: ObservableArrayList<UiBenefit> = ObservableArrayList()
     val benefitConditions: ObservableArrayList<ProductBenefitDescriptionViewModel> =
         ObservableArrayList()
@@ -400,15 +414,17 @@ open class ProductDetailsViewModel(
         bindBenefits(product.benefitList)
         price.set(product.decoratePrice(resources, countryLocale))
         updateMarketPlaceDelivery(product.marketPlace?.delivery)
-        countDownTimerFlashSale = benefits.firstOrNull { it.flashSale != null }
-            .getCountDownTimerFlashSale(
-                flashSaleViewModel,
-                product = product,
-                resources = resources,
-                onFinished = {
-                    onFinishedFlashSaleCountDown()
-                }
-            )
+        if (!CellProductRenderChooser.isProductCellRedesignEnabled) {
+            countDownTimerFlashSale = benefits.firstOrNull { it.flashSale != null }
+                .getCountDownTimerFlashSale(
+                    flashSaleViewModel,
+                    product = product,
+                    resources = resources,
+                    onFinished = {
+                        onFinishedFlashSaleCountDown()
+                    }
+                )
+        }
         if (productInfoUnavailableType == null) {
             compositeDisposable += shoppingCart.observeItems(if (isMarketPlace) MKP else ITM)
                 .observeOn(AndroidSchedulers.mainThread())
@@ -1338,6 +1354,19 @@ open class ProductDetailsViewModel(
         compositeDisposable.clear()
         productQualificationViewModel.get()?.compositeDisposable?.clear()
         productAlternatives.get()?.dispose()
+    }
+}
+
+@BindingAdapter("bindCellPromoAtTheMoment")
+fun bindCellPromoAtTheMoment(view: View, viewModel: ProductDetailsViewModel) {
+    (view as? ComposeView)?.setContent {
+        if (CellProductRenderChooser.isProductCellRedesignEnabled) {
+            MonInterTheme {
+                val highlightBenefit = viewModel.highlightBenefit.collectAsState()
+                val benefit = viewModel.product.benefit
+                FlashSaleBloc(highlightBenefit = highlightBenefit.value, benefit = benefit)
+            }
+        }
     }
 }
 

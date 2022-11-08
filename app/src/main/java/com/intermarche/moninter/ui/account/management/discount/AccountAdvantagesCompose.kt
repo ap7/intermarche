@@ -97,8 +97,9 @@ fun AccountAdvantagesActivityCompose(
         }
         is State.Error -> {
             ErrorState(
-                onClickPrimaryAction = { listenerFidelity.invoke(FidelityActions.Retry) },
-                throwable = uiState.throwable
+                titleRef = R.string.error_title,
+                descRef = R.string.error_tech_message,
+                onClickPrimaryAction = { listenerFidelity.invoke(FidelityActions.Retry) }
             )
         }
         is State.Loading -> {

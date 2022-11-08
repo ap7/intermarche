@@ -29,8 +29,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:alpha='@{alpha ?? 1.0f}'
-        android:orientation="vertical"
-        app:backgroundResource="@{dragVisible != true ? R.color.white : 0}">
+        android:minWidth="@dimen/value_304dp"
+        android:orientation="vertical">
 
         <FrameLayout
             android:id="@+id/drag"
@@ -48,19 +48,21 @@
             tools:visibility="visible" />
 
         <androidx.appcompat.widget.AppCompatCheckBox
-            android:layout_width="wrap_content"
-            app:layout_constraintTop_toBottomOf="@id/drag"
+            app:backgroundResource="@{dragVisible != true ? R.color.white : 0}"
             android:id="@+id/selected"
-            android:checked="@={model.selected}"
-            app:layout_constraintStart_toStartOf="parent"
-            android:layout_marginStart="@dimen/value_8dp"
-            app:layout_constraintBottom_toBottomOf="@id/product_cell"
             visible="@{model.selectionEnable}"
-            android:layout_height="wrap_content" />
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_8dp"
+            android:checked="@={model.selected}"
+            app:layout_constraintBottom_toBottomOf="@id/product_cell"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/drag" />
 
         <androidx.compose.ui.platform.ComposeView
-            bindCell="@{model}"
             android:id="@+id/product_cell"
+            bindCell="@{model}"
+            app:backgroundResource="@{dragVisible != true ? R.color.white : 0}"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             app:layout_constraintEnd_toEndOf="parent"

@@ -22,6 +22,7 @@
         <com.intermarche.moninter.ui.widget.GATagConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:foreground="?selectableItemBackground"
             android:onClick="@{()->model.onIncentiveButtonClick()}"
             app:eventLabel="@string/interaction_score_innit_perso_score_product_detail_suggestion"
             app:eventName="@string/interaction_more_info_innit">

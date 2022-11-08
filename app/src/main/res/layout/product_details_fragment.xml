@@ -21,8 +21,8 @@
     </data>
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
-        android:layout_width="match_parent"
         android:id="@+id/coordinator"
+        android:layout_width="match_parent"
         android:layout_height="match_parent">
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -48,13 +48,13 @@
                     <include
                         layout="@layout/product_details_header"
                         bind:model="@{model}"
-                        bind:modelNutriscore="@{model.productNutriscore}"
-                        bind:modelInnit="@{model.scoreInnitViewModel.value}" />
+                        bind:modelInnit="@{model.scoreInnitViewModel.value}"
+                        bind:modelNutriscore="@{model.productNutriscore}" />
 
                     <include
                         layout="@layout/product_details_unavailable"
-                        bind:productUnavailable="@{model.productUnavailable}"
                         bind:model="@{model}"
+                        bind:productUnavailable="@{model.productUnavailable}"
                         bind:typeInfo="@{model.productInfoUnavailableType}" />
 
                     <View style="@style/separatorHorizontal" />
@@ -92,8 +92,8 @@
                         visible="@{model.hasMarketPlaceSeller}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        app:eventLabel="@{model.sellerName}"
                         android:onClick="@{() -> model.onDetailSellerClick()}"
+                        app:eventLabel="@{model.sellerName}"
                         app:eventName="@string/interaction_seller_mkp">
 
                         <TextView
@@ -155,28 +155,28 @@
                             visible="@{model.hasModesDelivery}"
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
+                            android:layout_marginEnd="@dimen/value_16dp"
                             android:orientation="vertical"
                             android:paddingTop="@dimen/value_24dp"
-                            app:layout_constraintStart_toStartOf="@id/seller_name"
-                            android:layout_marginEnd="@dimen/value_16dp"
                             app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="@id/seller_name"
                             app:layout_constraintTop_toBottomOf="@id/seller_name" />
                     </com.intermarche.moninter.ui.widget.GATagConstraintLayout>
 
                     <TextView
+                        android:id="@+id/details_product_header"
                         style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
                         visible="@{model.productDetailsInfoVisibility}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:id="@+id/details_product_header"
                         android:text="@string/product_details_header_title" />
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:padding="@dimen/value_16dp"
                         visible="@{model.productFullDescriptionVisibility}"
-                        android:text="@{model.productFullDescription}"
-                        android:layout_height="wrap_content" />
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/value_16dp"
+                        android:text="@{model.productFullDescription}" />
 
                     <LinearLayout
                         visible="@{model.productNutriscore.hasNutriscore || model.scoreInnitViewModel.value!=null}"
@@ -219,15 +219,15 @@
                             android:background="@drawable/divider_grey" />
 
                         <Button
+                            android:id="@+id/section_infos"
                             style="@style/AppTheme.Button.Borderless.Toggler"
+                            drawableLeft="@{@drawable/ic_help}"
                             toggleView="@{productDetailsInfoContainer}"
                             visible="@{model.productInfoSectionVisibility}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            drawableLeft="@{@drawable/ic_help}"
                             android:paddingStart="@dimen/value_16dp"
                             android:paddingTop="@dimen/value_8dp"
-                            android:id="@+id/section_infos"
                             android:paddingEnd="@dimen/value_16dp"
                             android:paddingBottom="@dimen/value_8dp"
                             android:text="@{model.productInfo.sectionLabel}" />
@@ -246,15 +246,15 @@
                         </FrameLayout>
 
                         <Button
+                            android:id="@+id/section_nutritions"
                             style="@style/AppTheme.Button.Borderless.Toggler"
+                            drawableLeft="@{@drawable/ic_nutrition}"
                             toggleView="@{productDetailsNutritionContainer}"
                             visible="@{model.productNutritionSectionVisibility}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            drawableLeft="@{@drawable/ic_nutrition}"
                             android:paddingStart="@dimen/value_16dp"
                             android:paddingTop="@dimen/value_8dp"
-                            android:id="@+id/section_nutritions"
                             android:paddingEnd="@dimen/value_16dp"
                             android:paddingBottom="@dimen/value_8dp"
                             android:text="@{model.nutritionGroupLabel}"
@@ -264,9 +264,9 @@
                             android:id="@+id/productDetailsNutritionContainer"
                             margin="@{model.hasScoreInnitNutrition?16:0}"
                             strokeWidth="@{model.hasScoreInnitNutrition?1:0}"
+                            visible="@{model.productNutritionSectionVisibility}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            visible="@{model.productNutritionSectionVisibility}"
                             android:layout_margin="@dimen/value_16dp"
                             app:cardCornerRadius="@dimen/value_4dp"
                             app:cardElevation="0dp"
@@ -308,27 +308,27 @@
                         </com.google.android.material.card.MaterialCardView>
 
                         <Button
+                            android:id="@+id/section_alternatives"
                             style="@style/AppTheme.Button.Borderless.Toggler"
                             visible="@{model.productAlternativesSectionVisibility}"
-                            android:drawableEnd="@{model.productAlternativesContentVisibility ?@drawable/ic_keyboard_arrow_up:@drawable/ic_keyboard_arrow_down}"
-                            android:onClick="@{()->model.onAlternativesToggleClicked()}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:drawableStart="@drawable/ic_alternatives"
+                            android:drawableEnd="@{model.productAlternativesContentVisibility ?@drawable/ic_keyboard_arrow_up:@drawable/ic_keyboard_arrow_down}"
+                            android:drawableTint="@color/grey900"
+                            android:onClick="@{()->model.onAlternativesToggleClicked()}"
                             android:paddingStart="@dimen/value_16dp"
                             android:paddingTop="@dimen/value_8dp"
                             android:paddingEnd="@dimen/value_16dp"
                             android:paddingBottom="@dimen/value_8dp"
-                            android:id="@+id/section_alternatives"
-                            android:text="@string/product_alternatives_details_header"
-                            android:drawableTint="@color/grey900"
-                            />
+                            android:text="@string/product_alternatives_details_header" />
 
                         <FrameLayout
                             android:id="@+id/product_alternatives_container"
                             visible="@{model.productAlternativesContentVisibility}"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
+                            android:layout_height="wrap_content"
+                            android:background="@color/bluegrey">
 
                             <include
                                 android:id="@+id/recommended"
@@ -336,7 +336,6 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center_horizontal"
-                                android:layout_marginTop="@dimen/value_8dp"
                                 bind:modelRecommended="@{model.productAlternatives}" />
                         </FrameLayout>
 
@@ -409,11 +408,11 @@
                 app:tabPaddingStart="@dimen/value_16dp" />
 
             <FrameLayout
+                android:id="@+id/container_usabilla_fp"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintLeft_toLeftOf="parent"
-                android:id="@+id/container_usabilla_fp"
                 app:layout_constraintRight_toRightOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -429,8 +428,8 @@
             <View style="@style/separatorHorizontal" />
 
             <include
-                layout="@layout/product_details_price_and_add"
                 android:id="@+id/include4"
+                layout="@layout/product_details_price_and_add"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 bind:model="@{model}" />

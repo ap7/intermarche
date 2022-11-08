@@ -17,8 +17,9 @@
         visible="@{modelRecommended.visible}"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginTop="@dimen/value_8dp"
-        android:paddingBottom="@dimen/value_8dp"
+        android:padding="@dimen/value_8dp"
+        android:clipToPadding="false"
+        android:minHeight="@dimen/value_360dp"
         tools:listitem="@layout/alternative_product_item" />
 
 

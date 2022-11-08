@@ -9,7 +9,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.community.CommunityFamilyChild
 import com.intermarche.moninter.domain.community.CommunityStatusType
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
-import com.intermarche.moninter.ui.communities.CommunitiesActivity
 import com.intermarche.moninter.ui.communities.CommunityBaseActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.utils.displaySnackbar
@@ -56,12 +55,8 @@ class CommunityFamilyAttachmentActivity : CommunityBaseActivity() {
                 if (it is SubscriptionEvent.SubscriptionFailure) {
                     displaySnackbar(it.errorMessage)
                 } else {
-                    goTo(
-                        CommunitiesActivity.createIntent(
-                            this@CommunityFamilyAttachmentActivity,
-                            false
-                        )
-                    )
+                    setResult(COMMUNITIES_SUBSCRIPTION_SUCCESS_CODE)
+                    finish()
                 }
             }
         }

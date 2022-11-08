@@ -4,6 +4,8 @@ import android.app.DatePickerDialog
 import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
+import androidx.activity.result.ActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
@@ -14,7 +16,6 @@ import com.intermarche.moninter.domain.community.CommunityStatusType
 import com.intermarche.moninter.ui.communities.CommunityBaseActivity
 import com.intermarche.moninter.ui.communities.families.attachment.CommunityFamilyAttachmentActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.showDatePicker
@@ -38,6 +39,15 @@ class CommunityFamilyActivity : CommunityBaseActivity() {
                     ArrayList(listChildren)
                 )
             }
+    }
+
+    private val startForResult = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result: ActivityResult ->
+        if (result.resultCode == COMMUNITIES_SUBSCRIPTION_SUCCESS_CODE) {
+            setResult(COMMUNITIES_SUBSCRIPTION_SUCCESS_CODE)
+            finish()
+        }
     }
 
     @Inject
@@ -104,7 +114,7 @@ class CommunityFamilyActivity : CommunityBaseActivity() {
             }
             CommunityFamilyAction.ValidChildren -> {
                 if (!viewModel.hasErrors()) {
-                    goTo(
+                    startForResult.launch(
                         CommunityFamilyAttachmentActivity
                             .createIntent(
                                 this,

@@ -28,6 +28,8 @@ abstract class CommunityBaseActivity :
         const val INTENT_KEY_CHILDREN = "intent_children"
         const val KEY_TYPE_SUBSCRIPTION = "KEY_TYPE_SUBSCRIPTION"
         const val KEY_STATUS_SUBSCRIPTION = "KEY_STATUS_SUBSCRIPTION"
+        const val COMMUNITIES_CANCELLATION_SUCCESS_CODE = 10
+        const val COMMUNITIES_SUBSCRIPTION_SUCCESS_CODE = 20
     }
 
     abstract fun getBaseCommunityViewModel(): CommunityBaseViewModel

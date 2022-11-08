@@ -50,6 +50,7 @@ class CommunityBudgetActivity : CommunityBaseActivity() {
                 if (it is SubscriptionEvent.SubscriptionFailure) {
                     displaySnackbar(it.errorMessage)
                 } else {
+                    setResult(COMMUNITIES_SUBSCRIPTION_SUCCESS_CODE)
                     finish()
                 }
             }

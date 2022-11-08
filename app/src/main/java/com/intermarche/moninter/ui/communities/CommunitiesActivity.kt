@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.communities
 
-import android.app.Activity
 import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
@@ -19,8 +18,9 @@ import com.intermarche.moninter.domain.store.shop.COMMUNITY_BABY_SHOP_ID
 import com.intermarche.moninter.domain.store.shop.COMMUNITY_FAMILY_SHOP_ID
 import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.NavigationBehaviour.onBackPressed
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
+import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
+import com.intermarche.moninter.ui.communities.CommunityBaseActivity.Companion.COMMUNITIES_CANCELLATION_SUCCESS_CODE
 import com.intermarche.moninter.ui.communities.CommunityBaseActivity.Companion.KEY_TYPE_SUBSCRIPTION
 import com.intermarche.moninter.ui.communities.babies.CommunityBabyActivity
 import com.intermarche.moninter.ui.communities.budget.CommunityBudgetActivity
@@ -56,7 +56,7 @@ class CommunitiesActivity :
     private val startForResult = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result: ActivityResult ->
-        if (result.resultCode == Activity.RESULT_OK) {
+        if (result.resultCode == COMMUNITIES_CANCELLATION_SUCCESS_CODE) {
             val wording = when (result.data?.getStringExtra(KEY_TYPE_SUBSCRIPTION)) {
                 COMMUNITY_TYPE_BABY -> R.string.community_status_unsubscribe_baby
                 COMMUNITY_TYPE_BUDGET -> R.string.community_status_unsubscribe_budget
@@ -91,6 +91,10 @@ class CommunitiesActivity :
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home) onBackPressed()
         return super.onOptionsItemSelected(item)
+    }
+
+    override fun onBackPressed() {
+        handleBack(AccountAdvantagesActivity.createIntent(this))
     }
 
     private val listenerCommunitiesAction: (action: CommunitiesAction) -> Unit = {
@@ -152,43 +156,38 @@ class CommunitiesActivity :
                 )
             }
             is CommunitiesAction.Subscribe -> {
-                when (it.type) {
+                val intent = when (it.type) {
                     CommunityType.BIG_FAMILY -> {
-                        goTo(
-                            CommunityFamilyActivity.createIntent(
-                                this,
-                                CommunityStatus.INCONNU,
-                                CommunityStatusType.REGISTRATION
-                            )
-                        )
                         tagManager.tagEvent(
                             getString(R.string.interaction_community_subscribe),
                             getString(R.string.community_family_signup_title_screen).toSlugify()
                         )
+                        CommunityFamilyActivity.createIntent(
+                            this,
+                            CommunityStatus.INCONNU,
+                            CommunityStatusType.REGISTRATION
+                        )
                     }
                     CommunityType.BABY -> {
-                        goTo(
-                            CommunityBabyActivity.createIntent(
-                                this,
-                                CommunityStatus.INCONNU,
-                                CommunityStatusType.REGISTRATION
-                            )
-                        )
                         tagManager.tagEvent(
                             getString(R.string.interaction_community_subscribe),
                             getString(R.string.community_baby_activity_title).toSlugify()
                         )
+                        CommunityBabyActivity.createIntent(
+                            this,
+                            CommunityStatus.INCONNU,
+                            CommunityStatusType.REGISTRATION
+                        )
                     }
                     CommunityType.LIMITED_BUDGET -> {
-                        goTo(
-                            CommunityBudgetActivity.createIntent(
-                                this,
-                                CommunityStatus.INCONNU,
-                                CommunityStatusType.REGISTRATION
-                            )
+                        CommunityBudgetActivity.createIntent(
+                            this,
+                            CommunityStatus.INCONNU,
+                            CommunityStatusType.REGISTRATION
                         )
                     }
                 }
+                startForResult.launch(intent)
             }
         }
     }

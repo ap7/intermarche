@@ -77,6 +77,7 @@ class ItmConnectViewModel(
         } else {
             _state.update {
                 it.copy(
+                    selectedLocalCartOption = FUSION,
                     isLegacyMergeCarts = true,
                     checkLocalCart = true,
                     options = listOf(
@@ -297,6 +298,7 @@ class ItmConnectViewModel(
         mergeCartsOnAuthUseCase.shouldAskForMergeChoice()?.let { mergeInfos ->
             _state.update {
                 it.copy(
+                    selectedLocalCartOption = KEEP_LOCAL,
                     isLegacyMergeCarts = false,
                     checkLocalCart = true,
                     options = listOf(

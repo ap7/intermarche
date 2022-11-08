@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.cart
 
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.UnauthorizedException
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -218,6 +219,26 @@ class MergeCartsOnAuthUseCaseTest {
             assertEquals(20.0, connectedCartsAmount, 0.001)
             assertEquals(5, connectedCartsItemsCount)
         }
+    }
+
+    @Test
+    fun should_keep_connected_cart_on_errors() = runTest {
+        // Given
+        given(shoppingCartRepository.serverCartId).willReturn("anonymousCartId")
+        val snapshot: CartSnapshot = mock()
+        given(snapshot.price).willReturn(10.0)
+        given(shoppingCartRepository.snapshot).willReturn(snapshot)
+
+        givenGetConnectedCartsRequirements()
+
+        given(serverCartsRepository.getCarts(store.id, authProfile.accountId, null))
+            .willReturn(Result.failure(UnauthorizedException(null, Exception(), "")))
+
+        // When
+        val res = useCase.shouldAskForMergeChoice()
+
+        // Then
+        assertNull(res)
     }
 
     @Test

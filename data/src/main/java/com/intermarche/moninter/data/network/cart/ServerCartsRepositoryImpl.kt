@@ -16,7 +16,6 @@ class ServerCartsRepositoryImpl(
     private val cartApi: CartApi,
     private val gson: Gson,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
-
 ) : ServerCartsRepository {
     override suspend fun getCarts(
         storeId: String,
@@ -32,7 +31,8 @@ class ServerCartsRepositoryImpl(
                     lastSynchronizedCart = null
                 ),
                 rcId = rcId,
-                anonymousCartId = anonymousCartId
+                anonymousCartId = anonymousCartId,
+                isActiveAnonymousPersistence = if (rcId == null) true else null
             )
         }.mapCatching {
             it.toSynchronizedItems()
@@ -57,7 +57,8 @@ class ServerCartsRepositoryImpl(
                     lastSynchronizedCart = cartSnapshot?.toJson(storeId, gson)
                 ),
                 rcId = rcId,
-                anonymousCartId = anonymousCartId
+                anonymousCartId = anonymousCartId,
+                isActiveAnonymousPersistence = if (rcId == null) true else null
             )
         }.mapCatching {
             it.toSynchronizedItems()

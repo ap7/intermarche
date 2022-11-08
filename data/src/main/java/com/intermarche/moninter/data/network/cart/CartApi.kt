@@ -17,17 +17,19 @@ interface CartApi {
         @Query("actions") actions: List<String>,
         @Body synchronizeCartRequestJson: SynchronizeCartRequestJson,
         @Query("customerId") rcId: String?,
-        @Query("isActiveAnonymousPersistence") isActiveAnonymousPersistence: Boolean,
+        @Query("isActiveAnonymousPersistence") isActiveAnonymousPersistence: Boolean?,
         @Query("anonymousCartId") anonymousCartId: String?
     ): Single<SynchronizeCartResponseJson.ShoppingCartJson>
 
-    @POST("panier/v1/stores/{storeId}/carts?isActiveAnonymousPersistence=true")
+    @Suppress("LongParameterList")
+    @POST("panier/v1/stores/{storeId}/carts")
     suspend fun synchronizeCarts(
         @Path("storeId") storeId: String,
         @Query("actions") actions: List<String>,
         @Body synchronizeCartRequestJson: SynchronizeCartRequestJson,
         @Query("customerId") rcId: String?,
-        @Query("anonymousCartId") anonymousCartId: String?
+        @Query("anonymousCartId") anonymousCartId: String?,
+        @Query("isActiveAnonymousPersistence") isActiveAnonymousPersistence: Boolean?
     ): SynchronizeCartResponseJson.ShoppingCartJson
 
     @POST("panier/v1/stores/{storeId}/merge")

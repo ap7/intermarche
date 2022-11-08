@@ -58,7 +58,8 @@ class ServerCartsRepositoryImplTest {
                 actions = eq(emptyList()),
                 synchronizeCartRequestJson = any(),
                 rcId = eq(customerId),
-                anonymousCartId = any()
+                anonymousCartId = any(),
+                isActiveAnonymousPersistence = any()
             )
         ).willReturn(Data().json.responseCart1)
 
@@ -83,7 +84,8 @@ class ServerCartsRepositoryImplTest {
                 actions = eq(listOf("VALUATION", "ANIMATIONS")),
                 synchronizeCartRequestJson = any(),
                 rcId = eq(customerId),
-                anonymousCartId = any()
+                anonymousCartId = any(),
+                isActiveAnonymousPersistence = any()
             )
         ).willReturn(Data().json.responseCart1)
 
@@ -109,7 +111,8 @@ class ServerCartsRepositoryImplTest {
                 actions = eq(emptyList()),
                 synchronizeCartRequestJson = any(),
                 rcId = eq(customerId),
-                anonymousCartId = any()
+                anonymousCartId = any(),
+                isActiveAnonymousPersistence = any()
             )
         ).willReturn(Data().json.responseCart1)
 
@@ -182,7 +185,8 @@ class ServerCartsRepositoryImplTest {
             actions = eq(emptyList()),
             synchronizeCartRequestJson = captor.kapture(),
             rcId = eq(customerId),
-            anonymousCartId = any()
+            anonymousCartId = any(),
+            isActiveAnonymousPersistence = any()
         )
 
         assertEquals(eventJson, captor.value.events.first())
@@ -209,7 +213,8 @@ class ServerCartsRepositoryImplTest {
             actions = eq(emptyList()),
             synchronizeCartRequestJson = captor.kapture(),
             rcId = eq(customerId),
-            anonymousCartId = any()
+            anonymousCartId = any(),
+            isActiveAnonymousPersistence = any()
         )
 
         assertNull(captor.value.lastSynchronizedCart)
@@ -239,7 +244,8 @@ class ServerCartsRepositoryImplTest {
             actions = eq(emptyList()),
             synchronizeCartRequestJson = captor.kapture(),
             rcId = eq(customerId),
-            anonymousCartId = any()
+            anonymousCartId = any(),
+            isActiveAnonymousPersistence = any()
         )
 
         assertEquals(175.0, captor.value.lastSynchronizedCart?.amount)
@@ -249,7 +255,7 @@ class ServerCartsRepositoryImplTest {
         val rawJson = readStringContentFile(mockResponsePath)
         val modelJson = gson.fromJson(rawJson, SynchronizeCartResponseJson.ShoppingCartJson::class.java)
 
-        given(api.synchronizeCarts(any(), any(), any(), any(), any())).willReturn(modelJson)
+        given(api.synchronizeCarts(any(), any(), any(), any(), any(), any())).willReturn(modelJson)
     }
 
     @Test

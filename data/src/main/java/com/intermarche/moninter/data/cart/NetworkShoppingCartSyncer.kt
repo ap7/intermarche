@@ -181,7 +181,9 @@ class NetworkShoppingCartSyncer(
                         )
                     ),
                     rcId = rcId,
-                    isActiveAnonymousPersistence = cartRepository.isAnonymousCartEnabled,
+                    isActiveAnonymousPersistence = if (
+                        cartRepository.isAnonymousCartEnabled && !isUserConnected
+                    ) true else null,
                     anonymousCartId = anonymousCartId
 
                 )

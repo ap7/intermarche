@@ -4,6 +4,7 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.utils.runSuspendCatching
 import io.reactivex.Completable
 import kotlinx.coroutines.rx2.await
 
@@ -63,15 +64,17 @@ class MergeCartsOnAuthUseCase(
     }
 
     private suspend fun getConnectedCarts(): SynchronizedItems.FilledSynchronizedItems? {
-        val rcId = onlinePreferences.getAuthProfile()?.accountId
-            ?: return null
-        val store = userStoreManager.getStoreOrError().await()
+        return runSuspendCatching {
+            val rcId = onlinePreferences.getAuthProfile()?.accountId
+                ?: return null
+            val store = userStoreManager.getStoreOrError().await()
 
-        return serverCartsRepository.getCarts(
-            storeId = store.id,
-            rcId = rcId,
-            anonymousCartId = null
-        ).getOrNull()
+            serverCartsRepository.getCarts(
+                storeId = store.id,
+                rcId = rcId,
+                anonymousCartId = null
+            ).getOrNull()
+        }.getOrNull()
     }
 
     suspend fun continueWithAnonymousCart() {
@@ -101,23 +104,25 @@ class MergeCartsOnAuthUseCase(
     }
 
     private suspend fun doMergeCarts(keepAuthenticatedCarts: Boolean) {
-        val rcId = onlinePreferences.getAuthProfile()?.accountId
-            ?: return
-        val store = userStoreManager.getStoreOrError().await()
-        val anonymousCartId = shoppingCartRepository.serverCartId
-            ?: return
+        runSuspendCatching {
+            val rcId = onlinePreferences.getAuthProfile()?.accountId
+                ?: return
+            val store = userStoreManager.getStoreOrError().await()
+            val anonymousCartId = shoppingCartRepository.serverCartId
+                ?: return
 
-        serverCartsRepository.merge(
-            storeId = store.id,
-            rcId = rcId,
-            anonymousCartId = anonymousCartId,
-            keepAuthenticatedCarts = keepAuthenticatedCarts
-        ).mapCatching {
-            shoppingCartRepository.updateCartsSnapshot(
-                validatedItems = emptyList(),
-                synchronizedItems = it,
-                cartId = it.cartId
-            )
+            serverCartsRepository.merge(
+                storeId = store.id,
+                rcId = rcId,
+                anonymousCartId = anonymousCartId,
+                keepAuthenticatedCarts = keepAuthenticatedCarts
+            ).map {
+                shoppingCartRepository.updateCartsSnapshot(
+                    validatedItems = emptyList(),
+                    synchronizedItems = it,
+                    cartId = it.cartId
+                )
+            }
         }
     }
 }

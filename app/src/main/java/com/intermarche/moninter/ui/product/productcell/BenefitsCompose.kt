@@ -44,7 +44,7 @@ import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
 
-private fun formatBenefitValue(isAmount: Boolean, value: Double): String {
+fun formatBenefitValue(isAmount: Boolean, value: Double): String {
     return if (isAmount) PriceFormatter.format(
         locale = countryLocale,
         currency = currency,

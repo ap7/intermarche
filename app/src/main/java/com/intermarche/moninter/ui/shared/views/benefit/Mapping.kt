@@ -1,5 +1,7 @@
 package com.intermarche.moninter.ui.shared.views.benefit
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getQuantityStringI18N
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
@@ -12,21 +14,94 @@ import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.freeUnits
 import com.intermarche.moninter.domain.product.paidUnits
-import com.intermarche.moninter.domain.store.prospectus.BenefitUiFlutter
+import com.intermarche.moninter.domain.store.prospectus.BenefitUiFlutterLegacy
+import com.intermarche.moninter.domain.store.prospectus.BenefitUiFulter
 import com.intermarche.moninter.domain.store.prospectus.FlutterMultiFontColor
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.product.productcell.formatBenefitValue
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import java.util.Currency
 import java.util.Locale
+import kotlin.collections.ArrayList
 
-fun Benefit.toFlutter(
+@Suppress("LongMethod")
+fun Benefit.toFlutter(): BenefitUiFulter? {
+    return when (this) {
+        is ImmediateReduction -> {
+            val value = this.value ?: this.amount
+            BenefitUiFulter(
+                rightText = getStringI18N(R.string.benefit_immediate_reduction_text),
+                leftText = formatBenefitValue(this.type == BenefitType.AMOUNT, value),
+                textColor = ItmColors.grey900.toHexString(),
+                background = ItmColors.yellow500.toHexString()
+            )
+        }
+        is LoyaltyCardBenefit -> {
+            val value = this.value ?: this.amount
+            BenefitUiFulter(
+                rightText = getQuantityStringI18N(
+                    R.plurals.benefit_loyalty_card_text,
+                    this.amount.toInt()
+                ),
+                leftText = formatBenefitValue(this.type == BenefitType.AMOUNT, value),
+                background = ItmColors.conifer500.toHexString(),
+                textColor = ItmColors.white.toHexString()
+            )
+        }
+        is BundleDiscount -> {
+            when (this.type) {
+                BundleDiscount.Type.UNIT -> {
+                    BenefitUiFulter(
+                        rightText = getQuantityStringI18N(
+                            R.plurals.benefit_bundle_discount_unit_left,
+                            this.freeUnits
+                        ),
+                        leftText = "${this.paidUnits}+${this.freeUnits}",
+                        textColor = ItmColors.grey900.toHexString(),
+                        background = ItmColors.yellow500.toHexString()
+                    )
+                }
+                else -> {
+                    val value = this.value ?: this.amount
+
+                    BenefitUiFulter(
+                        leftText = "-${
+                        formatBenefitValue(
+                            isAmount = this.type == BundleDiscount.Type.AMOUNT,
+                            value = value
+                        )
+                        }",
+                        textColor = ItmColors.grey900.toHexString(),
+                        background = ItmColors.yellow500.toHexString(),
+
+                        rightText = getStringI18N(
+                            R.string.benefit_bundle_discount_text_right,
+                            this.bundleSize
+                        )
+
+                    )
+                }
+            }
+        }
+        else -> {
+            null
+        }
+    }
+}
+
+private fun Color.toHexString(): String {
+    return "#${Integer.toHexString(this.toArgb())}"
+}
+
+fun Benefit.toFlutterLegacy(
     resources: AndroidResources,
     locale: Locale,
     currency: Currency
-): BenefitUiFlutter {
+): BenefitUiFlutterLegacy {
     return when (this) {
-        is ImmediateReduction -> BenefitUiFlutter(
+        is ImmediateReduction -> BenefitUiFlutterLegacy(
             background = resources.getString(R.color.red500),
             leftText = toLeftText(resources, locale, currency).toFlutterMultiFontColor(15.0),
             rightText = getStringI18N(R.string.benefit_immediate_reduction_text).toFlutterMultiFontColor(
@@ -34,7 +109,7 @@ fun Benefit.toFlutter(
             )
         )
 
-        is LoyaltyCardBenefit -> BenefitUiFlutter(
+        is LoyaltyCardBenefit -> BenefitUiFlutterLegacy(
             background = resources.getString(R.color.conifer500),
             leftText = toLeftText(resources, locale, currency).toFlutterMultiFontColor(15.0),
             rightText = getQuantityStringI18N(
@@ -43,13 +118,13 @@ fun Benefit.toFlutter(
             ).toFlutterMultiFontColor(10.0)
         )
 
-        is BundleDiscount -> BenefitUiFlutter(
+        is BundleDiscount -> BenefitUiFlutterLegacy(
             background = resources.getString(R.color.purple500),
             leftText = toLeftText(resources, locale, currency).toFlutterMultiFontColor(15.0),
             rightText = toRightText(resources).toFlutterMultiFontColor(10.0)
         )
 
-        is CurrentlyBenefit, is GoodDealBenefit -> BenefitUiFlutter(
+        is CurrentlyBenefit, is GoodDealBenefit -> BenefitUiFlutterLegacy(
             background = null,
             leftText = null,
             rightText = resources.getString(R.string.benefit_currently_text_right)
@@ -118,7 +193,9 @@ private fun ImmediateReduction.toLeftText(
         value
             ?: amount
         ),
-    resources, locale, currency
+    resources,
+    locale,
+    currency
 )
 
 private fun LoyaltyCardBenefit.toLeftText(
@@ -131,7 +208,9 @@ private fun LoyaltyCardBenefit.toLeftText(
         value
             ?: amount
         ),
-    resources, locale, currency
+    resources,
+    locale,
+    currency
 )
 
 private fun toLeftText(
@@ -197,7 +276,6 @@ fun String.toFlutterMultiFontColor(
     var currentString = StringBuilder("")
     val arrayListStrings = ArrayList<FlutterMultiFontColor>()
     while (i < htmlClean.length) {
-
         if (i == (htmlClean.length - 1)) {
             currentString.append(htmlClean[i].toString())
 

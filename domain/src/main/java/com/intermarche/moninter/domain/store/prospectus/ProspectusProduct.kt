@@ -34,7 +34,8 @@ data class ProspectusProduct(
     val zoomImageUrl: String?,
     val mentions: String? = null,
     val advantage: Benefit? = null,
-    val benefitUi: BenefitUiFlutter? = null,
+    val benefitUiLegacy: BenefitUiFlutterLegacy? = null,
+    val benefitUi: BenefitUiFulter? = null,
     val stock: Int? = null,
     val addToCartRules: AddToCartRules? = null,
     val legalMention: String? = null,
@@ -120,10 +121,19 @@ data class ProspectusProducts(
 
 @Parcelize
 @Keep
-data class BenefitUiFlutter(
+data class BenefitUiFlutterLegacy(
     val leftText: List<FlutterMultiFontColor>?,
     val rightText: List<FlutterMultiFontColor>,
     val background: String?
+) : Parcelable
+
+@Parcelize
+@Keep
+data class BenefitUiFulter(
+    val leftText: String,
+    val rightText: String,
+    val background: String,
+    val textColor: String
 ) : Parcelable
 
 @Parcelize

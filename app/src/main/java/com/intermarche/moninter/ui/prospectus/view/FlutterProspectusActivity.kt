@@ -5,6 +5,7 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.gson.Gson
 import com.intermarche.moninter.R
@@ -44,6 +45,7 @@ import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROSPECTUS
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
+import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModelFactory
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
@@ -51,6 +53,7 @@ import com.intermarche.moninter.ui.search.scanResult.ProductQuickViewFragment
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.shared.views.benefit.toFlutter
+import com.intermarche.moninter.ui.shared.views.benefit.toFlutterLegacy
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.shared.views.product.filter.showFilterFragment
@@ -65,6 +68,9 @@ import io.flutter.embedding.android.FlutterFragment
 import io.flutter.embedding.engine.FlutterEngineCache
 import io.flutter.plugin.common.MethodChannel
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class FlutterProspectusActivity :
     BaseShoppingCartToolbarActivity(R.layout.flutter_prospectus_activity),
@@ -84,7 +90,6 @@ class FlutterProspectusActivity :
     private lateinit var userSessionChannel: MethodChannel
     private lateinit var configChannel: MethodChannel
     private lateinit var analyticsChannel: MethodChannel
-
     // ================================================
     // Lifecycle
     // ================================================
@@ -128,28 +133,43 @@ class FlutterProspectusActivity :
             }
 
             prospectus?.let {
-                val gson = Gson()
-                val products = mutableListOf<ProspectusProduct>()
-                it.prospectusProducts?.products?.forEach { product ->
-                    val advantage = product.advantage
-                    products.add(
-                        product.copy(
-                            advantage = null,
-                            benefitUi = advantage?.toFlutter(
-                                AndroidResources(this),
-                                countryLocale,
-                                currency
+                lifecycleScope.launch {
+                    val jsonProspectus = withContext(Dispatchers.IO) {
+                        val gson = Gson()
+                        val products = mutableListOf<ProspectusProduct>()
+                        it.prospectusProducts?.products?.forEach { product ->
+                            val advantage = product.advantage
+                            products.add(
+                                product.copy(
+                                    advantage = null,
+                                    benefitUiLegacy =
+                                    if (!CellProductRenderChooser.isProductCellRedesignEnabled) {
+                                        advantage?.toFlutterLegacy(
+                                            AndroidResources(this@FlutterProspectusActivity),
+                                            countryLocale,
+                                            currency
+                                        )
+                                    } else null,
+                                    benefitUi = if (CellProductRenderChooser.isProductCellRedesignEnabled) {
+                                        advantage?.toFlutter()
+                                    } else null
+                                )
+                            )
+                        }
+                        val prospectusJsonElement = gson.toJsonTree(
+                            it.copy(
+                                prospectusProducts = it.prospectusProducts?.copy(products = products)
                             )
                         )
+                        prospectusJsonElement.asJsonObject.addProperty("title", prospectusName)
+
+                        return@withContext gson.toJson(prospectusJsonElement)
+                    }
+                    prospectusChannel.invokeMethod(
+                        SET_DATA_METHOD,
+                        jsonProspectus
                     )
                 }
-                val prospectusJsonElement = gson.toJsonTree(
-                    it.copy(
-                        prospectusProducts = it.prospectusProducts?.copy(products = products)
-                    )
-                )
-                prospectusJsonElement.asJsonObject.addProperty("title", prospectusName)
-                prospectusChannel.invokeMethod(SET_DATA_METHOD, gson.toJson(prospectusJsonElement))
             }
         }
         viewModel.onCartChanged.observe(
@@ -160,23 +180,33 @@ class FlutterProspectusActivity :
         )
 
         viewModel.prospectusProductsListUpdate.observe(this) {
-            val products = mutableListOf<ProspectusProduct>()
-            val gson = Gson()
-            it.products.forEach { product ->
-                val advantage = product.advantage
-                products.add(
-                    product.copy(
-                        advantage = null,
-                        benefitUi = advantage?.toFlutter(
-                            AndroidResources(this),
-                            countryLocale,
-                            currency
+            lifecycleScope.launch {
+                val prospectusJsonElement = withContext(Dispatchers.IO) {
+                    val products = mutableListOf<ProspectusProduct>()
+                    val gson = Gson()
+                    it.products.forEach { product ->
+                        val advantage = product.advantage
+                        products.add(
+                            product.copy(
+                                advantage = null,
+                                benefitUiLegacy = if (!CellProductRenderChooser.isProductCellRedesignEnabled) {
+                                    advantage?.toFlutterLegacy(
+                                        AndroidResources(this@FlutterProspectusActivity),
+                                        countryLocale,
+                                        currency
+                                    )
+                                } else null,
+                                benefitUi = if (CellProductRenderChooser.isProductCellRedesignEnabled) {
+                                    advantage?.toFlutter()
+                                } else null
+                            )
                         )
-                    )
-                )
+                    }
+                    gson.toJson(it.copy(products.toList()))
+                }
+
+                prospectusChannel.invokeMethod(UP_DATE_LIST, prospectusJsonElement)
             }
-            val prospectusJsonElement = gson.toJson(it.copy(products.toList()))
-            prospectusChannel.invokeMethod(UP_DATE_LIST, prospectusJsonElement)
         }
 
         configureFlutterEngine()

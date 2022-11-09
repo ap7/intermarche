@@ -99,7 +99,7 @@ ext {
     compile_sdk_version = 32
 
     androidx_legacy_support = "1.0.0"
-    adjust_version = "4.22.0"
+    adjust_version = "4.33.0"
     android_maps_utils_version = "2.3.0"
     android_maps_ktx = "3.4.0"
     androidchart_version = "3.1.0"

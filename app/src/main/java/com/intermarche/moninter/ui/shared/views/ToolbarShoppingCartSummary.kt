@@ -128,6 +128,8 @@ class ToolbarShoppingCartSummary : FrameLayout {
      * Show a light circular "reveal" animation to show that the contents of the basket have changed
      */
     private fun showCircularAnimation() {
+        if (!circularEffectLayer.isAttachedToWindow) return
+
         val animationCenterX = (itemCountView.x + itemCountView.measuredWidth / 2).toInt()
         val animationCenterY = (itemCountView.y + itemCountView.measuredHeight / 2).toInt()
 

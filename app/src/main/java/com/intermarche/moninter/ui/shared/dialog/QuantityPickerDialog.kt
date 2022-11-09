@@ -168,7 +168,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
             adapter = this@QuantityPickerDialog.adapter
 
             addItemDecoration(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
-            smoothScrollToPosition(selectedQuantityIncrementCount)
+            runCatching { smoothScrollToPosition(selectedQuantityIncrementCount) }
         }
     }
 

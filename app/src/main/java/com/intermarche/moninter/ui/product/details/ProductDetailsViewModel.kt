@@ -992,7 +992,9 @@ open class ProductDetailsViewModel(
                 productDetails.informations != null
         )
 
-        if (countDownTimerFlashSale == null) {
+        if (countDownTimerFlashSale == null &&
+            !CellProductRenderChooser.isProductCellRedesignEnabled
+        ) {
             countDownTimerFlashSale =
                 productDetails.product.benefits.firstOrNull { it.flashSale != null }
                     ?.getCountDownTimerFlashSale(
@@ -1430,7 +1432,8 @@ fun Benefit?.getCountDownTimerFlashSale(
                 flashSaleViewModel.flashSaleStockText.set("")
             },
             show = {
-                flashSaleViewModel.isFlashSale.set(true)
+                flashSaleViewModel.isFlashSale
+                    .set(true)
                 flashSaleViewModel.flashSaleStockText.set(
                     resources.getString(
                         R.string.flash_sale_stock,

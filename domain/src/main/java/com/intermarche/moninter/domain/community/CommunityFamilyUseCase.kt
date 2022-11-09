@@ -1,12 +1,14 @@
 package com.intermarche.moninter.domain.community
 
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.remoteParams.RemoteParamsRepository
 import java.io.InputStream
 import org.threeten.bp.LocalDate
 
 class CommunityFamilyUseCase(
     private val repo: CommunityRepository,
-    private val userProfile: UserProfile
+    private val userProfile: UserProfile,
+    private val remoteParamsRepository: RemoteParamsRepository
 ) {
     companion object {
         const val COMMUNITY_TYPE_FAMILY = "BIG_FAMILY"
@@ -123,4 +125,8 @@ class CommunityFamilyUseCase(
             type
         )
     }
+
+    suspend fun getBudgetUrl() = remoteParamsRepository.getBudgetAttachmentUrl()
+
+    suspend fun getFamilyUrl() = remoteParamsRepository.getFamilyAttachmentUrl()
 }

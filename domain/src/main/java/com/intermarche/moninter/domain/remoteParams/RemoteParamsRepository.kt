@@ -9,4 +9,8 @@ interface RemoteParamsRepository {
     suspend fun getCartFreeDeliveryThresholdDiff(): Double?
 
     suspend fun getAddToCartCountToAlert(): Int
+
+    suspend fun getBudgetAttachmentUrl(): String?
+
+    suspend fun getFamilyAttachmentUrl(): String?
 }

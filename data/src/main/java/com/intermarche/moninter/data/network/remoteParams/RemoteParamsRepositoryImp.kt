@@ -37,8 +37,24 @@ class RemoteParamsRepositoryImp(val remoteConfigContract: RemoteConfigContract) 
         }.getOrDefault(Int.MAX_VALUE)
     }
 
+    override suspend fun getBudgetAttachmentUrl(): String? {
+        return kotlin.runCatching {
+            val jsonObject = getRemoteParams().await()
+            jsonObject.getString(COMMUNITIES_BUDGET_ATTACHMENT_URL)
+        }.getOrDefault(null)
+    }
+
+    override suspend fun getFamilyAttachmentUrl(): String? {
+        return kotlin.runCatching {
+            val jsonObject = getRemoteParams().await()
+            jsonObject.getString(COMMUNITIES_FAMILY_ATTACHMENT_URL)
+        }.getOrDefault(null)
+    }
+
     companion object {
         const val CART_FREE_DELIVERY_THRESHOLD_DIFF = "cartFreeDeliveryThresholdDiff"
         const val ADD_TO_CART_COUNT_KEY = "add_to_cart_count"
+        const val COMMUNITIES_BUDGET_ATTACHMENT_URL = "communities_budget_attachment_url"
+        const val COMMUNITIES_FAMILY_ATTACHMENT_URL = "communities_family_attachment_url"
     }
 }

@@ -912,8 +912,9 @@ class DomainModule {
     @Provides
     fun provideCommunityUseCase(
         repo: CommunityRepository,
-        userProfile: UserProfile
-    ) = CommunityFamilyUseCase(repo, userProfile)
+        userProfile: UserProfile,
+        remoteParamsRepository: RemoteParamsRepository
+    ) = CommunityFamilyUseCase(repo, userProfile, remoteParamsRepository)
 
     @Provides
     @Singleton

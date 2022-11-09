@@ -34,6 +34,8 @@ open class CommunityBaseViewModel(
 
     val communityCancelation = MutableLiveData<Pair<Boolean, String>>()
 
+    val infosUrl: MutableLiveData<String> = MutableLiveData()
+
     fun addAttachment(uri: Uri, cursor: Cursor?, unsafeInputStream: InputStream?) {
         unsafeInputStream?.let { inputStream ->
             val fileInfos = getFileInfos(cursor)
@@ -100,6 +102,18 @@ open class CommunityBaseViewModel(
     fun updateTextConditionsVisibility() {
         protectedAttachmentFiles.update {
             it.copy(conditionsExtended = !it.conditionsExtended)
+        }
+    }
+
+    fun getBudgetAttachmentUrl() {
+        viewModelScope.launch(backgroundDispatcher) {
+            infosUrl.postValue(useCase.getBudgetUrl())
+        }
+    }
+
+    fun getFamilyAttachmentUrl() {
+        viewModelScope.launch(backgroundDispatcher) {
+            infosUrl.postValue(useCase.getFamilyUrl())
         }
     }
 }

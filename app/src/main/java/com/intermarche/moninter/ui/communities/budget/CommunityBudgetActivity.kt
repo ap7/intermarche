@@ -13,6 +13,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.communities.CommunityBaseActivity
 import com.intermarche.moninter.ui.communities.families.attachment.SubscriptionEvent
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -58,6 +59,11 @@ class CommunityBudgetActivity : CommunityBaseActivity() {
         viewModel.activityNameId.observe(this) {
             setTitle(it)
         }
+        viewModel.infosUrl.observe(this) {
+            it?.let { safeUrl ->
+                openCustomTab(safeUrl)
+            }
+        }
         viewModel.setEditModeIfNeeded((intent.getSerializableExtra(KEY_STATUS_SUBSCRIPTION) as CommunityStatus?))
     }
 
@@ -85,7 +91,9 @@ class CommunityBudgetActivity : CommunityBaseActivity() {
                 goTo(LoyaltyTosActivity.createIntent(this, true))
             }
             is CommunityBudgetAction.DeleteFile -> viewModel.deleteAttachment(it.pos)
-            CommunityBudgetAction.HelpRatio -> {}
+            CommunityBudgetAction.HelpRatio -> {
+                viewModel.getBudgetAttachmentUrl()
+            }
             is CommunityBudgetAction.SeeFile -> openFileFromUri(viewModel.getAttachment(it.pos))
             CommunityBudgetAction.UploadFile -> addAttachment()
             CommunityBudgetAction.ExtendConditionsText -> viewModel.updateTextConditionsVisibility()

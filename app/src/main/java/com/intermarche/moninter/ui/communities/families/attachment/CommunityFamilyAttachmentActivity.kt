@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.community.CommunityStatusType
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.communities.CommunityBaseActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -60,6 +61,11 @@ class CommunityFamilyAttachmentActivity : CommunityBaseActivity() {
                 }
             }
         }
+        viewModel.infosUrl.observe(this) {
+            it?.let { safeUrl ->
+                openCustomTab(safeUrl)
+            }
+        }
     }
 
     private val listenerAction: (action: CommunityFamilyAttachmentAction) -> Unit = {
@@ -81,6 +87,7 @@ class CommunityFamilyAttachmentActivity : CommunityBaseActivity() {
                 )
             }
             CommunityFamilyAttachmentAction.DownloadExample -> {
+                viewModel.getFamilyAttachmentUrl()
             }
             CommunityFamilyAttachmentAction.SeeCGU -> {
                 goTo(LoyaltyTosActivity.createIntent(this, true))

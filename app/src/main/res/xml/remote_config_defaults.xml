@@ -3840,7 +3840,9 @@
             "loyalty_visits_needed_for_bonus": 4,
             "cart_substitution_count": 3,
             "redo_order_days_number": 7,
-            "cartFreeDeliveryThresholdDiff": 30
+            "cartFreeDeliveryThresholdDiff": 30,
+            "communities_budget_attachment_url": "https://assets.ctfassets.net/26cqtpvnd0cd/212YicpxtSchEyrpj8Drlo/21f5c86c9b5ac03d5b3ada1572607546/Tutoriel_attestation_CAF_MSA.pdf",
+            "communities_family_attachment_url": "https://assets.ctfassets.net/26cqtpvnd0cd/5FrSqAZ61UPHjLD5ofzRpN/2f0e1e4f5bdab790a3696cbb491f6035/Attestation_hebergement.docx"
             }
         </value>
     </entry>

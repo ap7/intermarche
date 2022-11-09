@@ -59,7 +59,9 @@ fun BilanConsoReportsJson.toDomain(): BilanConsoReports {
 }
 
 fun BilanConsoReportEntryJson.toDomain() = BilanConsoReportEntry(
-    id, value, totalQuantity,
+    id,
+    value,
+    totalQuantity,
     products?.map { productJson -> productJson.toDomain() } ?: arrayListOf()
 )
 
@@ -71,6 +73,7 @@ fun List<BilanConsoReportEntryJson>?.toDomain(): List<BilanConsoReportEntry> {
     }
 }
 
+@Keep
 data class BilanConsoReportProductJson(
     @SerializedName("productId") val productId: String,
     @SerializedName("quantity") val quantity: Int

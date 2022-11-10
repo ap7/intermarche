@@ -1125,6 +1125,7 @@
     </plurals>
     <string name="quantity_picker_title">Quantité</string>
     <string name="quantity_picker_benefit_bundle_discount"><![CDATA[<font color="#fff35f">%s</font><br />DE REMISE]]></string>
+    <string name="quantity_picker_benefit_bundle_discount_new"><![CDATA[<font color="#1D1D1D">%s</font><br />DE REMISE]]></string>
     <string name="scan_loyalty_card_title">Scanner ma carte</string>
 
 

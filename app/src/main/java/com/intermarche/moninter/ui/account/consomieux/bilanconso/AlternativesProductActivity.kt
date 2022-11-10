@@ -13,9 +13,11 @@ import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
+import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
@@ -86,7 +88,6 @@ class AlternativesProductActivity :
         auctionId: String?
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
-        viewModel.updateCellModel(product.idProduit)
     }
 
     private val listenerRetry: () -> Unit = {
@@ -119,7 +120,6 @@ class AlternativesProductActivity :
                         tagManager = tagManager,
                         action = { quantity ->
                             viewModel.updateItemQuantity(cellProductModel.product, quantity)
-                            viewModel.updateCellModel(cellProductModel.product.idProduit)
                         }
                     )
                 }
@@ -129,6 +129,15 @@ class AlternativesProductActivity :
                         product = cellProductModel.product,
                         quantityIncrementCount = cellProductModel.quantity,
                         offerId = null
+                    )
+                }
+                CellProductActions.ALTERNATIVES -> {
+                    goTo(
+                        RecommendationActivity.createIntent(
+                            this@AlternativesProductActivity,
+                            cellProductModel.product,
+                            screenName = null
+                        )
                     )
                 }
                 else -> {

@@ -34,7 +34,7 @@
     <!-- Quantity -->
     <TextView
         android:id="@+id/search_quantity_picker_unit"
-        android:layout_width="40dp"
+        android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:background="@drawable/search_quantity_cell_drawable"
         android:drawablePadding="@dimen/value_8dp"
@@ -44,7 +44,7 @@
         android:textSize="13sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/search_quantity_picker_discount"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         tools:text="2" />
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -34,7 +34,7 @@ import com.intermarche.moninter.utils.android.toCategoryFormat
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 
-open class ProductItemViewModel(
+data class ProductItemViewModel(
     val cellModel: CellProductModel,
     val resources: AndroidResources,
     val listener: FavouriteProductsViewModel.BaseProductsListListener?,

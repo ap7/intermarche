@@ -67,7 +67,12 @@ fun CellProductSlider(
     Card(
         elevation = 4.dp,
         modifier = modifier
-            .width(360.dp),
+            .width(if (CellProductRenderChooser.isProductCellRedesignEnabled) 360.dp else 350.dp)
+            .then(
+                if (CellProductRenderChooser.isProductCellRedesignEnabled) Modifier else Modifier.height(
+                    200.dp
+                )
+            ),
         shape = RoundedCornerShape(8.dp)
     ) {
         CellProduct(state = state, listener = listener, listActionsOverflow = listActionsOverflow)

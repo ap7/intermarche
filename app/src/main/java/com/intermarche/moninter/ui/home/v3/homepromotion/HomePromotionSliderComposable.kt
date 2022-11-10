@@ -8,12 +8,15 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -36,6 +39,7 @@ import com.intermarche.moninter.ui.home.v3.SHOP_CARD_HEIGHT
 import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering
+import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -87,43 +91,18 @@ fun HomePromotionSliderComposable(
                         CompositionLocalProvider(
                             LocalOverscrollConfiguration provides null
                         ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth()
-                                    .horizontalScroll(rememberScrollState())
-                                    .height(IntrinsicSize.Max).padding(horizontal = 8.dp),
-                                horizontalArrangement = Arrangement.spacedBy(4.dp)
-                            ) {
-                                shopsState.selectedHomeShopId?.let { shopId ->
-                                    shopsState.homeShops.firstOrNull { item ->
-                                        item.shopId == shopId
-                                    }?.let { selectedShop ->
-                                        HomeVisualShop(
-                                            shopId = shopId,
-                                            shopTitle = selectedShop.title,
-                                            imageUrl = selectedShop.images.mainImageUrl,
-                                            onVisualShopClick = {
-                                                onHomeShopRedirection(it)
-                                            }
-
-                                        )
-                                    }
-                                }
-                                shopsState.productList.forEach {
-                                    CellProduct(
-                                        cellModel = it,
-                                        shoppingListAllowed = shopsState.isAddToShoListAllowed,
-                                        cartRendering = CellProductCartRendering.SLIDER,
-                                        listener = listenerCellProduct
-                                    )
-                                }
-                                shopsState.selectedHomeShopId?.let { shopId ->
-                                    HomeShopCardSeeMoreProduct(
-                                        shopId = shopId,
-                                        onSeeMoreProductClick = {
-                                            onHomeShopRedirection(it)
-                                        }
-                                    )
-                                }
+                            if (CellProductRenderChooser.isProductCellRedesignEnabled) {
+                                HomePromotionProductListSlider(
+                                    shopsState,
+                                    onHomeShopRedirection,
+                                    listenerCellProduct
+                                )
+                            } else {
+                                HomePromotionProductListSliderLegacy(
+                                    shopsState,
+                                    onHomeShopRedirection,
+                                    listenerCellProduct
+                                )
                             }
                         }
                     } else {
@@ -132,6 +111,115 @@ fun HomePromotionSliderComposable(
                         )
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+fun HomePromotionProductListSlider(
+    shopsState: HomePromotionSliderState,
+    onHomeShopRedirection: (String) -> Unit,
+    listenerCellProduct: (CellProductActions, CellProductModel) -> Unit
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth()
+            .horizontalScroll(rememberScrollState())
+            .height(IntrinsicSize.Max).padding(horizontal = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        shopsState.selectedHomeShopId?.let { shopId ->
+            shopsState.homeShops.firstOrNull { item ->
+                item.shopId == shopId
+            }?.let { selectedShop ->
+                HomeVisualShop(
+                    shopId = shopId,
+                    shopTitle = selectedShop.title,
+                    imageUrl = selectedShop.images.mainImageUrl,
+                    onVisualShopClick = {
+                        onHomeShopRedirection(it)
+                    }
+
+                )
+            }
+        }
+        shopsState.productList.forEach {
+            CellProduct(
+                cellModel = it,
+                shoppingListAllowed = shopsState.isAddToShoListAllowed,
+                cartRendering = CellProductCartRendering.SLIDER,
+                listener = listenerCellProduct
+            )
+        }
+        shopsState.selectedHomeShopId?.let { shopId ->
+            HomeShopCardSeeMoreProduct(
+                shopId = shopId,
+                onSeeMoreProductClick = {
+                    onHomeShopRedirection(it)
+                }
+            )
+        }
+    }
+}
+
+@Composable
+fun HomePromotionProductListSliderLegacy(
+    shopsState: HomePromotionSliderState,
+    onHomeShopRedirection: (String) -> Unit,
+    listenerCellProduct: (CellProductActions, CellProductModel) -> Unit
+) {
+    LazyRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        contentPadding = PaddingValues(horizontal = 16.dp)
+    ) {
+        /***
+         * Card visual shop to see more product
+         */
+        shopsState.selectedHomeShopId?.let { shopId ->
+            shopsState.homeShops.firstOrNull { item ->
+                item.shopId == shopId
+            }?.let { selectedShop ->
+                item {
+                    HomeVisualShop(
+                        shopId = shopId,
+                        shopTitle = selectedShop.title,
+                        imageUrl = selectedShop.images.mainImageUrl,
+                        onVisualShopClick = {
+                            onHomeShopRedirection(it)
+                        }
+
+                    )
+                }
+            }
+        }
+
+        /***
+         * Slider that contain 5 products
+         */
+
+        items(shopsState.productList, key = {
+            it.product.itemId ?: it.product.idProduit
+        }) { productCell ->
+            CellProduct(
+                cellModel = productCell,
+                shoppingListAllowed = shopsState.isAddToShoListAllowed,
+                cartRendering = CellProductCartRendering.SLIDER,
+                listener = listenerCellProduct
+            )
+        }
+
+        /***
+         * Card to see more product
+         */
+        item {
+            shopsState.selectedHomeShopId?.let { shopId ->
+                HomeShopCardSeeMoreProduct(
+                    shopId = shopId,
+                    onSeeMoreProductClick = {
+                        onHomeShopRedirection(it)
+                    }
+                )
             }
         }
     }

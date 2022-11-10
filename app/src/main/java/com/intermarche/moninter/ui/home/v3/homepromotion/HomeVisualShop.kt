@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLSB
+import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 
 @Composable
 fun HomeVisualShop(
@@ -36,7 +37,14 @@ fun HomeVisualShop(
         shape = RoundedCornerShape(SHOP_CARD_ROUNDED_CORNER_SHAPE),
         modifier = Modifier
             .width(SHOP_CARD_WIDTH)
-            .defaultMinSize(minHeight = SHOP_CARD_HEIGHT)
+            .then(
+                if (!CellProductRenderChooser.isProductCellRedesignEnabled) Modifier.height(
+                    SHOP_CARD_HEIGHT
+                ) else Modifier.defaultMinSize(
+                    minHeight = SHOP_CARD_HEIGHT
+                )
+            )
+
     ) {
         Column(
             modifier = Modifier

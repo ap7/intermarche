@@ -4,8 +4,6 @@ import android.graphics.Rect
 import android.view.View
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,7 +11,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
@@ -104,13 +101,7 @@ fun bindSlider(
 ) {
     (view as? ComposeView)?.setContent {
         MonInterTheme {
-            if (productItemViewModels.size == 1) {
-                Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                    ProductItemViewCompose(productItemViewModel = productItemViewModels.first())
-                }
-            } else {
-                QuadriptiqueProductPager(productItemViewModels)
-            }
+            QuadriptiqueProductPager(productItemViewModels)
         }
     }
 }
@@ -118,19 +109,16 @@ fun bindSlider(
 @OptIn(ExperimentalSnapperApi::class)
 @Composable
 fun QuadriptiqueProductPager(productItemViewModels: List<ProductItemViewModel>) {
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.Center
+    Row(
+        modifier = Modifier.fillMaxWidth()
+            .horizontalScroll(rememberScrollState()).height(IntrinsicSize.Max)
+            .padding(horizontal = 8.dp, vertical = 16.dp),
+        horizontalArrangement = if (productItemViewModels.size > 1) {
+            Arrangement.spacedBy(4.dp)
+        } else Arrangement.Center
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth()
-                .horizontalScroll(rememberScrollState())
-                .height(IntrinsicSize.Max).padding(horizontal = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            productItemViewModels.forEach {
-                ProductItemViewCompose(it)
-            }
+        productItemViewModels.forEach {
+            ProductItemViewCompose(it)
         }
     }
 }

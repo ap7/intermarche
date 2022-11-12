@@ -347,7 +347,7 @@ open class ProductDetailsViewModel(
 
     val highlightBenefit: MutableStateFlow<HighlightBenefit?> =
         MutableStateFlow(product.benefit?.mapHighlightBenefit(resources))
-    val promoAtheMomentVisibility = CellProductRenderChooser.isProductCellRedesignEnabled
+    val isProductCellRedesignEnabled = CellProductRenderChooser.isProductCellRedesignEnabled
     val benefitUi: ObservableArrayList<UiBenefit> = ObservableArrayList()
     val benefitConditions: ObservableArrayList<ProductBenefitDescriptionViewModel> =
         ObservableArrayList()
@@ -414,7 +414,7 @@ open class ProductDetailsViewModel(
         bindBenefits(product.benefitList)
         price.set(product.decoratePrice(resources, countryLocale))
         updateMarketPlaceDelivery(product.marketPlace?.delivery)
-        if (!CellProductRenderChooser.isProductCellRedesignEnabled) {
+        if (!isProductCellRedesignEnabled) {
             countDownTimerFlashSale = benefits.firstOrNull { it.flashSale != null }
                 .getCountDownTimerFlashSale(
                     flashSaleViewModel,
@@ -993,7 +993,7 @@ open class ProductDetailsViewModel(
         )
 
         if (countDownTimerFlashSale == null &&
-            !CellProductRenderChooser.isProductCellRedesignEnabled
+            !isProductCellRedesignEnabled
         ) {
             countDownTimerFlashSale =
                 productDetails.product.benefits.firstOrNull { it.flashSale != null }

@@ -28,7 +28,7 @@
         <androidx.compose.ui.platform.ComposeView
             android:id="@+id/promo_at_the_moment"
             bindCellPromoAtTheMoment="@{model}"
-            visible="@{model.promoAtheMomentVisibility}"
+            visible="@{model.productCellRedesignEnabled}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_8dp"

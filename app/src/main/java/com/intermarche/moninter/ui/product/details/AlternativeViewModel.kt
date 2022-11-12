@@ -46,6 +46,7 @@ class AlternativeViewModel(
 
     val items: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
     private var incentiveBlockPosition by Delegates.notNull<Int>()
+    private val isProductCellRedesignEnabled = CellProductRenderChooser.isProductCellRedesignEnabled
 
     @LayoutRes
     private val productCellLayout: Int =
@@ -65,7 +66,7 @@ class AlternativeViewModel(
                     parent: RecyclerView,
                     state: RecyclerView.State
                 ) {
-                    if (!CellProductRenderChooser.isProductCellRedesignEnabled) {
+                    if (!isProductCellRedesignEnabled) {
                         with(outRect) {
                             val space =
                                 parent.context.resources.getDimensionPixelSize(
@@ -126,20 +127,7 @@ class AlternativeViewModel(
     private fun buildItems() {
         val newItems: MutableList<AutobindedViewModel> = mutableListOf()
         newItems.addAll(
-            alternativeProductsList.map {
-                ProductItemViewModel(
-                    cellModel = it.toCellModel(
-                        shoppingCart[it.getIdProduct()],
-                        countryLocale,
-                        resources
-                    ),
-                    resources = resources,
-                    listener = productListener,
-                    isUserConnected = isUserConnected,
-                    isInSlider = true,
-                    layout = productCellLayout
-                )
-            }
+            generateProductItemViewModels()
         )
         if (showIncentiveBlock) {
             newItems.add(
@@ -150,6 +138,31 @@ class AlternativeViewModel(
         if (items.isNotEmpty()) items.clear()
         items.addAll(newItems)
         if (!visible.get() && items.isNotEmpty()) visible.set(true)
+    }
+
+    private fun generateProductItemViewModels() = alternativeProductsList.map {
+        if (isProductCellRedesignEnabled) {
+            ProductItemViewModel(
+                cellModel = it.toCellModel(
+                    shoppingCart[it.getIdProduct()],
+                    countryLocale,
+                    resources
+                ),
+                resources = resources,
+                listener = productListener,
+                isUserConnected = isUserConnected,
+                isInSlider = true,
+                layout = productCellLayout
+            )
+        } else {
+            ProductItemViewModel(
+                it.toCellModel(shoppingCart[it.getIdProduct()], countryLocale, resources),
+                resources = resources,
+                listener = productListener,
+                isUserConnected = isUserConnected,
+                layout = R.layout.alternative_product_item_old
+            )
+        }
     }
 
     fun dispose() {

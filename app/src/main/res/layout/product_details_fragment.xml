@@ -324,7 +324,7 @@
 
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/product_alternatives_container"
-                            visible="@{model.productAlternativesContentVisibility}"
+                            visible="@{model.productAlternativesContentVisibility &amp;&amp; model.isProductCellRedesignEnabled}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:background="@color/bluegrey">
@@ -343,6 +343,22 @@
                                 app:layout_constrainedHeight="true"
                                 bind:modelRecommended="@{model.productAlternatives}" />
                         </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <FrameLayout
+                            android:id="@+id/product_alternatives_container_old"
+                            visible="@{model.productAlternativesContentVisibility &amp;&amp; !model.isProductCellRedesignEnabled}"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <include
+                                android:id="@+id/recommended_old"
+                                layout="@layout/alternative_layout"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_horizontal"
+                                android:layout_marginTop="@dimen/value_8dp"
+                                bind:modelRecommended="@{model.productAlternatives}" />
+                        </FrameLayout>
 
                         <include
                             layout="@layout/product_qualifaction_details_container_layout"

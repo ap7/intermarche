@@ -35,6 +35,23 @@
             android:transitionGroup="false">
 
             <ImageView
+                android:id="@+id/add_product_to_list_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                visible="@{model.isAddToShoppingListVisible}"
+                android:clickable="true"
+                android:contentDescription="@string/product_details_add_to_list_image_content_description"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground"
+                android:onClick="@{() -> model.onAddToShoppingListCLick()}"
+                android:paddingTop="@dimen/value_8dp"
+                android:paddingStart="@dimen/value_16dp"
+                android:paddingBottom="@dimen/value_16dp"
+                android:src="@drawable/ic_add_to_list"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
                 android:id="@+id/search_result_cell_image"
                 gray="@{!model.isAvailable}"
                 imageUrl="@{model.imageUrl}"

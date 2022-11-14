@@ -88,7 +88,10 @@ data class ProductJson(
             "maxDeclenchement",
             alternate = ["triggerMaximum"]
         ) val maxAllowedCount: Int?,
-        @SerializedName("venteFlash") val flashSaleJson: FlashSaleJson? = null,
+        @SerializedName(
+            "venteFlash",
+            alternate = ["flashSale"]
+        ) val flashSaleJson: FlashSaleJson? = null,
         @SerializedName("dateDebut", alternate = ["startDate"]) val startDate: String? = null,
         @SerializedName("notOutOfDate") val notOutOfDate: Boolean? = null
     ) : Parcelable

@@ -13,9 +13,9 @@ import org.threeten.bp.ZonedDateTime
 @Parcelize
 @Keep
 data class FlashSaleJson(
-    @SerializedName("heureDebut")
+    @SerializedName("heureDebut", alternate = ["startTime"])
     val heureDebut: String?,
-    @SerializedName("heureFin")
+    @SerializedName("heureFin", alternate = ["endTime"])
     val heureFin: String?,
     @SerializedName("type")
     val type: TYPE_FLASH_SALE?

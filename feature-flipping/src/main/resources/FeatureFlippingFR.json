@@ -364,7 +364,7 @@
       "id": "communaute_petits_budgets",
       "name": "Commu Petit Budget",
       "description": "",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
       "id": "tech_message_drive_demat",

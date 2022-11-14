@@ -246,10 +246,13 @@ data class ProductItemViewModel(
 }
 
 @BindingAdapter("bindCell")
-fun bindCell(view: View, productItemViewModel: ProductItemViewModel) {
-    (view as? ComposeView)?.setContent {
-        MonInterTheme {
-            ProductItemViewCompose(productItemViewModel)
+fun bindCell(view: View, productItemViewModel: ProductItemViewModel?) {
+    val composeView = view as? ComposeView
+    if (composeView != null && productItemViewModel != null) {
+        composeView.setContent {
+            MonInterTheme {
+                ProductItemViewCompose(productItemViewModel)
+            }
         }
     }
 }

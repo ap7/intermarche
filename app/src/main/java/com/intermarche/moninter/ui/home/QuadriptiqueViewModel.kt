@@ -110,8 +110,10 @@ fun bindSlider(
 @Composable
 fun QuadriptiqueProductPager(productItemViewModels: List<ProductItemViewModel>) {
     Row(
-        modifier = Modifier.fillMaxWidth()
-            .horizontalScroll(rememberScrollState()).height(IntrinsicSize.Max)
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState())
+            .height(IntrinsicSize.Max)
             .padding(horizontal = 8.dp, vertical = 16.dp),
         horizontalArrangement = if (productItemViewModels.size > 1) {
             Arrangement.spacedBy(4.dp)

@@ -10,11 +10,12 @@
 
     <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:padding="@dimen/value_8dp"
         android:layout_width="@dimen/alternative_product_width"
         android:layout_height="@dimen/alternative_product_height"
         android:foreground="?selectableItemBackground"
         app:cardCornerRadius="4dp"
-        app:cardElevation="@dimen/value_0dp"
+        app:cardElevation="@dimen/value_4dp"
         app:cardPreventCornerOverlap="true"
         app:strokeColor="@color/grey200"
         app:strokeWidth="@dimen/value_1dp">

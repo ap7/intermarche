@@ -5,7 +5,6 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-
         <variable
             name="model"
             type="com.intermarche.moninter.ui.product.details.ProductDetailsViewModel" />
@@ -323,7 +322,7 @@
                             android:paddingBottom="@dimen/value_8dp"
                             android:text="@string/product_alternatives_details_header" />
 
-                        <FrameLayout
+                        <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/product_alternatives_container"
                             visible="@{model.productAlternativesContentVisibility}"
                             android:layout_width="match_parent"
@@ -334,10 +333,16 @@
                                 android:id="@+id/recommended"
                                 layout="@layout/alternative_layout"
                                 android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_gravity="center_horizontal"
+                                android:layout_height="match_parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintHeight_max="@dimen/value_376dp"
+                                app:layout_constraintWidth_min="@dimen/value_256dp"
+                                app:layout_constrainedWidth="true"
+                                app:layout_constrainedHeight="true"
                                 bind:modelRecommended="@{model.productAlternatives}" />
-                        </FrameLayout>
+                        </androidx.constraintlayout.widget.ConstraintLayout>
 
                         <include
                             layout="@layout/product_qualifaction_details_container_layout"

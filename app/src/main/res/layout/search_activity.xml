@@ -114,7 +114,7 @@
                 android:id="@+id/search_recyclerview"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:clipChildren="false"
+                android:nestedScrollingEnabled="false"
                 android:clipToPadding="false"
                 android:paddingBottom="@dimen/extra_padding_product_list"
                 compat:layout_behavior="@string/appbar_scrolling_view_behavior" />
@@ -146,8 +146,10 @@
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/search_completion_layout"
                 autobind="@{autocomplete.suggestions}"
+                android:clipToPadding="false"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:nestedScrollingEnabled="false"
                 android:background="@color/grey400" />
 
             <LinearLayout

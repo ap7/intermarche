@@ -65,9 +65,9 @@ fun CellProduct(
     )
     if (cartRendering == CellProductCartRendering.SLIDER) {
         CellProductSlider(
-            state,
-            { action, _ -> listener(action, cellModel) },
-            overflowActions
+            state = state,
+            listener = { action, _ -> listener(action, cellModel) },
+            listActionsOverflow = overflowActions
         )
     } else {
         CellProduct(

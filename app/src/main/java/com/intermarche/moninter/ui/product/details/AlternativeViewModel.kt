@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.product.details
 import android.content.Context
 import android.graphics.Rect
 import android.view.View
+import androidx.annotation.LayoutRes
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
@@ -17,6 +18,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
+import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -45,6 +47,12 @@ class AlternativeViewModel(
     val items: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
     private var incentiveBlockPosition by Delegates.notNull<Int>()
 
+    @LayoutRes
+    private val productCellLayout: Int =
+        if (CellProductRenderChooser.isProductCellRedesignEnabled) {
+            R.layout.compose_view_alternative_cell_product_binded
+        } else R.layout.product_list_item_old
+
     fun getAvailableLayoutManager(context: Context) =
         LinearLayoutManager(context, RecyclerView.HORIZONTAL, false)
 
@@ -57,17 +65,19 @@ class AlternativeViewModel(
                     parent: RecyclerView,
                     state: RecyclerView.State
                 ) {
-                    with(outRect) {
-                        val space =
-                            parent.context.resources.getDimensionPixelSize(
-                                R.dimen.labels_innit_margin
-                            )
-                        val position = parent.getChildAdapterPosition(view)
-                        val lastPosition = (parent.adapter?.itemCount ?: 0) - 1
-                        left = if (position == 0) space else space / 2
-                        right = if (position == lastPosition) space else space / 2
-                        top = 0
-                        bottom = 0
+                    if (!CellProductRenderChooser.isProductCellRedesignEnabled) {
+                        with(outRect) {
+                            val space =
+                                parent.context.resources.getDimensionPixelSize(
+                                    R.dimen.labels_innit_margin
+                                )
+                            val position = parent.getChildAdapterPosition(view)
+                            val lastPosition = (parent.adapter?.itemCount ?: 0) - 1
+                            left = if (position == 0) space else space / 2
+                            right = if (position == lastPosition) space else space / 2
+                            top = 0
+                            bottom = 0
+                        }
                     }
                 }
             }
@@ -126,7 +136,8 @@ class AlternativeViewModel(
                     resources = resources,
                     listener = productListener,
                     isUserConnected = isUserConnected,
-                    isInSlider = true
+                    isInSlider = true,
+                    layout = productCellLayout
                 )
             }
         )

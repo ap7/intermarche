@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:bind="http://schemas.android.com/apk/res-auto"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
@@ -16,35 +15,32 @@
     </data>
 
     <LinearLayout
-        android:layout_width="match_parent"
         android:id="@+id/scan_result_root"
-        android:orientation="vertical"
-        android:layout_height="match_parent">
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
 
         <include
-            layout="@layout/compose_view_cell_product_binded"
             android:id="@+id/quick_view"
+            layout="@layout/compose_view_cell_product_binded"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            bind:layout_constraintTop_toTopOf="parent"
             bind:alpha="@{(1.0f-model.alphaProductDetails)}"
             bind:dragVisible="@{true}"
-            bind:layout_constraintStart_toStartOf="parent"
-            bind:layout_constraintEnd_toEndOf="parent"
-            app:model="@{model.productQuickView}" />
+            bind:model="@{model.productQuickView}" />
 
         <LinearLayout
+            android:id="@+id/product_details"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:id="@+id/product_details"
             android:orientation="vertical">
 
             <com.google.android.material.appbar.AppBarLayout
                 android:id="@+id/app_bar_layout"
                 android:layout_width="match_parent"
-                android:visibility="gone"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:visibility="gone">
 
                 <androidx.appcompat.widget.Toolbar
                     android:id="@+id/toolbar_scan"
@@ -60,20 +56,20 @@
                         android:orientation="horizontal">
 
                         <TextView
+                            style="@style/AppTheme.TextAppearance.Title.H3"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:layout_weight="1.0"
                             android:gravity="center_vertical"
-                            tools:text="Test Produit"
                             android:text="@{model.brand}"
-                            style="@style/AppTheme.TextAppearance.Title.H3"
-                            android:layout_weight="1.0" />
+                            tools:text="Test Produit" />
                         <!-- Search View -->
                         <include
                             layout="@layout/toolbar_search"
                             android:background="?attr/actionBarItemBackground"
                             android:contentDescription="@string/search"
-                            bind:model="@{shoppingCartToolbarViewModel}"
-                            android:src="@drawable/ic_search" />
+                            android:src="@drawable/ic_search"
+                            bind:model="@{shoppingCartToolbarViewModel}" />
                         <!-- Shopping Cart -->
                         <include
                             layout="@layout/toolbar_shopping_cart_summary"
@@ -85,10 +81,10 @@
 
             <FrameLayout
                 android:id="@+id/product_details_fragment"
-                android:alpha="@{model.alphaProductDetails}"
-                android:layout_width="match_parent"
                 visible="false"
-                android:layout_height="match_parent" />
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:alpha="@{model.alphaProductDetails}" />
         </LinearLayout>
 
 

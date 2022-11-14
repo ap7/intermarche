@@ -164,7 +164,7 @@ open class ProductDetailsFragment : BaseFragment() {
             container,
             false
         )
-
+        binding.lifecycleOwner = viewLifecycleOwner
         binding.model = viewModel
         if (this is ScanProductDetailsFragment) {
             viewModel.initViewModel()
@@ -173,7 +173,7 @@ open class ProductDetailsFragment : BaseFragment() {
             viewLifecycleOwner,
             Observer {
                 binding.scrollView.smoothScrollTo(0, 0)
-                activity?.let { context ->
+                activity?.let { _ ->
                     it?.let {
                         tagManager.tagEvent(
                             appellant = getString(R.string.interaction_seller_other_offre_product),

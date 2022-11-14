@@ -1,10 +1,15 @@
 package com.intermarche.moninter.ui.product.productcell
 
 import android.graphics.Color
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.Divider
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.intermarche.moninter.domain.AddToCartRules
 import com.intermarche.moninter.domain.product.Product
@@ -307,12 +312,18 @@ fun ListCellProducts(
 ) {
     LazyColumn {
         items(listProducts) { product ->
-            CellProduct(
-                cellModel = product,
-                shoppingListAllowed = isUserConnected,
-                listener = listener
-            )
-            Divider(color = ItmColors.grey50)
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .fillMaxHeight()
+            ) {
+                CellProduct(
+                    cellModel = product,
+                    shoppingListAllowed = isUserConnected,
+                    listener = listener
+                )
+                Divider(color = ItmColors.grey50)
+            }
         }
     }
 }
@@ -343,10 +354,12 @@ private fun PreviewRenderings() {
     MonInterTheme {
         LazyColumn {
             items(CellProductCartRendering.values()) {
-                CellProduct(
-                    state = buildCellProductModel(it),
-                    listener = { _, _ -> }
-                )
+                Box(modifier = Modifier.fillMaxSize()) {
+                    CellProduct(
+                        state = buildCellProductModel(it),
+                        listener = { _, _ -> }
+                    )
+                }
             }
         }
     }

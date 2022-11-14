@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -64,18 +65,29 @@ fun CellProductSlider(
     listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf(),
     modifier: Modifier = Modifier
 ) {
+
     Card(
         elevation = 4.dp,
         modifier = modifier
             .width(if (CellProductRenderChooser.isProductCellRedesignEnabled) 360.dp else 350.dp)
             .then(
-                if (CellProductRenderChooser.isProductCellRedesignEnabled) Modifier else Modifier.height(
-                    200.dp
-                )
+                if (CellProductRenderChooser.isProductCellRedesignEnabled) {
+                    Modifier.fillMaxHeight()
+                } else {
+                    Modifier.height(200.dp)
+                }
             ),
-        shape = RoundedCornerShape(8.dp)
+        shape = RoundedCornerShape(8.dp),
+        backgroundColor = ItmColors.blueGrey
     ) {
-        CellProduct(state = state, listener = listener, listActionsOverflow = listActionsOverflow)
+        CellProduct(
+            modifier = Modifier
+                .fillMaxWidth()
+                .fillMaxHeight(),
+            state = state,
+            listener = listener,
+            listActionsOverflow = listActionsOverflow
+        )
     }
 }
 
@@ -83,7 +95,9 @@ fun CellProductSlider(
 @Composable
 @Suppress("ComplexMethod")
 internal fun CellProduct(
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
+        .fillMaxWidth()
+        .wrapContentHeight(),
     state: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
     listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf()
@@ -96,136 +110,145 @@ internal fun CellProduct(
         }
         Column(
             modifier = modifier
-                .fillMaxSize()
+                .background(ItmColors.white)
                 .clickable { listener.invoke(PRODUCT, state) }
                 .padding(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.SpaceBetween
         ) {
-            FlashSaleBloc(state.highlightBenefit, state.benefit)
-            if (state.scoreInnit != null ||
-                state.pictos.isNotEmpty() ||
-                state.shoppingListAllowed
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .wrapContentHeight()
+                    .padding(bottom = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
+                FlashSaleBloc(state.highlightBenefit, state.benefit)
+                if (state.scoreInnit != null ||
+                    state.pictos.isNotEmpty() ||
+                    state.shoppingListAllowed
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .wrapContentHeight(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            state.scoreInnit?.let {
+                                ProductInnitScoreBadge(scoreInnit = state.scoreInnit)
+                            }
+                            PictosProductCompose(state.pictos)
+                        }
+                        if (state.shoppingListAllowed) {
+                            Image(
+                                painter = painterResource(id = R.drawable.ic_add_to_list),
+                                contentScale = ContentScale.Inside,
+                                contentDescription = stringResource(
+                                    R.string.product_details_add_to_list_image_content_description
+                                ),
+                                modifier = Modifier
+                                    .size(32.dp)
+                                    .clickable {
+                                        listener.invoke(CellProductActions.SHOPPING_LIST, state)
+                                    }
+                            )
+                        }
+                    }
+                }
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .wrapContentHeight(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        state.scoreInnit?.let {
-                            ProductInnitScoreBadge(scoreInnit = state.scoreInnit)
-                        }
-                        PictosProductCompose(state.pictos)
-                    }
-                    if (state.shoppingListAllowed) {
-                        Image(
-                            painter = painterResource(id = R.drawable.ic_add_to_list),
-                            contentScale = ContentScale.Inside,
-                            contentDescription = stringResource(
-                                R.string.product_details_add_to_list_image_content_description
-                            ),
-                            modifier = modifier
-                                .size(32.dp)
-                                .clickable {
-                                    listener.invoke(CellProductActions.SHOPPING_LIST, state)
-                                }
-                        )
-                    }
-                }
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth().run {
-                    if (state.renderingMode == CellProductCartRendering.SLIDER) {
-                        this.weight(1.0F)
-                    } else {
-                        this
-                    }
-                },
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                with(state) {
-                    ProductImage(state.imageUrl, state.volumeLabel)
-                    Column(Modifier.fillMaxSize()) {
-                        state.brand?.let {
+                    with(state) {
+                        ProductImage(state.imageUrl, state.volumeLabel)
+                        Column(
+                            Modifier
+                                .fillMaxWidth()
+                                .wrapContentHeight()
+                        ) {
+                            state.brand?.let {
+                                Text(
+                                    text = state.brand,
+                                    style = marque
+                                )
+                            }
                             Text(
-                                text = state.brand,
-                                style = marque
-                            )
-                        }
-                        Text(
-                            state.label,
-                            style = description
-                        )
-
-                        category?.let {
-                            Text(
-                                text = stringResource(R.string.product_cell_category, it),
-                                modifier = Modifier.fillMaxWidth(),
+                                state.label,
                                 style = description
                             )
-                        }
-                        state.conditioning?.let {
-                            Text(
-                                it,
-                                style = conditionnement
-                            )
-                        }
-                        Spacer(Modifier.height(16.dp))
-                        state.productOrigin.takeIf { it.isNotBlank() }?.let {
-                            Text(
-                                text = it,
-                                style = paysOrigine24
-                            )
-                        }
-                        if (!isAvailable) {
-                            UnavailableProductText()
-                        } else {
-                            collector?.let {
-                                PictoCollector(it)
+
+                            category?.let {
+                                Text(
+                                    text = stringResource(R.string.product_cell_category, it),
+                                    modifier = Modifier.fillMaxWidth(),
+                                    style = description
+                                )
                             }
-                        }
+                            state.conditioning?.let {
+                                Text(
+                                    it,
+                                    style = conditionnement
+                                )
+                            }
+                            Spacer(Modifier.height(16.dp))
+                            state.productOrigin.takeIf { it.isNotBlank() }?.let {
+                                Text(
+                                    text = it,
+                                    style = paysOrigine24
+                                )
+                            }
+                            if (!isAvailable) {
+                                UnavailableProductText()
+                            } else {
+                                collector?.let {
+                                    PictoCollector(it)
+                                }
+                            }
 
-                        marketPlaceSeller?.let {
-                            MarketPlaceSeller(it)
-                        }
+                            marketPlaceSeller?.let {
+                                MarketPlaceSeller(it)
+                            }
 
-                        marketPlaceDelivery?.let {
-                            MarketPlaceDelivery(text = it)
-                        }
-
-                        Spacer(
-                            modifier = Modifier
-                                .padding(8.dp)
-                                .weight(1f)
-                        )
-                        Spacer(Modifier.height(8.dp))
-
-                        if (state.customOffer) {
-                            Text(
-                                text = stringResource(R.string.advantages_custom_offer_subtext),
-                                color = grey900,
-                                fontFamily = opensansFont,
-                                fontWeight = FontWeight.Normal,
-                                fontSize = 10.sp
-                            )
+                            marketPlaceDelivery?.let {
+                                MarketPlaceDelivery(text = it)
+                            }
                         }
                     }
                 }
             }
-            if (state.renderingMode == CellProductCartRendering.ALTERNATIVES_HISTORY) {
-                AlternativeHistoryBlocCompose(model = state, listener = listener)
-            } else {
-                BenefitPrice(state = state, listener = listener)
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .wrapContentHeight(),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                if (state.renderingMode == CellProductCartRendering.ALTERNATIVES_HISTORY) {
+                    AlternativeHistoryBlocCompose(model = state, listener = listener)
+                } else {
+                    BenefitPrice(state = state, listener = listener)
+                    SimilarBlocCompose(
+                        modifier = Modifier.fillMaxWidth(),
+                        model = state,
+                        listener = listener
+                    )
+                }
+                if (state.customOffer) {
+                    Text(
+                        modifier = Modifier.padding(start = NEW_IMAGE_SIZE),
+                        text = stringResource(R.string.advantages_custom_offer_subtext),
+                        color = grey900,
+                        fontFamily = opensansFont,
+                        fontWeight = FontWeight.Normal,
+                        fontSize = 10.sp
+                    )
+                }
             }
-            SimilarBlocCompose(
-                modifier = modifier.fillMaxWidth(),
-                model = state,
-                listener = listener
-            )
         }
     } else {
         CartCellProduct(

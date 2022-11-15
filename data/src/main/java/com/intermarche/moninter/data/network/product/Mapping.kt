@@ -30,6 +30,7 @@ import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.utils.buildGson
 import com.intermarche.moninter.utils.capitalize
 import com.intermarche.moninter.utils.nullIfEmpty
+import com.intermarche.moninter.utils.nullIfZero
 import com.intermarche.moninter.utils.toZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
@@ -147,11 +148,6 @@ fun List<ProductJson>.toProducts(
         .map { it.toProduct(scoreLevels) }
         .filterNot { it.filterOut }
         .toList()
-}
-
-fun Double?.nullIfZero(): Double? = when (this) {
-    null, 0.0 -> null
-    else -> this
 }
 
 fun toCollector(

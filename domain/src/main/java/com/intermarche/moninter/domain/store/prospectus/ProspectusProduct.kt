@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.product.Product.ProductType
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductInformations
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.utils.nullIfZero
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
@@ -63,7 +64,11 @@ fun ProspectusProduct.toProduct(): Product {
         label = label,
         familyId = null,
         collector = null,
-        initialPrice = price ?: 0.0,
+        initialPrice = if (advantage?.isDiscount == true) {
+            this.oldPrice.nullIfZero() ?: price
+        } else {
+            price
+        } ?: 0.0,
         brand = brand,
         itemId = itemId,
         stock = stock ?: 0,

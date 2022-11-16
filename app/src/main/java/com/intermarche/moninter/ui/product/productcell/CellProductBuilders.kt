@@ -41,7 +41,9 @@ fun CellProduct(
     cartRendering: CellProductCartRendering = CellProductCartRendering.SHELF,
     customOffer: Boolean = false,
     quantityLabel: String? = null,
-    quantity: Int? = null
+    quantity: Int? = null,
+    isAddToCartEnabled: Boolean = true,
+    showProspectusMention: Boolean = false
 ) {
     val overflowActions = arrayListOf<Pair<String, () -> Unit>>()
     if (!cellModel.product.isMarketPlace && shoppingListAllowed) {
@@ -61,7 +63,9 @@ fun CellProduct(
         strikeThroughPrice = cellModel.priceOrigin?.toString(),
         price = cellModel.price.toString(),
         customOffer = customOffer,
-        highlightBenefit = cellModel.highlightBenefit
+        highlightBenefit = cellModel.highlightBenefit,
+        isAddToCartEnabled = isAddToCartEnabled,
+        showProspectusMention = showProspectusMention
     )
     if (cartRendering == CellProductCartRendering.SLIDER) {
         CellProductSlider(
@@ -136,7 +140,9 @@ fun Product.toCellProductUiState(
     shoppingListAllowed: Boolean = false,
     customOffer: Boolean = false,
     hasComment: Boolean = false,
-    highlightBenefit: HighlightBenefit? = null
+    highlightBenefit: HighlightBenefit? = null,
+    isAddToCartEnabled: Boolean = true,
+    showProspectusMention: Boolean = false
 ): CellProductUiState {
     val pictos = pictosToQuickView()
     return CellProductUiState(
@@ -161,11 +167,11 @@ fun Product.toCellProductUiState(
         hasAlternatives = hasAlternatives ?: false,
         quantityLabel = quantityLabel,
         quantity = quantity,
-        price = if (isAvailable) ProductPriceModel(
-            hasBenefit = hasBenefit,
+        price = if (isAvailable || showProspectusMention) ProductPriceModel(
+            hasBenefit = hasBenefit && isAddToCartEnabled,
             price = price,
-            strikeThroughPrice = strikeThroughPrice,
-            pricePerUnit = toPricePerUnitLabel(countryLocale)
+            strikeThroughPrice = strikeThroughPrice?.takeUnless { showProspectusMention },
+            pricePerUnit = toPricePerUnitLabel(countryLocale)?.takeUnless { showProspectusMention }
         ) else null,
         customOffer = customOffer,
         marketPlaceSeller = marketPlace?.seller?.name,
@@ -173,7 +179,9 @@ fun Product.toCellProductUiState(
         collector = collector,
         unitsPerWeight = getUnitsPerWeight(getQuantity(quantity)),
         hasComment = hasComment,
-        highlightBenefit = highlightBenefit
+        highlightBenefit = highlightBenefit,
+        isAddToCartEnabled = isAddToCartEnabled,
+        showProspectusMention = showProspectusMention
     )
 }
 
@@ -210,6 +218,8 @@ fun ProductItemViewCompose(
                 COMMENT -> {
                 }
             }
-        }
+        },
+        isAddToCartEnabled = productItemViewModel.addToCartVisibility,
+        showProspectusMention = productItemViewModel.mentionProspectusVisibility
     )
 }

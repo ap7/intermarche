@@ -132,13 +132,12 @@ open class ProductQuickViewViewModel(
     val alphaProductDetails: ObservableFloat = ObservableFloat(0F)
     private val mentionProspectusVisibility =
         (productDetails.product.addToCartRules?.addToCart == false)
-    private val addToCartVisibility: ObservableBoolean = ObservableBoolean(
+    private val addToCartVisibility: Boolean =
         if (productDetails.product.idProduit.isBlank()) {
             false
         } else {
             productDetails.product.addToCartRules?.addToCart ?: true
         }
-    )
 
     val productQuickView: ObservableField<ProductItemViewModel> = ObservableField()
     val shouldAskFeedbackLiveData = MutableLiveData(false)

@@ -142,7 +142,7 @@ internal fun CellProduct(
                             }
                             PictosProductCompose(state.pictos)
                         }
-                        if (state.shoppingListAllowed) {
+                        if (state.shoppingListAllowed && state.idProduit.isNotBlank()) {
                             Image(
                                 painter = painterResource(id = R.drawable.ic_add_to_list),
                                 contentScale = ContentScale.Inside,
@@ -202,7 +202,7 @@ internal fun CellProduct(
                                     style = paysOrigine24
                                 )
                             }
-                            if (!isAvailable) {
+                            if (!isAvailable && isAddToCartEnabled) {
                                 UnavailableProductText()
                             } else {
                                 collector?.let {
@@ -232,11 +232,13 @@ internal fun CellProduct(
                     AlternativeHistoryBlocCompose(model = state, listener = listener)
                 } else {
                     BenefitPrice(state = state, listener = listener)
-                    SimilarBlocCompose(
-                        modifier = Modifier.fillMaxWidth(),
-                        model = state,
-                        listener = listener
-                    )
+                    if (state.isAddToCartEnabled) {
+                        SimilarBlocCompose(
+                            modifier = Modifier.fillMaxWidth(),
+                            model = state,
+                            listener = listener
+                        )
+                    }
                 }
                 if (state.customOffer) {
                     Text(
@@ -247,6 +249,9 @@ internal fun CellProduct(
                         fontWeight = FontWeight.Normal,
                         fontSize = 10.sp
                     )
+                }
+                if (state.showProspectusMention) {
+                    ProspectusMentionCompose()
                 }
             }
         }

@@ -69,6 +69,7 @@ private fun ShelfQuantity(
 ) {
     model.apply {
         when {
+            !isAddToCartEnabled -> Unit
             isAvailable && quantity > 0 ->
                 QuantityPicker(model = model, listener = listener, modifier = modifier)
             isAvailable ->

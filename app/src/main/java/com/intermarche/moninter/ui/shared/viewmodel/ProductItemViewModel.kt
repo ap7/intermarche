@@ -45,12 +45,11 @@ data class ProductItemViewModel(
     } else R.layout.product_list_item_old,
     override val variable: Int = BR.model,
     val mentionProspectusVisibility: Boolean = false,
-    val addToCartVisibility: ObservableBoolean = ObservableBoolean(true),
+    val addToCartVisibility: Boolean = true,
     val priceVisibility: ObservableBoolean = ObservableBoolean(false),
     val showSimilarProducts: Boolean = true,
     val isProductReplace: Boolean = false,
     val isInSlider: Boolean = false,
-    val invisibleFrancoScore: Boolean = false,
     private val onSelectionChanged: MutableSharedFlow<Unit>? = null
 ) : AutobindedViewModel {
 

@@ -37,7 +37,9 @@ data class CellProductUiState(
     val marketPlaceDelivery: String?,
     val collector: Product.Collector?,
     val unitsPerWeight: String?,
-    val hasComment: Boolean = false
+    val hasComment: Boolean = false,
+    val isAddToCartEnabled: Boolean = true,
+    val showProspectusMention: Boolean = false
 )
 
 @Immutable

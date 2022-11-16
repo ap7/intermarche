@@ -168,10 +168,10 @@ fun Product.toCellProductUiState(
         quantityLabel = quantityLabel,
         quantity = quantity,
         price = if (isAvailable || showProspectusMention) ProductPriceModel(
-            hasBenefit = hasBenefit && isAddToCartEnabled,
+            hasBenefit = hasBenefit,
             price = price,
-            strikeThroughPrice = strikeThroughPrice?.takeUnless { showProspectusMention },
-            pricePerUnit = toPricePerUnitLabel(countryLocale)?.takeUnless { showProspectusMention }
+            strikeThroughPrice = strikeThroughPrice,
+            pricePerUnit = toPricePerUnitLabel(countryLocale)
         ) else null,
         customOffer = customOffer,
         marketPlaceSeller = marketPlace?.seller?.name,

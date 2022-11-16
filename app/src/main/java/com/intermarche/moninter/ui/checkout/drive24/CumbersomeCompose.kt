@@ -8,9 +8,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Divider
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Text
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -20,7 +19,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
+import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
+import com.intermarche.moninter.ui.designsystem.atoms.ItmTextButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
@@ -43,7 +43,7 @@ fun CumbersomeView(
 
         cumbersomeProducts.forEach { cartItem ->
             CellProductReadOnly(item = cartItem)
-            Divider(color = ItmColors.grey50)
+            ItmDivider()
         }
     }
 }
@@ -65,15 +65,15 @@ private fun CumbersomeHeader(
             Spacer(Modifier.height(16.dp))
             Text(
                 stringResource(R.string.delivery_drive24_cumbersome_recap_description),
-                style = MaterialTheme.typography.h4,
+                style = MaterialTheme.typography.headlineMedium,
                 textAlign = TextAlign.Center
             )
-            SecondaryButton(
+            ItmTextButton(
                 labelRes = R.string.delivery_drive24_cumbersome_recap_delete_button,
                 onClick = onClickDeleteAll
             )
         }
-        Divider(color = ItmColors.grey50)
+        ItmDivider()
         Box(
             modifier = Modifier
                 .background(color = ItmColors.grey50)
@@ -87,12 +87,13 @@ private fun CumbersomeHeader(
             TextContentSR(
                 stringResource(
                     id = R.string.delivery_drive24_cumbersome_list_header_count,
-                    cumbersomeProductsCount, totalProductCount
+                    cumbersomeProductsCount,
+                    totalProductCount
                 ),
                 color = ItmColors.grey400,
                 modifier = Modifier.align(Alignment.CenterEnd)
             )
         }
-        Divider(color = ItmColors.grey50)
+        ItmDivider()
     }
 }

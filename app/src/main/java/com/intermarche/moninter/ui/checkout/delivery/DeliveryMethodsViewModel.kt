@@ -33,7 +33,6 @@ import com.intermarche.moninter.ui.store.delivery.toTitle
 import com.intermarche.moninter.ui.widget.CartHeaderViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.rxkotlin.plusAssign
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -76,7 +75,7 @@ class DeliveryMethodsMainViewModel(
     var accessMode: Store.AccessMode? = null
 
     /** AccessMode, TimeSlotId */
-    val selectedTimeSlot = MutableLiveData<Pair<Store.AccessMode, Int>>()
+    val selectedTimeSlot = MutableLiveData<Pair<Store.AccessMode, Int>?>()
 
     val selectedSlot: DeliveryMethod.TimeSlot?
         get() = chooseDeliveryUseCase.getSlot(
@@ -219,12 +218,16 @@ class DeliveryMethodsMainViewModel(
 
     fun removeUnavailableItemsAndReselect(items: List<ShoppingCart.Item>) =
         viewModelScope.launch(backgroundDispatcher) {
-            quantityUpdateUseCase.addAllToCart(items.map { it.product to - it.quantityIncrementCount })
+            quantityUpdateUseCase.addAllToCart(
+                items.map { it.product to -it.quantityIncrementCount }
+            )
             reloadDeliveries()
 
             withContext(Dispatchers.Main) {
                 if (chooseDeliveryUseCase.hasMkpDeliveries && !chooseDeliveryUseCase.hasItmDeliveries) {
-                    actionNavigate.pushEvent(DeliveryMethodsRedirections.MKPPackagesSeller(doFinish = true))
+                    actionNavigate.pushEvent(
+                        DeliveryMethodsRedirections.MKPPackagesSeller(doFinish = true)
+                    )
                 } else {
                     val accessMode = selectedTimeSlot.value?.first
                     val timeSlot = selectedSlot
@@ -274,7 +277,11 @@ class DeliveryMethodsMainViewModel(
                     },
                     imageRef = imageRef,
                     primaryActionLabelRes = R.string.payment_max_volume_cta,
-                    primaryAction = { actionNavigate.pushEvent(DeliveryMethodsRedirections.BackToCart) }
+                    primaryAction = {
+                        actionNavigate.pushEvent(
+                            DeliveryMethodsRedirections.BackToCart
+                        )
+                    }
                 )
             } ?: if (deliveryMethod.daysList.isEmpty() &&
                 deliveryMethod.serviceStatus != DeliveryMethod.ServiceStatus.IS_NOT_SERVED

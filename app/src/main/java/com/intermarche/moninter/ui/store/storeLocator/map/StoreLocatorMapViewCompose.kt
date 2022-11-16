@@ -7,9 +7,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.ButtonDefaults
-import androidx.compose.material.OutlinedButton
-import androidx.compose.material.Text
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -125,7 +125,7 @@ private fun MapZoneSearchCompose(modifier: Modifier, onClick: () -> Unit) {
         modifier = modifier,
         onClick = onClick,
         colors = ButtonDefaults.outlinedButtonColors(
-            backgroundColor = ItmColors.white,
+            containerColor = ItmColors.white,
             contentColor = ItmColors.grey900
         ),
         border = BorderStroke(1.dp, ItmColors.grey900),

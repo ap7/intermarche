@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.Divider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -15,7 +14,7 @@ import com.intermarche.moninter.domain.AddToCartRules
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
@@ -308,7 +307,7 @@ val listenerCell: (actions: CellProductActions, cellProductModel: CellProductMod
 fun ListCellProducts(
     listProducts: List<CellProductModel>,
     isUserConnected: Boolean,
-    listener: (CellProductActions, CellProductModel) -> Unit,
+    listener: (CellProductActions, CellProductModel) -> Unit
 ) {
     LazyColumn {
         items(listProducts) { product ->
@@ -322,7 +321,7 @@ fun ListCellProducts(
                     shoppingListAllowed = isUserConnected,
                     listener = listener
                 )
-                Divider(color = ItmColors.grey50)
+                ItmDivider()
             }
         }
     }

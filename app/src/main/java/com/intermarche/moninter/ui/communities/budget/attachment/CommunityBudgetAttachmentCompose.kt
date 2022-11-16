@@ -18,8 +18,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.Card
-import androidx.compose.material.Divider
+import androidx.compose.material3.Card
+import androidx.compose.material3.Divider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,7 +31,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.communities.CommunitiesConditionsText
 import com.intermarche.moninter.ui.communities.CommunityAttachmentState
 import com.intermarche.moninter.ui.communities.budget.CommunityBudgetAction
-import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
+import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey200
@@ -209,7 +209,7 @@ fun CommunityBudgetAttachmentScreen(
                 }
                 Divider(color = grey200, modifier = Modifier.fillMaxWidth())
                 Spacer(modifier = Modifier.height(24.dp))
-                PrimaryButton(
+                ItmFilledButton(
                     labelString = stringResource(id = R.string.community_family_attachment_valid_cta),
                     onClick = { listenerAction.invoke(CommunityBudgetAction.SubscribeBudget) },
                     modifier = Modifier.fillMaxWidth()

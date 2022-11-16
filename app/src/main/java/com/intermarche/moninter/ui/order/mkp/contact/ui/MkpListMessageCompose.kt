@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.Divider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -19,7 +18,8 @@ import androidx.compose.ui.unit.dp
 import com.google.accompanist.swiperefresh.SwipeRefresh
 import com.google.accompanist.swiperefresh.rememberSwipeRefreshState
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
+import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
+import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
@@ -105,11 +105,11 @@ fun MkpMessageContentCompose(
 ) {
     SwipeRefresh(
         state = rememberSwipeRefreshState(isRefreshing),
-        onRefresh = { onRefresh() },
+        onRefresh = { onRefresh() }
     ) {
         Column(Modifier.fillMaxSize()) {
             MkpDiscussionSubjectItemCompose(discussion.subject)
-            Divider(color = ItmColors.grey200)
+            ItmDivider()
             LazyColumn(
                 modifier = Modifier.weight(1f),
                 reverseLayout = true,
@@ -117,14 +117,14 @@ fun MkpMessageContentCompose(
             ) {
                 items(
                     items = discussion.messages.asReversed(),
-                    key = { it.id },
+                    key = { it.id }
                 ) { message ->
                     MkpDiscussionMessageItemCompose(message)
-                    Divider(color = ItmColors.grey200)
+                    ItmDivider()
                 }
             }
-            Divider(color = ItmColors.grey200)
-            PrimaryButton(
+            ItmDivider()
+            ItmFilledButton(
                 labelRes = R.string.order_mkp_contact_seller_new_message,
                 onClick = { onNewMessage(discussion.id) },
                 modifier = Modifier

@@ -200,7 +200,7 @@ abstract class BuildTypeActivity : AppCompatActivity() {
                                         it.order != FF_DEBUG_STARTING_POSITION
                                     ) {
                                         it.isVisible =
-                                            it.title.contains(view.text.toString(), true)
+                                            it.title?.contains(view.text.toString(), true) ?: false
                                     }
                                 } else {
                                     if (it.groupId == R.id.features_flipping_group &&

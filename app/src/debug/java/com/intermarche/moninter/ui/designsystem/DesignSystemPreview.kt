@@ -26,21 +26,22 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.designsystem.SearchDesignSystemScreen
-import com.intermarche.moninter.ui.designsystem.atoms.Chips
+import com.intermarche.moninter.ui.designsystem.ToggleSection
+import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
+import com.intermarche.moninter.ui.designsystem.atoms.ItmFilterChips
 import com.intermarche.moninter.ui.designsystem.atoms.ItmOutlinedRadioButton
 import com.intermarche.moninter.ui.designsystem.atoms.ItmRadioButton
 import com.intermarche.moninter.ui.designsystem.atoms.ItmSwitch
-import com.intermarche.moninter.ui.designsystem.atoms.NewFeatureCompose
-import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
-import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
-import com.intermarche.moninter.ui.designsystem.atoms.ToggleSection
+import com.intermarche.moninter.ui.designsystem.atoms.ItmTextButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.PresentColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
-import com.intermarche.moninter.ui.designsystem.molecules.PresentDialogs
+import com.intermarche.moninter.ui.designsystem.molecuespreviews.PresentDialogs
+import com.intermarche.moninter.ui.designsystem.molecules.ItmRatingGlobal
+import com.intermarche.moninter.ui.designsystem.molecules.ItmRatingPost
 import com.intermarche.moninter.ui.designsystem.organisms.PresentEmptyStates
 import com.intermarche.moninter.ui.designsystem.organisms.PresentMoreMenu
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
@@ -135,43 +136,43 @@ fun MainDesignSystemView(
                     expanded = expandAtoms,
                     onExpand = { expandAtoms = !expandAtoms }
                 ) {
-                    if (!it)
-                        TextContentLR(labelString = "Badges, Buttons, Radio buttons, Switches, Text Fields")
-                    else Column(
+                    if (!it) {
+                        TextContentLR(
+                            labelString = "Badges, Buttons, Radio buttons, Switches, Text Fields"
+                        )
+                    } else Column(
                         verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
                         TextTitle2(labelString = "Badges")
                         Row {
-                            Chips(
+                            ItmFilterChips(
                                 "Chips Selected",
                                 onClick = {},
                                 state = ChipsState.SELECTED
                             )
                             Spacer(Modifier.width(8.dp))
-                            Chips(
+                            ItmFilterChips(
                                 "Chips Enabled",
                                 onClick = {},
                                 state = ChipsState.ENABLED
                             )
                             Spacer(Modifier.width(8.dp))
-                            Chips(
+                            ItmFilterChips(
                                 "Chips Disabled",
                                 onClick = {},
                                 state = ChipsState.DISABLED
                             )
                         }
 
-                        NewFeatureCompose()
-
                         TextTitle2("Buttons")
 
-                        PrimaryButton(onClick = {}, labelString = "Primary")
-                        SecondaryButton(
+                        ItmFilledButton(labelString = "Primary", onClick = {})
+                        ItmTextButton(
                             onClick = {},
                             labelString = "Secondary disabled",
                             enabled = false
                         )
-                        SecondaryButton(onClick = {}, labelString = "Secondary", enabled = true)
+                        ItmTextButton(onClick = {}, labelString = "Secondary", enabled = true)
 
                         val checkedState = remember { mutableStateOf(true) }
                         Row {
@@ -247,15 +248,23 @@ fun MainDesignSystemView(
                         expanded = expandMolecules,
                         onExpand = { expandMolecules = !expandMolecules }
                     ) {
-                        if (!it)
+                        if (!it) {
                             TextContentLR(labelString = "Dialogs, Toast")
-                        else Column(
+                        } else Column(
                             verticalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
                             SecondaryDesignSystemView(
                                 title = "Dialogs",
                                 view = view
                             ) { PresentDialogs() }
+
+                            ItmRatingGlobal(rating = 3.7F, globalLabel = "(3.7/5) Avis")
+                            ItmRatingPost(
+                                rating = 3.7F,
+                                postName = "Constance",
+                                postDate = "posté le 01/11/2022",
+                                comment = "Comment"
+                            )
                         }
                     }
 
@@ -265,9 +274,11 @@ fun MainDesignSystemView(
                         expanded = expandOrganismes,
                         onExpand = { expandOrganismes = !expandOrganismes }
                     ) {
-                        if (!it)
-                            TextContentLR(labelString = "Product Cell, Bars, Empty states, More Menu, Dialog products list")
-                        else Column(
+                        if (!it) {
+                            TextContentLR(
+                                labelString = "Product Cell, Bars, Empty states, More Menu, Dialog products list"
+                            )
+                        } else Column(
                             verticalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
                             SecondaryDesignSystemView(
@@ -315,7 +326,7 @@ fun MainDesignSystemView(
                     }
                 }
 
-                SecondaryButton(
+                ItmTextButton(
                     labelRes = R.string.debug_graphical_charter_title,
                     onClick = onClickOldGraphicCharter,
                     modifier = Modifier.padding(16.dp)
@@ -331,7 +342,7 @@ private fun SecondaryDesignSystemView(
     view: ComposeView,
     content: @Composable () -> Unit
 ) {
-    SecondaryButton(
+    ItmTextButton(
         labelString = title,
         onClick = {
             view.setContent {

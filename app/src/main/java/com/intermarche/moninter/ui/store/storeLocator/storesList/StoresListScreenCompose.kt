@@ -23,8 +23,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Card
-import androidx.compose.material.Icon
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -46,16 +47,17 @@ import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.fullStoreName
-import com.intermarche.moninter.ui.designsystem.atoms.Chips
-import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
-import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
+import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
+import com.intermarche.moninter.ui.designsystem.atoms.ItmFilterChips
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
+import com.intermarche.moninter.ui.designsystem.atoms.ItmTextButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
-import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.designsystem.utils.ChipsState
 import com.intermarche.moninter.ui.designsystem.utils.isScrollingUp
 import com.intermarche.moninter.ui.shared.views.product.filter.FabMiddleScreenButton
@@ -148,7 +150,7 @@ fun <T> StoresResultBaseContentCompose(
             )
         }
         resultUiState.isLoading -> {
-            Loader()
+            ItmLoaderLarge()
         }
         else -> {
             content(resultUiState)
@@ -191,7 +193,7 @@ fun StoreListItemCompose(
         modifier = Modifier
             .fillMaxWidth()
             .padding(16.dp),
-        elevation = 4.dp
+        elevation = CardDefaults.cardElevation(4.dp)
     ) {
         Column {
             Column(
@@ -252,20 +254,21 @@ fun StoreListItemCompose(
                     Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    SecondaryButton(
+                    ItmTextButton(
                         labelRes = R.string.store_locator_list_item_secondary_button_text,
                         onClick = {
                             action.invoke(StoresResultUiActions.OpenStoreDetails(uiStore = uiStore))
                         }
                     )
-                    PrimaryButton(
+                    ItmFilledButton(
                         labelRes = if (uiStore.store.isPrivate) {
                             R.string.store_locator_list_item_primary_button_text_private_store
                         } else R.string.store_locator_list_item_primary_button_text,
-                        withAutoSizeText = true,
                         onClick = {
                             action.invoke(StoresResultUiActions.ChooseStore(uiStore = uiStore))
-                        }
+                        },
+                        isLarge = false,
+                        withAutoSize = true
                     )
                 }
             }
@@ -340,7 +343,7 @@ fun StoreNameCompose(store: Store, modifier: Modifier = Modifier) {
 fun StoreSpecialTypeLabelCompose(@StringRes textRes: Int) {
     Card(
         shape = RoundedCornerShape(16.dp),
-        backgroundColor = ItmColors.orange500
+        colors = CardDefaults.cardColors(ItmColors.orange500)
     ) {
         TextContentSB(
             labelString = stringResource(id = textRes),
@@ -470,7 +473,7 @@ fun FilterChips(
     filter: UiStoreQuickFilter,
     onFilterSelected: (UiStoreQuickFilter) -> Unit
 ) {
-    Chips(
+    ItmFilterChips(
         label = filter.label,
         state = filter.state,
         onClick = {
@@ -487,7 +490,9 @@ fun FilterChips(
 @Preview
 @Composable
 fun PreviewDistanceInformationCompose() {
-    Box(modifier = Modifier.padding(8.dp)) {
-        DistanceInformationCompose(distance = "132.35")
+    MonInterTheme {
+        Box(modifier = Modifier.padding(8.dp)) {
+            DistanceInformationCompose(distance = "132.35")
+        }
     }
 }

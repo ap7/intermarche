@@ -39,7 +39,7 @@ class GooglePlaceSearch(
                 bounds.northEast.latitude,
                 bounds.northEast.longitude
             )
-            .firstOrNull()?.toAddress()
+            ?.firstOrNull()?.toAddress()
     }
 
     private fun autocompleteTask(
@@ -58,8 +58,8 @@ class GooglePlaceSearch(
         return client.findAutocompletePredictions(request)
     }
 
-    override fun decodeAddressByText(text: String): PlaceSearch.Address {
-        return geocoder.getFromLocationName(text, 1).first().toAddress()
+    override fun decodeAddressByText(text: String): PlaceSearch.Address? {
+        return geocoder.getFromLocationName(text, 1)?.firstOrNull()?.toAddress()
     }
 
     override fun reverseAddressForLocation(latLong: LatLon): PlaceSearch.Address? {
@@ -67,7 +67,7 @@ class GooglePlaceSearch(
             latLong.latitude,
             latLong.longitude,
             1
-        ).firstOrNull()?.toAddress()
+        )?.firstOrNull()?.toAddress()
     }
 
     override fun getCityZipCodeByLatLng(latLong: LatLon): Pair<String, String> {
@@ -100,13 +100,13 @@ class GooglePlaceSearch(
 
     override fun getCityBounds(city: String): LatLonBounds? {
         return geocoder.getFromLocationName(city, 1)
-            .map {
+            ?.map {
                 Log.e("bounds", it.toString())
                 toBounds(
                     LatLng(it.latitude, it.longitude),
                     radiusInMeters = 5000.0
                 )
-            }.first()
+            }?.first()
     }
 
     override fun autocompleteSingle(

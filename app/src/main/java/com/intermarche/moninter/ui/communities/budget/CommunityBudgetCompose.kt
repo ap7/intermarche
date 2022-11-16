@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.communities.budget
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,8 +16,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.Card
-import androidx.compose.material.Icon
+import androidx.compose.material3.Card
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
@@ -33,10 +32,9 @@ import com.intermarche.moninter.ui.communities.CommunitiesViewModel
 import com.intermarche.moninter.ui.communities.CommunityCard
 import com.intermarche.moninter.ui.communities.budget.attachment.CommunityBudgetAttachmentScreen
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCheckBox
-import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
+import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
-import com.intermarche.moninter.ui.designsystem.foundations.TextContentLR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 
@@ -110,30 +108,21 @@ fun CommunityBudgetConditionsScreen(
                 Spacer(modifier = Modifier.height(16.dp))
                 TextTitle2(stringResource(id = R.string.communities_budget_title_subscription))
                 Spacer(modifier = Modifier.height(24.dp))
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.clickable {
+                ItmCheckBox(
+                    checked = uiState.conditionsChecked,
+                    onCheckedChange = {
                         if (!uiState.editMode) {
                             listenerAction.invoke(CommunityBudgetAction.UpdateConditionCheckbox)
                         }
-                    }
-                ) {
-                    ItmCheckBox(
-                        checked = uiState.conditionsChecked,
-                        onCheckedChange = {
-                            listenerAction.invoke(CommunityBudgetAction.UpdateConditionCheckbox)
-                        },
-                        enabled = !uiState.editMode
-                    )
-                    TextContentLR(
-                        stringResource(id = R.string.communities_budget_title_check)
-                    )
-                }
+                    },
+                    labelRes = R.string.communities_budget_title_check,
+                    enabled = !uiState.editMode
+                )
                 Column(modifier = Modifier.padding(start = 44.dp, top = 8.dp)) {
                     arrayListOf(
                         R.string.communities_budget_title_check_condition_1,
                         R.string.communities_budget_title_check_condition_2,
-                        R.string.communities_budget_title_check_condition_3,
+                        R.string.communities_budget_title_check_condition_3
                     ).forEach {
                         Spacer(modifier = Modifier.height(4.dp))
                         Row(
@@ -163,7 +152,7 @@ fun CommunityBudgetConditionsScreen(
                 } else {
                     Spacer(modifier = Modifier.height(32.dp))
                 }
-                PrimaryButton(
+                ItmFilledButton(
                     labelRes = R.string.communities_budget_title_check_condition_next,
                     onClick = {
                         listenerAction.invoke(CommunityBudgetAction.ValidConditions)

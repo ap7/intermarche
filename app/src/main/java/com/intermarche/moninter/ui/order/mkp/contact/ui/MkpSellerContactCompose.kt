@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.Divider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
@@ -19,12 +18,13 @@ import com.google.accompanist.swiperefresh.SwipeRefresh
 import com.google.accompanist.swiperefresh.rememberSwipeRefreshState
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.State as UiState
+import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
-import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.loading
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -48,7 +48,7 @@ fun MkpSellerContactCompose(
                 content(uiState.data)
             }
             is UiState.Error -> errorContent()
-            is UiState.Loading -> Loader()
+            is UiState.Loading -> ItmLoaderLarge()
         }
     }
 }
@@ -96,20 +96,20 @@ fun DiscussionsListContent(
 ) {
     SwipeRefresh(
         state = rememberSwipeRefreshState(uiData.isRefreshing),
-        onRefresh = { onRefresh() },
+        onRefresh = { onRefresh() }
     ) {
         LazyColumn(
             modifier = Modifier.fillMaxSize()
         ) {
             items(
                 items = uiData.discussions,
-                key = { it.id },
+                key = { it.id }
             ) { discussion ->
                 DiscussionItemCompose(
                     discussion = discussion,
                     discussionClickListener = discussionClickListener
                 )
-                Divider(color = ItmColors.grey200)
+                ItmDivider()
             }
         }
     }
@@ -169,7 +169,10 @@ fun PreviewDiscussionListContentCompose() {
                 subject = "Title Preview",
                 messages = listOf(
                     UiMessage(
-                        it.toString(), "Sender", "23/02/2022", "Message num $it"
+                        it.toString(),
+                        "Sender",
+                        "23/02/2022",
+                        "Message num $it"
                     )
                 ),
                 lastModificationDate = "23/02/2022"

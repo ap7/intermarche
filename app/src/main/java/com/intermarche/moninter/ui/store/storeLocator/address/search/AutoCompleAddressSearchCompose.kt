@@ -18,19 +18,19 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.AppBarDefaults
 import androidx.compose.material.ContentAlpha
-import androidx.compose.material.Divider
-import androidx.compose.material.ExperimentalMaterialApi
-import androidx.compose.material.Icon
-import androidx.compose.material.IconButton
-import androidx.compose.material.ListItem
 import androidx.compose.material.LocalContentAlpha
-import androidx.compose.material.LocalContentColor
-import androidx.compose.material.OutlinedTextField
-import androidx.compose.material.Surface
-import androidx.compose.material.TextFieldDefaults
-import androidx.compose.material.TopAppBar
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -47,13 +47,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
+import kotlinx.coroutines.delay
 
 internal const val ROUND_CORNER_PERCENT = 50
 
-@OptIn(ExperimentalComposeUiApi::class)
+@OptIn(ExperimentalComposeUiApi::class, ExperimentalMaterial3Api::class)
+@Suppress("MagicNumber")
 @Composable
 fun SearchAppBar(
     searchText: String,
@@ -71,31 +74,19 @@ fun SearchAppBar(
             .background(ItmColors.white)
             .wrapContentHeight()
             .padding(16.dp),
-        elevation = AppBarDefaults.TopAppBarElevation,
+        shadowElevation = 4.dp,
         color = ItmColors.white,
         shape = RoundedCornerShape(ROUND_CORNER_PERCENT),
         border = BorderStroke(width = 1.dp, color = ItmColors.stroke)
     ) {
         TopAppBar(
-            content = {
+            title = {
                 Row(
                     Modifier
                         .fillMaxHeight()
                         .wrapContentHeight(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    CompositionLocalProvider(
-                        LocalContentAlpha provides ContentAlpha.high,
-                        content = {
-                            Icon(
-                                painterResource(R.drawable.ic_arrow_back), null,
-                                modifier = Modifier
-                                    .clickable(onClick = onNavigateBack)
-                                    .fillMaxHeight()
-                                    .padding(horizontal = 8.dp)
-                            )
-                        }
-                    )
                     OutlinedTextField(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -109,7 +100,7 @@ fun SearchAppBar(
                             textColor = ItmColors.grey900,
                             focusedIndicatorColor = Color.Transparent,
                             unfocusedIndicatorColor = Color.Transparent,
-                            backgroundColor = Color.Transparent,
+                            containerColor = Color.Transparent,
                             cursorColor =
                             LocalContentColor.current.copy(alpha = LocalContentAlpha.current)
                         ),
@@ -137,18 +128,33 @@ fun SearchAppBar(
                             if (onSearchAction()) {
                                 keyboardController?.hide()
                             }
-                        }),
+                        })
                     )
                 }
             },
-            backgroundColor = ItmColors.white,
-            elevation = 0.dp,
+            navigationIcon = {
+                CompositionLocalProvider(
+                    LocalContentAlpha provides ContentAlpha.high,
+                    content = {
+                        Icon(
+                            painterResource(R.drawable.ic_arrow_back),
+                            null,
+                            modifier = Modifier
+                                .clickable(onClick = onNavigateBack)
+                                .fillMaxHeight()
+                                .padding(horizontal = 8.dp)
+                        )
+                    }
+                )
+            },
+            colors = TopAppBarDefaults.smallTopAppBarColors(containerColor = ItmColors.white),
             modifier = Modifier
                 .background(ItmColors.white)
-                .fillMaxWidth(),
+                .fillMaxWidth()
         )
     }
     LaunchedEffect(Unit) {
+        delay(300)
         focusRequester.requestFocus()
         keyboardController?.show()
     }
@@ -163,7 +169,7 @@ fun RoundSearchView(onClick: () -> Unit = {}, content: @Composable () -> Unit = 
             .defaultMinSize(minHeight = 56.dp)
             .wrapContentHeight()
             .padding(16.dp),
-        elevation = AppBarDefaults.TopAppBarElevation,
+        shadowElevation = AppBarDefaults.TopAppBarElevation,
         color = ItmColors.white,
         shape = RoundedCornerShape(ROUND_CORNER_PERCENT),
         border = BorderStroke(width = 1.dp, color = ItmColors.stroke)
@@ -183,11 +189,11 @@ fun RoundSearchView(onClick: () -> Unit = {}, content: @Composable () -> Unit = 
 }
 
 @Composable
-@OptIn(ExperimentalMaterialApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 fun SearchSuggestionPositionItem(aroundMeAction: () -> Unit) {
     ListItem(
-        text = { TextContentMR(stringResource(R.string.store_locator_around_me)) },
-        icon = {
+        headlineText = { TextContentMR(stringResource(R.string.store_locator_around_me)) },
+        leadingContent = {
             Icon(
                 painter = painterResource(id = R.drawable.ic_address),
                 contentDescription = null,
@@ -196,32 +202,32 @@ fun SearchSuggestionPositionItem(aroundMeAction: () -> Unit) {
         },
         modifier = Modifier.clickable { aroundMeAction() }
     )
-    Divider(color = ItmColors.stroke)
+    ItmDivider()
 }
 
 @Composable
-@OptIn(ExperimentalMaterialApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 fun SearchSuggestionTextItem(
     suggestion: String,
     addressSelectedAction: (textAddress: String) -> Unit
 ) {
     ListItem(
-        text = { TextContentMR(labelString = suggestion) },
+        headlineText = { TextContentMR(labelString = suggestion) },
         modifier = Modifier.clickable { addressSelectedAction(suggestion) }
     )
-    Divider(color = ItmColors.stroke)
+    ItmDivider()
 }
 
 @Composable
-@OptIn(ExperimentalMaterialApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 fun NoSuggestionTextItem() {
     ListItem(
-        text = {
+        headlineText = {
             TextContentMR(
                 labelString = stringResource(id = R.string.store_locator_no_suggestion_result),
                 color = ItmColors.red600
             )
-        },
+        }
     )
-    Divider(color = ItmColors.stroke)
+    ItmDivider()
 }

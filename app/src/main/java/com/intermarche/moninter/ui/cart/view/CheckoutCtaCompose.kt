@@ -11,9 +11,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.Icon
-import androidx.compose.material.IconButton
-import androidx.compose.material.Text
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
@@ -32,9 +32,8 @@ import androidx.compose.ui.unit.sp
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.checkout.delivery.CheckoutFooterUiState
-import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
+import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
-import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMSB
@@ -166,7 +165,11 @@ internal fun CartFooterHead(
                 modifier = Modifier.size(48.dp)
             ) {
                 Icon(
-                    painterResource(if (isExpanded) R.drawable.ic_arrow_up else R.drawable.ic_arrow_down),
+                    painterResource(
+                        if (isExpanded) {
+                            com.intermarche.moninter.design_system.R.drawable.ic_chevron_up
+                        } else com.intermarche.moninter.design_system.R.drawable.ic_chevron_down
+                    ),
                     null,
                     modifier = Modifier.size(32.dp)
                 )
@@ -185,17 +188,17 @@ internal fun CartFooterHead(
                 )
             }
         }
-        PrimaryButton(
+        ItmFilledButton(
             labelRes = actionLabel,
             onClick = onClick,
-            isLoading = isLoading,
-            enabled = enabled,
-            withAutoSizeText = true,
-            textStyle = ItmTextStyles.buttonL,
             modifier = Modifier
                 .height(48.dp)
                 .weight(1f)
-                .padding(end = 16.dp)
+                .padding(end = 16.dp),
+            enabled = enabled,
+            isLoading = isLoading,
+            isLarge = false,
+            withAutoSize = true
         )
     }
 }
@@ -250,7 +253,7 @@ internal fun CartFooterRow(
     labelAnnotatedString: AnnotatedString,
     amount: String,
     amountColor: Color,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     Row(
         horizontalArrangement = spacedBy(4.dp),

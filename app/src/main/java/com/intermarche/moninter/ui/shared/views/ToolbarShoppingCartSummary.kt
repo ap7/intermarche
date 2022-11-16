@@ -141,18 +141,18 @@ class ToolbarShoppingCartSummary : FrameLayout {
             measuredHeight.toFloat()
         )
         circleAnimation.addListener(object : AnimatorListener {
-            override fun onAnimationRepeat(animation: Animator?) {
+            override fun onAnimationRepeat(animation: Animator) {
             }
 
-            override fun onAnimationEnd(animation: Animator?) {
+            override fun onAnimationEnd(animation: Animator) {
                 circularEffectLayer.hide(animated = true)
             }
 
-            override fun onAnimationCancel(animation: Animator?) {
+            override fun onAnimationCancel(animation: Animator) {
                 circularEffectLayer.hide(animated = false)
             }
 
-            override fun onAnimationStart(animation: Animator?) {
+            override fun onAnimationStart(animation: Animator) {
                 circularEffectLayer.show(animated = false)
             }
         })

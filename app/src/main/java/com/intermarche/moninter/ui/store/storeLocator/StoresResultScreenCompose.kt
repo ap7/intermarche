@@ -6,7 +6,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Scaffold
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
@@ -24,6 +25,7 @@ import com.intermarche.moninter.ui.store.storeLocator.storesList.QuickFiltersCom
 import com.intermarche.moninter.ui.store.storeLocator.storesList.UiStoreQuickFilter
 import kotlinx.coroutines.flow.StateFlow
 
+@OptIn(ExperimentalMaterial3Api::class)
 @SuppressLint("UnusedMaterialScaffoldPaddingParameter")
 @Suppress("TooManyFunctions")
 @Composable
@@ -48,9 +50,9 @@ fun StoresResultScreenCompose(
             )
         },
         modifier = Modifier.fillMaxSize()
-    ) { _ ->
+    ) {
         Box {
-            Column(modifier = Modifier.fillMaxSize()) {
+            Column(modifier = Modifier.fillMaxSize().padding(it)) {
                 SearchBarCompose(currentSearchState) {
                     onSearchPressed()
                 }

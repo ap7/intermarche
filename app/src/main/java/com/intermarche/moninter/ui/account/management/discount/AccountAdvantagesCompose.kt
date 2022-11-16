@@ -17,7 +17,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.material.Card
-import androidx.compose.material.Text
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.livedata.observeAsState
@@ -34,7 +34,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
+import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.green50
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
@@ -43,7 +44,6 @@ import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
-import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.offers.CustomOffersUIData
 
 @Composable
@@ -103,7 +103,7 @@ fun AccountAdvantagesActivityCompose(
             )
         }
         is State.Loading -> {
-            Loader()
+            ItmLoaderLarge()
         }
     }
 }
@@ -199,8 +199,10 @@ fun AccountAdvantagesCompose(
                             fontWeight = FontWeight.Bold,
                             fontSize = 18.sp,
                             modifier = Modifier.padding(
-                                start = 16.dp, end = 16.dp,
-                                top = 16.dp, bottom = 8.dp
+                                start = 16.dp,
+                                end = 16.dp,
+                                top = 16.dp,
+                                bottom = 8.dp
                             )
                         )
                         val listAdvantages =
@@ -317,7 +319,7 @@ private fun CreateCardIncentive(
                                 .padding(bottom = 8.dp)
                         )
                         if (status != LoyaltyStatus.Activating) {
-                            PrimaryButton(
+                            ItmFilledButton(
                                 labelRes = R.string.loyalty_create_card,
                                 onClick = { listenerFidelity.invoke(FidelityActions.CardCreate) }
                             )

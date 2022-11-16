@@ -18,8 +18,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Card
-import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
@@ -35,9 +35,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.State as UiState
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.ui.toState
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -52,7 +52,7 @@ fun LegalNoticeCompose(
     MonInterTheme {
         when (val uiState = uiData.value) {
             is UiState.Success -> LegalNoticeContent(uiState.data, actionListener)
-            else -> Loader()
+            else -> ItmLoaderLarge()
         }
     }
 }
@@ -117,7 +117,6 @@ fun LegalNoticeItemContent(
                     .size(40.dp)
                     .background(color = ItmColors.grey50, shape = CircleShape)
             ) {
-
                 Image(
                     painter = painterResource(id = icon),
                     contentDescription = titleText,
@@ -126,7 +125,7 @@ fun LegalNoticeItemContent(
             }
             Text(
                 text = titleText,
-                style = MaterialTheme.typography.h3,
+                style = MaterialTheme.typography.displaySmall,
                 modifier = Modifier.padding(start = 72.dp, end = 72.dp, top = 8.dp),
                 textAlign = TextAlign.Center,
                 fontSize = 18.sp,

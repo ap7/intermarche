@@ -71,7 +71,7 @@ class StoreLocatorBottomStatusLayout(context: Context, attrs: AttributeSet? = nu
                 .translationY(0f)
                 .setDuration(duration)
                 .setListener(object : AnimatorListenerAdapter() {
-                    override fun onAnimationStart(animation: Animator?) {
+                    override fun onAnimationStart(animation: Animator) {
                         isShowing = true
                         visibility = View.VISIBLE
                     }
@@ -86,11 +86,11 @@ class StoreLocatorBottomStatusLayout(context: Context, attrs: AttributeSet? = nu
                 .translationY(height.toFloat())
                 .setDuration(duration)
                 .setListener(object : AnimatorListenerAdapter() {
-                    override fun onAnimationStart(animation: Animator?) {
+                    override fun onAnimationStart(animation: Animator) {
                         isShowing = false
                     }
 
-                    override fun onAnimationEnd(animation: Animator?) {
+                    override fun onAnimationEnd(animation: Animator) {
                         visibility = GONE
                     }
                 })

@@ -12,7 +12,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.intermarche.moninter.ui.designsystem.atoms.Chips
+import com.intermarche.moninter.ui.designsystem.atoms.ItmFilterChips
 import com.intermarche.moninter.ui.designsystem.utils.ChipsState
 import kotlinx.coroutines.launch
 
@@ -32,7 +32,7 @@ fun SliderPromotionTitles(
         contentPadding = PaddingValues(horizontal = 16.dp)
     ) {
         items(titlesList) { item ->
-            Chips(
+            ItmFilterChips(
                 label = item.title,
                 contentDesc = item.title,
                 onClick = {

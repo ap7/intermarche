@@ -10,9 +10,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.material.Divider
-import androidx.compose.material.TextField
-import androidx.compose.material.TextFieldDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
@@ -23,12 +23,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
+import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
-import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactFormFragment.Companion.MESSAGE_MAX_LENGTH
 import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactFormFragment.Companion.MESSAGE_SUBJECT_MIN_LENGTH
 import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactFormFragment.Companion.SUBJECT_MAX_LENGTH
@@ -48,6 +48,7 @@ fun ContactFormScreen(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ContactFormComposable(
     state: StateFlow<MkpSellerContactFormViewModel.ContactFormState>,
@@ -65,7 +66,8 @@ fun ContactFormComposable(
             }
         )
         TextField(
-            value = uiState.value.message, onValueChange = {
+            value = uiState.value.message,
+            onValueChange = {
                 if (it.length <= MESSAGE_MAX_LENGTH) {
                     action(ContactFormAction.ChangeMessage(it))
                 }
@@ -74,7 +76,7 @@ fun ContactFormComposable(
                 .fillMaxWidth()
                 .weight(1F),
             colors = TextFieldDefaults.textFieldColors(
-                backgroundColor = Color.Transparent,
+                containerColor = Color.Transparent,
                 unfocusedIndicatorColor = Color.Transparent,
                 focusedIndicatorColor = Color.Transparent,
                 disabledIndicatorColor = Color.Transparent
@@ -95,7 +97,7 @@ fun ContactFormComposable(
         }
     }
     if (uiState.value.isLoading) {
-        Loader()
+        ItmLoaderLarge()
     } else if (uiState.value.isError) {
         action(ContactFormAction.ShowErrorDialog)
     }
@@ -104,6 +106,7 @@ fun ContactFormComposable(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SubjectCompose(
     subject: String,
@@ -111,7 +114,7 @@ fun SubjectCompose(
     isReadOnly: Boolean = false,
     onSubjectChange: (String) -> Unit
 ) {
-    Divider(color = ItmColors.grey200)
+    ItmDivider()
     Row(
         Modifier
             .padding(horizontal = 16.dp)
@@ -131,7 +134,7 @@ fun SubjectCompose(
             },
             modifier = Modifier.align(Alignment.CenterVertically),
             colors = TextFieldDefaults.textFieldColors(
-                backgroundColor = Color.Transparent,
+                containerColor = Color.Transparent,
                 unfocusedIndicatorColor = Color.Transparent,
                 focusedIndicatorColor = Color.Transparent,
                 disabledIndicatorColor = Color.Transparent
@@ -139,7 +142,7 @@ fun SubjectCompose(
             readOnly = isReadOnly
         )
     }
-    Divider(color = ItmColors.grey200)
+    ItmDivider()
 }
 
 @Composable
@@ -149,7 +152,7 @@ fun ContactFormSubmitComposable(
     maxLength: Int,
     onSubmit: () -> Unit
 ) {
-    Divider(color = ItmColors.grey200)
+    ItmDivider()
     Row(
         horizontalArrangement = Arrangement.End,
         modifier = Modifier
@@ -166,14 +169,14 @@ fun ContactFormSubmitComposable(
             modifier = Modifier.align(Alignment.CenterVertically)
         )
         Spacer(modifier = Modifier.width(16.dp))
-        PrimaryButton(
+        ItmFilledButton(
             labelRes = R.string.send,
             onClick = { onSubmit() },
-            enabled = isEnabled,
-            modifier = Modifier.align(Alignment.CenterVertically)
+            modifier = Modifier.align(Alignment.CenterVertically),
+            enabled = isEnabled
         )
     }
-    Divider(color = ItmColors.grey200)
+    ItmDivider()
 }
 
 @Preview

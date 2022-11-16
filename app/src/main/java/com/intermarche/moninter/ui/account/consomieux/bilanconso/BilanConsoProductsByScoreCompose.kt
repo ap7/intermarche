@@ -37,7 +37,6 @@ fun ProductsByScoreActivityList(
     listenerRetry: () -> Unit,
     listener: (CellProductActions, CellProductModel) -> Unit
 ) {
-
     val loadingState = viewmodel.loading.observeAsState()
     val displayHeaderState = viewmodel.displayHeader.observeAsState()
     val listProductsState = viewmodel.listCellProductsByScore.observeAsState()
@@ -103,7 +102,7 @@ fun ProductsByScoreList(
 
 @Composable
 fun CreateProductsByScoreHeader(
-    listenerMessage: () -> Unit,
+    listenerMessage: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -114,7 +113,7 @@ fun CreateProductsByScoreHeader(
         Text(
             text = stringResource(id = R.string.products_by_score_header_explanation),
             color = ItmColors.grey700,
-            fontSize = 12.sp,
+            fontSize = 12.sp
         )
         Text(
             text = stringResource(id = R.string.products_by_score_explanation_validate),

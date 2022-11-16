@@ -6,8 +6,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Icon
-import androidx.compose.material.Surface
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -18,17 +18,17 @@ import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.AddressAutoComplete
 import com.intermarche.moninter.ui.account.management.address.AddressNotFoundPopup
-import com.intermarche.moninter.ui.designsystem.atoms.ItmDropdownOutlinedField
-import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
-import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
+import com.intermarche.moninter.ui.designsystem.AutoCompleteOutlinedTextField
+import com.intermarche.moninter.ui.designsystem.ItmDropdownOutlinedField
+import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
+import com.intermarche.moninter.ui.designsystem.atoms.ItmTextButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
-import com.intermarche.moninter.ui.designsystem.molecules.AutoCompleteOutlinedTextField
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
-import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 
 @Composable
@@ -41,11 +41,11 @@ fun DeliverySlotsShippingView(
     onClickCancelRectifyAddress: () -> Unit,
     onClickValidateAddress: () -> Unit,
     onClickEditAddress: () -> Unit,
-    onDismissAddressNotFoundPopup: () -> Unit,
+    onDismissAddressNotFoundPopup: () -> Unit
 ) {
     when (state.type) {
         DeliverySlotsShippingUiState.Type.LOADING ->
-            Loader()
+            ItmLoaderLarge()
         DeliverySlotsShippingUiState.Type.EMPTY_STATE ->
             EmptyStateFromModel(
                 emptyStateModel = state.emptyStateModel ?: EmptyStateModel(),
@@ -71,9 +71,8 @@ fun DeliverySlotsShippingView(
 @Composable
 private fun ShouldRectifyAddress(
     state: DeliverySlotsShippingUiState,
-    onClickVerifyAddress: () -> Unit,
+    onClickVerifyAddress: () -> Unit
 ) {
-
     state.apply {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -92,7 +91,7 @@ private fun ShouldRectifyAddress(
                 iconRes = R.drawable.ic_location_warning
             )
 
-            PrimaryButton(
+            ItmFilledButton(
                 labelRes = R.string.delivery_shipping_address_should_rectify_cta,
                 onClick = onClickVerifyAddress,
                 modifier = Modifier.padding(top = 24.dp)
@@ -115,7 +114,7 @@ internal fun RectifyAddress(
     onClickCancelRectifyAddress: () -> Unit,
     onClickValidateAddress: () -> Unit,
     onClickEditAddress: () -> Unit,
-    onDismissAddressNotFoundPopup: () -> Unit,
+    onDismissAddressNotFoundPopup: () -> Unit
 ) {
     state.apply {
         if (showAddressNotFoundPopup) {
@@ -153,7 +152,7 @@ internal fun RectifyAddress(
                         .fillMaxWidth()
                         .padding(top = 16.dp),
                     isExpanded = isSuggestionsExpanded,
-                    onClickExpand = onClickExpandSuggestions,
+                    onClickExpand = onClickExpandSuggestions
 
                 )
             }
@@ -168,14 +167,14 @@ internal fun RectifyAddress(
                     .padding(top = 16.dp)
             )
 
-            PrimaryButton(
+            ItmFilledButton(
                 labelRes = R.string.delivery_shipping_address_rectification_cta,
-                isLoading = isLoading,
                 onClick = onClickValidateAddress,
-                modifier = Modifier.padding(top = 24.dp)
+                modifier = Modifier.padding(top = 24.dp),
+                isLoading = isLoading
             )
 
-            SecondaryButton(
+            ItmTextButton(
                 labelRes = R.string.cancel,
                 onClick = onClickCancelRectifyAddress
             )
@@ -190,7 +189,7 @@ private fun OneLineInfoCard(
     labelAnnotatedString: AnnotatedString? = null,
     labelResData: LabelHolder? = null,
     iconRes: Int = R.drawable.ic_location_warning,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     Surface(
         modifier = modifier,

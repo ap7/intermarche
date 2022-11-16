@@ -21,15 +21,17 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Card
-import androidx.compose.material.Scaffold
 import androidx.compose.material.TabRow
-import androidx.compose.material.TabRowDefaults
-import androidx.compose.material.Text
-import androidx.compose.material.rememberScaffoldState
+import androidx.compose.material3.Card
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.TabRowDefaults
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -55,26 +57,27 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesPlaceholderActivityCompose
+import com.intermarche.moninter.ui.designsystem.ItmTab
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey50
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.red500
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.shadeBlack90
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
-import com.intermarche.moninter.ui.designsystem.foundations.ItmTab
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
-import com.intermarche.moninter.ui.designsystem.molecules.CollectMessagesForGenericSnackbar
-import com.intermarche.moninter.ui.designsystem.molecules.ItmRetrySnackbarHost
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
-import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.designsystem.utils.OnBottomReached
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
+import com.intermarche.moninter.ui.utils.CollectMessagesForGenericSnackbar
+import com.intermarche.moninter.ui.utils.ItmSnackbarHost
 import kotlinx.coroutines.launch
 
 const val DashStrokeOffset = 10f
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CustomOffersScreen(
     viewModel: CustomOffersViewModel,
@@ -84,14 +87,14 @@ fun CustomOffersScreen(
     val customOffersState = viewModel.customOffers.collectAsState()
     val favCustomOffersState = viewModel.customFavOffers.collectAsState()
 
-    val scaffoldState = rememberScaffoldState()
+    val snackbarHostState = remember { SnackbarHostState() }
 
     Scaffold(
         modifier = Modifier,
-        scaffoldState = scaffoldState,
-        snackbarHost = ItmRetrySnackbarHost()
+        snackbarHost = { ItmSnackbarHost(snackbarHostState) }
+
     ) {
-        CollectMessagesForGenericSnackbar(viewModel.wordingFeedback, scaffoldState)
+        CollectMessagesForGenericSnackbar(viewModel.wordingFeedback, snackbarHostState)
         CustomOffersPager(
             customOffersState.value,
             favCustomOffersState.value,
@@ -144,7 +147,7 @@ fun CustomOffersPager(
                         scope.launch {
                             pagerState.animateScrollToPage(index)
                         }
-                    },
+                    }
                 )
             }
         }
@@ -158,9 +161,13 @@ fun CustomOffersPager(
                         is State.Success -> {
                             CustomOffersList(offers.data, listenerCustomOffers)
                         }
-                        is State.Loading -> Loader()
+                        is State.Loading -> ItmLoaderLarge()
                         is State.Error -> ErrorState(
-                            onClickPrimaryAction = { listenerCustomOffers.invoke(CustomOffersAction.RetryOffers) },
+                            onClickPrimaryAction = {
+                                listenerCustomOffers.invoke(
+                                    CustomOffersAction.RetryOffers
+                                )
+                            },
                             throwable = offers.throwable
                         )
                     }
@@ -170,9 +177,13 @@ fun CustomOffersPager(
                         is State.Success -> {
                             CustomOffersFavoriteList(favOffers.data, listenerCustomOffers)
                         }
-                        is State.Loading -> Loader()
+                        is State.Loading -> ItmLoaderLarge()
                         is State.Error -> ErrorState(
-                            onClickPrimaryAction = { listenerCustomOffers.invoke(CustomOffersAction.RetryFavOffers) },
+                            onClickPrimaryAction = {
+                                listenerCustomOffers.invoke(
+                                    CustomOffersAction.RetryFavOffers
+                                )
+                            },
                             throwable = favOffers.throwable
                         )
                     }
@@ -257,7 +268,11 @@ fun CustomOffersList(
                         descRes = R.string.custom_offers_empty_message,
                         imageRef = R.drawable.ic_custom_offers_empty,
                         primaryActionLabelRes = redirectWording,
-                        primaryAction = { listenerCustomOffers.invoke(CustomOffersAction.SeePromotions) }
+                        primaryAction = {
+                            listenerCustomOffers.invoke(
+                                CustomOffersAction.SeePromotions
+                            )
+                        }
                     )
                 )
             }
@@ -295,7 +310,7 @@ fun CustomOffersFavoriteList(
                 EmptyStateModel(
                     titleRes = R.string.custom_offers_fav_empty_title,
                     descRes = R.string.custom_offers_fav_empty_message,
-                    imageRef = R.drawable.ic_custom_offers_empty,
+                    imageRef = R.drawable.ic_custom_offers_empty
                 )
             )
         }

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="display">
+        <item name="fontFamily">@font/intermarche_bold</item>
+        <item name="fontWeight">700</item>
+        <item name="android:textSize">24.sp</item>
+        <item name="lineHeight">27.sp</item>
+    </style>
+
+    <style name="title1">
+        <item name="fontFamily">@font/intermarche_bold</item>
+        <item name="fontWeight">700</item>
+        <item name="android:textSize">24.sp</item>
+        <item name="lineHeight">24.sp</item>
+    </style>
+
+    <style name="title2">
+        <item name="fontFamily">@font/intermarche_bold</item>
+        <item name="fontWeight">700</item>
+        <item name="android:textSize">18.sp</item>
+        <item name="lineHeight">22.sp</item>
+    </style>
+
+    <style name="subtitleB">
+        <item name="fontFamily">@font/intermarche_bold</item>
+        <item name="fontWeight">700</item>
+        <item name="android:textSize">16.sp</item>
+        <item name="lineHeight">19.sp</item>
+    </style>
+
+    <style name="contentLR">
+        <item name="fontFamily">@font/opensans_regular</item>
+        <item name="fontWeight">400</item>
+        <item name="android:textSize">16.sp</item>
+        <item name="lineHeight">24.sp</item>
+    </style>
+
+    <style name="contentLSB">
+        <item name="fontFamily">@font/opensans_semibold</item>
+        <item name="fontWeight">600</item>
+        <item name="android:textSize">16.sp</item>
+        <item name="lineHeight">24.sp</item>
+    </style>
+
+    <style name="contentLB">
+        <item name="fontFamily">@font/opensans_bold</item>
+        <item name="fontWeight">700</item>
+        <item name="android:textSize">16.sp</item>
+        <item name="lineHeight">24.sp</item>
+    </style>
+
+    <style name="contentSB">
+        <item name="fontFamily">@font/opensans_semibold</item>
+        <item name="fontWeight">700</item>
+        <item name="android:textSize">12.sp</item>
+        <item name="lineHeight">18.sp</item>
+    </style>
+
+    <style name="contentMB">
+        <item name="fontFamily">@font/opensans_semibold</item>
+        <item name="fontWeight">700</item>
+        <item name="android:textSize">14.sp</item>
+        <item name="lineHeight">21.sp</item>
+    </style>
+
+    <style name="contentMR">
+        <item name="fontFamily">@font/opensans_regular</item>
+        <item name="fontWeight">400</item>
+        <item name="android:textSize">14.sp</item>
+        <item name="lineHeight">21.sp</item>
+    </style>
+
+    <style name="contentSSB">
+        <item name="fontFamily">@font/opensans_semibold</item>
+        <item name="fontWeight">600</item>
+        <item name="android:textSize">12.sp</item>
+        <item name="lineHeight">18.sp</item>
+    </style>
+
+    <style name="labelLarge">
+        <item name="fontFamily">@font/opensans_bold</item>
+        <item name="fontWeight">700</item>
+        <item name="android:textSize">13.sp</item>
+    </style>
+
+    <style name="titleLarge">
+        <item name="fontFamily">@font/intermarche_bold</item>
+        <item name="fontWeight">700</item>
+        <item name="android:textSize">16.sp</item>
+    </style>
+
+    <style name="buttonM">
+        <item name="fontFamily">@font/opensans_bold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="lineHeight">16sp</item>
+
+    </style>
+
+    <style name="contentSR">
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">@font/opensans</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="contentS">
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">@font/opensans_bold</item>
+        <item name="lineHeight">18sp</item>
+
+    </style>
+</resources>

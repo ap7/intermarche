@@ -17,11 +17,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CornerSize
-import androidx.compose.material.Icon
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
 import androidx.compose.material.ripple.rememberRipple
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
@@ -61,7 +61,9 @@ fun FABFilters(filtersCount: Int, expanded: Boolean, onClick: () -> Unit) {
     FabMiddleScreenButton(
         onClick = onClick,
         expanded = expanded,
-        label = if (filtersCount == 0) stringResource(id = R.string.productsfilters_fab_button_text_zero)
+        label = if (filtersCount == 0) stringResource(
+            id = R.string.productsfilters_fab_button_text_zero
+        )
         else stringResource(
             id = R.string.productsfilters_fab_button_text,
             filtersCount
@@ -117,8 +119,7 @@ fun FabMiddleScreenButton(
                     ),
                 shape = MaterialTheme.shapes.small.copy(CornerSize(percent = 50)),
                 color = ItmColors.shadeBlack80,
-                contentColor = ItmColors.white,
-                elevation = 0.dp
+                contentColor = ItmColors.white
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,

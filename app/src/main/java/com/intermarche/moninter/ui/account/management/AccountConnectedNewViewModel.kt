@@ -19,10 +19,10 @@ import com.intermarche.moninter.domain.order.ItmOrdersUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.designsystem.foundations.InnitColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.home.toLabel
 import com.intermarche.moninter.ui.loading
+import com.intermarche.moninter.ui.smartconsoDesignSystem.InnitColors
 import com.intermarche.moninter.ui.toState
 import com.intermarche.moninter.utils.defaultZone
 import com.intermarche.moninter.utils.formatPrice

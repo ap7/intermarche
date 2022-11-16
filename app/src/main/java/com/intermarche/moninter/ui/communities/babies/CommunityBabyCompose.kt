@@ -16,10 +16,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.Card
+import androidx.compose.material3.Card
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -30,10 +29,9 @@ import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.communities.CommunitiesConditionsText
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCheckBox
-import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
+import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey600
-import com.intermarche.moninter.ui.designsystem.foundations.TextContentLR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
@@ -91,22 +89,13 @@ fun CommunityBabyScreen(
                     modifier = Modifier.fillMaxWidth()
                 )
                 Spacer(modifier = Modifier.height(24.dp))
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.clickable {
+                ItmCheckBox(
+                    checked = uiState.ongoingPregnancy,
+                    labelRes = R.string.community_baby_pregnancy_check,
+                    onCheckedChange = {
                         listenerAction.invoke(CommunityBabyAction.UpdatePregnancy)
                     }
-                ) {
-                    ItmCheckBox(
-                        checked = uiState.ongoingPregnancy,
-                        onCheckedChange = {
-                            listenerAction.invoke(CommunityBabyAction.UpdatePregnancy)
-                        }
-                    )
-                    TextContentLR(
-                        stringResource(id = R.string.community_baby_pregnancy_check)
-                    )
-                }
+                )
                 Spacer(modifier = Modifier.height(24.dp))
                 ItmOutlinedTextField(
                     value = uiState.babyName,
@@ -137,7 +126,7 @@ fun CommunityBabyScreen(
                         modifier = Modifier.fillMaxWidth(),
                         isError = uiState.dateErrorMessage != null,
                         errorMessageRes = uiState.dateErrorMessage
-                            ?: R.string.community_family_child_error,
+                            ?: R.string.community_family_child_error
                     )
                     Spacer(
                         modifier = Modifier
@@ -151,7 +140,7 @@ fun CommunityBabyScreen(
                 Spacer(modifier = Modifier.height(44.dp))
                 val wording = if (uiState.update) R.string.community_family_attachment_update_cta
                 else R.string.community_family_attachment_valid_cta
-                PrimaryButton(
+                ItmFilledButton(
                     labelRes = wording,
                     onClick = {
                         listenerAction.invoke(CommunityBabyAction.ValidBaby)
@@ -162,11 +151,13 @@ fun CommunityBabyScreen(
         }
         CommunitiesConditionsText(
             uiState.conditionsExtended,
-            R.string.community_baby_conditions_explanation, {
+            R.string.community_baby_conditions_explanation,
+            {
                 listenerAction.invoke(CommunityBabyAction.ExtendConditionsText)
-            }, {
-            listenerAction.invoke(CommunityBabyAction.ClickConditionsLink)
-        }
+            },
+            {
+                listenerAction.invoke(CommunityBabyAction.ClickConditionsLink)
+            }
         )
         TextContentSR(
             stringResource(R.string.community_family_attachment_valid_cta_conditions),

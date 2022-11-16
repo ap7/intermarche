@@ -326,7 +326,7 @@ class StoreLocatorActivity :
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.store_locator_menu, menu)
         menu.findItem(R.id.store_locator_menu_item_my_location)
-            .icon.tint(getColorCompat(R.color.red500))
+            .icon?.tint(getColorCompat(R.color.red500))
         return super.onCreateOptionsMenu(menu)
     }
 

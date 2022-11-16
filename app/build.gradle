@@ -75,7 +75,7 @@ android {
         compose true
     }
     composeOptions {
-        kotlinCompilerExtensionVersion '1.2.0'
+        kotlinCompilerExtensionVersion kotlin_compiler_extension_version
     }
     kotlinOptions {
         jvmTarget = JavaVersion.VERSION_1_8.toString()
@@ -252,6 +252,7 @@ dependencies {
     implementation project(':feature-flipping')
     implementation project(':i-annotation')
     implementation(project(':tools:debugger'))
+    implementation(project(':design-system'))
     implementation "dev.chrisbanes.snapper:snapper:$compose_snap_version"
 
     // Partners
@@ -337,7 +338,7 @@ dependencies {
     // Integration with activities
     implementation "androidx.activity:activity-compose:$compose_activity_version"
     // Compose Material Design
-    implementation "androidx.compose.material:material:$compose_material_version"
+    implementation 'androidx.compose.material3:material3:1.0.0'
     // Animations
     implementation "androidx.compose.animation:animation:$compose_animation_version"
     // Viewbindings
@@ -348,7 +349,6 @@ dependencies {
     implementation "androidx.lifecycle:lifecycle-viewmodel-compose:$lifecycle_viewmodel_compose_version"
     implementation "androidx.constraintlayout:constraintlayout-compose:$constraintlayout_compose_version"
     implementation "androidx.compose.runtime:runtime-livedata:$compose_livedata_version"
-    implementation "com.google.android.material:compose-theme-adapter:$compose_theme_version"
     implementation "androidx.navigation:navigation-fragment-ktx:$androidx_nav_version"
     implementation "androidx.navigation:navigation-ui-ktx:$androidx_nav_version"
     implementation "com.google.accompanist:accompanist-pager:$accompanist_version"

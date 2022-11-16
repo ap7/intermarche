@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.mkpSellerInfo
 
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -19,12 +18,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.ButtonDefaults.textButtonColors
-import androidx.compose.material.Divider
-import androidx.compose.material.Icon
-import androidx.compose.material.ScrollableTabRow
-import androidx.compose.material.Text
-import androidx.compose.material.TextButton
+import androidx.compose.material3.Divider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.ScrollableTabRow
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -52,12 +49,13 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.mkpSellerInfo.MkpSellerInfo
 import com.intermarche.moninter.domain.mkpSellerInfo.ShippingMkpSellerInfo
 import com.intermarche.moninter.ui.LoadImage
-import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
+import com.intermarche.moninter.ui.designsystem.ItmTab
+import com.intermarche.moninter.ui.designsystem.atoms.ItmTextButton
+import com.intermarche.moninter.ui.designsystem.atoms.SecondaryOutlinedButtonBlack
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
-import com.intermarche.moninter.ui.designsystem.foundations.ItmTab
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
-import com.intermarche.moninter.ui.designsystem.molecules.Rating
+import com.intermarche.moninter.ui.designsystem.molecules.ItmRatingGlobal
 import com.intermarche.moninter.ui.mkpSellerInfo.MkpSellerInfoItemConst.NUMBER_OF_REVIEW_MAX
 import com.intermarche.moninter.ui.mkpSellerInfo.MkpSellerInfoItemConst.SHIPPING_STORE_CODE
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -130,7 +128,7 @@ fun MkpSellerInfoItem(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(170.dp)
-                            .padding(top = 15.dp),
+                            .padding(top = 15.dp)
                     ) {
                         CardImgSeller(mkpSellerInfo, Modifier.align(Center))
                     }
@@ -147,25 +145,13 @@ fun MkpSellerInfoItem(
                     )
 
                     Spacer(modifier = Modifier.height(4.dp))
-                    Row(
-                        Modifier.padding(horizontal = 16.dp),
-                        horizontalArrangement = Arrangement.End,
-                        verticalAlignment = CenterVertically,
-                    ) {
-                        val rate = mkpSellerInfo.rate ?: 0
-                        Rating(rating = rate.toFloat())
-                        Text(
-                            text = "($rate/5)",
-                            fontSize = 16.sp,
-                            fontFamily = opensansFont,
-                            modifier = Modifier.padding(start = 16.dp)
-                        )
+                    mkpSellerInfo.rate?.toFloat()?.let {
+                        ItmRatingGlobal(it, "($it/5)", Modifier.padding(top = 16.dp, start = 16.dp))
                     }
-
                     Spacer(modifier = Modifier.height(4.dp))
                     mkpSellerInfo.evaluationsCount?.let {
                         if (it > 1) {
-                            SecondaryButton(
+                            ItmTextButton(
                                 labelString = stringResource(
                                     R.string.see_all_review_mkp_seller,
                                     it.toString()
@@ -191,7 +177,7 @@ fun MkpSellerInfoItem(
                                 )
                                 append(
                                     stringResource(
-                                        R.string.mkp_seller_country_shipping,
+                                        R.string.mkp_seller_country_shipping
                                     )
                                 )
                                 pop()
@@ -207,7 +193,7 @@ fun MkpSellerInfoItem(
                             },
                             Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 16.dp),
+                                .padding(horizontal = 16.dp)
                         )
                     }
 
@@ -246,7 +232,7 @@ fun MkpSellerInfoItem(
                 mkpSellerInfo.returnPolicy?.let {
                     item {
                         DropDownInfo(
-                            title = stringResource(R.string.mkp_seller_return_policy),
+                            title = stringResource(R.string.mkp_seller_return_policy)
                         ) {
                             DividingLine()
                             Text(
@@ -262,7 +248,7 @@ fun MkpSellerInfoItem(
                 if (mkpSellerEvaluationList.isNotEmpty()) {
                     item {
                         DropDownInfo(
-                            title = stringResource(R.string.mkp_seller_evaluation),
+                            title = stringResource(R.string.mkp_seller_evaluation)
                         ) {
                             DividingLine()
                             Column(
@@ -286,18 +272,17 @@ fun MkpSellerInfoItem(
                                             .fillMaxWidth()
                                             .padding(bottom = 16.dp)
                                     ) {
-                                        TextButton(
-                                            onClick = { seeAllReview.invoke(mkpSellerInfo.rate) },
-                                            shape = RoundedCornerShape(8.dp),
-                                            border = BorderStroke(1.dp, Color.Black),
-                                            colors = textButtonColors(
-                                                backgroundColor = Color.White,
-                                                contentColor = Color.Black
+                                        SecondaryOutlinedButtonBlack(
+                                            onClick = {
+                                                seeAllReview.invoke(
+                                                    mkpSellerInfo.rate
+                                                )
+                                            },
+                                            label = stringResource(
+                                                R.string.see_more_reviews_button_text
                                             ),
                                             modifier = Modifier.align(Center)
-                                        ) {
-                                            Text(text = stringResource(R.string.see_more_reviews_button_text))
-                                        }
+                                        )
                                     }
                                 }
                             }
@@ -309,7 +294,8 @@ fun MkpSellerInfoItem(
         }
         AnimatedVisibility(tabVisible) {
             ScrollableTabRow(
-                selectedTabIndex = tabIndex, backgroundColor = ItmColors.white,
+                selectedTabIndex = tabIndex,
+                containerColor = ItmColors.white,
                 contentColor = ItmColors.red500,
                 edgePadding = 0.dp,
                 modifier = Modifier.align(TopStart)
@@ -336,7 +322,6 @@ fun CardImgSeller(mkpSellerInfo: MkpSellerInfo, modifier: Modifier) {
             .border(1.dp, ItmColors.grey200, RoundedCornerShape(8.dp))
             .then(modifier)
     ) {
-
         LoadImage(
             imageUrl = mkpSellerInfo.image,
             placeHolder = R.drawable.bg_product_placeholder,
@@ -355,7 +340,7 @@ fun CardImgSeller(mkpSellerInfo: MkpSellerInfo, modifier: Modifier) {
 fun DropDownInfo(
     title: String,
     onExpended: (() -> Unit)? = null,
-    content: @Composable () -> Unit,
+    content: @Composable () -> Unit
 ) {
     var expanded by remember { mutableStateOf(true) }
     Column(Modifier.fillMaxWidth()) {
@@ -382,7 +367,7 @@ fun DropDownInfo(
                     id = if (expanded) R.drawable.ic_keyboard_arrow_up
                     else R.drawable.ic_keyboard_arrow_down
                 ),
-                contentDescription = "",
+                contentDescription = ""
             )
         }
 
@@ -399,14 +384,12 @@ fun ShippingMethod(shippingMkpSellerInfoList: List<ShippingMkpSellerInfo>) {
             .fillMaxWidth()
             .padding(16.dp)
     ) {
-
         shippingMkpSellerInfoList.forEach {
             Row(
                 Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp)
             ) {
-
                 Image(
                     painter = painterResource(
                         id = if (it.code != SHIPPING_STORE_CODE) R.drawable.ic_mode_de_livraison

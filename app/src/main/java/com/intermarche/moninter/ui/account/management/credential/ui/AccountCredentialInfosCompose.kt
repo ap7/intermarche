@@ -9,10 +9,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.Divider
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Text
-import androidx.compose.material.TextButton
+import androidx.compose.material3.Divider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
@@ -23,9 +22,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.State as UiState
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
+import com.intermarche.moninter.ui.designsystem.atoms.ItmTextButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import kotlinx.coroutines.flow.StateFlow
 
 @Composable
@@ -38,7 +38,7 @@ fun AccountCredentialsInfosScreenCompose(
     MonInterTheme {
         when (val uiState = uiData.value) {
             is UiState.Success -> AccountCredentialsContent(uiState.data, actionListener)
-            else -> Loader()
+            else -> ItmLoaderLarge()
         }
     }
 }
@@ -79,15 +79,16 @@ fun AccountCredentialsItemContent(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(text = stringResource(item.title), style = MaterialTheme.typography.body1)
-            TextButton(onClick = { actionListener.invoke(item.actionType) }) {
-                Text(stringResource(id = item.actionLabel))
-            }
+            Text(text = stringResource(item.title), style = MaterialTheme.typography.bodyLarge)
+            ItmTextButton(
+                labelRes = item.actionLabel,
+                onClick = { actionListener.invoke(item.actionType) }
+            )
         }
         Text(
             modifier = Modifier.padding(16.dp),
             text = item.description,
-            style = MaterialTheme.typography.body1.copy(color = ItmColors.shadeBlack55)
+            style = MaterialTheme.typography.bodyLarge.copy(color = ItmColors.shadeBlack55)
         )
         Divider(color = ItmColors.grey200)
     }

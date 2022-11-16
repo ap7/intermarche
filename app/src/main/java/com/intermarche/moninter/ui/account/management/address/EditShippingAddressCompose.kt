@@ -16,11 +16,13 @@ import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.Divider
-import androidx.compose.material.Icon
-import androidx.compose.material.Scaffold
-import androidx.compose.material.Surface
-import androidx.compose.material.rememberScaffoldState
+import androidx.compose.material3.Divider
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -35,30 +37,30 @@ import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.AddressAutoComplete
 import com.intermarche.moninter.domain.account.Floor
-import com.intermarche.moninter.ui.designsystem.atoms.ItmDropdownOutlinedField
+import com.intermarche.moninter.ui.designsystem.AutoCompleteOutlinedTextField
+import com.intermarche.moninter.ui.designsystem.ItmDropdownOutlinedField
+import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.atoms.ItmRadioButton
 import com.intermarche.moninter.ui.designsystem.atoms.ItmSwitch
-import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
-import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
+import com.intermarche.moninter.ui.designsystem.atoms.ItmTextButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
-import com.intermarche.moninter.ui.designsystem.molecules.AutoCompleteOutlinedTextField
-import com.intermarche.moninter.ui.designsystem.molecules.CollectMessagesForGenericSnackbar
 import com.intermarche.moninter.ui.designsystem.molecules.ItmDialogCustomContent
 import com.intermarche.moninter.ui.designsystem.molecules.ItmOutlinedTextField
-import com.intermarche.moninter.ui.designsystem.molecules.SnackBarComposeDataHolder
-import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarSearch
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
+import com.intermarche.moninter.ui.utils.CollectMessagesForGenericSnackbar
+import com.intermarche.moninter.ui.utils.SnackBarComposeDataHolder
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalFoundationApi::class)
+@OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
 @SuppressLint("UnusedMaterialScaffoldPaddingParameter")
 @Suppress("LongParameterList")
 @Composable
@@ -84,13 +86,16 @@ fun EditShippingAddressCompose(
     onSelectSupplement: (String?) -> Unit,
     onSelectIsMainAddress: (Boolean) -> Unit,
     onValidate: () -> Unit,
-    onDelete: () -> Unit,
+    onDelete: () -> Unit
 ) {
     val scope = rememberCoroutineScope()
-    val scaffoldState = rememberScaffoldState()
+    val snackbarHostState = remember { SnackbarHostState() }
     val bringCommentIntoViewRequester = remember { BringIntoViewRequester() }
 
-    CollectMessagesForGenericSnackbar(snackbarData = snackbarData, scaffoldState = scaffoldState)
+    CollectMessagesForGenericSnackbar(
+        snackbarData = snackbarData,
+        snackbarHostState = snackbarHostState
+    )
 
     state.apply {
         if (suggestions != null) {
@@ -111,20 +116,20 @@ fun EditShippingAddressCompose(
                 onClickValidateAutocompleteErrorAddress
             )
         } else Scaffold(
-            scaffoldState = scaffoldState,
             topBar = {
                 TopAppBarBack(
                     titleRes = R.string.productsfilters_title,
                     onBack = onClickBack
                 )
             },
+            snackbarHost = { SnackbarHost(snackbarHostState) },
             modifier = Modifier.fillMaxSize()
         ) {
             Column(
                 verticalArrangement = spacedBy(16.dp),
                 modifier = Modifier
                     .verticalScroll(rememberScrollState())
-                    .padding(16.dp)
+                    .padding(it).padding(16.dp)
             ) {
                 ItmOutlinedTextField(
                     value = label,
@@ -234,7 +239,7 @@ fun EditShippingAddressCompose(
                     }
                 }
 
-                PrimaryButton(
+                ItmFilledButton(
                     labelRes = R.string.validate,
                     onClick = onValidate,
                     modifier = Modifier.fillMaxWidth(),
@@ -242,7 +247,7 @@ fun EditShippingAddressCompose(
                 )
 
                 if (id != null && !isActiveAddress) {
-                    SecondaryButton(
+                    ItmTextButton(
                         labelRes = R.string.delete,
                         onClick = onDelete,
                         modifier = Modifier.fillMaxWidth()
@@ -268,9 +273,8 @@ fun SearchScreen(
     onChangeAutocompleteErrorMainAddress: (String) -> Unit,
     onChangeAutocompleteErrorZipcode: (String) -> Unit,
     onChangeAutocompleteErrorCity: (String) -> Unit,
-    onClickValidateAutocompleteErrorAddress: () -> Unit,
+    onClickValidateAutocompleteErrorAddress: () -> Unit
 ) {
-
     if (showAddressNotFoundPopup) {
         AddressNotFoundPopup(
             onClickEditAddress = null,
@@ -296,7 +300,7 @@ fun SearchScreen(
         }
         when {
             input.isEmpty() -> {}
-            suggestions.isEmpty() && isLoading -> Loader()
+            suggestions.isEmpty() && isLoading -> ItmLoaderLarge()
             errorAutocompleteState != null -> AutocompleteErrorScreen(
                 state = errorAutocompleteState,
                 onChangeAutocompleteErrorMainAddress = onChangeAutocompleteErrorMainAddress,
@@ -377,10 +381,10 @@ fun AutocompleteErrorScreen(
             modifier = Modifier.fillMaxWidth()
         )
 
-        PrimaryButton(
+        ItmFilledButton(
             labelRes = R.string.validate,
-            modifier = Modifier.fillMaxWidth(),
-            onClick = onClickValidate
+            onClick = onClickValidate,
+            modifier = Modifier.fillMaxWidth()
         )
     }
 }
@@ -469,20 +473,20 @@ fun AddressNotFoundPopup(
             )
             Surface(
                 shape = RoundedCornerShape(8.dp),
-                color = ItmColors.green50,
+                color = ItmColors.green50
             ) {
                 Column(
                     verticalArrangement = spacedBy(8.dp),
-                    modifier = Modifier.padding(16.dp),
+                    modifier = Modifier.padding(16.dp)
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = spacedBy(8.dp),
+                        horizontalArrangement = spacedBy(8.dp)
                     ) {
                         Icon(
                             painterResource(id = R.drawable.ic_lightbulb),
                             contentDescription = null,
-                            tint = ItmColors.green500,
+                            tint = ItmColors.green500
                         )
                         TextContentMB(
                             labelRes = R.string.account_address_edit_address_not_found_advice,

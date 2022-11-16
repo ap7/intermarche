@@ -12,7 +12,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Card
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,7 +40,7 @@ fun ProspectusItem(
     onProspectusClick: (prospectus: UiHomeProspectus) -> Unit
 ) {
     Card(
-        elevation = 0.dp,
+        elevation = CardDefaults.elevatedCardElevation(0.dp),
         border = BorderStroke(1.dp, colorResource(id = R.color.grey200)),
         shape = RoundedCornerShape(4.dp),
         modifier = Modifier

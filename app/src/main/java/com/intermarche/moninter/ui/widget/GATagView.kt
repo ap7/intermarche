@@ -6,10 +6,10 @@ import android.util.AttributeSet
 import android.view.ContextThemeWrapper
 import android.view.View
 import android.view.View.OnClickListener
-import android.widget.ImageButton
 import android.widget.LinearLayout
-import android.widget.TextView
 import androidx.appcompat.widget.AppCompatButton
+import androidx.appcompat.widget.AppCompatImageButton
+import androidx.appcompat.widget.AppCompatTextView
 import androidx.cardview.widget.CardView
 import androidx.constraintlayout.widget.ConstraintLayout
 import com.intermarche.moninter.R
@@ -20,7 +20,7 @@ import javax.inject.Inject
 open class GATagButtonView @JvmOverloads constructor(
     context: Context,
     attributeSet: AttributeSet? = null,
-    defStyleAttr: Int = 0
+    defStyleAttr: Int = R.style.AppTheme_Button
 ) : AppCompatButton(context, attributeSet, defStyleAttr) {
     var eventLabel: String? = null
     var eventName: String? = null
@@ -42,7 +42,7 @@ open class GATagImageButtonView @JvmOverloads constructor(
     context: Context,
     attributeSet: AttributeSet? = null,
     defStyleAttr: Int = 0
-) : ImageButton(context, attributeSet, defStyleAttr) {
+) : AppCompatImageButton(context, attributeSet, defStyleAttr) {
     var eventLabel: String? = null
     var eventName: String? = null
 
@@ -105,7 +105,7 @@ open class GATagTextView @JvmOverloads constructor(
     context: Context,
     attributeSet: AttributeSet? = null,
     defStyleAttr: Int = 0
-) : TextView(context, attributeSet, defStyleAttr) {
+) : AppCompatTextView(context, attributeSet, defStyleAttr) {
     var eventLabel: String? = null
     var eventName: String? = null
 
@@ -153,7 +153,11 @@ class GATAGUtils {
             val attrs = attributeSet?.let {
                 context.theme.obtainStyledAttributes(it, R.styleable.GaEvent, defStyleAttr, 0)
             }
-            return (attrs?.getString(R.styleable.GaEvent_eventLabel) to attrs?.getString(R.styleable.GaEvent_eventName))
+            return (
+                attrs?.getString(R.styleable.GaEvent_eventLabel) to attrs?.getString(
+                    R.styleable.GaEvent_eventName
+                )
+                )
         }
 
         fun warpClickListener(l: OnClickListener?): GaClickListener {
@@ -185,7 +189,6 @@ open class GaClickListener() : View.OnClickListener {
             val eventName = eventParams?.second
             if (eventLabel != null && eventName != null) {
                 if (!::tagManager.isInitialized) {
-
                     // When a view has the android:theme attribute, it doesn't use its activity's context directly.
                     // Instead, the android framework will "wrap" the activity's context in a ContextThemeWrapper in order to modify the view's theme.
                     // To access the activity from this wrapper, you'll have to "unwrap" it using baseContext

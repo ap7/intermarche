@@ -11,10 +11,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Card
-import androidx.compose.material.Divider
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Text
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,7 +25,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.shop.HomeShop.ShopImages
 import com.intermarche.moninter.ui.LoadImage
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.skydoves.landscapist.CircularReveal
 
 @Composable
@@ -33,7 +34,6 @@ fun ShopListItem(
     shop: HomeShop,
     onItemClick: (HomeShop) -> Unit
 ) {
-
     Card(
         modifier = Modifier
             .clickable { onItemClick(shop) }
@@ -41,14 +41,13 @@ fun ShopListItem(
             .padding(5.dp)
             .height(110.dp),
         shape = RoundedCornerShape(8.dp),
-        elevation = 4.dp
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .fillMaxSize()
         ) {
-
             LoadImage(
                 imageUrl = shop.images.mainImageUrl,
                 placeHolder = R.drawable.bg_product_placeholder,
@@ -59,8 +58,7 @@ fun ShopListItem(
                 previewPlaceHolder = R.drawable.ic_product_error
             )
 
-            Divider(
-                color = ItmColors.grey300,
+            ItmDivider(
                 modifier = Modifier
                     .fillMaxHeight()
                     .width(1.dp)
@@ -70,7 +68,7 @@ fun ShopListItem(
                     .padding(16.dp)
                     .weight(1f),
                 text = shop.title,
-                style = MaterialTheme.typography.h3,
+                style = MaterialTheme.typography.displaySmall
             )
         }
     }
@@ -85,7 +83,9 @@ fun ShopListItemPreview() {
         "7",
         "ON RECOMMENCE A ZERO",
         "",
-        shopImg,
+        shopImg
     )
-    ShopListItem(shop) {}
+    MonInterTheme {
+        ShopListItem(shop) {}
+    }
 }

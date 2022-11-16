@@ -5,15 +5,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material.Divider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
-import com.intermarche.moninter.ui.designsystem.molecules.InfoHeader
+import com.intermarche.moninter.ui.designsystem.InfoHeader
+import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.designsystem.molecules.ItmDialogCustomContent
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.toNullableAnnotatedString
@@ -40,7 +39,7 @@ fun DialogProductList(
     @StringRes secondaryActionLabelRes: Int? = null,
     secondaryActionLabelAnnotatedString: AnnotatedString? = null,
     secondaryActionLabelResData: LabelHolder? = null,
-    secondaryAction: (() -> Unit)? = null,
+    secondaryAction: (() -> Unit)? = null
 ) {
     ItmDialogCustomContent(
         onDismissRequest = onDismissRequest,
@@ -62,7 +61,10 @@ fun DialogProductList(
     ) {
         DialogContentProductList(
             message = toNullableAnnotatedString(
-                messageString, messageRes, messageAnnotatedString, messageResData
+                messageString,
+                messageRes,
+                messageAnnotatedString,
+                messageResData
             ),
             products = products
         )
@@ -92,7 +94,7 @@ internal fun DialogContentProductList(
             itemsIndexed(products) { index, product ->
                 CellProductForDialogs(product)
                 if (index < products.lastIndex) {
-                    Divider(color = ItmColors.shadeBlack14)
+                    ItmDivider()
                 }
             }
         }

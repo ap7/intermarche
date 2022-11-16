@@ -28,11 +28,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.shop.HomeShop
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
-import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.home.v3.HomeShopCardSeeMoreProduct
 import com.intermarche.moninter.ui.home.v3.HomeVisualShop
 import com.intermarche.moninter.ui.home.v3.SHOP_CARD_HEIGHT
@@ -76,7 +76,7 @@ fun HomePromotionSliderComposable(
             )
             Spacer(Modifier.height(16.dp))
             if (shopsState.loading) {
-                Loader(modifier = Modifier.height(SHOP_CARD_HEIGHT))
+                ItmLoaderLarge(modifier = Modifier.height(SHOP_CARD_HEIGHT))
             } else {
                 val error = shopsState.error
                 if (error != null) {

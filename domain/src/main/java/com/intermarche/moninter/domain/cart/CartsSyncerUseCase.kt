@@ -94,7 +94,6 @@ class CartsSyncerUseCase(
     private suspend fun synchronizeCarts(
         valuationNeeded: Boolean
     ): Result<SynchronizedItems.FilledSynchronizedItems> = runSuspendCatching {
-
         val rcId = onlinePreferences.getAuthProfile()?.accountId
         val anonymousCartId = cartRepository.serverCartId?.takeIf { rcId == null }
 
@@ -109,7 +108,7 @@ class CartsSyncerUseCase(
             anonymousCartId = anonymousCartId,
             valuationNeeded = valuationNeeded,
             events = events,
-            cartSnapshot = cartSnapshot,
+            cartSnapshot = cartSnapshot
         ).map {
             cartRepository.updateCartsSnapshot(
                 validatedItems = events,

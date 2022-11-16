@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Text
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -19,16 +19,16 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.cart.view.CheckoutFooter
 import com.intermarche.moninter.ui.cart.view.StockChangedDialog
-import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
-import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
+import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
+import com.intermarche.moninter.ui.designsystem.atoms.ItmTextButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.molecules.ItmDialog
 import com.intermarche.moninter.ui.designsystem.molecules.ItmDialogCustomContent
+import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
 import com.intermarche.moninter.ui.designsystem.utils.toNullableAnnotatedString
-import com.intermarche.moninter.ui.shared.entities.DialogUIState
 
 @Composable
 fun PaymentScreen(
@@ -38,7 +38,7 @@ fun PaymentScreen(
 ) {
     CheckoutFooter(
         state = state.footerUiState,
-        bottomSheetBehaviour = bottomSheetBehaviour,
+        bottomSheetBehaviour = bottomSheetBehaviour
     )
     state.apply {
         errorPaymentFallback?.let {
@@ -54,7 +54,7 @@ fun PaymentScreen(
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun PaymentFallbackDialog(
-    error: DialogUIState,
+    error: DialogUIState
 ) {
     error.apply {
         ItmDialogCustomContent(
@@ -82,7 +82,7 @@ fun PaymentFallbackDialog(
                         textAlign = TextAlign.Center,
                         modifier = Modifier.padding(top = 16.dp)
                     )
-                    PrimaryButton(
+                    ItmFilledButton(
                         labelString = primaryActionLabelString,
                         labelRes = primaryActionLabelRes,
                         labelAnnotatedString = primaryActionLabelAnnotatedString,
@@ -99,9 +99,9 @@ fun PaymentFallbackDialog(
                         secondaryActionLabelResData
                     )
                     if (secondaryLabel != null && secondaryAction != null) {
-                        SecondaryButton(
+                        ItmTextButton(
                             labelAnnotatedString = secondaryLabel,
-                            onClick = secondaryAction,
+                            onClick = secondaryAction!!,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(top = 8.dp)

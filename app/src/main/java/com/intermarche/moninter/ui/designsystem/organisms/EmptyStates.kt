@@ -12,10 +12,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.CircularProgressIndicator
-import androidx.compose.material.LinearProgressIndicator
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Text
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,9 +26,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.NetworkUnavailableException
-import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
-import com.intermarche.moninter.ui.designsystem.atoms.SecondaryButton
-import com.intermarche.moninter.ui.designsystem.atoms.ToggleSection
+import com.intermarche.moninter.ui.designsystem.ToggleSection
+import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
+import com.intermarche.moninter.ui.designsystem.atoms.ItmTextButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
@@ -39,7 +39,7 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 
 @Composable
 fun EmptyStateFromModel(
-    emptyStateModel: EmptyStateModel = EmptyStateModel(),
+    emptyStateModel: EmptyStateModel,
     modifier: Modifier = Modifier
 ) {
     val title = if (emptyStateModel.errorThrowable != null) {
@@ -145,30 +145,32 @@ private fun EmptyStateView(
         Spacer(modifier = Modifier.height(40.dp))
         Text(
             text = title,
-            style = MaterialTheme.typography.h3,
+            style = MaterialTheme.typography.displaySmall,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 16.dp)
         )
         desc?.let {
             Text(
                 text = it,
-                style = MaterialTheme.typography.body1,
+                style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 16.dp)
             )
         }
-        primaryActionLabel?.let {
-            PrimaryButton(
-                labelAnnotatedString = it,
-                onClick = onClickPrimaryAction,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .defaultMinSize(48.dp)
-                    .padding(top = 24.dp)
-            )
+        primaryActionLabel?.let { label ->
+            onClickPrimaryAction?.let {
+                ItmFilledButton(
+                    labelAnnotatedString = label,
+                    onClick = onClickPrimaryAction,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .defaultMinSize(48.dp)
+                        .padding(top = 24.dp)
+                )
+            }
         }
         secondaryActionLabel?.let {
-            SecondaryButton(
+            ItmTextButton(
                 labelAnnotatedString = it,
                 onClick = onClickSecondaryAction ?: {},
                 modifier = Modifier
@@ -181,7 +183,7 @@ private fun EmptyStateView(
 
 @Composable
 fun ErrorState(
-    titleRef: Int = R.string.title_inactivity_tunel_popup,
+    titleRef: Int = R.string.error_unexpected,
     descRef: Int? = null,
     imageRef: Int = R.drawable.img_warning_connect,
     primaryActionLabelRef: Int = R.string.retry,
@@ -214,21 +216,6 @@ fun HorizontalLoadingBar() {
     }
 }
 
-@Preview
-@Composable
-fun Loader(
-    modifier: Modifier = Modifier
-) {
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = modifier
-            .fillMaxSize()
-            .then(modifier)
-    ) {
-        CircularProgressIndicator()
-    }
-}
-
 data class EmptyStateModel(
     val titleString: String? = null,
     @StringRes val titleRes: Int? = null,
@@ -258,12 +245,11 @@ private fun display() {
     MonInterTheme {
         Column {
             ToggleSection(label = "ToggleSection", expanded = false, onExpand = {}, content = {})
-            EmptyState(titleRes = R.string.error_unexpected)
             Spacer(Modifier.height(16.dp))
             HorizontalLoadingBar()
             Spacer(Modifier.height(16.dp))
             Box(modifier = Modifier.height(150.dp)) {
-                Loader()
+                ItmLoaderLarge()
             }
             Spacer(Modifier.height(16.dp))
         }
@@ -289,7 +275,7 @@ private fun displayError() {
 fun PresentEmptyStates() {
     MonInterTheme {
         Column {
-            EmptyState(titleRes = R.string.error_unexpected)
+            EmptyState(titleRes = R.string.error_unexpected, imageRef = R.drawable.img_no_product)
             ErrorState(
                 descRef = null,
                 onClickPrimaryAction = {},

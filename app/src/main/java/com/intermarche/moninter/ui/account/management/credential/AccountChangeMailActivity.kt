@@ -3,12 +3,13 @@ package com.intermarche.moninter.ui.account.management.credential
 import android.content.Context
 import android.os.Bundle
 import androidx.activity.viewModels
-import androidx.compose.material.Scaffold
-import androidx.compose.material.ScaffoldState
-import androidx.compose.material.rememberScaffoldState
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
@@ -16,8 +17,8 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.credential.ui.AccountChangeMailForm
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.molecules.ItmDialog
-import com.intermarche.moninter.ui.designsystem.molecules.ItmRetrySnackbarHost
-import com.intermarche.moninter.ui.designsystem.molecules.ShowGenericErrorSnackBar
+import com.intermarche.moninter.ui.utils.ItmSnackbarHost
+import com.intermarche.moninter.ui.utils.ShowGenericErrorSnackBar
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
@@ -33,17 +34,17 @@ class AccountChangeMailActivity :
     lateinit var viewModelFactory: AccountChangeMailViewModelFactory
     private val viewModel by viewModels<AccountChangeMailViewModel> { viewModelFactory }
 
+    @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.signUpComponent().inject(this)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         findViewById<ComposeView>(R.id.generic_compose_view).setContent {
-            val scaffoldState = rememberScaffoldState()
             MonInterTheme {
+                val snackbarHostState = remember { SnackbarHostState() }
                 Scaffold(
                     modifier = Modifier,
-                    scaffoldState = scaffoldState,
-                    snackbarHost = ItmRetrySnackbarHost()
+                    snackbarHost = { ItmSnackbarHost(snackbarHostState) }
                 ) {
                     val uiDataState: State<AccountChangeMailForm> =
                         viewModel.uiState.collectAsState()
@@ -55,7 +56,7 @@ class AccountChangeMailActivity :
                         })
                         ShowMailChangedDialog(uiData)
                         ShowUsedEmailErrorDialog(uiData = uiData)
-                        ShowGlobalErrorSnackBar(uiData, scaffoldState)
+                        ShowGlobalErrorSnackBar(uiData, snackbarHostState)
                     }
                 }
             }
@@ -101,12 +102,14 @@ class AccountChangeMailActivity :
     @Composable
     private fun ShowGlobalErrorSnackBar(
         uiData: AccountChangeMailForm,
-        scaffoldState: ScaffoldState
+        scaffoldState: SnackbarHostState
     ) {
         if (uiData.hasGlobalError) {
             tagEMailChangeStatus(false)
             ShowGenericErrorSnackBar(
                 scaffoldState,
+                messageLabel = R.string.error_ws,
+                actionLabel = R.string.retry,
                 onDismiss = {
                     viewModel.onErrorMessageDismissed()
                 },

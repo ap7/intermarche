@@ -74,17 +74,17 @@ class SmartConsoPrefencesRecapActivity :
                     }
                 }
                 slideUp.addListener(object : AnimatorListener {
-                    override fun onAnimationRepeat(animation: Animator?) {
+                    override fun onAnimationRepeat(animation: Animator) {
                     }
 
-                    override fun onAnimationEnd(animation: Animator?) {
+                    override fun onAnimationEnd(animation: Animator) {
                         onStartAnimationEnded()
                     }
 
-                    override fun onAnimationCancel(animation: Animator?) {
+                    override fun onAnimationCancel(animation: Animator) {
                     }
 
-                    override fun onAnimationStart(animation: Animator?) {
+                    override fun onAnimationStart(animation: Animator) {
                     }
                 })
                 this.show()
@@ -317,7 +317,9 @@ class SmartConsoPrefencesRecapActivity :
                     this.setTitle(R.string.smart_conso_preferences_delet_dialog_title)
                     this.setMessage(R.string.smart_conso_preferences_delet_dialog_message)
                     this.setCancelable(false)
-                    this.setPositiveButton(R.string.smart_conso_preferences_delet_dialog_button_text) { dialogInterface, _ ->
+                    this.setPositiveButton(
+                        R.string.smart_conso_preferences_delet_dialog_button_text
+                    ) { dialogInterface, _ ->
                         tagManager.tagScreenView(
                             appellant = getString(R.string.screen_reset_ses)
                         )

@@ -9,8 +9,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Card
-import androidx.compose.material.Text
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -21,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.LoyaltyStatus
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.conifer100
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.conifer500
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
@@ -39,11 +41,13 @@ fun LoyaltyAmount(
             .background(white)
             .padding(16.dp)
             .clickable {
-                if (status is LoyaltyStatus.Card)
+                if (status is LoyaltyStatus.Card) {
                     listenerFidelity.invoke(FidelityActions.CardRedirect)
+                }
             }
             .fillMaxWidth(),
-        shape = RoundedCornerShape(8.dp)
+        shape = RoundedCornerShape(8.dp),
+        colors = CardDefaults.cardColors(ItmColors.white)
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             Column(

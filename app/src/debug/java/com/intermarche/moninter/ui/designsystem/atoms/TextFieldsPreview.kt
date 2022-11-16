@@ -11,7 +11,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.intermarche.moninter.ui.designsystem.atoms.ItmDropdownOutlinedField
+import com.intermarche.moninter.ui.designsystem.ItmDropdownOutlinedField
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.molecules.ItmFilledTextField

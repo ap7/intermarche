@@ -62,9 +62,9 @@ import com.intermarche.moninter.ui.checkout.delivery.CheckoutFooterUiState
 import com.intermarche.moninter.ui.checkout.orderrecap.OrderRecapAddressesViewHolder
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity.Companion.PAYLINE_TOKEN_PARAMETER_NAME
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
+import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
 import com.intermarche.moninter.ui.designsystem.utils.htmlRes
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
-import com.intermarche.moninter.ui.shared.entities.DialogUIState
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.widget.CartHeaderViewModel
@@ -277,6 +277,7 @@ class PaymentViewModel(
     private fun dismissError() {
         _state.update { it.copy(error = null) }
     }
+
     private fun dismissErrorRedirectTo(event: SingleEvent) {
         dismissError()
         clearOnBack()
@@ -305,13 +306,13 @@ class PaymentViewModel(
                     paymentRedirectionUrl = url
                     withContext(Dispatchers.Main) {
                         singleEvent.pushEvent(
-                            if (url.contains(PAYLINE_TOKEN_PARAMETER_NAME))
+                            if (url.contains(PAYLINE_TOKEN_PARAMETER_NAME)) {
                                 SingleEvent.GotoPaylineWebview(
                                     url,
                                     isCashbackUsed(),
                                     paymentAttemptDone
                                 )
-                            else SingleEvent.GotoPayboxWebview(url, isCashbackUsed())
+                            } else SingleEvent.GotoPayboxWebview(url, isCashbackUsed())
                         )
                     }
                 }
@@ -338,12 +339,16 @@ class PaymentViewModel(
         when (throwable) {
             is OrderExceptionalPaymentRecommended ->
                 showRetryPaymentElements(
-                    throwable.traceId, throwable.errorCode.toSupportCode(), true
+                    throwable.traceId,
+                    throwable.errorCode.toSupportCode(),
+                    true
                 )
 
             is OrderOnlinePaymentNotRecommendedException ->
                 showRetryPaymentElements(
-                    throwable.traceId, throwable.errorCode.toSupportCode(), false
+                    throwable.traceId,
+                    throwable.errorCode.toSupportCode(),
+                    false
                 )
 
             is OrderBadRequestException -> showError(
@@ -395,11 +400,15 @@ class PaymentViewModel(
             when (throwable.errorCode) {
                 ValidationErrorCode.EXCEPTIONAL_PAYMENT_RECOMMENDED ->
                     showRetryPaymentElements(
-                        throwable.traceId, throwable.errorCode.toSupportCode(), true
+                        throwable.traceId,
+                        throwable.errorCode.toSupportCode(),
+                        true
                     )
                 ValidationErrorCode.ONLINE_PAYMENT_NOT_RECOMMENDED ->
                     showRetryPaymentElements(
-                        throwable.traceId, throwable.errorCode.toSupportCode(), false
+                        throwable.traceId,
+                        throwable.errorCode.toSupportCode(),
+                        false
                     )
 
                 else -> showError(
@@ -744,7 +753,9 @@ private fun OrderErrorCode.toTitle(throwable: Throwable) = when (this) {
     OrderErrorCode.UNAVAILABLE_SLOT,
     OrderErrorCode.UNAVAILABLE_DELIVERY_SLOT,
     OrderErrorCode.SLOT_NOT_FOUND -> stringRes(R.string.payment_error_timeslot_full_title)
-    OrderErrorCode.LOYALTY_BALANCE_EXCEEDED -> stringRes(R.string.payment_error_loyalty_balance_title)
+    OrderErrorCode.LOYALTY_BALANCE_EXCEEDED -> stringRes(
+        R.string.payment_error_loyalty_balance_title
+    )
     OrderErrorCode.INVALID_ORDER_AMOUNT -> stringRes(R.string.payment_error_cart_amount_title)
     OrderErrorCode.BASKET_NOT_SYNC -> stringRes(R.string.payment_error_cart_changed_title)
 

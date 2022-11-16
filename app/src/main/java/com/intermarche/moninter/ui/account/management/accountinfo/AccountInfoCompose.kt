@@ -23,8 +23,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.Card
-import androidx.compose.material.Text
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
@@ -41,10 +42,10 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.R
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
-import com.intermarche.moninter.ui.designsystem.organisms.Loader
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -83,7 +84,7 @@ fun AccountInfoCompose(
             )
         }
         if (isLoading.value == true) {
-            Loader()
+            ItmLoaderLarge()
         }
     }
 }
@@ -95,11 +96,13 @@ enum class AccountInfoEntries(
     val interactionLabel: String
 ) {
     PROFILE(
-        R.drawable.ic_compte_client, R.string.account_info_item_profile,
+        R.drawable.ic_compte_client,
+        R.string.account_info_item_profile,
         interactionLabel = "mes_informations::mon_profil"
     ),
     ADDRESS(
-        R.drawable.ic_address, R.string.account_info_item_address,
+        R.drawable.ic_address,
+        R.string.account_info_item_address,
         interactionLabel = "mes_informations::mes_adresses"
     ),
     PAYMENT(
@@ -109,11 +112,13 @@ enum class AccountInfoEntries(
         interactionLabel = "mes_informations::mes_moyens_de_paiement"
     ),
     CREDENTIALS(
-        R.drawable.ic_lock_black, R.string.account_info_item_credentials,
+        R.drawable.ic_lock_black,
+        R.string.account_info_item_credentials,
         interactionLabel = "mes_informations::mes_identifiants"
     ),
     CONSENT(
-        R.drawable.ic_user_prefs, R.string.account_info_item_preferences,
+        R.drawable.ic_user_prefs,
+        R.string.account_info_item_preferences,
         interactionLabel = "mes_informations::mes_préférences"
     )
 }
@@ -121,8 +126,7 @@ enum class AccountInfoEntries(
 @Composable
 fun AccountInfoItem(imageRes: Int, textRes: Int, onClick: (() -> Unit)) {
     Card(
-        elevation = 2.dp,
-        backgroundColor = ItmColors.white,
+        elevation = CardDefaults.cardElevation(2.dp),
         shape = RoundedCornerShape(16.dp),
         modifier = Modifier
             .fillMaxWidth()
@@ -169,14 +173,18 @@ fun AccountInfoItem(imageRes: Int, textRes: Int, onClick: (() -> Unit)) {
 @Preview
 @Composable
 fun PreviewAccountInfoItem() {
-    AccountInfoItem(
-        imageRes = R.drawable.ic_compte_client,
-        textRes = R.string.account_info_item_profile
-    ) {}
+    MonInterTheme {
+        AccountInfoItem(
+            imageRes = R.drawable.ic_compte_client,
+            textRes = R.string.account_info_item_profile
+        ) {}
+    }
 }
 
 @Preview
 @Composable
 fun PreviewAccountInfoCompose() {
-    AccountInfoCompose({}, MutableLiveData(false))
+    MonInterTheme {
+        AccountInfoCompose({}, MutableLiveData(false))
+    }
 }

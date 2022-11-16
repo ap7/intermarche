@@ -16,13 +16,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.Divider
-import androidx.compose.material.Scaffold
-import androidx.compose.material.Text
-import androidx.compose.material.rememberScaffoldState
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -34,22 +35,22 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey100
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
-import com.intermarche.moninter.ui.designsystem.molecules.CollectMessagesForGenericSnackbar
-import com.intermarche.moninter.ui.designsystem.molecules.ItmRetrySnackbarHost
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
-import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
+import com.intermarche.moninter.ui.utils.CollectMessagesForGenericSnackbar
+import com.intermarche.moninter.ui.utils.ItmSnackbarHost
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CustomOffersProductsScreen(
     viewModel: CustomOfferProductsViewModel,
@@ -58,15 +59,13 @@ fun CustomOffersProductsScreen(
 ) {
     val customOffer = viewModel.customOffer.observeAsState()
     val products = viewModel.customOfferProducts.collectAsState()
-
-    val scaffoldState = rememberScaffoldState()
+    val snackbarHostState = remember { SnackbarHostState() }
 
     Scaffold(
         modifier = Modifier,
-        scaffoldState = scaffoldState,
-        snackbarHost = ItmRetrySnackbarHost()
-    ) {
-        CollectMessagesForGenericSnackbar(viewModel.wordingFeedback, scaffoldState)
+        snackbarHost = { ItmSnackbarHost(snackbarHostState) }
+    ) { _ ->
+        CollectMessagesForGenericSnackbar(viewModel.wordingFeedback, snackbarHostState)
         when (val productList = products.value) {
             is State.Success -> CustomOffersProductsList(
                 customOffer.value,
@@ -78,7 +77,7 @@ fun CustomOffersProductsScreen(
                 onClickPrimaryAction = { listenerActions.invoke(CustomOfferProductsAction.Retry) },
                 throwable = productList.throwable
             )
-            else -> Loader()
+            else -> ItmLoaderLarge()
         }
     }
 }
@@ -108,7 +107,7 @@ fun CustomOffersProductsList(
                 cartRendering = CellProductCartRendering.NONE,
                 customOffer = true
             )
-            Divider(color = ItmColors.grey50)
+            ItmDivider()
         }
     }
 }
@@ -139,7 +138,7 @@ fun CustomOfferDetail(
                         text = stringResource(
                             id = R.string.custom_offers_offers_remaining_uses,
                             offer.offersRemaining,
-                            offer.maxAvailableOffers,
+                            offer.maxAvailableOffers
                         ),
                         fontFamily = opensansFont,
                         fontWeight = FontWeight.SemiBold,
@@ -195,7 +194,8 @@ fun CustomOfferExplanationDetail(
         val textValue = if (offer.freeBundleQty > 0) {
             stringResource(
                 R.string.custom_offers_detail_discount_detail_bundle,
-                discount, offer.data.discount.minimumNumberProduct
+                discount,
+                offer.data.discount.minimumNumberProduct
             )
         } else if (discount.isNotBlank()) {
             stringResource(R.string.custom_offers_detail_discount_detail, discount)
@@ -215,7 +215,7 @@ fun CustomOfferExplanationDetail(
             if (it is CustomOfferProductsAction.SeeCGU) listener.invoke()
         }
         Spacer(modifier = Modifier.height(16.dp))
-        Divider(color = grey100, modifier = Modifier.padding(horizontal = 16.dp))
+        ItmDivider(modifier = Modifier.padding(horizontal = 16.dp))
         Spacer(modifier = Modifier.height(16.dp))
         TextContentSB(
             labelRes = R.string.custom_offers_detail_discount_usage_title,

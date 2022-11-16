@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.home.view
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -12,9 +11,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Card
-import androidx.compose.material.Text
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -40,19 +40,17 @@ import com.intermarche.moninter.ui.home.UiLastOrder
 import com.intermarche.moninter.utils.now
 import java.util.Currency
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun LastOrderSection(orderInfo: UiLastOrder, onOrderClick: (OrderPlaced) -> Unit) {
     MonInterTheme {
         Box(Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
             Card(
-                elevation = 2.dp,
+                elevation = CardDefaults.cardElevation(2.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { onOrderClick.invoke(orderInfo.order) },
-                shape = RoundedCornerShape(4.dp)
+                    .clickable { onOrderClick.invoke(orderInfo.order) }
             ) {
-                ConstraintLayout {
+                ConstraintLayout(Modifier.fillMaxWidth().wrapContentHeight()) {
                     val (image) = createRefs()
 
                     Image(
@@ -88,7 +86,7 @@ fun LastOrderSection(orderInfo: UiLastOrder, onOrderClick: (OrderPlaced) -> Unit
                                 text = orderInfo.status,
                                 color = Color(orderInfo.statusColorRes),
                                 fontFamily = intermarcheFont,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.Bold
                             )
                         }
                         Text(text = orderInfo.pickUpDateTime)

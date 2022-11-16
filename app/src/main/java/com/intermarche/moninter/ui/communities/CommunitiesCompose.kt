@@ -16,8 +16,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.Card
-import androidx.compose.material.Divider
+import androidx.compose.material3.Card
+import androidx.compose.material3.Divider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
@@ -108,11 +108,11 @@ fun Communities(
 @Composable
 fun CommunityCard(
     infos: CommunitiesUIState,
-    listener: (action: CommunitiesAction) -> Unit,
+    listener: (action: CommunitiesAction) -> Unit
 ) {
     val cardInfos = infos.uiState
     Card(
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(16.dp)
     ) {
         CommunityCardEdit(infos, listener)
         Column(
@@ -157,7 +157,7 @@ fun CommunityCard(
                     CommunityStatus.DESINSCRIT -> {
                         CommunityClosedContent(
                             infos,
-                            listener,
+                            listener
                         )
                     }
                     CommunityStatus.REFUSE -> {
@@ -166,14 +166,14 @@ fun CommunityCard(
                         } else {
                             CommunityClosedContent(
                                 infos,
-                                listener,
+                                listener
                             )
                         }
                     }
                     CommunityStatus.CLOTURE -> {
                         CommunityInvalidContent(
                             infos,
-                            listener,
+                            listener
                         )
                     }
                     else -> {
@@ -245,7 +245,11 @@ fun CommunitiesConditionsText(
             }
         }
         val arrow =
-            if (extended) R.drawable.ic_arrow_up else R.drawable.ic_arrow_down
+            if (extended) {
+                com.intermarche.moninter.design_system.R.drawable.ic_chevron_up
+            } else {
+                com.intermarche.moninter.design_system.R.drawable.ic_chevron_down
+            }
         Image(
             painter = painterResource(arrow),
             contentDescription = null,

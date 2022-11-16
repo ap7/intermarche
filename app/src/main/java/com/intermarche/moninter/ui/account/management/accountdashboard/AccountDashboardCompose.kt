@@ -24,9 +24,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Card
-import androidx.compose.material.Divider
-import androidx.compose.material.Text
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Divider
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.livedata.observeAsState
@@ -53,6 +54,8 @@ import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewMod
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.AccountDashboardEntry
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.DashBoardEntryState
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.DashBoardHeaderAccountDisplay
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderSmall
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.red500
@@ -61,7 +64,6 @@ import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
-import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
 import kotlin.math.min
 import kotlinx.coroutines.flow.StateFlow
@@ -102,7 +104,8 @@ fun AccountDashboardCompose(
         ) {
             val (headerSmallRef, listRef) = createRefs()
             Card(
-                elevation = 16.dp,
+                elevation = CardDefaults.cardElevation(16.dp),
+                shape = RoundedCornerShape(0),
                 modifier = Modifier
                     .constrainAs(headerSmallRef) {
                         top.linkTo(parent.top)
@@ -113,13 +116,15 @@ fun AccountDashboardCompose(
                 AccountDashboardCollapsedHeader(headerStateObserver.value, actionListener)
             }
             val heightOffset = when (val headerData = headerStateObserver.value) {
-                is State.Success -> if (headerData.data.loyaltyStatus !is LoyaltyStatus.Card)
-                    HeaderHeightNoFidOffset else 0
+                is State.Success -> if (headerData.data.loyaltyStatus !is LoyaltyStatus.Card) {
+                    HeaderHeightNoFidOffset
+                } else 0
                 else -> 0
             }
             val heightFirstElem = when (val headerData = headerStateObserver.value) {
-                is State.Success -> if (headerData.data.loyaltyStatus !is LoyaltyStatus.Pro)
-                    HeaderHeightFirstElem else 0
+                is State.Success -> if (headerData.data.loyaltyStatus !is LoyaltyStatus.Pro) {
+                    HeaderHeightFirstElem
+                } else 0
                 else -> 0
             }
             LazyColumn(
@@ -188,7 +193,10 @@ fun AccountDashboardCompose(
                 }
             }
             AccountDashboardHeader(
-                headerStateObserver.value, actionListener, scrollState, heightOffset
+                headerStateObserver.value,
+                actionListener,
+                scrollState,
+                heightOffset
             )
         }
     }
@@ -205,12 +213,12 @@ fun AccountDashboardCollapsedHeader(
             .height(80.dp)
             .padding(start = 24.dp)
     ) {
-
         when (headerStateObserver) {
             is State.Success -> {
                 val nameAlignment =
-                    if (headerStateObserver.data.loyaltyStatus is LoyaltyStatus.Pro)
-                        Alignment.Center else Alignment.CenterStart
+                    if (headerStateObserver.data.loyaltyStatus is LoyaltyStatus.Pro) {
+                        Alignment.Center
+                    } else Alignment.CenterStart
                 Divider(modifier = Modifier.width(24.dp))
                 Text(
                     text = headerStateObserver.data.displayName,
@@ -248,7 +256,7 @@ fun AccountDashboardCollapsedHeader(
                     }
                 }
             }
-            else -> Loader()
+            else -> ItmLoaderLarge()
         }
     }
 }
@@ -273,10 +281,11 @@ fun AccountDashboardHeader(
         visible = scrollState.firstVisibleItemScrollOffset < HeaderScrollOffsetTrigger &&
             (headerStateObserver as? State.Success)?.data?.headerExpandedVisible ?: false,
         enter = fadeIn(),
-        exit = fadeOut(),
+        exit = fadeOut()
     ) {
         Card(
-            elevation = 8.dp,
+            elevation = CardDefaults.cardElevation(8.dp),
+            shape = RoundedCornerShape(0.dp),
             modifier = Modifier
                 .fillMaxWidth()
                 .graphicsLayer {
@@ -345,7 +354,9 @@ fun AccountDashboardHeader(
                                     modifier = Modifier.height(60.dp)
                                 ) {
                                     Image(
-                                        painter = painterResource(id = R.drawable.img_card_loyalty_kiwi),
+                                        painter = painterResource(
+                                            id = R.drawable.img_card_loyalty_kiwi
+                                        ),
                                         contentDescription = "",
                                         modifier = Modifier
                                             .size(width = 74.dp, height = 46.dp)
@@ -353,7 +364,6 @@ fun AccountDashboardHeader(
                                     )
                                     if (isNotPro && !isActivating) {
                                         Card(
-                                            shape = RoundedCornerShape(8.dp),
                                             modifier = Modifier
                                                 .fillMaxWidth()
                                                 .align(Alignment.BottomCenter)
@@ -405,7 +415,9 @@ fun AccountDashboardHeader(
                                                 }
                                         ) {
                                             TextContentSB(
-                                                stringResource(id = R.string.loyalty_setup_linking_cta),
+                                                stringResource(
+                                                    id = R.string.loyalty_setup_linking_cta
+                                                ),
                                                 textAlign = TextAlign.Center,
                                                 modifier = Modifier.padding(8.dp)
                                             )
@@ -416,7 +428,7 @@ fun AccountDashboardHeader(
                         }
                     }
                 }
-                else -> Loader()
+                else -> ItmLoaderLarge()
             }
         }
     }
@@ -429,8 +441,8 @@ fun DashboardEntryCompose(
     action: (AccountDashboardActions) -> Unit
 ) {
     Card(
-        elevation = 2.dp,
-        backgroundColor = white,
+        elevation = CardDefaults.cardElevation(2.dp),
+        colors = CardDefaults.cardColors(containerColor = ItmColors.white),
         shape = RoundedCornerShape(16.dp),
         modifier = Modifier
             .fillMaxWidth()
@@ -438,7 +450,7 @@ fun DashboardEntryCompose(
             .padding(horizontal = 24.dp)
             .clickable { action(entryState.accountDashboardEntry.action) }
     ) {
-        ConstraintLayout {
+        ConstraintLayout(Modifier.fillMaxWidth().wrapContentHeight()) {
             val (image, state) = createRefs()
             Image(
                 painter = painterResource(id = entryState.accountDashboardEntry.iconRes),
@@ -458,8 +470,11 @@ fun DashboardEntryCompose(
                 modifier = Modifier.constrainAs(createRef()) {
                     top.linkTo(parent.top)
                     linkTo(
-                        start = image.end, end = state.start, startMargin = 16.dp,
-                        endMargin = 8.dp, bias = 0f
+                        start = image.end,
+                        end = state.start,
+                        startMargin = 16.dp,
+                        endMargin = 8.dp,
+                        bias = 0f
                     )
                     bottom.linkTo(parent.bottom)
                 }
@@ -550,7 +565,7 @@ fun DashboardEntryCompose(
                         color = entryState.accountDashboardEntry.color,
                         modifier = Modifier.align(Alignment.Center)
                     )
-                    is DashBoardEntryState.LOADING -> Loader(
+                    is DashBoardEntryState.LOADING -> ItmLoaderSmall(
                         modifier = Modifier.align(Alignment.Center)
                     )
                 }

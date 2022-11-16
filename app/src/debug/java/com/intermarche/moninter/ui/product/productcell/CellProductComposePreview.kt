@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.product.productcell
 
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.Divider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -17,7 +16,7 @@ import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.details.FlashSale
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 
 val cellProductFixtureEmpty = CellProductUiState(
@@ -406,9 +405,14 @@ private fun CellProductList(
                 CellProduct(
                     state = model,
                     listener = { _, _ -> },
-                    listActionsOverflow = arrayListOf(Pair(stringResource(id = R.string.delete), {}))
+                    listActionsOverflow = arrayListOf(
+                        Pair(
+                            stringResource(id = R.string.delete),
+                            {}
+                        )
+                    )
                 )
-                Divider(color = ItmColors.stroke)
+                ItmDivider()
             }
         }
     }

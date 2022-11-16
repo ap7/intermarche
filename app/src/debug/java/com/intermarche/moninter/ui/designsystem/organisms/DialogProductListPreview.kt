@@ -11,7 +11,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
+import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.organisms.DialogContentProductList
 import com.intermarche.moninter.ui.designsystem.organisms.DialogProductList
@@ -52,7 +52,7 @@ fun PresentDialogProductList() {
             )
         }
         Column(Modifier.padding(16.dp)) {
-            PrimaryButton(
+            ItmFilledButton(
                 labelString = "Choix sur liste de produits",
                 onClick = { dialog1Visible.value = true }
             )

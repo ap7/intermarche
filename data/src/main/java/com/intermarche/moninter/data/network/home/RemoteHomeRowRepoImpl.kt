@@ -18,7 +18,11 @@ class RemoteHomeRowRepoImpl(
             GsonBuilder().create().fromJson(
                 it,
                 EditoResponse::class.java
-            ).home.filter { item -> item.isEnabled && item.resolveHomeRemoteCondition(userProperties) && !item.isRowHidden() }
+            ).home.filter { item ->
+                item.isEnabled && item.resolveHomeRemoteCondition(
+                    userProperties
+                ) && !item.isRowHidden()
+            }
         }
     }
 

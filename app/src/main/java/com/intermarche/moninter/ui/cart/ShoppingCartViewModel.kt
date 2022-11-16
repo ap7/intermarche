@@ -45,9 +45,9 @@ import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.delivery.CheckoutFooterUiState
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
+import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
 import com.intermarche.moninter.ui.designsystem.utils.htmlRes
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
-import com.intermarche.moninter.ui.shared.entities.DialogUIState
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.isNullOrEmpty
@@ -175,12 +175,12 @@ class ShoppingCartViewModel(
                 universes,
                 eCommerceStatus,
                 synchronizedItems,
-                cartAcceptsSubstition,
+                cartAcceptsSubstition
             )
 
             Pair(
                 eCommerceStatus,
-                (synchronizedItems as? FilledSynchronizedItems)?.isPresentAlcoholProduct ?: false,
+                (synchronizedItems as? FilledSynchronizedItems)?.isPresentAlcoholProduct ?: false
             )
         }
     }
@@ -191,7 +191,7 @@ class ShoppingCartViewModel(
         universes: List<ProductCategory>,
         eCommerceStatus: Boolean,
         synchronizedItems: SynchronizedItems,
-        cartAcceptsSubstitution: Boolean,
+        cartAcceptsSubstitution: Boolean
     ) {
         val sellers = sellerToItems.keys.toMutableList()
         sellers.find { it.id == ITM_SELLER_ID }?.let {
@@ -238,8 +238,8 @@ class ShoppingCartViewModel(
                 footerUiState = s.footerUiState.copy(
                     itemsCount = shoppingCart.getTotalItemsCount(),
                     balance = balance,
-                    savings = - savings,
-                    total = balance + savings,
+                    savings = -savings,
+                    total = balance + savings
                 ),
                 cartsCount = shoppingCart.getSellerCount(),
                 stockChangedItems = getStockChanged().ifEmpty { s.stockChangedItems },
@@ -303,8 +303,9 @@ class ShoppingCartViewModel(
                         userProfile = userProfile
                     )
                 } ?: previous?.uiBenefit,
-                userAcceptsGlobalSubstitution = if (seller.id == ITM_SELLER_ID)
-                    cartAcceptsSubstitution else null,
+                userAcceptsGlobalSubstitution = if (seller.id == ITM_SELLER_ID) {
+                    cartAcceptsSubstitution
+                } else null,
                 itemsByUniverse = itemsByCategory,
                 unavailableItems = notAvailable.ifEmpty { null },
                 unavailableItemsExpanded = if (notAvailable.size == 1) true
@@ -330,9 +331,9 @@ class ShoppingCartViewModel(
             sellerId = sellerId,
             sellerName = sellerName,
             price = PriceFormatter.format(price = price),
-            cartsIndex = if (cartsCount > 1)
+            cartsIndex = if (cartsCount > 1) {
                 stringRes(R.string.op_cart_header_cart_number, cartNumber, cartsCount)
-            else null,
+            } else null,
             productsCount = items.size,
             remainingAmountForFreeDelivery = remainingAmountForFreeDelivery?.let {
                 htmlRes(
@@ -370,9 +371,9 @@ class ShoppingCartViewModel(
                     titleRes = R.string.shopping_cart_empty_title,
                     descRes = if (isUserSignedIn) R.string.shopping_cart_empty_message
                     else R.string.shopping_cart_not_connected_empty_message,
-                    primaryActionLabelRes = if (isUserSignedIn)
+                    primaryActionLabelRes = if (isUserSignedIn) {
                         R.string.shopping_cart_empty_action_label
-                    else R.string.shopping_cart_empty_not_connected_action_label,
+                    } else R.string.shopping_cart_empty_not_connected_action_label,
                     imageRef = R.drawable.img_cart,
                     primaryAction = {
                         viewModelScope.launch {
@@ -573,10 +574,11 @@ class ShoppingCartViewModel(
         }
     }
 
-    fun addOrUpdateComment(product: Product, comment: String) = viewModelScope.launch(backgroundDispatcher) {
-        tagManager.tagAddCartCommentProduct(product.itemId)
-        shoppingCart.addOrUpdateComment(product = product, comment = comment)
-    }
+    fun addOrUpdateComment(product: Product, comment: String) =
+        viewModelScope.launch(backgroundDispatcher) {
+            tagManager.tagAddCartCommentProduct(product.itemId)
+            shoppingCart.addOrUpdateComment(product = product, comment = comment)
+        }
 
     fun updateValorizationNeeds(needsValorization: Boolean) {
         shoppingCart.updateValorizationNeed(needsValorization)
@@ -702,7 +704,6 @@ class ShoppingCartViewModel(
     }
 
     fun getProductCountExcess(): Int {
-
         return (
             _state.value.carts.find { it.sellerId == ITM_SELLER_ID }?.cartHeaderUiState
                 ?.productsCount ?: 0
@@ -731,7 +732,7 @@ abstract class BaseShoppingCartViewModel(
     val locale: Locale,
     val userStoresManager: UserStoresManager,
     val deliveriesUseCase: GetDeliveriesUseCase,
-    protected val userSession: UserSession,
+    protected val userSession: UserSession
 ) : ViewModel() {
     var totalCartValorization: PreOrderStatus? = null
 

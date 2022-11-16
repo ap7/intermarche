@@ -16,9 +16,10 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.Icon
-import androidx.compose.material.Scaffold
-import androidx.compose.material.Surface
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment.Companion.CenterEnd
@@ -33,8 +34,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
-import com.intermarche.moninter.ui.designsystem.atoms.TextButtonS
+import com.intermarche.moninter.ui.designsystem.TextButtonS
+import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
@@ -45,12 +46,18 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ChooseDeliveryModeScreen(
     viewModel: ChooseDeliveryModeViewModel
 ) {
     Scaffold(
-        topBar = { TopAppBarBack(onBack = viewModel::onClickBack, titleRes = R.string.delivery_mode_screen_title) },
+        topBar = {
+            TopAppBarBack(
+                onBack = viewModel::onClickBack,
+                titleRes = R.string.delivery_mode_screen_title
+            )
+        },
         modifier = Modifier
             .fillMaxSize()
 
@@ -158,17 +165,20 @@ fun DeliveryModeCard(
                     ) {
                         TextContentMR(
                             labelRes = R.string.delivery_card_more_info_cta,
-                            color = ItmColors.grey500,
+                            color = ItmColors.grey500
                         )
                         Icon(
-                            painter = painterResource(id = R.drawable.ic_arrow_down),
+                            painter = painterResource(
+                                id =
+                                com.intermarche.moninter.design_system.R.drawable.ic_chevron_down
+                            ),
                             contentDescription = null,
                             tint = ItmColors.grey500,
                             modifier = Modifier.size(16.dp)
                         )
                     }
 
-                    PrimaryButton(
+                    ItmFilledButton(
                         labelRes = R.string.delivery_card_cta,
                         onClick = onClickSelect,
                         modifier = Modifier.align(CenterEnd)
@@ -187,7 +197,7 @@ fun TagPositive(
     Surface(
         shape = RoundedCornerShape(16.dp),
         modifier = modifier,
-        color = ItmColors.green500,
+        color = ItmColors.green500
     ) {
         TextContentSB(
             labelResData = labelResData,
@@ -197,7 +207,7 @@ fun TagPositive(
             maxLines = 1,
             modifier = Modifier
                 .wrapContentHeight()
-                .padding(horizontal = 12.dp, vertical = 4.dp),
+                .padding(horizontal = 12.dp, vertical = 4.dp)
         )
     }
 }
@@ -214,9 +224,9 @@ private fun TagOnRightOrBelowLayout(
     leftContent: @Composable () -> Unit,
     rightContent: (@Composable () -> Unit)?
 ) {
-    if (rightContent == null)
+    if (rightContent == null) {
         leftContent()
-    else Layout(
+    } else Layout(
         modifier = modifier,
         content = {
             leftContent()

@@ -19,9 +19,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Card
-import androidx.compose.material.Icon
-import androidx.compose.material.Text
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,18 +45,18 @@ import com.intermarche.moninter.domain.product.CurrentlyBenefit
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.domain.product.details.isAvoidableScore
 import com.intermarche.moninter.ui.LoadImage
+import com.intermarche.moninter.ui.designsystem.atoms.TagDisabled
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey400
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey600
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
-import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
-import com.intermarche.moninter.ui.designsystem.foundations.SmartConsoColors
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.organisms.MoreMenu
 import com.intermarche.moninter.ui.product.formattedScore
 import com.intermarche.moninter.ui.product.getScoreColor
 import com.intermarche.moninter.ui.product.productcell.CellProductActions.PRODUCT
+import com.intermarche.moninter.ui.smartconsoDesignSystem.SmartConsoColors
 import com.intermarche.moninter.utils.ComposePackagePrivate
 
 @Composable
@@ -65,9 +66,8 @@ fun CellProductSlider(
     listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf(),
     modifier: Modifier = Modifier
 ) {
-
     Card(
-        elevation = 4.dp,
+        elevation = CardDefaults.elevatedCardElevation(4.dp),
         modifier = modifier
             .width(if (CellProductRenderChooser.isProductCellRedesignEnabled) 360.dp else 350.dp)
             .then(
@@ -77,8 +77,7 @@ fun CellProductSlider(
                     Modifier.height(200.dp)
                 }
             ),
-        shape = RoundedCornerShape(8.dp),
-        backgroundColor = ItmColors.blueGrey
+        shape = RoundedCornerShape(8.dp)
     ) {
         CellProduct(
             modifier = Modifier
@@ -335,15 +334,7 @@ fun CartUnavailableProductText() {
 @ComposePackagePrivate
 @Composable
 fun UnavailableProductText() {
-    Text(
-        text = stringResource(id = R.string.unavailable),
-        fontFamily = intermarcheFont,
-        color = ItmColors.grey700,
-        style = ItmTextStyles.buttonS,
-        modifier = Modifier
-            .background(color = ItmColors.grey200, RoundedCornerShape(percent = 50))
-            .padding(horizontal = 12.dp, vertical = 4.dp)
-    )
+    TagDisabled(stringResource(id = R.string.unavailable))
 }
 
 @ComposePackagePrivate

@@ -10,9 +10,9 @@ import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
-import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.home.UiHomeProspectus
 import com.intermarche.moninter.ui.prospectus.view.FlutterProspectusActivity
 import com.intermarche.moninter.utils.goTo
@@ -75,7 +75,7 @@ fun ProspectusScreen(
     val prospectusState: androidx.compose.runtime.State<State<List<UiHomeProspectus>>> =
         viewModel.state.collectAsState()
     when (val uiState = prospectusState.value) {
-        is State.Loading -> Loader()
+        is State.Loading -> ItmLoaderLarge()
         is State.Success -> {
             if (uiState.data.isEmpty()) {
                 EmptyState(

@@ -37,8 +37,8 @@ import com.intermarche.moninter.ui.checkout.orderrecap.OrderRecapActivity
 import com.intermarche.moninter.ui.checkout.payment.PELWebViewActivity.Companion.KEY_ERROR
 import com.intermarche.moninter.ui.checkout.payment.PELWebViewActivity.Companion.RESULT_ERROR
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.SingleEvent
+import com.intermarche.moninter.ui.designsystem.InfoCard
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.designsystem.molecules.InfoCard
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.utils.displaySnackbar
@@ -68,7 +68,8 @@ class PaymentActivity :
     /*       Fields       */
     /* ****************** */
 
-    @Inject lateinit var paymentViewModelFactory: PaymentViewModelFactory
+    @Inject
+    lateinit var paymentViewModelFactory: PaymentViewModelFactory
 
     private val paymentViewModel: PaymentViewModel by viewModels<PaymentViewModel> { paymentViewModelFactory }
     private val bindings by bind<ViewDataBinding>(R.id.payment_activity)
@@ -78,7 +79,9 @@ class PaymentActivity :
             when (result.resultCode) {
                 RESULT_OK -> paymentViewModel.onlinePaymentDone()
                 RESULT_ERROR ->
-                    paymentViewModel.handlePaymentError(result.data?.getSerializableExtra(KEY_ERROR) as? Throwable)
+                    paymentViewModel.handlePaymentError(
+                        result.data?.getSerializableExtra(KEY_ERROR) as? Throwable
+                    )
                 RESULT_CANCELED -> {
                 }
             }
@@ -92,7 +95,9 @@ class PaymentActivity :
                 )
                 RESULT_ERROR -> {
                     paymentViewModel.handlePayboxPaymentError(
-                        result.data?.getSerializableExtra(PaymentWebViewActivity.PAYMENT_STATUS_PARAMETER) as CBPaymentStatus
+                        result.data?.getSerializableExtra(
+                            PaymentWebViewActivity.PAYMENT_STATUS_PARAMETER
+                        ) as CBPaymentStatus
                     )
                 }
                 RESULT_CANCELED -> {
@@ -119,7 +124,8 @@ class PaymentActivity :
                     if (isOnlineErrorWarningVisible) {
                         InfoCard(
                             labelRes = R.string.payment_online_error_fallback_warning,
-                            modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
+                            modifier = Modifier.padding(top = 16.dp, bottom = 8.dp),
+                            iconRes = R.drawable.ic_warning_closed_rayon
                         )
                     }
                 }
@@ -162,13 +168,16 @@ class PaymentActivity :
                 is SingleEvent.GotoPaylineWebview -> paylineWebViewActivityLauncher.launch(
                     PELWebViewActivity.createIntent(
                         this,
-                        it.url, it.isCashbackUsed, it.isRetry
+                        it.url,
+                        it.isCashbackUsed,
+                        it.isRetry
                     )
                 )
                 is SingleEvent.GotoPayboxWebview -> payboxWebViewActivityLauncher.launch(
                     PaymentWebViewActivity.createIntent(
                         this,
-                        it.url, it.isCashbackUsed
+                        it.url,
+                        it.isCashbackUsed
                     )
                 )
 

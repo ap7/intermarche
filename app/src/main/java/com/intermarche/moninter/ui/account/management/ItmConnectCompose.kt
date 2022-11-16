@@ -18,6 +18,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.atoms.ItmOutlinedRadioButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
@@ -25,7 +26,6 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMSB
 import com.intermarche.moninter.ui.designsystem.molecules.ItmDialog
 import com.intermarche.moninter.ui.designsystem.molecules.ItmDialogCustomContent
-import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.utils.dialPhoneNumber
 
 @Composable
@@ -52,7 +52,7 @@ fun ItmConnectScreen(
             }
         }
         if (isLoading) {
-            Loader()
+            ItmLoaderLarge()
         }
         error?.let { errorState ->
             ItmDialog(error = errorState)

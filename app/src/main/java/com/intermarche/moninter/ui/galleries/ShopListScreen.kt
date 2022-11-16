@@ -2,21 +2,21 @@ package com.intermarche.moninter.ui.galleries
 
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material.Surface
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.livedata.observeAsState
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.store.shop.HomeShop
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
-import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 
 @Composable
 fun ShopListScreen(
     viewModel: GalleriesViewModel,
     onRetry: () -> Unit,
-    onItemShopClicked: (HomeShop) -> Unit,
+    onItemShopClicked: (HomeShop) -> Unit
 ) {
     Surface {
         val shopList = viewModel.shopList.observeAsState(emptyList())
@@ -31,7 +31,7 @@ fun ShopListScreen(
         } ?: run {
             when {
                 loading.value -> {
-                    Loader()
+                    ItmLoaderLarge()
                 }
                 shopList.value.isEmpty() -> {
                     EmptyState(

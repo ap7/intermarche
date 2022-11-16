@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
@@ -193,7 +194,7 @@ fun DiscountLoyalty(discount: Int, onClick: () -> Unit) {
             .fillMaxWidth(),
         elevation = 0.dp, onClick = onClick
     ) {
-        ConstraintLayout {
+        ConstraintLayout(Modifier.fillMaxWidth().wrapContentHeight()) {
             val (row, image) = createRefs()
             Image(
                 painter = painterResource(id = R.drawable.bg_craft_texture),

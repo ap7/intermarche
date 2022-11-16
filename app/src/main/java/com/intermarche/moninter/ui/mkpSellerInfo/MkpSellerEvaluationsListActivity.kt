@@ -4,39 +4,29 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.Divider
-import androidx.compose.material.Surface
+import androidx.compose.material3.Divider
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.livedata.observeAsState
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.mkpSellerInfo.MkpSellerEvaluation
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderSmall
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.designsystem.foundations.TextContentLR
-import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
-import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
-import com.intermarche.moninter.ui.designsystem.molecules.Rating
+import com.intermarche.moninter.ui.designsystem.molecules.ItmRatingGlobal
+import com.intermarche.moninter.ui.designsystem.molecules.ItmRatingPost
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
-import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.designsystem.utils.OnBottomReached
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -104,7 +94,7 @@ fun MkpSellerEvaluationListScreen(
             ErrorState(onClickPrimaryAction = { loadMore() }, throwable = value.throwable)
         }
         MkpSellerEvaluationListState.Init -> {
-            Loader()
+            ItmLoaderLarge()
         }
         null -> {
         }
@@ -131,20 +121,15 @@ fun MkpSellerReviewsList(
         modifier = Modifier
             .fillMaxSize()
             .padding(horizontal = 16.dp),
-        state = listState,
+        state = listState
     ) {
         if (globalReview != null) {
             item {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.padding(vertical = 16.dp)
-                ) {
-                    Rating(rating = globalReview)
-                    TextContentLR(
-                        labelString = "($globalReview/5)",
-                    )
-                }
+                ItmRatingGlobal(
+                    rating = globalReview,
+                    "($globalReview/5)",
+                    Modifier.padding(16.dp)
+                )
             }
             item {
                 Divider()
@@ -153,12 +138,12 @@ fun MkpSellerReviewsList(
         itemsIndexed(reviews) { index, item ->
             MkpSellerReviewComposable(
                 item,
-                if (index == 0) Modifier.padding(top = 16.dp) else Modifier
+                if (index == 0) Modifier.padding(top = 16.dp) else Modifier.padding(bottom = 8.dp)
             )
         }
         if (isLoading) {
             item {
-                Loader()
+                ItmLoaderSmall()
             }
         }
     }
@@ -169,35 +154,16 @@ fun MkpSellerReviewsList(
 
 @Composable
 fun MkpSellerReviewComposable(evaluation: MkpSellerEvaluation, modifier: Modifier) {
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .padding(bottom = 16.dp)
-            .then(modifier)
-    ) {
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Rating(evaluation.rating.toFloat())
-            TextContentMB(
-                labelString = evaluation.name,
-                color = Color.Black
+    ItmRatingPost(
+        rating = evaluation.rating.toFloat(),
+        postName = evaluation.name,
+        postDate = evaluation.date?.let {
+            stringResource(
+                id = R.string.mkp_seller_date_posted,
+                it
             )
-        }
-        evaluation.date?.let {
-            TextContentMR(
-                labelString = stringResource(id = R.string.mkp_seller_date_posted, it),
-                color = ItmColors.shadeBlack62,
-            )
-        }
-        evaluation.comment?.let {
-            Spacer(modifier = Modifier.height(8.dp))
-            TextContentMR(
-                labelString = it,
-                color = ItmColors.grey900,
-                modifier = Modifier.fillMaxWidth()
-            )
-        }
-    }
+        },
+        comment = evaluation.comment,
+        modifier = modifier
+    )
 }

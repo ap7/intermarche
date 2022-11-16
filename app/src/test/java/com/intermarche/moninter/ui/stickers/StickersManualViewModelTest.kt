@@ -63,7 +63,10 @@ class StickersManualViewModelTest {
 
         // onboarding
         assertEquals(R.string.stickers_manual_title, viewModel2.title)
-        assertEquals(R.drawable.ic_arrow_back, viewModel2.actionIcon)
+        assertEquals(
+            R.drawable.ic_arrow_back,
+            viewModel2.actionIcon
+        )
     }
 
     @Test

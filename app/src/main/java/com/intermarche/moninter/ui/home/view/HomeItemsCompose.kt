@@ -11,11 +11,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Card
-import androidx.compose.material.Icon
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Text
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -36,7 +36,7 @@ import androidx.constraintlayout.compose.Dimension
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.order.OrderPlaced
-import com.intermarche.moninter.ui.designsystem.atoms.NewFeatureCompose
+import com.intermarche.moninter.ui.designsystem.atoms.TagAccent
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
@@ -50,7 +50,7 @@ fun StoreAndLastOrderCompose(
     onOrderClick: (OrderPlaced) -> Unit,
     onClickStoreDetails: () -> Unit,
     onClickChangeStore: () -> Unit,
-    onClickTimeSlots: () -> Unit,
+    onClickTimeSlots: () -> Unit
 ) {
     val currentState = state.collectAsState()
 
@@ -94,8 +94,7 @@ fun StoreMessageCompose(message: String) {
     var numberLines by remember { mutableStateOf(1) }
     MonInterTheme {
         Card(
-            elevation = 2.dp,
-            backgroundColor = ItmColors.white,
+            elevation = CardDefaults.cardElevation(2.dp),
             modifier = Modifier
                 .padding(horizontal = 8.dp, vertical = 4.dp)
                 .fillMaxWidth()
@@ -123,11 +122,15 @@ fun StoreMessageCompose(message: String) {
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(
-                            style = MaterialTheme.typography.h4,
+                            style = MaterialTheme.typography.headlineMedium,
                             text = stringResource(id = R.string.store_message_title)
                         )
                         Icon(
-                            painter = painterResource(id = if (numberLines != 1) R.drawable.ic_keyboard_arrow_up else R.drawable.ic_keyboard_arrow_down),
+                            painter = painterResource(
+                                id = if (numberLines != 1) {
+                                    R.drawable.ic_keyboard_arrow_up
+                                } else R.drawable.ic_keyboard_arrow_down
+                            ),
                             contentDescription = "",
                             Modifier.align(Alignment.CenterVertically)
                         )
@@ -135,7 +138,8 @@ fun StoreMessageCompose(message: String) {
                     Text(
                         text = message,
                         overflow = TextOverflow.Ellipsis,
-                        style = MaterialTheme.typography.body1, maxLines = numberLines
+                        style = MaterialTheme.typography.bodyLarge,
+                        maxLines = numberLines
                     )
                 }
             }
@@ -149,14 +153,13 @@ fun RedoOrderCompose(isNewFeatureSectionVisible: Boolean = true, onRedoOrderClic
     MonInterTheme {
         Box(Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
             Card(
-                elevation = 2.dp,
-                backgroundColor = ItmColors.blueGrey,
+                elevation = CardDefaults.cardElevation(2.dp),
+                colors = CardDefaults.cardColors(ItmColors.blueGrey),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { onRedoOrderClick.invoke() },
-                shape = RoundedCornerShape(4.dp)
+                    .clickable { onRedoOrderClick.invoke() }
             ) {
-                ConstraintLayout {
+                ConstraintLayout(Modifier.fillMaxWidth().wrapContentHeight()) {
                     val (image, newFeature) = createRefs()
 
                     Image(
@@ -209,12 +212,26 @@ fun RedoOrderCompose(isNewFeatureSectionVisible: Boolean = true, onRedoOrderClic
 @Preview
 @Composable
 fun PreviewRedoOrderCompose() {
-    RedoOrderCompose {}
+    MonInterTheme {
+        RedoOrderCompose {}
+    }
 }
 
 @ExperimentalAnimationApi
 @Preview
 @Composable
 fun PreviewMessagePdv() {
-    StoreMessageCompose("tessdalpdzplds lqmldmalzd;dla; ldzad")
+    MonInterTheme {
+        StoreMessageCompose("tessdalpdzplds lqmldmalzd;dla; ldzad")
+    }
+}
+
+@Composable
+fun NewFeatureCompose(modifier: Modifier = Modifier) {
+    TagAccent(
+        stringResource(
+            id = R.string.new_feature_section_title
+        ),
+        modifier
+    )
 }

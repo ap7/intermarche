@@ -10,12 +10,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.Card
-import androidx.compose.material.Divider
-import androidx.compose.material.MaterialTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.ScrollableTabRow
-import androidx.compose.material.TabRowDefaults
-import androidx.compose.material.Text
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Divider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TabRowDefaults
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
@@ -36,11 +38,11 @@ import com.google.accompanist.pager.rememberPagerState
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
-import com.intermarche.moninter.ui.designsystem.atoms.PrimaryButton
+import com.intermarche.moninter.ui.designsystem.ItmTab
+import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.red500
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
-import com.intermarche.moninter.ui.designsystem.foundations.ItmTab
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
@@ -109,9 +111,9 @@ fun QuickShoppingMainScreen(
 
             ScrollableTabRow(
                 selectedTabIndex = pagerState.currentPage,
-                backgroundColor = white,
                 contentColor = red500,
                 edgePadding = 0.dp,
+                backgroundColor = ItmColors.white,
                 indicator = { tabPositions ->
                     TabRowDefaults.Indicator(
                         Modifier.pagerTabIndicatorOffset(pagerState, tabPositions)
@@ -126,7 +128,7 @@ fun QuickShoppingMainScreen(
                             scope.launch {
                                 pagerState.animateScrollToPage(index)
                             }
-                        },
+                        }
                     )
                 }
             }
@@ -153,7 +155,8 @@ fun QuickShoppingMainScreen(
                     }
                     2 -> {
                         CreateShoppingListView(
-                            shoppingListItems.listItem, quickShoppingActions
+                            shoppingListItems.listItem,
+                            quickShoppingActions
                         )
                     }
                 }
@@ -187,7 +190,8 @@ fun CreateLastOrderView(
         ConstraintLayout(modifier = Modifier.fillMaxSize()) {
             val bottomBar = createRef()
             Card(
-                elevation = 16.dp,
+                elevation = CardDefaults.cardElevation(16.dp),
+                shape = RoundedCornerShape(0.0F),
                 modifier = Modifier.constrainAs(bottomBar) {
                     bottom.linkTo(parent.bottom)
                     start.linkTo(parent.start)
@@ -298,7 +302,7 @@ fun CreateShoppingListView(
                     )
                     Text(
                         stringResource(id = R.string.add_shopping_list_popup_title),
-                        style = MaterialTheme.typography.h4,
+                        style = MaterialTheme.typography.headlineMedium,
                         color = ItmColors.red500,
                         modifier = Modifier.padding(start = 8.dp)
                     )
@@ -360,7 +364,7 @@ fun QuickShoppingAddAll(
     ) {
         Text(
             stringResource(id = R.string.quick_shopping_total),
-            style = MaterialTheme.typography.body1,
+            style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier
                 .padding(start = 8.dp)
                 .weight(1f)
@@ -368,22 +372,24 @@ fun QuickShoppingAddAll(
         )
         Text(
             PriceFormatter.format(
-                locale = countryLocale, currency = Currency.getInstance("EUR"),
+                locale = countryLocale,
+                currency = Currency.getInstance("EUR"),
                 price = price
                     ?: 0.0
             ),
-            style = MaterialTheme.typography.h6,
+            style = MaterialTheme.typography.titleLarge,
             modifier = Modifier
                 .weight(2f)
                 .align(CenterVertically)
         )
-        PrimaryButton(
+        ItmFilledButton(
             stringResource(
                 id = R.string.quick_shopping_add_all,
                 products
                     ?: 0
             ),
-            onClick = addAllListener, modifier = Modifier.weight(3f)
+            onClick = addAllListener,
+            modifier = Modifier.weight(3f)
         )
     }
 }

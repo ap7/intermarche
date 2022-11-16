@@ -20,6 +20,7 @@ import com.intermarche.moninter.domain.product.getQuantity
 import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ui.cart.decoratePriceBeforeDiscount
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.product.getScoreColor
 import com.intermarche.moninter.ui.product.productcell.CellProductActions.COMMENT
 import com.intermarche.moninter.ui.product.productcell.CellProductActions.DELETE
@@ -45,40 +46,42 @@ fun CellProduct(
     isAddToCartEnabled: Boolean = true,
     showProspectusMention: Boolean = false
 ) {
-    val overflowActions = arrayListOf<Pair<String, () -> Unit>>()
-    if (!cellModel.product.isMarketPlace && shoppingListAllowed) {
-        overflowActions.add(
-            0,
-            Pair(
-                stringResource(id = R.string.scan_history_add_list)
-            ) { listener.invoke(CellProductActions.SHOPPING_LIST, cellModel) }
+    MonInterTheme {
+        val overflowActions = arrayListOf<Pair<String, () -> Unit>>()
+        if (!cellModel.product.isMarketPlace && shoppingListAllowed) {
+            overflowActions.add(
+                0,
+                Pair(
+                    stringResource(id = R.string.scan_history_add_list)
+                ) { listener.invoke(CellProductActions.SHOPPING_LIST, cellModel) }
+            )
+        }
+        overflowActions.addAll(listActionsOverflow)
+        val state = cellModel.product.toCellProductUiState(
+            cartRendering = cartRendering,
+            quantityLabel = quantityLabel ?: cellModel.quantityLabel,
+            quantity = quantity ?: cellModel.quantity,
+            shoppingListAllowed = shoppingListAllowed,
+            strikeThroughPrice = cellModel.priceOrigin?.toString(),
+            price = cellModel.price.toString(),
+            customOffer = customOffer,
+            highlightBenefit = cellModel.highlightBenefit,
+            isAddToCartEnabled = isAddToCartEnabled,
+            showProspectusMention = showProspectusMention
         )
-    }
-    overflowActions.addAll(listActionsOverflow)
-    val state = cellModel.product.toCellProductUiState(
-        cartRendering = cartRendering,
-        quantityLabel = quantityLabel ?: cellModel.quantityLabel,
-        quantity = quantity ?: cellModel.quantity,
-        shoppingListAllowed = shoppingListAllowed,
-        strikeThroughPrice = cellModel.priceOrigin?.toString(),
-        price = cellModel.price.toString(),
-        customOffer = customOffer,
-        highlightBenefit = cellModel.highlightBenefit,
-        isAddToCartEnabled = isAddToCartEnabled,
-        showProspectusMention = showProspectusMention
-    )
-    if (cartRendering == CellProductCartRendering.SLIDER) {
-        CellProductSlider(
-            state = state,
-            listener = { action, _ -> listener(action, cellModel) },
-            listActionsOverflow = overflowActions
-        )
-    } else {
-        CellProduct(
-            state = state,
-            listener = { action, _ -> listener(action, cellModel) },
-            listActionsOverflow = overflowActions
-        )
+        if (cartRendering == CellProductCartRendering.SLIDER) {
+            CellProductSlider(
+                state = state,
+                listener = { action, _ -> listener(action, cellModel) },
+                listActionsOverflow = overflowActions
+            )
+        } else {
+            CellProduct(
+                state = state,
+                listener = { action, _ -> listener(action, cellModel) },
+                listActionsOverflow = overflowActions
+            )
+        }
     }
 }
 
@@ -89,27 +92,29 @@ fun CartCellProduct(
     listener: (CellProductActions, ShoppingCart.Item) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    CartCellProduct(
-        state = item.product.toCellProductUiState(
-            cartRendering = CART,
-            quantityLabel = item.getQuantityLabel(),
-            quantity = item.quantityIncrementCount,
-            strikeThroughPrice = item
-                .decoratePriceBeforeDiscount(countryLocale, currency)?.toString(),
-            price = PriceFormatter.itmPriceFormat(price = item.price),
-            hasComment = !item.comment.isNullOrBlank()
-            // isUserConnected: Boolean = false,
-            // customOffer: Boolean = false
-        ),
-        listener = { action, _ -> listener(action, item) },
-        listActionsOverflow = arrayListOf(
-            stringResource(string.add_comment_to_picker)
-                to { listener(COMMENT, item) },
-            stringResource(string.remove_cart_item)
-                to { listener(DELETE, item) }
-        ),
-        modifier = modifier
-    )
+    MonInterTheme {
+        CartCellProduct(
+            state = item.product.toCellProductUiState(
+                cartRendering = CART,
+                quantityLabel = item.getQuantityLabel(),
+                quantity = item.quantityIncrementCount,
+                strikeThroughPrice = item
+                    .decoratePriceBeforeDiscount(countryLocale, currency)?.toString(),
+                price = PriceFormatter.itmPriceFormat(price = item.price),
+                hasComment = !item.comment.isNullOrBlank()
+                // isUserConnected: Boolean = false,
+                // customOffer: Boolean = false
+            ),
+            listener = { action, _ -> listener(action, item) },
+            listActionsOverflow = arrayListOf(
+                stringResource(string.add_comment_to_picker)
+                    to { listener(COMMENT, item) },
+                stringResource(string.remove_cart_item)
+                    to { listener(DELETE, item) }
+            ),
+            modifier = modifier
+        )
+    }
 }
 
 @OptIn(ComposePackagePrivate::class)
@@ -118,17 +123,19 @@ fun CellProductReadOnly(
     item: ShoppingCart.Item,
     cartRendering: CellProductCartRendering = CellProductCartRendering.CUMBERSOME
 ) {
-    CartCellProduct(
-        state = item.product.toCellProductUiState(
-            cartRendering = cartRendering,
-            quantityLabel = item.getQuantityLabel(countryLocale),
-            quantity = item.quantityIncrementCount,
-            strikeThroughPrice = item.decoratePriceBeforeDiscount(countryLocale, currency)
-                ?.toString(),
-            price = PriceFormatter.itmPriceFormat(price = item.price)
-        ),
-        listener = { _, _ -> }
-    )
+    MonInterTheme {
+        CartCellProduct(
+            state = item.product.toCellProductUiState(
+                cartRendering = cartRendering,
+                quantityLabel = item.getQuantityLabel(countryLocale),
+                quantity = item.quantityIncrementCount,
+                strikeThroughPrice = item.decoratePriceBeforeDiscount(countryLocale, currency)
+                    ?.toString(),
+                price = PriceFormatter.itmPriceFormat(price = item.price)
+            ),
+            listener = { _, _ -> }
+        )
+    }
 }
 
 fun Product.toCellProductUiState(

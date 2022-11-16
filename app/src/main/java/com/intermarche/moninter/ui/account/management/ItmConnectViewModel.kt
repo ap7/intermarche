@@ -18,9 +18,9 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.account.management.ItmConnectUiState.LocalCartOptions.FUSION
 import com.intermarche.moninter.ui.account.management.ItmConnectUiState.LocalCartOptions.KEEP_LOCAL
 import com.intermarche.moninter.ui.account.management.ItmConnectUiState.LocalCartOptions.KEEP_REMOTE
+import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringRes
-import com.intermarche.moninter.ui.shared.entities.DialogUIState
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.runSuspendCatching

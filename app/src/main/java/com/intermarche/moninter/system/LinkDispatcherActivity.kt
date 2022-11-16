@@ -1,3 +1,5 @@
+@file:Suppress("WildcardImport")
+
 package com.intermarche.moninter.system
 
 import android.os.Bundle
@@ -8,15 +10,15 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.ui.MandatoryUpdateDialog
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.designsystem.organisms.Loader
 import com.intermarche.moninter.ui.feedback.FeedbackActivity.Companion.FEEDBACK_SEGMENT_KEY
 import com.intermarche.moninter.ui.splash.view.SplashFidHelperActivity
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.show
-import kotlinx.android.synthetic.main.splash_screen_layout.splash_app_version_text
+import kotlinx.android.synthetic.main.splash_screen_layout.*
 import timber.log.Timber
 
 class LinkDispatcherActivity :
@@ -54,7 +56,7 @@ class LinkDispatcherActivity :
                         show()
                         setContent {
                             MonInterTheme {
-                                Loader(modifier = Modifier.background(ItmColors.white))
+                                ItmLoaderLarge(modifier = Modifier.background(ItmColors.white))
                             }
                         }
                     }

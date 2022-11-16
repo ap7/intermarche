@@ -10,9 +10,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.material.Card
-import androidx.compose.material.Icon
-import androidx.compose.material.Text
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -59,8 +60,8 @@ fun NextTimeSlotView(
     onClickTimeSlots: () -> Unit
 ) {
     Card(
-        elevation = 2.dp,
-        backgroundColor = ItmColors.white,
+        elevation = CardDefaults.cardElevation(2.dp),
+        colors = CardDefaults.cardColors(ItmColors.white),
         modifier = Modifier
             .padding(horizontal = 8.dp, vertical = 4.dp)
             .fillMaxWidth()
@@ -135,7 +136,9 @@ private fun StoreStateRow(
                     id = R.string.home_store_name_content_desc
                 )
                 TextContentMB(
-                    store.fullStoreName, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    store.fullStoreName,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.semantics {
                         contentDescription = storeNameContentDesc ?: store.fullStoreName
                     }
@@ -146,7 +149,7 @@ private fun StoreStateRow(
         }
 
         val actions = mutableListOf(
-            stringResource(R.string.home_store_menu_change) to onClickChangeStore,
+            stringResource(R.string.home_store_menu_change) to onClickChangeStore
         )
         if (store?.eCommerceIsAvailable() == true) {
             actions.add(stringResource(R.string.home_store_menu_time_slots) to onClickTimeSlots)
@@ -196,14 +199,17 @@ private fun storeOpenUntilText(store: Store): AnnotatedString {
     val openingTimeLabel = TimeFormatter.format(timeSlotOpenDate(timeSlot))
     return when (state) {
         StoreState.OPEN -> htmlStringResource(
-            R.string.store_locator_cell_open_till_msg_with_font, closureTimeLabel
+            R.string.store_locator_cell_open_till_msg_with_font,
+            closureTimeLabel
         )
         StoreState.CLOSED_WILL_OPEN_SAME_DAY -> htmlStringResource(
-            R.string.store_locator_cell_closed_will_open_same_day_msg_with_font, openingTimeLabel
+            R.string.store_locator_cell_closed_will_open_same_day_msg_with_font,
+            openingTimeLabel
         )
         StoreState.CLOSED_WILL_OPEN_NEXT_DAYS -> htmlStringResource(
             R.string.store_locator_cell_closed_will_open_next_days_msg_with_font,
-            wording, openingTimeLabel
+            wording,
+            openingTimeLabel
         )
         StoreState.UNDEFINED ->
             AnnotatedString(stringResource(R.string.home_next_timeslot_error_message))
@@ -246,8 +252,9 @@ private fun StoreNextExceptionalDate(store: Store) {
                 )
             },
 
-            color = if (it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING)
-                ItmColors.green500 else ItmColors.orange500
+            color = if (it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING) {
+                ItmColors.green500
+            } else ItmColors.orange500
         )
     }
 }
@@ -270,7 +277,8 @@ private fun NextLADTimeSlotRow(ladTimeSlot: NextTimeSlot) {
             TextContentMR(
                 ladTimeSlot.timeSlot.start.format(
                     DateTimeFormatter.ofPattern(
-                        stringResource(R.string.home_next_timeslot_date_format), countryLocale
+                        stringResource(R.string.home_next_timeslot_date_format),
+                        countryLocale
                     )
                 ).capitalize(),
                 maxLines = 1,
@@ -314,7 +322,7 @@ private fun FreeDelivery(timeSlot: NextTimeSlot?, modifier: Modifier = Modifier)
 
             TextContentMR(
                 labelAnnotatedString = htmlStringResource(res, threshold),
-                modifier = modifier,
+                modifier = modifier
             )
         }
     }

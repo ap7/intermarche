@@ -73,13 +73,23 @@ class StoreMapPinClusterRenderer(
     }
 
     override fun onBeforeClusterItemRendered(item: StoreMapPin, markerOptions: MarkerOptions) {
-        markerOptions.icon(getMarkerBitmapDescriptor(item))
-            .anchor(MARKER_BOTTOM_CENTER_ANCHOR_U, MARKER_BOTTOM_CENTER_ANCHOR_V)
+        kotlin.runCatching {
+            markerOptions.icon(getMarkerBitmapDescriptor(item))
+                .anchor(MARKER_BOTTOM_CENTER_ANCHOR_U, MARKER_BOTTOM_CENTER_ANCHOR_V)
+        }
     }
 
     override fun onClusterItemUpdated(item: StoreMapPin, marker: Marker) {
-        marker.setIcon(getMarkerBitmapDescriptor(item))
-        marker.setAnchor(MARKER_BOTTOM_CENTER_ANCHOR_U, MARKER_BOTTOM_CENTER_ANCHOR_V)
+        kotlin.runCatching {
+            marker.setIcon(getMarkerBitmapDescriptor(item))
+            marker.setAnchor(MARKER_BOTTOM_CENTER_ANCHOR_U, MARKER_BOTTOM_CENTER_ANCHOR_V)
+        }
+    }
+
+    override fun onClusterUpdated(cluster: Cluster<StoreMapPin>, marker: Marker) {
+        kotlin.runCatching {
+            super.onClusterUpdated(cluster, marker)
+        }
     }
 
     override fun getBucket(cluster: Cluster<StoreMapPin>): Int {

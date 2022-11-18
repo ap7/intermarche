@@ -197,7 +197,7 @@ internal fun CartFooterHead(
                 .padding(end = 16.dp),
             enabled = enabled,
             isLoading = isLoading,
-            isLarge = false,
+            isLarge = true,
             withAutoSize = true
         )
     }

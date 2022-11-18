@@ -2,7 +2,9 @@ package com.intermarche.moninter.ui.account.management
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Arrangement.spacedBy
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.ClickableText
@@ -36,30 +38,32 @@ fun ItmConnectScreen(
     onValidateLocalCartChoice: () -> Unit,
     onUserBlocked: () -> Unit
 ) {
-    state.apply {
-        if (checkLocalCart) {
-            if (isLegacyMergeCarts) {
-                CheckLocalCartDialogLegacy(
-                    state = state,
-                    onSelectOption = onSelectOption,
-                    onValidateLocalCartChoice = onValidateLocalCartChoice,
-                )
-            } else {
-                CheckLocalCartDialog(
-                    state = state,
-                    onSelectOption = onSelectOption,
-                    onValidateLocalCartChoice = onValidateLocalCartChoice,
-                )
+    Box(modifier = Modifier.fillMaxSize()) {
+        state.apply {
+            if (checkLocalCart) {
+                if (isLegacyMergeCarts) {
+                    CheckLocalCartDialogLegacy(
+                        state = state,
+                        onSelectOption = onSelectOption,
+                        onValidateLocalCartChoice = onValidateLocalCartChoice,
+                    )
+                } else {
+                    CheckLocalCartDialog(
+                        state = state,
+                        onSelectOption = onSelectOption,
+                        onValidateLocalCartChoice = onValidateLocalCartChoice,
+                    )
+                }
             }
-        }
-        if (isLoading) {
-            ItmLoaderLarge()
-        }
-        error?.let { errorState ->
-            ItmDialog(error = errorState)
-        }
-        if (showAccountBlockedDialog) {
-            AccountBlockedComposeDialog(onUserBlocked)
+            if (isLoading) {
+                ItmLoaderLarge()
+            }
+            error?.let { errorState ->
+                ItmDialog(error = errorState)
+            }
+            if (showAccountBlockedDialog) {
+                AccountBlockedComposeDialog(onUserBlocked)
+            }
         }
     }
 }

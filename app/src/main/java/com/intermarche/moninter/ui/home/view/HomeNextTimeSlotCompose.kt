@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -233,7 +232,8 @@ private fun StoreNextExceptionalDate(store: Store) {
 
         if (slotLabel.isNotBlank()) slotLabel = "\n$slotLabel"
 
-        Text(
+        TextContentMR(
+            labelAnnotatedString =
             if (it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING) {
                 htmlStringResource(
                     id = R.string.store_detail_exceptional_opening,
@@ -247,7 +247,6 @@ private fun StoreNextExceptionalDate(store: Store) {
                     slotLabel
                 )
             },
-
             color = if (it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING) {
                 ItmColors.positiveColor
             } else ItmColors.warningColor

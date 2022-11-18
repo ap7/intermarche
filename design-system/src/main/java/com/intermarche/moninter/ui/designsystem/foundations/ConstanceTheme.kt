@@ -76,7 +76,7 @@ fun MonInterTheme(content: @Composable () -> Unit) {
             bodySmall = ItmTextStyles.contentSSB
         ),
         content = content,
-        shapes = Shapes(small = RoundedCornerShape(4.dp), medium = RoundedCornerShape(8.dp))
+        shapes = Shapes(small = RoundedCornerShape(8.dp), medium = RoundedCornerShape(16.dp))
     )
 }
 /*

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="elevation_xs">8dp</dimen>
+    <dimen name="elevation_sm">13dp</dimen>
+    <dimen name="elevation_md">18dp</dimen>
+    <dimen name="elevation_lg">24dp</dimen>
+</resources>

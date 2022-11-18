@@ -36,6 +36,7 @@ import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.CartType
+import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
@@ -1899,6 +1900,17 @@ class TagManager(
         tagEvent(INTERACTION_OPEN_PROSPECTUS_FROM_SHOP, shopName)
     }
 
+    fun tagMergeCartsOption(userChoice: MergeCartsOnAuthUseCase.MergeOptions) {
+        tagEvent(
+            appellant = INTERACTION_MERGE_CARTS,
+            eventLabel = when (userChoice) {
+                MergeCartsOnAuthUseCase.MergeOptions.FUSION -> "fusion_paniers"
+                MergeCartsOnAuthUseCase.MergeOptions.KEEP_LOCAL -> "panier_en_cours"
+                MergeCartsOnAuthUseCase.MergeOptions.KEEP_REMOTE -> "panier_compte"
+            }
+        )
+    }
+
     companion object PDMData {
         const val PDM_FILE_NAME = "tag.json"
         const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
@@ -2070,6 +2082,8 @@ class TagManager(
         // Slider Promotion
         private const val INTERACTION_HOME_SLIDER_PRODUCT = "interaction_home_slider_product"
         private const val INTERACTION_HOME_SLIDER_SHOP = "interaction_home_slider_shop"
+
+        private const val INTERACTION_MERGE_CARTS = "interaction_merge_carts"
     }
 
     private enum class StoreLocDisplayModes(val value: String) {

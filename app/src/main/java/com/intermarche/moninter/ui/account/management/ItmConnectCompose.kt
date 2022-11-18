@@ -18,6 +18,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.atoms.ItmOutlinedRadioButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
@@ -31,7 +32,7 @@ import com.intermarche.moninter.utils.dialPhoneNumber
 @Composable
 fun ItmConnectScreen(
     state: ItmConnectUiState,
-    onSelectOption: (ItmConnectUiState.LocalCartOptions) -> Unit,
+    onSelectOption: (MergeCartsOnAuthUseCase.MergeOptions) -> Unit,
     onValidateLocalCartChoice: () -> Unit,
     onUserBlocked: () -> Unit
 ) {
@@ -66,7 +67,7 @@ fun ItmConnectScreen(
 @Composable
 private fun CheckLocalCartDialogLegacy(
     state: ItmConnectUiState,
-    onSelectOption: (ItmConnectUiState.LocalCartOptions) -> Unit,
+    onSelectOption: (MergeCartsOnAuthUseCase.MergeOptions) -> Unit,
     onValidateLocalCartChoice: () -> Unit,
 ) {
     with(state) {
@@ -99,7 +100,7 @@ private fun CheckLocalCartDialogLegacy(
 @Composable
 private fun CheckLocalCartDialog(
     state: ItmConnectUiState,
-    onSelectOption: (ItmConnectUiState.LocalCartOptions) -> Unit,
+    onSelectOption: (MergeCartsOnAuthUseCase.MergeOptions) -> Unit,
     onValidateLocalCartChoice: () -> Unit,
 ) {
     with(state) {

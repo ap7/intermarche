@@ -13806,6 +13806,23 @@
           }
         ]
       }
+    },
+    {
+      "name": "Affichage du screen \"Offre vendeur\"",
+      "technicalName": "MkpSellerOfferActivity",
+      "value": {
+        "type": "screen",
+        "params": [
+          {
+            "key": "page_name",
+            "value": "offre_vendeur"
+          },
+          {
+            "key": "page_type",
+            "value": "vendeur_partenaires"
+          }
+        ]
+      }
     }
   ],
   "interaction": [
@@ -17286,6 +17303,30 @@
       }
     },
     {
+      "technicalName": "interaction_merge_carts",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "recherche produit"
+          },
+          {
+            "key": "event_action",
+            "value": "fusionner mes 2 panniers"
+          },
+          {
+            "key": "event_label",
+            "value": "%fusion_statuts%=\"fusion_paniers\" ou \"panier_en_cours\" ou \"panier_compte\""
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
       "technicalName": "interaction_relaunch_order",
       "value": {
         "type": "generic",
@@ -17589,6 +17630,30 @@
           {
             "key": "event_label",
             "value": "%page_prospectus_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_open_seller_offer_page_from_detail_product",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "marketplace"
+          },
+          {
+            "key": "event_action",
+            "value": "offre_vendeur"
+          },
+          {
+            "key": "event_label",
+            "value": "%seller_name%"
           },
           {
             "key": "event_screen",

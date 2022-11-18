@@ -732,14 +732,16 @@ class AppModule(private val application: Application) {
         authStateManager: AuthStateManager,
         authorizationService: AuthorizationService,
         exceptionReporter: ExceptionReporter,
-        mergeCartsOnAuthUseCase: MergeCartsOnAuthUseCase
+        mergeCartsOnAuthUseCase: MergeCartsOnAuthUseCase,
+        tagManager: TagManager
     ): ItmConnectViewModelFactory {
         return ItmConnectViewModelFactory(
             manageAuthUseCase = manageAuthUseCase,
             authStateManager = authStateManager,
             authorizationService = authorizationService,
             crashlyticsExceptionReporter = exceptionReporter,
-            mergeCartsOnAuthUseCase = mergeCartsOnAuthUseCase
+            mergeCartsOnAuthUseCase = mergeCartsOnAuthUseCase,
+            tagManager = tagManager
         )
     }
 

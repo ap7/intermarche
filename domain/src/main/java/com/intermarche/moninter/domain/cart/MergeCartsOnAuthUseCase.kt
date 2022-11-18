@@ -15,6 +15,8 @@ class MergeCartsOnAuthUseCase(
     private val onlinePreferences: OnlinePreferences,
     private val cartsSyncerJobsRepository: CartsSyncerJobsRepository
 ) {
+    enum class MergeOptions { FUSION, KEEP_LOCAL, KEEP_REMOTE }
+
     @Deprecated("Delete with FF isAnonymousCartEnable")
     fun isLocalCartEmpty() = shoppingCartRepository.getAll(ALL).isEmpty()
 

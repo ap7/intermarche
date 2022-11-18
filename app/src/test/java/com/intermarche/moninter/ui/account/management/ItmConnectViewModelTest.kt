@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import android.os.Build
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import androidx.browser.customtabs.CustomTabsIntent
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -65,6 +66,7 @@ class ItmConnectViewModelTest {
     private lateinit var authorizationService: AuthorizationService
     private lateinit var exceptionReporter: ExceptionReporter
     private lateinit var mergeCartsOnAuthUseCase: MergeCartsOnAuthUseCase
+    private lateinit var tagManager: TagManager
 
     private var config = mock<AuthorizationServiceConfiguration>()
 
@@ -90,6 +92,7 @@ class ItmConnectViewModelTest {
         exceptionReporter = mock()
         mergeCartsOnAuthUseCase = mock()
         sharedPreferences = mock()
+        tagManager = mock()
 
         FeatureFlippingLocal.init(sharedPreferences)
 
@@ -106,6 +109,7 @@ class ItmConnectViewModelTest {
             authorizationService,
             exceptionReporter,
             mergeCartsOnAuthUseCase,
+            tagManager,
             testDispatcher
         )
     }
@@ -165,7 +169,7 @@ class ItmConnectViewModelTest {
 
         given(mergeCartsOnAuthUseCase.isLocalCartEmpty()).willReturn(false)
         viewModel.checkLocalCart()
-        viewModel.onSelectOption(ItmConnectUiState.LocalCartOptions.FUSION)
+        viewModel.onSelectOption(MergeCartsOnAuthUseCase.MergeOptions.FUSION)
 
         // When
         viewModel.onValidateLocalCartChoice()
@@ -183,7 +187,7 @@ class ItmConnectViewModelTest {
 
         given(mergeCartsOnAuthUseCase.isLocalCartEmpty()).willReturn(false)
         viewModel.checkLocalCart()
-        viewModel.onSelectOption(ItmConnectUiState.LocalCartOptions.KEEP_REMOTE)
+        viewModel.onSelectOption(MergeCartsOnAuthUseCase.MergeOptions.KEEP_REMOTE)
 
         given(mergeCartsOnAuthUseCase.deleteLocalCartAndEvents())
             .willReturn(Completable.complete())
@@ -203,7 +207,7 @@ class ItmConnectViewModelTest {
 
         given(mergeCartsOnAuthUseCase.isLocalCartEmpty()).willReturn(false)
         viewModel.checkLocalCart()
-        viewModel.onSelectOption(ItmConnectUiState.LocalCartOptions.KEEP_LOCAL)
+        viewModel.onSelectOption(MergeCartsOnAuthUseCase.MergeOptions.KEEP_LOCAL)
 
         // When
         viewModel.onValidateLocalCartChoice()

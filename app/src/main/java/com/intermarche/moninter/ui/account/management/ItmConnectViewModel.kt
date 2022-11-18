@@ -6,18 +6,20 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.network.account.management.AccountNotFoundException
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.NetworkUnavailableException
 import com.intermarche.moninter.domain.TechnicalException
 import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase
+import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase.MergeOptions
+import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase.MergeOptions.FUSION
+import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase.MergeOptions.KEEP_LOCAL
+import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase.MergeOptions.KEEP_REMOTE
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.tools.log.ExceptionReporter
-import com.intermarche.moninter.ui.account.management.ItmConnectUiState.LocalCartOptions.FUSION
-import com.intermarche.moninter.ui.account.management.ItmConnectUiState.LocalCartOptions.KEEP_LOCAL
-import com.intermarche.moninter.ui.account.management.ItmConnectUiState.LocalCartOptions.KEEP_REMOTE
 import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringRes
@@ -48,6 +50,7 @@ class ItmConnectViewModel(
     private val authorizationService: AuthorizationService,
     private val crashlyticsExceptionReporter: ExceptionReporter,
     private val mergeCartsOnAuthUseCase: MergeCartsOnAuthUseCase,
+    private val tagManager: TagManager,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
@@ -99,11 +102,12 @@ class ItmConnectViewModel(
         }
     }
 
-    fun onSelectOption(option: ItmConnectUiState.LocalCartOptions) {
+    fun onSelectOption(option: MergeOptions) {
         _state.update { it.copy(selectedLocalCartOption = option) }
     }
 
     fun onValidateLocalCartChoice() = viewModelScope.launch(backgroundDispatcher) {
+        tagManager.tagMergeCartsOption(_state.value.selectedLocalCartOption)
 
         if (FeatureFlippingConfig.isAnonymousCartEnabled()) {
             _state.update {
@@ -399,15 +403,13 @@ data class ItmConnectUiState(
     val error: DialogUIState? = null,
     val checkLocalCart: Boolean = false,
     val options: List<MergeCartOption> = emptyList(),
-    val selectedLocalCartOption: LocalCartOptions = FUSION,
+    val selectedLocalCartOption: MergeCartsOnAuthUseCase.MergeOptions = FUSION,
     val showAccountBlockedDialog: Boolean = false,
     @Deprecated("Delete with FF isAnonymousCartEnabled")
     val isLegacyMergeCarts: Boolean = true
 ) {
-    enum class LocalCartOptions { FUSION, KEEP_LOCAL, KEEP_REMOTE }
-
     data class MergeCartOption(
-        val type: LocalCartOptions,
+        val type: MergeCartsOnAuthUseCase.MergeOptions,
         val label: Int,
         val details: LabelHolder? = null
     )
@@ -418,7 +420,8 @@ class ItmConnectViewModelFactory(
     private val authStateManager: AuthStateManager,
     private val authorizationService: AuthorizationService,
     private val crashlyticsExceptionReporter: ExceptionReporter,
-    private val mergeCartsOnAuthUseCase: MergeCartsOnAuthUseCase
+    private val mergeCartsOnAuthUseCase: MergeCartsOnAuthUseCase,
+    private val tagManager: TagManager
 ) : Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return ItmConnectViewModel(
@@ -426,7 +429,8 @@ class ItmConnectViewModelFactory(
             authStateManager,
             authorizationService,
             crashlyticsExceptionReporter,
-            mergeCartsOnAuthUseCase
+            mergeCartsOnAuthUseCase,
+            tagManager = tagManager
         ) as T
     }
 }

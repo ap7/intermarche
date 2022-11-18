@@ -86,7 +86,7 @@ android {
         minSdkVersion min_sdk_version
         targetSdkVersion target_sdk_version
         multiDexEnabled true
-        versionCode generateVersionCode()
+        versionCode 1
         versionName generateVersion()
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
@@ -223,6 +223,13 @@ android {
     androidExtensions {
         experimental = true
         defaultCacheImplementation = "none"
+    }
+    applicationVariants.all { variant ->
+        if (variant.buildType.name != "debug") {
+            variant.outputs.each { output ->
+                output.versionCodeOverride = generateVersionCode()
+            }
+        }
     }
 }
 

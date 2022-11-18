@@ -28,7 +28,7 @@
     <string name="validate">Valider</string>
     <string name="yes">Oui</string>
     <string name="app_version">Version %s</string>
-    <string name="app_version_debug">%s_Version %s</string>
+    <string name="app_version_debug">%s_Version %s (%s)</string>
     <string name="at">à</string>
     <string name="days">jour(s)</string>
     <string name="today">Aujourd\'hui</string>

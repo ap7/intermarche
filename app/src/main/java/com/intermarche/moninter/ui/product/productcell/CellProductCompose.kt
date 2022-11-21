@@ -56,6 +56,7 @@ import com.intermarche.moninter.ui.designsystem.organisms.MoreMenu
 import com.intermarche.moninter.ui.product.formattedScore
 import com.intermarche.moninter.ui.product.getScoreColor
 import com.intermarche.moninter.ui.product.productcell.CellProductActions.PRODUCT
+import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering.ALTERNATIVES_PREVIEW
 import com.intermarche.moninter.ui.smartconsoDesignSystem.SmartConsoColors
 import com.intermarche.moninter.utils.ComposePackagePrivate
 
@@ -231,7 +232,7 @@ internal fun CellProduct(
                     AlternativeHistoryBlocCompose(model = state, listener = listener)
                 } else {
                     BenefitPrice(state = state, listener = listener)
-                    if (state.isAddToCartEnabled) {
+                    if (state.isAddToCartEnabled && state.renderingMode == ALTERNATIVES_PREVIEW) {
                         SimilarBlocCompose(
                             modifier = Modifier.fillMaxWidth(),
                             model = state,
@@ -672,7 +673,7 @@ fun CellProductUiState.shouldDisplayPrice(): Boolean {
 }
 
 enum class CellProductCartRendering {
-    NONE, SHELF, CART, ALTERNATIVES_HISTORY, HISTORY, CUMBERSOME, SCAN_HISTORY, SLIDER
+    NONE, SHELF, CART, ALTERNATIVES_PREVIEW, ALTERNATIVES_HISTORY, HISTORY, CUMBERSOME, SCAN_HISTORY, SLIDER
 }
 
 enum class CellProductActions {

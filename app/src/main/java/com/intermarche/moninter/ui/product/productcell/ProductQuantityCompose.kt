@@ -43,7 +43,8 @@ fun Quantity(
         when (renderingMode) {
             CellProductCartRendering.SHELF,
             CellProductCartRendering.SLIDER,
-            CellProductCartRendering.SCAN_HISTORY ->
+            CellProductCartRendering.SCAN_HISTORY,
+            CellProductCartRendering.ALTERNATIVES_PREVIEW ->
                 ShelfQuantity(model = model, listener = listener, modifier = modifier)
 
             CellProductCartRendering.CART ->

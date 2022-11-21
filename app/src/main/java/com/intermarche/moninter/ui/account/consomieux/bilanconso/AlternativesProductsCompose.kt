@@ -29,6 +29,7 @@ import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 import com.intermarche.moninter.ui.designsystem.organisms.HorizontalLoadingBar
 import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
+import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 
 @Composable
@@ -71,7 +72,8 @@ fun AlternativesCellProductList(
                         CellProduct(
                             cellModel = it,
                             shoppingListAllowed = isUserConnected,
-                            listener = listener
+                            listener = listener,
+                            cartRendering = CellProductCartRendering.ALTERNATIVES_PREVIEW
                         )
                     }
                 }

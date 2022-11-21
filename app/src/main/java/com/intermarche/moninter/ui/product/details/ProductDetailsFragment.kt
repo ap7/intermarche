@@ -58,8 +58,6 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.show
 import com.pixelcan.inkpageindicator.InkPageIndicator
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 
 open class ProductDetailsFragment : BaseFragment() {
@@ -369,12 +367,12 @@ open class ProductDetailsFragment : BaseFragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                viewModel.onSellerOfferClick.onEach { seller ->
+                viewModel.onSellerOfferClick.collect { seller ->
                     activity?.let {
                         goTo(MkpSellerOfferActivity.createIntent(it, seller))
                         tagManager.tagInteractionSellerOfferClick(sellerName = seller.name.toString())
                     }
-                }.launchIn(viewLifecycleOwner.lifecycleScope)
+                }
             }
         }
 

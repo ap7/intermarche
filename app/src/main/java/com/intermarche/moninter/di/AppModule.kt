@@ -93,7 +93,7 @@ import com.intermarche.moninter.domain.onboarding.ActionOnAddToCartUseCase
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.order.ItmOrdersUseCase
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
-import com.intermarche.moninter.domain.order.marketplace.MkpSellerContactUseCases
+import com.intermarche.moninter.domain.order.marketplace.contact.MkpSellerContactUseCases
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase

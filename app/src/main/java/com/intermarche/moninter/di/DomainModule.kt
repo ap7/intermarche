@@ -104,8 +104,10 @@ import com.intermarche.moninter.domain.onboarding.OnboardingRepository
 import com.intermarche.moninter.domain.order.ItmOrdersUseCase
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.PagedOrderPlacedRepository
-import com.intermarche.moninter.domain.order.marketplace.MkpSellerContactRepository
-import com.intermarche.moninter.domain.order.marketplace.MkpSellerContactUseCases
+import com.intermarche.moninter.domain.order.marketplace.contact.MkpSellerContactRepository
+import com.intermarche.moninter.domain.order.marketplace.contact.MkpSellerContactUseCases
+import com.intermarche.moninter.domain.order.marketplace.rating.MkpSellerRatingRepository
+import com.intermarche.moninter.domain.order.marketplace.rating.MkpSellerRatingUseCase
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -204,7 +206,12 @@ class DomainModule {
         storeRepository: StoreRepository,
         cartsSyncerJobsRepository: CartsSyncerJobsRepository
     ): SaveUserDriveStoreInteractor {
-        return SaveUserDriveStoreInteractor(userProfile, storesManager, storeRepository, cartsSyncerJobsRepository)
+        return SaveUserDriveStoreInteractor(
+            userProfile,
+            storesManager,
+            storeRepository,
+            cartsSyncerJobsRepository
+        )
     }
 
     @Provides
@@ -1060,4 +1067,11 @@ class DomainModule {
         onlinePreferences = onlinePreferences,
         serverCartsRepository = serverCartsRepository
     )
+
+    @Provides
+    fun provideMkpSellerRatingUseCase(
+        mkpSellerRatingRepository: MkpSellerRatingRepository,
+        onlinePreferences: OnlinePreferences
+    ) =
+        MkpSellerRatingUseCase(mkpSellerRatingRepository, onlinePreferences)
 }

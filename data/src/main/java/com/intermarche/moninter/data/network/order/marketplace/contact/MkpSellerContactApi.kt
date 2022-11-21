@@ -1,8 +1,8 @@
-package com.intermarche.moninter.data.network.order.marketplace
+package com.intermarche.moninter.data.network.order.marketplace.contact
 
-import com.intermarche.moninter.data.network.order.marketplace.entity.MessageRequestJson
-import com.intermarche.moninter.data.network.order.marketplace.entity.MessageResponse
-import com.intermarche.moninter.data.network.order.marketplace.entity.SendMessageResponse
+import com.intermarche.moninter.data.network.order.marketplace.contact.entity.MessageRequestJson
+import com.intermarche.moninter.data.network.order.marketplace.contact.entity.MessageResponse
+import com.intermarche.moninter.data.network.order.marketplace.contact.entity.SendMessageResponse
 import com.intermarche.moninter.domain.cart.CatalogType
 import retrofit2.http.Body
 import retrofit2.http.GET

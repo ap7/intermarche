@@ -1,4 +1,4 @@
-package com.intermarche.moninter.data.network.order.marketplace.entity
+package com.intermarche.moninter.data.network.order.marketplace.contact.entity
 
 import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName

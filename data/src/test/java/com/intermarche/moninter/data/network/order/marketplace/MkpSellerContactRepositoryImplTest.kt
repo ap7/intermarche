@@ -1,7 +1,9 @@
 package com.intermarche.moninter.data.network.order.marketplace
 
 import com.google.common.truth.Truth.assertThat
-import com.intermarche.moninter.data.network.order.marketplace.entity.MessageResponse
+import com.intermarche.moninter.data.network.order.marketplace.contact.MkpSellerContactApi
+import com.intermarche.moninter.data.network.order.marketplace.contact.MkpSellerContactRepositoryImpl
+import com.intermarche.moninter.data.network.order.marketplace.contact.entity.MessageResponse
 import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given

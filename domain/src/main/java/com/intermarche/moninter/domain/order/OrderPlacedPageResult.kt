@@ -55,7 +55,8 @@ data class OrderPlacedV2Created(
     val shippingAddress: UserAddress?,
     val itemCount: Int,
     val items: List<Item>,
-    val invoices: List<Invoice>
+    val invoices: List<Invoice>,
+    val sellerRating: Int? = null
 ) : OrderPlacedV2(status = status), Parcelable {
     @Parcelize
     @Keep

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.domain.order.marketplace
+package com.intermarche.moninter.domain.order.marketplace.contact
 
 import com.intermarche.moninter.domain.NoAccountFound
 import com.intermarche.moninter.domain.UserProfile

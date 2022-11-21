@@ -401,6 +401,12 @@
       "name": "Nouvelle page offre vendeur",
       "description": "",
       "isEnabled": false
+    },
+    {
+      "id": "tech_rate_mkp_seller",
+      "name": "evaluer vendeur",
+      "description": "",
+      "isEnabled": false
     }
   ]
 }

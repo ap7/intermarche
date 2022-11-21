@@ -2889,6 +2889,7 @@
     <string name="mkp_detail_title_four_section">Vendida e enviada por</string>
     <string name="mkp_detail_follow_parcel">T_Suivre le colis</string>
     <string name="mkp_detail_vendor_page">T_Voir la page du vendeur</string>
+    <string name="mkp_detail_rate_vendor">T_Evaluer le vendeur</string>
     <string name="order_detail_download_invoice">T_Télécharger la facture</string>
     <string name="mkp_detail_delivery_fees">Dos quais taxa de entrega %1$s</string>
     <string name="mkp_detail_delivery_fees_free">Dos quais taxa de entrega gratuita</string>
@@ -3022,5 +3023,10 @@
     <string name="old_price_prefix">T_au lieu de %s</string>
   <string name="benefit_bundle_discount_text_right">T_SUR LE %sÈME</string>
 
+
+    <!-- seller rating form-->
+    <string name="global_rate">T_Donnez une note globale *:</string>
+    <string name="mkp_seller_rating_form_title">T_Evaluer le vendeur</string>
+    <string name="mkp_seller_rating_primary_field">T_* Champs obligatoires.</string>
 </resources>
 

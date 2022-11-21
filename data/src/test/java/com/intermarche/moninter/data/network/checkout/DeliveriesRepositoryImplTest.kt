@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.network.checkout
 
 import android.content.SharedPreferences
-import com.intermarche.moninter.data.network.order.marketplace.entity.MessageResponse
+import com.intermarche.moninter.data.network.order.marketplace.contact.entity.MessageResponse
 import com.intermarche.moninter.data.utils.readStringContentFile
 import com.intermarche.moninter.domain.cart.CartSnapshot
 import com.intermarche.moninter.domain.checkout.DeliveriesRepository

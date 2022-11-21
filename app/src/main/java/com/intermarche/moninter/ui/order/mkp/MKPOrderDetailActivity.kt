@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.core.os.bundleOf
 import com.google.android.material.snackbar.Snackbar
@@ -25,6 +26,7 @@ import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.CancelMkpOr
 import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.CancelMkpOrderSuccess
 import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.ReorderSuccess
 import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactActivity
+import com.intermarche.moninter.ui.order.mkp.rating.SellerRatingFormActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.SnackbarType
@@ -47,6 +49,14 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
                 }
         }
     }
+
+    private val sellerRatingFormActivityLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            when (it.resultCode) {
+                RESULT_OK -> viewModel.fetchOrderDetails()
+                else -> Unit
+            }
+        }
 
     @Inject
     lateinit var mkpDetailOrderViewModelFactoryBuilder: MKPOrderDetailViewModelFactoryBuilder
@@ -146,6 +156,8 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
         invoiceDownloadItem.isVisible = viewModel.order?.invoices?.isNotEmpty() ?: false
         val vendorPageItem = menu.findItem(R.id.mkp_order_detail_menu_vendor_page)
         vendorPageItem.isVisible = viewModel.order?.seller?.id?.isNotBlank() ?: false
+        val rateVendorPageItem = menu.findItem(R.id.mkp_order_detail_menu_rate_vendor)
+        rateVendorPageItem.isVisible = viewModel.canRateSeller.get()
         return super.onCreateOptionsMenu(menu)
     }
 
@@ -173,6 +185,13 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
                         )
                     )
                 }
+                true
+            }
+
+            R.id.mkp_order_detail_menu_rate_vendor -> {
+                sellerRatingFormActivityLauncher.launch(
+                    SellerRatingFormActivity.createIntent(this, viewModel.orderId)
+                )
                 true
             }
 

@@ -14,4 +14,9 @@
     <item
         android:id="@+id/mkp_order_detail_menu_vendor_page"
         android:title="@string/mkp_detail_vendor_page" />
+    <item
+        android:id="@+id/mkp_order_detail_menu_rate_vendor"
+        android:title="@string/mkp_detail_rate_vendor"
+        android:visible="false"
+        tools:visible="true" />
 </menu>

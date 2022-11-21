@@ -3,8 +3,8 @@ package com.intermarche.moninter.ui.order.mkp.contact.ui
 import android.content.Context
 import androidx.annotation.WorkerThread
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.order.marketplace.Discussion
-import com.intermarche.moninter.domain.order.marketplace.Message
+import com.intermarche.moninter.domain.order.marketplace.contact.Discussion
+import com.intermarche.moninter.domain.order.marketplace.contact.Message
 import com.intermarche.moninter.domain.store.delivery.formatToSimpleDate
 import com.intermarche.moninter.utils.DateFormatter
 import javax.inject.Inject

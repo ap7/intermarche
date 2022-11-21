@@ -116,6 +116,7 @@ import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactActivity
 import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactDiscussionDetailFragment
 import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactDiscussionsListFragment
 import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactFormFragment
+import com.intermarche.moninter.ui.order.mkp.rating.SellerRatingFormActivity
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorActivity
 import com.intermarche.moninter.ui.product.GaugeExplanationDialogFragment
 import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
@@ -364,6 +365,7 @@ interface AppComponent {
     fun inject(activity: MkpSellerInfoActivity)
     fun inject(activity: MkpSellerOfferActivity)
     fun inject(activity: ProspectusListActivity)
+    fun inject(activity: SellerRatingFormActivity)
 
     fun inject(fragment: ShopProductDefaultListFragment)
 }

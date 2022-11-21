@@ -1,12 +1,13 @@
 package com.intermarche.moninter.ui.designsystem.molecules
 
 import android.graphics.drawable.LayerDrawable
+import android.widget.RatingBar
 import androidx.appcompat.widget.AppCompatRatingBar
-import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -31,20 +32,16 @@ fun ItmRatingPost(
 ) {
     Column(modifier = Modifier) {
         Row(
-            modifier = modifier,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            modifier = modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Rating(rating)
+            IndicatorRatingCompose(rating)
             Text(
-                postName,
-                style = MaterialTheme.typography.headlineLarge
+                postName, style = MaterialTheme.typography.headlineLarge
             )
         }
         if (postDate != null) {
             Text(
-                postDate,
-                color = ItmColors.grey600,
-                style = MaterialTheme.typography.bodyMedium
+                postDate, color = ItmColors.grey600, style = MaterialTheme.typography.bodyMedium
             )
         }
         if (comment != null) {
@@ -57,13 +54,11 @@ fun ItmRatingPost(
 @Composable
 fun ItmRatingGlobal(rating: Float, globalLabel: String, modifier: Modifier = Modifier) {
     Row(
-        modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        modifier = modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Rating(rating)
+        IndicatorRatingCompose(rating)
         Text(
-            globalLabel,
-            style = MaterialTheme.typography.titleMedium
+            globalLabel, style = MaterialTheme.typography.titleMedium
         )
     }
 }
@@ -71,29 +66,66 @@ fun ItmRatingGlobal(rating: Float, globalLabel: String, modifier: Modifier = Mod
 @Composable
 private fun Rating(
     rating: Float,
-    numberOfStar: Int = 5
+    numberOfStar: Int = 5,
+    stepSize: Float? = null,
+    onRatingChangeListener: ((Float) -> Unit)? = null,
+    modifier: Modifier = Modifier
 ) {
     AndroidView(factory = { context ->
         AppCompatRatingBar(context, null, android.R.attr.ratingBarStyleSmall).apply {
-            setIsIndicator(true)
+            setIsIndicator(onRatingChangeListener == null)
             this.rating = rating
             kotlin.runCatching {
-                (progressDrawable as LayerDrawable).getDrawable(2)
-                    .colorFilter =
+                (progressDrawable as LayerDrawable).getDrawable(2).colorFilter =
                     BlendModeColorFilterCompat.createBlendModeColorFilterCompat(
-                        ItmColors.yellow900.toArgb(),
-                        BlendModeCompat.SRC_ATOP
+                        ItmColors.yellow900.toArgb(), BlendModeCompat.SRC_ATOP
                     )
             }
+            stepSize?.let {
+                setStepSize(it)
+            }
             numStars = numberOfStar
+            onRatingChangeListener?.let { listener ->
+                onRatingBarChangeListener = RatingBar.OnRatingBarChangeListener { _, rating, _ ->
+                    listener.invoke(rating)
+                }
+            }
         }
-    })
+    }, modifier = modifier)
 }
 
-@ExperimentalAnimationApi
-@Preview(showBackground = true)
 @Composable
-fun RatingBarPreview() = Rating(rating = 3.5F)
+fun IndicatorRatingCompose(
+    rating: Float,
+    numberOfStar: Int = 5,
+    modifier: Modifier = Modifier
+) = Rating(rating = rating, numberOfStar = numberOfStar, modifier = modifier)
+
+@Composable
+fun ModifiableRatingCompose(
+    rating: Float = 0F,
+    numberOfStar: Int = 5,
+    stepSize: Float = 0.5F,
+    onRatingChangeListener: ((Float) -> Unit),
+    modifier: Modifier = Modifier
+) = Rating(
+    rating = rating,
+    numberOfStar = numberOfStar,
+    stepSize = stepSize,
+    onRatingChangeListener = onRatingChangeListener,
+    modifier = modifier
+)
+
+@Preview
+@Composable
+fun RatingBarPreview() {
+    MonInterTheme {
+        Column(Modifier.fillMaxWidth()) {
+            IndicatorRatingCompose(rating = 3.5F)
+            ModifiableRatingCompose(onRatingChangeListener = {})
+        }
+    }
+}
 
 @Preview
 @Composable

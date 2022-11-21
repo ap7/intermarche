@@ -5,7 +5,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.di.BackgroundDispatcher
-import com.intermarche.moninter.domain.order.marketplace.MkpSellerContactUseCases
+import com.intermarche.moninter.domain.order.marketplace.contact.MkpSellerContactUseCases
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.ui.order.mkp.contact.ui.MkpSellerContactUiMapper

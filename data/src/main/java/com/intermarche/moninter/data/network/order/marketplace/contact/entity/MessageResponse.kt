@@ -1,10 +1,10 @@
-package com.intermarche.moninter.data.network.order.marketplace.entity
+package com.intermarche.moninter.data.network.order.marketplace.contact.entity
 
 import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
-import com.intermarche.moninter.domain.order.marketplace.Discussion
-import com.intermarche.moninter.domain.order.marketplace.Message
-import com.intermarche.moninter.domain.order.marketplace.Topic
+import com.intermarche.moninter.domain.order.marketplace.contact.Discussion
+import com.intermarche.moninter.domain.order.marketplace.contact.Message
+import com.intermarche.moninter.domain.order.marketplace.contact.Topic
 import com.intermarche.moninter.utils.parseInstantDate
 
 @Keep

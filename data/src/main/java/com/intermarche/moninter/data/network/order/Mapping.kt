@@ -201,7 +201,8 @@ fun OrderPlacedV2Json.toDomain(days: String): OrderPlacedV2? {
                     items = items.map { it.toItemMKP() },
                     billingAddress = billingAddress,
                     shippingAddress = shippingAddress,
-                    invoices = invoiceList?.map { it.toDomain() } ?: emptyList()
+                    invoices = invoiceList?.map { it.toDomain() } ?: emptyList(),
+                    sellerRating = sellerRating?.grade
                 )
             } else {
                 null

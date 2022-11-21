@@ -1,4 +1,4 @@
-package com.intermarche.moninter.domain.order.marketplace
+package com.intermarche.moninter.domain.order.marketplace.contact
 
 interface MkpSellerContactRepository {
 

@@ -4,6 +4,9 @@ import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.NoAccountFound
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.domain.order.marketplace.contact.Discussion
+import com.intermarche.moninter.domain.order.marketplace.contact.MkpSellerContactRepository
+import com.intermarche.moninter.domain.order.marketplace.contact.MkpSellerContactUseCases
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given

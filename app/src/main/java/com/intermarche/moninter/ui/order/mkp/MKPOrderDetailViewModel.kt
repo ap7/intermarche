@@ -100,6 +100,7 @@ class MKPOrderDetailViewModel(
     val shouldShowDateIndicative = ObservableBoolean(false)
     val whichIconStatus = ObservableInt(R.drawable.ic_commande_enregistree)
     val urlTrackingForParcel = ObservableString("")
+    val canRateSeller = ObservableBoolean(false)
     val titleWhereToDeliverSection = ObservableInt(R.string.mkp_detail_where_delivery_pdv)
     val iconForDeliveryMode = ObservableInt(R.drawable.ic_drive)
     val canCancelOrder = ObservableBoolean(false)
@@ -120,7 +121,7 @@ class MKPOrderDetailViewModel(
         DividerItemDecoration(context, DividerItemDecoration.VERTICAL)
     )
 
-    private fun fetchOrderDetails() {
+    fun fetchOrderDetails() {
         isLoading.set(true)
         viewModelScope.launch(backgroundDispatcher) {
             orderPlacedPageUseCase.getOrderMkpDetails(
@@ -181,6 +182,11 @@ class MKPOrderDetailViewModel(
                 ORDER_STATUS.DELIVERY_IN_PROGRESS,
                 ORDER_STATUS.PREPARED
             ) && FeatureFlippingConfig.isConfirmMkpOrderEnabled()
+        )
+        canRateSeller.set(
+            FeatureFlippingConfig.isRateMkpSellerEnabled() &&
+                order.sellerRating == null &&
+                order.status in listOf(ORDER_STATUS.CLOSED, ORDER_STATUS.DELIVERED)
         )
         listItemsBoughtMKP.clear()
         listItemsBoughtMKP.addAll(

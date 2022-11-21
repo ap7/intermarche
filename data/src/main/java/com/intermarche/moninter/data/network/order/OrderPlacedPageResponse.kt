@@ -29,7 +29,8 @@ data class OrderPlacedV2Json(
     @SerializedName("shippingDetails") val shippingDetailsJson: ShippingDetailsJson?,
     @SerializedName("billingAddress") val billingAddressJson: Neo9OrderAddressJson?,
     @SerializedName("shippingAddress") val shippingAddressJson: Neo9OrderAddressJson?,
-    @SerializedName("invoices") val invoiceList: List<InvoiceJson>?
+    @SerializedName("invoices") val invoiceList: List<InvoiceJson>?,
+    @SerializedName("globalRating") val sellerRating: SellerRating?
 ) {
     @Keep
     data class ItemJson(
@@ -44,6 +45,9 @@ data class OrderPlacedV2Json(
         @SerializedName("amount") val amount: Double,
         @SerializedName("status") val status: String
     )
+
+    @Keep
+    data class SellerRating(@SerializedName("grade") val grade: Int?)
 }
 
 @Keep

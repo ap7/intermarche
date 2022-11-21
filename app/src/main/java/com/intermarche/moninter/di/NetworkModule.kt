@@ -34,7 +34,8 @@ import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
 import com.intermarche.moninter.data.network.loyalty.voucher.VoucherApi
 import com.intermarche.moninter.data.network.offers.CustomOffersApi
 import com.intermarche.moninter.data.network.order.OrdersPlacedApi
-import com.intermarche.moninter.data.network.order.marketplace.MkpSellerContactApi
+import com.intermarche.moninter.data.network.order.marketplace.contact.MkpSellerContactApi
+import com.intermarche.moninter.data.network.order.marketplace.rating.MkpSellerRatingApi
 import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.remoteconfig.RemoteConfigApi
@@ -716,5 +717,18 @@ class NetworkModule {
             urlEnvConfig.mkpSellerBaseUrl,
             gsonConverterFactory = gsonConverterFactory
         ).create(MkpSellerInfoApi::class.java)
+    }
+
+    @Provides
+    fun provideMkpSellerRatingApi(
+        okHttpClient: OkHttpClient,
+        urlEnvConfig: UrlEnvConfig,
+        gsonConverterFactory: GsonConverterFactory
+    ): MkpSellerRatingApi {
+        return buildRetrofit(
+            okHttpClient,
+            urlEnvConfig.mkpSellerRatingBaseUrl,
+            gsonConverterFactory
+        ).create(MkpSellerRatingApi::class.java)
     }
 }

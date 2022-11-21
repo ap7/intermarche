@@ -1,11 +1,11 @@
-package com.intermarche.moninter.data.network.order.marketplace
+package com.intermarche.moninter.data.network.order.marketplace.contact
 
 import com.intermarche.moninter.data.network.executeSafeApiCall
-import com.intermarche.moninter.data.network.order.marketplace.entity.MessageRequestJson
-import com.intermarche.moninter.data.network.order.marketplace.entity.TopicJson
-import com.intermarche.moninter.data.network.order.marketplace.entity.toListDiscussion
-import com.intermarche.moninter.domain.order.marketplace.Discussion
-import com.intermarche.moninter.domain.order.marketplace.MkpSellerContactRepository
+import com.intermarche.moninter.data.network.order.marketplace.contact.entity.MessageRequestJson
+import com.intermarche.moninter.data.network.order.marketplace.contact.entity.TopicJson
+import com.intermarche.moninter.data.network.order.marketplace.contact.entity.toListDiscussion
+import com.intermarche.moninter.domain.order.marketplace.contact.Discussion
+import com.intermarche.moninter.domain.order.marketplace.contact.MkpSellerContactRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

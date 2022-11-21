@@ -106,8 +106,10 @@ import com.intermarche.moninter.data.network.offers.CustomOffersRepositoryImpl
 import com.intermarche.moninter.data.network.order.NetworkOrdersPlacedRepository
 import com.intermarche.moninter.data.network.order.OrdersPlacedApi
 import com.intermarche.moninter.data.network.order.PagedOrderPlacedRepositoryImpl
-import com.intermarche.moninter.data.network.order.marketplace.MkpSellerContactApi
-import com.intermarche.moninter.data.network.order.marketplace.MkpSellerContactRepositoryImpl
+import com.intermarche.moninter.data.network.order.marketplace.contact.MkpSellerContactApi
+import com.intermarche.moninter.data.network.order.marketplace.contact.MkpSellerContactRepositoryImpl
+import com.intermarche.moninter.data.network.order.marketplace.rating.MkpSellerRatingApi
+import com.intermarche.moninter.data.network.order.marketplace.rating.MkpSellerRatingRepositoryImpl
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.category.NetworkProductCategoryRepository
 import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
@@ -198,7 +200,8 @@ import com.intermarche.moninter.domain.offers.CustomOffersRepository
 import com.intermarche.moninter.domain.onboarding.OnboardingRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.PagedOrderPlacedRepository
-import com.intermarche.moninter.domain.order.marketplace.MkpSellerContactRepository
+import com.intermarche.moninter.domain.order.marketplace.contact.MkpSellerContactRepository
+import com.intermarche.moninter.domain.order.marketplace.rating.MkpSellerRatingRepository
 import com.intermarche.moninter.domain.payment.PaymentRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
@@ -1482,4 +1485,8 @@ class DataModule {
     @Singleton
     fun provideCartSyncerJobRepository(): CartsSyncerJobsRepository =
         CartsSyncerJobsRepositoryImpl(appScope = GlobalScope)
+
+    @Provides
+    fun provideMkpSellerRatingRepository(mkpSellerRatingApi: MkpSellerRatingApi):
+        MkpSellerRatingRepository = MkpSellerRatingRepositoryImpl(mkpSellerRatingApi)
 }

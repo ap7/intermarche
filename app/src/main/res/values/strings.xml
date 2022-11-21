@@ -3027,6 +3027,7 @@ en cours</string>
     <string name="mkp_detail_title_four_section">Vendue et expédiée par</string>
     <string name="mkp_detail_follow_parcel">Suivre le colis</string>
     <string name="mkp_detail_vendor_page">Voir la page du vendeur</string>
+    <string name="mkp_detail_rate_vendor">Evaluer le vendeur</string>
     <string name="order_detail_download_invoice">Télécharger la facture</string>
     <string name="mkp_detail_delivery_fees">Dont frais de livraison %1$s</string>
     <string name="mkp_detail_delivery_fees_free">Dont frais de livraison gratuits</string>
@@ -3166,5 +3167,9 @@ en cours</string>
     <string name="old_price_prefix">au lieu de %s</string>
     <string name="benefit_bundle_discount_text_right">SUR LE %sÈME</string>
 
+    <!-- seller rating form-->
+    <string name="global_rate">Donnez une note globale *:</string>
+    <string name="mkp_seller_rating_form_title">Evaluer le vendeur</string>
+    <string name="mkp_seller_rating_primary_field">* Champs obligatoires.</string>
 </resources>
 

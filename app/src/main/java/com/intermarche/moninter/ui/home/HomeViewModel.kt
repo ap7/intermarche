@@ -84,7 +84,6 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel
-import com.intermarche.moninter.ui.account.management.discount.VisitDiscountUIData
 import com.intermarche.moninter.ui.account.management.discount.formatVisitsInfos
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.home.v2.HomeActivity
@@ -204,8 +203,6 @@ class HomeViewModel(
     val goToUrl: MutableLiveData<Pair<Uri, String?>> = MutableLiveData()
     val goToShop: MutableLiveData<String> = MutableLiveData()
     val luckyCartAd: MutableLiveData<LuckyCartAd?> = MutableLiveData()
-    val loyaltyVisitData: MutableLiveData<Pair<LoyaltyState?, VisitDiscountUIData?>> =
-        MutableLiveData()
     private val loyaltyRetry = BehaviorSubject.create<Boolean>()
     private val lastOrderRetry = BehaviorSubject.createDefault(Unit)
     private val shopAnimationRetry = PublishSubject.create<Unit>()
@@ -298,7 +295,6 @@ class HomeViewModel(
                     homePromoShopsViewModel,
                     homeGalleries
                 )
-                loyaltyVisitData.postValue(Pair(null, null))
                 val ordinateItems = mutableListOf<AutobindedViewModel>()
 
                 HomeCustomisation.items.forEach { item ->
@@ -448,15 +444,6 @@ class HomeViewModel(
         numberVisitToBonus: Int,
         redoOrderDaysNumber: Long?
     ) {
-        loyaltyVisitData.value = Pair(
-            loyaltyState,
-            formatVisitsInfos(
-                loyaltyState?.infos,
-                numberVisitToBonus,
-                LocalDate.now().monthValue - 1
-            )
-        )
-
         loyaltyState?.infos?.stickersBalances?.let {
             _singleEvent.tryEmit(SingleEvent.TagStickersBalance(it))
         }
@@ -476,7 +463,16 @@ class HomeViewModel(
                     isRedoOrder = null,
                     orderInfo = null
                 )
-            }
+            }.copy(
+                loyaltyState = Pair(
+                    loyaltyState,
+                    formatVisitsInfos(
+                        loyaltyState?.infos,
+                        numberVisitToBonus,
+                        LocalDate.now().monthValue - 1
+                    )
+                )
+            )
         }
     }
 

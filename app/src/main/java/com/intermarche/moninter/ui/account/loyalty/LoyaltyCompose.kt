@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
-import androidx.compose.material.Divider
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.Surface
 import androidx.compose.material.Text
@@ -41,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstraintLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
+import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
@@ -156,8 +156,9 @@ fun LoyaltyInfo(
             )
             Text(
                 text = getLoyaltyMessageByVisitRemaining(
-                    if (numberVisitToBonusValue - visitInProgressValue < 0) 0 else
-                        numberVisitToBonusValue - visitInProgressValue,
+                    if (numberVisitToBonusValue - visitInProgressValue < 0) 0 else {
+                        numberVisitToBonusValue - visitInProgressValue
+                    },
                     color = ItmColors.conifer500
                 )
             )
@@ -165,7 +166,7 @@ fun LoyaltyInfo(
         if (discountValue != null) {
             DiscountLoyalty(discount = discountValue, onClick = onClickDiscount)
         }
-        Divider(color = ItmColors.grey100)
+        ItmDivider()
         Text(
             text = MonInterApplication.getStringI18N(R.string.loylty_low_budget_title_optim_fid),
             fontFamily = intermarcheFont,
@@ -180,7 +181,8 @@ fun LoyaltyInfo(
                 .clickable {
                     onLowBudgetClicked()
                 },
-            contentDescription = "", contentScale = ContentScale.Crop
+            contentDescription = "",
+            contentScale = ContentScale.Crop
         )
     }
 }
@@ -192,7 +194,8 @@ fun DiscountLoyalty(discount: Int, onClick: () -> Unit) {
         shape = RoundedCornerShape(4.dp),
         modifier = Modifier
             .fillMaxWidth(),
-        elevation = 0.dp, onClick = onClick
+        elevation = 0.dp,
+        onClick = onClick
     ) {
         ConstraintLayout(Modifier.fillMaxWidth().wrapContentHeight()) {
             val (row, image) = createRefs()
@@ -240,7 +243,9 @@ fun DiscountLoyalty(discount: Int, onClick: () -> Unit) {
                         fontSize = 13.sp
                     )
                     Text(
-                        text = stringResource(id = R.string.loyalty_discounts_contents_optim_fid_desc),
+                        text = stringResource(
+                            id = R.string.loyalty_discounts_contents_optim_fid_desc
+                        ),
                         fontFamily = opensansFont,
                         fontWeight = FontWeight.Normal,
                         color = ItmColors.grey900,

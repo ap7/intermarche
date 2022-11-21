@@ -5,14 +5,11 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -35,7 +32,11 @@ import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
+import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.order.OrderPlaced
+import com.intermarche.moninter.ui.account.management.discount.HomeLoyaltyNoCard
+import com.intermarche.moninter.ui.account.management.discount.HomeLoyaltyVisitCounter
+import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.TagAccent
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
@@ -44,19 +45,26 @@ import com.intermarche.moninter.ui.home.HomeUiState
 import kotlinx.coroutines.flow.StateFlow
 
 @Composable
+@Suppress("ComplexMethod")
 fun StoreAndLastOrderCompose(
     state: StateFlow<HomeUiState>,
     onRedoOrderClick: () -> Unit,
     onOrderClick: (OrderPlaced) -> Unit,
     onClickStoreDetails: () -> Unit,
     onClickChangeStore: () -> Unit,
-    onClickTimeSlots: () -> Unit
+    onClickTimeSlots: () -> Unit,
+    onClickNoLoyalty: () -> Unit,
+    onClickLoyatyOk: () -> Unit
 ) {
     val currentState = state.collectAsState()
 
     currentState.value.apply {
         MonInterTheme {
-            Column(modifier = Modifier.fillMaxWidth()) {
+            Column(
+                modifier = Modifier.fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 NextTimeSlotView(
                     store = store,
                     driveTimeSlot = driveTimeSlot,
@@ -72,7 +80,6 @@ fun StoreAndLastOrderCompose(
 
                 when (isRedoOrder) {
                     true -> RedoOrderCompose(
-                        isNewFeatureSectionVisible = isRedoOrderNewFeatureVisible,
                         onRedoOrderClick = onRedoOrderClick
                     )
                     false -> orderInfo?.let {
@@ -84,6 +91,31 @@ fun StoreAndLastOrderCompose(
                     else -> {
                     }
                 }
+                loyaltyState?.let { (loyaltyState, uiData) ->
+                    loyaltyState?.status?.let { status ->
+                        when (status) {
+                            LoyaltyState.Status.NO_LOYALTY, LoyaltyState.Status.NOT_CONNECTED -> {
+                                HomeLoyaltyNoCard {
+                                    onClickNoLoyalty()
+                                }
+                            }
+                            LoyaltyState.Status.OK -> {
+                                uiData?.let {
+                                    HomeLoyaltyVisitCounter(it) {
+                                        onClickLoyatyOk()
+                                    }
+                                }
+                            }
+                            else -> {
+                                // Display nothing
+                            }
+                        }
+                    } ?: kotlin.run {
+                        HomeLoyaltyNoCard {
+                            onClickNoLoyalty()
+                        }
+                    }
+                }
             }
         }
     }
@@ -93,18 +125,17 @@ fun StoreAndLastOrderCompose(
 fun StoreMessageCompose(message: String) {
     var numberLines by remember { mutableStateOf(1) }
     MonInterTheme {
-        Card(
-            elevation = CardDefaults.cardElevation(2.dp),
+        ItmCard(
             modifier = Modifier
-                .padding(horizontal = 8.dp, vertical = 4.dp)
                 .fillMaxWidth()
-                .wrapContentHeight()
-                .clickable {
-                    numberLines = if (numberLines == 1) Int.MAX_VALUE else 1
-                }
+                .wrapContentHeight(),
+            withElevation = true
         ) {
             Row(
                 modifier = Modifier
+                    .clickable {
+                        numberLines = if (numberLines == 1) Int.MAX_VALUE else 1
+                    }
                     .padding(vertical = 16.dp)
                     .padding(end = 16.dp)
             ) {
@@ -138,7 +169,7 @@ fun StoreMessageCompose(message: String) {
                     Text(
                         text = message,
                         overflow = TextOverflow.Ellipsis,
-                        style = MaterialTheme.typography.bodyLarge,
+                        style = MaterialTheme.typography.bodyMedium,
                         maxLines = numberLines
                     )
                 }
@@ -149,61 +180,61 @@ fun StoreMessageCompose(message: String) {
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun RedoOrderCompose(isNewFeatureSectionVisible: Boolean = true, onRedoOrderClick: () -> Unit) {
+fun RedoOrderCompose(onRedoOrderClick: () -> Unit) {
     MonInterTheme {
-        Box(Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
-            Card(
-                elevation = CardDefaults.cardElevation(2.dp),
-                colors = CardDefaults.cardColors(ItmColors.blueGrey),
-                modifier = Modifier
-                    .fillMaxWidth()
+        ItmCard(
+            containerColor = ItmColors.blueGrey,
+            modifier = Modifier
+                .fillMaxWidth(),
+            withElevation = true
+        ) {
+            ConstraintLayout(
+                Modifier.fillMaxWidth().wrapContentHeight()
                     .clickable { onRedoOrderClick.invoke() }
             ) {
-                ConstraintLayout(Modifier.fillMaxWidth().wrapContentHeight()) {
-                    val (image, newFeature) = createRefs()
+                val (image, newFeature) = createRefs()
 
-                    Image(
-                        painterResource(R.drawable.ic_quick_shopping),
-                        modifier = Modifier.constrainAs(image) {
-                            top.linkTo(parent.top)
-                            bottom.linkTo(parent.bottom)
-                            start.linkTo(parent.start)
-                        },
-                        contentDescription = null
-                    )
+                Image(
+                    painterResource(R.drawable.ic_quick_shopping),
+                    modifier = Modifier.constrainAs(image) {
+                        top.linkTo(parent.top)
+                        bottom.linkTo(parent.bottom)
+                        start.linkTo(parent.start)
+                    },
+                    contentDescription = null
+                )
 
-                    Column(
-                        verticalArrangement = Arrangement.SpaceAround,
-                        modifier = Modifier.constrainAs(createRef()) {
-                            top.linkTo(parent.top, margin = 8.dp)
-                            bottom.linkTo(parent.bottom, margin = 8.dp)
-                            start.linkTo(image.end, margin = 8.dp)
-                            end.linkTo(newFeature.start)
-                            width = Dimension.fillToConstraints
-                        }
-                    ) {
-                        Text(
-                            text = stringResource(id = string.home_redo_order_title),
-                            fontFamily = opensansFont,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 14.sp
-                        )
-                        Text(
-                            text = stringResource(id = string.home_redo_order_action),
-                            color = ItmColors.red500,
-                            fontFamily = opensansFont,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 14.sp,
-                            modifier = Modifier.padding(top = 4.dp)
-                        )
+                Column(
+                    verticalArrangement = Arrangement.SpaceAround,
+                    modifier = Modifier.constrainAs(createRef()) {
+                        top.linkTo(parent.top, margin = 8.dp)
+                        bottom.linkTo(parent.bottom, margin = 8.dp)
+                        start.linkTo(image.end, margin = 8.dp)
+                        end.linkTo(newFeature.start)
+                        width = Dimension.fillToConstraints
                     }
-                    NewFeatureCompose(
-                        modifier = Modifier.constrainAs(newFeature) {
-                            top.linkTo(parent.top, margin = 8.dp)
-                            end.linkTo(parent.end, margin = 16.dp)
-                        }
+                ) {
+                    Text(
+                        text = stringResource(id = string.home_redo_order_title),
+                        fontFamily = opensansFont,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.sp
+                    )
+                    Text(
+                        text = stringResource(id = string.home_redo_order_action),
+                        color = ItmColors.red500,
+                        fontFamily = opensansFont,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.sp,
+                        modifier = Modifier.padding(top = 4.dp)
                     )
                 }
+                NewFeatureCompose(
+                    modifier = Modifier.constrainAs(newFeature) {
+                        top.linkTo(parent.top, margin = 8.dp)
+                        end.linkTo(parent.end, margin = 16.dp)
+                    }
+                )
             }
         }
     }

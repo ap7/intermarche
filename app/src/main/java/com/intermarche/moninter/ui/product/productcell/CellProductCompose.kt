@@ -19,8 +19,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -45,6 +43,7 @@ import com.intermarche.moninter.domain.product.CurrentlyBenefit
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.domain.product.details.isAvoidableScore
 import com.intermarche.moninter.ui.LoadImage
+import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.TagDisabled
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey400
@@ -67,8 +66,7 @@ fun CellProductSlider(
     listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf(),
     modifier: Modifier = Modifier
 ) {
-    Card(
-        elevation = CardDefaults.elevatedCardElevation(4.dp),
+    ItmCard(
         modifier = modifier
             .width(if (CellProductRenderChooser.isProductCellRedesignEnabled) 360.dp else 350.dp)
             .then(
@@ -78,7 +76,7 @@ fun CellProductSlider(
                     Modifier.height(200.dp)
                 }
             ),
-        shape = RoundedCornerShape(8.dp)
+        withElevation = true
     ) {
         CellProduct(
             modifier = Modifier

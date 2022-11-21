@@ -18,7 +18,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Divider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -38,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.conifer500
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
@@ -303,9 +303,9 @@ fun CreateMonthDiscountTile(discountTile: VisitDiscountInfosUIData) {
 
 @Composable
 fun HomeLoyaltyVisitCounter(uiData: VisitDiscountUIData, clickListener: () -> Unit) {
-    Card(
-        elevation = CardDefaults.cardElevation(2.dp),
-        modifier = Modifier.padding(vertical = 8.dp, horizontal = 8.dp)
+    ItmCard(
+        modifier = Modifier,
+        withElevation = true
     ) {
         Row(
             modifier = Modifier
@@ -341,9 +341,9 @@ fun HomeLoyaltyVisitCounter(uiData: VisitDiscountUIData, clickListener: () -> Un
 
 @Composable
 fun HomeLoyaltyNoCard(clickListener: () -> Unit) {
-    Card(
-        shape = RoundedCornerShape(4.dp),
-        modifier = Modifier.padding(vertical = 8.dp, horizontal = 8.dp)
+    ItmCard(
+        modifier = Modifier,
+        withElevation = true
     ) {
         Box(modifier = Modifier.clickable { clickListener.invoke() }) {
             Row(
@@ -365,7 +365,8 @@ fun HomeLoyaltyNoCard(clickListener: () -> Unit) {
                             style = SpanStyle(
                                 color = white,
                                 fontFamily = opensansFont,
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 14.sp
                             )
                         ) {
                             append(stringResource(id = R.string.home_no_loyalty_desc_bold))

@@ -10,9 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -23,6 +20,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.LoadImage
+import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLSB
 import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 
@@ -33,9 +31,7 @@ fun HomeVisualShop(
     imageUrl: String?,
     onVisualShopClick: (String) -> Unit
 ) {
-    Card(
-        elevation = CardDefaults.cardElevation(SHOP_CARD_ELEVATION),
-        shape = RoundedCornerShape(SHOP_CARD_ROUNDED_CORNER_SHAPE),
+    ItmCard(
         modifier = Modifier
             .width(SHOP_CARD_WIDTH)
             .then(
@@ -44,7 +40,8 @@ fun HomeVisualShop(
                 ) else Modifier.defaultMinSize(
                     minHeight = SHOP_CARD_HEIGHT
                 )
-            )
+            ),
+        withElevation = true
 
     ) {
         Column(

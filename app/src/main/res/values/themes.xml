@@ -10,6 +10,7 @@
         <item name="android:textAppearanceMediumInverse">@style/AppTheme.TextAppearance.Medium
         </item>
         <item name="colorPrimary">@color/white</item>
+        <item name="colorSurface">@color/white</item>
         <item name="android:autofilledHighlight" tools:targetApi="26">@color/shade_black_04</item>
         <item name="android:textColorPrimary">@color/text_normal</item>
         <item name="colorPrimaryDark">@color/grey900</item>
@@ -22,6 +23,7 @@
         <item name="android:panelBackground">@color/white</item>
         <item name="android:homeAsUpIndicator">@drawable/ic_arrow_back</item>
         <item name="android:colorButtonNormal">@color/red500</item>
+        <item name="colorOutline">@color/grey200</item>
         <!-- colorButtonNormal is used by Button for background -->
         <item name="colorButtonNormal">@color/red500</item>
         <!-- progressButtonStyle is used by LoadingButton (custom) -->

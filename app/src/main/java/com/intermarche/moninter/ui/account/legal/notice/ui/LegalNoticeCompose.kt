@@ -15,9 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.Card
 import androidx.compose.material.Text
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -35,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.State as UiState
+import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
@@ -96,16 +95,14 @@ fun LegalNoticeItemContent(
     @StringRes title: Int,
     onClick: (() -> Unit) = {}
 ) {
-    Card(
-        elevation = 2.dp,
-        backgroundColor = ItmColors.white,
-        shape = RoundedCornerShape(16.dp),
+    ItmCard(
         modifier = Modifier
             .fillMaxWidth()
             .wrapContentHeight()
             .defaultMinSize(minHeight = 124.dp)
             .padding(top = 24.dp, start = 24.dp, end = 24.dp)
-            .clickable { onClick() }
+            .clickable { onClick() },
+        withElevation = true
     ) {
         Column(
             modifier = Modifier.padding(vertical = 16.dp),

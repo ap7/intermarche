@@ -34,6 +34,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.community.CommunityStatus
 import com.intermarche.moninter.domain.community.CommunityType
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
+import com.intermarche.moninter.ui.designsystem.atoms.SecondaryOutlinedButtonBlack
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey100
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey500
@@ -84,7 +85,7 @@ fun CommunitySubscribeContent(
             ItmFilledButton(
                 labelRes = R.string.communities_cta,
                 onClick = { listener.invoke(CommunitiesAction.Subscribe(uiInfos.type)) },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth()
             )
         }
     }
@@ -93,7 +94,7 @@ fun CommunitySubscribeContent(
 @Composable
 fun CommunityStatusDot(color: Color, labelRes: Int) {
     Card(
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(16.dp)
     ) {
         Column(
             modifier = Modifier
@@ -112,15 +113,11 @@ fun CommunityStatusDot(color: Color, labelRes: Int) {
 @Composable
 fun CommunityStatusCTA(labelRes: Int, listener: () -> Unit) {
     Spacer(modifier = Modifier.height(16.dp))
-    OutlinedButton(
+    SecondaryOutlinedButtonBlack(
         onClick = { listener.invoke() },
-        border = BorderStroke(1.dp, grey900),
-        shape = RoundedCornerShape(8.dp),
-        colors = ButtonDefaults.outlinedButtonColors(contentColor = grey900),
+        label = stringResource(labelRes),
         modifier = Modifier.fillMaxWidth()
-    ) {
-        Text(stringResource(labelRes))
-    }
+    )
 }
 
 @Composable
@@ -246,9 +243,11 @@ fun CommunityExpireSoonContent(
         }
     }
     uiInfos.remainingDays?.let {
-        val wording = if (uiInfos.type == CommunityType.BABY)
-            stringResource(R.string.community_status_expire_soon_baby) else
+        val wording = if (uiInfos.type == CommunityType.BABY) {
+            stringResource(R.string.community_status_expire_soon_baby)
+        } else {
             stringResource(R.string.community_status_expire_soon_remaining, it)
+        }
         CommunityStatusInfosFooter(wording)
     }
 }
@@ -276,7 +275,7 @@ fun CommunityExpiredContent(
 @Composable
 fun CommunityClosedContent(
     uiInfos: CommunitiesUIState,
-    listener: (action: CommunitiesAction) -> Unit,
+    listener: (action: CommunitiesAction) -> Unit
 ) {
     Column(
         modifier = modifierStatus

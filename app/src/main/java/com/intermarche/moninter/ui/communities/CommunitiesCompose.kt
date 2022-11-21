@@ -14,9 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Card
 import androidx.compose.material3.Divider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -28,6 +26,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.community.CommunityStatus
+import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey700
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
@@ -111,8 +110,9 @@ fun CommunityCard(
     listener: (action: CommunitiesAction) -> Unit
 ) {
     val cardInfos = infos.uiState
-    Card(
-        shape = RoundedCornerShape(16.dp)
+    ItmCard(
+        withElevation = false,
+        modifier = Modifier
     ) {
         CommunityCardEdit(infos, listener)
         Column(

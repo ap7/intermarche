@@ -390,4 +390,10 @@
     <style name="ColorSwitchStyle">
         <item name="colorControlActivated">@color/green500</item>
     </style>
+
+    <style name="AppTheme.CardViewStyle" parent="Widget.MaterialComponents.CardView">
+        <item name="cornerFamily">rounded</item>
+        <item name="cardCornerRadius">@dimen/card_raduis</item>
+        <item name="cardElevation">@dimen/elevation_xs</item>
+    </style>
 </resources>

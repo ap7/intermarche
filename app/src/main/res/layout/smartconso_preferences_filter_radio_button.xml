@@ -12,7 +12,7 @@
         android:layout_marginTop="@dimen/value_8dp"
         android:elevation="0dp"
         app:cardBackgroundColor="@android:color/transparent"
-        app:cardCornerRadius="5dp"
+        app:cardCornerRadius="8dp"
         app:cardElevation="0dp">
 
         <androidx.constraintlayout.widget.ConstraintLayout

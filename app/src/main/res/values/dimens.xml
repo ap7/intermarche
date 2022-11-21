@@ -6,8 +6,8 @@
     <dimen name="button_radius">8dp</dimen>
     <dimen name="navigation_drawer_width">240dp</dimen>
 
-    <dimen name="card_corner_radius">4dp</dimen>
-    <dimen name="card_elevation">4dp</dimen>
+    <dimen name="card_corner_radius">16dp</dimen>
+    <dimen name="card_elevation">@dimen/elevation_xs</dimen>
     <dimen name="card_elevation_gallery">1dp</dimen>
     <dimen name="no_elevation">0dp</dimen>
     <dimen name="menu_elevation">4dp</dimen>

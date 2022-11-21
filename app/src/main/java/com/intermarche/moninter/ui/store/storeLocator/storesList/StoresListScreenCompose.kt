@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.fullStoreName
+import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilterChips
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
@@ -188,12 +189,11 @@ fun StoreListItemCompose(
     uiStore: UiStore,
     action: (StoresResultUiActions) -> Unit
 ) {
-    Card(
-        shape = RoundedCornerShape(16.dp),
+    ItmCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(16.dp),
-        elevation = CardDefaults.cardElevation(4.dp)
+        withElevation = true
     ) {
         Column {
             Column(
@@ -342,7 +342,7 @@ fun StoreNameCompose(store: Store, modifier: Modifier = Modifier) {
 @Composable
 fun StoreSpecialTypeLabelCompose(@StringRes textRes: Int) {
     Card(
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(8.dp),
         colors = CardDefaults.cardColors(ItmColors.orange500)
     ) {
         TextContentSB(

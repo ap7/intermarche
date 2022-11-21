@@ -54,6 +54,7 @@ import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewMod
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.AccountDashboardEntry
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.DashBoardEntryState
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.DashBoardHeaderAccountDisplay
+import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderSmall
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
@@ -440,15 +441,13 @@ fun DashboardEntryCompose(
     entryState: DashBoardEntryState,
     action: (AccountDashboardActions) -> Unit
 ) {
-    Card(
-        elevation = CardDefaults.cardElevation(2.dp),
-        colors = CardDefaults.cardColors(containerColor = ItmColors.white),
-        shape = RoundedCornerShape(16.dp),
+    ItmCard(
         modifier = Modifier
             .fillMaxWidth()
             .height(88.dp)
             .padding(horizontal = 24.dp)
-            .clickable { action(entryState.accountDashboardEntry.action) }
+            .clickable { action(entryState.accountDashboardEntry.action) },
+        withElevation = true
     ) {
         ConstraintLayout(Modifier.fillMaxWidth().wrapContentHeight()) {
             val (image, state) = createRefs()

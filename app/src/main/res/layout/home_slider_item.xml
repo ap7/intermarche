@@ -10,12 +10,12 @@
             type="com.intermarche.moninter.ui.home.view.HomeShopItemViewHolder" />
     </data>
 
-    <androidx.cardview.widget.CardView
+    <com.google.android.material.card.MaterialCardView
         android:layout_width="@dimen/home_slider_card_width"
         android:layout_height="@dimen/home_slider_card_height"
         android:onClick="@{()->model.onItemClick()}"
-        app:cardCornerRadius="@dimen/value_8dp"
-        app:cardElevation="@dimen/value_6dp"
+        app:cardCornerRadius="@dimen/card_corner_radius"
+        app:cardElevation="@dimen/elevation_xs"
         app:contentPadding="@dimen/value_8dp">
 
         <LinearLayout
@@ -50,5 +50,5 @@
                 tools:text="Le mois de la beauté" />
 
         </LinearLayout>
-    </androidx.cardview.widget.CardView>
+    </com.google.android.material.card.MaterialCardView>
 </layout>

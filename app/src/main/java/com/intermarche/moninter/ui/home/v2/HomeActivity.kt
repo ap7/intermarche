@@ -24,7 +24,6 @@ import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.data.tag.BatchTagSender.Companion.BATCH_ECOM_ATTRIBUTE_NAME
 import com.intermarche.moninter.databinding.HomeActivityBinding
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
-import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
@@ -40,8 +39,6 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel.Listener
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
-import com.intermarche.moninter.ui.account.management.discount.HomeLoyaltyNoCard
-import com.intermarche.moninter.ui.account.management.discount.HomeLoyaltyVisitCounter
 import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
@@ -293,40 +290,16 @@ class HomeActivity :
                 onClickChangeStore = {
                     storeLocatorActivityResultLauncher.launch(StoreType.DRIVE)
                 },
-                onClickTimeSlots = { goTo(TimeSlotsActivity.createIntent(this)) }
+                onClickTimeSlots = { goTo(TimeSlotsActivity.createIntent(this)) },
+                onClickNoLoyalty = {
+                    goTo(AccountActivity.createIntent(this@HomeActivity))
+                },
+                onClickLoyatyOk = {
+                    goTo(LoyaltyActivity.createIntent(this@HomeActivity))
+                }
             )
         }
 
-        bindings.homeLoyaltyVisitCompose.setContent {
-            MonInterTheme {
-                val loyaltyVisitData = viewModel.loyaltyVisitData.observeAsState()
-                loyaltyVisitData.value?.let { (loyaltyState, uiData) ->
-                    loyaltyState?.status?.let { status ->
-                        when (status) {
-                            LoyaltyState.Status.NO_LOYALTY, LoyaltyState.Status.NOT_CONNECTED -> {
-                                HomeLoyaltyNoCard {
-                                    goTo(AccountActivity.createIntent(this@HomeActivity))
-                                }
-                            }
-                            LoyaltyState.Status.OK -> {
-                                uiData?.let {
-                                    HomeLoyaltyVisitCounter(it) {
-                                        goTo(LoyaltyActivity.createIntent(this@HomeActivity))
-                                    }
-                                }
-                            }
-                            else -> {
-                                // Display nothing
-                            }
-                        }
-                    } ?: kotlin.run {
-                        HomeLoyaltyNoCard {
-                            goTo(LoyaltyActivity.createIntent(this@HomeActivity))
-                        }
-                    }
-                }
-            }
-        }
         bindings.luckyCartBanner.setContent {
             val luckyCartAdState = viewModel.luckyCartAd.observeAsState()
             LuckyCartBannerCompose(luckyCartAdState.value, false, onLuckyCartAdCLick = {

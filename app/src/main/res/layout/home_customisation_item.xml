@@ -9,6 +9,7 @@
     </data>
 
     <androidx.cardview.widget.CardView xmlns:tools="http://schemas.android.com/tools"
+        style="@style/AppTheme.CardView"
         android:layout_width="match_parent"
         android:layout_height="@dimen/value_72dp"
         android:orientation="vertical">

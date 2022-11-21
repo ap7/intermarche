@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.community.CommunityType
 import com.intermarche.moninter.ui.communities.CommunitiesUIState
 import com.intermarche.moninter.ui.communities.CommunitiesUIStateInfos
 import com.intermarche.moninter.ui.communities.CommunityCard
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 
 val previewData = CommunitiesUIState(
     CommunitiesUIStateInfos.BUDGET,
@@ -40,7 +41,7 @@ fun PreviewCommuBabyOnGoing() {
             type = CommunityType.BABY,
             status = CommunityStatus.EN_COURS_DE_TRAITEMENT,
             expirationDate = null,
-            validationDate = null,
+            validationDate = null
         )
     ) {}
 }
@@ -52,7 +53,7 @@ fun PreviewCommuBabyOnGoingProlong() {
         previewData.copy(
             uiState = CommunitiesUIStateInfos.BABY,
             type = CommunityType.BABY,
-            status = CommunityStatus.EN_COURS_DE_TRAITEMENT,
+            status = CommunityStatus.EN_COURS_DE_TRAITEMENT
         )
     ) {}
 }
@@ -64,7 +65,7 @@ fun PreviewCommuBudgetOnGoing() {
         previewData.copy(
             status = CommunityStatus.EN_COURS_DE_TRAITEMENT,
             expirationDate = null,
-            validationDate = null,
+            validationDate = null
         )
     ) {}
 }
@@ -74,7 +75,7 @@ fun PreviewCommuBudgetOnGoing() {
 fun PreviewCommuBudgetOnGoingProlong() {
     CommunityCard(
         previewData.copy(
-            status = CommunityStatus.EN_COURS_DE_TRAITEMENT,
+            status = CommunityStatus.EN_COURS_DE_TRAITEMENT
         )
     ) {}
 }
@@ -137,7 +138,7 @@ fun PreviewCommuBabyRefusedProlong() {
     CommunityCard(
         previewData.copy(
             status = CommunityStatus.REFUSE,
-            refusalExplanation = "pièce jointe illisible",
+            refusalExplanation = "pièce jointe illisible"
         )
     ) {}
 }
@@ -145,13 +146,15 @@ fun PreviewCommuBabyRefusedProlong() {
 @Preview
 @Composable
 fun PreviewCommuBabyClosedRefusalNoExpiration() {
-    CommunityCard(
-        previewData.copy(
-            status = CommunityStatus.CLOTURE,
-            refusalExplanation = "pièce jointe illisible",
-            expirationDate = null
-        )
-    ) {}
+    MonInterTheme {
+        CommunityCard(
+            previewData.copy(
+                status = CommunityStatus.CLOTURE,
+                refusalExplanation = "pièce jointe illisible",
+                expirationDate = null
+            )
+        ) {}
+    }
 }
 
 @Preview

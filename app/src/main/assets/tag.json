@@ -13808,6 +13808,40 @@
       }
     },
     {
+      "name": "Affichage de la popin \" Tout s'est-il bien déroulé ?\" lorsque le user confirme la récéption",
+      "technicalName": "screen_mkp_confirm_order_reception_success_popup",
+      "value": {
+        "type": "screen",
+        "params": [
+          {
+            "key": "page_name",
+            "value": "popin_evaluer_vendeur"
+          },
+          {
+            "key": "page_type",
+            "value": "compte"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Affichage du screen \"Evaluer le vendeur\"",
+      "technicalName": "SellerRatingFormActivity",
+      "value": {
+        "type": "screen",
+        "params": [
+          {
+            "key": "page_name",
+            "value": "evaluation_vendeur"
+          },
+          {
+            "key": "page_type",
+            "value": "compte"
+          }
+        ]
+      }
+    },
+    {
       "name": "Affichage du screen \"Offre vendeur\"",
       "technicalName": "MkpSellerOfferActivity",
       "value": {
@@ -15843,6 +15877,30 @@
       }
     },
     {
+      "technicalName": "interaction_rate_mkp_seller",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "compte"
+          },
+          {
+            "key": "event_action",
+            "value": "evaluer le vendeur"
+          },
+          {
+            "key": "event_label",
+            "value": "%seller_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
       "technicalName": "interaction_score_innit_perso_score",
       "value": {
         "type": "generic",
@@ -17558,6 +17616,30 @@
           {
             "key": "event_label",
             "value": "%choix_bienvenue%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_send_mkp_seller_rating_form",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "marketplace"
+          },
+          {
+            "key": "event_action",
+            "value": "evaluation vendeur"
+          },
+          {
+            "key": "event_label",
+            "value": "%evaluation_stars%"
           },
           {
             "key": "event_screen",

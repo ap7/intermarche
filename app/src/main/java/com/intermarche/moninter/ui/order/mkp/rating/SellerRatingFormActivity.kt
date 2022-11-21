@@ -57,6 +57,9 @@ class SellerRatingFormActivity : BaseActivity(layoutId = R.layout.generic_activi
                                 viewModel.fetchForm()
                             }
                             SellerRatingFormActions.SendRatings -> {
+                                tagManager.tagSellerRatingFormValidation(
+                                    viewModel.formUiState.value.globalRating.toString()
+                                )
                                 viewModel.sendRating()
                             }
                         }

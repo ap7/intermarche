@@ -285,6 +285,9 @@ class MKPOrderDetailViewModel(
             orderPlacedPageUseCase.confirmOrderReception(orderId)
                 .onSuccess {
                     fetchOrderDetails()
+                    if (FeatureFlippingConfig.isRateMkpSellerEnabled() && canRateSeller.get()) {
+                        _onEvent.postValue(TypeEventMKPOrderDetail.OpenSellerRatingPopup)
+                    }
                 }
                 .onFailure {
                     Timber.e(it)
@@ -390,6 +393,7 @@ sealed class TypeEventMKPOrderDetail {
     data class ShareInvoiceFile(val uri: Uri) : TypeEventMKPOrderDetail()
     data class NavigateToSellerInfo(val seller: Seller) : TypeEventMKPOrderDetail()
     data class ConfirmOrderReceptionError(val throwable: Throwable) : TypeEventMKPOrderDetail()
+    object OpenSellerRatingPopup : TypeEventMKPOrderDetail()
 }
 
 data class ProductDisplayForRecyclerViewMkp(

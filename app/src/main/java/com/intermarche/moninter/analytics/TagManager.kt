@@ -1920,6 +1920,18 @@ class TagManager(
         )
     }
 
+    fun tagConfirmOrderPopup() {
+        tagScreenView(SCREEN_MKP_CONFIRM_ORDER_SUCCESS_POPUP)
+    }
+
+    fun tagSellerRatingFormValidation(rating: String) {
+        tagEvent(INTERACTION_SEND_MKP_SELLER_RATING_FORM, rating)
+    }
+
+    fun tagOpenSellerForm(sellerName: String) {
+        tagEvent(INTERACTION_OPEN_SELLER_RATING_FORM, sellerName)
+    }
+
     companion object PDMData {
         const val PDM_FILE_NAME = "tag.json"
         const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
@@ -2086,8 +2098,7 @@ class TagManager(
             "interaction_open_prospectus_from_shop"
 
         // Relaunch order
-        private const
-        val INTERACTION_RELAUNCH_ORDER = "interaction_relaunch_order"
+        private const val INTERACTION_RELAUNCH_ORDER = "interaction_relaunch_order"
         private const val SCREEN_RELAUNCH_ORDER = "screen_relaunch_order"
 
         // Slider Promotion
@@ -2095,6 +2106,14 @@ class TagManager(
         private const val INTERACTION_HOME_SLIDER_SHOP = "interaction_home_slider_shop"
 
         private const val INTERACTION_MERGE_CARTS = "interaction_merge_carts"
+
+        // rate seller
+        private const val SCREEN_MKP_CONFIRM_ORDER_SUCCESS_POPUP =
+            "screen_mkp_confirm_order_reception_success_popup"
+        private const val INTERACTION_SEND_MKP_SELLER_RATING_FORM =
+            "interaction_send_mkp_seller_rating_form"
+        private const val INTERACTION_OPEN_SELLER_RATING_FORM =
+            "interaction_open_seller_offer_page_from_detail_product"
     }
 
     private enum class StoreLocDisplayModes(val value: String) {

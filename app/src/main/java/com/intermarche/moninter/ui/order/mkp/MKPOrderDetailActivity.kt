@@ -144,6 +144,25 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
                         viewModel.confirmOrderReception()
                     }
                 }
+                TypeEventMKPOrderDetail.OpenSellerRatingPopup -> {
+                    tagManager.tagConfirmOrderPopup()
+                    showAlertDialog {
+                        setTitle(R.string.order_details_mkp_rate_seller_popup_title)
+                        setMessage(R.string.order_details_mkp_rate_seller_popup_message)
+                        setPositiveButton(R.string.mkp_detail_rate_vendor) { dialog, _ ->
+                            dialog.dismiss()
+                            tagSellerRatingFormRedirection()
+                            sellerRatingFormActivityLauncher.launch(
+                                SellerRatingFormActivity.createIntent(
+                                    this@MKPOrderDetailActivity, viewModel.orderId
+                                )
+                            )
+                        }
+                        setNegativeButton(R.string.close_dialog) { dialog, _ ->
+                            dialog.dismiss()
+                        }
+                    }
+                }
             }
         }
     }
@@ -189,6 +208,7 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
             }
 
             R.id.mkp_order_detail_menu_rate_vendor -> {
+                tagSellerRatingFormRedirection()
                 sellerRatingFormActivityLauncher.launch(
                     SellerRatingFormActivity.createIntent(this, viewModel.orderId)
                 )
@@ -246,5 +266,12 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
 
     override fun shouldLockOrientation(): Boolean {
         return true
+    }
+
+    // tracking
+    private fun tagSellerRatingFormRedirection() {
+        viewModel.order?.seller?.name?.let {
+            tagManager.tagOpenSellerForm(it)
+        }
     }
 }

@@ -855,6 +855,8 @@
     <string name="order_details_mkp_confirm_order_button">T_Confirmer la réception</string>
     <string name="order_details_mkp_confirm_order_error_title">T_Merci d’avoir confirmé la réception de votre colis</string>
     <string name="order_details_mkp_confirm_order_error_message">T_Votre demande est en cours de traitement</string>
+    <string name="order_details_mkp_rate_seller_popup_title">T_Tout s\’est-il bien déroulé ?</string>
+    <string name="order_details_mkp_rate_seller_popup_message">T_Nous sommes ravis d\’apprendre que votre commande est bien arrivée. Prenez quelques secondes pour donner une note à votre vendeur.</string>
     <string name="order_details_cancellation_failed">Não foi possível cancelar a sua encomenda</string>
     <string name="order_details_invoice_open_pdf_failed">T_Impossible d\'ouvrir le fichier. Pour visualiser votre facture, installez une application de lecture PDF.</string>
     <string name="order_details_non_cancelable_msg">Já estamos a preparar a sua encomenda. Já não a pode cancelar.</string>

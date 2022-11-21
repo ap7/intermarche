@@ -69,6 +69,7 @@ import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.databinding.ObservableString
@@ -118,7 +119,9 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
@@ -219,6 +222,9 @@ open class ProductDetailsViewModel(
     val onShowStatePopup: MutableLiveData<Unit> = MutableLiveData()
     val onOpenQuantityPicker: MutableLiveData<QuantityUpdateParams> = MutableLiveData()
     val onDetailSellerClick: MutableLiveData<Seller> = MutableLiveData()
+    private val _sellerOfferClick: MutableSharedFlow<Seller> =
+        MutableSharedFlow()
+    val onSellerOfferClick: SharedFlow<Seller> = _sellerOfferClick
     val onTaxClick: MutableLiveData<TaxType> = MutableLiveData()
     val onAddToCart: MutableLiveData<AddToCartParams> = MutableLiveData()
     val onAddToShoppingListClick: MutableLiveData<AddToShoppingList> = MutableLiveData()
@@ -1248,6 +1254,12 @@ open class ProductDetailsViewModel(
     var similarOffers = ArrayList<SimilarOffer?>()
     private val bestOfferId = product.marketPlace?.offerId
     var currentOfferId = bestOfferId
+
+    fun onSellerOfferClick() {
+        if (FeatureFlippingConfig.isSellerOfferEnabled()) {
+            viewModelScope.launch { marketPlaceSeller?.let { _sellerOfferClick.emit(it) } }
+        } else { onDetailSellerClick() }
+    }
 
     fun onDetailSellerClick() {
         marketPlaceSeller?.let {

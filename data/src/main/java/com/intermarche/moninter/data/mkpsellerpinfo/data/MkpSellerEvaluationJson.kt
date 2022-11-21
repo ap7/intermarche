@@ -1,9 +1,9 @@
-package com.intermarche.moninter.data.mkpSellerpInfo.data
+package com.intermarche.moninter.data.mkpsellerpinfo.data
 
 import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
-import com.intermarche.moninter.domain.mkpSellerInfo.MkpSellerEvaluation
-import com.intermarche.moninter.domain.mkpSellerInfo.MkpSellerEvaluationResult
+import com.intermarche.moninter.domain.mkpsellerinfo.MkpSellerEvaluation
+import com.intermarche.moninter.domain.mkpsellerinfo.MkpSellerEvaluationResult
 import com.intermarche.moninter.utils.DateFormatter
 
 @Keep

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.mkpSellerInfo
+package com.intermarche.moninter.ui.mkp.sellerinfo
 
 import android.content.Context
 import android.content.Intent
@@ -18,7 +18,7 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.mkpSellerInfo.MkpSellerEvaluation
+import com.intermarche.moninter.domain.mkpsellerinfo.MkpSellerEvaluation
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderSmall

@@ -64,6 +64,7 @@ import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.mkp.selleroffer.MkpSellerOfferActivity.Companion.SELLER_OFFER_SCREEN_NAME
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate.ECOM
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate.INTERACTION
@@ -1711,6 +1712,14 @@ class TagManager(
         tagEvent(INTERACTION_PROSPECTUS_CARD)
     }
 
+    fun tagInteractionSellerOfferClick(sellerName: String) {
+        tagEvent(
+            INTERACTION_SELLER_OFFER,
+            eventLabel = sellerName,
+            eventPageName = SELLER_OFFER_SCREEN_NAME
+        )
+    }
+
     fun tagNavigationTab(type: NavigableActivity.Type) {
         tagEvent(appellant = INTERACTION_NAVIGATION_TAB_BAR, eventLabel = type.tagName)
         when (type) {
@@ -2020,6 +2029,8 @@ class TagManager(
         const val INTERACTION_FILTER = "interaction_filters"
         const val INTERACTION_SORT_BY = "interaction_sort_by"
         const val INTERACTION_NAVIGATION_TAB_BAR = "interaction_navigation_tab_bar"
+        const val INTERACTION_SELLER_OFFER =
+            "interaction_open_seller_offer_page_from_detail_product"
 
         const val SCREEN_CART_NO_ECOM = "commandes_mon_panier_magasin_non_ecommerce"
         const val SCREEN_CART_EMPTY = "commandes_mon_panier_vide"

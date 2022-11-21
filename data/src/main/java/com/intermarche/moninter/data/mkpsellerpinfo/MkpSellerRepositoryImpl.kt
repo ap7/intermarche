@@ -1,11 +1,11 @@
-package com.intermarche.moninter.data.mkpSellerpInfo
+package com.intermarche.moninter.data.mkpsellerpinfo
 
-import com.intermarche.moninter.data.mkpSellerpInfo.data.toDomain
-import com.intermarche.moninter.data.mkpSellerpInfo.data.toMkpSellerEvaluationResult
+import com.intermarche.moninter.data.mkpsellerpinfo.data.toDomain
+import com.intermarche.moninter.data.mkpsellerpinfo.data.toMkpSellerEvaluationResult
 import com.intermarche.moninter.data.network.executeSafeApiCall
-import com.intermarche.moninter.domain.mkpSellerInfo.MkpSellerEvaluationResult
-import com.intermarche.moninter.domain.mkpSellerInfo.MkpSellerInfo
-import com.intermarche.moninter.domain.mkpSellerInfo.MkpSellerInfoRepository
+import com.intermarche.moninter.domain.mkpsellerinfo.MkpSellerEvaluationResult
+import com.intermarche.moninter.domain.mkpsellerinfo.MkpSellerInfo
+import com.intermarche.moninter.domain.mkpsellerinfo.MkpSellerInfoRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.mkpSellerInfo
+package com.intermarche.moninter.ui.mkp.sellerinfo
 
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
@@ -46,8 +46,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.mkpSellerInfo.MkpSellerInfo
-import com.intermarche.moninter.domain.mkpSellerInfo.ShippingMkpSellerInfo
+import com.intermarche.moninter.domain.mkpsellerinfo.MkpSellerInfo
+import com.intermarche.moninter.domain.mkpsellerinfo.ShippingMkpSellerInfo
 import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.designsystem.ItmTab
 import com.intermarche.moninter.ui.designsystem.atoms.ItmTextButton
@@ -56,8 +56,8 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.molecules.ItmRatingGlobal
-import com.intermarche.moninter.ui.mkpSellerInfo.MkpSellerInfoItemConst.NUMBER_OF_REVIEW_MAX
-import com.intermarche.moninter.ui.mkpSellerInfo.MkpSellerInfoItemConst.SHIPPING_STORE_CODE
+import com.intermarche.moninter.ui.mkp.sellerinfo.MkpSellerInfoItemConst.NUMBER_OF_REVIEW_MAX
+import com.intermarche.moninter.ui.mkp.sellerinfo.MkpSellerInfoItemConst.SHIPPING_STORE_CODE
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterNotNull

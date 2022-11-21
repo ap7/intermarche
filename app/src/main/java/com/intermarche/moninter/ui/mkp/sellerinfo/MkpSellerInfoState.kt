@@ -1,7 +1,7 @@
-package com.intermarche.moninter.ui.mkpSellerInfo
+package com.intermarche.moninter.ui.mkp.sellerinfo
 
-import com.intermarche.moninter.domain.mkpSellerInfo.MkpSellerEvaluation
-import com.intermarche.moninter.domain.mkpSellerInfo.MkpSellerInfo
+import com.intermarche.moninter.domain.mkpsellerinfo.MkpSellerEvaluation
+import com.intermarche.moninter.domain.mkpsellerinfo.MkpSellerInfo
 
 data class MkpSellerInfoState(
     val isLoading: Boolean = false,

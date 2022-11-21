@@ -1,7 +1,7 @@
-package com.intermarche.moninter.data.mkpSellerpInfo
+package com.intermarche.moninter.data.mkpsellerpinfo
 
-import com.intermarche.moninter.data.mkpSellerpInfo.data.MkpSellerEvaluationRootJson
-import com.intermarche.moninter.data.mkpSellerpInfo.data.MkpSellerInfoContainerJson
+import com.intermarche.moninter.data.mkpsellerpinfo.data.MkpSellerEvaluationRootJson
+import com.intermarche.moninter.data.mkpsellerpinfo.data.MkpSellerInfoContainerJson
 import retrofit2.http.GET
 import retrofit2.http.Path
 import retrofit2.http.Query

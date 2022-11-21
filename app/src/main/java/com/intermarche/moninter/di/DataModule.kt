@@ -53,8 +53,8 @@ import com.intermarche.moninter.data.local.sqlite.Transaction
 import com.intermarche.moninter.data.local.sqlite.provideSQLiteMigrations
 import com.intermarche.moninter.data.local.sqlite.toRoomMigration
 import com.intermarche.moninter.data.local.store.user.SharedPrefUserLocalStoreRepository
-import com.intermarche.moninter.data.mkpSellerpInfo.MkpSellerInfoApi
-import com.intermarche.moninter.data.mkpSellerpInfo.MkpSellerRepositoryImpl
+import com.intermarche.moninter.data.mkpsellerpinfo.MkpSellerInfoApi
+import com.intermarche.moninter.data.mkpsellerpinfo.MkpSellerRepositoryImpl
 import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.account.AccountIdentityApi
@@ -192,7 +192,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilter
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
-import com.intermarche.moninter.domain.mkpSellerInfo.MkpSellerInfoRepository
+import com.intermarche.moninter.domain.mkpsellerinfo.MkpSellerInfoRepository
 import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.domain.offers.CustomOffersRepository
 import com.intermarche.moninter.domain.onboarding.OnboardingRepository

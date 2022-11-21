@@ -1,15 +1,15 @@
-package com.intermarche.moninter.ui.mkpSellerInfo
+package com.intermarche.moninter.ui.mkp.sellerinfo
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.intermarche.moninter.domain.mkpSellerInfo.GetMkpSellerEvaluationsUseCase
-import com.intermarche.moninter.domain.mkpSellerInfo.GetMkpSellerInfoUseCase
-import com.intermarche.moninter.domain.mkpSellerInfo.MkpSellerEvaluationResult
-import com.intermarche.moninter.domain.mkpSellerInfo.MkpSellerInfo
-import com.intermarche.moninter.ui.mkpSellerInfo.MkpSellerInfoItemConst.NUMBER_OF_REVIEW_MAX
+import com.intermarche.moninter.domain.mkpsellerinfo.GetMkpSellerEvaluationsUseCase
+import com.intermarche.moninter.domain.mkpsellerinfo.GetMkpSellerInfoUseCase
+import com.intermarche.moninter.domain.mkpsellerinfo.MkpSellerEvaluationResult
+import com.intermarche.moninter.domain.mkpsellerinfo.MkpSellerInfo
+import com.intermarche.moninter.ui.mkp.sellerinfo.MkpSellerInfoItemConst.NUMBER_OF_REVIEW_MAX
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll

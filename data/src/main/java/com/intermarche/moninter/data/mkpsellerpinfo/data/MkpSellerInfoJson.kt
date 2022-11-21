@@ -1,9 +1,9 @@
-package com.intermarche.moninter.data.mkpSellerpInfo.data
+package com.intermarche.moninter.data.mkpsellerpinfo.data
 
 import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
-import com.intermarche.moninter.domain.mkpSellerInfo.MkpSellerInfo
-import com.intermarche.moninter.domain.mkpSellerInfo.ShippingMkpSellerInfo
+import com.intermarche.moninter.domain.mkpsellerinfo.MkpSellerInfo
+import com.intermarche.moninter.domain.mkpsellerinfo.ShippingMkpSellerInfo
 
 @Keep
 data class MkpSellerInfoContainerJson(

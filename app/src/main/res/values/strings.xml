@@ -3165,5 +3165,6 @@ en cours</string>
     <!--new cell product-->
     <string name="old_price_prefix">au lieu de %s</string>
     <string name="benefit_bundle_discount_text_right">SUR LE %sÈME</string>
+
 </resources>
 

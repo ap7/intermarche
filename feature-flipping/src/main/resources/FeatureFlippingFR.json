@@ -395,6 +395,12 @@
       "name": "nouvelle tuile produit",
       "description": "",
       "isEnabled": false
+    },
+    {
+      "id": "tech_seller_offer",
+      "name": "Nouvelle page offre vendeur",
+      "description": "Nouvelle page contenant les offres du vendeur",
+      "isEnabled": false
     }
   ]
 }

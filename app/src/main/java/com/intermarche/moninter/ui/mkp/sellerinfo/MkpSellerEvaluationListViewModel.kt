@@ -1,12 +1,12 @@
-package com.intermarche.moninter.ui.mkpSellerInfo
+package com.intermarche.moninter.ui.mkp.sellerinfo
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.intermarche.moninter.domain.mkpSellerInfo.GetMkpSellerEvaluationsUseCase
-import com.intermarche.moninter.domain.mkpSellerInfo.MkpSellerEvaluation
+import com.intermarche.moninter.domain.mkpsellerinfo.GetMkpSellerEvaluationsUseCase
+import com.intermarche.moninter.domain.mkpsellerinfo.MkpSellerEvaluation
 import kotlinx.coroutines.launch
 
 class MkpSellerEvaluationListViewModelFactoryBuilder(

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.mkpSellerInfo
+package com.intermarche.moninter.ui.mkp.sellerinfo
 
 import android.content.Context
 import android.content.Intent

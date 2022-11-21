@@ -1,4 +1,4 @@
-package com.intermarche.moninter.domain.mkpSellerInfo
+package com.intermarche.moninter.domain.mkpsellerinfo
 
 interface MkpSellerInfoRepository {
     suspend fun getMkpSellerInfo(sellerId: String): Result<MkpSellerInfo>

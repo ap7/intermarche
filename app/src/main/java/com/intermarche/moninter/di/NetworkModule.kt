@@ -10,7 +10,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.data.advertisement.LuckyCartApi
 import com.intermarche.moninter.data.advertisement.LuckyCartGameApi
 import com.intermarche.moninter.data.local.UserCacheService
-import com.intermarche.moninter.data.mkpSellerpInfo.MkpSellerInfoApi
+import com.intermarche.moninter.data.mkpsellerpinfo.MkpSellerInfoApi
 import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.ItmInterceptor.TokenProvider
 import com.intermarche.moninter.data.network.RxJava2ErrorHandlingCallAdapterFactory

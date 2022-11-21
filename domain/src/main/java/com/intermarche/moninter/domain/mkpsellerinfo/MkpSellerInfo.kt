@@ -1,4 +1,4 @@
-package com.intermarche.moninter.domain.mkpSellerInfo
+package com.intermarche.moninter.domain.mkpsellerinfo
 
 import androidx.annotation.Keep
 

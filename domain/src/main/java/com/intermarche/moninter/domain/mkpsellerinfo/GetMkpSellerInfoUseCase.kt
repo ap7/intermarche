@@ -1,4 +1,4 @@
-package com.intermarche.moninter.domain.mkpSellerInfo
+package com.intermarche.moninter.domain.mkpsellerinfo
 
 class GetMkpSellerInfoUseCase(private val repository: MkpSellerInfoRepository) {
     suspend fun getMkpSellerInfo(sellerId: String): Result<MkpSellerInfo> =

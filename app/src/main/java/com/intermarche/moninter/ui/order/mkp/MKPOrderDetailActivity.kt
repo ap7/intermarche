@@ -17,7 +17,7 @@ import com.intermarche.moninter.domain.order.OrderAlreadyConfirmedException
 import com.intermarche.moninter.domain.product.Seller
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.mkpSellerInfo.MkpSellerInfoActivity
+import com.intermarche.moninter.ui.mkp.sellerinfo.MkpSellerInfoActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.AskToCancelMkpOrder
 import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.AskToMakeTheSameOrderAgain

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.mkpSellerInfo
+package com.intermarche.moninter.ui.mkp.sellerinfo
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface

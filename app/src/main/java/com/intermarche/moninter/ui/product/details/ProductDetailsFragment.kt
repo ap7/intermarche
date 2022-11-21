@@ -17,7 +17,10 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.core.widget.NestedScrollView
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSmoothScroller
 import androidx.viewpager.widget.ViewPager
@@ -35,7 +38,8 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.mkpSellerInfo.MkpSellerInfoActivity
+import com.intermarche.moninter.ui.mkp.sellerinfo.MkpSellerInfoActivity
+import com.intermarche.moninter.ui.mkp.selleroffer.MkpSellerOfferActivity
 import com.intermarche.moninter.ui.mobileLanding.MobileLandingActivity
 import com.intermarche.moninter.ui.offers.CustomOfferExplanationDetailScreen
 import com.intermarche.moninter.ui.product.EcoscoreExplanationDialogFragment
@@ -54,6 +58,9 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.show
 import com.pixelcan.inkpageindicator.InkPageIndicator
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.launch
 
 open class ProductDetailsFragment : BaseFragment() {
     companion object {
@@ -360,6 +367,17 @@ open class ProductDetailsFragment : BaseFragment() {
             }
         )
 
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                viewModel.onSellerOfferClick.onEach { seller ->
+                    activity?.let {
+                        goTo(MkpSellerOfferActivity.createIntent(it, seller))
+                        tagManager.tagInteractionSellerOfferClick(sellerName = seller.name.toString())
+                    }
+                }.launchIn(viewLifecycleOwner.lifecycleScope)
+            }
+        }
+
         viewModel.onDetailSellerClick.observe(
             viewLifecycleOwner
         ) { seller ->
@@ -371,6 +389,7 @@ open class ProductDetailsFragment : BaseFragment() {
                             seller = seller
                         )
                     )
+                    tagManager.tagInteractionSellerOfferClick(sellerName = seller.name.toString())
                 }
             }
         }

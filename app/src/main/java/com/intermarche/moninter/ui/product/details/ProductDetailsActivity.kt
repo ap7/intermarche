@@ -239,9 +239,8 @@ class ProductDetailsActivity :
         super.onResume()
         if (sendTag) {
             tagManager.sendProductDetailECom(
-                product,
-                viewModel.currentQuantity.get().toString().toIntOrNull()
-                    ?: 0,
+                product = product,
+                quantity = viewModel.currentQuantityIncrement.value,
                 productNutrition = productDetails?.nutrition
             )
         }

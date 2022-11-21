@@ -249,7 +249,7 @@ internal fun CellProduct(
                         fontSize = 10.sp
                     )
                 }
-                if (state.showProspectusMention) {
+                if (state.showProspectusMention && !state.customOffer) {
                     ProspectusMentionCompose()
                 }
             }
@@ -296,7 +296,7 @@ fun BenefitPrice(
         verticalAlignment = Alignment.CenterVertically
     ) {
         benefit?.let {
-            BenefitCard(it)
+            BenefitCard(benefit = it)
         } ?: kotlin.run {
             Spacer(Modifier.width(NEW_IMAGE_SIZE))
         }

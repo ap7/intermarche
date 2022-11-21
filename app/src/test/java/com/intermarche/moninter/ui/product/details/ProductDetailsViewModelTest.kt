@@ -78,7 +78,9 @@ class ProductDetailsViewModelTest {
         MockitoAnnotations.openMocks(this)
         FeatureFlippingLocal.init(mockPrefs)
         given(shoppingCart.observeItems(ITM)).willReturn(mockCartObservable)
-        given(productDetailsInteractor.get(any())).willReturn(Single.error(RuntimeException("test error")))
+        given(productDetailsInteractor.get(any())).willReturn(
+            Single.error(RuntimeException("test error"))
+        )
     }
 
     fun viewModel(
@@ -160,8 +162,8 @@ class ProductDetailsViewModelTest {
 
         // Then
         Shadows.shadowOf(Looper.getMainLooper()).idle()
-        assertThat(viewModel.isInCart.get()).isTrue()
-        assertThat(viewModel.currentQuantity.get()).isEqualTo("1")
+        assertThat(viewModel.isInCart.value).isTrue()
+        assertThat(viewModel.currentQuantity.value).isEqualTo("1")
     }
 
     @Test
@@ -184,14 +186,16 @@ class ProductDetailsViewModelTest {
         mockCartObservable.onNext(newCart)
 
         // Then
-        assertThat(viewModel.isInCart.get()).isFalse()
-        assertThat(viewModel.currentQuantity.get().toString().isBlank()).isTrue()
+        assertThat(viewModel.isInCart.value).isFalse()
+        assertThat(viewModel.currentQuantity.value.toString().isBlank()).isTrue()
     }
 
     @Test
     fun should_fail_silently_when_interactor_was_in_failure() {
         // Given
-        given(productDetailsInteractor.get(eq(product))).willReturn(Single.error(RuntimeException("Test error")))
+        given(productDetailsInteractor.get(eq(product))).willReturn(
+            Single.error(RuntimeException("Test error"))
+        )
         val viewModel = viewModel()
         viewModel.initViewModel()
 

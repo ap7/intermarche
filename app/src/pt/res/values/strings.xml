@@ -1761,47 +1761,54 @@
         <item>Maio</item>
         <item>Junho</item>
         <item>Julho</item>
-        <item>Agosto</item>
-        <item>Setembro</item>
-        <item>Outubro</item>
-        <item>Novembro</item>
-        <item>Dezembro</item>
+      <item>Agosto</item>
+      <item>Setembro</item>
+      <item>Outubro</item>
+      <item>Novembro</item>
+      <item>Dezembro</item>
     </string-array>
 
-    <!-- Benefits -->
-    <string name="benefit_percentage_format">"%s%%"</string>
-    <string name="benefit_unit_format"><![CDATA[%1$s+<font color="#fff35f">%2$s</font>]]></string>
-    <string name="benefit_immediate_reduction_text">DE DESCONTO\nIMEDIATO</string>
-    <string name="benefit_immediate_reduction_percentage_description">Ou seja, %1$s de desconto imediato até %2$s. O preço apresentado inclui o desconto.</string>
-    <string name="benefit_immediate_reduction_percentage_description_without_end_date">Ou seja, %s de desconto imediato. O preço apresentado inclui o desconto.</string>
-    <string name="benefit_immediate_reduction_amount_description">Na compra deste produto até %1$s. O preço apresentado inclui o desconto.</string>
-    <string name="benefit_loyalty_card_description">Ou seja, %1$s de desconto em cartão na compra deste produto até %2$s.</string>
-    <plurals name="benefit_loyalty_card_text">
-        <!-- Line break is used instead of "\n" to let Robolectric tests pass -->
-        <item quantity="one">DE DESCONTO EM CARTÃO</item>
-        <item quantity="other">DE DESCONTO EM CARTÃO</item>
-    </plurals>
-    <string name="benefit_bundle_discount_text"><![CDATA[NO<br /><font color="#fff35f">%1$s.º</font>]]></string>
-    <string name="benefit_bundle_discount_unit_text"><![CDATA[<font color="#fff35f">OFERECIDO</font>]]></string>
-    <string name="benefit_bundle_discount_unit_plurals_text"><![CDATA[<font color="#fff35f">OFERECIDOS</font>]]></string>
+  <!-- Benefits -->
+  <string name="benefit_percentage_format">"%s%%"</string>
+  <string name="benefit_unit_format"><![CDATA[%1$s+<font color="#fff35f">%2$s</font>]]></string>
+  <string name="benefit_immediate_reduction_text">DE DESCONTO\nIMEDIATO</string>
+  <string name="benefit_immediate_reduction_percentage_description">Ou seja, %1$s de desconto imediato até %2$s. O preço apresentado inclui o desconto.</string>
+  <string name="benefit_immediate_reduction_percentage_description_without_end_date">Ou seja, %s de desconto imediato. O preço apresentado inclui o desconto.</string>
+  <string name="benefit_immediate_reduction_amount_description">Na compra deste produto até %1$s. O preço apresentado inclui o desconto.</string>
+  <string name="benefit_loyalty_card_description">Ou seja, %1$s de desconto em cartão na compra deste produto até %2$s.</string>
+  <plurals name="benefit_loyalty_card_text">
+    <!-- Line break is used instead of "\n" to let Robolectric tests pass -->
+    <item quantity="one">DE DESCONTO EM CARTÃO</item>
+    <item quantity="other">DE DESCONTO EM CARTÃO</item>
+  </plurals>
 
-    <string name="currently_benefit_description">Oferta válida até %s.</string>
-    <string name="good_deal_benefit_description">Na compra deste produto até %1$s. O preço apresentado inclui o desconto.</string>
-    <string name="benefit_bundle_discount_percentage_description">Ou seja, %1$s de desconto na compra de %2$d produtos até %3$s.</string>
-    <string name="benefit_bundle_discount_amount_description">Na compra de %1$d produtos até %2$s.</string>
-    <string name="benefit_bundle_discount_unit_description">Ou seja, %1$s de desconto na compra de %2$d produtos até %3$s.</string>
-    <string name="benefit_currently_text_right"><![CDATA[<font color="#d0021b"><b>Em destaque agora!</b></font>]]></string>
-    <string name="benefit_prospectus_description">Oferta válida até %s.</string>
-    <string name="benefit_currently_text_right_no_html">Em destaque agora!</string>
+  <plurals name="benefit_loyalty_card_text_wrapped">
+    <!-- Line break is used instead of "\n" to let Robolectric tests pass -->
+    <item quantity="one">DE DESCONTO\nEM CARTÃO</item>
+    <item quantity="many">DE DESCONTO\nEM CARTÃO</item>
+    <item quantity="other">DE DESCONTO\nEM CARTÃO</item>
+  </plurals>
+  <string name="benefit_bundle_discount_text"><![CDATA[NO<br /><font color="#fff35f">%1$s.º</font>]]></string>
+  <string name="benefit_bundle_discount_unit_text"><![CDATA[<font color="#fff35f">OFERECIDO</font>]]></string>
+  <string name="benefit_bundle_discount_unit_plurals_text"><![CDATA[<font color="#fff35f">OFERECIDOS</font>]]></string>
+
+  <string name="currently_benefit_description">Oferta válida até %s.</string>
+  <string name="good_deal_benefit_description">Na compra deste produto até %1$s. O preço apresentado inclui o desconto.</string>
+  <string name="benefit_bundle_discount_percentage_description">Ou seja, %1$s de desconto na compra de %2$d produtos até %3$s.</string>
+  <string name="benefit_bundle_discount_amount_description">Na compra de %1$d produtos até %2$s.</string>
+  <string name="benefit_bundle_discount_unit_description">Ou seja, %1$s de desconto na compra de %2$d produtos até %3$s.</string>
+  <string name="benefit_currently_text_right"><![CDATA[<font color="#d0021b"><b>Em destaque agora!</b></font>]]></string>
+  <string name="benefit_prospectus_description">Oferta válida até %s.</string>
+  <string name="benefit_currently_text_right_no_html">Em destaque agora!</string>
   <string name="benefit_currently_highlighted_text">@string/benefit_currently_text_right_no_html</string>
-    <string name="home_shop_title_legacy">Ofertas do momento</string>
-    <string name="home_gallerys_title">As nossas ofertas do momento</string>
-    <string name="home_shop_promotions">Todas as nossas promoções</string>
-    <string name="home_promo_shops_title">T_Promotions et prospectus</string>
-    <string name="prospectus_item_title">T_Feuilleter les prospectus</string>
-    <string name="shop_no_product">Não existem produtos que correspondam a esta operação comercial nesta loja</string>
+  <string name="home_shop_title_legacy">Ofertas do momento</string>
+  <string name="home_gallerys_title">As nossas ofertas do momento</string>
+  <string name="home_shop_promotions">Todas as nossas promoções</string>
+  <string name="home_promo_shops_title">T_Promotions et prospectus</string>
+  <string name="prospectus_item_title">T_Feuilleter les prospectus</string>
+  <string name="shop_no_product">Não existem produtos que correspondam a esta operação comercial nesta loja</string>
 
-    <string name="usual_products_tutorial_title">Os hábitos são uma coisa boa</string>
+  <string name="usual_products_tutorial_title">Os hábitos são uma coisa boa</string>
     <string name="usual_products_tutorial_contents">Consulte aqui a lista dos produtos que compra com mais frequência e ganhe tempo da próxima vez que fizer compras.</string>
     <string name="tutorial_dismiss">Não mostrar mais esta mensagem</string>
 

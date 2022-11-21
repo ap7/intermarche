@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.product.productcell
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
@@ -54,7 +55,7 @@ fun formatBenefitValue(isAmount: Boolean, value: Double): String {
 }
 
 @Composable
-fun BenefitCard(benefit: Benefit) {
+fun BenefitCard(benefit: Benefit, modifier: Modifier = Modifier) {
     when (benefit) {
         is CurrentlyBenefit,
         is GoodDealBenefit -> {
@@ -62,6 +63,7 @@ fun BenefitCard(benefit: Benefit) {
         is ImmediateReduction -> {
             val value = benefit.value ?: benefit.amount
             BenefitTwoPart(
+                modifier = modifier,
                 textRight = stringResource(R.string.benefit_immediate_reduction_text),
                 textLeft = formatBenefitValue(benefit.type == BenefitType.AMOUNT, value),
                 backgroundColor = ItmColors.yellow500,
@@ -71,8 +73,9 @@ fun BenefitCard(benefit: Benefit) {
         is LoyaltyCardBenefit -> {
             val value = benefit.value ?: benefit.amount
             BenefitTwoPart(
+                modifier = modifier,
                 textRight = quantityStringResource(
-                    R.plurals.benefit_loyalty_card_text,
+                    R.plurals.benefit_loyalty_card_text_wrapped,
                     benefit.amount.toInt()
                 ),
                 textLeft = formatBenefitValue(benefit.type == BenefitType.AMOUNT, value),
@@ -84,6 +87,7 @@ fun BenefitCard(benefit: Benefit) {
             when (benefit.type) {
                 BundleDiscount.Type.UNIT -> {
                     BenefitTwoPart(
+                        modifier = modifier,
                         textRight = quantityStringResource(
                             R.plurals.benefit_bundle_discount_unit_left,
                             benefit.freeUnits
@@ -95,6 +99,7 @@ fun BenefitCard(benefit: Benefit) {
                     val value = benefit.value ?: benefit.amount
 
                     BenefitTwoPart(
+                        modifier = modifier,
                         textLeft = "-${
                         formatBenefitValue(
                             isAmount = benefit.type == BundleDiscount.Type.AMOUNT,
@@ -114,24 +119,42 @@ fun BenefitCard(benefit: Benefit) {
 
 @Composable
 private fun BenefitTwoPart(
+    modifier: Modifier = Modifier,
     textRight: String,
     textLeft: String,
     backgroundColor: Color = ItmColors.yellow500,
     textColor: Color = ItmColors.grey900
 ) {
     Row(
-        modifier = Modifier
+        modifier = modifier
             .width(NEW_IMAGE_SIZE)
             .wrapContentHeight()
             .defaultMinSize(minHeight = 40.dp)
-            .background(shape = RoundedCornerShape(4.dp), color = backgroundColor)
+            .background(shape = RoundedCornerShape(8.dp), color = backgroundColor)
             .padding(horizontal = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center
     ) {
-        Text(text = textLeft, style = riBc19, color = textColor)
+        Text(
+            modifier = Modifier.weight(1F, false),
+            maxLines = 2,
+            text = textLeft,
+            style = riBc19,
+            color = textColor,
+            textAlign = TextAlign.End
+        )
         Spacer(Modifier.width(4.dp))
-        Text(text = textRight, style = riBc12, color = textColor)
+        Text(
+            text = textRight,
+            style = riBc12,
+            color = textColor,
+            textAlign = TextAlign.Start,
+            maxLines = 2,
+            onTextLayout = { it ->
+                // redraw here!
+                Log.e("Anis", " onTextLayout  $it")
+            }
+        )
     }
 }
 

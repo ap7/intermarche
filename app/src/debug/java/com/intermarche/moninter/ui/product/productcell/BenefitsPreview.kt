@@ -56,7 +56,7 @@ val benefitRiDevise = ImmediateReduction(
     value = null,
     amount = 8.88,
     maxAllowedCount = 99,
-    expirationDate = null, // 2050 ....
+    expirationDate = null // 2050 ....
 )
 
 // - RI % Remise Immediate PourCenTage
@@ -65,7 +65,7 @@ val benefitRIPct = ImmediateReduction(
     value = 88.8,
     amount = 8.88,
     maxAllowedCount = 99,
-    expirationDate = null, // 2050 ....
+    expirationDate = null // 2050 ....
 )
 
 // - en ce moment
@@ -80,7 +80,7 @@ val benefitAcPct = LoyaltyCardBenefit(
     value = 88.8,
     amount = 0.154,
     maxAllowedCount = 99,
-    expirationDate = null, // 2050 ....
+    expirationDate = null // 2050 ....
 )
 
 // - AC €
@@ -89,7 +89,7 @@ val benefitAcDevice = LoyaltyCardBenefit(
     value = null,
     amount = 8.88,
     maxAllowedCount = 99,
-    expirationDate = null, // 2050 ....
+    expirationDate = null // 2050 ....
 )
 
 @Composable
@@ -134,7 +134,7 @@ fun PresentBenefitsV2() {
                 benefitAcPct,
                 benefitAcDevice
             ).forEach {
-                BenefitCard(it)
+                BenefitCard(benefit = it)
             }
         }
     }

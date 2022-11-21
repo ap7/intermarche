@@ -2,21 +2,38 @@ package com.intermarche.moninter.ui.product.details
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.requiredWidth
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
+import com.intermarche.moninter.ui.product.productcell.BenefitCard
+import com.intermarche.moninter.ui.product.productcell.CellPrice
+import com.intermarche.moninter.ui.product.productcell.CellProductActions
+import com.intermarche.moninter.ui.product.productcell.CellProductUiState
+import com.intermarche.moninter.ui.product.productcell.NEW_IMAGE_SIZE
+import com.intermarche.moninter.ui.product.productcell.Quantity
 
 @Composable
 fun MDDProductShopButton(name: String, shopId: String, onShopClick: (shopId: String) -> Unit) {
@@ -55,5 +72,133 @@ fun MDDProductShopButton(name: String, shopId: String, onShopClick: (shopId: Str
                 }
             }
         )
+    }
+}
+
+@Composable
+fun ProductDetailFooterCompose(
+    benefits: List<Benefit>,
+    state: CellProductUiState?,
+    taxPrices: List<TaxPriceData>,
+    showCustomOffer: Boolean = false,
+    showProspectusMention: Boolean = false,
+    listener: (CellProductActions, CellProductUiState) -> Unit,
+    taxListener: (TaxType) -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(ItmColors.white)
+            .padding(8.dp)
+    ) {
+        ProductDetailFooterBenefitPriceBlocCompose(
+            benefits = benefits,
+            state = state,
+            listener = listener
+        )
+
+        if (taxPrices.isNotEmpty()) {
+            val taxModifier = if (state?.isAddToCartEnabled == true) {
+                Modifier
+                    .align(Alignment.End)
+                    .padding(end = 52.dp)
+            } else {
+                Modifier.align(Alignment.End)
+            }
+            taxPrices.forEach {
+                PriceTaxCompose(
+                    modifier = taxModifier,
+                    data = it,
+                    onClick = taxListener
+                )
+            }
+        }
+        if (showCustomOffer) {
+            TextContentSR(
+                modifier = Modifier.padding(top = 8.dp),
+                labelRes = R.string.advantages_custom_offer_subtext
+            )
+        } else if (showProspectusMention) {
+            TextContentSR(
+                modifier = Modifier.padding(top = 8.dp),
+                labelRes = R.string.mention_prospectus_product,
+                color = ItmColors.grey500
+            )
+        }
+    }
+}
+
+@Composable
+fun ProductDetailFooterBenefitPriceBlocCompose(
+    benefits: List<Benefit>,
+    state: CellProductUiState?,
+    listener: (CellProductActions, CellProductUiState) -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth(),
+        horizontalArrangement = Arrangement.End,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        FooterBenefitsListCompose(
+            modifier = Modifier.weight(1F, fill = true),
+            benefits = benefits
+        )
+        state?.let { cellProductUiState ->
+            cellProductUiState.price?.let {
+                Row(
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(
+                        horizontalAlignment = Alignment.End
+                    ) {
+                        CellPrice(cellProductUiState.price)
+                    }
+                    Spacer(Modifier.width(8.dp))
+                    Quantity(cellProductUiState, listener)
+                }
+            } ?: kotlin.run {
+                Quantity(cellProductUiState, listener)
+            }
+        }
+    }
+}
+
+@Composable
+private fun FooterBenefitsListCompose(modifier: Modifier, benefits: List<Benefit>) {
+    if (benefits.isNotEmpty()) {
+        BoxWithConstraints(
+            modifier = modifier,
+            contentAlignment = Alignment.CenterStart,
+            propagateMinConstraints = false
+        ) {
+            val measuredBenefitRequiredWidth =
+                (NEW_IMAGE_SIZE.times(benefits.size) + 8.dp.times(benefits.size))
+
+            val rowModifier = if (measuredBenefitRequiredWidth > maxWidth) {
+                val scaleFactor = maxWidth.div(measuredBenefitRequiredWidth)
+                Modifier
+                    .graphicsLayer(
+                        scaleX = scaleFactor,
+                        scaleY = scaleFactor,
+                        transformOrigin = TransformOrigin.Center
+                    )
+                    .requiredWidth(width = measuredBenefitRequiredWidth)
+            } else {
+                Modifier.fillMaxWidth()
+            }
+            Row(
+                modifier = rowModifier,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                benefits.forEach {
+                    BenefitCard(
+                        benefit = it
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                }
+            }
+        }
     }
 }

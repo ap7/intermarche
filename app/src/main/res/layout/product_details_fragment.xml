@@ -5,6 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+
         <variable
             name="model"
             type="com.intermarche.moninter.ui.product.details.ProductDetailsViewModel" />
@@ -336,13 +337,13 @@
                                 layout="@layout/alternative_layout"
                                 android:layout_width="wrap_content"
                                 android:layout_height="match_parent"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
-                                app:layout_constraintHeight_max="@dimen/value_376dp"
-                                app:layout_constraintWidth_min="@dimen/value_256dp"
-                                app:layout_constrainedWidth="true"
                                 app:layout_constrainedHeight="true"
+                                app:layout_constrainedWidth="true"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintHeight_max="@dimen/value_376dp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintWidth_min="@dimen/value_256dp"
                                 bind:modelRecommended="@{model.productAlternatives}" />
                         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -456,6 +457,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 bind:model="@{model}" />
+
+            <androidx.compose.ui.platform.ComposeView
+                bindProductDetailFooter="@{model}"
+                bind:visible="@{ model.isProductCellRedesignEnabled &amp;&amp; (model.productInfoUnavailableType==null || model.hasCustomOffer)}"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
         </LinearLayout>
 
 

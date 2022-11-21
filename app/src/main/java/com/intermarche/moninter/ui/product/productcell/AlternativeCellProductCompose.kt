@@ -20,6 +20,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.designsystem.atoms.buttonShape
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.utils.ComposePackagePrivate
 
@@ -56,7 +57,8 @@ private fun SimilarProductButtonCompose(
             label = R.string.product_cell_similar_products
         ) {
             listener.invoke(
-                CellProductActions.ALTERNATIVES, model
+                CellProductActions.ALTERNATIVES,
+                model
             )
         }
     }
@@ -70,7 +72,9 @@ private fun ProductCellLargePrimaryBtn(
     onClick: () -> Unit = { }
 ) {
     Button(
-        modifier = modifier, onClick = onClick
+        modifier = modifier,
+        onClick = onClick,
+        shape = buttonShape
     ) {
         Icon(
             painter = painterResource(id = icon),
@@ -80,7 +84,9 @@ private fun ProductCellLargePrimaryBtn(
         )
         Spacer(Modifier.size(ButtonDefaults.IconSpacing))
         Text(
-            stringResource(id = label), color = ItmColors.white, style = actionButtonL
+            stringResource(id = label),
+            color = ItmColors.white,
+            style = actionButtonL
         )
     }
 }
@@ -107,7 +113,8 @@ internal fun AlternativeBtnOldCompose(
 ) {
     ItemQuantityIcon(iconRes = R.drawable.ic_alternatives, {
         listener.invoke(
-            CellProductActions.ALTERNATIVES, model
+            CellProductActions.ALTERNATIVES,
+            model
         )
     }, modifier = modifier)
 }
@@ -133,7 +140,8 @@ internal fun AlternativeHistoryBlocCompose(
                 label = R.string.product_cell_alternatifs_products
             ) {
                 listener.invoke(
-                    CellProductActions.ALTERNATIVES, model
+                    CellProductActions.ALTERNATIVES,
+                    model
                 )
             }
         }

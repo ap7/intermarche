@@ -13,14 +13,14 @@ class ProductDetailsFragmentPagerAdapter(
 
     val images = imageUrls?.let {
         it.map { imageUrl ->
-            ProductDetailsImageFragmentViewModel(
+            ProductDetailsImageFragmentViewHolder(
                 imageUrls,
                 it.indexOf(imageUrl),
                 isClickable,
                 gray
             )
         }
-    } ?: listOf(ProductDetailsImageFragmentViewModel(listOf(), 0, false, gray))
+    } ?: listOf(ProductDetailsImageFragmentViewHolder(listOf(), 0, false, gray))
 
     override fun getItem(position: Int): Fragment =
         ProductDetailsImageFragment.newInstance(images[position])

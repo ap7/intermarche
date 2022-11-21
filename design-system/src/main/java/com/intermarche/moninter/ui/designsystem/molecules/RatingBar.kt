@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.tooling.preview.Preview
@@ -32,16 +33,21 @@ fun ItmRatingPost(
 ) {
     Column(modifier = Modifier) {
         Row(
-            modifier = modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)
+            modifier = modifier,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
             IndicatorRatingCompose(rating)
             Text(
-                postName, style = MaterialTheme.typography.headlineLarge
+                postName,
+                style = MaterialTheme.typography.headlineLarge
             )
         }
         if (postDate != null) {
             Text(
-                postDate, color = ItmColors.grey600, style = MaterialTheme.typography.bodyMedium
+                postDate,
+                color = ItmColors.grey600,
+                style = MaterialTheme.typography.bodyMedium
             )
         }
         if (comment != null) {
@@ -54,11 +60,14 @@ fun ItmRatingPost(
 @Composable
 fun ItmRatingGlobal(rating: Float, globalLabel: String, modifier: Modifier = Modifier) {
     Row(
-        modifier = modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
         IndicatorRatingCompose(rating)
         Text(
-            globalLabel, style = MaterialTheme.typography.titleMedium
+            globalLabel,
+            style = MaterialTheme.typography.titleMedium
         )
     }
 }
@@ -78,7 +87,8 @@ private fun Rating(
             kotlin.runCatching {
                 (progressDrawable as LayerDrawable).getDrawable(2).colorFilter =
                     BlendModeColorFilterCompat.createBlendModeColorFilterCompat(
-                        ItmColors.yellow900.toArgb(), BlendModeCompat.SRC_ATOP
+                        ItmColors.yellow900.toArgb(),
+                        BlendModeCompat.SRC_ATOP
                     )
             }
             stepSize?.let {

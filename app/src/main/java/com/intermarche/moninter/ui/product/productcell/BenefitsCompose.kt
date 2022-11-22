@@ -136,7 +136,7 @@ private fun BenefitTwoPart(
     ) {
         Text(
             modifier = Modifier.weight(1F, false),
-            maxLines = 2,
+            maxLines = 1,
             text = textLeft,
             style = riBc19,
             color = textColor,

@@ -36,7 +36,6 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.conifer500
@@ -62,7 +61,7 @@ fun CreateMonthDiscount(visitData: VisitDiscountUIData) {
             modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 16.dp)
         )
         Text(
-            VisitLoyaltyMessage(visitData),
+            LoyaltyMessageV2(visitData),
             modifier = Modifier.padding(horizontal = 24.dp)
         )
         Row(horizontalArrangement = Arrangement.Center, modifier = Modifier.fillMaxWidth()) {
@@ -85,15 +84,6 @@ fun CreateMonthDiscount(visitData: VisitDiscountUIData) {
                 }
             }
         }
-    }
-}
-
-@Composable
-fun VisitLoyaltyMessage(visitInfo: VisitDiscountUIData): AnnotatedString {
-    return if (FeatureFlippingConfig.isWordingAvantagesCarteEnabled()) {
-        LoyaltyMessageV2(visitInfo)
-    } else {
-        LoyaltyMessageLegacy(visitInfo)
     }
 }
 
@@ -331,7 +321,7 @@ fun HomeLoyaltyVisitCounter(uiData: VisitDiscountUIData, clickListener: () -> Un
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    VisitLoyaltyMessage(uiData),
+                    LoyaltyMessageV2(uiData),
                     style = MaterialTheme.typography.bodyMedium
                 )
             }

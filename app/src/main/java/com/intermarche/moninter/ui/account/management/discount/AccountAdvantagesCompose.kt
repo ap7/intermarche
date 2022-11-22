@@ -16,7 +16,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.BottomSheetScaffold
+import androidx.compose.material.BottomSheetState
+import androidx.compose.material.BottomSheetValue
 import androidx.compose.material.Card
+import androidx.compose.material.ExperimentalMaterialApi
+import androidx.compose.material.rememberBottomSheetScaffoldState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -32,14 +39,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.LoyaltyStatus
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.green50
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentLB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
@@ -73,6 +82,7 @@ fun AccountAdvantagesPlaceholderActivityCompose(
     }
 }
 
+@OptIn(ExperimentalMaterialApi::class)
 @Composable
 fun AccountAdvantagesActivityCompose(
     listenerFidelity: (FidelityActions) -> Unit,
@@ -86,14 +96,37 @@ fun AccountAdvantagesActivityCompose(
 
     when (val uiState = loyaltyInfos.value) {
         is State.Success -> {
-            AccountAdvantagesCompose(
-                loyaltyState.value,
-                uiState.data,
-                visitInfos.value,
-                vouchers.value,
-                listTiles.value,
-                listenerFidelity
-            )
+            val status = loyaltyState.value
+            if (status !is LoyaltyStatus.Card && status != LoyaltyStatus.Pro) {
+                val bottomSheetScaffoldState = rememberBottomSheetScaffoldState(
+                    bottomSheetState = BottomSheetState(BottomSheetValue.Collapsed)
+                )
+                BottomSheetScaffold(
+                    scaffoldState = bottomSheetScaffoldState,
+                    sheetContent = {
+                        AccountAdvantagesBottomSheetContent(status, listenerFidelity)
+                    },
+                    sheetPeekHeight = 144.dp
+                ) {
+                    AccountAdvantagesCompose(
+                        loyaltyState.value,
+                        uiState.data,
+                        visitInfos.value,
+                        vouchers.value,
+                        listTiles.value,
+                        listenerFidelity
+                    )
+                }
+            } else {
+                AccountAdvantagesCompose(
+                    loyaltyState.value,
+                    uiState.data,
+                    visitInfos.value,
+                    vouchers.value,
+                    listTiles.value,
+                    listenerFidelity
+                )
+            }
         }
         is State.Error -> {
             ErrorState(
@@ -104,6 +137,109 @@ fun AccountAdvantagesActivityCompose(
         }
         is State.Loading -> {
             ItmLoaderLarge()
+        }
+    }
+}
+
+@Composable
+fun AccountAdvantagesBottomSheetContent(
+    status: LoyaltyStatus,
+    listenerFidelity: (FidelityActions) -> Unit
+) {
+    Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+        ItmCard(
+            modifier = Modifier.fillMaxWidth(),
+            false
+        ) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp)
+            ) {
+                Box(
+                    contentAlignment = Alignment.BottomCenter,
+                    modifier = Modifier.padding(top = 8.dp)
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.img_card_loyalty_kiwi),
+                        contentDescription = "",
+                        modifier = Modifier
+                            .size(width = 108.dp, height = 70.dp)
+                            .padding(bottom = 8.dp)
+                    )
+                    if (status != LoyaltyStatus.Activating) {
+                        ItmFilledButton(
+                            labelRes = R.string.loyalty_create_card,
+                            onClick = { listenerFidelity.invoke(FidelityActions.CardCreate) }
+                        )
+                    }
+                }
+                val wording =
+                    if (status != LoyaltyStatus.Activating) R.string.loyalty_setup_linking_cta
+                    else R.string.loyalty_setup_activating
+                val size = if (status != LoyaltyStatus.Activating) 14.sp else 12.sp
+                Text(
+                    stringResource(id = wording),
+                    fontFamily = opensansFont,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = size,
+                    color = grey900,
+                    modifier = Modifier
+                        .padding(top = 8.dp)
+                        .clickable {
+                            if (status != LoyaltyStatus.Activating) {
+                                listenerFidelity.invoke(FidelityActions.CardLink)
+                            }
+                        }
+                )
+            }
+        }
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(white)
+                .padding(16.dp)
+        ) {
+            TextContentLB(labelRes = R.string.advantages_explanation_bottom_sheet_title)
+            TextContentSR(labelRes = R.string.advantages_explanation_bottom_sheet_desc)
+            Spacer(modifier = Modifier.height(8.dp))
+        }
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(green50)
+                .padding(16.dp)
+        ) {
+            Spacer(modifier = Modifier.height(8.dp))
+            TextContentLB(labelRes = R.string.advantages_explanation_text_title)
+            Spacer(modifier = Modifier.height(8.dp))
+            val listAdvantages =
+                listOf(
+                    R.string.advantages_explanation_text1_v2,
+                    R.string.advantages_explanation_text2_v2,
+                    R.string.advantages_explanation_text3_v2,
+                    R.string.advantages_explanation_text4_v2,
+                    R.string.advantages_explanation_text5_v2
+                )
+            listAdvantages.forEach {
+                AdvantagesExplanationText(it)
+            }
+            Text(
+                stringResource(id = R.string.advantages_explanation_cta),
+                fontFamily = opensansFont,
+                fontWeight = FontWeight.Bold,
+                fontSize = 12.sp,
+                textAlign = TextAlign.End,
+                modifier = Modifier
+                    .padding(horizontal = 40.dp, vertical = 18.dp)
+                    .fillMaxWidth()
+                    .clickable {
+                        listenerFidelity.invoke(
+                            FidelityActions.SeeFidelityAdvantagesLink
+                        )
+                    }
+            )
         }
     }
 }
@@ -206,24 +342,13 @@ fun AccountAdvantagesCompose(
                             )
                         )
                         val listAdvantages =
-                            if (FeatureFlippingConfig.isWordingAvantagesCarteEnabled()) {
-                                listOf(
-                                    R.string.advantages_explanation_text1_v2,
-                                    R.string.advantages_explanation_text2_v2,
-                                    R.string.advantages_explanation_text3_v2,
-                                    R.string.advantages_explanation_text4_v2,
-                                    R.string.advantages_explanation_text5_v2
-                                )
-                            } else {
-                                listOf(
-                                    R.string.advantages_explanation_text1,
-                                    R.string.advantages_explanation_text2,
-                                    R.string.advantages_explanation_text3,
-                                    R.string.advantages_explanation_text4,
-                                    R.string.advantages_explanation_text5
-                                )
-                            }
-
+                            listOf(
+                                R.string.advantages_explanation_text1_v2,
+                                R.string.advantages_explanation_text2_v2,
+                                R.string.advantages_explanation_text3_v2,
+                                R.string.advantages_explanation_text4_v2,
+                                R.string.advantages_explanation_text5_v2
+                            )
                         listAdvantages.forEach {
                             AdvantagesExplanationText(it)
                         }
@@ -296,7 +421,7 @@ private fun CreateCardIncentive(
     boxScope.apply {
         if (status == LoyaltyStatus.None || status == LoyaltyStatus.Activating) {
             Card(
-                elevation = 32.dp,
+                elevation = 24.dp,
                 modifier = Modifier
                     .fillMaxWidth()
                     .align(Alignment.BottomCenter)

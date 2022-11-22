@@ -642,7 +642,11 @@
     <string name="advantages_v2_explanation_benefit_brand_suffix">T_dès 3 produits achetés en magasin.</string>
     <string name="advantages_v2_explanation_generic">T_%1$s %2$s</string>
 
-    <string name="advantages_explanation_text1_v2">T_Des euros à cumuler sur votre carte de fidélité</string>
+  <string name="advantages_explanation_bottom_sheet_title">T_Encore plus d\'avantages grâce à la carte de fidélité</string>
+  <string name="advantages_explanation_bottom_sheet_desc">T_Pour profiter de tous les avantages de notre programme de fidélité, pensez à créer votre carte de fidélité. Vous en avez déjà une ? Activez-la et le tour est joué</string>
+  <string name="advantages_explanation_text_title">T_Parmi les avantages fidélité</string>
+
+  <string name="advantages_explanation_text1_v2">T_Des euros à cumuler sur votre carte de fidélité</string>
     <string name="advantages_explanation_text2_v2">T_Jusqu’à 10 % en avantage carte tous les jours sur les fruits et légumes</string>
     <string name="advantages_explanation_text3_v2">T_10 % en avantage carte tous les jours avec les communautés bébés et familles nombreuses</string>
     <string name="advantages_explanation_text4_v2">T_5 % en avantage carte tous les jours sur toutes vos courses avec l’avantage petits budgets</string>

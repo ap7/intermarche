@@ -135,7 +135,6 @@ private fun BenefitTwoPart(
         horizontalArrangement = Arrangement.Center
     ) {
         Text(
-            modifier = Modifier.weight(1F, false),
             maxLines = 1,
             text = textLeft,
             style = riBc19,

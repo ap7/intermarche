@@ -9,3 +9,5 @@ interface MkpSellerRatingRepository {
 
     suspend fun fetchRatingForm(): Result<List<RatingSubject>>
 }
+
+class RatingAlreadyExistsException : Throwable()

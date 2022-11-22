@@ -121,7 +121,7 @@ class MKPOrderDetailViewModel(
         DividerItemDecoration(context, DividerItemDecoration.VERTICAL)
     )
 
-    fun fetchOrderDetails() {
+    fun fetchOrderDetails(showSuccessPopup: Boolean = false) {
         isLoading.set(true)
         viewModelScope.launch(backgroundDispatcher) {
             orderPlacedPageUseCase.getOrderMkpDetails(
@@ -132,6 +132,11 @@ class MKPOrderDetailViewModel(
                     emptyStateViewHolder.set(null)
                     displayDetails(it)
                     isLoading.set(false)
+                    if (FeatureFlippingConfig.isRateMkpSellerEnabled() && showSuccessPopup &&
+                        canRateSeller.get()
+                    ) {
+                        _onEvent.postValue(TypeEventMKPOrderDetail.OpenSellerRatingPopup)
+                    }
                 }
             }.onFailure {
                 withContext(Dispatchers.Main) {
@@ -142,7 +147,7 @@ class MKPOrderDetailViewModel(
                             actions = listOf(
                                 ActionViewModel(
                                     actionRes = R.string.retry,
-                                    onClick = ::fetchOrderDetails
+                                    onClick = { fetchOrderDetails(showSuccessPopup) }
                                 )
                             )
                         )
@@ -284,10 +289,7 @@ class MKPOrderDetailViewModel(
         viewModelScope.launch(backgroundDispatcher) {
             orderPlacedPageUseCase.confirmOrderReception(orderId)
                 .onSuccess {
-                    fetchOrderDetails()
-                    if (FeatureFlippingConfig.isRateMkpSellerEnabled() && canRateSeller.get()) {
-                        _onEvent.postValue(TypeEventMKPOrderDetail.OpenSellerRatingPopup)
-                    }
+                    fetchOrderDetails(true)
                 }
                 .onFailure {
                     Timber.e(it)

@@ -1487,6 +1487,12 @@ class DataModule {
         CartsSyncerJobsRepositoryImpl(appScope = GlobalScope)
 
     @Provides
-    fun provideMkpSellerRatingRepository(mkpSellerRatingApi: MkpSellerRatingApi):
-        MkpSellerRatingRepository = MkpSellerRatingRepositoryImpl(mkpSellerRatingApi)
+    fun provideMkpSellerRatingRepository(
+        mkpSellerRatingApi: MkpSellerRatingApi,
+        gson: Gson
+    ):
+        MkpSellerRatingRepository = MkpSellerRatingRepositoryImpl(
+        mkpSellerRatingApi,
+        gson
+    )
 }

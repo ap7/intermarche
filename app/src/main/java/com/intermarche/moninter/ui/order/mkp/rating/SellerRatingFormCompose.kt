@@ -113,6 +113,8 @@ fun SellerRatingFormCompose(
             val isValidationEnabled = globalRating != null && !ratingFormList.any {
                 it.chosenValue.isNullOrBlank()
             }
+            PrimaryFieldsIndicationCompose()
+            Spacer(modifier = Modifier.height(24.dp))
             ItmFilledButton(
                 labelRes = R.string.validate,
                 enabled = isValidationEnabled,
@@ -123,8 +125,7 @@ fun SellerRatingFormCompose(
                     onValidationClick.invoke()
                 }
             )
-            Spacer(modifier = Modifier.height(48.dp))
-            PrimaryFieldsIndicationCompose()
+            Spacer(modifier = Modifier.height(32.dp))
         }
     }
 }

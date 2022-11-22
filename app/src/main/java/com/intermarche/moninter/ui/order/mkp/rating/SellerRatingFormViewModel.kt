@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.domain.order.marketplace.rating.MkpSellerRatingUseCase
+import com.intermarche.moninter.domain.order.marketplace.rating.RatingAlreadyExistsException
 import com.intermarche.moninter.domain.order.marketplace.rating.RatingToSend
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
@@ -120,7 +121,9 @@ class SellerRatingFormViewModel(
                             isValidationLoading = false
                         )
                     }
-                    _singleEvent.emit(SingleEvent.ShowValidationError)
+                    if (throwable is RatingAlreadyExistsException) {
+                        _singleEvent.emit(SingleEvent.FinishWithSuccess)
+                    } else _singleEvent.emit(SingleEvent.ShowValidationError)
                 }
             } ?: kotlin.run {
                 _formUiState.update {

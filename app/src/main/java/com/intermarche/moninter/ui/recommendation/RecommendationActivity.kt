@@ -21,9 +21,14 @@ import com.intermarche.moninter.ui.cart.view.ProductReplacementLegacyFragment
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
+import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
+import com.intermarche.moninter.ui.recommendation.RecommendationMainViewModel.SingleEvent.AddToShoppingList
+import com.intermarche.moninter.ui.recommendation.RecommendationMainViewModel.SingleEvent.FinishReplaceProduct
+import com.intermarche.moninter.ui.recommendation.RecommendationMainViewModel.SingleEvent.ShowDetailsProduct
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
@@ -116,17 +121,13 @@ class RecommendationActivity :
             .commit()
         toolbar?.setNavigationOnClickListener { finish() }
 
-        viewModel.addToShoppingListLiveData.observe(this) {
-            addToShoppingCartList(productUnavailable)
-        }
-
         lifecycleScope.launch {
             lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.singleEvent.collect { event ->
                     when (event) {
-                        is RecommendationMainViewModel.SingleEvent.FinishReplaceProduct -> {
+                        is FinishReplaceProduct -> {
                             setResult(
-                                Activity.RESULT_OK,
+                                RESULT_OK,
                                 intent.apply {
                                     putExtra(
                                         ProductReplacementLegacyFragment.ARG_NEW_PRODUCT,
@@ -135,6 +136,18 @@ class RecommendationActivity :
                                 }
                             )
                             finish()
+                        }
+                        is AddToShoppingList -> {
+                            addToShoppingCartList(productUnavailable)
+                        }
+                        is ShowDetailsProduct -> {
+                            goTo(
+                                ProductDetailsActivity.createIntent(
+                                    this@RecommendationActivity,
+                                    event.product,
+                                    null
+                                )
+                            )
                         }
                     }
                 }

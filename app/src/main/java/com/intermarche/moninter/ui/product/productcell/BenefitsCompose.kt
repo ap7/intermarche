@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.product.productcell
 
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
@@ -149,11 +148,7 @@ private fun BenefitTwoPart(
             style = riBc12,
             color = textColor,
             textAlign = TextAlign.Start,
-            maxLines = 2,
-            onTextLayout = { it ->
-                // redraw here!
-                Log.e("Anis", " onTextLayout  $it")
-            }
+            maxLines = 2
         )
     }
 }

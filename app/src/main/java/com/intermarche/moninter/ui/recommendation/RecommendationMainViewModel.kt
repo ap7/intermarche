@@ -1,7 +1,5 @@
 package com.intermarche.moninter.ui.recommendation
 
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -14,6 +12,8 @@ import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
+import com.intermarche.moninter.ui.recommendation.RecommendationMainViewModel.SingleEvent.AddToShoppingList
+import com.intermarche.moninter.ui.recommendation.RecommendationMainViewModel.SingleEvent.ShowDetailsProduct
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
@@ -64,13 +64,12 @@ class RecommendationMainViewModel(
 
     sealed class SingleEvent {
         data class FinishReplaceProduct(val product: Product) : SingleEvent()
+        data class AddToShoppingList(val product: Product) : SingleEvent()
+        data class ShowDetailsProduct(val product: Product) : SingleEvent()
     }
 
     private val _singleEvent = MutableSharedFlow<SingleEvent>()
     val singleEvent: SharedFlow<SingleEvent> = _singleEvent
-
-    private val _addToShoppingListLiveData: MutableLiveData<Unit> = MutableLiveData()
-    val addToShoppingListLiveData: LiveData<Unit> = _addToShoppingListLiveData
 
     val productId = product?.itemId
     val isProductCellRedesignEnabled = CellProductRenderChooser.isProductCellRedesignEnabled
@@ -93,7 +92,9 @@ class RecommendationMainViewModel(
                 }
 
                 override fun onAddToFavouriteListClick(product: Product) {
-                    _addToShoppingListLiveData.postValue(Unit)
+                    viewModelScope.launch {
+                        _singleEvent.emit(AddToShoppingList(product))
+                    }
                 }
 
                 override fun onRecommendationClick(product: Product) {
@@ -102,6 +103,11 @@ class RecommendationMainViewModel(
                 override fun onShowDetails(
                     productItemViewModel: ProductItemViewModel
                 ) {
+                    viewModelScope.launch {
+                        _singleEvent.emit(
+                            ShowDetailsProduct(productItemViewModel.cellModel.product)
+                        )
+                    }
                 }
             },
             readOnly = false,

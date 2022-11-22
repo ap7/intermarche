@@ -34,6 +34,7 @@ import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.TutorialViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
@@ -41,7 +42,9 @@ import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import io.reactivex.Single
 import java.util.Locale
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Rule
@@ -66,7 +69,12 @@ class FavouriteProductsViewModelTest {
     @get: Rule
     var instantTaskExecutorRule = InstantTaskExecutorRule()
 
+    @ExperimentalCoroutinesApi
     private val testDispatcher = UnconfinedTestDispatcher()
+
+    @ExperimentalCoroutinesApi
+    @get:Rule
+    var coroutinesTestRule = CoroutinesTestRule(testDispatcher)
 
     @Mock
     private lateinit var usualProductsRepository: ProductSearchRepository
@@ -276,7 +284,7 @@ class FavouriteProductsViewModelTest {
         val product = product.copy(idProduit = "newProductId", initialPrice = 5.0, type = PU)
         // when
         viewModel.updateItemQuantity(product, 2)
-
+        advanceUntilIdle()
         // then
         verify(quantityUpdateUseCase).addToCart(
             eq(product),

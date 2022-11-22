@@ -203,7 +203,9 @@ fun ProductItemViewCompose(
         quantityLabel = quantityLabelState.value,
         quantity = quantityInCartState.value,
         shoppingListAllowed = productItemViewModel.isUserConnected,
-        cartRendering = if (productItemViewModel.isInSlider) {
+        cartRendering = if (!productItemViewModel.showSimilarProducts) {
+            CellProductCartRendering.ALTERNATIVES_PREVIEW
+        } else if (productItemViewModel.isInSlider) {
             CellProductCartRendering.SLIDER
         } else CellProductCartRendering.SHELF,
         listener = { cellProductActions, cellProductModel ->

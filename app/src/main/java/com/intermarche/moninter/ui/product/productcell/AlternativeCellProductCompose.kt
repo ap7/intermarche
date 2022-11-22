@@ -32,11 +32,14 @@ internal fun SimilarBlocCompose(
     listener: (CellProductActions, CellProductUiState) -> Unit
 ) {
     when (model.renderingMode) {
-        CellProductCartRendering.SHELF, CellProductCartRendering.SLIDER, CellProductCartRendering.SCAN_HISTORY -> {
+        CellProductCartRendering.SHELF,
+        CellProductCartRendering.SLIDER,
+        CellProductCartRendering.SCAN_HISTORY -> {
             if (!model.isAvailable && !model.isMarketPlace) {
                 SimilarProductButtonCompose(modifier, model, listener)
             }
         }
+        CellProductCartRendering.ALTERNATIVES_PREVIEW -> Unit
         else -> Unit
     }
 }

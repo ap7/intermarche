@@ -30,9 +30,21 @@ fun CustomOffer.createUIDataFromOffer(now: Now): CustomOfferUIData {
         offerId,
         favorite,
         discount.getFreeBundleQty().toInt(),
-        this
+        this,
+        getUnavailabilityType(),
+        getMaxUsesReachedEndDate(maxUsesReachedDate),
     )
 }
+
+fun CustomOffer.getUnavailabilityType(): CustomOfferUnavailabilityType {
+    return when {
+        numberOfRemainingOffers == 0L -> CustomOfferUnavailabilityType.PERSONNAL_USES_REACHED
+        maxUsesReachedDate != null -> CustomOfferUnavailabilityType.MAX_USES_REACHED
+        else -> CustomOfferUnavailabilityType.AVAILABLE
+    }
+}
+
+fun CustomOfferUIData.isAvailable() = availabilityType == CustomOfferUnavailabilityType.AVAILABLE
 
 fun getEndDays(endDate: LocalDateTime, now: Now): Long {
     return Period.between(now.localDate(), endDate.toLocalDate()).days.toLong()
@@ -40,6 +52,10 @@ fun getEndDays(endDate: LocalDateTime, now: Now): Long {
 
 fun getFormattedEndDate(endDate: LocalDateTime): String {
     return DateFormatter.format(endDate.toLocalDate())
+}
+
+fun getMaxUsesReachedEndDate(endDate: LocalDateTime?): String? {
+    return endDate?.let { DateFormatter.format(it.toLocalDate()) }
 }
 
 fun getDiscountUnit(discount: CustomOfferDiscount): Pair<String, Int> {

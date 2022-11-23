@@ -662,6 +662,9 @@
   </plurals>
   <string name="custom_offers_offers_remaining">T_Offre valable %1$d fois dans la limite des %2$d bons disponibles</string>
   <string name="custom_offers_offers_remaining_uses">T_Offre valable %1$d fois dans la limite des %2$d bons disponibles</string>
+  <string name="custom_offers_offers_remaining_uses_max_reached">T_Cette offre n’est plus disponible</string>
+  <string name="custom_offers_offers_all_uses_max_reached">T_Offre épuisée depuis le %s</string>
+  <string name="custom_offers_offers_uses_max_reached">T_Vous avez atteint la limite d\'utilisation pour cette offre</string>
   <plurals name="custom_offers_products_offers">
     <item quantity="one">T_Voir le produit</item>
     <item quantity="other">T_Voir les %d produits</item>

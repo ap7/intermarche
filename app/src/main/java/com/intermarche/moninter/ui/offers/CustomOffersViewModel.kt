@@ -297,6 +297,12 @@ data class CustomOffersUIData(
     val optout: Boolean = false
 )
 
+enum class CustomOfferUnavailabilityType {
+    AVAILABLE,
+    PERSONNAL_USES_REACHED,
+    MAX_USES_REACHED
+}
+
 @Parcelize
 @Keep
 data class CustomOfferUIData(
@@ -313,5 +319,7 @@ data class CustomOfferUIData(
     val offerId: String,
     val favorite: Boolean,
     val freeBundleQty: Int,
-    val data: CustomOffer
+    val data: CustomOffer,
+    val availabilityType: CustomOfferUnavailabilityType = CustomOfferUnavailabilityType.AVAILABLE,
+    val maxUsesReachedDate: String? = null
 ) : Parcelable

@@ -8,11 +8,13 @@ import com.intermarche.moninter.domain.offers.CustomOfferDiscount
 import com.intermarche.moninter.domain.offers.CustomOfferType
 import com.intermarche.moninter.domain.offers.CustomOfferUnit
 import org.threeten.bp.LocalDateTime
+import org.threeten.bp.Month
 
 val customOfferPreview = CustomOffer(
     "",
     "",
-    LocalDateTime.now(),
+    LocalDateTime.of(2022, Month.NOVEMBER, 17, 19, 30, 40),
+    LocalDateTime.of(2022, Month.NOVEMBER, 17, 19, 30, 40),
     0L,
     0L,
     CustomOfferDiscount(CustomOfferType.IMMEDIATE, CustomOfferUnit.PERCENT, 0.0, 0L),
@@ -35,7 +37,9 @@ val offerUiDataPreview = CustomOfferUIData(
     "1",
     false,
     0,
-    customOfferPreview
+    customOfferPreview,
+    CustomOfferUnavailabilityType.MAX_USES_REACHED,
+    "22/11/2022"
 )
 
 @Preview

@@ -28,6 +28,7 @@ data class CustomOffer(
     val offerId: String,
     val name: String,
     val endDate: LocalDateTime,
+    val maxUsesReachedDate: LocalDateTime?,
     val numberOfRemainingOffers: Long,
     val maxAvailableOffers: Long,
     val discount: CustomOfferDiscount,

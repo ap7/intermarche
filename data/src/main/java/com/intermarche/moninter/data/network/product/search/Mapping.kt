@@ -98,3 +98,13 @@ fun ProductSearchFilterJson.toFilter(): Query.Filter? {
     val type = resolveFilterType(this.name)
     return if (type != null) Query.Filter(id.toString(), type, name, productCount) else null
 }
+
+fun List<String>.itmIdsToRetrieveByIdsRequestJson(): RetrieveByIdsRequestJson = RetrieveByIdsRequestJson(
+    items = map {
+        RetrieveByIdsRequestJson.ProductItemJson(
+            id = it,
+            parentId = null,
+            catalog = CatalogType.PDV.name
+        )
+    }
+)

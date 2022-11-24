@@ -824,6 +824,7 @@ class ShoppingCartActivity :
             MonInterTheme {
                 val state = viewModel.state.collectAsState()
                 ShoppingCartScreen(
+                    viewModel = viewModel,
                     state = state.value,
                     footerAction = {
                         if (!viewModel.isLoading) {
@@ -884,7 +885,8 @@ class ShoppingCartActivity :
                         )
                     )
                 }
-                CellProductActions.ADD_CART,
+                CellProductActions.ADD_CART ->
+                    onQuantityItemPicked(item.product, 1, 0)
                 CellProductActions.ADD_CART_QUANTITY -> showQuantityPicker(item)
                 CellProductActions.DELETE -> onDeleteProduct(item)
                 CellProductActions.COMMENT -> onCommentClicked(item)

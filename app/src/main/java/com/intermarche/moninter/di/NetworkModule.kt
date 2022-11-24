@@ -9,6 +9,8 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.advertisement.LuckyCartApi
 import com.intermarche.moninter.data.advertisement.LuckyCartGameApi
+import com.intermarche.moninter.data.advertisement.luckycartevents.LuckyCartShopperEventsApi
+import com.intermarche.moninter.data.advertisement.luckycartshopperexperience.LuckyCartShopperExperienceApi
 import com.intermarche.moninter.data.local.UserCacheService
 import com.intermarche.moninter.data.mkpsellerpinfo.MkpSellerInfoApi
 import com.intermarche.moninter.data.network.ItmInterceptor
@@ -69,6 +71,7 @@ import dagger.Module
 import dagger.Provides
 import java.io.File
 import java.util.concurrent.TimeUnit.SECONDS
+import javax.inject.Named
 import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import net.openid.appauth.AuthorizationService
@@ -83,6 +86,7 @@ import okhttp3.logging.HttpLoggingInterceptor.Level.NONE
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
+@Suppress("LargeClass")
 @Module
 class NetworkModule {
     companion object {
@@ -204,6 +208,29 @@ class NetworkModule {
                 .header("User-Agent", DATADOME_USER_AGENT)
                 .build()
         )
+    }
+
+    @Provides
+    @Singleton
+    @Named("LuckyCartHttpClient")
+    fun provideLuckyCartHttpClient(): OkHttpClient {
+        return OkHttpClient.Builder()
+            .connectTimeout(CONNECTION_TIMEOUT, SECONDS)
+            .readTimeout(READ_TIMEOUT, SECONDS)
+            .addNetworkInterceptor { chain ->
+                val request = chain.request()
+                chain.proceed(
+                    request.newBuilder()
+                        .header(USER_AGENT_HEADER, "$USER_AGENT_ITM-v${BuildConfig.VERSION_NAME}")
+                        .build()
+                )
+            }
+            .addInterceptor(
+                HttpLoggingInterceptor().apply {
+                    level = if (BuildConfig.DEBUG) BODY else NONE
+                }
+            )
+            .build()
     }
 
     @Provides
@@ -545,7 +572,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideLuckyCartApi(
-        okHttpClient: OkHttpClient,
+        @Named("LuckyCartHttpClient") okHttpClient: OkHttpClient,
         urlEnvConfig: UrlEnvConfig,
         gsonConverterFactory: GsonConverterFactory
     ): LuckyCartApi {
@@ -556,12 +583,34 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideLuckyCartGameApi(
-        okHttpClient: OkHttpClient,
+        @Named("LuckyCartHttpClient") okHttpClient: OkHttpClient,
         urlEnvConfig: UrlEnvConfig,
         gsonConverterFactory: GsonConverterFactory
     ): LuckyCartGameApi {
         return buildRetrofit(okHttpClient, urlEnvConfig.luckyCartGameUrl, gsonConverterFactory)
             .create(LuckyCartGameApi::class.java)
+    }
+
+    @Provides
+    fun provideLuckyCartShopperEventsApi(
+        @Named("LuckyCartHttpClient") okHttpClient: OkHttpClient,
+        urlEnvConfig: UrlEnvConfig,
+        gsonConverterFactory: GsonConverterFactory
+    ): LuckyCartShopperEventsApi {
+        return buildRetrofit(
+            okHttpClient, urlEnvConfig.luckyCartShopperEventsUrl, gsonConverterFactory
+        ).create(LuckyCartShopperEventsApi::class.java)
+    }
+
+    @Provides
+    fun provideLuckyCartShopperExperienceApi(
+        @Named("LuckyCartHttpClient") okHttpClient: OkHttpClient,
+        urlEnvConfig: UrlEnvConfig,
+        gsonConverterFactory: GsonConverterFactory
+    ): LuckyCartShopperExperienceApi {
+        return buildRetrofit(
+            okHttpClient, urlEnvConfig.luckyCartShopperExperienceUrl, gsonConverterFactory
+        ).create(LuckyCartShopperExperienceApi::class.java)
     }
 
     @Provides

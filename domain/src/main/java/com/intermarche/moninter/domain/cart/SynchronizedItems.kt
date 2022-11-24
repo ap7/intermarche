@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.CartType.PDV
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
+import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.Product.LotType
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
@@ -42,7 +43,11 @@ sealed class SynchronizedItems {
         val carts: List<Cart>? = null,
         val isPresentAlcoholProduct: Boolean = false,
         val defaultPayments: List<Type>? = null
-    ) : SynchronizedItems(), Parcelable
+    ) : SynchronizedItems(), Parcelable {
+        fun getITMCart(): SynchronizedItems.Cart? {
+            return carts?.firstOrNull { it.seller?.id == ITM_SELLER_ID }
+        }
+    }
 
     @Keep
     @Parcelize

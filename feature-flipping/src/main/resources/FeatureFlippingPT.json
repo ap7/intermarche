@@ -163,6 +163,12 @@
       "isEnabled": true
     },
     {
+      "id": "luckycart_carts",
+      "name": "luckycart tension panier",
+      "description": "",
+      "isEnabled": false
+    },
+    {
       "id": "mkp_cancel",
       "name": "Cancel MkpOrder",
       "description": "",

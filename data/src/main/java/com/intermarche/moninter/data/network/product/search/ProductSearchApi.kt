@@ -106,4 +106,10 @@ interface ProductSearchApi {
         @Path("storeId") storeId: String,
         @Body body: ProductsEansRequestJson
     ): Single<ProductsResponseJson>
+
+    @POST("produits/v3/pdvs/{storeId}/products/retrieve")
+    suspend fun getProductsByIds(
+        @Path("storeId") storeId: String,
+        @Body body: RetrieveByIdsRequestJson
+    ): ProductsResponseJson
 }

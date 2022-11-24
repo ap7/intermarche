@@ -21,4 +21,6 @@ interface ProductSearchRepository : BaseProductListRepository {
     fun deleteUsualProducts(accountId: String, products: List<String>): Completable
     fun getProductsByIdsNtf(storeId: String, productsIds: IntArray): Single<List<Product>>
     fun getProductsByEans(storeId: String, eanList: List<String>): Single<List<Product>>
+
+    suspend fun getProductsByIds(storeId: String, ids: List<String>): Result<List<Product>>
 }

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.product.search
 
 import com.intermarche.moninter.data.cache.Cache
+import com.intermarche.moninter.data.network.executeSafeApiCall
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.scan.ProductsEansRequestJson
 import com.intermarche.moninter.data.network.product.toProduct
@@ -19,12 +20,16 @@ import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.schedulers.Schedulers
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 class NetworkProductSearchRepository(
     private val productSearchApi: ProductSearchApi,
     private val cacheSearch: Cache<ProductsSearchResponseJson>,
     private val cacheUsualProducts: Cache<Array<ProductJson>>,
-    private val scoreLevelsRepository: ScoreLevelsRepository
+    private val scoreLevelsRepository: ScoreLevelsRepository,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ProductSearchRepository {
     override fun getProductsByIdsNtf(
         storeId: String,
@@ -182,5 +187,19 @@ class NetworkProductSearchRepository(
                         }
                     }
             }
+    }
+
+    override suspend fun getProductsByIds(
+        storeId: String,
+        ids: List<String>
+    ): Result<List<Product>> = withContext(backgroundDispatcher) {
+        executeSafeApiCall {
+            productSearchApi.getProductsByIds(
+                storeId = storeId,
+                body = ids.itmIdsToRetrieveByIdsRequestJson()
+            )
+        }.mapCatching {
+            it.products.map { it.toProduct() }
+        }
     }
 }

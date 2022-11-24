@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.advertisement.TensionCartUseCase
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
@@ -106,6 +107,8 @@ class ShoppingCartViewModelTest {
     @Mock
     private lateinit var shoppingCartsUseCase: ShoppingCartsUseCase
 
+    @Mock lateinit var advertisingUseCase: TensionCartUseCase
+
     private lateinit var resources: AndroidResources
 
     val productData = Data().domain
@@ -156,6 +159,7 @@ class ShoppingCartViewModelTest {
             freeShippingConditionUseCase = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase,
             shoppingCartsUseCase = shoppingCartsUseCase,
+            advertisingUseCase = advertisingUseCase,
             tagManager = mock(),
             tagContext = mock(),
             backgroundDispatcher = UnconfinedTestDispatcher()
@@ -200,6 +204,7 @@ class ShoppingCartViewModelTest {
             shoppingCartsUseCase = shoppingCartsUseCase,
             recommendationUseCase = mock(),
             freeShippingConditionUseCase = mock(),
+            advertisingUseCase = advertisingUseCase,
             tagManager = mock(),
             tagContext = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase
@@ -256,6 +261,7 @@ class ShoppingCartViewModelTest {
             shoppingCartsUseCase = shoppingCartsUseCase,
             localPreferences = localPreferences,
             freeShippingConditionUseCase = mock(),
+            advertisingUseCase = advertisingUseCase,
             tagManager = mock(),
             tagContext = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase

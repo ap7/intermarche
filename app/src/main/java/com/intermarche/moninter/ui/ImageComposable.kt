@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
@@ -41,6 +42,7 @@ fun LoadImage(
     loading: @Composable() (BoxScope.(imageState: GlideImageState.Loading) -> Unit)? = null,
     failure: @Composable() (BoxScope.(imageState: GlideImageState.Failure) -> Unit)? = null,
     contentScale: ContentScale = ContentScale.Fit,
+    alignment: Alignment = Alignment.Center,
     modifier: Modifier,
     colorFilter: ColorFilter? = null,
     @DrawableRes previewPlaceHolder: Int = R.drawable.bg_product_placeholder,
@@ -51,6 +53,7 @@ fun LoadImage(
         loading = loading,
         failure = failure,
         contentScale = contentScale,
+        alignment = alignment,
         colorFilter = colorFilter,
         circularReveal = circularReveal,
         modifier = modifier,

@@ -3,6 +3,8 @@ package com.intermarche.moninter.data.luckycart
 import com.intermarche.moninter.data.advertisement.LuckyCartApi
 import com.intermarche.moninter.data.advertisement.LuckyCartGameApi
 import com.intermarche.moninter.data.advertisement.LuckyCartRepositoryImpl
+import com.intermarche.moninter.data.advertisement.luckycartevents.LuckyCartShopperEventsApi
+import com.intermarche.moninter.data.advertisement.luckycartshopperexperience.LuckyCartShopperExperienceApi
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.advertisement.AdsEmplacements
 import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE
@@ -27,12 +29,19 @@ class LuckyCartRepositoryTest {
     @Mock
     lateinit var gameApi: LuckyCartGameApi
 
+    @Mock lateinit var shopperEventsApi: LuckyCartShopperEventsApi
+    @Mock lateinit var shopperExperienceApi: LuckyCartShopperExperienceApi
+
     @Mock
     lateinit var preferences: OnlinePreferences
 
+    val siteKey = "LuckyCartSiteKey"
+
     @Test
     fun should_update_emplacement_after_change_store() {
-        val repository = LuckyCartRepositoryImpl(adsApi, gameApi, preferences)
+        val repository = LuckyCartRepositoryImpl(
+            adsApi, gameApi, preferences, shopperEventsApi, shopperExperienceApi, siteKey
+        )
         given(preferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
         val adsEmplacementsStore1 = AdsEmplacements(
             homepage = emptyList(),
@@ -87,7 +96,9 @@ class LuckyCartRepositoryTest {
 
     @Test
     fun should_get_emplacement_for_category() {
-        val repository = LuckyCartRepositoryImpl(adsApi, gameApi, preferences)
+        val repository = LuckyCartRepositoryImpl(
+            adsApi, gameApi, preferences, shopperEventsApi, shopperExperienceApi, siteKey
+        )
         given(preferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
         val adsEmplacementsStore = AdsEmplacements(
             homepage = listOf("home"),
@@ -122,7 +133,9 @@ class LuckyCartRepositoryTest {
 
     @Test
     fun should_get_emplacement_for_shop() {
-        val repository = LuckyCartRepositoryImpl(adsApi, gameApi, preferences)
+        val repository = LuckyCartRepositoryImpl(
+            adsApi, gameApi, preferences, shopperEventsApi, shopperExperienceApi, siteKey
+        )
         given(preferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
         val adsEmplacementsStore = AdsEmplacements(
             homepage = listOf("home"),
@@ -157,7 +170,9 @@ class LuckyCartRepositoryTest {
 
     @Test
     fun should_get_emplacement_for_discount() {
-        val repository = LuckyCartRepositoryImpl(adsApi, gameApi, preferences)
+        val repository = LuckyCartRepositoryImpl(
+            adsApi, gameApi, preferences, shopperEventsApi, shopperExperienceApi, siteKey
+        )
         given(preferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
         val adsEmplacementsStore = AdsEmplacements(
             homepage = listOf("home"),

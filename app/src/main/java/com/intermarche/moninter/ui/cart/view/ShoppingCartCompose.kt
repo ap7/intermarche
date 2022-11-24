@@ -60,6 +60,8 @@ import com.intermarche.moninter.ui.cart.CartUiState
 import com.intermarche.moninter.ui.cart.ShoppingCartAnimationsViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartUiState
+import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
+import com.intermarche.moninter.ui.cart.advertising.TensionCartBanner
 import com.intermarche.moninter.ui.cart.uncategorized
 import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
@@ -111,6 +113,7 @@ private fun ShoppingCartDialogs(
 @Suppress("LongParameterList")
 @Composable
 fun ShoppingCartScreen(
+    viewModel: ShoppingCartViewModel,
     state: ShoppingCartUiState,
     footerAction: () -> Unit,
     onExceededItemsViewed: () -> Unit,
@@ -172,6 +175,7 @@ fun ShoppingCartScreen(
 
                 state.carts.isNotEmpty() -> {
                     FilledCartView(
+                        viewModel = viewModel,
                         modifier = paddedModifier.fillMaxWidth(),
                         carts = carts,
                         animationsViewModel = animationsViewModel,
@@ -204,6 +208,7 @@ fun ShoppingCartScreen(
 @Suppress("LongParameterList")
 @Composable
 fun FilledCartView(
+    viewModel: ShoppingCartViewModel,
     modifier: Modifier = Modifier,
     carts: List<CartUiState>,
     animationsViewModel: ShoppingCartAnimationsViewModel?,
@@ -222,7 +227,7 @@ fun FilledCartView(
     ) {
         LazyColumn(modifier = modifier.background(ItmColors.grey50)) {
             animationsViewModel?.let {
-                item {
+                item(key = "Animations") {
                     AndroidViewBinding(
                         factory = ShoppingCartAnimationsBinding::inflate,
                         update = { setVariable(BR.model, it) }
@@ -233,13 +238,13 @@ fun FilledCartView(
 
             carts.forEach { cartUiState ->
                 cartUiState.apply {
-                    item {
+                    item(key = "CartHeader: ${cartHeaderUiState.sellerId}") {
                         CartHeader(state = cartHeaderUiState)
                         ItmDivider()
                     }
 
                     uiBenefit?.let {
-                        item {
+                        item(key = "Benefit: ${cartHeaderUiState.sellerId}") {
                             val globalBenefitsList =
                                 generateGlobalBenefitsList(it, LocalContext.current)
                             AndroidViewBinding(
@@ -260,7 +265,7 @@ fun FilledCartView(
 
                     // Unavailables products
                     unavailableItems?.let { items ->
-                        item {
+                        item(key = "UnavailableItms: ${cartHeaderUiState.sellerId}") {
                             UnavailableItems(
                                 items = items,
                                 expanded = unavailableItemsExpanded,
@@ -272,7 +277,7 @@ fun FilledCartView(
                     }
 
                     userAcceptsGlobalSubstitution?.let {
-                        item {
+                        item(key = "Substitution: ${cartHeaderUiState.sellerId}") {
                             SubstitutionView(
                                 acceptCartSubstitution = it,
                                 onClickChangeSubstitution = onClickChangeSubstitution
@@ -282,7 +287,7 @@ fun FilledCartView(
                     }
 
                     itemsByUniverse.forEach { (universe, items) ->
-                        item {
+                        item(key = "CategoryHeader: ${cartHeaderUiState.sellerId} - ${universe.id}") {
                             CategoryHeader(
                                 label = stringResource(
                                     R.string.shopping_cart_list_header_available,
@@ -299,7 +304,10 @@ fun FilledCartView(
                             ItmDivider()
                         }
 
-                        items(items = items) { item ->
+                        items(
+                            key = { item -> "Item: ${item.product.itemId}" },
+                            items = items
+                        ) { item ->
                             CartCellProduct(
                                 item = item,
                                 listener = listener
@@ -310,10 +318,18 @@ fun FilledCartView(
                 }
             }
             if (isAlcoholPresent) {
-                item {
+                item(key = "AlcoholBanner") {
                     AlcoholBanner()
                     ItmDivider()
                 }
+            }
+
+            item(key = "TensionCartBanner") {
+                TensionCartBanner(
+                    viewModel = viewModel.tensionCartViewModel,
+                    listener = listener,
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
         }
     }

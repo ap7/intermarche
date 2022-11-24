@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.advertisement.TensionCartUseCase
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.CartType.ITM
@@ -42,6 +43,7 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
+import com.intermarche.moninter.ui.cart.advertising.TensionCartViewModel
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.delivery.CheckoutFooterUiState
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
@@ -85,6 +87,7 @@ class ShoppingCartViewModel(
     private val freeShippingConditionUseCase: FreeShippingConditionUseCase,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val shoppingCartsUseCase: ShoppingCartsUseCase,
+    private val advertisingUseCase: TensionCartUseCase,
     private val tagManager: TagManager,
     private val tagContext: TagContext,
     @BackgroundDispatcher
@@ -119,6 +122,11 @@ class ShoppingCartViewModel(
 
     var listener: Listener? = null
     var clearLiveData = MutableLiveData<List<Item>>()
+
+    val tensionCartViewModel = TensionCartViewModel(
+        tensionCartUseCase = advertisingUseCase,
+        viewModelScope = viewModelScope
+    )
 
     var deliveries: Deliveries? = null
 
@@ -170,6 +178,9 @@ class ShoppingCartViewModel(
             shoppingCart.observeSynchronizedItems(),
             observeCartAcceptsSubstitution()
         ) { sellerToItems, universes, eCommerceStatus, synchronizedItems, cartAcceptsSubstition ->
+            (synchronizedItems as? FilledSynchronizedItems)?.let {
+                tensionCartViewModel.onNewCartsInfo(it)
+            }
             mapToUiState(
                 sellerToItems,
                 universes,

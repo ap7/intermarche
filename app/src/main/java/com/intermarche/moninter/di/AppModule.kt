@@ -56,6 +56,7 @@ import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteracto
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
+import com.intermarche.moninter.domain.advertisement.TensionCartUseCase
 import com.intermarche.moninter.domain.bilanconso.AlternativesProductUseCase
 import com.intermarche.moninter.domain.bilanconso.ProductsByScoreUseCase
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
@@ -528,6 +529,7 @@ class AppModule(private val application: Application) {
         localPreferences: LocalPreferences,
         freeShippingConditionUseCase: FreeShippingConditionUseCase,
         quantityUpdateUseCase: QuantityUpdateUseCase,
+        advertisingUseCase: TensionCartUseCase,
         shoppingCartsUseCase: ShoppingCartsUseCase,
         tagManager: TagManager,
         tagContext: TagContext
@@ -545,6 +547,7 @@ class AppModule(private val application: Application) {
             freeShippingConditionUseCase = freeShippingConditionUseCase,
             quantityUpdateUseCase = quantityUpdateUseCase,
             shoppingCartsUseCase = shoppingCartsUseCase,
+            advertisingUseCase = advertisingUseCase,
             tagManager = tagManager,
             tagContext = tagContext
         )

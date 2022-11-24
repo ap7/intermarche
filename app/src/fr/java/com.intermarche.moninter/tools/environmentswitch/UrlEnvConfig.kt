@@ -30,6 +30,8 @@ class UrlEnvConfig private constructor(
     val dataLayerUrl: String,
     val luckyCartBaseUrl: String,
     val luckyCartGameUrl: String,
+    val luckyCartShopperEventsUrl: String = "https://shopper-events.luckycart.com",
+    val luckyCartShopperExperienceUrl: String = "https://shopper-experience.luckycart.com",
     val paymentBaseUrl: String,
     val smartConsoPrefrencesUrl: String,
     val bilanConsoBaseUrl: String,

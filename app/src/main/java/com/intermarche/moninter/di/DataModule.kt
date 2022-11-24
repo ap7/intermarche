@@ -28,6 +28,8 @@ import com.intermarche.moninter.data.ResetAppDataManagerImp
 import com.intermarche.moninter.data.advertisement.LuckyCartApi
 import com.intermarche.moninter.data.advertisement.LuckyCartGameApi
 import com.intermarche.moninter.data.advertisement.LuckyCartRepositoryImpl
+import com.intermarche.moninter.data.advertisement.luckycartevents.LuckyCartShopperEventsApi
+import com.intermarche.moninter.data.advertisement.luckycartshopperexperience.LuckyCartShopperExperienceApi
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.cache.InMemoryCache
 import com.intermarche.moninter.data.cache.LRUPersistentCache
@@ -1127,9 +1129,17 @@ class DataModule {
     fun provideLuckyCartRepository(
         luckCartApi: LuckyCartApi,
         luckyCartGameApi: LuckyCartGameApi,
-        onlinePreferences: OnlinePreferences
-    ): LuckyCartRepository =
-        LuckyCartRepositoryImpl(luckCartApi, luckyCartGameApi, onlinePreferences)
+        onlinePreferences: OnlinePreferences,
+        luckyCartShopperEventsApi: LuckyCartShopperEventsApi,
+        luckyCartShopperExperienceApi: LuckyCartShopperExperienceApi,
+    ): LuckyCartRepository = LuckyCartRepositoryImpl(
+        luckyCartApi = luckCartApi,
+        luckyCartGameApi = luckyCartGameApi,
+        onlinePreferences = onlinePreferences,
+        shopperEventsApi = luckyCartShopperEventsApi,
+        shopperExperienceApi = luckyCartShopperExperienceApi,
+        siteKey = BuildConfig.LUCKY_CART_SITE_KEY
+    )
 
     @Provides
     @Singleton

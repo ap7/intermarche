@@ -1,0 +1,48 @@
+package com.intermarche.moninter.ui.cart.advertising
+
+import android.graphics.Color.parseColor
+import com.intermarche.moninter.domain.advertisement.TensionCartUseCase
+import com.intermarche.moninter.domain.cart.SynchronizedItems
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+class TensionCartViewModel(
+    private val tensionCartUseCase: TensionCartUseCase,
+    private val viewModelScope: CoroutineScope,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+) {
+    private val _state = MutableStateFlow<BannerWithProductsUiState?>(null)
+    val state: StateFlow<BannerWithProductsUiState?> = _state
+
+    private var listenRefresh: Boolean? = null
+    private var job: Job? = null
+    fun onNewCartsInfo(carts: SynchronizedItems.FilledSynchronizedItems) {
+        if (listenRefresh == false) return
+
+        val oldJob = job
+        job = viewModelScope.launch(backgroundDispatcher) {
+            tensionCartUseCase.updateBanner(carts).onFailure {
+                if (listenRefresh == null) {
+                    listenRefresh = false
+                }
+                job = oldJob
+            }.onSuccess {
+                oldJob?.cancel()
+            }.getOrNull()?.collect { banner ->
+                _state.update {
+                    BannerWithProductsUiState(
+                        backgroundUrl = banner.backgroundUrl,
+                        backgroundColor = parseColor(banner.backgroundColor),
+                        items = banner.suggestedItems
+                    )
+                }
+            }
+        }
+    }
+}

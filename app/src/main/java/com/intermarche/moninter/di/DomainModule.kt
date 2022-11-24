@@ -44,6 +44,7 @@ import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
+import com.intermarche.moninter.domain.advertisement.TensionCartUseCase
 import com.intermarche.moninter.domain.auth.AuthStateRepository
 import com.intermarche.moninter.domain.bilanconso.AlternativesProductUseCase
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReportsRepository
@@ -1053,6 +1054,21 @@ class DomainModule {
         cartsSyncerJobsRepository = cartsSyncerJobsRepository,
         appScope = GlobalScope,
         syncer = syncer
+    )
+
+    @Provides
+    fun provideTensionCartUseCase(
+        onlinePreferences: OnlinePreferences,
+        userStoresManager: UserStoresManager,
+        repository: LuckyCartRepository,
+        productSearchRepository: ProductSearchRepository,
+        shoppingCartRepository: ShoppingCartRepository
+    ) = TensionCartUseCase(
+        onlinePreferences = onlinePreferences,
+        userStoreManager = userStoresManager,
+        repository = repository,
+        productSearchRepository = productSearchRepository,
+        localShoppingCartRepository = shoppingCartRepository
     )
 
     @Provides

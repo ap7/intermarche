@@ -5,19 +5,24 @@ import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartRequest
 import com.intermarche.moninter.data.network.checkout.toJson
 import com.intermarche.moninter.data.network.executeNoBodyApiResponse
 import com.intermarche.moninter.data.network.executeSafeApiCall
+import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.cart.CartEvent
 import com.intermarche.moninter.domain.cart.CartSnapshot
 import com.intermarche.moninter.domain.cart.ServerCartsRepository
 import com.intermarche.moninter.domain.cart.SynchronizedItems
+import com.intermarche.moninter.domain.cart.UnknownCartIdException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+
+private const val ERROR_CODE_UNKNOWN_CART_ID = "UNKNOWN_CART_ID"
 
 class ServerCartsRepositoryImpl(
     private val cartApi: CartApi,
     private val gson: Gson,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ServerCartsRepository {
+
     override suspend fun getCarts(
         storeId: String,
         rcId: String?,
@@ -37,6 +42,13 @@ class ServerCartsRepositoryImpl(
             )
         }.mapCatching {
             it.toSynchronizedItems()
+        }.recoverCatching { throwable ->
+            throw when {
+                throwable is ServiceNotFoundException &&
+                    throwable.errorCode == ERROR_CODE_UNKNOWN_CART_ID ->
+                    UnknownCartIdException(throwable)
+                else -> throwable
+            }
         }
     }
 
@@ -63,6 +75,13 @@ class ServerCartsRepositoryImpl(
             )
         }.mapCatching {
             it.toSynchronizedItems()
+        }.recoverCatching { throwable ->
+            throw when {
+                throwable is ServiceNotFoundException &&
+                    throwable.errorCode == ERROR_CODE_UNKNOWN_CART_ID ->
+                    UnknownCartIdException(throwable)
+                else -> throwable
+            }
         }
     }
 

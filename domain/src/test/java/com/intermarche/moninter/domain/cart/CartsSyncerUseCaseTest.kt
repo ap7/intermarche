@@ -358,7 +358,13 @@ class CartsSyncerUseCaseTest {
         // When
         val res = launch { useCase.runSync() }
 
-        synchronizeCartsResponses[0].complete(Result.failure(ServiceNotFoundException(null, Throwable())))
+        synchronizeCartsResponses[0].complete(
+            Result.failure(
+                UnknownCartIdException(
+                    ServiceNotFoundException(null, null, Throwable())
+                )
+            )
+        )
 
         runCurrent()
 

@@ -46,7 +46,7 @@ interface CartApi {
         @Query("sellerId") sellerId: String?
     ): Response<Unit>
 
-    @DELETE("/v1/anonymous_carts/{anonymousCartId}")
+    @DELETE("panier/v1/anonymous_carts/{anonymousCartId}")
     suspend fun deleteAnonymousCarts(
         @Path("anonymousCartId") anonymousCartId: String,
         @Query("sellerId") sellerId: String?

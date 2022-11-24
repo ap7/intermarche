@@ -189,6 +189,7 @@ class SmartConsoRecapViewModelTest {
         ).willAnswer {
             Single.error<SmartConsoPreferences>(
                 ServiceNotFoundException(
+                    null,
                     "empty",
                     Throwable("empty")
                 )

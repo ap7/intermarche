@@ -1,0 +1,8 @@
+{
+  "errors": [
+    {
+      "code": "UNKNOWN_CART_ID",
+      "message": "cart not found anonymousCartId = 2bd2eeb2-a919-47f6-a5b5-64eb6b81e240"
+    }
+  ]
+}

@@ -36,7 +36,12 @@ abstract class ApiException(
 ) :
     NetworkBaseException(message, throwable)
 
-class ServiceNotFoundException(errorBody: String?, throwable: Throwable, message: String = "") :
+open class ServiceNotFoundException(
+    val errorCode: String?,
+    errorBody: String?,
+    throwable: Throwable,
+    message: String = ""
+) :
     ApiException(errorBody, throwable, message)
 
 class ServiceUnavailableException : Exception {

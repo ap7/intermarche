@@ -1,7 +1,6 @@
 package com.intermarche.moninter.domain.cart
 
 import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.TechnicalException
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -117,7 +116,7 @@ class CartsSyncerUseCase(
             ).getOrThrow()
             it
         }.onFailure { throwable ->
-            if (throwable is ServiceNotFoundException) {
+            if (throwable is UnknownCartIdException) {
                 cartRepository.clearCartsSnapshot()
             }
         }.getOrThrow()

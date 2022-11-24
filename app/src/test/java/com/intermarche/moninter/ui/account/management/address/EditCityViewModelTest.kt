@@ -62,7 +62,7 @@ class EditCityViewModelTest {
         // Given
         given(repository.getCityNamesForZipcode(eq("12345"))).willReturn(
             Single.error(
-                ServiceNotFoundException("Test error", RuntimeException())
+                ServiceNotFoundException(null, "Test error", RuntimeException())
             )
         )
 

@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.cart.CartEvent
 import com.intermarche.moninter.domain.cart.CartEventType
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.ServerCartsRepository
+import com.intermarche.moninter.domain.cart.UnknownCartIdException
 import com.intermarche.moninter.domain.utils.buildGson
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
@@ -15,6 +16,7 @@ import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.kapture
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
+import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -28,6 +30,8 @@ import org.mockito.Mock
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 import org.threeten.bp.ZonedDateTime
+import retrofit2.HttpException
+import retrofit2.Response
 
 @RunWith(MockitoJUnitRunner::class)
 class ServerCartsRepositoryImplTest {
@@ -223,7 +227,6 @@ class ServerCartsRepositoryImplTest {
     @Test
     fun should_send_synchronizedcart() = runTest {
         // Given
-
         val synchronizedCart = com.intermarche.moninter.data.network.checkout.Data().cartSnapshot
 
         val captor = ArgumentCaptor.forClass(SynchronizeCartRequestJson::class.java)
@@ -308,5 +311,60 @@ class ServerCartsRepositoryImplTest {
         // Then
         assertTrue(res.isSuccess)
         assertEquals(listOf("12345"), res.getOrNull()?.conflict?.stockChanged)
+    }
+
+    @Test
+    fun should_return_UnknownCartIdException_on_code_error() = runTest {
+        // Given
+        val synchronizedCart = com.intermarche.moninter.data.network.checkout.Data().cartSnapshot
+
+        given(api.synchronizeCarts(any(), any(), any(), any(), any(), any())).willThrow(
+            HttpException(
+                Response.error<SynchronizeCartResponseJson>(
+                    404,
+                    readStringContentFile(
+                        "shopping_cart_synchronize_response_404_unknown_cart_id.json"
+                    ).toResponseBody()
+                )
+            )
+        )
+
+        // When
+        val res = repository.synchronizeCarts(
+            storeId = storeId,
+            rcId = customerId,
+            anonymousCartId = null,
+            valuationNeeded = false,
+            events = emptyList(),
+            cartSnapshot = synchronizedCart
+        )
+
+        // Then
+        assert(res.exceptionOrNull() is UnknownCartIdException)
+    }
+
+    @Test
+    fun should_get_return_UnknownCartIdException_on_code_error() = runTest {
+        // Given
+        given(api.synchronizeCarts(any(), any(), any(), any(), any(), any())).willThrow(
+            HttpException(
+                Response.error<SynchronizeCartResponseJson>(
+                    404,
+                    readStringContentFile(
+                        "shopping_cart_synchronize_response_404_unknown_cart_id.json"
+                    ).toResponseBody()
+                )
+            )
+        )
+
+        // When
+        val res = repository.getCarts(
+            storeId = storeId,
+            rcId = customerId,
+            anonymousCartId = null,
+        )
+
+        // Then
+        assert(res.exceptionOrNull() is UnknownCartIdException)
     }
 }

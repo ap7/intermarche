@@ -60,6 +60,7 @@ object GlobalNetworkErrorMapper {
                 formatErrorCode(t.code(), errorCode, traceId)
             )
             HTTP_NOT_FOUND -> ServiceNotFoundException(
+                errorCode,
                 errorBody,
                 t,
                 formatErrorCode(t.code(), errorCode, traceId)

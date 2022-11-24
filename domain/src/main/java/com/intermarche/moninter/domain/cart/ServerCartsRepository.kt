@@ -1,5 +1,7 @@
 package com.intermarche.moninter.domain.cart
 
+import com.intermarche.moninter.domain.ServiceNotFoundException
+
 interface ServerCartsRepository {
     suspend fun getCarts(
         storeId: String,
@@ -33,3 +35,10 @@ interface ServerCartsRepository {
         sellerId: String? = null
     ): Result<Unit>
 }
+
+class UnknownCartIdException(throwable: ServiceNotFoundException) : ServiceNotFoundException(
+    errorCode = throwable.errorCode,
+    errorBody = throwable.errorBody,
+    throwable = throwable.cause ?: throwable,
+    message = throwable.message ?: ""
+)

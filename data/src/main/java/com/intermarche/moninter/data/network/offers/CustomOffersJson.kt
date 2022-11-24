@@ -34,7 +34,7 @@ data class CustomOfferJson(
     @SerializedName("id") val offerId: String,
     @SerializedName("name") val name: String,
     @SerializedName("endDate") val endDate: String,
-    @SerializedName("maxUsesReachedDate") val maxUsesReachedDate: String?,
+    @SerializedName("outOfStockDate") val maxUsesReachedDate: String?,
     @SerializedName("maxAvailableOffers") val maxAvailableOffers: Long,
     @SerializedName("numberOfRemainingOffers") val numberOfRemainingOffers: Long,
     @SerializedName("discount") val discount: CustomOfferDiscountJson,

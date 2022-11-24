@@ -284,7 +284,7 @@ class SearchBarCodeScannerActivity :
 
     override fun onBackPressed() {
         val bottomSheet =
-            supportFragmentManager.findFragmentByTag(BOTTOM_SHEET_TAG) as ProductQuickViewFragment?
+            supportFragmentManager.findFragmentByTag(BOTTOM_SHEET_TAG) as? ProductQuickViewFragment?
         if (bottomSheet != null) {
             when (lastBottomshetState) {
                 BottomSheetBehavior.STATE_EXPANDED -> bottomSheet.collapseBottomSheet()

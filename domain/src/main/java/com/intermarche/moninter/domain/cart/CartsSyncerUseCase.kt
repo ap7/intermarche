@@ -91,7 +91,8 @@ class CartsSyncerUseCase(
     }
 
     private suspend fun synchronizeCarts(
-        valuationNeeded: Boolean
+        valuationNeeded: Boolean,
+        isRedo: Boolean = false
     ): Result<SynchronizedItems.FilledSynchronizedItems> = runSuspendCatching {
         val rcId = onlinePreferences.getAuthProfile()?.accountId
         val anonymousCartId = cartRepository.serverCartId?.takeIf { rcId == null }
@@ -115,10 +116,11 @@ class CartsSyncerUseCase(
                 cartId = it.cartId
             ).getOrThrow()
             it
-        }.onFailure { throwable ->
-            if (throwable is UnknownCartIdException) {
+        }.recover { throwable ->
+            if (throwable is UnknownCartIdException && !isRedo) {
                 cartRepository.clearCartsSnapshot()
-            }
+                synchronizeCarts(valuationNeeded = valuationNeeded, isRedo = true).getOrThrow()
+            } else throw throwable
         }.getOrThrow()
     }
 }

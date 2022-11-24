@@ -354,6 +354,7 @@ class CartsSyncerUseCaseTest {
     fun should_clean_anonymousCartId_on_404() = appScope.runTest {
         // Given
         givenOkSynchronizeCarts()
+        synchronizeCartsResponses.add(1, CompletableDeferred())
 
         // When
         val res = launch { useCase.runSync() }
@@ -365,10 +366,15 @@ class CartsSyncerUseCaseTest {
                 )
             )
         )
+        runCurrent()
+
+        synchronizeCartsResponses[1].complete(Result.success(Data.filledSynchronizedItems))
 
         runCurrent()
 
         // Then
+        assertTrue(res.isCompleted)
+
         verify(cartRepository).clearCartsSnapshot()
     }
 }

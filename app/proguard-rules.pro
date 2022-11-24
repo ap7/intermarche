@@ -122,6 +122,8 @@
 -dontwarn javax.annotation.Nullable
 -dontwarn javax.annotation.ParametersAreNonnullByDefault
 
+# ROOM
+-keep @androidx.room.Entity class *
 
 ######### Local behavior class
 -keep class com.intermarche.moninter.ui.utils.behavior.* { *; }

@@ -2113,7 +2113,7 @@ class TagManager(
         private const val INTERACTION_SEND_MKP_SELLER_RATING_FORM =
             "interaction_send_mkp_seller_rating_form"
         private const val INTERACTION_OPEN_SELLER_RATING_FORM =
-            "interaction_open_seller_offer_page_from_detail_product"
+            "interaction_rate_mkp_seller"
     }
 
     private enum class StoreLocDisplayModes(val value: String) {

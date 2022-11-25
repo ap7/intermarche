@@ -76,6 +76,9 @@
     <string name="account_item_stickers_title">Os meus selos</string>
     <string name="account_item_score_subtitle">As minhas preferências alimentares</string>
     <string name="account_item_consomieux_subtitle">Acompanhamento personalizado do meu consumo</string>
+  <string name="account_consomieux_incentive_title">T_Complétez votre profil ConsoMieux.</string>
+  <string name="account_consomieux_incentive_desc">T_En partageant vos préférences alimentaires, bénéficiez de scores personnalisés et de recommandations sur les produits.</string>
+  <string name="account_consomieux_incentive_cta">T_Renseigner mes préférences.</string>
     <string name="account_item_score_title">ConsoMieux</string>
     <string name="account_item_beta_test_title">Teste beta</string>
     <string name="account_item_beta_test_subtitle">Comentários, perguntas e tutoriais</string>
@@ -2731,6 +2734,7 @@
     <!--ConsoMieux Account Entries -->
     <string name="conso_mieux_description">Com o serviço ConsoMieux, personalize as suas compras e descubra que comer melhor tem as suas vantagens!</string>
     <string name="conso_mieux_prefs">As minhas preferências alimentares</string>
+    <string name="conso_mieux_prefs_details">T_Recommandations et informations personnalisées sur les produits.</string>
     <string name="conso_mieux_savings_card_no_card">É o montante total em euros que acumulou em saldo com o cartão de fidelidade nas suas compras online (excluindo regularizações).</string>
     <string name="conso_mieux_savings_card_money">É o montante total em euros que acumulou em saldo com o cartão de fidelidade nas suas compras online e em loja (excluindo regularizações).</string>
     <string name="conso_mieux_savings_card_no_money">É o montante total em euros que acumulou em saldo com o cartão de fidelidade nas suas compras online e em loja (excluindo regularizações).</string>
@@ -2751,11 +2755,13 @@
     <string name="conso_mieux_reports_empty_message">A partir das próximas compras, veja aqui um balanço do seu consumo por mês, por trimestre ou por ano.</string>
     <string name="conso_mieux_reports_shopping">Quero fazer compras!</string>
     <string name="conso_mieux_saved">Os € que poupei</string>
+  <string name="conso_mieux_saved_desc">T_Total des remises immédiates et avantages carte cumulés lors de vos achats</string>
     <string name="conso_mieux_savings_part_card">Descontos em cartão acumulados</string>
     <string name="conso_mieux_savings_part_ri">Descontos imediatos</string>
     <string name="conso_mieux_spendable">Os € disponíveis</string>
     <string name="conso_mieux_spendable_part_card">O meu saldo em cartão</string>
     <string name="conso_mieux_products">O meu consumo ao detalhe</string>
+    <string name="conso_mieux_products_details">T_Bilan de consommation au mois, au trimestre ou à l’année.</string>
     <string name="conso_mieux_spendable_cta_money">Quero aproveitar</string>
     <string name="conso_mieux_spendable_cta_no_money">Conseguir o máximo de vantagens</string>
     <string name="conso_mieux_spendable_amount_reset">%1$s a gastar até %2$s</string>

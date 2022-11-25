@@ -75,6 +75,9 @@
     <string name="account_item_stickers_title">Mes vignettes</string>
     <string name="account_item_score_subtitle">Mes préférences alimentaires</string>
     <string name="account_item_consomieux_subtitle">Suivi personnalisé de ma consommation</string>
+    <string name="account_consomieux_incentive_title">Complétez votre profil ConsoMieux.</string>
+    <string name="account_consomieux_incentive_desc">En partageant vos préférences alimentaires, bénéficiez de scores personnalisés et de recommandations sur les produits.</string>
+    <string name="account_consomieux_incentive_cta">Renseigner mes préférences.</string>
     <string name="account_item_score_title">ConsoMieux</string>
     <string name="account_item_beta_test_title">Bêta test</string>
     <string name="account_item_beta_test_subtitle">Commentaires, questions et tutoriels</string>
@@ -2869,6 +2872,7 @@ en cours</string>
     <!--ConsoMieux Account Entries -->
     <string name="conso_mieux_description">Avec ConsoMieux, personnalisez vos courses et découvrez que Mieux Manger, ça a ses avantages !</string>
     <string name="conso_mieux_prefs">Mes préférences alimentaires</string>
+    <string name="conso_mieux_prefs_details">Recommandations et informations personnalisées sur les produits.</string>
     <string name="conso_mieux_savings_card_no_card">C’est le total des euros que vous avez cumulés en avantages avec votre carte de fidélité lors de vos courses en ligne.</string>
     <string name="conso_mieux_savings_card_money">C’est le total des euros que vous avez cumulés en avantages avec votre carte de fidélité lors de vos courses en ligne et en magasin.</string>
     <string name="conso_mieux_savings_card_no_money">C’est le total des euros que vous avez cumulés en avantages avec votre carte de fidélité lors de vos courses en ligne et en magasin.</string>
@@ -2889,11 +2893,13 @@ en cours</string>
     <string name="conso_mieux_reports_empty_message">Dès vos prochaines courses, retrouvez ici un bilan de votre consommation au mois, au trimestre ou à l’année.</string>
     <string name="conso_mieux_reports_shopping">Je fais mes courses !</string>
     <string name="conso_mieux_saved">Mes € économisés</string>
+    <string name="conso_mieux_saved_desc">Total des remises immédiates et avantages carte cumulés lors de vos achats</string>
     <string name="conso_mieux_savings_part_card">Avantages carte cumulés</string>
     <string name="conso_mieux_savings_part_ri">Remises immédiates</string>
     <string name="conso_mieux_spendable">Mes € à dépenser</string>
     <string name="conso_mieux_spendable_part_card">Mon solde avantages carte</string>
     <string name="conso_mieux_products">Ma consommation en détail</string>
+    <string name="conso_mieux_products_details">Bilan de consommation au mois, au trimestre ou à l’année.</string>
     <string name="conso_mieux_spendable_cta_money">J’en profite</string>
     <string name="conso_mieux_spendable_cta_no_money">Faire le plein d’avantages</string>
     <string name="conso_mieux_spendable_amount_reset">%1$s à dépenser avant le %2$s</string>

@@ -30,53 +30,59 @@ val opensansFontCondensed by lazy {
     )
 }
 
+val itmThemeColorScheme = lightColorScheme(
+    primary = ItmColors.red500,
+    secondary = ItmColors.red500,
+    onSecondary = ItmColors.white,
+    onSecondaryContainer = ItmColors.red500,
+    onPrimary = ItmColors.white,
+    error = ItmColors.red600,
+    onError = ItmColors.white,
+    inverseSurface = ItmColors.grey900,
+    inverseOnSurface = ItmColors.white,
+    inversePrimary = ItmColors.red400,
+    surface = ItmColors.white,
+    onSurface = ItmColors.grey900,
+    onSurfaceVariant = ItmColors.grey900,
+    outline = ItmColors.grey200,
+    background = ItmColors.white,
+    surfaceTint = ItmColors.white,
+    surfaceVariant = ItmColors.white
+)
+
+val itmThemeTypography = androidx.compose.material3.Typography(
+    displayLarge = ItmTextStyles.display,
+    displayMedium = ItmTextStyles.title1,
+    displaySmall = ItmTextStyles.title2,
+    headlineMedium = ItmTextStyles.contentMB,
+    headlineSmall = ItmTextStyles.subtitleB,
+    headlineLarge = ItmTextStyles.contentLB,
+    bodyLarge = ItmTextStyles.contentLR,
+    bodyMedium = ItmTextStyles.contentMR,
+    labelLarge = TextStyle(
+        fontFamily = opensansFont,
+        fontWeight = FontWeight.Bold,
+        fontSize = 13.sp
+    ),
+    titleLarge = TextStyle(
+        fontFamily = intermarcheFont,
+        fontWeight = FontWeight.Bold,
+        fontSize = 16.sp,
+        lineHeight = 19.2.sp
+    ),
+    titleMedium = ItmTextStyles.contentLR,
+    bodySmall = ItmTextStyles.contentSSB
+)
+
+val itmThemeShapes = Shapes(small = RoundedCornerShape(8.dp), medium = RoundedCornerShape(16.dp))
+
 @Composable
 fun MonInterTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = lightColorScheme(
-            primary = ItmColors.red500,
-            secondary = ItmColors.red500,
-            onSecondary = ItmColors.white,
-            onSecondaryContainer = ItmColors.red500,
-            onPrimary = ItmColors.white,
-            error = ItmColors.red600,
-            onError = ItmColors.white,
-            inverseSurface = ItmColors.grey900,
-            inverseOnSurface = ItmColors.white,
-            inversePrimary = ItmColors.red400,
-            surface = ItmColors.white,
-            onSurface = ItmColors.grey900,
-            onSurfaceVariant = ItmColors.grey900,
-            outline = ItmColors.grey200,
-            background = ItmColors.white,
-            surfaceTint = ItmColors.white,
-            surfaceVariant = ItmColors.white
-        ),
-        typography = androidx.compose.material3.Typography(
-            displayLarge = ItmTextStyles.display,
-            displayMedium = ItmTextStyles.title1,
-            displaySmall = ItmTextStyles.title2,
-            headlineMedium = ItmTextStyles.contentMB,
-            headlineSmall = ItmTextStyles.subtitleB,
-            headlineLarge = ItmTextStyles.contentLB,
-            bodyLarge = ItmTextStyles.contentLR,
-            bodyMedium = ItmTextStyles.contentMR,
-            labelLarge = TextStyle(
-                fontFamily = opensansFont,
-                fontWeight = FontWeight.Bold,
-                fontSize = 13.sp
-            ),
-            titleLarge = TextStyle(
-                fontFamily = intermarcheFont,
-                fontWeight = FontWeight.Bold,
-                fontSize = 16.sp,
-                lineHeight = 19.2.sp
-            ),
-            titleMedium = ItmTextStyles.contentLR,
-            bodySmall = ItmTextStyles.contentSSB
-        ),
+        colorScheme = itmThemeColorScheme,
+        typography = itmThemeTypography,
         content = content,
-        shapes = Shapes(small = RoundedCornerShape(8.dp), medium = RoundedCornerShape(16.dp))
+        shapes = itmThemeShapes
     )
 }
 /*

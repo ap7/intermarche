@@ -3,15 +3,17 @@ package com.intermarche.moninter.ui.account.consomieux
 import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
+import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
-import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.smartconsoDesignSystem.SmartConsoTheme
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import javax.inject.Inject
 
 class AccountConsoMieuxActivity :
     NavigableActivity(R.layout.generic_activity_nocart_compose, Type.ACCOUNT) {
@@ -20,18 +22,27 @@ class AccountConsoMieuxActivity :
         fun createIntent(source: Context) = source.intentFor<AccountConsoMieuxActivity>()
     }
 
+    @Inject
+    lateinit var factory: AccountConsoMieuxViewModelFactory
+    private val viewModel by viewModels<AccountConsoMieuxViewModel> { factory }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         findViewById<ComposeView>(R.id.generic_compose_view).setContent {
-            MonInterTheme {
-                AccountConsoMieuxComposeActivity {
+            SmartConsoTheme {
+                AccountConsoMieuxComposeActivity(viewModel) {
                     it.action(this)
                 }
             }
         }
         toolbar?.setNavigationOnClickListener { finish() }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.getCustomScore()
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

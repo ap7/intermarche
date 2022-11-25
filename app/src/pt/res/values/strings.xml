@@ -2755,7 +2755,7 @@
     <string name="conso_mieux_reports_empty_message">A partir das próximas compras, veja aqui um balanço do seu consumo por mês, por trimestre ou por ano.</string>
     <string name="conso_mieux_reports_shopping">Quero fazer compras!</string>
     <string name="conso_mieux_saved">Os € que poupei</string>
-  <string name="conso_mieux_saved_desc">T_Total des remises immédiates et avantages carte cumulés lors de vos achats</string>
+  <string name="conso_mieux_saved_desc">T_Total des remises immédiates et avantages carte cumulés lors de vos achats.</string>
     <string name="conso_mieux_savings_part_card">Descontos em cartão acumulados</string>
     <string name="conso_mieux_savings_part_ri">Descontos imediatos</string>
     <string name="conso_mieux_spendable">Os € disponíveis</string>

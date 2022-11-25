@@ -6,10 +6,11 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -49,21 +50,30 @@ fun AccountConsoMieuxCompose(
     hasCustomScore: Boolean,
     listenerConsoMieux: (ConsoMieuxActions) -> Unit
 ) {
-    Column(
+    Box(
         modifier = Modifier
-            .verticalScroll(rememberScrollState())
-            .fillMaxHeight()
+            .fillMaxSize()
             .background(ItmColors.blueGrey)
     ) {
+        Image(
+            painter = painterResource(id = R.drawable.fruits),
+            contentDescription = null,
+            contentScale = ContentScale.FillWidth,
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(ItmColors.blueGrey)
+                .align(Alignment.BottomCenter)
+        )
         Column(
             verticalArrangement = Arrangement.spacedBy(24.dp),
-            modifier = Modifier.padding(24.dp)
+            modifier = Modifier.verticalScroll(rememberScrollState())
         ) {
             if (!hasCustomScore) {
                 ItmOutlineCard(
                     modifier = Modifier
-                        .fillMaxWidth(),
-                    contentColor = green50
+                        .fillMaxWidth()
+                        .padding(start = 24.dp, end = 24.dp, top = 24.dp),
+                    containerColor = green50
                 ) {
                     Column(
                         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -91,6 +101,8 @@ fun AccountConsoMieuxCompose(
                         )
                     }
                 }
+            } else {
+                Spacer(modifier = Modifier.height(4.dp))
             }
             AccountConsoMieuxMenuEntry(
                 R.drawable.ic_conso_savings,
@@ -98,24 +110,17 @@ fun AccountConsoMieuxCompose(
                 R.string.conso_mieux_saved_desc
             ) { listenerConsoMieux.invoke(ConsoMieuxActions.SavingsAction) }
             AccountConsoMieuxMenuEntry(
-                R.drawable.ic_conso_prefs,
-                R.string.conso_mieux_prefs,
-                R.string.conso_mieux_prefs_details
-            ) { listenerConsoMieux.invoke(ConsoMieuxActions.PreferencesAction) }
-            AccountConsoMieuxMenuEntry(
                 R.drawable.ic_conso_reports,
                 R.string.conso_mieux_products,
                 R.string.conso_mieux_products_details
             ) { listenerConsoMieux.invoke(ConsoMieuxActions.ReportsAction) }
+            AccountConsoMieuxMenuEntry(
+                R.drawable.ic_conso_prefs,
+                R.string.conso_mieux_prefs,
+                R.string.conso_mieux_prefs_details
+            ) { listenerConsoMieux.invoke(ConsoMieuxActions.PreferencesAction) }
+            Spacer(modifier = Modifier.height(64.dp))
         }
-        Image(
-            painter = painterResource(id = R.drawable.fruits),
-            contentDescription = null,
-            contentScale = ContentScale.FillWidth,
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(ItmColors.blueGrey)
-        )
     }
 }
 
@@ -126,29 +131,31 @@ fun AccountConsoMieuxMenuEntry(
     @StringRes descStringID: Int,
     listener: () -> Unit
 ) {
-    ItmCard(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { listener.invoke() },
-        true
-    ) {
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(start = 16.dp)
+    Column(modifier = Modifier.padding(horizontal = 24.dp)) {
+        ItmCard(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { listener.invoke() },
+            true
         ) {
-            Image(painter = painterResource(id = iconID), null)
-            Column(
-                horizontalAlignment = Alignment.Start,
-                verticalArrangement = Arrangement.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(120.dp)
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(start = 16.dp)
             ) {
+                Image(painter = painterResource(id = iconID), null)
+                Column(
+                    horizontalAlignment = Alignment.Start,
+                    verticalArrangement = Arrangement.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(120.dp)
+                ) {
 
-                Spacer(modifier = Modifier.height(8.dp))
-                TextTitle2(labelRes = stringID)
-                TextContentSR(labelRes = descStringID)
+                    Spacer(modifier = Modifier.height(8.dp))
+                    TextTitle2(labelRes = stringID)
+                    TextContentSR(labelRes = descStringID)
+                }
             }
         }
     }

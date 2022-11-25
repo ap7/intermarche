@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -40,13 +41,13 @@ fun ItmCard(
 @Composable
 fun ItmOutlineCard(
     modifier: Modifier,
-    contentColor: Color? = null,
+    containerColor: Color? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    Card(
+    OutlinedCard(
         modifier = modifier,
-        colors = contentColor?.let {
-            CardDefaults.cardColors(contentColor = it)
+        colors = containerColor?.let {
+            CardDefaults.cardColors(containerColor = containerColor)
         } ?: CardDefaults.cardColors(),
         content = content,
         border = BorderStroke(1.dp, color = MaterialTheme.colorScheme.outline)

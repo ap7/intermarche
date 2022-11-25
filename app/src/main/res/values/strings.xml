@@ -2893,7 +2893,7 @@ en cours</string>
     <string name="conso_mieux_reports_empty_message">Dès vos prochaines courses, retrouvez ici un bilan de votre consommation au mois, au trimestre ou à l’année.</string>
     <string name="conso_mieux_reports_shopping">Je fais mes courses !</string>
     <string name="conso_mieux_saved">Mes € économisés</string>
-    <string name="conso_mieux_saved_desc">Total des remises immédiates et avantages carte cumulés lors de vos achats</string>
+    <string name="conso_mieux_saved_desc">Total des remises immédiates et avantages carte cumulés lors de vos achats.</string>
     <string name="conso_mieux_savings_part_card">Avantages carte cumulés</string>
     <string name="conso_mieux_savings_part_ri">Remises immédiates</string>
     <string name="conso_mieux_spendable">Mes € à dépenser</string>

@@ -351,7 +351,9 @@ fun CustomOfferCell(
             .height(144.dp)
             .padding(horizontal = 12.dp, vertical = 16.dp)
             .clickable {
-                listenerCustomOffers.invoke(CustomOffersAction.ClickOffer(offer))
+                if (offer.isAvailable()) {
+                    listenerCustomOffers.invoke(CustomOffersAction.ClickOffer(offer))
+                }
             }
     ) {
         Card(
@@ -368,7 +370,7 @@ fun CustomOfferCell(
                     .fillMaxWidth()
                     .fillMaxHeight()
             ) {
-                if (offer.availabilityType == CustomOfferUnavailabilityType.MAX_USES_REACHED) {
+                if (offer.availabilityType != CustomOfferUnavailabilityType.AVAILABLE) {
                     TextContentSB(
                         labelRes = R.string.custom_offers_offers_remaining_uses_max_reached,
                         textAlign = TextAlign.Center,

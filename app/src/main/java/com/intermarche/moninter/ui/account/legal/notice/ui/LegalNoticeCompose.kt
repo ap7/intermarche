@@ -4,7 +4,6 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.defaultMinSize
@@ -100,9 +99,9 @@ fun LegalNoticeItemContent(
             .fillMaxWidth()
             .wrapContentHeight()
             .defaultMinSize(minHeight = 124.dp)
-            .padding(top = 24.dp, start = 24.dp, end = 24.dp)
-            .clickable { onClick() },
-        withElevation = true
+            .padding(top = 24.dp, start = 24.dp, end = 24.dp),
+        withElevation = true,
+        onClick = onClick
     ) {
         Column(
             modifier = Modifier.padding(vertical = 16.dp),

@@ -4,7 +4,6 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -88,7 +87,9 @@ fun AccountConsoMieuxCompose(
                             Column(
                                 verticalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
-                                TextContentMR(labelRes = R.string.account_consomieux_incentive_title)
+                                TextContentMR(
+                                    labelRes = R.string.account_consomieux_incentive_title
+                                )
                                 TextContentSR(labelRes = R.string.account_consomieux_incentive_desc)
                             }
                         }
@@ -134,9 +135,11 @@ fun AccountConsoMieuxMenuEntry(
     Column(modifier = Modifier.padding(horizontal = 24.dp)) {
         ItmCard(
             modifier = Modifier
-                .fillMaxWidth()
-                .clickable { listener.invoke() },
-            true
+                .fillMaxWidth(),
+            onClick = {
+                listener.invoke()
+            },
+            withElevation = true
         ) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -151,7 +154,6 @@ fun AccountConsoMieuxMenuEntry(
                         .fillMaxWidth()
                         .height(120.dp)
                 ) {
-
                     Spacer(modifier = Modifier.height(8.dp))
                     TextTitle2(labelRes = stringID)
                     TextContentSR(labelRes = descStringID)

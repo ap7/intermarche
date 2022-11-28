@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.galleries
 
 import androidx.compose.animation.ExperimentalAnimationApi
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -36,8 +35,10 @@ fun ShopListItem(
     ItmCard(
         modifier = Modifier
             .fillMaxWidth()
-            .height(110.dp)
-            .clickable { onItemClick(shop) },
+            .height(110.dp),
+        onClick = {
+            onItemClick(shop)
+        },
         withElevation = true
     ) {
         Row(

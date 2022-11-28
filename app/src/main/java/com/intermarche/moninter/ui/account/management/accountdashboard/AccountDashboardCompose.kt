@@ -445,9 +445,11 @@ fun DashboardEntryCompose(
         modifier = Modifier
             .fillMaxWidth()
             .height(88.dp)
-            .padding(horizontal = 24.dp)
-            .clickable { action(entryState.accountDashboardEntry.action) },
-        withElevation = true
+            .padding(horizontal = 24.dp),
+        withElevation = true,
+        onClick = {
+            action(entryState.accountDashboardEntry.action)
+        }
     ) {
         ConstraintLayout(Modifier.fillMaxWidth().wrapContentHeight()) {
             val (image, state) = createRefs()

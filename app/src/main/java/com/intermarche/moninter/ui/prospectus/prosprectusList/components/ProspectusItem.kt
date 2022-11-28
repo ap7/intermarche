@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.prospectus.prosprectusList.components
 
 import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -37,10 +36,10 @@ fun ProspectusItem(
 ) {
     ItmOutlineCard(
         modifier = Modifier
-            .clickable {
-                onProspectusClick(uiHomeProspectus)
-            }
-            .height(300.dp)
+            .height(300.dp),
+        onClick = {
+            onProspectusClick(uiHomeProspectus)
+        }
     ) {
         Column(
             modifier = Modifier

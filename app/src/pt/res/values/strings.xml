@@ -3050,5 +3050,9 @@
     <string name="global_rate">T_Donnez une note globale *:</string>
     <string name="mkp_seller_rating_form_title">T_Evaluer le vendeur</string>
     <string name="mkp_seller_rating_primary_field">T_* Champs obligatoires.</string>
+
+  <!--MKP Seller Offer-->
+  <string name="mkp_seller_offer_know_more">T_En savoir plus</string>
+  <string name="mkp_seller_offer_see_all_review">T_%2$s/5 %1$s avis</string>
 </resources>
 

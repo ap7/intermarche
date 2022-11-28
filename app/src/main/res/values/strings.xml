@@ -3142,7 +3142,7 @@ en cours</string>
     <string name="account_orders_no_history_button">Voir toutes nos promos</string>
     <!--MKP Seller-->
     <string name="see_all_review_mkp_seller">Voir les %s avis</string>
-    <string name="mkp_seller_country_shipping">Pays d\'expédition:</string>
+    <string name="mkp_seller_country_shipping">Pays d\'expédition :</string>
     <string name="mkp_seller_shipping_title">Modes de livraison</string>
     <string name="mkp_seller_description">Description du vendeur</string>
     <string name="mkp_seller_return_policy">Politique de retour</string>
@@ -3194,5 +3194,9 @@ en cours</string>
     <string name="global_rate">Donnez une note globale *:</string>
     <string name="mkp_seller_rating_form_title">Evaluer le vendeur</string>
     <string name="mkp_seller_rating_primary_field">* Champs obligatoires.</string>
+
+    <!--MKP Seller Offer-->
+    <string name="mkp_seller_offer_know_more">En savoir plus</string>
+    <string name="mkp_seller_offer_see_all_review">(%2$s/5) %1$s avis</string>
 </resources>
 

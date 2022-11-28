@@ -503,7 +503,7 @@ class LocalShoppingCartRepository(
                 quantityDiff = quantityDiff,
                 date = System.currentTimeMillis(),
                 privateData = "",
-                productJson = "",
+                productJson = productConverter.toJson(product),
                 itemId = chosenOffer?.itemId,
                 itemParentId = chosenOffer?.itemParentId,
                 catalog = product.toCatalogType(),

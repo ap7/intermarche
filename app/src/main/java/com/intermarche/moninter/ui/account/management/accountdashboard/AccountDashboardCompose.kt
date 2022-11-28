@@ -496,8 +496,8 @@ fun DashboardEntryCompose(
                         color = ItmColors.grey700
                     )
                     is DashBoardEntryState.SUCCESS -> {
-                        Text(
-                            text = buildAnnotatedString {
+                        TextContentSB(
+                            labelAnnotatedString = buildAnnotatedString {
                                 val desc = if (
                                     entryState.accountDashboardEntry == AccountDashboardEntry.ORDERS
                                 ) {
@@ -528,8 +528,6 @@ fun DashboardEntryCompose(
                                     end = desc.indexOf(styledDesc) + styledDesc.length
                                 )
                             },
-                            fontFamily = opensansFont,
-                            fontWeight = FontWeight.Bold,
                             color = ItmColors.grey700
                         )
                     }
@@ -542,8 +540,7 @@ fun DashboardEntryCompose(
                         top.linkTo(parent.top)
                         bottom.linkTo(parent.bottom)
                     }
-                    .width(80.dp)
-                    .fillMaxHeight()
+                    .fillMaxHeight().padding(end = 16.dp)
             ) {
                 when (entryState) {
                     is DashBoardEntryState.INIT, is DashBoardEntryState.ERROR -> Text(

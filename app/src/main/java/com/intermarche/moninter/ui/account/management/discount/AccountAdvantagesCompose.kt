@@ -44,8 +44,8 @@ import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.defaultTextColor
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.green50
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
@@ -184,7 +184,7 @@ fun AccountAdvantagesBottomSheetContent(
                     fontFamily = opensansFont,
                     fontWeight = FontWeight.Bold,
                     fontSize = size,
-                    color = grey900,
+                    color = defaultTextColor,
                     modifier = Modifier
                         .padding(top = 8.dp)
                         .clickable {
@@ -459,7 +459,7 @@ private fun CreateCardIncentive(
                         fontFamily = opensansFont,
                         fontWeight = FontWeight.Bold,
                         fontSize = size,
-                        color = grey900,
+                        color = defaultTextColor,
                         modifier = Modifier
                             .padding(top = 8.dp)
                             .clickable {

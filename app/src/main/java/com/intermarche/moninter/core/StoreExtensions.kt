@@ -317,8 +317,8 @@ data class StoreOpenTillMessageUi(
 ) {
     @Immutable
     enum class StoreState(val state: Int, @ColorRes val colorRes: Color) {
-        ClOSED(R.string.store_locator_list_item_store_closed, ItmColors.orange500),
-        OPEN(R.string.store_locator_list_item_store_opened, ItmColors.green500)
+        ClOSED(R.string.store_locator_list_item_store_closed, ItmColors.warningColor),
+        OPEN(R.string.store_locator_list_item_store_opened, ItmColors.positiveColor)
     }
 }
 

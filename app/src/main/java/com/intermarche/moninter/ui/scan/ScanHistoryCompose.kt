@@ -136,7 +136,7 @@ fun CreateScanHistoryHeader(
         )
         Text(
             text = stringResource(id = R.string.scan_history_empty),
-            color = ItmColors.red500,
+            color = ItmColors.primary,
             fontFamily = opensansFont,
             fontWeight = FontWeight.Bold,
             fontSize = 14.sp,

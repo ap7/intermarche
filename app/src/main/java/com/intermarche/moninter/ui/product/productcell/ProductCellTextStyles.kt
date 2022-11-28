@@ -74,7 +74,7 @@ val description = TextStyle(
     fontFamily = opensansFont,
     fontSize = 16.sp,
     fontWeight = FontWeight.Normal,
-    color = ItmColors.grey900,
+    color = ItmColors.defaultTextColor,
     lineHeight = 16.sp
 )
 

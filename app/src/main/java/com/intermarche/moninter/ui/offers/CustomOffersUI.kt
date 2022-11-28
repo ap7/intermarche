@@ -96,7 +96,7 @@ fun getDiscountType(discount: CustomOfferDiscount): Int {
 
 fun CustomOfferUIData.getRemainingDaysUIInfos(): Pair<Color, Int> {
     val expiresSoon = daysRemaining <= DaysOffersThreshold
-    val color = if (expiresSoon) ItmColors.orange500 else ItmColors.conifer500
+    val color = if (expiresSoon) ItmColors.warningColor else ItmColors.loyaltyColor
     val icon = if (expiresSoon) R.drawable.ic_time_orange
     else R.drawable.ic_time_green
     return Pair(color, icon)

@@ -90,7 +90,7 @@ fun AccountCredentialsItemContent(
             text = item.description,
             style = MaterialTheme.typography.bodyLarge.copy(color = ItmColors.shadeBlack55)
         )
-        Divider(color = ItmColors.grey200)
+        Divider(color = ItmColors.outline)
     }
 }
 

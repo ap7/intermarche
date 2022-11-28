@@ -52,8 +52,8 @@ fun ItmCheckBox(
             checked = checked,
             enabled = enabled,
             colors = CheckboxDefaults.colors(
-                checkedColor = ItmColors.green500,
-                uncheckedColor = ItmColors.grey900,
+                checkedColor = ItmColors.positiveColor,
+                uncheckedColor = ItmColors.defaultTextColor,
                 disabledCheckedColor = ItmColors.grey300,
                 disabledUncheckedColor = ItmColors.grey300,
                 checkmarkColor = ItmColors.white
@@ -65,7 +65,7 @@ fun ItmCheckBox(
             labelRes,
             labelAnnotatedString,
             labelResData,
-            color = ItmColors.grey900,
+            color = ItmColors.defaultTextColor,
             modifier = Modifier.padding(bottom = 4.dp)
         )
     }

@@ -41,7 +41,7 @@ import com.intermarche.moninter.domain.favourite.ShoppingListItem
 import com.intermarche.moninter.ui.designsystem.ItmTab
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.red500
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.primary
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
@@ -111,7 +111,7 @@ fun QuickShoppingMainScreen(
 
             ScrollableTabRow(
                 selectedTabIndex = pagerState.currentPage,
-                contentColor = red500,
+                contentColor = primary,
                 edgePadding = 0.dp,
                 backgroundColor = ItmColors.white,
                 indicator = { tabPositions ->
@@ -303,7 +303,7 @@ fun CreateShoppingListView(
                     Text(
                         stringResource(id = R.string.add_shopping_list_popup_title),
                         style = MaterialTheme.typography.headlineMedium,
-                        color = ItmColors.red500,
+                        color = ItmColors.primary,
                         modifier = Modifier.padding(start = 8.dp)
                     )
                 }

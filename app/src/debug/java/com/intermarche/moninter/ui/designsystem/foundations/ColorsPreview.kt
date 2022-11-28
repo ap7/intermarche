@@ -39,25 +39,22 @@ private fun ColorLine(color: Color, colorName: String) {
 @Preview
 @Composable
 fun PresentColors() {
-    val charterSemantic = listOf(
-        "stroke (grey200)" to ItmColors.stroke
-    )
-
     val colors = listOf(
-        "red500" to ItmColors.red500,
-        "grey900" to ItmColors.grey900,
-        "conifer500" to ItmColors.conifer500,
-        "purple500" to ItmColors.purple500,
-        "yellow500" to ItmColors.yellow500,
-        "green500" to ItmColors.green500,
-        "orage500" to ItmColors.orange500,
-        "red600" to ItmColors.red600
+        "primary red500" to ItmColors.primary,
+        "defaultTextColor grey900" to ItmColors.defaultTextColor,
+        "loyaltyColor conifer500" to ItmColors.loyaltyColor,
+        "bundleBenefitColor purple500" to ItmColors.bundleBenefitColor,
+        "benefitColor yellow500" to ItmColors.benefitColor,
+        "positiveColor green500" to ItmColors.positiveColor,
+        "warningColor orage500" to ItmColors.warningColor,
+        "errorColor red600" to ItmColors.errorColor,
+        "outline grey200" to ItmColors.outline
     )
 
     // Greys
     val greys = listOf(
         "grey100" to ItmColors.grey100,
-        "grey200" to ItmColors.grey200,
+        "grey200" to ItmColors.outline,
         "grey300" to ItmColors.grey300,
         "grey400" to ItmColors.grey400,
         "grey500" to ItmColors.grey500,
@@ -94,7 +91,6 @@ fun PresentColors() {
 
     MonInterTheme {
         Column() {
-            charterSemantic.map { ColorLine(it.second, it.first) }
             colors.map { ColorLine(it.second, it.first) }
             greys.map { ColorLine(it.second, it.first) }
             backgrounds.map { ColorLine(it.second, it.first) }

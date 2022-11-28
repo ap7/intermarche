@@ -7,5 +7,5 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 
 @Composable
 fun ItmDivider(modifier: Modifier = Modifier) {
-    Divider(color = ItmColors.grey200, modifier = modifier)
+    Divider(color = ItmColors.outline, modifier = modifier)
 }

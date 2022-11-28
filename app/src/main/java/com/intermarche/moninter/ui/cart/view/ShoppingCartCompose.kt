@@ -355,7 +355,7 @@ fun CartHeader(state: CartHeaderUiState) {
                         .width(16.dp)
                 ) {
                     drawCircle(
-                        color = ItmColors.red500,
+                        color = ItmColors.primary,
                         radius = size.width,
                         center = Offset(x = 0f, y = size.height / 2)
                     )
@@ -397,7 +397,7 @@ fun CartHeader(state: CartHeaderUiState) {
                 TextContentMSB(
                     labelAnnotatedString = toAnnotatedString(labelResData = it)
                         .plus(buildAnnotatedString { appendInlineContent(inlineContentId) }),
-                    color = ItmColors.green500,
+                    color = ItmColors.positiveColor,
                     inlineContent = mapOf(
                         inlineContentId to InlineTextContent(
                             Placeholder(
@@ -410,7 +410,7 @@ fun CartHeader(state: CartHeaderUiState) {
                                 painter = painterResource(id = R.drawable.ic_information_filled),
                                 contentDescription = null,
                                 modifier = Modifier.size(16.dp),
-                                tint = ItmColors.green500
+                                tint = ItmColors.positiveColor
                             )
                         }
                     ),
@@ -507,7 +507,7 @@ internal fun UnavailableItems(
         modifier = Modifier
             .padding(8.dp)
             .border(
-                border = BorderStroke(2.dp, ItmColors.orange500),
+                border = BorderStroke(2.dp, ItmColors.warningColor),
                 shape = RoundedCornerShape(8.dp)
             )
             .background(color = ItmColors.white)
@@ -522,7 +522,7 @@ internal fun UnavailableItems(
             Icon(
                 painterResource(R.drawable.ic_warning_filled),
                 null,
-                tint = ItmColors.orange500
+                tint = ItmColors.warningColor
             )
 
             TextContentMB(

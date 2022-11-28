@@ -245,7 +245,7 @@ class AccountConnectedNewViewModel(
             defaultDescRes = R.string.account_dashboard_entry_order_default_desc,
             descRes = R.plurals.account_dashboard_entry_order_desc,
             defaultValueRes = R.string.upper_dash,
-            color = ItmColors.grey900,
+            color = ItmColors.defaultTextColor,
             action = AccountDashboardActions.GoToOrders
         ),
         LOYALTY(
@@ -254,7 +254,7 @@ class AccountConnectedNewViewModel(
             defaultDescRes = R.string.account_dashboard_entry_loyalty_default_desc,
             descRes = R.string.account_dashboard_entry_loyalty_desc,
             defaultValueRes = R.string.account_dashboard_default_value_euros,
-            color = ItmColors.conifer500,
+            color = ItmColors.loyaltyColor,
             action = AccountDashboardActions.GoToLoyalty
         ),
         LOYALTY_PRO(
@@ -263,7 +263,7 @@ class AccountConnectedNewViewModel(
             defaultDescRes = R.string.account_dashboard_entry_loyalty_pro_desc,
             descRes = R.string.account_dashboard_entry_loyalty_desc,
             defaultValueRes = R.string.account_dashboard_default_value_empty,
-            color = ItmColors.conifer500,
+            color = ItmColors.loyaltyColor,
             action = AccountDashboardActions.GoToLoyalty,
             defaultDescResStyle = FontWeight.Normal
         ),

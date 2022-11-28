@@ -126,7 +126,7 @@ fun DeliveryModeCard(
                     painterResource(iconRes),
                     contentDescription = "",
                     modifier = Modifier.size(iconSize),
-                    tint = ItmColors.grey900
+                    tint = ItmColors.defaultTextColor
                 )
                 columnLeftPadding = iconSize + iconRigntPadding
             }
@@ -197,7 +197,7 @@ fun TagPositive(
     Surface(
         shape = RoundedCornerShape(16.dp),
         modifier = modifier,
-        color = ItmColors.green500
+        color = ItmColors.positiveColor
     ) {
         TextContentSB(
             labelResData = labelResData,

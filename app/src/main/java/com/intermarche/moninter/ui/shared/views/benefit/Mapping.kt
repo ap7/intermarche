@@ -24,7 +24,6 @@ import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import java.util.Currency
 import java.util.Locale
-import kotlin.collections.ArrayList
 
 @Suppress("LongMethod")
 fun Benefit.toFlutter(): BenefitUiFulter? {
@@ -34,8 +33,8 @@ fun Benefit.toFlutter(): BenefitUiFulter? {
             BenefitUiFulter(
                 rightText = getStringI18N(R.string.benefit_immediate_reduction_text),
                 leftText = formatBenefitValue(this.type == BenefitType.AMOUNT, value),
-                textColor = ItmColors.grey900.toHexString(),
-                background = ItmColors.yellow500.toHexString()
+                textColor = ItmColors.defaultTextColor.toHexString(),
+                background = ItmColors.benefitColor.toHexString()
             )
         }
         is LoyaltyCardBenefit -> {
@@ -46,7 +45,7 @@ fun Benefit.toFlutter(): BenefitUiFulter? {
                     this.amount.toInt()
                 ),
                 leftText = formatBenefitValue(this.type == BenefitType.AMOUNT, value),
-                background = ItmColors.conifer500.toHexString(),
+                background = ItmColors.loyaltyColor.toHexString(),
                 textColor = ItmColors.white.toHexString()
             )
         }
@@ -59,8 +58,8 @@ fun Benefit.toFlutter(): BenefitUiFulter? {
                             this.freeUnits
                         ),
                         leftText = "${this.paidUnits}+${this.freeUnits}",
-                        textColor = ItmColors.grey900.toHexString(),
-                        background = ItmColors.yellow500.toHexString()
+                        textColor = ItmColors.defaultTextColor.toHexString(),
+                        background = ItmColors.benefitColor.toHexString()
                     )
                 }
                 else -> {
@@ -73,8 +72,8 @@ fun Benefit.toFlutter(): BenefitUiFulter? {
                             value = value
                         )
                         }",
-                        textColor = ItmColors.grey900.toHexString(),
-                        background = ItmColors.yellow500.toHexString(),
+                        textColor = ItmColors.defaultTextColor.toHexString(),
+                        background = ItmColors.benefitColor.toHexString(),
 
                         rightText = getStringI18N(
                             R.string.benefit_bundle_discount_text_right,

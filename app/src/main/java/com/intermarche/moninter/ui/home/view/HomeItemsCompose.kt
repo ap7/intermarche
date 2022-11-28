@@ -222,7 +222,7 @@ fun RedoOrderCompose(onRedoOrderClick: () -> Unit) {
                     )
                     Text(
                         text = stringResource(id = string.home_redo_order_action),
-                        color = ItmColors.red500,
+                        color = ItmColors.primary,
                         fontFamily = opensansFont,
                         fontWeight = FontWeight.Bold,
                         fontSize = 14.sp,

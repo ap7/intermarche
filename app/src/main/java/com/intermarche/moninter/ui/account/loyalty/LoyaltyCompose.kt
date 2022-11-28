@@ -50,7 +50,7 @@ fun VisitLoyaltyItem(selected: Boolean, index: Int) {
     if (selected) {
         Surface(
             shape = RoundedCornerShape(50),
-            color = ItmColors.conifer500,
+            color = ItmColors.loyaltyColor,
             modifier = Modifier
                 .width(43.dp)
                 .height(43.dp)
@@ -85,7 +85,7 @@ fun VisitLoyaltyItem(selected: Boolean, index: Int) {
         ) {
             Text(
                 text = "$index.",
-                color = ItmColors.grey900,
+                color = ItmColors.defaultTextColor,
                 fontFamily = intermarcheFont,
                 fontWeight = FontWeight.Bold
             )
@@ -93,7 +93,7 @@ fun VisitLoyaltyItem(selected: Boolean, index: Int) {
                 painter = painterResource(id = R.drawable.ic_cadis),
                 contentDescription = "",
                 colorFilter = ColorFilter.tint(
-                    ItmColors.grey900,
+                    ItmColors.defaultTextColor,
                     BlendMode.SrcAtop
                 ),
                 modifier = Modifier
@@ -159,7 +159,7 @@ fun LoyaltyInfo(
                     if (numberVisitToBonusValue - visitInProgressValue < 0) 0 else {
                         numberVisitToBonusValue - visitInProgressValue
                     },
-                    color = ItmColors.conifer500
+                    color = ItmColors.loyaltyColor
                 )
             )
         }
@@ -223,7 +223,7 @@ fun DiscountLoyalty(discount: Int, onClick: () -> Unit) {
                         fontFamily = intermarcheFont,
                         fontWeight = FontWeight.Bold,
                         fontSize = 55.sp,
-                        color = ItmColors.grey900
+                        color = ItmColors.defaultTextColor
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
@@ -231,7 +231,7 @@ fun DiscountLoyalty(discount: Int, onClick: () -> Unit) {
                         fontFamily = intermarcheFont,
                         fontWeight = FontWeight.Bold,
                         fontSize = 13.sp,
-                        color = ItmColors.grey900,
+                        color = ItmColors.defaultTextColor,
                         modifier = Modifier.align(Alignment.CenterVertically)
                     )
                 }
@@ -239,7 +239,7 @@ fun DiscountLoyalty(discount: Int, onClick: () -> Unit) {
                 Column {
                     Text(
                         text = stringResource(id = R.string.loyalty_discounts_contents_optim_fid),
-                        color = ItmColors.grey900,
+                        color = ItmColors.defaultTextColor,
                         fontSize = 13.sp
                     )
                     Text(
@@ -248,7 +248,7 @@ fun DiscountLoyalty(discount: Int, onClick: () -> Unit) {
                         ),
                         fontFamily = opensansFont,
                         fontWeight = FontWeight.Normal,
-                        color = ItmColors.grey900,
+                        color = ItmColors.defaultTextColor,
                         fontSize = 10.sp,
                         fontStyle = FontStyle.Italic
                     )
@@ -256,7 +256,7 @@ fun DiscountLoyalty(discount: Int, onClick: () -> Unit) {
                         text = stringResource(id = R.string.loyalty_visits_show_more),
                         fontFamily = opensansFont,
                         fontWeight = FontWeight.Bold,
-                        color = ItmColors.grey900,
+                        color = ItmColors.defaultTextColor,
                         fontSize = 12.sp,
                         modifier = Modifier
                             .align(Alignment.End)

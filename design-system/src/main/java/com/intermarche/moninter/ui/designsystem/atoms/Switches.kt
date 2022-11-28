@@ -28,15 +28,15 @@ fun ItmSwitch(
 ) {
     val colors = SwitchDefaults.colors(
         checkedThumbColor = ItmColors.white,
-        checkedTrackColor = ItmColors.green500,
+        checkedTrackColor = ItmColors.positiveColor,
         uncheckedThumbColor = ItmColors.white,
         uncheckedTrackColor = ItmColors.grey100,
-        uncheckedBorderColor = ItmColors.grey200,
+        uncheckedBorderColor = ItmColors.outline,
         disabledCheckedThumbColor = ItmColors.grey50,
-        disabledCheckedTrackColor = ItmColors.grey200,
-        disabledCheckedBorderColor = ItmColors.grey200,
+        disabledCheckedTrackColor = ItmColors.outline,
+        disabledCheckedBorderColor = ItmColors.outline,
         disabledUncheckedThumbColor = ItmColors.grey50,
-        disabledUncheckedTrackColor = ItmColors.grey200
+        disabledUncheckedTrackColor = ItmColors.outline
     )
 
     Switch(

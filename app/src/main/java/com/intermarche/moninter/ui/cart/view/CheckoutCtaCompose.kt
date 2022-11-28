@@ -213,7 +213,7 @@ internal fun TotalCostRow(
             labelResData = stringRes(R.string.checkout_footer_items_count, itemsCount)
         ),
         amount = PriceFormatter.itmPriceFormat(price = amount),
-        amountColor = ItmColors.grey900
+        amountColor = ItmColors.defaultTextColor
     )
 }
 
@@ -226,7 +226,7 @@ internal fun OfferableCostRow(
         labelAnnotatedString = toAnnotatedString(labelRes = labelRes),
         amount = if (amount == 0.0) stringResource(id = R.string.given_fee)
         else PriceFormatter.itmPriceFormat(price = amount),
-        amountColor = if (amount == 0.0) ItmColors.green500 else ItmColors.grey900
+        amountColor = if (amount == 0.0) ItmColors.positiveColor else ItmColors.defaultTextColor
     )
 }
 
@@ -241,9 +241,9 @@ internal fun CartFooterRow(
         labelAnnotatedString = toAnnotatedString(labelRes = labelRes),
         amount = PriceFormatter.itmPriceFormat(price = amount),
         amountColor = when {
-            amount < 0.0 -> ItmColors.green500
+            amount < 0.0 -> ItmColors.positiveColor
             amount == 0.0 -> ItmColors.grey300
-            else -> ItmColors.grey900
+            else -> ItmColors.defaultTextColor
         }
     )
 }
@@ -279,7 +279,7 @@ internal fun CartFooterRow(
 fun DashedDivider(modifier: Modifier = Modifier) {
     Canvas(modifier.height(1.dp)) {
         drawLine(
-            color = ItmColors.stroke,
+            color = ItmColors.outline,
             start = Offset(0f, 0f),
             end = Offset(size.width, 0f),
             pathEffect = PathEffect.dashPathEffect(floatArrayOf(1f, 1f))

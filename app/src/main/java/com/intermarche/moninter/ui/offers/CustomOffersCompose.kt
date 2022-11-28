@@ -63,7 +63,7 @@ import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey50
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey500
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.red500
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.primary
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.shadeBlack90
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLB
@@ -135,7 +135,7 @@ fun CustomOffersPager(
         TabRow(
             selectedTabIndex = pagerState.currentPage,
             backgroundColor = white,
-            contentColor = red500,
+            contentColor = primary,
             indicator = { tabPositions ->
                 TabRowDefaults.Indicator(
                     Modifier.pagerTabIndicatorOffset(pagerState, tabPositions)
@@ -383,7 +383,7 @@ fun CustomOfferCell(
                             id = offer.discountValue.second,
                             offer.discountValue.first
                         ),
-                        color = if (offer.isAvailable()) red500 else grey500,
+                        color = if (offer.isAvailable()) primary else grey500,
                         textAlign = TextAlign.Center
                     )
                     val discountType = when {
@@ -463,7 +463,7 @@ fun CustomOfferCell(
                         val (imgRef, textRef) = createRefs()
                         TextContentLB(
                             labelString = offer.title,
-                            color = if (offer.isAvailable()) ItmColors.grey900 else grey500,
+                            color = if (offer.isAvailable()) ItmColors.defaultTextColor else grey500,
                             modifier = Modifier.constrainAs(textRef) {
                                 top.linkTo(parent.top)
                                 start.linkTo(parent.start)
@@ -528,7 +528,7 @@ fun CustomOfferCell(
                                 offer.totalProducts,
                                 offer.totalProducts
                             ),
-                            color = red500,
+                            color = primary,
                             textAlign = TextAlign.End,
                             modifier = Modifier
                                 .fillMaxWidth()

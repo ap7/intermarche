@@ -69,18 +69,18 @@ fun ItmOutlinedTextField(
     maxLines: Int = Int.MAX_VALUE
 ) {
     val colors = TextFieldDefaults.textFieldColors(
-        textColor = ItmColors.grey900,
+        textColor = ItmColors.defaultTextColor,
         disabledTextColor = ItmColors.grey400,
         containerColor = ItmColors.white,
-        errorCursorColor = ItmColors.red600,
-        focusedIndicatorColor = ItmColors.grey900,
-        unfocusedIndicatorColor = ItmColors.grey200,
-        disabledIndicatorColor = ItmColors.grey200,
-        errorIndicatorColor = ItmColors.red600,
+        errorCursorColor = ItmColors.errorColor,
+        focusedIndicatorColor = ItmColors.defaultTextColor,
+        unfocusedIndicatorColor = ItmColors.outline,
+        disabledIndicatorColor = ItmColors.outline,
+        errorIndicatorColor = ItmColors.errorColor,
         unfocusedLabelColor = ItmColors.grey600,
-        focusedLabelColor = ItmColors.grey900,
+        focusedLabelColor = ItmColors.defaultTextColor,
         disabledLabelColor = ItmColors.grey400,
-        errorLabelColor = ItmColors.red600,
+        errorLabelColor = ItmColors.errorColor,
         placeholderColor = ItmColors.grey600,
         disabledPlaceholderColor = ItmColors.grey400
     )
@@ -166,14 +166,14 @@ fun ItmOutlinedTextField(
                 bottomLabel?.let {
                     TextContentSR(
                         labelAnnotatedString = it,
-                        color = if (isError) ItmColors.red600 else ItmColors.grey600
+                        color = if (isError) ItmColors.errorColor else ItmColors.grey600
                     )
                 }
                 Spacer(modifier = Modifier.weight(1f))
                 counterLabel?.let {
                     TextContentSR(
                         labelString = it,
-                        color = if (maxCountError) ItmColors.red600 else ItmColors.grey600
+                        color = if (maxCountError) ItmColors.errorColor else ItmColors.grey600
                     )
                 }
             }
@@ -210,18 +210,18 @@ fun ItmFilledTextField(
     trailingIcon: @Composable (() -> Unit)? = null
 ) {
     val colors = TextFieldDefaults.textFieldColors(
-        textColor = ItmColors.grey900,
+        textColor = ItmColors.defaultTextColor,
         disabledTextColor = ItmColors.grey400,
         containerColor = ItmColors.white,
-        errorCursorColor = ItmColors.red600,
-        focusedIndicatorColor = ItmColors.grey900,
-        unfocusedIndicatorColor = ItmColors.grey200,
-        disabledIndicatorColor = ItmColors.grey200,
-        errorIndicatorColor = ItmColors.red600,
+        errorCursorColor = ItmColors.errorColor,
+        focusedIndicatorColor = ItmColors.defaultTextColor,
+        unfocusedIndicatorColor = ItmColors.outline,
+        disabledIndicatorColor = ItmColors.outline,
+        errorIndicatorColor = ItmColors.errorColor,
         unfocusedLabelColor = ItmColors.grey600,
-        focusedLabelColor = ItmColors.grey900,
+        focusedLabelColor = ItmColors.defaultTextColor,
         disabledLabelColor = ItmColors.grey400,
-        errorLabelColor = ItmColors.red600,
+        errorLabelColor = ItmColors.errorColor,
         placeholderColor = ItmColors.grey600,
         disabledPlaceholderColor = ItmColors.grey400
     )
@@ -284,7 +284,7 @@ fun ItmFilledTextField(
                 bottomLabel?.let {
                     TextContentSR(
                         labelAnnotatedString = it,
-                        color = if (isError) ItmColors.red600 else ItmColors.grey600
+                        color = if (isError) ItmColors.errorColor else ItmColors.grey600
                     )
                 }
                 Spacer(modifier = Modifier.weight(1f))

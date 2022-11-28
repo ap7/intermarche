@@ -32,7 +32,7 @@ fun ItmTab(
             fontFamily = opensansFont,
             fontWeight = FontWeight.Bold,
             fontSize = 14.sp,
-            color = if (selected) ItmColors.red500 else ItmColors.grey900,
+            color = if (selected) ItmColors.primary else ItmColors.defaultTextColor,
             modifier = Modifier
                 .align(Alignment.CenterHorizontally)
                 .padding(horizontal = 12.dp, vertical = 12.dp)

@@ -21,7 +21,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 fun TagDisabled(text: String, modifier: Modifier = Modifier) {
     Tag(
         text,
-        backgroundColor = ItmColors.grey200,
+        backgroundColor = ItmColors.outline,
         textColor = ItmColors.grey700,
         modifier = modifier
     )
@@ -55,7 +55,7 @@ fun TagError(text: String, modifier: Modifier = Modifier) {
 fun TagPositive(text: String, modifier: Modifier = Modifier) {
     Tag(
         text,
-        backgroundColor = ItmColors.green500,
+        backgroundColor = ItmColors.positiveColor,
         textColor = ItmColors.white,
         modifier = modifier
     )
@@ -65,7 +65,7 @@ fun TagPositive(text: String, modifier: Modifier = Modifier) {
 fun TagWarrnig(text: String, modifier: Modifier = Modifier) {
     Tag(
         text,
-        backgroundColor = ItmColors.orange500,
+        backgroundColor = ItmColors.warningColor,
         textColor = ItmColors.grey800,
         modifier = modifier
     )

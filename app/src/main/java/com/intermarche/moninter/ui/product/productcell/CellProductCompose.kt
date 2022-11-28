@@ -46,9 +46,9 @@ import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.TagDisabled
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.defaultTextColor
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey400
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey600
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.organisms.MoreMenu
@@ -241,7 +241,7 @@ internal fun CellProduct(
                     Text(
                         modifier = Modifier.padding(start = NEW_IMAGE_SIZE),
                         text = stringResource(R.string.advantages_custom_offer_subtext),
-                        color = grey900,
+                        color = defaultTextColor,
                         fontFamily = opensansFont,
                         fontWeight = FontWeight.Normal,
                         fontSize = 10.sp
@@ -324,7 +324,7 @@ fun CartUnavailableProductText() {
         fontWeight = FontWeight.Bold,
         fontSize = 12.sp,
         modifier = Modifier
-            .background(color = ItmColors.grey200, RoundedCornerShape(100.dp))
+            .background(color = ItmColors.outline, RoundedCornerShape(100.dp))
             .padding(4.dp)
     )
 }
@@ -357,7 +357,7 @@ fun ProductImage(imageUrl: String?, volumeLabel: String?) {
                 modifier = Modifier
                     .width(40.dp)
                     .align(Alignment.BottomStart)
-                    .border(1.dp, color = grey900, RoundedCornerShape(4.dp))
+                    .border(1.dp, color = defaultTextColor, RoundedCornerShape(4.dp))
                     .background(color = Color.White)
                     .padding(vertical = 2.dp)
             )
@@ -391,7 +391,7 @@ fun CartProductImage(
                 modifier = Modifier
                     .width(40.dp)
                     .align(Alignment.BottomStart)
-                    .border(1.dp, color = grey900, RoundedCornerShape(4.dp))
+                    .border(1.dp, color = defaultTextColor, RoundedCornerShape(4.dp))
                     .background(color = Color.White)
                     .padding(vertical = 2.dp)
             )
@@ -414,7 +414,7 @@ internal fun ProductInnitScoreBadge(
             modifier = Modifier
                 .fillMaxSize()
                 .clip(RoundedCornerShape(16.dp))
-                .border(1.dp, color = ItmColors.grey200, RoundedCornerShape(16.dp))
+                .border(1.dp, color = ItmColors.outline, RoundedCornerShape(16.dp))
                 .background(Color.White)
         ) {
             Image(
@@ -530,7 +530,7 @@ private fun BrandAndLabel(
     modifier: Modifier = Modifier,
     isAvailable: Boolean = true
 ) {
-    val colorText = if (isAvailable) grey900 else grey400
+    val colorText = if (isAvailable) defaultTextColor else grey400
     Column(modifier = modifier.fillMaxWidth()) {
         if (brand != null) {
             Text(
@@ -605,7 +605,7 @@ fun MarketPlaceSeller(
                 append(" ")
             }
 
-            withStyle(style = SpanStyle(color = ItmColors.red500, fontWeight = FontWeight.W700)) {
+            withStyle(style = SpanStyle(color = ItmColors.primary, fontWeight = FontWeight.W700)) {
                 append(seller)
             }
         },
@@ -632,13 +632,13 @@ fun CartMarketPlaceSeller(
 ) {
     Text(
         text = buildAnnotatedString {
-            withStyle(style = SpanStyle(color = grey900)) {
+            withStyle(style = SpanStyle(color = defaultTextColor)) {
                 append(stringResource(R.string.product_cell_mkp_seller_prefix))
                 // Trailing space are trimed from xml.
                 append(" ")
             }
 
-            withStyle(style = SpanStyle(color = ItmColors.red500)) {
+            withStyle(style = SpanStyle(color = ItmColors.primary)) {
                 append(seller)
             }
         },
@@ -657,7 +657,7 @@ fun CartMarketPlaceDelivery(
     Text(
         text = text,
         fontSize = 12.sp,
-        color = grey900,
+        color = defaultTextColor,
         fontFamily = opensansFont,
         fontWeight = FontWeight.Normal,
         modifier = modifier

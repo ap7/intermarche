@@ -46,7 +46,7 @@ fun FlashSaleBloc(highlightBenefit: HighlightBenefit?, benefit: Benefit?) {
             modifier = Modifier
                 .fillMaxWidth()
                 .background(
-                    color = ItmColors.orange500,
+                    color = ItmColors.warningColor,
                     shape = RoundedCornerShape(4.dp)
                 )
                 .padding(4.dp),

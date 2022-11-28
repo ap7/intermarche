@@ -43,7 +43,7 @@ fun MkpSellerOfferHeader(
                     .width(200.dp)
                     .height(180.dp)
                     .padding(start = 16.dp, top = 24.dp, end = 16.dp)
-                    .border(1.dp, ItmColors.grey200, RoundedCornerShape(8.dp)),
+                    .border(1.dp, ItmColors.outline, RoundedCornerShape(8.dp)),
                 contentScale = ContentScale.Inside,
                 previewPlaceHolder = R.drawable.ic_product_error
             )

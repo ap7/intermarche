@@ -186,7 +186,7 @@ fun EditShippingAddressCompose(
                     if (isFlatError) {
                         TextContentSR(
                             labelRes = R.string.signup_error_field_required,
-                            color = ItmColors.red600
+                            color = ItmColors.errorColor
                         )
                     }
                 }
@@ -315,7 +315,7 @@ fun SearchScreen(
                 itemsIndexed(suggestions) { index, (suggestion, label) ->
                     if (index == suggestions.size - 1) {
                         Divider(
-                            color = ItmColors.grey200,
+                            color = ItmColors.outline,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(horizontal = 16.dp)
@@ -469,7 +469,7 @@ fun AddressNotFoundPopup(
         ) {
             TextContentMR(
                 labelRes = R.string.account_address_edit_address_not_found_desc,
-                color = ItmColors.grey900
+                color = ItmColors.defaultTextColor
             )
             Surface(
                 shape = RoundedCornerShape(8.dp),
@@ -486,17 +486,17 @@ fun AddressNotFoundPopup(
                         Icon(
                             painterResource(id = R.drawable.ic_lightbulb),
                             contentDescription = null,
-                            tint = ItmColors.green500
+                            tint = ItmColors.positiveColor
                         )
                         TextContentMB(
                             labelRes = R.string.account_address_edit_address_not_found_advice,
-                            color = ItmColors.green500
+                            color = ItmColors.positiveColor
                         )
                     }
 
                     TextContentMR(
                         labelRes = R.string.account_address_edit_address_not_found_neighbor,
-                        color = ItmColors.green500
+                        color = ItmColors.positiveColor
                     )
                 }
             }

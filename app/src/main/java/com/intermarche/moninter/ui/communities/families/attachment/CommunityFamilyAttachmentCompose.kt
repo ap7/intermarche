@@ -34,9 +34,9 @@ import com.intermarche.moninter.ui.communities.CommunityAttachmentState
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey200
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.defaultTextColor
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey50
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.outline
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
@@ -123,7 +123,7 @@ fun CommunityFamilyAttachementScreen(
                         modifier = Modifier
                             .border(
                                 width = 2.dp,
-                                color = grey900,
+                                color = defaultTextColor,
                                 shape = RoundedCornerShape(8.dp)
                             )
                             .clickable {
@@ -214,13 +214,13 @@ fun CommunityFamilyAttachementScreen(
                     Spacer(modifier = Modifier.height(16.dp))
                     TextContentSR(
                         stringResource(id = it),
-                        color = ItmColors.red600
+                        color = ItmColors.errorColor
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                 } ?: kotlin.run {
                     Spacer(modifier = Modifier.height(32.dp))
                 }
-                Divider(color = grey200, modifier = Modifier.fillMaxWidth())
+                Divider(color = outline, modifier = Modifier.fillMaxWidth())
                 Spacer(modifier = Modifier.height(24.dp))
                 ItmFilledButton(
                     labelRes = R.string.community_family_attachment_valid_cta,

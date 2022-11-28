@@ -165,7 +165,7 @@ fun FiltersView(
 fun SwitchFilter(
     checked: Boolean,
     label: String,
-    color: Color = ItmColors.grey900,
+    color: Color = ItmColors.defaultTextColor,
     enabled: Boolean = true,
     filterInfoViewModel: FilterInfoViewModel? = null,
     actions: (Boolean) -> Unit,

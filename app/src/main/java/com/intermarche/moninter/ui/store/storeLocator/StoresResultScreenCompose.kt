@@ -86,15 +86,15 @@ fun SearchBarCompose(
                 id = R.string.store_locator_search_address_hint
             ) to ItmColors.grey500
             is StoreLocatorSearch.AddressSearch ->
-                query.address to ItmColors.grey900
+                query.address to ItmColors.defaultTextColor
             is StoreLocatorSearch.SearchByZone ->
                 stringResource(
                     id = R.string.store_locator_map_zone_search_label
-                ) to ItmColors.grey900
+                ) to ItmColors.defaultTextColor
             is StoreLocatorSearch.AroundMeSearch ->
                 stringResource(
                     id = R.string.store_locator_around_me_search_label
-                ) to ItmColors.grey900
+                ) to ItmColors.defaultTextColor
         }
         TextContentMR(
             labelString = textParameters.first,

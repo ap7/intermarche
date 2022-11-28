@@ -35,8 +35,8 @@ import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
  */
 @Composable
 fun radioButtonColors() = RadioButtonDefaults.colors(
-    selectedColor = ItmColors.green500,
-    unselectedColor = ItmColors.grey900,
+    selectedColor = ItmColors.positiveColor,
+    unselectedColor = ItmColors.defaultTextColor,
     disabledSelectedColor = ItmColors.grey300,
     disabledUnselectedColor = ItmColors.grey300
 )
@@ -82,7 +82,7 @@ fun ItmRadioButton(
             labelRes,
             labelAnnotatedString,
             labelResData,
-            color = ItmColors.grey900,
+            color = ItmColors.defaultTextColor,
             modifier = Modifier.padding(bottom = 4.dp)
         )
     }
@@ -103,7 +103,7 @@ fun ItmOutlinedRadioButton(
             .border(
                 border = BorderStroke(
                     2.dp,
-                    if (isSelected) ItmColors.grey900 else ItmColors.grey200
+                    if (isSelected) ItmColors.defaultTextColor else ItmColors.outline
                 ),
                 shape = RoundedCornerShape(16.dp)
             ).selectable(
@@ -146,7 +146,7 @@ fun ItmOutlinedRadioButton(
             labelRes,
             labelAnnotatedString,
             labelResData,
-            color = ItmColors.grey900,
+            color = ItmColors.defaultTextColor,
             modifier = Modifier.align(CenterVertically)
         )
     }

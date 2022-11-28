@@ -24,7 +24,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.conifer100
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.conifer500
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.loyaltyColor
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
@@ -54,7 +54,7 @@ fun LoyaltyAmount(
                 verticalArrangement = Arrangement.Center,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(conifer500)
+                    .background(loyaltyColor)
                     .padding(16.dp)
             ) {
                 Box(modifier = Modifier.fillMaxWidth()) {

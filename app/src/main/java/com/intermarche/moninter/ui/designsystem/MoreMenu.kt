@@ -34,7 +34,7 @@ fun MoreMenu(
         Icon(
             painter = painterResource(id = R.drawable.ic_more),
             contentDescription = contentDescription,
-            tint = ItmColors.grey900,
+            tint = ItmColors.defaultTextColor,
             modifier = Modifier
                 .clickable {
                     showMenu = true

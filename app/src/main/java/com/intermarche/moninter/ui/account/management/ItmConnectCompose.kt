@@ -155,7 +155,7 @@ fun AccountBlockedComposeDialog(onUserBlocked: () -> Unit) {
             )
             withStyle(
                 style = SpanStyle(
-                    color = ItmColors.red500,
+                    color = ItmColors.primary,
                     fontWeight = FontWeight.Bold
                 )
             ) {
@@ -167,7 +167,7 @@ fun AccountBlockedComposeDialog(onUserBlocked: () -> Unit) {
 
         ClickableText(
             text = annotatedText,
-            style = ItmTextStyles.contentMR.copy(color = ItmColors.grey900),
+            style = ItmTextStyles.contentMR.copy(color = ItmColors.defaultTextColor),
             onClick = { offset ->
                 annotatedText.getStringAnnotations(
                     tag = SAV_TEL_TAG,

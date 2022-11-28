@@ -10,7 +10,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.defaultTextColor
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 
@@ -21,7 +21,7 @@ fun TextContentLR(
     labelAnnotatedString: AnnotatedString? = null,
     labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
-    color: Color = grey900,
+    color: Color = defaultTextColor,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,
@@ -50,7 +50,7 @@ fun TextContentLSB(
     labelAnnotatedString: AnnotatedString? = null,
     labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
-    color: Color = grey900,
+    color: Color = defaultTextColor,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,
@@ -79,7 +79,7 @@ fun TextContentLB(
     labelAnnotatedString: AnnotatedString? = null,
     labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
-    color: Color = grey900,
+    color: Color = defaultTextColor,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,
@@ -108,7 +108,7 @@ fun TextContentMR(
     labelAnnotatedString: AnnotatedString? = null,
     labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
-    color: Color = grey900,
+    color: Color = defaultTextColor,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,
@@ -137,7 +137,7 @@ fun TextContentMSB(
     labelAnnotatedString: AnnotatedString? = null,
     labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
-    color: Color = grey900,
+    color: Color = defaultTextColor,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,
@@ -166,7 +166,7 @@ fun TextContentMB(
     labelAnnotatedString: AnnotatedString? = null,
     labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
-    color: Color = grey900,
+    color: Color = defaultTextColor,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,
@@ -195,7 +195,7 @@ fun TextContentSR(
     labelAnnotatedString: AnnotatedString? = null,
     labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
-    color: Color = grey900,
+    color: Color = defaultTextColor,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,
@@ -224,7 +224,7 @@ fun TextContentSSB(
     labelAnnotatedString: AnnotatedString? = null,
     labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
-    color: Color = grey900,
+    color: Color = defaultTextColor,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,
@@ -253,7 +253,7 @@ fun TextContentSB(
     labelAnnotatedString: AnnotatedString? = null,
     labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
-    color: Color = grey900,
+    color: Color = defaultTextColor,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,
@@ -282,7 +282,7 @@ fun SubtitleB(
     labelAnnotatedString: AnnotatedString? = null,
     labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
-    color: Color = grey900,
+    color: Color = defaultTextColor,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,

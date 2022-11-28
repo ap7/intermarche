@@ -45,7 +45,7 @@ fun ItmFilterChips(
         },
         colors = FilterChipDefaults.filterChipColors(
             containerColor = ItmColors.white,
-            labelColor = ItmColors.grey900,
+            labelColor = ItmColors.defaultTextColor,
             selectedContainerColor = ItmColors.white,
             disabledContainerColor = ItmColors.white,
             disabledLabelColor = ItmColors.grey500
@@ -65,9 +65,9 @@ fun ItmFilterChips(
             )
         },
         border = FilterChipDefaults.filterChipBorder(
-            selectedBorderColor = ItmColors.red500,
+            selectedBorderColor = ItmColors.primary,
             selectedBorderWidth = 2.dp,
-            borderColor = ItmColors.grey200,
+            borderColor = ItmColors.outline,
             borderWidth = 1.dp,
             disabledBorderColor = ItmColors.grey500
         )
@@ -91,12 +91,12 @@ fun ItmSuggestionChip(
         },
         colors = FilterChipDefaults.filterChipColors(
             containerColor = ItmColors.white,
-            labelColor = ItmColors.grey900,
+            labelColor = ItmColors.defaultTextColor,
             selectedContainerColor = ItmColors.green50,
-            disabledContainerColor = ItmColors.grey200,
+            disabledContainerColor = ItmColors.outline,
             disabledLabelColor = ItmColors.grey700,
             disabledSelectedContainerColor = ItmColors.white,
-            selectedLabelColor = ItmColors.grey900
+            selectedLabelColor = ItmColors.defaultTextColor
         ),
         label = {
             Text(
@@ -111,7 +111,7 @@ fun ItmSuggestionChip(
         },
         border = FilterChipDefaults.filterChipBorder(
             disabledBorderColor = Color.Transparent,
-            borderColor = ItmColors.grey200
+            borderColor = ItmColors.outline
         ),
         modifier = modifier.semantics { contentDescription = contentDesc }
     )
@@ -119,23 +119,23 @@ fun ItmSuggestionChip(
 
 fun ChipsState.toTextColor(switchMode: Boolean = false) = when (this) {
     ChipsState.SELECTED -> {
-        if (switchMode) ItmColors.grey900 else ItmColors.red500
+        if (switchMode) ItmColors.defaultTextColor else ItmColors.primary
     }
     ChipsState.DISABLED -> {
         ItmColors.grey100
     }
     else -> {
-        ItmColors.grey900
+        ItmColors.defaultTextColor
     }
 }
 
 fun ChipsState.toStrokeColor() =
     when (this) {
         ChipsState.SELECTED -> {
-            ItmColors.red500
+            ItmColors.primary
         }
         ChipsState.ENABLED -> {
-            ItmColors.grey200
+            ItmColors.outline
         }
         ChipsState.DISABLED -> {
             ItmColors.grey100

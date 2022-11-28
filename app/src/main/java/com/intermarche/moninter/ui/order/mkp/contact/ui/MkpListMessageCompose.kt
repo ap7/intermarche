@@ -35,14 +35,14 @@ fun MkpDiscussionSubjectItemCompose(subject: String) {
     ) {
         TextContentMB(
             stringResource(R.string.order_mkp_contact_seller_subject_prefix),
-            color = ItmColors.grey900
+            color = ItmColors.defaultTextColor
         )
         TextContentMR(
             labelAnnotatedString = htmlString(subject),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(start = 8.dp),
-            color = ItmColors.grey900
+            color = ItmColors.defaultTextColor
         )
     }
 }
@@ -64,18 +64,18 @@ fun MkpDiscussionMessageItemCompose(message: UiMessage) {
                 .background(ItmColors.blueGrey)
                 .padding(16.dp)
         ) {
-            TextContentMB(message.senderLabel, color = ItmColors.grey900)
+            TextContentMB(message.senderLabel, color = ItmColors.defaultTextColor)
             TextContentMR(
                 labelString = ": " + message.date,
                 modifier = Modifier
                     .weight(1f)
                     .padding(start = 8.dp),
-                color = ItmColors.grey900
+                color = ItmColors.defaultTextColor
             )
         }
         TextContentMR(
             labelAnnotatedString = htmlString(message.message),
-            color = ItmColors.grey900,
+            color = ItmColors.defaultTextColor,
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp)
         )
     }

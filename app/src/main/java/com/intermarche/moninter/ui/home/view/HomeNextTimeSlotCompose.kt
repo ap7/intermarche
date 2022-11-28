@@ -102,7 +102,7 @@ private fun NextTimeSlotRow(
         Icon(
             painter = painterResource(id = iconRes),
             contentDescription = contentDescription,
-            tint = ItmColors.grey900,
+            tint = ItmColors.defaultTextColor,
             modifier = Modifier
                 .padding(horizontal = 16.dp)
                 .size(24.dp)
@@ -249,8 +249,8 @@ private fun StoreNextExceptionalDate(store: Store) {
             },
 
             color = if (it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING) {
-                ItmColors.green500
-            } else ItmColors.orange500
+                ItmColors.positiveColor
+            } else ItmColors.warningColor
         )
     }
 }

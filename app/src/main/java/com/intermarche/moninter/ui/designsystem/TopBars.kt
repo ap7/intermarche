@@ -109,7 +109,7 @@ fun TopAppBarSearch(
                     modifier = Modifier
                         .padding(horizontal = 12.dp)
                         .size(20.dp),
-                    color = ItmColors.red500,
+                    color = ItmColors.primary,
                     strokeWidth = 2.dp
                 )
             } else if (value.isNotEmpty()) {
@@ -129,14 +129,14 @@ fun TopAppBarSearch(
                 value = value,
                 onValueChange = onValueChange,
                 textStyle = TextStyle(
-                    color = ItmColors.grey900,
+                    color = ItmColors.defaultTextColor,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Normal,
                     fontFamily = opensansFont,
                     lineHeight = 24.sp
                 ),
                 singleLine = true,
-                cursorBrush = SolidColor(ItmColors.red500),
+                cursorBrush = SolidColor(ItmColors.primary),
                 keyboardOptions = KeyboardOptions.Default.copy(imeAction = ImeAction.Search),
                 modifier = focusRequester?.let { Modifier.focusRequester(it) } ?: Modifier
             )

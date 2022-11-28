@@ -146,7 +146,7 @@ fun CommunityBudgetConditionsScreen(
                     Spacer(modifier = Modifier.height(16.dp))
                     TextContentSR(
                         stringResource(id = R.string.communities_budget_title_check_condition_error),
-                        color = ItmColors.red600
+                        color = ItmColors.errorColor
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                 } else {

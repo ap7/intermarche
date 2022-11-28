@@ -77,7 +77,7 @@ fun SearchAppBar(
         shadowElevation = 4.dp,
         color = ItmColors.white,
         shape = RoundedCornerShape(ROUND_CORNER_PERCENT),
-        border = BorderStroke(width = 1.dp, color = ItmColors.stroke)
+        border = BorderStroke(width = 1.dp, color = ItmColors.outline)
     ) {
         TopAppBar(
             title = {
@@ -97,7 +97,7 @@ fun SearchAppBar(
                             TextContentMR(labelString = placeholderText, color = ItmColors.grey500)
                         },
                         colors = TextFieldDefaults.textFieldColors(
-                            textColor = ItmColors.grey900,
+                            textColor = ItmColors.defaultTextColor,
                             focusedIndicatorColor = Color.Transparent,
                             unfocusedIndicatorColor = Color.Transparent,
                             containerColor = Color.Transparent,
@@ -172,7 +172,7 @@ fun RoundSearchView(onClick: () -> Unit = {}, content: @Composable () -> Unit = 
         shadowElevation = AppBarDefaults.TopAppBarElevation,
         color = ItmColors.white,
         shape = RoundedCornerShape(ROUND_CORNER_PERCENT),
-        border = BorderStroke(width = 1.dp, color = ItmColors.stroke)
+        border = BorderStroke(width = 1.dp, color = ItmColors.outline)
     ) {
         Box(
             modifier = Modifier
@@ -197,7 +197,7 @@ fun SearchSuggestionPositionItem(aroundMeAction: () -> Unit) {
             Icon(
                 painter = painterResource(id = R.drawable.ic_address),
                 contentDescription = null,
-                tint = ItmColors.grey900
+                tint = ItmColors.defaultTextColor
             )
         },
         modifier = Modifier.clickable { aroundMeAction() }
@@ -225,7 +225,7 @@ fun NoSuggestionTextItem() {
         headlineText = {
             TextContentMR(
                 labelString = stringResource(id = R.string.store_locator_no_suggestion_result),
-                color = ItmColors.red600
+                color = ItmColors.errorColor
             )
         }
     )

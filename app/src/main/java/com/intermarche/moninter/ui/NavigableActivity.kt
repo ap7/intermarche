@@ -337,7 +337,7 @@ fun BottomBarTab(isSelected: Boolean, type: Type) {
             .fillMaxSize()
     ) {
         if (isSelected) {
-            Divider(thickness = 2.dp, color = ItmColors.red500, modifier = Modifier.fillMaxWidth())
+            Divider(thickness = 2.dp, color = ItmColors.primary, modifier = Modifier.fillMaxWidth())
         }
         Column(
             Modifier
@@ -349,7 +349,7 @@ fun BottomBarTab(isSelected: Boolean, type: Type) {
                 painter = painterResource(type.drawable),
                 contentDescription = "",
                 modifier = Modifier.size(24.dp),
-                tint = if (isSelected) ItmColors.red500 else {
+                tint = if (isSelected) ItmColors.primary else {
                     ItmColors.grey400
                 }
             )
@@ -357,7 +357,7 @@ fun BottomBarTab(isSelected: Boolean, type: Type) {
                 text = stringResource(id = type.title),
                 fontSize = 10.sp,
                 fontFamily = intermarcheFont,
-                color = if (isSelected) ItmColors.red500 else ItmColors.grey400,
+                color = if (isSelected) ItmColors.primary else ItmColors.grey400,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )

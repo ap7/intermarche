@@ -126,9 +126,9 @@ private fun MapZoneSearchCompose(modifier: Modifier, onClick: () -> Unit) {
         onClick = onClick,
         colors = ButtonDefaults.outlinedButtonColors(
             containerColor = ItmColors.white,
-            contentColor = ItmColors.grey900
+            contentColor = ItmColors.defaultTextColor
         ),
-        border = BorderStroke(1.dp, ItmColors.grey900),
+        border = BorderStroke(1.dp, ItmColors.defaultTextColor),
         shape = RoundedCornerShape(8.dp)
     ) {
         Text(
@@ -136,7 +136,7 @@ private fun MapZoneSearchCompose(modifier: Modifier, onClick: () -> Unit) {
             text = toAnnotatedString(
                 labelRes = R.string.store_locator_map_zone_search_button_label
             ),
-            color = ItmColors.grey900
+            color = ItmColors.defaultTextColor
         )
     }
 }

@@ -56,13 +56,13 @@ fun MDDProductShopButton(name: String, shopId: String, onShopClick: (shopId: Str
                 ),
             text = buildAnnotatedString {
                 withStyle(
-                    ItmTextStyles.textStyleHug.copy(color = ItmColors.grey900)
+                    ItmTextStyles.textStyleHug.copy(color = ItmColors.defaultTextColor)
                         .toSpanStyle()
                 ) {
                     append(stringResource(R.string.see_all_mdd_products))
                     withStyle(
                         ItmTextStyles.textStyleHug.copy(
-                            color = ItmColors.grey900,
+                            color = ItmColors.defaultTextColor,
                             fontWeight = FontWeight.W700
                         )
                             .toSpanStyle()

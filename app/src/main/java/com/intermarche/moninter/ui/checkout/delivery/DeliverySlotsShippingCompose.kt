@@ -80,7 +80,7 @@ private fun ShouldRectifyAddress(
         ) {
             TextTitle2(
                 labelRes = R.string.delivery_shipping_address_should_rectify_title,
-                color = ItmColors.grey900,
+                color = ItmColors.defaultTextColor,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 32.dp)
             )
@@ -130,7 +130,7 @@ internal fun RectifyAddress(
         ) {
             TextTitle2(
                 labelRes = R.string.delivery_shipping_address_rectification_title,
-                color = ItmColors.grey900,
+                color = ItmColors.defaultTextColor,
                 modifier = Modifier.padding(top = 32.dp)
             )
 
@@ -204,7 +204,7 @@ private fun OneLineInfoCard(
             Icon(
                 painterResource(iconRes),
                 contentDescription = null,
-                tint = ItmColors.orange500,
+                tint = ItmColors.warningColor,
                 modifier = Modifier.padding(end = 8.dp)
             )
             TextContentMR(
@@ -212,7 +212,7 @@ private fun OneLineInfoCard(
                 labelRes = labelRes,
                 labelAnnotatedString = labelAnnotatedString,
                 labelResData = labelResData,
-                color = ItmColors.grey900
+                color = ItmColors.defaultTextColor
             )
         }
     }

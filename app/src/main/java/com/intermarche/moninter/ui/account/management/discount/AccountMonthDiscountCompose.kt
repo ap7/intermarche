@@ -38,8 +38,8 @@ import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.conifer500
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.defaultTextColor
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.loyaltyColor
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
@@ -135,7 +135,7 @@ fun LoyaltyMessageV2(visitInfo: VisitDiscountUIData): AnnotatedString {
     )
     return buildAnnotatedString {
         val style = SpanStyle(
-            color = conifer500,
+            color = loyaltyColor,
             fontFamily = opensansFont,
             fontWeight = FontWeight.Bold
         )
@@ -207,7 +207,7 @@ fun LoyaltyMessageLegacy(visitInfo: VisitDiscountUIData): AnnotatedString {
 
     return buildAnnotatedString {
         val style = SpanStyle(
-            color = conifer500,
+            color = loyaltyColor,
             fontFamily = opensansFont,
             fontWeight = FontWeight.Bold
         )
@@ -241,8 +241,8 @@ fun LoyaltyMessageLegacy(visitInfo: VisitDiscountUIData): AnnotatedString {
 
 @Composable
 fun CreateMonthDiscountTile(discountTile: VisitDiscountInfosUIData) {
-    val colorInside = if (discountTile.activated) ItmColors.white else ItmColors.grey200
-    val colorOutside = if (discountTile.activated) ItmColors.conifer500 else ItmColors.white
+    val colorInside = if (discountTile.activated) ItmColors.white else ItmColors.outline
+    val colorOutside = if (discountTile.activated) ItmColors.loyaltyColor else ItmColors.white
 
     Box(
         modifier = Modifier
@@ -307,7 +307,7 @@ fun HomeLoyaltyVisitCounter(uiData: VisitDiscountUIData, clickListener: () -> Un
             Icon(
                 painter = painterResource(R.drawable.ic_cadis),
                 contentDescription = null,
-                tint = grey900,
+                tint = defaultTextColor,
                 modifier = Modifier.size(20.dp)
             )
             Spacer(modifier = Modifier.width(16.dp))
@@ -339,7 +339,7 @@ fun HomeLoyaltyNoCard(clickListener: () -> Unit) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(conifer500)
+                    .background(loyaltyColor)
                     .padding(top = 12.dp, bottom = 12.dp, end = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {

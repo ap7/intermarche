@@ -93,7 +93,7 @@ fun ProspectusInfo(uiHomeProspectus: UiHomeProspectus) {
             overflow = TextOverflow.Ellipsis,
             maxLines = 2,
             textAlign = TextAlign.Center,
-            color = ItmColors.grey900,
+            color = ItmColors.defaultTextColor,
             modifier = Modifier
                 .fillMaxSize()
                 .align(alignment = Alignment.CenterHorizontally)

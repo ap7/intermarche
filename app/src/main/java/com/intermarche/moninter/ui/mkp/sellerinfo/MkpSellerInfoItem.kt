@@ -296,7 +296,7 @@ fun MkpSellerInfoItem(
             ScrollableTabRow(
                 selectedTabIndex = tabIndex,
                 containerColor = ItmColors.white,
-                contentColor = ItmColors.red500,
+                contentColor = ItmColors.primary,
                 edgePadding = 0.dp,
                 modifier = Modifier.align(TopStart)
             ) {
@@ -319,7 +319,7 @@ fun CardImgSeller(mkpSellerInfo: MkpSellerInfo, modifier: Modifier) {
         modifier = Modifier
             .width(200.dp)
             .height(170.dp)
-            .border(1.dp, ItmColors.grey200, RoundedCornerShape(8.dp))
+            .border(1.dp, ItmColors.outline, RoundedCornerShape(8.dp))
             .then(modifier)
     ) {
         LoadImage(

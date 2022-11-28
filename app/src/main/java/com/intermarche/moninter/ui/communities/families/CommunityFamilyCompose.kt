@@ -30,7 +30,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.communities.families.CommunityFamilyViewModel.Companion.MAX_CHILDREN_ALLOWED
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.red600
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.errorColor
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
@@ -106,7 +106,7 @@ fun CommunityFamily(
                     Spacer(modifier = Modifier.height(32.dp))
                     TextContentSR(
                         stringResource(id = it),
-                        color = red600
+                        color = errorColor
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                 } ?: kotlin.run {

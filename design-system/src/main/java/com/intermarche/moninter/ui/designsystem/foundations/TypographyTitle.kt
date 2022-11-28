@@ -13,7 +13,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.defaultTextColor
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 
@@ -24,7 +24,7 @@ fun TextDisplay(
     labelAnnotatedString: AnnotatedString? = null,
     labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
-    color: Color = grey900,
+    color: Color = defaultTextColor,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,
@@ -53,7 +53,7 @@ fun TextTitle1(
     labelAnnotatedString: AnnotatedString? = null,
     labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
-    color: Color = grey900,
+    color: Color = defaultTextColor,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,
@@ -86,7 +86,7 @@ fun TextTitle2(
     labelAnnotatedString: AnnotatedString? = null,
     labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
-    color: Color = grey900,
+    color: Color = defaultTextColor,
     textAlign: TextAlign? = null,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,

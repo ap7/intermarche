@@ -159,7 +159,7 @@ fun AccountInfoItem(imageRes: Int, textRes: Int, onClick: (() -> Unit)) {
                 ),
                 text = stringResource(id = textRes),
                 textAlign = TextAlign.Center,
-                color = ItmColors.grey900,
+                color = ItmColors.defaultTextColor,
                 fontFamily = intermarcheFont,
                 fontWeight = FontWeight.Bold,
                 fontSize = 18.sp,

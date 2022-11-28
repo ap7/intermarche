@@ -103,7 +103,7 @@ fun UniversesListViewComposable(
                 item.name
             }) { index: Int, item ->
                 Divider(
-                    color = ItmColors.stroke,
+                    color = ItmColors.outline,
                     thickness = 1.dp,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -113,7 +113,7 @@ fun UniversesListViewComposable(
                 )
                 if (index == entry.value.lastIndex) {
                     Divider(
-                        color = ItmColors.stroke,
+                        color = ItmColors.outline,
                         thickness = 1.dp,
                         modifier = Modifier.fillMaxWidth()
                     )

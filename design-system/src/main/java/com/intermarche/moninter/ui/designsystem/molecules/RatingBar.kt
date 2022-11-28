@@ -87,7 +87,7 @@ private fun Rating(
             kotlin.runCatching {
                 (progressDrawable as LayerDrawable).getDrawable(2).colorFilter =
                     BlendModeColorFilterCompat.createBlendModeColorFilterCompat(
-                        ItmColors.yellow900.toArgb(),
+                        ItmColors.ratingColor.toArgb(),
                         BlendModeCompat.SRC_ATOP
                     )
             }

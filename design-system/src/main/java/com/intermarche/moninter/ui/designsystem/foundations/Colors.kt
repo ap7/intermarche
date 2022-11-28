@@ -9,25 +9,24 @@ import androidx.compose.ui.graphics.Color
  * Other colors of the Palette may be exceptionally used.
  */
 object ItmColors {
-    // Semantic designations
-    val stroke = Palette.grey200
 
-    // Color
-    val red500 = Palette.red500
-    val grey900 = Palette.grey900
-    val conifer500 = Palette.conifer500
-    val purple500 = Palette.purple500
-    val yellow500 = Palette.yellow500
-    val green500 = Palette.green500
-    val orange500 = Palette.orange500
-    val red600 = Palette.red600
-    val red400 = Palette.red400
+    // Semantic designations
+    val primary = Palette.red500
+    val defaultTextColor = Palette.grey900
+    val errorColor = Palette.red600
+    val loyaltyColor = Palette.conifer500
+    val bundleBenefitColor = Palette.purple500
+    val benefitColor = Palette.yellow500
+    val positiveColor = Palette.green500
+    val warningColor = Palette.orange500
+    val ratingColor = Palette.yellow900
+    val outline = Palette.grey200
+
     val bluePetrol = Color(27, 78, 92)
-    val yellow900 = Palette.yellow900
+    val red400 = Palette.red400
 
     // Greys
     val grey100 = Palette.grey100
-    val grey200 = Palette.grey200
     val grey300 = Palette.grey300
     val grey400 = Palette.grey400
     val grey500 = Palette.grey500
@@ -62,7 +61,7 @@ object ItmColors {
  * Implement Palette of colors of the Design system :
  * https://www.figma.com/file/hIX8fTrJ294lVRckJrjPw5/Intermarche%CC%81-Design-System?node-id=5806%3A25688
  */
-object Palette {
+internal object Palette {
     val purple900 = Color(41, 0, 54)
     val purple800 = Color(61, 0, 79)
     val purple700 = Color(80, 0, 105)

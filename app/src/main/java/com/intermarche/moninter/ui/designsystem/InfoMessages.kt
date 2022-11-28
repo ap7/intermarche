@@ -41,7 +41,7 @@ fun InfoCard(
         modifier = modifier,
         shape = RoundedCornerShape(8.dp),
         color = ItmColors.orange50,
-        border = BorderStroke(1.dp, ItmColors.orange500)
+        border = BorderStroke(1.dp, ItmColors.warningColor)
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -51,7 +51,7 @@ fun InfoCard(
             Icon(
                 painterResource(iconRes),
                 contentDescription = null,
-                tint = ItmColors.orange500,
+                tint = ItmColors.warningColor,
                 modifier = Modifier.padding(end = 16.dp)
             )
             TextContentSR(
@@ -59,7 +59,7 @@ fun InfoCard(
                 labelRes = labelRes,
                 labelAnnotatedString = labelAnnotatedString,
                 labelResData = labelResData,
-                color = ItmColors.grey900
+                color = ItmColors.defaultTextColor
             )
         }
     }
@@ -82,7 +82,7 @@ fun InfoHeader(
         Icon(
             painterResource(id = R.drawable.ic_info),
             contentDescription = null,
-            tint = ItmColors.grey900,
+            tint = ItmColors.defaultTextColor,
             modifier = Modifier
                 .height(16.dp)
                 .width(16.dp)
@@ -90,7 +90,7 @@ fun InfoHeader(
         )
         Text(
             toAnnotatedString(labelString, labelRes, labelAnnotatedString, labelResData),
-            color = ItmColors.grey900,
+            color = ItmColors.defaultTextColor,
             lineHeight = 18.sp,
             fontSize = 13.sp,
             fontFamily = opensansFont,

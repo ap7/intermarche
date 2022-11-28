@@ -58,8 +58,8 @@ import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderSmall
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.red500
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.defaultTextColor
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.primary
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
@@ -382,7 +382,7 @@ fun AccountDashboardHeader(
                                                 textAlign = TextAlign.Center,
                                                 fontSize = 12.sp,
                                                 modifier = Modifier
-                                                    .background(red500)
+                                                    .background(primary)
                                                     .padding(8.dp)
                                             )
                                         }
@@ -405,7 +405,7 @@ fun AccountDashboardHeader(
                                         Spacer(modifier = Modifier.height(8.dp))
                                         Card(
                                             shape = RoundedCornerShape(8.dp),
-                                            border = BorderStroke(1.dp, grey900),
+                                            border = BorderStroke(1.dp, defaultTextColor),
                                             modifier = Modifier
                                                 .fillMaxWidth()
                                                 .padding(top = 8.dp)
@@ -483,7 +483,7 @@ fun DashboardEntryCompose(
                     fontFamily = intermarcheFont,
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp,
-                    color = ItmColors.grey900
+                    color = ItmColors.defaultTextColor
                 )
                 when (entryState) {
                     is DashBoardEntryState.INIT, is DashBoardEntryState.ERROR,
@@ -584,10 +584,10 @@ fun AccountClickableEntryText(textRes: Int, action: () -> Unit) {
             fontFamily = intermarcheFont,
             fontWeight = FontWeight.Bold,
             fontSize = 18.sp,
-            color = ItmColors.grey900
+            color = ItmColors.defaultTextColor
         )
         Spacer(modifier = Modifier.height(8.dp))
-        Divider(color = ItmColors.grey200)
+        Divider(color = ItmColors.outline)
     }
 }
 

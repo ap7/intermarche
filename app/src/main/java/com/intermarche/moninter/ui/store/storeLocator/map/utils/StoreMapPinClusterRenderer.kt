@@ -29,7 +29,7 @@ class StoreMapPinClusterRenderer(
         StoreMarkerBitmapDescriptorFactoryLoader(context.applicationContext)
     }
     private val clusterColor: Int by lazy {
-        ItmColors.red500.toArgb()
+        ItmColors.primary.toArgb()
     }
     private var lastSelectedPin: StoreMapPin? = null
     var onPinClickListener: ((StoreMapPin) -> Unit)? = null

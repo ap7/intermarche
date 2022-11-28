@@ -63,7 +63,7 @@ fun ItmFilledButton(
         modifier = modifier,
         enabled = enabled,
         colors = ButtonDefaults.buttonColors(
-            disabledContainerColor = ItmColors.grey200,
+            disabledContainerColor = ItmColors.outline,
             disabledContentColor = ItmColors.grey700
         ),
         shape = buttonShape,
@@ -157,7 +157,7 @@ fun SecondaryOutlinedIconButton(
         onClick = onClick,
         shape = MaterialTheme.shapes.small,
         colors = ButtonDefaults.outlinedButtonColors(
-            contentColor = ItmColors.grey900
+            contentColor = ItmColors.defaultTextColor
         )
     ) {
         Icon(painterResource(id = iconRes), null)
@@ -180,7 +180,7 @@ fun SecondaryOutlinedButtonAccent(
         enabled = enabled,
         border = BorderStroke(
             1.dp,
-            if (!enabled) ItmColors.grey500 else ItmColors.red500
+            if (!enabled) ItmColors.grey500 else ItmColors.primary
         ),
         modifier = modifier.semantics { contentDescription = label }
     ) {
@@ -209,7 +209,7 @@ fun SecondaryOutlinedButtonBlack(
             if (!isLoading) onClick.invoke()
         },
         shape = buttonShape,
-        border = BorderStroke(1.dp, if (enabled) ItmColors.grey900 else ItmColors.grey500),
+        border = BorderStroke(1.dp, if (enabled) ItmColors.defaultTextColor else ItmColors.grey500),
         colors = ButtonDefaults.outlinedButtonColors(
             contentColor = Color.Black,
             disabledContentColor = ItmColors.grey500

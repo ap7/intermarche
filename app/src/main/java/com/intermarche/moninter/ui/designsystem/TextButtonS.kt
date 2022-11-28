@@ -24,7 +24,7 @@ fun TextButtonS(
     labelAnnotatedString: AnnotatedString? = null,
     labelResData: LabelHolder? = null,
     modifier: Modifier = Modifier,
-    textColor: Color = ItmColors.grey900,
+    textColor: Color = ItmColors.defaultTextColor,
     onClick: () -> Unit,
     contentPadding: PaddingValues = ButtonDefaults.TextButtonContentPadding,
     enabled: Boolean = true

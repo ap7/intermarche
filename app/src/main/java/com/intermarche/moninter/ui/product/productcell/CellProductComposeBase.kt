@@ -157,7 +157,7 @@ internal fun ProductCellRightColumn(
             if (state.customOffer) {
                 Text(
                     text = stringResource(string.advantages_custom_offer_subtext),
-                    color = ItmColors.grey900,
+                    color = ItmColors.defaultTextColor,
                     fontFamily = opensansFont,
                     fontWeight = FontWeight.Normal,
                     fontSize = 10.sp
@@ -232,7 +232,7 @@ internal fun PictoCollector(collector: Product.Collector, modifier: Modifier = M
             .semantics {
                 contentDescription = "${collector.collectorPoint} ${collector.collectorLabel}"
             }
-            .border(1.dp, color = ItmColors.grey900, RoundedCornerShape(4.dp))
+            .border(1.dp, color = ItmColors.defaultTextColor, RoundedCornerShape(4.dp))
             .padding(vertical = 1.dp, horizontal = 8.dp)
     ) {
         LoadImage(
@@ -246,7 +246,7 @@ internal fun PictoCollector(collector: Product.Collector, modifier: Modifier = M
             text = "+${collector.collectorPoint}",
             fontFamily = intermarcheFont,
             fontWeight = FontWeight.Bold,
-            color = ItmColors.grey900,
+            color = ItmColors.defaultTextColor,
             fontSize = 18.sp
         )
 
@@ -254,7 +254,7 @@ internal fun PictoCollector(collector: Product.Collector, modifier: Modifier = M
             text = collector.collectorLabel.uppercase(),
             fontFamily = intermarcheFont,
             fontWeight = FontWeight.Bold,
-            color = ItmColors.grey900,
+            color = ItmColors.defaultTextColor,
             fontSize = 9.sp
         )
     }
@@ -285,7 +285,7 @@ internal fun Origin(
     if (productOrigin.isNotBlank()) {
         Text(
             text = productOrigin,
-            color = if (isAvailable) ItmColors.grey900 else ItmColors.grey400,
+            color = if (isAvailable) ItmColors.defaultTextColor else ItmColors.grey400,
             fontFamily = opensansFont,
             fontWeight = FontWeight.Normal,
             fontSize = 18.sp,

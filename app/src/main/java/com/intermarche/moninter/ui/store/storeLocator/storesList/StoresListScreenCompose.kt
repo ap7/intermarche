@@ -327,7 +327,7 @@ fun StoreNameCompose(store: Store, modifier: Modifier = Modifier) {
             val storeName = store.fullStoreName
             append(storeName)
             addStyle(
-                SpanStyle(color = ItmColors.red500),
+                SpanStyle(color = ItmColors.primary),
                 start = storeName.indexOf(vocation),
                 end = storeName.indexOf(vocation) + vocation.length
             )
@@ -335,7 +335,7 @@ fun StoreNameCompose(store: Store, modifier: Modifier = Modifier) {
         modifier = modifier,
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,
-        color = ItmColors.grey900
+        color = ItmColors.defaultTextColor
     )
 }
 
@@ -343,7 +343,7 @@ fun StoreNameCompose(store: Store, modifier: Modifier = Modifier) {
 fun StoreSpecialTypeLabelCompose(@StringRes textRes: Int) {
     Card(
         shape = RoundedCornerShape(8.dp),
-        colors = CardDefaults.cardColors(ItmColors.orange500)
+        colors = CardDefaults.cardColors(ItmColors.warningColor)
     ) {
         TextContentSB(
             labelString = stringResource(id = textRes),
@@ -359,7 +359,7 @@ fun DistanceInformationCompose(distance: String) {
         shape = RoundedCornerShape(8.dp),
         modifier = Modifier
             .defaultMinSize(minWidth = 88.dp),
-        border = BorderStroke(1.dp, ItmColors.grey200)
+        border = BorderStroke(1.dp, ItmColors.outline)
     ) {
         Row(
             modifier = Modifier.padding(8.dp),

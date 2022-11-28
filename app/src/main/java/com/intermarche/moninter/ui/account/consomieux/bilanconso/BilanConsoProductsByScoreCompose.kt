@@ -117,7 +117,7 @@ fun CreateProductsByScoreHeader(
         )
         Text(
             text = stringResource(id = R.string.products_by_score_explanation_validate),
-            color = ItmColors.red500,
+            color = ItmColors.primary,
             textAlign = TextAlign.End,
             fontFamily = opensansFont,
             fontWeight = FontWeight.Bold,

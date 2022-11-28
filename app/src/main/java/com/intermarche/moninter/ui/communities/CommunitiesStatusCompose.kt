@@ -36,10 +36,10 @@ import com.intermarche.moninter.domain.community.CommunityType
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryOutlinedButtonBlack
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.defaultTextColor
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey100
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey500
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey900
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.orange500
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.warningColor
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
@@ -156,7 +156,7 @@ fun CommunityProcessingContent(uiInfos: CommunitiesUIState) {
         modifier = modifierStatus
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            CommunityStatusDot(orange500, R.string.community_status_processing)
+            CommunityStatusDot(warningColor, R.string.community_status_processing)
             uiInfos.validationDate?.let {
                 CommunityStatusDate(
                     stringResource(R.string.community_status_processing_active_validated, it)
@@ -192,7 +192,7 @@ fun CommunityValidatedContent(
     Column(
         modifier = modifierStatus
     ) {
-        CommunityStatusDot(ItmColors.green500, R.string.community_status_validated)
+        CommunityStatusDot(ItmColors.positiveColor, R.string.community_status_validated)
         if (uiInfos.validationDate != null && uiInfos.expirationDate != null) {
             CommunityStatusDate(
                 stringResource(
@@ -219,7 +219,7 @@ fun CommunityExpireSoonContent(
     Column(
         modifier = modifierStatus
     ) {
-        CommunityStatusDot(ItmColors.orange500, R.string.community_status_expire_soon)
+        CommunityStatusDot(ItmColors.warningColor, R.string.community_status_expire_soon)
         if (uiInfos.validationDate != null && uiInfos.expirationDate != null) {
             CommunityStatusDate(
                 stringResource(
@@ -236,7 +236,7 @@ fun CommunityExpireSoonContent(
             onClick = { listener.invoke(CommunitiesAction.Products(uiInfos.type)) },
             border = BorderStroke(0.dp, white),
             shape = RoundedCornerShape(8.dp),
-            colors = ButtonDefaults.outlinedButtonColors(contentColor = grey900),
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = defaultTextColor),
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(text = stringResource(R.string.community_status_see_products))
@@ -261,7 +261,7 @@ fun CommunityExpiredContent(
         modifier = modifierStatus
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            CommunityStatusDot(ItmColors.red600, R.string.community_status_expired)
+            CommunityStatusDot(ItmColors.errorColor, R.string.community_status_expired)
             uiInfos.expirationDate?.let {
                 CommunityStatusDate(stringResource(R.string.community_status_date_expired, it))
             }
@@ -289,7 +289,7 @@ fun CommunityClosedContent(
                 CommunityStatus.DESINSCRIT -> R.string.community_status_terminated
                 else -> R.string.community_status_closed
             }
-            CommunityStatusDot(ItmColors.red600, wording)
+            CommunityStatusDot(ItmColors.errorColor, wording)
             uiInfos.cancellationDate?.let {
                 CommunityStatusDate(stringResource(R.string.community_status_terminated_date, it))
             }
@@ -340,14 +340,14 @@ fun CommunityInvalidContent(
         modifier = modifierStatus
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            var color = ItmColors.red600
+            var color = ItmColors.errorColor
             val wording = if (uiInfos.status == CommunityStatus.REFUSE) {
                 R.string.community_status_refusal
             } else {
                 when {
                     uiInfos.expirationDate == null -> R.string.community_status_invalid
                     uiInfos.validSubscription == true -> {
-                        color = ItmColors.green500
+                        color = ItmColors.positiveColor
                         R.string.community_status_validated
                     }
                     uiInfos.validSubscription == false -> R.string.community_status_expired

@@ -46,7 +46,7 @@ fun HomeShopCardSeeMoreProduct(
                 labelString = stringResource(R.string.home_promo_shops_card_see_more_products),
                 textAlign = TextAlign.Center,
                 modifier = Modifier.align(Alignment.Center),
-                color = ItmColors.red500,
+                color = ItmColors.primary,
                 overflow = TextOverflow.Ellipsis,
                 maxLines = 3
             )

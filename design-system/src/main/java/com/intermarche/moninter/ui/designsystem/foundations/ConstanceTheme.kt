@@ -31,20 +31,20 @@ val opensansFontCondensed by lazy {
 }
 
 val itmThemeColorScheme = lightColorScheme(
-    primary = ItmColors.red500,
-    secondary = ItmColors.red500,
+    primary = ItmColors.primary,
+    secondary = ItmColors.primary,
     onSecondary = ItmColors.white,
-    onSecondaryContainer = ItmColors.red500,
+    onSecondaryContainer = ItmColors.primary,
     onPrimary = ItmColors.white,
-    error = ItmColors.red600,
+    error = ItmColors.errorColor,
     onError = ItmColors.white,
-    inverseSurface = ItmColors.grey900,
+    inverseSurface = ItmColors.defaultTextColor,
     inverseOnSurface = ItmColors.white,
     inversePrimary = ItmColors.red400,
     surface = ItmColors.white,
-    onSurface = ItmColors.grey900,
-    onSurfaceVariant = ItmColors.grey900,
-    outline = ItmColors.grey200,
+    onSurface = ItmColors.defaultTextColor,
+    onSurfaceVariant = ItmColors.defaultTextColor,
+    outline = ItmColors.outline,
     background = ItmColors.white,
     surfaceTint = ItmColors.white,
     surfaceVariant = ItmColors.white

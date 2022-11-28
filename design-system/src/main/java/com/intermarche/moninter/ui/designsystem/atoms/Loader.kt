@@ -51,7 +51,7 @@ fun ItmLoaderLarge(
     modifier: Modifier = Modifier,
     withContaner: Boolean = true
 ) {
-    Loader(LoaderType.LARGE, ItmColors.red500, modifier, withContaner)
+    Loader(LoaderType.LARGE, ItmColors.primary, modifier, withContaner)
 }
 
 @Composable
@@ -59,7 +59,7 @@ fun ItmLoaderSmall(
     modifier: Modifier = Modifier,
     withContaner: Boolean = true
 ) {
-    Loader(LoaderType.SMALL, ItmColors.red500, modifier, withContaner)
+    Loader(LoaderType.SMALL, ItmColors.primary, modifier, withContaner)
 }
 
 @Composable
@@ -83,7 +83,7 @@ fun ItmLoaderBlackLarge(
     modifier: Modifier = Modifier,
     withContaner: Boolean = true
 ) {
-    Loader(LoaderType.LARGE, ItmColors.grey900, modifier, withContaner)
+    Loader(LoaderType.LARGE, ItmColors.defaultTextColor, modifier, withContaner)
 }
 
 @Composable
@@ -91,7 +91,7 @@ fun ItmLoaderBlackSmall(
     modifier: Modifier = Modifier,
     withContaner: Boolean = true
 ) {
-    Loader(LoaderType.SMALL, ItmColors.grey900, modifier, withContaner)
+    Loader(LoaderType.SMALL, ItmColors.defaultTextColor, modifier, withContaner)
 }
 
 internal enum class LoaderType(val size: Dp) {

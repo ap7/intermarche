@@ -210,7 +210,7 @@ fun HorizontalLoadingBar() {
             .height(2.dp)
     ) {
         LinearProgressIndicator(
-            color = ItmColors.red500,
+            color = ItmColors.primary,
             modifier = Modifier.fillMaxWidth()
         )
     }

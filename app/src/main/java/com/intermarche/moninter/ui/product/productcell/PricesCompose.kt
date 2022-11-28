@@ -51,7 +51,7 @@ private fun MainPriceText(isHighlighted: Boolean, priceText: String) {
     val modifier = if (isHighlighted) {
         Modifier.drawBehind {
             drawRect(
-                color = ItmColors.yellow500,
+                color = ItmColors.benefitColor,
                 topLeft = Offset(0F, size.height / 2),
                 size = Size(size.width, size.height / 2)
             )
@@ -69,7 +69,7 @@ private fun MainPriceText(isHighlighted: Boolean, priceText: String) {
 fun CartPrice(
     priceModel: ProductPriceModel
 ) {
-    val redItmCart = ItmColors.red500
+    val redItmCart = ItmColors.primary
 
     Column(
         modifier = Modifier,
@@ -93,7 +93,7 @@ fun CartPrice(
             )
         }
 
-        val colorPrice = if (priceModel.hasBenefit) redItmCart else ItmColors.grey900
+        val colorPrice = if (priceModel.hasBenefit) redItmCart else ItmColors.defaultTextColor
         Text(
             text = priceModel.price,
             fontSize = 18.sp,

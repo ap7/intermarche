@@ -64,7 +64,7 @@ fun CreateEcoScoreExplanation(
                 Text(
                     text = stringResource(id = R.string.eco_score_dialog_title),
                     fontSize = 18.sp,
-                    color = ItmColors.grey900,
+                    color = ItmColors.defaultTextColor,
                     fontFamily = intermarcheFont,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(top = 6.dp)
@@ -72,7 +72,7 @@ fun CreateEcoScoreExplanation(
                 Text(
                     text = stringResource(id = R.string.eco_score_dialog_text_1),
                     fontSize = 13.sp,
-                    color = ItmColors.grey900,
+                    color = ItmColors.defaultTextColor,
                     fontFamily = opensansFont,
                     fontWeight = FontWeight.Normal
                 )
@@ -82,13 +82,13 @@ fun CreateEcoScoreExplanation(
                         val redWording = stringResource(id = R.string.eco_score_dialog_text_2_red)
                         append(wording)
                         addStyle(
-                            SpanStyle(color = ItmColors.red500),
+                            SpanStyle(color = ItmColors.primary),
                             start = wording.indexOf(redWording),
                             end = wording.indexOf(redWording) + redWording.length
                         )
                     },
                     fontSize = 20.sp,
-                    color = ItmColors.grey900,
+                    color = ItmColors.defaultTextColor,
                     fontFamily = intermarcheFont,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.fillMaxWidth()
@@ -99,13 +99,13 @@ fun CreateEcoScoreExplanation(
                         val redWording = stringResource(id = R.string.eco_score_dialog_text_3_red)
                         append(wording)
                         addStyle(
-                            SpanStyle(color = ItmColors.red500),
+                            SpanStyle(color = ItmColors.primary),
                             start = wording.indexOf(redWording),
                             end = wording.indexOf(redWording) + redWording.length
                         )
                     },
                     fontSize = 16.sp,
-                    color = ItmColors.grey900,
+                    color = ItmColors.defaultTextColor,
                     fontFamily = intermarcheFont,
                     fontWeight = FontWeight.Normal
                 )
@@ -119,13 +119,13 @@ fun CreateEcoScoreExplanation(
                         val redWording = stringResource(id = R.string.eco_score_dialog_text_4_red)
                         append(wording)
                         addStyle(
-                            SpanStyle(color = ItmColors.red500),
+                            SpanStyle(color = ItmColors.primary),
                             start = wording.indexOf(redWording),
                             end = wording.indexOf(redWording) + redWording.length
                         )
                     },
                     fontSize = 16.sp,
-                    color = ItmColors.grey900,
+                    color = ItmColors.defaultTextColor,
                     fontFamily = intermarcheFont,
                     fontWeight = FontWeight.Normal
                 )
@@ -136,7 +136,7 @@ fun CreateEcoScoreExplanation(
                 Text(
                     text = stringResource(id = R.string.eco_score_dialog_text_5),
                     fontSize = 13.sp,
-                    color = ItmColors.grey900,
+                    color = ItmColors.defaultTextColor,
                     fontFamily = opensansFont,
                     fontWeight = FontWeight.Normal
                 )
@@ -153,7 +153,7 @@ fun CreateEcoScoreExplanation(
                 Text(
                     text = stringResource(id = R.string.eco_score_dialog_know_more),
                     fontSize = 15.sp,
-                    color = ItmColors.red500,
+                    color = ItmColors.primary,
                     fontFamily = opensansFont,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier
@@ -164,7 +164,7 @@ fun CreateEcoScoreExplanation(
                 Text(
                     text = stringResource(id = R.string.close_dialog),
                     fontSize = 15.sp,
-                    color = ItmColors.red500,
+                    color = ItmColors.primary,
                     fontFamily = opensansFont,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier

@@ -51,13 +51,13 @@ private fun PriceTaxComposeBloc(
         Icon(
             painter = painterResource(id = icon),
             contentDescription = null,
-            tint = ItmColors.grey200,
+            tint = ItmColors.outline,
             modifier = Modifier.size(ButtonDefaults.IconSize)
         )
         Spacer(Modifier.size(ButtonDefaults.IconSpacing))
         Text(
             text = toAnnotatedString(labelResData = label),
-            color = ItmColors.grey200,
+            color = ItmColors.outline,
             style = mkpR12
         )
     }

@@ -121,7 +121,7 @@ fun QuantityOrdered(
             .background(ItmColors.grey50)
             .border(
                 1.dp,
-                color = ItmColors.grey200,
+                color = ItmColors.outline,
                 RoundedCornerShape(4.dp)
             )
     ) {
@@ -153,7 +153,7 @@ internal fun ItemQuantityIcon(
         modifier = modifier
             .cartQuantityModifier()
             .clickable { onClick.invoke() }
-            .background(ItmColors.red500)
+            .background(ItmColors.primary)
     ) {
         Image(
             painter = painterResource(id = iconRes),
@@ -215,14 +215,14 @@ fun QuantityPicker(
             }
             .border(
                 2.dp,
-                color = ItmColors.red500,
+                color = ItmColors.primary,
                 RoundedCornerShape(4.dp)
             )
             .padding(4.dp)
     ) {
         Text(
             text = model.quantityLabel,
-            color = ItmColors.red500,
+            color = ItmColors.primary,
             fontSize = 13.sp, // TODO variable from 10 -> 13
             textAlign = TextAlign.Center,
             fontFamily = opensansFont,

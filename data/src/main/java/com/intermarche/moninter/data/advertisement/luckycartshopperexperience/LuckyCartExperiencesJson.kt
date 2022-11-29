@@ -1,8 +1,10 @@
 package com.intermarche.moninter.data.advertisement.luckycartshopperexperience
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.advertisement.AdvertisementProducts
 
+@Keep
 data class LuckyCartExperiencesJson(
     @SerializedName("eventId") var eventId: String? = null,
     @SerializedName("experienceId") var experienceId: String? = null,
@@ -14,6 +16,7 @@ data class LuckyCartExperiencesJson(
     @SerializedName("shopperId") var shopperId: String? = null,
     @SerializedName("siteKey") var siteKey: String? = null
 ) {
+    @Keep
     data class PayloadJson(
         @SerializedName("currentEligibleProductQuantity") var currentEligibleProductQuantity: Int? = null,
         @SerializedName("desktopUrl") var desktopUrl: String? = null,

@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import timber.log.Timber
 
 class TensionCartViewModel(
     private val tensionCartUseCase: TensionCartUseCase,
@@ -28,6 +29,7 @@ class TensionCartViewModel(
         val oldJob = job
         job = viewModelScope.launch(backgroundDispatcher) {
             tensionCartUseCase.updateBanner(carts).onFailure {
+                Timber.e(it)
                 if (listenRefresh == null) {
                     listenRefresh = false
                 }

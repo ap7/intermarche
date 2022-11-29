@@ -1,16 +1,19 @@
 package com.intermarche.moninter.data.advertisement.luckycartevents
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.product.price
 import org.threeten.bp.ZonedDateTime
 
+@Keep
 data class LuckyCartEventJson(
     @SerializedName("eventName") var eventName: String? = null,
     @SerializedName("payload") var payload: PayloadJson? = null,
     @SerializedName("shopperId") var shopperId: String? = null,
     @SerializedName("siteKey") var siteKey: String? = null
 ) {
+    @Keep
     data class ProductJson(
         @SerializedName("productId") var productId: String? = null,
         @SerializedName("unitAtiAmount") var unitAtiAmount: Double? = null,
@@ -25,8 +28,8 @@ data class LuckyCartEventJson(
         @SerializedName("ean") var ean: String? = null
     )
 
+    @Keep
     data class PayloadJson(
-
         @SerializedName("cartId") var cartId: String? = null,
         @SerializedName("transactionDate") var transactionDate: ZonedDateTime? = null,
         @SerializedName("storeId") var storeId: String? = null,

@@ -143,7 +143,7 @@
                         android:background="?android:attr/selectableItemBackground"
                         android:clickable="true"
                         android:focusable="true"
-                        android:onClick="@{() -> model.onMemoClick()}">
+                        onClickDebounced="@{() -> model.onMemoClick()}">
 
 
                         <ImageView
@@ -189,7 +189,7 @@
                         android:background="?android:attr/selectableItemBackground"
                         android:clickable="true"
                         android:focusable="true"
-                        android:onClick="@{() -> model.onFavouriteListsClick()}">
+                        onClickDebounced="@{() -> model.onFavouriteListsClick()}">
 
 
                         <ImageView
@@ -236,7 +236,7 @@
                         android:background="?android:attr/selectableItemBackground"
                         android:clickable="true"
                         android:focusable="true"
-                        android:onClick="@{() -> model.onFavouriteProductsClick()}"
+                        onClickDebounced="@{() -> model.onFavouriteProductsClick()}"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/favourite_activity_memo_section">
@@ -284,7 +284,7 @@
                         android:background="?android:attr/selectableItemBackground"
                         android:clickable="true"
                         android:focusable="true"
-                        android:onClick="@{() -> model.onScanHistoryProductsClick()}"
+                        onClickDebounced="@{() -> model.onScanHistoryProductsClick()}"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/favourite_activity_memo_section">

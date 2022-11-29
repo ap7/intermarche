@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.account.management.accountdashboard
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -55,11 +54,11 @@ import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewMod
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.DashBoardEntryState
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.DashBoardHeaderAccountDisplay
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
+import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderSmall
+import com.intermarche.moninter.ui.designsystem.atoms.SecondaryOutlinedButtonBlack
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.defaultTextColor
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.primary
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
@@ -351,8 +350,7 @@ fun AccountDashboardHeader(
                                     headerStateObserver.data.loyaltyStatus is LoyaltyStatus.Activating
                                 Spacer(modifier = Modifier.height(12.dp))
                                 Box(
-                                    contentAlignment = Alignment.BottomCenter,
-                                    modifier = Modifier.height(60.dp)
+                                    contentAlignment = Alignment.BottomCenter
                                 ) {
                                     Image(
                                         painter = painterResource(
@@ -364,66 +362,44 @@ fun AccountDashboardHeader(
                                             .align(Alignment.TopCenter)
                                     )
                                     if (isNotPro && !isActivating) {
-                                        Card(
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .align(Alignment.BottomCenter)
-                                                .clickable {
+                                        Column(
+                                            modifier = Modifier.fillMaxWidth()
+                                                .padding(top = 24.dp)
+                                        ) {
+                                            ItmFilledButton(
+                                                labelRes = R.string.loyalty_create_card,
+                                                onClick = {
                                                     actionListener.invoke(
                                                         AccountDashboardActions.GoToCreateCard
                                                     )
                                                 }
-                                        ) {
-                                            Text(
-                                                stringResource(id = R.string.loyalty_create_card),
-                                                fontFamily = opensansFont,
-                                                color = white,
-                                                fontWeight = FontWeight.Bold,
-                                                textAlign = TextAlign.Center,
-                                                fontSize = 12.sp,
-                                                modifier = Modifier
-                                                    .background(primary)
-                                                    .padding(8.dp)
                                             )
-                                        }
-                                    }
-                                }
-                                when {
-                                    (isActivating) -> {
-                                        Spacer(modifier = Modifier.height(8.dp))
-                                        Text(
-                                            stringResource(id = R.string.loyalty_setup_activating),
-                                            fontFamily = opensansFont,
-                                            fontWeight = FontWeight.Bold,
-                                            textAlign = TextAlign.Center,
-                                            fontSize = 12.sp,
-                                            modifier = Modifier
-                                                .padding(8.dp)
-                                        )
-                                    }
-                                    (isNotPro) -> {
-                                        Spacer(modifier = Modifier.height(8.dp))
-                                        Card(
-                                            shape = RoundedCornerShape(8.dp),
-                                            border = BorderStroke(1.dp, defaultTextColor),
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .padding(top = 8.dp)
-                                                .clickable {
+
+                                            SecondaryOutlinedButtonBlack(
+                                                label = stringResource(
+                                                    R.string.loyalty_setup_linking_cta
+                                                ),
+                                                modifier = Modifier.fillMaxWidth(),
+                                                onClick = {
                                                     actionListener.invoke(
                                                         AccountDashboardActions.GoToLinkCard
                                                     )
                                                 }
-                                        ) {
-                                            TextContentSB(
-                                                stringResource(
-                                                    id = R.string.loyalty_setup_linking_cta
-                                                ),
-                                                textAlign = TextAlign.Center,
-                                                modifier = Modifier.padding(8.dp)
                                             )
                                         }
                                     }
+                                }
+                                if (isActivating) {
+                                    Spacer(modifier = Modifier.height(8.dp))
+                                    Text(
+                                        stringResource(id = R.string.loyalty_setup_activating),
+                                        fontFamily = opensansFont,
+                                        fontWeight = FontWeight.Bold,
+                                        textAlign = TextAlign.Center,
+                                        fontSize = 12.sp,
+                                        modifier = Modifier
+                                            .padding(8.dp)
+                                    )
                                 }
                             }
                         }

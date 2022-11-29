@@ -21,21 +21,39 @@
         <com.intermarche.moninter.ui.widget.EmptyRecyclerView
             android:id="@+id/product_list_recyclerview"
             android:layout_width="match_parent"
-            android:paddingBottom="@dimen/extra_padding_product_list"
+            android:layout_height="match_parent"
             android:clipChildren="false"
             android:clipToPadding="false"
-            android:layout_height="match_parent"
+            android:paddingBottom="@dimen/extra_padding_product_list"
             app:layout_behavior="@string/appbar_scrolling_view_behavior" />
     </LinearLayout>
 
     <!-- Empty View -->
-    <TextView
+    <LinearLayout
         android:id="@+id/product_list_emptyview"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
-        android:visibility="gone" />
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="@dimen/value_16dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/empty_image"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/shopping_cart_empty_margin_horizontal"
+            android:layout_marginEnd="@dimen/shopping_cart_empty_margin_horizontal"
+            android:layout_marginBottom="@dimen/value_16dp"
+            android:contentDescription="@null"
+            android:src="@drawable/img_no_product" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/shop_no_product"
+            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4" />
+    </LinearLayout>
 
     <!-- Progress Bar -->
     <me.zhanghai.android.materialprogressbar.MaterialProgressBar

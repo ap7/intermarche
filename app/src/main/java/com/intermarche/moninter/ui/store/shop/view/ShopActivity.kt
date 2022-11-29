@@ -14,6 +14,7 @@ import com.intermarche.moninter.databinding.ProductShopActivityBinding
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.shop.Shop
+import com.intermarche.moninter.domain.store.shop.hasValidCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -263,7 +264,7 @@ class ShopActivity :
         title = shop.title
         tagContext.updatePageShopName(shop.title)
         bindings.isGlobalLoading = false
-        if (shop.categories.isNotEmpty()) {
+        if (shop.hasValidCategory()) {
             if (!bindings.familiesContainer.isVisible) {
                 bindings.familiesContainer.show(true)
             }

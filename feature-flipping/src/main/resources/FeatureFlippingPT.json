@@ -391,10 +391,10 @@
       "isEnabled": false
     },
     {
-      "id": "tech_confirm_MKP_order",
+      "id": "confirm_MKP_order",
       "name": "Confirmer reception",
       "description": "",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "tech_product_tile_redesign",
@@ -409,10 +409,10 @@
       "isEnabled": false
     },
     {
-      "id": "tech_rate_mkp_seller",
+      "id": "rate_mkp_seller",
       "name": "evaluer vendeur",
       "description": "",
-      "isEnabled": false
+      "isEnabled": true
     }
   ]
 }

@@ -3,24 +3,24 @@ package com.intermarche.moninter.tools
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
-// isOptimCRACheckoutEnabled is kept as an example for future implementations.
 object ABTest {
+
+    private const val homeShopsSliderKey = "abTestShowHomeShopsSlider"
     private var remoteConfig: RemoteConfigContract? = null
 
     fun init(remoteConfig: RemoteConfigContract, coroutineScope: CoroutineScope) {
-        this.remoteConfig = remoteConfig
+        ABTest.remoteConfig = remoteConfig
 
         coroutineScope.launch(Dispatchers.IO) {
             remoteConfig.newDataAvailable.collect {
-//                isOptimCTACheckoutEnabled =
-//                    remoteConfig.getRemoteConfigBoolean("abTestOptimCTACheckout")
+                val remoteConfigBoolean = remoteConfig.getRemoteConfigBoolean(homeShopsSliderKey)
+                isAbTestShowHomeShopsSliderEnabled.value = remoteConfigBoolean
             }
         }
     }
 
-//    var isOptimCTACheckoutEnabled = false
-//        private set
+    val isAbTestShowHomeShopsSliderEnabled = MutableStateFlow(false)
 }

@@ -397,7 +397,7 @@
       "isEnabled": true
     },
     {
-      "id": "tech_product_tile_redesign",
+      "id": "product_tile_redesign",
       "name": "nouvelle tuile produit",
       "description": "",
       "isEnabled": false
@@ -413,6 +413,12 @@
       "name": "evaluer vendeur",
       "description": "",
       "isEnabled": true
+    },
+    {
+      "id": "ab_test_slider_home_page",
+      "name": "Slider Home AbTest",
+      "description": "FF pour activer ou désactivé AB_Test ",
+      "isEnabled": false
     }
   ]
 }

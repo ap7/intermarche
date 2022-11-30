@@ -9,6 +9,7 @@ import android.view.MotionEvent
 import android.view.View
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
@@ -82,6 +83,10 @@ import java.util.Calendar
 import javax.inject.Inject
 import kotlinx.android.synthetic.main.home_activity.*
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
@@ -308,48 +313,58 @@ class HomeActivity :
             })
         }
 
-        bindings.homePromotionSlider.setContent {
-            val homePromotionSliderState = viewModel.homePromotionSliderState.collectAsState()
-            MonInterTheme {
-                HomePromotionSliderComposable(
-                    shopsState = homePromotionSliderState.value,
-                    onHomeShopRedirection = {
-                        redirectToShop(it)
-                    },
-                    onHomeShopSelected = { shopSelected ->
-                        viewModel.onHomeShopSelected(shopSelected)
-                    },
-                    retryFetch = {
-                        viewModel.retryFetchHomeShopProductList()
-                    },
-                    listenerCellProduct = { action: CellProductActions, cell: CellProductModel ->
-                        when (action) {
-                            CellProductActions.PRODUCT -> {
-                                showDetailsProduct(cell.product)
-                                tagManager.tagInteractionOnHomeSliderProduct(cell.product.idProduit)
-                            }
-                            CellProductActions.SHOPPING_LIST -> {
-                                addToShoppingCartList(cell.product)
-                            }
-                            CellProductActions.ADD_CART -> {
-                                addToShoppingCart(cell.product, false, null)
-                                TagManager.ADD_TO_CART_FROM.HOME_SLIDER_ADD_TO_CART
-                            }
-                            CellProductActions.ADD_CART_QUANTITY -> {
-                                addToShoppingCart(cell.product, true, null)
-                            }
-                            CellProductActions.ALTERNATIVES -> {
-                                // Nothing to do
-                            }
-                            CellProductActions.DELETE -> {
-                                // Nothing to do
-                            }
-                            CellProductActions.COMMENT -> {
-                                // Nothing to do
+        viewModel.homePromotionSliderState.map { it.isVisible }.distinctUntilChanged().onEach {
+            bindings.homePromotionSlider.isVisible = it
+        }.launchIn(lifecycleScope)
+
+        bindings.homePromotionSlider.apply {
+            setContent {
+                val homePromotionSliderState =
+                    viewModel.homePromotionSliderState.collectAsState()
+                MonInterTheme {
+                    HomePromotionSliderComposable(
+                        shopsState = homePromotionSliderState.value,
+                        onHomeShopRedirection = {
+                            redirectToShop(it)
+                        },
+                        onHomeShopSelected = { shopSelected ->
+                            viewModel.onHomeShopSelected(shopSelected)
+                        },
+                        retryFetch = {
+                            viewModel.retryFetchHomeShopProductList()
+                        },
+                        listenerCellProduct = { action: CellProductActions,
+                            cell: CellProductModel ->
+                            when (action) {
+                                CellProductActions.PRODUCT -> {
+                                    showDetailsProduct(cell.product)
+                                    tagManager.tagInteractionOnHomeSliderProduct(
+                                        cell.product.idProduit
+                                    )
+                                }
+                                CellProductActions.SHOPPING_LIST -> {
+                                    addToShoppingCartList(cell.product)
+                                }
+                                CellProductActions.ADD_CART -> {
+                                    addToShoppingCart(cell.product, false, null)
+                                    TagManager.ADD_TO_CART_FROM.HOME_SLIDER_ADD_TO_CART
+                                }
+                                CellProductActions.ADD_CART_QUANTITY -> {
+                                    addToShoppingCart(cell.product, true, null)
+                                }
+                                CellProductActions.ALTERNATIVES -> {
+                                    // Nothing to do
+                                }
+                                CellProductActions.DELETE -> {
+                                    // Nothing to do
+                                }
+                                CellProductActions.COMMENT -> {
+                                    // Nothing to do
+                                }
                             }
                         }
-                    }
-                )
+                    )
+                }
             }
         }
     }

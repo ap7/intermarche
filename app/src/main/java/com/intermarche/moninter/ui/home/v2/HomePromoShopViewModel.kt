@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.home.v2
 import android.content.Context
 import androidx.annotation.StringRes
 import androidx.databinding.ObservableArrayList
+import androidx.databinding.ObservableBoolean
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.BR
@@ -22,6 +23,7 @@ abstract class BaseHomeSliderViewModel(
 ) : AutobindedViewModel {
     val models: ObservableArrayList<AutobindedViewModel> =
         ObservableArrayList<AutobindedViewModel>()
+    val isVisible = ObservableBoolean(true)
 
     fun getLayoutManager(context: Context): RecyclerView.LayoutManager {
         return LinearLayoutManager(context, RecyclerView.HORIZONTAL, false)

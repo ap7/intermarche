@@ -44,6 +44,7 @@ import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.featureflipping.FEATURE_FLIPPING_KEY
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
+import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.tools.NetworkStateMonitor
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
@@ -66,6 +67,7 @@ import io.didomi.sdk.events.EventListener
 import io.github.inflationx.viewpump.ViewPump
 import java.util.Locale
 import javax.inject.Inject
+import kotlinx.coroutines.GlobalScope
 import org.json.JSONObject
 import org.threeten.bp.LocalDate
 import timber.log.Timber
@@ -388,9 +390,7 @@ class MonInterApplication : BuildTypeApplication() {
                 Usabilla.debugEnabled = BuildConfig.DEBUG
             }
 
-//             No ABTest actually, no need to initialize it
-//            ABTest.init(remoteConfigContract, GlobalScope)
-
+            ABTest.init(remoteConfigContract, GlobalScope)
             isAppInitialized = true
         }
 

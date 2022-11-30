@@ -82,6 +82,7 @@ import com.intermarche.moninter.ext.rx.replayWhen
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.event.LiveEvent
+import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel
 import com.intermarche.moninter.ui.account.management.discount.formatVisitsInfos
@@ -136,7 +137,9 @@ import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.asFlow
@@ -258,6 +261,12 @@ class HomeViewModel(
             }.distinctUntilChanged().filterNotNull().collectLatest {
                 fetchHomeShopProductList(it)
             }
+        }
+        if (FeatureFlippingConfig.isAbTestSliderHomePageEnabled()) {
+            ABTest.isAbTestShowHomeShopsSliderEnabled.onEach { showPromoShops ->
+                homePromoShopsViewModel.isVisible.set(showPromoShops)
+                _homePromotionSliderState.update { it.copy(isVisible = !showPromoShops) }
+            }.launchIn(viewModelScope)
         }
 
         disposables += Observable.combineLatest(
@@ -856,37 +865,38 @@ class HomeViewModel(
         homeShopsDisposables.clear()
         homeShopsDisposables += getHomeGalleriesInteractor.execute(force)
             .map {
-                _homePromotionSliderState.update {
-                    homePromotionSliderEmptyState()
+                _homePromotionSliderState.update { homePromotionSliderState ->
+                    homePromotionSliderEmptyState(homePromotionSliderState.isVisible)
                 }
                 it
             }
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
-            .subscribe({
-                homeGalleries.setGalleries(it.homeGallery?.shops)
-                homePromoShopsViewModel.setHomeShops(it.promoGallery?.shops)
-                it.promoGallery?.shops?.let { homeShops ->
+            .subscribe({ homeGalleries ->
+                this.homeGalleries.setGalleries(homeGalleries.homeGallery?.shops)
+                homePromoShopsViewModel.setHomeShops(homeGalleries.promoGallery?.shops)
+                homeGalleries.promoGallery?.shops?.let { homeShops ->
                     if (homeShops.isNotEmpty()) {
-                        _homePromotionSliderState.value =
-                            HomePromotionSliderState(
-                                homeShops,
-                                homeShops.firstOrNull()?.shopId,
-                                emptyList(),
+                        _homePromotionSliderState.update {
+                            it.copy(
+                                homeShops = homeShops,
+                                selectedHomeShopId = homeShops.firstOrNull()?.shopId,
+                                productList = emptyList(),
                                 loading = true,
                                 error = null
                             )
+                        }
                     } else {
-                        _homePromotionSliderState.value = homePromotionSliderEmptyState()
+                        _homePromotionSliderState.update { homePromotionSliderEmptyState(it.isVisible) }
                     }
                 } ?: kotlin.run {
-                    _homePromotionSliderState.value = homePromotionSliderEmptyState()
+                    _homePromotionSliderState.update { homePromotionSliderEmptyState(it.isVisible) }
                 }
-            }, {
-                Timber.e(it.toString())
+            }, { throwable ->
+                Timber.e(throwable.toString())
                 homeGalleries.setGalleries(null)
                 homePromoShopsViewModel.setHomeShops(null)
-                _homePromotionSliderState.value = homePromotionSliderEmptyState()
+                _homePromotionSliderState.update { homePromotionSliderEmptyState(it.isVisible) }
             })
     }
 

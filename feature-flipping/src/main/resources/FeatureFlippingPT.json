@@ -7,6 +7,12 @@
       "isEnabled": false
     },
     {
+      "id": "anonymous_cart",
+      "name": "Fusion panier V2",
+      "description": "",
+      "isEnabled": false
+    },
+    {
       "id": "app_rating_popup",
       "name": "notation de l'app",
       "description": "",
@@ -166,7 +172,7 @@
       "id": "luckycart_carts",
       "name": "luckycart tension panier",
       "description": "",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "mkp_cancel",
@@ -381,12 +387,6 @@
     {
       "id": "tech_new_timeslots",
       "name": "Nouveaux créneaux",
-      "description": "",
-      "isEnabled": false
-    },
-    {
-      "id": "tech_anonymous_cart",
-      "name": "Panier anonyme",
       "description": "",
       "isEnabled": false
     },

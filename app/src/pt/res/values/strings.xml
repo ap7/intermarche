@@ -3028,31 +3028,44 @@
     <string name="store_locator_list_item_access_mode_shipping">T_Livraison</string>
     <string name="store_locator_list_item_secondary_button_text">T_Plus d\'informations</string>
     <string name="store_locator_list_item_primary_button_text">T_Choisir ce magasin</string>
-    <string name="store_locator_list_item_primary_button_text_private_store">T_Saisir le code d\'accès</string>
-    <string name="store_locator_list_item_gas_station">T_Station service</string>
-    <string name="store_locator_list_item_gas_station_type">24/7</string>
-    <string name="store_locator_flow_title_when_store_present">T_Changer de magasin</string>
-    <string name="store_locator_flow_title">T_Choisir un magasin</string>
+  <string name="store_locator_list_item_primary_button_text_private_store">T_Saisir le code d\'accès</string>
+  <string name="store_locator_list_item_gas_station">T_Station service</string>
+  <string name="store_locator_list_item_gas_station_type">24/7</string>
+  <string name="store_locator_flow_title_when_store_present">T_Changer de magasin</string>
+  <string name="store_locator_flow_title">T_Choisir un magasin</string>
 
-    !--mdd-->
-    <string name="see_all_mdd_products">T_Voir les produits </string>
-    <!--home_slider_promo-->
+  !--mdd-->
+  <string name="see_all_mdd_products">T_Voir les produits </string>
+  <!--home_slider_promo-->
 
-    <string name="home_promo_shops_slider_title">T_Promotions</string>
-    <string name="home_promo_shops_card_see_more_products">T_Voir plus de produits</string>
+  <string name="home_promo_shops_slider_title">T_Promotions</string>
+  <string name="home_promo_shops_card_see_more_products">T_Voir plus de produits</string>
 
-    <!--new cell product-->
-    <string name="old_price_prefix">T_au lieu de %s</string>
+  <!--new cell product-->
+  <string name="old_price_prefix">T_au lieu de %s</string>
   <string name="benefit_bundle_discount_text_right">T_SUR LE %sÈME</string>
 
 
-    <!-- seller rating form-->
-    <string name="global_rate">T_Donnez une note globale *:</string>
-    <string name="mkp_seller_rating_form_title">T_Evaluer le vendeur</string>
-    <string name="mkp_seller_rating_primary_field">T_* Champs obligatoires.</string>
+  <!-- seller rating form-->
+  <string name="global_rate">T_Donnez une note globale *:</string>
+  <string name="mkp_seller_rating_form_title">T_Evaluer le vendeur</string>
+  <string name="mkp_seller_rating_primary_field">T_* Champs obligatoires.</string>
 
   <!--MKP Seller Offer-->
   <string name="mkp_seller_offer_know_more">T_En savoir plus</string>
   <string name="mkp_seller_offer_see_all_review">T_%2$s/5 %1$s avis</string>
+
+  <string name="see_all_review_mkp_seller">T_Voir les %s avis</string>
+  <string name="mkp_seller_country_shipping">T_Pays d\'expédition :</string>
+  <string name="mkp_seller_shipping_title">T_Modes de livraison</string>
+  <string name="mkp_seller_description">T_Description du vendeur</string>
+  <string name="mkp_seller_return_policy">T_Politique de retour</string>
+  <string name="mkp_seller_evaluation">T_Evaluations clients</string>
+  <string name="see_all_products_fab_cta">T_Voir tous les produits</string>
+  <string name="mkp_seller_reviews_title">T_Commentaires</string>
+  <string name="see_more_reviews_button_text">T_Plus de commentaires</string>
+  <string name="mkp_seller_date_posted">T_posté le %s</string>
+  <string name="mkp_seller_infos_offer_count">T_%s produits vendus</string>
+  <string name="mkp_seller_infos_see_all_products">T_Voir la boutique</string>
 </resources>
 

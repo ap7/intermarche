@@ -64,7 +64,6 @@ import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.mkp.selleroffer.MkpSellerOfferActivity.Companion.SELLER_OFFER_SCREEN_NAME
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate.ECOM
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate.INTERACTION
@@ -904,8 +903,7 @@ class TagManager(
             }
             withContentSquare {
                 contentSquareTagManager.sendScreenView(
-                    screenName = contentSquareScreenName
-                        ?: tag.name,
+                    screenName = contentSquareScreenName ?: tag.name,
                     technicalName = appellant
                 )
             }
@@ -1070,8 +1068,7 @@ class TagManager(
     private fun defineValue(value: String): String {
         return if (value.startsWith(PREFIX_GA) && value.endsWith(PREFIX_GA)) {
             val keyLocal = value.replace("%", "")
-            tagContext.getScreenVariable(keyLocal)?.toString()?.toSlugify()
-                ?: UNDEFINED
+            tagContext.getScreenVariable(keyLocal)?.toString()?.toSlugify() ?: UNDEFINED
         } else {
             value
         }
@@ -1104,10 +1101,8 @@ class TagManager(
                         newParams.add(
                             FieldJson(
                                 it.key,
-                                value =
-                                if (it.value.toString().startsWith(PREFIX_GA)) {
-                                    tagContext.screensVariables[EVENT_SCREEN_KEY]
-                                        ?: UNDEFINED
+                                value = if (it.value.toString().startsWith(PREFIX_GA)) {
+                                    tagContext.screensVariables[EVENT_SCREEN_KEY] ?: UNDEFINED
                                 } else {
                                     it.value
                                 },
@@ -1396,11 +1391,8 @@ class TagManager(
     }
 
     fun sendCheckoutNext(screenTechnicalName: String? = null) {
-        val technicalName = screenTechnicalName
         val doSend = {
-            val pageName = screenList.firstOrNull {
-                it.technicalName == technicalName
-            }?.name
+            val pageName = resolveScreenName(screenTechnicalName)
 
             tagEvent(
                 INTERACTION_CHECKOUT_NEXT,
@@ -1415,6 +1407,14 @@ class TagManager(
             doSend()
         }
     }
+
+    fun resolveScreenName(screenTechnicalName: String?): String? =
+        screenTechnicalName?.let { technicalName ->
+            screenList.firstOrNull { tag ->
+                tag.technicalName.trim().equals(technicalName.trim(), true) ||
+                    tag.name.trim() == technicalName.trim()
+            }?.name?.trim()
+        }
 
     fun sendOrderPurchaseTag(orderPurchaseTag: OrderPurchaseTag, isMkpOrder: Boolean = false) {
         val orderBundle = orderPurchaseTag.toBundlePurchase()
@@ -1461,8 +1461,7 @@ class TagManager(
     }
 
     fun sendOrderRecapECom(orderTag: OrderTag) {
-        val orderBundle =
-            orderTag.toBundle(tagContext.screensVariables[PAGE_NAME_KEY].toString())
+        val orderBundle = orderTag.toBundle(tagContext.screensVariables[PAGE_NAME_KEY].toString())
         eComTagList.firstOrNull {
             it.technicalName == "ecom_checkout_complete"
         }?.let { eventTag ->
@@ -1712,11 +1711,14 @@ class TagManager(
         tagEvent(INTERACTION_PROSPECTUS_CARD)
     }
 
-    fun tagInteractionSellerOfferClick(sellerName: String) {
+    fun tagInteractionSellerOfferClick(sellerName: String, screenTechnicalName: String? = null) {
+        val eventSourcePage = screenTechnicalName?.let {
+            resolveScreenName(it)
+        } ?: tagContext.screensVariables[PAGE_NAME_KEY].toString()
         tagEvent(
             INTERACTION_SELLER_OFFER,
             eventLabel = sellerName,
-            eventPageName = SELLER_OFFER_SCREEN_NAME
+            eventPageName = eventSourcePage
         )
     }
 
@@ -1993,8 +1995,7 @@ class TagManager(
         const val SCREEN_RECAP_SMART_CONSO_END_QUESTIONNAIRE_EVENT_LABEL = "modifier"
         const val SCREEN_QUESTIONNAIRE_50 = "mon_score_innit_mi_parcours"
         const val SCREEN_QUESTIONNAIRE_100 = "mon_score_innit_fin_parcours"
-        const val SCREEN_RECAP_SMART_CONSO_QUESTIONNAIRE_FINISHED_EVENT =
-            "questionnaire_completed"
+        const val SCREEN_RECAP_SMART_CONSO_QUESTIONNAIRE_FINISHED_EVENT = "questionnaire_completed"
         const val INTERACT_ALTERNATIVE_PRODUCTS_SECTION_EVENT = "interact_alternative_section"
         const val INTERACTION_CHECKOUT_NEXT = "interaction_checkout_next"
         const val INTERACTION_CHOOSE_PARTNER_CLICK = "interaction_choose_partner_click"
@@ -2036,8 +2037,7 @@ class TagManager(
         private const val INTERACTION_ACCOUNT_COMPLETION_POPUP_LAUNCHER =
             "interaction_account_completion_popup_launcher"
 
-        const val INTERACTION_PROSPECTUS_CARD =
-            "interaction_prospectus_card_go_to_all_prospectus"
+        const val INTERACTION_PROSPECTUS_CARD = "interaction_prospectus_card_go_to_all_prospectus"
         const val INTERACTION_FILTER = "interaction_filters"
         const val INTERACTION_SORT_BY = "interaction_sort_by"
         const val INTERACTION_NAVIGATION_TAB_BAR = "interaction_navigation_tab_bar"
@@ -2112,8 +2112,7 @@ class TagManager(
             "screen_mkp_confirm_order_reception_success_popup"
         private const val INTERACTION_SEND_MKP_SELLER_RATING_FORM =
             "interaction_send_mkp_seller_rating_form"
-        private const val INTERACTION_OPEN_SELLER_RATING_FORM =
-            "interaction_rate_mkp_seller"
+        private const val INTERACTION_OPEN_SELLER_RATING_FORM = "interaction_rate_mkp_seller"
     }
 
     private enum class StoreLocDisplayModes(val value: String) {

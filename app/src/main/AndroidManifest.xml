@@ -754,13 +754,16 @@
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.mkp.sellerinfo.MkpSellerInfoActivity"
+            android:launchMode="singleTop"
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.mkp.sellerinfo.MkpSellerEvaluationsListActivity"
             android:screenOrientation="sensorPortrait"
+            android:launchMode="singleTop"
             android:label="@string/mkp_seller_reviews_title" />
         <activity
             android:name=".ui.mkp.selleroffer.MkpSellerOfferActivity"
+            android:launchMode="singleTop"
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.prospectus.prosprectusList.ProspectusListActivity"

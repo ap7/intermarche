@@ -76,6 +76,12 @@ open class ProductDetailsFragment : BaseFragment() {
 
     private var screenshotUsabilla: Bitmap? = null
 
+    override fun setupScreenName(): String {
+        return (activity as? BaseActivity)?.let {
+            tagManager.resolveScreenName(it.screenName)
+        } ?: super.setupScreenName()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
@@ -370,7 +376,10 @@ open class ProductDetailsFragment : BaseFragment() {
                 viewModel.onSellerOfferClick.collect { seller ->
                     activity?.let {
                         goTo(MkpSellerOfferActivity.createIntent(it, seller))
-                        tagManager.tagInteractionSellerOfferClick(sellerName = seller.name.toString())
+                        tagManager.tagInteractionSellerOfferClick(
+                            sellerName = seller.name.toString(),
+                            screenTechnicalName = screenName
+                        )
                     }
                 }
             }
@@ -387,32 +396,35 @@ open class ProductDetailsFragment : BaseFragment() {
                             seller = seller
                         )
                     )
-                    tagManager.tagInteractionSellerOfferClick(sellerName = seller.name.toString())
+                    tagManager.tagEvent(
+                        getString(R.string.interaction_seller_mkp),
+                        seller.name.toString(),
+                        eventPageName = screenName
+                    )
                 }
             }
         }
         viewModel.onTaxClick.observe(
-            viewLifecycleOwner,
-            { taxType ->
-                if (taxType != null) {
-                    activity?.let {
-                        it.showAlertDialog {
-                            setTitle(taxType.title)
-                            setMessage(taxType.message)
-                            val actionText = taxType.actionText
-                            if (actionText != null) {
-                                setPositiveButton(actionText) { _, _ ->
-                                    taxType.action?.invoke(it)
-                                }
+            viewLifecycleOwner
+        ) { taxType ->
+            if (taxType != null) {
+                activity?.let {
+                    it.showAlertDialog {
+                        setTitle(taxType.title)
+                        setMessage(taxType.message)
+                        val actionText = taxType.actionText
+                        if (actionText != null) {
+                            setPositiveButton(actionText) { _, _ ->
+                                taxType.action?.invoke(it)
                             }
-                            setNegativeButton(R.string.close_dialog) { dialog, _ ->
-                                dialog.dismiss()
-                            }
+                        }
+                        setNegativeButton(R.string.close_dialog) { dialog, _ ->
+                            dialog.dismiss()
                         }
                     }
                 }
             }
-        )
+        }
 
         viewModel.onShowStatePopup.observe(
             viewLifecycleOwner,

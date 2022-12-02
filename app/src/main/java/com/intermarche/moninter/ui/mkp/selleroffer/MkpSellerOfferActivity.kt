@@ -13,24 +13,25 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.mkp.sellerinfo.MkpSellerInfoActivity
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class MkpSellerOfferActivity : BaseShoppingCartToolbarActivity(R.layout.seller_offer_activity) {
     companion object {
-        const val SELLER_OFFER_SCREEN_NAME = "MkpSellerOfferActivity"
-
         private const val SELLER_EXTRA_KEY = "seller_key_extra"
 
         fun createIntent(source: Context, seller: Seller): Intent {
             return source.intentFor<MkpSellerOfferActivity>().apply {
+                addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
                 putExtra(SELLER_EXTRA_KEY, seller)
             }
         }
     }
 
-    @Inject lateinit var viewModelFactoryProvider: MkpSellerOfferViewModelFactoryProvider
+    @Inject
+    lateinit var viewModelFactoryProvider: MkpSellerOfferViewModelFactoryProvider
     private val viewModel by viewModels<MkpSellerOfferViewModel> {
         val sellerId = intent.getParcelableExtra<Seller>(SELLER_EXTRA_KEY)?.id.orEmpty()
         viewModelFactoryProvider.create(sellerId)
@@ -49,14 +50,10 @@ class MkpSellerOfferActivity : BaseShoppingCartToolbarActivity(R.layout.seller_o
                     MkpSellerOfferScreen(
                         sellerScreenState = sellerScreenState.value,
                         onSellerOfferReviewClick = {
-                            startActivity(
-                                MkpSellerInfoActivity.createIntent(
-                                    this,
-                                    seller
-                                )
-                            )
-                        }
-                    ) { viewModel.retrySellerInfo() }
+                            goTo(MkpSellerInfoActivity.createIntent(this, seller))
+                        },
+                        retrySellerInfo = { viewModel.retrySellerInfo() }
+                    )
                 }
             }
         } ?: finish()

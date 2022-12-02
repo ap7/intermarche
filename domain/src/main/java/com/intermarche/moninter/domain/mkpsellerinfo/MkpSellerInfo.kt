@@ -11,7 +11,8 @@ data class MkpSellerInfo(
     val shippingCountry: String?,
     val description: String?,
     val returnPolicy: String?,
-    val shippingMkpSellerInfoList: List<ShippingMkpSellerInfo> = emptyList()
+    val shippingMkpSellerInfoList: List<ShippingMkpSellerInfo> = emptyList(),
+    val offersCount: Int?
 )
 
 @Keep

@@ -31,9 +31,8 @@ fun ItmRatingPost(
     comment: String?,
     modifier: Modifier = Modifier
 ) {
-    Column(modifier = Modifier) {
+    Column(modifier = modifier) {
         Row(
-            modifier = modifier,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {

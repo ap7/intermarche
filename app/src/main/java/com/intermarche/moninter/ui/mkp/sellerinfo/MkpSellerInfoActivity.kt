@@ -4,11 +4,14 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Seller
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.mkp.selleroffer.MkpSellerOfferActivity
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
@@ -18,15 +21,17 @@ class MkpSellerInfoActivity : BaseActivity(R.layout.generic_activity_nocart_comp
         private const val SELLER_EXTRA_KEY = "seller_key_extra"
         fun createIntent(source: Context, seller: Seller): Intent {
             return source.intentFor<MkpSellerInfoActivity>().apply {
+                addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
                 putExtra(SELLER_EXTRA_KEY, seller)
             }
         }
     }
 
     @Inject
-    lateinit var viewModelFactory: MkpSellerInfoViewModelFactory
+    lateinit var viewModelFactoryProvider: MkpSellerInfoViewModelFactoryProvider
+    lateinit var sellerId: String
     val viewModel by viewModels<MkpSellerInfoViewModel> {
-        viewModelFactory
+        viewModelFactoryProvider.create(sellerId = sellerId)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -37,14 +42,15 @@ class MkpSellerInfoActivity : BaseActivity(R.layout.generic_activity_nocart_comp
             val name = seller.name
             val id = seller.id
             if (name != null && id != null) {
+                sellerId = id
                 supportActionBar?.title = name
-                viewModel.getMkpSellerInfo(id)
                 findViewById<ComposeView>(R.id.generic_compose_view).setContent {
                     MonInterTheme {
+                        val mkpSellerInfoState = viewModel.state.collectAsState()
                         MkpSellerInfoScreen(
-                            viewModel = viewModel,
+                            sellerInfoContentState = mkpSellerInfoState.value,
                             onRetry = {
-                                viewModel.getMkpSellerInfo(id)
+                                viewModel.refreshScreen()
                             },
                             seeAllReviews = {
                                 startActivity(
@@ -54,6 +60,10 @@ class MkpSellerInfoActivity : BaseActivity(R.layout.generic_activity_nocart_comp
                                         it?.toFloat() ?: seller.ratings?.rate
                                     )
                                 )
+                            },
+                            seeSellerShop = {
+                                goTo(MkpSellerOfferActivity.createIntent(this, seller))
+                                tagManager.tagInteractionSellerOfferClick(sellerName = name)
                             }
                         )
                     }

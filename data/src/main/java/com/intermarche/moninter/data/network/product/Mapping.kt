@@ -194,7 +194,7 @@ fun SimilarOfferJson.toDomaine(): SimilarOffer {
 
 fun ProductMarketPlaceJson.toDomaine(): ProductMarketPlace {
     return ProductMarketPlace(
-        delivery = delivery,
+        delivery = delivery?.copy(modes = delivery.modes?.filter { it.isValid() }),
         state = state,
         seller = seller,
         offerId = offerId,
@@ -298,7 +298,9 @@ private fun AdditiveDetailJson.toAdditiveDetail() = AdditiveDetail(
 )
 
 private fun AdditiveDetailNameJson.toAdditiveDetailName() = AdditiveDetailName(
-    key, display, code,
+    key,
+    display,
+    code,
     description
         ?: ""
 )
@@ -307,7 +309,9 @@ private fun AdditiveDetailTypeJson.toAdditiveDetailType() = AdditiveDetailType(
     key,
     displayGroup
         ?: "",
-    display, description, image ?: ""
+    display,
+    description,
+    image ?: ""
 )
 
 private fun AdditiveDetailLevelJson.toAdditiveDetailLevel() = AdditiveDetailLevel(key, display)
@@ -315,7 +319,8 @@ private fun AdditiveDetailSourceJson.toAdditiveDetailSource() = AdditiveDetailSo
     title,
     author
         ?: "",
-    publisher, year
+    publisher,
+    year
 )
 
 internal fun String.toBenefitType() = when (this) {

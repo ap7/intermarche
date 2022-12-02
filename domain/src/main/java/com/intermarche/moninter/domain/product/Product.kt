@@ -140,6 +140,7 @@ data class Mode(
     }
 
     val isStandard: Boolean get() = code == STANDART_DELIVERY_CODE
+    fun isValid(): Boolean = label != null && code != null
 }
 
 @Parcelize
@@ -234,6 +235,7 @@ fun Product.getIdProduct(offerId: String? = null): String =
 
 @Keep
 const val ITM_SELLER_ID = "ITM"
+
 @Keep
 const val ITM_SELLER_NAME = "Intermarché"
 

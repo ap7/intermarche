@@ -25,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
@@ -64,6 +65,7 @@ fun ItmOutlinedTextField(
     maxChars: Int? = null,
     trailingIcon: @Composable (() -> Unit)? = null,
     onClick: (() -> Unit)? = null,
+    keyboardType: KeyboardType = KeyboardType.Text,
     imeAction: ImeAction = ImeAction.Done,
     singleLine: Boolean = false,
     maxLines: Int = Int.MAX_VALUE
@@ -150,7 +152,10 @@ fun ItmOutlinedTextField(
             textStyle = ItmTextStyles.contentLR,
             trailingIcon = trailingIcon,
             interactionSource = interactionSource,
-            keyboardOptions = KeyboardOptions.Default.copy(imeAction = imeAction),
+            keyboardOptions = KeyboardOptions.Default.copy(
+                imeAction = imeAction,
+                keyboardType = keyboardType
+            ),
             keyboardActions = KeyboardActions(onDone = { keyboardController?.hide() }),
             singleLine = singleLine,
             maxLines = maxLines,

@@ -14,6 +14,25 @@ data class SmartConsoPreferencesQuestionnaireJson(
 )
 
 @Keep
+data class ConsoMieuxPrefsFormJson(
+    @SerializedName("questionnaireId") val questionnaireId: Int,
+    @SerializedName("questionnaireLabel") val label: String,
+    @SerializedName("description") val description: String,
+    @SerializedName("referential") val referentialQuestionnaire:
+        SmartConsoPreferencesReferentialQuestionnaire,
+    @SerializedName("steps") var steps: List<ConsoMieuxPrefsFormStepJson>
+)
+
+@Keep
+data class ConsoMieuxPrefsFormStepJson(
+    @SerializedName("step") val step: String,
+    @SerializedName("category") val category: String,
+    @SerializedName("tooltip") val tooltip: String?,
+    @SerializedName("title") val title: String,
+    @SerializedName("questions") var questions: List<SmartConsoPreferencesQuestionJson>
+)
+
+@Keep
 data class SmartConsoPreferencesQuestionJson(
     @SerializedName("questionId") val questionId: Int,
     @SerializedName("questionLabel") val label: String,
@@ -44,7 +63,9 @@ data class SmartConsoPreferencesAnswersJson(
     @SerializedName("suggestionId") val answerId: Int,
     @SerializedName("suggestion") val label: String,
     @SerializedName("exclusive") val exclusive: Boolean?,
-    @SerializedName("picto") val picto: String? = ""
+    @SerializedName("picto") val picto: String? = "",
+    @SerializedName("explanationTitle") val explanationTitle: String? = null,
+    @SerializedName("explanationMessage") val explanationMessage: String? = null
 )
 
 @Keep

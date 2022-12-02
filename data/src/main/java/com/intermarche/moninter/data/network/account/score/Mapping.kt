@@ -1,5 +1,7 @@
 package com.intermarche.moninter.data.network.account.score
 
+import com.intermarche.moninter.domain.score.ConsoMieuxForm
+import com.intermarche.moninter.domain.score.ConsoMieuxFormStep
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesAnswerResponseType
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesAnsweredValue
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestion
@@ -19,6 +21,30 @@ fun SmartConsoPreferencesQuestionnaireJson.toQuestionnaire(): SmartConsoPreferen
         themes = referentialQuestionnaire.themes.map { it.toQuestionnaireTheme() },
         responseType = referentialQuestionnaire.responseTypes.map { it.toQuestionnaireResponseType() },
         smartConsoPreferencesQuestions = questions.filter { question ->
+            SmartConsoPreferencesQuestionStyleType.values()
+                .any { it.name == question.style.uppercase(countryLocale) }
+        }.map { it.toQuestion() }
+    )
+}
+
+fun ConsoMieuxPrefsFormJson.toForm(): ConsoMieuxForm {
+    return ConsoMieuxForm(
+        questionnaireId = questionnaireId,
+        label = label,
+        description = description,
+        themes = referentialQuestionnaire.themes.map { it.toQuestionnaireTheme() },
+        responseType = referentialQuestionnaire.responseTypes.map { it.toQuestionnaireResponseType() },
+        steps = steps.map { step -> step.toSmartConsoPreferencesStep() }
+    )
+}
+
+fun ConsoMieuxPrefsFormStepJson.toSmartConsoPreferencesStep(): ConsoMieuxFormStep {
+    return ConsoMieuxFormStep(
+        step,
+        category,
+        tooltip,
+        title,
+        questions = questions.filter { question ->
             SmartConsoPreferencesQuestionStyleType.values()
                 .any { it.name == question.style.uppercase(countryLocale) }
         }.map { it.toQuestion() }
@@ -50,7 +76,9 @@ fun SmartConsoPreferencesAnswersJson.toQuestionAnswers(): SmartConsoPreferencesQ
         answerId = answerId,
         label = label,
         exclusive = exclusive ?: false,
-        picto = picto
+        picto = picto,
+        explanationTitle = explanationTitle,
+        explanationMessage = explanationMessage,
     )
 }
 

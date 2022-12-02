@@ -64,13 +64,14 @@ fun ItmOutlineCard(
     modifier: Modifier,
     containerColor: Color? = null,
     onClick: (() -> Unit)? = null,
+    outlineColor: Color? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val cardColors =
         containerColor?.let {
             CardDefaults.cardColors(containerColor = containerColor)
         } ?: CardDefaults.cardColors()
-    val border = BorderStroke(1.dp, color = MaterialTheme.colorScheme.outline)
+    val border = BorderStroke(1.dp, color = outlineColor ?: MaterialTheme.colorScheme.outline)
     if (onClick == null) {
         OutlinedCard(
             modifier = modifier,

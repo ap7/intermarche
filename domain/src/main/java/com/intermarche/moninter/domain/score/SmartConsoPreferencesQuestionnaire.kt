@@ -86,6 +86,34 @@ enum class SmartConsoPreferencesAnswerResponseType : Parcelable {
 
 @Parcelize
 @Keep
+data class ConsoMieuxForm(
+    val questionnaireId: Int,
+    val label: String,
+    val description: String,
+    val themes: List<SmartConsoPreferencesThemes>,
+    val responseType: List<SmartConsoPreferencesResponseType>,
+    val steps: List<ConsoMieuxFormStep>
+) : Parcelable
+
+@Parcelize
+@Keep
+data class ConsoMieuxFormStep(
+    val step: String,
+    val category: String,
+    val tooltip: String?,
+    val title: String,
+    val questions: List<SmartConsoPreferencesQuestion>
+) : Parcelable
+
+fun ConsoMieuxFormStep.areQuestionsAnswered(answers: List<Pair<Int, Any>>): Boolean {
+    questions.forEach { question ->
+        if (answers.none { it.first == question.questionId }) return false
+    }
+    return true
+}
+
+@Parcelize
+@Keep
 data class SmartConsoPreferencesQuestion(
     val questionId: Int,
     val label: String,
@@ -142,7 +170,9 @@ data class SmartConsoPreferencesQuestionAnswer(
     val picto: String?,
     var exclusive: Boolean = false,
     var selected: Boolean = false,
-    var temporarySelected: Boolean? = null
+    var temporarySelected: Boolean? = null,
+    val explanationTitle: String? = null,
+    val explanationMessage: String? = null
 ) : Parcelable
 
 fun SmartConsoPreferencesQuestionAnswer.getChosenValue(): Boolean {

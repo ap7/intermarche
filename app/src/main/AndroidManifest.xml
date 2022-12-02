@@ -577,6 +577,12 @@
             android:parentActivityName=".ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity"
             android:theme="@style/AppTheme.SmartConso"
             android:screenOrientation="sensorPortrait" />
+      <activity
+            android:name=".ui.account.management.smartconso.form.ConsoMieuxPrefsActivity"
+            android:label="@string/score_custom_button"
+            android:parentActivityName=".ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity"
+            android:theme="@style/AppTheme.SmartConso"
+            android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity"
             android:label="@string/score_filter_title"

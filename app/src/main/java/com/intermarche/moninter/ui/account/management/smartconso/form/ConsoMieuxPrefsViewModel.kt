@@ -1,0 +1,245 @@
+package com.intermarche.moninter.ui.account.management.smartconso.form
+
+import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.di.BackgroundDispatcher
+import com.intermarche.moninter.domain.score.ConsoMieuxForm
+import com.intermarche.moninter.domain.score.SmartConsoPreferencesAnsweredValue
+import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestion
+import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionAnswer
+import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionStyleType
+import com.intermarche.moninter.domain.score.areQuestionsAnswered
+import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
+import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesUseCase
+import com.intermarche.moninter.ui.account.management.smartconso.optin.BaseBetaSmartConsoViewModel
+import io.reactivex.disposables.CompositeDisposable
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.rx2.await
+import timber.log.Timber
+
+class ConsoMieuxPrefsViewModelFactory(
+    val smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase
+) : ViewModelProvider.Factory {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        return ConsoMieuxPrefsViewModel(smartConsoPreferencesUseCase) as T
+    }
+}
+
+class ConsoMieuxPrefsViewModel(
+    private val smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase,
+    @BackgroundDispatcher
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+) : BaseBetaSmartConsoViewModel(), LifecycleObserver {
+
+    val compositeDisposable = CompositeDisposable()
+
+    private val _formUiState = MutableStateFlow(SmartConsoQuestionnaireUiState())
+    val formUiState: StateFlow<SmartConsoQuestionnaireUiState> = _formUiState
+
+    val navigationReceived = MutableLiveData<ConsoMieuxFormNavigation>()
+
+    fun getQuestionnaireData(smartConsoPreferences: SmartConsoPreferences?) {
+        viewModelScope.launch(backgroundDispatcher) {
+            val formResponse = smartConsoPreferencesUseCase.getForm()
+            if (formResponse.isSuccess) {
+                formResponse.getOrNull()?.let { questionnaire ->
+                    _formUiState.update {
+                        it.copy(
+                            totalSteps = questionnaire.steps.size,
+                            questionnaire = questionnaire
+                        )
+                    }
+                    setQuestionsSelection(smartConsoPreferences)
+                }
+            } else {
+                Timber.e(formResponse.exceptionOrNull())
+            }
+        }
+    }
+
+    private fun setQuestionsSelection(smartConsoPreferences: SmartConsoPreferences?) {
+        val previousAnswers = arrayListOf<Pair<Int, Any>>()
+        smartConsoPreferences?.let {
+            it.answers?.forEach { question ->
+                question.text?.let { value ->
+                    previousAnswers.add(Pair(question.questionId, value))
+                }
+                question.answersChosen?.forEach { answerId ->
+                    previousAnswers.add(Pair(question.questionId, answerId))
+                }
+            }
+            _formUiState.update { uiState ->
+                uiState.copy(
+                    answers = previousAnswers,
+                    nextAllowed = isNextStepAllowed(previousAnswers)
+                )
+            }
+        }
+    }
+
+    private fun sendAnswers() {
+        viewModelScope.launch(backgroundDispatcher) {
+            kotlin.runCatching {
+                val answersToSend = _formUiState.value.answers.groupBy {
+                    it.first
+                }.map {
+                    val value = it.value.firstOrNull { it.second is String }?.second as String?
+                    val answers = it.value.filter { it.second is Int }.map { it.second as Int }
+                    SmartConsoPreferencesAnsweredValue(it.key, value, answers)
+                }
+                smartConsoPreferencesUseCase.storeSmartConsoPreferencesResponse(answersToSend)
+                    .await()
+                smartConsoPreferencesUseCase.sendStoredSmartConsoPreferencesResponse(
+                    _formUiState.value.questionnaire?.questionnaireId ?: 0
+                ).await()
+            }.onFailure {
+                Timber.e(it)
+            }
+        }
+    }
+
+    fun goToNextQuestion() {
+        viewModelScope.launch(backgroundDispatcher) {
+            if (_formUiState.value.currentPosition + 1 < _formUiState.value.totalSteps) {
+                _formUiState.update {
+                    it.copy(
+                        currentPosition = it.currentPosition + 1,
+                        stepProgression = (it.currentPosition + 1) * (1f / (it.totalSteps - 1f)),
+                        bottomsheetData = null
+                    )
+                }
+            } else {
+                sendAnswers()
+                _formUiState.update {
+                    it.copy(
+                        showEnd = true
+                    )
+                }
+            }
+        }
+    }
+
+    private fun goToPreviousQuestion() {
+        viewModelScope.launch(backgroundDispatcher) {
+            if (_formUiState.value.showEnd) {
+                _formUiState.update {
+                    it.copy(
+                        showEnd = false
+                    )
+                }
+            } else {
+                _formUiState.update {
+                    it.copy(
+                        currentPosition = it.currentPosition - 1,
+                        stepProgression = (it.currentPosition - 1) * (1f / (it.totalSteps - 1f)),
+                    )
+                }
+            }
+        }
+    }
+
+    fun backReceived() {
+        viewModelScope.launch(backgroundDispatcher) {
+            if (_formUiState.value.currentPosition > 0) {
+                goToPreviousQuestion()
+            } else {
+                val mandatoryQuestions = _formUiState.value.questionnaire?.steps?.sumOf {
+                    it.questions.count { it.mandatory }
+                } ?: 0
+                if (_formUiState.value.answers.size >= mandatoryQuestions) {
+                    sendAnswers()
+                    navigationReceived.postValue(ConsoMieuxFormNavigation.FINISH)
+                } else {
+                    navigationReceived.postValue(ConsoMieuxFormNavigation.WARNING)
+                }
+            }
+        }
+    }
+
+    fun updateAnswer(question: SmartConsoPreferencesQuestion, suggestionId: Int) {
+        viewModelScope.launch(backgroundDispatcher) {
+            val answer = Pair(question.questionId, suggestionId)
+            val oldAnswers = _formUiState.value.answers.toMutableList()
+            val newAnswers =
+                if (question.style == SmartConsoPreferencesQuestionStyleType.RADIO) {
+                    val tempAnswers = oldAnswers.filter {
+                        it.first != question.questionId
+                    }.toMutableList()
+                    tempAnswers.add(answer)
+                    tempAnswers
+                } else {
+                    val index = oldAnswers.indexOf(answer)
+                    if (index != -1) {
+                        oldAnswers.removeAt(index)
+                    } else {
+                        oldAnswers.add(answer)
+                    }
+                    oldAnswers
+                }
+            _formUiState.update {
+                it.copy(
+                    answers = newAnswers.toList(),
+                    nextAllowed = isNextStepAllowed(newAnswers),
+                    bottomsheetData = null
+                )
+            }
+        }
+    }
+
+    fun updateDateAnswer(question: SmartConsoPreferencesQuestion, value: String) {
+        viewModelScope.launch(backgroundDispatcher) {
+            val answers = _formUiState.value.answers.toMutableList()
+            answers.removeAll { it.first == question.questionId }
+            answers.add(Pair(question.questionId, value))
+            _formUiState.update {
+                it.copy(
+                    answers = answers.toList(),
+                    nextAllowed = isNextStepAllowed(answers)
+                )
+            }
+        }
+    }
+
+    private fun isNextStepAllowed(answers: List<Pair<Int, Any>>): Boolean {
+        return if (_formUiState.value.currentPosition == 0) {
+            _formUiState.value.questionnaire?.steps?.get(0)?.areQuestionsAnswered(answers) ?: false
+        } else {
+            true
+        }
+    }
+
+    fun displayExplanation(answer: SmartConsoPreferencesQuestionAnswer) {
+        _formUiState.update {
+            it.copy(
+                bottomsheetData = Pair(
+                    answer.explanationTitle ?: "",
+                    answer.explanationMessage ?: ""
+                )
+            )
+        }
+    }
+}
+
+data class SmartConsoQuestionnaireUiState(
+    val currentPosition: Int = 0,
+    val totalSteps: Int = 0,
+    val questionnaire: ConsoMieuxForm? = null,
+    val answers: List<Pair<Int, Any>> = emptyList(),
+    val stepProgression: Float = 0.0f,
+    val nextAllowed: Boolean = false,
+    val showEnd: Boolean = false,
+    val bottomsheetData: Pair<String, String>? = null
+)
+
+enum class ConsoMieuxFormNavigation {
+    FINISH,
+    WARNING
+}

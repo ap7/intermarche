@@ -581,10 +581,12 @@ class DomainModule {
     @Singleton
     fun provideSmartConsoPreferencesUseCase(
         userProfile: UserProfile,
-        repository: SmartConsoPreferencesRepository
+        repository: SmartConsoPreferencesRepository,
+        questionnaireRepository: SmartConsoPreferencesQuestionnaireRepository
     ) = SmartConsoPreferencesUseCase(
         userProfile,
-        repository
+        repository,
+        questionnaireRepository
     )
 
     @Provides

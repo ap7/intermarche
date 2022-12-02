@@ -9,6 +9,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Observable
 import io.reactivex.Single
 import java.util.Calendar
+import kotlinx.coroutines.rx2.await
 
 class ReportsUseCase(
     val repository: BilanConsoReportsRepository,
@@ -66,6 +67,19 @@ class ReportsUseCase(
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
         } ?: Single.just(false)
+    }
+
+    suspend fun isCustomScore(): Boolean {
+        userProfile.getAuthProfile()?.accountId?.let { accountId ->
+            val form = questionnairePreferencesRepository.getForm().await()
+            val mandatoryQuestions = form.steps.sumOf { it.questions.count { it.mandatory } }
+            val answers = smartConsoPreferencesRepository.getSmartConsoPreferencesResponse(
+                accountId,
+                form.questionnaireId
+            ).await().first.answers?.size ?: 0
+            return answers >= mandatoryQuestions
+        }
+        return false
     }
 
     fun getMapByScoreAndProducts(currentReports: BilanConsoReports): Single<List<Pair<ScoreLevel, BilanConsoReportEntry>>> {

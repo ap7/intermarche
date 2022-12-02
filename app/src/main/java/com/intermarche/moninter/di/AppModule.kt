@@ -183,6 +183,7 @@ import com.intermarche.moninter.ui.account.management.discount.AccountAdvantages
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsViewModelFactory
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModelFactory
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterViewModelFactory
+import com.intermarche.moninter.ui.account.management.smartconso.form.ConsoMieuxPrefsViewModelFactory
 import com.intermarche.moninter.ui.account.management.smartconso.onboarding.SmartConsoOnBoardingViewModelFactory
 import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireViewModelFactory
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoOptinViewModelFactory
@@ -950,6 +951,15 @@ class AppModule(private val application: Application) {
             smartConsoPreferencesRepository,
             userProfile,
             questionnairePreferencesRepository,
+            smartConsoPreferencesUseCase
+        )
+    }
+
+    @Provides
+    fun provideConsoMieuxFormPrefsViewModelFactory(
+        smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase
+    ): ConsoMieuxPrefsViewModelFactory {
+        return ConsoMieuxPrefsViewModelFactory(
             smartConsoPreferencesUseCase
         )
     }

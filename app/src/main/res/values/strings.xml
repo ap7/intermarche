@@ -2447,7 +2447,13 @@ en cours</string>
     <string name="rating_sav_dialog_negative_button">Non</string>
 
     <!--score-->
-    <string name="score_title">ConsoMieux</string>
+    <string name="score_title">Mes préférences alimentaires</string>
+    <string name="score_finish_title">À vous les scores personnalisés !</string>
+    <string name="score_finish_desc_1">Vous bénéficiez désormais de scores personnalisés et de recommandations sur les produits.\n\nRetrouvez en un clin d’oeil les produits qui correspondent à vos préférences.</string>
+    <string name="score_finish_desc_2">Vous pouvez modifier vos réponses à tout moment.</string>
+    <string name="score_finish_cta">Continuer mes courses</string>
+    <string name="score_form_step_title">Etape %1$s/%2$s</string>
+    <string name="score_form_birth_date">Année de naissance</string>
     <string name="score_custom_button">Personnalisez votre score</string>
     <string name="score_filter">Filtrer</string>
     <string name="score_filter_title">Filtres</string>

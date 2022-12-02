@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.management.smartconso.onboarding
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.fragment.app.Fragment
@@ -15,8 +16,10 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TUTO_SCROLL_
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TUTO_THEMES_SMART_CONSO
 import com.intermarche.moninter.databinding.SmartConsoOnBoardingActivityBinding
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.account.management.smartconso.BaseSmartConsoActivity
+import com.intermarche.moninter.ui.account.management.smartconso.form.ConsoMieuxPrefsActivity
 import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity
 import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.goTo
@@ -89,7 +92,11 @@ class SmartConsoOnBoardingActivity :
         goTo(
             SmartConsoPreferencesQuestionnaireActivity.createIntent(
                 this,
-                smartConsoPreferences = (intent.getParcelableExtra(SmartConsoPreferencesQuestionnaireActivity.SMART_CONSO_PREFERENCES_KEY) as? SmartConsoPreferences)
+                smartConsoPreferences = (
+                    intent.getParcelableExtra(
+                        SmartConsoPreferencesQuestionnaireActivity.SMART_CONSO_PREFERENCES_KEY
+                    ) as? SmartConsoPreferences
+                    )
             )
         )
         finish()
@@ -119,8 +126,22 @@ class SmartConsoOnBoardingActivity :
 /* ***************** */
 
     companion object {
-        fun createIntent(source: Context, smartConsoPreferences: SmartConsoPreferences?) = source.intentFor<SmartConsoOnBoardingActivity>().apply {
-            putExtra(SmartConsoPreferencesQuestionnaireActivity.SMART_CONSO_PREFERENCES_KEY, smartConsoPreferences)
+        fun createIntent(source: Context, smartConsoPreferences: SmartConsoPreferences?): Intent {
+            return if (FeatureFlippingConfig.isConsomieuxFormV2Enabled()) {
+                source.intentFor<ConsoMieuxPrefsActivity>().apply {
+                    putExtra(
+                        SmartConsoPreferencesQuestionnaireActivity.SMART_CONSO_PREFERENCES_KEY,
+                        smartConsoPreferences
+                    )
+                }
+            } else {
+                source.intentFor<SmartConsoOnBoardingActivity>().apply {
+                    putExtra(
+                        SmartConsoPreferencesQuestionnaireActivity.SMART_CONSO_PREFERENCES_KEY,
+                        smartConsoPreferences
+                    )
+                }
+            }
         }
     }
 }

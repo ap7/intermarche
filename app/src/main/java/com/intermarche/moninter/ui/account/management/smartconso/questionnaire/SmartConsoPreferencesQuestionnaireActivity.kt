@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.PagerSnapHelper
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.SmartconsoPreferencesQuestionnaireActivityBinding
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.USABILLA_EVENT_BACK_QUESTIONNAIRE_SCORE_INNIT
 import com.intermarche.moninter.system.UsabillaKeysUtils
 import com.intermarche.moninter.tools.databinding.bind
@@ -18,6 +19,7 @@ import com.intermarche.moninter.ui.account.management.smartconso.BaseSmartConsoA
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity.Companion.FILTERS_ACTIVITY_RESULT_KEY
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity.Companion.FILTERS_KEY
+import com.intermarche.moninter.ui.account.management.smartconso.form.ConsoMieuxPrefsActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.OnSnapPositionChangeListener
 import com.intermarche.moninter.ui.utils.SnapOnScrollListener
@@ -34,10 +36,17 @@ class SmartConsoPreferencesQuestionnaireActivity :
     companion object {
         const val SMART_CONSO_PREFERENCES_KEY = "smart_conso_preferences_key"
         const val SMART_CONSO_MILESTONE_REQUEST_CODE = 145
-        fun createIntent(source: Context, smartConsoPreferences: SmartConsoPreferences?) =
-            source.intentFor<SmartConsoPreferencesQuestionnaireActivity>().apply {
-                putExtra(SMART_CONSO_PREFERENCES_KEY, smartConsoPreferences)
+        fun createIntent(source: Context, smartConsoPreferences: SmartConsoPreferences?): Intent {
+            return if (FeatureFlippingConfig.isConsomieuxFormV2Enabled()) {
+                source.intentFor<ConsoMieuxPrefsActivity>().apply {
+                    putExtra(SMART_CONSO_PREFERENCES_KEY, smartConsoPreferences)
+                }
+            } else {
+                source.intentFor<SmartConsoPreferencesQuestionnaireActivity>().apply {
+                    putExtra(SMART_CONSO_PREFERENCES_KEY, smartConsoPreferences)
+                }
             }
+        }
     }
 
     @Inject

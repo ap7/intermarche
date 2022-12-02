@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -20,8 +19,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.ui.LoadImage
-import com.intermarche.moninter.ui.product.productcell.CartCellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
+import com.intermarche.moninter.ui.product.productcell.CellProductSlider
 
 private const val IMAGE_ASPECT_RATIO = 375f / 221f
 
@@ -51,13 +50,9 @@ fun TensionCartBanner(
                     .padding(horizontal = 8.dp, vertical = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                it.items.forEach() {
-                    // TODO use CellProduct from shelf.
-                    CartCellProduct(
-                        item = it,
-                        listener = listener,
-                        modifier = Modifier.width(300.dp)
-                    )
+                it.items.forEach() { cellViewModel ->
+                    cellViewModel.initListener(listener)
+                    CellProductSlider(viewModel = cellViewModel)
                 }
             }
         }

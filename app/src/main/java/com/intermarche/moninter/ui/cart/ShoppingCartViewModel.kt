@@ -175,12 +175,12 @@ class ShoppingCartViewModel(
             shoppingCart.observeItemsCarts().distinctUntilChanged(),
             productCategoryRepository.observeUniverses(),
             observeStoreEcommerceStatus(),
-            shoppingCart.observeSynchronizedItems(),
+            shoppingCart.observeSynchronizedItems().distinctUntilChanged().map {
+                (it as? FilledSynchronizedItems)?.let { tensionCartViewModel.onNewCartsInfo(it) }
+                it
+            },
             observeCartAcceptsSubstitution()
         ) { sellerToItems, universes, eCommerceStatus, synchronizedItems, cartAcceptsSubstition ->
-            (synchronizedItems as? FilledSynchronizedItems)?.let {
-                tensionCartViewModel.onNewCartsInfo(it)
-            }
             mapToUiState(
                 sellerToItems,
                 universes,

@@ -38,6 +38,7 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
+import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.cart.BenefitItemView
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShouldLogoutListener
@@ -891,7 +892,7 @@ class ShoppingCartActivity :
                 CellProductActions.DELETE -> onDeleteProduct(item)
                 CellProductActions.COMMENT -> onCommentClicked(item)
                 CellProductActions.ALTERNATIVES -> replaceProduct(item)
-                CellProductActions.SHOPPING_LIST -> {}
+                CellProductActions.SHOPPING_LIST -> addToShoppingCartList(product = item.product)
             }
         }
 

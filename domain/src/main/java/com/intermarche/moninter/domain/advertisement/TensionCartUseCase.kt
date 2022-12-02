@@ -55,7 +55,12 @@ class TensionCartUseCase(
         val products = getAvailableProducts(banner.sourceProductIds)
         if (products.size < MIN_PRODUCTS_COUNT) throw NoDataAvailableException()
 
-        mapProductsToUpToDateItems(products).map { banner.copy(suggestedItems = it) }
+        mapProductsToUpToDateItems(products).map {
+            banner.copy(
+                suggestedItems = it,
+                isUserConnected = onlinePreferences.getAuthProfile() != null
+            )
+        }
     }
 
     private var cachedSuggestedItems: List<Product> = emptyList()

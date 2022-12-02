@@ -3,6 +3,8 @@ package com.intermarche.moninter.ui.cart.advertising
 import android.graphics.Color.parseColor
 import com.intermarche.moninter.domain.advertisement.TensionCartUseCase
 import com.intermarche.moninter.domain.cart.SynchronizedItems
+import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering
+import com.intermarche.moninter.ui.product.productcell.ProductCellViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -41,7 +43,14 @@ class TensionCartViewModel(
                     BannerWithProductsUiState(
                         backgroundUrl = banner.backgroundUrl,
                         backgroundColor = parseColor(banner.backgroundColor),
-                        items = banner.suggestedItems
+                        items = banner.suggestedItems.map {
+                            ProductCellViewModel(
+                                product = it.product,
+                                quantity = it.quantityIncrementCount,
+                                isConnected = banner.isUserConnected,
+                                cartRendering = CellProductCartRendering.SLIDER,
+                            )
+                        }
                     )
                 }
             }

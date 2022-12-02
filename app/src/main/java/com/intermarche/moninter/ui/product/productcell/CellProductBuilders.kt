@@ -232,3 +232,15 @@ fun ProductItemViewCompose(
         showProspectusMention = productItemViewModel.mentionProspectusVisibility
     )
 }
+
+@Composable
+fun CellProductSlider(
+    viewModel: ProductCellViewModel,
+    modifier: Modifier = Modifier
+) {
+    CellProductSlider(
+        state = viewModel.state,
+        listener = viewModel.listener,
+        modifier = modifier
+    )
+}

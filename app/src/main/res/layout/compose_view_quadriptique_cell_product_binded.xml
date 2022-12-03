@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <import type="com.intermarche.moninter.R" />
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel" />
+
+        <variable
+            name="visible"
+            type="Boolean" />
+
+        <variable
+            name="alpha"
+            type="Float" />
+
+
+        <variable
+            name="dragVisible"
+            type="Boolean" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:alpha='@{alpha ?? 1.0f}'>
+
+        <androidx.compose.ui.platform.ComposeView
+            android:id="@+id/product_cell"
+            bindCell="@{model}"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:maxHeight="@dimen/value_376dp"
+            app:layout_constrainedHeight="true"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHeight="wrap_content_constrained"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth="wrap_content_constrained" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+

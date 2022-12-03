@@ -7,6 +7,7 @@ import com.google.android.material.tabs.TabLayoutMediator
 
 @BindingAdapter("indicator")
 fun bindIndicator(viewPager: ViewPager2, tabLayout: TabLayout) {
+    if (viewPager.adapter == null) return
     TabLayoutMediator(tabLayout, viewPager) { _, _ ->
     }.attach()
 }

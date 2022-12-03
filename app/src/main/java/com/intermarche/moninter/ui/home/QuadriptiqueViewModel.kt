@@ -26,7 +26,6 @@ import com.intermarche.moninter.domain.retailmedia.Quadriptique
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
-import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 import com.intermarche.moninter.ui.product.productcell.ProductItemViewCompose
 import com.intermarche.moninter.ui.shared.retailmedia.RetailFormatInteractionListener
 import com.intermarche.moninter.ui.shared.retailmedia.SliderProductsRetailMedia
@@ -67,7 +66,6 @@ fun bindProducts(
     viewPager: ViewPager2,
     productItemViewModels: List<ProductItemViewModel>
 ) {
-    if (CellProductRenderChooser.isProductCellRedesignEnabled) return
     if (viewPager.adapter == null) {
         viewPager.offscreenPageLimit = 1
         val offsetPx = viewPager.context.dpToPx(8F).toInt()

@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.retailmedia.SliderRetailMediaAdFormat
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
+import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
@@ -94,7 +95,11 @@ abstract class SliderProductsRetailMedia(
                         },
                         isUserConnected = pair.second,
                         isInSlider = true,
-                        layout = R.layout.quadriptique_list_item
+                        layout = if (CellProductRenderChooser.isProductCellRedesignEnabled) {
+                            R.layout.compose_view_quadriptique_cell_product_binded
+                        } else {
+                            R.layout.quadriptique_list_item
+                        }
                     )
                 }
             }

@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
@@ -34,7 +35,8 @@ fun ItmSwitch(
         uncheckedBorderColor = ItmColors.outline,
         disabledCheckedThumbColor = ItmColors.grey50,
         disabledCheckedTrackColor = ItmColors.outline,
-        disabledCheckedBorderColor = ItmColors.outline,
+        disabledCheckedBorderColor = Color.Transparent,
+        disabledUncheckedBorderColor = Color.Transparent,
         disabledUncheckedThumbColor = ItmColors.grey50,
         disabledUncheckedTrackColor = ItmColors.outline
     )
@@ -74,6 +76,13 @@ fun ItmSwitchPreview() {
             ItmSwitch(
                 enabled = false,
                 checked = false,
+                onCheckedChange = {
+                    isChecked.value = !isChecked.value
+                }
+            )
+            ItmSwitch(
+                enabled = false,
+                checked = true,
                 onCheckedChange = {
                     isChecked.value = !isChecked.value
                 }

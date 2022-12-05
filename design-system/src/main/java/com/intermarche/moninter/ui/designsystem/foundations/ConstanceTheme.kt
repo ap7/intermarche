@@ -74,7 +74,11 @@ val itmThemeTypography = androidx.compose.material3.Typography(
     bodySmall = ItmTextStyles.contentSSB
 )
 
-val itmThemeShapes = Shapes(small = RoundedCornerShape(4.dp), medium = RoundedCornerShape(16.dp))
+val itmThemeShapes = Shapes(
+    extraSmall = RoundedCornerShape(8.dp),
+    small = RoundedCornerShape(4.dp),
+    medium = RoundedCornerShape(16.dp)
+)
 
 @Composable
 fun MonInterTheme(content: @Composable () -> Unit) {

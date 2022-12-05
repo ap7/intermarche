@@ -84,7 +84,8 @@ fun ItmOutlinedTextField(
         disabledLabelColor = ItmColors.grey400,
         errorLabelColor = ItmColors.errorColor,
         placeholderColor = ItmColors.grey600,
-        disabledPlaceholderColor = ItmColors.grey400
+        disabledPlaceholderColor = ItmColors.grey400,
+        cursorColor = ItmColors.grey600
     )
 
     val errorMessage = toNullableAnnotatedString(
@@ -228,7 +229,8 @@ fun ItmFilledTextField(
         disabledLabelColor = ItmColors.grey400,
         errorLabelColor = ItmColors.errorColor,
         placeholderColor = ItmColors.grey600,
-        disabledPlaceholderColor = ItmColors.grey400
+        disabledPlaceholderColor = ItmColors.grey400,
+        cursorColor = ItmColors.grey600
     )
     val errorMessage = toNullableAnnotatedString(
         errorMessageString,

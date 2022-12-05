@@ -103,7 +103,7 @@ class TagContext(
     private val dataLayerRepository: DataLayerRepository,
     private val onlinePreferences: OnlinePreferences,
     private val batchTagSender: BatchTagSender,
-    private val userStoresManager: UserStoresManager,
+    private val userStoresManager: UserStoresManager
 ) {
 
     init {
@@ -402,7 +402,11 @@ class TagContext(
     fun updatePageFilterProspectus(brands: Set<String>, universes: Set<ProspectusUniverse>) {
         val pageFilterValue = mutableListOf<String>()
         if (brands.isNotEmpty()) {
-            pageFilterValue.add("marques$GA_SEPARTOR" + brands.joinToString(GA_SEPARTOR) { brand -> brand.toSlugify() })
+            pageFilterValue.add(
+                "marques$GA_SEPARTOR" + brands.joinToString(GA_SEPARTOR) { brand ->
+                    brand.toSlugify()
+                }
+            )
         }
         if (universes.isNotEmpty()) {
             pageFilterValue.add(
@@ -428,8 +432,9 @@ class TagContext(
     }
 
     fun updateBoutiquePageName(pageName: String?) {
-        if (pageName != null) screensVariables[PAGE_BOUTIQUE_NAME_KEY] = pageName else
+        if (pageName != null) screensVariables[PAGE_BOUTIQUE_NAME_KEY] = pageName else {
             screensVariables.remove(PAGE_BOUTIQUE_NAME_KEY)
+        }
     }
 
     fun updateBoutiquePageCategory(categoryName: String?) {
@@ -907,4 +912,9 @@ fun RetailMediaAd.toBundle(fromCalled: TagManager.RetailMediaFromCalled): Bundle
         FirebaseAnalytics.Param.ITEM_NAME to autoPromoName,
         FirebaseAnalytics.Param.CREATIVE_NAME to autoPromoName
     )
+}
+
+object EcommerceEventAction {
+    const val ECOMMERCE_PRODUCT_IMPRESSION = "product impression"
+    const val ECOMMERCE_PRODUCT_IMPRESSION_AUTOCOMPLETE = "product impression::autocompletion"
 }

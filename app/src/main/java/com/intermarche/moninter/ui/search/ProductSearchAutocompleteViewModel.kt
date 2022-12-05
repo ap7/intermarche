@@ -5,7 +5,6 @@ import android.text.Spannable
 import android.text.SpannableStringBuilder
 import android.text.style.TextAppearanceSpan
 import androidx.annotation.VisibleForTesting
-import androidx.compose.ui.text.AnnotatedString
 import androidx.core.text.bold
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
@@ -44,7 +43,6 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
-import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.DividerViewHolder
@@ -56,6 +54,11 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
 import java.util.concurrent.TimeUnit.MILLISECONDS
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.mapNotNull
+import kotlinx.coroutines.flow.update
 import timber.log.Timber
 
 /**
@@ -83,7 +86,7 @@ class ProductSearchAutocompleteViewModel(
      * *********************************************/
     val isLoading = ObservableBoolean(false)
 
-    val suggestions = ObservableArrayList<AutobindedViewModel>()
+    val suggestions = MutableStateFlow<List<AutobindedViewModel>?>(null)
     val lastUserSearchQueryViewModels = ObservableArrayList<AutobindedViewModel>()
     val categories: MutableList<ProductCategoryEntity> = mutableListOf()
     val suggestionConfig: MutableList<SuggestionConfig> = mutableListOf()
@@ -153,7 +156,7 @@ class ProductSearchAutocompleteViewModel(
     }
 
     private fun updateProductQuantity() {
-        suggestions.filterIsInstance<ProductItemViewModel>().forEach { holder ->
+        suggestions.value?.filterIsInstance<ProductItemViewModel>()?.forEach { holder ->
             productItems.firstOrNull { it.product.idProduit == holder.cellModel.product.idProduit }
                 ?.let {
                     holder.isProductInCart.set(it.quantityIncrementCount > 0)
@@ -311,8 +314,9 @@ class ProductSearchAutocompleteViewModel(
     }
 
     private fun fillSuggestionList(models: List<AutobindedViewModel>) {
-        suggestions.clear()
-        suggestions.addAll(addDividers(models))
+        suggestions.update {
+            addDividers(models)
+        }
         updateProductQuantity()
     }
 
@@ -459,6 +463,13 @@ class ProductSearchAutocompleteViewModel(
         val index = productSuggestionList?.indexOf(product)
         return if (index == -1) null else index
     }
+
+    fun getSuggestionProductFlow(): Flow<List<Product>> =
+        suggestions.mapNotNull { viewModels ->
+            viewModels?.filterIsInstance<ProductItemViewModel>()?.map {
+                it.cellModel.product
+            }
+        }.distinctUntilChanged()
 }
 
 /**
@@ -631,9 +642,3 @@ class ProductSearchAutocompleteViewModelFactory(
         userSession
     )
 }
-
-data class AutoCompleteState(
-    val productsCell: List<CellProductModel>,
-    val propositionsModels: List<AnnotatedString>,
-    val categoriesModels: List<AnnotatedString>
-)

@@ -103,7 +103,7 @@ class ProductAddressSearchAutocompleteViewModelTest {
         viewModel.terms = terms
 
         // Then
-        assertThat(viewModel.suggestions).isEmpty()
+        assertThat(viewModel.suggestions.value.isNullOrEmpty()).isTrue()
         verifyNoInteractions(productSearchRepository)
     }
 
@@ -141,7 +141,7 @@ class ProductAddressSearchAutocompleteViewModelTest {
         waitForRxDebounce()
 
         // Then
-        assertThat(viewModel.suggestions).hasSize(4)
+        assertThat(viewModel.suggestions.value).hasSize(4)
     }
 
     @Test
@@ -193,7 +193,7 @@ class ProductAddressSearchAutocompleteViewModelTest {
         waitForRxDebounce()
 
         // Then
-        assertThat(viewModel.suggestions).hasSize(4)
+        assertThat(viewModel.suggestions.value).hasSize(4)
         verify(productSearchRepository, once()).autocompleteV3(eq("storeId"), any())
     }
 
@@ -215,7 +215,7 @@ class ProductAddressSearchAutocompleteViewModelTest {
         waitForRxDebounce()
 
         // Then
-        assertThat(viewModel.suggestions).hasSize(0)
+        assertThat(viewModel.suggestions.value).hasSize(0)
         assertThat(viewModel.isLoading.get()).isFalse()
         verifyNoInteractions(productSearchRepository)
     }
@@ -247,14 +247,14 @@ class ProductAddressSearchAutocompleteViewModelTest {
         viewModel.terms = "Oups"
         waitForRxDebounce()
         // Then
-        assertThat(viewModel.suggestions).hasSize(0)
+        assertThat(viewModel.suggestions.value).hasSize(0)
 
         // When success
         viewModel.terms = "saumon"
         waitForRxDebounce()
 
         // Then
-        assertThat(viewModel.suggestions).hasSize(4)
+        assertThat(viewModel.suggestions.value).hasSize(4)
     }
 
     /**

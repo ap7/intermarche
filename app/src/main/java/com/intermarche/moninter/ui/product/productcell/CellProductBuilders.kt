@@ -188,7 +188,8 @@ fun Product.toCellProductUiState(
         hasComment = hasComment,
         highlightBenefit = highlightBenefit,
         isAddToCartEnabled = isAddToCartEnabled,
-        showProspectusMention = showProspectusMention
+        showProspectusMention = showProspectusMention,
+        isSponsored = isSponsored
     )
 }
 

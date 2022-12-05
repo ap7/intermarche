@@ -49,6 +49,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.defaultTextColor
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey400
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey600
+import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.organisms.MoreMenu
@@ -168,6 +169,15 @@ internal fun CellProduct(
                                 .fillMaxWidth()
                                 .wrapContentHeight()
                         ) {
+                            if (isSponsored) {
+                                Text(
+                                    text = stringResource(
+                                        id = R.string.product_cell_sponsored_label
+                                    ),
+                                    style = ItmTextStyles.contentSR,
+                                    color = grey600
+                                )
+                            }
                             state.brand?.let {
                                 Text(
                                     text = state.brand,

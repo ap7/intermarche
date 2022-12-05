@@ -93,7 +93,9 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 import kotlinx.android.parcel.Parcelize
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
@@ -184,6 +186,7 @@ class SearchActivity :
         if (intent.hasExtra(PARAM_SHOULD_SHOW_SCAN_BAR)) {
             showScan = intent.getBooleanExtra(PARAM_SHOULD_SHOW_SCAN_BAR, true)
         }
+        bindings.lifecycleOwner = this
 
         bindings.fabFilter.setContent {
             FABFiltersComponent(state = viewModel.filtersFabState) {
@@ -357,6 +360,20 @@ class SearchActivity :
         }
 
         setUpObserver()
+        addSuggestionTagHandler()
+    }
+
+    private fun addSuggestionTagHandler() {
+        lifecycleScope.launch(Dispatchers.IO) {
+            lifecycle.repeatOnLifecycle(state = Lifecycle.State.RESUMED) {
+                autocompleteViewModel.getSuggestionProductFlow().flowOn(Dispatchers.IO).collect {
+                    tagManager.tagEcommerceAutoCompleteProductImpression(
+                        products = it,
+                        shoppingCart = viewModelFactory.shoppingCart
+                    )
+                }
+            }
+        }
     }
 
     private fun setUpObserver() {
@@ -566,7 +583,11 @@ class SearchActivity :
         autocompleteViewModel.listener = this
 
         tagContext.updatePageSort(viewModel.currentSort)
-        tagManager.tagScreenView(screenName)
+        if (searchViewManager.isSearchMode) {
+            tagManager.tagSearchAutoCompleteOverLay()
+        } else {
+            tagManager.tagScreenView(screenName)
+        }
     }
 
     private fun handleError(error: State.Error<ProductListResult>) {

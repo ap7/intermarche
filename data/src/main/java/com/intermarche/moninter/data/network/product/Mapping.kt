@@ -125,7 +125,9 @@ internal fun ProductJson.toProduct(
         category = category,
         tracking = tracking?.toDomain() ?: trackingCode?.let {
             Tracking(type = "PREDIGGO", code = it)
-        }
+        },
+        isSponsored = sponsored ?: false,
+        sponsoredTrackingMetadata = metadataTracking
     )
 }
 

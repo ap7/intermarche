@@ -39,7 +39,8 @@ data class CellProductUiState(
     val unitsPerWeight: String?,
     val hasComment: Boolean = false,
     val isAddToCartEnabled: Boolean = true,
-    val showProspectusMention: Boolean = false
+    val showProspectusMention: Boolean = false,
+    val isSponsored: Boolean = false
 )
 
 @Immutable

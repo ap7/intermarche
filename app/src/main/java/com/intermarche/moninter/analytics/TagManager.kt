@@ -874,24 +874,24 @@ class TagManager(
         }
     }
 
-    private suspend fun sendScreenNameTag(appellant: String, contentSquareScreenName: String?) {
+    private suspend fun sendScreenNameTag(
+        appellant: String,
+        contentSquareScreenName: String?,
+        overrideTagName: String? = null
+    ) {
         Timber.e("appellant $appellant")
-
-        // check for nonNull values before sending them
-        // if they are null, don't send the tag -> they should never be null
-        // reproductible in edge cases such as doing a search, doing something else and doing another search
-        tagContext.nonNullKeys.map {
-            if (tagContext.screensVariables.containsKey(it) &&
-                tagContext.screensVariables[it] == null
-            ) return
-        }
-
         tagContext.initDataLayer()
 
         val screenTAG = getScreenTAG(appellant)
         tagContext.updatePageName(pageName = getPageNameValue(screenTAG, appellant))
         tagContext.updateEventScreen(getPageNameValue(screenTAG, appellant))
-        tagContext.screensVariables[PAGE_NAME_KEY].toString().apply {
+
+        val computedScreenTag = if (overrideTagName.isNullOrBlank()) {
+            tagContext.screensVariables[PAGE_NAME_KEY]
+        } else {
+            overrideTagName
+        }
+        computedScreenTag.toString().apply {
             screenTAG?.name = this
             screenTAG?.value?.params?.firstOrNull { it.key == PAGE_NAME_KEY }?.value = this
         }
@@ -899,7 +899,7 @@ class TagManager(
             tag.value.params.firstOrNull { fieldJson ->
                 fieldJson.key == PAGE_TYPE_KEY
             }?.value.toString().let {
-                tagContext.screensVariables[PAGE_TYPE_KEY] = it
+                tagContext.updatePageType(it)
             }
             withContentSquare {
                 contentSquareTagManager.sendScreenView(
@@ -933,7 +933,8 @@ class TagManager(
     @SuppressLint("CheckResult")
     fun tagScreenView(
         appellant: String,
-        contentSquareScreenName: String? = null
+        contentSquareScreenName: String? = null,
+        overrideTagName: String? = null
     ) {
         GlobalScope.launch(Dispatchers.IO) {
             tagContext.updateEventScreen(appellant)
@@ -942,7 +943,11 @@ class TagManager(
                     initPDMData().awaitFirst()
                 }
             }
-            sendScreenNameTag(appellant, contentSquareScreenName)
+            sendScreenNameTag(
+                appellant = appellant,
+                contentSquareScreenName = contentSquareScreenName,
+                overrideTagName = overrideTagName
+            )
         }
     }
 
@@ -1090,8 +1095,7 @@ class TagManager(
                     EVENT_LABEL_KEY -> newParams.add(
                         FieldJson(
                             it.key,
-                            value = eventLabel?.toSlugify()
-                                ?: defineValue(it.value as String),
+                            value = eventLabel?.toSlugify() ?: defineValue(it.value as String),
                             values = null
                         )
                     )
@@ -1135,7 +1139,15 @@ class TagManager(
             tag.value.params.forEach {
                 val value = it.value
                 if (value is String && value.startsWith(PREFIX_GA)) {
-                    val v = tagContext.getScreenVariable(it.key).toString().toSlugify()
+                    val screenVariable = tagContext.getScreenVariable(it.key)
+                    // check for nonNull values before sending them
+                    // if they are null, don't send the tag -> they should never be null
+                    // reproductible in edge cases such as doing a search, doing something else and doing another search
+                    if (tagContext.nonNullKeys.contains(it.key) && screenVariable == null) {
+                        return@let null
+                    }
+                    val v = screenVariable.toString().toSlugify()
+
                     newParams.add(FieldJson(key = it.key, value = v, values = null))
                 } else {
                     newParams.add(FieldJson(key = it.key, value = it.value, values = null))
@@ -1595,6 +1607,14 @@ class TagManager(
         tagScreenView(SCREEN_FETCH_DISCUSSIONS_ERROR)
     }
 
+    fun tagSearchAutoCompleteOverLay() {
+        val sourcePageType = tagContext.screensVariables[PAGE_TYPE_KEY]
+        tagScreenView(
+            appellant = SCREEN_OVERLAY_SEARCH_TECHNICAL_NAME,
+            overrideTagName = SCREEN_OVERLAY_SEARCH_PREFIX + sourcePageType
+        )
+    }
+
     fun tagSendMessageError() {
         tagScreenView(SCREEN_SEND_MESSAGE_ERROR)
     }
@@ -1641,11 +1661,38 @@ class TagManager(
         )
     }
 
-    @OptIn(DelicateCoroutinesApi::class)
     fun tagProductList(
         products: List<Product>,
         firstIndex: Int = 1,
         shoppingCart: ShoppingCart
+    ) {
+        tagEcommerceProductListImpression(
+            products,
+            firstIndex,
+            shoppingCart,
+            EcommerceEventAction.ECOMMERCE_PRODUCT_IMPRESSION
+        )
+    }
+
+    fun tagEcommerceAutoCompleteProductImpression(
+        products: List<Product>,
+        firstIndex: Int = 1,
+        shoppingCart: ShoppingCart
+    ) {
+        tagEcommerceProductListImpression(
+            products = products,
+            firstIndex = firstIndex,
+            shoppingCart = shoppingCart,
+            eventAction = EcommerceEventAction.ECOMMERCE_PRODUCT_IMPRESSION_AUTOCOMPLETE
+        )
+    }
+
+    @OptIn(DelicateCoroutinesApi::class)
+    private fun tagEcommerceProductListImpression(
+        products: List<Product>,
+        firstIndex: Int = 1,
+        shoppingCart: ShoppingCart,
+        eventAction: String
     ) {
         GlobalScope.launch {
             withContext(Dispatchers.IO) {
@@ -1656,7 +1703,7 @@ class TagManager(
                 )
                 eComBundle.putString(
                     EVENT_ACTION_KEY,
-                    "product impression"
+                    eventAction
                 )
                 eComBundle.putString(
                     EVENT_CATEGORY_KEY,
@@ -2012,6 +2059,8 @@ class TagManager(
             "screen_contact_seller_fetch_discussions_error"
         private const val SCREEN_SEND_MESSAGE_ERROR = "screen_contact_seller_send_message_error"
         private const val SCREEN_QUIT_FORM_MESSAGE = "screen_contact_seller_quit_form_message"
+        private const val SCREEN_OVERLAY_SEARCH_TECHNICAL_NAME = "screen_autocomplete_search_result"
+        private const val SCREEN_OVERLAY_SEARCH_PREFIX = "overlay_product_autocompletion_"
 
         // Account
         private const val SCREEN_ACCOUNT_PROFILE = "screen_account_profile"

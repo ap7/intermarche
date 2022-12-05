@@ -39,6 +39,6 @@ sonar:
       version=$(./gradlew -q getAppVersionName)
       ./gradlew sonarqube \
       -Dsonar.projectKey=app-mobile-android \
-      -Dsonar.host.url=http://sonar.red.mousquetaires.com \
+      -Dsonar.host.url=https://sonar.infra.dcl.mousquetaires.com \
       -Dsonar.login=ba03d9375fa091be27fc6ef264d4c27401cfec0e \
       -Dsonar.projectVersion=${version}#$CI_PIPELINE_ID

@@ -22,8 +22,6 @@ data class Account(
     val storeId: String?,
     val isLoyaltyPending: Boolean,
     val loyaltyCard: LoyaltyCard?,
-    val loyaltyStatus: Boolean? = null,
-    val storeLoyaltyStatus: Boolean? = null,
     val nif: String?
 ) {
 

@@ -57,7 +57,6 @@ class UserStoresManagerTest {
             userLocalStoreRepository,
             storeRepository,
             onlinePreferences,
-            mock(),
             accountService
         )
     }

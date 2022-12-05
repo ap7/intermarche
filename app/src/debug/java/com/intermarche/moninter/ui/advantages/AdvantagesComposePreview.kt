@@ -20,7 +20,7 @@ val loyaltyStatusCard = LoyaltyStatus.Card(
         null, null, null, null,
         null, null, null, null,
         null, null, false, null,
-        null, null, null
+        null
     )
 )
 

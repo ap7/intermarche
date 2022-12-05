@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.account.management
 
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.data.network.account.entity.NewAccountJson
 import com.intermarche.moninter.data.network.account.management.Data.address1Json
 import com.intermarche.moninter.data.network.account.management.Data.address2Json
 import com.intermarche.moninter.domain.account.Account
@@ -87,28 +88,25 @@ class AccountMappingTest {
     @Test
     fun should_map_optins_json_to_domain() {
         // Given
-        val optinsJson = listOf(
-            AccountJson.OptinJson("courrier", true),
-            AccountJson.OptinJson("optIn1", true),
-            AccountJson.OptinJson("fixe", false),
-            AccountJson.OptinJson("mobile", false),
-            AccountJson.OptinJson("optIn2", true),
-            AccountJson.OptinJson("partenaires", true),
-            AccountJson.OptinJson("emailITM", false),
-            AccountJson.OptinJson("smsITM", false),
-            AccountJson.OptinJson("emailGrptPrn", false),
-            AccountJson.OptinJson("smsGrptPrn", false)
+        val optinsJson = NewAccountJson.OptinsJson(
+            smsItm = false,
+            emailItm = false,
+            smsPartners = false,
+            emailPartners = false,
+            prefSES = false,
+            mail = true
         )
         val expected = Account.Optins(
-            email = true,
+            email = null,
             mail = true,
-            sms = false,
-            shareDetails = true,
-            groupement = true,
+            sms = null,
+            shareDetails = null,
+            groupement = null,
             emailItm = false,
             emailPartner = false,
             smsItm = false,
-            smsPartner = false
+            smsPartner = false,
+            smartConso = false
         )
         // When
         val optins = optinsJson.toOptIns()

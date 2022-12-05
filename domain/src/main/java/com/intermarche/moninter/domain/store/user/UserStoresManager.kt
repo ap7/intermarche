@@ -5,13 +5,9 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.loyalty.LoyaltyException
-import com.intermarche.moninter.domain.loyalty.LoyaltyException.Type.CANCELED
-import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.empty
 import io.reactivex.Completable
@@ -25,7 +21,6 @@ class UserStoresManager(
     private val userLocalStoreRepository: UserLocalStoreRepository,
     private val storeRepository: StoreRepository,
     private val onlinePreferences: OnlinePreferences,
-    private val loyaltyRepository: LoyaltyRepository,
     private val accountService: AccountService
 ) {
 
@@ -117,8 +112,7 @@ class UserStoresManager(
             }
             forceLoad -> manageGetAccountStore(
                 accountStoreId,
-                checkLoyaltyStatus(account),
-                forceLoad
+                true
             )
             localStore != null && accountStoreId == localStore.id -> {
                 if (updateStoreInfo) {
@@ -134,67 +128,38 @@ class UserStoresManager(
                     Single.just(localStore)
                 }.map {
                     StorePresent(
-                        it,
-                        checkLoyaltyStatus(account)
+                        it
                     )
                 }
             }
             localStore == null -> manageGetAccountStore(
                 accountStoreId,
-                checkLoyaltyStatus(account),
                 forceLoad
             )
             else -> {
                 manageLocalStoreAndAccountStore(
                     accountStoreId,
                     localStore,
-                    checkLoyaltyStatus(account),
                     forceLoad
                 )
             }
         }
     }
 
-    @SuppressLint("CheckResult")
-    private fun checkLoyaltyStatus(account: Account): LoyaltyException? {
-        return if (account.storeLoyaltyStatus == false || account.loyaltyStatus == false) {
-            loyaltyRepository.deleteLoyaltyCard(
-                accountId = onlinePreferences.getAuthProfile()?.accountId
-                    ?: "",
-                firstName = account.firstName
-                    ?: "",
-                lastName = account.lastName,
-                oldCartNumber = account.loyaltyCard?.cardNumber
-                    ?: ""
-            )
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe(
-                    {
-                    },
-                    {
-                        Timber.e(it.toString())
-                    }
-                )
-            LoyaltyException(type = CANCELED)
-        } else null
-    }
-
     private fun manageNoAccount(forceLoad: Boolean): Single<StoreStatus> {
         return userLocalStoreRepository.getLocalStore()?.let {
-            if (forceLoad) manageGetAccountStore(it.id, null, true) else
+            if (forceLoad) manageGetAccountStore(it.id, true) else
                 Single.just(StorePresent(it)) as Single<StoreStatus>
         } ?: Single.just(UserShouldChoose) as Single<StoreStatus>
     }
 
     private fun manageGetAccountStore(
         storeId: String,
-        loyaltyException: LoyaltyException?,
         forceLoad: Boolean = false
     ): Single<StoreStatus> {
         return getStore(storeId, forceLoad).flatMap { store ->
             saveToLocalStorageIfNecessary(store = store, forceLoad = true)
-            Single.just(StorePresent(store, loyaltyException))
+            Single.just(StorePresent(store))
         }
     }
 
@@ -207,15 +172,14 @@ class UserStoresManager(
         }
     }
 
-    // If 2 store different return userShouldChooseBetween
+    // If server and local store are different return userShouldChooseBetween
     private fun manageLocalStoreAndAccountStore(
         accountStoreId: String,
         localStore: Store,
-        loyaltyException: LoyaltyException?,
         forceLoad: Boolean = false
     ): Single<StoreStatus> {
         return getStore(accountStoreId, forceLoad).flatMap { store: Store ->
-            Single.just(UserShouldChooseBetween(listOf(localStore, store), loyaltyException))
+            Single.just(UserShouldChooseBetween(listOf(localStore, store)))
         }
     }
 

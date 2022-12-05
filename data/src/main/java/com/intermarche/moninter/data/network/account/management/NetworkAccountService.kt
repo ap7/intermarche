@@ -42,7 +42,7 @@ class NetworkAccountService(
 
     override fun fetchAccount(accountId: String): Single<Account> {
         return accountApi.getAccount(accountId)
-            .map { it.toAccount(genders, countries) }
+            .map { it.toDomain(genders, countries) }
             .flatMap { account ->
                 account.loyaltyCard?.storeId?.let { saveLoyaltyStoreInteractor.execute(it) }
                     ?.andThen(Single.just(account))
@@ -80,7 +80,7 @@ class NetworkAccountService(
             .andThen(
                 accountApi.getAccount(accountId)
                     .doOnSuccess { accountJson ->
-                        onlinePreferences.saveAccount(accountJson.toAccount(genders, countries))
+                        onlinePreferences.saveAccount(accountJson.toDomain(genders, countries))
                     }
                     .ignoreElement()
             )

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.account.management
 
+import com.intermarche.moninter.data.network.account.entity.NewAccountJson
 import com.intermarche.moninter.data.network.account.management.UserAddressesJson.UserAddressJson
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
@@ -25,65 +26,70 @@ import com.intermarche.moninter.domain.account.UserInfo
 import com.intermarche.moninter.domain.account.asMailInput
 import com.intermarche.moninter.utils.BuildConfig
 import com.intermarche.moninter.utils.DateFormatter
+import com.intermarche.moninter.utils.DateFormatter.communityDateFormatter
 import org.threeten.bp.LocalDate
 import timber.log.Timber
 
-internal fun AccountJson.toAccount(
+internal fun NewAccountJson.toDomain(
     genders: List<Account.Gender>,
-    countries: List<Account.Country>
+    countries: List<Country>
 ): Account {
-    val corporationLocal = corporation?.let {
-        if (BuildConfig.FLAVOR == "pt") {
-            if (it.companyName != null && it.nif != null) {
-                Account.Corporation(companyName = it.companyName, companyId = it.nif)
-            } else null
-        } else {
-            if (it.companyName != null && it.siren != null) {
-                Account.Corporation(companyName = it.companyName, companyId = it.siren)
-            } else null
+    val corporationLocal = companyName?.let { name ->
+        val id = nif ?: siren
+        id?.let {
+            Account.Corporation(companyName = name, companyId = it)
         }
     }
-    val birthDate = birthDate?.let { DateFormatter.parse(it) }
-    val isLoyaltyPending = loyaltyCardStatus in arrayOf(STATUS_CARD_ON_GOING, STATUS_CARD_ASKED)
 
-    val address =
-        if (address != null && postCode != null && city != null && countries.find { it.code == country } != null) {
+    val birthDate = birthdate?.let { DateFormatter.parse(it, communityDateFormatter) }
+    val isLoyaltyPending = loyaltyCard?.status in arrayOf(STATUS_CARD_ON_GOING, STATUS_CARD_ASKED)
+
+    val address = accountAddress?.let { address ->
+        val country = countries.find { it.code == address.country }
+        if (isAccountAddressValid(address, country)) {
             BillingAddress(
-                address,
-                postCode,
-                city,
-                countries.find { it.code == country }!!,
-                building,
-                sublocality,
-                floor?.toFloor()
+                address.address!!,
+                address.postalCode!!,
+                address.city!!,
+                country!!,
+                address.building,
+                address.sublocality,
+                address.floor?.toFloor()
             )
         } else null
+    }
 
     return Account(
         storeId = storeId,
-        cellPhone = cellPhone,
-        phone = phone,
+        cellPhone = mobileNumber,
+        phone = phoneNumber,
         lastName = lastName,
         firstName = firstName,
         birthDate = birthDate,
         email = email.asMailInput(),
-        password = password,
+        password = null,
         address = address,
         optins = optins?.toOptIns(),
-        optOuts = optOuts?.toOptouts(),
+        optOuts = optouts?.toOptouts(),
         corporation = corporationLocal,
         isPro = corporationLocal != null,
-        gender = genders.find { it.value == gender },
+        gender = genders.find {
+            it.value == kotlin.runCatching { gender?.toInt() }
+                .getOrDefault(1)
+        },
         isLoyaltyPending = isLoyaltyPending,
-        loyaltyCard = if (loyaltyCardNumber == null) null else Account.LoyaltyCard(
-            cardNumber = loyaltyCardNumber,
-            storeId = loyaltyStoreId
-        ),
-        storeLoyaltyStatus = this.pdvFidOK?.toBoolean(),
-        loyaltyStatus = this.fidOK?.toBoolean(),
+        loyaltyCard = loyaltyCard?.let {
+            it.cardNumber?.let { number ->
+                Account.LoyaltyCard(number, storeId)
+            }
+        },
         nif = nif
     )
 }
+
+private fun isAccountAddressValid(address: NewAccountJson.NewAddressJson, country: Country?) =
+    address.address != null && address.postalCode != null && address.city != null &&
+        country != null
 
 @Suppress("LongMethod", "ComplexMethod")
 internal fun AccountRequest.toJson() = AccountJson(
@@ -260,24 +266,24 @@ private fun String.toCountry(countries: Map<String, Country>): Country =
     countries[this]
         ?: Country(this, this).also { Timber.w("Unknown country with code $this") }
 
-internal fun List<AccountJson.OptinJson>.toOptIns() =
+internal fun NewAccountJson.OptinsJson.toOptIns() =
     Account.Optins(
-        email = find { it.name == OPTIN_EMAIL }?.value,
-        sms = find { it.name == OPTIN_SMS }?.value,
-        mail = find { it.name == OPTIN_MAIL }?.value,
-        shareDetails = find { it.name == OPTIN_SHARE }?.value,
-        groupement = find { it.name == OPTIN_GROUPEMENT }?.value,
-        emailItm = find { it.name == OPTIN_EMAIL_ITM }?.value,
-        smsItm = find { it.name == OPTIN_SMS_ITM }?.value,
-        emailPartner = find { it.name == OPTIN_EMAIL_PARTNER }?.value,
-        smsPartner = find { it.name == OPTIN_SMS_PARTNER }?.value,
-        smartConso = find { it.name == OPTIN_SMART_CONSO }?.value
+        email = null,
+        sms = null,
+        mail = mail,
+        shareDetails = null,
+        groupement = null,
+        emailItm = emailItm,
+        smsItm = smsItm,
+        emailPartner = emailPartners,
+        smsPartner = smsPartners,
+        smartConso = prefSES
     )
 
-internal fun List<AccountJson.OptoutJson>.toOptouts() = Account.OptOuts(
-    communications = find { it.name == OPTOUT_COMMUNICATIONS }?.value,
-    navigation = find { it.name == OPTOUT_NAVIGATION }?.value,
-    cibling = find { it.name == OPTOUT_CIBLING }?.value
+internal fun NewAccountJson.OptoutsJson.toOptouts() = Account.OptOuts(
+    communications = commercialRequest,
+    navigation = webNavigation,
+    cibling = digitalCrm
 )
 
 private const val STATUS_CARD_ON_GOING = 1

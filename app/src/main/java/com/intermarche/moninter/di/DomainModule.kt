@@ -393,14 +393,12 @@ class DomainModule {
         userLocalStoreRepository: UserLocalStoreRepository,
         storeRepository: StoreRepository,
         onlinePreferences: OnlinePreferences,
-        accountService: AccountService,
-        loyaltyRepository: LoyaltyRepository
+        accountService: AccountService
     ): UserStoresManager {
         return UserStoresManager(
             userLocalStoreRepository,
             storeRepository,
             onlinePreferences,
-            loyaltyRepository,
             accountService
         )
     }

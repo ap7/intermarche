@@ -4,7 +4,7 @@ import com.google.common.truth.Truth.assertThat
 import com.google.gson.Gson
 import com.intermarche.moninter.data.network.HttpApiFactory
 import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
-import com.intermarche.moninter.data.network.account.management.AccountJson
+import com.intermarche.moninter.data.network.account.entity.NewAccountJson
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldValidationException
 import com.intermarche.moninter.data.network.account.management.willInvalidateToken
@@ -228,34 +228,39 @@ class NetworkAccountServiceTest {
     fun should_write_account_into_and_fid_store_prefs_when_fetch_succeeded() {
         // Given
         val api = mock<AccountApi>()
-        val accountJson = AccountJson(
+        val accountJson = NewAccountJson(
             email = "email",
-            password = "password",
-            gender = 1,
+            gender = "1",
             firstName = "first",
             lastName = "last",
-            birthDate = null,
-            phone = null,
-            cellPhone = null,
-            floor = null,
-            address = null,
-            building = null,
-            sublocality = null,
-            postCode = null,
-            city = null,
-            country = null,
+            birthdate = null,
+            phoneNumber = null,
+            mobileNumber = null,
+            accountAddress = NewAccountJson.NewAddressJson(
+                id = "3423",
+                isMainAddress = true,
+                type = NewAccountJson.AddressType.BILLING,
+                floor = null,
+                address = null,
+                building = null,
+                sublocality = null,
+                postalCode = null,
+                city = null,
+                country = null,
+            ),
             optins = null,
-            optOuts = null,
-            corporation = null,
-            storeId = null,
-            loyaltyStoreId = "12345",
-            loyaltyCardNumber = "123456789",
-            isCreatingLoyaltyCard = false,
-            loyaltyCardStatus = 0,
-            addressValidationDate = null,
-            emailValidationDate = null,
-            addressValidationStatus = 4,
-            oldPassword = "oldPassword"
+            optouts = null,
+            companyName = null,
+            storeId = "12345",
+            loyaltyCard = NewAccountJson.LoyaltyCardJson(
+                "123456789",
+                "",
+                0
+            ),
+            profileType = NewAccountJson.ProfileType.NATURAL,
+            userId = "accountId",
+            nif = null,
+            siren = null
         )
         given(api.getAccount(eq("accountId"))).willReturn(Single.just(accountJson))
         val onlinePreferences = mock<OnlinePreferences>()
@@ -283,34 +288,24 @@ class NetworkAccountServiceTest {
     fun should_write_account_into_prefs_when_fetch_succeeded() {
         // Given
         val api = mock<AccountApi>()
-        val accountJson = AccountJson(
+        val accountJson = NewAccountJson(
             email = "email",
-            password = "password",
-            gender = 1,
+            gender = "1",
             firstName = "first",
             lastName = "last",
-            birthDate = null,
-            phone = null,
-            cellPhone = null,
-            floor = null,
-            address = null,
-            building = null,
-            sublocality = null,
-            postCode = null,
-            city = null,
-            country = null,
+            birthdate = null,
+            phoneNumber = null,
+            mobileNumber = null,
+            accountAddress = null,
             optins = null,
-            optOuts = null,
-            corporation = null,
-            storeId = null,
-            loyaltyStoreId = null,
-            loyaltyCardNumber = null,
-            isCreatingLoyaltyCard = false,
-            loyaltyCardStatus = 0,
-            addressValidationDate = null,
-            emailValidationDate = null,
-            addressValidationStatus = 4,
-            oldPassword = "oldPassword"
+            optouts = null,
+            companyName = null,
+            storeId = "12345",
+            loyaltyCard = null,
+            profileType = NewAccountJson.ProfileType.NATURAL,
+            userId = "accountId",
+            nif = null,
+            siren = null
         )
         given(api.getAccount(eq("accountId"))).willReturn(Single.just(accountJson))
         val onlinePreferences = mock<OnlinePreferences>()

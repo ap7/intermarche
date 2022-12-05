@@ -10,6 +10,8 @@ import com.intermarche.moninter.domain.score.ConsoMieuxForm
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionnaire
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
 import com.intermarche.moninter.featureflipping.FORM_REMOTE_KEY
+import com.intermarche.moninter.featureflipping.FORM_REMOTE_KEY_LEGACY
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.QUESTIONNAIRE_REMOTE_KEY
 import io.reactivex.Single
 
@@ -30,7 +32,9 @@ class SmartConsoPreferencesQuestionnaireRepositoryImp(
     }
 
     override fun getForm(): Single<ConsoMieuxForm> {
-        return remoteConfigContract.getRemoteConfigString(FORM_REMOTE_KEY)
+        val firebaseKey = if (FeatureFlippingConfig.isConsomieuxDataLegacyEnabled()) FORM_REMOTE_KEY_LEGACY
+        else FORM_REMOTE_KEY
+        return remoteConfigContract.getRemoteConfigString(firebaseKey)
             .first("")
             .map {
                 GsonBuilder().create()

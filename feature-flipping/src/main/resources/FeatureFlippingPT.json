@@ -419,6 +419,18 @@
       "name": "Slider Home AbTest",
       "description": "FF pour activer ou désactivé AB_Test ",
       "isEnabled": false
+    },
+    {
+      "id": "tech_consomieux_form_v2",
+      "name": "ConsoMieux Form V2",
+      "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "tech_consomieux_data_legacy",
+      "name": "ConsoMieux Form Data Legacy",
+      "description": "",
+      "isEnabled": false
     }
   ]
 }

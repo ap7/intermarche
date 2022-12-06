@@ -393,6 +393,10 @@ class TagManager(
         batchTagManager.updateLoyaltyInfos(infos)
     }
 
+    fun updateConsoMieuxInfos(nbQuestion: Int, finished: Boolean) {
+        batchTagManager.updateConsoMieuxInfos(nbQuestion, finished)
+    }
+
     @SuppressLint("CheckResult")
     private fun sendRetailMediaUrlTags(urls: List<String>?) {
         if (urls.isNullOrEmpty()) return

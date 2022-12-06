@@ -5,6 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.score.ConsoMieuxForm
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesAnsweredValue
@@ -26,15 +27,18 @@ import kotlinx.coroutines.rx2.await
 import timber.log.Timber
 
 class ConsoMieuxPrefsViewModelFactory(
-    val smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase
+    val smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase,
+    val tagManager: TagManager,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return ConsoMieuxPrefsViewModel(smartConsoPreferencesUseCase) as T
+        return ConsoMieuxPrefsViewModel(smartConsoPreferencesUseCase, tagManager) as T
     }
 }
 
+@Suppress("TooManyFunctions")
 class ConsoMieuxPrefsViewModel(
     private val smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase,
+    private val tagManager: TagManager,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : BaseBetaSmartConsoViewModel(), LifecycleObserver {
@@ -156,6 +160,7 @@ class ConsoMieuxPrefsViewModel(
                 } ?: 0
                 if (_formUiState.value.answers.size >= mandatoryQuestions) {
                     sendAnswers()
+                    tagFormStats(false)
                     navigationReceived.postValue(ConsoMieuxFormNavigation.FINISH)
                 } else {
                     navigationReceived.postValue(ConsoMieuxFormNavigation.WARNING)
@@ -225,6 +230,13 @@ class ConsoMieuxPrefsViewModel(
                 )
             )
         }
+    }
+
+    fun tagFormStats(finished: Boolean) {
+        tagManager.updateConsoMieuxInfos(
+            formUiState.value.answers.distinctBy { it.first }.size,
+            finished
+        )
     }
 }
 

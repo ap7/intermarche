@@ -150,6 +150,11 @@ class BatchTagManager(private val sender: BatchTagSender) {
         }
     }
 
+    fun updateConsoMieuxInfos(nbQuestions: Int, finished: Boolean) {
+        sender.sendUserQuestionsAnswered(nbQuestions)
+        sender.sendUserQuestionsFinished(finished)
+    }
+
     /* *********************************************
      * Store
      * *********************************************/

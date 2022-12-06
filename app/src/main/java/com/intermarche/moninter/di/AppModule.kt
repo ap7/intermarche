@@ -957,10 +957,12 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideConsoMieuxFormPrefsViewModelFactory(
-        smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase
+        smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase,
+        tagManager: TagManager
     ): ConsoMieuxPrefsViewModelFactory {
         return ConsoMieuxPrefsViewModelFactory(
-            smartConsoPreferencesUseCase
+            smartConsoPreferencesUseCase,
+            tagManager
         )
     }
 

@@ -96,6 +96,7 @@ class ConsoMieuxPrefsActivity :
                 viewModel.updateDateAnswer(it.question, it.value)
             }
             QuestionnaireActions.ClickEnd -> {
+                viewModel.tagFormStats(true)
                 goTo(ProductUniversesActivity.createIntent(this))
             }
             is QuestionnaireActions.InfosClicked -> {

@@ -20,10 +20,12 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
         const val BATCH_USER_LOGGED_IN = "utilisateur_connecte"
         const val BATCH_USER_LAST_ORDER_DATE = "date_derniere_commande"
         const val BATCH_ORDERS_IN_MONTH = "nb_commandes_mois"
+        const val BATCH_FORM_CONSOMIEUX_QUESTIONS = "nb_question_smartconso"
         const val BATCH_CHOSEN_STORE_ID = "id_magasin_choisi"
         const val BATCH_USER_FIRSTNAME = "prenom"
         const val BATCH_USER_BIRTHDATE = "date_anniversaire"
         const val BATCH_USER_LOYALTY_CARD = "a_carte_fidelite"
+        const val BATCH_FORM_CONSOMIEUX_FILLED = "question_conso_complet"
         const val BATCH_USER_LOYALTY_AMOUNT = "montant_solde"
         const val BATCH_USER_LOYALTY_AMOUNT_TEMP = "montant_fin_validite_solde"
         const val BATCH_USER_LOYALTY_VISITS = "nbe_visite_pour_bonus"
@@ -102,6 +104,14 @@ class BatchTagSender(val isNotificationEnabled: Boolean) {
 
     fun sendUserOrdersInMonth(number: Int) {
         saveAttribute(BATCH_ORDERS_IN_MONTH, number)
+    }
+
+    fun sendUserQuestionsAnswered(number: Int) {
+        saveAttribute(BATCH_FORM_CONSOMIEUX_QUESTIONS, number)
+    }
+
+    fun sendUserQuestionsFinished(finished: Boolean) {
+        saveAttribute(BATCH_FORM_CONSOMIEUX_FILLED, finished)
     }
 
     fun sendUserChosenStoreId(storeId: String) {

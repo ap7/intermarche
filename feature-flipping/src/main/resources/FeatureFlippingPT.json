@@ -331,7 +331,7 @@
       "isEnabled": true
     },
     {
-      "id": "tech_card_communautes",
+      "id": "card_communautes",
       "name": "Cartes Communautés",
       "description": "",
       "isEnabled": false

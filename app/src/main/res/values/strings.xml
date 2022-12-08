@@ -40,6 +40,7 @@
     <string name="send">Envoyer</string>
     <string name="optional">Facultatif</string>
     <string name="not_disclosed">Non communiqué(e)</string>
+    <string name="or">ou</string>
 
     <string name="error_ws">Une erreur est survenue</string>
     <string name="dialog_error_support_code">Code erreur : %s</string>
@@ -1449,12 +1450,9 @@
     <string name="validation_error_too_long">Veuillez saisir 256 caractères max.</string>
 
     <!-- Welcome -->
-    <string name="welcome_action_go_ime">Me connecter</string>
     <string name="welcome_signin_cta">Me connecter</string>
-    <string name="welcome_signin_title">Déjà enregistré\u00a0?</string>
-    <string name="welcome_start_shopping_cta">Choisir mon magasin</string>
-    <string name="welcome_start_shopping_description">Pour débuter vos courses, voir les prospectus ou créer votre compte, commencez par choisir un magasin.</string>
-    <string name="welcome_start_shopping_title">Bienvenue à bord</string>
+    <string name="welcome_start_shopping_title">Vos courses, quand vous voulez,\ncomme vous voulez !</string>
+    <string name="welcome_start_shopping_description">Vous accédez ainsi à toute\nl’offre de votre magasin.</string>
     <string name="welcome_title">Bienvenue</string>
 
 

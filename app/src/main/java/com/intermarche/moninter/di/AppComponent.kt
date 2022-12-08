@@ -22,7 +22,6 @@ import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationLegacyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
 import com.intermarche.moninter.ui.account.loyalty.SimpleBarCodeScannerActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.AvailableVouchersFragment
@@ -203,7 +202,6 @@ interface AppComponent {
     fun inject(activity: SearchActivity)
     fun inject(activity: LoyaltyActivity)
     fun inject(activity: LoyaltyAuthenticationActivity)
-    fun inject(activity: LoyaltyAuthenticationLegacyActivity)
     fun inject(activity: LoyaltyDeleteActivity)
     fun inject(activity: AccountActivity)
     fun inject(activity: AccountNotConnectedFragment)

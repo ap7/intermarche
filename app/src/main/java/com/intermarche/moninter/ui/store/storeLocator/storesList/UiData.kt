@@ -198,11 +198,31 @@ enum class StoreTypeUi(@StringRes val valueRes: Int? = null) {
 }
 
 @Immutable
-enum class StoreServiceUi(@StringRes val text: Int, @DrawableRes val image: Int) {
-    DRIVE(R.string.store_locator_list_item_access_mode_drive, R.drawable.ic_drive),
-    DRIVE24(R.string.store_locator_list_item_access_mode_drive24, R.drawable.ic_drive_24),
-    PICKUP(R.string.store_locator_list_item_access_mode_pickup, R.drawable.ic_drive_pieton),
-    SHIPPING(R.string.store_locator_list_item_access_mode_shipping, R.drawable.ic_mode_de_livraison)
+enum class StoreServiceUi(
+    @StringRes val text: Int,
+    @DrawableRes val blackImageRes: Int,
+    @DrawableRes val whiteImageRes: Int
+) {
+    DRIVE(
+        R.string.store_locator_list_item_access_mode_drive,
+        R.drawable.ic_drive,
+        R.drawable.ic_drive_white
+    ),
+    DRIVE24(
+        R.string.store_locator_list_item_access_mode_drive24,
+        R.drawable.ic_drive_24,
+        R.drawable.ic_drive_24_white
+    ),
+    PICKUP(
+        R.string.store_locator_list_item_access_mode_pickup,
+        R.drawable.ic_drive_pieton,
+        R.drawable.ic_drive_pieton_white
+    ),
+    SHIPPING(
+        R.string.store_locator_list_item_access_mode_shipping,
+        R.drawable.ic_mode_de_livraison,
+        R.drawable.ic_mode_de_livraison_white
+    )
 }
 
 fun Store.AccessMode.toStoreServiceUi() = when (this) {

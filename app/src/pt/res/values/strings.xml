@@ -40,6 +40,7 @@
     <string name="send">T_Envoyer</string>
     <string name="optional">T_Facultatif</string>
     <string name="not_disclosed">T_Non communiqué</string>
+    <string name="or">T_ou</string>
 
 
     <string name="error_ws">Ocorreu um erro</string>
@@ -1376,12 +1377,9 @@
     <string name="validation_error_too_long">Introduza, no máximo, 256 carateres.</string>
 
     <!-- Welcome -->
-    <string name="welcome_action_go_ime">Iniciar sessão</string>
     <string name="welcome_signin_cta">Iniciar sessão</string>
-    <string name="welcome_signin_title">Já está registado\u00a0?</string>
-    <string name="welcome_start_shopping_cta">Escolher a minha loja</string>
-    <string name="welcome_start_shopping_description">Para começar as compras, consultar os folhetos ou criar uma conta, comece por escolher uma loja.</string>
-    <string name="welcome_start_shopping_title">Bem-vindo a bordo</string>
+    <string name="welcome_start_shopping_title">T_Vos courses, quand vous voulez,\ncomme vous voulez !</string>
+    <string name="welcome_start_shopping_description">T_Vous accédez ainsi à toute\nl’offre de votre magasin.</string>
     <string name="welcome_title">Bem-vindo</string>
 
     <!-- Shopping Cart -->

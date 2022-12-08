@@ -411,7 +411,7 @@ fun StoreServiceItemCompose(storeServiceUi: StoreServiceUi) {
                 .background(color = ItmColors.grey50, shape = CircleShape)
         ) {
             Image(
-                painter = painterResource(id = storeServiceUi.image),
+                painter = painterResource(id = storeServiceUi.blackImageRes),
                 contentDescription = "",
                 modifier = Modifier
                     .align(Alignment.Center)

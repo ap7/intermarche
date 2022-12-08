@@ -33,6 +33,7 @@ object ItmColors {
     val grey600 = Palette.grey600
     val grey700 = Palette.grey700
     val grey800 = Palette.grey800
+    val grey900 = Palette.grey900
 
     // Background
     val white = Palette.white

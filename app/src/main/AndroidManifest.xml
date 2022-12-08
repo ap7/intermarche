@@ -544,9 +544,6 @@
             android:name=".ui.SignOutActivity"
             android:screenOrientation="sensorPortrait" />
         <activity
-            android:name=".ui.account.loyalty.LoyaltyAuthenticationLegacyActivity"
-            android:screenOrientation="sensorPortrait" />
-        <activity
             android:name="com.queue_it.androidsdk.QueueActivity"
             android:screenOrientation="sensorPortrait" />
         <activity

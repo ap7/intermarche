@@ -146,3 +146,22 @@ fun TopAppBarSearch(
         }
     }
 }
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun TopAppBarWithoutAction(
+    titleString: String? = null,
+    @StringRes titleRes: Int? = null,
+    titleAnnotatedString: AnnotatedString? = null,
+    titleResData: LabelHolder? = null
+) {
+    TopAppBar(
+        title = {
+            Text(
+                toAnnotatedString(titleString, titleRes, titleAnnotatedString, titleResData),
+                style = ItmTextStyles.title1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    )
+}

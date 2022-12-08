@@ -210,8 +210,8 @@
         <item name="android:textColor">?attr/colorPrimary</item>
         <item name="android:background">@drawable/bg_button_primary</item>
         <item name="android:textAppearance">@style/buttonM</item>
-        <item name="android:minHeight">@dimen/min_touch</item>
-        <item name="android:minWidth">@dimen/min_touch</item>
+        <item name="android:minHeight">@dimen/value_40dp</item>
+        <item name="android:minWidth">58dp</item>
     </style>
 
     <style name="SecondaryButton" parent="AppTheme.Button">

@@ -173,7 +173,6 @@ class HomeActivity :
         setSupportActionBar(findViewById(R.id.home_toolbar))
         supportActionBar?.setDisplayShowTitleEnabled(false)
         swipeRefresh.setOnRefreshListener(::onRefreshAll)
-
         lifecycle.addObserver(viewModel)
         bindings.model = viewModel
         bindings.lifecycleOwner = this
@@ -413,6 +412,9 @@ class HomeActivity :
 
     override fun onResume() {
         super.onResume()
+        if (shouldShowRequestPermissionRationale(android.Manifest.permission.POST_NOTIFICATIONS)) {
+            Batch.Push.requestNotificationPermission(this)
+        }
         manageInAppBatch()
         loadHeaderRemoteImage()
         storeDisposable += viewModel.observeStore()

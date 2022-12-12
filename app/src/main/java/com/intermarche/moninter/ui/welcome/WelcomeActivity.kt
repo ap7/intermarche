@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.welcome
 import android.app.Activity
 import android.os.Bundle
 import androidx.compose.ui.platform.ComposeView
+import com.batch.android.Batch
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseActivity
@@ -40,6 +41,8 @@ class WelcomeActivity :
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.signInComponent().inject(this)
+
+        Batch.Push.requestNotificationPermission(this)
         findViewById<ComposeView>(R.id.compose_view).setContent {
             WelcomeScreenCompose(
                 onSearchClick = {

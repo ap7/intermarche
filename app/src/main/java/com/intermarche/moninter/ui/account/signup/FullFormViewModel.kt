@@ -21,6 +21,11 @@ abstract class FullFormViewModel(
     protected val accountService: AccountService,
     val form: FullFormModel
 ) {
+    companion object {
+        private const val USER_NOT_ACTIVATED_ERROR_CODE = "USER_NOT_ACTIVATED"
+        private const val EMAIL_ALREADY_USED_ERROR_CODE = "EMAIL_ALREADY_USED"
+        private const val NOT_ACTIVE_ACCOUNT_ERROR_CODE = "erreur.compte.inactif"
+    }
 
     abstract val isCreation: Boolean
 
@@ -127,13 +132,13 @@ abstract class FullFormViewModel(
         return when (t) {
             is NetworkAccountService.FieldValidationException -> {
                 when (t.code) {
-                    "EMAIL_ALREADY_USED" -> {
+                    EMAIL_ALREADY_USED_ERROR_CODE -> {
                         Completable.error(EmailAlreadyExistException())
                     }
                     InvalidEmailException.ERROR_CODE -> {
                         Completable.error(InvalidEmailException())
                     }
-                    "erreur.compte.inactif" -> {
+                    NOT_ACTIVE_ACCOUNT_ERROR_CODE, USER_NOT_ACTIVATED_ERROR_CODE -> {
                         Completable.error(InactiveAccountException())
                     }
                     else -> CompletableError(UnexpectedAccountException())

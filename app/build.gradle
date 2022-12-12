@@ -10,8 +10,8 @@ apply plugin: 'com.google.firebase.appdistribution'
 apply plugin: 'androidx.navigation.safeargs.kotlin'
 apply plugin: 'com.github.triplet.play'
 
-ext.versionMajor = 8
-ext.versionMinor = 9
+ext.versionMajor = 9
+ext.versionMinor = 0
 ext.versionPatch = 0
 ext.versionClassifier = ""
 

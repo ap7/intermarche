@@ -104,6 +104,7 @@ import com.intermarche.moninter.ui.home.v2.HomeCustomisationActivity
 import com.intermarche.moninter.ui.mkp.sellerinfo.MkpSellerEvaluationsListActivity
 import com.intermarche.moninter.ui.mkp.sellerinfo.MkpSellerInfoActivity
 import com.intermarche.moninter.ui.mkp.selleroffer.MkpSellerOfferActivity
+import com.intermarche.moninter.ui.mkp.selleroffer.products.MkpSellerListProductFragment
 import com.intermarche.moninter.ui.mobileLanding.MobileLandingActivity
 import com.intermarche.moninter.ui.notification.NotificationCenterActivity
 import com.intermarche.moninter.ui.offers.CustomOfferProductsActivity
@@ -368,4 +369,5 @@ interface AppComponent {
     fun inject(activity: SellerRatingFormActivity)
 
     fun inject(fragment: ShopProductDefaultListFragment)
+    fun inject(fragment: MkpSellerListProductFragment)
 }

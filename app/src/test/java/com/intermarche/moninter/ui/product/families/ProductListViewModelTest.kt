@@ -19,7 +19,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.asSuccess
-import com.intermarche.moninter.ui.shared.views.product.filter.Mode.CATEGORY
+import com.intermarche.moninter.ui.shared.views.product.filter.Mode.Category
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
@@ -84,7 +84,7 @@ class ProductListViewModelTest {
             userSession = mock(),
             tagContext = mock(),
             luckyCartUseCase = adsFactory,
-            modeFilter = CATEGORY,
+            modeFilter = Category,
             localPreferences = mock(),
             tagManager = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase,

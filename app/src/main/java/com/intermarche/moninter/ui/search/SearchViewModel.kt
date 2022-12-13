@@ -38,7 +38,7 @@ import com.intermarche.moninter.ui.productList.QueryParamsSearch
 import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
-import com.intermarche.moninter.ui.shared.views.product.filter.Mode.SEARCH
+import com.intermarche.moninter.ui.shared.views.product.filter.Mode.Search
 import com.intermarche.moninter.ui.toUiModel
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -83,7 +83,7 @@ class SearchViewModelFactory(
             userSession,
             tagContext,
             getHomeGalleriesInteractor,
-            modeFilter = SEARCH,
+            modeFilter = Search,
             luckyCartUseCase = luckyCartUseCase,
             retailMediaUseCase = retailMediaUseCase,
             localPreferences = localPreferences,

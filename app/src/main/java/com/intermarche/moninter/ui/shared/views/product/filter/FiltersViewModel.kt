@@ -7,11 +7,19 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.product.FiltrableProductListUseCase
 import com.intermarche.moninter.domain.product.Sort
+import com.intermarche.moninter.domain.product.Sort.DEFAULT
+import com.intermarche.moninter.domain.product.Sort.PRICE_ASCENDING
+import com.intermarche.moninter.domain.product.Sort.PRICE_DESCENDING
+import com.intermarche.moninter.domain.product.Sort.PRICE_PER_KILO_ASCENDING
+import com.intermarche.moninter.domain.product.Sort.PRICE_PER_KILO_DESCENDING
 import com.intermarche.moninter.domain.product.search.FilterType
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.product.search.Query.FilterState.ENABLED
+import com.intermarche.moninter.domain.product.search.Query.FilterState.SELECTED
 import com.intermarche.moninter.domain.utils.RequestState
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -200,7 +208,7 @@ class FiltersViewModel(
             FilterSwitchViewModel(
                 filter = it,
                 state = it.state,
-                label = getStringI18N(R.string.productsfilters_france_origin),
+                label = getStringI18N(R.string.productsfilters_france_origin)
             )
         } else null
     }
@@ -223,31 +231,16 @@ class FiltersViewModel(
     @Suppress("LongMethod")
     private fun buildFilters(filters: List<Query.Filter>): List<BaseFilterSortListItem> {
         val mutableListFilterGroupViewModel = mutableListOf<BaseFilterSortListItem>()
-        if (modeFilter != Mode.PROSPECTUS) {
-            val sortGroup = ChipsGroupModel(
-                getStringI18N(R.string.productsfilters_sort_title),
-                null,
-                expanded = expandedGroups[null] ?: false,
-                filters = listOf(
-                    Sort.DEFAULT,
-                    Sort.PRICE_ASCENDING, Sort.PRICE_DESCENDING,
-                    Sort.PRICE_PER_KILO_ASCENDING, Sort.PRICE_PER_KILO_DESCENDING
-                ).map {
-                    SortChipsModel(
-                        it, it.toLabel(),
-                        if (it == parentViewModel.currentSort)
-                            Query.FilterState.SELECTED else
-                            Query.FilterState.ENABLED
-                    )
-                }.sortedBy { filterViewModel -> filterViewModel.state.order }
-            )
+        if (modeFilter.showSortSection) {
+            val sortGroup = generateSortSection()
             mutableListFilterGroupViewModel.add(sortGroup)
         }
         val originFranceFilter = buildOriginFranceFilter(filters)
-        val filtersWithoutOriginFrance = if (FeatureFlippingConfig.isOriginFranceEnabled())
+        val filtersWithoutOriginFrance = if (FeatureFlippingConfig.isOriginFranceEnabled()) {
             filters.filterNot {
                 it.id == FRANCE_ORIGIN_FILTER_ID
-            } else filters
+            }
+        } else filters
         val filtersGroup = filtersWithoutOriginFrance.groupBy { it.type }
             .mapNotNull { entry ->
                 val entryKey = entry.key
@@ -269,9 +262,9 @@ class FiltersViewModel(
                             // override state of filter in case of enabled only
                             state = when (filter.state) {
                                 Query.FilterState.ENABLED -> {
-                                    if (filter in parentViewModel.userSelectedFilters)
+                                    if (filter in parentViewModel.userSelectedFilters) {
                                         Query.FilterState.SELECTED
-                                    else filter.state
+                                    } else filter.state
                                 }
                                 else -> filter.state
                             }
@@ -290,7 +283,7 @@ class FiltersViewModel(
         if (originFranceFilter != null) {
             mutableListFilterGroupViewModel.add(originFranceFilter)
         }
-        if (parentViewModel is BaseViewModelProductList) {
+        if (parentViewModel is BaseViewModelProductList && modeFilter.showItmOnlyProductFilter) {
             mutableListFilterGroupViewModel.add(
                 OptinFilterViewModel(
                     label = getStringI18N(R.string.productsfilters_itm_only),
@@ -302,6 +295,32 @@ class FiltersViewModel(
             )
         }
         return mutableListFilterGroupViewModel.toList()
+    }
+
+    private fun generateSortSection(): ChipsGroupModel {
+        val sortGroup = ChipsGroupModel(
+            getStringI18N(string.productsfilters_sort_title),
+            null,
+            expanded = expandedGroups[null] ?: false,
+            filters = listOf(
+                DEFAULT,
+                PRICE_ASCENDING,
+                PRICE_DESCENDING,
+                PRICE_PER_KILO_ASCENDING,
+                PRICE_PER_KILO_DESCENDING
+            ).map {
+                SortChipsModel(
+                    it,
+                    it.toLabel(),
+                    if (it == parentViewModel.currentSort) {
+                        SELECTED
+                    } else {
+                        ENABLED
+                    }
+                )
+            }.sortedBy { filterViewModel -> filterViewModel.state.order }
+        )
+        return sortGroup
     }
 
     private fun toggleFilter(item: FilterTypeDisplay) {

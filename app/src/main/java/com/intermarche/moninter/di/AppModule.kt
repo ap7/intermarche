@@ -26,6 +26,7 @@ import com.intermarche.moninter.data.network.account.management.NetworkAccountSe
 import com.intermarche.moninter.data.network.account.management.NetworkUserAddressesRepository
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.coupon.NetworkCouponRepository
+import com.intermarche.moninter.data.network.mkp.seller.offer.MkpSellerOfferRepository
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.domain.DynamicPositionsRepository
@@ -217,6 +218,7 @@ import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewMod
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModelFactory
 import com.intermarche.moninter.ui.mkp.sellerinfo.MkpSellerEvaluationListViewModelFactoryBuilder
+import com.intermarche.moninter.ui.mkp.selleroffer.products.MkpSellerListProductViewModelFactory
 import com.intermarche.moninter.ui.mobileLanding.MobileLandingViewModelFactory
 import com.intermarche.moninter.ui.notification.NotificationCenterViewModelFactory
 import com.intermarche.moninter.ui.offers.CustomOfferProductsViewModelFactory
@@ -2035,4 +2037,38 @@ class AppModule(private val application: Application) {
         saveUserDriveStoreInteractor = saveUserDriveStoreInteractor,
         usualProductsRepository = usualProductsRepository
     )
+
+    @Suppress("LongParameterList")
+    @Provides
+    fun provideMkpSellerListProductViewModelFactory(
+        mkpSellerOfferRepository: MkpSellerOfferRepository,
+        shoppingCart: ShoppingCart,
+        locale: Locale,
+        resources: AndroidResources,
+        exceptionReporter: ExceptionReporter,
+        userSession: UserSession,
+        tagContext: TagContext,
+        storesManager: UserStoresManager,
+        luckyCartUseCase: LuckyCartUseCase,
+        localPreferences: LocalPreferences,
+        tagManager: TagManager,
+        quantityUpdateUseCase: QuantityUpdateUseCase,
+        getShopUseCase: GetShopUseCase
+    ): MkpSellerListProductViewModelFactory {
+        return MkpSellerListProductViewModelFactory(
+            sellerOfferRepository = mkpSellerOfferRepository,
+            shoppingCart = shoppingCart,
+            locale = locale,
+            resources = resources,
+            exceptionReporter = exceptionReporter,
+            userSession = userSession,
+            tagContext = tagContext,
+            storesManager = storesManager,
+            luckyCartUseCase = luckyCartUseCase,
+            localPreferences = localPreferences,
+            tagManager = tagManager,
+            quantityUpdateUseCase = quantityUpdateUseCase,
+            getShopUseCase = getShopUseCase
+        )
+    }
 }

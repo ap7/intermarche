@@ -14,7 +14,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.productList.BaseViewModelProductList
-import com.intermarche.moninter.ui.shared.views.product.filter.Mode.CATEGORY
+import com.intermarche.moninter.ui.shared.views.product.filter.Mode.Category
 import java.util.Locale
 
 interface ProductListViewModelFactory {
@@ -49,7 +49,7 @@ class ProductListViewModelShopFactory(
             tagContext,
             storesManager,
             luckyCartUseCase = luckyCartUseCase,
-            modeFilter = CATEGORY,
+            modeFilter = Category,
             localPreferences = localPreferences,
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,

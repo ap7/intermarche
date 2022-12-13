@@ -102,6 +102,8 @@ import com.intermarche.moninter.data.network.loyalty.voucher.CatalinaEncrypter
 import com.intermarche.moninter.data.network.loyalty.voucher.NetworkVoucherRepository
 import com.intermarche.moninter.data.network.loyalty.voucher.UserVouchersStatus
 import com.intermarche.moninter.data.network.loyalty.voucher.VoucherApi
+import com.intermarche.moninter.data.network.mkp.seller.offer.MkpSellerOfferRepository
+import com.intermarche.moninter.data.network.mkp.seller.offer.MkpSellerProductApi
 import com.intermarche.moninter.data.network.notification.NotificationRepositoryImpl
 import com.intermarche.moninter.data.network.offers.CustomOffersApi
 import com.intermarche.moninter.data.network.offers.CustomOffersRepositoryImpl
@@ -445,7 +447,7 @@ class DataModule {
             converter,
             isUserConnectedInit = onlinePreferences.containsAccount(),
             onlinePreferences = onlinePreferences,
-            exceptionReporter = exceptionReporter,
+            exceptionReporter = exceptionReporter
         )
     }
 
@@ -1131,7 +1133,7 @@ class DataModule {
         luckyCartGameApi: LuckyCartGameApi,
         onlinePreferences: OnlinePreferences,
         luckyCartShopperEventsApi: LuckyCartShopperEventsApi,
-        luckyCartShopperExperienceApi: LuckyCartShopperExperienceApi,
+        luckyCartShopperExperienceApi: LuckyCartShopperExperienceApi
     ): LuckyCartRepository = LuckyCartRepositoryImpl(
         luckyCartApi = luckCartApi,
         luckyCartGameApi = luckyCartGameApi,
@@ -1485,7 +1487,7 @@ class DataModule {
     @Provides
     fun provideServerCartsRepository(
         cartApi: CartApi,
-        gson: Gson,
+        gson: Gson
     ): ServerCartsRepository = ServerCartsRepositoryImpl(
         cartApi = cartApi,
         gson = gson
@@ -1505,4 +1507,13 @@ class DataModule {
         mkpSellerRatingApi,
         gson
     )
+
+    @Provides
+    fun provideMkpSellerOfferRepository(
+        sellerProductApi: MkpSellerProductApi
+    ): MkpSellerOfferRepository {
+        return MkpSellerOfferRepository(
+            sellerProductApi = sellerProductApi
+        )
+    }
 }

@@ -158,7 +158,9 @@ class FlutterProspectusActivity :
                         }
                         val prospectusJsonElement = gson.toJsonTree(
                             it.copy(
-                                prospectusProducts = it.prospectusProducts?.copy(products = products)
+                                prospectusProducts = it.prospectusProducts?.copy(
+                                    products = products
+                                )
                             )
                         )
                         prospectusJsonElement.asJsonObject.addProperty("title", prospectusName)
@@ -277,7 +279,7 @@ class FlutterProspectusActivity :
                         showFilterFragment(
                             filterUseCase = viewModel.prospectusProductsUseCase,
                             fragmentManager = supportFragmentManager,
-                            mode = Mode.PROSPECTUS
+                            mode = Mode.Prospectus
                         )
                     }
                 }

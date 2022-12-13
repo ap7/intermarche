@@ -10,8 +10,11 @@ import kotlinx.parcelize.Parcelize
 @Keep
 data class ProductsSearchResponseJson(
     @SerializedName("searchResultsMetaData") val metadata: MetadataJson,
-    @SerializedName("produits", alternate = ["results"]) val products: List<ProductJson>,
-    @SerializedName("filtres") val filters: List<ProductSearchFilterJson>,
+    @SerializedName(
+        "produits",
+        alternate = ["results", "products"]
+    ) val products: List<ProductJson>,
+    @SerializedName("filtres", alternate = ["filters"]) val filters: List<ProductSearchFilterJson>,
     @SerializedName("isPresentAlcoholProduct") val isPresentAlcoholProduct: Boolean = false,
     @SerializedName("redirectionShopId") val redirectionShopId: String?
 ) : Parcelable {

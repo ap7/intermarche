@@ -885,10 +885,12 @@ class TagManager(
     ) {
         Timber.e("appellant $appellant")
         tagContext.initDataLayer()
-
         val screenTAG = getScreenTAG(appellant)
-        tagContext.updatePageName(pageName = getPageNameValue(screenTAG, appellant))
-        tagContext.updateEventScreen(getPageNameValue(screenTAG, appellant))
+        if (screenTAG != null) {
+            val pageName = getPageNameValue(screenTAG, appellant)
+            tagContext.updatePageName(pageName = pageName)
+            tagContext.updateEventScreen(screenName = pageName)
+        }
 
         val computedScreenTag = if (overrideTagName.isNullOrBlank()) {
             tagContext.screensVariables[PAGE_NAME_KEY]
@@ -941,7 +943,6 @@ class TagManager(
         overrideTagName: String? = null
     ) {
         GlobalScope.launch(Dispatchers.IO) {
-            tagContext.updateEventScreen(appellant)
             if (!isPdmParsed) {
                 kotlin.runCatching {
                     initPDMData().awaitFirst()
@@ -1717,7 +1718,7 @@ class TagManager(
                     EVENT_SCREEN_KEY,
                     tagContext.getScreenVariable(PAGE_NAME_KEY).toString()
                 )
-                eComBundle.putParcelableArray(
+                eComBundle.putParcelableArrayList(
                     FirebaseAnalytics.Param.ITEMS,
                     products.mapIndexed { index, product ->
                         product.toBundle(
@@ -1729,7 +1730,7 @@ class TagManager(
                             isInDetails = false,
                             productNutrition = null
                         )
-                    }.toTypedArray()
+                    }.toJavaArrayList()
                 )
                 fireBaseTagManager.sendEcomTag(EComTag(eComBundle, "view_item"))
             }

@@ -42,7 +42,7 @@ import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.product.Data as ProductData
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig
-import com.intermarche.moninter.ui.shared.views.product.filter.Mode.SEARCH
+import com.intermarche.moninter.ui.shared.views.product.filter.Mode.Search
 import com.intermarche.moninter.ui.shared.views.product.filter.QueryFixtures
 import com.intermarche.moninter.ui.store.Data as StoreData
 import com.intermarche.moninter.utils.any
@@ -168,7 +168,7 @@ class SearchViewModelTest {
             userSession = mock(),
             tagContext = mock(),
             getHomeGalleriesInteractor = mock(),
-            modeFilter = SEARCH,
+            modeFilter = Search,
             luckyCartUseCase = luckyCartUseCase,
             retailMediaUseCase = retailMediaUseCase,
             onlinePreferences = mock(),

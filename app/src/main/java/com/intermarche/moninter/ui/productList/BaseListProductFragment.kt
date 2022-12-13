@@ -102,7 +102,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
         view.findViewById<ComposeView>(R.id.fab_filter)?.setContent {
             FABFiltersComponent(state = viewModel.filtersFabState) {
                 disposables.clear()
-                injector.initializeFilterComponent(viewModel, Mode.CATEGORY)
+                injector.initializeFilterComponent(viewModel, Mode.Category)
                 requireActivity().showFilterFragment(
                     filterUseCase = viewModel,
                     fragmentManager = parentFragmentManager,

@@ -328,7 +328,7 @@ class ProspectusViewModel(
 
     fun getFiltersViewModelFactory() = FiltersViewModelFactory(
         prospectusProductsUseCase,
-        com.intermarche.moninter.ui.shared.views.product.filter.Mode.PROSPECTUS
+        com.intermarche.moninter.ui.shared.views.product.filter.Mode.Prospectus
     )
 }
 

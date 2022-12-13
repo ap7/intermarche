@@ -34,6 +34,7 @@ import com.intermarche.moninter.data.network.favourite.FavouriteListsApi
 import com.intermarche.moninter.data.network.gasstation.GasStationApi
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
 import com.intermarche.moninter.data.network.loyalty.voucher.VoucherApi
+import com.intermarche.moninter.data.network.mkp.seller.offer.MkpSellerProductApi
 import com.intermarche.moninter.data.network.offers.CustomOffersApi
 import com.intermarche.moninter.data.network.order.OrdersPlacedApi
 import com.intermarche.moninter.data.network.order.marketplace.contact.MkpSellerContactApi
@@ -160,15 +161,15 @@ class NetworkModule {
     ): OkHttpClient {
         val builder = Builder()
             .connectTimeout(
-                if (BuildConfig.DEBUG && FeatureFlippingConfig.isLongRequestTimeoutEnabled())
+                if (BuildConfig.DEBUG && FeatureFlippingConfig.isLongRequestTimeoutEnabled()) {
                     DEBUG_LONG_CONNECTION_TIMEOUT
-                else CONNECTION_TIMEOUT,
+                } else CONNECTION_TIMEOUT,
                 SECONDS
             )
             .readTimeout(
-                if (BuildConfig.DEBUG && FeatureFlippingConfig.isLongRequestTimeoutEnabled())
+                if (BuildConfig.DEBUG && FeatureFlippingConfig.isLongRequestTimeoutEnabled()) {
                     DEBUG_LONG_READ_TIMEOUT
-                else READ_TIMEOUT,
+                } else READ_TIMEOUT,
                 SECONDS
             )
             .addInterceptor(
@@ -598,7 +599,9 @@ class NetworkModule {
         gsonConverterFactory: GsonConverterFactory
     ): LuckyCartShopperEventsApi {
         return buildRetrofit(
-            okHttpClient, urlEnvConfig.luckyCartShopperEventsUrl, gsonConverterFactory
+            okHttpClient,
+            urlEnvConfig.luckyCartShopperEventsUrl,
+            gsonConverterFactory
         ).create(LuckyCartShopperEventsApi::class.java)
     }
 
@@ -609,7 +612,9 @@ class NetworkModule {
         gsonConverterFactory: GsonConverterFactory
     ): LuckyCartShopperExperienceApi {
         return buildRetrofit(
-            okHttpClient, urlEnvConfig.luckyCartShopperExperienceUrl, gsonConverterFactory
+            okHttpClient,
+            urlEnvConfig.luckyCartShopperExperienceUrl,
+            gsonConverterFactory
         ).create(LuckyCartShopperExperienceApi::class.java)
     }
 
@@ -779,5 +784,18 @@ class NetworkModule {
             urlEnvConfig.mkpSellerRatingBaseUrl,
             gsonConverterFactory
         ).create(MkpSellerRatingApi::class.java)
+    }
+
+    @Provides
+    fun provideMkpSellerProductApi(
+        okHttpClient: OkHttpClient,
+        urlEnvConfig: UrlEnvConfig,
+        gsonConverterFactory: GsonConverterFactory
+    ): MkpSellerProductApi {
+        return buildRetrofit(
+            okHttpClient,
+            urlEnvConfig.productApiBaseUrl,
+            gsonConverterFactory
+        ).create(MkpSellerProductApi::class.java)
     }
 }

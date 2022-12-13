@@ -6,19 +6,41 @@ import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
+import androidx.core.view.isVisible
+import androidx.fragment.app.commit
+import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.SellerOfferActivityBinding
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Seller
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
+import com.intermarche.moninter.ui.State.Error
+import com.intermarche.moninter.ui.State.Loading
+import com.intermarche.moninter.ui.State.Success
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
+import com.intermarche.moninter.ui.favourite.ListItemViewModel
+import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.mkp.sellerinfo.MkpSellerInfoActivity
+import com.intermarche.moninter.ui.mkp.selleroffer.products.MkpSellerListProductFragment
+import com.intermarche.moninter.ui.productList.BaseListProductFragment
+import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
+import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersComponent
+import com.intermarche.moninter.ui.shared.views.product.filter.showFilterFragment
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.launch
 
-class MkpSellerOfferActivity : BaseShoppingCartToolbarActivity(R.layout.seller_offer_activity) {
+class MkpSellerOfferActivity :
+    BaseShoppingCartToolbarActivity(R.layout.seller_offer_activity),
+    QuantityPickerDialog.OnDialogInteractionListener,
+    BaseListProductFragment.Delegate,
+    ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback {
     companion object {
         private const val SELLER_EXTRA_KEY = "seller_key_extra"
 
@@ -45,22 +67,99 @@ class MkpSellerOfferActivity : BaseShoppingCartToolbarActivity(R.layout.seller_o
         intent.getParcelableExtra<Seller>(SELLER_EXTRA_KEY)?.let { seller ->
             bindings.title.text = seller.name
             findViewById<ComposeView>(R.id.seller_header_info).setContent {
-                val sellerScreenState = viewModel.state.collectAsState()
                 MonInterTheme {
-                    MkpSellerOfferScreen(
-                        sellerScreenState = sellerScreenState.value,
-                        onSellerOfferReviewClick = {
-                            goTo(MkpSellerInfoActivity.createIntent(this, seller))
-                        },
-                        retrySellerInfo = { viewModel.retrySellerInfo() }
-                    )
+                    val sellerScreenState = viewModel.state.collectAsState()
+                    sellerScreenState.value.let { it as? Success }?.let {
+                        MkpSellerOfferHeader(
+                            sellerInfo = it.data.mkpSellerInfo,
+                            onSellerOfferReviewClick = {
+                                goTo(
+                                    MkpSellerInfoActivity.createIntent(
+                                        source = this@MkpSellerOfferActivity,
+                                        seller = seller
+                                    )
+                                )
+                            }
+                        )
+                    }
                 }
             }
+            bindContent(seller)
         } ?: finish()
+    }
+
+    private fun bindContent(seller: Seller) {
+        lifecycleScope.launch {
+            val composeContent = findViewById<ComposeView>(R.id.content_state)
+            viewModel.state.onEach {
+                when (it) {
+                    is Error, is Loading -> {
+                        composeContent.apply {
+                            isVisible = true
+                            setContent {
+                                MonInterTheme {
+                                    MkpSellerOfferScreen(
+                                        sellerScreenState = it,
+                                        retrySellerInfo = { viewModel.retrySellerInfo() }
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    is Success -> {
+                        composeContent.isVisible = false
+                        val fragment: MkpSellerListProductFragment =
+                            MkpSellerListProductFragment.newInstance(seller)
+                        supportFragmentManager.commit {
+                            replace(R.id.fragment_container, fragment)
+                        }
+                        bindings.fabFilter.setContent {
+                            FABFiltersComponent(state = viewModel.filtersFabState) {
+                                showFilterFragment(
+                                    filterUseCase = fragment.viewModel,
+                                    fragmentManager = supportFragmentManager,
+                                    mode = fragment.viewModel.modeFilter
+                                )
+                            }
+                        }
+                    }
+                }
+            }.launchIn(lifecycleScope)
+        }
     }
 
     override fun onSupportNavigateUp(): Boolean {
         finish()
         return true
+    }
+
+/* ***************** */
+/*  Quantity Picker  */
+/* ***************** */
+
+    override fun onQuantityItemPicked(
+        product: Product,
+        newQuantity: Int,
+        oldQuantity: Int,
+        offerId: String?,
+        auctionId: String?
+    ) {
+        viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
+        tagManager.tagAddToCart(product, newQuantity, oldQuantity, auctionId = auctionId)
+    }
+
+    override fun showQuantityPicker(product: Product, offerId: String?, auctionId: String?) {
+        QuantityPickerDialog.show(
+            this,
+            product,
+            viewModel.getShoppingCartItemQuantity(product, offerId = offerId),
+            offerId = offerId,
+            auctionId = auctionId
+        )
+    }
+
+    override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
+        displayConfirmationSnackBar(this, shoppingListItem)
     }
 }

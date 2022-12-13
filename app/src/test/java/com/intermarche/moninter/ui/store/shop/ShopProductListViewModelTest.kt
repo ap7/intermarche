@@ -23,7 +23,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.productList.BaseViewModelProductList
-import com.intermarche.moninter.ui.shared.views.product.filter.Mode.CATEGORY
+import com.intermarche.moninter.ui.shared.views.product.filter.Mode.Category
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.given
@@ -71,7 +71,7 @@ class ShopProductListViewModelTest {
             luckyCartUseCase = adsFactory,
             storesManager = storesManager,
             tagContext = mock(),
-            modeFilter = CATEGORY,
+            modeFilter = Category,
             localPreferences = mock(),
             tagManager = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase,

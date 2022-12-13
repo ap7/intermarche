@@ -8,20 +8,14 @@ import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 @Composable
 fun MkpSellerOfferScreen(
     sellerScreenState: State<MkpSellerOfferState>,
-    onSellerOfferReviewClick: () -> Unit,
     retrySellerInfo: () -> Unit
 ) {
     when (sellerScreenState) {
         is State.Error -> ErrorState(
             throwable = sellerScreenState.throwable,
-            onClickPrimaryAction = {
-                retrySellerInfo()
-            }
+            onClickPrimaryAction = { retrySellerInfo() }
         )
         is State.Loading -> ItmLoaderLarge()
-        is State.Success -> MkpSellerOfferHeader(
-            sellerInfo = sellerScreenState.data.mkpSellerInfo,
-            onSellerOfferReviewClick = onSellerOfferReviewClick
-        )
+        is State.Success -> Unit
     }
 }

@@ -131,9 +131,11 @@
             android:id="@+id/container_scores"
             visible="@{modelInnit.productScoreInnit!=null||modelInnit.ecoScoreVisibility||modelNutriscore.hasNutriscore}"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/value_80dp"
+            android:layout_height="wrap_content"
             android:background="@color/grey50"
             android:gravity="center"
+            android:paddingTop="@dimen/value_16dp"
+            android:paddingBottom="@dimen/value_16dp"
             android:orientation="horizontal"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -147,11 +149,11 @@
                 android:background="@drawable/score_init_product_item_background"
                 android:onClick="@{() -> model.onInnitTopClicked()}"
                 android:orientation="vertical"
-                android:paddingEnd="@dimen/value_8dp"
                 app:layout_constraintBottom_toBottomOf="@+id/product_details_nutrition_level_image"
                 app:layout_constraintEnd_toStartOf="@+id/product_details_nutrition_level_image"
                 app:layout_constraintHorizontal_chainStyle="packed"
-                android:layout_margin="@dimen/value_16dp"
+                android:layout_marginStart="@dimen/value_16dp"
+                android:layout_marginEnd="@dimen/value_16dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/product_details_nutrition_level_image">
 
@@ -257,7 +259,8 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/product_details_nutrition_level_image"
                 app:layout_constraintTop_toTopOf="parent"
-                android:layout_margin="@dimen/value_16dp"/>
+                android:layout_marginStart="@dimen/value_16dp"
+                android:layout_marginEnd="@dimen/value_16dp" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <LinearLayout

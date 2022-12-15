@@ -45,7 +45,7 @@ class CommunityBabyViewModel(
 
     companion object {
         const val PREGNANCY_DURATION = 9L
-        const val BABY_MIN_AGE_DAYS = 1L
+        const val BABY_MIN_AGE_DAYS = 0L
         const val BABY_MAX_AGE_YEARS = 2L
     }
 

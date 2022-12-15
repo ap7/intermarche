@@ -107,7 +107,8 @@ class CommunitiesViewModel(
                 remainingDays = matchingResponse.expirationDate?.let {
                     ChronoUnit.DAYS.between(now.localDate(), it).toInt()
                 },
-                pregnancyOngoing = matchingResponse.communityDetails?.children?.firstOrNull()?.dueDate?.let { true },
+                pregnancyOngoing = matchingResponse.communityDetails
+                    ?.children?.firstOrNull()?.birthDate?.let { false } ?: true,
                 validSubscription = matchingResponse.expirationDate?.let {
                     it.isAfter(now.localDate())
                 }

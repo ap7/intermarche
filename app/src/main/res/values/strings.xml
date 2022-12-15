@@ -678,7 +678,7 @@
     <string name="advantages_v2_explanation_benefit_before">Bravo ! Vous allez bénéficier jusqu\'à la fin du mois de</string>
     <string name="advantages_v2_explanation_benefit_achieved">Bravo ! Vous bénéficiez jusqu\'à la fin du mois de</string>
     <string name="advantages_v2_explanation_benefit_brands">%1$d\%% sur tous les produits de nos marques Pâturages, Monique Ranou, Paquito et Chabrior</string>
-    <string name="advantages_v2_explanation_benefit_brand_suffix">dès 3 produits achetés en magasin.</string>
+    <string name="advantages_v2_explanation_benefit_brand_suffix">dès 3 produits achetés.</string>
     <string name="advantages_v2_explanation_generic">%1$s %2$s</string>
 
     <string name="advantages_explanation_bottom_sheet_title">Encore plus d\'avantages grâce à la carte de fidélité</string>
@@ -686,7 +686,7 @@
     <string name="advantages_explanation_text_title">Parmi les avantages fidélité</string>
 
     <string name="advantages_explanation_text1_v2">Des euros à cumuler sur votre carte de fidélité</string>
-    <string name="advantages_explanation_text2_v2">Jusqu’à 10% en avantage carte tous les jours sur tous les produits Pâturages, Monique Ranou, Paquito et Chabrior dès 3 produits achetés en magasin</string>
+    <string name="advantages_explanation_text2_v2">Jusqu’à 10% en avantage carte tous les jours sur tous les produits Pâturages, Monique Ranou, Paquito et Chabrior dès 3 produits achetés.</string>
     <string name="advantages_explanation_text3_v2">10% en avantage carte tous les jours avec la communauté bébés</string>
     <string name="advantages_explanation_text4_v2">10% en avantage carte tous les jours avec la communauté familles nombreuses</string>
     <string name="advantages_explanation_text5_v2">5% en avantage carte tous les jours sur toutes vos courses avec l’avantage petits budgets</string>

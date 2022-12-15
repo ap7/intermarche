@@ -127,17 +127,14 @@
             app:layout_constraintStart_toStartOf="parent"
             tools:text="6x50cl" />
 
-        <LinearLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/container_scores"
-            visible="@{modelInnit.productScoreInnit!=null||modelInnit.ecoScoreVisibility}"
+            visible="@{modelInnit.productScoreInnit!=null||modelInnit.ecoScoreVisibility||modelNutriscore.hasNutriscore}"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/value_80dp"
             android:background="@color/grey50"
             android:gravity="center"
-            android:layout_marginTop="@dimen/value_8dp"
             android:orientation="horizontal"
-            android:paddingTop="@dimen/value_8dp"
-            android:paddingBottom="@dimen/value_8dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/product_image_pager_indicator">
@@ -148,11 +145,15 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/score_init_product_item_background"
+                android:onClick="@{() -> model.onInnitTopClicked()}"
                 android:orientation="vertical"
                 android:paddingEnd="@dimen/value_8dp"
-                bind:layout_constraintStart_toEndOf="@id/score_border"
-                android:onClick="@{() -> model.onInnitTopClicked()}"
-                bind:layout_constraintTop_toTopOf="parent">
+                app:layout_constraintBottom_toBottomOf="@+id/product_details_nutrition_level_image"
+                app:layout_constraintEnd_toStartOf="@+id/product_details_nutrition_level_image"
+                app:layout_constraintHorizontal_chainStyle="packed"
+                android:layout_margin="@dimen/value_16dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/product_details_nutrition_level_image">
 
                 <ImageView
                     android:id="@+id/image_circle"
@@ -178,6 +179,7 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
+                    android:id="@+id/textView13"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/opensans_semibold"
@@ -204,16 +206,17 @@
                     app:layout_constraintTop_toBottomOf="@id/divider_score" />
 
                 <ImageView
+                    android:id="@+id/imageView9"
+                    visible="@{modelInnit.isAvoidableScore()}"
                     android:layout_width="@dimen/value_48dp"
                     android:layout_height="@dimen/value_48dp"
+                    android:background="@drawable/bg_score_innit"
+                    android:backgroundTint="@color/red_innit_avoid"
+                    android:padding="@dimen/value_12dp"
+                    android:src="@drawable/ic_avoid"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    android:background="@drawable/bg_score_innit"
-                    android:backgroundTint="@color/red_innit_avoid"
-                    android:src="@drawable/ic_avoid"
-                    visible="@{modelInnit.isAvoidableScore()}"
-                    android:padding="@dimen/value_12dp"
                     tools:visibility="visible" />
 
 
@@ -230,16 +233,32 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <ImageView
+                android:id="@+id/product_details_nutrition_level_image"
+                drawableRes="@{modelNutriscore.nutriScoreFirstTabImage}"
+                visible="@{modelNutriscore.hasNutriscore}"
+                android:layout_width="@dimen/value_104dp"
+                android:layout_height="@dimen/value_56dp"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop"
+                app:layout_constraintBottom_toBottomOf="@+id/product_details_ecoscore_level_image"
+                app:layout_constraintEnd_toStartOf="@+id/product_details_ecoscore_level_image"
+                app:layout_constraintStart_toEndOf="@+id/score_container_header"
+                app:layout_constraintTop_toTopOf="@+id/product_details_ecoscore_level_image"
+                tools:src="@drawable/ic_nutri_score_a" />
+
+            <ImageView
                 android:id="@+id/product_details_ecoscore_level_image"
                 imageUrl="@{modelInnit.ecoScoreSmallImageUrl}"
                 visible="@{modelInnit.ecoScoreVisibility}"
                 android:layout_width="@dimen/score_image_width"
                 android:layout_height="@dimen/score_image_height"
                 android:onClick="@{() -> model.onEcoscoreTopClicked()}"
-                android:layout_marginStart="@dimen/value_32dp"
-                android:layout_marginEnd="@dimen/value_32dp"
-                android:contentDescription="@null" />
-        </LinearLayout>
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/product_details_nutrition_level_image"
+                app:layout_constraintTop_toTopOf="parent"
+                android:layout_margin="@dimen/value_16dp"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <LinearLayout
             android:layout_width="match_parent"

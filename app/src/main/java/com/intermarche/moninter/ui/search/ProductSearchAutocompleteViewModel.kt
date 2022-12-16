@@ -79,6 +79,7 @@ class ProductSearchAutocompleteViewModel(
 
     companion object {
         const val debounceAutoComplete = 500L
+        const val MIN_AUTO_COMPLETE_QUERY_LENGTH = 3
     }
 
     /* *********************************************
@@ -288,7 +289,7 @@ class ProductSearchAutocompleteViewModel(
             .switchMapSingle { searchTerms ->
                 val store = currentStore.value
                 when {
-                    searchTerms.length < 2 -> Single.just(emptyList())
+                    searchTerms.length < MIN_AUTO_COMPLETE_QUERY_LENGTH -> Single.just(emptyList())
 
                     store == null -> {
                         Timber.e("A store should be set before completion may work...")

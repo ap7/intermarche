@@ -336,6 +336,13 @@
                             android:paddingTop="@dimen/value_4dp"
                             android:paddingBottom="@dimen/value_4dp" />
 
+                        <androidx.compose.ui.platform.ComposeView
+                            android:id="@+id/home_tile_prospectus"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingTop="@dimen/value_8dp"
+                            android:paddingBottom="@dimen/value_8dp"/>
+
                         <include
                             android:id="@+id/home_tgtg"
                             layout="@layout/tgtg_layout"

@@ -1916,6 +1916,7 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="home_shop_promotions">Toutes nos promos</string>
     <string name="home_promo_shops_title">Promotions et prospectus</string>
     <string name="home_promo_shops_slider_title">Promotions</string>
+    <string name="home_promo_shops_prospectus_title">Prospectus</string>
     <string name="prospectus_item_title">Feuilleter les prospectus</string>
 
     <string name="shop_no_product">Il n\'y a pas de produits correspondant à cette opération commerciale dans ce magasin</string>

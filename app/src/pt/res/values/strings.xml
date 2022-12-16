@@ -3044,6 +3044,7 @@
   <!--home_slider_promo-->
 
   <string name="home_promo_shops_slider_title">T_Promotions</string>
+  <string name="home_promo_shops_prospectus_title">T_Prospectus</string>
   <string name="home_promo_shops_card_see_more_products">T_Voir plus de produits</string>
 
   <!--new cell product-->

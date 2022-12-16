@@ -68,7 +68,7 @@ class FiltersViewModelTest {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
         WordingServiceImp.wordingRepository = wordingRepository
-        viewModel = FiltersViewModel(filtrableProductListUseCase, Mode.Category, testDispatcher)
+        viewModel = FiltersViewModel(filtrableProductListUseCase, Mode.Category(), testDispatcher)
         given(filtrableProductListUseCase.currentSort).willReturn(Sort.DEFAULT)
         FeatureFlippingLocal.init(mockPref)
     }

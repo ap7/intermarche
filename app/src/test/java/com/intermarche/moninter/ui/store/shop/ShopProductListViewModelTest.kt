@@ -71,7 +71,7 @@ class ShopProductListViewModelTest {
             luckyCartUseCase = adsFactory,
             storesManager = storesManager,
             tagContext = mock(),
-            modeFilter = Category,
+            initialFilterMode = Category(),
             localPreferences = mock(),
             tagManager = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase,

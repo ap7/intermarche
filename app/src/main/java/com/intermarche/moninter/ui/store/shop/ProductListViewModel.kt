@@ -49,7 +49,7 @@ class ProductListViewModelShopFactory(
             tagContext,
             storesManager,
             luckyCartUseCase = luckyCartUseCase,
-            modeFilter = Category,
+            initialFilterMode = Category(),
             localPreferences = localPreferences,
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,

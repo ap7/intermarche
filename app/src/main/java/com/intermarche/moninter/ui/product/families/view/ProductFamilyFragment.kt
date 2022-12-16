@@ -280,7 +280,7 @@ class ProductFamilyFragment :
     override fun shouldAddLuckyCart() = true
 
     override fun setCategory() {
-        viewModel.setCategory(family.id)
+        viewModel.setCategory(family.id, universeId)
     }
 
     override fun sendAddToCart(product: Product) {

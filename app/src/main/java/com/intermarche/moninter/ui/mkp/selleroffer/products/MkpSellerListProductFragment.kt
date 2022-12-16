@@ -125,7 +125,7 @@ class MkpSellerListProductViewModelFactory(
             tagContext = tagContext,
             storesManager = storesManager,
             luckyCartUseCase = luckyCartUseCase,
-            modeFilter = Mode.SearchMkp,
+            initialFilterMode = Mode.SearchMkp,
             localPreferences = localPreferences,
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,

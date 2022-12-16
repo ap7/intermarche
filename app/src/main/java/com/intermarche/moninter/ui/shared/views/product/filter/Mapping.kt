@@ -7,30 +7,23 @@ import proguard.annotation.Keep
 
 @Keep
 sealed class Mode(
-    val showSortSection: Boolean,
-    val showItmOnlyProductFilter: Boolean
+    open val showSortSection: Boolean,
+    open val showItmOnlyProductFilter: Boolean
 ) {
+    @Keep
     object Search : Mode(showSortSection = true, showItmOnlyProductFilter = true)
-    object Category : Mode(showSortSection = true, showItmOnlyProductFilter = true)
-    object Prospectus : Mode(showSortSection = false, showItmOnlyProductFilter = false)
-    object SearchMkp : Mode(showSortSection = false, showItmOnlyProductFilter = false)
-    companion object {
-        fun values(): Array<Mode> {
-            return arrayOf(Search, Category, Prospectus, SearchMkp)
-        }
 
-        fun valueOf(value: String): Mode {
-            return when (value) {
-                "SEARCH" -> Search
-                "CATEGORY" -> Category
-                "PROSPECTUS" -> Prospectus
-                "SEARCH_MKP" -> SearchMkp
-                else -> throw IllegalArgumentException(
-                    "No object com.intermarche.moninter.ui.shared.views.product.filter.Mode.$value"
-                )
-            }
-        }
-    }
+    @Keep
+    data class Category(
+        override val showSortSection: Boolean = true,
+        override val showItmOnlyProductFilter: Boolean = true
+    ) : Mode(showSortSection, showItmOnlyProductFilter)
+
+    @Keep
+    object Prospectus : Mode(showSortSection = false, showItmOnlyProductFilter = false)
+
+    @Keep
+    object SearchMkp : Mode(showSortSection = false, showItmOnlyProductFilter = false)
 }
 
 fun FilterType.toName(mode: Mode): String = when (this) {

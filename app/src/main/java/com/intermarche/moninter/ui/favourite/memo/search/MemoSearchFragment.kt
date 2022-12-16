@@ -99,7 +99,7 @@ class MemoSearchListViewModelFactory(
             tagContext,
             storesManager,
             luckyCartUseCase = luckyCartUseCase,
-            modeFilter = Mode.Search,
+            initialFilterMode = Mode.Search,
             localPreferences = localPreferences,
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,

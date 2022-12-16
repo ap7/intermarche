@@ -127,7 +127,7 @@ class SearchViewModel(
     exceptionReporter = exceptionReporter,
     userSession = userSession,
     locale = locale,
-    modeFilter = modeFilter,
+    initialFilterMode = modeFilter,
     localPreferences = localPreferences,
     tagManager = tagManager,
     quantityUpdateUseCase = quantityUpdateUseCase,

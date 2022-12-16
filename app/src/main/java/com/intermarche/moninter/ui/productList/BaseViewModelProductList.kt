@@ -21,6 +21,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.FiltrableProductListUseCase
 import com.intermarche.moninter.domain.product.ProductsFilters
 import com.intermarche.moninter.domain.product.Sort
+import com.intermarche.moninter.domain.product.category.MKP_UNIVERSE_ID
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.shop.BaseProductListRepository
@@ -34,8 +35,8 @@ import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.mapStateWithRetry
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
-import com.intermarche.moninter.ui.shared.views.product.filter.FiltersViewModelFactory
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
+import com.intermarche.moninter.ui.shared.views.product.filter.Mode.Category
 import com.intermarche.moninter.ui.shared.views.product.filter.RefineFABState
 import com.jakewharton.rxrelay2.BehaviorRelay
 import com.jakewharton.rxrelay2.PublishRelay
@@ -64,7 +65,7 @@ open class BaseViewModelProductList(
     tagContext: TagContext,
     private val storesManager: UserStoresManager,
     val luckyCartUseCase: LuckyCartUseCase,
-    val modeFilter: Mode,
+    initialFilterMode: Mode,
     open val localPreferences: LocalPreferences,
     private val tagManager: TagManager,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
@@ -76,6 +77,9 @@ open class BaseViewModelProductList(
      * Observe the product list for the given category. Resilient to subscribe/unsubscribe, will
      * return the latest result when re-subscribing to it.
      */
+
+    var modeFilter: Mode
+        private set
 
     private val withSearchCache = ObservableBoolean(true)
 
@@ -212,6 +216,10 @@ open class BaseViewModelProductList(
                 )
         }
 
+    init {
+        modeFilter = initialFilterMode
+    }
+
     private fun handleShopRedirection(productListResult: ProductListResult):
         Observable<ProductListResult> {
         return productListResult.redirectionShopId?.let {
@@ -261,7 +269,11 @@ open class BaseViewModelProductList(
         queryParams.accept(currentQueryParams)
     }
 
-    fun setCategory(categoryId: Int) {
+    fun setCategory(categoryId: Int, universeId: Int? = null) {
+        val filterMode = modeFilter
+        if (filterMode is Category && universeId == MKP_UNIVERSE_ID) {
+            modeFilter = filterMode.copy(showItmOnlyProductFilter = false)
+        }
         isShop = false
         var currentQueryParams = queryParams.value
         if (currentQueryParams is InValidQueryParams) {
@@ -387,7 +399,6 @@ open class BaseViewModelProductList(
 
     @WorkerThread
     fun saveOnlyItmProductOptin(optin: Boolean) = localPreferences.saveOnlyItmProductOptin(optin)
-    fun getFiltersViewModelFactory() = FiltersViewModelFactory(this, modeFilter)
 
     override fun onCleared() {
         super.onCleared()

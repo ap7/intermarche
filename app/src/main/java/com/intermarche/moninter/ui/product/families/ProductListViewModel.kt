@@ -89,7 +89,7 @@ class ProductListViewModelFamilyFactory(
             tagContext = tagContext,
             storesManager = storesManager,
             luckyCartUseCase = luckyCartUseCase,
-            modeFilter = Category,
+            modeFilter = Category(),
             localPreferences = localPreferences,
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,

@@ -29,3 +29,6 @@ const val PROMO_SHOP_ID = "1332"
 
 @Keep
 val NEWS_SHOP_IDS = listOf("11961", "11805")
+
+@Keep
+const val MKP_UNIVERSE_ID = 12195

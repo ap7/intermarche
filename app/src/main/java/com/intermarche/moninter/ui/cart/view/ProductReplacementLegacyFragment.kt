@@ -42,8 +42,9 @@ class ProductReplacementLegacyFragment : BaseListProductFragment<ProductListView
     override fun shouldAddLuckyCart() = false
 
     override fun setCategory() {
-        arguments?.getParcelable<Product>(PRODUCT_TO_REPLACE_KEY)?.familyId?.let {
-            viewModel.setCategory(it)
+        val product = arguments?.getParcelable<Product>(PRODUCT_TO_REPLACE_KEY)
+        product?.familyId?.let {
+            viewModel.setCategory(it, product.universeId)
         }
     }
 

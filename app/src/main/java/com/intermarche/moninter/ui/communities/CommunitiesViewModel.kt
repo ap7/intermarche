@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.community.CommunityStatusResponse
 import com.intermarche.moninter.domain.community.CommunityStatusType
 import com.intermarche.moninter.domain.community.CommunityType
 import com.intermarche.moninter.domain.utils.Now
+import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.utils.DateFormatter.communityDateFormatter
 import com.intermarche.moninter.utils.DateFormatter.format
 import kotlinx.coroutines.CoroutineDispatcher
@@ -36,6 +37,10 @@ class CommunitiesViewModel(
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
 
+    private val _callStatus: MutableStateFlow<State<List<CommunityStatusResponse>>> =
+        MutableStateFlow(State.Loading())
+    val callStatus: StateFlow<State<List<CommunityStatusResponse>>> = _callStatus
+
     private val _communityBaby = MutableStateFlow(
         CommunitiesUIState(CommunitiesUIStateInfos.BABY, CommunityType.BABY)
     )
@@ -55,9 +60,15 @@ class CommunitiesViewModel(
 
     fun getStatus() {
         viewModelScope.launch(backgroundDispatcher) {
+            _callStatus.update {
+                State.Loading()
+            }
             val response = useCase.getAllStatuses()
             if (response.isSuccess) {
                 response.getOrNull()?.let { listResponse ->
+                    _callStatus.update {
+                        State.Success(listResponse)
+                    }
                     statusResponse.clear()
                     statusResponse.addAll(listResponse)
                     getResponse(CommunityType.BABY)?.let { matchingResponse ->
@@ -71,6 +82,11 @@ class CommunitiesViewModel(
                     }
                 }
             } else {
+                response.exceptionOrNull()?.let { throwable ->
+                    _callStatus.update {
+                        State.Error(throwable)
+                    }
+                }
                 Timber.e("Error while fetchings status")
             }
         }

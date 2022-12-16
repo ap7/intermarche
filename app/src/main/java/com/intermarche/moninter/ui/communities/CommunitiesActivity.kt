@@ -189,12 +189,14 @@ class CommunitiesActivity :
                 }
                 startForResult.launch(intent)
             }
+            CommunitiesAction.Retry -> viewModel.getStatus()
         }
     }
 }
 
 sealed class CommunitiesAction(val type: CommunityType = CommunityType.BIG_FAMILY) {
     object SeeConditions : CommunitiesAction()
+    object Retry : CommunitiesAction()
     class Subscribe(type: CommunityType) : CommunitiesAction(type)
     class Products(type: CommunityType) : CommunitiesAction(type)
     class Extend(type: CommunityType) : CommunitiesAction(type)

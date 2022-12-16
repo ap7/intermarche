@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -26,13 +27,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.community.CommunityStatus
+import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey700
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
+import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 
 const val COMMUNITY_CONDITIONS_MIN_LINES = 2
 const val COMMUNITY_CONDITIONS_MAX_LINES = 99
@@ -44,7 +48,22 @@ fun CommunitiesScreen(
 ) {
     val baby = viewModel.communityBaby.collectAsState()
     val family = viewModel.communityFamily.collectAsState()
-    Communities(baby.value, family.value, listenerCommunitiesAction)
+    val status = viewModel.callStatus.collectAsState()
+    when (status.value) {
+        is State.Error -> {
+            ErrorState(
+                titleRef = R.string.error_title,
+                descRef = R.string.error_tech_message,
+                onClickPrimaryAction = { listenerCommunitiesAction.invoke(CommunitiesAction.Retry) }
+            )
+        }
+        is State.Loading -> {
+            ItmLoaderLarge(modifier = Modifier.fillMaxSize())
+        }
+        is State.Success -> {
+            Communities(baby.value, family.value, listenerCommunitiesAction)
+        }
+    }
 }
 
 @Composable

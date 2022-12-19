@@ -395,7 +395,8 @@ open class BaseViewModelProductList(
     }
 
     @WorkerThread
-    fun getOnlyItmProductOptin() = localPreferences.getOnlyItmProductOptin()
+    fun getOnlyItmProductOptin() =
+        modeFilter.showItmOnlyProductFilter && localPreferences.getOnlyItmProductOptin()
 
     @WorkerThread
     fun saveOnlyItmProductOptin(optin: Boolean) = localPreferences.saveOnlyItmProductOptin(optin)

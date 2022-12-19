@@ -66,6 +66,7 @@ fun <E> ItmDropdownOutlinedField(
             errorMessageAnnotatedString = errorMessageAnnotatedString,
             errorMessageResData = errorMessageResData,
             modifier = Modifier.fillMaxWidth()
+                .menuAnchor()
         )
         ExposedDropdownMenu(expanded = isExpanded, onDismissRequest = { onClickExpand(false) }) {
             options.forEach { (key, label) ->
@@ -156,7 +157,8 @@ fun <E> ItmDropdownFilledField(
             errorMessageString = errorMessageString,
             errorMessageRes = errorMessageRes,
             errorMessageAnnotatedString = errorMessageAnnotatedString,
-            errorMessageResData = errorMessageResData
+            errorMessageResData = errorMessageResData,
+            modifier = Modifier.menuAnchor()
         )
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             options.forEach { (key, label) ->

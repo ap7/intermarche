@@ -1,0 +1,136 @@
+package com.intermarche.moninter.ui.home.view
+
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredHeight
+import androidx.compose.foundation.layout.requiredWidth
+import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.unit.dp
+import com.intermarche.moninter.ui.LoadImage
+import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
+import com.intermarche.moninter.ui.designsystem.atoms.buttonShape
+import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
+import com.intermarche.moninter.ui.designsystem.utils.DP_16
+import com.intermarche.moninter.ui.designsystem.utils.DP_24
+import com.intermarche.moninter.ui.designsystem.utils.DP_8
+import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering.QUADRIPTIQUE_SLIDER
+import com.intermarche.moninter.ui.product.productcell.ProductItemViewCompose
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
+import dev.chrisbanes.snapper.ExperimentalSnapperApi
+
+@OptIn(ExperimentalSnapperApi::class)
+@Composable
+fun QuadriptiqueV2Compose(
+    redirectionUiModel: QuadriptiqueRedirectionUiModel,
+    productUiList: List<ProductItemViewModel>,
+    bannerBackground: String?,
+    onClick: (() -> Unit)? = null
+) {
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .requiredHeight(300.dp)
+    ) {
+        bannerBackground?.let {
+            LoadImage(
+                modifier = Modifier.fillMaxSize(),
+                imageUrl = it,
+                contentScale = ContentScale.FillWidth
+            )
+        }
+        val hasForeground = redirectionUiModel.foregroundImage.isNotBlank()
+        Row(
+            modifier = Modifier
+                .fillMaxSize()
+                .horizontalScroll(rememberScrollState())
+                .padding(horizontal = DP_16, vertical = DP_24),
+            horizontalArrangement = if (productUiList.size == 1 && !hasForeground) {
+                Arrangement.Center
+            } else Arrangement.spacedBy(DP_8)
+        ) {
+            if (hasForeground) {
+                QuadriptiqueRedirectionBloc(uiData = redirectionUiModel, onClick = onClick)
+            }
+            if (productUiList.isNotEmpty()) {
+                productUiList.forEach {
+                    ProductItemViewCompose(
+                        productItemViewModel = it,
+                        cellProductCartRendering = QUADRIPTIQUE_SLIDER
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun QuadriptiqueRedirectionBloc(
+    uiData: QuadriptiqueRedirectionUiModel,
+    onClick: (() -> Unit)? = null
+) {
+    ItmCard(
+        modifier = Modifier
+            .fillMaxHeight()
+            .requiredWidth(224.dp),
+        withElevation = true,
+        onClick = onClick?.takeIf { uiData.isRedirectionEnabled }
+    ) {
+        Box(Modifier.fillMaxSize()) {
+            LoadImage(
+                modifier = Modifier.fillMaxSize(),
+                imageUrl = uiData.foregroundImage,
+                contentScale = ContentScale.Crop
+            )
+            if (uiData.isRedirectionEnabled) {
+                val colors = if (uiData.redirectionBackground != null &&
+                    uiData.redirectionTextColor != null
+                ) {
+                    ButtonDefaults.buttonColors(
+                        contentColor = uiData.redirectionTextColor,
+                        containerColor = uiData.redirectionBackground
+                    )
+                } else {
+                    ButtonDefaults.buttonColors()
+                }
+                Button(
+                    modifier = Modifier
+                        .wrapContentSize()
+                        .padding(DP_16)
+                        .align(Alignment.BottomCenter),
+                    shape = buttonShape,
+                    colors = colors,
+                    elevation = null,
+                    onClick = { onClick?.invoke() }
+                ) {
+                    Text(
+                        text = uiData.redirectionText,
+                        style = ItmTextStyles.buttonM
+                    )
+                }
+            }
+        }
+    }
+}
+
+data class QuadriptiqueRedirectionUiModel(
+    val isRedirectionEnabled: Boolean,
+    val foregroundImage: String,
+    val redirectionTextColor: Color? = null,
+    val redirectionText: String,
+    val redirectionBackground: Color? = null
+)

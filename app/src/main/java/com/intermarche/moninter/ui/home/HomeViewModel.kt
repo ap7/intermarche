@@ -8,7 +8,6 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
@@ -782,11 +781,7 @@ class HomeViewModel(
                         val storeStatus = it.safeGet()
                         if (storeStatus != null && storeStatus.store.eCommerceIsAvailable()) {
                             val quadriptique = retailMediaUseCase.fetchAdsQuadriptiqueHome(
-                                RetailMediaRequest(
-                                    placementID =
-                                    if (BuildConfig.DEBUG) BannerConfig.HOME_PLACEMENT_ID_DEBUG
-                                    else BannerConfig.HOME_PLACEMENT_ID_RELEASE
-                                ),
+                                RetailMediaRequest(placementID = BannerConfig.getHomePlacementId()),
                                 storeStatus.store.id
                             )
                             quadriptique?.let {
@@ -887,7 +882,11 @@ class HomeViewModel(
                             )
                         }
                     } else {
-                        _homePromotionSliderState.update { homePromotionSliderEmptyState(it.isVisible) }
+                        _homePromotionSliderState.update {
+                            homePromotionSliderEmptyState(
+                                it.isVisible
+                            )
+                        }
                     }
                 } ?: kotlin.run {
                     _homePromotionSliderState.update { homePromotionSliderEmptyState(it.isVisible) }

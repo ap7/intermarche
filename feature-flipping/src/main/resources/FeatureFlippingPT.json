@@ -223,6 +223,12 @@
       "isEnabled": true
     },
     {
+      "id": "tech_quadriptique_v2",
+      "name": "Quadriptique V2 ",
+      "description": "",
+      "isEnabled": false
+    },
+    {
       "id": "queueit",
       "name": "Queue It",
       "description": "",

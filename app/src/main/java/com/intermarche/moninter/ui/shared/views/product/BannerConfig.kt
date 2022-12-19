@@ -1,5 +1,8 @@
 package com.intermarche.moninter.ui.shared.views.product
 
+import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+
 object BannerConfig {
     // POSTION with first index is 1 (to be the same as in the ticket)
     const val LUCKY_CART_BANNER_POSITION = 8
@@ -16,8 +19,24 @@ object BannerConfig {
     const val FAMILY_PLACEMENT_ID_DEBUG = 23807582
     const val DISPLAY_PLACEMENT_ID_DEBUG = 23956711
     const val DISPLAY_PLACEMENT_ID_RELEASE = 23738496
+
+    const val HOME_PLACEMENT_V2_ID_DEBUG = 28351968
+
+    // FIX: change prod id when done.
+    const val HOME_PLACEMENT_V2_ID_RELEASE = 23369241
     const val HOME_PLACEMENT_ID_DEBUG = 23807581
     const val HOME_PLACEMENT_ID_RELEASE = 23369241
     const val DISPLAY_RATIO: Float = 1077.0F / 480.0F
     const val QUADRIPTIQUE_HOME_POSITION = 2
+
+    fun getHomePlacementId() =
+        if (FeatureFlippingConfig.isQuadriptiqueV2Enabled()) {
+            resolvePlacementId(HOME_PLACEMENT_V2_ID_DEBUG, HOME_PLACEMENT_V2_ID_RELEASE)
+        } else {
+            resolvePlacementId(HOME_PLACEMENT_ID_DEBUG, HOME_PLACEMENT_ID_RELEASE)
+        }
+
+    private fun resolvePlacementId(debugId: Int, releaseId: Int) =
+        if (BuildConfig.DEBUG) debugId
+        else releaseId
 }

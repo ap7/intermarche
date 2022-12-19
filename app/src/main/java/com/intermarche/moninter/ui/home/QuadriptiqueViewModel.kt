@@ -11,7 +11,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
 import androidx.databinding.BindingAdapter
@@ -23,17 +25,22 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.retailmedia.Quadriptique
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
+import com.intermarche.moninter.ui.home.view.QuadriptiqueRedirectionUiModel
+import com.intermarche.moninter.ui.home.view.QuadriptiqueV2Compose
 import com.intermarche.moninter.ui.product.productcell.ProductItemViewCompose
 import com.intermarche.moninter.ui.shared.retailmedia.RetailFormatInteractionListener
 import com.intermarche.moninter.ui.shared.retailmedia.SliderProductsRetailMedia
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
+import com.intermarche.moninter.ui.utils.INVALID_COLOR_ID
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModelAdapter
 import com.intermarche.moninter.utils.dpToPx
-import dev.chrisbanes.snapper.ExperimentalSnapperApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
 
 @Suppress("LongParameterList")
 class QuadriptiqueViewModel(
@@ -44,7 +51,11 @@ class QuadriptiqueViewModel(
     tagManager: TagManager,
     productListener: FavouriteProductsViewModel.ProductRegularListener?,
     retailFormatInteractionListener: RetailFormatInteractionListener,
-    override val layout: Int = R.layout.quadriptique_layout,
+    override val layout: Int = if (FeatureFlippingConfig.isQuadriptiqueV2Enabled()) {
+        R.layout.quadriptique_v2_layout
+    } else {
+        R.layout.quadriptique_layout
+    },
     override val variable: Int = BR.model
 ) : AutobindedViewModel, SliderProductsRetailMedia(
     format = quadriptique,
@@ -56,8 +67,19 @@ class QuadriptiqueViewModel(
     fromCalled = TagManager.RetailMediaFromCalled.HOME,
     androidResources = androidResources
 ) {
+    private val isQuadriptiqueV2Enabled: Boolean = FeatureFlippingConfig.isQuadriptiqueV2Enabled()
     val title = quadriptique.retailMediaAd.title
     val redirectionVisibility = quadriptique.shouldShowShopRedirection
+
+    val stateFlow: MutableStateFlow<List<ProductItemViewModel>> = MutableStateFlow(emptyList())
+
+    override fun notifyProductListChange(list: List<ProductItemViewModel>) {
+        if (isQuadriptiqueV2Enabled) {
+            stateFlow.update { list }
+        } else {
+            super.notifyProductListChange(list)
+        }
+    }
 }
 
 @BindingAdapter("bindProducts", requireAll = false)
@@ -104,7 +126,6 @@ fun bindSlider(
     }
 }
 
-@OptIn(ExperimentalSnapperApi::class)
 @Composable
 fun QuadriptiqueProductPager(productItemViewModels: List<ProductItemViewModel>) {
     Row(
@@ -119,6 +140,37 @@ fun QuadriptiqueProductPager(productItemViewModels: List<ProductItemViewModel>) 
     ) {
         productItemViewModels.forEach {
             ProductItemViewCompose(it)
+        }
+    }
+}
+
+@BindingAdapter("bindQuadriptyque", requireAll = false)
+fun bindQuadriptyqueV2(
+    view: View?,
+    viewModel: QuadriptiqueViewModel?
+) {
+    if (view is ComposeView && viewModel != null) {
+        val quadriptiqueRedirectionUiModel = QuadriptiqueRedirectionUiModel(
+            foregroundImage = viewModel.brandImageUrl.orEmpty(),
+            isRedirectionEnabled = viewModel.redirectionVisibility,
+            redirectionText = viewModel.redirectionText.orEmpty(),
+            redirectionTextColor = Color(viewModel.redirectionTextColor),
+            redirectionBackground = viewModel.redirectionBackground.takeIf {
+                it != INVALID_COLOR_ID
+            }?.let {
+                Color(it)
+            }
+        )
+        view.setContent {
+            MonInterTheme {
+                val productUiState = viewModel.stateFlow.collectAsState()
+                QuadriptiqueV2Compose(
+                    redirectionUiModel = quadriptiqueRedirectionUiModel,
+                    productUiList = productUiState.value,
+                    bannerBackground = viewModel.bannerBackground,
+                    onClick = viewModel::onRedirectionClicked
+                )
+            }
         }
     }
 }

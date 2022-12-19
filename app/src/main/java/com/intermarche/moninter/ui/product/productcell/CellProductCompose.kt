@@ -120,7 +120,9 @@ internal fun CellProduct(
                     .padding(bottom = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                FlashSaleBloc(state.highlightBenefit, state.benefit)
+                if (state.renderingMode != CellProductCartRendering.QUADRIPTIQUE_SLIDER) {
+                    FlashSaleBloc(state.highlightBenefit, state.benefit)
+                }
                 if (state.scoreInnit != null ||
                     state.pictos.isNotEmpty() ||
                     state.shoppingListAllowed
@@ -680,7 +682,8 @@ fun CellProductUiState.shouldDisplayPrice(): Boolean {
 }
 
 enum class CellProductCartRendering {
-    NONE, SHELF, CART, ALTERNATIVES_PREVIEW, ALTERNATIVES_HISTORY, HISTORY, CUMBERSOME, SCAN_HISTORY, SLIDER
+    NONE, SHELF, CART, ALTERNATIVES_PREVIEW, ALTERNATIVES_HISTORY, HISTORY, CUMBERSOME,
+    SCAN_HISTORY, SLIDER, QUADRIPTIQUE_SLIDER
 }
 
 enum class CellProductActions {

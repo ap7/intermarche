@@ -104,12 +104,16 @@ abstract class SliderProductsRetailMedia(
                 }
             }
             .subscribe({
-                productViewModels.clear()
-                productViewModels.addAll(it)
+                notifyProductListChange(it)
                 onFormatShowed()
             }, {
                 Timber.e(it)
             })
+    }
+
+    open fun notifyProductListChange(list: List<ProductItemViewModel>) {
+        productViewModels.clear()
+        productViewModels.addAll(list)
     }
 
     private fun onFormatShowed() {

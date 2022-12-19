@@ -1,5 +1,7 @@
 package com.intermarche.moninter.ui.product.productcell
 
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
@@ -25,6 +27,7 @@ import com.intermarche.moninter.ui.product.getScoreColor
 import com.intermarche.moninter.ui.product.productcell.CellProductActions.COMMENT
 import com.intermarche.moninter.ui.product.productcell.CellProductActions.DELETE
 import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering.CART
+import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering.QUADRIPTIQUE_SLIDER
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.formatOrigin
@@ -44,7 +47,10 @@ fun CellProduct(
     quantityLabel: String? = null,
     quantity: Int? = null,
     isAddToCartEnabled: Boolean = true,
-    showProspectusMention: Boolean = false
+    showProspectusMention: Boolean = false,
+    cellProductModifier: Modifier = Modifier
+        .fillMaxWidth()
+        .wrapContentHeight()
 ) {
     MonInterTheme {
         val overflowActions = arrayListOf<Pair<String, () -> Unit>>()
@@ -69,14 +75,18 @@ fun CellProduct(
             isAddToCartEnabled = isAddToCartEnabled,
             showProspectusMention = showProspectusMention
         )
-        if (cartRendering == CellProductCartRendering.SLIDER) {
+        if (cartRendering == CellProductCartRendering.SLIDER ||
+            cartRendering == QUADRIPTIQUE_SLIDER
+        ) {
             CellProductSlider(
+                modifier = cellProductModifier,
                 state = state,
                 listener = { action, _ -> listener(action, cellModel) },
                 listActionsOverflow = overflowActions
             )
         } else {
             CellProduct(
+                modifier = cellProductModifier,
                 state = state,
                 listener = { action, _ -> listener(action, cellModel) },
                 listActionsOverflow = overflowActions
@@ -195,20 +205,24 @@ fun Product.toCellProductUiState(
 
 @Composable
 fun ProductItemViewCompose(
-    productItemViewModel: ProductItemViewModel
+    productItemViewModel: ProductItemViewModel,
+    cellProductCartRendering: CellProductCartRendering? = null
 ) {
     val quantityLabelState = productItemViewModel.quantityLabelState.collectAsState()
     val quantityInCartState = productItemViewModel.quantityInCartState.collectAsState()
+
+    val cellRendering = cellProductCartRendering
+        ?: if (!productItemViewModel.showSimilarProducts) {
+            CellProductCartRendering.ALTERNATIVES_PREVIEW
+        } else if (productItemViewModel.isInSlider) {
+            CellProductCartRendering.SLIDER
+        } else CellProductCartRendering.SHELF
     CellProduct(
         cellModel = productItemViewModel.cellModel,
         quantityLabel = quantityLabelState.value,
         quantity = quantityInCartState.value,
         shoppingListAllowed = productItemViewModel.isUserConnected,
-        cartRendering = if (!productItemViewModel.showSimilarProducts) {
-            CellProductCartRendering.ALTERNATIVES_PREVIEW
-        } else if (productItemViewModel.isInSlider) {
-            CellProductCartRendering.SLIDER
-        } else CellProductCartRendering.SHELF,
+        cartRendering = cellRendering,
         listener = { cellProductActions, cellProductModel ->
             when (cellProductActions) {
                 CellProductActions.PRODUCT ->

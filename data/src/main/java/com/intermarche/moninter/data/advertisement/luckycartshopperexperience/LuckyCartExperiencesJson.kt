@@ -21,7 +21,8 @@ data class LuckyCartExperiencesJson(
         @SerializedName("currentEligibleProductQuantity") var currentEligibleProductQuantity: Int? = null,
         @SerializedName("desktopUrl") var desktopUrl: String? = null,
         @SerializedName("eligibleProductLeft") var eligibleProductLeft: Int? = null,
-        @SerializedName("eligibleProducts:") var eligibleProducts: List<String>? = null,
+        @SerializedName("eligibleProducts", alternate = ["eligibleProducts:"])
+        var eligibleProducts: List<String>? = null,
         @SerializedName("mobileUrl") var mobileUrl: String? = null,
         @SerializedName("priority") var priority: Double? = null,
         @SerializedName("threshold") var threshold: Int? = null,

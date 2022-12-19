@@ -63,8 +63,8 @@ fun SynchronizedItems.FilledSynchronizedItems.toLuckyCartEvent(
             currency = "EUR",
             device = "mobile",
 
-            finalAtiAmount = amount,
-            totalDiscountAtiAmount = totalDiscount,
+            finalAtiAmount = getITMCart()?.amount,
+            totalDiscountAtiAmount = getITMCart()?.valorization?.totalDiscount,
             cartId = cartId,
             storeId = storeId,
             transactionDate = lastSynchronizedDateTime,

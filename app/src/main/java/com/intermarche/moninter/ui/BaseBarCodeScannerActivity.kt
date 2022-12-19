@@ -17,10 +17,12 @@ import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
+import androidx.camera.core.TorchState
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
 import androidx.core.widget.ImageViewCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
@@ -113,8 +115,6 @@ abstract class BaseBarCodeScannerActivity(
         ) {
             requestPermissions()
         }
-
-        initButtons()
     }
 
     private fun startCamera() {
@@ -127,7 +127,6 @@ abstract class BaseBarCodeScannerActivity(
         }, ContextCompat.getMainExecutor(this))
 
         actionDetector.invoke()
-        initButtons()
     }
 
     private fun bindPreview(cameraProvider: ProcessCameraProvider) {
@@ -159,6 +158,7 @@ abstract class BaseBarCodeScannerActivity(
                 preview,
                 imageAnalysis
             )
+            initButtons()
         } catch (illegalStateException: IllegalStateException) {
             // If the use case has already been bound to another lifecycle or method is not called on main thread.
             Timber.e(illegalStateException.message.orEmpty())
@@ -220,19 +220,19 @@ abstract class BaseBarCodeScannerActivity(
         val params: LayoutParams = lampButton.layoutParams as LayoutParams
         params.gravity = Gravity.TOP.or(Gravity.END)
         lampButton.layoutParams = params
-        lampButton.setImageResource(R.drawable.ic_scanner_lamp_off)
-        lampButton.setOnClickListener {
-            if (this::camera.isInitialized) {
-                lampButton.setImageResource(
-                    if (isLampEnabled) {
-                        camera.cameraControl.enableTorch(false)
-                        R.drawable.ic_scanner_lamp_off
-                    } else {
-                        camera.cameraControl.enableTorch(true)
-                        R.drawable.ic_scanner_lamp_on
-                    }
-                )
-                isLampEnabled = !isLampEnabled
+        if (this::camera.isInitialized) {
+            lampButton.isVisible = camera.cameraInfo.hasFlashUnit()
+            camera.cameraInfo.torchState.observe(this) {
+                if (it == TorchState.ON) {
+                    isLampEnabled = true
+                    lampButton.setImageResource(R.drawable.ic_scanner_lamp_on)
+                } else {
+                    isLampEnabled = false
+                    lampButton.setImageResource(R.drawable.ic_scanner_lamp_off)
+                }
+            }
+            lampButton.setOnClickListener {
+                camera.cameraControl.enableTorch(!isLampEnabled)
             }
         }
     }

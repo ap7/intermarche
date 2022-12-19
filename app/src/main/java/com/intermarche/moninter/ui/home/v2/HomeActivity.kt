@@ -19,7 +19,6 @@ import com.batch.android.Batch
 import com.bumptech.glide.Glide
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
 import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.data.tag.BatchTagSender.Companion.BATCH_ECOM_ATTRIBUTE_NAME
@@ -347,7 +346,6 @@ class HomeActivity :
                                 }
                                 CellProductActions.ADD_CART -> {
                                     addToShoppingCart(cell.product, false, null)
-                                    TagManager.ADD_TO_CART_FROM.HOME_SLIDER_ADD_TO_CART
                                 }
                                 CellProductActions.ADD_CART_QUANTITY -> {
                                     addToShoppingCart(cell.product, true, null)

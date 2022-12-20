@@ -33,9 +33,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
-import com.intermarche.moninter.ui.home.v3.HomeShopCardSeeMoreProduct
 import com.intermarche.moninter.ui.home.v3.HomeVisualShop
-import com.intermarche.moninter.ui.home.v3.SHOP_CARD_HEIGHT
 import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering

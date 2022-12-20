@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.home.v3
+package com.intermarche.moninter.ui.home.v3.homepromotion
 
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.ui.designsystem.foundations.ELEVATION_XS

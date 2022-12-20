@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.foundation.layout.requiredWidth
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Button
@@ -28,6 +29,10 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
 import com.intermarche.moninter.ui.designsystem.utils.DP_16
 import com.intermarche.moninter.ui.designsystem.utils.DP_24
 import com.intermarche.moninter.ui.designsystem.utils.DP_8
+import com.intermarche.moninter.ui.home.v3.homepromotion.SliderSeeMoreProductBloc
+import com.intermarche.moninter.ui.home.view.QuadriptiqueUiConfig.BRAND_CARD_BLOC_WIDTH
+import com.intermarche.moninter.ui.home.view.QuadriptiqueUiConfig.MORE_PRODUCT_CARD_WIDTH
+import com.intermarche.moninter.ui.home.view.QuadriptiqueUiConfig.QUADRIPTIQUE_BLOC_HEIGHT
 import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering.QUADRIPTIQUE_SLIDER
 import com.intermarche.moninter.ui.product.productcell.ProductItemViewCompose
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
@@ -44,7 +49,7 @@ fun QuadriptiqueV2Compose(
     Box(
         Modifier
             .fillMaxWidth()
-            .requiredHeight(300.dp)
+            .requiredHeight(QUADRIPTIQUE_BLOC_HEIGHT)
     ) {
         bannerBackground?.let {
             LoadImage(
@@ -73,6 +78,15 @@ fun QuadriptiqueV2Compose(
                         cellProductCartRendering = QUADRIPTIQUE_SLIDER
                     )
                 }
+                if (redirectionUiModel.isRedirectionEnabled) {
+                    SliderSeeMoreProductBloc(
+                        modifier = Modifier
+                            .width(MORE_PRODUCT_CARD_WIDTH)
+                            .fillMaxHeight()
+                    ) {
+                        onClick?.invoke()
+                    }
+                }
             }
         }
     }
@@ -86,7 +100,7 @@ fun QuadriptiqueRedirectionBloc(
     ItmCard(
         modifier = Modifier
             .fillMaxHeight()
-            .requiredWidth(224.dp),
+            .requiredWidth(BRAND_CARD_BLOC_WIDTH),
         withElevation = true,
         onClick = onClick?.takeIf { uiData.isRedirectionEnabled }
     ) {
@@ -125,6 +139,12 @@ fun QuadriptiqueRedirectionBloc(
             }
         }
     }
+}
+
+private object QuadriptiqueUiConfig {
+    val MORE_PRODUCT_CARD_WIDTH = 158.dp
+    val BRAND_CARD_BLOC_WIDTH = 224.dp
+    val QUADRIPTIQUE_BLOC_HEIGHT = 300.dp
 }
 
 data class QuadriptiqueRedirectionUiModel(

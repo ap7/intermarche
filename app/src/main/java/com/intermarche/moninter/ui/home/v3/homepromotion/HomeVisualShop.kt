@@ -22,6 +22,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLSB
+import com.intermarche.moninter.ui.home.v3.homepromotion.SHOP_CARD_HEIGHT
+import com.intermarche.moninter.ui.home.v3.homepromotion.SHOP_CARD_WIDTH
 import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 
 @Composable

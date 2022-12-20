@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.network.order
 
 import com.google.gson.Gson
-import com.intermarche.moninter.data.network.account.restPasword.getErrorCode
+import com.intermarche.moninter.data.network.account.resetPassword.getErrorCode
 import com.intermarche.moninter.data.network.executeSafeApiCall
 import com.intermarche.moninter.data.network.executeSafeApiResponse
 import com.intermarche.moninter.data.network.order.entity.CancelMkpItemRequest

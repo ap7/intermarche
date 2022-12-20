@@ -42,7 +42,8 @@ class SignUpViewModelTest {
             mockedAccountService,
             storesManager,
             FullFormModel(null, listOf(), listOf()),
-            true
+            mock(),
+            shouldResetSignUpFlow = true
         )
     }
 

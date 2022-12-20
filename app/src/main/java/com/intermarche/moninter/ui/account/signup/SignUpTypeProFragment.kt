@@ -10,6 +10,9 @@ import android.view.ViewGroup
 import android.widget.AutoCompleteTextView
 import androidx.appcompat.app.AlertDialog
 import androidx.databinding.DataBindingUtil
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.SignupIdentityFormProFragmentBinding
@@ -23,12 +26,14 @@ import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 
 class SignUpTypeProFragment :
     BasePlacesFragment(),
     FullFormViewModel.Listener,
     OnConnectionFailedListener,
-    OnAddressResolved {
+    OnAddressResolved,
+    RequestNewActivationMailServiceDelegate by RequestNewActivationMailServiceDelegateImpl() {
 
     companion object {
         fun newInstance() = SignUpTypeProFragment()
@@ -59,7 +64,7 @@ class SignUpTypeProFragment :
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         binding = DataBindingUtil.inflate(
             inflater,
             R.layout.signup_identity_form_pro_fragment,
@@ -73,7 +78,12 @@ class SignUpTypeProFragment :
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        viewModel.liveLinkClick.observe(viewLifecycleOwner, { activity?.openCustomTab(it) })
+        viewModel.liveLinkClick.observe(viewLifecycleOwner) { activity?.openCustomTab(it) }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                collectEvents()
+            }
+        }
     }
 
     override fun onAttach(context: Context) {
@@ -112,7 +122,12 @@ class SignUpTypeProFragment :
                 alertDialog = activity?.showAlertDialog {
                     setTitle(R.string.signup_email_error_dialog_inactive_account_title)
                     setMessage(R.string.signup_email_error_dialog_inactive_account_message)
-                    setPositiveButton(R.string.signup_email_error_dialog_inactive_account_action) { dialog, _ -> dialog.dismiss() }
+                    setPositiveButton(
+                        R.string.signup_email_error_dialog_inactive_account_action
+                    ) { dialog, _ ->
+                        dialog.dismiss()
+                        viewModel.requestNewActivationLink()
+                    }
                     setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
                 }
             }
@@ -141,6 +156,14 @@ class SignUpTypeProFragment :
     override fun onAddressResolved(address: PlaceSearch.Address) {
         viewModel.form.postCode = address.zipCode.orEmpty()
         viewModel.form.city = address.city.orEmpty()
+    }
+
+    private suspend fun collectEvents() {
+        viewModel.singleEvent.collect {
+            handleNewActivationMailResponseEvent(requireActivity(), it) {
+                viewModel.requestNewActivationLink()
+            }
+        }
     }
 
     override val onAddressResolvedListener: OnAddressResolved

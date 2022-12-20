@@ -1,21 +1,34 @@
 package com.intermarche.moninter.ui.account.signup
 
+import androidx.annotation.Keep
 import androidx.databinding.ObservableBoolean
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.EmailActivationService
 import com.intermarche.moninter.domain.account.asMailInput
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import io.reactivex.Completable
 import io.reactivex.Maybe
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.launch
 
 class SignUpViewModel(
     accountService: AccountService,
     private val storesManager: UserStoresManager,
     form: FullFormModel,
+    private val emailActivationService: EmailActivationService,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
     var shouldResetSignUpFlow: Boolean
 ) : FullFormViewModel(accountService, form) {
+
+    private val _singleEvent = MutableSharedFlow<SingleEvent>()
+    val singleEvent: SharedFlow<SingleEvent> = _singleEvent
 
     val isProgressButtonEnabledWithStyle = ObservableBoolean(false)
 
@@ -34,7 +47,30 @@ class SignUpViewModel(
             .onErrorResumeNext(this::handleError)
     }
 
+    fun requestNewActivationLink() {
+        viewModelScope.launch(backgroundDispatcher) {
+            form.email?.let {
+                emailActivationService.requestNewActivationLink(it)
+                    .onSuccess {
+                        _singleEvent.emit(SingleEvent.ShowResendActivationMailSuccess)
+                    }
+                    .onFailure {
+                        _singleEvent.emit(SingleEvent.ShowResendActivationMailError(it))
+                    }
+            }
+        }
+    }
+
     override fun sendRequest(account: AccountRequest): Completable {
         return accountService.createAccount(account)
+    }
+
+    @Keep
+    sealed class SingleEvent {
+        @Keep
+        object ShowResendActivationMailSuccess : SingleEvent()
+
+        @Keep
+        data class ShowResendActivationMailError(val throwable: Throwable) : SingleEvent()
     }
 }

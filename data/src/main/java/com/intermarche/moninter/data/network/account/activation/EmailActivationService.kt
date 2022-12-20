@@ -27,6 +27,10 @@ class NetworkEmailActivationService(
     override fun requestNewActivationToken(email: String): Completable {
         return emailActivationRepository.requestNewActivationToken(email)
     }
+
+    override suspend fun requestNewActivationLink(email: String): Result<Unit> {
+        return emailActivationRepository.requestNewActivationLink(email)
+    }
 }
 
 private fun Throwable.checkIfMailIsAlreadyActivated(): Boolean {

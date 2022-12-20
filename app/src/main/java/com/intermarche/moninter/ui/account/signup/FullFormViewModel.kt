@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account.signup
 
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService
@@ -20,7 +21,7 @@ import io.reactivex.rxkotlin.plusAssign
 abstract class FullFormViewModel(
     protected val accountService: AccountService,
     val form: FullFormModel
-) {
+) : ViewModel() {
     companion object {
         private const val USER_NOT_ACTIVATED_ERROR_CODE = "USER_NOT_ACTIVATED"
         private const val EMAIL_ALREADY_USED_ERROR_CODE = "EMAIL_ALREADY_USED"

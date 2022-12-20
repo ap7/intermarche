@@ -5,12 +5,13 @@ import com.intermarche.moninter.data.network.account.management.AccountJson
 import com.intermarche.moninter.data.network.account.management.UserAddressesJson
 import com.intermarche.moninter.data.network.account.management.UserAddressesJson.UserAddressJson
 import com.intermarche.moninter.data.network.account.newsletter.NewsletterOptionsJson
-import com.intermarche.moninter.data.network.account.restPasword.EmailRequestJson
-import com.intermarche.moninter.data.network.account.restPasword.NewPasswordRequestJson
+import com.intermarche.moninter.data.network.account.resetPassword.EmailRequestJson
+import com.intermarche.moninter.data.network.account.resetPassword.NewPasswordRequestJson
 import com.intermarche.moninter.data.network.store.StoreJson
 import com.intermarche.moninter.domain.account.MeansOfPaymentResponse
 import io.reactivex.Completable
 import io.reactivex.Single
+import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
@@ -99,6 +100,9 @@ interface AccountApi {
 
     @POST("registration/v1/users/validate_password")
     fun requestNewPassword(@Body requestJson: NewPasswordRequestJson): Completable
+
+    @POST("registration/v2/users/renew_activation")
+    suspend fun requestAccountActivationEmail(@Body request: EmailRequestJson): Response<Unit>
 }
 
 const val CAPTCHA_HEADER_KEY = "X-ITM-CAPTCHA"

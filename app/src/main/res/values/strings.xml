@@ -1239,9 +1239,11 @@
     <string name="signup_email_error_dialog_already_exist_action">Me connecter</string>
     <string name="signup_email_error_dialog_already_exist_message">Saisissez une autre adresse ou connectez-vous avec cette adresse.</string>
     <string name="signup_email_error_dialog_already_exist_title">Cette adresse email est déjà associée à un compte.</string>
-    <string name="signup_email_error_dialog_inactive_account_action">Renvoyer le lien</string>
+    <string name="signup_email_error_dialog_inactive_account_action">Renvoyer l’email</string>
+    <string name="signup_resend_activation_mail_success_title">Vous avez reçu un e-mail d’activation.</string>
+    <string name="signup_resend_activation_mail_success_message">Ouvrez votre boîte e-mail et cliquez sur le lien Activer mon compte (valable 7 jours).</string>
     <string name="signup_email_error_dialog_inactive_account_message">Saisissez une autre adresse ou activez le compte en cliquant sur le lien reçu dans l\'email de confirmation.</string>
-    <string name="signup_email_error_dialog_inactive_account_title">Cette adresse email est déjà associée à un compte en cours de création.</string>
+    <string name="signup_email_error_dialog_inactive_account_title">Cette adresse email est déjà associée à un compte.</string>
     <string name="signup_email_error_dialog_unkown_title">@string/error_ws</string>
     <string name="signup_email_title">Mon compte</string>
     <string name="signup_error_address">38 caractères maximum (lettres et chiffres)</string>

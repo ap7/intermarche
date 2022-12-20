@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountIdentityUseCases
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.EmailActivationService
 import com.intermarche.moninter.domain.account.UpdateProfileInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.defaultCountry
@@ -36,12 +37,16 @@ class SignUpModule {
     fun provideSignUpViewModel(
         accountService: AccountService,
         storesManager: UserStoresManager,
+        emailActivationService: EmailActivationService,
         countries: List<Country>,
         genders: List<Gender>
     ): SignUpViewModel {
         val form =
             FullFormModel(defaultCountry = defaultCountry, countries = countries, genders = genders)
-        return SignUpViewModel(accountService, storesManager, form, true)
+        return SignUpViewModel(
+            accountService, storesManager, form, emailActivationService,
+            shouldResetSignUpFlow = true
+        )
     }
 
     @SignUpScope

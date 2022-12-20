@@ -1168,9 +1168,11 @@
     <string name="signup_email_error_dialog_already_exist_action">Iniciar sessão</string>
     <string name="signup_email_error_dialog_already_exist_message">Introduza outro endereço ou inicie sessão com esse endereço.</string>
     <string name="signup_email_error_dialog_already_exist_title">Este endereço de e-mail já se encontra associado a uma conta.</string>
-    <string name="signup_email_error_dialog_inactive_account_action">Reenviar ligação</string>
+    <string name="signup_email_error_dialog_inactive_account_action">T_Renvoyer l’email</string>
+    <string name="signup_resend_activation_mail_success_title">T_Vous avez reçu un e-mail d’activation.</string>
+    <string name="signup_resend_activation_mail_success_message">T_Ouvrez votre boîte e-mail et cliquez sur le lien Activer mon compte (valable 7 jours).</string>
     <string name="signup_email_error_dialog_inactive_account_message">Introduza outro endereço ou ative a conta clicando na ligação recebida no e-mail de confirmação.</string>
-    <string name="signup_email_error_dialog_inactive_account_title">Este endereço de e-mail já se encontra associado a uma conta que está a ser criada.</string>
+    <string name="signup_email_error_dialog_inactive_account_title">T_Cette adresse email est déjà associée à un compte.</string>
     <string name="signup_email_error_dialog_unkown_title">@string/error_ws</string>
     <string name="signup_email_title">A minha conta</string>
     <string name="signup_error_address">38 carateres no máximo (letras e algarismos)</string>

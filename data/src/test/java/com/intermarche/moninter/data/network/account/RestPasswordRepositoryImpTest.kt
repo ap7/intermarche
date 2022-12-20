@@ -1,9 +1,9 @@
 package com.intermarche.moninter.data.network.account
 
 import com.google.gson.Gson
-import com.intermarche.moninter.data.network.account.restPasword.EmailRequestJson
-import com.intermarche.moninter.data.network.account.restPasword.NewPasswordRequestJson
-import com.intermarche.moninter.data.network.account.restPasword.ResetPasswordRepositoryImp
+import com.intermarche.moninter.data.network.account.resetPassword.EmailRequestJson
+import com.intermarche.moninter.data.network.account.resetPassword.NewPasswordRequestJson
+import com.intermarche.moninter.data.network.account.resetPassword.ResetPasswordRepositoryImp
 import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.account.ResetPasswordActivationError
 import com.intermarche.moninter.domain.account.TokenNewPasswordNotValidError

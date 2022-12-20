@@ -63,7 +63,7 @@ import com.intermarche.moninter.data.network.account.AccountIdentityApi
 import com.intermarche.moninter.data.network.account.activation.EmailActivationRepositoryImp
 import com.intermarche.moninter.data.network.account.management.AccountIdentityRepositoryImpl
 import com.intermarche.moninter.data.network.account.newsletter.LocalNewsletterOptionsStorage
-import com.intermarche.moninter.data.network.account.restPasword.ResetPasswordRepositoryImp
+import com.intermarche.moninter.data.network.account.resetPassword.ResetPasswordRepositoryImp
 import com.intermarche.moninter.data.network.account.sav.NetworkSavRepository
 import com.intermarche.moninter.data.network.account.sav.NetworkSavService
 import com.intermarche.moninter.data.network.account.sav.SavApi

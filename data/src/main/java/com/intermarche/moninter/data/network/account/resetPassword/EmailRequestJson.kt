@@ -1,4 +1,4 @@
-package com.intermarche.moninter.data.network.account.restPasword
+package com.intermarche.moninter.data.network.account.resetPassword
 
 import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName

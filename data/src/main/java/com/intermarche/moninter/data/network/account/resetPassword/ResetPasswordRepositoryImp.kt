@@ -1,4 +1,4 @@
-package com.intermarche.moninter.data.network.account.restPasword
+package com.intermarche.moninter.data.network.account.resetPassword
 
 import com.google.gson.Gson
 import com.intermarche.moninter.data.network.ErrorJson

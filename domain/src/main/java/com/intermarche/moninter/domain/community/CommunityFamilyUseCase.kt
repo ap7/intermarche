@@ -108,8 +108,8 @@ class CommunityFamilyUseCase(
     ): CommunityStatusType {
         return when (status) {
             CommunityStatus.VALIDE -> CommunityStatusType.UPDATE
-            CommunityStatus.REFUSE -> if (expiration != null) CommunityStatusType.UPDATE
-            else CommunityStatusType.EXTENSION
+            CommunityStatus.REFUSE -> if (expiration != null) CommunityStatusType.EXTENSION
+            else CommunityStatusType.UPDATE
             CommunityStatus.ARRIVE_A_EXPIRATION -> CommunityStatusType.EXTENSION
             else -> CommunityStatusType.REGISTRATION
         }

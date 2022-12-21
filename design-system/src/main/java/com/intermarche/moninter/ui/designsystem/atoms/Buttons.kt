@@ -73,7 +73,9 @@ fun ItmFilledButton(
             if (drawableRes != null) Image(
                 painterResource(drawableRes),
                 null,
-                modifier = Modifier.size(18.dp).padding(end = 8.dp)
+                modifier = Modifier
+                    .size(18.dp)
+                    .padding(end = 8.dp)
             )
             if (withAutoSize) {
                 AutoSizeText(
@@ -122,6 +124,50 @@ fun ItmTextButton(
     TextButton(
         modifier = modifier,
         colors = ButtonDefaults.textButtonColors(disabledContentColor = ItmColors.grey500),
+        onClick = {
+            if (!isLoading) onClick.invoke()
+        },
+        shape = buttonShape,
+        enabled = enabled
+    ) {
+        AnimatedVisibility(isLoading) {
+            ItmLoaderSmall(withContaner = false)
+        }
+        if (!isLoading) {
+            Text(
+                text = toAnnotatedString(
+                    labelString,
+                    labelRes,
+                    labelAnnotatedString,
+                    labelResData
+                ),
+                modifier = Modifier.semantics { contentDescription = contentDesc },
+                style = getButtonTextStyle(isLarge)
+            )
+        }
+    }
+}
+
+@Suppress("MagicNumber")
+@Composable
+fun ItmTextButtonBlack(
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    isLoading: Boolean = false,
+    contentDesc: String = toString(labelString, labelRes, labelAnnotatedString, labelResData),
+    isLarge: Boolean = false
+) {
+    TextButton(
+        modifier = modifier,
+        colors = ButtonDefaults.textButtonColors(
+            contentColor = ItmColors.grey900,
+            disabledContentColor = ItmColors.grey500
+        ),
         onClick = {
             if (!isLoading) onClick.invoke()
         },
@@ -202,6 +248,7 @@ fun SecondaryOutlinedButtonBlack(
     isLoading: Boolean = false,
     isLarge: Boolean = false,
     enabled: Boolean = true,
+    @DrawableRes iconRes: Int? = null,
     modifier: Modifier = Modifier
 ) {
     OutlinedButton(
@@ -221,6 +268,9 @@ fun SecondaryOutlinedButtonBlack(
         if (isLoading) {
             ItmLoaderBlackSmall(withContaner = false)
         } else {
+            iconRes?.let {
+                Icon(painterResource(iconRes), null, Modifier.padding(end = 8.dp))
+            }
             Text(
                 label,
                 style = getButtonTextStyle(isLarge)
@@ -303,6 +353,8 @@ fun PreviewButton() {
                 isLoading = isLoading.value,
                 onClick = { isLoading.value = !isLoading.value }
             )
+
+            ItmTextButtonBlack(onClick = {}, labelString = "Black")
         }
     }
 }

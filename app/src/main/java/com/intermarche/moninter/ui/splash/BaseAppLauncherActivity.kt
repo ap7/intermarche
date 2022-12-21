@@ -1,81 +1,60 @@
 package com.intermarche.moninter.ui.splash
 
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
-import android.net.Uri
 import android.os.Bundle
+import android.view.View
+import androidx.activity.result.contract.ActivityResultContract
+import androidx.activity.result.launch
+import androidx.activity.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.batch.android.Batch
 import com.batch.android.Batch.Messaging
-import com.intermarche.moninter.domain.UniqueIdGenerator
-import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
-import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
-import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
-import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
+import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCase.OnBoardingResultType.NoOnBoardingToShow
 import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCase.OnBoardingResultType.ShowInstallOnBoarding
 import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCase.OnBoardingResultType.ShowUpdateOnBoarding
-import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
-import com.intermarche.moninter.domain.store.shop.ShopRepository
-import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.system.MobileNotificationsManager
+import com.intermarche.moninter.domain.versioning.AppVersionInfos
+import com.intermarche.moninter.domain.versionstatus.Configuration
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.ShortcutToIntentMapper
-import com.intermarche.moninter.system.UriToIntentMapper
-import com.intermarche.moninter.tools.auth.ManageAuthUseCase
+import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.MandatoryUpdateDialog
+import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
+import com.intermarche.moninter.ui.shared.views.BarcodeView
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.welcome.WelcomeActivity
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.monInterApplication
+import com.intermarche.moninter.utils.show
 import javax.inject.Inject
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: Boolean = false) :
-    BaseActivity(layoutId, remoteConfigFetchEnabled = remoteConfigFetchEnabled) {
+    BaseActivity(layoutId, remoteConfigFetchEnabled = remoteConfigFetchEnabled),
+    MandatoryUpdateDialog.Delegate {
     @Inject
-    lateinit var viewModel: SplashViewModel
+    lateinit var viewModelFacotry: SplashViewModelFactory
 
-    @Inject
-    lateinit var userStoresManager: UserStoresManager
-
-    @Inject
-    lateinit var shopRepository: ShopRepository
-
-    @Inject
-    lateinit var prospectusProviderUseCase: ProspectusProviderUseCase
-
-    @Inject
-    lateinit var userSession: UserSession
-
-    @Inject
-    lateinit var getProductDetailsInteractor: GetProductDetailsInteractor
-
-    @Inject
-    lateinit var productCategoryRepository: ProductCategoryRepository
-
-    @Inject
-    lateinit var favouriteListsRepository: FavouriteListsRepository
-
-    @Inject
-    lateinit var syncer: ShoppingCartSyncer
-
-    @Inject
-    lateinit var userProfile: UserProfile
-
-    @Inject
-    lateinit var notificationsManager: MobileNotificationsManager
-
-    @Inject
-    lateinit var uniqueIdGenerator: UniqueIdGenerator
-
-    @Inject
-    lateinit var manageAuthUseCase: ManageAuthUseCase
+    val viewModel by viewModels<SplashViewModel> {
+        viewModelFacotry
+    }
+    val loyaltyView by lazy<View> {
+        findViewById(R.id.loyalty_layout)
+    }
 
     companion object {
         private const val batchAlreadyResetPrefKey = "batch_already_reset"
@@ -83,6 +62,21 @@ abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: 
 
     private lateinit var batchSharedPefs: SharedPreferences
     var couldLaunchNextActivity: Boolean = true
+    private val updateLauncher =
+        registerForActivityResult(UpdateMandatoryResultContract()) {
+            lunchApp()
+        }
+
+    private val fullScreenLoyaltyCardLauncher =
+        registerForActivityResult(FullScreenLoyaltyCardActivityResultContract()) {
+            couldLaunchNextActivity = true
+        }
+
+    private val queueActivityResultLauncher =
+        registerForActivityResult(QueueActivityResultContract()) {
+            val appVersionInfos = viewModel.appVersionInfos.value
+            processVersionStatus(appVersionInfos?.first, appVersionInfos?.second)
+        }
 
     @SuppressLint("CheckResult")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -90,41 +84,101 @@ abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: 
         injector.appComponent().inject(this)
         shouldShowDidomi = false
         super.onCreate(savedInstanceState)
-        uniqueIdGenerator.getAdvertisingId()
-            .subscribeOn(ItmSchedulers.io())
-            .subscribe(
-                {
-                },
-                {
-                    Timber.e(it)
-                }
-            )
         batchSharedPefs = getSharedPreferences("batch_migration", Context.MODE_PRIVATE)
+        manageLoyaltyCard()
+        lifecycleScope.launch {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                viewModel.appVersionInfos.filterNotNull().collectLatest {
+                    val appVersionInfos = it.first
+                    val configuration = it.second
+
+                    if (FeatureFlippingConfig.isQueueitEnabled()) {
+                        queueActivityResultLauncher.launch()
+                    } else {
+                        processVersionStatus(appVersionInfos, configuration)
+                    }
+                }
+            }
+        }
     }
 
-    fun lunchApp() {
-        if (!couldLaunchNextActivity || isCheckVersionServiceEmitting) {
+    private fun manageLoyaltyCard() {
+        lifecycleScope.launch {
+            val cardNumber = viewModel.getUserCardNumber()
+            if (cardNumber.isNullOrEmpty()) {
+                loyaltyView.go()
+            } else {
+                loyaltyView.show()
+                findViewById<BarcodeView>(R.id.kiwi_barcode).code = cardNumber
+            }
+            loyaltyView.setOnTouchListener { v, event ->
+                v.performClick()
+                if (couldLaunchNextActivity) {
+                    couldLaunchNextActivity = false
+                    fullScreenLoyaltyCardLauncher.launch()
+                    return@setOnTouchListener true
+                } else {
+                    return@setOnTouchListener false
+                }
+            }
+        }
+    }
+
+    private fun processVersionStatus(
+        appVersionInfos: Result<AppVersionInfos>?,
+        configuration: Result<Configuration>?
+    ) {
+        if (appVersionInfos != null) {
+            appVersionInfos.onSuccess { versionInfos ->
+                val message = versionInfos.message
+                message?.let {
+                    when (versionInfos.status) {
+                        AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(
+                            message
+                        )
+                        AppVersionInfos.Status.OPTIONAL_UPDATE -> displayOptionalUpdateDialog(
+                            message,
+                            versionInfos.lastAppUrl
+                        ) { lunchApp() }
+                        AppVersionInfos.Status.MANDATORY_UPDATE -> displayMandatoryUpdateDialog(
+                            message,
+                            versionInfos.lastAppUrl
+                        )
+                        else -> {
+                            lunchApp()
+                        }
+                    }
+                } ?: kotlin.run {
+                    lunchApp()
+                }
+            }.onFailure {
+                Timber.e(it.toString())
+                lunchApp()
+            }
+        } else {
+            if (configuration != null) {
+                configuration.onSuccess {
+                    displayBlockedDialog(it) {
+                        lunchApp()
+                    }
+                }.onFailure {
+                    Timber.e(it.toString())
+                    lunchApp()
+                }
+            } else {
+                lunchApp()
+            }
+        }
+    }
+
+    private fun lunchApp() {
+        if (!couldLaunchNextActivity) {
             return
         }
         monInterApplication.initApp()
         viewModel.deepLink?.let {
-            val uriMapper = UriToIntentMapper(
-                this,
-                userStoresManager,
-                shopRepository,
-                prospectusProviderUseCase,
-                userSession,
-                getProductDetailsInteractor,
-                syncer,
-                productCategoryRepository,
-                favouriteListsRepository,
-                userProfile,
-                notificationsManager,
-                tagManager,
-                onlinePreferences
-            )
             try {
-                uriMapper.dispatchIntent(Intent(Intent.ACTION_VIEW, it))
+                uriToIntentMapper.dispatchIntent(Intent(Intent.ACTION_VIEW, it))
             } catch (e: IllegalArgumentException) {
                 Timber.e(e, "Invalid deep links")
             } finally {
@@ -132,76 +186,140 @@ abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: 
                 finish()
             }
         } ?: viewModel.shortcut?.let {
-
             ShortcutToIntentMapper(this, it).redirectionIntent?.let { redirectionIntent ->
                 goTo(redirectionIntent)
             }
             viewModel.shortcut = null
             finish()
         } ?: let {
-            viewModel.getAppOnboarding()
-                .subscribe({
-                    when (it) {
-                        is NoOnBoardingToShow -> manageRedirectionWhenNoOnboarding()
-                        is ShowInstallOnBoarding -> goTo(
-                            OnboardingActivity.createIntent(
-                                this,
-                                false,
-                                it.templatesList
-                            ),
-                            OnboardingActivity.SHOW_ON_BOARDING_REQUEST
-                        )
-                        is ShowUpdateOnBoarding -> goTo(
-                            OnboardingActivity.createIntent(
-                                this,
-                                true,
-                                it.templatesList
-                            ),
-                            OnboardingActivity.SHOW_ON_BOARDING_REQUEST
-                        )
+            lifecycleScope.launch {
+                viewModel.getAppOnboarding()
+                    .onSuccess {
+                        when (it) {
+                            is NoOnBoardingToShow -> manageRedirectionWhenNoOnboarding()
+                            is ShowInstallOnBoarding ->
+                                goTo(
+                                    OnboardingActivity.createIntent(
+                                        this@BaseAppLauncherActivity,
+                                        false,
+                                        it.templatesList
+                                    )
+                                )
+
+                            is ShowUpdateOnBoarding -> goTo(
+                                OnboardingActivity.createIntent(
+                                    this@BaseAppLauncherActivity,
+                                    true,
+                                    it.templatesList
+                                )
+                            )
+                        }
+                        finish()
+                    }.onFailure {
+                        manageRedirectionWhenNoOnboarding()
+                        finish()
                     }
-                }, {
-                    Timber.e(it)
-                    manageRedirectionWhenNoOnboarding()
-                })
+            }
         }
     }
 
     override fun onResume() {
         super.onResume()
+        tagManager.sendAppLaunchTag()
         if (!batchSharedPefs.getBoolean(batchAlreadyResetPrefKey, false)) {
             Batch.User.editor().clearAttributes().clearTags().save()
             batchSharedPefs.edit().putBoolean(batchAlreadyResetPrefKey, true).apply()
         }
     }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) =
-        when (requestCode) {
-            OnboardingActivity.SHOW_ON_BOARDING_REQUEST -> {
-                viewModel.dontShowInstallOnBoardingNextTime()
-                data?.getStringExtra(OnboardingActivity.ONBOARDING_REDIRECTION_KEY)?.let {
-                    if (viewModel.isFreshVisitor) {
-                        // User is without any store or account.
-                        // We store in the companion objet of the home screen the deeplink to trigger it ASAP once there
-                        HomeActivity.redirectionNeeded = it
-                        goTo(WelcomeActivity.createIntent(this))
-                    } else {
-                        redirect(Uri.parse(it))
-                    }
-                    finish()
-                } ?: kotlin.run {
-                    manageRedirectionWhenNoOnboarding()
-                }
-            }
-            else -> super.onActivityResult(requestCode, resultCode, data)
-        }
-
-    private fun manageRedirectionWhenNoOnboarding() {
-        if (viewModel.isFreshVisitor) {
+    private suspend fun manageRedirectionWhenNoOnboarding() {
+        if (viewModel.isFreshVisitor()) {
             goTo(WelcomeActivity.createIntent(this))
         } else {
             goTo(HomeActivity.createIntent(this))
         }
+    }
+
+    private fun displayBlockedDialog(message: AppVersionInfos.Message) = showAlertDialog {
+        setTitle(message.title)
+        setMessage(message.text)
+        setPositiveButton(R.string.ok) { dialog, _ ->
+            dialog.dismiss()
+            finish()
+        }
+        setCancelable(false)
+    }.also { dialog = it }
+
+    private fun displayOptionalUpdateDialog(
+        message: AppVersionInfos.Message,
+        updateUrl: String,
+        action: () -> Unit
+    ) = showAlertDialog {
+        setTitle(message.title)
+        setMessage(message.text)
+        setPositiveButton(R.string.splash_dialog_update_ok) { dialog, _ ->
+            updateLauncher.launch(updateUrl)
+            dialog.dismiss()
+        }
+        setNegativeButton(R.string.splash_dialog_update_later) { dialog, _ ->
+            dialog.dismiss()
+            action.invoke()
+        }
+        setCancelable(false)
+    }.also { dialog = it }
+
+    private fun displayMandatoryUpdateDialog(message: AppVersionInfos.Message, updateUrl: String) {
+        if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+            MandatoryUpdateDialog.newInstance(message, updateUrl)
+                .show(supportFragmentManager, "MandatoryUpdateDialog")
+        } else {
+            requestedMandatoryUpdate = MandatoryUpdateDialog.newInstance(message, updateUrl)
+        }
+    }
+
+    override fun onUpdate(url: String) {
+        updateLauncher.launch(url)
+    }
+
+    override fun onCancel() {
         finish()
+    }
+}
+
+class UpdateMandatoryResultContract : ActivityResultContract<String, Unit>() {
+    override fun createIntent(context: Context, input: String): Intent {
+        return createIntent(input)
+    }
+
+    override fun parseResult(resultCode: Int, intent: Intent?) {
+        // Nothing to do
+    }
+}
+
+class FullScreenLoyaltyCardActivityResultContract : ActivityResultContract<Unit, Unit>() {
+    override fun createIntent(context: Context, input: Unit): Intent {
+        return FullScreenLoyaltyCardActivity.createIntent(context)
+    }
+
+    override fun parseResult(resultCode: Int, intent: Intent?) {
+        // Nothing to do
+    }
+}
+
+class QueueActivityResultContract : ActivityResultContract<Unit, Boolean>() {
+    override fun createIntent(context: Context, input: Unit): Intent {
+        return Intent(context, QueueActivity::class.java)
+    }
+
+    override fun parseResult(resultCode: Int, intent: Intent?): Boolean {
+        return when (resultCode) {
+            Activity.RESULT_OK -> {
+                true
+            }
+            Activity.RESULT_CANCELED -> {
+                false
+            }
+            else -> false
+        }
     }
 }

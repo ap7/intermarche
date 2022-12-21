@@ -342,6 +342,9 @@ dependencies {
     implementation "com.intermarche.fluttermodule:flutter_release:$flutter_module_version"
     implementation "androidx.preference:preference-ktx:$androidx_prefererence_version"
 
+    implementation "androidx.startup:startup-runtime:1.1.1"
+
+
     // Integration with activities
     implementation "androidx.activity:activity-compose:$compose_activity_version"
     // Compose Material Design

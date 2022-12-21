@@ -1,20 +1,23 @@
 package com.intermarche.moninter.ui.splash
 
 import com.google.common.truth.Truth
-import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
+import com.intermarche.moninter.domain.onboarding.IsFreshVisitorUseCase
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
 import com.intermarche.moninter.system.AppVersionManager
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import io.reactivex.Observable
-import io.reactivex.Single
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.runTest
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(MockitoJUnitRunner::class)
 class SplashViewModelTest {
 
@@ -24,65 +27,41 @@ class SplashViewModelTest {
     lateinit var appVersionManager: AppVersionManager
 
     @Mock
-    lateinit var userSession: UserSession
+    lateinit var isFreshVisitorUseCase: IsFreshVisitorUseCase
 
-    @Mock
-    lateinit var userLocalStoreRepository: UserLocalStoreRepository
+    private val testDispatcher = StandardTestDispatcher()
+
+    @ExperimentalCoroutinesApi
+    @get:Rule
+    var coroutinesTestRule = CoroutinesTestRule(testDispatcher)
 
     @Before
     fun before() {
         viewModel = SplashViewModel(
             appVersionManager,
-            userLocalStoreRepository,
-            userSession,
             mock(),
-            mock()
+            mock(),
+            mock(),
+            mock(),
+            isFreshVisitorUseCase = isFreshVisitorUseCase,
+            backgroundDispatcher = testDispatcher
         )
     }
 
     @Test
     fun should_observe() {
-        // Given
-        val mock = mock<AppVersionInfos>()
-        given(appVersionManager.observeAppVersionInfo()).willReturn(
-            Single.fromObservable(
-                Observable.just(
+        runTest {
+            // Given
+            val mock = mock<AppVersionInfos>()
+            given(appVersionManager.observeAppVersionInfo()).willReturn(
+                Result.success(
                     mock
                 )
             )
-        )
 
-        // Then
-        viewModel.observeAppVersionInfo()
-            .test()
-            .assertComplete()
-            .assertNoErrors()
-            .assertValue(mock)
-    }
-
-    @Test
-    fun should_not_be_fresh_visitor_when_signed_in() {
-        // Given
-        given(userSession.isSignedIn()).willReturn(true)
-        // Then
-        Truth.assertThat(viewModel.isFreshVisitor).isFalse()
-    }
-
-    @Test
-    fun should_not_be_fresh_visitor_when_contains_store() {
-        // Given
-        given(userSession.isSignedIn()).willReturn(false)
-        given(userLocalStoreRepository.hasLocalStore()).willReturn(true)
-        // Then
-        Truth.assertThat(viewModel.isFreshVisitor).isFalse()
-    }
-
-    @Test
-    fun should_be_fresh_visitor_otherwise() {
-        // Given
-        given(userSession.isSignedIn()).willReturn(false)
-        given(userLocalStoreRepository.hasLocalStore()).willReturn(false)
-        // Then
-        Truth.assertThat(viewModel.isFreshVisitor).isTrue()
+            // Then
+            val result = viewModel.observeAppVersionInfo()
+            Truth.assertThat(result.getOrNull()).isEqualTo(mock)
+        }
     }
 }

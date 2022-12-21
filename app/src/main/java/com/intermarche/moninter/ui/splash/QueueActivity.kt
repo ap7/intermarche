@@ -1,7 +1,9 @@
 package com.intermarche.moninter.ui.splash
 
+import android.app.Activity
 import android.os.Bundle
 import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.injector
 import com.queue_it.androidsdk.Error
@@ -11,15 +13,16 @@ import com.queue_it.androidsdk.QueueListener
 import com.queue_it.androidsdk.QueuePassedInfo
 import timber.log.Timber
 
-class QueueActivity : BaseAppLauncherActivity(0), QueueListener {
+class QueueActivity : BaseActivity(0), QueueListener {
 
     override fun onQueuePassed(queuePassedInfo: QueuePassedInfo?) {
-        lunchApp()
+        setResult(RESULT_OK)
+        finish()
     }
 
     override fun onQueueItUnavailable() {
         Timber.e("Queue It Unavailable")
-        lunchApp()
+        setResult(RESULT_CANCELED)
     }
 
     override fun onQueueViewWillOpen() {
@@ -28,11 +31,13 @@ class QueueActivity : BaseAppLauncherActivity(0), QueueListener {
 
     override fun onQueueDisabled() {
         Timber.e("Queue It disabled")
-        lunchApp()
+        setResult(RESULT_CANCELED)
+        finish()
     }
 
     override fun onError(error: Error?, errorMessage: String?) {
-        lunchApp()
+        setResult(RESULT_CANCELED)
+        finish()
     }
 
     var queueDisplayed = false
@@ -52,13 +57,15 @@ class QueueActivity : BaseAppLauncherActivity(0), QueueListener {
             engine.run(this)
         } catch (e: QueueITException) {
             Timber.e(e.toString())
-            lunchApp()
+            setResult(Activity.RESULT_CANCELED)
+            finish()
         }
     }
 
     override fun onResume() {
         super.onResume()
         if (queueDisplayed) {
+            setResult(Activity.RESULT_CANCELED)
             finish()
         }
     }

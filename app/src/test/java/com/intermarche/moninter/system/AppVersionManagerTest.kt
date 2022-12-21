@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.os.Build
 import androidx.test.core.app.ApplicationProvider
+import com.google.common.truth.Truth
 import com.google.firebase.FirebaseApp
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
@@ -13,7 +14,7 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.fullMock
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import io.reactivex.Single
+import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -41,21 +42,18 @@ class AppVersionManagerTest {
     @Test
     fun should_return_not_found_status() {
         // Given
-        val context = ApplicationProvider.getApplicationContext<Context>()
-        FirebaseApp.initializeApp(context)
-        val expected = AppVersionInfos(AppVersionInfos.Status.NOT_FOUND, "version", "url", null)
-        given(repository.getVersionInfos(any())).willReturn(
-            Single.create<AppVersionInfos> { emitter ->
-                emitter.onSuccess(
-                    expected
-                )
-            }
-        )
-        // Then
-        appVersionManager.observeAppVersionInfo()
-            .test()
-            .assertComplete()
-            .assertNoErrors()
-            .assertValue(expected)
+        runTest {
+            val context = ApplicationProvider.getApplicationContext<Context>()
+            FirebaseApp.initializeApp(context)
+            val expected = AppVersionInfos(AppVersionInfos.Status.NOT_FOUND, "version", "url", null)
+            given(repository.getVersionInfos(any())).willReturn(
+
+                Result.success(expected)
+            )
+
+            // Then
+            Truth.assertThat(appVersionManager.observeAppVersionInfo().getOrNull())
+                .isEqualTo(expected)
+        }
     }
 }

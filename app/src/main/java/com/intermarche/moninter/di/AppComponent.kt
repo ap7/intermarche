@@ -2,6 +2,7 @@ package com.intermarche.moninter.di
 
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.di.marketplace.MkpSellerContactModule
+import com.intermarche.moninter.statup.UniqueIdGeneratorStartup
 import com.intermarche.moninter.system.LinkDispatcherActivity
 import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
@@ -150,7 +151,6 @@ import com.intermarche.moninter.ui.shared.views.GaCheckbox
 import com.intermarche.moninter.ui.splash.BaseAppLauncherActivity
 import com.intermarche.moninter.ui.splash.QueueActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
-import com.intermarche.moninter.ui.splash.view.SplashFidHelperActivity
 import com.intermarche.moninter.ui.stickers.ShareStickersActivity
 import com.intermarche.moninter.ui.stickers.StickersActivity
 import com.intermarche.moninter.ui.store.FilterStoreLocatorFragment
@@ -193,7 +193,6 @@ interface AppComponent {
 
     fun inject(activity: BuildTypeActivity)
     fun inject(activity: BaseAppLauncherActivity)
-    fun inject(activity: SplashFidHelperActivity)
     fun inject(activity: StoreDetailActivity)
     fun inject(activity: StoreLocatorActivity)
     fun inject(activity: StoreLocatorActivityV2)
@@ -369,5 +368,6 @@ interface AppComponent {
     fun inject(activity: SellerRatingFormActivity)
 
     fun inject(fragment: ShopProductDefaultListFragment)
+    fun inject(uniqueIdGeneratorStartup: UniqueIdGeneratorStartup)
     fun inject(fragment: MkpSellerListProductFragment)
 }

@@ -52,7 +52,6 @@ import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
 import com.intermarche.moninter.tools.wording.PhilologyRepositoryImp
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.utils.cacheFlutterEngine
-import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
 import com.jcminarro.philology.Philology
 import com.jcminarro.philology.PhilologyInterceptor
@@ -115,7 +114,6 @@ class MonInterApplication : BuildTypeApplication() {
         }
     }
 
-    val injector by unsafeLazy { DaggerComponentInjector(this) }
     lateinit var placesClient: PlacesClient
 
     private val appInitializer: AppInitializer by lazy { AppInitializer() }
@@ -133,7 +131,7 @@ class MonInterApplication : BuildTypeApplication() {
         NetworkStateMonitor.init(this)
         registerActivityLifecycleCallbacks(lifecycleInterceptor)
         initBatch()
-        WordingServiceImp.init(injector)
+        WordingServiceImp.init()
 
         Places.initialize(this, BuildConfig.GOOGLE_PLACES_KEY)
         placesClient = Places.createClient(this)
@@ -159,7 +157,8 @@ class MonInterApplication : BuildTypeApplication() {
         registerReceiver(
             tokenReceiver,
             IntentFilter(Batch.ACTION_REGISTRATION_IDENTIFIER_OBTAINED),
-            Batch.getBroadcastPermissionName(this), null
+            Batch.getBroadcastPermissionName(this),
+            null
         )
         cacheFlutterEngine()
         initDidomi()
@@ -174,7 +173,8 @@ class MonInterApplication : BuildTypeApplication() {
                     disableDidomiRemoteConfig = false
                 )
                 didomi.initialize(
-                    application = this, parameters = didomiParams
+                    application = this,
+                    parameters = didomiParams
                 )
                 didomi.onReady {
                     if (didomi.shouldConsentBeCollected()) {
@@ -357,7 +357,7 @@ class MonInterApplication : BuildTypeApplication() {
         private val startAppWorkers = mutableListOf<StartAppWorker>()
 
         init {
-            injector.appComponent().inject(this)
+            DaggerComponentInjector.appComponent().inject(this)
         }
 
         fun initApp() {
@@ -379,7 +379,9 @@ class MonInterApplication : BuildTypeApplication() {
             tagManager.initDataLayer()
             if (FeatureFlippingConfig.isUsabillaIdEnabled()) {
                 Usabilla.initialize(
-                    this@MonInterApplication, BuildConfig.USABILLA_APP_ID, null,
+                    this@MonInterApplication,
+                    BuildConfig.USABILLA_APP_ID,
+                    null,
                     object : UsabillaReadyCallback {
                         override fun onUsabillaInitialized() {
                             Timber.i("Usabilla initialized")

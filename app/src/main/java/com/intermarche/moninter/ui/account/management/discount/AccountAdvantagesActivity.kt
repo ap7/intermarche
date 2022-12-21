@@ -27,7 +27,6 @@ import com.intermarche.moninter.ui.communities.CommunitiesActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.offers.CustomOffersActivity
 import com.intermarche.moninter.ui.openCustomTab
-import com.intermarche.moninter.ui.splash.view.SplashFidHelperActivity
 import com.intermarche.moninter.ui.stickers.StickersActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -144,8 +143,7 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
     object CardRedirect : FidelityActions() {
         override fun action(activity: Activity) {
             activity.goTo(
-                FullScreenLoyaltyCardActivity.createIntent(activity),
-                SplashFidHelperActivity.LOYALTY_CLOSED
+                FullScreenLoyaltyCardActivity.createIntent(activity)
             )
         }
 

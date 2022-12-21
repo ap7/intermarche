@@ -6,4 +6,5 @@ abstract class UniqueIdGenerator {
     var deviceIdentifier: String? = null
     abstract fun getSessionId(): String?
     abstract fun getAdvertisingId(): Single<String>
+    abstract suspend fun setup()
 }

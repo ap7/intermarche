@@ -14,7 +14,6 @@ import io.reactivex.Single
 class AppVersionStatusManager(private val appVersionStatusRepo: VersionStatusRepo) {
 
     fun checkAppVersionStatus(): Single<Configuration> {
-
         return appVersionStatusRepo.getVersionStatus().subscribeOn(ItmSchedulers.io())
             .flatMap { versionStatusModel ->
                 appVersionStatusRepo.getAppStatusConfig().map { appVersionStatusConfig ->

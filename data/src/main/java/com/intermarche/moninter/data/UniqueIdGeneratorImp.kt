@@ -4,11 +4,19 @@ import android.content.Context
 import android.content.SharedPreferences
 import com.google.android.gms.ads.identifier.AdvertisingIdClient
 import com.intermarche.moninter.domain.UniqueIdGenerator
+import com.intermarche.moninter.utils.runSuspendCatching
 import io.reactivex.Single
 import java.util.UUID
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.rx2.rxSingle
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 
-class UniqueIdGeneratorImp(private val context: Context) : UniqueIdGenerator() {
+class UniqueIdGeneratorImp(
+    private val context: Context,
+    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+) : UniqueIdGenerator() {
     private var sessionId: String? = null
 
     companion object {
@@ -29,16 +37,25 @@ class UniqueIdGeneratorImp(private val context: Context) : UniqueIdGenerator() {
     }
 
     override fun getAdvertisingId(): Single<String> {
-        return Single.fromCallable {
-            adIdClientSharedPref.getString(AD_CLIENT_ID, null)
-                ?: AdvertisingIdClient.getAdvertisingIdInfo(context).id
-        }.map {
-            adIdClientSharedPref.edit().putString(AD_CLIENT_ID, it).apply()
-            it
-        }.map {
-            deviceIdentifier = it
+        return rxSingle {
+            if (deviceIdentifier.isNullOrBlank()) {
+                setup()
+            }
             Timber.e("deviceIdentifier :$deviceIdentifier")
-            it
+            deviceIdentifier ?: ""
+        }
+    }
+
+    override suspend fun setup() {
+        withContext(backgroundDispatcher) {
+            runSuspendCatching {
+                val id = adIdClientSharedPref.getString(AD_CLIENT_ID, null)
+                    ?: AdvertisingIdClient.getAdvertisingIdInfo(context).id
+                if (id != null) {
+                    deviceIdentifier = id
+                    adIdClientSharedPref.edit().putString(AD_CLIENT_ID, id).apply()
+                }
+            }
         }
     }
 }

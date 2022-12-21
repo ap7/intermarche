@@ -1,31 +1,18 @@
 package com.intermarche.moninter.ui.splash.view
 
-import android.content.Intent
 import android.os.Bundle
+import android.widget.TextView
+import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.system.createIntent
-import com.intermarche.moninter.ui.MandatoryUpdateDialog
-import com.intermarche.moninter.ui.utils.databinding.wording
-import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.rxkotlin.plusAssign
-import kotlinx.android.synthetic.main.splash_screen_layout.*
+import com.intermarche.moninter.ui.splash.BaseAppLauncherActivity
+import kotlinx.coroutines.launch
 
 class SplashScreenActivity :
-    SplashFidHelperActivity(R.layout.splash_screen_layout),
-    MandatoryUpdateDialog.Delegate {
-
-    override val onFidClosed: () -> Unit
-        get() = {
-            if (!isCheckVersionServiceEmitting) {
-                onAppVersionChecked()
-            }
-        }
-
-    private val disposables = CompositeDisposable()
+    BaseAppLauncherActivity(R.layout.splash_screen_layout) {
 
     companion object {
-        const val OPTIONAL_UPDATE_REQUEST_CODE = 7465
+        const val SPLASH_DELAY: Long = 2000
     }
 
     /**
@@ -40,8 +27,7 @@ class SplashScreenActivity :
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.AppTheme)
         super.onCreate(savedInstanceState)
-
-        splash_app_version_text.wording = if (BuildConfig.DEBUG) {
+        findViewById<TextView>(R.id.splash_app_version_text).text = if (BuildConfig.DEBUG) {
             resources.getString(
                 R.string.app_version_debug,
                 BuildConfig.BUILD_TYPE,
@@ -49,30 +35,8 @@ class SplashScreenActivity :
                 BuildConfig.VERSION_CODE.toString()
             )
         } else resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
-        disposables += prepareApplicationData(appAvailableAction = ::onAppVersionChecked)
-        tagManager.sendAppLaunchTag()
-    }
-
-    override fun onDestroy() {
-        disposables.clear()
-        super.onDestroy()
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) =
-        when (requestCode) {
-            OPTIONAL_UPDATE_REQUEST_CODE -> onAppVersionChecked()
-            else -> super.onActivityResult(requestCode, resultCode, data)
+        lifecycleScope.launch {
+            viewModel.doSplashScreen()
         }
-
-    /* *************************** */
-    /*  Mandatory Update Delegate  */
-    /* *************************** */
-
-    override fun onUpdate(url: String) {
-        startActivity(createIntent(url))
-    }
-
-    override fun onCancel() {
-        finish()
     }
 }

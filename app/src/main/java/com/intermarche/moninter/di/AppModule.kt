@@ -91,6 +91,7 @@ import com.intermarche.moninter.domain.mkpsellerinfo.GetMkpSellerEvaluationsUseC
 import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.domain.offers.CustomOffersUseCase
 import com.intermarche.moninter.domain.onboarding.ActionOnAddToCartUseCase
+import com.intermarche.moninter.domain.onboarding.IsFreshVisitorUseCase
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.order.ItmOrdersUseCase
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
@@ -109,6 +110,7 @@ import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
 import com.intermarche.moninter.domain.remoteActions.RemoteActionUseCase
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
+import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
 import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCase
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
@@ -223,7 +225,7 @@ import com.intermarche.moninter.ui.mobileLanding.MobileLandingViewModelFactory
 import com.intermarche.moninter.ui.notification.NotificationCenterViewModelFactory
 import com.intermarche.moninter.ui.offers.CustomOfferProductsViewModelFactory
 import com.intermarche.moninter.ui.offers.CustomOffersViewModelFactory
-import com.intermarche.moninter.ui.onboarding.OnboardingViewModel
+import com.intermarche.moninter.ui.onboarding.OnboardingViewModelFactory
 import com.intermarche.moninter.ui.order.itm.OrderDetailViewModel
 import com.intermarche.moninter.ui.order.local.LocalStorageDelegate
 import com.intermarche.moninter.ui.order.local.LocalStorageDelegateImpl
@@ -249,7 +251,7 @@ import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModelFact
 import com.intermarche.moninter.ui.search.SearchViewModelFactory
 import com.intermarche.moninter.ui.search.scanResult.ProductQuickViewViewModelFactory
 import com.intermarche.moninter.ui.search.scanResult.ScanNoResultViewModelFactory
-import com.intermarche.moninter.ui.splash.SplashViewModel
+import com.intermarche.moninter.ui.splash.SplashViewModelFactory
 import com.intermarche.moninter.ui.stickers.ShareStickersViewModelFactoryBuilder
 import com.intermarche.moninter.ui.stickers.StickersViewModelFactoryBuilder
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
@@ -751,19 +753,21 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideSplashViewModel(
+    fun provideSplashViewModelFactory(
         appVersionManager: AppVersionManager,
-        localStoreRepository: UserLocalStoreRepository,
-        userSession: UserSession,
+        appVersionStatusManager: AppVersionStatusManager,
         userProfile: UserProfile,
-        remoteOnboardingTemplatesUseCase: GetRemoteOnboardingTemplatesUseCase
-    ): SplashViewModel {
-        return SplashViewModel(
-            userLocalStoreRepository = localStoreRepository,
-            userSession = userSession,
+        remoteOnboardingTemplatesUseCase: GetRemoteOnboardingTemplatesUseCase,
+        remoteConfigContract: RemoteConfigContract,
+        isFreshVisitorUseCase: IsFreshVisitorUseCase
+    ): SplashViewModelFactory {
+        return SplashViewModelFactory(
             appVersionManager = appVersionManager,
             userProfile = userProfile,
-            remoteOnboardingTemplatesUseCase = remoteOnboardingTemplatesUseCase
+            remoteOnboardingTemplatesUseCase = remoteOnboardingTemplatesUseCase,
+            appVersionStatusManager = appVersionStatusManager,
+            remoteConfigContract = remoteConfigContract,
+            isFreshVisitorUseCase = isFreshVisitorUseCase
         )
     }
 
@@ -1220,7 +1224,10 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideOnboardingViewModel() = OnboardingViewModel()
+    fun provideOnboardingViewModelFactory(
+        isFreshVisitorUseCase: IsFreshVisitorUseCase,
+        userProfile: UserProfile
+    ) = OnboardingViewModelFactory(isFreshVisitorUseCase, userProfile)
 
     @Provides
     @Singleton
@@ -1665,6 +1672,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
+    @Suppress("LongParameterList")
     fun provideUriToIntentMapperFactory(
         userStoresManager: UserStoresManager,
         shopRepository: ShopRepository,
@@ -1676,7 +1684,6 @@ class AppModule(private val application: Application) {
         favouriteListsRepository: FavouriteListsRepository,
         userProfile: UserProfile,
         notificationsManager: MobileNotificationsManager,
-        onlinePreferences: OnlinePreferences,
         tagManager: TagManager
     ): UriToIntentMapperFactory {
         return UriToIntentMapperFactory(
@@ -1690,7 +1697,6 @@ class AppModule(private val application: Application) {
             favouriteListsRepository,
             userProfile,
             notificationsManager,
-            onlinePreferences,
             tagManager
         )
     }

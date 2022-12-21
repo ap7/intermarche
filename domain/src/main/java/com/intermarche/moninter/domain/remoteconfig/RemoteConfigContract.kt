@@ -8,6 +8,7 @@ interface RemoteConfigContract {
     val newDataAvailable: SharedFlow<Unit>
 
     fun fetchRemoteConfigData(): Completable
+    suspend fun fetchRemoteConfigDataBlocking(): Result<Boolean>
 
     fun getRemoteConfigString(remoteKey: String): Observable<String>
 

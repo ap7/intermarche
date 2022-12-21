@@ -34,6 +34,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.data.wording.WordingRepositoryImp.Companion.RESID_PREFIX
+import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
@@ -120,10 +121,10 @@ fun Fragment.goTo(intent: Intent) {
 }
 
 val Activity.injector
-    get() = (application as MonInterApplication).injector
+    get() = DaggerComponentInjector
 
 val Fragment.injector
-    get() = (requireContext().applicationContext as MonInterApplication).injector
+    get() = DaggerComponentInjector
 
 val Activity.monInterApplication
     get() = (application as MonInterApplication)

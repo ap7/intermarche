@@ -69,7 +69,6 @@ import com.intermarche.moninter.system.USABILLA_FORM_FEEDBACK_ISSUE_SES_SURVEY
 import com.intermarche.moninter.system.UriToIntentMapper
 import com.intermarche.moninter.system.UriToIntentMapperFactory
 import com.intermarche.moninter.system.UsabillaKeysUtils
-import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.tools.NetworkStateMonitor
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -85,7 +84,6 @@ import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
-import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.usabilla.UsabillaCta
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.welcome.WelcomeActivity
@@ -104,12 +102,10 @@ import com.usabilla.sdk.ubform.UsabillaFormCallback
 import com.usabilla.sdk.ubform.sdk.entity.FeedbackResult
 import com.usabilla.sdk.ubform.sdk.form.FormClient
 import io.didomi.sdk.Didomi
-import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.rxkotlin.subscribeBy
-import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
 import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
@@ -176,15 +172,12 @@ abstract class BaseActivity(
     }
 
     companion object {
-        private const val SPLASH_DELAY: Long = 2
         const val USABILLA_FRAME_TAG = "usabilla_frame_tag"
         private val INTER_MARCHE_MESSENGER = Uri.parse("https://m.me/366230539391")
         private var wasBlockedStatusDialogDisplayed: Boolean = false
     }
 
     var toolbar: Toolbar? = null
-
-    var isCheckVersionServiceEmitting: Boolean = false
 
     var dialog: Dialog? = null
 
@@ -553,7 +546,6 @@ abstract class BaseActivity(
             SensorManager.SENSOR_DELAY_NORMAL
         )
         super.onResume()
-        checkVersionApp()
         sendScreenTag()
         LocalBroadcastManager.getInstance(this).registerReceiver(
             ratingBroadcastReceiver,
@@ -618,7 +610,6 @@ abstract class BaseActivity(
         super.onStop()
         baseCompositeDisposable.clear()
         checkVersionCompositeDisposable.clear()
-
         LocalBroadcastManager.getInstance(this).unregisterReceiver(usabillaReceiverClosePassive)
         LocalBroadcastManager.getInstance(this).unregisterReceiver(usabillaReceiverCloseCampaign)
     }
@@ -852,112 +843,7 @@ abstract class BaseActivity(
         toolbar?.children?.firstOrNull { it is AppCompatImageButton }?.id = R.id.toolbar_back_button
     }
 
-    @SuppressWarnings("LongMethod")
-    protected fun prepareApplicationData(
-        appAvailableAction: () -> Unit,
-        failureAction: () -> Unit = appAvailableAction
-    ): Disposable {
-        if (!FeatureFlippingConfig.isAppVersionStatusCheckEnabled()) {
-            return Single.timer(SPLASH_DELAY, SECONDS)
-                .flatMap {
-                    appVersionManager.observeAppVersionInfo()
-                        .subscribeOn(ItmSchedulers.io())
-                }
-                .doOnSubscribe { isCheckVersionServiceEmitting = true }
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe(
-                    { appVersionInfo ->
-                        isCheckVersionServiceEmitting = false
-                        appVersionInfo.message ?: run {
-                            failureAction.invoke()
-                            return@subscribe
-                        }
-                        when (appVersionInfo.status) {
-                            AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(
-                                appVersionInfo.message!!
-                            )
-                            AppVersionInfos.Status.OPTIONAL_UPDATE -> displayOptionalUpdateDialog(
-                                appVersionInfo.message!!,
-                                appVersionInfo.lastAppUrl,
-                                appAvailableAction
-                            )
-                            AppVersionInfos.Status.MANDATORY_UPDATE -> displayMandatoryUpdateDialog(
-                                appVersionInfo.message!!,
-                                appVersionInfo.lastAppUrl
-                            )
-                            else -> appAvailableAction.invoke()
-                        }
-                    },
-                    { error ->
-                        isCheckVersionServiceEmitting = false
-                        Timber.w(error)
-                        failureAction.invoke()
-                    }
-                )
-        } else {
-            return Single.timer(SPLASH_DELAY, SECONDS)
-                .flatMap {
-                    appVersionStatusManager.checkAppVersionStatus()
-                }
-                .doOnSubscribe { isCheckVersionServiceEmitting = true }
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe(
-                    { configuration ->
-                        isCheckVersionServiceEmitting = false
-                        displayBlockedDialog(configuration, appAvailableAction)
-                    },
-                    { error ->
-                        isCheckVersionServiceEmitting = false
-                        Timber.w(error)
-                        failureAction.invoke()
-                    }
-                )
-        }
-    }
-
-    private fun displayOptionalUpdateDialog(
-        message: AppVersionInfos.Message,
-        updateUrl: String,
-        action: () -> Unit
-    ) = showAlertDialog {
-        setTitle(message.title)
-        setMessage(message.text)
-        setPositiveButton(R.string.splash_dialog_update_ok) { dialog, _ ->
-            dialog.dismiss()
-            startActivityForResult(
-                createIntent(updateUrl),
-                SplashScreenActivity.OPTIONAL_UPDATE_REQUEST_CODE
-            )
-        }
-        setNegativeButton(R.string.splash_dialog_update_later) { dialog, _ ->
-            dialog.dismiss()
-            action.invoke()
-        }
-        setCancelable(false)
-    }.also { dialog = it }
-
-    private fun displayMandatoryUpdateDialog(message: AppVersionInfos.Message, updateUrl: String) {
-        if (lifecycle.currentState.isAtLeast(RESUMED)) {
-            MandatoryUpdateDialog.newInstance(message, updateUrl)
-                .show(supportFragmentManager, "MandatoryUpdateDialog")
-        } else {
-            requestedMandatoryUpdate = MandatoryUpdateDialog.newInstance(message, updateUrl)
-        }
-    }
-
-    private fun displayBlockedDialog(message: AppVersionInfos.Message) = showAlertDialog {
-        setTitle(message.title)
-        setMessage(message.text)
-        setPositiveButton(R.string.ok) { dialog, _ ->
-            dialog.dismiss()
-            finish()
-        }
-        setCancelable(false)
-    }.also { dialog = it }
-
-    private fun displayBlockedDialog(
+    protected fun displayBlockedDialog(
         configuration: Configuration,
         nextStepAction: (() -> Unit)? = null
     ) {

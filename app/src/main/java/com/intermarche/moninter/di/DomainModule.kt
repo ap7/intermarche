@@ -100,6 +100,7 @@ import com.intermarche.moninter.domain.mobileLanding.MobileLandingRepository
 import com.intermarche.moninter.domain.offers.CustomOffersRepository
 import com.intermarche.moninter.domain.offers.CustomOffersUseCase
 import com.intermarche.moninter.domain.onboarding.ActionOnAddToCartUseCase
+import com.intermarche.moninter.domain.onboarding.IsFreshVisitorUseCase
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.onboarding.OnboardingRepository
 import com.intermarche.moninter.domain.order.ItmOrdersUseCase
@@ -751,12 +752,12 @@ class DomainModule {
     fun provideManageAuthUseCase(
         authStateManager: AuthStateManager,
         syncAccountService: SyncAccountService,
-        urlEnvConfig: UrlEnvConfig,
+        urlEnvConfig: UrlEnvConfig
     ): ManageAuthUseCase {
         return ManageAuthUseCase(
             authStateManager,
             syncAccountService,
-            urlEnvConfig.itmConnectBaseUrl,
+            urlEnvConfig.itmConnectBaseUrl
         )
     }
 
@@ -1076,7 +1077,7 @@ class DomainModule {
         shoppingCartRepository: ShoppingCartRepository,
         cartsSyncerJobsRepository: CartsSyncerJobsRepository,
         serverCartsRepository: ServerCartsRepository,
-        onlinePreferences: OnlinePreferences,
+        onlinePreferences: OnlinePreferences
     ) = ShoppingCartsUseCase(
         shoppingCartRepository = shoppingCartRepository,
         cartsSyncerJobsRepository = cartsSyncerJobsRepository,
@@ -1090,4 +1091,12 @@ class DomainModule {
         onlinePreferences: OnlinePreferences
     ) =
         MkpSellerRatingUseCase(mkpSellerRatingRepository, onlinePreferences)
+
+    @Provides
+    fun provideIsFreshVisitorUseCase(
+        userSession: UserSession,
+        userLocalStoreRepository: UserLocalStoreRepository
+    ): IsFreshVisitorUseCase {
+        return IsFreshVisitorUseCase(userSession, userLocalStoreRepository)
+    }
 }

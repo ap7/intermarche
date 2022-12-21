@@ -13,7 +13,6 @@ import androidx.fragment.app.viewModels
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.product.FiltrableProductListUseCase
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -120,7 +119,7 @@ fun Context.showFilterFragment(
     filterUseCase: FiltrableProductListUseCase,
     mode: Mode
 ) {
-    (this.applicationContext as MonInterApplication).injector.initializeFilterComponent(
+    DaggerComponentInjector.initializeFilterComponent(
         filterUseCase,
         mode
     )

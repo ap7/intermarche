@@ -6,7 +6,6 @@ import android.net.Uri
 import com.adjust.sdk.Adjust
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -72,7 +71,7 @@ import io.reactivex.SingleEmitter
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 import timber.log.Timber
-
+@Suppress("LongParameterList")
 class UriToIntentMapperFactory(
     private val userStoresManager: UserStoresManager,
     private val shopRepository: ShopRepository,
@@ -84,7 +83,6 @@ class UriToIntentMapperFactory(
     private val favouriteListsRepository: FavouriteListsRepository,
     private val userProfile: UserProfile,
     private val notificationsManager: MobileNotificationsManager,
-    private val onlinePreferences: OnlinePreferences,
     private val tagManager: TagManager
 ) {
     fun supply(activity: BaseActivity, ignoreError: Boolean = false): UriToIntentMapper {
@@ -101,12 +99,11 @@ class UriToIntentMapperFactory(
             userProfile,
             notificationsManager,
             tagManager,
-            onlinePreferences,
             ignoreError
         )
     }
 }
-
+@Suppress("LongParameterList")
 class UriToIntentMapper(
     private val activity: BaseActivity,
     private val userStoresManager: UserStoresManager,
@@ -120,7 +117,6 @@ class UriToIntentMapper(
     private val userProfile: UserProfile,
     private val notificationsManager: MobileNotificationsManager,
     private val tagManager: TagManager,
-    private val onlinePreferences: OnlinePreferences,
     private val isInternalLink: Boolean = false
 ) {
 
@@ -132,7 +128,7 @@ class UriToIntentMapper(
     private val splashScreenIntent = activity.intentFor<SplashScreenActivity>()
 
     fun dispatchIntent(intent: Intent) {
-        val uri = intent.data?.let { it } ?: throw IllegalArgumentException("Uri cannot be null")
+        val uri = intent.data ?: throw IllegalArgumentException("Uri cannot be null")
         dispatchData(uri)
     }
 
@@ -437,7 +433,6 @@ class UriToIntentMapper(
     }
 
     private fun manageNavigationToRayon(uri: Uri, emitter: SingleEmitter<Intent>) {
-
         uri.pathSegments?.let { pathSegments ->
             Timber.e(pathSegments.toString())
             val universeId = pathSegments[1].toIntOrNull()
@@ -602,7 +597,6 @@ class UriToIntentMapper(
 
     @SuppressLint("CheckResult")
     private fun productDetailsIntent(uri: Uri, emitter: SingleEmitter<Intent>) {
-
         val idProduct = uri.lastPathSegment
         /*
           case when the deeplink dont contains only the idProduct

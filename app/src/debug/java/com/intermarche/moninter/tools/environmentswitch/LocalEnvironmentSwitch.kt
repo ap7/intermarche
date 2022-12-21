@@ -1,6 +1,5 @@
 package com.intermarche.moninter.tools.environmentswitch
 
-import android.app.Application
 import android.content.Context
 import android.content.SharedPreferences
 import com.intermarche.moninter.BuildConfig
@@ -11,8 +10,8 @@ object LocalEnvironmentSwitch : EnvironmentSwitch {
 
     private lateinit var sharedPreferences: SharedPreferences
 
-    fun init(application: Application) {
-        sharedPreferences = application.getSharedPreferences(ENVIRONMENT_KEY, Context.MODE_PRIVATE)
+    override fun init(context: Context) {
+        sharedPreferences = context.getSharedPreferences(ENVIRONMENT_KEY, Context.MODE_PRIVATE)
     }
 
     override fun selectedEnvironment(): EnvironmentEnum =

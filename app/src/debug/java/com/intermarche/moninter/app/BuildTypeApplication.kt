@@ -1,13 +1,13 @@
 package com.intermarche.moninter.app
 
+import android.app.Application
 import com.google.android.gms.common.util.ProcessUtils
 import com.google.firebase.FirebaseApp
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.debugger.DebuggerToolFactory
-import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import io.reactivex.Completable
 
-abstract class BuildTypeApplication : BaseApplication() {
+abstract class BuildTypeApplication : Application() {
 
     companion object {
         private const val RESTART_APPLICATION_PROCESS_NAME = "RestartApplicationProcess"
@@ -23,6 +23,5 @@ abstract class BuildTypeApplication : BaseApplication() {
                 DebuggerToolFactory().create(this).initDebugTools()
             }.subscribeOn(ItmSchedulers.io()).subscribe()
         }
-        LocalEnvironmentSwitch.init(this)
     }
 }

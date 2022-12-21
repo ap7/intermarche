@@ -139,7 +139,6 @@ internal class UriToIntentMapperTest {
             favouriteListsRepository,
             userProfile,
             mock(),
-            mock(),
             mock()
         )
     }

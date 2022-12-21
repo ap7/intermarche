@@ -43,7 +43,7 @@
             android:id="@+id/onboarding_action_button"
             style="@style/AppTheme.Button"
             android:layout_width="0dp"
-            android:layout_height="51dp"
+            android:layout_height="wrap_content"
             android:onClick="@{() -> model.onClickActionButton()}"
             android:text="@{model.actionWording}"
             app:layout_constraintBottom_toTopOf="@id/onboarding_skip_button"

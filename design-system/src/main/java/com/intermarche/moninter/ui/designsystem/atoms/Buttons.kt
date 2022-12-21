@@ -15,8 +15,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -32,6 +30,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.intermarche.moninter.design_system.R
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
@@ -218,12 +217,19 @@ fun SecondaryOutlinedIconButton(
     OutlinedButton(
         modifier = modifier.size(48.dp),
         onClick = onClick,
-        shape = MaterialTheme.shapes.small,
+        shape = buttonShape,
+        border = BorderStroke(1.dp, ItmColors.defaultTextColor),
         colors = ButtonDefaults.outlinedButtonColors(
-            contentColor = ItmColors.defaultTextColor
-        )
+            contentColor = ItmColors.grey900,
+            disabledContentColor = ItmColors.grey500
+        ),
+        contentPadding = PaddingValues(15.dp)
     ) {
-        Icon(painterResource(id = iconRes), null)
+        Image(
+            painterResource(id = iconRes),
+            null,
+            modifier = Modifier.size(18.dp)
+        )
     }
 }
 
@@ -369,6 +375,10 @@ fun PreviewButton() {
                 labelString = "Secondary Button",
                 isLoading = isLoading.value,
                 onClick = { isLoading.value = !isLoading.value }
+            )
+            SecondaryOutlinedIconButton(
+                iconRes = R.drawable.ic_chevron_down,
+                onClick = {}
             )
 
             ItmTextButtonBlack(onClick = {}, labelString = "Black")

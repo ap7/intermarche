@@ -25,7 +25,8 @@ fun ItmTab(
         Modifier
             .fillMaxWidth()
             .clickable { onClick.invoke() },
-        verticalArrangement = Arrangement.SpaceBetween
+        verticalArrangement = Arrangement.SpaceBetween,
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
             text = text,
@@ -33,9 +34,7 @@ fun ItmTab(
             fontWeight = FontWeight.Bold,
             fontSize = 14.sp,
             color = if (selected) ItmColors.primary else ItmColors.defaultTextColor,
-            modifier = Modifier
-                .align(Alignment.CenterHorizontally)
-                .padding(horizontal = 12.dp, vertical = 12.dp)
+            modifier = Modifier.padding(12.dp)
 
         )
     }

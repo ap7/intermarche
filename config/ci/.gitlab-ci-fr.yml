@@ -6,7 +6,10 @@ build_fr_auto:
     - .build_cache_pull_push
     - .rules_tags_large
   script:
-    - ./gradlew assembleFrAuto -P build_number=$CI_PIPELINE_ID --info --stacktrace > assemble.log
+    - |
+      ./gradlew totalCoverage
+      ./gradlew assembleFrAuto -P build_number=$CI_PIPELINE_ID --info --stacktrace > assemble.log
+  coverage: '/Code coverage:.*?([0-9]{1,2}.?[0-9]{1,20}) %/'
 
 appdistrib_fr_auto:
   stage: deploy

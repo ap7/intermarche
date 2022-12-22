@@ -7,11 +7,18 @@ debug_tests:
     - .rules_tags_large
     - .build_cache_pull
   script:
-    - ./gradlew clean testFrDebugUnitTest
+    - |
+     ./gradlew clean testFrDebugUnitTest
+     ./gradlew totalCoverage
     - ls -R | grep test-results
+  coverage: '/Code coverage:.*?([0-9]{1,2}.?[0-9]{1,20}) %/'
   artifacts:
     when: always
     expire_in: 3 mos
+    paths:
+      - domain/build/coverage-report
+      - data/build/coverage-report
+      - app/build/coverage-report
     reports:
       junit:
         - app/build/test-results/testFrDebugUnitTest/TEST-*.xml

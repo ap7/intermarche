@@ -15,6 +15,7 @@ buildscript {
     ext.play_publisher_version = "3.7.0"
     ext.sonar_version = "3.3"
     ext.compose_snap_version = "0.3.0"
+    ext.jacoco_version = "0.8.7"
 
     repositories {
         google()
@@ -34,6 +35,7 @@ buildscript {
         classpath 'com.google.firebase:firebase-appdistribution-gradle:3.0.1'
         classpath "androidx.navigation:navigation-safe-args-gradle-plugin:$androidx_nav_version"
         classpath "com.github.triplet.gradle:play-publisher:$play_publisher_version"
+        classpath "org.jacoco:org.jacoco.core:$jacoco_version"
     }
 
 }
@@ -289,4 +291,36 @@ task cleanTest(type: Delete) {
 
 task jenkinsTest(type: GradleBuild) {
     tasks = [':app:testProdCrashlyticsDebugUnitTest', 'testDebugUnitTest']
+}
+
+
+static Tuple2<Integer, Integer> getCoverageOfModule(File file) {
+    def missedCovred = 0
+    def allInstructions = 0
+
+    file.eachLine {
+        if (it.contains("<td class=\"bar\">") && missedCovred == 0) {
+
+            def indexStart = it.indexOf("<td class=\"bar\">")
+            def substring = it.substring(indexStart)
+            def indexEnd = substring.indexOf("</td>")
+            missedCovred = substring.substring(substring.indexOf(">") + 1, indexEnd).split("of")[0].replace(",", "").replace(" ", "").toLong()
+            allInstructions = substring.substring(substring.indexOf(">") + 1, indexEnd).split("of")[1].replace(",", "").replace(" ", "").toLong()
+
+        }
+    }
+    return Tuple2.tuple(missedCovred, allInstructions)
+}
+
+task totalCoverage {
+    dependsOn = [":app:jacocoGenerateReport", ":domain:jacocoGenerateReport", ":data:jacocoGenerateReport"]
+    doLast {
+        def coverageDomain = getCoverageOfModule(new File("${rootDir}/domain/build/coverage-report/index.html"))
+        def coverageData = getCoverageOfModule(new File("${rootDir}/app/build/coverage-report/index.html"))
+        def coverageApp = getCoverageOfModule(new File("${rootDir}/data/build/coverage-report/index.html"))
+        def missedCovered = coverageApp.v1 + coverageDomain.v1 + coverageData.v1
+        def allInstructions = coverageApp.v2 + coverageDomain.v2 + coverageData.v2
+        def coverageLinePercent = (((allInstructions - missedCovered)) / allInstructions) * 100
+        println("Code coverage: $coverageLinePercent %")
+    }
 }

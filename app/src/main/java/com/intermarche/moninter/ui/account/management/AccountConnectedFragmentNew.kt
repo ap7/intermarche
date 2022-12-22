@@ -37,6 +37,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.AccountDashboardActions
 import com.intermarche.moninter.ui.account.management.accountdashboard.AccountDashboardCompose
 import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivity
+import com.intermarche.moninter.ui.account.management.deletion.AccountDeletionActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.showAlertDialog

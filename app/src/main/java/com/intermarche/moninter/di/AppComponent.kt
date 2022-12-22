@@ -36,7 +36,6 @@ import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.account.management.AccountConnectedFragment
 import com.intermarche.moninter.ui.account.management.AccountConnectedFragmentNew
 import com.intermarche.moninter.ui.account.management.AccountCredentialsSuccessActivity
-import com.intermarche.moninter.ui.account.management.AccountDeletionActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.AccountNotConnectedFragment
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
@@ -47,6 +46,7 @@ import com.intermarche.moninter.ui.account.management.address.AccountEditShippin
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressMainFragment
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressRestrictZipcodeFragment
 import com.intermarche.moninter.ui.account.management.address.EditShippingAddressActivity
+import com.intermarche.moninter.ui.account.management.deletion.AccountDeletionActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountCouponsFragment
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountCodeDetailsFragment

@@ -39,8 +39,8 @@ interface AccountApi {
     @PUT("gestiondecompte/v1/moncompte/{accountId}")
     fun updateAccount(@Path("accountId") accountId: String, @Body account: AccountJson): Completable
 
-    @DELETE("gestiondecompte/v1/moncompte/{accountId}")
-    fun delete(@Path("accountId") accountId: String): Completable
+    @DELETE("profile/v1/profiles/{accountId}")
+    suspend fun delete(@Path("accountId") accountId: String)
 
     /* *********************************************
      * Addresses

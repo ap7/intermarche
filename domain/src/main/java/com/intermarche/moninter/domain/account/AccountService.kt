@@ -10,7 +10,7 @@ interface AccountService {
     fun createAccount(account: AccountRequest): Completable
     fun updateAccount(accountId: String, accountRequest: AccountRequest): Completable
     fun fetchAccount(accountId: String): Single<Account>
-    fun delete(accountId: String): Completable
+    suspend fun delete(accountId: String): Result<Unit>
 
     fun getPELWalletUrl(accountId: String): Single<MeansOfPaymentResponse>
 }

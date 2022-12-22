@@ -107,7 +107,7 @@
             android:screenOrientation="sensorPortrait" />
 
         <activity
-            android:name=".ui.account.management.AccountDeletionActivity"
+            android:name=".ui.account.management.deletion.AccountDeletionActivity"
             android:label="@string/account_deletion_title"
             android:screenOrientation="sensorPortrait" />
         <activity

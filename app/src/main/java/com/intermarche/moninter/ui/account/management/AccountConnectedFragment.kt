@@ -32,6 +32,7 @@ import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxActivity
 import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivity
 import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivityLegacy
+import com.intermarche.moninter.ui.account.management.deletion.AccountDeletionActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivityLegacy
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity

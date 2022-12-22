@@ -1,22 +1,30 @@
 package com.intermarche.moninter.ui.account.management
 
+import app.cash.turbine.test
+import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.ui.account.management.deletion.AccountDeletionUiState
+import com.intermarche.moninter.ui.account.management.deletion.AccountDeletionViewModel
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.given
-import com.intermarche.moninter.utils.never
+import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.once
-import com.intermarche.moninter.utils.then
-import io.reactivex.Completable
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runTest
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.mockito.Mock
 import org.mockito.MockitoAnnotations
+import org.mockito.kotlin.then
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class AccountDeletionViewModelTest {
-
-    lateinit var viewModel: AccountDeletionViewModel
 
     @Mock
     private lateinit var accountRepository: AccountService
@@ -24,84 +32,93 @@ class AccountDeletionViewModelTest {
     @Mock
     private lateinit var userProfile: UserProfile
 
-    @Mock
-    private lateinit var userSession: UserSession
+    private val testDispatcher = StandardTestDispatcher()
+
+    @ExperimentalCoroutinesApi
+    @get:Rule
+    var coroutinesTestRule = CoroutinesTestRule(testDispatcher)
 
     @Before
     fun before() {
-        MockitoAnnotations.initMocks(this)
+        MockitoAnnotations.openMocks(this)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("accountId"))
-        viewModel = AccountDeletionViewModel(
-            accountRepository = accountRepository,
-            userProfile = userProfile,
-            userSession = userSession
-        )
-    }
-
-    @Test
-    fun should_be_in_loading_state() {
-        // given
-        given(accountRepository.delete("accountId")).willReturn(Completable.complete())
-
-        // when
-        viewModel.deleteAccount().test()
-            // then
-            .assertValueAt(0) { !it.error }
-            .assertValueAt(0) { it.loading }
-            .assertValueAt(0) { !it.success }
-            .assertComplete()
-            .assertNoErrors()
     }
 
     @Test
     fun should_delete_account() {
-        // given
-        given(accountRepository.delete("accountId")).willReturn(Completable.complete())
+        runTest(testDispatcher) {
+            // given
+            val userSession: UserSession = mock()
+            val viewModel = AccountDeletionViewModel(
+                accountRepository = accountRepository,
+                userProfile = userProfile,
+                userSession = userSession,
+                backgroundDispatcher = testDispatcher
+            )
+            given(accountRepository.delete("accountId")).willReturn(
+                Result.success(Unit)
+            )
 
-        // when
-        viewModel.deleteAccount().test()
+            // when
+            viewModel.deleteAccount()
             // then
-            .assertValueAt(1) { !it.error }
-            .assertValueAt(1) { !it.loading }
-            .assertValueAt(1) { it.success }
-            .assertComplete()
-            .assertNoErrors()
+            viewModel.state.test {
+                advanceUntilIdle()
+                val firstItem = awaitItem()
+                Truth.assertThat(firstItem)
+                    .isInstanceOf(
+                        AccountDeletionUiState.Init::class.java
+                    )
+                val secondItem = awaitItem()
+                Truth.assertThat(secondItem)
+                    .isInstanceOf(
+                        AccountDeletionUiState.Loading::class.java
+                    )
+                val thirdItem = awaitItem()
+                Truth.assertThat(thirdItem)
+                    .isInstanceOf(
+                        AccountDeletionUiState.FinishWithSuccess::class.java
+                    )
+            }
+            then(userSession).should(once()).signOut()
+        }
     }
 
     @Test
     fun should_delete_account_fail() {
-        // given
-        given(accountRepository.delete("accountId")).willReturn(Completable.error(Throwable()))
+        runTest(testDispatcher) {
+            // given
+            val viewModel = AccountDeletionViewModel(
+                accountRepository = accountRepository,
+                userProfile = userProfile,
+                userSession = mock(),
+                backgroundDispatcher = testDispatcher
+            )
+            given(accountRepository.delete("accountId")).willReturn(
+                Result.failure(Throwable())
+            )
 
-        // when
-        viewModel.deleteAccount().test()
+            // when
+            viewModel.deleteAccount()
             // then
-            .assertValueAt(1) { it.error }
-            .assertValueAt(1) { !it.loading }
-            .assertValueAt(1) { !it.success }
-            .assertComplete()
-            .assertNoErrors()
-    }
-
-    @Test
-    fun should_sign_out_after_deletion() {
-        // given
-        given(accountRepository.delete("accountId")).willReturn(Completable.complete())
-
-        // when
-        viewModel.deleteAccount().test()
-        // then
-        then(userSession).should(once()).signOut()
-    }
-
-    @Test
-    fun should_not_sign_out_if_deletion_failed() {
-        // given
-        given(accountRepository.delete("accountId")).willReturn(Completable.error(Exception()))
-
-        // when
-        viewModel.deleteAccount().test()
-        // then
-        then(userSession).should(never()).signOut()
+            viewModel.state.test {
+                advanceUntilIdle()
+                val firstItem = awaitItem()
+                Truth.assertThat(firstItem)
+                    .isInstanceOf(
+                        AccountDeletionUiState.Init::class.java
+                    )
+                val secondItem = awaitItem()
+                Truth.assertThat(secondItem)
+                    .isInstanceOf(
+                        AccountDeletionUiState.Loading::class.java
+                    )
+                val thirdItem = awaitItem()
+                Truth.assertThat(thirdItem)
+                    .isInstanceOf(
+                        AccountDeletionUiState.ShowError::class.java
+                    )
+            }
+        }
     }
 }

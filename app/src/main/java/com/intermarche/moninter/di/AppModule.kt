@@ -182,6 +182,7 @@ import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoVie
 import com.intermarche.moninter.ui.account.management.address.EditBillingAddressViewModelAssets
 import com.intermarche.moninter.ui.account.management.address.EditShippingAddressAssets
 import com.intermarche.moninter.ui.account.management.address.EditShippingAddressViewModelFactory
+import com.intermarche.moninter.ui.account.management.deletion.AccountDeletionViewModelFactory
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesViewModelFactory
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsViewModelFactory
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModelFactory
@@ -2077,4 +2078,15 @@ class AppModule(private val application: Application) {
             getShopUseCase = getShopUseCase
         )
     }
+
+    @Provides
+    fun provideAccountDeletionViewModelFactory(
+        accountRepository: AccountService,
+        userProfile: UserProfile,
+        userSession: UserSession
+    ) = AccountDeletionViewModelFactory(
+        accountRepository,
+        userProfile,
+        userSession
+    )
 }

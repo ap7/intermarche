@@ -65,6 +65,7 @@ internal fun DeliveryMethodJson.toDeliveryMethod(
         volumeFees = volumeFees ?: 0.0,
         locationFees = locationFees ?: 0.0,
         minAmount = minAmount,
+        maxVolume = null,
         firstDeliveryMsg = firstDeliveryMsg,
         smallCartThreshold = smallCartThreshold ?: 0,
         bigCartThreshold = bigCartThreshold ?: 0,

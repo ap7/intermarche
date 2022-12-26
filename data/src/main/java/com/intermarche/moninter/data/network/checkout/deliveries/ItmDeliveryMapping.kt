@@ -98,6 +98,7 @@ internal fun CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2
         volumeFees = volumeCosts ?: 0.0,
         locationFees = housingCosts ?: 0.0,
         minAmount = minimumOrderAmount ?: 0.0,
+        maxVolume = maxVolume?.takeIf { maxVolumeEnabled == true },
         firstDeliveryMsg = firstDeliveryMessage,
         smallCartThreshold = smallCartThreshold ?: 0,
         bigCartThreshold = bigCartThreshold ?: 0,

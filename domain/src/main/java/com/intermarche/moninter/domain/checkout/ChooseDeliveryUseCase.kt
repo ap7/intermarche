@@ -6,9 +6,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.toSortedList
-import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
-import com.intermarche.moninter.utils.capitalize
 
 class ChooseDeliveryUseCase(
     private val checkoutInfosRepository: CheckoutInfosRepository,
@@ -154,9 +152,7 @@ class ChooseDeliveryUseCase(
         checkoutInfosRepository.reset()
     }
 
-    fun getStoreName(): String {
-        return localStoreRepository.getLocalStore()?.let {
-            "${it.tradeNameLabel} ${it.fullStoreName}".capitalize()
-        } ?: ""
+    fun getStoreAddress(): String {
+        return localStoreRepository.getLocalStore()?.let { (it.address.toString()) } ?: ""
     }
 }

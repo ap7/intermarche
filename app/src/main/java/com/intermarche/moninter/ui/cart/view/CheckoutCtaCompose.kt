@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.cart.view
 
 import android.view.View
 import androidx.annotation.StringRes
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Column
@@ -20,28 +19,27 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.checkout.delivery.CheckoutFooterUiState
+import com.intermarche.moninter.ui.designsystem.DashedDivider
+import com.intermarche.moninter.ui.designsystem.PricingDetailRow
+import com.intermarche.moninter.ui.designsystem.PricingDetailRowUiState
+import com.intermarche.moninter.ui.designsystem.PricingDetailRowUiState.Companion.buildOfferableAmount
+import com.intermarche.moninter.ui.designsystem.PricingDetailRowUiState.Companion.computeAmountColor
+import com.intermarche.moninter.ui.designsystem.PricingDetailRowUiState.Companion.computeOfferableAmountColor
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLB
-import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
-import com.intermarche.moninter.ui.designsystem.foundations.TextContentMSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
-import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 import com.intermarche.moninter.ui.utils.behavior.toggleExpand
 import com.intermarche.moninter.utils.PriceFormatter
 
@@ -208,12 +206,15 @@ internal fun TotalCostRow(
     itemsCount: Int,
     amount: Double
 ) {
-    CartFooterRow(
-        labelAnnotatedString = toAnnotatedString(
-            labelResData = stringRes(R.string.checkout_footer_items_count, itemsCount)
-        ),
-        amount = PriceFormatter.itmPriceFormat(price = amount),
-        amountColor = ItmColors.defaultTextColor
+    PricingDetailRow(
+        modifier = Modifier
+            .padding(horizontal = 16.dp)
+            .padding(bottom = 8.dp),
+        state = PricingDetailRowUiState(
+            label = stringRes(R.string.checkout_footer_items_count, itemsCount),
+            amount = LabelHolder.StringData(PriceFormatter.itmPriceFormat(price = amount)),
+            amountColor = ItmColors.defaultTextColor
+        )
     )
 }
 
@@ -222,11 +223,15 @@ internal fun OfferableCostRow(
     @StringRes labelRes: Int,
     amount: Double
 ) {
-    CartFooterRow(
-        labelAnnotatedString = toAnnotatedString(labelRes = labelRes),
-        amount = if (amount == 0.0) stringResource(id = R.string.given_fee)
-        else PriceFormatter.itmPriceFormat(price = amount),
-        amountColor = if (amount == 0.0) ItmColors.positiveColor else ItmColors.defaultTextColor
+    PricingDetailRow(
+        modifier = Modifier
+            .padding(horizontal = 16.dp)
+            .padding(bottom = 8.dp),
+        state = PricingDetailRowUiState(
+            label = stringRes(labelRes),
+            amount = buildOfferableAmount(amount),
+            amountColor = computeOfferableAmountColor(amount)
+        )
     )
 }
 
@@ -236,53 +241,14 @@ internal fun CartFooterRow(
     amount: Double,
     modifier: Modifier = Modifier
 ) {
-    CartFooterRow(
-        modifier = modifier,
-        labelAnnotatedString = toAnnotatedString(labelRes = labelRes),
-        amount = PriceFormatter.itmPriceFormat(price = amount),
-        amountColor = when {
-            amount < 0.0 -> ItmColors.positiveColor
-            amount == 0.0 -> ItmColors.grey300
-            else -> ItmColors.defaultTextColor
-        }
-    )
-}
-
-@Composable
-internal fun CartFooterRow(
-    labelAnnotatedString: AnnotatedString,
-    amount: String,
-    amountColor: Color,
-    modifier: Modifier = Modifier
-) {
-    Row(
-        horizontalArrangement = spacedBy(4.dp),
-        verticalAlignment = Alignment.Bottom,
+    PricingDetailRow(
         modifier = modifier
             .padding(horizontal = 16.dp)
-            .padding(bottom = 8.dp)
-    ) {
-        TextContentMR(labelAnnotatedString = labelAnnotatedString)
-        DashedDivider(
-            Modifier
-                .weight(1f)
-                .padding(bottom = 2.dp)
+            .padding(bottom = 8.dp),
+        state = PricingDetailRowUiState(
+            label = stringRes(labelRes),
+            amount = LabelHolder.StringData(PriceFormatter.itmPriceFormat(price = amount)),
+            amountColor = computeAmountColor(amount)
         )
-        TextContentMSB(
-            labelString = amount,
-            color = amountColor
-        )
-    }
-}
-
-@Composable
-fun DashedDivider(modifier: Modifier = Modifier) {
-    Canvas(modifier.height(1.dp)) {
-        drawLine(
-            color = ItmColors.outline,
-            start = Offset(0f, 0f),
-            end = Offset(size.width, 0f),
-            pathEffect = PathEffect.dashPathEffect(floatArrayOf(1f, 1f))
-        )
-    }
+    )
 }

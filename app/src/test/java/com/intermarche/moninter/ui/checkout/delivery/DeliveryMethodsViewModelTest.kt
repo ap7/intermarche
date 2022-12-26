@@ -56,6 +56,7 @@ class DeliveryMethodsViewModelTest {
             volumeFees = 0.0,
             locationFees = 0.0,
             minAmount = 0.0,
+            maxVolume = null,
             firstDeliveryMsg = null,
             smallCartThreshold = 0,
             bigCartThreshold = 0,

@@ -83,6 +83,7 @@ class GetDeliveryUseCaseTest {
         volumeFees = 0.0,
         locationFees = 0.0,
         minAmount = minAmount,
+        maxVolume = null,
         firstDeliveryMsg = null,
         smallCartThreshold = 0,
         bigCartThreshold = 0,

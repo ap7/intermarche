@@ -30,6 +30,7 @@ data class DeliveryMethod(
     val volumeFees: Double,
     val locationFees: Double,
     val minAmount: Double,
+    val maxVolume: Double?,
     val firstDeliveryMsg: String?,
     val smallCartThreshold: Int,
     val bigCartThreshold: Int,

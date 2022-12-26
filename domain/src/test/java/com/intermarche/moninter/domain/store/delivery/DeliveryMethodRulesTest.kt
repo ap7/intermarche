@@ -315,6 +315,7 @@ private fun createDeliveryMethod(
         volumeFees = volumeFees,
         locationFees = locationFees,
         minAmount = 0.0,
+        maxVolume = null,
         firstDeliveryMsg = null,
         smallCartThreshold = 0,
         bigCartThreshold = 0,

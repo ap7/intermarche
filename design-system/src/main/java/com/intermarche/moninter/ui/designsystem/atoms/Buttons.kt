@@ -7,6 +7,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -160,7 +161,9 @@ fun ItmTextButtonBlack(
     enabled: Boolean = true,
     isLoading: Boolean = false,
     contentDesc: String = toString(labelString, labelRes, labelAnnotatedString, labelResData),
-    isLarge: Boolean = false
+    isLarge: Boolean = false,
+    noMargins: Boolean = false,
+    @DrawableRes drawableEndRes: Int? = null
 ) {
     TextButton(
         modifier = modifier,
@@ -172,6 +175,15 @@ fun ItmTextButtonBlack(
             if (!isLoading) onClick.invoke()
         },
         shape = buttonShape,
+        contentPadding = if (noMargins)
+            PaddingValues(
+                start = 2.dp,
+                top = ButtonDefaults.ContentPadding.calculateTopPadding(),
+                end = 2.dp,
+                bottom = ButtonDefaults.ContentPadding.calculateBottomPadding()
+            )
+        else
+            ButtonDefaults.TextButtonContentPadding,
         enabled = enabled
     ) {
         AnimatedVisibility(isLoading) {
@@ -187,6 +199,11 @@ fun ItmTextButtonBlack(
                 ),
                 modifier = Modifier.semantics { contentDescription = contentDesc },
                 style = getButtonTextStyle(isLarge)
+            )
+            if (drawableEndRes != null) Image(
+                painterResource(drawableEndRes),
+                null,
+                modifier = Modifier.size(18.dp).padding(start = 8.dp)
             )
         }
     }

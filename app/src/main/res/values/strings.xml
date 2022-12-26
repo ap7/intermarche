@@ -336,7 +336,7 @@
     <string name="delivery_mode_title">Choisissez un mode de retrait\npour vos courses</string>
     <string name="delivery_card_title_drive">Retrait Drive</string>
     <string name="delivery_card_title_pickup">Drive piéton</string>
-    <string name="delivery_card_title_drive24">Consigne</string>
+    <string name="delivery_card_title_drive24">Drive 24</string>
     <string name="delivery_card_title_shipping">Livraison</string>
     <string name="delivery_card_shipping_offered_threshold">Offerte dès %s d’achats</string>
     <string name="delivery_card_shipping_offered">Offerte</string>
@@ -353,6 +353,34 @@
     <string name="delivery_card_timeslots_date_tomorrow">demain</string>
     <string name="delivery_card_timeslots_date_formatter">EEEE d MMMM</string>
     <string name="delivery_card_timeslots_time_formatter">HH\'h\'mm</string>
+
+    <string name="delivery_card_infos_conditions_title">Conditions</string>
+    <string name="delivery_card_infos_conditions_no_min_amount">• Pas de minimum de commande</string>
+    <string name="delivery_card_infos_conditions_min_amount">• Minimm de commande : %s</string>
+    <string name="delivery_card_infos_payment_modes_title">Modes de paiements</string>
+    <string name="delivery_card_infos_payment_modes_online">Paiement en ligne : carte bancaire uniquement</string>
+
+
+    <string name="delivery_card_infos_pricing_title">Tarifs</string>
+
+    <string name="delivery_card_drives_schedule_title">Horaires magasin</string>
+
+    <string name="delivery_card_drives_payment_modes_reception">Paiement à la réception : %s</string>
+    <string name="delivery_card_drives_pricing">Frais de préparation</string>
+
+
+    <string name="delivery_card_shipping_conditions_max_volume">• Limitée à %s L de liquides lourds (lait, eau, lessive...) maximum par commande</string>
+
+    <string name="delivery_card_shipping_pricing_subtitle">Frais de livraison :</string>
+
+    <string name="delivery_card_shipping_pricing_threshold_segment">de %1$s à %2$s</string>
+    <string name="delivery_card_shipping_pricing_threshold_above">dès %s</string>
+
+    <string name="delivery_card_drive24_schedule_title">Horaires</string>
+    <string name="delivery_card_drive24_schedule">Accessible 24H/24 7J/7</string>
+
+    <string name="delivery_card_drive24_pricing">Frais de Drive 24</string>
+
 
     <string name="error_service_unavailable">@string/error_ws</string>
     <string name="error_unexpected">Nous sommes désolés, nous n\'avons pas pu afficher l\'information.</string>

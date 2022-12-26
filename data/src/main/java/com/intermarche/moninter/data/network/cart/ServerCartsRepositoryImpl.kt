@@ -77,8 +77,10 @@ class ServerCartsRepositoryImpl(
             it.toSynchronizedItems()
         }.recoverCatching { throwable ->
             throw when {
-                throwable is ServiceNotFoundException &&
-                    throwable.errorCode == ERROR_CODE_UNKNOWN_CART_ID ->
+                throwable is ServiceNotFoundException && (
+                    throwable.errorCode == ERROR_CODE_UNKNOWN_CART_ID || // Not in the Service v96
+                        throwable.errorCode == "NOT_FOUND" // clean this when service updates.
+                    ) ->
                     UnknownCartIdException(throwable)
                 else -> throwable
             }

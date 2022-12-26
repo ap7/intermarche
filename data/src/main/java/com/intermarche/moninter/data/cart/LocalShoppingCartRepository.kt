@@ -104,9 +104,7 @@ class LocalShoppingCartRepository(
 
     override val serverCartId: String? get() = dao.serverCartId
 
-    override val isAnonymousCartEnabled: Boolean by lazy {
-        FeatureFlippingConfig.isAnonymousCartEnabled()
-    }
+    override val isAnonymousCartEnabled: Boolean get() = FeatureFlippingConfig.isAnonymousCartEnabled()
 
     override val isPresentAlcoholProduct: Boolean
         get() = dao.isAlcoholPresentProduct

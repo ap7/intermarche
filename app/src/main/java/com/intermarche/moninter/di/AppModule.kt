@@ -47,6 +47,7 @@ import com.intermarche.moninter.domain.account.AccountWalletUseCase
 import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.account.EmailActivationService
 import com.intermarche.moninter.domain.account.GetOptInsUseCase
+import com.intermarche.moninter.domain.account.ManageAuthSuccessUseCase
 import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
 import com.intermarche.moninter.domain.account.ResetPasswordUseCase
 import com.intermarche.moninter.domain.account.SignOutUseCase
@@ -740,6 +741,7 @@ class AppModule(private val application: Application) {
         authorizationService: AuthorizationService,
         exceptionReporter: ExceptionReporter,
         mergeCartsOnAuthUseCase: MergeCartsOnAuthUseCase,
+        manageAuthSuccessUseCase: ManageAuthSuccessUseCase,
         tagManager: TagManager
     ): ItmConnectViewModelFactory {
         return ItmConnectViewModelFactory(
@@ -748,6 +750,7 @@ class AppModule(private val application: Application) {
             authorizationService = authorizationService,
             crashlyticsExceptionReporter = exceptionReporter,
             mergeCartsOnAuthUseCase = mergeCartsOnAuthUseCase,
+            manageAuthSuccessUseCase = manageAuthSuccessUseCase,
             tagManager = tagManager
         )
     }

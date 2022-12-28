@@ -4,9 +4,10 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.twice
-import io.reactivex.Completable
+import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import org.junit.Before
 import org.junit.Test
@@ -34,7 +35,7 @@ class SyncAccountInteractorTest {
     @Test
     fun should_invoke_refresh_when_not_called_already() {
         // Given
-        given(syncAccountService.syncUserInfo(any())).willReturn(Completable.complete())
+        given(syncAccountService.syncUserInfo(any())).willReturn(Single.just(mock()))
 
         // When
         interactor.doSync().test()
@@ -47,7 +48,7 @@ class SyncAccountInteractorTest {
     fun should_fail_when_itmService_failed() {
         // Given
         given(syncAccountService.syncUserInfo(any())).willReturn(
-            Completable.error(
+            Single.error(
                 RuntimeException(
                     "Test error"
                 )
@@ -65,7 +66,7 @@ class SyncAccountInteractorTest {
     @Test
     fun should_call_once_when_user_calls_twice_in_less_than_throttle_duration() {
         // Given
-        given(syncAccountService.syncUserInfo(any())).willReturn(Completable.complete())
+        given(syncAccountService.syncUserInfo(any())).willReturn(Single.just(mock()))
 
         // When
         interactor.doSync().test()
@@ -78,7 +79,7 @@ class SyncAccountInteractorTest {
     @Test
     fun should_call_twice_when_user_calls_twice_in_more_than_throttle_duration() {
         // Given
-        given(syncAccountService.syncUserInfo(any())).willReturn(Completable.complete())
+        given(syncAccountService.syncUserInfo(any())).willReturn(Single.just(mock()))
 
         // When
         interactor.doSync().test()
@@ -94,8 +95,7 @@ class SyncAccountInteractorTest {
         // Given
         val remote =
             BehaviorSubject.create<Unit>() // Create a remote to trigger completion when we want it to happen
-        val completable = remote.flatMapCompletable { Completable.complete() }
-        given(syncAccountService.syncUserInfo(any())).willReturn(completable)
+        given(syncAccountService.syncUserInfo(any())).willReturn(Single.just(mock()))
 
         // When
         val c1 = interactor.doSync().test()

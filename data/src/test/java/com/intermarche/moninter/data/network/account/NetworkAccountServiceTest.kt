@@ -12,6 +12,7 @@ import com.intermarche.moninter.data.utils.MockServer
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.UnexpectedException
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.UpdateAccountException
@@ -56,12 +57,7 @@ class NetworkAccountServiceTest {
         onLinePreferences = IntermarcheOnlinePreferences(prefsStorage, Gson())
         accountApi = httpApiFactory.createHttpAPi()
         accountService = NetworkAccountService(
-            accountApi,
-            onLinePreferences,
-            saveLoyaltyStoreInteractor,
-            listOf(),
-            listOf(),
-            Gson()
+            accountApi, onLinePreferences, saveLoyaltyStoreInteractor, listOf(), listOf(), Gson()
         )
     }
 
@@ -75,12 +71,10 @@ class NetworkAccountServiceTest {
     fun should_parse_bad_request_errors() {
         mockServer.setDispatcher {
             MockResponse().setResponseCode(400).setBody(
-                "{\n" +
-                    "\t\"errors\": [{\n" +
+                "{\n" + "\t\"errors\": [{\n" +
                     "\t\t\"code\": \"EMAIL_ALREADY_USED\",\n" +
                     "\t\t\"message\": \"The email acthg@yopmail.com is already used\"\n" +
-                    "\t}]\n" +
-                    "}"
+                    "\t}]\n" + "}"
             )
         }
         val observer = TestObserver<Unit>()
@@ -88,8 +82,7 @@ class NetworkAccountServiceTest {
             .subscribe(observer)
         observer.assertError(FieldValidationException::class.java)
         observer.assertError {
-            it is FieldValidationException &&
-                it.code == "EMAIL_ALREADY_USED"
+            it is FieldValidationException && it.code == "EMAIL_ALREADY_USED"
         }
     }
 
@@ -196,15 +189,20 @@ class NetworkAccountServiceTest {
         val accountRequest = AccountRequestBuilder.createAccountRequest { storeId = "aNewStore" }
         mockServer.setDispatcher {
             MockResponse().setResponseCode(400)
-                .setBody("{\"code\":\"erreur.id.mdp.inconnu\",\"message\":\"L'identifiant ou le mot de passe est inconnu.\"}")
+                .setBody(
+                    "{\"code\":\"erreur.id.mdp.inconnu\"," +
+                        "\"message\":\"L'identifiant ou le mot de passe est inconnu.\"}"
+                )
         }
 
         // When
         val testObserver = accountService.updateAccount("accountId", accountRequest).test()
 
         // Then
-        testObserver
-            .assertError { it is UpdateAccountException && it.apiErrorMessage == "L'identifiant ou le mot de passe est inconnu." }
+        testObserver.assertError {
+            it is UpdateAccountException &&
+                it.apiErrorMessage == "L'identifiant ou le mot de passe est inconnu."
+        }
     }
 
     @Test
@@ -213,15 +211,21 @@ class NetworkAccountServiceTest {
         val accountRequest = AccountRequestBuilder.createAccountRequest { storeId = "aNewStore" }
         mockServer.setDispatcher {
             MockResponse().setResponseCode(400)
-                .setBody("{ \"err\": [{ \"code\": \"erreur.email.unique\", \"message\": \"Il existe déjà un compte avec cet email.\", \"champs\": [] }]}")
+                .setBody(
+                    "{ \"err\": [{ \"code\": \"erreur.email.unique\"," +
+                        " \"message\": \"Il existe déjà un compte avec cet email.\"," +
+                        " \"champs\": [] }]}"
+                )
         }
 
         // When
         val testObserver = accountService.updateAccount("accountId", accountRequest).test()
 
         // Then
-        testObserver
-            .assertError { it is UpdateAccountException && it.apiErrorMessage == "Il existe déjà un compte avec cet email." }
+        testObserver.assertError {
+            it is UpdateAccountException &&
+                it.apiErrorMessage == "Il existe déjà un compte avec cet email."
+        }
     }
 
     @Test
@@ -253,11 +257,9 @@ class NetworkAccountServiceTest {
             companyName = null,
             storeId = "12345",
             loyaltyCard = NewAccountJson.LoyaltyCardJson(
-                "123456789",
-                "",
-                0
+                "123456789", "", 0
             ),
-            profileType = NewAccountJson.ProfileType.NATURAL,
+            profileType = Account.ProfileType.NATURAL,
             userId = "accountId",
             nif = null,
             siren = null
@@ -277,9 +279,7 @@ class NetworkAccountServiceTest {
         val test = service.fetchAccount("accountId").test()
 
         // Then
-        test.assertNoErrors()
-            .assertValueCount(1)
-            .assertValueAt(0) { it.email == "email" }
+        test.assertNoErrors().assertValueCount(1).assertValueAt(0) { it.email == "email" }
         verify(onlinePreferences).saveAccount(argThat { it.email == "email" })
         verify(saveLoyaltyStoreInteractor, once()).execute(eq("12345"))
     }
@@ -302,7 +302,7 @@ class NetworkAccountServiceTest {
             companyName = null,
             storeId = "12345",
             loyaltyCard = null,
-            profileType = NewAccountJson.ProfileType.NATURAL,
+            profileType = Account.ProfileType.NATURAL,
             userId = "accountId",
             nif = null,
             siren = null
@@ -322,9 +322,7 @@ class NetworkAccountServiceTest {
         val test = service.fetchAccount("accountId").test()
 
         // Then
-        test.assertNoErrors()
-            .assertValueCount(1)
-            .assertValueAt(0) { it.email == "email" }
+        test.assertNoErrors().assertValueCount(1).assertValueAt(0) { it.email == "email" }
         verify(onlinePreferences).saveAccount(argThat { it.email == "email" })
         verify(saveLoyaltyStoreInteractor, never()).execute(any<String>())
     }

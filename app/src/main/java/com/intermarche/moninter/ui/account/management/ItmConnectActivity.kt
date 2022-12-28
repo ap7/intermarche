@@ -12,6 +12,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectViewModel.SingleEvent.LaunchChromeCustomTabFromIntent
+import com.intermarche.moninter.ui.account.signup.SignUpTypeActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -127,6 +128,18 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
             is ItmConnectViewModel.SingleEvent.FinishWithCanceled -> {
                 setResult(RESULT_CANCELED)
                 finish()
+            }
+            is ItmConnectViewModel.SingleEvent.FinishAndGoToAccountCompletion -> {
+                goTo(
+                    SignUpTypeActivity.createIntent(
+                        this,
+                        minimalAccountInfo = redirection.minimalAccountInfo
+                    )
+                )
+                finish()
+            }
+            is ItmConnectViewModel.SingleEvent.FinishAndGoToStoreLoc -> {
+                // つづく
             }
         }
     }

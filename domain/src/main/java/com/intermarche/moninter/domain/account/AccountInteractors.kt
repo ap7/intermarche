@@ -35,6 +35,7 @@ class SyncAccountInteractor(
         }
 
         return syncAccountService.syncUserInfo(squashDataOnFailure = false)
+            .ignoreElement()
             .cache() // When user attaches to this completable
             .also { lastTry.set(Pair(System.currentTimeMillis(), it)) }
     }

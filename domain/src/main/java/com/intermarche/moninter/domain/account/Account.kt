@@ -22,7 +22,8 @@ data class Account(
     val storeId: String?,
     val isLoyaltyPending: Boolean,
     val loyaltyCard: LoyaltyCard?,
-    val nif: String?
+    val nif: String?,
+    val type: ProfileType? = null
 ) {
 
     data class Optins(
@@ -72,4 +73,9 @@ data class Account(
     data class Corporation(val companyName: String, val companyId: String)
 
     data class LoyaltyCard(val cardNumber: String, val storeId: String?)
+
+    @Keep
+    enum class ProfileType {
+        LEGAL, NATURAL, INCOMPLETE
+    }
 }

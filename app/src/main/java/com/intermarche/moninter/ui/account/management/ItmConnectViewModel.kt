@@ -11,6 +11,8 @@ import com.intermarche.moninter.data.network.account.management.AccountNotFoundE
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.NetworkUnavailableException
 import com.intermarche.moninter.domain.TechnicalException
+import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.account.ManageAuthSuccessUseCase
 import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase
 import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase.MergeOptions
 import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase.MergeOptions.FUSION
@@ -43,13 +45,14 @@ import net.openid.appauth.AuthorizationService
 import net.openid.appauth.AuthorizationServiceConfiguration
 import net.openid.appauth.ResponseTypeValues
 
-@Suppress("TooManyFunctions")
+@Suppress("TooManyFunctions", "LongParameterList")
 class ItmConnectViewModel(
     private val manageAuthUseCase: ManageAuthUseCase,
     private val authStateManager: AuthStateManager,
     private val authorizationService: AuthorizationService,
     private val crashlyticsExceptionReporter: ExceptionReporter,
     private val mergeCartsOnAuthUseCase: MergeCartsOnAuthUseCase,
+    private val manageAuthSuccessUseCase: ManageAuthSuccessUseCase,
     private val tagManager: TagManager,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
@@ -60,8 +63,18 @@ class ItmConnectViewModel(
 
     val state: StateFlow<ItmConnectUiState> = _state
 
+    private var fetchedAccount: Account? = null
+
     sealed class SingleEvent {
         class LaunchChromeCustomTabFromIntent(val intent: Intent) : SingleEvent()
+        data class FinishAndGoToStoreLoc(
+            val minimalAccountInfo: ManageAuthSuccessUseCase.MinimalAccountInfo
+        ) : SingleEvent()
+
+        data class FinishAndGoToAccountCompletion(
+            val minimalAccountInfo: ManageAuthSuccessUseCase.MinimalAccountInfo
+        ) : SingleEvent()
+
         object FinishWithSuccess : SingleEvent()
         object FinishWithFailure : SingleEvent()
         object FinishWithCanceled : SingleEvent()
@@ -124,7 +137,7 @@ class ItmConnectViewModel(
                 KEEP_REMOTE ->
                     mergeCartsOnAuthUseCase.continueWithConnectedCart()
             }
-            _singleEvent.emit(SingleEvent.FinishWithSuccess)
+            manageAuthSuccess()
         } else {
             _state.update { it.copy(checkLocalCart = false) }
             when (_state.value.selectedLocalCartOption) {
@@ -256,11 +269,12 @@ class ItmConnectViewModel(
             runSuspendCatching {
                 manageAuthUseCase.loadDataOnConnect().await()
             }.mapCatching {
+                fetchedAccount = it
                 if (FeatureFlippingConfig.isAnonymousCartEnabled()) {
                     handleCarts()
                 } else {
                     mergeCartsOnAuthUseCase.syncCarts()
-                    _singleEvent.emit(SingleEvent.FinishWithSuccess)
+                    manageAuthSuccess()
                 }
             }.onSuccess {
                 _state.update {
@@ -293,6 +307,29 @@ class ItmConnectViewModel(
                             showAccountBlockedDialog = false
                         )
                     }
+                }
+            }
+        }
+    }
+
+    private suspend fun manageAuthSuccess() {
+        withContext(backgroundDispatcher) {
+            fetchedAccount?.let {
+                when (val action = manageAuthSuccessUseCase.execute(it)) {
+                    ManageAuthSuccessUseCase.Action.FinishWithSuccess ->
+                        _singleEvent.emit(SingleEvent.FinishWithSuccess)
+                    is ManageAuthSuccessUseCase.Action.ShouldChooseStore ->
+                        _singleEvent.emit(
+                            SingleEvent.FinishAndGoToStoreLoc(
+                                action.minimalAccountInfo
+                            )
+                        )
+                    is ManageAuthSuccessUseCase.Action.ShouldCompleteAccount ->
+                        _singleEvent.emit(
+                            SingleEvent.FinishAndGoToAccountCompletion(
+                                action.minimalAccountInfo
+                            )
+                        )
                 }
             }
         }
@@ -333,7 +370,7 @@ class ItmConnectViewModel(
                     )
                 )
             }
-        } ?: run { _singleEvent.emit(SingleEvent.FinishWithSuccess) }
+        } ?: run { manageAuthSuccess() }
     }
 
     fun showGlobalTechnicalError() {
@@ -350,7 +387,9 @@ class ItmConnectViewModel(
     // Private
     // ================================================
 
-    private suspend fun getItmConnectIntent(authServiceConfig: AuthorizationServiceConfiguration): Intent {
+    private suspend fun getItmConnectIntent(
+        authServiceConfig: AuthorizationServiceConfiguration
+    ): Intent {
         return withContext(Dispatchers.Main) {
             val authRequestBuilder = AuthorizationRequest.Builder(
                 authServiceConfig,
@@ -371,6 +410,7 @@ class ItmConnectViewModel(
     private fun finishWithFailure() = viewModelScope.launch {
         _singleEvent.emit(SingleEvent.FinishWithFailure)
     }
+
     private fun prepareErrorDialogUiState(message: Int, onRetry: (() -> Unit)? = null):
         DialogUIState {
         return onRetry?.let {
@@ -415,12 +455,14 @@ data class ItmConnectUiState(
     )
 }
 
+@Suppress("LongParameterList")
 class ItmConnectViewModelFactory(
     private val manageAuthUseCase: ManageAuthUseCase,
     private val authStateManager: AuthStateManager,
     private val authorizationService: AuthorizationService,
     private val crashlyticsExceptionReporter: ExceptionReporter,
     private val mergeCartsOnAuthUseCase: MergeCartsOnAuthUseCase,
+    private val manageAuthSuccessUseCase: ManageAuthSuccessUseCase,
     private val tagManager: TagManager
 ) : Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -430,7 +472,8 @@ class ItmConnectViewModelFactory(
             authorizationService,
             crashlyticsExceptionReporter,
             mergeCartsOnAuthUseCase,
-            tagManager = tagManager
+            manageAuthSuccessUseCase,
+            tagManager
         ) as T
     }
 }

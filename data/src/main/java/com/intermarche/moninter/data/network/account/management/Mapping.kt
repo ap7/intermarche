@@ -83,7 +83,8 @@ internal fun NewAccountJson.toDomain(
                 Account.LoyaltyCard(number, storeId)
             }
         },
-        nif = nif
+        nif = nif,
+        type = profileType
     )
 }
 

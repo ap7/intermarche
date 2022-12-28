@@ -23,6 +23,7 @@ import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.once
 import io.reactivex.Completable
+import io.reactivex.Single
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -109,6 +110,7 @@ class ItmConnectViewModelTest {
             authorizationService,
             exceptionReporter,
             mergeCartsOnAuthUseCase,
+            mock(),
             tagManager,
             testDispatcher
         )
@@ -283,7 +285,7 @@ class ItmConnectViewModelTest {
                 .onTokenRequestCompleted(tokenResponse, null)
         }
 
-        given(manageAuthUseCase.loadDataOnConnect()).willReturn(Completable.complete())
+        given(manageAuthUseCase.loadDataOnConnect()).willReturn(Single.just(mock()))
 
         // When
         viewModel.handleItmConnectResponse(intent)

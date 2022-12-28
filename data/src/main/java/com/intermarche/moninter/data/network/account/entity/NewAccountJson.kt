@@ -2,12 +2,13 @@ package com.intermarche.moninter.data.network.account.entity
 
 import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.domain.account.Account
 
 @Keep
 data class NewAccountJson(
     @SerializedName("id") val userId: String?,
     @SerializedName("selectedStoreId") val storeId: String?,
-    @SerializedName("type") val profileType: ProfileType?,
+    @SerializedName("type") val profileType: Account.ProfileType?,
     @SerializedName("title") val gender: String?,
     @SerializedName("firstName") val firstName: String?,
     @SerializedName("lastName") val lastName: String?,
@@ -64,10 +65,5 @@ data class NewAccountJson(
     @Keep
     enum class AddressType {
         BILLING, DELIVERY
-    }
-
-    @Keep
-    enum class ProfileType {
-        LEGAL, NATURAL, INCOMPLETE
     }
 }

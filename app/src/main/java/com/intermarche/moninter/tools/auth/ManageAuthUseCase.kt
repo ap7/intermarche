@@ -2,12 +2,13 @@ package com.intermarche.moninter.tools.auth
 
 import android.net.Uri
 import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase.Companion.AUTHORIZATION_ENDPOINT
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase.Companion.END_SESSION_ENDPOINT
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase.Companion.REGISTRATION_ENDPOINT
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase.Companion.TOKEN_ENDPOINT
-import io.reactivex.Completable
+import io.reactivex.Single
 import net.openid.appauth.AuthState
 import net.openid.appauth.AuthorizationServiceConfiguration
 
@@ -32,7 +33,7 @@ class ManageAuthUseCase(
         }
     }
 
-    fun loadDataOnConnect(): Completable {
+    fun loadDataOnConnect(): Single<Account> {
         return syncAccountService.syncUserInfo()
     }
 }

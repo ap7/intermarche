@@ -29,6 +29,7 @@ import com.intermarche.moninter.domain.account.EmailActivationRepository
 import com.intermarche.moninter.domain.account.EmailActivationService
 import com.intermarche.moninter.domain.account.GeolocationRepository
 import com.intermarche.moninter.domain.account.GetOptInsUseCase
+import com.intermarche.moninter.domain.account.ManageAuthSuccessUseCase
 import com.intermarche.moninter.domain.account.NewsletterService
 import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
 import com.intermarche.moninter.domain.account.ResetPasswordRepository
@@ -1099,4 +1100,9 @@ class DomainModule {
     ): IsFreshVisitorUseCase {
         return IsFreshVisitorUseCase(userSession, userLocalStoreRepository)
     }
+
+    @Provides
+    fun provideManageAuthSuccessUseCase(
+        userLocalStoreRepository: UserLocalStoreRepository
+    ) = ManageAuthSuccessUseCase(userLocalStoreRepository)
 }

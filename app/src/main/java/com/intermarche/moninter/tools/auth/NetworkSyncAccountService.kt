@@ -6,13 +6,14 @@ import com.intermarche.moninter.data.local.UserCacheService
 import com.intermarche.moninter.data.network.account.AuthTokenJson
 import com.intermarche.moninter.data.network.account.decodeJwt
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.Completable
 import io.reactivex.Maybe
 import io.reactivex.Observable
+import io.reactivex.Single
 import timber.log.Timber
 
 @Suppress("LongParameterList")
@@ -33,9 +34,12 @@ class NetworkSyncAccountService(
             }
             .distinctUntilChanged()
             .flatMap { (accountId) ->
-                if (onlinePreferences.containsAuthProfile() && (accountId != onlinePreferences.getAuthProfile()?.accountId)) {
+                if (onlinePreferences.containsAuthProfile() &&
+                    (accountId != onlinePreferences.getAuthProfile()?.accountId)
+                ) {
                     syncUserInfo(squashDataOnFailure = false)
                         .subscribeOn(ItmSchedulers.io())
+                        .ignoreElement()
                         .onErrorComplete()
                         .toObservable()
                 } else {
@@ -49,11 +53,11 @@ class NetworkSyncAccountService(
             .subscribe({}, Timber::e)
     }
 
-    override fun syncUserInfo(squashDataOnFailure: Boolean): Completable {
+    override fun syncUserInfo(squashDataOnFailure: Boolean): Single<Account> {
         val accountId = authStateManager.currentState.accessToken?.toToken()?.accountId
         if (accountId == null) {
             Timber.w("No token on local device. Could not load user info.")
-            return Completable.error(IllegalStateException("No token was found for account reload"))
+            return Single.error(IllegalStateException("No token was found for account reload"))
         }
         userCacheService.dropUserCache(accountId)
         return accountService.fetchAccount(accountId)
@@ -63,7 +67,7 @@ class NetworkSyncAccountService(
                 onlinePreferences.saveAuthProfile(
                     AuthProfile(accountId = accountId)
                 )
-            }.ignoreElement()
+            }
     }
 
     private fun String.toToken(): AuthTokenJson =

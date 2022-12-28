@@ -96,7 +96,9 @@ class PaylineNotConfiguredException(
     message: String = ""
 ) : ApiException(errorBody, throwable, message)
 
-class NoDataAvailableException() : Exception()
+class NoDataAvailableException : Exception()
+
+class DisabledException : Exception()
 
 class DataFormatException : Exception {
     constructor()

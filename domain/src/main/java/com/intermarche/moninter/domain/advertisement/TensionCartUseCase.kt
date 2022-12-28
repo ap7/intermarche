@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.advertisement
 
+import com.intermarche.moninter.domain.DisabledException
 import com.intermarche.moninter.domain.NoDataAvailableException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -41,8 +42,9 @@ class TensionCartUseCase(
     ): Result<Flow<AdvertisementProducts>> = runSuspendCatching {
         if (
             !FeatureFlippingConfig.isLuckycartCartsEnabled() ||
-            !DidomiFeatureFlipping.luckyCartEnabled
-        ) throw NoDataAvailableException()
+            !DidomiFeatureFlipping.luckyCartEnabled ||
+            carts.getITMCart() == null
+        ) throw DisabledException()
 
         val userId = onlinePreferences.getAuthProfile()?.accountId
             ?: throw NotYetConnectedException()

@@ -81,6 +81,15 @@
       - app/build/outputs/apk/*
     expire_in: 1 day
 
+.artifacts_assemble_auto:
+  artifacts:
+    when: always
+    paths:
+      - assemble.log
+      - app/build/outputs/apk/*
+      - coverage_total.txt
+    expire_in: 1 day
+
 .artifacts_publish:
   artifacts:
     when: always

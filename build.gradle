@@ -1,3 +1,5 @@
+import java.text.DecimalFormat
+
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 
 
@@ -321,6 +323,9 @@ task totalCoverage {
         def missedCovered = coverageApp.v1 + coverageDomain.v1 + coverageData.v1
         def allInstructions = coverageApp.v2 + coverageDomain.v2 + coverageData.v2
         def coverageLinePercent = (((allInstructions - missedCovered)) / allInstructions) * 100
-        println("Code coverage: $coverageLinePercent %")
+        def formattedValue = String.format("%.2f", coverageLinePercent)
+        println("Code coverage: $formattedValue %")
+        new File(projectDir, "coverage_total.txt").text = "${formattedValue}"
     }
 }
+

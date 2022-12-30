@@ -2,7 +2,7 @@ build_fr_auto:
   stage: build
   extends:
     - .rules_build_fr_auto
-    - .artifacts_assemble
+    - .artifacts_assemble_auto
     - .build_cache_pull_push
     - .rules_tags_large
   script:
@@ -10,6 +10,20 @@ build_fr_auto:
       ./gradlew totalCoverage
       ./gradlew assembleFrAuto -P build_number=$CI_PIPELINE_ID --info --stacktrace > assemble.log
   coverage: '/Code coverage:.*?([0-9]{1,2}.?[0-9]{1,20}) %/'
+
+badge_fr_auto:
+  interruptible: true
+  stage: build
+  image: registry.gitlab.com/python-gitlab/python-gitlab:latest
+  needs:
+    - build_fr_auto
+  extends:
+    - .rules_build_fr_auto
+    - .build_cache_pull
+    - .rules_tags_small
+  script:
+    - python3 create_badge_coverage.py
+  allow_failure: true
 
 appdistrib_fr_auto:
   stage: deploy

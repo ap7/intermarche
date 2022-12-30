@@ -9,7 +9,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
-import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagError
@@ -25,7 +24,6 @@ import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.deliveries.DeliveriesConflictFoundException
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
-import com.intermarche.moninter.domain.recommendation.RecommendationScope
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.user.StoreStatusException
@@ -43,6 +41,7 @@ import com.intermarche.moninter.ui.cart.BenefitItemView
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShouldLogoutListener
 import com.intermarche.moninter.ui.cart.UiCartBenefits
+import com.intermarche.moninter.ui.cart.recommendation.CartRecommendationFragment
 import com.intermarche.moninter.ui.checkout.alcoholwarning.CheckoutAlcoholWarningActivity
 import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
@@ -61,7 +60,6 @@ import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
-import com.intermarche.moninter.ui.recommendation.RecommendationProductListFragment
 import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
@@ -134,8 +132,6 @@ class ShoppingCartActivity :
     internal val disposables = CompositeDisposable()
     internal var retryStepOne = false
     private var recommendationContainer: View? = null
-    var recommendationsSet = false
-    internal var reCallStep1AfterRecommendation = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
@@ -146,7 +142,7 @@ class ShoppingCartActivity :
         toolbar?.setNavigationOnClickListener { onBackPressed() }
         androidResources = AndroidResources(this)
         checkPaymentError(intent)
-        recommendationContainer = findViewById(R.id.recommendation_container)
+        recommendationContainer = findViewById(R.id.recommendation_fragment_container)
 
         lifecycleScope.launchWhenStarted {
             viewModel.singleEvent.collect {
@@ -324,14 +320,6 @@ class ShoppingCartActivity :
             refreshData()
         }
 
-        if (recommendationsSet) {
-            disposables += viewModel.shoppingCart.observeChanges(CartType.ALL)
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                    reCallStep1AfterRecommendation = true
-                }, {
-                })
-        }
         viewModel.listener = this
 
         disposables += viewModel.observeShoppingCart()
@@ -518,7 +506,7 @@ class ShoppingCartActivity :
         if (checkProductLimit()) return
         val cartItemsRecommendable = viewModel.getCartItemsRecommendable()
         val needRecommendation =
-            FeatureFlippingConfig.isPocEmerchEnabled() && !recommendationsSet && cartItemsRecommendable.isNotEmpty()
+            FeatureFlippingConfig.isPocEmerchEnabled() && cartItemsRecommendable.isNotEmpty()
         disposables += viewModel.getDeliveriesObservable(isRetry)
             .flatMapSingle { deliveries ->
                 if (needRecommendation) {
@@ -544,10 +532,9 @@ class ShoppingCartActivity :
             )
     }
 
-    private fun nextStepAfterRecommendation() {
+    fun nextStepAfterRecommendation(reCallStep1AfterRecommendation: Boolean) {
         if (reCallStep1AfterRecommendation) {
             validate(false)
-            reCallStep1AfterRecommendation = false
         } else {
             viewModel.deliveries?.let {
                 resolveNextStep(it, emptyList())
@@ -566,19 +553,13 @@ class ShoppingCartActivity :
             supportFragmentManager.beginTransaction()
                 .replace(
                     R.id.recommendation_fragment_container,
-                    RecommendationProductListFragment.newInstance(
+                    CartRecommendationFragment.newInstance(
                         recommendations,
-                        RecommendationScope.CART,
-                        RecommendationScreenTag.STEP1.screenName
                     ),
                     RECOMMENDATION_FRAGMENT_TAG
                 )
                 .commit()
             recommendationContainer?.show(true)
-            toolbar?.setTitle(R.string.cart_recommendation_title)
-            recommendationsSet = true
-            invalidateOptionsMenu()
-            viewModel.setRecommendationFooterAction(true)
         } else {
             val cartSummary = viewModel.getCartSummary(CartType.ALL)
             injector.initializeCheckoutComponent(deliveries, cartSummary, viewModel.getCommercialGameIds())
@@ -784,11 +765,7 @@ class ShoppingCartActivity :
             supportFragmentManager.beginTransaction()
                 .remove(it)
                 .commit()
-            toolbar?.setTitle(packageManager.getActivityInfo(this.componentName, 0).labelRes)
-            viewModel.setRecommendationFooterAction(false)
-            recommendationsSet = false
             recommendationContainer?.go(true)
-            invalidateOptionsMenu()
         } ?: kotlin.run {
             if (isTaskRoot) {
                 goTo(AccountActivity.createIntent(this))
@@ -830,8 +807,7 @@ class ShoppingCartActivity :
                     footerAction = {
                         if (!viewModel.isLoading) {
                             tagManager.sendCheckoutNext(this::class.java.simpleName)
-                            if (recommendationsSet) nextStepAfterRecommendation()
-                            else validateUserStatus()
+                            validateUserStatus()
                         }
                     },
                     onExceededItemsViewed = viewModel::onExceededItemsViewed,
@@ -855,29 +831,15 @@ class ShoppingCartActivity :
                 )
             }
         }
-
-        val bottomSheetBehaviour = BottomSheetBehavior.from(findViewById(R.id.recommentation_footer))
-        findViewById<ComposeView>(R.id.recommentation_footer).setContent {
-            val state = viewModel.state.collectAsState()
-            MonInterTheme {
-                CheckoutFooter(
-                    state = state.value.footerUiState.copy(onClick = ::nextStepAfterRecommendation),
-                    bottomSheetBehaviour = bottomSheetBehaviour
-                )
-            }
-        }
     }
 
-    private val listenerCellActions: (
+    val listenerCellActions: (
         actions: CellProductActions,
         item: ShoppingCart.Item
     ) -> Unit =
         { action, item ->
             when (action) {
                 CellProductActions.PRODUCT -> {
-                    if (recommendationsSet) {
-                        reCallStep1AfterRecommendation = true
-                    }
                     goTo(
                         ProductDetailsActivity.createIntent(
                             this,

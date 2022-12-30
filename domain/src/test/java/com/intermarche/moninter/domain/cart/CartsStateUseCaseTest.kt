@@ -116,7 +116,8 @@ class CartsStateUseCaseTest {
         val items = listOf(CartData.cartItem)
         val snapshotItems = items.map { item ->
             SnapshotItem(
-                productId = item.product.itemId ?: "",
+                productId = item.product.idProduit,
+                itemId = item.product.itemId ?: "",
                 privateData = item.product.privateData ?: "",
                 acceptSubstitution = item.acceptsSubstitution,
                 quantity = item.quantityIncrementCount,
@@ -173,7 +174,8 @@ class CartsStateUseCaseTest {
         val items = listOf(CartData.cartItem.copy(price = 2 * price, quantityIncrementCount = 2))
         val snapshotItems = items.map { item ->
             SnapshotItem(
-                productId = item.product.itemId ?: "",
+                productId = item.product.idProduit,
+                itemId = item.product.itemId ?: "",
                 privateData = item.product.privateData ?: "",
                 acceptSubstitution = item.acceptsSubstitution,
                 quantity = 1,

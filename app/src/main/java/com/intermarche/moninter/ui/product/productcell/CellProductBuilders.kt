@@ -249,6 +249,19 @@ fun ProductItemViewCompose(
 }
 
 @Composable
+fun CellProduct(
+    viewModel: ProductCellViewModel,
+    modifier: Modifier = Modifier
+) {
+    CellProduct(
+        modifier = modifier,
+        state = viewModel.state,
+        listener = viewModel.listener,
+        listActionsOverflow = viewModel.overflowActions
+    )
+}
+
+@Composable
 fun CellProductSlider(
     viewModel: ProductCellViewModel,
     modifier: Modifier = Modifier

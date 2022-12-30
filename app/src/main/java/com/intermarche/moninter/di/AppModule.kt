@@ -200,6 +200,7 @@ import com.intermarche.moninter.ui.account.sav.AccountSavContactFormThemesViewMo
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesViewModelFactory
 import com.intermarche.moninter.ui.account.sav.SendMessageViewModelFactory
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
+import com.intermarche.moninter.ui.cart.recommendation.CartRecommendationViewModelFactory
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictViewModelFactory
 import com.intermarche.moninter.ui.communities.CommunitiesViewModelFactory
@@ -2092,4 +2093,15 @@ class AppModule(private val application: Application) {
         userProfile,
         userSession
     )
+
+    @Provides
+    fun provideCartRecommendationViewModelFactory(
+        recommendationUseCase: RecommendationUseCase,
+        shoppingCartsUseCase: ShoppingCartsUseCase
+    ): CartRecommendationViewModelFactory {
+        return CartRecommendationViewModelFactory(
+            recommendationUseCase = recommendationUseCase,
+            shoppingCartsUseCase = shoppingCartsUseCase
+        )
+    }
 }

@@ -676,17 +676,6 @@ class ShoppingCartViewModel(
         setLoading(false)
     }
 
-    fun setRecommendationFooterAction(recommendationScreen: Boolean) {
-        _state.update { s ->
-            s.copy(
-                footerUiState = s.footerUiState.copy(
-                    actionLabelRes = if (recommendationScreen) R.string.cart_recommendation_cta
-                    else R.string.validate
-                )
-            )
-        }
-    }
-
     fun onServicePromoUnavailable(servicePromoUnavailable: List<String>?) {
         servicePromoUnavailable?.let { itemIds ->
             _state.update {

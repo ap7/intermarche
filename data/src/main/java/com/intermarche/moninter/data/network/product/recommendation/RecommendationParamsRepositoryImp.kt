@@ -5,7 +5,7 @@ import com.intermarche.moninter.domain.recommendation.RecommendationParamsReposi
 class RecommendationParamsRepositoryImp : RecommendationParamsRepository {
     private var shouldShowCartRecommendation: Boolean = true
     override fun updateShouldShowCartRecommendation(showed: Boolean) {
-        shouldShowCartRecommendation = showed
+        shouldShowCartRecommendation = !showed
     }
 
     override fun isShouldShowCartRecommendation(): Boolean {

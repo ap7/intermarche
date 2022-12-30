@@ -4,6 +4,7 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.hasPicnicLotProducts
 import kotlin.coroutines.resume
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.suspendCancellableCoroutine
 
 class QuantityUpdateUseCase(

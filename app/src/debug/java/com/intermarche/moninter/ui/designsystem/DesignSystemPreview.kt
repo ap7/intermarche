@@ -11,9 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.Icon
-import androidx.compose.material.IconButton
-import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,8 +18,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.designsystem.SearchDesignSystemScreen
@@ -64,29 +59,25 @@ fun MainDesignSystemView(
         ) {
             TopAppBarBack(
                 onBack = { (view.parent as ViewGroup).removeView(view) },
-                actions = {
-                    IconButton(
-                        onClick = {
-                            view.setContent {
-                                MonInterTheme {
-                                    SearchDesignSystemScreen(
-                                        onBack = {
-                                            view.setContent {
-                                                MainDesignSystemView(
-                                                    view,
-                                                    {}
-                                                )
-                                            }
-                                        }
-                                    )
+                actionIcon = R.drawable.ic_search,
+                onClickAction = {
+                    view.setContent {
+                        MonInterTheme {
+                            SearchDesignSystemScreen(
+                                onBack = {
+                                    view.setContent {
+                                        MainDesignSystemView(
+                                            view,
+                                            {}
+                                        )
+                                    }
                                 }
-                            }
+                            )
                         }
-                    ) {
-                        Icon(painterResource(R.drawable.ic_search), null)
                     }
-                }
-            ) { Text(stringResource(R.string.debug_designsystem_title)) }
+                },
+                titleRes = R.string.debug_designsystem_title
+            )
 
             Column(
                 verticalArrangement = Arrangement.spacedBy(16.dp),

@@ -47,7 +47,7 @@ fun TopAppBarBack(
     actionContentDescription: Int? = null,
     onClickAction: (() -> Unit)? = null
 ) {
-    TopAppBarBack(
+    ItmTopAppBar(
         onBack = onBack,
         actions = if (actionIcon != null && onClickAction != null) { ->
             Icon(
@@ -69,29 +69,6 @@ fun TopAppBarBack(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun TopAppBarBack(
-    onBack: () -> Unit,
-    actions: @Composable RowScope.() -> Unit = {},
-    content: @Composable () -> Unit
-) {
-    TopAppBar(
-        title = content,
-        navigationIcon = {
-            Icon(
-                painterResource(R.drawable.ic_arrow_back),
-                null,
-                modifier = Modifier
-                    .clickable(onClick = onBack)
-                    .fillMaxHeight()
-                    .padding(horizontal = 12.dp)
-            )
-        },
-        actions = actions
-    )
-}
-
 @Composable
 fun TopAppBarSearch(
     onBack: () -> Unit,
@@ -101,7 +78,7 @@ fun TopAppBarSearch(
     focusRequester: FocusRequester? = null,
     isLoading: Boolean = false
 ) {
-    TopAppBarBack(
+    ItmTopAppBar(
         onBack = onBack,
         actions = {
             if (isLoading) {
@@ -147,7 +124,6 @@ fun TopAppBarSearch(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TopAppBarWithoutAction(
     titleString: String? = null,
@@ -155,13 +131,38 @@ fun TopAppBarWithoutAction(
     titleAnnotatedString: AnnotatedString? = null,
     titleResData: LabelHolder? = null
 ) {
-    TopAppBar(
-        title = {
+    ItmTopAppBar(
+        content = {
             Text(
                 toAnnotatedString(titleString, titleRes, titleAnnotatedString, titleResData),
                 style = ItmTextStyles.title1,
                 overflow = TextOverflow.Ellipsis
             )
         }
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ItmTopAppBar(
+    onBack: (() -> Unit)? = null,
+    actions: @Composable RowScope.() -> Unit = {},
+    content: @Composable () -> Unit
+) {
+    TopAppBar(
+        title = content,
+        navigationIcon = {
+            onBack?.let {
+                Icon(
+                    painterResource(R.drawable.ic_arrow_back),
+                    null,
+                    modifier = Modifier
+                        .clickable(onClick = onBack)
+                        .fillMaxHeight()
+                        .padding(horizontal = 12.dp)
+                )
+            }
+        },
+        actions = actions,
     )
 }

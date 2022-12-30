@@ -52,6 +52,7 @@ class Data {
 
     val puProduct = Product(
         idProduit = "3571492480009",
+        itemId = "12345",
         brand = "labeyrie",
         label = "Saumon fumé BIO",
         conditioning = "La barquette de 4 tranches ",

@@ -840,13 +840,13 @@ class DomainModule {
         recommendationRepository: RecommendationRepository,
         userStoresManager: UserStoresManager,
         recommendationParamsRepository: RecommendationParamsRepository,
-        shoppingCart: ShoppingCart
+        shoppingCartRepository: ShoppingCartRepository
     ): RecommendationUseCase {
         return RecommendationUseCase(
             userStoresManager,
             recommendationRepository,
             recommendationParamsRepository = recommendationParamsRepository,
-            shoppingCart = shoppingCart
+            shoppingCartRepository = shoppingCartRepository
         )
     }
 

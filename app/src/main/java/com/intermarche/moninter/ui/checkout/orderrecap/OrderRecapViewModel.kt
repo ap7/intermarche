@@ -127,7 +127,7 @@ class OrderRecapViewModel(
                 })
         )
 
-        recommendationUseCase.updateShouldShowCartRecommendation(true)
+        recommendationUseCase.resetShouldShowCartRecommendation()
     }
 
     private fun prepareViews() {

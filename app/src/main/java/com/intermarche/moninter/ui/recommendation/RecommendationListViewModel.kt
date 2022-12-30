@@ -20,7 +20,6 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.recommendation.RecommendationScope
-import com.intermarche.moninter.domain.recommendation.RecommendationScope.CART
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
@@ -101,13 +100,12 @@ class RecommendationListViewModel(
         }
     )
 
-    fun bindRecommendation(
+    private fun bindRecommendation(
         productsList: List<Product>,
         recommendationScope: RecommendationScope,
         cartItems: Collection<Item> = shoppingCart.getItems(ALL)
     ) {
         scope = recommendationScope
-        if (scope == CART) recommendationUseCase.updateShouldShowCartRecommendation(false)
         this.productsList = productsList
         viewModels.clear()
         if (productsList.isNotEmpty()) {

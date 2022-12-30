@@ -1,8 +1,8 @@
 package com.intermarche.moninter.ui.product.productcell
 
-import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.Color
 import com.intermarche.moninter.R
+import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.core.formatQuantity
 import com.intermarche.moninter.core.getUnitsPerWeight
 import com.intermarche.moninter.core.pictosToQuickView
@@ -46,7 +46,7 @@ class ProductCellViewModel(
         listenerItem?.invoke(action, item)
     }
 
-    val overflowActions = arrayListOf<Pair<@StringRes Int, () -> Unit>>()
+    val overflowActions = arrayListOf<Pair<String, () -> Unit>>()
 
     val state: CellProductUiState
 
@@ -118,7 +118,9 @@ class ProductCellViewModel(
         if (isShoppingListAllowed()) {
             overflowActions.add(
                 0,
-                R.string.scan_history_add_list to { listenerItem?.invoke(CellProductActions.SHOPPING_LIST, item) }
+                getStringI18N(R.string.scan_history_add_list) to {
+                    listenerItem?.invoke(CellProductActions.SHOPPING_LIST, item)
+                }
             )
         }
     }

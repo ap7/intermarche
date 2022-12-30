@@ -11,31 +11,11 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <androidx.coordinatorlayout.widget.CoordinatorLayout
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:id="@+id/recommendation_container"
-        android:visibility="gone"
+        android:id="@+id/recommendation_fragment_container"
         android:background="@color/white"
-        android:orientation="vertical"
-        >
-        <include layout="@layout/toolbar" />
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:id="@+id/recommendation_fragment_container"
-            android:layout_marginTop="?attr/actionBarSize"
-            android:layout_marginBottom="@dimen/checkout_footer_height"
-            android:background="@color/white"
-            />
-
-        <androidx.compose.ui.platform.ComposeView
-            android:id="@+id/recommentation_footer"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:behavior_hideable="false"
-            app:behavior_peekHeight="@dimen/checkout_footer_height"
-            app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
-            />
-    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+        android:visibility="gone"
+        />
 </FrameLayout>

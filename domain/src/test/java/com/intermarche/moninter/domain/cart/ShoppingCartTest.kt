@@ -262,12 +262,16 @@ class ShoppingCartTest {
             .toItem(quantity = 1, price = 1.0)
         val verifiedPrice = localShoppingCart.verifiedPriceWithSnapshot(
             listOf(
-                SnapshotItem("ean1", "privateData", true, 2, 3.0, comment = ""),
-                SnapshotItem("ean2", "privateData", true, 1, 2.0, comment = "")
+                SnapshotItem("ean1", "privateData", true, 2, 3.0, comment = "", itemId = "12345"),
+                SnapshotItem("ean2", "privateData", true, 1, 2.0, comment = "", itemId = "678")
             ),
             listOf(
                 Item(
-                    product = defaultProduct.copy(idProduit = "ean1", initialPrice = 5.0),
+                    product = defaultProduct.copy(
+                        idProduit = "ean1",
+                        itemId = "12345",
+                        initialPrice = 5.0
+                    ),
                     offerId = null,
                     comment = "",
                     isSynced = true,
@@ -276,7 +280,11 @@ class ShoppingCartTest {
                     quantityIncrementCount = 3
                 ),
                 Item(
-                    product = defaultProduct.copy(idProduit = "ean2", initialPrice = 2.0),
+                    product = defaultProduct.copy(
+                        idProduit = "ean2",
+                        itemId = "678",
+                        initialPrice = 2.0
+                    ),
                     offerId = null,
                     comment = "",
                     isSynced = true,
@@ -292,16 +300,18 @@ class ShoppingCartTest {
 
     @Test
     fun should_add_snapshot_price() {
-        defaultProduct.copy(idProduit = "ean1", initialPrice = 3.0, benefits = emptyList())
-            .toItem(quantity = 1, price = 1.0)
         val verifiedPrice = localShoppingCart.verifiedPriceWithSnapshot(
             listOf(
-                SnapshotItem("ean1", "privateData", true, 2, 3.0, comment = ""),
-                SnapshotItem("ean2", "privateData", true, 1, 2.0, comment = "")
+                SnapshotItem("ean1", "privateData", true, 2, 3.0, comment = "", itemId = "12345"),
+                SnapshotItem("ean2", "privateData", true, 1, 2.0, comment = "", itemId = "5678")
             ),
             listOf(
                 Item(
-                    product = defaultProduct.copy(idProduit = "ean1", initialPrice = 5.0),
+                    product = defaultProduct.copy(
+                        idProduit = "ean1",
+                        itemId = "12345",
+                        initialPrice = 5.0
+                    ),
                     offerId = null,
                     comment = "",
                     isSynced = true,
@@ -310,7 +320,11 @@ class ShoppingCartTest {
                     quantityIncrementCount = 5
                 ),
                 Item(
-                    product = defaultProduct.copy(idProduit = "ean2", initialPrice = 2.0),
+                    product = defaultProduct.copy(
+                        idProduit = "ean2",
+                        itemId = "5678",
+                        initialPrice = 2.0
+                    ),
                     offerId = null,
                     comment = "",
                     isSynced = true,
@@ -326,17 +340,19 @@ class ShoppingCartTest {
 
     @Test
     fun should_throw_snapshot_less_count_error() {
-        defaultProduct.copy(idProduit = "ean1", initialPrice = 3.0, benefits = emptyList())
-            .toItem(quantity = 1, price = 1.0)
         val verifiedPrice = try {
             localShoppingCart.verifiedPriceWithSnapshot(
                 listOf(
-                    SnapshotItem("ean1", "privateData", true, 2, 3.0, comment = ""),
-                    SnapshotItem("ean2", "privateData", true, 1, 2.0, comment = "")
+                    SnapshotItem("ean1", "privateData", true, 2, 3.0, comment = "", itemId = "12345"),
+                    SnapshotItem("ean2", "privateData", true, 1, 2.0, comment = "", itemId = "5678")
                 ),
                 listOf(
                     Item(
-                        product = defaultProduct.copy(idProduit = "ean1", initialPrice = 5.0),
+                        product = defaultProduct.copy(
+                            idProduit = "ean1",
+                            itemId = "12345",
+                            initialPrice = 5.0
+                        ),
                         offerId = null,
                         comment = "",
                         isSynced = true,
@@ -345,7 +361,11 @@ class ShoppingCartTest {
                         quantityIncrementCount = 1
                     ),
                     Item(
-                        product = defaultProduct.copy(idProduit = "ean2", initialPrice = 2.0),
+                        product = defaultProduct.copy(
+                            idProduit = "ean2",
+                            itemId = "5678",
+                            initialPrice = 2.0
+                        ),
                         offerId = null,
                         comment = "",
                         isSynced = true,

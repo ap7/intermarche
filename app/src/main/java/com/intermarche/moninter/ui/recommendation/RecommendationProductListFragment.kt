@@ -11,7 +11,6 @@ import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.FragmentRecommendationProductListBinding
-import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.recommendation.RecommendationScope
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
@@ -21,16 +20,14 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.toJavaArrayList
 import javax.inject.Inject
 
 class RecommendationProductListFragment : BaseFragment() {
     companion object {
         private const val PRODUCT_ID_KEY = "product_id"
-        private const val PRODUCTS_KEY = "products_key"
-        private const val SCOPE_KEY = "scope"
-        private const val IS_REPLACE_SCOPE = "isReplaceScope"
-        private const val SCREEN_NAME_KEY = "screen_name_key"
+        const val SCOPE_KEY = "scope"
+        const val IS_REPLACE_SCOPE = "isReplaceScope"
+        const val SCREEN_NAME_KEY = "screen_name_key"
 
         @JvmStatic
         fun newInstance(
@@ -49,28 +46,11 @@ class RecommendationProductListFragment : BaseFragment() {
                     }
                 }
             }
-
-        fun newInstance(
-            productList: List<Product>,
-            scope: RecommendationScope,
-            screenName: String
-        ) =
-            RecommendationProductListFragment().apply {
-                arguments = Bundle().apply {
-                    putParcelableArrayList(PRODUCTS_KEY, productList.toJavaArrayList())
-                    putSerializable(SCOPE_KEY, scope)
-                    putSerializable(IS_REPLACE_SCOPE, false)
-                    if (screenName.isNotBlank()) {
-                        putString(SCREEN_NAME_KEY, screenName)
-                    }
-                }
-            }
     }
 
     lateinit var binding: FragmentRecommendationProductListBinding
     private var productId: String? = null
     private lateinit var scope: RecommendationScope
-    private var productList: List<Product>? = null
 
     @Inject
     lateinit var viewModelFactoryBuilder: RecommendationListViewModelFactoryBuilder
@@ -88,9 +68,6 @@ class RecommendationProductListFragment : BaseFragment() {
 
                 it.getString(PRODUCT_ID_KEY)?.let { id ->
                     productId = id
-                }
-                it.getParcelableArrayList<Product>(PRODUCTS_KEY)?.let { list ->
-                    productList = list
                 }
                 scope = it.getSerializable(SCOPE_KEY) as RecommendationScope
             }
@@ -132,11 +109,7 @@ class RecommendationProductListFragment : BaseFragment() {
         productId?.let {
             viewModel.setRecommendationByProductId(it, scope)
         } ?: kotlin.run {
-            productList?.let {
-                viewModel.bindRecommendation(it, scope)
-            } ?: kotlin.run {
-                activity?.finish()
-            }
+            activity?.finish()
         }
         viewModel.onAddToCart.observe(
             viewLifecycleOwner,

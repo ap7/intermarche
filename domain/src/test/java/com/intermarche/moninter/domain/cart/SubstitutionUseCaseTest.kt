@@ -64,9 +64,9 @@ class SubstitutionUseCaseTest {
         given(syncer.runSync()).willReturn(Unit)
 
         val product = Data().puProduct
-        val product1 = product.copy(idProduit = "1")
-        val product2 = product.copy(idProduit = "2")
-        val product3 = product.copy(idProduit = "3")
+        val product1 = product.copy(itemId = "1")
+        val product2 = product.copy(itemId = "2")
+        val product3 = product.copy(itemId = "3")
 
         var updated = false
 
@@ -117,9 +117,9 @@ class SubstitutionUseCaseTest {
         given(syncer.runSync()).willReturn(Unit)
 
         val product = Data().puProduct
-        val product1 = product.copy(idProduit = "1")
-        val product2 = product.copy(idProduit = "2")
-        val product3 = product.copy(idProduit = "3")
+        val product1 = product.copy(itemId = "1")
+        val product2 = product.copy(itemId = "2")
+        val product3 = product.copy(itemId = "3")
 
         var updated = false
 
@@ -129,15 +129,15 @@ class SubstitutionUseCaseTest {
             product3 to false,
         )
 
-        given(shoppingCartRepository.get(product1.idProduit)).willReturn(
+        given(shoppingCartRepository.get(product1.itemId!!)).willReturn(
             product1.toItem(acceptsSubstitution = false)
         )
 
-        given(shoppingCartRepository.get(product2.idProduit)).willReturn(
+        given(shoppingCartRepository.get(product2.itemId!!)).willReturn(
             product2.toItem(acceptsSubstitution = false)
         )
 
-        given(shoppingCartRepository.get(product3.idProduit)).willReturn(
+        given(shoppingCartRepository.get(product3.itemId!!)).willReturn(
             product3.toItem(acceptsSubstitution = true)
         )
 

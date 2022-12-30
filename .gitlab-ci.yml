@@ -21,6 +21,7 @@ include:
 stages:
   - setup
   - quality
+  - report_develop_rc
   - build
   - deploy #this will upload to app distrib name changed for JIRA INTEGRATION
   - release

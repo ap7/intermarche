@@ -90,7 +90,8 @@ class ProductCellViewModel(
                 hasComment = false,
                 highlightBenefit = null,
                 isAddToCartEnabled = true,
-                showProspectusMention = false
+                showProspectusMention = false,
+                isEverydayProductAtBestPrice = isEverydayProductAtBestPrice
             )
         }
 

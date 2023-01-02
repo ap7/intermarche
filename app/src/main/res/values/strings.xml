@@ -2068,6 +2068,7 @@ en cours</string>
     <string name="product_cell_alternatifs_products">Produits alternatifs</string>
     <string name="product_cell_mkp_seller_prefix">Vendu par</string>
     <string name="product_cell_sponsored_label">Sponsorisé</string>
+    <string name="product_cell_everyday_best_price_label">LE MEILLEUR DU QUOTIDIEN AU MEILLEUR PRIX</string>
 
     <string name="product_details_delivery_free_text">Gratuit à partir de %s d’achat avec ce partenaire</string>
     <string name="product_details_section_infos">Informations</string>

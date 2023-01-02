@@ -11,6 +11,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -42,18 +43,23 @@ fun FlashSaleBloc(highlightBenefit: HighlightBenefit?, benefit: Benefit?) {
         }
     }
     benefitState.value?.let {
-        Text(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(
-                    color = ItmColors.warningColor,
-                    shape = RoundedCornerShape(4.dp)
-                )
-                .padding(4.dp),
-            text = it.label,
-            textAlign = TextAlign.Center,
-            style = moment,
-            color = ItmColors.white
-        )
+        ProductCellHighlightedBloc(it.label)
     }
+}
+
+@Composable
+fun ProductCellHighlightedBloc(label: String, color: Color = ItmColors.warningColor) {
+    Text(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(
+                color = color,
+                shape = RoundedCornerShape(4.dp)
+            )
+            .padding(4.dp),
+        text = label,
+        textAlign = TextAlign.Center,
+        style = moment,
+        color = ItmColors.white
+    )
 }

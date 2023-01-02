@@ -127,7 +127,8 @@ internal fun ProductJson.toProduct(
             Tracking(type = "PREDIGGO", code = it)
         },
         isSponsored = sponsored ?: false,
-        sponsoredTrackingMetadata = metadataTracking
+        sponsoredTrackingMetadata = metadataTracking,
+        isEverydayProductAtBestPrice = isEverydayProductAtBestPrice ?: false
     )
 }
 

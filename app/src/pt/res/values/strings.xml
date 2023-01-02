@@ -1929,7 +1929,8 @@
     <string name="product_cell_similar_products">Produtos semelhantes</string>
     <string name="product_cell_alternatifs_products">Produtos alternativos</string>
     <string name="product_cell_mkp_seller_prefix">T_Vendu par</string>
-  <string name="product_cell_sponsored_label">T_Sponsorisé</string>
+    <string name="product_cell_sponsored_label">T_Sponsorisé</string>
+    <string name="product_cell_everyday_best_price_label">T_LE MEILLEUR DU QUOTIDIEN AU MEILLEUR PRIX</string>
 
     <string name="product_details_delivery_free_text">Grátis a partir de %s de compra com este parceiro</string>
     <string name="product_details_section_infos">Informações</string>

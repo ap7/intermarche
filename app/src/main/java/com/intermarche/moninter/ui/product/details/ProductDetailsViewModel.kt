@@ -9,6 +9,7 @@ import android.text.Spanned
 import android.view.View
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.res.stringResource
 import androidx.databinding.BindingAdapter
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
@@ -20,6 +21,7 @@ import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.core.currency
@@ -75,6 +77,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
@@ -92,6 +95,7 @@ import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 import com.intermarche.moninter.ui.product.productcell.CellProductUiState
 import com.intermarche.moninter.ui.product.productcell.FlashSaleBloc
 import com.intermarche.moninter.ui.product.productcell.HighlightBenefit
+import com.intermarche.moninter.ui.product.productcell.ProductCellHighlightedBloc
 import com.intermarche.moninter.ui.product.productcell.toCellProductUiState
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.observeEcommerceAvailable
@@ -1384,9 +1388,16 @@ fun bindCellPromoAtTheMoment(view: View, viewModel: ProductDetailsViewModel) {
     (view as? ComposeView)?.setContent {
         if (CellProductRenderChooser.isProductCellRedesignEnabled) {
             MonInterTheme {
-                val highlightBenefit = viewModel.highlightBenefit.collectAsState()
-                val benefit = viewModel.product.benefit
-                FlashSaleBloc(highlightBenefit = highlightBenefit.value, benefit = benefit)
+                if (viewModel.product.isEverydayProductAtBestPrice) {
+                    ProductCellHighlightedBloc(
+                        label = stringResource(id = string.product_cell_everyday_best_price_label),
+                        color = ItmColors.primary
+                    )
+                } else {
+                    val highlightBenefit = viewModel.highlightBenefit.collectAsState()
+                    val benefit = viewModel.product.benefit
+                    FlashSaleBloc(highlightBenefit = highlightBenefit.value, benefit = benefit)
+                }
             }
         }
     }

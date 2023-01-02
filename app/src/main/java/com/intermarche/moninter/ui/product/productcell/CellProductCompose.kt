@@ -121,7 +121,16 @@ internal fun CellProduct(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 if (state.renderingMode != CellProductCartRendering.QUADRIPTIQUE_SLIDER) {
-                    FlashSaleBloc(state.highlightBenefit, state.benefit)
+                    if (state.isEverydayProductAtBestPrice) {
+                        ProductCellHighlightedBloc(
+                            label = stringResource(
+                                id = R.string.product_cell_everyday_best_price_label
+                            ),
+                            color = ItmColors.primary
+                        )
+                    } else {
+                        FlashSaleBloc(state.highlightBenefit, state.benefit)
+                    }
                 }
                 if (state.scoreInnit != null ||
                     state.pictos.isNotEmpty() ||

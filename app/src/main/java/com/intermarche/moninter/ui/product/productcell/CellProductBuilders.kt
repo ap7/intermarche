@@ -199,7 +199,8 @@ fun Product.toCellProductUiState(
         highlightBenefit = highlightBenefit,
         isAddToCartEnabled = isAddToCartEnabled,
         showProspectusMention = showProspectusMention,
-        isSponsored = isSponsored
+        isSponsored = isSponsored,
+        isEverydayProductAtBestPrice = isEverydayProductAtBestPrice
     )
 }
 

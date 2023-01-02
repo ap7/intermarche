@@ -40,7 +40,8 @@ data class CellProductUiState(
     val hasComment: Boolean = false,
     val isAddToCartEnabled: Boolean = true,
     val showProspectusMention: Boolean = false,
-    val isSponsored: Boolean = false
+    val isSponsored: Boolean = false,
+    val isEverydayProductAtBestPrice: Boolean = false
 )
 
 @Immutable

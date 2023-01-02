@@ -52,7 +52,7 @@ report_develop_rc:
   stage: report_develop_rc
   image: registry.gitlab.com/python-gitlab/python-gitlab:latest
   extends:
-    - .rules_build_fr_rc
+    - .rules_fr_rc
     - .build_cache_pull
     - .rules_tags_small
   script:

@@ -6,7 +6,8 @@ from datetime import datetime
 
 
 def main():
-    gl = gitlab.Gitlab('https://gitlab-ecommerce.intermarche.com', private_token=os.environ.get("GITLAB_PRIVATE_TOKEN"))
+    gl = gitlab.Gitlab('https://gitlab-ecommerce.intermarche.com',
+                       private_token=os.environ.get("GITLAB_PRIVATE_TOKEN"))
     gl.auth()
     gl.enable_debug()
     android_project = gl.projects.get(166)
@@ -26,7 +27,9 @@ def main():
         android_project.mergerequests.create({'source_branch': branch_name,
                                               'target_branch': 'develop',
                                               'title': "report " + last_mr_created.title,
-                                              'assignee_id': last_mr_created.author['id']
+                                              'assignee_id': last_mr_created.author['id'],
+                                              'allow_collaboration': True,
+                                              'squash': False
                                               })
 
 

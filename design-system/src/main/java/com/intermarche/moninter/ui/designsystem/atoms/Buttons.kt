@@ -29,6 +29,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.design_system.R
@@ -88,6 +89,7 @@ fun ItmFilledButton(
                     ),
                     color = ItmColors.white,
                     textStyle = getButtonTextStyle(isLarge),
+                    textAlign = TextAlign.Center,
                     modifier = Modifier.semantics { contentDescription = contentDesc }
                 )
             } else {
@@ -99,6 +101,7 @@ fun ItmFilledButton(
                         labelResData
                     ),
                     style = getButtonTextStyle(isLarge),
+                    textAlign = TextAlign.Center,
                     modifier = Modifier.semantics { contentDescription = contentDesc }
                 )
             }
@@ -143,7 +146,8 @@ fun ItmTextButton(
                     labelResData
                 ),
                 modifier = Modifier.semantics { contentDescription = contentDesc },
-                style = getButtonTextStyle(isLarge)
+                style = getButtonTextStyle(isLarge),
+                textAlign = TextAlign.Center
             )
         }
     }
@@ -259,7 +263,8 @@ fun SecondaryOutlinedButtonAccent(
         } else {
             Text(
                 label,
-                style = getButtonTextStyle(isLarge)
+                style = getButtonTextStyle(isLarge),
+                textAlign = TextAlign.Center
             )
         }
     }
@@ -297,7 +302,8 @@ fun SecondaryOutlinedButtonBlack(
             }
             Text(
                 label,
-                style = getButtonTextStyle(isLarge)
+                style = getButtonTextStyle(isLarge),
+                textAlign = TextAlign.Center
             )
         }
     }

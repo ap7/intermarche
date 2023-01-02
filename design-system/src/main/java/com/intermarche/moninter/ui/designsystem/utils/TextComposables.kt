@@ -40,7 +40,8 @@ fun AutoSizeText(
     textStyle: TextStyle = LocalTextStyle.current,
     color: Color = Color.Unspecified,
     fontFamily: FontFamily? = null,
-    fontWeight: FontWeight? = null
+    fontWeight: FontWeight? = null,
+    textAlign: TextAlign? = null,
 ) {
     var scaledTextStyle by remember { mutableStateOf(textStyle) }
     var readyToDraw by remember { mutableStateOf(false) }
@@ -52,7 +53,8 @@ fun AutoSizeText(
             color = color,
             fontFamily = fontFamily,
             fontWeight = fontWeight,
-            style = textStyle
+            style = textStyle,
+            textAlign = textAlign
         )
         return
     }
@@ -66,10 +68,10 @@ fun AutoSizeText(
         },
         style = scaledTextStyle,
         softWrap = false,
-        textAlign = TextAlign.Center,
         color = color,
         fontFamily = fontFamily,
         fontWeight = fontWeight,
+        textAlign = textAlign,
         onTextLayout = { textLayoutResult ->
             if (textLayoutResult.didOverflowWidth || textLayoutResult.didOverflowHeight) {
                 scaledTextStyle =

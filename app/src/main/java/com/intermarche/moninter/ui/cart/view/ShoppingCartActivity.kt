@@ -275,6 +275,7 @@ class ShoppingCartActivity :
                 }
             }
             CHECKOUT_REQUEST_CODE -> {
+                recommendationContainer?.go()
                 if (resultCode == DeliveryMethodsActivity.CUMBERSOME_DELETION_RESULT_CODE) {
                     showCumbersomeSnackbar()
                 } else {

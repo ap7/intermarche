@@ -100,7 +100,7 @@ class ProductCellViewModel(
 
     private fun buildQuantityLabel(): String {
         return formatQuantity(
-            quantity = quantity,
+            quantity = product.getQuantity(quantity),
             type = product.type
         )
     }

@@ -180,14 +180,7 @@ fun CommunityCard(
                         )
                     }
                     CommunityStatus.REFUSE -> {
-                        if (infos.refusalExplanation != null) {
-                            CommunityInvalidContent(infos, listener)
-                        } else {
-                            CommunityClosedContent(
-                                infos,
-                                listener
-                            )
-                        }
+                        CommunityInvalidContent(infos, listener)
                     }
                     CommunityStatus.CLOTURE -> {
                         CommunityInvalidContent(

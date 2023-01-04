@@ -409,10 +409,10 @@
       "isEnabled": true
     },
     {
-      "id": "tech_seller_offer",
+      "id": "seller_offer",
       "name": "Nouvelle page offre vendeur",
       "description": "",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "rate_mkp_seller",
@@ -421,10 +421,10 @@
       "isEnabled": true
     },
     {
-      "id": "tech_ab_test_slider_home_page",
+      "id": "ab_test_slider_home_page",
       "name": "Slider Home AbTest",
       "description": "FF pour activer ou désactivé AB_Test ",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "tech_consomieux_form_v2",

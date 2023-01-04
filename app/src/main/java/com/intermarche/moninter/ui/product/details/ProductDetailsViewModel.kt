@@ -242,6 +242,7 @@ open class ProductDetailsViewModel(
     val onAddToShoppingListClick: MutableLiveData<AddToShoppingList> = MutableLiveData()
     val onLotProductCompositionClick: MutableLiveData<Product> = MutableLiveData()
     val onShowDetails: MutableLiveData<Product> = MutableLiveData()
+    val onRecommendationClick: MutableSharedFlow<Product> = MutableSharedFlow()
     val mentionProspectusVisibility = (product.addToCartRules?.addToCart == false)
     val customOfferData: MutableLiveData<Pair<CustomOfferUIData, String>> = MutableLiveData()
     private val _shopIdMdd: MutableStateFlow<String?> = MutableStateFlow(productDetails?.shopId)
@@ -553,6 +554,12 @@ open class ProductDetailsViewModel(
 
     fun onSearch() {
         onSearchProduct.value = Unit
+    }
+
+    fun onRecommendation() {
+        viewModelScope.launch {
+            onRecommendationClick.emit(product)
+        }
     }
 
     fun openQuantityPicker() {

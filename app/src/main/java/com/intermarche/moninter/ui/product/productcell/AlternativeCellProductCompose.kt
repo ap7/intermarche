@@ -18,25 +18,31 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.designsystem.atoms.buttonShape
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.utils.ComposePackagePrivate
 
-@ComposePackagePrivate
 @Composable
-internal fun SimilarBlocCompose(
+fun SimilarProductCellBlocCompose(
     modifier: Modifier = Modifier,
     model: CellProductUiState,
-    listener: (CellProductActions, CellProductUiState) -> Unit
+    listener: (CellProductActions, CellProductUiState) -> Unit,
+    minButtonWidthShift: Dp = NEW_IMAGE_SIZE
 ) {
     when (model.renderingMode) {
         CellProductCartRendering.SHELF,
         CellProductCartRendering.SLIDER,
         CellProductCartRendering.SCAN_HISTORY -> {
             if (!model.isAvailable && !model.isMarketPlace) {
-                SimilarProductButtonCompose(modifier, model, listener)
+                SimilarProductButtonCompose(
+                    modifier = modifier,
+                    model = model,
+                    listener = listener,
+                    minButtonWidthShift = minButtonWidthShift
+                )
             }
         }
         CellProductCartRendering.ALTERNATIVES_PREVIEW -> Unit
@@ -48,10 +54,11 @@ internal fun SimilarBlocCompose(
 private fun SimilarProductButtonCompose(
     modifier: Modifier = Modifier.fillMaxWidth(),
     model: CellProductUiState,
-    listener: (CellProductActions, CellProductUiState) -> Unit
+    listener: (CellProductActions, CellProductUiState) -> Unit,
+    minButtonWidthShift: Dp
 ) {
     BoxWithConstraints(modifier = modifier) {
-        val minButtonWidth = maxWidth - NEW_IMAGE_SIZE
+        val minButtonWidth = maxWidth - minButtonWidthShift
         ProductCellLargePrimaryBtn(
             modifier = Modifier
                 .defaultMinSize(minWidth = minButtonWidth)

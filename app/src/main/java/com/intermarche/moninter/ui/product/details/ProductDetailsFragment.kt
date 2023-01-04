@@ -46,6 +46,8 @@ import com.intermarche.moninter.ui.product.EcoscoreExplanationDialogFragment
 import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
 import com.intermarche.moninter.ui.product.additives.ProductAdditivesExplanationActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity.NavigationTabs
+import com.intermarche.moninter.ui.recommendation.RecommendationActivity
+import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.search.scanResult.ScanProductDetailsFragment
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
@@ -293,7 +295,7 @@ open class ProductDetailsFragment : BaseFragment() {
             it.adapter = ProductDetailsFragmentPagerAdapter(
                 viewModel.imageUrls,
                 childFragmentManager,
-                gray = viewModel.productInfoUnavailableType != null
+                gray = viewModel.productInfoUnavailableType != null && viewModel.isMarketPlace
             )
             binding.root.findViewById<InkPageIndicator>(R.id.product_image_pager_indicator)
                 .setViewPager(it)
@@ -379,6 +381,22 @@ open class ProductDetailsFragment : BaseFragment() {
                         tagManager.tagInteractionSellerOfferClick(
                             sellerName = seller.name.toString(),
                             screenTechnicalName = screenName
+                        )
+                    }
+                }
+            }
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                viewModel.onRecommendationClick.collect { product ->
+                    activity?.let {
+                        goTo(
+                            RecommendationActivity.createIntent(
+                                it,
+                                product,
+                                screenName = RecommendationScreenTag.PRODUCT_DETAIL
+                            )
                         )
                     }
                 }

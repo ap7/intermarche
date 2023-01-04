@@ -25,7 +25,9 @@ fun bindProductDetailFooter(view: View, productDetailsViewModel: ProductDetailsV
                     CellProductActions.ADD_CART -> productDetailsViewModel.addToCart()
                     CellProductActions.ADD_CART_QUANTITY ->
                         productDetailsViewModel.openQuantityPicker()
-                    CellProductActions.ALTERNATIVES,
+                    CellProductActions.ALTERNATIVES -> {
+                        productDetailsViewModel.onRecommendation()
+                    }
                     CellProductActions.DELETE,
                     CellProductActions.PRODUCT,
                     CellProductActions.SHOPPING_LIST,

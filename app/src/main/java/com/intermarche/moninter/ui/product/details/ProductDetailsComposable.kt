@@ -34,6 +34,7 @@ import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.product.productcell.CellProductUiState
 import com.intermarche.moninter.ui.product.productcell.NEW_IMAGE_SIZE
 import com.intermarche.moninter.ui.product.productcell.Quantity
+import com.intermarche.moninter.ui.product.productcell.SimilarProductCellBlocCompose
 
 @Composable
 fun MDDProductShopButton(name: String, shopId: String, onShopClick: (shopId: String) -> Unit) {
@@ -96,6 +97,16 @@ fun ProductDetailFooterCompose(
             state = state,
             listener = listener
         )
+        state?.let {
+            if (it.isAddToCartEnabled) {
+                SimilarProductCellBlocCompose(
+                    modifier = Modifier.fillMaxWidth(),
+                    model = it,
+                    listener = listener,
+                    minButtonWidthShift = 0.dp
+                )
+            }
+        }
 
         if (taxPrices.isNotEmpty()) {
             val taxModifier = if (state?.isAddToCartEnabled == true) {

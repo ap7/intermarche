@@ -466,7 +466,7 @@
 
             <androidx.compose.ui.platform.ComposeView
                 bindProductDetailFooter="@{model}"
-                bind:visible="@{ model.isProductCellRedesignEnabled &amp;&amp; (model.productInfoUnavailableType==null || model.hasCustomOffer)}"
+                bind:visible="@{ model.isProductCellRedesignEnabled }"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
         </LinearLayout>

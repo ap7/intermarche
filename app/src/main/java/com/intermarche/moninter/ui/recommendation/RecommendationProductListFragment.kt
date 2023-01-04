@@ -184,5 +184,6 @@ enum class RecommendationScreenTag(val screenName: String) {
     SEARCH("screen_recommendation_search"),
     MEMO("screen_recommendation_memo"),
     SCAN("screen_recommendation_scan"),
-    AUTOCOMPLET("screen_recommendation_search_autocomplet")
+    AUTOCOMPLET("screen_recommendation_search_autocomplet"),
+    PRODUCT_DETAIL("screen_recommendation_product_details")
 }

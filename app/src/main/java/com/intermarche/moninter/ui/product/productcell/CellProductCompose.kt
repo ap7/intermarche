@@ -251,7 +251,7 @@ internal fun CellProduct(
                 } else {
                     BenefitPrice(state = state, listener = listener)
                     if (state.isAddToCartEnabled) {
-                        SimilarBlocCompose(
+                        SimilarProductCellBlocCompose(
                             modifier = Modifier.fillMaxWidth(),
                             model = state,
                             listener = listener

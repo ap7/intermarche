@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
+import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
@@ -43,12 +44,18 @@ class SignUpTypePartFragment : FullFormFragment() {
             )
         }
         activity?.setResult(Activity.RESULT_OK)
-        requireActivity().goTo(
-            EmailActivationActivity.createFirstStepIntent(
-                requireActivity(),
-                viewModel.form.email!!
+        if (viewModel.isSocialAccountCompletion) {
+            requireActivity().goTo(
+                HomeActivity.createIntent(requireActivity(), showAccountCreationConfirmation = true)
             )
-        )
+        } else {
+            requireActivity().goTo(
+                EmailActivationActivity.createFirstStepIntent(
+                    requireActivity(),
+                    viewModel.form.email!!
+                )
+            )
+        }
         requireActivity().injector.releaseSignUpComponent()
         requireActivity().finish()
     }

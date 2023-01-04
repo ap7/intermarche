@@ -33,7 +33,6 @@ data class NewAccountJson(
 
     @Keep
     data class NewAddressJson(
-        @SerializedName("id") val id: String?,
         @SerializedName("isMainAddress") val isMainAddress: Boolean?,
         @SerializedName("type") val type: AddressType?,
         @SerializedName("line1") val floor: String?,

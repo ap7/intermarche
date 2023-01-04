@@ -73,6 +73,7 @@ import com.intermarche.moninter.ui.utils.clickhandler.onGallerieSelected
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.countryLocale
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -123,11 +124,19 @@ class HomeActivity :
         private const val Home_SCREEN_NAME_TAG_NOT_ECOM = "home_magasin_non_ecommerce"
         private const val Home_SCREEN_NAME_TAG_ECOM = "home_magasin_ecommerce"
         private const val SHOW_POP_UP_LOGOUT_EXTRA = "show_pop_up_extra"
+        private const val SHOW_ACCOUNT_CREATION_SNACKBAR = "SHOW_ACCOUNT_CREATION_SNACKBAR"
         var redirectionNeeded: String? = null
-        fun createIntent(source: Context, showLogoutPopup: Boolean = false) =
+        fun createIntent(
+            source: Context,
+            showLogoutPopup: Boolean = false,
+            showAccountCreationConfirmation: Boolean = false
+        ) =
             source.intentFor<HomeActivity>().apply {
                 if (showLogoutPopup) {
-                    putExtra(SHOW_POP_UP_LOGOUT_EXTRA, showLogoutPopup)
+                    putExtra(SHOW_POP_UP_LOGOUT_EXTRA, true)
+                }
+                if (showAccountCreationConfirmation) {
+                    putExtra(SHOW_ACCOUNT_CREATION_SNACKBAR, true)
                 }
             }
 
@@ -388,6 +397,10 @@ class HomeActivity :
             if (it.getBooleanExtra(SHOW_POP_UP_LOGOUT_EXTRA, false)) {
                 showLogoutPopup()
                 intent.removeExtra(SHOW_POP_UP_LOGOUT_EXTRA)
+            }
+            if (it.getBooleanExtra(SHOW_ACCOUNT_CREATION_SNACKBAR, false)) {
+                displaySnackbar(messageRes = R.string.home_social_account_creation_success)
+                intent.removeExtra(SHOW_ACCOUNT_CREATION_SNACKBAR)
             }
         }
     }

@@ -27,6 +27,8 @@ import com.intermarche.moninter.domain.account.asMailInput
 import com.intermarche.moninter.utils.BuildConfig
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.DateFormatter.communityDateFormatter
+import com.intermarche.moninter.utils.DateFormatter.formatter
+import com.intermarche.moninter.utils.toLocalDate
 import org.threeten.bp.LocalDate
 import timber.log.Timber
 
@@ -91,6 +93,54 @@ internal fun NewAccountJson.toDomain(
 private fun isAccountAddressValid(address: NewAccountJson.NewAddressJson, country: Country?) =
     address.address != null && address.postalCode != null && address.city != null &&
         country != null
+
+internal fun AccountRequest.toNewAccountJson(
+    accountId: String,
+    storeId: String
+) = NewAccountJson(
+    userId = accountId,
+    storeId = storeId,
+    profileType = if (isPro) Account.ProfileType.LEGAL else Account.ProfileType.NATURAL,
+    gender = gender?.value?.toString(),
+    firstName = firstName,
+    lastName = lastName,
+    email = email,
+    phoneNumber = phone,
+    mobileNumber = cellPhone,
+    birthdate = birthDate?.toLocalDate(formatter)?.format(communityDateFormatter),
+    nif = nif,
+    siren = corporation?.companyId,
+    companyName = corporation?.companyName,
+    loyaltyCard = NewAccountJson.LoyaltyCardJson(
+        cardNumber = loyaltyCardNumber,
+        type = null,
+        status = loyaltyCardStatus
+    ),
+    optins = NewAccountJson.OptinsJson(
+        smsItm = optins?.smsItm,
+        emailItm = optins?.emailItm,
+        smsPartners = optins?.smsPartner,
+        emailPartners = optins?.emailPartner,
+        prefSES = optins?.smartConso,
+        mail = optins?.mail
+    ),
+    optouts = NewAccountJson.OptoutsJson(
+        commercialRequest = optouts?.communications,
+        webNavigation = optouts?.navigation,
+        digitalCrm = optouts?.cibling
+    ),
+    accountAddress = NewAccountJson.NewAddressJson(
+        isMainAddress = true,
+        type = NewAccountJson.AddressType.BILLING,
+        floor = floor?.serverValue,
+        address = address,
+        building = building,
+        sublocality = sublocality,
+        city = city,
+        country = country?.code,
+        postalCode = postCode
+    )
+)
 
 @Suppress("LongMethod", "ComplexMethod")
 internal fun AccountRequest.toJson() = AccountJson(

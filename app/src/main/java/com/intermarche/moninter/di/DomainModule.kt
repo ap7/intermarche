@@ -40,6 +40,7 @@ import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
 import com.intermarche.moninter.domain.account.UpdateProfileInteractor
+import com.intermarche.moninter.domain.account.UpdateSocialAccountUseCase
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
@@ -1105,4 +1106,15 @@ class DomainModule {
     fun provideManageAuthSuccessUseCase(
         userLocalStoreRepository: UserLocalStoreRepository
     ) = ManageAuthSuccessUseCase(userLocalStoreRepository)
+
+    @Provides
+    fun provideUpdateSocialAccountUseCase(
+        accountService: AccountService,
+        onlinePreferences: OnlinePreferences,
+        userLocalStoreRepository: UserLocalStoreRepository
+    ) = UpdateSocialAccountUseCase(
+        accountService,
+        onlinePreferences,
+        userLocalStoreRepository
+    )
 }

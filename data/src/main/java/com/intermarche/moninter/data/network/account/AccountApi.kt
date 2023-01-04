@@ -39,6 +39,12 @@ interface AccountApi {
     @PUT("gestiondecompte/v1/moncompte/{accountId}")
     fun updateAccount(@Path("accountId") accountId: String, @Body account: AccountJson): Completable
 
+    @PUT("profile/v1/profiles/{accountId}")
+    suspend fun updateSocialAccount(
+        @Path("accountId") accountId: String,
+        @Body accountRequest: NewAccountJson
+    ): NewAccountJson
+
     @DELETE("profile/v1/profiles/{accountId}")
     suspend fun delete(@Path("accountId") accountId: String)
 

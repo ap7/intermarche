@@ -77,7 +77,10 @@ class NetworkAccountService(
 
     override fun updateAccount(accountId: String, accountRequest: AccountRequest): Completable {
         return accountApi.updateAccount(accountId, accountRequest.toJson())
-            .onErrorResumeNext(::wrapUpdateError)
+            .onErrorResumeNext {
+                val throwable = wrapUpdateError(it)
+                Completable.error(throwable)
+            }
             .andThen(
                 accountApi.getAccount(accountId)
                     .doOnSuccess { accountJson ->
@@ -87,40 +90,63 @@ class NetworkAccountService(
             )
     }
 
-    private fun wrapUpdateError(throwable: Throwable): Completable {
-        if (throwable is ApiException) {
-            throwable.errorBody?.let { errorBody ->
-                try {
-                    gson.fromJson(
-                        errorBody,
-                        AccountErrorJson::class.java
-                    ).message?.let { apiMessage ->
-                        return Completable.error(UpdateAccountException(apiMessage, "", throwable))
-                    }
-                    // Have to do that because the structure of error is different depending error....... -_-"""
-                    gson.fromJson(errorBody, AccountErrorWrapperJson::class.java)?.errors?.let {
-                        return it.firstOrNull()?.let { errorJson ->
-                            val exception = when (errorJson.code) {
-                                InvalidEmailException.ERROR_CODE -> InvalidEmailException()
-                                InvalidCardException.ERROR_CARD_ALREADY_USED_CODE -> InvalidCardException()
-                                InvalidEmailException.ERROR_EMAIL_ALREADY_USED_CODE -> {
-                                    AlreadyUsedEmailException()
-                                }
-                                else -> UpdateAccountException(
-                                    apiErrorMessage = errorJson.message ?: "",
-                                    apiErrorCode = errorJson.code ?: "",
-                                    cause = throwable
-                                )
-                            }
-                            Completable.error(exception)
-                        } ?: Completable.error(throwable)
-                    }
-                } catch (e: Exception) {
-                    Timber.w(e)
-                }
+    override suspend fun updateSocialAccount(
+        accountId: String,
+        storeId: String,
+        accountRequest: AccountRequest
+    ): Result<Unit> {
+        return executeSafeApiCall {
+            accountApi.updateSocialAccount(
+                accountId,
+                accountRequest.toNewAccountJson(
+                    accountId,
+                    storeId
+                )
+            )
+        }.mapCatching {
+            val account = it.toDomain(genders, countries)
+            onlinePreferences.saveAccount(account)
+        }.recoverCatching {
+            val throwable = wrapUpdateError(it)
+            throw throwable
+        }
+    }
+
+    private fun wrapUpdateError(throwable: Throwable): Throwable {
+        (throwable as? ApiException)?.errorBody?.let { errorBody ->
+            try {
+                return gson.fromJson(
+                    errorBody,
+                    AccountErrorJson::class.java
+                ).message?.let { apiMessage ->
+                    UpdateAccountException(apiMessage, "", throwable)
+                } ?: manageUpdateAccountError(throwable, errorBody)
+            } catch (e: Exception) {
+                Timber.w(e)
             }
         }
-        return Completable.error(throwable)
+        return throwable
+    }
+
+    private fun manageUpdateAccountError(throwable: ApiException, errorBody: String): Throwable {
+        return gson.fromJson(errorBody, AccountErrorWrapperJson::class.java)?.errors?.let {
+            it.firstOrNull()?.let { errorJson ->
+                val exception = when (errorJson.code) {
+                    InvalidEmailException.ERROR_CODE -> InvalidEmailException()
+                    InvalidCardException.ERROR_CARD_ALREADY_USED_CODE ->
+                        InvalidCardException()
+                    InvalidEmailException.ERROR_EMAIL_ALREADY_USED_CODE -> {
+                        AlreadyUsedEmailException()
+                    }
+                    else -> UpdateAccountException(
+                        apiErrorMessage = errorJson.message ?: "",
+                        apiErrorCode = errorJson.code ?: "",
+                        cause = throwable
+                    )
+                }
+                exception
+            } ?: throwable
+        } ?: throwable
     }
 
     override fun validateFields(account: AccountRequest, recaptchaToken: String?): Completable {

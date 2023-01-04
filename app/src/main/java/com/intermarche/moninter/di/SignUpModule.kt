@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.account.AccountIdentityUseCases
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.EmailActivationService
 import com.intermarche.moninter.domain.account.UpdateProfileInteractor
+import com.intermarche.moninter.domain.account.UpdateSocialAccountUseCase
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.defaultCountry
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
@@ -38,6 +39,7 @@ class SignUpModule {
         accountService: AccountService,
         storesManager: UserStoresManager,
         emailActivationService: EmailActivationService,
+        updateSocialAccountUseCase: UpdateSocialAccountUseCase,
         countries: List<Country>,
         genders: List<Gender>
     ): SignUpViewModel {
@@ -45,6 +47,7 @@ class SignUpModule {
             FullFormModel(defaultCountry = defaultCountry, countries = countries, genders = genders)
         return SignUpViewModel(
             accountService, storesManager, form, emailActivationService,
+            updateSocialAccountUseCase,
             shouldResetSignUpFlow = true
         )
     }

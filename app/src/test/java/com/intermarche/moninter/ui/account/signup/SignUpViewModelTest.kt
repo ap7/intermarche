@@ -43,6 +43,7 @@ class SignUpViewModelTest {
             storesManager,
             FullFormModel(null, listOf(), listOf()),
             mock(),
+            mock(),
             shouldResetSignUpFlow = true
         )
     }

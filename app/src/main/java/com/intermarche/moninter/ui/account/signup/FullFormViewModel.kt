@@ -15,7 +15,6 @@ import com.intermarche.moninter.domain.account.isMobilePhone
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Completable
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.internal.operators.completable.CompletableError
 import io.reactivex.rxkotlin.plusAssign
 
 abstract class FullFormViewModel(
@@ -142,10 +141,10 @@ abstract class FullFormViewModel(
                     NOT_ACTIVE_ACCOUNT_ERROR_CODE, USER_NOT_ACTIVATED_ERROR_CODE -> {
                         Completable.error(InactiveAccountException())
                     }
-                    else -> CompletableError(UnexpectedAccountException())
+                    else -> Completable.error(UnexpectedAccountException())
                 }
             }
-            else -> CompletableError(UnexpectedAccountException())
+            else -> Completable.error(UnexpectedAccountException())
         }
     }
 }

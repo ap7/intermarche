@@ -44,6 +44,7 @@ class SignUpTypeActivity :
         injector.signUpComponent().inject(this)
         intent.parcelable<ManageAuthSuccessUseCase.MinimalAccountInfo>(MINIMAL_INFO_KEY)?.let {
             viewModel.shouldResetSignUpFlow = false
+            viewModel.isSocialAccountCompletion = true
             viewModel.form.email = it.email
             viewModel.form.firstName = it.firstName
             viewModel.form.lastName = it.lastName

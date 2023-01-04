@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.EmailActivationService
+import com.intermarche.moninter.domain.account.UpdateSocialAccountUseCase
 import com.intermarche.moninter.domain.account.asMailInput
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -17,12 +18,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.rx2.rxCompletable
 
 class SignUpViewModel(
     accountService: AccountService,
     private val storesManager: UserStoresManager,
     form: FullFormModel,
     private val emailActivationService: EmailActivationService,
+    private val updateSocialAccountUseCase: UpdateSocialAccountUseCase,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
     var shouldResetSignUpFlow: Boolean
 ) : FullFormViewModel(accountService, form) {
@@ -31,6 +34,7 @@ class SignUpViewModel(
     val singleEvent: SharedFlow<SingleEvent> = _singleEvent
 
     val isProgressButtonEnabledWithStyle = ObservableBoolean(false)
+    var isSocialAccountCompletion = false
 
     override val isCreation: Boolean = true
 
@@ -62,7 +66,9 @@ class SignUpViewModel(
     }
 
     override fun sendRequest(account: AccountRequest): Completable {
-        return accountService.createAccount(account)
+        return if (isSocialAccountCompletion) rxCompletable {
+            updateSocialAccountUseCase.execute(account).getOrThrow()
+        } else accountService.createAccount(account)
     }
 
     @Keep

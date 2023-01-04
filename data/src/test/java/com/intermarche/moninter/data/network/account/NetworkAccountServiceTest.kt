@@ -241,7 +241,6 @@ class NetworkAccountServiceTest {
             phoneNumber = null,
             mobileNumber = null,
             accountAddress = NewAccountJson.NewAddressJson(
-                id = "3423",
                 isMainAddress = true,
                 type = NewAccountJson.AddressType.BILLING,
                 floor = null,

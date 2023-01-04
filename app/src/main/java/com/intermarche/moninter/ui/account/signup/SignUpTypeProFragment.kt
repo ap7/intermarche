@@ -21,6 +21,7 @@ import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.ui.BasePlacesFragment
 import com.intermarche.moninter.ui.OnAddressResolved
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
+import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.goTo
@@ -44,13 +45,19 @@ class SignUpTypeProFragment :
     private fun onSuccessValidation() {
         activity?.setResult(Activity.RESULT_OK)
         requireActivity().finish()
-        goTo(
-            EmailActivationActivity.createFirstStepIntent(
-                requireActivity(),
-                viewModel.form.email!!
-            ),
-            SHOW_EMAIL_ACTIVATION_PRO
-        )
+        if (viewModel.isSocialAccountCompletion) {
+            requireActivity().goTo(
+                HomeActivity.createIntent(requireActivity(), showAccountCreationConfirmation = true)
+            )
+        } else {
+            goTo(
+                EmailActivationActivity.createFirstStepIntent(
+                    requireActivity(),
+                    viewModel.form.email!!
+                ),
+                SHOW_EMAIL_ACTIVATION_PRO
+            )
+        }
     }
 
     private var alertDialog: AlertDialog? = null
@@ -99,6 +106,7 @@ class SignUpTypeProFragment :
             )
         }
         onSuccessValidation()
+        requireActivity().injector.releaseSignUpComponent()
     }
 
     override fun onError(error: Throwable) {

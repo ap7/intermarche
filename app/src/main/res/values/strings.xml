@@ -520,7 +520,7 @@
     <string name="home_loyalty_title_completed_with_name">Bravo %s !</string>
     <string name="home_loyalty_desc_completed"><![CDATA[<font color="#1f9849"><b>Vous bénéficiez des 10\% jusqu\'à la fin du mois</b></font>]]></string>
     <string name="home_loyalty_percentage_format">%d%%</string>
-
+    <string name="home_social_account_creation_success">Votre compte a bien été créé</string>
     <string name="home_no_loyalty_desc"><b>Profitez tout de suite des avantages fidélité en créant</b> ou renseignant une carte.</string>
     <string name="home_no_loyalty_desc_bold">Profitez tout de suite des avantages fidélité en créant</string>
     <string name="home_no_loyalty_desc_regular">ou renseignant une carte.</string>

@@ -144,6 +144,7 @@ import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.domain.versionstatus.VersionStatusRepo
+import com.intermarche.moninter.featureflipping.FeatureFlippingRepository
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.AppVersionStatusManager
@@ -764,7 +765,8 @@ class AppModule(private val application: Application) {
         userProfile: UserProfile,
         remoteOnboardingTemplatesUseCase: GetRemoteOnboardingTemplatesUseCase,
         remoteConfigContract: RemoteConfigContract,
-        isFreshVisitorUseCase: IsFreshVisitorUseCase
+        isFreshVisitorUseCase: IsFreshVisitorUseCase,
+        featureFlippingRepository: FeatureFlippingRepository
     ): SplashViewModelFactory {
         return SplashViewModelFactory(
             appVersionManager = appVersionManager,
@@ -772,7 +774,8 @@ class AppModule(private val application: Application) {
             remoteOnboardingTemplatesUseCase = remoteOnboardingTemplatesUseCase,
             appVersionStatusManager = appVersionStatusManager,
             remoteConfigContract = remoteConfigContract,
-            isFreshVisitorUseCase = isFreshVisitorUseCase
+            isFreshVisitorUseCase = isFreshVisitorUseCase,
+            featureFlippingRepository = featureFlippingRepository
         )
     }
 

@@ -12,6 +12,8 @@ import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemot
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
 import com.intermarche.moninter.domain.versionstatus.Configuration
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
+import com.intermarche.moninter.featureflipping.FeatureFlippingRepository
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.AppVersionStatusManager
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity.Companion.SPLASH_DELAY
@@ -23,6 +25,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.rx2.await
+import kotlinx.coroutines.rx2.awaitSingle
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 
@@ -34,6 +37,7 @@ class SplashViewModelFactory(
     private val remoteOnboardingTemplatesUseCase: GetRemoteOnboardingTemplatesUseCase,
     private val remoteConfigContract: RemoteConfigContract,
     private val isFreshVisitorUseCase: IsFreshVisitorUseCase,
+    private val featureFlippingRepository: FeatureFlippingRepository,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -44,6 +48,7 @@ class SplashViewModelFactory(
             remoteConfigContract,
             appVersionStatusManager,
             isFreshVisitorUseCase,
+            featureFlippingRepository,
             backgroundDispatcher
         ) as T
     }
@@ -57,6 +62,7 @@ class SplashViewModel(
     private val remoteConfigContract: RemoteConfigContract,
     private val appVersionStatusManager: AppVersionStatusManager,
     private val isFreshVisitorUseCase: IsFreshVisitorUseCase,
+    private val featureFlippingRepository: FeatureFlippingRepository,
     private val backgroundDispatcher: CoroutineDispatcher
 ) : ViewModel() {
 
@@ -96,6 +102,11 @@ class SplashViewModel(
     suspend fun doSplashScreen() {
         withContext(backgroundDispatcher) {
             val isRemoteConfigFetched = remoteConfigContract.fetchRemoteConfigDataBlocking()
+
+            val features =
+                featureFlippingRepository.fetchAppFeatures().onErrorReturn { FeatureFlippingConfig.defaultValues }
+                    .awaitSingle()
+            FeatureFlippingLocal.initAppFeaturesList(features)
             Timber.d("fetchRemoteConfigDataBlocking $isRemoteConfigFetched")
             delay(SPLASH_DELAY)
             _appVersionInfos.update {

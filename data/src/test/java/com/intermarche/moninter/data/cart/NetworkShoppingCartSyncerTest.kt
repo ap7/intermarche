@@ -40,7 +40,6 @@ import com.intermarche.moninter.utils.times
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
 import java.util.concurrent.TimeUnit.MILLISECONDS
-import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -96,11 +95,6 @@ class NetworkShoppingCartSyncerTest {
         given(networkInfoStream.observeNetworkInfo()).willReturn(networkState.map { NetworkInfo(it) })
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
         syncer.initialize()
-    }
-
-    @After
-    fun tearDown() {
-        syncer.tearDown()
     }
 
     @Test

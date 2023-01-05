@@ -52,6 +52,8 @@ class RemoteConfigApi(
         return withContext(backgroundDispatcher) {
             runSuspendCatching {
                 Tasks.await(remoteConfig.fetchAndActivate(), fetchTimeOutInSec, TimeUnit.SECONDS)
+            }.onSuccess {
+                _newDataAvailable.emit(Unit)
             }
         }
     }

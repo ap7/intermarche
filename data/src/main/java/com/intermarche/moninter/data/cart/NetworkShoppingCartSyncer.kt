@@ -21,6 +21,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isPopupStockPartielEnabled
 import io.reactivex.Completable
 import io.reactivex.Single
+import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
@@ -45,6 +46,8 @@ class NetworkShoppingCartSyncer(
         BehaviorSubject.create<Boolean>().apply { onNext(false) }
     override val needReLoggingNeed: BehaviorSubject<Boolean> =
         BehaviorSubject.create<Boolean>().apply { onNext(false) }
+
+    val compositeDisposable = CompositeDisposable()
 
     override fun initialize() {
         if (!FeatureFlippingConfig.isAnonymousCartEnabled()) {
@@ -97,10 +100,6 @@ class NetworkShoppingCartSyncer(
 
     override fun clearData(): Completable {
         return cartRepository.drop()
-    }
-
-    override fun work() {
-        initialize()
     }
 
     /* *********************************************

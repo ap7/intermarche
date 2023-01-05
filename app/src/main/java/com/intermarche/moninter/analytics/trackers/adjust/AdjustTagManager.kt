@@ -1,12 +1,24 @@
 package com.intermarche.moninter.analytics.trackers.adjust
 
+import android.content.Context
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.ProcessLifecycleOwner
 import com.adjust.sdk.Adjust
+import com.adjust.sdk.AdjustConfig
 import com.adjust.sdk.AdjustEvent
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.analytics.TagDebug
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
+import org.json.JSONObject
 
-class AdjustTagManager(val onlinePreferences: OnlinePreferences, val isDebugMode: Boolean) {
+@Suppress("TooManyFunctions")
+class AdjustTagManager(
+    val onlinePreferences: OnlinePreferences,
+    val isDebugMode: Boolean,
+    private val context: Context,
+) : DefaultLifecycleObserver {
     companion object {
         const val USER_ID_KEY = "user_id"
 
@@ -37,12 +49,53 @@ class AdjustTagManager(val onlinePreferences: OnlinePreferences, val isDebugMode
 
     fun getDebugger() = tagDebug
 
+    private fun initAdjust() {
+        // for Didomi
+        if (adjustInitialized) {
+            return
+        }
+        val appToken = BuildConfig.ADJUST_TOKEN
+        val environment =
+            if (BuildConfig.ADJUST_PRODUCTION_ENABLED) AdjustConfig.ENVIRONMENT_PRODUCTION
+            else AdjustConfig.ENVIRONMENT_SANDBOX
+        val config = AdjustConfig(context, appToken, environment)
+        config.setOnAttributionChangedListener { attribution ->
+
+            // Get Adjust properties
+            val adjustData = JSONObject()
+            adjustData.put("network", attribution.network)
+            adjustData.put("campaign", attribution.campaign)
+            adjustData.put("adGroup", attribution.adgroup)
+            adjustData.put("creative", attribution.creative)
+        }
+
+        Adjust.onCreate(config)
+        ProcessLifecycleOwner.get().lifecycle.addObserver(this)
+        adjustInitialized = true
+    }
+
+    override fun onResume(owner: LifecycleOwner) {
+        super.onResume(owner)
+        if (adjustInitialized) {
+            Adjust.onResume()
+        }
+    }
+
+    override fun onPause(owner: LifecycleOwner) {
+        super.onPause(owner)
+        if (adjustInitialized) {
+            Adjust.onPause()
+        }
+    }
+
     private val tagDebug = object : TagDebug<Pair<String, List<String>>>() {
         override val debugger = "ADJUST"
         override fun Pair<String, List<String>>.format(): Pair<String, List<String>> = this
     }
 
     var adjustProspectusTagAlreadySent = false
+
+    var adjustInitialized: Boolean = false
 
     fun orderRecap(amount: Double, orderId: String) {
         trackEvent(
@@ -135,6 +188,7 @@ class AdjustTagManager(val onlinePreferences: OnlinePreferences, val isDebugMode
     init {
         DidomiFeatureFlipping.adjustEnabledListener = {
             if (it) {
+                initAdjust()
                 queueEvents.forEach {
                     Adjust.trackEvent(it)
                 }

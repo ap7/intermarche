@@ -180,6 +180,7 @@ class HomeViewModel(
     val tagManager: TagManager,
     val retailMediaUseCase: RetailMediaUseCase,
     quantityUpdateUseCase: QuantityUpdateUseCase,
+    private val abTest: ABTest,
     val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext),
     DefaultLifecycleObserver,
@@ -262,7 +263,7 @@ class HomeViewModel(
             }
         }
         if (FeatureFlippingConfig.isAbTestSliderHomePageEnabled()) {
-            ABTest.isAbTestShowHomeShopsSliderEnabled.onEach { showPromoShops ->
+            abTest.isAbTestShowHomeShopsSliderEnabled.onEach { showPromoShops ->
                 homePromoShopsViewModel.isVisible.set(showPromoShops)
                 _homePromotionSliderState.update { it.copy(isVisible = !showPromoShops) }
             }.launchIn(viewModelScope)

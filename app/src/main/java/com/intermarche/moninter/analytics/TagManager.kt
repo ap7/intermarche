@@ -63,6 +63,7 @@ import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.statup.RxStartAppWorker
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate.ECOM
@@ -72,6 +73,7 @@ import com.intermarche.moninter.ui.product.details.ProductDetailsActivity.Compan
 import com.intermarche.moninter.utils.toJavaArrayList
 import com.usabilla.sdk.ubform.Usabilla
 import io.reactivex.Observable
+import io.reactivex.rxkotlin.plusAssign
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
@@ -96,30 +98,7 @@ class TagManager(
     private val retailMediaUseCase: RetailMediaUseCase,
     private val pixieTagManager: PixieTagManager,
     private val context: Context
-) : UpdateUserPropertiesListener {
-
-    init {
-        tagContext.updateUserPropertiesListener = this
-
-        onlinePreferences.observeAccount()
-            .subscribe({
-                Timber.e("send optin smart conso ${it.value?.optins?.smartConso}")
-                val optin = it.value?.optins?.smartConso ?: false
-                tagContext.userProperties[TagContext.USER_SES_OPTIN] = optin.toFormattedIntGa()
-                batchTagManager.sendSmartConsoOptin(optin)
-            }, {
-                Timber.e(it.toString())
-            })
-        onlinePreferences.observeAccountId()
-            .distinctUntilChanged()
-            .subscribe({
-                it.value?.let {
-                    FirebaseCrashlytics.getInstance().setUserId(it)
-                }
-            }, {
-                Timber.e("observeAccountId failed $it")
-            })
-    }
+) : UpdateUserPropertiesListener, RxStartAppWorker() {
 
     private var startTimeChatBot: Long? = null
 
@@ -2204,6 +2183,30 @@ class TagManager(
 
     enum class BasketType(val value: String) {
         ITM("0"), MIXTE("1"), MKP("2")
+    }
+
+    override fun startupWork() {
+        tagContext.updateUserPropertiesListener = this
+
+        compositeDisposable += onlinePreferences.observeAccount()
+            .subscribe({
+                Timber.e("send optin smart conso ${it.value?.optins?.smartConso}")
+                val optin = it.value?.optins?.smartConso ?: false
+                tagContext.userProperties[TagContext.USER_SES_OPTIN] = optin.toFormattedIntGa()
+                batchTagManager.sendSmartConsoOptin(optin)
+            }, {
+                Timber.e(it.toString())
+            })
+        compositeDisposable += onlinePreferences.observeAccountId()
+            .distinctUntilChanged()
+            .subscribe({
+                it.value?.let {
+                    FirebaseCrashlytics.getInstance().setUserId(it)
+                }
+            }, {
+                Timber.e("observeAccountId failed $it")
+            })
+        initDataLayer()
     }
 }
 

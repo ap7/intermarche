@@ -1,8 +1,10 @@
 package com.intermarche.moninter.data.analytics
 
 import android.content.SharedPreferences
+import android.os.Build
 import com.intermarche.moninter.analytics.TagLooper
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
@@ -21,9 +23,15 @@ import com.intermarche.moninter.utils.twice
 import io.reactivex.Observable
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
 import org.mockito.Mockito
+import org.mockito.MockitoAnnotations
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import org.threeten.bp.LocalDate
 
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class TagManagerTest {
 
     private lateinit var tagManager: TagManager
@@ -35,6 +43,7 @@ class TagManagerTest {
         tagLooper = mock()
         sharedPref = mock()
         ItmSchedulers.initForTests()
+        MockitoAnnotations.openMocks(this)
         FeatureFlippingLocal.init(sharedPref)
         val onlinePreferences = mock<OnlinePreferences>()
         val userProfile = mock<UserProfile>()

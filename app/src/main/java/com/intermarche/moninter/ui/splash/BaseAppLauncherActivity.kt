@@ -35,7 +35,6 @@ import com.intermarche.moninter.ui.welcome.WelcomeActivity
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.monInterApplication
 import com.intermarche.moninter.utils.show
 import javax.inject.Inject
 import kotlinx.coroutines.flow.collectLatest
@@ -175,7 +174,6 @@ abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: 
         if (!couldLaunchNextActivity) {
             return
         }
-        monInterApplication.initApp()
         viewModel.deepLink?.let {
             try {
                 uriToIntentMapper.dispatchIntent(Intent(Intent.ACTION_VIEW, it))

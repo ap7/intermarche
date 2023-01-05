@@ -1008,8 +1008,15 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideAdjustTagManager(onlinePreferences: OnlinePreferences): AdjustTagManager {
-        return AdjustTagManager(onlinePreferences, BuildConfig.DEBUG)
+    fun provideAdjustTagManager(
+        onlinePreferences: OnlinePreferences,
+        context: Context
+    ): AdjustTagManager {
+        return AdjustTagManager(
+            onlinePreferences,
+            BuildConfig.DEBUG,
+            context = context
+        )
     }
 
     @Provides

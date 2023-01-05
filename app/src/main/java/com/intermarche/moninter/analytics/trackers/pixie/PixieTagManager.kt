@@ -2,6 +2,8 @@ package com.intermarche.moninter.analytics
 
 import android.annotation.SuppressLint
 import android.content.Context
+import androidx.lifecycle.ProcessLifecycleOwner
+import androidx.lifecycle.lifecycleScope
 import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.analytics.trackers.pixie.AddToCartPixie
@@ -15,14 +17,15 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.statup.RxStartAppWorker
 import com.intermarche.moninter.utils.safeGet
 import com.xandr.pixie.Pixie
 import com.xandr.pixie.PixieParams
 import io.reactivex.Observable
+import io.reactivex.rxkotlin.plusAssign
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
 import timber.log.Timber
@@ -42,7 +45,7 @@ class PixieTagManager(
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
     private val gson: Gson,
     private val uniqueIdGenerator: UniqueIdGenerator
-) {
+) : RxStartAppWorker() {
     companion object {
         const val USER_ID_PARAM_KEY = "user_id"
         const val ANONYMOUS_USER_ID_PARAM_KEY = "anonymous_user_id"
@@ -54,12 +57,12 @@ class PixieTagManager(
     }
 
     @SuppressLint("CheckResult")
-    fun initialisation() {
+    override fun startupWork() {
         Pixie.initialize(
             BuildConfig.PIXIE_ID,
             context
         )
-        onlinePreferences.observeAccountId()
+        compositeDisposable += onlinePreferences.observeAccountId()
             .distinctUntilChanged()
             .subscribeOn(ItmSchedulers.io())
             .flatMap {
@@ -88,7 +91,7 @@ class PixieTagManager(
         orderId: String,
         items: List<ShoppingCart.Item>
     ) {
-        GlobalScope.launch(backgroundDispatcher) {
+        ProcessLifecycleOwner.get().lifecycleScope.launch(backgroundDispatcher) {
             onlinePreferences.getAuthProfile()?.accountId?.let {
                 val orderTag = OrderPixieTag(
                     orderId = orderId,
@@ -111,7 +114,7 @@ class PixieTagManager(
 
     @DelicateCoroutinesApi
     fun sendAddToCart(product: Product, auctionId: String, quantity: Int) {
-        GlobalScope.launch(backgroundDispatcher) {
+        ProcessLifecycleOwner.get().lifecycleScope.launch(backgroundDispatcher) {
             val pixieParams = PixieParams()
 
             onlinePreferences.getAuthProfile()?.accountId?.let {

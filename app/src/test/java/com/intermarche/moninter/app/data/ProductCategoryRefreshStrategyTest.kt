@@ -1,6 +1,8 @@
 package com.intermarche.moninter.app.data
 
+import android.os.Build
 import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.NotModifiedException
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.LatLon
@@ -26,9 +28,12 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.times
-import org.mockito.junit.MockitoJUnitRunner
+import org.mockito.MockitoAnnotations
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
-@RunWith(MockitoJUnitRunner::class)
+@RunWith(RobolectricTestRunner::class,)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class ProductCategoryRefreshStrategyTest {
 
     @Mock
@@ -39,6 +44,7 @@ class ProductCategoryRefreshStrategyTest {
     @Before
     fun before() {
         repository = mock()
+        MockitoAnnotations.openMocks(this)
         ItmSchedulers.initForTests()
     }
 
@@ -58,7 +64,7 @@ class ProductCategoryRefreshStrategyTest {
             )
 
         // When
-        ProductCategoryRefreshStrategy(repository, storesManager).work()
+        ProductCategoryRefreshStrategy(repository, storesManager).startupWork()
 
         // Then
         then(repository).should(times(4)).refresh(any(), any())
@@ -79,7 +85,7 @@ class ProductCategoryRefreshStrategyTest {
             )
 
         // When
-        ProductCategoryRefreshStrategy(repository, storesManager).work()
+        ProductCategoryRefreshStrategy(repository, storesManager).startupWork()
 
         // Then
         then(repository).should(once()).refresh(any(), any())
@@ -101,7 +107,7 @@ class ProductCategoryRefreshStrategyTest {
             )
 
         // When
-        ProductCategoryRefreshStrategy(repository, storesManager).work()
+        ProductCategoryRefreshStrategy(repository, storesManager).startupWork()
 
         // Then
         assertThat(calls.get()).isEqualTo(4)
@@ -125,7 +131,7 @@ class ProductCategoryRefreshStrategyTest {
             )
 
         // When
-        ProductCategoryRefreshStrategy(repository, storesManager).work()
+        ProductCategoryRefreshStrategy(repository, storesManager).startupWork()
 
         // Then
         assertThat(calls.get()).isEqualTo(2)

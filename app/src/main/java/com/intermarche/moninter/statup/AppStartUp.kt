@@ -11,7 +11,15 @@ class AppStartUp : Initializer<Unit> {
 
     override fun dependencies(): MutableList<Class<out Initializer<*>>> {
         return mutableListOf(
-            UniqueIdGeneratorStartup::class.java
+            UniqueIdGeneratorInitializer::class.java,
+            ProductCategoryRefreshStrategyInitializer::class.java,
+            ShoppingCartSyncerStartUpWorkerInitializer::class.java,
+            PixieTagManagerInitializer::class.java,
+            TagManagerInitializer::class.java,
+            ABTestInitializer::class.java,
+            DynatraceInitializer::class.java,
+            UsabillaInitializer::class.java,
+            SmartConsoRefreshStrategyInitializer::class.java
         )
     }
 }

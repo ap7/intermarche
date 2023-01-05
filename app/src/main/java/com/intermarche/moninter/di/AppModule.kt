@@ -151,6 +151,7 @@ import com.intermarche.moninter.system.AppVersionStatusManager
 import com.intermarche.moninter.system.ApplicationInfo
 import com.intermarche.moninter.system.MobileNotificationsManager
 import com.intermarche.moninter.system.UriToIntentMapperFactory
+import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.auth.AuthStateManager.Companion.AUTHSTATE_SHAREDPREF_KEY
@@ -1575,6 +1576,12 @@ class AppModule(private val application: Application) {
         )
     }
 
+    @Provides
+    @Singleton
+    fun provideABTest(remoteConfigContract: RemoteConfigContract): ABTest {
+        return ABTest(remoteConfigContract)
+    }
+
     @Suppress("LongParameterList")
     @Provides
     fun provideHomeViewModel(
@@ -1606,7 +1613,8 @@ class AppModule(private val application: Application) {
         productSearchRepository: ProductSearchRepository,
         tagManager: TagManager,
         retailMediaUseCase: RetailMediaUseCase,
-        quantityUpdateUseCase: QuantityUpdateUseCase
+        quantityUpdateUseCase: QuantityUpdateUseCase,
+        abTest: ABTest
     ): HomeViewModel {
         return HomeViewModel(
             shoppingCart = shoppingCart,
@@ -1637,7 +1645,8 @@ class AppModule(private val application: Application) {
             productSearchRepository = productSearchRepository,
             tagManager = tagManager,
             retailMediaUseCase = retailMediaUseCase,
-            quantityUpdateUseCase = quantityUpdateUseCase
+            quantityUpdateUseCase = quantityUpdateUseCase,
+            abTest = abTest
         )
     }
 

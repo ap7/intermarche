@@ -1,11 +1,11 @@
 package com.intermarche.moninter.domain.cart
 
-import com.intermarche.moninter.domain.StartAppWorker
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 
-abstract class ShoppingCartSyncer : StartAppWorker() {
+@Suppress("UnnecessaryAbstractClass")
+abstract class ShoppingCartSyncer {
 
     abstract val valorizationNeeded: BehaviorSubject<Boolean>
     abstract val needReLoggingNeed: BehaviorSubject<Boolean>

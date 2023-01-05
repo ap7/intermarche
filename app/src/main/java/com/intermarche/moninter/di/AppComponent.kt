@@ -1,8 +1,14 @@
 package com.intermarche.moninter.di
 
-import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.di.marketplace.MkpSellerContactModule
-import com.intermarche.moninter.statup.UniqueIdGeneratorStartup
+import com.intermarche.moninter.statup.ABTestInitializer
+import com.intermarche.moninter.statup.DynatraceInitializer
+import com.intermarche.moninter.statup.PixieTagManagerInitializer
+import com.intermarche.moninter.statup.ProductCategoryRefreshStrategyInitializer
+import com.intermarche.moninter.statup.ShoppingCartSyncerStartUpWorkerInitializer
+import com.intermarche.moninter.statup.SmartConsoRefreshStrategyInitializer
+import com.intermarche.moninter.statup.TagManagerInitializer
+import com.intermarche.moninter.statup.UniqueIdGeneratorInitializer
 import com.intermarche.moninter.system.LinkDispatcherActivity
 import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
@@ -180,8 +186,12 @@ import javax.inject.Singleton
 @Singleton
 @Component(
     modules = [
-        AppModule::class, DataModule::class, NetworkModule::class, DomainModule::class,
-        MkpSellerContactModule::class, BarCodeScannerModule::class
+        AppModule::class,
+        DataModule::class,
+        NetworkModule::class,
+        DomainModule::class,
+        MkpSellerContactModule::class,
+        BarCodeScannerModule::class
     ]
 )
 @Suppress("TooManyFunctions")
@@ -280,7 +290,6 @@ interface AppComponent {
     fun inject(activity: EmailActivationActivity)
     fun inject(fragment: TimeSlotsFragment)
     fun inject(activity: SendMessageSavActivity)
-    fun inject(appInitializer: MonInterApplication.AppInitializer)
     fun inject(activity: OrdersListSavActivity)
     fun inject(activity: SearchBarCodeScannerActivity)
     fun inject(activity: SimpleBarCodeScannerActivity)
@@ -370,6 +379,16 @@ interface AppComponent {
     fun inject(activity: SellerRatingFormActivity)
 
     fun inject(fragment: ShopProductDefaultListFragment)
-    fun inject(uniqueIdGeneratorStartup: UniqueIdGeneratorStartup)
+    fun inject(uniqueIdGeneratorStartup: UniqueIdGeneratorInitializer)
+    fun inject(productCategoryRefreshStrategyStartUp: ProductCategoryRefreshStrategyInitializer)
+    fun inject(
+        shoppingCartSyncerStartUpWorkerInitializer: ShoppingCartSyncerStartUpWorkerInitializer
+    )
+
+    fun inject(smartConsoRefreshStrategyInitializer: SmartConsoRefreshStrategyInitializer)
     fun inject(fragment: MkpSellerListProductFragment)
+    fun inject(pixieTagManagerInitializer: PixieTagManagerInitializer)
+    fun inject(tagManagerInitializer: TagManagerInitializer)
+    fun inject(abTestInitializer: ABTestInitializer)
+    fun inject(dynatraceInitializer: DynatraceInitializer)
 }

@@ -13,7 +13,7 @@ class ShortcutInterceptorActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if ((application as MonInterApplication).isAppRunning(this)) {
+        if ((application as MonInterApplication).isAppRunning()) {
             ShortcutToIntentMapper(this, intent.action).redirectionIntent?.let {
                 goTo(it)
             }

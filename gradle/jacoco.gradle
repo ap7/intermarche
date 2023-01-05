@@ -26,8 +26,10 @@ project.afterEvaluate {
                 fileTree(dir: "${project.buildDir}/tmp/kotlin-classes/frDebug",
                         exclude: ['**/R.class',
                                   '**/R$*.class',
-                                   '**/*Compose*.*',
+                                  '**/*Compose*.*',
                                   '**/*Compose.*',
+                                  '**/*Initializer.*',
+                                  '**/*BaseContextWrappingDelegate.*',
                                   '**/*Composable*.*',
                                   '**/*Composable.*',
                                   '**/*$ViewInjector*.*',
@@ -144,6 +146,6 @@ project.afterEvaluate {
         doLast() {
             println("file://${project.buildDir}/coverage-report/index.html")
         }
-        
+
     }
 }

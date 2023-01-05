@@ -1,10 +1,10 @@
 package com.intermarche.moninter.app.data
 
-import com.intermarche.moninter.domain.StartAppWorker
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.statup.RxStartAppWorker
 import io.reactivex.Maybe
 import io.reactivex.schedulers.Schedulers
 import timber.log.Timber
@@ -13,9 +13,9 @@ class SmartConsoRefreshStrategy(
     private val scPreferencesRepository: SmartConsoPreferencesRepository,
     private val scPreferencesQuestionnaireRepository: SmartConsoPreferencesQuestionnaireRepository,
     val userProfile: UserProfile
-) : StartAppWorker() {
+) : RxStartAppWorker() {
 
-    override fun work() {
+    override fun startupWork() {
         if (FeatureFlippingConfig.isEntreeConsomieuxEnabled()) {
             compositeDisposable.add(
                 Maybe.fromCallable {

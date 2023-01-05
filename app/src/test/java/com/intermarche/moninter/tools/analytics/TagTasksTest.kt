@@ -1,6 +1,8 @@
 package com.intermarche.moninter.tools.analytics
 
+import android.os.Build
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.StoreStatusUnknown
@@ -19,9 +21,12 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.verify
-import org.mockito.junit.MockitoJUnitRunner
+import org.mockito.MockitoAnnotations
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
-@RunWith(MockitoJUnitRunner::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class TagTasksTest {
 
     @Mock
@@ -33,6 +38,7 @@ class TagTasksTest {
 
     @Before
     fun setUp() {
+        MockitoAnnotations.openMocks(this)
         ItmSchedulers.initForTests()
         tagTasks = TagTasks(storesManager = userStoresManager, tagManager = tagManager)
     }
@@ -45,7 +51,7 @@ class TagTasksTest {
         status.onNext(StorePresent(store))
 
         // When
-        tagTasks.work()
+        tagTasks.startupWork()
 
         // Then
         verify(tagManager).sendUserActiveStore()
@@ -58,7 +64,7 @@ class TagTasksTest {
         status.onNext(StorePresent(store))
 
         // When
-        tagTasks.work()
+        tagTasks.startupWork()
         status.onNext(StorePresent(store))
         status.onNext(StorePresent(store))
 
@@ -73,7 +79,7 @@ class TagTasksTest {
         status.onNext(StorePresent(store))
 
         // When
-        tagTasks.work()
+        tagTasks.startupWork()
         status.onNext(StoreStatusUnknown(RuntimeException("test")))
         status.onNext(StorePresent(store))
         status.onNext(UserShouldChoose)

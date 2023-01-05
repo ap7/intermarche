@@ -212,7 +212,8 @@ class HomeViewModelTest {
             tagManager = mock(),
             productSearchRepository = mock(),
             retailMediaUseCase = mock(),
-            quantityUpdateUseCase = quantityUpdateUseCase
+            quantityUpdateUseCase = quantityUpdateUseCase,
+            abTest = mock()
         )
     }
 

@@ -41,7 +41,7 @@ class LinkDispatcherActivity :
                     // batch push notification
                     !intent.hasExtra("batchPushPayload") &&
                     // Notice that is AppRunning is not reliable on every devices.
-                    (application as MonInterApplication).isAppRunning(this)
+                    (application as MonInterApplication).isAppRunning()
                 ) {
                     // If here, we shouldn't display Splashscreen but a simple loading view
                     // while redirecting to the proper deeplink screen

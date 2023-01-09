@@ -7,6 +7,9 @@ import android.view.Menu
 import android.view.MenuItem
 import androidx.activity.result.contract.ActivityResultContracts
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_COMMUNITIES_BABY_UNSUB
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_COMMUNITIES_BUDGET_UNSUB
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_COMMUNITIES_FAM_UNSUB
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase.Companion.COMMUNITY_TYPE_BABY
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase.Companion.COMMUNITY_TYPE_BUDGET
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase.Companion.COMMUNITY_TYPE_FAMILY
@@ -78,7 +81,8 @@ abstract class CommunityBaseActivity :
     private fun showCancelationDialog() {
         dialog?.dismiss()
         dialog = showAlertDialog {
-            val wording = when (getCancelCommunityType()) {
+            val communityType = getCancelCommunityType()
+            val wording = when (communityType) {
                 COMMUNITY_TYPE_BABY -> R.string.community_status_unsubscribe_title_baby
                 COMMUNITY_TYPE_BUDGET -> R.string.community_status_unsubscribe_title_budget
                 else -> R.string.community_status_unsubscribe_title_family
@@ -87,6 +91,12 @@ abstract class CommunityBaseActivity :
             setMessage(R.string.community_status_unsubscribe_message)
             setPositiveButton(R.string.community_status_unsubscribe_text) { dialog, _ ->
                 getBaseCommunityViewModel().cancelCommunity(getCancelCommunityType())
+                val trackingView = when (communityType) {
+                    COMMUNITY_TYPE_BABY -> SCREEN_COMMUNITIES_BABY_UNSUB
+                    COMMUNITY_TYPE_BUDGET -> SCREEN_COMMUNITIES_BUDGET_UNSUB
+                    else -> SCREEN_COMMUNITIES_FAM_UNSUB
+                }
+                tagManager.tagScreenView(trackingView)
                 dialog.dismiss()
             }
             setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }

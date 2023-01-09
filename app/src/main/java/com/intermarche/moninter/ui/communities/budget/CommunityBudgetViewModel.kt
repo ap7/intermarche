@@ -5,6 +5,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_COMMUNITIES_BUDGET_CHECK
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_COMMUNITIES_BUDGET_FILES
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase
 import com.intermarche.moninter.domain.community.CommunityStatus
@@ -53,7 +55,7 @@ class CommunityBudgetViewModel(
     )
     val communityStatus: StateFlow<CommunitiesUIState> = _communityStatus
 
-    val activityNameId = MutableLiveData(R.string.communities_budget_title)
+    val pageChanged = MutableLiveData(CommunityBudgetScreenState.CONDITIONS)
 
     fun updateConditions() {
         _budgetForm.update {
@@ -70,7 +72,7 @@ class CommunityBudgetViewModel(
             if (!checkErrors()) {
                 when (_budgetForm.value.screenState) {
                     CommunityBudgetScreenState.CONDITIONS -> {
-                        activityNameId.postValue(R.string.communities_budget_attachment_title)
+                        pageChanged.postValue(CommunityBudgetScreenState.ATTACHMENT)
                         _budgetForm.update {
                             it.copy(screenState = CommunityBudgetScreenState.ATTACHMENT)
                         }
@@ -125,6 +127,7 @@ class CommunityBudgetViewModel(
             }
             CommunityBudgetScreenState.ATTACHMENT -> {
                 _budgetForm.update {
+                    pageChanged.postValue(CommunityBudgetScreenState.CONDITIONS)
                     it.copy(screenState = CommunityBudgetScreenState.CONDITIONS)
                 }
                 false
@@ -151,7 +154,7 @@ data class CommunityBudgetDetailsUiState(
     val editMode: Boolean = false
 )
 
-enum class CommunityBudgetScreenState {
-    CONDITIONS,
-    ATTACHMENT
+enum class CommunityBudgetScreenState(val trackingValue: String, val pageName: Int) {
+    CONDITIONS(SCREEN_COMMUNITIES_BUDGET_CHECK, R.string.communities_budget_title),
+    ATTACHMENT(SCREEN_COMMUNITIES_BUDGET_FILES, R.string.communities_budget_title)
 }

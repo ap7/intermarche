@@ -8,6 +8,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_COMMUNITIES_CGU
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase.Companion.COMMUNITY_TYPE_BABY
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase.Companion.COMMUNITY_TYPE_BUDGET
@@ -100,6 +101,7 @@ class CommunitiesActivity :
     private val listenerCommunitiesAction: (action: CommunitiesAction) -> Unit = {
         when (it) {
             CommunitiesAction.SeeConditions -> {
+                tagManager.tagScreenView(SCREEN_COMMUNITIES_CGU)
                 goTo(LoyaltyTosActivity.createIntent(this, true))
             }
             is CommunitiesAction.Update,

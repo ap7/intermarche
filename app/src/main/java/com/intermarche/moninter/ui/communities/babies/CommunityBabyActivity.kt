@@ -10,6 +10,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.community.CommunityFamilyChild
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase
 import com.intermarche.moninter.domain.community.CommunityStatus
@@ -63,6 +64,7 @@ class CommunityBabyActivity : CommunityBaseActivity() {
                         displaySnackbar(it.errorMessage)
                     } else {
                         setResult(COMMUNITIES_SUBSCRIPTION_SUCCESS_CODE)
+                        tagManager.tagScreenView(TagManager.SCREEN_COMMUNITIES_BABY_SUCCESS)
                         finish()
                     }
                 }

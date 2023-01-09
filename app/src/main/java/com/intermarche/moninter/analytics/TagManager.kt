@@ -2134,6 +2134,17 @@ class TagManager(
         private const val INTERACTION_RELAUNCH_ORDER = "interaction_relaunch_order"
         private const val SCREEN_RELAUNCH_ORDER = "screen_relaunch_order"
 
+        // Communities
+        const val SCREEN_COMMUNITIES_CGU = "screen_community_cgu"
+        const val SCREEN_COMMUNITIES_BUDGET_CHECK = "screen_community_budget_check"
+        const val SCREEN_COMMUNITIES_BUDGET_FILES = "screen_community_budget_files"
+        const val SCREEN_COMMUNITIES_FAM_SUCCESS = "screen_community_family_success"
+        const val SCREEN_COMMUNITIES_BABY_SUCCESS = "screen_community_baby_success"
+        const val SCREEN_COMMUNITIES_BUDGET_SUCCESS = "screen_community_budget_success"
+        const val SCREEN_COMMUNITIES_FAM_UNSUB = "screen_community_family_unsubscribe"
+        const val SCREEN_COMMUNITIES_BUDGET_UNSUB = "screen_community_budget_unsubscribe"
+        const val SCREEN_COMMUNITIES_BABY_UNSUB = "screen_community_baby_unsubscribe"
+
         // Slider Promotion
         private const val INTERACTION_HOME_SLIDER_PRODUCT = "interaction_home_slider_product"
         private const val INTERACTION_HOME_SLIDER_SHOP = "interaction_home_slider_shop"

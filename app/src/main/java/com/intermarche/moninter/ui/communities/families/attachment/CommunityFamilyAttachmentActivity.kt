@@ -6,6 +6,7 @@ import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_COMMUNITIES_FAM_SUCCESS
 import com.intermarche.moninter.domain.community.CommunityFamilyChild
 import com.intermarche.moninter.domain.community.CommunityStatusType
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
@@ -57,6 +58,7 @@ class CommunityFamilyAttachmentActivity : CommunityBaseActivity() {
                     displaySnackbar(it.errorMessage)
                 } else {
                     setResult(COMMUNITIES_SUBSCRIPTION_SUCCESS_CODE)
+                    tagManager.tagScreenView(SCREEN_COMMUNITIES_FAM_SUCCESS)
                     finish()
                 }
             }

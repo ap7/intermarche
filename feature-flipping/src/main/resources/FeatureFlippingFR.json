@@ -172,7 +172,7 @@
       "id": "luckycart_carts",
       "name": "luckycart tension panier",
       "description": "",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
       "id": "mkp_cancel",

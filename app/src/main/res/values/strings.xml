@@ -579,10 +579,10 @@
     <string name="loyalty_validate_error_already_linked_title">Informations</string>
     <string name="loyalty_form_error_dialog_unkown_title">@string/error_ws</string>
     <string name="loyalty_form_title">Nouvelle carte</string>
-    <string name="loyalty_validate_error_already_associated_title">La carte est déjà rattachée à un autre compte, veuillez contacter le service client.</string>
+    <string name="loyalty_validate_error_already_associated_title">La carte est déjà associée à un autre compte, veuillez contacter le service client.</string>
     <string name="loyalty_linking_button">@string/validate</string>
     <string name="loyalty_linking_card_number">Numéro de carte de fidélité</string>
-    <string name="loyalty_linking_content_msg">Votre carte de fidélité est rattachée à vos nom, prénom et date de naissance. Si vous les modifiez, elle ne sera plus associée à votre compte et vous ne pourrez plus profiter de ses avantages en ligne.</string>
+    <string name="loyalty_linking_content_msg">Votre carte de fidélité est associée à vos nom, prénom et date de naissance. Si vous les modifiez, elle ne sera plus associée à votre compte et vous ne pourrez plus profiter de ses avantages en ligne.</string>
     <string name="loyalty_linking_content_title">Saisissez les informations telles qu’elles apparaissent sur votre carte.</string>
     <string name="loyalty_linking_title">Associer ma carte</string>
     <string name="loyalty_pending_msg">Vous recevrez un email de confirmation à l’adresse %s dès qu’elle sera créée. Il contient votre numéro de carte. Conservez-le précieusement\u00a0!</string>
@@ -1687,7 +1687,7 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="account_profile_error_field_phones">"L'un des deux numéros de téléphone est obligatoire"</string>
     <string name="account_profile_cta">Enregistrer les modifications</string>
     <string name="account_profile_loyalty_warning_dialog_title">Association de carte</string>
-    <string name="account_profile_loyalty_warning_dialog_msg">Votre carte de fidélité est rattachée à vos nom, prénom et date de naissance.
+    <string name="account_profile_loyalty_warning_dialog_msg">Votre carte de fidélité est associée à vos nom, prénom et date de naissance.
         Si vous les modifiez, elle ne sera plus associée à votre compte et vous ne pourrez plus profiter de ses avantages en ligne.</string>
     <string name="account_profile_loyalty_warning_dialog_confirm">@string/confirm</string>
     <string name="account_profile_loyalty_warning_dialog_cancel">@string/cancel</string>
@@ -2461,8 +2461,8 @@ en cours</string>
     <string name="card_loyalty_canceled_button_positive_dialog">Créer ou associer une carte</string>
     <string name="card_loyalty_canceled_button_cancel">Plus tard</string>
     <string name="card_conflit_title_alert">Une carte est déjà associée</string>
-    <string name="card_conflit_msg_opreational_alert">Vous avez déjà une carte de fidélité associée à votre compte.\nSouhaitez-vous la conserver ou rattacher votre nouvelle carte ?\nSi vous souhaitez changer la carte associée à votre compte, votre ancienne carte reste active et vos euros cumulés restent utilisables en magasin.</string>
-    <string name="card_conflit_msg_ls_alert"> Vous avez déjà une carte de fidélité associée à votre compte.\nSouhaitez-vous la conserver ou rattacher votre nouvelle carte ?\nSi vous ne souhaitez pas changer la carte associée à votre compte, votre nouvelle carte sera associée et utilisable en magasin.\nSi vous souhaitez changer la carte associée à votre compte, votre ancienne carte reste active et vos euros cumulés restent utilisables en magasin.</string>
+    <string name="card_conflit_msg_opreational_alert">Vous avez déjà une carte de fidélité associée à votre compte.\nSouhaitez-vous la conserver ou associer votre nouvelle carte ?\nSi vous souhaitez changer la carte associée à votre compte, votre ancienne carte reste active et vos euros cumulés restent utilisables en magasin.</string>
+    <string name="card_conflit_msg_ls_alert"> Vous avez déjà une carte de fidélité associée à votre compte.\nSouhaitez-vous la conserver ou associer votre nouvelle carte ?\nSi vous ne souhaitez pas changer la carte associée à votre compte, votre nouvelle carte sera associée et utilisable en magasin.\nSi vous souhaitez changer la carte associée à votre compte, votre ancienne carte reste active et vos euros cumulés restent utilisables en magasin.</string>
     <string name="card_conflit_attach_card">Associer la nouvelle carte</string>
     <string name="card_conflit_keep_card">Conserver mon ancienne carte</string>
     <string name="add_new_card">Associer une nouvelle carte</string>

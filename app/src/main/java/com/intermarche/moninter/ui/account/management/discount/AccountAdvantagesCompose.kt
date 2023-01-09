@@ -30,7 +30,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -316,14 +315,6 @@ fun AccountAdvantagesCompose(
                         Spacer(
                             modifier = Modifier
                                 .height(24.dp)
-                                .fillMaxWidth()
-                                .background(blueGrey)
-                        )
-                        Image(
-                            painter = painterResource(id = R.drawable.fruits),
-                            contentDescription = null,
-                            contentScale = ContentScale.FillWidth,
-                            modifier = Modifier
                                 .fillMaxWidth()
                                 .background(blueGrey)
                         )

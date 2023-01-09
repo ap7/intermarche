@@ -20,7 +20,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -54,15 +53,6 @@ fun AccountConsoMieuxCompose(
             .fillMaxSize()
             .background(ItmColors.blueGrey)
     ) {
-        Image(
-            painter = painterResource(id = R.drawable.fruits),
-            contentDescription = null,
-            contentScale = ContentScale.FillWidth,
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(ItmColors.blueGrey)
-                .align(Alignment.BottomCenter)
-        )
         Column(
             verticalArrangement = Arrangement.spacedBy(24.dp),
             modifier = Modifier.verticalScroll(rememberScrollState())

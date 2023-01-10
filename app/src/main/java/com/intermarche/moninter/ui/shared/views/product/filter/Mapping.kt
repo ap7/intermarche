@@ -5,25 +5,36 @@ import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.product.search.FilterType
 import proguard.annotation.Keep
 
+enum class SortCriteria { NONE, PRICE, ALL }
+
 @Keep
 sealed class Mode(
-    open val showSortSection: Boolean,
-    open val showItmOnlyProductFilter: Boolean
+    open val showItmOnlyProductFilter: Boolean,
+    open val sortCriteria: SortCriteria
 ) {
     @Keep
-    object Search : Mode(showSortSection = true, showItmOnlyProductFilter = true)
+    object Search : Mode(
+        showItmOnlyProductFilter = true,
+        sortCriteria = SortCriteria.ALL
+    )
 
     @Keep
     data class Category(
-        override val showSortSection: Boolean = true,
-        override val showItmOnlyProductFilter: Boolean = true
-    ) : Mode(showSortSection, showItmOnlyProductFilter)
+        override val showItmOnlyProductFilter: Boolean = true,
+        override val sortCriteria: SortCriteria = SortCriteria.ALL
+    ) : Mode(showItmOnlyProductFilter, SortCriteria.ALL)
 
     @Keep
-    object Prospectus : Mode(showSortSection = false, showItmOnlyProductFilter = false)
+    object Prospectus : Mode(
+        showItmOnlyProductFilter = false,
+        sortCriteria = SortCriteria.NONE
+    )
 
     @Keep
-    object SearchMkp : Mode(showSortSection = false, showItmOnlyProductFilter = false)
+    object SearchMkp : Mode(
+        showItmOnlyProductFilter = false,
+        sortCriteria = SortCriteria.PRICE
+    )
 }
 
 fun FilterType.toName(mode: Mode): String = when (this) {

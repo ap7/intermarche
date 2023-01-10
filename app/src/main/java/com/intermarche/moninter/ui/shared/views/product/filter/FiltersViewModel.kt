@@ -231,10 +231,7 @@ class FiltersViewModel(
     @Suppress("LongMethod")
     private fun buildFilters(filters: List<Query.Filter>): List<BaseFilterSortListItem> {
         val mutableListFilterGroupViewModel = mutableListOf<BaseFilterSortListItem>()
-        if (modeFilter.showSortSection) {
-            val sortGroup = generateSortSection()
-            mutableListFilterGroupViewModel.add(sortGroup)
-        }
+        generateSortSection()?.let { mutableListFilterGroupViewModel.add(it) }
         val originFranceFilter = buildOriginFranceFilter(filters)
         val filtersWithoutOriginFrance = if (FeatureFlippingConfig.isOriginFranceEnabled()) {
             filters.filterNot {
@@ -297,31 +294,55 @@ class FiltersViewModel(
         return mutableListFilterGroupViewModel.toList()
     }
 
-    private fun generateSortSection(): ChipsGroupModel {
-        val sortGroup = ChipsGroupModel(
-            getStringI18N(string.productsfilters_sort_title),
-            null,
-            expanded = expandedGroups[null] ?: false,
-            filters = listOf(
-                DEFAULT,
-                PRICE_ASCENDING,
-                PRICE_DESCENDING,
-                PRICE_PER_KILO_ASCENDING,
-                PRICE_PER_KILO_DESCENDING
-            ).map {
-                SortChipsModel(
-                    it,
-                    it.toLabel(),
-                    if (it == parentViewModel.currentSort) {
-                        SELECTED
-                    } else {
-                        ENABLED
-                    }
+    /**
+     * Select the appropriate sort criteria based on
+     * the value of modeFilter.sortCriteria
+     */
+    private fun selectSortCriteria(): List<Sort> {
+        return when (modeFilter.sortCriteria) {
+            SortCriteria.ALL -> {
+                listOf(
+                    DEFAULT,
+                    PRICE_ASCENDING,
+                    PRICE_DESCENDING,
+                    PRICE_PER_KILO_ASCENDING,
+                    PRICE_PER_KILO_DESCENDING
                 )
-            }.sortedBy { filterViewModel -> filterViewModel.state.order }
-        )
-        return sortGroup
+            }
+            SortCriteria.PRICE -> {
+                listOf(
+                    DEFAULT,
+                    PRICE_ASCENDING,
+                    PRICE_DESCENDING
+                )
+            }
+            SortCriteria.NONE -> {
+                emptyList()
+            }
+        }
     }
+
+    private fun generateSortSection(): ChipsGroupModel? =
+        selectSortCriteria().takeIf {
+            it.isNotEmpty()
+        }?.let {
+            ChipsGroupModel(
+                getStringI18N(string.productsfilters_sort_title),
+                type = null,
+                expanded = expandedGroups[null] ?: false,
+                filters = it.map {
+                    SortChipsModel(
+                        it,
+                        it.toLabel(),
+                        if (it == parentViewModel.currentSort) {
+                            SELECTED
+                        } else {
+                            ENABLED
+                        }
+                    )
+                }.sortedBy { filterViewModel -> filterViewModel.state.order }
+            )
+        }
 
     private fun toggleFilter(item: FilterTypeDisplay) {
         compositeDisposable += parentViewModel.toggleFilter(item.filter)

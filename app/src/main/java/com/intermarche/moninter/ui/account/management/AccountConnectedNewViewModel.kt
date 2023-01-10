@@ -66,6 +66,8 @@ class AccountConnectedNewViewModel(
     val consoMieuxState = _consoMieuxState
     private val disposable = CompositeDisposable()
 
+    val hasLoyaltyCard = MutableLiveData(false)
+
     init {
         observerLastOrders()
         if (shouldShowConsoMieux) observeSavedAmount()
@@ -119,9 +121,11 @@ class AccountConnectedNewViewModel(
                 ).toState()
                 when (card) {
                     is LoyaltyStatus.Card -> {
+                        hasLoyaltyCard.postValue(true)
                         observeLoyaltyAmount(card.account)
                     }
                     LoyaltyStatus.Pro -> {
+                        hasLoyaltyCard.postValue(false)
                         _loyaltyState.postValue(
                             DashBoardEntryState.INIT(
                                 accountDashboardEntry = AccountDashboardEntry.LOYALTY_PRO
@@ -129,6 +133,7 @@ class AccountConnectedNewViewModel(
                         )
                     }
                     else -> {
+                        hasLoyaltyCard.postValue(false)
                         _loyaltyState.postValue(
                             DashBoardEntryState.INIT(
                                 accountDashboardEntry = AccountDashboardEntry.LOYALTY

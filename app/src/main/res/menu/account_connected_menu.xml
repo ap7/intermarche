@@ -14,4 +14,10 @@
         android:title="@string/account_menu_signout"
         app:showAsAction="never" />
 
+    <item
+        android:id="@+id/account_menu_dissociate"
+        android:orderInCategory="70"
+        android:title="@string/loyalty_delete_title"
+        app:showAsAction="never" />
+
 </menu>

@@ -213,6 +213,7 @@ class AccountActivity :
         CGV_ITM(R.id.account_menu_cgv_itm, "cgv_itm"),
         CGV_MKP(R.id.account_menu_cgv_mkp, "cgv_mkp"),
         USER_CONSENT(R.id.account_menu_user_consent_data, "mes_consentements"),
+        DISSOCIATE_CARD(R.id.account_menu_dissociate, "supprimer_carte"),
         DELETE_ACCOUNT(R.id.account_menu_delete, "supprimer_mon_compte"),
         LOGOUT(R.id.account_menu_signout, "déconnexion")
     }

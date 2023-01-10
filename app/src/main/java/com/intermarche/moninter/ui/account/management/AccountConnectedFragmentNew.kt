@@ -32,6 +32,7 @@ import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxActivity
 import com.intermarche.moninter.ui.account.legal.notice.AccountLegalNoticeActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.AccountDashboardActions
@@ -188,6 +189,9 @@ class AccountConnectedFragmentNew : BaseFragment() {
         activityViewModel.actionShowLogoutTab.observe(viewLifecycleOwner) {
             context?.let { customTabsLogoutHelper.startCustomTabsForLogout(it) }
         }
+        viewModel.hasLoyaltyCard.observe(viewLifecycleOwner) {
+            activity?.invalidateOptionsMenu()
+        }
         bindUsabillaFabCta()
     }
 
@@ -224,6 +228,8 @@ class AccountConnectedFragmentNew : BaseFragment() {
 
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
         inflater.inflate(R.menu.account_connected_menu, menu)
+        menu.findItem(R.id.account_menu_dissociate)?.isVisible = viewModel.hasLoyaltyCard.value
+            ?: false
         return super.onCreateOptionsMenu(menu, inflater)
     }
 
@@ -240,6 +246,11 @@ class AccountConnectedFragmentNew : BaseFragment() {
                     AccountActivity.MoreMenuItems.DELETE_ACCOUNT
                 )
                 goTo(AccountDeletionActivity.createIntent(it))
+            }
+            AccountActivity.MoreMenuItems.DISSOCIATE_CARD.itemId -> {
+                activity?.let {
+                    startActivity(LoyaltyDeleteActivity.createIntent(it))
+                }
             }
         }
         return super.onOptionsItemSelected(item)

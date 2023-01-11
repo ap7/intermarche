@@ -18,18 +18,22 @@ data class DeliveryModeUiState(
     val infos: DeliveryModeInfosUiState
 )
 
-sealed class DeliveryModeInfosUiState(
-    open val minAmount: LabelHolder
-)
-
-data class DriveCardInfosUiState(
-    override val minAmount: LabelHolder,
+data class DeliveryModeInfosUiState(
+    @StringRes val timetableLabelRes: Int?,
+    val storeTimetable: List<Pair<String, String>>?,
+    val conditions: List<LabelHolder>,
     val paymentModes: List<LabelHolder>,
-    val deliveryAmount: PricingDetailRowUiState
-) : DeliveryModeInfosUiState(minAmount = minAmount)
-
-data class ShippingCardInfosUiState(
-    override val minAmount: LabelHolder,
-    val maxVolume: String?,
-    val shippingAmounts: List<PricingDetailRowUiState>
-) : DeliveryModeInfosUiState(minAmount = minAmount)
+    @StringRes val deliveryCostSubtitle: Int?,
+    val deliveryCost: List<PricingDetailRowUiState>
+) {
+    companion object {
+        val empty = DeliveryModeInfosUiState(
+            timetableLabelRes = null,
+            storeTimetable = null,
+            conditions = emptyList(),
+            paymentModes = emptyList(),
+            deliveryCostSubtitle = null,
+            deliveryCost = emptyList()
+        )
+    }
+}

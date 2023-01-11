@@ -35,7 +35,7 @@ class ChooseDeliveryModeViewModel(
                     freeShippingConditionUseCase = freeShippingConditionUseCase,
                     viewModelScope = viewModelScope
                 )
-            else -> DeliveryModeViewModel(it, chooseDeliveryUseCase)
+            else -> DeliveryModeViewModel(it, chooseDeliveryUseCase, viewModelScope)
         }
     }
 

@@ -41,7 +41,6 @@ import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.design_system.R as DSR
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.ui.designsystem.PricingDetailRowUiState
 import com.intermarche.moninter.ui.designsystem.TextButtonS
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.atoms.ItmTextButtonBlack
@@ -170,7 +169,7 @@ private fun DeliveryModeCard(
 
             if (expanded) {
                 Spacer(modifier = Modifier.height(16.dp))
-                CardInfos(state = state)
+                CardInfos(state = state.infos)
             }
         }
     }
@@ -275,15 +274,7 @@ val driveDeliveryModeFixture = DeliveryModeUiState(
     timeslotsStartLabel = stringRes(R.string.delivery_card_timeslots_start, "aujourd'hui", "12h00"),
     timeslotsEndLabel = stringRes(R.string.delivery_card_timeslots_end, "vendredi 28 décembre", "20h00"),
     freeLabel = LabelHolder.StringData("Offerte dès 150 € d'achats"),
-    infos = DriveCardInfosUiState(
-        minAmount = stringRes(R.string.delivery_card_infos_conditions_no_min_amount),
-        paymentModes = emptyList(),
-        deliveryAmount = PricingDetailRowUiState(
-            label = stringRes(R.string.delivery_card_drives_pricing),
-            amount = stringRes(R.string.given_fee),
-            amountColor = ItmColors.positiveColor
-        )
-    )
+    infos = mockDeliveryInfoShipping
 )
 
 @Composable

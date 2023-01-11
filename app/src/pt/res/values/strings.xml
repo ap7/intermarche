@@ -349,6 +349,38 @@
     <string name="delivery_card_timeslots_date_formatter">T_EEEE d MMMM</string>
     <string name="delivery_card_timeslots_time_formatter">T_HH\'h\'mm</string>
 
+  <string name="delivery_card_infos_conditions_title">T_Conditions</string>
+  <string name="delivery_card_infos_conditions_no_min_amount">T_• Pas de minimum de commande</string>
+  <string name="delivery_card_infos_conditions_min_amount">T_• Minimum de commande : %s</string>
+  <string name="delivery_card_infos_payment_modes_title">T_Modes de paiement</string>
+  <string name="delivery_card_infos_payment_modes_online">T_Paiement en ligne : carte bancaire uniquement</string>
+
+  <string name="delivery_card_infos_payment_modes_pickup">T_Paiement à la réception : %s</string>
+  <string name="delivery_card_infos_payment_modes_terminal">T_Paiement à la borne : %s</string>
+  <string name="delivery_card_infos_payment_modes_delivery">T_Paiement à la livraison : %s</string>
+
+  <string name="delivery_card_infos_pricing_title">T_Tarifs</string>
+
+  <string name="delivery_card_drives_timetable_title">T_Horaires magasin</string>
+
+  <string name="delivery_card_drives_pricing">T_Frais de préparation</string>
+
+
+  <string name="delivery_card_shipping_conditions_max_volume">T_• Limitée à %s L de liquides lourds (lait, eau, lessive...) maximum par commande</string>
+
+  <string name="delivery_card_shipping_pricing_subtitle">T_Frais de livraison :</string>
+  <string name="delivery_card_shipping_pricing">T_Frais de livraison</string>
+
+  <string name="delivery_card_shipping_pricing_threshold_segment">T_de %1$s à %2$s</string>
+  <string name="delivery_card_shipping_pricing_threshold_above">T_dès %s</string>
+
+  <string name="delivery_card_drive24_schedule_title">T_Horaires</string>
+  <string name="delivery_card_drive24_schedule">T_Accessible 24H/24 7J/7</string>
+
+  <string name="delivery_card_drive24_pricing_subtitle">T_Frais de Drive 24</string>
+  <string name="delivery_card_drive24_pricing">T_Frais de Drive 24</string>
+
+
     <string name="error_service_unavailable">@string/error_ws</string>
     <string name="error_unexpected">Lamentamos, mas não nos foi possível apresentar a informação.</string>
     <string name="error_operation_failed">Lamentamos, mas não nos foi possível efetuar a operação</string>

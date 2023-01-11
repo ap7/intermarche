@@ -155,4 +155,8 @@ class ChooseDeliveryUseCase(
     fun getStoreAddress(): String {
         return localStoreRepository.getLocalStore()?.let { (it.address.toString()) } ?: ""
     }
+
+    fun getStoreOpeningDays(): List<Store.OpeningDay>? {
+        return localStoreRepository.getLocalStore()?.openingDays
+    }
 }

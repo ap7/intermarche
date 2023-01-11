@@ -332,7 +332,7 @@
     <string name="delivery_bag_choice_dialog_remember_choice">Se souvenir de mon choix pour cet appareil</string>
 
     <!-- New delivery -->
-    <string name="delivery_mode_screen_title">Retrait &amp; créneaux</string>
+    <string name="delivery_mode_screen_title">Retrait et créneaux</string>
     <string name="delivery_mode_title">Choisissez un mode de retrait\npour vos courses</string>
     <string name="delivery_card_title_drive">Retrait Drive</string>
     <string name="delivery_card_title_pickup">Drive piéton</string>
@@ -356,22 +356,25 @@
 
     <string name="delivery_card_infos_conditions_title">Conditions</string>
     <string name="delivery_card_infos_conditions_no_min_amount">• Pas de minimum de commande</string>
-    <string name="delivery_card_infos_conditions_min_amount">• Minimm de commande : %s</string>
-    <string name="delivery_card_infos_payment_modes_title">Modes de paiements</string>
+    <string name="delivery_card_infos_conditions_min_amount">• Minimum de commande : %s</string>
+    <string name="delivery_card_infos_payment_modes_title">Modes de paiement</string>
     <string name="delivery_card_infos_payment_modes_online">Paiement en ligne : carte bancaire uniquement</string>
 
+    <string name="delivery_card_infos_payment_modes_pickup">Paiement à la réception : %s</string>
+    <string name="delivery_card_infos_payment_modes_terminal">Paiement à la borne : %s</string>
+    <string name="delivery_card_infos_payment_modes_delivery">Paiement à la livraison : %s</string>
 
     <string name="delivery_card_infos_pricing_title">Tarifs</string>
 
-    <string name="delivery_card_drives_schedule_title">Horaires magasin</string>
+    <string name="delivery_card_drives_timetable_title">Horaires magasin</string>
 
-    <string name="delivery_card_drives_payment_modes_reception">Paiement à la réception : %s</string>
     <string name="delivery_card_drives_pricing">Frais de préparation</string>
 
 
     <string name="delivery_card_shipping_conditions_max_volume">• Limitée à %s L de liquides lourds (lait, eau, lessive...) maximum par commande</string>
 
     <string name="delivery_card_shipping_pricing_subtitle">Frais de livraison :</string>
+    <string name="delivery_card_shipping_pricing">Frais de livraison</string>
 
     <string name="delivery_card_shipping_pricing_threshold_segment">de %1$s à %2$s</string>
     <string name="delivery_card_shipping_pricing_threshold_above">dès %s</string>
@@ -379,6 +382,7 @@
     <string name="delivery_card_drive24_schedule_title">Horaires</string>
     <string name="delivery_card_drive24_schedule">Accessible 24H/24 7J/7</string>
 
+    <string name="delivery_card_drive24_pricing_subtitle">Frais de Drive 24</string>
     <string name="delivery_card_drive24_pricing">Frais de Drive 24</string>
 
 
@@ -1146,7 +1150,7 @@
     <string name="payment_online_error_fallback_warning">En raison d’un problème sur le paiement en ligne, nous vous recommandons le paiement à la réception.</string>
     <string name="payment_online_error_fallback_store_msg"><![CDATA[Si vous le souhaitez, vous pouvez choisir de régler exceptionnellement en magasin (<b>%s</b>) lorsque vous viendrez récupérer votre commande.\nSinon, réessayez]]>.</string>
     <string name="payment_method_check">chèque</string>
-    <string name="payment_method_card">CB</string>
+    <string name="payment_method_card">carte bancaire</string>
     <string name="payment_online_error_fallback_store_cta">Payer directement en magasin</string>
 
     <plurals name="product_list_header_results_nbr">

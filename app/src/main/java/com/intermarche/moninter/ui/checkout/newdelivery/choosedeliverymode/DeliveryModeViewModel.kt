@@ -5,23 +5,26 @@ import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
-import com.intermarche.moninter.ui.checkout.payment.toLabel
-import com.intermarche.moninter.ui.designsystem.PricingDetailRowUiState
-import com.intermarche.moninter.ui.designsystem.PricingDetailRowUiState.Companion.buildOfferableAmount
-import com.intermarche.moninter.ui.designsystem.PricingDetailRowUiState.Companion.computeOfferableAmountColor
+import com.intermarche.moninter.ui.checkout.newdelivery.choosedeliverymode.infoscard.DeliveryModeInfosCardBuilder
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringRes
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
-import com.intermarche.moninter.utils.PriceFormatter
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
 open class DeliveryModeViewModel(
     protected val deliveryMethod: DeliveryMethod,
-    chooseDeliveryUseCase: ChooseDeliveryUseCase,
+    private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
+    viewModelScope: CoroutineScope,
+    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) {
     protected val stateMutable = MutableStateFlow(
         DeliveryModeUiState(
@@ -52,39 +55,25 @@ open class DeliveryModeViewModel(
                 deliveryMethod.availableTimeslots().lastOrNull()?.start,
                 R.string.delivery_card_timeslots_end
             ),
-            infos = buildInfos()
+            infos = DeliveryModeInfosUiState.empty
         )
     )
     val state = stateMutable.asStateFlow()
 
+    init {
+        viewModelScope.launch(backgroundDispatcher) {
+            stateMutable.update {
+                it.copy(
+                    infos = DeliveryModeInfosCardBuilder(
+                        deliveryMethod, chooseDeliveryUseCase
+                    ).buildInfos()
+                )
+            }
+        }
+    }
+
     fun onClickSelect() {
         // TODO
-    }
-
-    protected open fun buildInfos(): DeliveryModeInfosUiState {
-        return DriveCardInfosUiState(
-            minAmount = buildMinAmountLabel(),
-            deliveryAmount = PricingDetailRowUiState(
-                label = stringRes(
-                    if (deliveryMethod.accessMode == Store.AccessMode.DRIVE24)
-                        R.string.delivery_card_drive24_pricing
-                    else R.string.delivery_card_drives_pricing
-                ),
-                amount = buildOfferableAmount(deliveryMethod.normalCartNormalPricing),
-                amountColor = computeOfferableAmountColor(deliveryMethod.normalCartNormalPricing)
-            ),
-            paymentModes = buildPaymentModes()
-        )
-    }
-
-    protected fun buildMinAmountLabel(): LabelHolder {
-        return if (deliveryMethod.minAmount == 0.0)
-            stringRes(R.string.delivery_card_infos_conditions_no_min_amount)
-        else
-            stringRes(
-                R.string.delivery_card_infos_conditions_min_amount,
-                PriceFormatter.format(price = deliveryMethod.minAmount, round = true)
-            )
     }
 
     private fun buildTimeslotsDateTimeLabel(
@@ -106,32 +95,15 @@ open class DeliveryModeViewModel(
         return when (toEpochDay()) {
             today -> getStringI18N(R.string.delivery_card_timeslots_date_today)
             today + 1 -> getStringI18N(R.string.delivery_card_timeslots_date_tomorrow)
-            else -> format(DateTimeFormatter.ofPattern(getStringI18N(R.string.delivery_card_timeslots_date_formatter)))
+            else -> format(
+                DateTimeFormatter.ofPattern(
+                    getStringI18N(R.string.delivery_card_timeslots_date_formatter)
+                )
+            )
         }
     }
 
     private fun ZonedDateTime.formatTimeForTimeSlotCard(): String {
         return format(DateTimeFormatter.ofPattern(getStringI18N(R.string.delivery_card_timeslots_time_formatter)))
-    }
-
-    private fun buildPaymentModes(): List<LabelHolder> {
-        val paymentModes = mutableListOf<LabelHolder>()
-
-        deliveryMethod.paymentsList.find { it.type == DeliveryMethod.PaymentOption.Type.ONLINE }?.let {
-            paymentModes.add(
-                stringRes(R.string.delivery_card_infos_payment_modes_online)
-            )
-        }
-
-        deliveryMethod.paymentsList.find { it.type != DeliveryMethod.PaymentOption.Type.ONLINE }?.let {
-            paymentModes.add(
-                stringRes(
-                    R.string.delivery_card_drives_payment_modes_reception,
-                    it.methods.joinToString(", ") { it.toLabel() }
-                )
-            )
-        }
-
-        return paymentModes
     }
 }

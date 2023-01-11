@@ -48,7 +48,7 @@ import com.intermarche.moninter.ui.checkout.orderrecap.CartOrdersStatus.FAIL
 import com.intermarche.moninter.ui.checkout.orderrecap.CartOrdersStatus.PARTIAL
 import com.intermarche.moninter.ui.checkout.orderrecap.CartOrdersStatus.SUCCESS
 import com.intermarche.moninter.ui.checkout.orderrecap.CartOrdersStatus.TIMEOUT
-import com.intermarche.moninter.ui.checkout.payment.toLabel
+import com.intermarche.moninter.ui.checkout.toLabel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.widget.ItemSeparatorViewModel
 import com.intermarche.moninter.utils.android.toHtmlSpanned

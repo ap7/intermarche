@@ -8,7 +8,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
-import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.ApiException
 import com.intermarche.moninter.domain.UnavailableServiceException
 import com.intermarche.moninter.domain.UserProfile
@@ -62,6 +61,7 @@ import com.intermarche.moninter.ui.checkout.delivery.CheckoutFooterUiState
 import com.intermarche.moninter.ui.checkout.orderrecap.OrderRecapAddressesViewHolder
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity.Companion.PAYLINE_TOKEN_PARAMETER_NAME
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
+import com.intermarche.moninter.ui.checkout.toLabel
 import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
 import com.intermarche.moninter.ui.designsystem.utils.htmlRes
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
@@ -867,13 +867,6 @@ private fun ValidationErrorCode.toActionLabel(): Int = when (this) {
 
     else -> R.string.retry
 }
-
-fun DeliveryMethod.PaymentOption.Method.toLabel() = getStringI18N(
-    when (this) {
-        DeliveryMethod.PaymentOption.Method.CHECK -> R.string.payment_method_check
-        DeliveryMethod.PaymentOption.Method.CARD -> R.string.payment_method_card
-    }
-)
 
 @Suppress("LongParameterList")
 class PaymentViewModelFactory(

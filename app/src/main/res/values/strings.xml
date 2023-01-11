@@ -2711,6 +2711,20 @@ en cours</string>
     <string name="recap_smart_conso_delet_preferences">Réinitialiser mes réponses</string>
     <string name="consentements">Consentements</string>
     <string name="smart_conso_start_questionnaire">Commencer</string>
+
+    <string name="consomieux_recap_title">Faire vos courses n\'a jamais été aussi simple</string>
+    <string name="consomieux_recap_questions_bold">Répondez à ces cinq questions</string>
+    <string name="consomieux_recap_questions_regular">\nsur vos habitudes alimentaires</string>
+    <string name="consomieux_recap_shelves_bold">Parcourez les rayons</string>
+    <string name="consomieux_recap_shelves_regular">\nou scannez directement les produits.</string>
+    <string name="consomieux_recap_score_bold">Bénéficiez de scores personnalisés</string>
+    <string name="consomieux_recap_score_regular">\net de recommandations pour mieux choisir vos produits.</string>
+    <string name="consomieux_recap_faq">Consultez notre FAQ</string>
+    <string name="consomieux_recap_cgu">Conditions générales d’utilisation</string>
+    <string name="consomieux_recap_cookies">Politique données personnelles et cookies</string>
+    <string name="consomieux_recap_optin">J’accepte que mes données de préférences alimentaires soient utilisées par Intermarché à des fins de personnalisation de mon expérience client.</string>
+
+
     <string name="smart_conso_continu_questionnaire">Continuer</string>
     <string name="smart_conso_modify_questionnaire">Modifier mes réponses</string>
     <string name="smart_conso_review_dialog_message">Dites-nous tout ! Vous pouvez même nous joindre une capture d’écran à votre message.</string>
@@ -2720,7 +2734,9 @@ en cours</string>
     <string name="smart_conso_end_questions_title">Fin du questionnaire</string>
     <string name="smart_conso_end_questions_text">Plus de question à partir d’ici !\n\nN\'oubliez pas, vous pouvez modifier vos réponses à tout moment</string>
     <string name="questionnaire_completed_title">Toutes vos préférences alimentaires sont prises en compte !​</string>
-    <string name="questionnaire_start_title">Renseignez vos préférences alimentaires !​</string>
+    <string name="questionnaire_start_title">Renseignez vos préférences alimentaires !</string>
+    <string name="questionnaire_end_title">Toutes vos préférences alimentaires sont prises en compte !</string>
+    <string name="questionnaire_fill_incentive">Complétez votre profil ConsoMieux !</string>
     <string name="questionnaire_continue_before_mandatory_title">Continuez à renseigner vos préférences alimentaires !</string>
     <string name="questionnaire_continue_after_mandatory_title">Continuez à renseigner vos préférences alimentaires !</string>
     <string name="questionnaire_continue_title">Continuez à renseigner vos préférences alimentaires !</string>

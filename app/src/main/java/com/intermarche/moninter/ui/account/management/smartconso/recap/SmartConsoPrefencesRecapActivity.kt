@@ -4,6 +4,7 @@ import android.animation.Animator
 import android.animation.Animator.AnimatorListener
 import android.animation.ValueAnimator
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuInflater
@@ -16,10 +17,12 @@ import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.databinding.SmartconsoPreferencesScoreRecapActivityBinding
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
+import com.intermarche.moninter.ui.account.management.smartconso.form.recap.ConsoMieuxRecapActivity
 import com.intermarche.moninter.ui.account.management.smartconso.onboarding.SmartConsoOnBoardingActivity
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoOptinActivity
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection
@@ -370,6 +373,10 @@ class SmartConsoPrefencesRecapActivity :
 /* ***************** */
 
     companion object {
-        fun createIntent(source: Context) = source.intentFor<SmartConsoPrefencesRecapActivity>()
+        fun createIntent(source: Context): Intent {
+            return if (FeatureFlippingConfig.isConsomieuxFormV2Enabled())
+                ConsoMieuxRecapActivity.createIntent(source) else
+                source.intentFor<SmartConsoPrefencesRecapActivity>()
+        }
     }
 }

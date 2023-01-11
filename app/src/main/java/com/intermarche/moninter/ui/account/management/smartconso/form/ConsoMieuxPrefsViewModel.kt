@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestion
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionAnswer
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionStyleType
 import com.intermarche.moninter.domain.score.areQuestionsAnswered
+import com.intermarche.moninter.domain.score.isStepAnswered
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesUseCase
 import com.intermarche.moninter.ui.account.management.smartconso.optin.BaseBetaSmartConsoViewModel
@@ -61,7 +62,7 @@ class ConsoMieuxPrefsViewModel(
                             questionnaire = questionnaire
                         )
                     }
-                    setQuestionsSelection(smartConsoPreferences)
+                    setQuestionsSelection(smartConsoPreferences, questionnaire)
                 }
             } else {
                 Timber.e(formResponse.exceptionOrNull())
@@ -69,7 +70,10 @@ class ConsoMieuxPrefsViewModel(
         }
     }
 
-    private fun setQuestionsSelection(smartConsoPreferences: SmartConsoPreferences?) {
+    private fun setQuestionsSelection(
+        smartConsoPreferences: SmartConsoPreferences?,
+        questionnaire: ConsoMieuxForm
+    ) {
         val previousAnswers = arrayListOf<Pair<Int, Any>>()
         smartConsoPreferences?.let {
             it.answers?.forEach { question ->
@@ -80,10 +84,17 @@ class ConsoMieuxPrefsViewModel(
                     previousAnswers.add(Pair(question.questionId, answerId))
                 }
             }
+            var newIndex = -1
+            questionnaire.steps.forEachIndexed { index, consoMieuxFormStep ->
+                if (consoMieuxFormStep.isStepAnswered(smartConsoPreferences)) newIndex = index
+            }
+            if (newIndex + 1 < questionnaire.steps.size) newIndex++
             _formUiState.update { uiState ->
                 uiState.copy(
                     answers = previousAnswers,
-                    nextAllowed = isNextStepAllowed(previousAnswers)
+                    nextAllowed = isNextStepAllowed(previousAnswers),
+                    currentPosition = newIndex,
+                    stepProgression = (newIndex) * (1f / (questionnaire.steps.size - 1f)),
                 )
             }
         }

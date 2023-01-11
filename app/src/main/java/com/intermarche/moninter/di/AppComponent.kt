@@ -62,6 +62,7 @@ import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsM
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity
 import com.intermarche.moninter.ui.account.management.smartconso.form.ConsoMieuxPrefsActivity
+import com.intermarche.moninter.ui.account.management.smartconso.form.recap.ConsoMieuxRecapActivity
 import com.intermarche.moninter.ui.account.management.smartconso.onboarding.SmartConsoOnBoardingActivity
 import com.intermarche.moninter.ui.account.management.smartconso.onboarding.SmartConsoOnBoardingFragment
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoOptinActivity
@@ -252,6 +253,7 @@ interface AppComponent {
     fun inject(activity: AccountEditBillingAddressActivity)
     fun inject(activity: SmartConsoPrefencesRecapActivity)
     fun inject(activity: SmartConsoPreferencesQuestionnaireActivity)
+    fun inject(activity: ConsoMieuxRecapActivity)
     fun inject(activity: ConsoMieuxPrefsActivity)
     fun inject(activity: SmartConsoQuestionsFilterActivity)
     fun inject(activity: NotificationsActivity)

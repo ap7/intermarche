@@ -249,14 +249,14 @@ fun AccountAdvantageTile(tile: AccountTileData, modifier: Modifier) {
             .padding(horizontal = 12.dp, vertical = 12.dp)
     ) {
         Card(
-            modifier = modifier
+            modifier = Modifier
                 .fillMaxSize(),
             shape = RoundedCornerShape(16.dp)
         ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceEvenly,
-                modifier = Modifier
+                modifier = modifier
                     .background(white)
                     .fillMaxSize()
                     .padding(12.dp)

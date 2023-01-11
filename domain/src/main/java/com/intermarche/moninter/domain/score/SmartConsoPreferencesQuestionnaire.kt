@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.score
 import android.graphics.Color
 import android.os.Parcelable
 import androidx.annotation.Keep
+import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesFilterQuestionsType
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireFilters
 import kotlinx.parcelize.Parcelize
@@ -110,6 +111,12 @@ fun ConsoMieuxFormStep.areQuestionsAnswered(answers: List<Pair<Int, Any>>): Bool
         if (answers.none { it.first == question.questionId }) return false
     }
     return true
+}
+
+fun ConsoMieuxFormStep.isStepAnswered(prefs: SmartConsoPreferences?): Boolean {
+    return questions.any { question ->
+        prefs?.answers?.any { it.questionId == question.questionId } ?: false
+    }
 }
 
 @Parcelize

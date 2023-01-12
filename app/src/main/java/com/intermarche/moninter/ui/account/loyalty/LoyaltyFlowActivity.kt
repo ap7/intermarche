@@ -9,6 +9,7 @@ import com.intermarche.moninter.utils.goTo
 abstract class LoyaltyFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
     companion object {
         const val IS_FLOW_ACCOUNT_CREATION = "is_flow_account_creation"
+        const val FLOW_EXPRESS = "flowExpress"
     }
 
     abstract var viewModel: LoyaltyFlowViewModel
@@ -27,4 +28,7 @@ abstract class LoyaltyFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
         }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
     }
+
+    protected fun isFlowExpress() =
+        intent.extras?.getBoolean(FLOW_EXPRESS, false) ?: false
 }

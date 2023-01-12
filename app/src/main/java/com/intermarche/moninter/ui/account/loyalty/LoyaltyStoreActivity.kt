@@ -42,11 +42,13 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
         fun createIntent(
             source: Activity,
             flowAccountCreation: Boolean? = null,
-            credentialsBundle: Bundle? = null
+            credentialsBundle: Bundle? = null,
+            flowExpress: Boolean = false
         ) = source.intentFor<LoyaltyStoreActivity>().apply {
             flowAccountCreation?.let {
                 putExtra(FLOW_ACCOUNT_CREATION_ARG, flowAccountCreation)
             }
+            putExtra(FLOW_EXPRESS, flowExpress)
             credentialsBundle?.let {
                 putExtra(
                     SignUpCredentialsActivity.EMAIL_ARG,
@@ -143,6 +145,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
         }
         manageLoyaltyStore()
         changeStoreMsg.text = getString(R.string.loyalty_store_text_nomadism)
+        if (isFlowExpress()) goTo(LoyaltyFormActivity.createIntent(this, flowExpress = true))
     }
 
     private fun showKeepOrChangeLoyaltyPdvDialog() {

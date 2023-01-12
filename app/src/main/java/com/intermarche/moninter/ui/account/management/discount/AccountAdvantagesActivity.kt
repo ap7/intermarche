@@ -154,7 +154,7 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
 
     object CardCreate : FidelityActions(true) {
         override fun action(activity: Activity) {
-            activity.goTo(LoyaltyStoreActivity.createIntent(activity))
+            activity.goTo(LoyaltyStoreActivity.createIntent(activity, flowExpress = true))
         }
 
         override fun tracking(activity: Activity, tagManager: TagManager) {

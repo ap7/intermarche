@@ -48,7 +48,12 @@ import javax.inject.Inject
 class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activity) {
 
     companion object {
-        fun createIntent(source: Context) = source.intentFor<LoyaltyFormActivity>()
+        fun createIntent(
+            source: Context,
+            flowExpress: Boolean = false
+        ) = source.intentFor<LoyaltyFormActivity>().apply {
+            putExtra(FLOW_EXPRESS, flowExpress)
+        }
     }
 
     @Inject
@@ -227,6 +232,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
         formValidator.getNextEmptyField()?.requestFocus()
         tosAgeTextView.go()
         button.setOnClickListener { attemptNext() }
+        if (isFlowExpress()) attemptNext()
     }
 
     private fun disableFirstNameAndLastName() {

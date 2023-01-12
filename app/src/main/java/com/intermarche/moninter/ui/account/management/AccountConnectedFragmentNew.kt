@@ -140,7 +140,7 @@ class AccountConnectedFragmentNew : BaseFragment() {
                     getString(R.string.op_card),
                     eventPageName = getString(R.string.screen_sscard_has_card_choice)
                 )
-                goTo(LoyaltyStoreActivity.createIntent(requireActivity()))
+                goTo(LoyaltyStoreActivity.createIntent(requireActivity(), flowExpress = true))
             }
             AccountDashboardActions.GoToLinkCard -> {
                 tagManager.tagEvent(

@@ -226,7 +226,6 @@
         <item name="android:textAppearance">@style/buttonM</item>
         <item name="android:minHeight">@dimen/min_touch</item>
         <item name="android:minWidth">@dimen/min_touch</item>
-        <item name="android:fontFamily">@font/opensans</item>
     </style>
 
     <style name="AppTheme.Button.Borderless.NoPadding">

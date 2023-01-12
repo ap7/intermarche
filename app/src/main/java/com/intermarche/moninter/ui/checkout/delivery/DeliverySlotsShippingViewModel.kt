@@ -207,7 +207,8 @@ class DeliverySlotsShippingViewModel(
             dummyAddressNotFound -> _state.update {
                 it.copy(
                     selectedAddress = null,
-                    showAddressNotFoundPopup = true
+                    showAddressNotFoundPopup = true,
+                    isSuggestionsExpanded = false
                 )
             }
 

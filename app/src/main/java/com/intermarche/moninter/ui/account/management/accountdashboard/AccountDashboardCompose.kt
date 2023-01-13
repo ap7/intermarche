@@ -61,6 +61,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
+import com.intermarche.moninter.ui.designsystem.foundations.TextDisplay
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
@@ -456,12 +457,10 @@ fun DashboardEntryCompose(
                 )
                 when (entryState) {
                     is DashBoardEntryState.INIT, is DashBoardEntryState.ERROR,
-                    is DashBoardEntryState.LOADING -> Text(
-                        text = stringResource(
+                    is DashBoardEntryState.LOADING -> TextContentSB(
+                        labelString = stringResource(
                             id = entryState.accountDashboardEntry.defaultDescRes
                         ),
-                        fontFamily = opensansFont,
-                        fontWeight = entryState.accountDashboardEntry.defaultDescResStyle,
                         color = ItmColors.grey700
                     )
                     is DashBoardEntryState.SUCCESS -> {
@@ -472,30 +471,38 @@ fun DashboardEntryCompose(
                                 ) {
                                     val intValue = kotlin.runCatching { entryState.value.toInt() }
                                         .getOrDefault(0)
-                                    quantityStringResource(
-                                        id = entryState.accountDashboardEntry.descRes,
-                                        quantity = intValue,
-                                        formatArgs = arrayOf(entryState.lastUpdate)
-                                    )
+                                    if (intValue == 0) {
+                                        stringResource(R.string.account_dashboard_entry_order_desc_none)
+                                    } else {
+                                        quantityStringResource(
+                                            id = entryState.accountDashboardEntry.descRes,
+                                            quantity = intValue,
+                                            formatArgs = arrayOf(intValue)
+                                        )
+                                    }
                                 } else {
                                     stringResource(
                                         id = entryState.accountDashboardEntry.descRes,
                                         entryState.lastUpdate
                                     )
                                 }
-                                val styledDesc = stringResource(
-                                    id = R.string.account_dashboard_entry_time,
-                                    entryState.lastUpdate
-                                )
                                 append(desc)
-                                addStyle(
-                                    SpanStyle(
-                                        fontFamily = opensansFont,
-                                        fontWeight = FontWeight.Normal
-                                    ),
-                                    start = desc.indexOf(styledDesc),
-                                    end = desc.indexOf(styledDesc) + styledDesc.length
-                                )
+                                if (
+                                    entryState.accountDashboardEntry != AccountDashboardEntry.ORDERS
+                                ) {
+                                    val styledDesc = stringResource(
+                                        id = R.string.account_dashboard_entry_time,
+                                        entryState.lastUpdate
+                                    )
+                                    addStyle(
+                                        SpanStyle(
+                                            fontFamily = opensansFont,
+                                            fontWeight = FontWeight.Normal
+                                        ),
+                                        start = desc.indexOf(styledDesc),
+                                        end = desc.indexOf(styledDesc) + styledDesc.length
+                                    )
+                                }
                             },
                             color = ItmColors.grey700
                         )
@@ -522,14 +529,15 @@ fun DashboardEntryCompose(
                         color = entryState.accountDashboardEntry.color,
                         modifier = Modifier.align(Alignment.Center)
                     )
-                    is DashBoardEntryState.SUCCESS -> Text(
-                        text = entryState.value,
-                        fontFamily = intermarcheFont,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 24.sp,
-                        color = entryState.accountDashboardEntry.color,
-                        modifier = Modifier.align(Alignment.Center)
-                    )
+                    is DashBoardEntryState.SUCCESS -> {
+                        if (entryState.accountDashboardEntry != AccountDashboardEntry.ORDERS) {
+                            TextDisplay(
+                                labelString = entryState.value,
+                                color = entryState.accountDashboardEntry.color,
+                                modifier = Modifier.align(Alignment.Center)
+                            )
+                        }
+                    }
                     is DashBoardEntryState.LOADING -> ItmLoaderSmall(
                         modifier = Modifier.align(Alignment.Center)
                     )

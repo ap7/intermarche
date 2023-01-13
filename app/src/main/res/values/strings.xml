@@ -1758,12 +1758,12 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="account_address_edit_address_not_found_neighbor">Choisissez une adresse près de chez vous (chez un voisin par exemple) et indiquez dans le commentaire au livreur comment accéder à votre logement à partir de cette adresse.</string>
     <string name="account_address_edit_address_not_found_cta">Modifier mon adresse</string>
 
-    <string name="account_dashboard_entry_order_title">MES COMMANDES</string>
+    <string name="account_dashboard_entry_order_title">MES ACHATS</string>
     <string name="account_dashboard_entry_order_default_desc">Commandes en cours</string>
+    <string name="account_dashboard_entry_order_desc_none">Commandes en ligne et tickets de caisse</string>
     <plurals name="account_dashboard_entry_order_desc">
-        <item quantity="zero">Commande en cours au %s</item>
-        <item quantity="one">Commande en cours au %s</item>
-        <item quantity="other">Commandes en cours au %s</item>
+        <item quantity="one">%d commande en cours</item>
+        <item quantity="other">%d commandes en cours</item>
     </plurals>
     <string name="account_dashboard_entry_loyalty_title">MES AVANTAGES</string>
     <string name="account_dashboard_entry_loyalty_default_desc">Solde de fidélité et bien plus</string>

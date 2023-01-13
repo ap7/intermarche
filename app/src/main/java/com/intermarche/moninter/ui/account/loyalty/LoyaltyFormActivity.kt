@@ -294,6 +294,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
                 eventLabel = getString(R.string.event_label_succes)
             )
             goTo(LoyaltyTosActivity.createIntent(this))
+            if (isFlowExpress()) finish()
         }
     }
 

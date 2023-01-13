@@ -145,7 +145,10 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
         }
         manageLoyaltyStore()
         changeStoreMsg.text = getString(R.string.loyalty_store_text_nomadism)
-        if (isFlowExpress()) goTo(LoyaltyFormActivity.createIntent(this, flowExpress = true))
+        if (isFlowExpress()) {
+            goTo(LoyaltyFormActivity.createIntent(this, flowExpress = true))
+            finish()
+        }
     }
 
     private fun showKeepOrChangeLoyaltyPdvDialog() {

@@ -33,7 +33,6 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.addToShoppingCartList
@@ -372,7 +371,7 @@ class ShoppingCartActivity :
             setMessage(R.string.shopping_cart_loyalty_dialog_message)
             setPositiveButton(R.string.shopping_cart_loyalty_dialog_go) { dialog, _ ->
                 dialog.dismiss()
-                goTo(LoyaltyActivity.createIntent(this@ShoppingCartActivity))
+                goTo(AccountActivity.createIntent(this@ShoppingCartActivity))
             }
             setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
         }

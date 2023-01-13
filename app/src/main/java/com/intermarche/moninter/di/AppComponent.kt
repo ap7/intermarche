@@ -10,7 +10,6 @@ import com.intermarche.moninter.statup.SmartConsoRefreshStrategyInitializer
 import com.intermarche.moninter.statup.TagManagerInitializer
 import com.intermarche.moninter.statup.UniqueIdGeneratorInitializer
 import com.intermarche.moninter.system.LinkDispatcherActivity
-import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.BuildTypeActivity
 import com.intermarche.moninter.ui.NavigableActivity
@@ -308,7 +307,6 @@ interface AppComponent {
     fun inject(fragment: ProductDetailsImageFragment)
     fun inject(signInDialog: SignInDialog)
     fun inject(activity: ProductImageZoomActivity)
-    fun inject(wordingService: WordingService)
     fun inject(accountContactFormThemesActivity: AccountContactFormThemesActivity)
     fun inject(accountContactFormDetailsActivity: AccountContactFormDetailsActivity)
     fun inject(notificationCenterActivity: NotificationCenterActivity)
@@ -391,6 +389,6 @@ interface AppComponent {
     fun inject(fragment: MkpSellerListProductFragment)
     fun inject(pixieTagManagerInitializer: PixieTagManagerInitializer)
     fun inject(tagManagerInitializer: TagManagerInitializer)
-    fun inject(abTestInitializer: ABTestInitializer)
     fun inject(dynatraceInitializer: DynatraceInitializer)
+    fun inject(abTestInitializer: ABTestInitializer)
 }

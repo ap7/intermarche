@@ -16,10 +16,10 @@ class AppStartUp : Initializer<Unit> {
             ShoppingCartSyncerStartUpWorkerInitializer::class.java,
             PixieTagManagerInitializer::class.java,
             TagManagerInitializer::class.java,
-            ABTestInitializer::class.java,
             DynatraceInitializer::class.java,
             UsabillaInitializer::class.java,
-            SmartConsoRefreshStrategyInitializer::class.java
+            SmartConsoRefreshStrategyInitializer::class.java,
+            ABTestInitializer::class.java
         )
     }
 }

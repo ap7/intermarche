@@ -11,6 +11,7 @@ import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.launch
 import androidx.activity.viewModels
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.batch.android.Batch
@@ -21,9 +22,12 @@ import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemot
 import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCase.OnBoardingResultType.ShowUpdateOnBoarding
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
 import com.intermarche.moninter.domain.versionstatus.Configuration
+import com.intermarche.moninter.domain.wording.WordingRepository
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.statup.RemoteConfigSyncerStartWorker
 import com.intermarche.moninter.system.ShortcutToIntentMapper
 import com.intermarche.moninter.system.createIntent
+import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.MandatoryUpdateDialog
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
@@ -42,11 +46,17 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
-abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: Boolean = false) :
-    BaseActivity(layoutId, remoteConfigFetchEnabled = remoteConfigFetchEnabled),
+abstract class BaseAppLauncherActivity(layoutId: Int) :
+    BaseActivity(layoutId),
     MandatoryUpdateDialog.Delegate {
     @Inject
     lateinit var viewModelFacotry: SplashViewModelFactory
+
+    @Inject
+    lateinit var wordingRepository: WordingRepository
+
+    @Inject
+    lateinit var remoteConfigSyncerStartWorker: RemoteConfigSyncerStartWorker
 
     val viewModel by viewModels<SplashViewModel> {
         viewModelFacotry
@@ -83,6 +93,7 @@ abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: 
         injector.appComponent().inject(this)
         shouldShowDidomi = false
         super.onCreate(savedInstanceState)
+        WordingService.init(wordingRepository)
         batchSharedPefs = getSharedPreferences("batch_migration", Context.MODE_PRIVATE)
         manageLoyaltyCard()
         lifecycleScope.launch {
@@ -174,6 +185,8 @@ abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: 
         if (!couldLaunchNextActivity) {
             return
         }
+        remoteConfigSyncerStartWorker.setup(ProcessLifecycleOwner.get().lifecycle)
+
         viewModel.deepLink?.let {
             try {
                 uriToIntentMapper.dispatchIntent(Intent(Intent.ACTION_VIEW, it))

@@ -50,7 +50,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.ui.account.Data
 import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.order.Data as orderData
@@ -166,7 +166,7 @@ class HomeViewModelTest {
         FeatureFlippingLocal.init(mockPrefs)
         productData = productData()
         storeData = storeData()
-        WordingServiceImp.wordingRepository = mock()
+        WordingService.init(mock())
         orderData = orderData()
         shoppingCart = mock()
         luckyCartUseCase = mock()

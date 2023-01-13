@@ -8,7 +8,7 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.ui.order.Data
 import com.intermarche.moninter.utils.mock
 import java.util.Locale
@@ -29,7 +29,7 @@ class UiLastOrderTest {
     @Before
     fun setUp() {
         FeatureFlippingLocal.init(mockPrefs)
-        WordingServiceImp.wordingRepository = mock()
+        WordingService.init(mock())
     }
 
     private val data = Data()

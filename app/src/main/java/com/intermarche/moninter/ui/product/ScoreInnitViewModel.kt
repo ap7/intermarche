@@ -34,7 +34,7 @@ import com.intermarche.moninter.domain.product.details.getEcoScoreImage
 import com.intermarche.moninter.domain.product.details.getEcoScoreSmallImage
 import com.intermarche.moninter.domain.product.details.isAvoidableScore
 import com.intermarche.moninter.tools.databinding.ObservableString
-import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.databinding.setStroke
 import com.intermarche.moninter.utils.go
@@ -137,7 +137,7 @@ class ScoreInnitViewModel(
                                         qualifcations.firstOrNull { item -> innitLabel.key == item.key }?.details?.let { details ->
                                             if (details.isNotBlank()) {
                                                 String.format(
-                                                    WordingServiceImp.getStringByName(
+                                                    WordingService.getStringByName(
                                                         innitLabel.display
                                                     ) ?: "",
                                                     details

@@ -8,12 +8,16 @@ import com.intermarche.moninter.domain.versioning.AppVersionInfos
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.featureflipping.FeatureFlippingRepository
 import com.intermarche.moninter.i_annotation.Feature
+import com.intermarche.moninter.statup.RemoteConfigSyncer
 import com.intermarche.moninter.system.AppVersionManager
+import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Before
@@ -35,13 +39,30 @@ class SplashViewModelTest {
     @Mock
     lateinit var isFreshVisitorUseCase: IsFreshVisitorUseCase
 
-    private val testDispatcher = StandardTestDispatcher()
-
     @Mock
     lateinit var featureFlippingRepository: FeatureFlippingRepository
 
-    @Mock
-    lateinit var remoteConfigContract: RemoteConfigContract
+    private val testDispatcher = StandardTestDispatcher()
+
+    private val remoteConfigContract: RemoteConfigContract = object : RemoteConfigContract {
+        override val onFetchFinished: SharedFlow<Result<Boolean>> = MutableSharedFlow()
+
+        override suspend fun fetchRemoteConfigDataBlocking() {
+            // Nothing to do
+        }
+
+        override fun getRemoteConfigString(remoteKey: String): Observable<String> {
+            return Observable.just("test")
+        }
+
+        override suspend fun getRemoteConfigStringSuspend(remoteKey: String): Result<String> {
+            return Result.success("test")
+        }
+
+        override suspend fun getRemoteConfigBoolean(remoteKey: String): Boolean {
+            return true
+        }
+    }
 
     @ExperimentalCoroutinesApi
     @get:Rule
@@ -53,12 +74,15 @@ class SplashViewModelTest {
     @Before
     fun before() {
         FeatureFlippingLocal.init(mockPref)
+        WordingService.init(mock())
         viewModel = SplashViewModel(
             appVersionManager,
             mock(),
             mock(),
             isFreshVisitorUseCase = isFreshVisitorUseCase,
-            featureFlippingRepository = featureFlippingRepository,
+            remoteConfigSyncer = RemoteConfigSyncer(
+                featureFlippingRepository, mock()
+            ),
             backgroundDispatcher = testDispatcher,
             remoteConfigContract = remoteConfigContract,
             appVersionStatusManager = mock()
@@ -85,11 +109,6 @@ class SplashViewModelTest {
     @Test
     fun should_update_ff_after_update_remote_config() {
         runTest {
-            given(remoteConfigContract.fetchRemoteConfigDataBlocking()).willReturn(
-                Result.success(
-                    true
-                )
-            )
             given(featureFlippingRepository.fetchAppFeatures()).willReturn(
                 Observable.just(
                     listOf(
@@ -97,6 +116,7 @@ class SplashViewModelTest {
                     )
                 )
             )
+
             viewModel.doSplashScreen()
             // List of Feature contain also default values
             Truth.assertThat(FeatureFlippingLocal.appFeatures).contains(

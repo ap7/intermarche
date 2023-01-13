@@ -48,14 +48,12 @@ abstract class NavigableShoppingCartToolbarActivity(
     layoutId: Int,
     type: Type,
     isRootActivity: Boolean = false,
-    useNavigableCoordinatorLayout: Boolean = true,
-    remoteConfigFetchEnabled: Boolean = false
+    useNavigableCoordinatorLayout: Boolean = true
 ) : NavigableActivity(
     layoutId,
     type,
     isRootActivity,
-    useNavigableCoordinatorLayout,
-    remoteConfigFetchEnabled
+    useNavigableCoordinatorLayout
 ) {
 
     @Inject

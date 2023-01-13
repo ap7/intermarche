@@ -44,7 +44,7 @@ import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.launch
 
 class DeliveryMethodsActivity :
-    CheckoutFlowActivity(R.layout.delivery_methods_activity, remoteConfigFetchEnabled = true) {
+    CheckoutFlowActivity(R.layout.delivery_methods_activity) {
     override var id: Int? = null
     override var screenNamesList: List<String>? = listOf(
         SCREEN_EVENT_CHECKOUT_DRIVE_STEP,

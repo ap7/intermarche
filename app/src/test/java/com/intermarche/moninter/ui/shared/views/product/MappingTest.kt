@@ -8,7 +8,8 @@ import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.CurrentlyBenefit
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
-import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.domain.wording.WordingRepository
+import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import java.util.Locale
@@ -29,26 +30,27 @@ class MappingTest {
     @Before
     fun before() {
         locale = Locale.FRANCE
-        WordingServiceImp.wordingRepository = mock()
-        given(WordingServiceImp.wordingRepository.getStringByName("benefit_immediate_reduction_percentage_description")).willReturn(
+        val wordingRepository = mock<WordingRepository>()
+        WordingService.init(wordingRepository)
+        given(wordingRepository.getStringByName("benefit_immediate_reduction_percentage_description")).willReturn(
             "Soit %1\$s de remise immédiate jusqu'au %2\$s. Le prix affiché tient compte de la réduction."
         )
-        given(WordingServiceImp.wordingRepository.getStringByName("benefit_immediate_reduction_amount_description")).willReturn(
+        given(wordingRepository.getStringByName("benefit_immediate_reduction_amount_description")).willReturn(
             "Pour l'achat de ce produit jusqu'au %1\$s. Le prix affiché tient compte de la réduction."
         )
-        given(WordingServiceImp.wordingRepository.getStringByName("benefit_loyalty_card_description")).willReturn(
+        given(wordingRepository.getStringByName("benefit_loyalty_card_description")).willReturn(
             "Soit %1\$s en avantage carte pour une commande récupérée avant le %2\$s."
         )
-        given(WordingServiceImp.wordingRepository.getStringByName("benefit_bundle_discount_percentage_description")).willReturn(
+        given(wordingRepository.getStringByName("benefit_bundle_discount_percentage_description")).willReturn(
             "Soit %1\$s de remise pour l'achat de %2\$d produits jusqu'au %3\$s."
         )
-        given(WordingServiceImp.wordingRepository.getStringByName("benefit_bundle_discount_amount_description")).willReturn(
+        given(wordingRepository.getStringByName("benefit_bundle_discount_amount_description")).willReturn(
             "Pour l'achat de %1\$d produits jusqu'au %2\$s."
         )
-        given(WordingServiceImp.wordingRepository.getStringByName("benefit_bundle_discount_unit_description")).willReturn(
+        given(wordingRepository.getStringByName("benefit_bundle_discount_unit_description")).willReturn(
             "Soit %1\$s de remise pour l'achat de %2\$d produits jusqu'au %3\$s."
         )
-        given(WordingServiceImp.wordingRepository.getStringByName("currently_benefit_description")).willReturn(
+        given(wordingRepository.getStringByName("currently_benefit_description")).willReturn(
             "Offre valable jusqu'au %s."
         )
     }

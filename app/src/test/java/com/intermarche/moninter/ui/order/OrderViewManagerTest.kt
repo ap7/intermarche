@@ -6,7 +6,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.ui.order.itm.UiOrderDetailsRecap
 import com.intermarche.moninter.ui.order.itm.toUiOrderDetailsRecap
 import com.intermarche.moninter.utils.mock
@@ -29,7 +29,7 @@ class OrderViewManagerTest {
 
     @Before
     fun setUp() {
-        WordingServiceImp.wordingRepository = mock()
+        WordingService.init(mock())
     }
 
     @Test

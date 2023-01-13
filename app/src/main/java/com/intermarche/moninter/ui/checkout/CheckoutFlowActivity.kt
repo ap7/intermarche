@@ -20,9 +20,8 @@ abstract class CheckoutFlowActivity(
     layoutId: Int,
     val checkUserInActivity: Boolean = true,
     val sendEcomCheckoutProgress: Boolean = true,
-    needReWording: Boolean = true,
-    remoteConfigFetchEnabled: Boolean = false
-) : PagerViewBaseActivity(layoutId, needReWording, remoteConfigFetchEnabled) {
+    needReWording: Boolean = true
+) : PagerViewBaseActivity(layoutId, needReWording) {
 
     @Inject
     lateinit var checkoutFlowViewModelFactory: CheckoutFlowViewModelFactory

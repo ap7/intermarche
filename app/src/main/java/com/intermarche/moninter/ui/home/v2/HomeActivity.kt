@@ -87,6 +87,7 @@ import javax.inject.Inject
 import kotlinx.android.synthetic.main.home_activity.*
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
@@ -98,8 +99,7 @@ class HomeActivity :
     NavigableShoppingCartToolbarActivity(
         R.layout.home_activity,
         Type.HOME,
-        true,
-        remoteConfigFetchEnabled = true
+        true
     ),
     Listener,
     QuantityPickerDialog.OnDialogInteractionListener,
@@ -175,6 +175,13 @@ class HomeActivity :
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                remoteConfigContract.onFetchFinished.filter { it.isSuccess }.collectLatest {
+                    syncWithRemoteConfig()
+                }
+            }
+        }
         redirectionNeeded?.let {
             redirect(Uri.parse(it))
             redirectionNeeded = null
@@ -485,51 +492,48 @@ class HomeActivity :
         bindings.txtUserName.wording = welcomeMsg
     }
 
-    override fun syncWithRemoteConfig(error: Throwable?) {
-        super.syncWithRemoteConfig(error)
-        if (error == null) {
-            viewModel.onRemoteConfigSynced()
-            lifeTimeDisposables += viewModel.observeIncidentPelClosed()
-                .subscribe({
-                    showBusinessExceptionDialog(
-                        getString(R.string.incidents_pel_title_closed),
-                        getString(R.string.incidents_pel_end),
-                        cta = getString(R.string.close_dialog)
-                    )
-                }, {
-                })
-            lifeTimeDisposables += viewModel.observeRemoteActions()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                    val remoteAction = it.first
-                    val storeName = it.second
-                    val isUserLogin = it.third
-                    showAlertDialog {
-                        setTitle(
-                            getString(
-                                R.string.title_change_pdv_force,
-                                storeName.uppercase(
-                                    countryLocale
-                                )
+    private fun syncWithRemoteConfig() {
+        viewModel.onRemoteConfigSynced()
+        lifeTimeDisposables += viewModel.observeIncidentPelClosed()
+            .subscribe({
+                showBusinessExceptionDialog(
+                    getString(R.string.incidents_pel_title_closed),
+                    getString(R.string.incidents_pel_end),
+                    cta = getString(R.string.close_dialog)
+                )
+            }, {
+            })
+        lifeTimeDisposables += viewModel.observeRemoteActions()
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe({
+                val remoteAction = it.first
+                val storeName = it.second
+                val isUserLogin = it.third
+                showAlertDialog {
+                    setTitle(
+                        getString(
+                            R.string.title_change_pdv_force,
+                            storeName.uppercase(
+                                countryLocale
                             )
                         )
-                        setMessage(getString(R.string.message_change_pdv_force))
-                        setCancelable(false)
-                        setPositiveButton(getString(R.string.cta_change_pdv_force)) { _, _ ->
-                            if (isUserLogin) {
-                                if (remoteAction.restData && remoteAction.logout) {
-                                    logoutSessionEnded(true)
-                                    finish()
-                                } else {
-                                    logoutSessionEnded(false)
-                                }
+                    )
+                    setMessage(getString(R.string.message_change_pdv_force))
+                    setCancelable(false)
+                    setPositiveButton(getString(R.string.cta_change_pdv_force)) { _, _ ->
+                        if (isUserLogin) {
+                            if (remoteAction.restData && remoteAction.logout) {
+                                logoutSessionEnded(true)
+                                finish()
+                            } else {
+                                logoutSessionEnded(false)
                             }
                         }
                     }
-                }, {
-                })
-        }
+                }
+            }, {
+            })
     }
 
     private fun loadHeaderRemoteImage() {

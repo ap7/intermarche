@@ -1,16 +1,15 @@
 package com.intermarche.moninter.domain.remoteconfig
 
-import io.reactivex.Completable
 import io.reactivex.Observable
 import kotlinx.coroutines.flow.SharedFlow
 
 interface RemoteConfigContract {
-    val newDataAvailable: SharedFlow<Unit>
+    val onFetchFinished: SharedFlow<Result<Boolean>>
 
-    fun fetchRemoteConfigData(): Completable
-    suspend fun fetchRemoteConfigDataBlocking(): Result<Boolean>
+    suspend fun fetchRemoteConfigDataBlocking()
 
     fun getRemoteConfigString(remoteKey: String): Observable<String>
+    suspend fun getRemoteConfigStringSuspend(remoteKey: String): Result<String>
 
     suspend fun getRemoteConfigBoolean(remoteKey: String): Boolean
 }

@@ -12,7 +12,7 @@ import com.intermarche.moninter.domain.wording.WordingRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.ui.order.Data
 import com.intermarche.moninter.ui.shared.viewmodel.ListHeaderViewModel
 import com.intermarche.moninter.utils.any
@@ -49,7 +49,7 @@ class AccountOrdersViewModelTest {
         MockitoAnnotations.initMocks(this)
         ItmSchedulers.initForTests()
         val wordingRepository = mock<WordingRepository>()
-        WordingServiceImp.wordingRepository = wordingRepository
+        WordingService.init(wordingRepository)
         resources = AndroidResources(RuntimeEnvironment.application)
         context = RuntimeEnvironment.application
     }

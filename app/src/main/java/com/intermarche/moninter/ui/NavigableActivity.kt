@@ -53,9 +53,8 @@ abstract class NavigableActivity(
     private val layoutId: Int,
     protected var type: Type,
     private var isRootActivity: Boolean = false,
-    private val useNavigableCoordinatorLayout: Boolean = true,
-    remoteConfigFetchEnabled: Boolean = false
-) : BaseActivity(R.layout.navigable_activity, remoteConfigFetchEnabled = remoteConfigFetchEnabled),
+    private val useNavigableCoordinatorLayout: Boolean = true
+) : BaseActivity(R.layout.navigable_activity),
     OnTabSelectedListener {
 
     private val bottomNavigationTab by bindView<TabLayout>(R.id.nav_bar_navigation_tab)

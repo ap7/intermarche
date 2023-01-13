@@ -4,23 +4,31 @@ import android.content.Context
 import android.content.res.Resources
 import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
-import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.wording.WordingRepository
 import com.jcminarro.philology.PhilologyRepository
-import javax.inject.Inject
 
-object WordingServiceImp : WordingService() {
+object WordingService {
+    private var wordingRepository: WordingRepository? = null
+
+    fun init(wordingRepository: WordingRepository) {
+        this.wordingRepository = wordingRepository
+    }
+
+    fun syncWording() {
+        wordingRepository?.syncWording()
+    }
+
     fun getStringByName(name: String): String? {
-        return wordingRepository.getStringByName(name)
+        return wordingRepository?.getStringByName(name)
     }
 
     fun getPlurals(key: String, quantityString: String): String? {
         // Try to get remote version with appropriate plural,
         // then fallback on "other" plural value (manage the "zero, two, few, many" cases)
         // and then fallback on non-plural value.
-        return wordingRepository.getStringByName("${key}_$quantityString")
-            ?: wordingRepository.getStringByName("${key}_other")
-            ?: wordingRepository.getStringByName(key)
+        return wordingRepository?.getStringByName("${key}_$quantityString")
+            ?: wordingRepository?.getStringByName("${key}_other")
+            ?: wordingRepository?.getStringByName(key)
     }
 
     fun getStringI18N(resources: Resources, @StringRes stringRes: Int): String {
@@ -79,7 +87,7 @@ class PhilologyRepositoryImp(private val context: Context) : PhilologyRepository
     private val packageName by lazy { context.packageName }
     override fun getText(key: String): CharSequence? {
         if (key.isBlank() || getResId(key).isInvalidAndroidResource()) return null
-        return WordingServiceImp.getStringByName(key)
+        return WordingService.getStringByName(key)
     }
 
     private fun getResId(key: String): Int {
@@ -93,20 +101,8 @@ class PhilologyRepositoryImp(private val context: Context) : PhilologyRepository
             context.resources.getIdentifier(key, PLURALS_RES, packageName)
         }.getOrElse { -1 }
         if (key.isBlank() || pluralsId.isInvalidAndroidResource()) return null
-        return WordingServiceImp.getPlurals(key, quantityString)
+        return WordingService.getPlurals(key, quantityString)
     }
 
     private fun Int.isInvalidAndroidResource() = this <= 0
-}
-
-abstract class WordingService {
-    @Inject
-    lateinit var wordingRepository: WordingRepository
-    fun init() {
-        DaggerComponentInjector.appComponent().inject(this)
-    }
-
-    fun syncWording() {
-        wordingRepository.syncWording()
-    }
 }

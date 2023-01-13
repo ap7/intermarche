@@ -4,15 +4,13 @@ import com.google.android.gms.tasks.Tasks
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.runSuspendCatching
-import io.reactivex.Completable
 import io.reactivex.Observable
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
-import kotlinx.coroutines.rx2.rxCompletable
-import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 
 class RemoteConfigApi(
@@ -34,32 +32,30 @@ class RemoteConfigApi(
         setDefaultsAsync(defaultValue)
     }
 
-    private val _newDataAvailable = MutableSharedFlow<Unit>()
-    override val newDataAvailable: SharedFlow<Unit> = _newDataAvailable
+    private val _onFetchFinished = MutableSharedFlow<Result<Boolean>>()
+    override val onFetchFinished: SharedFlow<Result<Boolean>> = _onFetchFinished
 
-    private suspend fun fetchRemoteConfig() {
-        remoteConfig.fetchAndActivate().await()
-        _newDataAvailable.emit(Unit)
-    }
-
-    override fun fetchRemoteConfigData(): Completable {
-        return rxCompletable(backgroundDispatcher) {
-            fetchRemoteConfig()
-        }
-    }
-
-    override suspend fun fetchRemoteConfigDataBlocking(): Result<Boolean> {
+    override suspend fun fetchRemoteConfigDataBlocking() {
         return withContext(backgroundDispatcher) {
-            runSuspendCatching {
-                Tasks.await(remoteConfig.fetchAndActivate(), fetchTimeOutInSec, TimeUnit.SECONDS)
-            }.onSuccess {
-                _newDataAvailable.emit(Unit)
-            }
+            _onFetchFinished.emit(
+                runSuspendCatching {
+                    Tasks.await(remoteConfig.fetchAndActivate(), fetchTimeOutInSec, TimeUnit.SECONDS)
+                }
+            )
         }
     }
 
     override fun getRemoteConfigString(remoteKey: String): Observable<String> {
         return Observable.fromCallable { remoteConfig.getString(remoteKey) }
+            .subscribeOn(ItmSchedulers.io())
+    }
+
+    override suspend fun getRemoteConfigStringSuspend(remoteKey: String): Result<String> {
+        return withContext(backgroundDispatcher) {
+            runSuspendCatching {
+                remoteConfig.getString(remoteKey)
+            }
+        }
     }
 
     override suspend fun getRemoteConfigBoolean(remoteKey: String): Boolean {

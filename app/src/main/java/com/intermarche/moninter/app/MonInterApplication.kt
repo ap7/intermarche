@@ -24,13 +24,12 @@ import com.google.android.libraries.places.api.Places
 import com.google.android.libraries.places.api.net.PlacesClient
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.ConsentManager
 import com.intermarche.moninter.tools.NetworkStateMonitor
 import com.intermarche.moninter.tools.wording.PhilologyRepositoryImp
-import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.utils.cacheFlutterEngine
 import com.jcminarro.philology.Philology
 import com.jcminarro.philology.PhilologyInterceptor
@@ -38,7 +37,6 @@ import com.jcminarro.philology.PhilologyRepository
 import com.jcminarro.philology.PhilologyRepositoryFactory
 import io.github.inflationx.viewpump.ViewPump
 import java.util.Locale
-import javax.inject.Inject
 import org.threeten.bp.LocalDate
 import timber.log.Timber
 
@@ -54,15 +52,15 @@ class MonInterApplication : BuildTypeApplication() {
         // This Helper use a static instance of MonInterApplication to get string resources without
         // requiring context argument.
         fun getStringI18N(@StringRes stringRes: Int): String {
-            return WordingServiceImp.getStringI18N(resources, stringRes)
+            return WordingService.getStringI18N(resources, stringRes)
         }
 
         fun getStringI18N(@StringRes stringRes: Int, vararg formatArgs: Any): String {
-            return WordingServiceImp.getStringI18N(resources, stringRes, *formatArgs)
+            return WordingService.getStringI18N(resources, stringRes, *formatArgs)
         }
 
         fun getQuantityStringI18N(@PluralsRes pluralsRes: Int, quantity: Int): String {
-            return WordingServiceImp.getQuantityStringI18N(resources, pluralsRes, quantity)
+            return WordingService.getQuantityStringI18N(resources, pluralsRes, quantity)
         }
 
         fun getQuantityStringI18N(
@@ -70,7 +68,7 @@ class MonInterApplication : BuildTypeApplication() {
             quantity: Int,
             vararg formatArgs: Any
         ): String {
-            return WordingServiceImp.getQuantityStringI18N(
+            return WordingService.getQuantityStringI18N(
                 resources,
                 pluralsRes,
                 quantity,
@@ -90,9 +88,6 @@ class MonInterApplication : BuildTypeApplication() {
 
     private var isAppRunning: Boolean = false
 
-    @Inject
-    lateinit var tagManager: TagManager
-
     private val tokenReceiver = ITMTokenReceiver()
     override fun onCreate() {
         super.onCreate()
@@ -110,7 +105,6 @@ class MonInterApplication : BuildTypeApplication() {
             }
         })
         initBatch()
-        WordingServiceImp.init()
         Places.initialize(this, BuildConfig.GOOGLE_PLACES_KEY)
         placesClient = Places.createClient(this)
         Philology.init(object : PhilologyRepositoryFactory {

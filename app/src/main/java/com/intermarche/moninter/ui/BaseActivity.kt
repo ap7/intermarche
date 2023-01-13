@@ -61,7 +61,6 @@ import com.intermarche.moninter.domain.versionstatus.VersionStatusButtonType.LIN
 import com.intermarche.moninter.domain.versionstatus.VersionStatusButtonType.QUIT
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.featureflipping.FeatureFlippingRepository
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.AppVersionStatusManager
@@ -72,7 +71,6 @@ import com.intermarche.moninter.system.UsabillaKeysUtils
 import com.intermarche.moninter.tools.NetworkStateMonitor
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
-import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.account.management.CustomTabsLogoutHelper
@@ -105,7 +103,6 @@ import io.didomi.sdk.Didomi
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.plusAssign
-import io.reactivex.rxkotlin.subscribeBy
 import javax.inject.Inject
 import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
@@ -117,8 +114,7 @@ import timber.log.Timber
 @Suppress("LargeClass", "TooManyFunctions")
 abstract class BaseActivity(
     private val layoutId: Int = 0,
-    val needReWording: Boolean = true,
-    val remoteConfigFetchEnabled: Boolean = false
+    private val needReWording: Boolean = true
 ) : BuildTypeActivity() {
     @Inject
     lateinit var appVersionManager: AppVersionManager
@@ -554,7 +550,6 @@ abstract class BaseActivity(
         if (!RxErrorHandlerManager.isHandlerInitialized) {
             RxErrorHandlerManager.setHandler()
         }
-        observeOnRemoteConfig()
         UsabillaKeysUtils.displayUsabillaEventIfNeeded(this)
         requestedMandatoryUpdate?.show(supportFragmentManager, "MandatoryUpdateDialog")
         requestedMandatoryUpdate = null
@@ -569,41 +564,6 @@ abstract class BaseActivity(
         }
 
         return super.onPrepareOptionsMenu(menu)
-    }
-
-    private fun observeOnRemoteConfig() {
-        if (!remoteConfigFetchEnabled) return
-        baseCompositeDisposable += remoteConfigContract.fetchRemoteConfigData()
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread()).subscribeBy(
-                onComplete = ::syncWithRemoteConfig,
-                onError = ::syncWithRemoteConfig
-            )
-    }
-
-    open fun syncWithRemoteConfig(error: Throwable? = null) {
-        if (error != null) {
-            // Look in the cause, because throwable is always hiden type
-            // com.google.firebase.remoteconfig.FirebaseRemoteConfigClientException
-            when (error.cause) {
-                // Means no network, nothing to report.
-                is java.net.SocketTimeoutException,
-                is java.net.UnknownHostException,
-                is javax.net.ssl.SSLHandshakeException -> {
-                }
-                else -> exceptionReporter.reportException(error)
-            }
-        }
-
-        remoteOrderStatusConfigUseCase.execute()
-        WordingServiceImp.syncWording()
-        baseCompositeDisposable += featureFlippingRepository.fetchAppFeatures()
-            .map {
-                FeatureFlippingLocal.initAppFeaturesList(it)
-            }
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe({}, { Timber.e(it) })
     }
 
     override fun onStop() {

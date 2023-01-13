@@ -145,6 +145,8 @@ import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.domain.versionstatus.VersionStatusRepo
 import com.intermarche.moninter.featureflipping.FeatureFlippingRepository
+import com.intermarche.moninter.statup.RemoteConfigSyncer
+import com.intermarche.moninter.statup.RemoteConfigSyncerStartWorker
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.AppVersionStatusManager
@@ -318,8 +320,7 @@ class AppModule(private val application: Application) {
         return context.resources.getStringArray(R.array.country_code)
             .zip(context.resources.getStringArray(R.array.countries)) { code, label ->
                 Country(
-                    code,
-                    label
+                    code, label
                 )
             }
     }
@@ -329,8 +330,7 @@ class AppModule(private val application: Application) {
         return context.resources.getIntArray(R.array.genders_code)
             .zip(context.resources.getStringArray(R.array.genders_label)) { code, label ->
                 Gender(
-                    code,
-                    label
+                    code, label
                 )
             }
     }
@@ -398,9 +398,7 @@ class AppModule(private val application: Application) {
         exceptionReporter: ExceptionReporter
     ): SecuredSharedPref {
         return AndroidEncryptedSharedPreferences(
-            context,
-            exceptionReporter,
-            AUTHSTATE_SHAREDPREF_KEY
+            context, exceptionReporter, AUTHSTATE_SHAREDPREF_KEY
         )
     }
 
@@ -438,12 +436,7 @@ class AppModule(private val application: Application) {
         gson: Gson
     ): AccountService {
         return NetworkAccountService(
-            accountApi,
-            onlinePreferences,
-            userLoyaltyStoreInteractor,
-            genders,
-            countries,
-            gson
+            accountApi, onlinePreferences, userLoyaltyStoreInteractor, genders, countries, gson
         )
     }
 
@@ -472,11 +465,7 @@ class AppModule(private val application: Application) {
         onlinePreferences: OnlinePreferences
     ): UserAddressesRepository {
         return NetworkUserAddressesRepository(
-            accountApi,
-            storeApi,
-            geolocationApi,
-            countries,
-            onlinePreferences
+            accountApi, storeApi, geolocationApi, countries, onlinePreferences
         )
     }
 
@@ -613,8 +602,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideAccountSavThemesViewModelFactory(savRepository: SavRepository):
-        AccountSavThemesViewModelFactory =
+    fun provideAccountSavThemesViewModelFactory(savRepository: SavRepository): AccountSavThemesViewModelFactory =
         AccountSavThemesViewModelFactory(savRepository)
 
     @Provides
@@ -624,8 +612,7 @@ class AppModule(private val application: Application) {
         getDynamicUiUseCase: GetDynamicUiUseCase
     ): ProductUniversesViewModelFactory {
         return ProductUniversesViewModelFactory(
-            usecase,
-            getDynamicUiUseCase
+            usecase, getDynamicUiUseCase
         )
     }
 
@@ -644,9 +631,7 @@ class AppModule(private val application: Application) {
         smartConsoPreferencesQuestionnaireRepository: SmartConsoPreferencesQuestionnaireRepository,
         userProfile: UserProfile
     ) = SmartConsoRefreshStrategy(
-        smartConsoPreferencesRepository,
-        smartConsoPreferencesQuestionnaireRepository,
-        userProfile
+        smartConsoPreferencesRepository, smartConsoPreferencesQuestionnaireRepository, userProfile
     )
 
     @Provides
@@ -655,8 +640,7 @@ class AppModule(private val application: Application) {
         storesManager: UserStoresManager
     ): ProductShelvesViewModelFactory {
         return ProductShelvesViewModelFactory(
-            productCategoryRepository,
-            storesManager
+            productCategoryRepository, storesManager
         )
     }
 
@@ -761,6 +745,32 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
+    fun provideRemoteConfigSyncer(
+        featureFlippingRepository: FeatureFlippingRepository,
+        getRemoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase
+    ): RemoteConfigSyncer {
+        return RemoteConfigSyncer(
+            featureFlippingRepository = featureFlippingRepository,
+            getRemoteOrderStatusConfigUseCase = getRemoteOrderStatusConfigUseCase
+        )
+    }
+
+    @Provides
+    @Singleton
+    fun provideRemoteConfigSyncerStartWorker(
+        remoteConfigContract: RemoteConfigContract,
+        remoteConfigSyncer: RemoteConfigSyncer,
+        exceptionReporter: ExceptionReporter
+    ): RemoteConfigSyncerStartWorker {
+        return RemoteConfigSyncerStartWorker(
+            remoteConfigContract = remoteConfigContract,
+            remoteConfigSyncer = remoteConfigSyncer,
+            exceptionReporter = exceptionReporter
+        )
+    }
+
+    @Provides
+    @Singleton
     fun provideSplashViewModelFactory(
         appVersionManager: AppVersionManager,
         appVersionStatusManager: AppVersionStatusManager,
@@ -768,7 +778,7 @@ class AppModule(private val application: Application) {
         remoteOnboardingTemplatesUseCase: GetRemoteOnboardingTemplatesUseCase,
         remoteConfigContract: RemoteConfigContract,
         isFreshVisitorUseCase: IsFreshVisitorUseCase,
-        featureFlippingRepository: FeatureFlippingRepository
+        remoteConfigSyncer: RemoteConfigSyncer
     ): SplashViewModelFactory {
         return SplashViewModelFactory(
             appVersionManager = appVersionManager,
@@ -777,7 +787,7 @@ class AppModule(private val application: Application) {
             appVersionStatusManager = appVersionStatusManager,
             remoteConfigContract = remoteConfigContract,
             isFreshVisitorUseCase = isFreshVisitorUseCase,
-            featureFlippingRepository = featureFlippingRepository
+            remoteConfigSyncer = remoteConfigSyncer
         )
     }
 
@@ -787,8 +797,7 @@ class AppModule(private val application: Application) {
         applicationInfo: ApplicationInfo
     ): AppVersionManager {
         return AppVersionManager(
-            repository = repository,
-            applicationInfo = applicationInfo
+            repository = repository, applicationInfo = applicationInfo
         )
     }
 
@@ -816,9 +825,7 @@ class AppModule(private val application: Application) {
         userAddressesRepository: UserAddressesRepository
     ): EditShippingAddressAssets {
         return EditShippingAddressAssets(
-            countries,
-            upsertShippingAddressInteractor,
-            userAddressesRepository
+            countries, upsertShippingAddressInteractor, userAddressesRepository
         )
     }
 
@@ -873,13 +880,9 @@ class AppModule(private val application: Application) {
         context: Context,
         itmOrdersUseCase: ItmOrdersUseCase,
         remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase
-    ) =
-        AccountOrdersViewModelFactory(
-            resources,
-            context,
-            itmOrdersUseCase,
-            remoteOrderStatusConfigUseCase
-        )
+    ) = AccountOrdersViewModelFactory(
+        resources, context, itmOrdersUseCase, remoteOrderStatusConfigUseCase
+    )
 
     @Provides
     @Singleton
@@ -895,9 +898,7 @@ class AppModule(private val application: Application) {
         notificationManager: MobileNotificationsManager
     ): NotificationsViewModelFactory {
         return NotificationsViewModelFactory(
-            getOptInsUseCase,
-            updateOptInsUseCase,
-            notificationManager
+            getOptInsUseCase, updateOptInsUseCase, notificationManager
         )
     }
 
@@ -944,8 +945,7 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideFavouriteListsViewModelFactory(favouriteListsRepository: FavouriteListsRepository):
-        FavouriteListsViewModelFactory {
+    fun provideFavouriteListsViewModelFactory(favouriteListsRepository: FavouriteListsRepository): FavouriteListsViewModelFactory {
         return FavouriteListsViewModelFactory(favouriteListsRepository)
     }
 
@@ -977,8 +977,7 @@ class AppModule(private val application: Application) {
         tagManager: TagManager
     ): ConsoMieuxPrefsViewModelFactory {
         return ConsoMieuxPrefsViewModelFactory(
-            smartConsoPreferencesUseCase,
-            tagManager
+            smartConsoPreferencesUseCase, tagManager
         )
     }
 
@@ -997,8 +996,7 @@ class AppModule(private val application: Application) {
         smartConsoPreferencesQuestionnaireRepository: SmartConsoPreferencesQuestionnaireRepository
     ): SmartConsoOnBoardingViewModelFactory {
         return SmartConsoOnBoardingViewModelFactory(
-            onlinePreferences,
-            smartConsoPreferencesQuestionnaireRepository
+            onlinePreferences, smartConsoPreferencesQuestionnaireRepository
         )
     }
 
@@ -1045,11 +1043,7 @@ class AppModule(private val application: Application) {
         quantityUpdateUseCase: QuantityUpdateUseCase
     ): ShopViewModelFactory {
         return ShopViewModelFactory(
-            getShopUseCase,
-            storesManager,
-            luckyCartUseCase,
-            tagContext,
-            quantityUpdateUseCase
+            getShopUseCase, storesManager, luckyCartUseCase, tagContext, quantityUpdateUseCase
         )
     }
 
@@ -1169,12 +1163,7 @@ class AppModule(private val application: Application) {
         quantityUpdateUseCase: QuantityUpdateUseCase
     ): ScanHistoryViewModelFactory {
         return ScanHistoryViewModelFactory(
-            useCase,
-            shoppingCart,
-            resources,
-            userSession,
-            tagContext,
-            quantityUpdateUseCase
+            useCase, shoppingCart, resources, userSession, tagContext, quantityUpdateUseCase
         )
     }
 
@@ -1188,12 +1177,7 @@ class AppModule(private val application: Application) {
         quantityUpdateUseCase: QuantityUpdateUseCase
     ): QuickShoppingViewModelFactory {
         return QuickShoppingViewModelFactory(
-            useCase,
-            shoppingCart,
-            resources,
-            userSession,
-            tagContext,
-            quantityUpdateUseCase
+            useCase, shoppingCart, resources, userSession, tagContext, quantityUpdateUseCase
         )
     }
 
@@ -1207,12 +1191,7 @@ class AppModule(private val application: Application) {
         quantityUpdateUseCase: QuantityUpdateUseCase
     ): AlternativesProductViewModelFactory {
         return AlternativesProductViewModelFactory(
-            useCase,
-            shoppingCart,
-            resources,
-            userSession,
-            quantityUpdateUseCase,
-            tagContext
+            useCase, shoppingCart, resources, userSession, quantityUpdateUseCase, tagContext
         )
     }
 
@@ -1225,11 +1204,7 @@ class AppModule(private val application: Application) {
         quantityUpdateUseCase: QuantityUpdateUseCase
     ): BilanConsoProductByScoreViewModelFactory {
         return BilanConsoProductByScoreViewModelFactory(
-            useCase,
-            resources,
-            userSession,
-            tagContext,
-            quantityUpdateUseCase
+            useCase, resources, userSession, tagContext, quantityUpdateUseCase
         )
     }
 
@@ -1256,9 +1231,7 @@ class AppModule(private val application: Application) {
         storeRepository: StoreRepository
     ): PrivateStorePasswordViewModelFactory {
         return PrivateStorePasswordViewModelFactory(
-            saveDriveStore,
-            localPreferences,
-            storeRepository
+            saveDriveStore, localPreferences, storeRepository
         )
     }
 
@@ -1326,8 +1299,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideMobileLandingViewModelFactory(mobileLandingUsecase: MobileLandingUseCase):
-        MobileLandingViewModelFactory {
+    fun provideMobileLandingViewModelFactory(mobileLandingUsecase: MobileLandingUseCase): MobileLandingViewModelFactory {
         return MobileLandingViewModelFactory(mobileLandingUsecase)
     }
 
@@ -1344,8 +1316,7 @@ class AppModule(private val application: Application) {
         getProductDetailsInteractor: GetProductDetailsInteractor
     ): ProductAdditivesExplanationViewModelFactory {
         return ProductAdditivesExplanationViewModelFactory(
-            scoreLevelsRepository,
-            getProductDetailsInteractor
+            scoreLevelsRepository, getProductDetailsInteractor
         )
     }
 
@@ -1357,9 +1328,7 @@ class AppModule(private val application: Application) {
         usualProductsRepository: ProductSearchRepository
     ): ChooseBetweenStoresDialogViewModelFactory {
         return ChooseBetweenStoresDialogViewModelFactory(
-            saveDriveStoreInteractor,
-            userProfile,
-            usualProductsRepository
+            saveDriveStoreInteractor, userProfile, usualProductsRepository
         )
     }
 
@@ -1403,9 +1372,7 @@ class AppModule(private val application: Application) {
         submitUserVouchersInteractor: SubmitUserVouchersInteractor
     ): UserVouchersViewModelFactory {
         return UserVouchersViewModelFactory(
-            getUserVouchersInteractor,
-            voucherFilteringRules,
-            submitUserVouchersInteractor
+            getUserVouchersInteractor, voucherFilteringRules, submitUserVouchersInteractor
         )
     }
 
@@ -1459,10 +1426,7 @@ class AppModule(private val application: Application) {
         stickersUseCase: StickersUseCase
     ): AccountAdvantagesViewModelFactory {
         return AccountAdvantagesViewModelFactory(
-            useCase,
-            customOffersUseCase,
-            remoteParamsUseCase,
-            stickersUseCase
+            useCase, customOffersUseCase, remoteParamsUseCase, stickersUseCase
         )
     }
 
@@ -1475,10 +1439,7 @@ class AppModule(private val application: Application) {
         now: Now
     ): CustomOffersViewModelFactory {
         return CustomOffersViewModelFactory(
-            useCase,
-            advantagesUseCase,
-            resources,
-            now
+            useCase, advantagesUseCase, resources, now
         )
     }
 
@@ -1526,8 +1487,7 @@ class AppModule(private val application: Application) {
         resources: AndroidResources
     ): CustomOfferProductsViewModelFactory {
         return CustomOfferProductsViewModelFactory(
-            useCase,
-            resources
+            useCase, resources
         )
     }
 
@@ -1545,8 +1505,7 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideEmailActivationViewModel(emailActivationService: EmailActivationService):
-        EmailActivationViewModel {
+    fun provideEmailActivationViewModel(emailActivationService: EmailActivationService): EmailActivationViewModel {
         return EmailActivationViewModel(emailActivationService)
     }
 
@@ -1661,8 +1620,7 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideHomeCustomisationViewModelFactory(localPreferences: LocalPreferences):
-        HomeCustomisationViewModelFactory {
+    fun provideHomeCustomisationViewModelFactory(localPreferences: LocalPreferences): HomeCustomisationViewModelFactory {
         return HomeCustomisationViewModelFactory(localPreferences)
     }
 
@@ -1691,9 +1649,7 @@ class AppModule(private val application: Application) {
         notificationManager: MobileNotificationsManager
     ): NotificationCenterViewModelFactory {
         return NotificationCenterViewModelFactory(
-            notificationRepository,
-            context.resources,
-            notificationManager
+            notificationRepository, context.resources, notificationManager
         )
     }
 
@@ -1729,8 +1685,7 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideAccountSavContactFormThemesViewModelFactory(savRepository: SavRepository):
-        AccountSavContactFormThemesViewModelFactory =
+    fun provideAccountSavContactFormThemesViewModelFactory(savRepository: SavRepository): AccountSavContactFormThemesViewModelFactory =
         AccountSavContactFormThemesViewModelFactory(savRepository)
 
     @Provides
@@ -1741,16 +1696,11 @@ class AppModule(private val application: Application) {
         googlePlaceSearch: PlaceSearch,
         locationSource: LocationSource
     ): AccountContactFormDetailsViewModelFactory = AccountContactFormDetailsViewModelFactory(
-        savRepository,
-        localStoreRepository,
-        userProfile,
-        googlePlaceSearch,
-        locationSource
+        savRepository, localStoreRepository, userProfile, googlePlaceSearch, locationSource
     )
 
     @Provides
-    fun provideScoreInitExplanationViewModelFactory(scoreLevelsRepository: ScoreLevelsRepository):
-        InnitExplanationViewModelFactory =
+    fun provideScoreInitExplanationViewModelFactory(scoreLevelsRepository: ScoreLevelsRepository): InnitExplanationViewModelFactory =
         InnitExplanationViewModelFactory(scoreLevelsRepository)
 
     @Provides
@@ -1758,8 +1708,7 @@ class AppModule(private val application: Application) {
         GaugeExplanationViewModelFactory()
 
     @Provides
-    fun provideAppVersionStatusManager(versionStatusRepo: VersionStatusRepo):
-        AppVersionStatusManager {
+    fun provideAppVersionStatusManager(versionStatusRepo: VersionStatusRepo): AppVersionStatusManager {
         return AppVersionStatusManager(versionStatusRepo)
     }
 
@@ -1876,8 +1825,7 @@ class AppModule(private val application: Application) {
         remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase
     ): MarketPlaceOrdersListFragmentViewModelFactory {
         return MarketPlaceOrdersListFragmentViewModelFactory(
-            orderPlacedPageUseCase,
-            remoteOrderStatusConfigUseCase
+            orderPlacedPageUseCase, remoteOrderStatusConfigUseCase
         )
     }
 
@@ -1938,11 +1886,7 @@ class AppModule(private val application: Application) {
         androidResources: AndroidResources,
         quantityUpdateUseCase: QuantityUpdateUseCase
     ) = RecommendationMainViewModelFactoryBuilder(
-        shoppingCart,
-        userSession,
-        tagContext,
-        androidResources,
-        quantityUpdateUseCase
+        shoppingCart, userSession, tagContext, androidResources, quantityUpdateUseCase
     )
 
     @Provides
@@ -1960,13 +1904,12 @@ class AppModule(private val application: Application) {
         localStorageDelegate: LocalStorageDelegate,
         quantityUpdateUseCase: QuantityUpdateUseCase,
         tagManager: TagManager
-    ): MKPOrderDetailViewModelFactoryBuilder =
-        MKPOrderDetailViewModelFactoryBuilder(
-            orderPlacedPagUseCase = orderPlacedPageUseCase,
-            localStorageDelegate = localStorageDelegate,
-            quantityUpdateUseCase = quantityUpdateUseCase,
-            tagManager = tagManager
-        )
+    ): MKPOrderDetailViewModelFactoryBuilder = MKPOrderDetailViewModelFactoryBuilder(
+        orderPlacedPagUseCase = orderPlacedPageUseCase,
+        localStorageDelegate = localStorageDelegate,
+        quantityUpdateUseCase = quantityUpdateUseCase,
+        tagManager = tagManager
+    )
 
     @Provides
     fun provideLocalStorageDelegate(context: Context): LocalStorageDelegate =
@@ -2023,33 +1966,26 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideMkpSellerEvaluationListViewModelFactoryBuilder(
         mkpSellerEvaluationsUseCase: GetMkpSellerEvaluationsUseCase
-    ) =
-        MkpSellerEvaluationListViewModelFactoryBuilder(
-            getMkpSellerEvaluationsUseCase =
-            mkpSellerEvaluationsUseCase
-        )
+    ) = MkpSellerEvaluationListViewModelFactoryBuilder(
+        getMkpSellerEvaluationsUseCase = mkpSellerEvaluationsUseCase
+    )
 
     @Provides
     fun provideProspectusViewModelFactoryBuilder(
         prospectusUseCase: ProspectusProviderUseCase,
         storeManager: UserStoresManager
-    ) =
-        ProspectusListViewModelFactory(
-            prospectusUseCase,
-            storeManager
-        )
+    ) = ProspectusListViewModelFactory(
+        prospectusUseCase, storeManager
+    )
 
     @Provides
     fun provideStoreSearchDelegateFactory(
         geoLocationUsesCase: GeoLocationUsesCase,
         searchStoresUseCase: SearchStoresUseCase,
         changeStoreManager: ChangeStoreManager
-    ) =
-        StoreSearchDelegateFactory(
-            geoLocationUsesCase,
-            searchStoresUseCase,
-            changeStoreManager
-        )
+    ) = StoreSearchDelegateFactory(
+        geoLocationUsesCase, searchStoresUseCase, changeStoreManager
+    )
 
     @Provides
     fun provideStoreUiMapper(context: Context): StoreUiMapper = StoreUiMapperImp(context)
@@ -2111,9 +2047,7 @@ class AppModule(private val application: Application) {
         userProfile: UserProfile,
         userSession: UserSession
     ) = AccountDeletionViewModelFactory(
-        accountRepository,
-        userProfile,
-        userSession
+        accountRepository, userProfile, userSession
     )
 
     @Provides

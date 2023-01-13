@@ -14,7 +14,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
-import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.ui.shared.views.product.filter.FixturesFiltersModel.originFranceFilterViewModel
 import com.intermarche.moninter.ui.shared.views.product.filter.FixturesFiltersModel.originFranceFilterViewModelFFOff
 import com.intermarche.moninter.ui.shared.views.product.filter.ProductsFiltersFixtures.localProducerFilter
@@ -67,7 +67,7 @@ class FiltersViewModelTest {
     fun setup() {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
-        WordingServiceImp.wordingRepository = wordingRepository
+        WordingService.init(wordingRepository)
         viewModel = FiltersViewModel(filtrableProductListUseCase, Mode.Category(), testDispatcher)
         given(filtrableProductListUseCase.currentSort).willReturn(Sort.DEFAULT)
         FeatureFlippingLocal.init(mockPref)

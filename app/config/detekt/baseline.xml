@@ -802,11 +802,11 @@
     <ID>MaxLineLength:Mapping.kt$Query.Filter.Type.UNIVERSE -&gt; if (mode == Mode.PROSPECTUS) R.string.search_filter_group_subfamilies else R.string.search_filter_group_universes</ID>
     <ID>MaxLineLength:Mapping.kt$leftTextWidth = resources.getDimension(if (type == BundleDiscount.Type.UNIT) R.dimen.benefit_text_left_width_bundle_discount_unit else R.dimen.benefit_text_left_width_bundle_discount)</ID>
     <ID>MaxLineLength:Mapping.kt$resources.getString(if (this.shippingMode == STORE_MKP_CODE_PDV_DELIVERY_MODE) R.string.market_place_free_delivery_store else R.string.market_place_free_delivery_house)</ID>
-    <ID>MaxLineLength:MappingTest.kt$MappingTest$given(WordingServiceImp.wordingRepository.getStringByName("benefit_bundle_discount_amount_description"))</ID>
-    <ID>MaxLineLength:MappingTest.kt$MappingTest$given(WordingServiceImp.wordingRepository.getStringByName("benefit_bundle_discount_percentage_description"))</ID>
-    <ID>MaxLineLength:MappingTest.kt$MappingTest$given(WordingServiceImp.wordingRepository.getStringByName("benefit_bundle_discount_unit_description"))</ID>
-    <ID>MaxLineLength:MappingTest.kt$MappingTest$given(WordingServiceImp.wordingRepository.getStringByName("benefit_immediate_reduction_amount_description"))</ID>
-    <ID>MaxLineLength:MappingTest.kt$MappingTest$given(WordingServiceImp.wordingRepository.getStringByName("benefit_immediate_reduction_percentage_description"))</ID>
+    <ID>MaxLineLength:MappingTest.kt$MappingTest$given(WordingService.wordingRepository.getStringByName("benefit_bundle_discount_amount_description"))</ID>
+    <ID>MaxLineLength:MappingTest.kt$MappingTest$given(WordingService.wordingRepository.getStringByName("benefit_bundle_discount_percentage_description"))</ID>
+    <ID>MaxLineLength:MappingTest.kt$MappingTest$given(WordingService.wordingRepository.getStringByName("benefit_bundle_discount_unit_description"))</ID>
+    <ID>MaxLineLength:MappingTest.kt$MappingTest$given(WordingService.wordingRepository.getStringByName("benefit_immediate_reduction_amount_description"))</ID>
+    <ID>MaxLineLength:MappingTest.kt$MappingTest$given(WordingService.wordingRepository.getStringByName("benefit_immediate_reduction_percentage_description"))</ID>
     <ID>MaxLineLength:MarketPlaceOrdersListFragment.kt$MarketPlaceOrdersListFragment$setMessage(MonInterApplication.getStringI18N(R.string.order_mkp_cancellation_success_message))</ID>
     <ID>MaxLineLength:MemoSearchActivity.kt$MemoSearchActivity$quantityTextInitial = if (productItemViewModel.isProductInCart.get()) productItemViewModel.quantityLabel.get() else ""</ID>
     <ID>MaxLineLength:MemoSearchActivity.kt$MemoSearchActivity$supportFragmentManager.findFragmentByTag("android:switcher:" + R.id.pager + ":" + viewPager.currentItem) as? MemoSearchFragment</ID>
@@ -2072,7 +2072,7 @@
     <ID>SwallowedException:itmScenarios.kt$e: NoMatchingViewException</ID>
     <ID>SwallowedException:itmScenarios.kt$e: UiObjectNotFoundException</ID>
     <ID>SwallowedException:wordingService.kt$PhilologyRepositoryImp$e: java.lang.Exception</ID>
-    <ID>SwallowedException:wordingService.kt$WordingServiceImp$e: java.lang.Exception</ID>
+    <ID>SwallowedException:wordingService.kt$WordingService$e: java.lang.Exception</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:AccountViewModel.kt$AccountViewModel$Throwable()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:AppVersionManager.kt$AppVersionManager$Throwable()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:CheckoutSignUpTypeFragmentPagerAdapter.kt$CheckoutSignUpTypeFragmentPagerAdapter$IllegalStateException()</ID>

@@ -5,8 +5,9 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.BundleDiscount
+import com.intermarche.moninter.domain.wording.WordingRepository
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import java.util.Currency
@@ -31,11 +32,12 @@ class MappingTest {
     fun before() {
 
         resources = AndroidResources(RuntimeEnvironment.application)
-        WordingServiceImp.wordingRepository = mock()
-        given(WordingServiceImp.wordingRepository.getStringByName("benefit_immediate_reduction_text")).willReturn(
+        val wordingRepository = mock<WordingRepository>()
+        WordingService.init(wordingRepository)
+        given(wordingRepository.getStringByName("benefit_immediate_reduction_text")).willReturn(
             "DE REMISE\nIMMÉDIATE"
         )
-        given(WordingServiceImp.wordingRepository.getStringByName("benefit_loyalty_card_text")).willReturn(
+        given(wordingRepository.getStringByName("benefit_loyalty_card_text")).willReturn(
             "EN AVANTAGE CARTE"
         )
         locale = Locale.FRANCE

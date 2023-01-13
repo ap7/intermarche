@@ -26,10 +26,11 @@ import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.domain.wording.WordingRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
-import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.ui.account.Data.authProfile
 import com.intermarche.moninter.ui.account.Data.onlineAccount
 import com.intermarche.moninter.ui.account.Data.store
@@ -117,11 +118,12 @@ class LoyaltyViewModelTest {
         )
         given(localPreferences.isLSUpdateRequested()).willReturn(false)
         given(stickersUseCase.getOperationBanner()).willReturn(Single.error(NoDataAvailableException()))
-        WordingServiceImp.wordingRepository = mock()
-        given(WordingServiceImp.wordingRepository.getStringByName("loyalty_cta_create_card")).willReturn(
+        val wordingRepository = mock<WordingRepository>()
+        WordingService.init(wordingRepository)
+        given(wordingRepository.getStringByName("loyalty_cta_create_card")).willReturn(
             "Créer ma carte"
         )
-        given(WordingServiceImp.wordingRepository.getStringByName("loyalty_setup_linking_cta")).willReturn(
+        given(wordingRepository.getStringByName("loyalty_setup_linking_cta")).willReturn(
             "Activer ma carte"
         )
         given(paramsUseCase.getRemoteNumberVisitToBonus()).willReturn(Single.just(3))

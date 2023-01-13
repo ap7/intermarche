@@ -6,9 +6,8 @@ import androidx.viewpager.widget.ViewPager.OnPageChangeListener
 
 abstract class PagerViewBaseActivity(
     layoutId: Int = 0,
-    needReWording: Boolean = true,
-    remoteConfigFetchEnabled: Boolean = false
-) : BaseActivity(layoutId, needReWording, remoteConfigFetchEnabled) {
+    needReWording: Boolean = true
+) : BaseActivity(layoutId, needReWording) {
     var pagerView: ViewPager? = null
     abstract var id: Int?
 

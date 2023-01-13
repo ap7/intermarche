@@ -32,6 +32,7 @@ import com.intermarche.moninter.ui.designsystem.atoms.ItmCheckBox
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey600
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
@@ -92,6 +93,7 @@ fun CommunityBabyScreen(
                 ItmCheckBox(
                     checked = uiState.ongoingPregnancy,
                     labelRes = R.string.community_baby_pregnancy_check,
+                    enabled = uiState.allowEdition,
                     onCheckedChange = {
                         listenerAction.invoke(CommunityBabyAction.UpdatePregnancy)
                     }
@@ -105,6 +107,7 @@ fun CommunityBabyScreen(
                     labelRes = R.string.community_baby_baby_hint,
                     modifier = Modifier.fillMaxWidth(),
                     isError = uiState.nameError,
+                    enabled = uiState.allowEdition,
                     errorMessageRes = R.string.community_baby_error,
                     imeAction = ImeAction.Done
                 )
@@ -123,6 +126,7 @@ fun CommunityBabyScreen(
                         value = uiState.babyBirthDate,
                         onValueChange = {},
                         labelRes = hint,
+                        enabled = uiState.allowEdition,
                         modifier = Modifier.fillMaxWidth(),
                         isError = uiState.dateErrorMessage != null,
                         errorMessageRes = uiState.dateErrorMessage
@@ -133,7 +137,9 @@ fun CommunityBabyScreen(
                             .fillMaxWidth()
                             .height(64.dp)
                             .clickable {
-                                listenerAction.invoke(CommunityBabyAction.DisplayDate)
+                                if (uiState.allowEdition) {
+                                    listenerAction.invoke(CommunityBabyAction.DisplayDate)
+                                }
                             }
                     )
                 }
@@ -145,6 +151,7 @@ fun CommunityBabyScreen(
                     onClick = {
                         listenerAction.invoke(CommunityBabyAction.ValidBaby)
                     },
+                    enabled = uiState.allowEdition,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
@@ -179,17 +186,47 @@ fun CommunityBabyScreen(
 @Preview
 @Composable
 fun PreviewBaby() {
-    CommunityBabyScreen(
-        CommunityBabyDetailsUiState()
-    ) {
-        // Later
+    MonInterTheme {
+        CommunityBabyScreen(
+            CommunityBabyDetailsUiState()
+        ) {
+            // Later
+        }
     }
 }
 
 @Preview
 @Composable
 fun PreviewBabyExtended() {
-    CommunityBabyScreen(
-        CommunityBabyDetailsUiState(conditionsExtended = true)
-    ) { }
+    MonInterTheme {
+        CommunityBabyScreen(
+            CommunityBabyDetailsUiState(conditionsExtended = true)
+        ) { }
+    }
+}
+
+@Preview
+@Composable
+fun PreviewBabyEdit() {
+    MonInterTheme {
+        CommunityBabyScreen(
+            CommunityBabyDetailsUiState(
+                babyName = "nom", babyBirthDate = "18/07/1990",
+                update = true
+            )
+        ) { }
+    }
+}
+
+@Preview
+@Composable
+fun PreviewBabyEditDisabled() {
+    MonInterTheme {
+        CommunityBabyScreen(
+            CommunityBabyDetailsUiState(
+                babyName = "nom", babyBirthDate = "18/07/1990",
+                update = true, allowEdition = false
+            )
+        ) { }
+    }
 }

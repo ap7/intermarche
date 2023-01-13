@@ -71,7 +71,8 @@ class CommunityBabyViewModel(
                             ongoingPregnancy = baby.dueDate != null,
                             babyName = baby.firstName,
                             babyBirthDate = DateFormatter.format(localDate),
-                            update = true
+                            update = true,
+                            allowEdition = baby.birthDate == null
                         )
                     }
                 }
@@ -209,5 +210,6 @@ data class CommunityBabyDetailsUiState(
     val babyBirthDate: String = "",
     val dateErrorMessage: Int? = null,
     val update: Boolean = false,
-    val conditionsExtended: Boolean = false
+    val conditionsExtended: Boolean = false,
+    val allowEdition: Boolean = true
 )

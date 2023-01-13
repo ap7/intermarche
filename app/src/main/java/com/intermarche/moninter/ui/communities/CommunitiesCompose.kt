@@ -133,67 +133,69 @@ fun CommunityCard(
         withElevation = false,
         modifier = Modifier
     ) {
-        CommunityCardEdit(infos, listener)
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-        ) {
+        Box(modifier = Modifier.fillMaxWidth()) {
+            CommunityCardEdit(infos, listener)
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 16.dp, start = 16.dp, end = 16.dp)
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth()
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 16.dp, start = 16.dp, end = 16.dp)
                 ) {
-                    Image(
-                        painterResource(cardInfos.iconID),
-                        null,
-                        modifier = Modifier.size(40.dp)
-                    )
-                    Spacer(modifier = Modifier.width(16.dp))
-                    TextTitle2(labelRes = cardInfos.titleID)
-                }
-                Spacer(modifier = Modifier.height(16.dp))
-                TextContentMB(labelRes = cardInfos.descID)
-                Spacer(modifier = Modifier.height(16.dp))
-            }
-            infos.status?.let {
-                when (it) {
-                    CommunityStatus.EN_COURS_DE_TRAITEMENT -> {
-                        CommunityProcessingContent(infos)
-                    }
-                    CommunityStatus.VALIDE -> {
-                        CommunityValidatedContent(infos, listener)
-                    }
-                    CommunityStatus.ARRIVE_A_EXPIRATION -> {
-                        CommunityExpireSoonContent(infos, listener)
-                    }
-                    CommunityStatus.EXPIRE -> {
-                        CommunityExpiredContent(infos, listener)
-                    }
-                    CommunityStatus.DESINSCRIT -> {
-                        CommunityClosedContent(
-                            infos,
-                            listener
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Image(
+                            painterResource(cardInfos.iconID),
+                            null,
+                            modifier = Modifier.size(40.dp)
                         )
+                        Spacer(modifier = Modifier.width(16.dp))
+                        TextTitle2(labelRes = cardInfos.titleID)
                     }
-                    CommunityStatus.REFUSE -> {
-                        CommunityInvalidContent(infos, listener)
-                    }
-                    CommunityStatus.CLOTURE -> {
-                        CommunityInvalidContent(
-                            infos,
-                            listener
-                        )
-                    }
-                    else -> {
-                        CommunitySubscribeContent(infos, listener)
-                    }
+                    Spacer(modifier = Modifier.height(16.dp))
+                    TextContentMB(labelRes = cardInfos.descID)
+                    Spacer(modifier = Modifier.height(16.dp))
                 }
-            } ?: kotlin.run {
-                CommunitySubscribeContent(infos, listener)
+                infos.status?.let {
+                    when (it) {
+                        CommunityStatus.EN_COURS_DE_TRAITEMENT -> {
+                            CommunityProcessingContent(infos)
+                        }
+                        CommunityStatus.VALIDE -> {
+                            CommunityValidatedContent(infos, listener)
+                        }
+                        CommunityStatus.ARRIVE_A_EXPIRATION -> {
+                            CommunityExpireSoonContent(infos, listener)
+                        }
+                        CommunityStatus.EXPIRE -> {
+                            CommunityExpiredContent(infos, listener)
+                        }
+                        CommunityStatus.DESINSCRIT -> {
+                            CommunityClosedContent(
+                                infos,
+                                listener
+                            )
+                        }
+                        CommunityStatus.REFUSE -> {
+                            CommunityInvalidContent(infos, listener)
+                        }
+                        CommunityStatus.CLOTURE -> {
+                            CommunityInvalidContent(
+                                infos,
+                                listener
+                            )
+                        }
+                        else -> {
+                            CommunitySubscribeContent(infos, listener)
+                        }
+                    }
+                } ?: kotlin.run {
+                    CommunitySubscribeContent(infos, listener)
+                }
             }
         }
     }

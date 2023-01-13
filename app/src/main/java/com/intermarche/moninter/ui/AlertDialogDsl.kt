@@ -9,7 +9,6 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.FontProvider
@@ -19,7 +18,7 @@ import com.intermarche.moninter.utils.inflateStub
 
 class AlertDialogHelper(private val context: Context) {
 
-    private val builder = MaterialAlertDialogBuilder(context)
+    private val builder = AlertDialog.Builder(context)
     private var icon: Int? = null
     private var title: CharSequence? = null
 

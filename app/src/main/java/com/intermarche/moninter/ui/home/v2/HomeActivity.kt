@@ -9,6 +9,7 @@ import android.view.MotionEvent
 import android.view.View
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.core.app.ActivityCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
@@ -438,7 +439,11 @@ class HomeActivity :
 
     override fun onResume() {
         super.onResume()
-        if (shouldShowRequestPermissionRationale(android.Manifest.permission.POST_NOTIFICATIONS)) {
+        if (ActivityCompat.shouldShowRequestPermissionRationale(
+                this,
+                android.Manifest.permission.POST_NOTIFICATIONS
+            )
+        ) {
             Batch.Push.requestNotificationPermission(this)
         }
         manageInAppBatch()

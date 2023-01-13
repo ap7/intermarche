@@ -1,0 +1,89 @@
+package com.intermarche.moninter.ui.account.ordersList.v2
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material.ScrollableTabRow
+import androidx.compose.material3.TabRowDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.google.accompanist.pager.ExperimentalPagerApi
+import com.google.accompanist.pager.HorizontalPager
+import com.google.accompanist.pager.pagerTabIndicatorOffset
+import com.google.accompanist.pager.rememberPagerState
+import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.account.ordersList.v2.itm.OrdersHistoryItm
+import com.intermarche.moninter.ui.account.ordersList.v2.itm.OrdersHistoryViewModel
+import com.intermarche.moninter.ui.account.ordersList.v2.mkp.MkpHistoryViewModel
+import com.intermarche.moninter.ui.account.ordersList.v2.mkp.OrdersMkpHistory
+import com.intermarche.moninter.ui.account.ordersList.v2.tickets.TicketsHistoryItm
+import com.intermarche.moninter.ui.designsystem.ItmTab
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import kotlinx.coroutines.launch
+
+@OptIn(ExperimentalPagerApi::class, kotlinx.coroutines.InternalCoroutinesApi::class)
+@Composable
+fun OrdersHistoryComposeScreen(
+    itmViewModel: OrdersHistoryViewModel,
+    mkpViewModel: MkpHistoryViewModel,
+    listener: (action: OrdersHistoryActions) -> Unit
+) {
+    val itmUiState = itmViewModel.ordersHistory.collectAsState().value
+    val mkpUiState = mkpViewModel.ordersHistory.collectAsState().value
+
+    val pages = arrayListOf(stringResource(id = R.string.orders_list_intermarcher))
+    if (itmUiState.ticketEnabled) pages.add(stringResource(id = R.string.orders_list_tickets))
+    if (itmUiState.mkpEnabled) pages.add(stringResource(id = R.string.orders_list_marketPlace))
+
+    Column {
+        val scope = rememberCoroutineScope()
+        val pagerState = rememberPagerState()
+        ScrollableTabRow(
+            selectedTabIndex = pagerState.currentPage,
+            contentColor = ItmColors.primary,
+            edgePadding = 0.dp,
+            backgroundColor = ItmColors.white,
+            indicator = { tabPositions ->
+                TabRowDefaults.Indicator(
+                    Modifier.pagerTabIndicatorOffset(pagerState, tabPositions)
+                )
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            pages.forEachIndexed { index, title ->
+                ItmTab(
+                    text = title.uppercase(),
+                    selected = pagerState.currentPage == index,
+                    onClick = {
+                        scope.launch {
+                            pagerState.animateScrollToPage(index)
+                        }
+                    }
+                )
+            }
+        }
+        HorizontalPager(
+            count = pages.size,
+            state = pagerState
+        ) { page ->
+            when (page) {
+                0 -> {
+                    OrdersHistoryItm(itmUiState, listener)
+                }
+                1 -> {
+                    if (itmUiState.ticketEnabled) {
+                        TicketsHistoryItm(listener)
+                    } else {
+                        OrdersMkpHistory(mkpUiState, listener)
+                    }
+                }
+                2 -> {
+                    OrdersMkpHistory(mkpUiState, listener)
+                }
+            }
+        }
+    }
+}

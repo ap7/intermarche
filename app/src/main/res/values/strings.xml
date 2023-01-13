@@ -2398,8 +2398,9 @@ en cours</string>
 
     <string name="title_activity_account_orderds_list_with_market_place">AccountOrderdsListWithMarketPlaceActivity
     </string>
-    <string name="orders_list_intermarcher">Intermarché</string>
-    <string name="orders_list_marketPlace">Partenaires</string>
+    <string name="orders_list_intermarcher">Commandes</string>
+    <string name="orders_list_tickets">Tickets de caisse</string>
+    <string name="orders_list_marketPlace">Vendeurs partenaires</string>
 
     <string name="subtitle_order_list_marketplace">Retrouvez le récapitulatif de vos commandes partenaires sur notre plateforme dédiée.</string>
     <string name="title_orders_list_marketplace">Vos commandes partenaires</string>
@@ -3189,6 +3190,7 @@ en cours</string>
     <string name="order_mkp_contact_seller_back_pressed_error_dialog_message_negative_button">Terminer le message</string>
     <string name="order_mkp_contact_seller_error_message">Nous rencontrons un petit problème technique.</string>
     <!-- orders list filters -->
+    <string name="orders_list_filter_title">Période</string>
     <string name="orders_list_filter_three_months">3 derniers mois</string>
     <string name="orders_list_filter_six_months">6 derniers mois</string>
     <string name="orders_list_filter_current_year">Année en cours</string>

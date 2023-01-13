@@ -199,6 +199,8 @@ import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.S
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoOptinViewModelFactory
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModelFactory
 import com.intermarche.moninter.ui.account.ordersList.MarketPlaceOrdersListFragmentViewModelFactory
+import com.intermarche.moninter.ui.account.ordersList.v2.itm.OrdersHistoryViewModelFactory
+import com.intermarche.moninter.ui.account.ordersList.v2.mkp.MkpHistoryViewModelFactory
 import com.intermarche.moninter.ui.account.resetPassword.PasswordResetRequestViewModelFactoryBuilder
 import com.intermarche.moninter.ui.account.sav.AccountContactFormDetailsViewModelFactory
 import com.intermarche.moninter.ui.account.sav.AccountSavContactFormThemesViewModelFactory
@@ -1449,6 +1451,20 @@ class AppModule(private val application: Application) {
         now: Now
     ): CommunitiesViewModelFactory {
         return CommunitiesViewModelFactory(useCase, now)
+    }
+
+    @Provides
+    fun provideOrdersHistoryViewModelFactory(
+        itmOrdersUseCase: ItmOrdersUseCase
+    ): OrdersHistoryViewModelFactory {
+        return OrdersHistoryViewModelFactory(itmOrdersUseCase)
+    }
+
+    @Provides
+    fun provideMkpHistoryViewModelFactory(
+        useCase: OrderPlacedPageUseCase
+    ): MkpHistoryViewModelFactory {
+        return MkpHistoryViewModelFactory(useCase)
     }
 
     @Provides

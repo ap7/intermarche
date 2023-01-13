@@ -437,6 +437,12 @@
       "name": "ConsoMieux Form Data Legacy",
       "description": "",
       "isEnabled": false
+    },
+    {
+      "id": "tech_orders_history_v2",
+      "name": "Historique commandes v2",
+      "description": "",
+      "isEnabled": false
     }
   ]
 }

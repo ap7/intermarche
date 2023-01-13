@@ -72,6 +72,7 @@ import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneD
 import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.account.ordersList.InterMarcheOrderListFragment
 import com.intermarche.moninter.ui.account.ordersList.MarketPlaceOrdersListFragment
+import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActivity
 import com.intermarche.moninter.ui.account.resetPassword.EmailConfirmationResetPasswordActivity
 import com.intermarche.moninter.ui.account.resetPassword.NewPasswordActivity
 import com.intermarche.moninter.ui.account.resetPassword.NewPasswordConfirmationActivity
@@ -311,6 +312,7 @@ interface AppComponent {
     fun inject(accountContactFormDetailsActivity: AccountContactFormDetailsActivity)
     fun inject(notificationCenterActivity: NotificationCenterActivity)
     fun inject(navigableActivity: NavigableActivity)
+    fun inject(activity: OrdersHistoryActivity)
     fun inject(activity: AccountAdvantagesActivity)
     fun inject(activity: CommunitiesActivity)
     fun inject(activity: CommunityFamilyActivity)

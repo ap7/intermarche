@@ -8,8 +8,10 @@ import androidx.viewpager.widget.ViewPager
 import com.google.android.material.tabs.TabLayout
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
+import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -20,7 +22,9 @@ class AccountOrdersListWithMarketPlaceActivity :
 
     companion object {
         fun createIntent(source: Context) =
-            source.intentFor<AccountOrdersListWithMarketPlaceActivity>()
+            if (FeatureFlippingConfig.isOrdersHistoryV2Enabled())
+                source.intentFor<OrdersHistoryActivity>() else
+                source.intentFor<AccountOrdersListWithMarketPlaceActivity>()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

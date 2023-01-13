@@ -28,6 +28,10 @@ import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.getRemoteI
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.getRemoteItmOrderLabel
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.getRemoteMkpOrderLabel
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.outline
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.positiveColor
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.primary
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.warningColor
 
 fun OrderPlaced.toStatusLabel(remoteOrderStatusConfig: RemoteOrderStatusConfig?) = when (status) {
     Status.PENDING_VALIDATION -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(Status.PENDING_VALIDATION)
@@ -148,4 +152,27 @@ fun ORDER_STATUS.extraWording(resources: AndroidResources): String {
         ABORTED -> resources.getString(R.string.order_aborted_info)
         else -> ""
     }
+}
+
+fun ORDER_STATUS.toStatusLabel(): Int = when (this) {
+    CREATION_IN_PROGRESS, PENDING,
+    PENDING_DEBIT, PENDING_DEBIT_PAYMENT -> string.order_status_pending_2
+    PREPARATION_IN_PROGRESS, PREPARED -> string.order_status_prepared
+    REFUSED, UNKNOWN, ABORTED -> string.order_status_refused
+    VALIDATED -> string.order_status_validated_2
+    DELIVERY_IN_PROGRESS -> string.order_status_delivery_in_progress
+    DELIVERED -> string.order_status_delivered
+    CANCELED -> string.order_status_canceled
+    CLOSED -> string.order_status_closed
+    REFUNDED -> string.order_status_refunded
+    INCIDENT_OPEN -> string.order_status_incident_open
+    CONTACT_STORE -> string.order_mkp_status_contact_store
+}
+
+fun OrderPlaced.toStatusColorRes() = when (status) {
+    Status.PENDING_VALIDATION, Status.CONFIRMED,
+    Status.IN_PREPARATION, Status.IN_DELIVERY -> warningColor
+    Status.READY, Status.DELIVERED -> positiveColor
+    Status.DENIED, Status.CANCELED -> outline
+    Status.CONTACT_STORE -> primary
 }

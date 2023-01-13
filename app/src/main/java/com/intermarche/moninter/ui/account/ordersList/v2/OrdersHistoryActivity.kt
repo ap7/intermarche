@@ -1,0 +1,114 @@
+package com.intermarche.moninter.ui.account.ordersList.v2
+
+import android.content.Context
+import android.os.Bundle
+import android.view.MenuItem
+import androidx.activity.viewModels
+import androidx.compose.ui.platform.ComposeView
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.order.OrderPlaced
+import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
+import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.management.AccountActivity
+import com.intermarche.moninter.ui.account.ordersList.v2.itm.OrdersHistoryViewModel
+import com.intermarche.moninter.ui.account.ordersList.v2.itm.OrdersHistoryViewModelFactory
+import com.intermarche.moninter.ui.account.ordersList.v2.mkp.MkpHistoryViewModel
+import com.intermarche.moninter.ui.account.ordersList.v2.mkp.MkpHistoryViewModelFactory
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.order.itm.OrderDetailActivity
+import com.intermarche.moninter.ui.order.mkp.MKPOrderDetailActivity
+import com.intermarche.moninter.ui.store.shop.view.ShopActivity
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import javax.inject.Inject
+
+class OrdersHistoryActivity :
+    NavigableActivity(R.layout.generic_activity_nocart_compose, Type.ACCOUNT) {
+
+    companion object {
+        fun createIntent(source: Context) = source.intentFor<OrdersHistoryActivity>()
+    }
+
+    @Inject
+    lateinit var viewModelItmFactory: OrdersHistoryViewModelFactory
+    private val viewModelItm by viewModels<OrdersHistoryViewModel> { viewModelItmFactory }
+
+    @Inject
+    lateinit var viewModelMkpFactory: MkpHistoryViewModelFactory
+    private val viewModelMkp by viewModels<MkpHistoryViewModel> { viewModelMkpFactory }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        injector.appComponent().inject(this)
+        findViewById<ComposeView>(R.id.generic_compose_view).setContent {
+            MonInterTheme {
+                OrdersHistoryComposeScreen(
+                    viewModelItm,
+                    viewModelMkp,
+                    ordersAction
+                )
+            }
+        }
+        viewModelItm.getItmOrders()
+        viewModelMkp.getMkpOrders()
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == android.R.id.home) {
+            if (isTaskRoot) {
+                goTo(AccountActivity.createIntent(this))
+                finish()
+            } else {
+                super.onBackPressed()
+            }
+        }
+        return true
+    }
+
+    private val ordersAction: (action: OrdersHistoryActions) -> Unit = {
+        when (it) {
+            is OrdersHistoryActions.OrderClicked -> {
+                goTo(
+                    OrderDetailActivity
+                        .createIntent(
+                            this@OrdersHistoryActivity,
+                            it.order.orderNumber
+                        )
+                )
+            }
+            OrdersHistoryActions.RetryItmOrders -> {
+                viewModelItm.getItmOrders()
+            }
+            OrdersHistoryActions.RetryMkpOrders,
+            OrdersHistoryActions.SeeMoreMkpOrders -> {
+                viewModelMkp.getMkpOrders()
+            }
+            is OrdersHistoryActions.OrderTemporalityChanged -> {
+                viewModelItm.temporalityChanged(it.newPos)
+            }
+            OrdersHistoryActions.SeePromos -> {
+                goTo(
+                    ShopActivity.createIntent(
+                        this, PROMOTION_SHOP_ID, contextType = Type.ACCOUNT
+                    )
+                )
+            }
+
+            is OrdersHistoryActions.MkpClicked -> {
+                goTo(MKPOrderDetailActivity.createIntent(this, it.id))
+            }
+        }
+    }
+}
+
+sealed class OrdersHistoryActions {
+    class OrderClicked(val order: OrderPlaced) : OrdersHistoryActions()
+    class MkpClicked(val id: String) : OrdersHistoryActions()
+    class OrderTemporalityChanged(val newPos: Int) : OrdersHistoryActions()
+    object RetryItmOrders : OrdersHistoryActions()
+    object RetryMkpOrders : OrdersHistoryActions()
+    object SeePromos : OrdersHistoryActions()
+    object SeeMoreMkpOrders : OrdersHistoryActions()
+}

@@ -109,6 +109,7 @@ dependencies {
     implementation "com.google.android.play:core:$play_core_version"
 
     testImplementation project(":commons-test")
+    testImplementation project(":domain-fixtures")
 
     testImplementation "androidx.arch.core:core-testing:$androidx_arch_test_version"
     testImplementation "androidx.room:room-testing:$androidx_room_version"

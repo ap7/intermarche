@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.cart
 
 import com.intermarche.moninter.domain.cart.Data as CartData
 import com.intermarche.moninter.domain.store.Data
+import com.intermarche.moninter.domain.store.storeFixtureLegacy
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserShouldChoose
@@ -96,7 +97,7 @@ class CartsStateUseCaseTest {
     @Test
     fun should_emit_empty_cart_model() = runTest(testDispatcher) {
         // Given
-        storeStatusSubject.onNext(StorePresent(Data.store.copy(eCommerceServices = listOf(mock()))))
+        storeStatusSubject.onNext(StorePresent(storeFixtureLegacy.copy(eCommerceServices = listOf(mock()))))
 
         given(shoppingCartRepository.getTotalItems()).willReturn(0)
 
@@ -135,7 +136,7 @@ class CartsStateUseCaseTest {
 
         given(shoppingCartRepository.getAll(CartType.ALL)).willReturn(items)
 
-        storeStatusSubject.onNext(StorePresent(Data.store.copy(eCommerceServices = listOf(mock()))))
+        storeStatusSubject.onNext(StorePresent(storeFixtureLegacy.copy(eCommerceServices = listOf(mock()))))
 
         // When
         val res = useCase.cartsState.first()
@@ -156,7 +157,7 @@ class CartsStateUseCaseTest {
 
         given(shoppingCartRepository.getAll(CartType.ALL)).willReturn(items)
 
-        storeStatusSubject.onNext(StorePresent(Data.store.copy(eCommerceServices = listOf(mock()))))
+        storeStatusSubject.onNext(StorePresent(storeFixtureLegacy.copy(eCommerceServices = listOf(mock()))))
 
         // When
         val res = useCase.cartsState.first()
@@ -193,7 +194,7 @@ class CartsStateUseCaseTest {
 
         given(shoppingCartRepository.getAll(CartType.ALL)).willReturn(items)
 
-        storeStatusSubject.onNext(StorePresent(Data.store.copy(eCommerceServices = listOf(mock()))))
+        storeStatusSubject.onNext(StorePresent(storeFixtureLegacy.copy(eCommerceServices = listOf(mock()))))
 
         // When
         val res = useCase.cartsState.first()

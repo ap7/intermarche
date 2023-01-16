@@ -48,6 +48,7 @@ class RemoteConfigApi(
     override fun getRemoteConfigString(remoteKey: String): Observable<String> {
         return Observable.fromCallable { remoteConfig.getString(remoteKey) }
             .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
     }
 
     override suspend fun getRemoteConfigStringSuspend(remoteKey: String): Result<String> {

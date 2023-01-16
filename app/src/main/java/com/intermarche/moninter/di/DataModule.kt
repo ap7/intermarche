@@ -146,6 +146,7 @@ import com.intermarche.moninter.data.network.versionstatus.VersionStatusRepoImpl
 import com.intermarche.moninter.data.payment.PaymentApi
 import com.intermarche.moninter.data.payment.PaymentRepositoryImpl
 import com.intermarche.moninter.data.remoteActions.RemoteActionsRepositoryImp
+import com.intermarche.moninter.data.remotedatabase.RemoteDataBaseContract
 import com.intermarche.moninter.data.retailmedia.RetailMediaRepositoryImp
 import com.intermarche.moninter.data.retailmedia.XanderApi
 import com.intermarche.moninter.data.scan.ScanHistoryDao
@@ -274,6 +275,7 @@ import com.jakewharton.disklrucache.DiskLruCache
 import dagger.Module
 import dagger.Provides
 import java.io.File
+import javax.inject.Named
 import javax.inject.Singleton
 import kotlinx.coroutines.GlobalScope
 import okhttp3.OkHttpClient
@@ -1400,9 +1402,15 @@ class DataModule {
     fun provideIncidentsRepository(
         remoteConfigContract: RemoteConfigContract,
         gson: Gson,
+        @Named("incident") remoteDataBaseContract: RemoteDataBaseContract,
         preferencesStorage: PreferencesStorage
     ): IncidentsRepository {
-        return IncidentsRepositoryImp(remoteConfigContract, preferencesStorage, gson)
+        return IncidentsRepositoryImp(
+            remoteConfigContract,
+            preferencesStorage,
+            gson,
+            remoteDataBaseContract
+        )
     }
 
     @Provides

@@ -206,6 +206,8 @@ ext {
     turbine_version = "0.7.0"
     landcapist_version = "1.5.0"
     startup_version = "1.1.1"
+    firebase_bom = "31.1.1"
+    lifecycle_process_version = "2.5.1"
 
 
     // androidTest

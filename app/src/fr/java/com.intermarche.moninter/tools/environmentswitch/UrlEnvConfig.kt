@@ -41,7 +41,8 @@ class UrlEnvConfig private constructor(
     val prospectusWsApi: String,
     val xanderApiBaseUrl: String,
     val mkpSellerBaseUrl: String,
-    val mkpSellerRatingBaseUrl: String
+    val mkpSellerRatingBaseUrl: String,
+    val remoteIncidentDataBaseUrl: String
 ) {
 
     companion object {
@@ -64,7 +65,8 @@ class UrlEnvConfig private constructor(
             luckyCartUrl = "https://promomatching.luckycart.com/" +
                 "${BuildConfig.LUCKY_CART_SITE_KEY}/",
             luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
-            paymentEnv = "/payment/v1/payments/"
+            paymentEnv = "/payment/v1/payments/",
+            remoteIncidentDataBaseUrl = "https://qua-incidents-intermarche.europe-west1.firebasedatabase.app"
         )
 
         val INTEG = wsConfig(
@@ -86,7 +88,8 @@ class UrlEnvConfig private constructor(
             luckyCartUrl = "https://promomatching.luckycart.com/" +
                 "${BuildConfig.LUCKY_CART_SITE_KEY}/",
             luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
-            paymentEnv = "/payment/v1/payments/"
+            paymentEnv = "/payment/v1/payments/",
+            remoteIncidentDataBaseUrl = "https://int-incidents-intermarche.europe-west1.firebasedatabase.app/"
         )
 
         val PREPROD = wsConfig(
@@ -108,7 +111,8 @@ class UrlEnvConfig private constructor(
             luckyCartUrl = "https://promomatching.luckycart.com/" +
                 "${BuildConfig.LUCKY_CART_SITE_KEY}/",
             luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
-            paymentEnv = "/payment/v1/payments/"
+            paymentEnv = "/payment/v1/payments/",
+            remoteIncidentDataBaseUrl = "https://ppr-incidents-intermarche.europe-west1.firebasedatabase.app"
         )
 
         val HOMOLOGATION = wsConfig(
@@ -130,7 +134,8 @@ class UrlEnvConfig private constructor(
             luckyCartUrl = "https://promomatching.luckycart.com/" +
                 "${BuildConfig.LUCKY_CART_SITE_KEY}/",
             luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
-            paymentEnv = "/payment/v1/payments/"
+            paymentEnv = "/payment/v1/payments/",
+            remoteIncidentDataBaseUrl = "https://hml-incidents-intermarche.europe-west1.firebasedatabase.app"
         )
 
         // For partners whitelisted (hml-api.internal only accessible by vpn)
@@ -153,7 +158,8 @@ class UrlEnvConfig private constructor(
             luckyCartUrl = "https://promomatching.luckycart.com/" +
                 "${BuildConfig.LUCKY_CART_SITE_KEY}/",
             luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
-            paymentEnv = "/payment/v1/payments/"
+            paymentEnv = "/payment/v1/payments/",
+            remoteIncidentDataBaseUrl = "https://hml-incidents-intermarche.europe-west1.firebasedatabase.app"
         )
         val POSTPROD = wsConfig(
             baseUrl = "https://postprod-api.intermarche.com",
@@ -174,7 +180,8 @@ class UrlEnvConfig private constructor(
             luckyCartUrl = "https://promomatching.luckycart.com/" +
                 "${BuildConfig.LUCKY_CART_SITE_KEY}/",
             luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
-            paymentEnv = "/payment/v1/payments/"
+            paymentEnv = "/payment/v1/payments/",
+            remoteIncidentDataBaseUrl = "https://prd-incidents.europe-west1.firebasedatabase.app"
         )
 
         val PROD = wsConfig(
@@ -196,7 +203,8 @@ class UrlEnvConfig private constructor(
             luckyCartUrl = "https://promomatching.luckycart.com/" +
                 "${BuildConfig.LUCKY_CART_SITE_KEY}/",
             luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
-            paymentEnv = "/payment/v1/payments/"
+            paymentEnv = "/payment/v1/payments/",
+            remoteIncidentDataBaseUrl = "https://prd-incidents-intermarche.europe-west1.firebasedatabase.app"
         )
 
         private fun wsConfig(
@@ -216,7 +224,8 @@ class UrlEnvConfig private constructor(
             luckyCartUrl: String,
             luckyCartGameUrl: String,
             paymentEnv: String,
-            gasStationPath: String = "/gasstation/"
+            gasStationPath: String = "/gasstation/",
+            remoteIncidentDataBaseUrl: String
         ) = UrlEnvConfig(
             accountApiBaseUrl = baseUrl,
             geolocationApiBaseUrl = baseUrl,
@@ -253,7 +262,8 @@ class UrlEnvConfig private constructor(
             prospectusWsApi = baseUrl,
             xanderApiBaseUrl = "https://mediation.adnxs.com/",
             mkpSellerBaseUrl = baseUrl,
-            mkpSellerRatingBaseUrl = baseUrl
+            mkpSellerRatingBaseUrl = baseUrl,
+            remoteIncidentDataBaseUrl = remoteIncidentDataBaseUrl
         )
     }
 }

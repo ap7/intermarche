@@ -52,6 +52,7 @@ import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.data.network.versionstatus.VersionStatusApi
 import com.intermarche.moninter.data.payment.PaymentApi
+import com.intermarche.moninter.data.remotedatabase.RemoteDataBaseContract
 import com.intermarche.moninter.data.retailmedia.XanderApi
 import com.intermarche.moninter.data.retailmedia.XanderCookieJar
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -797,5 +798,12 @@ class NetworkModule {
             urlEnvConfig.productApiBaseUrl,
             gsonConverterFactory
         ).create(MkpSellerProductApi::class.java)
+    }
+
+    @Provides
+    @Named("incident")
+    @Singleton
+    fun provideIncidentRemoteDataBaseContract(urlEnvConfig: UrlEnvConfig): RemoteDataBaseContract {
+        return RemoteDataBaseContract(urlEnvConfig.remoteIncidentDataBaseUrl)
     }
 }

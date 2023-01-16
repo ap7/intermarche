@@ -23,3 +23,16 @@ enum class StatusIncidents(val key: String) {
 enum class IncidentsType(val key: String) {
     PEL("PEL")
 }
+
+@Keep
+data class GlobalIncident(
+    val message: String,
+    val id: String,
+    val title: String?,
+    val severity: GlobalIncidentSeverity,
+    val specificStores: List<String>? = emptyList()
+)
+
+enum class GlobalIncidentSeverity {
+    CRITICAL, WARNING
+}

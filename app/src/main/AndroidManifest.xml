@@ -18,7 +18,8 @@
             android:exported="false"
             tools:node="merge">
             <!-- This entry makes ExampleLoggerInitializer discoverable. -->
-            <meta-data  android:name="com.intermarche.moninter.statup.AppStartUp"
+            <meta-data
+                android:name="com.intermarche.moninter.statup.AppStartUp"
                 android:value="androidx.startup" />
         </provider>
         <activity
@@ -27,7 +28,9 @@
             android:screenOrientation="sensorPortrait"
             android:windowSoftInputMode="adjustResize" />
 
-        <meta-data android:name="asset_statements" android:resource="@string/asset_statements" />
+        <meta-data
+            android:name="asset_statements"
+            android:resource="@string/asset_statements" />
         <meta-data
             android:name="firebase_analytics_collection_enabled"
             android:value="false" />
@@ -64,52 +67,52 @@
         <activity
             android:name=".ui.account.sav.SendMessageSavActivity"
             android:label="@string/message_sav_label"
-            android:windowSoftInputMode="adjustResize"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ui.account.management.AccountActivity"
             android:label="@string/account_title"
             android:launchMode="singleTask"
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.account.management.preferences.NotificationsActivity"
             android:label="@string/preferences_notifications_title"
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.account.management.accountinfo.AccountInfoActivityLegacy"
             android:label="@string/account_info_title"
             android:parentActivityName=".ui.account.management.AccountActivity"
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.account.management.credential.AccountCredentialsInfosActivity"
             android:label="@string/account_info_credentials_title"
+            android:screenOrientation="sensorPortrait"
             android:theme="@style/AppTheme.NavigableActivity"
-            android:windowSoftInputMode="adjustResize"
-            android:screenOrientation="sensorPortrait" />
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".ui.account.management.credential.AccountChangeMailActivity"
             android:label="@string/account_info_change_mail_title"
             android:parentActivityName=".ui.account.management.credential.AccountCredentialsInfosActivity"
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
 
 
         <activity
             android:name=".ui.account.management.accountinfo.AccountInfoActivity"
             android:label="@string/account_info_screen_title"
             android:parentActivityName=".ui.account.management.AccountActivity"
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.account.legal.notice.AccountLegalNoticeActivity"
             android:label="@string/account_legal_notice_screen_title"
             android:parentActivityName=".ui.account.management.AccountActivity"
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
 
         <activity
             android:name=".ui.account.management.deletion.AccountDeletionActivity"
@@ -119,15 +122,15 @@
             android:name=".ui.account.management.profile.AccountProfileActivity"
             android:label="@string/account_profile_title"
             android:parentActivityName=".ui.account.management.accountinfo.AccountInfoActivityLegacy"
+            android:screenOrientation="sensorPortrait"
             android:theme="@style/AppTheme.NavigableActivity"
-            android:windowSoftInputMode="adjustResize"
-            android:screenOrientation="sensorPortrait" />
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ui.account.management.address.AccountAddressesActivity"
             android:label="@string/account_info_addresses_title"
             android:parentActivityName=".ui.account.management.accountinfo.AccountInfoActivityLegacy"
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.account.management.address.AccountEditBillingAddressActivity"
             android:label="@string/account_address_edit_title"
@@ -138,14 +141,14 @@
             android:name=".ui.account.management.address.AccountEditShippingAddressActivity"
             android:label="@string/account_address_edit_title"
             android:parentActivityName=".ui.account.management.address.AccountAddressesActivity"
-            android:windowSoftInputMode="adjustResize"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ui.account.management.address.EditShippingAddressActivity"
             android:label="@string/account_address_edit_title"
             android:parentActivityName=".ui.account.management.address.AccountAddressesActivity"
-            android:windowSoftInputMode="adjustResize"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:windowSoftInputMode="adjustResize" />
 
 
         <activity
@@ -157,42 +160,42 @@
             android:name=".ui.account.management.AccountHelpActivity"
             android:label="@string/account_help_title"
             android:parentActivityName=".ui.account.management.AccountActivity"
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.account.faq.subjects.AccountFAQActivity"
             android:label="@string/account_help_faq_title"
             android:parentActivityName=".ui.account.management.AccountHelpActivity"
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.account.faq.detail.AccountFAQDetailActivity"
             android:parentActivityName=".ui.account.faq.subjects.AccountFAQActivity"
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.account.sav.AccountSavThemesActivity"
             android:label="@string/account_help_message_us"
             android:parentActivityName=".ui.account.management.AccountActivity"
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.account.sav.AccountContactFormThemesActivity"
             android:label="@string/account_contact_form_title"
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.account.sav.AccountContactFormDetailsActivity"
             android:label="@string/account_contact_form_detail_title"
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.account.management.credential.AccountChangePasswordActivity"
             android:label="@string/account_info_change_password_title"
             android:parentActivityName=".ui.account.management.credential.AccountCredentialsInfosActivity"
+            android:screenOrientation="sensorPortrait"
             android:theme="@style/AppTheme.NavigableActivity"
-            android:windowSoftInputMode="adjustPan"
-            android:screenOrientation="sensorPortrait" />
+            android:windowSoftInputMode="adjustPan" />
 
         <activity
             android:name=".ui.account.management.AccountCredentialsSuccessActivity"
@@ -201,7 +204,7 @@
         <activity
             android:name=".ui.account.management.ItmConnectActivity"
             android:launchMode="singleTask"
-            android:theme="@style/AppTheme.Callback"/>
+            android:theme="@style/AppTheme.Callback" />
         <activity
             android:name=".ui.account.loyalty.LoyaltyActivity"
             android:label="@string/loyalty_title"
@@ -211,8 +214,8 @@
             android:name=".ui.account.loyalty.LoyaltyAuthenticationActivity"
             android:label="@string/loyalty_title"
             android:launchMode="singleTask"
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.account.loyalty.SimpleBarCodeScannerActivity"
             android:label="@string/scan_loyalty_card_title"
@@ -314,37 +317,37 @@
             android:name=".ui.checkout.payment.PaymentActivity"
             android:label="@string/payment_title"
             android:launchMode="singleTask"
+            android:screenOrientation="sensorPortrait"
             android:theme="@style/AppTheme.ColorAccent"
-            android:windowSoftInputMode="adjustPan"
-            android:screenOrientation="sensorPortrait" />
+            android:windowSoftInputMode="adjustPan" />
         <activity
             android:name=".ui.checkout.orderrecap.OrderRecapActivity"
-            android:theme="@style/AppTheme.Modal"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.Modal" />
         <activity
             android:name=".ui.favourite.FavouriteProductsActivity"
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.favourite.FavouriteShoppingListDetailsActivity"
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.favourite.FavouriteActivity"
             android:label="@string/favourite_title"
             android:launchMode="singleTask"
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.favourite.FavouriteShoppingListsActivity"
             android:label="@string/favourite_shopping_lists_title"
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.home.v2.HomeActivity"
             android:launchMode="singleTask"
-            android:theme="@style/AppTheme.NavigableActivity.Home"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity.Home" />
         <activity
             android:name=".ui.order.itm.OrderBarcodeActivity"
             android:screenOrientation="sensorLandscape"
@@ -355,28 +358,28 @@
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.order.mkp.rating.SellerRatingFormActivity"
-            android:screenOrientation="sensorPortrait"
-            android:label="@string/mkp_seller_rating_form_title"/>
+            android:label="@string/mkp_seller_rating_form_title"
+            android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.order.mkp.contact.MkpSellerContactActivity"
+            android:label="@string/mkp_contact_seller_title"
             android:screenOrientation="sensorPortrait"
-            android:windowSoftInputMode="adjustResize"
-            android:label="@string/mkp_contact_seller_title" />
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ui.product.families.view.ProductFamiliesActivity"
             android:parentActivityName=".ui.product.shelves.view.ProductShelvesActivity"
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.product.shelves.view.ProductShelvesActivity"
             android:parentActivityName=".ui.product.universes.view.ProductUniversesActivity"
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.product.universes.view.ProductUniversesActivity"
             android:launchMode="singleTask"
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.product.details.ProductDetailsActivity"
             android:screenOrientation="sensorPortrait" />
@@ -385,13 +388,13 @@
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.search.view.SearchActivity"
+            android:screenOrientation="sensorPortrait"
             android:theme="@style/AppTheme.NavigableActivity"
-            android:windowSoftInputMode="adjustPan"
-            android:screenOrientation="sensorPortrait" />
+            android:windowSoftInputMode="adjustPan" />
         <activity
             android:name=".ui.splash.view.SplashScreenActivity"
-            android:screenOrientation="fullSensor"
             android:exported="true"
+            android:screenOrientation="fullSensor"
             android:theme="@style/AppTheme.Launcher">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -405,8 +408,8 @@
             android:name=".ui.store.shop.view.ShopActivity"
             android:label=""
             android:parentActivityName=".ui.home.v2.HomeActivity"
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.store.details.StoreDetailActivity"
             android:screenOrientation="sensorPortrait" />
@@ -415,8 +418,8 @@
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.substitution.SubstitutionActivity"
-            android:theme="@style/AppTheme.Substitution"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.Substitution" />
         <activity
             android:name=".ui.welcome.WelcomeActivity"
             android:screenOrientation="sensorPortrait" />
@@ -432,8 +435,8 @@
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.CallbackActivity"
-            android:theme="@style/AppTheme.Callback"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.Callback" />
         <activity
             android:name=".ui.account.loyalty.FullScreenLoyaltyCardActivity"
             android:screenOrientation="sensorLandscape"
@@ -444,8 +447,8 @@
         <activity
             android:name=".ui.feedback.FeedbackActivity"
             android:label="@string/feedback_title"
-            android:theme="@style/AppTheme"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme" />
         <activity
             android:name=".ui.account.loyalty.voucher.DownloadableVouchersActivity"
             android:label="@string/vouchers_activity"
@@ -464,10 +467,10 @@
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".system.LinkDispatcherActivity"
-            android:theme="@style/AppTheme.DeepLink"
             android:exported="true"
-            android:windowSoftInputMode="stateHidden|adjustResize"
-            android:screenOrientation="sensorPortrait">
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.DeepLink"
+            android:windowSoftInputMode="stateHidden|adjustResize">
             <intent-filter android:label="@string/app_entry_deeplink_title">
                 <action android:name="android.intent.action.VIEW" />
 
@@ -519,14 +522,14 @@
         <activity
             android:name=".ui.cart.view.CartItemCommentActivity"
             android:label="@string/comment_activity"
-            android:windowSoftInputMode="adjustResize"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ui.account.sav.OrdersListSavActivity"
             android:label="@string/account_title"
             android:launchMode="singleTask"
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
 
         <activity
             android:name=".ui.search.SearchBarCodeScannerActivity"
@@ -537,23 +540,23 @@
             android:name=".ui.scan.ScanHistoryActivity"
             android:label="@string/scan_history_title"
             android:parentActivityName=".ui.search.SearchBarCodeScannerActivity"
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.quickShopping.QuickShoppingActivity"
             android:label="@string/quick_shopping_title"
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.account.consomieux.bilanconso.BilanConsoProductByScoreActivity"
             android:parentActivityName=".ui.account.consomieux.BilanConsoReportsActivity"
-            android:theme="@style/AppTheme.SmartConso"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.SmartConso" />
         <activity
             android:name=".ui.account.consomieux.bilanconso.AlternativesProductActivity"
             android:label="@string/alternatives_product_subtitle"
-            android:theme="@style/AppTheme.SmartConso"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.SmartConso" />
         <activity
             android:name=".ui.SignOutActivity"
             android:screenOrientation="sensorPortrait" />
@@ -580,20 +583,20 @@
             android:name=".ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity"
             android:label="@string/score_title"
             android:parentActivityName=".ui.account.management.AccountActivity"
-            android:theme="@style/AppTheme.SmartConso"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.SmartConso" />
         <activity
             android:name=".ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity"
             android:label="@string/score_custom_button"
             android:parentActivityName=".ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity"
-            android:theme="@style/AppTheme.SmartConso"
-            android:screenOrientation="sensorPortrait" />
-      <activity
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.SmartConso" />
+        <activity
             android:name=".ui.account.management.smartconso.form.ConsoMieuxPrefsActivity"
             android:label="@string/score_custom_button"
             android:parentActivityName=".ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity"
-            android:theme="@style/AppTheme.SmartConso"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.SmartConso" />
 
         <activity
             android:name=".ui.account.management.smartconso.form.recap.ConsoMieuxRecapActivity"
@@ -601,31 +604,30 @@
             android:parentActivityName=".ui.account.consomieux.AccountConsoMieuxActivity"
             android:theme="@style/AppTheme.SmartConso"
             android:screenOrientation="sensorPortrait" />
-
         <activity
             android:name=".ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity"
             android:label="@string/score_filter_title"
             android:parentActivityName=".ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity"
-            android:theme="@style/AppTheme.SmartConso"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.SmartConso" />
         <activity
             android:name=".ui.account.management.smartconso.questionnaire.SmartConsoMilestoneActivity"
             android:label="@string/score_title"
             android:parentActivityName=".ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity"
-            android:theme="@style/AppTheme.SmartConso"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.SmartConso" />
         <activity
             android:name=".ui.account.management.smartconso.optin.SmartConsoOptinActivity"
             android:label="@string/score_title"
             android:parentActivityName=".ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity"
-            android:theme="@style/AppTheme.SmartConso"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.SmartConso" />
         <activity
             android:name=".ui.account.management.smartconso.onboarding.SmartConsoOnBoardingActivity"
             android:label="@string/score_custom_button"
             android:parentActivityName=".ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity"
-            android:theme="@style/AppTheme.SmartConso"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.SmartConso" />
         <activity
             android:name=".ui.product.details.PreferencesNutritionInnitListingActivity"
             android:parentActivityName=".ui.product.details.ProductDetailsActivity"
@@ -717,14 +719,14 @@
             android:name="io.flutter.embedding.android.FlutterFragmentActivity"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
             android:hardwareAccelerated="true"
-            android:windowSoftInputMode="adjustResize"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ui.prospectus.view.FlutterProspectusActivity"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
             android:hardwareAccelerated="true"
-            android:windowSoftInputMode="adjustResize"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ui.recommendation.RecommendationActivity"
             android:label="@string/recommendation_label"
@@ -747,8 +749,8 @@
         <activity
             android:name=".ui.galleries.GalleriesActivity"
             android:label="@string/home_shop_promotions"
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.offers.CustomOffersActivity"
             android:label="@string/custom_offers_title"
@@ -757,15 +759,15 @@
             android:name=".ui.communities.CommunitiesActivity"
             android:label="@string/communities_title"
             android:screenOrientation="sensorPortrait" />
-       <activity
+        <activity
             android:name=".ui.communities.families.CommunityFamilyActivity"
             android:label="@string/community_family_signup_title_screen"
             android:screenOrientation="sensorPortrait" />
-         <activity
+        <activity
             android:name=".ui.communities.families.attachment.CommunityFamilyAttachmentActivity"
             android:label="@string/community_family_signup_title_screen"
             android:screenOrientation="sensorPortrait" />
-       <activity
+        <activity
             android:name=".ui.communities.babies.CommunityBabyActivity"
             android:label="@string/community_baby_activity_title"
             android:screenOrientation="sensorPortrait" />
@@ -783,17 +785,20 @@
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.mkp.sellerinfo.MkpSellerEvaluationsListActivity"
-            android:screenOrientation="sensorPortrait"
+            android:label="@string/mkp_seller_reviews_title"
             android:launchMode="singleTop"
-            android:label="@string/mkp_seller_reviews_title" />
+            android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.mkp.selleroffer.MkpSellerOfferActivity"
             android:launchMode="singleTop"
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.prospectus.prosprectusList.ProspectusListActivity"
-            android:screenOrientation="sensorPortrait"
-            android:label="@string/prospectus_item_title" />
+            android:label="@string/prospectus_item_title"
+            android:screenOrientation="sensorPortrait" />
+        <activity
+            android:name=".ui.CriticalIncidentActivity"
+            android:screenOrientation="sensorPortrait" />
 
         <meta-data
             android:name="com.google.android.geo.API_KEY"
@@ -810,8 +815,13 @@
             android:required="false" />
     </application>
 
-    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
-    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
     <uses-permission android:name="android.permission.CAMERA" />
 
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
@@ -825,7 +835,7 @@
     <uses-permission android:name="android.permission.FLASHLIGHT" />
 
     <uses-permission android:name="android.permission.VIBRATE" />
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-    <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
 
 </manifest>

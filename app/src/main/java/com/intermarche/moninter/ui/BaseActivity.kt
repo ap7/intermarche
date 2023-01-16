@@ -50,6 +50,8 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ResetAppDataUseCase
+import com.intermarche.moninter.domain.incidents.GlobalIncidentSeverity
+import com.intermarche.moninter.domain.incidents.IncidentsUseCase
 import com.intermarche.moninter.domain.onboarding.ActionOnAddToCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
@@ -106,6 +108,7 @@ import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
 import net.openid.appauth.browser.BrowserSelector
@@ -154,6 +157,9 @@ abstract class BaseActivity(
 
     @Inject
     lateinit var exceptionReporter: ExceptionReporter
+
+    @Inject
+    lateinit var incidentsUseCase: IncidentsUseCase
 
     lateinit var signOutViewModel: SignOutViewModel
 
@@ -287,11 +293,46 @@ abstract class BaseActivity(
             }
         }
 
+    var dialogIncident: Dialog? = null
+
     @Suppress("ComplexCondition")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         lifecycleScope.launch {
             repeatOnLifecycle(RESUMED) {
+                incidentsUseCase.globalIncident.collectLatest { globalIncident ->
+                    when (globalIncident?.severity) {
+                        GlobalIncidentSeverity.CRITICAL -> {
+                            dismissGlobalIncidentDialogs()
+                            goTo(
+                                CriticalIncidentActivity.createIntent(
+                                    this@BaseActivity,
+                                    globalIncident.message,
+                                    globalIncident.title
+                                )
+                            )
+                        }
+                        GlobalIncidentSeverity.WARNING -> {
+                            dismissGlobalIncidentDialogs()
+                            dialogIncident = showAlertDialog {
+                                globalIncident.title?.let {
+                                    setTitle(it)
+                                }
+                                setCancelable(false)
+                                setMessage(globalIncident.message)
+                                setPositiveButton(R.string.close_dialog) { dialog, _ ->
+                                    dialog.dismiss()
+                                    lifecycleScope.launch {
+                                        incidentsUseCase.onUserActionGlobalIncident(globalIncident)
+                                    }
+                                }
+                            }
+                        }
+                        null -> {
+                            dismissGlobalIncidentDialogs()
+                        }
+                    }
+                }
                 NetworkStateMonitor.onNetworkResumedFlow.collect {
                     Timber.e("checkVersionApp")
                     checkVersionApp()
@@ -309,6 +350,11 @@ abstract class BaseActivity(
             didomiInstance.setupUI(this)
         }
         manageOnAddToCartAdditionalEvents()
+    }
+
+    private fun dismissGlobalIncidentDialogs() {
+        dialogIncident?.dismiss()
+        dialogIncident = null
     }
 
     private fun manageOnAddToCartAdditionalEvents() {
@@ -378,7 +424,7 @@ abstract class BaseActivity(
     }
 
     fun showBusinessExceptionDialog(
-        title: String,
+        title: String?,
         message: String? = null,
         @DrawableRes iconId: Int? = null,
         cta: String = getString(R.string.ok)

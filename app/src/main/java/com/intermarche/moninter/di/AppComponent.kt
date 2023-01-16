@@ -12,6 +12,7 @@ import com.intermarche.moninter.statup.UniqueIdGeneratorInitializer
 import com.intermarche.moninter.system.LinkDispatcherActivity
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.BuildTypeActivity
+import com.intermarche.moninter.ui.CriticalIncidentActivity
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.SignOutActivity
@@ -393,4 +394,5 @@ interface AppComponent {
     fun inject(tagManagerInitializer: TagManagerInitializer)
     fun inject(dynatraceInitializer: DynatraceInitializer)
     fun inject(abTestInitializer: ABTestInitializer)
+    fun inject(criticalIncidentActivity: CriticalIncidentActivity)
 }

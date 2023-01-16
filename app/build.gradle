@@ -262,7 +262,8 @@ dependencies {
     implementation(project(':tools:debugger'))
     implementation(project(':design-system'))
     implementation "dev.chrisbanes.snapper:snapper:$compose_snap_version"
-
+    implementation platform("com.google.firebase:firebase-bom:$firebase_bom")
+    implementation 'com.google.firebase:firebase-database'
     // Partners
     implementation "com.adjust.sdk:adjust-android:$adjust_version"
     debugImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
@@ -318,10 +319,10 @@ dependencies {
     implementation "com.google.android.libraries.places:places:$google_places_version"
     implementation "com.google.android.material:material:$material_version"
     implementation "com.google.dagger:dagger:$dagger_version"
-    implementation "com.google.firebase:firebase-analytics:$firebase_analytics"
-    implementation "com.google.firebase:firebase-core:$firebase_core_version"
-    implementation "com.google.firebase:firebase-crashlytics:$firebase_crashlytics"
-    implementation "com.google.firebase:firebase-messaging:$firebase_messaging_version"
+    implementation "com.google.firebase:firebase-analytics"
+
+    implementation "com.google.firebase:firebase-crashlytics"
+    implementation "com.google.firebase:firebase-messaging"
     implementation "com.google.zxing:core:$zxing_version"
     implementation "com.jakewharton.rxrelay2:rxrelay:$rxrelay_version"
     implementation "com.jcminarro:Philology:$philology_version"

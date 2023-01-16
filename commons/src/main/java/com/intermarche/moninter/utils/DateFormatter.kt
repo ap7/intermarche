@@ -2,7 +2,6 @@ package com.intermarche.moninter.utils
 
 import java.text.SimpleDateFormat
 import java.util.Calendar
-import java.util.Locale
 import org.threeten.bp.LocalDate
 import org.threeten.bp.Month
 import org.threeten.bp.ZoneId
@@ -33,7 +32,7 @@ object DateFormatter {
     val communityDateFormatter: DateTimeFormatter =
         DateTimeFormatter.ofPattern(DATE_COMMUNITY_PATTERN)
 
-    fun format(year: Int, month: Month, dayOfMonth: Int, locale: Locale): String {
+    fun format(year: Int, month: Month, dayOfMonth: Int): String {
         return format(LocalDate.of(year, month, dayOfMonth))
     }
 

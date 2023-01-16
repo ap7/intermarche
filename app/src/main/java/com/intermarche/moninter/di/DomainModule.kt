@@ -855,8 +855,11 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideIncidentsUseCase(incidentsRepository: IncidentsRepository): IncidentsUseCase {
-        return IncidentsUseCase(incidentsRepository)
+    fun provideIncidentsUseCase(
+        incidentsRepository: IncidentsRepository,
+        userStoresManager: UserStoresManager
+    ): IncidentsUseCase {
+        return IncidentsUseCase(incidentsRepository, userStoresManager)
     }
 
     @Provides

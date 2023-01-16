@@ -21,9 +21,7 @@ object BannerConfig {
     const val DISPLAY_PLACEMENT_ID_RELEASE = 23738496
 
     const val HOME_PLACEMENT_V2_ID_DEBUG = 28351968
-
-    // FIX: change prod id when done.
-    const val HOME_PLACEMENT_V2_ID_RELEASE = 23369241
+    const val HOME_PLACEMENT_V2_ID_RELEASE = 28776277
     const val HOME_PLACEMENT_ID_DEBUG = 23807581
     const val HOME_PLACEMENT_ID_RELEASE = 23369241
     const val DISPLAY_RATIO: Float = 1077.0F / 480.0F

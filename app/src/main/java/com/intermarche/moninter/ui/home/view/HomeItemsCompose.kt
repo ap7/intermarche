@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -23,11 +22,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
 import com.intermarche.moninter.R
@@ -39,8 +36,8 @@ import com.intermarche.moninter.ui.account.management.discount.HomeLoyaltyVisitC
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.TagAccent
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.home.HomeUiState
 import kotlinx.coroutines.flow.StateFlow
 
@@ -61,7 +58,8 @@ fun StoreAndLastOrderCompose(
     currentState.value.apply {
         MonInterTheme {
             Column(
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
                     .padding(horizontal = 8.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
@@ -153,7 +151,7 @@ fun StoreMessageCompose(message: String) {
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(
-                            style = MaterialTheme.typography.headlineMedium,
+                            style = ItmTextStyles.contentMB,
                             text = stringResource(id = R.string.store_message_title)
                         )
                         Icon(
@@ -169,7 +167,6 @@ fun StoreMessageCompose(message: String) {
                     Text(
                         text = message,
                         overflow = TextOverflow.Ellipsis,
-                        style = MaterialTheme.typography.bodyMedium,
                         maxLines = numberLines
                     )
                 }
@@ -189,7 +186,9 @@ fun RedoOrderCompose(onRedoOrderClick: () -> Unit) {
             withElevation = true
         ) {
             ConstraintLayout(
-                Modifier.fillMaxWidth().wrapContentHeight()
+                Modifier
+                    .fillMaxWidth()
+                    .wrapContentHeight()
                     .clickable { onRedoOrderClick.invoke() }
             ) {
                 val (image, newFeature) = createRefs()
@@ -216,16 +215,12 @@ fun RedoOrderCompose(onRedoOrderClick: () -> Unit) {
                 ) {
                     Text(
                         text = stringResource(id = string.home_redo_order_title),
-                        fontFamily = opensansFont,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 14.sp
+                        style = ItmTextStyles.contentMB,
                     )
                     Text(
                         text = stringResource(id = string.home_redo_order_action),
+                        style = ItmTextStyles.buttonM,
                         color = ItmColors.primary,
-                        fontFamily = opensansFont,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 14.sp,
                         modifier = Modifier.padding(top = 4.dp)
                     )
                 }

@@ -1,26 +1,20 @@
 package com.intermarche.moninter.ui.home.view
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstraintLayout
@@ -34,8 +28,9 @@ import com.intermarche.moninter.domain.order.OrderPlaced.Status.CONFIRMED
 import com.intermarche.moninter.domain.order.OrderPlaced.StoreInfo
 import com.intermarche.moninter.domain.order.OrderPlaced.TimeSlot
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
+import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
+import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.home.UiLastOrder
 import com.intermarche.moninter.utils.now
 import java.util.Currency
@@ -43,54 +38,54 @@ import java.util.Currency
 @Composable
 fun LastOrderSection(orderInfo: UiLastOrder, onOrderClick: (OrderPlaced) -> Unit) {
     MonInterTheme {
-        Box(Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
-            Card(
-                elevation = CardDefaults.cardElevation(2.dp),
-                modifier = Modifier
+        ItmCard(
+            withElevation = true,
+            modifier = Modifier
+                .fillMaxWidth(),
+            onClick = { onOrderClick.invoke(orderInfo.order) }
+        ) {
+            ConstraintLayout(
+                Modifier
                     .fillMaxWidth()
-                    .clickable { onOrderClick.invoke(orderInfo.order) }
+                    .wrapContentHeight()
             ) {
-                ConstraintLayout(Modifier.fillMaxWidth().wrapContentHeight()) {
-                    val (image) = createRefs()
+                val (image) = createRefs()
 
-                    Image(
-                        painterResource(orderInfo.accessModeImageRes),
-                        modifier = Modifier
-                            .size(24.dp)
-                            .constrainAs(image) {
-                                top.linkTo(parent.top)
-                                bottom.linkTo(parent.bottom)
-                                start.linkTo(parent.start, margin = 16.dp)
-                            },
-                        contentDescription = null
-                    )
+                Image(
+                    painterResource(orderInfo.accessModeImageRes),
+                    modifier = Modifier
+                        .size(24.dp)
+                        .constrainAs(image) {
+                            top.linkTo(parent.top)
+                            bottom.linkTo(parent.bottom)
+                            start.linkTo(parent.start, margin = 16.dp)
+                        },
+                    contentDescription = null
+                )
 
-                    Column(
-                        verticalArrangement = Arrangement.SpaceAround,
-                        modifier = Modifier.constrainAs(createRef()) {
-                            top.linkTo(parent.top, margin = 8.dp)
-                            bottom.linkTo(parent.bottom, margin = 8.dp)
-                            start.linkTo(image.end, margin = 16.dp)
-                            end.linkTo(parent.end)
-                            width = Dimension.fillToConstraints
-                        }
-                    ) {
-                        Row {
-                            Text(
-                                text = stringResource(id = string.my_order_home_title),
-                                fontFamily = intermarcheFont,
-                                fontWeight = FontWeight.Bold
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(
-                                text = orderInfo.status,
-                                color = Color(orderInfo.statusColorRes),
-                                fontFamily = intermarcheFont,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                        Text(text = orderInfo.pickUpDateTime)
+                Column(
+                    verticalArrangement = Arrangement.SpaceAround,
+                    modifier = Modifier.constrainAs(createRef()) {
+                        top.linkTo(parent.top, margin = 8.dp)
+                        bottom.linkTo(parent.bottom, margin = 8.dp)
+                        start.linkTo(image.end, margin = 16.dp)
+                        end.linkTo(parent.end)
+                        width = Dimension.fillToConstraints
                     }
+                ) {
+                    Row {
+                        Text(
+                            text = stringResource(id = string.my_order_home_title),
+                            style = ItmTextStyles.contentMB,
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = orderInfo.status,
+                            color = Color(orderInfo.statusColorRes),
+                            style = ItmTextStyles.contentMB,
+                        )
+                    }
+                    Text(text = orderInfo.pickUpDateTime)
                 }
             }
         }

@@ -4,7 +4,6 @@ import com.google.android.gms.tasks.Tasks
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.runSuspendCatching
 import io.reactivex.Observable
 import java.util.concurrent.TimeUnit
@@ -47,8 +46,6 @@ class RemoteConfigApi(
 
     override fun getRemoteConfigString(remoteKey: String): Observable<String> {
         return Observable.fromCallable { remoteConfig.getString(remoteKey) }
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
     }
 
     override suspend fun getRemoteConfigStringSuspend(remoteKey: String): Result<String> {

@@ -62,7 +62,9 @@ data class ProductDetailsJson(
     @SerializedName("isPresentAlcoholProduct") val isPresentAlcoholProduct: Boolean? = null,
     @SerializedName("energyClass") val energyClass: String? = null,
     @SerializedName("repairIndex") val repairIndex: RepairIndexJson? = null,
-    @SerializedName("retailerBrand") val retailerBrandJson: RetailerBrandJson? = null
+    @SerializedName("retailerBrand") val retailerBrandJson: RetailerBrandJson? = null,
+    @SerializedName("everydayProductAtBestPrice") val isEverydayProductAtBestPrice: Boolean? = null
+
 )
 
 @Keep
@@ -292,6 +294,7 @@ fun ProductDetailsJson.toProductJson(): ProductJson {
         weightUnit = categories?.global?.weightUnit,
         standardProductScoreInnitJson = productScoreInnitDefaultJson,
         customProductScoreInnitJson = customProductScoreInnitJson,
-        libelleGrammage = categories?.global?.libelleGrammage
+        libelleGrammage = categories?.global?.libelleGrammage,
+        isEverydayProductAtBestPrice = isEverydayProductAtBestPrice ?: false
     )
 }

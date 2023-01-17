@@ -14,15 +14,12 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Divider
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -31,7 +28,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.onFocusEvent
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
@@ -46,10 +42,8 @@ import com.intermarche.moninter.ui.designsystem.atoms.ItmSwitch
 import com.intermarche.moninter.ui.designsystem.atoms.ItmTextButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLR
-import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
-import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
-import com.intermarche.moninter.ui.designsystem.molecules.ItmDialogCustomContent
+import com.intermarche.moninter.ui.designsystem.molecules.ItmDialog
 import com.intermarche.moninter.ui.designsystem.molecules.ItmOutlinedTextField
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarSearch
@@ -454,52 +448,13 @@ fun AddressNotFoundPopup(
     onClickEditAddress: (() -> Unit)?,
     onClickDismissPopup: () -> Unit
 ) {
-    ItmDialogCustomContent(
+    ItmDialog(
         onDismissRequest = onClickDismissPopup,
         titleRes = R.string.account_address_edit_address_not_found_title,
         primaryActionLabelRes = R.string.account_address_edit_address_not_found_cta,
         primaryAction = onClickEditAddress ?: onClickDismissPopup,
         secondaryActionLabelRes = R.string.cancel,
         secondaryAction = if (onClickEditAddress != null) onClickDismissPopup else null,
-        horizontalPadding = 24.dp
-    ) {
-        Column(
-            verticalArrangement = spacedBy(24.dp),
-            modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp)
-        ) {
-            TextContentMR(
-                labelRes = R.string.account_address_edit_address_not_found_desc,
-                color = ItmColors.defaultTextColor
-            )
-            Surface(
-                shape = RoundedCornerShape(8.dp),
-                color = ItmColors.green50
-            ) {
-                Column(
-                    verticalArrangement = spacedBy(8.dp),
-                    modifier = Modifier.padding(16.dp)
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = spacedBy(8.dp)
-                    ) {
-                        Icon(
-                            painterResource(id = R.drawable.ic_lightbulb),
-                            contentDescription = null,
-                            tint = ItmColors.positiveColor
-                        )
-                        TextContentMB(
-                            labelRes = R.string.account_address_edit_address_not_found_advice,
-                            color = ItmColors.positiveColor
-                        )
-                    }
-
-                    TextContentMR(
-                        labelRes = R.string.account_address_edit_address_not_found_neighbor,
-                        color = ItmColors.positiveColor
-                    )
-                }
-            }
-        }
-    }
+        messageRes = R.string.account_address_edit_address_not_found_message
+    )
 }

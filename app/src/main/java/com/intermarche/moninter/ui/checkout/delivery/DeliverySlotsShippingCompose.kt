@@ -2,16 +2,13 @@ package com.intermarche.moninter.ui.checkout.delivery
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -88,7 +85,6 @@ private fun ShouldRectifyAddress(
             OneLineInfoCard(
                 labelString = address,
                 modifier = Modifier.padding(top = 24.dp),
-                iconRes = R.drawable.ic_location_warning
             )
 
             ItmFilledButton(
@@ -137,7 +133,6 @@ internal fun RectifyAddress(
             OneLineInfoCard(
                 labelString = address,
                 modifier = Modifier.padding(top = 24.dp),
-                iconRes = R.drawable.ic_location_warning
             )
 
             suggestions?.let {
@@ -188,32 +183,20 @@ private fun OneLineInfoCard(
     @StringRes labelRes: Int? = null,
     labelAnnotatedString: AnnotatedString? = null,
     labelResData: LabelHolder? = null,
-    iconRes: Int = R.drawable.ic_location_warning,
     modifier: Modifier = Modifier
 ) {
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(8.dp),
-        color = ItmColors.orange50
+        color = ItmColors.blueGrey
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-                .padding(vertical = 8.dp, horizontal = 16.dp)
-        ) {
-            Icon(
-                painterResource(iconRes),
-                contentDescription = null,
-                tint = ItmColors.warningColor,
-                modifier = Modifier.padding(end = 8.dp)
-            )
-            TextContentMR(
-                labelString = labelString,
-                labelRes = labelRes,
-                labelAnnotatedString = labelAnnotatedString,
-                labelResData = labelResData,
-                color = ItmColors.defaultTextColor
-            )
-        }
+        TextContentMR(
+            labelString = labelString,
+            labelRes = labelRes,
+            labelAnnotatedString = labelAnnotatedString,
+            labelResData = labelResData,
+            color = ItmColors.defaultTextColor,
+            modifier = Modifier.padding(vertical = 8.dp, horizontal = 16.dp)
+        )
     }
 }

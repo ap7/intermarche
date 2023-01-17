@@ -261,14 +261,12 @@ fun StoreListItemCompose(
                         }
                     )
                     ItmFilledButton(
-                        labelRes = if (uiStore.store.isPrivate) {
-                            R.string.store_locator_list_item_primary_button_text_private_store
-                        } else R.string.store_locator_list_item_primary_button_text,
+                        labelRes = R.string.store_locator_list_item_primary_button_text,
                         onClick = {
                             action.invoke(StoresResultUiActions.ChooseStore(uiStore = uiStore))
                         },
                         isLarge = false,
-                        withAutoSize = true
+                        withAutoSize = false
                     )
                 }
             }

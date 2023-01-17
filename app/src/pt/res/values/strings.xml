@@ -3068,7 +3068,6 @@
     <string name="store_locator_list_item_access_mode_shipping">T_Livraison</string>
     <string name="store_locator_list_item_secondary_button_text">T_Plus d\'informations</string>
     <string name="store_locator_list_item_primary_button_text">T_Choisir ce magasin</string>
-  <string name="store_locator_list_item_primary_button_text_private_store">T_Saisir le code d\'accès</string>
   <string name="store_locator_list_item_gas_station">T_Station service</string>
   <string name="store_locator_list_item_gas_station_type">24/7</string>
   <string name="store_locator_flow_title_when_store_present">T_Changer de magasin</string>

@@ -9,8 +9,10 @@ import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext.Companion.GA_SEPARTOR
+import com.intermarche.moninter.analytics.TagContext.Companion.LIST_NAME_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_NAME_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_TYPE_KEY
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_CATEGORY_ID_KEY
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.AUTO_COMPLETE
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.CLASSIC
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.HISTORIC
@@ -1349,6 +1351,31 @@ class TagManager(
         )
     }
 
+    fun sendSelectedProductSearchAutoCompleteECom(
+        product: Product,
+        searchProductData: SearchProductData? = null
+    ) {
+        product.familyId?.toString()?.let {
+            tagContext.screensVariables[PRODUCT_CATEGORY_ID_KEY] = it
+        }
+
+        searchProductData?.searchKeyword?.let {
+            tagContext.screensVariables[LIST_NAME_KEY] = it
+        }
+
+        val bundle = product.toBundle(
+            index = searchProductData?.position,
+            productNutrition = null,
+            isInDetails = false,
+            acceptSubstitution = product.isSubstitutable,
+            quantity = product.quantityIncrement,
+            keyword = searchProductData?.searchKeyword
+        )
+        tagEComEvent(
+            appellant = "interaction_search_sponsored_cell",
+            extraBundle = arrayListOf(bundle)
+        )
+    }
     fun sendAddToSHoppingListInteractionEvent(productId: String) {
         tagEvent(
             appellant = context.getString(R.string.produt_add_to_list),

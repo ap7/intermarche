@@ -687,8 +687,9 @@ class TagContext(
         const val PRODUCT_SEARCH_POSITION = "dimension123"
         const val INTERACTION_BUTTON_SEE_ALL_RESULT_SEARCH =
             "interaction_button_see_all_result_search"
-        const val PRODUCT_CATEGORY_ID = "product_category_id"
+        const val PRODUCT_CATEGORY_ID = "dimension137"
         const val PRODUCT_LABELS_KEY = "dimension110"
+        const val PRODUCT_CATEGORY_ID_KEY = "product_category_id"
     }
 }
 
@@ -768,9 +769,10 @@ fun Product.toBundle(
 
     if (keyword != null) {
         bundle.putString(PRODUCT_SEARCH_KEYWORD, keyword)
-        if (index != null) {
-            bundle.putInt(PRODUCT_SEARCH_POSITION, index)
-        }
+    }
+    if (index != null) {
+        bundle.putInt(PRODUCT_SEARCH_POSITION, index)
+        bundle.putInt(FirebaseAnalytics.Param.INDEX, index)
     }
 
 //    bundle.putString(PRODUCT_DIMENSION_57, getBenefitTag(this))

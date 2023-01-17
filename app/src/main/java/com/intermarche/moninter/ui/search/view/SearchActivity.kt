@@ -439,6 +439,15 @@ class SearchActivity :
                     getString(R.string.interaction_search_product_product_item),
                     productItemViewModel.cellModel.product.idProduit
                 )
+
+                tagManager.sendSelectedProductSearchAutoCompleteECom(
+                    product = productItemViewModel.cellModel.product,
+                    searchProductData = SearchProductData(
+                        autocompleteViewModel.getCurrentKeyword(),
+                        autocompleteViewModel.getProductPosition(productItemViewModel.cellModel.product)
+                    )
+                )
+
                 startActivity(
                     ProductDetailsActivity.createIntent(
                         this@SearchActivity,

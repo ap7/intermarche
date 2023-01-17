@@ -68,7 +68,7 @@ class CommunityBabyViewModel(
                 birthDate?.let { localDate ->
                     _editingBaby.update {
                         it.copy(
-                            ongoingPregnancy = baby.dueDate != null,
+                            ongoingPregnancy = baby.birthDate == null,
                             babyName = baby.firstName,
                             babyBirthDate = DateFormatter.format(localDate),
                             update = true,

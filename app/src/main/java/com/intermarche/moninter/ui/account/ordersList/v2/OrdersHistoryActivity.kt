@@ -14,6 +14,8 @@ import com.intermarche.moninter.ui.account.ordersList.v2.itm.OrdersHistoryViewMo
 import com.intermarche.moninter.ui.account.ordersList.v2.itm.OrdersHistoryViewModelFactory
 import com.intermarche.moninter.ui.account.ordersList.v2.mkp.MkpHistoryViewModel
 import com.intermarche.moninter.ui.account.ordersList.v2.mkp.MkpHistoryViewModelFactory
+import com.intermarche.moninter.ui.account.ordersList.v2.tickets.TicketsHistoryViewModel
+import com.intermarche.moninter.ui.account.ordersList.v2.tickets.TicketsHistoryViewModelFactory
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.order.itm.OrderDetailActivity
 import com.intermarche.moninter.ui.order.mkp.MKPOrderDetailActivity
@@ -38,6 +40,10 @@ class OrdersHistoryActivity :
     lateinit var viewModelMkpFactory: MkpHistoryViewModelFactory
     private val viewModelMkp by viewModels<MkpHistoryViewModel> { viewModelMkpFactory }
 
+    @Inject
+    lateinit var viewModelTicketsFactory: TicketsHistoryViewModelFactory
+    private val viewModelTickets by viewModels<TicketsHistoryViewModel> { viewModelTicketsFactory }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
@@ -46,12 +52,14 @@ class OrdersHistoryActivity :
                 OrdersHistoryComposeScreen(
                     viewModelItm,
                     viewModelMkp,
+                    viewModelTickets,
                     ordersAction
                 )
             }
         }
         viewModelItm.getItmOrders()
         viewModelMkp.getMkpOrders()
+        viewModelTickets.getTickets()
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
     }
 
@@ -99,6 +107,12 @@ class OrdersHistoryActivity :
             is OrdersHistoryActions.MkpClicked -> {
                 goTo(MKPOrderDetailActivity.createIntent(this, it.id))
             }
+            is OrdersHistoryActions.TicketClicked -> {
+                // TODO next us
+            }
+            OrdersHistoryActions.RetryTicketsOrders -> {
+                viewModelTickets.getTickets()
+            }
         }
     }
 }
@@ -109,6 +123,8 @@ sealed class OrdersHistoryActions {
     class OrderTemporalityChanged(val newPos: Int) : OrdersHistoryActions()
     object RetryItmOrders : OrdersHistoryActions()
     object RetryMkpOrders : OrdersHistoryActions()
+    object RetryTicketsOrders : OrdersHistoryActions()
     object SeePromos : OrdersHistoryActions()
     object SeeMoreMkpOrders : OrdersHistoryActions()
+    class TicketClicked(val id: String) : OrdersHistoryActions()
 }

@@ -19,7 +19,8 @@ import com.intermarche.moninter.ui.account.ordersList.v2.itm.OrdersHistoryItm
 import com.intermarche.moninter.ui.account.ordersList.v2.itm.OrdersHistoryViewModel
 import com.intermarche.moninter.ui.account.ordersList.v2.mkp.MkpHistoryViewModel
 import com.intermarche.moninter.ui.account.ordersList.v2.mkp.OrdersMkpHistory
-import com.intermarche.moninter.ui.account.ordersList.v2.tickets.TicketsHistoryItm
+import com.intermarche.moninter.ui.account.ordersList.v2.tickets.TicketsHistory
+import com.intermarche.moninter.ui.account.ordersList.v2.tickets.TicketsHistoryViewModel
 import com.intermarche.moninter.ui.designsystem.ItmTab
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import kotlinx.coroutines.launch
@@ -29,10 +30,12 @@ import kotlinx.coroutines.launch
 fun OrdersHistoryComposeScreen(
     itmViewModel: OrdersHistoryViewModel,
     mkpViewModel: MkpHistoryViewModel,
+    ticketsViewModel: TicketsHistoryViewModel,
     listener: (action: OrdersHistoryActions) -> Unit
 ) {
     val itmUiState = itmViewModel.ordersHistory.collectAsState().value
     val mkpUiState = mkpViewModel.ordersHistory.collectAsState().value
+    val ticketsUiState = ticketsViewModel.ticketsHistory.collectAsState().value
 
     val pages = arrayListOf(stringResource(id = R.string.orders_list_intermarcher))
     if (itmUiState.ticketEnabled) pages.add(stringResource(id = R.string.orders_list_tickets))
@@ -75,7 +78,7 @@ fun OrdersHistoryComposeScreen(
                 }
                 1 -> {
                     if (itmUiState.ticketEnabled) {
-                        TicketsHistoryItm(listener)
+                        TicketsHistory(ticketsUiState, listener)
                     } else {
                         OrdersMkpHistory(mkpUiState, listener)
                     }

@@ -19,6 +19,9 @@ object DateFormatter {
     private const val DATE_MKP_SELLER_PATTERN = "yyyy-MM-dd'T'HH:mm:ss.SSS"
     private const val DATE_HELENA_PATTERN = "yyyy-MM-dd'T'HH:mm:ss"
     private const val DATE_COMMUNITY_PATTERN = "yyyy-MM-dd"
+    private const val DATE_TICKETS_DAY_PATTERN = "EEEE dd/MM/YYYY"
+    private const val DATE_TICKETS_TIME_PATTERN = "HH:mm"
+    private const val DATE_TICKETS_MONTH_PATTERN = "MMMM yyyy"
 
     val formatter: DateTimeFormatter = DateTimeFormatter.ofPattern(DATE_PATTERN)
     private val formatterDayName = DateTimeFormatter.ofPattern(DATE_DAY_PATTERN)
@@ -31,6 +34,12 @@ object DateFormatter {
     val helenaDateFormatter: DateTimeFormatter = DateTimeFormatter.ofPattern(DATE_HELENA_PATTERN)
     val communityDateFormatter: DateTimeFormatter =
         DateTimeFormatter.ofPattern(DATE_COMMUNITY_PATTERN)
+    val ticketsDateFormatter: DateTimeFormatter =
+        DateTimeFormatter.ofPattern(DATE_TICKETS_DAY_PATTERN)
+    val ticketsTimeFormatter: DateTimeFormatter =
+        DateTimeFormatter.ofPattern(DATE_TICKETS_TIME_PATTERN)
+    val ticketsMonthFormatter: DateTimeFormatter =
+        DateTimeFormatter.ofPattern(DATE_TICKETS_MONTH_PATTERN)
 
     fun format(year: Int, month: Month, dayOfMonth: Int): String {
         return format(LocalDate.of(year, month, dayOfMonth))

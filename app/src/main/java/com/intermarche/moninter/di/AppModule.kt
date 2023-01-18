@@ -57,6 +57,7 @@ import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
+import com.intermarche.moninter.domain.account.tickets.TicketsUseCase
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.advertisement.TensionCartUseCase
 import com.intermarche.moninter.domain.bilanconso.AlternativesProductUseCase
@@ -201,6 +202,7 @@ import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneV
 import com.intermarche.moninter.ui.account.ordersList.MarketPlaceOrdersListFragmentViewModelFactory
 import com.intermarche.moninter.ui.account.ordersList.v2.itm.OrdersHistoryViewModelFactory
 import com.intermarche.moninter.ui.account.ordersList.v2.mkp.MkpHistoryViewModelFactory
+import com.intermarche.moninter.ui.account.ordersList.v2.tickets.TicketsHistoryViewModelFactory
 import com.intermarche.moninter.ui.account.resetPassword.PasswordResetRequestViewModelFactoryBuilder
 import com.intermarche.moninter.ui.account.sav.AccountContactFormDetailsViewModelFactory
 import com.intermarche.moninter.ui.account.sav.AccountSavContactFormThemesViewModelFactory
@@ -1465,6 +1467,14 @@ class AppModule(private val application: Application) {
         useCase: OrderPlacedPageUseCase
     ): MkpHistoryViewModelFactory {
         return MkpHistoryViewModelFactory(useCase)
+    }
+
+    @Provides
+    fun provideTicketsHistoryViewModelFactory(
+        useCase: TicketsUseCase,
+        locale: Locale = countryLocale
+    ): TicketsHistoryViewModelFactory {
+        return TicketsHistoryViewModelFactory(useCase, locale)
     }
 
     @Provides

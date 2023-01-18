@@ -44,6 +44,8 @@ import com.intermarche.moninter.domain.account.UpdateSocialAccountUseCase
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
+import com.intermarche.moninter.domain.account.tickets.TicketsRepository
+import com.intermarche.moninter.domain.account.tickets.TicketsUseCase
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.advertisement.TensionCartUseCase
@@ -925,6 +927,15 @@ class DomainModule {
         storesManager: UserStoresManager,
         scoreLevelsRepository: ScoreLevelsRepository
     ) = CustomOffersUseCase(repo, userProfile, storesManager, scoreLevelsRepository)
+
+    @Provides
+    fun provideTicketsUseCase(
+        repository: TicketsRepository,
+        onlinePreferences: OnlinePreferences,
+    ) = TicketsUseCase(
+        repository,
+        onlinePreferences
+    )
 
     @Provides
     fun provideCommunityUseCase(

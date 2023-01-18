@@ -19,6 +19,7 @@ import com.intermarche.moninter.data.network.RxJava2ErrorHandlingCallAdapterFact
 import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.account.AccountIdentityApi
 import com.intermarche.moninter.data.network.account.management.CouponApi
+import com.intermarche.moninter.data.network.account.orders.TicketsApi
 import com.intermarche.moninter.data.network.account.sav.SavApi
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
@@ -319,6 +320,19 @@ class NetworkModule {
             baseUrl = urlEnvConfig.accountApiBaseUrl,
             gsonConverterFactory = gsonConverterFactory
         ).create(CommunityApi::class.java)
+    }
+
+    @Provides
+    fun provideTicketsApi(
+        okHttpClient: OkHttpClient,
+        gsonConverterFactory: GsonConverterFactory,
+        urlEnvConfig: UrlEnvConfig
+    ): TicketsApi {
+        return buildRetrofit(
+            okHttpClient = okHttpClient,
+            baseUrl = urlEnvConfig.accountApiBaseUrl,
+            gsonConverterFactory = gsonConverterFactory
+        ).create(TicketsApi::class.java)
     }
 
     @Provides

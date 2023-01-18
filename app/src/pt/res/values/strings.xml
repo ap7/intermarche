@@ -760,7 +760,7 @@
   <string name="communities_budget_attachment_title">T_Pièces justificatives</string>
   <string name="communities_budget_attachment_desc">T_Transmettez-nous vos pièces justificatives :</string>
   <string name="communities_budget_attachment_info1">T_•\t\t\tJustificatif de quotient familial CAF ou MSA daté de moins d’un mois</string>
-  <string name="communities_budget_attachment_info2">T_•\t\t\tJustificatif d\'identité (carte d\'identité, passeport ou permis de conduire)</string>
+  <string name="communities_budget_attachment_info2">T_•\t\t\tJustificatif d\'identité (carte d\'identité, passeport ou titre de séjour)</string>
   <string name="communities_budget_attachment_ratio_help">T_Comment obtenir le quotient familial ?</string>
   <string name="communities_budget_attachment_pick_file">T_Choisir un fichier</string>
   <string name="communities_budget_attachment_subscribe">T_Valider</string>

@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.checkout
 import android.os.Parcelable
 import androidx.annotation.Keep
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.utils.isNullOrEmpty
 import kotlinx.parcelize.Parcelize
 
 @Keep
@@ -16,4 +17,11 @@ data class CheckoutConflicts(
     val maxVolumeExceeded: Int? = null,
     val exceededQuantities: List<ShoppingCart.Item> = emptyList(),
     val servicePromoUnavailable: List<String>? = null,
-) : Parcelable
+) : Parcelable {
+    val isCommonError: Boolean = invalidAdvantagesProducts.isEmpty() &&
+        unavailableProducts.isEmpty() &&
+        noStockProducts.isEmpty() &&
+        stockChanged.isEmpty() &&
+        unsynchronizedItems.isEmpty() &&
+        servicePromoUnavailable.isNullOrEmpty()
+}

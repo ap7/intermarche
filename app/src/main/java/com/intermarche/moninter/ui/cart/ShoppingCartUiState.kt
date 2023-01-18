@@ -21,6 +21,7 @@ data class ShoppingCartUiState(
     val eCommerceAvailable: Boolean = false,
     val isUserConnected: Boolean = false,
     val isRefreshing: Boolean = false,
+    val isRecommendationScreen: Boolean = false,
     val tagScreenName: String? = null
 )
 

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.checkout.deliveries
 
+import com.intermarche.moninter.data.network.cart.toDomain
 import com.intermarche.moninter.data.network.store.delivery.toPaymentType
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
@@ -11,7 +12,7 @@ fun CartDeliveryResponseJson.toDomain(): Deliveries {
     return Deliveries(
         amount = amount,
         itemsCount = numberItems,
-        discountAmount = valuations?.totalDiscount ?: 0.0,
+        valuations = valuations?.toDomain(),
         itmDelivery = carts?.firstOrNull { it.catalog == CatalogType.PDV }?.toItmDelivery(metaData),
         mkpDeliveries = carts?.filter { it.catalog == CatalogType.MKP }?.map { it.toMkpDelivery() },
         defaultPaymentTypes = defaultPayments?.map { it.paymentType.toPaymentType() } ?: emptyList(),

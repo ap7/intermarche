@@ -5,41 +5,34 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import androidx.activity.viewModels
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
-import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagError
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
-import com.intermarche.moninter.app.MonInterApplication
-import com.intermarche.moninter.data.cart.EmptyShoppingCartException
-import com.intermarche.moninter.domain.BusinessException
-import com.intermarche.moninter.domain.account.isMinimal
-import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
-import com.intermarche.moninter.domain.checkout.deliveries.DeliveriesConflictFoundException
+import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
-import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
-import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.cart.BenefitItemView
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
+import com.intermarche.moninter.ui.cart.ShoppingCartViewModelFactory
 import com.intermarche.moninter.ui.cart.ShouldLogoutListener
 import com.intermarche.moninter.ui.cart.UiCartBenefits
+import com.intermarche.moninter.ui.cart.cartitemcomment.CartItemCommentActivity
 import com.intermarche.moninter.ui.cart.recommendation.CartRecommendationFragment
 import com.intermarche.moninter.ui.checkout.alcoholwarning.CheckoutAlcoholWarningActivity
 import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
@@ -70,6 +63,7 @@ import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.ui.substitution.SubstitutionActivity
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
+import com.intermarche.moninter.ui.utils.toCharSequence
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.displaySnackbar
@@ -78,9 +72,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.show
-import com.intermarche.moninter.utils.toList
 import com.intermarche.moninter.utils.toast
-import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.Locale
@@ -118,7 +110,8 @@ class ShoppingCartActivity :
     }
 
     @Inject
-    lateinit var viewModel: ShoppingCartViewModel
+    lateinit var viewModelFactory: ShoppingCartViewModelFactory
+    private val viewModel: ShoppingCartViewModel by viewModels { viewModelFactory }
 
     @Inject
     lateinit var locale: Locale
@@ -127,7 +120,6 @@ class ShoppingCartActivity :
     lateinit var urlEnvConfig: UrlEnvConfig
 
     internal lateinit var androidResources: AndroidResources
-    internal var isEcommerceAvailable: Boolean = false
     internal val disposables = CompositeDisposable()
     internal var retryStepOne = false
     private var recommendationContainer: View? = null
@@ -135,7 +127,6 @@ class ShoppingCartActivity :
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
-        viewModel.clearLiveData.observe(this, Observer { tagManager.sendClearCartECOM(it) })
         initToolbar()
         displayUpAsBack(true)
         toolbar?.setNavigationOnClickListener { onBackPressed() }
@@ -144,49 +135,106 @@ class ShoppingCartActivity :
         recommendationContainer = findViewById(R.id.recommendation_fragment_container)
 
         lifecycleScope.launchWhenStarted {
-            viewModel.singleEvent.collect {
-                when (it) {
-                    ShoppingCartViewModel.SingleEvent.ToastOnlinePaymentOnly ->
-                        displaySnackbar(
-                            messageRes = R.string.shopping_cart_payment_online_message,
-                            actionLabelRes = R.string.ok,
-                            duration = Snackbar.LENGTH_INDEFINITE,
-                            snackbarType = SnackbarType.NORMAL,
-                            view = getSnackBarContainer()
-                        ) {}
-                    ShoppingCartViewModel.SingleEvent.ToastSubstitutionEnabled -> {
-                        displaySnackbar(
-                            messageRes = R.string.shopping_cart_substion_enable_message,
-                            actionLabelRes = R.string.modify,
-                            duration = 3000,
-                            snackbarType = SnackbarType.ERROR,
-                            view = getSnackBarContainer(),
-                        ) { onSubstitutionClicked() }
-                        viewModel.updateAlertUserSubstitutionTimesCount()
-                    }
-                    is ShoppingCartViewModel.SingleEvent.ToastAlmostFreeShipping ->
-                        displaySnackbar(
-                            messageString = MonInterApplication.getStringI18N(
-                                R.string.shopping_cart_freeshipping_message,
-                                PriceFormatter.itmPriceFormat(price = it.remainingAmount)
-                            ),
-                            duration = Snackbar.LENGTH_LONG,
-                            view = getSnackBarContainer()
-                        )
-                    is ShoppingCartViewModel.SingleEvent.ToastCommonError ->
-                        displayCommonError(it.throwable)
-                    ShoppingCartViewModel.SingleEvent.GoToStoreLocator -> goTo(
-                        StoreLocatorActivityResultContract()
-                            .createIntent(this@ShoppingCartActivity, StoreType.DRIVE)
-                    )
-                    ShoppingCartViewModel.SingleEvent.GoToProductUniverses ->
-                        goTo(ProductUniversesActivity.createIntent(this@ShoppingCartActivity))
-                    ShoppingCartViewModel.SingleEvent.GoToFavourite ->
-                        goTo(FavouriteActivity.createIntent(this@ShoppingCartActivity))
-                }
-            }
+            viewModel.singleEvent.collect(::handleSingleEvents)
         }
         initComposeView()
+    }
+
+    @Suppress("ComplexMethod", "LongMethod")
+    private fun handleSingleEvents(singleEvent: ShoppingCartViewModel.SingleEvent) {
+        when (singleEvent) {
+            ShoppingCartViewModel.SingleEvent.ToastOnlinePaymentOnly ->
+                displaySnackbar(
+                    messageRes = R.string.shopping_cart_payment_online_message,
+                    actionLabelRes = R.string.ok,
+                    duration = Snackbar.LENGTH_INDEFINITE,
+                    snackbarType = SnackbarType.NORMAL,
+                    view = getSnackBarContainer()
+                ) {}
+            ShoppingCartViewModel.SingleEvent.ToastSubstitutionEnabled -> {
+                displaySnackbar(
+                    messageRes = R.string.shopping_cart_substion_enable_message,
+                    actionLabelRes = R.string.modify,
+                    duration = 3000,
+                    snackbarType = SnackbarType.ERROR,
+                    view = getSnackBarContainer(),
+                ) { onSubstitutionClicked() }
+                viewModel.updateAlertUserSubstitutionTimesCount()
+            }
+            is ShoppingCartViewModel.SingleEvent.ToastAlmostFreeShipping ->
+                displaySnackbar(
+                    messageString = getString(
+                        R.string.shopping_cart_freeshipping_message,
+                        PriceFormatter.itmPriceFormat(price = singleEvent.remainingAmount)
+                    ),
+                    duration = Snackbar.LENGTH_LONG,
+                    view = getSnackBarContainer()
+                )
+            is ShoppingCartViewModel.SingleEvent.ToastCommonError ->
+                displayCommonError(singleEvent.throwable)
+            is ShoppingCartViewModel.SingleEvent.ToastMessage ->
+                displaySnackbar(
+                    view = getSnackBarContainer(),
+                    messageRes = singleEvent.resId,
+                    duration = Snackbar.LENGTH_LONG
+                )
+            is ShoppingCartViewModel.SingleEvent.ToastCancelDeletion ->
+                displaySnackbar(
+                    view = getSnackBarContainer(),
+                    messageRes = if (singleEvent.deletedItems.size > 1)
+                        R.string.shopping_cart_cancel_deletion_message_list
+                    else R.string.shopping_cart_cancel_deletion_message,
+                    actionLabelRes = R.string.shopping_cart_cancel_deletion_action,
+                    duration = Snackbar.LENGTH_LONG
+                ) { _ ->
+                    viewModel.addListOfProductToCart(singleEvent.deletedItems)
+                }
+            is ShoppingCartViewModel.SingleEvent.ShowProductsCountExceededDialog ->
+                showAddProductLimitationDialog(
+                    context = this@ShoppingCartActivity,
+                    numberOfProductsToDelete = singleEvent.exceeded
+                )
+            is ShoppingCartViewModel.SingleEvent.ShowBusinessErrorDialog ->
+                showBusinessExceptionDialog(
+                    getString(singleEvent.titleRes),
+                    singleEvent.message.toCharSequence(this@ShoppingCartActivity).toString(),
+                    iconId = R.drawable.img_warning
+                )
+            is ShoppingCartViewModel.SingleEvent.ShowUnsynchronizedCartDialog ->
+                displayUnsynchronizedCartDialog(singleEvent.onDismiss)
+            ShoppingCartViewModel.SingleEvent.GoToStoreLocator -> goTo(
+                StoreLocatorActivityResultContract()
+                    .createIntent(this@ShoppingCartActivity, StoreType.DRIVE)
+            )
+            ShoppingCartViewModel.SingleEvent.GoToProductUniverses ->
+                goTo(ProductUniversesActivity.createIntent(this@ShoppingCartActivity))
+            ShoppingCartViewModel.SingleEvent.GoToFavourite ->
+                goTo(FavouriteActivity.createIntent(this@ShoppingCartActivity))
+            ShoppingCartViewModel.SingleEvent.GoToAuthentication ->
+                goTo(AuthenticationActivity.createIntent(this@ShoppingCartActivity), AUTH_REQUEST_CODE)
+            ShoppingCartViewModel.SingleEvent.GoToCompleteAccount ->
+                showAccountCompletionDialog()
+            is ShoppingCartViewModel.SingleEvent.GoToCheckoutConflict -> {
+                tagManager.tagCartUnavailableProducts()
+                goTo(
+                    CheckoutConflictActivity.createIntent(
+                        this@ShoppingCartActivity,
+                        deliveries = singleEvent.deliveries,
+                        conflicts = singleEvent.conflicts
+                    ),
+                    COMPLETE_CONFLICT_DELETION_CODE
+                )
+            }
+            is ShoppingCartViewModel.SingleEvent.GoToRecommendations ->
+                showRecommendations(singleEvent.recommendedProducts)
+            is ShoppingCartViewModel.SingleEvent.GoToCheckout ->
+                goToCheckout(
+                    singleEvent.deliveries,
+                    singleEvent.commercialGameIds,
+                    singleEvent.noItm,
+                    singleEvent.showAlcoholWarning
+                )
+        }
     }
 
     override fun onShouldLogout() {
@@ -216,20 +264,11 @@ class ShoppingCartActivity :
         when (requestCode) {
 
             COMPLETE_CONFLICT_DELETION_CODE ->
-                if (resultCode == Activity.RESULT_OK) {
-                    retryStepOne = true
-                    if (!viewModel.shoppingCart.getItems().isEmpty()) {
-                        validate(true)
-                    }
-                } else if (resultCode == CheckoutConflictActivity.CODE_GO_TO_DELIVERY_METHODS) {
-                    retryStepOne = false
-
-                    data?.getParcelableExtra<GetDeliveriesUseCase.Deliveries>(
-                        CheckoutConflictActivity.DELIVERIES_PARAM
-                    )
-                        ?.let { deliveries ->
-                            resolveNextStep(deliveries, emptyList())
-                        }
+                when (resultCode) {
+                    Activity.RESULT_OK -> viewModel.validate(forceSync = true)
+                    CheckoutConflictActivity.CODE_GO_TO_DELIVERY_METHODS ->
+                        viewModel.validate(forceSync = false)
+                    else -> {}
                 }
 
             AUTH_REQUEST_CODE ->
@@ -248,8 +287,9 @@ class ShoppingCartActivity :
                             // THIS IS NEVER CALLED
                             !hasToChangeStore && hasCartChanged -> showCartChangedDialog()
                             !hasToChangeStore && !hasCartChanged -> {
-                                validate(isRetry = true)
+                                viewModel.validate(forceSync = true)
                             }
+                            else -> {}
                         }
                     }
                 }
@@ -268,31 +308,19 @@ class ShoppingCartActivity :
 
             COMPLETE_FORM_REQUEST_CODE -> {
                 if (resultCode == Activity.RESULT_OK) {
-                    validate()
+                    viewModel.validate()
                 } else {
                     showAccountCompletionFailedSnackBar()
                 }
             }
             CHECKOUT_REQUEST_CODE -> {
                 recommendationContainer?.go()
-                if (resultCode == DeliveryMethodsActivity.CUMBERSOME_DELETION_RESULT_CODE) {
-                    showCumbersomeSnackbar()
-                } else {
-                    if (resultCode == DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_CODE) {
-                        data?.getParcelableExtra<GetDeliveriesUseCase.Deliveries>(
-                            DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_PARAM
-                        )
-                            ?.let {
-                                handleError(
-                                    DeliveriesConflictFoundException(
-                                        deliveries = it,
-                                        null,
-                                        Throwable("cart conflict")
-                                    )
-                                )
-                            }
-                    }
-                }
+                viewModel.onCheckoutResult(
+                    resultCode = resultCode,
+                    deliveries = data?.getParcelableExtra<GetDeliveriesUseCase.Deliveries>(
+                        DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_PARAM
+                    )
+                )
             }
         }
     }
@@ -303,11 +331,7 @@ class ShoppingCartActivity :
     }
 
     override fun onResume() {
-        tagContext.updateBasketType(viewModel.getBasketType())
-        tagContext.updateCheckoutStep(CHECKOUT_STEP.CART)
-
         super.onResume()
-        viewModel.updateValorizationNeeds(true)
         disposables += viewModel.observeStore()
             .observeOn(ItmSchedulers.mainThread())
             .subscribeOn(ItmSchedulers.io())
@@ -316,40 +340,9 @@ class ShoppingCartActivity :
                 if (it is StoreStatusException) handleStoreStatus(it.storeStatus)
             })
 
-        if (!retryStepOne) {
-            refreshData()
-        }
+        viewModel.refreshCarts()
 
         viewModel.listener = this
-
-        disposables += viewModel.observeShoppingCart()
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe(
-                {
-                    isEcommerceAvailable = it.first
-                },
-                {
-                    Timber.e(it.toString())
-                }
-            )
-
-        tagManager.sendCheckoutStepECom(viewModel.getItmItems())
-    }
-
-    internal fun refreshData() {
-        disposables += viewModel.syncCart()
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe({}, {
-                when (it) {
-                    is NotECommerceStoreException -> {}
-                    else -> {
-                        Timber.e(it)
-                        displaySnackbar(messageString = it.toCommonErrorString(resources))
-                    }
-                }
-            })
     }
 
     /* ********************** */
@@ -384,14 +377,6 @@ class ShoppingCartActivity :
             actionLabelRes = R.string.retry,
             duration = Snackbar.LENGTH_LONG
         ) { startAccountCompletionFlow() }
-    }
-
-    private fun showCumbersomeSnackbar() {
-        displaySnackbar(
-            view = getSnackBarContainer(),
-            messageRes = R.string.shopping_cart_cumbersome_products_deleted,
-            duration = Snackbar.LENGTH_LONG
-        )
     }
 
     internal fun showProductCategory(productCategory: ProductCategory) {
@@ -468,27 +453,6 @@ class ShoppingCartActivity :
 /*       Validate      */
 /* ******************* */
 
-    internal fun validateUserStatus() {
-        if (viewModel.isUserSignedIn) {
-            disposables += viewModel.observeAccount()
-                .subscribe({ account ->
-                    if (account.isMinimal) {
-                        showAccountCompletionDialog()
-                    } else {
-                        validate()
-                    }
-                }, {
-                    Timber.e(it)
-                    CrashlyticsExceptionReporter.reportNotFatalException(
-                        it,
-                        "${this::class.java.simpleName}.observeAccount()"
-                    )
-                })
-        } else {
-            attemptLogin()
-        }
-    }
-
     private fun showAccountCompletionDialog() {
         tagManager.tagScreenAccountCompletionFlowLauncherPopup()
         dialog = showAlertDialog {
@@ -502,114 +466,43 @@ class ShoppingCartActivity :
         }
     }
 
-    fun validate(isRetry: Boolean = false) {
-        if (checkProductLimit()) return
-        val cartItemsRecommendable = viewModel.getCartItemsRecommendable()
-        val needRecommendation =
-            FeatureFlippingConfig.isPocEmerchEnabled() && cartItemsRecommendable.isNotEmpty()
-        disposables += viewModel.getDeliveriesObservable(isRetry)
-            .flatMapSingle { deliveries ->
-                if (needRecommendation) {
-                    viewModel.getCartRecommendation()
-                        .map {
-                            Pair(deliveries, it)
-                        }
-                } else {
-                    Single.just(Pair(deliveries, emptyList()))
-                }
-            }
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe(
-                {
-                    resolveNextStep(it.first, it.second)
-                },
-                { throwable ->
-                    Timber.e(throwable)
-                    retryStepOne = false
-                    handleError(throwable)
-                }
+    private fun showRecommendations(recommendedProducts: List<Product>) {
+        supportFragmentManager.beginTransaction()
+            .replace(
+                R.id.recommendation_fragment_container,
+                CartRecommendationFragment.newInstance(
+                    recommendedProducts,
+                ),
+                RECOMMENDATION_FRAGMENT_TAG
             )
+            .commit()
+        recommendationContainer?.show(true)
     }
 
-    fun nextStepAfterRecommendation(reCallStep1AfterRecommendation: Boolean) {
-        if (reCallStep1AfterRecommendation) {
-            validate(false)
-        } else {
-            viewModel.deliveries?.let {
-                resolveNextStep(it, emptyList())
-            } ?: kotlin.run {
-                validate(false)
-            }
-        }
-    }
-
-    private fun resolveNextStep(
+    private fun goToCheckout(
         deliveries: GetDeliveriesUseCase.Deliveries,
-        recommendations: List<Product>
+        commercialGameIds: List<Int>,
+        noItm: Boolean,
+        showAlcoholWarning: Boolean
     ) {
-        if (recommendations.isNotEmpty() && viewModel.getCartSummary(CartType.ITM).itemCount > 0) {
-            viewModel.stopLoading()
-            supportFragmentManager.beginTransaction()
-                .replace(
-                    R.id.recommendation_fragment_container,
-                    CartRecommendationFragment.newInstance(
-                        recommendations,
-                    ),
-                    RECOMMENDATION_FRAGMENT_TAG
-                )
-                .commit()
-            recommendationContainer?.show(true)
+        injector.initializeCheckoutComponent(deliveries, commercialGameIds)
+        var nextStepIntent = if (FeatureFlippingConfig.isNewTimeslotsEnabled()) {
+            this.intentFor<DeliveryActivity>()
+        } else if (noItm) {
+            PackagesSellerActivity.createIntent(this)
         } else {
-            val cartSummary = viewModel.getCartSummary(CartType.ALL)
-            injector.initializeCheckoutComponent(deliveries, cartSummary, viewModel.getCommercialGameIds())
-            viewModel.saveStartCheckoutTime()
-            val itmDeliveries = deliveries.itmDeliveryMethods
-            val mkpDeliveries = deliveries.mkpDeliveryMethods
-
-            if (itmDeliveries != null && viewModel.shoppingCart.countUniqueItm > 0) {
-                if (FeatureFlippingConfig.isNewTimeslotsEnabled())
-                    this.intentFor<DeliveryActivity>()
-                else DeliveryMethodsActivity.createIntent(this)
-            } else {
-                if (mkpDeliveries != null && viewModel.shoppingCart.countUniqueMkp > 0 &&
-                    !mkpDeliveries.values.all { it.isEmpty() }
-                ) {
-                    PackagesSellerActivity.createIntent(this)
-                } else {
-                    null
-                }
-            }?.let {
-                var nextStepIntent = it
-                if (viewModel.isPresentAlcoholProduct()) {
-                    nextStepIntent = CheckoutAlcoholWarningActivity.createIntent(
-                        source = this,
-                        nextStep = it,
-                        requestCode = CHECKOUT_REQUEST_CODE
-                    )
-                }
-
-                tagManager.sendEnterCheckout(
-                    viewModel.shoppingCart.getSnapShotCartTotalPrice(),
-                    viewModel.shoppingCart.count(),
-                    viewModel.shoppingCart.cartId,
-                    viewModel.shoppingCart.getItems().flatMap { it.toList() }
-                )
-
-                goTo(nextStepIntent, CHECKOUT_REQUEST_CODE)
-            }
+            DeliveryMethodsActivity.createIntent(this)
         }
-    }
 
-    private fun checkProductLimit(): Boolean {
-        return viewModel.getProductCountExcess().takeIf { it > 0 }
-            ?.let { numberOfProductsToDelete ->
-                showAddProductLimitationDialog(
-                    context = this,
-                    numberOfProductsToDelete = numberOfProductsToDelete
-                )
-                true
-            } ?: false
+        if (showAlcoholWarning) {
+            nextStepIntent = CheckoutAlcoholWarningActivity.createIntent(
+                source = this,
+                nextStep = nextStepIntent,
+                requestCode = CHECKOUT_REQUEST_CODE
+            )
+        }
+
+        goTo(nextStepIntent, CHECKOUT_REQUEST_CODE)
     }
 
     internal fun onSubstitutionClicked() {
@@ -620,107 +513,8 @@ class ShoppingCartActivity :
         startActivity(CartItemCommentActivity.createIntent(this, shoppingCartItem))
     }
 
-    internal fun onDeleteUnavailableItems() {
-        viewModel.deleteUnavailableItems(onDeleted = { undoRemove ->
-            displaySnackbar(
-                view = getSnackBarContainer(),
-                messageRes = if (undoRemove.size > 1)
-                    R.string.shopping_cart_cancel_deletion_message_list
-                else R.string.shopping_cart_cancel_deletion_message,
-                actionLabelRes = R.string.shopping_cart_cancel_deletion_action,
-                duration = Snackbar.LENGTH_LONG
-            ) {
-                viewModel.addListOfProductToCart(undoRemove)
-            }
-        }, onDeletedFail = {})
-    }
-
     private fun startAccountCompletionFlow() {
         goTo(AccountCompletionActivity.createIntent(this), COMPLETE_FORM_REQUEST_CODE)
-    }
-
-    private fun handleError(throwable: Throwable) {
-        when (throwable) {
-            is BusinessException -> {
-                val message: String = when (throwable) {
-                    is GetDeliveriesUseCase.MinimumOrderAmountNotReachedException -> {
-                        tagManager.sendErrorLaunchCheckout(TagError.ERROR_CHECKOUT_MIN_CART, throwable)
-                        tagManager.tagScreenView(MINIMUM_CART_DIALOG_SCREEN_TAG)
-                        getString(
-                            R.string.shopping_cart_validation_warning_dialog_msg,
-                            PriceFormatter.format(price = throwable.minDeliveryAmount)
-                        )
-                    }
-                    is GetDeliveriesUseCase.NoDeliveryOptionsException -> {
-                        tagManager.sendErrorLaunchCheckout(TagError.ERROR_TIME_SLOTS_REQUEST, throwable)
-                        getString(R.string.shopping_cart_no_options_warning_dialog_msg)
-                    }
-                    else -> {
-                        tagManager.sendErrorLaunchCheckout(TagError.ERROR_UNKOWN, throwable)
-                        getString(R.string.error_operation_failed)
-                    }
-                }
-                showBusinessExceptionDialog(
-                    getString(R.string.shopping_cart_validation_warning_dialog_title),
-                    message,
-                    iconId = R.drawable.img_warning
-                )
-            }
-            is DeliveriesConflictFoundException -> manageConflicts(throwable)
-
-            is EmptyShoppingCartException -> {} // Empty cart view is explicit enough.
-            else -> {
-                displayCommonError(throwable)
-            }
-        }
-    }
-
-    @Suppress("ComplexMethod")
-    private fun manageConflicts(throwable: DeliveriesConflictFoundException) {
-        throwable.deliveries.conflict?.let {
-            val itmDeliveries = throwable.deliveries.itmDeliveryMethods
-            val mkpDeliveries = throwable.deliveries.mkpDeliveryMethods
-            val deliveries = throwable.deliveries
-            viewModel.deliveries = deliveries
-
-            when {
-                (
-                    it.invalidAdvantagesProducts.isEmpty() && it.unavailableProducts.isEmpty() &&
-                        it.noStockProducts.isEmpty() && it.stockChanged.isEmpty() &&
-                        it.unsynchronizedItems.isEmpty() && it.servicePromoUnavailable.isNullOrEmpty()
-                    ) -> {
-                    if (itmDeliveries != null || mkpDeliveries?.keys?.isNotEmpty() == true) {
-                        resolveNextStep(deliveries, emptyList())
-                    } else {
-                        displayCommonError(throwable)
-                    }
-                }
-                it.unsynchronizedItems.isNotEmpty() ->
-                    displayUnsynchronizedCartDialog { refreshData() }
-                it.unavailableProducts.isNotEmpty() ->
-                    goToCheckoutConflictActivity(deliveries, it)
-                !it.servicePromoUnavailable.isNullOrEmpty() ->
-                    viewModel.onServicePromoUnavailable(it.servicePromoUnavailable)
-                else -> goToCheckoutConflictActivity(deliveries, it)
-            }
-        } ?: kotlin.run {
-            displayCommonError(throwable)
-        }
-    }
-
-    private fun goToCheckoutConflictActivity(
-        deliveries: GetDeliveriesUseCase.Deliveries,
-        conflicts: CheckoutConflicts
-    ) {
-        tagManager.tagCartUnavailableProducts()
-        goTo(
-            CheckoutConflictActivity.createIntent(
-                this,
-                deliveries = deliveries,
-                conflicts = conflicts
-            ),
-            COMPLETE_CONFLICT_DELETION_CODE
-        )
     }
 
     private fun displayCommonError(throwable: Throwable) {
@@ -735,10 +529,6 @@ class ShoppingCartActivity :
     internal fun tokenRefreshFailedLogOutUser() {
         toast(R.string.error_not_authorized)
         viewModel.signOut()
-    }
-
-    internal fun attemptLogin() {
-        goTo(AuthenticationActivity.createIntent(this), AUTH_REQUEST_CODE)
     }
 
     /* *********************************************
@@ -780,15 +570,23 @@ class ShoppingCartActivity :
         dialog?.dismiss()
         disposables.clear()
         viewModel.listener = null
-        viewModel.updateValorizationNeeds(false)
         super.onPause()
     }
 
     override fun sendScreenTag() {
         lifecycleScope.launch(Dispatchers.IO) {
-            viewModel.state.first { it.tagScreenName != null }.tagScreenName?.let {
-                screenName = it
-                super.sendScreenTag()
+            viewModel.state.first { it.tagScreenName != null }.let { uiState ->
+                uiState.tagScreenName?.let {
+                    screenName = it
+                    super.sendScreenTag()
+                }
+
+                tagContext.updateCheckoutStep(CHECKOUT_STEP.CART)
+                tagManager.sendCheckoutStepECom(
+                    uiState.carts.firstOrNull { it.sellerId == ITM_SELLER_ID }
+                        ?.itemsByUniverse?.flatMap { it.second }
+                        ?: emptyList()
+                )
             }
         }
     }
@@ -804,17 +602,9 @@ class ShoppingCartActivity :
                 ShoppingCartScreen(
                     viewModel = viewModel,
                     state = state.value,
-                    footerAction = {
-                        if (!viewModel.isLoading) {
-                            tagManager.sendCheckoutNext(this::class.java.simpleName)
-                            validateUserStatus()
-                        }
-                    },
+                    footerAction = viewModel::onClickValidate,
                     onExceededItemsViewed = viewModel::onExceededItemsViewed,
-                    onContinueWithoutServicePromo = {
-                        viewModel.onUnavailableServicePromoItemsViewed()
-                        viewModel.deliveries?.let { resolveNextStep(it, emptyList()) }
-                    },
+                    onContinueWithoutServicePromo = viewModel::onContinueWithoutServicePromo,
                     onUnavailableServicePromoItemsViewed =
                     viewModel::onUnavailableServicePromoItemsViewed,
                     onStockChangedViewed = viewModel::onStockChangedViewed,
@@ -822,11 +612,11 @@ class ShoppingCartActivity :
                     onClickGoToProductCategory = ::showProductCategory,
                     onClickChangeSubstitution = ::onSubstitutionClicked,
                     onClickFidelityIncentive = ::showFidelityIncentiveDialog,
-                    onClickDeleteAllUnavailableItems = ::onDeleteUnavailableItems,
+                    onClickDeleteAllUnavailableItems = viewModel::onDeleteUnavailableItems,
 
                     onClickSearch = { goTo(SearchActivity.createIntent(this@ShoppingCartActivity)) },
                     onClickBack = ::onBackPressed,
-                    onRefresh = ::refreshData,
+                    onRefresh = viewModel::refreshCarts,
                     listener = listenerCellActions
                 )
             }

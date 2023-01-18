@@ -1,6 +1,6 @@
 package com.intermarche.moninter.domain.cart
 
-import com.intermarche.moninter.domain.product.Data
+import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.toJavaArrayList
@@ -39,4 +39,25 @@ object Data {
         collectors = emptyList(),
         conflict = mock()
     )
+
+    val cartEvent = with(productData.puProduct) {
+        CartEvent(
+            id = 1234,
+            productId = idProduit,
+            productPrivateData = null,
+            quantityDiff = 1,
+            needsValorization = false,
+            acceptsSubstitution = true,
+            date = now(),
+            type = CartEventType.QUANTITY,
+            comment = "",
+            offerId = null,
+            quantityCount = 2,
+            itemId = itemId,
+            itemParentId = itemParentId,
+            catalog = CatalogType.PDV,
+            sellerId = ITM_SELLER_ID,
+            lastQuantity = 1
+        )
+    }
 }

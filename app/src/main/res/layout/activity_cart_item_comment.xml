@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context="com.intermarche.moninter.ui.cart.view.CartItemCommentActivity">
+    tools:context="com.intermarche.moninter.ui.cart.cartitemcomment.CartItemCommentActivity">
 
     <include layout="@layout/toolbar" />
 

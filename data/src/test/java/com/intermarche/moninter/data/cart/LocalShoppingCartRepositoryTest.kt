@@ -15,12 +15,14 @@ import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CatalogType.PDV
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SnapshotItem
+import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Cart
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartType
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Empty
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
+import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.domain.product.Mode
 import com.intermarche.moninter.domain.product.Ratings
 import com.intermarche.moninter.domain.product.Seller
@@ -627,7 +629,11 @@ class LocalShoppingCartRepositoryTest {
                     numberItems = 1,
                     amount = 127.5,
                     acceptsSubstitution = true,
-                    seller = null,
+                    seller = SynchronizedItems.CartSeller(
+                        ITM_SELLER_ID,
+                        ITM_SELLER_NAME,
+                        null
+                    ),
                     conflict = null,
                     valorization = null,
                     animations = null,

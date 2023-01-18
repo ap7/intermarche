@@ -16,17 +16,14 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronized
 import com.intermarche.moninter.domain.cart.SynchronizedItems.LotProductItem
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.computePrice
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.Optional
-import com.intermarche.moninter.utils.empty
 import io.reactivex.Completable
 import io.reactivex.CompletableObserver
 import io.reactivex.Observable
-import io.reactivex.Single
 import io.reactivex.disposables.Disposable
 import io.reactivex.subjects.BehaviorSubject
 import kotlinx.coroutines.rx2.rxSingle
@@ -58,53 +55,6 @@ class ShoppingCart(
 
     val totalPriceItm: Double
         get() = getCartPrice(ITM_SELLER_ID)
-
-    val totalPriceMkp: Double
-        get() {
-            val localItem = filterItems(includeNoStock = false, cartType = MKP)
-            val localPrice = localItem.sumOf { it.price }
-
-            if (userSession.isSignedIn()) {
-                val snapshotPrice =
-                    shoppingCartRepository.snapshot?.detailsPaniers?.markertPlaceCart?.montantTotalPanier
-                if (snapshotPrice == null) {
-                    return localPrice
-                } else {
-                    val snapshot = shoppingCartRepository.snapshot
-                    val listOfOffer: ArrayList<SimilarOffer> = arrayListOf()
-
-                    snapshot?.syncedItems?.forEach {
-                        it.offers?.forEach {
-                            listOfOffer.add(it)
-                        }
-                    }
-
-                    val additionalPrice: Double = localItem.sumOf { item: Item ->
-
-                        val snapshotItem = listOfOffer.firstOrNull { item.offerId == it.offerId }
-                        Timber.e("Mkp additional Price $snapshotItem")
-                        when {
-                            snapshotItem == null -> (
-                                item.product.marketPlace?.offers?.firstOrNull { item.offerId == it.offerId }?.price
-                                    ?: 0.0
-                                ) * item.quantityIncrementCount
-                            snapshotItem.quantity == item.quantityIncrementCount -> 0.0
-                            snapshotItem.quantity < item.quantityIncrementCount -> snapshotItem.price * (item.quantityIncrementCount - snapshotItem.quantity)
-                            else -> 0.0
-                        }
-                    }
-                    Timber.e("Mkp additional Price $additionalPrice")
-                    return snapshotPrice + additionalPrice
-                }
-            }
-
-            val allItems = filterItems(includeNoStock = false, cartType = MKP)
-            return allItems.sumOf { it.price }
-        }
-
-    fun getSnapShotCartTotalPrice(): Double {
-        return shoppingCartRepository.snapshot?.price ?: getItems(ALL).sumOf { it.price }
-    }
 
     fun getCartPrice(sellerId: String): Double {
         val currentItems = filterItems(includeNoStock = false, cartType = ALL, sellerId = sellerId)
@@ -159,9 +109,6 @@ class ShoppingCart(
     val cartId: String?
         get() = shoppingCartRepository.cartId
 
-    var lastValorisationITM: Optional<PreOrderStatus> = empty()
-    var lastValorisationMKP: Optional<PreOrderStatus> = empty()
-
     var lastGlobalCartValorisation: PreOrderStatus? = null
     var lastValorisationForCarts = BehaviorSubject.create<MutableMap<String, PreOrderStatus>>()
 
@@ -170,16 +117,7 @@ class ShoppingCart(
 
     fun isPresentAlcoholProduct(): Boolean = shoppingCartRepository.isPresentAlcoholProduct
 
-    fun alcoholPresentObservable(): Observable<Boolean> = shoppingCartRepository.changes.map {
-        shoppingCartRepository.isPresentAlcoholProduct
-    }.startWith(shoppingCartRepository.isPresentAlcoholProduct)
-
     fun isCartSubtitutionAccepted() = shoppingCartRepository.cartSubstitution
-
-    fun cartAcceptsSubstitionObservable(): Observable<Boolean> =
-        shoppingCartRepository.changes.map {
-            isCartSubtitutionAccepted()
-        }.startWith(isCartSubtitutionAccepted())
 
     fun getSellerCount(): Int {
         return shoppingCartRepository.getAllCartItems()
@@ -189,14 +127,6 @@ class ShoppingCart(
     fun isItmSellerPresent(): Boolean {
         return shoppingCartRepository.getAllCartItems()
             .filter { it.value.isNotEmpty() }.keys.any { it.id == ITM_SELLER_ID }
-    }
-
-    fun updateCartSubstitution(acceptsSubstitution: Boolean, withSync: Boolean = true) {
-        shoppingCartRepository.updateCartSubstitution(acceptsSubstitution) {
-            if (withSync) {
-                syncCart()
-            }
-        }
     }
 
     private fun filterItems(includeNoStock: Boolean, cartType: CartType, sellerId: String? = null) =
@@ -210,17 +140,6 @@ class ShoppingCart(
     fun getItems(sellerId: String): Collection<Item> =
         filterItems(includeNoStock = true, cartType = ALL).filter { it.seller?.id == sellerId }
 
-    // <map<sellerId, List<Item>>
-    fun observeItemsCarts(): Observable<MutableMap<CartSeller, List<Item>>> =
-        shoppingCartRepository.changes
-            .map {
-                storeLotList(it)
-                shoppingCartRepository.getAllCartItems()
-            }
-            .startWith(shoppingCartRepository.getAllCartItems())
-            .distinctUntilChanged()
-            .subscribeOn(ItmSchedulers.computation())
-
     fun observeItems(cartType: CartType): Observable<Collection<Item>> =
         shoppingCartRepository
             .changes
@@ -232,8 +151,6 @@ class ShoppingCart(
             .distinctUntilChanged()
             .subscribeOn(ItmSchedulers.io())
 
-    fun isStillEventsToProcess(): Single<Boolean> = shoppingCartRepository.isStillEventsToProcess()
-
     private fun storeLotList(syncedItems: Optional<SynchronizedItems>) {
         syncedItems.value?.let { synchronizedItems ->
             if (synchronizedItems is FilledSynchronizedItems) {
@@ -243,20 +160,6 @@ class ShoppingCart(
                 }
             }
         }
-    }
-
-    fun observeSynchronizedItems(): Observable<SynchronizedItems> {
-        return shoppingCartRepository.changes
-            .map {
-                if (it.isPresent) {
-                    it.get()
-                } else {
-                    SynchronizedItems.Empty
-                }
-            }
-            .startWith(SynchronizedItems.Empty)
-            .distinctUntilChanged()
-            .subscribeOn(ItmSchedulers.io())
     }
 
     fun observeChanges(cartType: CartType): Observable<Collection<Item>> =
@@ -327,10 +230,6 @@ class ShoppingCart(
         }
     }
 
-    fun updateValorizationNeed(needsValorization: Boolean) {
-        syncer.valorizationNeeded.onNext(needsValorization)
-    }
-
     private fun updateValorisationValues(syncedItems: FilledSynchronizedItems) {
         lastGlobalCartValorisation = PreOrderStatus(
             syncedItems.totalLoyaltyCardBenefit,
@@ -361,7 +260,7 @@ class ShoppingCart(
 
     fun syncBlocking(): Completable {
         return rxSingle {
-            cartsSyncerUseCase.synchronizeCartsWithValuation().getOrThrow()
+            cartsSyncerUseCase.runSync(valuationNeeded = true).getOrThrow()
         }.map { syncedItems ->
             if (syncedItems is FilledSynchronizedItems) {
                 detailsPaniers = syncedItems.detailPaniers

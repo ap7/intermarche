@@ -1,7 +1,9 @@
 package com.intermarche.moninter.data.network.cart
 
+import com.intermarche.moninter.domain.UnexpectedException
 import com.intermarche.moninter.domain.cart.CartsSyncerJobsRepository
 import com.intermarche.moninter.domain.cart.CartsSyncerUseCase
+import com.intermarche.moninter.domain.cart.SynchronizedItems
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -15,9 +17,10 @@ class CartsSyncerJobsRepositoryImpl(
 
     override var syncer: CartsSyncerUseCase? = null
 
-    override suspend fun runSync() {
-        withContext(backgroundDispatcher) {
-            syncer?.runSync()
+    override suspend fun runSync(valuationNeeded: Boolean): Result<SynchronizedItems.FilledSynchronizedItems> {
+        return withContext(backgroundDispatcher) {
+            syncer?.runSync(valuationNeeded)
+                ?: Result.failure(UnexpectedException("Syncer should be set in Application."))
         }
     }
 

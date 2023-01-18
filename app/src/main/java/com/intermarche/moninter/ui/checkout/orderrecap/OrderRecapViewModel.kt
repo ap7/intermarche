@@ -29,7 +29,6 @@ import com.intermarche.moninter.domain.checkout.OrderResponse.OrderStatus.SENT_B
 import com.intermarche.moninter.domain.checkout.OrderResponse.OrderStatus.SENT_BO_TIMEOUT
 import com.intermarche.moninter.domain.checkout.PaymentMethodUseCase
 import com.intermarche.moninter.domain.checkout.RecapUseCase
-import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
 import com.intermarche.moninter.domain.checkout.isDriveMode
@@ -57,11 +56,11 @@ import io.reactivex.disposables.CompositeDisposable
 import java.util.concurrent.TimeUnit.MILLISECONDS
 import timber.log.Timber
 
+@Suppress("LongParameterList", "TooManyFunctions")
 class OrderRecapViewModel(
     private val invalidateCacheAfterOrderUseCase: InvalidateCacheAfterOrderUseCase,
     private val luckyCartUseCase: LuckyCartUseCase,
     val orderRecapUseCase: OrderRecapUseCase,
-    val shoppingCartSummary: ShoppingCartSummary,
     val shoppingCart: ShoppingCart,
     val userStoresManager: UserStoresManager,
     val orderTotalCommandUseCase: TotalCommandUseCase,
@@ -264,11 +263,11 @@ class OrderRecapViewModel(
     }
 }
 
+@Suppress("LongParameterList")
 class OrderRecapViewModelFactory(
     val invalidateCacheAfterOrderUseCase: InvalidateCacheAfterOrderUseCase,
     val luckyCartUseCase: LuckyCartUseCase,
     val orderRecapUseCase: OrderRecapUseCase,
-    val shoppingCartSummary: ShoppingCartSummary,
     val shoppingCart: ShoppingCart,
     val userStoresManager: UserStoresManager,
     val orderTotalCommandUseCase: TotalCommandUseCase,
@@ -285,7 +284,6 @@ class OrderRecapViewModelFactory(
             invalidateCacheAfterOrderUseCase,
             luckyCartUseCase,
             orderRecapUseCase,
-            shoppingCartSummary,
             shoppingCart,
             userStoresManager,
             orderTotalCommandUseCase,

@@ -52,7 +52,7 @@ class TotalCommandUseCase(
 
     @Suppress("NestedBlockDepth", "ComplexMethod")
     private fun computeTotalCommand(checkoutData: CheckoutData): TotalCommand {
-        val savings = checkoutData.deliveries.discountAmount ?: 0.0
+        val savings = checkoutData.deliveries.valuations?.totalDiscount ?: 0.0
         val total = checkoutData.deliveries.amount + savings
 
         val cashback = - checkoutData.usedLoyalty

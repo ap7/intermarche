@@ -5,6 +5,7 @@ import android.os.Build
 import app.cash.turbine.test
 import com.google.common.truth.Truth
 import com.google.gson.Gson
+import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
@@ -13,27 +14,20 @@ import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.advertisement.TensionCartUseCase
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
-import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
-import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartsUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.LatLon
-import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
@@ -42,15 +36,11 @@ import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.then
-import io.reactivex.Completable
-import io.reactivex.Observable
 import io.reactivex.Single
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -65,14 +55,14 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class ShoppingCartViewModelTest {
+    private val testDispatcher = UnconfinedTestDispatcher()
 
-    private lateinit var shoppingCart: ShoppingCart
     private lateinit var viewModel: ShoppingCartViewModel
     private lateinit var userProfile: UserProfile
 
     @ExperimentalCoroutinesApi
     @get:Rule
-    var coroutinesTestRule = CoroutinesTestRule()
+    var coroutinesTestRule = CoroutinesTestRule(testDispatcher)
 
     @Mock
     private lateinit var sharedPreferencesStorage: PreferencesStorage
@@ -82,9 +72,6 @@ class ShoppingCartViewModelTest {
 
     @Mock
     private lateinit var appLifecycleSyncer: AppLifecycleSyncer
-
-    @Mock
-    private lateinit var universeRepository: ProductCategoryRepository
 
     @Mock
     private lateinit var storesManager: UserStoresManager
@@ -111,8 +98,6 @@ class ShoppingCartViewModelTest {
 
     private lateinit var resources: AndroidResources
 
-    val productData = Data().domain
-
     private val store = Store(
         id = "storeId",
         storeCode = "storeCode",
@@ -138,7 +123,6 @@ class ShoppingCartViewModelTest {
     fun before() {
         MockitoAnnotations.initMocks(this)
         FeatureFlippingLocal.init(sharedPreferences)
-        shoppingCart = mock()
         userProfile = IntermarcheUserProfile(
             IntermarcheLocalPreferences(sharedPreferencesStorage),
             IntermarcheOnlinePreferences(sharedPreferencesStorage, Gson())
@@ -147,15 +131,11 @@ class ShoppingCartViewModelTest {
         //  given(shoppingCart.syncForCheckout()).willReturn(Single.just(PreOrderStatus(any(),any(),any())))
 
         viewModel = ShoppingCartViewModel(
-            shoppingCart = shoppingCart,
             userProfile = userProfile,
             userSession = userSession,
             userStoresManager = storesManager,
-            getDeliveriesUseCase = getDeliveriesUseCase,
-            productCategoryRepository = universeRepository,
-            onlinePreferences = mock(),
+            deliveriesUseCase = getDeliveriesUseCase,
             recommendationUseCase = mock(),
-            localPreferences = localPreferences,
             freeShippingConditionUseCase = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase,
             shoppingCartsUseCase = shoppingCartsUseCase,
@@ -168,15 +148,13 @@ class ShoppingCartViewModelTest {
 
     @Test
     fun should_update_shopping_cart() = runTest {
-        // given
-        val product = Data().domain.product.copy(
+        // Given
+        val product = Data.item.product.copy(
             idProduit = "newProductId",
             initialPrice = 5.0,
             type = Product.ProductType.PU
         )
-        shoppingCart.setupWith(product)
-        given(storesManager.getStoreOrError()).willReturn(Single.just(store))
-        given(shoppingCart.syncBlocking()).willReturn(Completable.complete())
+        given(shoppingCartsUseCase.syncCarts()).willReturn(Result.success(Data.filledSynchronizedItems to emptyList()))
         // when
         viewModel.addToCart(product, 2)
 
@@ -193,14 +171,10 @@ class ShoppingCartViewModelTest {
         given(userSession.isSignedIn()).willAnswer { false }
         // when
         ShoppingCartViewModel(
-            shoppingCart = mock(),
             userProfile = mock(),
             userSession = userSession,
             userStoresManager = storesManager,
-            getDeliveriesUseCase = getDeliveriesUseCase,
-            productCategoryRepository = universeRepository,
-            onlinePreferences = mock(),
-            localPreferences = localPreferences,
+            deliveriesUseCase = getDeliveriesUseCase,
             shoppingCartsUseCase = shoppingCartsUseCase,
             recommendationUseCase = mock(),
             freeShippingConditionUseCase = mock(),
@@ -243,90 +217,26 @@ class ShoppingCartViewModelTest {
     }
 
     @Test
-    fun should_observe_account() {
-        // given
-        val userProfile = mock<IntermarcheUserProfile>()
-        val account = mock<Account>()
-        given(userProfile.getAccount()).willReturn(account)
-
-        val viewModel = ShoppingCartViewModel(
-            shoppingCart = shoppingCart,
-            userProfile = userProfile,
-            userSession = userSession,
-            userStoresManager = storesManager,
-            getDeliveriesUseCase = getDeliveriesUseCase,
-            productCategoryRepository = universeRepository,
-            onlinePreferences = mock(),
-            recommendationUseCase = mock(),
-            shoppingCartsUseCase = shoppingCartsUseCase,
-            localPreferences = localPreferences,
-            freeShippingConditionUseCase = mock(),
-            advertisingUseCase = advertisingUseCase,
-            tagManager = mock(),
-            tagContext = mock(),
-            quantityUpdateUseCase = quantityUpdateUseCase
-        )
-        // when
-        viewModel.observeAccount().test()
-            // then
-            .assertNotComplete()
-            .assertValueCount(1)
-            .assertValueAt(0) { it == account }
-    }
-
-    @Test
-    fun should_update_comment() = runTest {
-        // Given
-        val product = Data().domain.product.copy(
-            idProduit = "newProductId",
-            initialPrice = 5.0,
-            type = Product.ProductType.PU
-        )
-        shoppingCart.setupWith(product)
-        // When
-        viewModel.addOrUpdateComment(product, "test")
-        // Then
-        verify(shoppingCart).addOrUpdateComment(eq(product), comment = eq("test"))
-    }
-
-    @Test
-    fun should_have_alcohol_present() {
-        // Given
-        given(shoppingCart.isPresentAlcoholProduct()).willReturn(true)
-
-        // When
-        val isPresentAlcoholProduct = viewModel.isPresentAlcoholProduct()
-        // Then(
-        assertTrue(isPresentAlcoholProduct)
-    }
-
-    @Test
-    fun should_not_have_alcohol_present() {
-        // Given
-        given(shoppingCart.isPresentAlcoholProduct()).willReturn(false)
-        // When
-        val isPresentAlcoholProduct = viewModel.isPresentAlcoholProduct()
-        // Then(
-        assertFalse(isPresentAlcoholProduct)
-    }
-
-    @Test
-    fun should_not_fire_sync_when_store_no_ecommerce() {
+    fun should_not_fire_sync_when_store_no_ecommerce() = runTest(testDispatcher) {
         // Given
         given(storesManager.getStoreOrError()).willAnswer {
             Single.just(store.copy(services = emptyList()))
         }
         // When
-        val test = viewModel.syncCart().test()
+        viewModel.refreshCarts()
+
         // Then
-        verify(shoppingCart, never()).syncCart()
-        test.assertError(NotECommerceStoreException)
+        verify(shoppingCartsUseCase, never()).syncCarts()
+        assertEquals(
+            R.string.shopping_cart_no_ecommerce_title,
+            viewModel.state.value.emptyState?.titleRes
+        )
     }
 
     @Test
     fun should_get_snack_bar_state_only_payment_online_when_2_condition_satisfied() =
-        runTest {
-
+        runTest(testDispatcher) {
+            // Given
             given(storesManager.getStoreOrError()).willReturn(
                 Single.just(
                     store.copy(
@@ -334,12 +244,15 @@ class ShoppingCartViewModelTest {
                     )
                 )
             )
-            given(shoppingCart.syncBlocking()).willReturn(Completable.complete())
-            given(shoppingCart.countUniqueMkp).willReturn(1)
+
+            given(shoppingCartsUseCase.syncCarts()).willReturn(
+                Result.success(
+                    Data.filledSynchronizedItems.copy(carts = listOf(Data.mkpCart)) to emptyList()
+                )
+            )
 
             viewModel.singleEvent.test {
-                val test = viewModel.syncCart().test()
-                test.assertComplete()
+                viewModel.refreshCarts()
 
                 assertEquals(
                     ShoppingCartViewModel.SingleEvent.ToastOnlinePaymentOnly,
@@ -349,7 +262,7 @@ class ShoppingCartViewModelTest {
         }
 
     @Test
-    fun should_get_snack_bar_state_cart_susbstition() = runTest {
+    fun should_get_snack_bar_state_cart_susbstition() = runTest(testDispatcher) {
         given(storesManager.getStoreOrError()).willReturn(
             Single.just(
                 store.copy(
@@ -357,18 +270,20 @@ class ShoppingCartViewModelTest {
                 )
             )
         )
-        given(shoppingCart.syncBlocking()).willReturn(Completable.complete())
-        given(shoppingCart.countUniqueMkp).willReturn(0)
+
+        given(shoppingCartsUseCase.syncCarts()).willReturn(
+            Result.success(
+                Data.filledSynchronizedItems.copy(carts = listOf(Data.itmCart)) to emptyList()
+            )
+        )
         given(freeShippingConditionUseCase.getAmountRemainingForFreeShipping())
             .willReturn(null)
-        given(shoppingCart.isCartSubtitutionAccepted()).willReturn(true)
         given(localPreferences.getNumberOfShowSubstutionAlertUser()).willReturn(0)
 
         // Then
         viewModel.singleEvent.test {
             // When
-            val test = viewModel.syncCart().test()
-            test.assertComplete()
+            viewModel.refreshCarts()
 
             assertEquals(
                 ShoppingCartViewModel.SingleEvent.ToastSubstitutionEnabled,
@@ -378,7 +293,7 @@ class ShoppingCartViewModelTest {
     }
 
     @Test
-    fun should_get_snack_bar_state_nothing() = runTest {
+    fun should_get_snack_bar_state_nothing() = runTest(testDispatcher) {
         given(storesManager.getStoreOrError()).willReturn(
             Single.just(
                 store.copy(
@@ -386,24 +301,24 @@ class ShoppingCartViewModelTest {
                 )
             )
         )
-        given(shoppingCart.syncBlocking()).willReturn(Completable.complete())
-        given(shoppingCart.countUniqueMkp).willReturn(0)
+
+        given(shoppingCartsUseCase.syncCarts()).willReturn(
+            Result.success(
+                Data.filledSynchronizedItems.copy(
+                    carts = listOf(
+                        Data.itmCart.copy(acceptsSubstitution = false)
+                    )
+                ) to emptyList()
+            )
+        )
         given(freeShippingConditionUseCase.getAmountRemainingForFreeShipping())
             .willReturn(null)
-        given(shoppingCart.isCartSubtitutionAccepted()).willReturn(false)
         given(localPreferences.getNumberOfShowSubstutionAlertUser()).willReturn(4)
 
         viewModel.singleEvent.test {
-            viewModel.syncCart().test().assertComplete()
+            viewModel.refreshCarts()
 
             expectNoEvents()
         }
     }
-}
-
-private fun ShoppingCart.setupWith(vararg products: Product) {
-    given(this.getItems()).willReturn(
-        products.toList().map { Item(it, 1, it.isSubstitutable, true) }
-    )
-    given(this.observeItems(ITM)).willReturn(Observable.create { it.onNext(this.getItems()) })
 }

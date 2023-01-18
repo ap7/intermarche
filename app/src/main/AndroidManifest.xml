@@ -520,7 +520,7 @@
             android:screenOrientation="sensorPortrait" />
 
         <activity
-            android:name=".ui.cart.view.CartItemCommentActivity"
+            android:name=".ui.cart.cartitemcomment.CartItemCommentActivity"
             android:label="@string/comment_activity"
             android:screenOrientation="sensorPortrait"
             android:windowSoftInputMode="adjustResize" />

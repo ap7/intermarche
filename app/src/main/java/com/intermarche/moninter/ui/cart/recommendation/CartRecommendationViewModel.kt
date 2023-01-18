@@ -6,13 +6,16 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.intermarche.moninter.R
+import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.cart.ShoppingCartsUseCase
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
+import com.intermarche.moninter.ui.cart.ShoppingCartUiState
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.checkout.delivery.CheckoutFooterUiState
 import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering
 import com.intermarche.moninter.ui.product.productcell.ProductCellViewModel
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,7 +27,9 @@ import kotlinx.coroutines.launch
 class CartRecommendationViewModel(
     private val recommendationUseCase: RecommendationUseCase,
     shoppingCartsUseCase: ShoppingCartsUseCase,
-    private val recommendedProducts: List<Product>
+    private val recommendedProducts: List<Product>,
+    @BackgroundDispatcher
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
     private val _state = MutableStateFlow(
         CartRecommendationsUiState(
@@ -41,8 +46,9 @@ class CartRecommendationViewModel(
     private val _singleEvent = MutableSharedFlow<SingleEvent>()
     val singleEvent: SharedFlow<SingleEvent> = _singleEvent
 
+    private var parentViewModel: ShoppingCartViewModel? = null
+
     var isDirty: Boolean = false
-        private set
 
     private fun setDirty() {
         isDirty = true
@@ -71,9 +77,9 @@ class CartRecommendationViewModel(
         }
     }
 
-    fun setParentViewModel(parentViewModel: ShoppingCartViewModel) {
+    fun mapShoppingCartFooter(shoppingCartState: StateFlow<ShoppingCartUiState>) =
         viewModelScope.launch(Dispatchers.IO) {
-            parentViewModel.state.collect { shoppingCartUiState ->
+            shoppingCartState.collect { shoppingCartUiState ->
                 _state.update {
                     it.copy(
                         footerUiState = shoppingCartUiState.footerUiState
@@ -82,6 +88,9 @@ class CartRecommendationViewModel(
                 }
             }
         }
+
+    fun onClickValidate() = viewModelScope.launch(backgroundDispatcher) {
+        parentViewModel?.validate(forceSync = isDirty)
     }
 
     fun onClickBack() = viewModelScope.launch {

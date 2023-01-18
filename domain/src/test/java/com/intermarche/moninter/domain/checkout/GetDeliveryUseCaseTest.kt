@@ -2,7 +2,6 @@ package com.intermarche.moninter.domain.checkout
 
 import android.content.SharedPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.cart.ElementsForSync
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.store.Store
@@ -14,7 +13,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.mock
 import io.reactivex.Single
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -127,20 +125,19 @@ class GetDeliveryUseCaseTest {
 
         given(onlinePreferences.getAuthProfile())
             .willReturn(com.intermarche.moninter.domain.account.Data.authProfile)
+        given(onlinePreferences.getAccount())
+            .willReturn(com.intermarche.moninter.domain.account.Data.partAccount)
         given(userStoresManager.getStoreOrError())
             .willReturn(Single.just(com.intermarche.moninter.domain.store.Data.store))
-        val elementsForSync: ElementsForSync = mock()
-        given(elementsForSync.snapshot)
-            .willReturn(com.intermarche.moninter.domain.cart.Data.cartSnapshot)
-
-        given(shoppingCartRepository.getElementsForSync(true))
-            .willReturn(Single.just(elementsForSync))
     }
 
     private suspend fun testMinDeliveryValidation(
         minDeliveryAmount: Double,
         productPrice: Double
     ): Result<GetDeliveriesUseCase.Deliveries> {
+        given(shoppingCartRepository.getCartsSnapshot()).willReturn(
+            com.intermarche.moninter.domain.cart.Data.cartSnapshot
+        )
         given(deliveriesRepository.getDeliveries(any(), any(), any()))
             .willReturn(Result.success(buildDeliveriesResponse(minDeliveryAmount)))
         given(shoppingCart.totalPriceItm).willReturn(productPrice)
@@ -205,6 +202,9 @@ class GetDeliveryUseCaseTest {
     @Test
     fun should_throw_no_delivery_options() = runTest {
         // Given
+        given(shoppingCartRepository.getCartsSnapshot()).willReturn(
+            com.intermarche.moninter.domain.cart.Data.cartSnapshot
+        )
         given(deliveriesRepository.getDeliveries(any(), any(), any()))
             .willReturn(Result.success(buildDeliveriesResponse(deliveryMethods = emptyList())))
 
@@ -214,5 +214,32 @@ class GetDeliveryUseCaseTest {
         // Then
         assertTrue(res.isFailure)
         assertTrue(res.exceptionOrNull() is GetDeliveriesUseCase.NoDeliveryOptionsException)
+    }
+
+    @Test
+    fun should_throw_user_not_connected() = runTest {
+        // Given
+        given(onlinePreferences.getAuthProfile()).willReturn(null)
+
+        // When
+        val res = useCase.getDeliveries()
+
+        // Then
+        assertTrue(res.isFailure)
+        assertTrue(res.exceptionOrNull() is UserNotConnectedException)
+    }
+
+    @Test
+    fun should_throw_account_minimal() = runTest {
+        // Given
+        given(onlinePreferences.getAccount())
+            .willReturn(null)
+
+        // When
+        val res = useCase.getDeliveries()
+
+        // Then
+        assertTrue(res.isFailure)
+        assertTrue(res.exceptionOrNull() is AccountIncompleteException)
     }
 }

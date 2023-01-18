@@ -29,49 +29,43 @@ class CartsSyncerUseCase(
         cartsSyncerJobsRepository.syncer = this
     }
 
-    suspend fun synchronizeCartsWithValuation(): Result<SynchronizedItems.FilledSynchronizedItems> {
-        return runSync(valuationNeeded = true)
-    }
-
-    suspend fun runSync() {
-        runSync(valuationNeeded = false)
-    }
-
     private var synchronizeJob: Job? = null
     private val waitingResults =
         mutableListOf<CompletableDeferred<Result<SynchronizedItems.FilledSynchronizedItems>>>()
 
     private var isOnJobNeedValuation: Boolean = false
 
-    private suspend fun runSync(
+    suspend fun runSync(
         valuationNeeded: Boolean
     ): Result<SynchronizedItems.FilledSynchronizedItems> {
-        if (!FeatureFlippingConfig.isAnonymousCartEnabled()) {
-            return kotlin.runCatching { syncer.runSync().await() }.mapCatching {
+        val deferredResult =
+            CompletableDeferred<Result<SynchronizedItems.FilledSynchronizedItems>>()
+
+        synchronized(this) {
+            synchronizeJob?.cancel()
+
+            isOnJobNeedValuation = isOnJobNeedValuation || valuationNeeded
+            waitingResults.add(deferredResult)
+
+            synchronizeJob = doSync()
+        }
+
+        return deferredResult.await()
+    }
+
+    private fun doSync() = appScope.launch(backgroundDispatcher) {
+        val res = if (FeatureFlippingConfig.isAnonymousCartEnabled()) {
+            synchronizeCarts(isOnJobNeedValuation)
+        } else {
+            syncer.valorizationNeeded.onNext(isOnJobNeedValuation)
+            runSuspendCatching { syncer.runSync().await() }.mapCatching {
+                syncer.valorizationNeeded.onNext(false)
                 if (it !is SynchronizedItems.FilledSynchronizedItems) {
                     throw TechnicalException()
                 }
                 it
             }
-        } else {
-            val deferredResult =
-                CompletableDeferred<Result<SynchronizedItems.FilledSynchronizedItems>>()
-
-            synchronized(this) {
-                synchronizeJob?.cancel()
-
-                isOnJobNeedValuation = isOnJobNeedValuation || valuationNeeded
-                waitingResults.add(deferredResult)
-
-                synchronizeJob = doSync()
-            }
-
-            return deferredResult.await()
         }
-    }
-
-    private fun doSync() = appScope.launch(backgroundDispatcher) {
-        val res = synchronizeCarts(isOnJobNeedValuation)
         synchronized(this) {
             waitingResults.forEach { it.complete(res) }
             synchronizeJob = null

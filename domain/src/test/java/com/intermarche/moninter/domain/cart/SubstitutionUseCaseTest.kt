@@ -1,6 +1,6 @@
 package com.intermarche.moninter.domain.cart
 
-import com.intermarche.moninter.domain.product.Data
+import com.intermarche.moninter.domain.product.Data as ProductData
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
@@ -45,7 +45,7 @@ class SubstitutionUseCaseTest {
     fun should_not_do_useless_update_cart_flag() = runTest {
         // Given
         given(shoppingCartRepository.cartSubstitution).willReturn(true)
-        given(syncer.runSync()).willReturn(Unit)
+        given(syncer.runSync()).willReturn(Result.success(Data.filledSynchronizedItems))
 
         // When
         useCase.updateSubstitutionStatuses(true, emptyMap())
@@ -61,9 +61,9 @@ class SubstitutionUseCaseTest {
     fun should_update_items_flags_after_cart_flag_change() = runTest {
         // Given
         given(shoppingCartRepository.cartSubstitution).willReturn(false)
-        given(syncer.runSync()).willReturn(Unit)
+        given(syncer.runSync()).willReturn(Result.success(Data.filledSynchronizedItems))
 
-        val product = Data().puProduct
+        val product = ProductData().puProduct
         val product1 = product.copy(itemId = "1")
         val product2 = product.copy(itemId = "2")
         val product3 = product.copy(itemId = "3")
@@ -114,9 +114,9 @@ class SubstitutionUseCaseTest {
     fun should_update_items_flag_from_cart() = runTest {
         // Given
         given(shoppingCartRepository.cartSubstitution).willReturn(true)
-        given(syncer.runSync()).willReturn(Unit)
+        given(syncer.runSync()).willReturn(Result.success(Data.filledSynchronizedItems))
 
-        val product = Data().puProduct
+        val product = ProductData().puProduct
         val product1 = product.copy(itemId = "1")
         val product2 = product.copy(itemId = "2")
         val product3 = product.copy(itemId = "3")

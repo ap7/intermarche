@@ -122,7 +122,6 @@ class PaymentViewModelTest {
             resources = AndroidResources(RuntimeEnvironment.application),
             getCheckoutStockChangedUseCase = mock(), formValidator = validator,
             chooseDeliveryUseCase = mock(),
-            shoppingCartSummary = mock(),
             recapUseCase = mock(),
             orderRecapUseCase = mock(),
             shoppingCart = mock(),

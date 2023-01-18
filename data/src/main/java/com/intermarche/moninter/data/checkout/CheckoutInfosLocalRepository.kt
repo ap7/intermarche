@@ -4,20 +4,17 @@ import com.intermarche.moninter.domain.checkout.CheckoutData
 import com.intermarche.moninter.domain.checkout.CheckoutInfosRepository
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.OrderData
-import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
 
 class CheckoutInfosLocalRepository(
     deliveries: GetDeliveriesUseCase.Deliveries,
-    shoppingCartSummary: ShoppingCartSummary,
     commercialGameIds: List<Int>
 ) : CheckoutInfosRepository {
     private val data: BehaviorSubject<CheckoutData> =
         BehaviorSubject.createDefault(
             CheckoutData(
                 deliveries = deliveries,
-                shoppingCartSummary = shoppingCartSummary,
                 commercialGameIds = commercialGameIds
             )
         )
@@ -42,7 +39,6 @@ class CheckoutInfosLocalRepository(
         data.onNext(
             CheckoutData(
                 deliveries = checkoutData.deliveries,
-                shoppingCartSummary = checkoutData.shoppingCartSummary,
                 commercialGameIds = checkoutData.commercialGameIds
             )
         )

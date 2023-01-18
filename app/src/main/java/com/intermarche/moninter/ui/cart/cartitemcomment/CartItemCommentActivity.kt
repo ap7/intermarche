@@ -1,14 +1,14 @@
-package com.intermarche.moninter.ui.cart.view
+package com.intermarche.moninter.ui.cart.cartitemcomment
 
 import android.content.Context
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import android.widget.TextView
+import androidx.activity.viewModels
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.ui.BaseEditTextActivity
-import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -16,6 +16,7 @@ import javax.inject.Inject
 import kotlinx.android.synthetic.main.layout_editext_field.*
 
 class CartItemCommentActivity : BaseEditTextActivity(R.layout.activity_cart_item_comment) {
+
     override fun actionBack() {
         showAlertDialog {
             setTitle(getString(R.string.dialog_modification_title))
@@ -56,7 +57,9 @@ class CartItemCommentActivity : BaseEditTextActivity(R.layout.activity_cart_item
     }
 
     @Inject
-    lateinit var viewModel: ShoppingCartViewModel
+    lateinit var viewModelFactory: CartItemCommentViewModelFactory
+
+    private val viewModel: CartItemCommentViewModel by viewModels { viewModelFactory }
 
     var cartItem: ShoppingCart.Item? = null
 

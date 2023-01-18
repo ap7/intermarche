@@ -5,6 +5,7 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
@@ -35,7 +36,11 @@ class CheckoutConflictViewModelTest {
         val deliveries = Deliveries(
             amount = 10.0,
             itemsCount = 2,
-            discountAmount = 1.0,
+            valuations = SynchronizedItems.Valorization(
+                totalDiscount = 1.0,
+                totalLoyaltyCardBenefit = null,
+                collectors = emptyList()
+            ),
             itmDeliveryMethods = DeliveryMethods(conflict = checkoutConflicts),
             conflict = checkoutConflicts,
         )

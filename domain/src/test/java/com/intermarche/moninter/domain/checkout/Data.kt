@@ -7,11 +7,12 @@ import com.intermarche.moninter.domain.coupon.CouponStatus
 import com.intermarche.moninter.domain.coupon.CouponType
 import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
+import com.intermarche.moninter.domain.product.ITM_SELLER_ID
+import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.DeliveryType
-import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.now
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
@@ -73,7 +74,7 @@ object Data {
         cartType = SynchronizedItems.CartType.PDV,
         amount = 0.0,
         numberItems = 0,
-        seller = null,
+        seller = SynchronizedItems.CartSeller(id = ITM_SELLER_ID, name = ITM_SELLER_NAME, amount = 0.0),
         conflict = null,
         delivery = SynchronizedItems.Delivery(
             catalog = SynchronizedItems.CartType.PDV,
@@ -110,7 +111,11 @@ object Data {
     val deliveries = GetDeliveriesUseCase.Deliveries(
         amount = 10.0,
         itemsCount = 2,
-        discountAmount = 1.0,
+        valuations = SynchronizedItems.Valorization(
+            totalDiscount = 1.0,
+            totalLoyaltyCardBenefit = 0.0,
+            collectors = emptyList()
+        ),
         itmDeliveryMethods = deliveryMethods,
         mkpDeliveryMethods = mapOf(seller to listOf(pkg)),
         conflict = null
@@ -128,7 +133,7 @@ object Data {
         carts = listOf(itmCart)
     )
 
-    val checkoutData = CheckoutData(deliveries = deliveries, shoppingCartSummary = mock())
+    val checkoutData = CheckoutData(deliveries = deliveries)
 
     // /
     val coupon = Coupon(

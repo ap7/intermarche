@@ -32,6 +32,10 @@ class SubstitutionUseCase(
         cartsSyncerJobsRepository.runSync()
     }
 
+    suspend fun updateCartSubstitution(accepts: Boolean) {
+        internalUpdateCartSubstitution(accepts)
+    }
+
     private suspend fun internalUpdateCartSubstitution(substitutable: Boolean) {
         return suspendCancellableCoroutine { continuation ->
             shoppingCartRepository.updateCartSubstitution(substitutable) {

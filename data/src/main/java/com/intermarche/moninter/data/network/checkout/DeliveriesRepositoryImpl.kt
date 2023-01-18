@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.checkout
 
 import com.google.gson.Gson
 import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson.ShoppingCartJson
+import com.intermarche.moninter.data.network.cart.toDomain
 import com.intermarche.moninter.data.network.cart.toSynchronizedItems
 import com.intermarche.moninter.data.network.checkout.deliveries.CartDeliveryResponseJson
 import com.intermarche.moninter.data.network.checkout.deliveries.toDomain
@@ -64,7 +65,7 @@ class DeliveriesRepositoryImpl(
             GetDeliveriesUseCase.Deliveries(
                 amount = amount,
                 itemsCount = itemsCount,
-                discountAmount = discountAmount,
+                valuations = valuations,
                 itmDeliveryMethods = itmDelivery,
                 mkpDeliveryMethods = null, //
                 defaultPaymentTypes = defaultPaymentTypes,
@@ -103,11 +104,11 @@ class DeliveriesRepositoryImpl(
             GetDeliveriesUseCase.Deliveries(
                 amount = amount,
                 itemsCount = carts?.sumOf { it.numberItems } ?: 0,
-                discountAmount = totalDiscount,
+                valuations = valorization?.toDomain(),
                 itmDeliveryMethods = getTimeSlots(),
                 mkpDeliveryMethods = getMkpPackages(),
                 defaultPaymentTypes = defaultPayments,
-                conflict = conflict
+                conflict = conflict,
             )
         }
     }

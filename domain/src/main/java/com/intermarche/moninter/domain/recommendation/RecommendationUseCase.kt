@@ -6,15 +6,27 @@ import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import io.reactivex.Single
+import kotlinx.coroutines.rx2.await
 
 class RecommendationUseCase(
     private val userStoresManager: UserStoresManager,
     private val recommendationRepository: RecommendationRepository,
     private val recommendationParamsRepository: RecommendationParamsRepository,
     private val shoppingCartRepository: ShoppingCartRepository
+
 ) {
     private val mapProductsToCartQuantityDelegate =
         MapProductsToCartQuantityDelegate(shoppingCartRepository)
+
+    suspend fun getRecommendationForITMCart(userConsent: Boolean): List<Product> {
+        return kotlin.runCatching {
+            getRecommendationByProduct(
+                productIds = getItmCartItemIds(),
+                scope = RecommendationScope.CART,
+                userConsent = userConsent
+            ).await()
+        }.getOrElse { emptyList() }
+    }
 
     fun getRecommendationByProduct(
         productIds: List<String>,
@@ -32,9 +44,7 @@ class RecommendationUseCase(
                     productIds,
                     scope,
                     storeId = store.id,
-                    excludeFromResponse = shoppingCartRepository.getAll(CartType.ITM).mapNotNull {
-                        it.product.itemId
-                    },
+                    excludeFromResponse = getItmCartItemIds(),
                     userConsent = userConsent
                 )
             }
@@ -46,6 +56,10 @@ class RecommendationUseCase(
 
     fun updateShouldShowCartRecommendation(showed: Boolean) {
         recommendationParamsRepository.updateShouldShowCartRecommendation(showed)
+    }
+
+    private fun getItmCartItemIds(): List<String> {
+        return shoppingCartRepository.getAll(CartType.ITM).mapNotNull { it.product.itemId }
     }
 
     fun mapProductsToUpToDateItems(products: List<Product>) =

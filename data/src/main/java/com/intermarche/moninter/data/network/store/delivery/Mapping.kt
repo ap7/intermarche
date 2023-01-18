@@ -42,6 +42,7 @@ fun StoreDeliveryJson.toCheckoutMethods(
             pickup?.let { put(PICKUP, it.toDeliveryMethod(PICKUP, metadata)) }
         }.toMap(),
         shoppingCart = metaData?.invalid?.shoppingCartJson?.toSynchronizedItems(),
+
         conflict = metaData?.invalid?.shoppingCartJson?.metaData?.invalid?.toCheckoutConflicts()
     )
 }

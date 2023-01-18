@@ -154,7 +154,7 @@ class CartsSyncerUseCaseTest {
         givenOkSynchronizeCarts()
 
         // When
-        val res = launch { useCase.runSync() }
+        val res = launch { useCase.runSync(valuationNeeded = false) }
 
         runCurrent()
 
@@ -176,11 +176,11 @@ class CartsSyncerUseCaseTest {
         synchronizeCartsResponses.add(1, CompletableDeferred())
 
         // When
-        val res1 = launch { useCase.runSync() }
+        val res1 = launch { useCase.runSync(valuationNeeded = false) }
         runCurrent()
         assertEquals(1, synchronizeCartsCalls)
 
-        val res2 = launch { useCase.runSync() }
+        val res2 = launch { useCase.runSync(valuationNeeded = false) }
         runCurrent()
 
         // Then
@@ -209,7 +209,7 @@ class CartsSyncerUseCaseTest {
         expectedValuationNeeded = true
 
         // When
-        val res = launch { useCase.synchronizeCartsWithValuation() }
+        val res = launch { useCase.runSync(valuationNeeded = true) }
 
         runCurrent()
 
@@ -234,14 +234,14 @@ class CartsSyncerUseCaseTest {
         expectedValuationNeeded = true
 
         // When
-        val res1 = launch { useCase.synchronizeCartsWithValuation() }
+        val res1 = launch { useCase.runSync(valuationNeeded = true) }
         runCurrent()
         assertEquals(1, synchronizeCartsCalls)
 
         expectedValuationNeeded = true
         expectedCartSnapshot = Data.cartSnapshot
 
-        val res2 = launch { useCase.runSync() }
+        val res2 = launch { useCase.runSync(valuationNeeded = false) }
         runCurrent()
 
         // Then
@@ -270,7 +270,7 @@ class CartsSyncerUseCaseTest {
         expectedCartSnapshot = null
 
         // When
-        val res = launch { useCase.runSync() }
+        val res = launch { useCase.runSync(valuationNeeded = false) }
 
         runCurrent()
 
@@ -298,7 +298,7 @@ class CartsSyncerUseCaseTest {
         expectedCartSnapshot = null
 
         // When
-        val res1 = launch { useCase.runSync() }
+        val res1 = launch { useCase.runSync(valuationNeeded = false) }
         runCurrent()
         assertEquals(1, synchronizeCartsCalls)
         synchronizeCartsResponses[0].complete(Result.success(Data.filledSynchronizedItems))
@@ -306,7 +306,7 @@ class CartsSyncerUseCaseTest {
 
         assertTrue(res1.isCompleted)
 
-        val res2 = launch { useCase.runSync() }
+        val res2 = launch { useCase.runSync(valuationNeeded = false) }
         runCurrent()
 
         // Then
@@ -330,7 +330,7 @@ class CartsSyncerUseCaseTest {
         expectedCartSnapshot = null
 
         // When
-        val res1 = launch { useCase.runSync() }
+        val res1 = launch { useCase.runSync(valuationNeeded = false) }
         runCurrent()
         assertEquals(1, synchronizeCartsCalls)
         synchronizeCartsResponses[0].complete(Result.success(Data.filledSynchronizedItems))
@@ -339,7 +339,7 @@ class CartsSyncerUseCaseTest {
         assertTrue(res1.isCompleted)
 
         expectedCartSnapshot = Data.cartSnapshot
-        val res2 = launch { useCase.runSync() }
+        val res2 = launch { useCase.runSync(valuationNeeded = false) }
         runCurrent()
 
         // Then
@@ -357,7 +357,7 @@ class CartsSyncerUseCaseTest {
         synchronizeCartsResponses.add(1, CompletableDeferred())
 
         // When
-        val res = launch { useCase.runSync() }
+        val res = launch { useCase.runSync(valuationNeeded = false) }
 
         synchronizeCartsResponses[0].complete(
             Result.failure(

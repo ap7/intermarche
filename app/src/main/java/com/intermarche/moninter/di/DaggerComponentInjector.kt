@@ -1,7 +1,6 @@
 package com.intermarche.moninter.di
 
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
-import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
 import com.intermarche.moninter.domain.product.FiltrableProductListUseCase
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 
@@ -44,13 +43,11 @@ object DaggerComponentInjector {
 
     fun initializeCheckoutComponent(
         deliveries: GetDeliveriesUseCase.Deliveries,
-        cartSummary: ShoppingCartSummary,
         commercialGameIds: List<Int>
     ): CheckoutComponent {
         return appComponent.checkoutComponentBuilder()
             .checkoutModule(CheckoutModule())
             .setDeliveries(deliveries)
-            .setCartSummary(cartSummary)
             .setCommercialGameIds(commercialGameIds)
             .build().apply { checkoutComponent = this }
     }

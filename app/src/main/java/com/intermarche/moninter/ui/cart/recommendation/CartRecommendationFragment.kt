@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.widget.Toolbar
 import androidx.compose.ui.platform.ComposeView
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -14,6 +15,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.BaseFragment
+import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
@@ -42,6 +44,8 @@ class CartRecommendationFragment : BaseFragment() {
         cartRecommendationViewModelFactory
     }
 
+    private val activityViewModel: ShoppingCartViewModel by activityViewModels()
+
     override fun setupScreenName(): String {
         return RecommendationScreenTag.STEP1.screenName
     }
@@ -61,12 +65,13 @@ class CartRecommendationFragment : BaseFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        (activity as? ShoppingCartActivity)?.let { shoppingCartActivity ->
-            viewModel.setParentViewModel(shoppingCartActivity.viewModel)
 
+        viewModel.mapShoppingCartFooter(activityViewModel.state)
+
+        (activity as? ShoppingCartActivity)?.let { shoppingCartActivity ->
             with(view.findViewById<Toolbar>(R.id.toolbar)) {
                 title = shoppingCartActivity.getString(R.string.cart_recommendation_title)
-                setNavigationOnClickListener { shoppingCartActivity.onBackPressed() }
+                setNavigationOnClickListener { viewModel.onClickBack() }
             }
 
             view.findViewById<ComposeView>(R.id.generic_compose_view).setContent {
@@ -75,7 +80,7 @@ class CartRecommendationFragment : BaseFragment() {
                         viewModel = viewModel,
                         itemListener = shoppingCartActivity.listenerCellActions,
                         onClickValidate = {
-                            shoppingCartActivity.nextStepAfterRecommendation(viewModel.isDirty)
+                            activityViewModel.validate(forceSync = viewModel.isDirty)
                         }
                     )
                 }

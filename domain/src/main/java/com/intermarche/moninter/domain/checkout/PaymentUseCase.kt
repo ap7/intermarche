@@ -105,6 +105,8 @@ class PaymentUseCase(
         deleteLocalSellerCarts()
     }
 
+    val valuations get() = checkoutInfosRepository.checkoutData.deliveries.valuations
+
     fun getAccountId(): String? {
         return onlinePreferences.getAuthProfile()?.accountId
     }

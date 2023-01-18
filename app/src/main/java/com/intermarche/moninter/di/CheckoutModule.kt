@@ -33,7 +33,6 @@ import com.intermarche.moninter.domain.checkout.PaymentMethodUseCase
 import com.intermarche.moninter.domain.checkout.PaymentUseCase
 import com.intermarche.moninter.domain.checkout.RecapUseCase
 import com.intermarche.moninter.domain.checkout.RemoveItemsForDeliveryUseCase
-import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
 import com.intermarche.moninter.domain.coupon.CouponRepository
@@ -210,7 +209,6 @@ class CheckoutModule {
         paymentUseCase: PaymentUseCase,
         getCheckoutStockChangedUseCase: GetCheckoutStockChangedUseCase,
         chooseDeliveryUseCase: ChooseDeliveryUseCase,
-        shoppingCartSummary: ShoppingCartSummary,
         recapUseCase: RecapUseCase,
         orderRecapUseCase: OrderRecapUseCase,
         resources: AndroidResources,
@@ -225,7 +223,6 @@ class CheckoutModule {
         paymentUseCase,
         getCheckoutStockChangedUseCase,
         chooseDeliveryUseCase,
-        shoppingCartSummary,
         recapUseCase,
         orderRecapUseCase,
         resources,
@@ -241,13 +238,13 @@ class CheckoutModule {
         return PaymentValidationViewModelFactory(paymentUseCase)
     }
 
+    @Suppress("LongParameterList")
     @Provides
     @CheckoutScope
     fun provideOrderRecapViewModelFactory(
         invalidateCacheAfterOrderUseCase: InvalidateCacheAfterOrderUseCase,
         luckyCartUseCase: LuckyCartUseCase,
         orderRecapUseCase: OrderRecapUseCase,
-        shoppingCartSummary: ShoppingCartSummary,
         shoppingCart: ShoppingCart,
         userStoresManager: UserStoresManager,
         orderTotalCommandUseCase: TotalCommandUseCase,
@@ -262,7 +259,6 @@ class CheckoutModule {
         invalidateCacheAfterOrderUseCase,
         luckyCartUseCase,
         orderRecapUseCase,
-        shoppingCartSummary,
         shoppingCart,
         userStoresManager,
         orderTotalCommandUseCase,
@@ -279,10 +275,9 @@ class CheckoutModule {
     @CheckoutScope
     fun provideCheckoutInfosRepository(
         deliveries: Deliveries,
-        shoppingCartSummary: ShoppingCartSummary,
         commercialGameIds: List<Int>
     ): CheckoutInfosRepository {
-        return CheckoutInfosLocalRepository(deliveries, shoppingCartSummary = shoppingCartSummary, commercialGameIds)
+        return CheckoutInfosLocalRepository(deliveries, commercialGameIds)
     }
 
     @Provides

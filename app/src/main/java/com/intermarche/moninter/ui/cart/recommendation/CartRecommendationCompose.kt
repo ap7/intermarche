@@ -69,5 +69,5 @@ fun CartRecommendationsScreen(
 
 data class CartRecommendationsUiState(
     val products: List<ProductCellViewModel>,
-    val footerUiState: CheckoutFooterUiState
+    val footerUiState: CheckoutFooterUiState,
 )

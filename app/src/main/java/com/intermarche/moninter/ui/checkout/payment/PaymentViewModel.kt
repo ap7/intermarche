@@ -16,7 +16,6 @@ import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems
-import com.intermarche.moninter.domain.cart.SynchronizedItems.Valorization
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
@@ -27,7 +26,6 @@ import com.intermarche.moninter.domain.checkout.OrderResponse
 import com.intermarche.moninter.domain.checkout.PaymentMethodUseCase
 import com.intermarche.moninter.domain.checkout.PaymentUseCase
 import com.intermarche.moninter.domain.checkout.RecapUseCase
-import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
 import com.intermarche.moninter.domain.checkout.SmsInfos
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
@@ -93,7 +91,6 @@ class PaymentViewModel(
     val formValidator: FormValidator = FormValidator(),
     private val getCheckoutStockChangedUseCase: GetCheckoutStockChangedUseCase,
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
-    private val shoppingCartSummary: ShoppingCartSummary,
     private val recapUseCase: RecapUseCase,
     val orderRecapUseCase: OrderRecapUseCase,
     private val shoppingCart: ShoppingCart,
@@ -543,12 +540,7 @@ class PaymentViewModel(
             billingAddress = addressesViewModel.get()?.billingAddress,
             shippingAddress = addressesViewModel.get()?.shippingAddress,
             smsInfos = SmsInfos(recapUseCase.isDeliveryConfirmationOn, recapUseCase.phoneNumber),
-            valuations = Valorization(
-                totalDiscount = shoppingCartSummary.valorization?.totalDiscount,
-                totalLoyaltyCardBenefit = shoppingCartSummary.valorization?.totalLoyaltyBenefit,
-                collectors = shoppingCartSummary.valorization?.collectors
-                    ?: emptyList()
-            )
+            valuations = paymentUseCase.valuations
         )
 
         paymentUseCase.orderWasPaid(orderRecap)
@@ -878,7 +870,6 @@ class PaymentViewModelFactory(
     private val paymentUseCase: PaymentUseCase,
     private val getCheckoutStockChangedUseCase: GetCheckoutStockChangedUseCase,
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
-    private val shoppingCartSummary: ShoppingCartSummary,
     private val recapUseCase: RecapUseCase,
     private val orderRecapUseCase: OrderRecapUseCase,
     private val resources: AndroidResources,
@@ -895,7 +886,6 @@ class PaymentViewModelFactory(
         resources,
         getCheckoutStockChangedUseCase = getCheckoutStockChangedUseCase,
         chooseDeliveryUseCase = chooseDeliveryUseCase,
-        shoppingCartSummary = shoppingCartSummary,
         recapUseCase = recapUseCase,
         orderRecapUseCase = orderRecapUseCase,
         shoppingCart = shoppingCart,

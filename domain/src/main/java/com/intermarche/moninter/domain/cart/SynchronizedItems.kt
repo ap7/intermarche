@@ -42,8 +42,12 @@ sealed class SynchronizedItems {
         val lotProductsList: List<LotProductItem>? = null,
         val carts: List<Cart>? = null,
         val isPresentAlcoholProduct: Boolean = false,
-        val defaultPayments: List<Type>? = null
+        val defaultPayments: List<Type>? = null,
     ) : SynchronizedItems(), Parcelable {
+        fun hasMkp(): Boolean {
+            return carts?.any { it.seller?.id != ITM_SELLER_ID } ?: false
+        }
+
         fun getITMCart(): SynchronizedItems.Cart? {
             return carts?.firstOrNull { it.seller?.id == ITM_SELLER_ID }
         }
@@ -95,7 +99,7 @@ sealed class SynchronizedItems {
         val cartType: CartType,
         val amount: Double,
         val numberItems: Int,
-        val seller: CartSeller?,
+        val seller: CartSeller,
         val conflict: CheckoutConflicts? = null,
         val delivery: Delivery? = null
     ) : Parcelable {

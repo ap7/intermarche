@@ -201,7 +201,7 @@ fun ShoppingCartJson.MetaDataJson.toCheckoutConflicts(): CheckoutConflicts = Che
         ?: emptyList(),
 )
 
-private fun ShoppingCartJson.CollectorJson.toCollector(): Collector {
+fun ShoppingCartJson.CollectorJson.toCollector(): Collector {
     return Collector(
         collectorId = collectorId,
         collectorLibelle = libelleCollector,

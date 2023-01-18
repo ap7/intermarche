@@ -23,7 +23,6 @@ import kotlinx.parcelize.Parcelize
 @Keep
 data class CheckoutData(
     var deliveries: Deliveries,
-    var shoppingCartSummary: ShoppingCartSummary,
     var chosenAccessMode: AccessMode? = null,
     var chosenSlotId: Int? = null,
     var chosenDeliveryProviderId: String? = null,

@@ -208,7 +208,8 @@ import com.intermarche.moninter.ui.account.sav.AccountContactFormDetailsViewMode
 import com.intermarche.moninter.ui.account.sav.AccountSavContactFormThemesViewModelFactory
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesViewModelFactory
 import com.intermarche.moninter.ui.account.sav.SendMessageViewModelFactory
-import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
+import com.intermarche.moninter.ui.cart.ShoppingCartViewModelFactory
+import com.intermarche.moninter.ui.cart.cartitemcomment.CartItemCommentViewModelFactory
 import com.intermarche.moninter.ui.cart.recommendation.CartRecommendationViewModelFactory
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictViewModelFactory
@@ -519,34 +520,25 @@ class AppModule(private val application: Application) {
 
     @Suppress("LongParameterList")
     @Provides
-    @Singleton
-    fun provideShoppingCartViewModel(
-        shoppingCart: ShoppingCart,
+    fun provideShoppingCartViewModelFactory(
         userProfile: UserProfile,
         userSession: UserSession,
         getDeliveriesUseCase: GetDeliveriesUseCase,
         storesManager: UserStoresManager,
-        productCategoryRepository: ProductCategoryRepository,
-        onlinePreferences: OnlinePreferences,
         recommendationUseCase: RecommendationUseCase,
-        localPreferences: LocalPreferences,
         freeShippingConditionUseCase: FreeShippingConditionUseCase,
         quantityUpdateUseCase: QuantityUpdateUseCase,
         advertisingUseCase: TensionCartUseCase,
         shoppingCartsUseCase: ShoppingCartsUseCase,
         tagManager: TagManager,
         tagContext: TagContext
-    ): ShoppingCartViewModel {
-        return ShoppingCartViewModel(
-            shoppingCart = shoppingCart,
+    ): ShoppingCartViewModelFactory {
+        return ShoppingCartViewModelFactory(
             userProfile = userProfile,
             userSession = userSession,
             userStoresManager = storesManager,
-            getDeliveriesUseCase = getDeliveriesUseCase,
-            productCategoryRepository = productCategoryRepository,
-            onlinePreferences = onlinePreferences,
+            deliveriesUseCase = getDeliveriesUseCase,
             recommendationUseCase = recommendationUseCase,
-            localPreferences = localPreferences,
             freeShippingConditionUseCase = freeShippingConditionUseCase,
             quantityUpdateUseCase = quantityUpdateUseCase,
             shoppingCartsUseCase = shoppingCartsUseCase,
@@ -2086,4 +2078,13 @@ class AppModule(private val application: Application) {
             shoppingCartsUseCase = shoppingCartsUseCase
         )
     }
+
+    @Provides
+    fun provideCartItemCommentViewModelFactory(
+        shoppingCartsUseCase: ShoppingCartsUseCase,
+        tagManager: TagManager
+    ): CartItemCommentViewModelFactory = CartItemCommentViewModelFactory(
+        shoppingCartsUseCase = shoppingCartsUseCase,
+        tagManager = tagManager
+    )
 }

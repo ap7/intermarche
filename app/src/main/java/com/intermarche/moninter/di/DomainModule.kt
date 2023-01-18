@@ -1095,12 +1095,14 @@ class DomainModule {
         shoppingCartRepository: ShoppingCartRepository,
         cartsSyncerJobsRepository: CartsSyncerJobsRepository,
         serverCartsRepository: ServerCartsRepository,
-        onlinePreferences: OnlinePreferences
+        onlinePreferences: OnlinePreferences,
+        productCategoryRepository: ProductCategoryRepository
     ) = ShoppingCartsUseCase(
         shoppingCartRepository = shoppingCartRepository,
         cartsSyncerJobsRepository = cartsSyncerJobsRepository,
         onlinePreferences = onlinePreferences,
-        serverCartsRepository = serverCartsRepository
+        serverCartsRepository = serverCartsRepository,
+        productCategoryRepository = productCategoryRepository
     )
 
     @Provides

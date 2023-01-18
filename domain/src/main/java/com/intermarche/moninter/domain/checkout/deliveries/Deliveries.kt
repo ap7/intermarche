@@ -15,7 +15,7 @@ import kotlinx.parcelize.Parcelize
 data class Deliveries(
     val amount: Double,
     val itemsCount: Int,
-    val discountAmount: Double,
+    val valuations: SynchronizedItems.Valorization?,
     val itmDelivery: DeliveryMethods?,
     val mkpDeliveries: List<MkpDelivery>?,
     val defaultPaymentTypes: List<DeliveryMethod.PaymentOption.Type>? = null,

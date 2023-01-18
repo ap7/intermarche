@@ -188,7 +188,7 @@ class OwnBagsChoiceUseCaseTest {
             deliveries = GetDeliveriesUseCase.Deliveries(
                 amount = 0.0,
                 itemsCount = 0,
-                discountAmount = 0.0,
+                valuations = null,
                 itmDeliveryMethods = DeliveryMethods(
                     deliveryMethods = mapOf(
                         Store.AccessMode.DRIVE to Data.deliveryMethod.copy(

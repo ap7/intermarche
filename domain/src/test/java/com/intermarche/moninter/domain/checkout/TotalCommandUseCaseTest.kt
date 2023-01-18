@@ -70,7 +70,11 @@ class TotalCommandUseCaseTest {
                     chosenDeliveryProviderId = "deliveryProviderId",
                     deliveries = Data.deliveries.copy(
                         amount = amount,
-                        discountAmount = discount,
+                        valuations = SynchronizedItems.Valorization(
+                            totalDiscount = discount,
+                            totalLoyaltyCardBenefit = 0.0,
+                            collectors = emptyList()
+                        ),
                         itmDeliveryMethods =
                         Data.deliveryMethods.copy(
                             deliveryMethods = mapOf(

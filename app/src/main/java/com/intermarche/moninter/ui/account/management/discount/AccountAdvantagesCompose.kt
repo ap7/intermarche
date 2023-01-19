@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -40,6 +41,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
+import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
@@ -103,7 +105,12 @@ fun AccountAdvantagesActivityCompose(
                 BottomSheetScaffold(
                     scaffoldState = bottomSheetScaffoldState,
                     sheetContent = {
-                        AccountAdvantagesBottomSheetContent(status, listenerFidelity)
+                        AccountAdvantagesBottomSheetContent(
+                            status,
+                            { listenerFidelity.invoke(FidelityActions.CardCreate) },
+                            { listenerFidelity.invoke(FidelityActions.CardLink) },
+                            { listenerFidelity.invoke(FidelityActions.SeeFidelityAdvantagesLink) },
+                        )
                     },
                     sheetPeekHeight = 144.dp
                 ) {
@@ -143,19 +150,25 @@ fun AccountAdvantagesActivityCompose(
 @Composable
 fun AccountAdvantagesBottomSheetContent(
     status: LoyaltyStatus,
-    listenerFidelity: (FidelityActions) -> Unit
+    listenerCreate: () -> Unit,
+    listenerAssociate: () -> Unit,
+    listenerAdvantages: () -> Unit
 ) {
     Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
         ItmCard(
             modifier = Modifier.fillMaxWidth(),
             false
         ) {
+
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp)
+                    .padding(horizontal = 16.dp, vertical = 8.dp)
             ) {
+                ItmDivider(
+                    modifier = Modifier.width(64.dp)
+                )
                 Box(
                     contentAlignment = Alignment.BottomCenter,
                     modifier = Modifier.padding(top = 8.dp)
@@ -170,7 +183,7 @@ fun AccountAdvantagesBottomSheetContent(
                     if (status != LoyaltyStatus.Activating) {
                         ItmFilledButton(
                             labelRes = R.string.loyalty_create_card,
-                            onClick = { listenerFidelity.invoke(FidelityActions.CardCreate) }
+                            onClick = { listenerCreate.invoke() }
                         )
                     }
                 }
@@ -188,7 +201,7 @@ fun AccountAdvantagesBottomSheetContent(
                         .padding(top = 8.dp)
                         .clickable {
                             if (status != LoyaltyStatus.Activating) {
-                                listenerFidelity.invoke(FidelityActions.CardLink)
+                                listenerAssociate.invoke()
                             }
                         }
                 )
@@ -234,9 +247,7 @@ fun AccountAdvantagesBottomSheetContent(
                     .padding(horizontal = 40.dp, vertical = 18.dp)
                     .fillMaxWidth()
                     .clickable {
-                        listenerFidelity.invoke(
-                            FidelityActions.SeeFidelityAdvantagesLink
-                        )
+                        listenerAdvantages.invoke()
                     }
             )
         }

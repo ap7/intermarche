@@ -1464,9 +1464,10 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideTicketsHistoryViewModelFactory(
         useCase: TicketsUseCase,
+        advantagesUseCase: AccountAdvantagesUseCase,
         locale: Locale = countryLocale
     ): TicketsHistoryViewModelFactory {
-        return TicketsHistoryViewModelFactory(useCase, locale)
+        return TicketsHistoryViewModelFactory(useCase, advantagesUseCase, locale)
     }
 
     @Provides

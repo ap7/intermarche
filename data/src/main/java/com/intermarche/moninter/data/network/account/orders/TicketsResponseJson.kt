@@ -15,6 +15,7 @@ data class TicketsResponseJson(
 @Keep
 data class StoreTicketJson(
     @SerializedName("pdvName") val pdvName: String?,
+    @SerializedName("pdvModel") val pdvModel: String?,
     @SerializedName("endDate") val endDate: String?,
     @SerializedName("priceTicket") val priceTicket: Double?,
 )
@@ -26,6 +27,7 @@ fun TicketsResponseJson.toDomain() = kotlin.runCatching {
 fun StoreTicketJson.toDomain() = kotlin.runCatching {
     StoreTicket(
         pdvName!!,
+        pdvModel!!,
         endDate?.toLocalDateTime(mkpSellerDateFomatter)!!,
         priceTicket!!
     )

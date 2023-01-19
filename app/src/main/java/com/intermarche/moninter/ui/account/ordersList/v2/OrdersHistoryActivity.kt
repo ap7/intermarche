@@ -8,7 +8,10 @@ import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
+import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.ordersList.v2.itm.OrdersHistoryViewModel
 import com.intermarche.moninter.ui.account.ordersList.v2.itm.OrdersHistoryViewModelFactory
@@ -17,6 +20,7 @@ import com.intermarche.moninter.ui.account.ordersList.v2.mkp.MkpHistoryViewModel
 import com.intermarche.moninter.ui.account.ordersList.v2.tickets.TicketsHistoryViewModel
 import com.intermarche.moninter.ui.account.ordersList.v2.tickets.TicketsHistoryViewModelFactory
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.order.itm.OrderDetailActivity
 import com.intermarche.moninter.ui.order.mkp.MKPOrderDetailActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
@@ -31,6 +35,9 @@ class OrdersHistoryActivity :
     companion object {
         fun createIntent(source: Context) = source.intentFor<OrdersHistoryActivity>()
     }
+
+    @Inject
+    lateinit var urlEnvConfig: UrlEnvConfig
 
     @Inject
     lateinit var viewModelItmFactory: OrdersHistoryViewModelFactory
@@ -113,6 +120,15 @@ class OrdersHistoryActivity :
             OrdersHistoryActions.RetryTicketsOrders -> {
                 viewModelTickets.getTickets()
             }
+            OrdersHistoryActions.CardAdvantages -> {
+                openCustomTab(urlEnvConfig.loyaltyAdvantagesUrl)
+            }
+            OrdersHistoryActions.CardCreate -> {
+                goTo(LoyaltyStoreActivity.createIntent(this, flowExpress = true))
+            }
+            OrdersHistoryActions.CardLink -> {
+                goTo(LoyaltyLinkingActivity.createIntent(this))
+            }
         }
     }
 }
@@ -127,4 +143,7 @@ sealed class OrdersHistoryActions {
     object SeePromos : OrdersHistoryActions()
     object SeeMoreMkpOrders : OrdersHistoryActions()
     class TicketClicked(val id: String) : OrdersHistoryActions()
+    object CardCreate : OrdersHistoryActions()
+    object CardLink : OrdersHistoryActions()
+    object CardAdvantages : OrdersHistoryActions()
 }

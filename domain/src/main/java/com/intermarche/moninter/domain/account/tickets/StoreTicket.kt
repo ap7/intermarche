@@ -15,6 +15,7 @@ data class StoreTicketResponse(
 @Keep
 data class StoreTicket(
     val pdvName: String,
+    val pdvModel: String,
     val endDate: LocalDateTime,
     val priceTicket: Double,
 ) : Parcelable

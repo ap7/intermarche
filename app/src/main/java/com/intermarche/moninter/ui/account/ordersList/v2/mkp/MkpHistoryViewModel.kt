@@ -3,15 +3,23 @@ package com.intermarche.moninter.ui.account.ordersList.v2.mkp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.intermarche.moninter.core.shouldShowDateIndicative
-import com.intermarche.moninter.core.toImageResource
+import com.intermarche.moninter.R
+import com.intermarche.moninter.core.toStatusLabel
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
+import com.intermarche.moninter.domain.order.ORDER_STATUS
 import com.intermarche.moninter.domain.order.OrderPlacedV2
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
+import com.intermarche.moninter.domain.order.OrderPlacedV2MinimInfo
 import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.account.ordersList.v2.CellOrderDataUi
+import com.intermarche.moninter.ui.account.ordersList.v2.CellOrderStatusType
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.loading
-import com.intermarche.moninter.ui.order.mkp.isDataAvailableToShowDateIndicative
+import com.intermarche.moninter.utils.DateFormatter
+import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.capitalize
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.runSuspendCatching
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -50,7 +58,7 @@ class MkpHistoryViewModel(
                     val newList = useCase.getNextPage(newPage).await()
                     oldList.addAll(newList.ordersPlaced)
                     _ordersHistory.value = _ordersHistory.value.copy(
-                        listOrders = State.Success(oldList.map { prepareOrderUiData(it) }),
+                        listOrders = State.Success(oldList.mapNotNull { prepareOrderUiData(it) }),
                         currentPage = newPage
                     )
                     totalOrder = newList.total
@@ -66,20 +74,67 @@ class MkpHistoryViewModel(
         }
     }
 
-    private fun prepareOrderUiData(order: OrderPlacedV2): MkpHistoryOrderUIData {
-        if (order is OrderPlacedV2Created) {
-            val shippingVisible = order.status.shouldShowDateIndicative() &&
-                order.isDataAvailableToShowDateIndicative()
-            val deliveryIcon = order.shippingDetails?.shippingTypeEnum?.toImageResource() ?: 0
-            return MkpHistoryOrderUIData(
-                order,
-                shippingVisible,
-                deliveryIcon,
-                order.status.hasMoreDataToShow to order.id
-            )
+    private fun prepareOrderUiData(order: OrderPlacedV2): MkpHistoryOrderUIData? {
+        return when (order) {
+            is OrderPlacedV2Created -> {
+                MkpHistoryOrderUIData(
+                    CellOrderDataUi(
+                        Pair(
+                            getOrderStatusType(order.status),
+                            LabelHolder.StringResData(order.status.toStatusLabel(), emptyList())
+                        ),
+                        order.seller.name ?: "",
+                        order.createdDate.format(
+                            DateFormatter.ticketsDateFormatter.withLocale(
+                                countryLocale
+                            )
+                        ).capitalize(),
+                        order.createdDate.format(
+                            DateFormatter.ticketsTimeFormatter.withLocale(
+                                countryLocale
+                            )
+                        ).capitalize(),
+                        order.id,
+                        order.itemCount,
+                        PriceFormatter.format(price = order.amount),
+                        true,
+                        null
+                    ),
+                    order,
+                    order.status.hasMoreDataToShow to order.id
+                )
+            }
+            is OrderPlacedV2MinimInfo -> {
+                MkpHistoryOrderUIData(
+                    CellOrderDataUi(
+                        Pair(
+                            getOrderStatusType(order.status),
+                            LabelHolder.StringResData(order.status.toStatusLabel(), emptyList())
+                        ),
+                        null,
+                        null,
+                        null,
+                        order.id,
+                        0,
+                        null,
+                        true,
+                        null,
+                        LabelHolder.StringResData(R.string.order_aborted_info, emptyList())
+                    ),
+                    order,
+                    false to ""
+                )
+            }
         }
+    }
 
-        return MkpHistoryOrderUIData(order)
+    private fun getOrderStatusType(status: ORDER_STATUS) = when (status) {
+        ORDER_STATUS.VALIDATED, ORDER_STATUS.DELIVERED,
+        ORDER_STATUS.PREPARATION_IN_PROGRESS, ORDER_STATUS.PREPARED -> CellOrderStatusType.POSITIVE
+        ORDER_STATUS.REFUSED, ORDER_STATUS.UNKNOWN, ORDER_STATUS.ABORTED,
+        ORDER_STATUS.CANCELED, ORDER_STATUS.CLOSED,
+        ORDER_STATUS.INCIDENT_OPEN, ORDER_STATUS.CONTACT_STORE -> CellOrderStatusType.WARNING
+        else -> CellOrderStatusType.ERROR
     }
 
     private fun getCurrentList(): List<OrderPlacedV2> =
@@ -88,9 +143,8 @@ class MkpHistoryViewModel(
 }
 
 data class MkpHistoryOrderUIData(
+    val uiData: CellOrderDataUi,
     val order: OrderPlacedV2,
-    val shippingVisible: Boolean = false,
-    val deliveryIcon: Int? = null,
     val detailAllowed: Pair<Boolean, String> = false to ""
 )
 

@@ -4,20 +4,20 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.BuildConfig
-import com.intermarche.moninter.R
-import com.intermarche.moninter.app.MonInterApplication.Companion.resources
-import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toStatusLabel
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.order.ItmOrdersUseCase
 import com.intermarche.moninter.domain.order.OrderPlaced
-import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.ordersList.ItmOrdersFiltersHeaderViewHolder
+import com.intermarche.moninter.ui.account.ordersList.v2.CellOrderDataUi
+import com.intermarche.moninter.ui.account.ordersList.v2.CellOrderStatusType
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.loading
-import com.intermarche.moninter.ui.order.itm.toPickUpDateTimeLabel
+import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.capitalize
+import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.runSuspendCatching
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -92,14 +92,31 @@ class OrdersHistoryViewModel(
         viewModelScope.launch(backgroundDispatcher) {
             _ordersHistory.value = _ordersHistory.value.copy(
                 listOrders = State.Success(
-                    orders.map {
+                    orders.map { order ->
                         OrderItmUIData(
-                            fullStoreName(it.store?.model, it.store?.city),
-                            it.toPickUpDateTimeLabel(at = resources.getString(R.string.at)),
-                            PriceFormatter.format(price = it.totalPaid ?: 0.0),
-                            it.deliveryMethod.toImageRes(),
-                            it.toStatusLabel(null),
-                            it
+                            CellOrderDataUi(
+                                Pair(
+                                    getOrderStatusType(order),
+                                    LabelHolder.StringData(order.toStatusLabel(null))
+                                ),
+                                order.store?.city ?: "",
+                                order.creationDateTime.format(
+                                    DateFormatter.ticketsDateFormatter.withLocale(
+                                        countryLocale
+                                    )
+                                ).capitalize(),
+                                order.creationDateTime.format(
+                                    DateFormatter.ticketsTimeFormatter.withLocale(
+                                        countryLocale
+                                    )
+                                ).capitalize(),
+                                order.orderNumber,
+                                order.itemCount,
+                                PriceFormatter.format(price = order.totalPaid ?: 0.0),
+                                false,
+                                order.store?.model ?: ""
+                            ),
+                            order
                         )
                     }
                 ),
@@ -107,6 +124,19 @@ class OrdersHistoryViewModel(
             )
         }
     }
+
+    private fun getOrderStatusType(orderPlaced: OrderPlaced): CellOrderStatusType =
+        when (orderPlaced.status) {
+            OrderPlaced.Status.DENIED, OrderPlaced.Status.CANCELED, OrderPlaced.Status.CONTACT_STORE -> {
+                CellOrderStatusType.ERROR
+            }
+            OrderPlaced.Status.IN_PREPARATION, OrderPlaced.Status.IN_DELIVERY -> {
+                CellOrderStatusType.WARNING
+            }
+            else -> {
+                CellOrderStatusType.POSITIVE
+            }
+        }
 
     fun temporalityChanged(pos: Int) {
         viewModelScope.launch(backgroundDispatcher) {
@@ -122,11 +152,7 @@ class OrdersHistoryViewModel(
 }
 
 data class OrderItmUIData(
-    val storeName: String,
-    val dateOrder: String,
-    val price: String,
-    val deliveryIcon: Int,
-    val orderStatus: String,
+    val uiData: CellOrderDataUi,
     val order: OrderPlaced
 )
 

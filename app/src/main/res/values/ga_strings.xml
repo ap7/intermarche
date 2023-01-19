@@ -151,4 +151,9 @@
     <string name="interaction_sous_rubrique_mon_compte">interaction_sous_rubrique_mon_compte</string>
     <string name="interaction_rubrique_mon_compte">interaction_rubrique_mon_compte</string>
 
+    <!-- tickets -->
+    <string name="interaction_tickets_detail">interaction_ticket_see</string>
+    <string name="interaction_tickets_download">interaction_ticket_download</string>
+    <string name="interaction_tickets_optin">interaction_ticket_optin</string>
+
 </resources>

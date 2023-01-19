@@ -230,6 +230,10 @@ class TagContext(
         screensVariables[THEMATIQUE_NAME_KEY] = faqTitle.toSlugify()
     }
 
+    fun updateTicketsStatus(status: String) {
+        screensVariables[TICKETS_STATUS_KEY] = status.toSlugify()
+    }
+
     fun updateMobileLandingKey(mobileLandingKey: String) {
         screensVariables[MOBILE_LANDING_KEY] = mobileLandingKey.toSlugify()
     }
@@ -664,6 +668,7 @@ class TagContext(
         const val MOBILE_LANDING_KEY = "mobile_landing_key"
         const val CONSUMPTION_TYPE_KEY = "consumption_type"
         const val BASKET_TYPE_KEY = "basket_type"
+        const val TICKETS_STATUS_KEY = "status"
 
         // Dimension Variables
         const val PRODUCT_DIMENSION_57 = "dimension57"

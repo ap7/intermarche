@@ -14875,6 +14875,40 @@
           }
         ]
       }
+    },
+    {
+      "name": "Affichage du screen \"Mes tickets de caisse\" avec ou sans ticket",
+      "technicalName": "screen_tickets_list",
+      "value": {
+        "type": "screen",
+        "params": [
+          {
+            "key": "page_name",
+            "value": "tickets_de_caisse_%status%"
+          },
+          {
+            "key": "page_type",
+            "value": "compte"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Affichage du screen \"Voir mon ticket\", détail du ticket de caisse",
+      "technicalName": "screen_tickets_details",
+      "value": {
+        "type": "screen",
+        "params": [
+          {
+            "key": "page_name",
+            "value": "tickets_de_caisse_details"
+          },
+          {
+            "key": "page_type",
+            "value": "compte"
+          }
+        ]
+      }
     }
   ],
   "interaction": [
@@ -18754,6 +18788,78 @@
           {
             "key": "event_label",
             "value": "%seller_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_ticket_see",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "compte"
+          },
+          {
+            "key": "event_action",
+            "value": "voir_mon_ticket"
+          },
+          {
+            "key": "event_label",
+            "value": "%page_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_ticket_download",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "compte"
+          },
+          {
+            "key": "event_action",
+            "value": "telechargement_ticket"
+          },
+          {
+            "key": "event_label",
+            "value": "%download_type%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_ticket_optin",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "compte"
+          },
+          {
+            "key": "event_action",
+            "value": "toogle_mail_ticket"
+          },
+          {
+            "key": "event_label",
+            "value": "%optin_status%"
           },
           {
             "key": "event_screen",

@@ -2172,6 +2172,9 @@ class TagManager(
         const val SCREEN_COMMUNITIES_BUDGET_UNSUB = "screen_community_budget_unsubscribe"
         const val SCREEN_COMMUNITIES_BABY_UNSUB = "screen_community_baby_unsubscribe"
 
+        // Tickets
+        const val SCREEN_TICKETS_LIST = "screen_tickets_list"
+
         // Slider Promotion
         private const val INTERACTION_HOME_SLIDER_PRODUCT = "interaction_home_slider_product"
         private const val INTERACTION_HOME_SLIDER_SHOP = "interaction_home_slider_shop"

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.ordersList.v2.tickets
 
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -48,6 +49,8 @@ class TicketsHistoryViewModel(
     private val _ticketsHistory = MutableStateFlow(TicketsHistoryUIData())
     val ticketsHistory: StateFlow<TicketsHistoryUIData> = _ticketsHistory
 
+    val trackingScreen = MutableLiveData(-1)
+
     fun getTickets() {
         viewModelScope.launch(backgroundDispatcher) {
             runSuspendCatching {
@@ -56,6 +59,7 @@ class TicketsHistoryViewModel(
                     val request = useCase.getTicketsOrdered()
                     if (request.isSuccess) {
                         request.getOrNull()?.let { listTickets ->
+                            trackingScreen.postValue(if (listTickets.isEmpty()) 0 else 1)
                             _ticketsHistory.update {
                                 it.copy(
                                     listTickets = State.Success(

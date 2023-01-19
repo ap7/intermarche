@@ -6,6 +6,7 @@ import android.view.MenuItem
 import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TICKETS_LIST
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
@@ -67,6 +68,12 @@ class OrdersHistoryActivity :
         viewModelItm.getItmOrders()
         viewModelMkp.getMkpOrders()
         viewModelTickets.getTickets()
+        viewModelTickets.trackingScreen.observe(this) {
+            if (it != -1) {
+                tagContext.updateTicketsStatus(it.toString())
+                tagManager.tagScreenView(SCREEN_TICKETS_LIST)
+            }
+        }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
     }
 
@@ -115,7 +122,7 @@ class OrdersHistoryActivity :
                 goTo(MKPOrderDetailActivity.createIntent(this, it.id))
             }
             is OrdersHistoryActions.TicketClicked -> {
-                // TODO next us
+                tagManager.tagEvent(getString(R.string.interaction_tickets_detail))
             }
             OrdersHistoryActions.RetryTicketsOrders -> {
                 viewModelTickets.getTickets()

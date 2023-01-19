@@ -37,6 +37,7 @@ import com.intermarche.moninter.data.wording.WordingRepositoryImp.Companion.RESI
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.signup.hintSubscriptionBirthDate
 import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
@@ -164,7 +165,7 @@ fun Activity.displaySnackbar(
     actionLabelCharSequence: CharSequence? = null,
     duration: Int = Snackbar.LENGTH_SHORT,
     snackbarType: SnackbarType = SnackbarType.NORMAL,
-    view: View = rootView,
+    view: View? = null,
     action: ((Snackbar) -> Unit)? = null
 ): Snackbar {
     val messageWithFont = buildCharSequence(
@@ -181,7 +182,13 @@ fun Activity.displaySnackbar(
         )
         spannable
     }
-    return Snackbar.make(view, messageWithFont, duration)
+    val contentView =
+        if (this is NavigableActivity) {
+            rootView.findViewById(R.id.snack_bar_contenainer)
+        } else {
+            view ?: rootView
+        }
+    return Snackbar.make(contentView, messageWithFont, duration)
         .apply {
             if (action != null && (
                 actionLabelString != null ||

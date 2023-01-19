@@ -1,0 +1,110 @@
+package com.intermarche.moninter.ui.account.management.address
+
+import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.di.BackgroundDispatcher
+import com.intermarche.moninter.domain.account.AddressAutoComplete
+import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+class AddressFreeEntryViewModel(
+    private val editShippingAddressUseCase: EditShippingAddressUseCase,
+    private val done: (AddressAutoComplete) -> Unit,
+    private val viewModelScope: CoroutineScope,
+    @BackgroundDispatcher
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+) {
+    private val _state: MutableStateFlow<AddressFreeEntryUiState?> = MutableStateFlow(null)
+    val state: StateFlow<AddressFreeEntryUiState?> = _state
+
+    fun show() {
+        _state.update { AddressFreeEntryUiState() }
+    }
+
+    fun close() {
+        _state.update { null }
+    }
+
+    fun onChangeMainAddress(mainAddress: String) {
+        _state.update {
+            it?.copy(
+                addressLine = mainAddress,
+                errorAddressLine = false
+            )
+        }
+    }
+
+    fun onChangeZipcode(zipcode: String) = viewModelScope.launch {
+        _state.update {
+            it?.copy(
+                postalCode = zipcode,
+                cityOptions = emptyList(),
+                city = null,
+                errorPostalCode = false
+            )
+        }
+    }
+
+    fun onToggleCityOptions(expand: Boolean) {
+        if (!expand) {
+            _state.update { it?.copy(cityOptionsExpanded = false) }
+        } else viewModelScope.launch(backgroundDispatcher) {
+            state.value?.postalCode?.let { zipcode ->
+                editShippingAddressUseCase.citiesForZipCode(zipcode).let { cities ->
+                    _state.update {
+                        it?.copy(
+                            cityOptionsExpanded = true,
+                            cityOptions = cities.map { city -> city to LabelHolder.StringData(city) },
+                            city = null,
+                            errorCity = false
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    fun onSelectCity(city: String) {
+        _state.update {
+            it?.copy(
+                city = city,
+                cityOptionsExpanded = false,
+                errorCity = false
+            )
+        }
+    }
+
+    fun onClickValidate() {
+        state.value?.let {
+            it.copy(
+                errorAddressLine = it.addressLine.isBlank(),
+                errorPostalCode = it.postalCode.isBlank(),
+                errorCity = it.city == null,
+            )
+        }?.let { newState ->
+            if (
+                !newState.errorAddressLine &&
+                !newState.errorPostalCode &&
+                newState.city != null
+            ) {
+                done(
+                    AddressAutoComplete(
+                        streetName = newState.addressLine,
+                        postalCode = newState.postalCode,
+                        city = newState.city,
+                        isFreeEntry = true
+                    )
+                )
+                close()
+            } else {
+                _state.update { newState }
+            }
+        }
+    }
+}

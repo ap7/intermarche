@@ -49,9 +49,7 @@ fun ShouldRectifyAddressPreview() {
             onClickExpandSuggestions = {},
             onSelectSupplement = {},
             onClickCancelRectifyAddress = {},
-            onClickValidateAddress = {},
-            onDismissAddressNotFoundPopup = {},
-            onClickEditAddress = {}
+            onClickValidateAddress = {}
         )
     }
 }
@@ -69,9 +67,7 @@ fun RectifyAddressPreview() {
             onClickExpandSuggestions = {},
             onSelectSupplement = {},
             onClickCancelRectifyAddress = {},
-            onClickValidateAddress = {},
-            onClickEditAddress = {},
-            onDismissAddressNotFoundPopup = {}
+            onClickValidateAddress = {}
         )
     }
 }

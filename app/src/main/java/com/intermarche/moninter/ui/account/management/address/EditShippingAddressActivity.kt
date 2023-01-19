@@ -102,12 +102,7 @@ class EditShippingAddressActivity : BaseActivity(layoutId = R.layout.generic_com
                         onDelete = ::onDelete,
                         onClickAddressInput = ::onClickAddressInput,
                         onClickCloseSuggestions = ::onClickCloseSuggestions,
-                        onDismissAddressNotFoundPopup = ::onDismissAddressNotFoundPopup,
-                        onChangeAutocompleteErrorMainAddress = ::onChangeAutocompleteErrorMainAddress,
-                        onChangeAutocompleteErrorZipcode = ::onChangeAutocompleteErrorZipcode,
-                        onChangeAutocompleteErrorCity = ::onChangeAutocompleteErrorCity,
-                        onClickValidateAutocompleteErrorAddress =
-                        ::onClickValidateAutocompleteErrorAddress
+                        addressFreeEntryViewModel = viewModel.addressFreeEntryViewModel
                     )
                 }
             }

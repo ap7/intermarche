@@ -43,13 +43,15 @@ class UserAddressesJson(
         ) val isMainAddress: Boolean? = false,
         @SerializedName("tel") val homePhoneNumber: String?,
         @SerializedName("validity") val validity: ValidityJson? = null,
-        @SerializedName("ville", alternate = ["city"]) val cityName: String
+        @SerializedName("ville", alternate = ["city"]) val cityName: String,
+        @SerializedName("ignoreValidation") val ignoreValidation: Boolean? = null
     )
 
     @Keep
     class ValidityJson(
         @SerializedName("serviceProvider") val serviceProvider: String?,
         @SerializedName("valid") val valid: Boolean,
-        @SerializedName("verificationDate") val verificationDate: String?
+        @SerializedName("verificationDate") val verificationDate: String?,
+        @SerializedName("ignore") val ignore: Boolean
     )
 }

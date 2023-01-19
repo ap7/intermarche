@@ -4,13 +4,13 @@
       "id": "address_rectification",
       "name": "DQE",
       "description": "",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "anonymous_cart",
       "name": "Fusion panier V2",
       "description": "",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "app_rating_popup",

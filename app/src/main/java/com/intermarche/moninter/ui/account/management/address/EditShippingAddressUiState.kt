@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account.management.address
 
 import com.intermarche.moninter.domain.account.AddressAutoComplete
 import com.intermarche.moninter.domain.account.Floor
+import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 
 data class EditShippingAddressUiState(
@@ -32,17 +33,18 @@ data class EditShippingAddressUiState(
     val checksum: String? = null,
     val needRectification: Boolean = false,
     val isLoading: Boolean = false,
-    val showAddressNotFoundPopup: Boolean = false,
-    val errorAutocompleteState: ErrorAutocompleteUiState? = null,
+    val addressNotFoundError: DialogUIState? = null
 ) {
     val showSearchView get() = suggestions != null
-
-    data class ErrorAutocompleteUiState(
-        val addressLine: String = "",
-        val errorAddressLine: Boolean = false,
-        val postalCode: String = "",
-        val errorPostalCode: Boolean = false,
-        val city: String = "",
-        val errorCity: Boolean = false,
-    )
 }
+
+data class AddressFreeEntryUiState(
+    val addressLine: String = "",
+    val errorAddressLine: Boolean = false,
+    val postalCode: String = "",
+    val errorPostalCode: Boolean = false,
+    val cityOptions: List<Pair<String, LabelHolder>> = emptyList(),
+    val cityOptionsExpanded: Boolean = false,
+    val city: String? = null,
+    val errorCity: Boolean = false,
+)

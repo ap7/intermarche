@@ -60,7 +60,7 @@ fun AutoCompleteOutlinedTextField(
             errorMessageRes = errorMessageRes,
             errorMessageAnnotatedString = errorMessageAnnotatedString,
             errorMessageResData = errorMessageResData,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().menuAnchor(),
             imeAction = imeAction,
             singleLine = true
         )

@@ -100,8 +100,6 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment() {
                         onSelectSupplement = ::onSelectSupplement,
                         onClickCancelRectifyAddress = ::onClickCancelRectifyAddress,
                         onClickValidateAddress = ::onClickValidateAddress,
-                        onClickEditAddress = ::onClickEditAddress,
-                        onDismissAddressNotFoundPopup = ::onDismissAddressNotFoundPopup,
                     )
                 }
             }

@@ -14,7 +14,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.AddressAutoComplete
-import com.intermarche.moninter.ui.account.management.address.AddressNotFoundPopup
 import com.intermarche.moninter.ui.designsystem.AutoCompleteOutlinedTextField
 import com.intermarche.moninter.ui.designsystem.ItmDropdownOutlinedField
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
@@ -37,8 +36,6 @@ fun DeliverySlotsShippingView(
     onSelectSupplement: (String?) -> Unit,
     onClickCancelRectifyAddress: () -> Unit,
     onClickValidateAddress: () -> Unit,
-    onClickEditAddress: () -> Unit,
-    onDismissAddressNotFoundPopup: () -> Unit
 ) {
     when (state.type) {
         DeliverySlotsShippingUiState.Type.LOADING ->
@@ -58,8 +55,6 @@ fun DeliverySlotsShippingView(
                 onSelectSupplement = onSelectSupplement,
                 onClickCancelRectifyAddress = onClickCancelRectifyAddress,
                 onClickValidateAddress = onClickValidateAddress,
-                onClickEditAddress = onClickEditAddress,
-                onDismissAddressNotFoundPopup = onDismissAddressNotFoundPopup
             )
         DeliverySlotsShippingUiState.Type.OK -> Unit
     }
@@ -108,18 +103,9 @@ internal fun RectifyAddress(
     onClickExpandSuggestions: (Boolean) -> Unit,
     onSelectSupplement: (String?) -> Unit,
     onClickCancelRectifyAddress: () -> Unit,
-    onClickValidateAddress: () -> Unit,
-    onClickEditAddress: () -> Unit,
-    onDismissAddressNotFoundPopup: () -> Unit
+    onClickValidateAddress: () -> Unit
 ) {
     state.apply {
-        if (showAddressNotFoundPopup) {
-            AddressNotFoundPopup(
-                onClickEditAddress = onClickEditAddress,
-                onClickDismissPopup = onDismissAddressNotFoundPopup
-            )
-        }
-
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.padding(horizontal = 24.dp)

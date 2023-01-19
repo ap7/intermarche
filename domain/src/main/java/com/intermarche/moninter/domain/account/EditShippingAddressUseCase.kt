@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.account
 
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.utils.runSuspendCatching
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.Flow
@@ -31,11 +32,11 @@ class EditShippingAddressUseCase(
             isLoading.value = true
             search
         }.debounce(debounceDelay).mapLatest { search ->
-            val res = if (search.length < MIN_SUGGESTION_LENGTH) Result.success(emptyList())
-            else addressAutoComplete(search)
+            val res = if (search.length < MIN_SUGGESTION_LENGTH) emptyList()
+            else addressAutoComplete(search).getOrDefault(emptyList())
 
             isLoading.value = false
-            res.getOrThrow()
+            res
         }
 
         return suggestions to isLoading
@@ -55,7 +56,17 @@ class EditShippingAddressUseCase(
     }
 
     suspend fun addressSupplements(addressAutoComplete: AddressAutoComplete): List<String> {
+        if (addressAutoComplete.streetId.isBlank()) {
+            return emptyList()
+        }
+
         return geolocationRepository.addressSupplements(addressAutoComplete).getOrDefault(emptyList())
+    }
+
+    suspend fun citiesForZipCode(zipCode: String): List<String> {
+        return runSuspendCatching {
+            userAddressesRepository.getCityNamesForZipcode(zipCode).await()
+        }.getOrDefault(emptyList())
     }
 
     suspend fun saveAddress(
@@ -88,12 +99,13 @@ class EditShippingAddressUseCase(
                 hasElevator = hasElevator,
                 digiCode = digiCode,
                 adviceForDeliveryMan = adviceForDeliveryMan,
-                checksum = if (address.checksum.isNotBlank()) address.checksum else null
+                checksum = if (address.checksum.isNotBlank()) address.checksum else null,
+                isValid = !address.isFreeEntry
             ),
             userInfo = userInfo,
             isMainAddress = isMainAddress
         )
-        return kotlin.runCatching {
+        return runSuspendCatching {
             userAddressesRepository.upsertAddress(userAddress).await()
         }
     }
@@ -109,11 +121,12 @@ class EditShippingAddressUseCase(
                 postBox = supplement,
                 cityName = validAddress.city,
                 zipCode = validAddress.postalCode,
-                checksum = validAddress.checksum
+                checksum = validAddress.checksum,
+                isValid = true
             )
         )
 
-        return kotlin.runCatching {
+        return runSuspendCatching {
             userAddressesRepository.upsertAddress(userAddress).await()
             userAddress
         }
@@ -122,7 +135,7 @@ class EditShippingAddressUseCase(
     suspend fun deleteAddress(
         id: Int
     ): Result<Unit> {
-        return kotlin.runCatching {
+        return runSuspendCatching {
             onlinePreferences.getAuthProfile()?.let { authProfile ->
                 userAddressesRepository.deleteShippingAddress(authProfile.accountId, id).await()
             }

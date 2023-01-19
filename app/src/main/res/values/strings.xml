@@ -1762,7 +1762,7 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="account_address_edit_zipcode">Code postal</string>
 
     <string name="account_address_edit_address_not_found_title">Adresse introuvable ?</string>
-    <string name="account_address_edit_address_not_found_message">Si votre adresse n’apparaît pas dans la liste, modifiez votre adresse de livraison ou choisissez un autre mode de retrait.\n\nSeules les adresses situées en France peuvent bénéficier de la livraison à domicile.</string>
+    <string name="account_address_edit_address_not_found_message">Si votre adresse n’apparaît pas dans la liste, modifiez votre adresse de livraison ou choisissez un autre mode de retrait.\n\nSeules les adresses situées en France et à Monaco peuvent bénéficier de la livraison à domicile.</string>
     <string name="account_address_edit_address_not_found_cta">Modifier mon adresse</string>
 
     <string name="account_dashboard_entry_order_title">MES ACHATS</string>

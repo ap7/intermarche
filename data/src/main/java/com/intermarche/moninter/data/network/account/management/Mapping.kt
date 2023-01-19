@@ -24,6 +24,7 @@ import com.intermarche.moninter.domain.account.UserAddressInfo
 import com.intermarche.moninter.domain.account.UserAddresses
 import com.intermarche.moninter.domain.account.UserInfo
 import com.intermarche.moninter.domain.account.asMailInput
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.BuildConfig
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.DateFormatter.communityDateFormatter
@@ -275,7 +276,7 @@ internal fun UserAddressJson.asUserAddress(countries: Map<String, Country>): Use
             hasElevator = hasElevator ?: false,
             digiCode = digiCode,
             adviceForDeliveryMan = adviceForDeliveryMan,
-            isValid = validity?.valid ?: false
+            isValid = validity?.let { it.valid || it.ignore } ?: false
         ),
         userInfo = UserInfo(firstName ?: "", lastName ?: "", mobilePhoneNumber, homePhoneNumber)
     )
@@ -310,7 +311,11 @@ internal fun UserAddress.toJson() = UserAddressJson(
     firstName = userInfo.firstName,
     lastName = userInfo.lastName,
     mobilePhoneNumber = userInfo.mobilePhoneNumber,
-    homePhoneNumber = userInfo.homePhoneNumber
+    homePhoneNumber = userInfo.homePhoneNumber,
+    ignoreValidation = if (
+        FeatureFlippingConfig.isAddressRectificationEnabled() &&
+        !addressInfo.isValid
+    ) true else null
 )
 
 private fun String.toCountry(countries: Map<String, Country>): Country =

@@ -3,7 +3,9 @@ package com.intermarche.moninter.domain.account
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.utils.never
 import io.reactivex.Completable
+import io.reactivex.Single
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -15,6 +17,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
+import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
@@ -124,6 +127,50 @@ class EditShippingAddressUseCaseTest {
     }
 
     @Test
+    fun should_not_fetch_supplements_for_invalid_address() = runTest {
+        // Given
+        val addressAutoComplete = Data.addressAutoComplete.copy(streetId = "")
+
+        // When
+        val res = useCase.addressSupplements(addressAutoComplete)
+
+        // Then
+        assertEquals(emptyList<String>(), res)
+        verify(geolocationRepository, never()).addressSupplements(eq(addressAutoComplete))
+    }
+
+    @Test
+    fun should_fetch_cities() = runTest {
+        // Given
+        val zipcode = "02430"
+        val cities = listOf("Gauchy")
+        given(userAddressesRepository.getCityNamesForZipcode(eq(zipcode))).willReturn(
+            Single.just(cities)
+        )
+
+        // When
+        val res = useCase.citiesForZipCode(zipcode)
+
+        // Then
+        assertEquals(cities, res)
+    }
+
+    @Test
+    fun should_hide_errors_behind_empty() = runTest {
+        // Given
+        val zipcode = "02430"
+        given(userAddressesRepository.getCityNamesForZipcode(eq(zipcode))).willReturn(
+            Single.error(Exception(""))
+        )
+
+        // When
+        val res = useCase.citiesForZipCode(zipcode)
+
+        // Then
+        assertEquals(emptyList<String>(), res)
+    }
+
+    @Test
     fun should_map_fields_and_save_address() = runTest {
         // Given
         val userAddress = UserAddress(
@@ -141,7 +188,8 @@ class EditShippingAddressUseCaseTest {
                 country = useCase.country,
                 mainAddress = "33 rue du chemin vert",
                 postBox = "BP 467",
-                checksum = "#1234"
+                checksum = "#1234",
+                isValid = true
             ),
             userInfo = UserInfo(
                 firstName = "Marcèle",
@@ -224,7 +272,8 @@ class EditShippingAddressUseCaseTest {
         val expectedAddress = invalidAddress.copy(
             addressInfo = invalidAddress.addressInfo.copy(
                 checksum = "#1234",
-                postBox = "Complement"
+                postBox = "Complement",
+                isValid = true
             )
         )
 
@@ -240,7 +289,8 @@ class EditShippingAddressUseCaseTest {
             invalidAddress.copy(
                 addressInfo = invalidAddress.addressInfo.copy(
                     checksum = "#1234",
-                    postBox = "Complement"
+                    postBox = "Complement",
+                    isValid = true
                 )
             ),
             res.getOrNull()

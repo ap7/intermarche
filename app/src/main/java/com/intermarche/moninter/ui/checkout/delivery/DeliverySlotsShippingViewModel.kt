@@ -204,11 +204,21 @@ class DeliverySlotsShippingViewModel(
 
     fun onSelectSuggestion(suggestion: AddressAutoComplete?) = viewModelScope.launch(backgroundDispatcher) {
         when (suggestion) {
-            dummyAddressNotFound -> _state.update {
-                it.copy(
-                    selectedAddress = null,
-                    showAddressNotFoundPopup = true,
-                    isSuggestionsExpanded = false
+            dummyAddressNotFound -> {
+                _state.update {
+                    it.copy(
+                        selectedAddress = null,
+                        isSuggestionsExpanded = false
+                    )
+                }
+
+                emitSingleEvent(
+                    SingleEvent.CreateAddress(
+                        address = (
+                            candidateAddress as?
+                                CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress
+                            )?.userAddress
+                    )
                 )
             }
 
@@ -241,22 +251,6 @@ class DeliverySlotsShippingViewModel(
                 }
             }
         }
-    }
-
-    fun onDismissAddressNotFoundPopup() {
-        _state.update { it.copy(showAddressNotFoundPopup = false) }
-    }
-
-    fun onClickEditAddress() {
-        _state.update { it.copy(showAddressNotFoundPopup = false) }
-        emitSingleEvent(
-            SingleEvent.CreateAddress(
-                address = (
-                    candidateAddress as?
-                        CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress
-                    )?.userAddress
-            )
-        )
     }
 
     fun onSelectSupplement(supplement: String?) {

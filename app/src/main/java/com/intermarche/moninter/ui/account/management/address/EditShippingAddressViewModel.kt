@@ -11,9 +11,9 @@ import com.intermarche.moninter.domain.account.AddressAutoComplete
 import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.account.Floor
 import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -51,6 +51,12 @@ class EditShippingAddressViewModel(
             } + Pair(dummyAddressNotFound, stringRes(R.string.account_address_edit_no_address))
         }
     }
+
+    val addressFreeEntryViewModel = AddressFreeEntryViewModel(
+        editShippingAddressUseCase = editShippingAddressUseCase,
+        done = ::onSelectSuggestion,
+        viewModelScope = viewModelScope
+    )
 
     private val floorOptions = listOf(
         null to stringRes(R.string.account_address_edit_floor),
@@ -154,27 +160,9 @@ class EditShippingAddressViewModel(
                 )
             }
 
-            launch {
-                try {
-                    suggestionsFlow.collect(::setSuggestions)
-                } catch (e: Exception) {
-                    if (e !is CancellationException) {
-                        _state.update {
-                            it.copy(
-                                errorAutocompleteState = EditShippingAddressUiState.ErrorAutocompleteUiState(
-                                    addressLine = it.addressInput
-                                )
-                            )
-                        }
-                    }
-                }
-            }
+            launch { suggestionsFlow.collect(::setSuggestions) }
 
-            _state.update {
-                it.copy(
-                    suggestions = emptyList()
-                )
-            }
+            _state.update { it.copy(suggestions = emptyList()) }
             onAddressChanged(_state.value.addressInput)
         }
     }
@@ -183,7 +171,6 @@ class EditShippingAddressViewModel(
         _state.update {
             it.copy(
                 suggestions = buildSuggestionsList(suggestions),
-                errorAutocompleteState = null
             )
         }
     }
@@ -200,6 +187,7 @@ class EditShippingAddressViewModel(
 
     fun onClickCloseSuggestions() {
         stopAutoCompleteJob()
+        addressFreeEntryViewModel.close()
         _state.update { it.copy(suggestions = null) }
     }
 
@@ -215,73 +203,22 @@ class EditShippingAddressViewModel(
         addressInputFlow.emit(input)
     }
 
-    fun onChangeAutocompleteErrorMainAddress(mainAddress: String) {
-        _state.value.errorAutocompleteState?.apply {
-            _state.update {
-                it.copy(
-                    errorAutocompleteState = copy(
-                        addressLine = mainAddress,
-                        errorAddressLine = false
-                    )
-                )
-            }
-        }
-    }
-
-    fun onChangeAutocompleteErrorZipcode(zipCode: String) {
-        _state.value.errorAutocompleteState?.apply {
-            _state.update {
-                it.copy(
-                    errorAutocompleteState = copy(
-                        postalCode = zipCode,
-                        errorPostalCode = false
-                    )
-                )
-            }
-        }
-    }
-
-    fun onChangeAutocompleteErrorCity(city: String) {
-        _state.value.errorAutocompleteState?.apply {
-            _state.update {
-                it.copy(
-                    errorAutocompleteState = copy(
-                        city = city,
-                        errorCity = false
-                    )
-                )
-            }
-        }
-    }
-
-    fun onClickValidateAutocompleteErrorAddress() {
-        _state.value.errorAutocompleteState?.apply {
-            _state.update {
-                it.copy(
-                    errorAutocompleteState = copy(
-                        errorAddressLine = addressLine.isBlank(),
-                        errorPostalCode = postalCode.isBlank(),
-                        errorCity = city.isBlank(),
-                    )
-                )
-            }
-
-            if (!errorAddressLine && !errorPostalCode && !errorCity) {
-                onSelectSuggestion(
-                    AddressAutoComplete(
-                        streetName = addressLine,
-                        postalCode = postalCode,
-                        city = city
-                    )
-                )
-            }
-        }
-    }
-
     fun onSelectSuggestion(suggestion: AddressAutoComplete) =
         viewModelScope.launch(backgroundDispatcher) {
             if (suggestion == dummyAddressNotFound) {
-                _state.update { it.copy(showAddressNotFoundPopup = true) }
+                _state.update {
+                    it.copy(
+                        addressNotFoundError = DialogUIState(
+                            titleRes = R.string.account_address_edit_address_not_found_title,
+                            messageRes = R.string.account_address_edit_address_not_found_message,
+                            primaryActionLabelRes = R.string.account_address_edit_address_not_found_cta,
+                            primaryAction = ::onClickAddressFreeEntry,
+                            secondaryActionLabelRes = R.string.cancel,
+                            secondaryAction = ::onDismissAddressNotFoundPopup,
+                            onDismissRequest = ::onDismissAddressNotFoundPopup,
+                        )
+                    )
+                }
             } else if (suggestion.hasManyStreetNumbers()) {
                 setSuggestions(editShippingAddressUseCase.expandStreetNumbers(suggestion))
             } else {
@@ -289,7 +226,6 @@ class EditShippingAddressViewModel(
                 _state.update {
                     it.copy(
                         addressMainErrorMessage = null,
-                        errorAutocompleteState = null,
                         address = suggestion.asTwoLines(),
                         addressInput = suggestion.asOneLine(),
                         selectedAddress = suggestion,
@@ -307,8 +243,13 @@ class EditShippingAddressViewModel(
             }
         }
 
+    fun onClickAddressFreeEntry() {
+        _state.update { it.copy(addressNotFoundError = null) }
+        addressFreeEntryViewModel.show()
+    }
+
     fun onDismissAddressNotFoundPopup() {
-        _state.update { it.copy(showAddressNotFoundPopup = false) }
+        _state.update { it.copy(addressNotFoundError = null) }
     }
 
     fun onSelectSupplement(supplement: String?) {

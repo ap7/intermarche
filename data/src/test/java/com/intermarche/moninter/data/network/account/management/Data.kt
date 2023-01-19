@@ -58,7 +58,8 @@ object Data {
         validity = UserAddressesJson.ValidityJson(
             valid = true,
             serviceProvider = "Dqe",
-            verificationDate = "2021-10-14T15:22:48.31591"
+            verificationDate = "2021-10-14T15:22:48.31591",
+            ignore = false
         )
     )
 

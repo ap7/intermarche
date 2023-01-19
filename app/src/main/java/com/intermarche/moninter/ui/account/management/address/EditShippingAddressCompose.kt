@@ -22,8 +22,11 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -47,6 +50,7 @@ import com.intermarche.moninter.ui.designsystem.molecules.ItmDialog
 import com.intermarche.moninter.ui.designsystem.molecules.ItmOutlinedTextField
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarSearch
+import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.utils.CollectMessagesForGenericSnackbar
 import com.intermarche.moninter.ui.utils.SnackBarComposeDataHolder
@@ -67,11 +71,6 @@ fun EditShippingAddressCompose(
     onAddressChanged: (String) -> Unit,
     onSelectSuggestion: (AddressAutoComplete) -> Unit,
     onClickCloseSuggestions: () -> Unit,
-    onDismissAddressNotFoundPopup: () -> Unit,
-    onChangeAutocompleteErrorMainAddress: (String) -> Unit,
-    onChangeAutocompleteErrorZipcode: (String) -> Unit,
-    onChangeAutocompleteErrorCity: (String) -> Unit,
-    onClickValidateAutocompleteErrorAddress: () -> Unit,
     onSelectFloorOption: (Floor?) -> Unit,
     onSelectIsFlat: (Boolean) -> Unit,
     onSelectHasElevator: (Boolean) -> Unit,
@@ -80,7 +79,8 @@ fun EditShippingAddressCompose(
     onSelectSupplement: (String?) -> Unit,
     onSelectIsMainAddress: (Boolean) -> Unit,
     onValidate: () -> Unit,
-    onDelete: () -> Unit
+    onDelete: () -> Unit,
+    addressFreeEntryViewModel: AddressFreeEntryViewModel
 ) {
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -97,17 +97,11 @@ fun EditShippingAddressCompose(
                 input = addressInput,
                 suggestions = suggestions,
                 isLoading = isLoadingSuggestions,
-                errorAutocompleteState = errorAutocompleteState,
-                showAddressNotFoundPopup = showAddressNotFoundPopup,
+                addressNotFoundError = addressNotFoundError,
                 onChangeInput = onAddressChanged,
                 onSelectSuggestion = onSelectSuggestion,
                 onClickBack = onClickCloseSuggestions,
-                onChangeAutocompleteErrorMainAddress = onChangeAutocompleteErrorMainAddress,
-                onChangeAutocompleteErrorZipcode = onChangeAutocompleteErrorZipcode,
-                onChangeAutocompleteErrorCity = onChangeAutocompleteErrorCity,
-                onDismissAddressNotFoundPopup = onDismissAddressNotFoundPopup,
-                onClickValidateAutocompleteErrorAddress =
-                onClickValidateAutocompleteErrorAddress
+                addressFreeEntryViewModel = addressFreeEntryViewModel
             )
         } else Scaffold(
             topBar = {
@@ -123,7 +117,8 @@ fun EditShippingAddressCompose(
                 verticalArrangement = spacedBy(16.dp),
                 modifier = Modifier
                     .verticalScroll(rememberScrollState())
-                    .padding(it).padding(16.dp)
+                    .padding(it)
+                    .padding(16.dp)
             ) {
                 ItmOutlinedTextField(
                     value = label,
@@ -258,23 +253,15 @@ fun SearchScreen(
     input: String,
     suggestions: List<Pair<AddressAutoComplete, LabelHolder>>,
     isLoading: Boolean,
-    showAddressNotFoundPopup: Boolean,
-    errorAutocompleteState: EditShippingAddressUiState.ErrorAutocompleteUiState?,
+    addressNotFoundError: DialogUIState?,
     onChangeInput: (String) -> Unit,
     onSelectSuggestion: (AddressAutoComplete) -> Unit,
     onClickBack: () -> Unit,
-    onDismissAddressNotFoundPopup: () -> Unit,
-    onChangeAutocompleteErrorMainAddress: (String) -> Unit,
-    onChangeAutocompleteErrorZipcode: (String) -> Unit,
-    onChangeAutocompleteErrorCity: (String) -> Unit,
-    onClickValidateAutocompleteErrorAddress: () -> Unit
+    addressFreeEntryViewModel: AddressFreeEntryViewModel
 ) {
-    if (showAddressNotFoundPopup) {
-        AddressNotFoundPopup(
-            onClickEditAddress = null,
-            onClickDismissPopup = onDismissAddressNotFoundPopup
-        )
-    }
+    val addressFreeEntryState = addressFreeEntryViewModel.state.collectAsState().value
+
+    addressNotFoundError?.let { ItmDialog(error = it) }
 
     val focusRequester = remember { FocusRequester() }
 
@@ -295,12 +282,13 @@ fun SearchScreen(
         when {
             input.isEmpty() -> {}
             suggestions.isEmpty() && isLoading -> ItmLoaderLarge()
-            errorAutocompleteState != null -> AutocompleteErrorScreen(
-                state = errorAutocompleteState,
-                onChangeAutocompleteErrorMainAddress = onChangeAutocompleteErrorMainAddress,
-                onChangeAutocompleteErrorZipcode = onChangeAutocompleteErrorZipcode,
-                onChangeAutocompleteErrorCity = onChangeAutocompleteErrorCity,
-                onClickValidate = onClickValidateAutocompleteErrorAddress
+            addressFreeEntryState != null -> AutocompleteErrorScreen(
+                state = addressFreeEntryState,
+                onChangeMainAddress = addressFreeEntryViewModel::onChangeMainAddress,
+                onChangeZipcode = addressFreeEntryViewModel::onChangeZipcode,
+                onSelectCity = addressFreeEntryViewModel::onSelectCity,
+                onClickValidate = addressFreeEntryViewModel::onClickValidate,
+                onToggleCityOptions = addressFreeEntryViewModel::onToggleCityOptions,
             )
             else -> LazyColumn(
                 modifier = Modifier
@@ -330,10 +318,11 @@ fun SearchScreen(
 
 @Composable
 fun AutocompleteErrorScreen(
-    state: EditShippingAddressUiState.ErrorAutocompleteUiState,
-    onChangeAutocompleteErrorMainAddress: (String) -> Unit,
-    onChangeAutocompleteErrorZipcode: (String) -> Unit,
-    onChangeAutocompleteErrorCity: (String) -> Unit,
+    state: AddressFreeEntryUiState,
+    onChangeMainAddress: (String) -> Unit,
+    onChangeZipcode: (String) -> Unit,
+    onToggleCityOptions: (Boolean) -> Unit,
+    onSelectCity: (String) -> Unit,
     onClickValidate: () -> Unit
 ) {
     Column(
@@ -344,7 +333,7 @@ fun AutocompleteErrorScreen(
     ) {
         ItmOutlinedTextField(
             value = state.addressLine,
-            onValueChange = onChangeAutocompleteErrorMainAddress,
+            onValueChange = onChangeMainAddress,
             labelRes = R.string.account_address_edit_main,
             imeAction = ImeAction.Next,
             singleLine = true,
@@ -355,7 +344,7 @@ fun AutocompleteErrorScreen(
 
         ItmOutlinedTextField(
             value = state.postalCode,
-            onValueChange = onChangeAutocompleteErrorZipcode,
+            onValueChange = onChangeZipcode,
             labelRes = R.string.account_address_edit_zipcode,
             imeAction = ImeAction.Next,
             singleLine = true,
@@ -364,15 +353,16 @@ fun AutocompleteErrorScreen(
             modifier = Modifier.fillMaxWidth()
         )
 
-        ItmOutlinedTextField(
-            value = state.city,
-            onValueChange = onChangeAutocompleteErrorCity,
-            labelRes = R.string.account_address_edit_city,
-            imeAction = ImeAction.Done,
-            singleLine = true,
+        ItmDropdownOutlinedField(
+            options = state.cityOptions,
+            selectedOption = state.city,
+            onSelectOption = onSelectCity,
+            modifier = Modifier.fillMaxWidth(),
             isError = state.errorCity,
+            labelRes = R.string.account_address_edit_city,
             errorMessageRes = R.string.signup_error_field_required,
-            modifier = Modifier.fillMaxWidth()
+            onClickExpand = onToggleCityOptions,
+            isExpanded = state.cityOptionsExpanded
         )
 
         ItmFilledButton(
@@ -441,20 +431,4 @@ private fun FlatFields(
                 }
         )
     }
-}
-
-@Composable
-fun AddressNotFoundPopup(
-    onClickEditAddress: (() -> Unit)?,
-    onClickDismissPopup: () -> Unit
-) {
-    ItmDialog(
-        onDismissRequest = onClickDismissPopup,
-        titleRes = R.string.account_address_edit_address_not_found_title,
-        primaryActionLabelRes = R.string.account_address_edit_address_not_found_cta,
-        primaryAction = onClickEditAddress ?: onClickDismissPopup,
-        secondaryActionLabelRes = R.string.cancel,
-        secondaryAction = if (onClickEditAddress != null) onClickDismissPopup else null,
-        messageRes = R.string.account_address_edit_address_not_found_message
-    )
 }

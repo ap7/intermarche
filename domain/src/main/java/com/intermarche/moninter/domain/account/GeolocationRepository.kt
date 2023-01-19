@@ -30,7 +30,8 @@ data class AddressAutoComplete(
     val latitude: Double? = null,
     val checksum: String = "",
     val locality: String? = null,
-    val streetNumberList: List<String> = emptyList()
+    val streetNumberList: List<String> = emptyList(),
+    val isFreeEntry: Boolean = false
 ) {
     val line3 get() = if (streetNumber.isNotBlank()) "$streetNumber $streetName" else streetName
     fun asTwoLines() = "$line3\n$postalCode $city"

@@ -211,7 +211,7 @@ class EditShippingAddressViewModelTest {
         // Then
         viewModel.state.value.apply {
             assertEquals(4, suggestions?.size)
-            assertNull(errorAutocompleteState)
+            assertNull(viewModel.addressFreeEntryViewModel.state.value)
         }
     }
 
@@ -227,6 +227,7 @@ class EditShippingAddressViewModelTest {
         // Then
         viewModel.state.value.apply {
             assertNull(suggestions)
+            assertNull(viewModel.addressFreeEntryViewModel.state.value)
         }
     }
 
@@ -305,7 +306,11 @@ class EditShippingAddressViewModelTest {
 
         // Then
         viewModel.state.value.apply {
-            assertTrue(showAddressNotFoundPopup)
+            assertNotNull(addressNotFoundError)
+            assertEquals(R.string.account_address_edit_address_not_found_title, addressNotFoundError?.titleRes)
+            assertEquals(R.string.account_address_edit_address_not_found_message, addressNotFoundError?.messageRes)
+            assertNotNull(addressNotFoundError?.primaryAction)
+            assertNotNull(addressNotFoundError?.secondaryAction)
         }
     }
 }

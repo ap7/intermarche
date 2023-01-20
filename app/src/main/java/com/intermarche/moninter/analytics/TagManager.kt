@@ -870,7 +870,6 @@ class TagManager(
         if (screenTAG != null) {
             val pageName = getPageNameValue(screenTAG, appellant)
             tagContext.updatePageName(pageName = pageName)
-            tagContext.updateEventScreen(screenName = pageName)
         }
 
         val computedScreenTag = if (overrideTagName.isNullOrBlank()) {
@@ -879,6 +878,7 @@ class TagManager(
             overrideTagName
         }
         computedScreenTag.toString().apply {
+            tagContext.updateEventScreen(screenName = this)
             screenTAG?.name = this
             screenTAG?.value?.params?.firstOrNull { it.key == PAGE_NAME_KEY }?.value = this
         }

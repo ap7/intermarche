@@ -37,11 +37,13 @@ fun <E> ItmDropdownOutlinedField(
     errorMessageAnnotatedString: AnnotatedString? = null,
     errorMessageResData: LabelHolder? = null,
     isExpanded: Boolean = false,
-    onClickExpand: (Boolean) -> Unit
+    onExpandedChange: () -> Unit
 ) {
     ExposedDropdownMenuBox(
         expanded = isExpanded,
-        onExpandedChange = onClickExpand,
+        onExpandedChange = {
+            onExpandedChange()
+        },
         modifier = modifier
     ) {
         ItmOutlinedTextField(
@@ -68,7 +70,7 @@ fun <E> ItmDropdownOutlinedField(
             modifier = Modifier.fillMaxWidth()
                 .menuAnchor()
         )
-        ExposedDropdownMenu(expanded = isExpanded, onDismissRequest = { onClickExpand(false) }) {
+        ExposedDropdownMenu(expanded = isExpanded, onDismissRequest = { onExpandedChange() }) {
             options.forEach { (key, label) ->
                 DropdownMenuItem(onClick = {
                     onSelectOption(key)
@@ -111,8 +113,9 @@ fun <E> ItmDropdownOutlinedField(
         errorMessageString = errorMessageString,
         errorMessageRes = errorMessageRes,
         errorMessageAnnotatedString = errorMessageAnnotatedString,
-        errorMessageResData = errorMessageResData, isExpanded = expanded,
-        onClickExpand = { expanded = it }
+        errorMessageResData = errorMessageResData,
+        isExpanded = expanded,
+        onExpandedChange = { expanded = !expanded }
     )
 }
 

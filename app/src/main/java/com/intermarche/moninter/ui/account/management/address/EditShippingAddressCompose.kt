@@ -321,7 +321,7 @@ fun AutocompleteErrorScreen(
     state: AddressFreeEntryUiState,
     onChangeMainAddress: (String) -> Unit,
     onChangeZipcode: (String) -> Unit,
-    onToggleCityOptions: (Boolean) -> Unit,
+    onToggleCityOptions: () -> Unit,
     onSelectCity: (String) -> Unit,
     onClickValidate: () -> Unit
 ) {
@@ -361,7 +361,7 @@ fun AutocompleteErrorScreen(
             isError = state.errorCity,
             labelRes = R.string.account_address_edit_city,
             errorMessageRes = R.string.signup_error_field_required,
-            onClickExpand = onToggleCityOptions,
+            onExpandedChange = onToggleCityOptions,
             isExpanded = state.cityOptionsExpanded
         )
 

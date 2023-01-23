@@ -64,7 +64,7 @@ class AddressFreeEntryViewModelTest {
         given(editShippingAddressUseCase.citiesForZipCode(eq(zipcode))).willReturn(listOf(city))
 
         // when
-        viewModel.onToggleCityOptions(true)
+        viewModel.onToggleCityOptions()
 
         // Then
         assertEquals(
@@ -99,7 +99,7 @@ class AddressFreeEntryViewModelTest {
         viewModel.show()
         viewModel.onChangeMainAddress(street)
         viewModel.onChangeZipcode(zipcode)
-        viewModel.onToggleCityOptions(true)
+        viewModel.onToggleCityOptions()
         viewModel.onSelectCity(city)
 
         // When

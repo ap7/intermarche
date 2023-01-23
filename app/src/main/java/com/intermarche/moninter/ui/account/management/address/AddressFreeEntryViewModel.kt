@@ -51,8 +51,8 @@ class AddressFreeEntryViewModel(
         }
     }
 
-    fun onToggleCityOptions(expand: Boolean) {
-        if (!expand) {
+    fun onToggleCityOptions() {
+        if (_state.value?.cityOptionsExpanded ?: false) {
             _state.update { it?.copy(cityOptionsExpanded = false) }
         } else viewModelScope.launch(backgroundDispatcher) {
             state.value?.postalCode?.let { zipcode ->

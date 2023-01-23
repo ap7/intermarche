@@ -32,7 +32,7 @@ fun DeliverySlotsShippingView(
     state: DeliverySlotsShippingUiState,
     onClickVerifyAddress: () -> Unit,
     onSelectSuggestion: (AddressAutoComplete?) -> Unit,
-    onClickExpandSuggestions: (Boolean) -> Unit,
+    onClickExpandSuggestions: () -> Unit,
     onSelectSupplement: (String?) -> Unit,
     onClickCancelRectifyAddress: () -> Unit,
     onClickValidateAddress: () -> Unit,
@@ -100,7 +100,7 @@ private fun ShouldRectifyAddress(
 internal fun RectifyAddress(
     state: DeliverySlotsShippingUiState,
     onSelectSuggestion: (AddressAutoComplete?) -> Unit,
-    onClickExpandSuggestions: (Boolean) -> Unit,
+    onClickExpandSuggestions: () -> Unit,
     onSelectSupplement: (String?) -> Unit,
     onClickCancelRectifyAddress: () -> Unit,
     onClickValidateAddress: () -> Unit
@@ -133,7 +133,7 @@ internal fun RectifyAddress(
                         .fillMaxWidth()
                         .padding(top = 16.dp),
                     isExpanded = isSuggestionsExpanded,
-                    onClickExpand = onClickExpandSuggestions
+                    onExpandedChange = onClickExpandSuggestions
 
                 )
             }

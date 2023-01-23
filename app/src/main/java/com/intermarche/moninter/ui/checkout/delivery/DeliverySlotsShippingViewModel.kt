@@ -198,8 +198,8 @@ class DeliverySlotsShippingViewModel(
         }
     }
 
-    fun onClickExpandSuggestions(expand: Boolean) {
-        _state.update { it.copy(isSuggestionsExpanded = expand) }
+    fun onClickExpandSuggestions() {
+        _state.update { it.copy(isSuggestionsExpanded = !it.isSuggestionsExpanded) }
     }
 
     fun onSelectSuggestion(suggestion: AddressAutoComplete?) = viewModelScope.launch(backgroundDispatcher) {

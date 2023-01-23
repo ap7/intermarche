@@ -21,7 +21,6 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Test
 import org.mockito.ArgumentMatchers
-import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 
 class ShopViewModelTest {
@@ -54,7 +53,8 @@ class ShopViewModelTest {
             luckyCartUseCase = mock(),
             tagContext = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase,
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
+            retailMediaUseCase = mock()
         )
     }
 

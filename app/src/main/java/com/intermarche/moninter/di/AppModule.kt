@@ -1036,10 +1036,16 @@ class AppModule(private val application: Application) {
         storesManager: UserStoresManager,
         luckyCartUseCase: LuckyCartUseCase,
         tagContext: TagContext,
-        quantityUpdateUseCase: QuantityUpdateUseCase
+        quantityUpdateUseCase: QuantityUpdateUseCase,
+        retailMediaUseCase: RetailMediaUseCase
     ): ShopViewModelFactory {
         return ShopViewModelFactory(
-            getShopUseCase, storesManager, luckyCartUseCase, tagContext, quantityUpdateUseCase
+            getShopUseCase = getShopUseCase,
+            storesManager = storesManager,
+            luckyCartUseCase = luckyCartUseCase,
+            tagContext = tagContext,
+            quantityUpdateUseCase = quantityUpdateUseCase,
+            retailMediaUseCase = retailMediaUseCase
         )
     }
 

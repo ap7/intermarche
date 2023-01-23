@@ -79,7 +79,6 @@ fun CellProduct(
             cartRendering == QUADRIPTIQUE_SLIDER
         ) {
             CellProductSlider(
-                modifier = cellProductModifier,
                 state = state,
                 listener = { action, _ -> listener(action, cellModel) },
                 listActionsOverflow = overflowActions

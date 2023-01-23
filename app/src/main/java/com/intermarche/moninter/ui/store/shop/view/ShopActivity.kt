@@ -10,6 +10,7 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM
 import com.intermarche.moninter.databinding.ProductShopActivityBinding
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.product.Product
@@ -327,7 +328,13 @@ class ShopActivity :
         auctionId: String?
     ) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
-        tagManager.tagAddToCart(product, 1, 0, auctionId = intent.getStringExtra(ARG_AUCTION_ID))
+        tagManager.tagAddToCart(
+            product = product,
+            newQuantity = 1,
+            oldQuantity = 0,
+            auctionId = intent.getStringExtra(ARG_AUCTION_ID),
+            form = ADD_TO_CART_FROM.CLASSIC
+        )
     }
 
     override fun showQuantityPicker(product: Product, offerId: String?, auctionId: String?) {

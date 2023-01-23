@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueViewModel
+import com.intermarche.moninter.ui.shared.retailmedia.MarronniersViewModel
 import com.intermarche.moninter.ui.widget.FilterChip
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.convertDpToPixel
@@ -78,6 +79,10 @@ class ProductListViewManager(
 
     fun setDisplay(displayFormat: DisplayFormat?) {
         productsAdapter.setDisplay(displayFormat = displayFormat)
+    }
+
+    fun updateMarroniersAds(marronniersViewModel: MarronniersViewModel?) {
+        productsAdapter.updateMarroniersAds(marronniersViewModel)
     }
 
     var loading = true

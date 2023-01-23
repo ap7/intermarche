@@ -14,6 +14,9 @@ import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_S
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.retailmedia.RetailMediaAdFormat
+import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
+import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
@@ -48,15 +51,17 @@ class ShopViewModelFactory(
     private val storesManager: UserStoresManager,
     private val luckyCartUseCase: LuckyCartUseCase,
     private val tagContext: TagContext,
-    private val quantityUpdateUseCase: QuantityUpdateUseCase
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
+    private val retailMediaUseCase: RetailMediaUseCase,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return ShopViewModel(
-            getShopUseCase,
-            storesManager,
-            luckyCartUseCase,
-            tagContext,
-            quantityUpdateUseCase
+            getShopUseCase = getShopUseCase,
+            storesManager = storesManager,
+            luckyCartUseCase = luckyCartUseCase,
+            tagContext = tagContext,
+            quantityUpdateUseCase = quantityUpdateUseCase,
+            retailMediaUseCase = retailMediaUseCase
         ) as T
     }
 }
@@ -67,7 +72,8 @@ class ShopViewModel(
     private val luckyCartUseCase: LuckyCartUseCase,
     tagContext: TagContext,
     quantityUpdateUseCase: QuantityUpdateUseCase,
-    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val retailMediaUseCase: RetailMediaUseCase,
+    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext, backgroundDispatcher) {
 
     private val retry = PublishRelay.create<Unit>()
@@ -188,6 +194,12 @@ class ShopViewModel(
             .onErrorReturn { false }
             .observeOn(ItmSchedulers.mainThread())
             .subscribeOn(ItmSchedulers.io())
+    }
+
+    fun fetchRetailMedia(retailMediaRequest: List<RetailMediaRequest>): Observable<RetailMediaAdFormat> {
+        return retailMediaUseCase.fetchAds(retailMediaRequest)
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
     }
 }
 

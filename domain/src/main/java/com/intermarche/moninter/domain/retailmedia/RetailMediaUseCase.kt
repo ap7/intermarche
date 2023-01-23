@@ -5,6 +5,8 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.retailmedia.TemplateRetailMediaFormat.MARRONNIERS
+import com.intermarche.moninter.domain.retailmedia.TemplateRetailMediaFormat.QUADRIPTIQUE
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.utils.Optional
@@ -40,7 +42,7 @@ class RetailMediaUseCase(
             kotlin.runCatching {
                 val result = repository.fetchAds(listOf(retailMediaRequest)).await().firstOrNull()
                 result?.takeIf {
-                    it.template == TemplateRetailMediaFormat.QUADRIPTIQUE &&
+                    it.template == QUADRIPTIQUE &&
                         !it.brandImageUrl.isNullOrBlank()
                 }
                     ?.let { retailMediaAd ->
@@ -79,7 +81,7 @@ class RetailMediaUseCase(
     ): Single<List<Product>> {
         return Single.fromCallable {
             retailMediaAd.productsRetailMedia.map { it.productIds }
-                .distinct().flatten()
+                .flatten().distinct()
         }.flatMap {
             productSearchRepository.getProductsByEans(
                 storeId,
@@ -91,11 +93,13 @@ class RetailMediaUseCase(
             }
         }.map { listProduct ->
             val productVariant = mutableListOf<Product>()
+            val addedProduct = mutableListOf<String>()
             val listsOfIds = retailMediaAd.productsRetailMedia.map { productRetailMedia ->
                 productRetailMedia.productIds
             }
             for (list in listsOfIds) {
-                listProduct.firstOrNull { it.idProduit in list }?.let {
+                listProduct.firstOrNull { (it.idProduit in list) && (it.idProduit !in addedProduct) }?.let {
+                    addedProduct.add(it.idProduit)
                     productVariant.add(it)
                 }
             }
@@ -169,7 +173,27 @@ class RetailMediaUseCase(
                         )
                     )
                 }
-                else -> Observable.just(empty())
+                QUADRIPTIQUE -> Observable.just(empty())
+                MARRONNIERS -> if (retailMediaAd.brandImageUrl.isNullOrBlank()) {
+                    Observable.just(empty())
+                } else {
+                    storesManager.getStoreOrError()
+                        .flatMap { store ->
+                            fetchProductListFromAds(retailMediaAd, store.id)
+                        }
+                        .map { productList ->
+                            productList.distinct().takeUnless {
+                                it.size < MIN_PRODUCT_AVAILABLE_IN_SHOP
+                            }?.let {
+                                Optional(
+                                    Marronniers(
+                                        retailMediaAd,
+                                        it
+                                    )
+                                )
+                            } ?: empty()
+                        }.onErrorReturn { empty() }.toObservable()
+                }
             }
         }.filter {
             it.isPresent

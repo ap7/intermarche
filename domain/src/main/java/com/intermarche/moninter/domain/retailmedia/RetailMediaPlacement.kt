@@ -9,11 +9,10 @@ sealed class RetailMediaAdFormat(
     open val retailMediaAd: RetailMediaAd
 )
 
-abstract class SliderRetailMediaAdFormat(
+sealed class SliderRetailMediaAdFormat(
     retailMediaAd: RetailMediaAd,
     open val products: List<Product>
-) :
-    RetailMediaAdFormat(retailMediaAd)
+) : RetailMediaAdFormat(retailMediaAd)
 
 @Keep
 data class DisplayFormat(
@@ -39,6 +38,12 @@ data class Quadriptique(
     override val products: List<Product>,
     val shopId: String?,
     val shouldShowShopRedirection: Boolean
+) : SliderRetailMediaAdFormat(retailMediaAd, products)
+
+@Keep
+data class Marronniers(
+    override val retailMediaAd: RetailMediaAd,
+    override val products: List<Product>
 ) : SliderRetailMediaAdFormat(retailMediaAd, products)
 
 @Keep
@@ -90,5 +95,8 @@ enum class TemplateRetailMediaFormat(val trackingValue: String) {
     QUADRIPTIQUE("quadryptique"),
 
     @SerializedName("NATIVE_ITM_DIPTYQUE_V2")
-    DIPTYQUEV2("diptyquev2")
+    DIPTYQUEV2("diptyquev2"),
+
+    @SerializedName("NATIVE_MARRONNIER_WEB_APP")
+    MARRONNIERS("marronniers")
 }

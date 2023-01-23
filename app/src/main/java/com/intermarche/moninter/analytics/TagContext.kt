@@ -924,4 +924,5 @@ fun RetailMediaAd.toBundle(fromCalled: TagManager.RetailMediaFromCalled): Bundle
 object EcommerceEventAction {
     const val ECOMMERCE_PRODUCT_IMPRESSION = "product impression"
     const val ECOMMERCE_PRODUCT_IMPRESSION_AUTOCOMPLETE = "product impression::autocompletion"
+    const val ECOMMERCE_PRODUCT_IMPRESSION_MARRONNIERS = "product impression::marronniers"
 }

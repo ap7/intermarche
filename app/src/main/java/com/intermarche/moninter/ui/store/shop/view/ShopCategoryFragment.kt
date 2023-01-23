@@ -3,18 +3,42 @@ package com.intermarche.moninter.ui.store.shop.view
 import android.os.Bundle
 import androidx.fragment.app.activityViewModels
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.product.search.Query.Filter
+import com.intermarche.moninter.domain.retailmedia.DiptyqueV1
+import com.intermarche.moninter.domain.retailmedia.DiptyqueV2
+import com.intermarche.moninter.domain.retailmedia.DisplayFormat
+import com.intermarche.moninter.domain.retailmedia.Marronniers
+import com.intermarche.moninter.domain.retailmedia.Quadriptique
+import com.intermarche.moninter.domain.retailmedia.RetailMediaAdFormat
+import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
+import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.ui.productList.BaseViewModelProductList
 import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
+import com.intermarche.moninter.ui.shared.retailmedia.MarronniersViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_BANNER_SHOP
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_REPEAT_AFTER
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig.getShopPlacementId
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelShopFactory
 import com.intermarche.moninter.ui.store.shop.ShopViewModel
 import com.intermarche.moninter.ui.store.shop.ShopViewModelFactory
 import com.intermarche.moninter.ui.utils.requiredArguments
+import com.intermarche.moninter.utils.getXanderUserAgent
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
+import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 
 class ShopCategoryFragment :
@@ -28,6 +52,15 @@ class ShopCategoryFragment :
 
     @Inject
     lateinit var shopViewModelFactory: ShopViewModelFactory
+
+    @Inject
+    lateinit var shoppingCart: ShoppingCart
+
+    @Inject
+    lateinit var onlinePreferences: OnlinePreferences
+    val retailMediaFromCalled: TagManager.RetailMediaFromCalled =
+        TagManager.RetailMediaFromCalled.SHOP
+
     private val activityViewModel by activityViewModels<ShopViewModel> { shopViewModelFactory }
 
     companion object {
@@ -46,6 +79,60 @@ class ShopCategoryFragment :
     private lateinit var parentCategoryId: String
     override val luckyCartPosition: Int = LUCKY_CART_BANNER_SHOP
     override val luckyCartRepeatAfter: Int = LUCKY_CART_REPEAT_AFTER
+
+    private var marronniersViewModel: MarronniersViewModel? = null
+    private val retailMediaAdProductListener: FavouriteProductsViewModel.ProductRegularListener by lazy {
+        object : FavouriteProductsViewModel.ProductRegularListener {
+
+            override fun onShoppingCartClick(
+                model: CellProductModel,
+                auctionId: String?
+            ) {
+                (this@ShopCategoryFragment).onShoppingCartClick(model, auctionId)
+                tagManager.tagAddToCart(
+                    product = model.product,
+                    newQuantity = 1,
+                    oldQuantity = 0,
+                    form = TagManager.ADD_TO_CART_FROM.ADS_MARRONNIERS
+                )
+            }
+
+            override fun onShoppingCartQuantityClick(
+                model: CellProductModel,
+                auctionId: String?
+            ) {
+                this@ShopCategoryFragment.onShoppingCartQuantityClick(
+                    model,
+                    auctionId
+                )
+            }
+
+            override fun onAddToFavouriteListClick(
+                product: Product
+            ) {
+                this@ShopCategoryFragment.onAddToFavouriteListClick(product)
+            }
+
+            override fun onRecommendationClick(product: Product) {
+                // NOTHING TO DO
+            }
+
+            override fun onShowDetails(
+                productItemViewModel: ProductItemViewModel
+            ) {
+                val product = productItemViewModel.cellModel.product
+                activity?.goTo(
+                    ProductDetailsActivity.createIntent(
+                        context = requireContext(), product = product, from = null
+                    )
+                )
+                marronniersViewModel?.resolveProductPosition(productItemViewModel)?.let {
+                    tagManager.tagEcommerceMarronniersProductSelection(product, it)
+                }
+            }
+        }
+    }
+
     override fun injectViewModel() {
         injector.appComponent().inject(this)
     }
@@ -98,4 +185,55 @@ class ShopCategoryFragment :
     }
 
     override val recommendationScreenTag: RecommendationScreenTag = RecommendationScreenTag.SHOP
+
+    override fun manageRetailMedia(selectedFilters: List<Filter>) {
+        if (FeatureFlippingConfig.isLameMarronniersEnabled()) {
+            val marroniersAdsRequest = buildRetailMediaRequest(selectedFilters)
+            disposables += activityViewModel.fetchRetailMedia(listOf(marroniersAdsRequest))
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({ retailAdFormat ->
+                    handleRetailMediaResponse(retailAdFormat)
+                }, {
+                })
+        }
+    }
+
+    private fun handleRetailMediaResponse(
+        retailAdFormat: RetailMediaAdFormat
+    ) {
+        when (retailAdFormat) {
+            is Marronniers -> {
+                marronniersViewModel = MarronniersViewModel(
+                    shoppingCart = shoppingCart,
+                    androidResources = AndroidResources(requireContext()),
+                    onlinePreferences = onlinePreferences,
+                    marronniers = retailAdFormat,
+                    productListener = retailMediaAdProductListener,
+                    tagManager = tagManager
+                ).also {
+                    productListViewManager.updateMarroniersAds(it)
+                    activity?.let { context ->
+                        tagManager.sendRetailMediaImpression(
+                            retailAdFormat.retailMediaAd, from = retailMediaFromCalled
+                        )
+                        tagManager.tagEcommerceMarronniersProductImpression(
+                            products = retailAdFormat.products, shoppingCart = shoppingCart
+                        )
+                    }
+                }
+            }
+            is DiptyqueV1, is DisplayFormat, is DiptyqueV2, is Quadriptique -> Unit
+        }
+    }
+
+    private fun buildRetailMediaRequest(selectedFilters: List<Query.Filter>): RetailMediaRequest {
+        val userAgent = activity?.getXanderUserAgent()
+        return RetailMediaRequest(
+            searchKeyword = parentShopId,
+            filterId = selectedFilters.firstOrNull()?.id,
+            userAgent = userAgent,
+            placementID = getShopPlacementId()
+        )
+    }
 }

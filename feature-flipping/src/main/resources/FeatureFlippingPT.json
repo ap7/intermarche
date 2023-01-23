@@ -443,6 +443,12 @@
       "name": "Historique commandes v2",
       "description": "",
       "isEnabled": false
+    },
+    {
+      "id": "tech_lame_marronniers",
+      "name": "Lame marrronniers",
+      "description": "Affichage de la lame marronniers",
+      "isEnabled": false
     }
   ]
 }

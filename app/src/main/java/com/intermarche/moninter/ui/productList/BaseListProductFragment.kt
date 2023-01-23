@@ -55,7 +55,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
             viewModelFactory.supply()
         }
     }
-    private val disposables = CompositeDisposable()
+    protected val disposables = CompositeDisposable()
 
     protected lateinit var recyclerView: EmptyRecyclerView
     protected lateinit var productListViewManager: ProductListViewManager

@@ -167,7 +167,7 @@ fun bindQuadriptyqueV2(
                 QuadriptiqueV2Compose(
                     redirectionUiModel = quadriptiqueRedirectionUiModel,
                     productUiList = productUiState.value,
-                    bannerBackground = viewModel.bannerBackground,
+                    bannerBackgroundImage = viewModel.bannerBackground,
                     onClick = viewModel::onRedirectionClicked
                 )
             }

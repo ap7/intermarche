@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.home.view
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -32,7 +33,6 @@ import com.intermarche.moninter.ui.designsystem.utils.DP_8
 import com.intermarche.moninter.ui.home.v3.homepromotion.SliderSeeMoreProductBloc
 import com.intermarche.moninter.ui.home.view.QuadriptiqueUiConfig.BRAND_CARD_BLOC_WIDTH
 import com.intermarche.moninter.ui.home.view.QuadriptiqueUiConfig.MORE_PRODUCT_CARD_WIDTH
-import com.intermarche.moninter.ui.home.view.QuadriptiqueUiConfig.QUADRIPTIQUE_BLOC_HEIGHT
 import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering.QUADRIPTIQUE_SLIDER
 import com.intermarche.moninter.ui.product.productcell.ProductItemViewCompose
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
@@ -43,15 +43,20 @@ import dev.chrisbanes.snapper.ExperimentalSnapperApi
 fun QuadriptiqueV2Compose(
     redirectionUiModel: QuadriptiqueRedirectionUiModel,
     productUiList: List<ProductItemViewModel>,
-    bannerBackground: String?,
+    bannerBackgroundImage: String?,
+    bannerBackgroundColor: Color? = null,
     onClick: (() -> Unit)? = null
 ) {
+    val modifier = bannerBackgroundColor?.takeIf { bannerBackgroundImage.isNullOrBlank() }?.let {
+        Modifier.background(bannerBackgroundColor)
+    } ?: Modifier
+
     Box(
-        Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .requiredHeight(QUADRIPTIQUE_BLOC_HEIGHT)
+            .requiredHeight(QuadriptiqueUiConfig.QUADRIPTIQUE_BLOC_HEIGHT)
     ) {
-        bannerBackground?.let {
+        bannerBackgroundImage?.let {
             LoadImage(
                 modifier = Modifier.fillMaxSize(),
                 imageUrl = it,

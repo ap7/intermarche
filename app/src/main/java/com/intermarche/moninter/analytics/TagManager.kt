@@ -13,6 +13,7 @@ import com.intermarche.moninter.analytics.TagContext.Companion.LIST_NAME_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_NAME_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_TYPE_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_CATEGORY_ID_KEY
+import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.ADS_MARRONNIERS
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.AUTO_COMPLETE
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.CLASSIC
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.HISTORIC
@@ -1194,6 +1195,7 @@ class TagManager(
                     ADD_TO_CART_FROM.RECOMMENDATION_UNAVAILABLE -> "ecom_add_to_cart_recommandation_unavailable"
                     ADD_TO_CART_FROM.RECOMMENDATION_STEP_1 -> "ecom_add_to_cart_recommandation_step_1"
                     ADD_TO_CART_FROM.HOME_SLIDER_ADD_TO_CART -> "home_slider_add_to_cart"
+                    ADS_MARRONNIERS -> "ecom_add_to_cart_from_marronniers"
                 },
                 extraBundle = bundleArray,
                 singleElement = true
@@ -1682,6 +1684,39 @@ class TagManager(
             firstIndex,
             shoppingCart,
             EcommerceEventAction.ECOMMERCE_PRODUCT_IMPRESSION
+        )
+    }
+
+    fun tagEcommerceMarronniersProductImpression(
+        products: List<Product>,
+        firstIndex: Int = 1,
+        shoppingCart: ShoppingCart
+    ) {
+        tagEcommerceProductListImpression(
+            products = products,
+            firstIndex = firstIndex,
+            shoppingCart = shoppingCart,
+            eventAction = EcommerceEventAction.ECOMMERCE_PRODUCT_IMPRESSION_MARRONNIERS
+        )
+    }
+
+    fun tagEcommerceMarronniersProductSelection(
+        product: Product,
+        position: Int
+    ) {
+        product.familyId?.toString()?.let {
+            tagContext.screensVariables[PRODUCT_CATEGORY_ID_KEY] = it
+        }
+        val bundle = product.toBundle(
+            index = position + 1,
+            productNutrition = null,
+            isInDetails = false,
+            acceptSubstitution = product.isSubstitutable,
+            quantity = product.quantityIncrement,
+        )
+        tagEComEvent(
+            appellant = "ecom_select_item_from_marronniers",
+            extraBundle = arrayListOf(bundle)
         )
     }
 
@@ -2206,7 +2241,8 @@ class TagManager(
     }
 
     enum class RetailMediaFromCalled(val value: String) {
-        HOME("homepage"), RAYON("rayon"), SEARCH("recherche")
+        HOME("homepage"), RAYON("rayon"), SEARCH("recherche"),
+        SHOP("boutique")
     }
 
     @Suppress("ClassNaming")
@@ -2219,7 +2255,8 @@ class TagManager(
         AUTO_COMPLETE,
         RECOMMENDATION_UNAVAILABLE,
         RECOMMENDATION_STEP_1,
-        HOME_SLIDER_ADD_TO_CART
+        HOME_SLIDER_ADD_TO_CART,
+        ADS_MARRONNIERS
     }
 
     enum class BasketType(val value: String) {

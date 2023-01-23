@@ -15,6 +15,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.DiptyqueLayoutBinding
 import com.intermarche.moninter.databinding.DiptyqueV2LayoutBinding
+import com.intermarche.moninter.databinding.MarroniersLayoutBinding
 import com.intermarche.moninter.databinding.ProductListItemOldBinding
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.product.Product
@@ -31,12 +32,14 @@ import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV1ViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV2ViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueViewModel
+import com.intermarche.moninter.ui.shared.retailmedia.MarronniersViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.DisplayRetailMediaCompose
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DIPTYQUE_BANNER_POSITION
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DIPTYQUE_BANNER_SEARCH_POSITION
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DISPLAY_BANNER_POSITION
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DISPLAY_BANNER_SEARCH_POSITION
+import com.intermarche.moninter.ui.shared.views.product.BannerConfig.MARRONIERS_BANNER_POSITION
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.databinding.GenericAutobindedViewHolder
 import com.intermarche.moninter.ui.utils.databinding.wording
@@ -58,7 +61,8 @@ class ProductListAdapter(
 ) : RecyclerView.Adapter<ViewHolder>() {
 
     enum class ViewType {
-        PRODUCT, LUCKY_CART, ALCOHOL_BANNER, DIPTYQUEV1, DISPLAY, LOADER, ERROR, DIPTYQUEV2
+        PRODUCT, LUCKY_CART, ALCOHOL_BANNER, DIPTYQUEV1, DISPLAY,
+        LOADER, ERROR, DIPTYQUEV2, MARRONNIERS
     }
 
     private var displayedModels: List<ItemListModels> = emptyList()
@@ -76,13 +80,14 @@ class ProductListAdapter(
     private var containsAlcohol: Boolean = false
 
     private var diptyqueViewModel: DiptyqueViewModel? = null
+    private var marronierViewModel: MarronniersViewModel? = null
     private var displayFormat: DisplayFormat? = null
 
     fun setLuckyCartBanner(banner: LuckyCartAd, position: Int, repeatAfter: Int = Int.MAX_VALUE) {
         bannerPosition = position - 1
         bannerRepeatAfterPosition = repeatAfter
         luckyCartBanner = banner
-        updateData(toDisplayModels.filterIsInstance<CellProductModel>(), containsAlcohol)
+        regenerateListUiData()
     }
 
     private fun setupLuckyCartBanners(
@@ -125,11 +130,20 @@ class ProductListAdapter(
 
     fun setDiptyque(diptyqueViewModel: DiptyqueViewModel?) {
         this.diptyqueViewModel = diptyqueViewModel
-        updateData(toDisplayModels.filterIsInstance<CellProductModel>(), containsAlcohol)
+        regenerateListUiData()
     }
 
     fun setDisplay(displayFormat: DisplayFormat?) {
         this.displayFormat = displayFormat
+        regenerateListUiData()
+    }
+
+    fun updateMarroniersAds(marronniersViewModel: MarronniersViewModel?) {
+        this.marronierViewModel = marronniersViewModel
+        regenerateListUiData()
+    }
+
+    private fun regenerateListUiData() {
         updateData(toDisplayModels.filterIsInstance<CellProductModel>(), containsAlcohol)
     }
 
@@ -287,6 +301,11 @@ class ProductListAdapter(
                     )
                 )
             }
+            ViewType.MARRONNIERS.ordinal -> {
+                GenericAutobindedViewHolder(
+                    MarroniersLayoutBinding.inflate(inflater, parent, false)
+                )
+            }
             else -> {
                 createErrorHolder(inflater = inflater, parent = parent)
             }
@@ -301,6 +320,7 @@ class ProductListAdapter(
             is DiptyqueV1ViewModel -> ViewType.DIPTYQUEV1.ordinal
             is DiptyqueV2ViewModel -> ViewType.DIPTYQUEV2.ordinal
             is DisplayViewModel -> ViewType.DISPLAY.ordinal
+            is MarronniersViewModel -> ViewType.MARRONNIERS.ordinal
             is LoaderListItem -> ViewType.LOADER.ordinal
             is ErrorListItem -> ViewType.ERROR.ordinal
             else -> -1
@@ -335,12 +355,20 @@ class ProductListAdapter(
                 it
         }
 
+        marronierViewModel?.let {
+            dynamicPositionItems[MARRONIERS_BANNER_POSITION - 1] = it
+        }
+
         luckyCartBanner?.let {
             setupLuckyCartBanners(updatedModels, dynamicPositionItems)
         }
 
         if (containsAlcohol) {
-            dynamicPositionItems[getAlcoholBannerPositions(updatedModels.size) - 1] =
+            var alcoholBannerPositions = getAlcoholBannerPositions(updatedModels.size) - 1
+            while (dynamicPositionItems.containsKey(alcoholBannerPositions)) {
+                alcoholBannerPositions++
+            }
+            dynamicPositionItems[alcoholBannerPositions] =
                 AlcoholBannerModel
         }
 

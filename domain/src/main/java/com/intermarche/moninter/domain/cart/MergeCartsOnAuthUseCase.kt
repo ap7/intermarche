@@ -8,6 +8,7 @@ import com.intermarche.moninter.utils.runSuspendCatching
 import io.reactivex.Completable
 import kotlinx.coroutines.rx2.await
 
+@Suppress("TooManyFunctions")
 class MergeCartsOnAuthUseCase(
     private val shoppingCartRepository: ShoppingCartRepository,
     private val serverCartsRepository: ServerCartsRepository,
@@ -46,23 +47,24 @@ class MergeCartsOnAuthUseCase(
 
     suspend fun shouldAskForMergeChoice(): MergeCartsInfos? {
         val anonymousCartsAmount = shoppingCartRepository.snapshot?.price ?: 0.0
-        val mergeInfos = if (
-            shoppingCartRepository.serverCartId == null ||
-            anonymousCartsAmount == 0.0
-        ) null
-        else getConnectedCarts()?.takeIf { it.amount != 0.0 }?.let {
-            MergeCartsInfos(
+        val connectedCarts = getConnectedCarts()
+
+        return when {
+            shoppingCartRepository.serverCartId == null || anonymousCartsAmount == 0.0 -> {
+                connectedCarts?.let { applyConnectedCart(it) }
+                null
+            }
+            connectedCarts == null || connectedCarts.amount == 0.0 -> {
+                keepAllCarts()
+                null
+            }
+            else -> MergeCartsInfos(
                 anonymousCartsAmount = anonymousCartsAmount,
                 anonymousCartsItemsCount = shoppingCartRepository.getTotalItems(),
-                connectedCartsAmount = it.amount,
-                connectedCartsItemsCount = it.itemsCount
+                connectedCartsAmount = connectedCarts.amount,
+                connectedCartsItemsCount = connectedCarts.itemsCount
             )
         }
-
-        if (mergeInfos == null) {
-            keepAllCarts()
-        }
-        return mergeInfos
     }
 
     private suspend fun getConnectedCarts(): SynchronizedItems.FilledSynchronizedItems? {
@@ -79,6 +81,14 @@ class MergeCartsOnAuthUseCase(
         }.getOrNull()
     }
 
+    private suspend fun applyConnectedCart(carts: SynchronizedItems.FilledSynchronizedItems) {
+        shoppingCartRepository.updateCartsSnapshot(
+            validatedItems = emptyList(),
+            synchronizedItems = carts,
+            cartId = carts.cartId
+        )
+    }
+
     suspend fun continueWithAnonymousCart() {
         doMergeCarts(keepAuthenticatedCarts = false)
     }
@@ -87,13 +97,7 @@ class MergeCartsOnAuthUseCase(
         shoppingCartRepository.serverCartId?.let {
             serverCartsRepository.deleteAnonymousCarts(anonymousCartId = it)
         }
-        getConnectedCarts()?.let {
-            shoppingCartRepository.updateCartsSnapshot(
-                validatedItems = emptyList(),
-                synchronizedItems = it,
-                cartId = it.cartId
-            )
-        }
+        getConnectedCarts()?.let { applyConnectedCart(it) }
     }
 
     suspend fun keepAllCarts() {

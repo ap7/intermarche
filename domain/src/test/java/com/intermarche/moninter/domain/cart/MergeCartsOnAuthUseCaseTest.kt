@@ -113,14 +113,8 @@ class MergeCartsOnAuthUseCaseTest {
         given(shoppingCartRepository.snapshot).willReturn(snapshot)
 
         givenGetConnectedCartsRequirements()
-        given(
-            serverCartsRepository.merge(
-                storeId = eq(store.id),
-                rcId = eq(authProfile.accountId),
-                anonymousCartId = eq("anonymousCartId"),
-                keepAuthenticatedCarts = eq(true)
-            )
-        ).willReturn(Result.success(Data.filledSynchronizedItems))
+        given(serverCartsRepository.getCarts(store.id, authProfile.accountId, null))
+            .willReturn(Result.success(Data.filledSynchronizedItems))
 
         // When
         val res = useCase.shouldAskForMergeChoice()
@@ -139,14 +133,8 @@ class MergeCartsOnAuthUseCaseTest {
         given(shoppingCartRepository.snapshot).willReturn(snapshot)
 
         givenGetConnectedCartsRequirements()
-        given(
-            serverCartsRepository.merge(
-                storeId = eq(store.id),
-                rcId = eq(authProfile.accountId),
-                anonymousCartId = eq("anonymousCartId"),
-                keepAuthenticatedCarts = eq(true)
-            )
-        ).willReturn(Result.success(Data.filledSynchronizedItems))
+        given(serverCartsRepository.getCarts(store.id, authProfile.accountId, null))
+            .willReturn(Result.success(Data.filledSynchronizedItems))
 
         // When
         useCase.shouldAskForMergeChoice()

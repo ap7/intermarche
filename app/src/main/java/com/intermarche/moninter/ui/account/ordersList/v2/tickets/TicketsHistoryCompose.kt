@@ -103,13 +103,16 @@ fun TicketsHistoryEmptyNoCard(
     BottomSheetScaffold(
         scaffoldState = bottomSheetScaffoldState,
         sheetContent = {
-            AccountAdvantagesBottomSheetContent(cardStatus, {
-                listener.invoke(OrdersHistoryActions.CardCreate)
-            }, {
+            AccountAdvantagesBottomSheetContent(
+                cardStatus, {
+                    listener.invoke(OrdersHistoryActions.CardCreate)
+                }, {
                 listener.invoke(OrdersHistoryActions.CardLink)
             }, {
                 listener.invoke(OrdersHistoryActions.CardAdvantages)
-            })
+            },
+                true
+            )
         },
         sheetPeekHeight = 144.dp
     ) {

@@ -1763,6 +1763,7 @@ aux frais d’expédition de ce vendeur partenaire.</string>
 
     <string name="account_dashboard_entry_order_title">MES ACHATS</string>
     <string name="account_dashboard_entry_order_default_desc">Commandes en cours</string>
+    <string name="account_dashboard_entry_order_desc_none_no_tickets">Commandes en ligne</string>
     <string name="account_dashboard_entry_order_desc_none">Commandes en ligne et tickets de caisse</string>
     <plurals name="account_dashboard_entry_order_desc">
         <item quantity="one">%d commande en cours</item>

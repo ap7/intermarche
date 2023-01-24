@@ -47,6 +47,7 @@ import androidx.constraintlayout.compose.Dimension
 import androidx.lifecycle.LiveData
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.LoyaltyStatus
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.AccountDashboardActions
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.AccountDashboardEntry
@@ -472,7 +473,11 @@ fun DashboardEntryCompose(
                                     val intValue = kotlin.runCatching { entryState.value.toInt() }
                                         .getOrDefault(0)
                                     if (intValue == 0) {
-                                        stringResource(R.string.account_dashboard_entry_order_desc_none)
+                                        if (FeatureFlippingConfig.isOrdersTicketsEnabled()) {
+                                            stringResource(R.string.account_dashboard_entry_order_desc_none)
+                                        } else {
+                                            stringResource(R.string.account_dashboard_entry_order_desc_none_no_tickets)
+                                        }
                                     } else {
                                         quantityStringResource(
                                             id = entryState.accountDashboardEntry.descRes,

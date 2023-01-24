@@ -44,6 +44,7 @@ import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
+import com.intermarche.moninter.ui.designsystem.atoms.ItmTextButtonBlack
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.defaultTextColor
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.green50
@@ -109,7 +110,7 @@ fun AccountAdvantagesActivityCompose(
                             status,
                             { listenerFidelity.invoke(FidelityActions.CardCreate) },
                             { listenerFidelity.invoke(FidelityActions.CardLink) },
-                            { listenerFidelity.invoke(FidelityActions.SeeFidelityAdvantagesLink) },
+                            { listenerFidelity.invoke(FidelityActions.SeeFidelityAdvantagesLink) }
                         )
                     },
                     sheetPeekHeight = 144.dp
@@ -152,7 +153,8 @@ fun AccountAdvantagesBottomSheetContent(
     status: LoyaltyStatus,
     listenerCreate: () -> Unit,
     listenerAssociate: () -> Unit,
-    listenerAdvantages: () -> Unit
+    listenerAdvantages: () -> Unit,
+    reverseCTA: Boolean = false
 ) {
     Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
         ItmCard(
@@ -181,29 +183,37 @@ fun AccountAdvantagesBottomSheetContent(
                             .padding(bottom = 8.dp)
                     )
                     if (status != LoyaltyStatus.Activating) {
-                        ItmFilledButton(
-                            labelRes = R.string.loyalty_create_card,
-                            onClick = { listenerCreate.invoke() }
-                        )
+                        if (!reverseCTA) {
+                            ItmFilledButton(
+                                labelRes = R.string.loyalty_create_card,
+                                onClick = { listenerCreate.invoke() }
+                            )
+                        } else {
+                            ItmFilledButton(
+                                labelRes = R.string.loyalty_setup_linking_cta,
+                                onClick = { listenerAssociate.invoke() }
+                            )
+                        }
                     }
                 }
-                val wording =
-                    if (status != LoyaltyStatus.Activating) R.string.loyalty_setup_linking_cta
-                    else R.string.loyalty_setup_activating
-                val size = if (status != LoyaltyStatus.Activating) 14.sp else 12.sp
-                Text(
-                    stringResource(id = wording),
-                    fontFamily = opensansFont,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = size,
-                    color = defaultTextColor,
-                    modifier = Modifier
-                        .padding(top = 8.dp)
-                        .clickable {
-                            if (status != LoyaltyStatus.Activating) {
+                val wording = if (status != LoyaltyStatus.Activating) {
+                    if (!reverseCTA) {
+                        R.string.loyalty_setup_linking_cta
+                    } else {
+                        R.string.loyalty_create_card
+                    }
+                } else R.string.loyalty_setup_activating
+                ItmTextButtonBlack(
+                    labelRes = wording,
+                    onClick = {
+                        if (status != LoyaltyStatus.Activating) {
+                            if (!reverseCTA) {
                                 listenerAssociate.invoke()
+                            } else {
+                                listenerCreate.invoke()
                             }
                         }
+                    }
                 )
             }
         }

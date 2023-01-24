@@ -8,6 +8,7 @@ import com.intermarche.moninter.core.toStatusLabel
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.order.ItmOrdersUseCase
 import com.intermarche.moninter.domain.order.OrderPlaced
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.ordersList.ItmOrdersFiltersHeaderViewHolder
 import com.intermarche.moninter.ui.account.ordersList.v2.CellOrderDataUi
@@ -46,10 +47,11 @@ class OrdersHistoryViewModel(
     val ordersHistory: StateFlow<OrdersHistoryUIData> = _ordersHistory
 
     init {
-        if (BuildConfig.FLAVOR == "pt") {
-            _ordersHistory.update {
-                it.copy(mkpEnabled = false)
-            }
+        _ordersHistory.update {
+            it.copy(
+                mkpEnabled = BuildConfig.FLAVOR != "pt",
+                ticketEnabled = FeatureFlippingConfig.isOrdersTicketsEnabled()
+            )
         }
     }
 

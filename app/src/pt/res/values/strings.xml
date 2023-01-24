@@ -1672,6 +1672,7 @@
 
     <string name="account_dashboard_entry_order_title">T_MES COMMANDES</string>
     <string name="account_dashboard_entry_order_default_desc">T_Commandes en cours</string>
+  <string name="account_dashboard_entry_order_desc_none_no_tickets">T_Commandes en ligne</string>
     <plurals name="account_dashboard_entry_order_desc">
         <item quantity="zero">T_Commande en cours au %s</item>
         <item quantity="one">T_Commande en cours au %s</item>

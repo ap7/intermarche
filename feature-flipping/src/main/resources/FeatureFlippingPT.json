@@ -445,6 +445,12 @@
       "isEnabled": false
     },
     {
+      "id": "tech_orders_tickets",
+      "name": "Tickets Demat",
+      "description": "",
+      "isEnabled": false
+    },
+    {
       "id": "tech_lame_marronniers",
       "name": "Lame marrronniers",
       "description": "Affichage de la lame marronniers",

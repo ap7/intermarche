@@ -142,11 +142,8 @@ fun CellOrderHistory(cellUi: CellOrderDataUi, listenerClick: () -> Unit) {
                         TextContentLR(labelAnnotatedString = toAnnotatedString(labelResData = it))
                     }
                 }
-                Column(modifier = Modifier.align(Alignment.CenterEnd)) {
-
-                    // Price
-                    TextTitle2(cellUi.price)
-                }
+                // Price
+                TextTitle2(cellUi.price, modifier = Modifier.align(Alignment.CenterEnd))
             }
         }
     }

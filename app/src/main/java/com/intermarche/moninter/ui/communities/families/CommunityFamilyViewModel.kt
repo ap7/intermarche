@@ -40,7 +40,7 @@ class CommunityFamilyViewModel(
         const val MAX_AGE_ALLOWED = 18L
     }
 
-    val maxDatePicker: LocalDate = now.localDate().minusDays(1)
+    val maxDatePicker: LocalDate = now.localDate()
 
     private val _communityFamily = MutableStateFlow(
         CommunityFamilyUIState(

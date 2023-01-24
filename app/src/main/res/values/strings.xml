@@ -106,6 +106,7 @@
     <string name="account_consent_update_infos_message">Vos modifications seront pris en compte au prochain démarrage de l\’application.</string>
 
     <string name="account_orders">Mes commandes</string>
+    <string name="account_orders_v2">Mes achats</string>
     <string name="account_orders_item_detail_list_item">N°%1$s - %2$s - %3$s</string>
     <string name="account_orders_item_detail_list_item_zero_products">N°%1$s - %2$s</string>
     <string name="account_orders_item_detail_zero_products">%s</string>

@@ -58,7 +58,9 @@ class MkpHistoryViewModel(
                     val newList = useCase.getNextPage(newPage).await()
                     oldList.addAll(newList.ordersPlaced)
                     _ordersHistory.value = _ordersHistory.value.copy(
-                        listOrders = State.Success(oldList.mapNotNull { prepareOrderUiData(it) }),
+                        listOrders = State.Success(
+                            createOrderSections(oldList.map { prepareOrderUiData(it) })
+                        ),
                         currentPage = newPage
                     )
                     totalOrder = newList.total
@@ -74,7 +76,27 @@ class MkpHistoryViewModel(
         }
     }
 
-    private fun prepareOrderUiData(order: OrderPlacedV2): MkpHistoryOrderUIData? {
+    private fun createOrderSections(
+        listOrders: List<MkpHistoryOrderUIData>
+    ): List<MkpHistoryOrderSegmentUIData> {
+        val list: ArrayList<MkpHistoryOrderSegmentUIData> = arrayListOf()
+        val pair = listOrders.partition {
+            it.order.status.isPending ?: false
+        }
+        if (pair.first.isNotEmpty()) {
+            list.add(
+                MkpHistoryOrderSegmentUIData(R.string.account_orders_ongoing, pair.first)
+            )
+        }
+        if (pair.second.isNotEmpty()) {
+            list.add(
+                MkpHistoryOrderSegmentUIData(R.string.account_orders_history, pair.second)
+            )
+        }
+        return list
+    }
+
+    private fun prepareOrderUiData(order: OrderPlacedV2): MkpHistoryOrderUIData {
         return when (order) {
             is OrderPlacedV2Created -> {
                 MkpHistoryOrderUIData(
@@ -129,12 +151,16 @@ class MkpHistoryViewModel(
     }
 
     private fun getOrderStatusType(status: ORDER_STATUS) = when (status) {
-        ORDER_STATUS.VALIDATED, ORDER_STATUS.DELIVERED,
-        ORDER_STATUS.PREPARATION_IN_PROGRESS, ORDER_STATUS.PREPARED -> CellOrderStatusType.POSITIVE
-        ORDER_STATUS.REFUSED, ORDER_STATUS.UNKNOWN, ORDER_STATUS.ABORTED,
-        ORDER_STATUS.CANCELED, ORDER_STATUS.CLOSED,
-        ORDER_STATUS.INCIDENT_OPEN, ORDER_STATUS.CONTACT_STORE -> CellOrderStatusType.WARNING
-        else -> CellOrderStatusType.ERROR
+        ORDER_STATUS.VALIDATED, ORDER_STATUS.DELIVERED, ORDER_STATUS.PREPARATION_IN_PROGRESS,
+        ORDER_STATUS.PREPARED, ORDER_STATUS.REFUNDED, ORDER_STATUS.CLOSED,
+        ORDER_STATUS.DELIVERY_IN_PROGRESS
+        -> CellOrderStatusType.POSITIVE
+        ORDER_STATUS.PENDING, ORDER_STATUS.UNKNOWN, ORDER_STATUS.ABORTED,
+        ORDER_STATUS.INCIDENT_OPEN, ORDER_STATUS.CONTACT_STORE, ORDER_STATUS.CREATION_IN_PROGRESS,
+        ORDER_STATUS.PENDING_DEBIT, ORDER_STATUS.PENDING_DEBIT_PAYMENT,
+        -> CellOrderStatusType.WARNING
+        ORDER_STATUS.CANCELED -> CellOrderStatusType.DISABLED
+        ORDER_STATUS.REFUSED -> CellOrderStatusType.ERROR
     }
 
     private fun getCurrentList(): List<OrderPlacedV2> =
@@ -148,7 +174,12 @@ data class MkpHistoryOrderUIData(
     val detailAllowed: Pair<Boolean, String> = false to ""
 )
 
+data class MkpHistoryOrderSegmentUIData(
+    val titleRes: Int,
+    val orderUi: List<MkpHistoryOrderUIData>
+)
+
 data class MkpHistoryUIData(
-    val listOrders: State<List<MkpHistoryOrderUIData>> = loading(),
+    val listOrders: State<List<MkpHistoryOrderSegmentUIData>> = loading(),
     val currentPage: Int = 0
 )

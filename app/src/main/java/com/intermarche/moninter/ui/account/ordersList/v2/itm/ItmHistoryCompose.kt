@@ -4,9 +4,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -18,6 +21,7 @@ import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActions
 import com.intermarche.moninter.ui.designsystem.ItmDropdownOutlinedField
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 
@@ -44,7 +48,9 @@ fun OrdersHistoryItm(
                         imageRef = R.drawable.img_order,
                         primaryActionLabelRes = R.string.account_orders_no_history_button,
                         primaryAction = { listener.invoke(OrdersHistoryActions.SeePromos) },
-                        modifier = Modifier.fillMaxSize()
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .verticalScroll(rememberScrollState())
                     )
                 } else {
                     OrdersHistoryItmList(ordersReceived, listener)
@@ -66,7 +72,7 @@ fun OrdersHistoryItm(
 
 @Composable
 fun OrdersHistoryItmList(
-    orders: List<OrderItmUIData>,
+    orders: List<OrderItmSegmentUIData>,
     listener: (action: OrdersHistoryActions) -> Unit
 ) {
     LazyColumn(
@@ -75,11 +81,20 @@ fun OrdersHistoryItmList(
             .fillMaxSize()
             .background(ItmColors.blueGrey)
     ) {
-        items(
-            items = orders
-        ) { order ->
-            CellOrderHistory(order.uiData) {
-                listener.invoke(OrdersHistoryActions.OrderClicked(order.order))
+        orders.forEach { (type, listOrders) ->
+            item {
+                TextContentSB(
+                    labelRes = type,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(ItmColors.blueGrey)
+                        .padding(start = 16.dp, end = 16.dp, bottom = 8.dp, top = 12.dp)
+                )
+            }
+            items(items = listOrders) { order ->
+                CellOrderHistory(order.uiData) {
+                    listener.invoke(OrdersHistoryActions.OrderClicked(order.order))
+                }
             }
         }
     }

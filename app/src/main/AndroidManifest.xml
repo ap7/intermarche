@@ -61,7 +61,7 @@
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.account.ordersList.v2.OrdersHistoryActivity"
-            android:label="@string/account_orders"
+            android:label="@string/account_orders_v2"
             android:parentActivityName=".ui.account.management.AccountActivity"
             android:screenOrientation="sensorPortrait" />
         <activity

@@ -4,10 +4,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toStatusLabel
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.order.ItmOrdersUseCase
 import com.intermarche.moninter.domain.order.OrderPlaced
+import com.intermarche.moninter.domain.order.isActive
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.ordersList.ItmOrdersFiltersHeaderViewHolder
@@ -94,46 +96,70 @@ class OrdersHistoryViewModel(
         viewModelScope.launch(backgroundDispatcher) {
             _ordersHistory.value = _ordersHistory.value.copy(
                 listOrders = State.Success(
-                    orders.map { order ->
-                        OrderItmUIData(
-                            CellOrderDataUi(
-                                Pair(
-                                    getOrderStatusType(order),
-                                    LabelHolder.StringData(order.toStatusLabel(null))
-                                ),
-                                order.store?.city ?: "",
-                                order.creationDateTime.format(
-                                    DateFormatter.ticketsDateFormatter.withLocale(
-                                        countryLocale
-                                    )
-                                ).capitalize(),
-                                order.creationDateTime.format(
-                                    DateFormatter.ticketsTimeFormatter.withLocale(
-                                        countryLocale
-                                    )
-                                ).capitalize(),
-                                order.orderNumber,
-                                order.itemCount,
-                                PriceFormatter.format(price = order.totalPaid ?: 0.0),
-                                false,
-                                order.store?.model ?: ""
-                            ),
-                            order
-                        )
-                    }
+                    createOrdersSections(
+                        orders.map { order ->
+                            createUiState(order)
+                        }.partition {
+                            it.order.isActive
+                        }
+                    )
                 ),
                 temporality = listTemporality
             )
         }
     }
 
+    private fun createOrdersSections(
+        pair: Pair<List<OrderItmUIData>,
+            List<OrderItmUIData>>
+    ): List<OrderItmSegmentUIData> {
+        val list: ArrayList<OrderItmSegmentUIData> = arrayListOf()
+        if (pair.first.isNotEmpty()) {
+            list.add(OrderItmSegmentUIData(R.string.account_orders_ongoing, pair.first))
+        }
+        if (pair.second.isNotEmpty()) {
+            list.add(OrderItmSegmentUIData(R.string.account_orders_history, pair.second))
+        }
+        return list
+    }
+
+    private fun createUiState(order: OrderPlaced) = OrderItmUIData(
+        CellOrderDataUi(
+            Pair(
+                getOrderStatusType(order),
+                LabelHolder.StringData(order.toStatusLabel(null))
+            ),
+            order.store?.city ?: "",
+            order.creationDateTime.format(
+                DateFormatter.ticketsDateFormatter.withLocale(
+                    countryLocale
+                )
+            ).capitalize(),
+            order.creationDateTime.format(
+                DateFormatter.ticketsTimeFormatter.withLocale(
+                    countryLocale
+                )
+            ).capitalize(),
+            order.orderNumber,
+            order.itemCount,
+            PriceFormatter.format(price = order.totalPaid ?: 0.0),
+            false,
+            order.store?.model ?: ""
+        ),
+        order
+    )
+
     private fun getOrderStatusType(orderPlaced: OrderPlaced): CellOrderStatusType =
         when (orderPlaced.status) {
-            OrderPlaced.Status.DENIED, OrderPlaced.Status.CANCELED, OrderPlaced.Status.CONTACT_STORE -> {
+            OrderPlaced.Status.DENIED, OrderPlaced.Status.CONTACT_STORE -> {
                 CellOrderStatusType.ERROR
             }
-            OrderPlaced.Status.IN_PREPARATION, OrderPlaced.Status.IN_DELIVERY -> {
+            OrderPlaced.Status.IN_PREPARATION, OrderPlaced.Status.IN_DELIVERY,
+            OrderPlaced.Status.CONFIRMED -> {
                 CellOrderStatusType.WARNING
+            }
+            OrderPlaced.Status.CANCELED -> {
+                CellOrderStatusType.DISABLED
             }
             else -> {
                 CellOrderStatusType.POSITIVE
@@ -158,10 +184,15 @@ data class OrderItmUIData(
     val order: OrderPlaced
 )
 
+data class OrderItmSegmentUIData(
+    val titleRes: Int,
+    val orderUi: List<OrderItmUIData>
+)
+
 data class OrdersHistoryUIData(
     val mkpEnabled: Boolean = true,
     val ticketEnabled: Boolean = true,
-    val listOrders: State<List<OrderItmUIData>> = loading(),
+    val listOrders: State<List<OrderItmSegmentUIData>> = loading(),
     val temporality: List<Pair<Int, LabelHolder.StringResData>> = emptyList(),
     val temporalityPosSelected: Int = 0
 )

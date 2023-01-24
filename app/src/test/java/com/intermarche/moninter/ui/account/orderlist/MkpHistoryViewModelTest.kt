@@ -10,7 +10,7 @@ import com.intermarche.moninter.domain.order.OrderPlacedV2MinimInfo
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.account.ordersList.v2.mkp.MkpHistoryOrderUIData
+import com.intermarche.moninter.ui.account.ordersList.v2.mkp.MkpHistoryOrderSegmentUIData
 import com.intermarche.moninter.ui.account.ordersList.v2.mkp.MkpHistoryViewModel
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
@@ -74,7 +74,9 @@ class MkpHistoryViewModelTest {
         )
         val stateOrders = viewModel.ordersHistory.value.listOrders
         assertTrue(stateOrders.success)
-        assertTrue((stateOrders as State.Success<List<MkpHistoryOrderUIData>>).data.isEmpty())
+        assertTrue(
+            (stateOrders as State.Success<List<MkpHistoryOrderSegmentUIData>>).data.isEmpty()
+        )
     }
 
     @Test
@@ -104,8 +106,8 @@ class MkpHistoryViewModelTest {
 
         // Then
         val stateOrders = viewModel.ordersHistory.value.listOrders
-        (stateOrders as? State.Success<List<MkpHistoryOrderUIData>>)?.data?.let {
-            assertTrue(it.size == 2)
+        (stateOrders as? State.Success<List<MkpHistoryOrderSegmentUIData>>)?.data?.let {
+            assertTrue(it.size == 1)
         } ?: kotlin.run {
             fail()
         }

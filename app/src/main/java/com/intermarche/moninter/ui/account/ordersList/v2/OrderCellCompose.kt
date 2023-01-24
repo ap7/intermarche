@@ -17,7 +17,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
-import com.intermarche.moninter.ui.designsystem.atoms.TagError
+import com.intermarche.moninter.ui.designsystem.atoms.TagAccent
+import com.intermarche.moninter.ui.designsystem.atoms.TagDisabled
 import com.intermarche.moninter.ui.designsystem.atoms.TagPositive
 import com.intermarche.moninter.ui.designsystem.atoms.TagWarrnig
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
@@ -49,30 +50,7 @@ fun CellOrderHistory(cellUi: CellOrderDataUi, listenerClick: () -> Unit) {
 
             // Status
             cellUi.statusInfos?.let {
-                var statusLabel: String
-                it.second.let { labelHolder ->
-                    statusLabel = toString(labelResData = labelHolder)
-                }
-                when (it.first) {
-                    CellOrderStatusType.POSITIVE -> {
-                        TagPositive(
-                            statusLabel,
-                            Modifier
-                        )
-                    }
-                    CellOrderStatusType.WARNING -> {
-                        TagWarrnig(
-                            statusLabel,
-                            Modifier
-                        )
-                    }
-                    CellOrderStatusType.ERROR -> {
-                        TagError(
-                            statusLabel,
-                            Modifier
-                        )
-                    }
-                }
+                OrderCellHistoryStatus(it)
             }
 
             Box(modifier = Modifier.fillMaxWidth()) {
@@ -149,9 +127,32 @@ fun CellOrderHistory(cellUi: CellOrderDataUi, listenerClick: () -> Unit) {
     }
 }
 
+@Composable
+fun OrderCellHistoryStatus(statusInfos: Pair<CellOrderStatusType, LabelHolder>) {
+    var statusLabel: String
+    statusInfos.second.let { labelHolder ->
+        statusLabel = toString(labelResData = labelHolder)
+    }
+    when (statusInfos.first) {
+        CellOrderStatusType.POSITIVE -> {
+            TagPositive(statusLabel, Modifier)
+        }
+        CellOrderStatusType.WARNING -> {
+            TagWarrnig(statusLabel, Modifier)
+        }
+        CellOrderStatusType.ERROR -> {
+            TagAccent(statusLabel, Modifier)
+        }
+        CellOrderStatusType.DISABLED -> {
+            TagDisabled(statusLabel, Modifier)
+        }
+    }
+}
+
 enum class CellOrderStatusType {
     POSITIVE,
     WARNING,
+    DISABLED,
     ERROR
 }
 
@@ -230,7 +231,7 @@ fun CreateCellOrderPreviewMkpCancelled() {
         CellOrderHistory(
             CellOrderDataUi(
                 Pair(
-                    CellOrderStatusType.ERROR,
+                    CellOrderStatusType.DISABLED,
                     LabelHolder.StringData("Annulée")
                 ),
                 null,

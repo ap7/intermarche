@@ -75,13 +75,10 @@ class SmartConsoMilestoneActivity : BaseActivity(R.layout.smartconso_milestone) 
     }
 
     private fun finishScreen() {
-        if (viewModel.isFinished) {
-            val intent = Intent()
-            setResult(
-                SmartConsoPreferencesQuestionnaireActivity.SMART_CONSO_MILESTONE_REQUEST_CODE,
-                intent
-            )
-        }
+        setResult(
+            SmartConsoPreferencesQuestionnaireActivity.SMART_CONSO_MILESTONE_REQUEST_CODE,
+            Intent()
+        )
         finish()
     }
 
@@ -99,11 +96,6 @@ class SmartConsoMilestoneActivity : BaseActivity(R.layout.smartconso_milestone) 
                 finish()
             }
         )
-        viewModel.buttonBackClick.observe(
-            this,
-            Observer {
-                finishScreen()
-            }
-        )
+        viewModel.buttonBackClick.observe(this) { finishScreen() }
     }
 }

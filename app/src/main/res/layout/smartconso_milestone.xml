@@ -227,7 +227,6 @@
                     android:layout_marginRight="@dimen/value_32dp"
                     android:fontFamily="@font/opensans_bold"
                     android:gravity="center"
-                    android:visibility="gone"
                     android:onClick="@{() -> model.backClick()}"
                     android:text="@string/milestone_back"
                     tools:visibility="visible"

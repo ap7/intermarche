@@ -16,22 +16,29 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.LinearProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.account.management.smartconso.form.recap.ConsoMieuxRecapStep
+import com.intermarche.moninter.ui.account.management.smartconso.form.recap.ConsoMieuxRecapUiState
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.atoms.ItmOutlineCard
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.green50
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
+import com.intermarche.moninter.ui.smartconsoDesignSystem.InnitColors
 import com.intermarche.moninter.ui.smartconsoDesignSystem.SmartConsoTheme
 
 @Composable
@@ -39,13 +46,14 @@ fun AccountConsoMieuxComposeActivity(
     viewModel: AccountConsoMieuxViewModel,
     listenerConsoMieux: (ConsoMieuxActions) -> Unit
 ) {
-    val hasCustomScore = viewModel.customScore.collectAsState().value
-    AccountConsoMieuxCompose(hasCustomScore, listenerConsoMieux)
+    val hubUiState = viewModel.hubUiState.collectAsState().value
+    AccountConsoMieuxCompose(hubUiState, listenerConsoMieux)
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun AccountConsoMieuxCompose(
-    hasCustomScore: Boolean,
+    hubUiState: ConsoMieuxRecapUiState,
     listenerConsoMieux: (ConsoMieuxActions) -> Unit
 ) {
     Box(
@@ -57,7 +65,7 @@ fun AccountConsoMieuxCompose(
             verticalArrangement = Arrangement.spacedBy(24.dp),
             modifier = Modifier.verticalScroll(rememberScrollState())
         ) {
-            if (!hasCustomScore) {
+            if (hubUiState.currentStep != ConsoMieuxRecapStep.FINISHED) {
                 ItmOutlineCard(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -75,16 +83,39 @@ fun AccountConsoMieuxCompose(
                                 modifier = Modifier.size(18.dp)
                             )
                             Column(
-                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 TextContentMR(
                                     labelRes = R.string.account_consomieux_incentive_title
                                 )
+                                if (hubUiState.currentStep == ConsoMieuxRecapStep.IN_PROGRESS) {
+                                    TextContentMB(
+                                        labelString = pluralStringResource(
+                                            id = R.plurals.account_consomieux_remaining_steps,
+                                            count = hubUiState.questionsAnswered,
+                                            hubUiState.questionsAnswered
+                                        )
+                                    )
+                                }
                                 TextContentSR(labelRes = R.string.account_consomieux_incentive_desc)
+                                if (hubUiState.currentStep == ConsoMieuxRecapStep.IN_PROGRESS) {
+                                    ItmCard(Modifier.fillMaxWidth(), false) {
+                                        LinearProgressIndicator(
+                                            progress = hubUiState.stepProgression,
+                                            color = InnitColors.extInnit,
+                                            modifier = Modifier
+                                                .height(8.dp)
+                                                .fillMaxWidth()
+                                        )
+                                    }
+                                }
                             }
                         }
+                        val wording = if (hubUiState.currentStep == ConsoMieuxRecapStep.ZERO)
+                            R.string.account_consomieux_incentive_cta else
+                            R.string.smart_conso_continu_questionnaire
                         ItmFilledButton(
-                            labelRes = R.string.account_consomieux_incentive_cta,
+                            labelRes = wording,
                             onClick = {
                                 listenerConsoMieux.invoke(ConsoMieuxActions.PreferencesAction)
                             },
@@ -155,9 +186,28 @@ fun AccountConsoMieuxMenuEntry(
 
 @Preview
 @Composable
-fun AccountConsoMieuxComposeActivityScorePreview() {
+fun AccountConsoMieuxComposeActivityScoreOngoingPreview() {
     SmartConsoTheme {
-        AccountConsoMieuxCompose(false) {
+        AccountConsoMieuxCompose(
+            ConsoMieuxRecapUiState(
+                questionsAnswered = 2,
+                currentStep = ConsoMieuxRecapStep.IN_PROGRESS,
+                stepProgression = 0.5f
+            )
+        ) {
+        }
+    }
+}
+
+@Preview
+@Composable
+fun AccountConsoMieuxComposeActivityScoreFinishedPreview() {
+    SmartConsoTheme {
+        AccountConsoMieuxCompose(
+            ConsoMieuxRecapUiState(
+                currentStep = ConsoMieuxRecapStep.FINISHED
+            )
+        ) {
         }
     }
 }
@@ -166,7 +216,11 @@ fun AccountConsoMieuxComposeActivityScorePreview() {
 @Composable
 fun AccountConsoMieuxComposeActivityNoScorePreview() {
     SmartConsoTheme {
-        AccountConsoMieuxCompose(true) {
+        AccountConsoMieuxCompose(
+            ConsoMieuxRecapUiState(
+                currentStep = ConsoMieuxRecapStep.ZERO
+            )
+        ) {
         }
     }
 }

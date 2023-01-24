@@ -161,9 +161,9 @@ class ConsoMieuxPrefsViewModel(
         }
     }
 
-    fun backReceived() {
+    fun backReceived(forceLeave: Boolean = false) {
         viewModelScope.launch(backgroundDispatcher) {
-            if (_formUiState.value.currentPosition > 0) {
+            if (_formUiState.value.currentPosition > 0 && !forceLeave) {
                 goToPreviousQuestion()
             } else {
                 val mandatoryQuestions = _formUiState.value.questionnaire?.steps?.sumOf {

@@ -77,6 +77,10 @@
     <string name="account_item_score_subtitle">Mes préférences alimentaires</string>
     <string name="account_item_consomieux_subtitle">Suivi personnalisé de ma consommation</string>
     <string name="account_consomieux_incentive_title">Complétez votre profil ConsoMieux.</string>
+    <plurals name="account_consomieux_remaining_steps">
+        <item quantity="one">%d étape à compléter</item>
+        <item quantity="other">%d étapes à compléter</item>
+    </plurals>
     <string name="account_consomieux_incentive_desc">En partageant vos préférences alimentaires, bénéficiez de scores personnalisés et de recommandations sur les produits.</string>
     <string name="account_consomieux_incentive_cta">Renseigner mes préférences.</string>
     <string name="account_item_score_title">ConsoMieux</string>
@@ -2724,7 +2728,7 @@ en cours</string>
     <string name="smart_conso_start_questionnaire">Commencer</string>
 
     <string name="consomieux_recap_title">Faire vos courses n\'a jamais été aussi simple</string>
-    <string name="consomieux_recap_questions_bold">Répondez à ces cinq questions</string>
+    <string name="consomieux_recap_questions_bold">Répondez à ces questions</string>
     <string name="consomieux_recap_questions_regular">\nsur vos habitudes alimentaires</string>
     <string name="consomieux_recap_shelves_bold">Parcourez les rayons</string>
     <string name="consomieux_recap_shelves_regular">\nou scannez directement les produits.</string>

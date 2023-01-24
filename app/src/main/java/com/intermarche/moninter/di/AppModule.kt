@@ -1825,9 +1825,10 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideAccountConsoMieuxViewModelFactory(
-        reportsUseCase: ReportsUseCase
+        reportsUseCase: ReportsUseCase,
+        consoMieuxUseCase: SmartConsoPreferencesUseCase
     ): AccountConsoMieuxViewModelFactory {
-        return AccountConsoMieuxViewModelFactory(reportsUseCase)
+        return AccountConsoMieuxViewModelFactory(reportsUseCase, consoMieuxUseCase)
     }
 
     @Provides

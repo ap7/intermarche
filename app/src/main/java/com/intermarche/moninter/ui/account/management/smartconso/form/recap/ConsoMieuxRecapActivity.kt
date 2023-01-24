@@ -50,7 +50,25 @@ class ConsoMieuxRecapActivity :
                             goTo(AccountFAQActivity.createIntent(this, true, true))
                         }
                         is RecapPrefsActions.ClickedDataProcessing -> {
-                            viewModel.updateOptin(it.newValue)
+                            if (it.newValue) {
+                                viewModel.updateOptin(it.newValue)
+                            } else {
+                                showAlertDialog {
+                                    setIcon(R.drawable.img_warning)
+                                    setTitle(R.string.smart_conso_optin_uncheck_dialog_title)
+                                    setMessage(R.string.smart_conso_optin_uncheck_dialog_message)
+                                    setCancelable(false)
+                                    setPositiveButton(
+                                        R.string.smart_conso_optin_uncheck_dialog_button_text
+                                    ) { dI, _ ->
+                                        dI.dismiss()
+                                        viewModel.updateOptin(false)
+                                    }
+                                    setNegativeButton(R.string.cancel) { dialogInterface, _ ->
+                                        dialogInterface.dismiss()
+                                    }
+                                }
+                            }
                         }
                         RecapPrefsActions.ClickForm -> {
                             goTo(ConsoMieuxPrefsActivity.createIntent(this, viewModel.answers))
@@ -76,11 +94,11 @@ class ConsoMieuxRecapActivity :
         return when (item.itemId) {
             R.id.reset_smart_conso_questionnaire -> {
                 showAlertDialog {
-                    this.setIcon(R.drawable.img_warning)
-                    this.setTitle(R.string.smart_conso_preferences_delet_dialog_title)
-                    this.setMessage(R.string.smart_conso_preferences_delet_dialog_message)
-                    this.setCancelable(false)
-                    this.setPositiveButton(
+                    setIcon(R.drawable.img_warning)
+                    setTitle(R.string.smart_conso_preferences_delet_dialog_title)
+                    setMessage(R.string.smart_conso_preferences_delet_dialog_message)
+                    setCancelable(false)
+                    setPositiveButton(
                         R.string.smart_conso_preferences_delet_dialog_button_text
                     ) { dialogInterface, _ ->
                         tagManager.tagScreenView(
@@ -94,7 +112,7 @@ class ConsoMieuxRecapActivity :
                         tagContext.onQuestionnaireSESUpdated(false, true)
                         viewModel.deleteConsoMieuxPreferences()
                     }
-                    this.setNegativeButton(R.string.cancel) { dialogInterface, _ ->
+                    setNegativeButton(R.string.cancel) { dialogInterface, _ ->
                         tagManager.tagEvent(
                             getString(R.string.interaction_my_score_reset),
                             getString(R.string.cancel)

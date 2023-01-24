@@ -42,7 +42,7 @@ class AccountConsoMieuxActivity :
 
     override fun onResume() {
         super.onResume()
-        viewModel.getCustomScore()
+        viewModel.getPrefsResponse()
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

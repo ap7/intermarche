@@ -6,9 +6,13 @@ import com.intermarche.moninter.domain.account.tickets.TicketsRepository
 
 class TicketsRepositoryImpl(val api: TicketsApi) : TicketsRepository {
 
-    override suspend fun getTickets(userId: String): Result<StoreTicketResponse> {
+    override suspend fun getTickets(
+        userId: String,
+        page: Int,
+        size: Int
+    ): Result<StoreTicketResponse> {
         return executeSafeApiResponse {
-            api.getTickets(userId)
+            api.getTickets(userId, TicketsRequestJson(page, size))
         }.mapCatching {
             it.toDomain().getOrNull()!!
         }

@@ -97,10 +97,7 @@ class OrdersHistoryActivity :
             is OrdersHistoryActions.OrderClicked -> {
                 goTo(
                     OrderDetailActivity
-                        .createIntent(
-                            this@OrdersHistoryActivity,
-                            it.order.orderNumber
-                        )
+                        .createIntent(this@OrdersHistoryActivity, it.order.orderNumber)
                 )
             }
             OrdersHistoryActions.RetryItmOrders -> {
@@ -115,9 +112,7 @@ class OrdersHistoryActivity :
             }
             OrdersHistoryActions.SeePromos -> {
                 goTo(
-                    ShopActivity.createIntent(
-                        this, PROMOTION_SHOP_ID, contextType = Type.ACCOUNT
-                    )
+                    ShopActivity.createIntent(this, PROMOTION_SHOP_ID, contextType = Type.ACCOUNT)
                 )
             }
 
@@ -139,6 +134,9 @@ class OrdersHistoryActivity :
             OrdersHistoryActions.CardLink -> {
                 goTo(LoyaltyLinkingActivity.createIntent(this))
             }
+            OrdersHistoryActions.SeeMoreTicketsOrders -> {
+                viewModelTickets.requestTickets()
+            }
         }
     }
 }
@@ -152,6 +150,7 @@ sealed class OrdersHistoryActions {
     object RetryTicketsOrders : OrdersHistoryActions()
     object SeePromos : OrdersHistoryActions()
     object SeeMoreMkpOrders : OrdersHistoryActions()
+    object SeeMoreTicketsOrders : OrdersHistoryActions()
     class TicketClicked(val id: String) : OrdersHistoryActions()
     object CardCreate : OrdersHistoryActions()
     object CardLink : OrdersHistoryActions()

@@ -14,6 +14,7 @@ data class StoreTicketResponse(
 @Parcelize
 @Keep
 data class StoreTicket(
+    val transactionId: String,
     val pdvName: String,
     val pdvModel: String,
     val endDate: LocalDateTime,

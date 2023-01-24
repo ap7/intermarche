@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.BottomSheetScaffold
 import androidx.compose.material.BottomSheetState
 import androidx.compose.material.BottomSheetValue
@@ -34,6 +35,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
+import com.intermarche.moninter.ui.designsystem.utils.OnBottomReached
 
 @Composable
 fun TicketsHistory(
@@ -149,7 +151,9 @@ fun TicketsHistoryList(
     tickets: Map<String, List<TicketDetailHistoryUIData>>,
     listener: (action: OrdersHistoryActions) -> Unit
 ) {
+    val listState = rememberLazyListState()
     LazyColumn(
+        state = listState,
         verticalArrangement = spacedBy(1.dp),
         modifier = Modifier
             .fillMaxSize()
@@ -175,5 +179,8 @@ fun TicketsHistoryList(
                 }
             }
         }
+    }
+    listState.OnBottomReached {
+        listener.invoke(OrdersHistoryActions.SeeMoreTicketsOrders)
     }
 }

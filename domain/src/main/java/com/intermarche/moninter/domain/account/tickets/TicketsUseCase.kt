@@ -1,18 +1,20 @@
 package com.intermarche.moninter.domain.account.tickets
 
-import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.checkout.UserNotConnectedException
 
-class TicketsUseCase(
+class
+TicketsUseCase(
     private val repo: TicketsRepository,
-    private val onlinePreferences: OnlinePreferences
+    private val userProfile: UserProfile,
 ) {
 
-    suspend fun getTicketsOrdered(): Result<List<StoreTicket>> {
-        val cardId = onlinePreferences.getAccount()?.loyaltyCard?.cardNumber
-        return if (cardId == null) {
-            Result.failure(Throwable("No loyalty card found"))
+    suspend fun getTicketsOrdered(page: Int, size: Int): Result<List<StoreTicket>> {
+        val accountId = userProfile.getAuthProfile()?.accountId
+        return if (accountId?.isEmpty() != false) {
+            Result.failure(UserNotConnectedException())
         } else {
-            repo.getTickets(cardId).map {
+            repo.getTickets(accountId, page, size).map {
                 it.tickets.sortedByDescending { ticket ->
                     ticket.endDate
                 }

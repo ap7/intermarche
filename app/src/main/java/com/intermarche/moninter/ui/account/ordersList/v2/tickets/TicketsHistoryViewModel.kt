@@ -27,6 +27,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
 
+const val TICKETS_SIZE_REQUEST = 10
+
 class TicketsHistoryViewModelFactory(
     val useCase: TicketsUseCase,
     val advantagesUseCase: AccountAdvantagesUseCase,
@@ -51,33 +53,15 @@ class TicketsHistoryViewModel(
 
     val trackingScreen = MutableLiveData(-1)
 
+    private var currentPage = -1
+
     fun getTickets() {
         viewModelScope.launch(backgroundDispatcher) {
             runSuspendCatching {
                 val loyaltyStatus = advantagesUseCase.getLoyaltyStatus().await()
                 if (loyaltyStatus is LoyaltyStatus.Card) {
-                    val request = useCase.getTicketsOrdered()
-                    if (request.isSuccess) {
-                        request.getOrNull()?.let { listTickets ->
-                            trackingScreen.postValue(if (listTickets.isEmpty()) 0 else 1)
-                            _ticketsHistory.update {
-                                it.copy(
-                                    listTickets = State.Success(
-                                        listTickets.map { ticket ->
-                                            convertTicketToUiState(ticket)
-                                        }.groupBy {
-                                            it.monthSegment
-                                        }
-                                    ),
-                                    cardStatus = loyaltyStatus
-                                )
-                            }
-                        }
-                    } else {
-                        request.exceptionOrNull()?.let { error ->
-                            _ticketsHistory.update { it.copy(listTickets = State.Error(error)) }
-                        }
-                    }
+                    _ticketsHistory.update { it.copy(cardStatus = loyaltyStatus) }
+                    requestTickets()
                 } else {
                     _ticketsHistory.update {
                         it.copy(listTickets = State.Success(emptyMap()), cardStatus = loyaltyStatus)
@@ -89,21 +73,51 @@ class TicketsHistoryViewModel(
         }
     }
 
-    private fun convertTicketToUiState(ticket: StoreTicket): TicketDetailHistoryUIData {
-        return TicketDetailHistoryUIData(
-            CellOrderDataUi(
-                null,
-                ticket.pdvName,
-                ticket.endDate.format(ticketsDateFormatter.withLocale(locale)).capitalize(),
-                ticket.endDate.format(ticketsTimeFormatter.withLocale(locale)),
-                null,
-                0,
-                PriceFormatter.format(price = ticket.priceTicket),
-                false,
-                ticket.pdvModel
-            ),
-            ticket.endDate.format(ticketsMonthFormatter.withLocale(locale)).capitalize(),
-        )
+    fun requestTickets() {
+        viewModelScope.launch(backgroundDispatcher) {
+            val request = useCase.getTicketsOrdered(currentPage + 1, TICKETS_SIZE_REQUEST)
+            if (request.isSuccess) {
+                currentPage++
+                request.getOrNull()?.let { listTickets ->
+                    trackingScreen.postValue(if (listTickets.isEmpty()) 0 else 1)
+                    val newList = getCurrentListTickets() + convertsTickets(listTickets)
+                    _ticketsHistory.update {
+                        it.copy(listTickets = State.Success(newList.groupBy { it.monthSegment }))
+                    }
+                }
+            } else {
+                request.exceptionOrNull()?.let { error ->
+                    _ticketsHistory.update { it.copy(listTickets = State.Error(error)) }
+                }
+            }
+        }
+    }
+
+    private fun getCurrentListTickets(): List<TicketDetailHistoryUIData> {
+        return (_ticketsHistory.value.listTickets as? State.Success)?.let {
+            it.data.map {
+                it.value
+            }.flatten()
+        } ?: emptyList()
+    }
+
+    private fun convertsTickets(tickets: List<StoreTicket>): List<TicketDetailHistoryUIData> {
+        return tickets.map { ticket ->
+            TicketDetailHistoryUIData(
+                CellOrderDataUi(
+                    null,
+                    ticket.pdvName,
+                    ticket.endDate.format(ticketsDateFormatter.withLocale(locale)).capitalize(),
+                    ticket.endDate.format(ticketsTimeFormatter.withLocale(locale)),
+                    null,
+                    0,
+                    PriceFormatter.format(price = ticket.priceTicket),
+                    false,
+                    ticket.pdvModel
+                ),
+                ticket.endDate.format(ticketsMonthFormatter.withLocale(locale)).capitalize(),
+            )
+        }
     }
 }
 

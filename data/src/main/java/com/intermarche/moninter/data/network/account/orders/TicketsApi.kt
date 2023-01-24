@@ -1,13 +1,15 @@
 package com.intermarche.moninter.data.network.account.orders
 
 import retrofit2.Response
-import retrofit2.http.GET
+import retrofit2.http.Body
+import retrofit2.http.POST
 import retrofit2.http.Path
 
 interface TicketsApi {
 
-    @GET("/tickets/v1/{userId}/listTickets")
+    @POST("commandes/v1/customers/{customerId}/transactions")
     suspend fun getTickets(
-        @Path("userId") userId: String
+        @Path("customerId") userId: String,
+        @Body requestJson: TicketsRequestJson
     ): Response<TicketsResponseJson>
 }

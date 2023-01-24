@@ -931,10 +931,10 @@ class DomainModule {
     @Provides
     fun provideTicketsUseCase(
         repository: TicketsRepository,
-        onlinePreferences: OnlinePreferences,
+        userProfile: UserProfile,
     ) = TicketsUseCase(
         repository,
-        onlinePreferences
+        userProfile
     )
 
     @Provides

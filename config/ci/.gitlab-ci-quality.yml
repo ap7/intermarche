@@ -34,18 +34,3 @@ code_analysis:
     - .rules_tags_small
   script:
     - ./gradlew detekt ktlinCheck --continue
-
-sonar:
-  stage: quality
-  extends:
-    - .rules_quality
-    - .rules_tags_large
-    - .build_cache_pull
-  script:
-    - |
-      version=$(./gradlew -q getAppVersionName)
-      ./gradlew sonarqube \
-      -Dsonar.projectKey=app-mobile-android \
-      -Dsonar.host.url=https://sonar.infra.dcl.mousquetaires.com \
-      -Dsonar.login=ba03d9375fa091be27fc6ef264d4c27401cfec0e \
-      -Dsonar.projectVersion=${version}#$CI_PIPELINE_ID

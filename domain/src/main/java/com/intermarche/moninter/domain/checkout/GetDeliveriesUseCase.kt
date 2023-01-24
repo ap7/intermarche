@@ -1,6 +1,5 @@
 package com.intermarche.moninter.domain.checkout
 
-import android.os.Parcelable
 import com.intermarche.moninter.domain.BusinessException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ShoppingCartNotSynced
@@ -10,16 +9,10 @@ import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
-import com.intermarche.moninter.domain.cart.SynchronizedItems
-import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
-import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
-import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.utils.runSuspendCatching
 import kotlinx.coroutines.rx2.await
-import kotlinx.parcelize.Parcelize
 
 class GetDeliveriesUseCase(
     private val deliveriesRepository: DeliveriesRepository,
@@ -76,17 +69,6 @@ class GetDeliveriesUseCase(
         }
         return deliveries
     }
-
-    @Parcelize
-    data class Deliveries(
-        val amount: Double,
-        val itemsCount: Int,
-        val valuations: SynchronizedItems.Valorization?,
-        val itmDeliveryMethods: DeliveryMethods? = null,
-        val mkpDeliveryMethods: Map<CartSeller, List<Package>>? = null,
-        val defaultPaymentTypes: List<Type>? = null,
-        val conflict: CheckoutConflicts?
-    ) : Parcelable
 
     class MinimumOrderAmountNotReachedException(val minDeliveryAmount: Double) : BusinessException()
     class NoDeliveryOptionsException : BusinessException()

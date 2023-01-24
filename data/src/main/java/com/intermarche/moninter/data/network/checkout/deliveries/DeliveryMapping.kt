@@ -13,7 +13,8 @@ fun CartDeliveryResponseJson.toDomain(): Deliveries {
         amount = amount,
         itemsCount = numberItems,
         valuations = valuations?.toDomain(),
-        itmDelivery = carts?.firstOrNull { it.catalog == CatalogType.PDV }?.toItmDelivery(metaData),
+        itmDeliveryMethods = carts?.firstOrNull { it.catalog == CatalogType.PDV }?.toItmDelivery(metaData),
+        mkpDeliveryMethods = null, //
         mkpDeliveries = carts?.filter { it.catalog == CatalogType.MKP }?.map { it.toMkpDelivery() },
         defaultPaymentTypes = defaultPayments?.map { it.paymentType.toPaymentType() } ?: emptyList(),
         conflict = metaData?.toCheckoutConflicts()

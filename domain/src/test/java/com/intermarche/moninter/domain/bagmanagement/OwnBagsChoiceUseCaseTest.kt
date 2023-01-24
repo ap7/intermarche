@@ -4,7 +4,7 @@ import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.checkout.CheckoutData
 import com.intermarche.moninter.domain.checkout.CheckoutInfosRepository
 import com.intermarche.moninter.domain.checkout.Data
-import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
+import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import org.junit.Assert.assertEquals
@@ -185,7 +185,7 @@ class OwnBagsChoiceUseCaseTest {
 
     private fun getCheckoutDataWithBagManagement(): CheckoutData {
         val checkoutData = Data.checkoutData.copy(
-            deliveries = GetDeliveriesUseCase.Deliveries(
+            deliveries = Deliveries(
                 amount = 0.0,
                 itemsCount = 0,
                 valuations = null,
@@ -197,6 +197,7 @@ class OwnBagsChoiceUseCaseTest {
                         )
                     )
                 ),
+                mkpDeliveries = null,
                 conflict = null
             )
         )

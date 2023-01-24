@@ -7,7 +7,7 @@ import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
-import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
+import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.mock
@@ -43,6 +43,7 @@ class CheckoutConflictViewModelTest {
             ),
             itmDeliveryMethods = DeliveryMethods(conflict = checkoutConflicts),
             conflict = checkoutConflicts,
+            mkpDeliveries = null
         )
         return CheckoutConflictViewModel(
             shoppingCart, resources, locale, deliveries,

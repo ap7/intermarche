@@ -25,7 +25,6 @@ import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.ErrorMapper
 import com.intermarche.moninter.domain.checkout.GetCheckoutStockChangedUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
-import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.checkout.InvalidateCacheAfterOrderUseCase
 import com.intermarche.moninter.domain.checkout.OrderRecapUseCase
 import com.intermarche.moninter.domain.checkout.OrderRepository
@@ -35,6 +34,7 @@ import com.intermarche.moninter.domain.checkout.RecapUseCase
 import com.intermarche.moninter.domain.checkout.RemoveItemsForDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
+import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.incidents.IncidentsUseCase

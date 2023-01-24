@@ -12,7 +12,7 @@ import com.intermarche.moninter.domain.cart.CartSnapshot
 import com.intermarche.moninter.domain.cart.getMkpPackages
 import com.intermarche.moninter.domain.cart.getTimeSlots
 import com.intermarche.moninter.domain.checkout.DeliveriesRepository
-import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
+import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 import com.intermarche.moninter.domain.checkout.deliveries.DeliveriesConflictFoundException
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import kotlinx.coroutines.Dispatchers
@@ -27,7 +27,7 @@ class DeliveriesRepositoryImpl(
         customerId: String,
         storeId: String,
         cartSnapshot: CartSnapshot
-    ): Result<GetDeliveriesUseCase.Deliveries> = withContext(Dispatchers.IO) {
+    ): Result<Deliveries> = withContext(Dispatchers.IO) {
         if (FeatureFlippingConfig.isNewTimeslotsEnabled()) {
             newGetDeliveries(customerId, storeId, cartSnapshot)
         } else {
@@ -39,19 +39,19 @@ class DeliveriesRepositoryImpl(
         customerId: String,
         storeId: String,
         cartSnapshot: CartSnapshot
-    ): Result<GetDeliveriesUseCase.Deliveries> {
+    ): Result<Deliveries> {
         return executeSafeApiCall {
             checkoutTunnelApi.getDeliveries(
                 customerId = customerId,
                 request = cartSnapshot.toJson(storeId, gson)
             )
-        }.mapCatching { it.toDeliveries() }
+        }.mapCatching { it.toDomain() }
             .recoverCatching { throwable ->
                 throw if (throwable is CommonConflictFoundException) {
                     DeliveriesConflictFoundException(
                         deliveries = gson.fromJson(
                             throwable.errorBody, CartDeliveryResponseJson::class.java
-                        ).toDeliveries(),
+                        ).toDomain(),
                         errorBody = throwable.errorBody,
                         throwable = throwable.cause ?: throwable,
                         message = throwable.message ?: ""
@@ -60,25 +60,11 @@ class DeliveriesRepositoryImpl(
             }
     }
 
-    private fun CartDeliveryResponseJson.toDeliveries(): GetDeliveriesUseCase.Deliveries {
-        return with(toDomain()) {
-            GetDeliveriesUseCase.Deliveries(
-                amount = amount,
-                itemsCount = itemsCount,
-                valuations = valuations,
-                itmDeliveryMethods = itmDelivery,
-                mkpDeliveryMethods = null, //
-                defaultPaymentTypes = defaultPaymentTypes,
-                conflict = conflict
-            )
-        }
-    }
-
     private suspend fun oldGetDeliveries(
         customerId: String,
         storeId: String,
         cartSnapshot: CartSnapshot
-    ): Result<GetDeliveriesUseCase.Deliveries> {
+    ): Result<Deliveries> {
         return executeSafeApiCall {
             checkoutTunnelApi.getDeliveriesLegacy(
                 customerId = customerId,
@@ -99,14 +85,15 @@ class DeliveriesRepositoryImpl(
             }
     }
 
-    private fun ShoppingCartJson.toDeliveries(): GetDeliveriesUseCase.Deliveries {
+    private fun ShoppingCartJson.toDeliveries(): Deliveries {
         return with(toSynchronizedItems()) {
-            GetDeliveriesUseCase.Deliveries(
+            Deliveries(
                 amount = amount,
                 itemsCount = carts?.sumOf { it.numberItems } ?: 0,
                 valuations = valorization?.toDomain(),
                 itmDeliveryMethods = getTimeSlots(),
                 mkpDeliveryMethods = getMkpPackages(),
+                mkpDeliveries = null,
                 defaultPaymentTypes = defaultPayments,
                 conflict = conflict,
             )

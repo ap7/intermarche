@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.checkout
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems
+import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.toSortedList
@@ -135,7 +136,7 @@ class ChooseDeliveryUseCase(
         get() = !data.deliveries.mkpDeliveryMethods.isNullOrEmpty() &&
             shoppingCart.countUniqueMkp > 0
 
-    fun refreshDeliveries(newDeliveries: GetDeliveriesUseCase.Deliveries) {
+    fun refreshDeliveries(newDeliveries: Deliveries) {
         data.deliveries = newDeliveries
         checkoutInfosRepository.updateData(data)
     }

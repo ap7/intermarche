@@ -1,6 +1,6 @@
 package com.intermarche.moninter.di
 
-import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
+import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 import com.intermarche.moninter.ui.checkout.alcoholwarning.CheckoutAlcoholWarningActivity
 import com.intermarche.moninter.ui.checkout.delivery.ClosedRayonDialogAlert
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity

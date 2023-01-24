@@ -20,6 +20,7 @@ import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.RemoveItemsForDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
+import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 import com.intermarche.moninter.domain.checkout.deliveries.DeliveriesConflictFoundException
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
@@ -133,7 +134,7 @@ class DeliveryMethodsMainViewModel(
         }
     }
 
-    val finishWithResult = MutableLiveData<Pair<Int, GetDeliveriesUseCase.Deliveries?>>()
+    val finishWithResult = MutableLiveData<Pair<Int, Deliveries?>>()
 
     fun resetAccessMode(accessMode: Store.AccessMode) {
         this.accessMode = accessMode

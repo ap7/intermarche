@@ -5,7 +5,6 @@ import androidx.annotation.Keep
 import com.intermarche.moninter.domain.CommonConflictFoundException
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
-import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import kotlinx.parcelize.Parcelize
@@ -16,7 +15,8 @@ data class Deliveries(
     val amount: Double,
     val itemsCount: Int,
     val valuations: SynchronizedItems.Valorization?,
-    val itmDelivery: DeliveryMethods?,
+    val itmDeliveryMethods: DeliveryMethods? = null,
+    val mkpDeliveryMethods: Map<SynchronizedItems.CartSeller, List<SynchronizedItems.Delivery.Package>>? = null,
     val mkpDeliveries: List<MkpDelivery>?,
     val defaultPaymentTypes: List<DeliveryMethod.PaymentOption.Type>? = null,
     val conflict: CheckoutConflicts?
@@ -30,7 +30,7 @@ data class Deliveries(
 }
 
 class DeliveriesConflictFoundException(
-    val deliveries: GetDeliveriesUseCase.Deliveries,
+    val deliveries: Deliveries,
     errorBody: String?,
     throwable: Throwable,
     message: String = ""

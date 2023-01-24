@@ -13,7 +13,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
+import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -317,7 +317,7 @@ class ShoppingCartActivity :
                 recommendationContainer?.go()
                 viewModel.onCheckoutResult(
                     resultCode = resultCode,
-                    deliveries = data?.getParcelableExtra<GetDeliveriesUseCase.Deliveries>(
+                    deliveries = data?.getParcelableExtra<Deliveries>(
                         DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_PARAM
                     )
                 )
@@ -480,7 +480,7 @@ class ShoppingCartActivity :
     }
 
     private fun goToCheckout(
-        deliveries: GetDeliveriesUseCase.Deliveries,
+        deliveries: Deliveries,
         commercialGameIds: List<Int>,
         noItm: Boolean,
         showAlcoholWarning: Boolean

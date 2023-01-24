@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
 import com.intermarche.moninter.domain.cart.SynchronizedItems
+import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 import com.intermarche.moninter.domain.coupon.Coupon
 import com.intermarche.moninter.domain.coupon.CouponStatus
 import com.intermarche.moninter.domain.coupon.CouponType
@@ -108,7 +109,7 @@ object Data {
         items = listOf(packageItem)
     )
 
-    val deliveries = GetDeliveriesUseCase.Deliveries(
+    val deliveries = Deliveries(
         amount = 10.0,
         itemsCount = 2,
         valuations = SynchronizedItems.Valorization(
@@ -118,6 +119,7 @@ object Data {
         ),
         itmDeliveryMethods = deliveryMethods,
         mkpDeliveryMethods = mapOf(seller to listOf(pkg)),
+        mkpDeliveries = null,
         conflict = null
     )
 

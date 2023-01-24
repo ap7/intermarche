@@ -2,13 +2,13 @@ package com.intermarche.moninter.data.checkout
 
 import com.intermarche.moninter.domain.checkout.CheckoutData
 import com.intermarche.moninter.domain.checkout.CheckoutInfosRepository
-import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.OrderData
+import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
 
 class CheckoutInfosLocalRepository(
-    deliveries: GetDeliveriesUseCase.Deliveries,
+    deliveries: Deliveries,
     commercialGameIds: List<Int>
 ) : CheckoutInfosRepository {
     private val data: BehaviorSubject<CheckoutData> =

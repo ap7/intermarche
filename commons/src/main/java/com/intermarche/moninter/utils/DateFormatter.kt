@@ -3,6 +3,7 @@ package com.intermarche.moninter.utils
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import org.threeten.bp.LocalDate
+import org.threeten.bp.LocalDateTime
 import org.threeten.bp.Month
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
@@ -15,20 +16,21 @@ object DateFormatter {
     private const val DATE_SLOT_TAG_PATTERN = "yyyyMMdd_HH:mm:ss"
     private const val YEAR_MONTH_DAY_PATTERN = "yyyyMMdd"
     private const val DATE_PARCEL_PATTERN = "dd LLL yy"
-    private const val DATE_ITEM_PATTERN_FR = "dd/MM 'à' HH:mm"
     private const val DATE_MKP_SELLER_PATTERN = "yyyy-MM-dd'T'HH:mm:ss.SSS"
     private const val DATE_HELENA_PATTERN = "yyyy-MM-dd'T'HH:mm:ss"
     private const val DATE_COMMUNITY_PATTERN = "yyyy-MM-dd"
     private const val DATE_TICKETS_DAY_PATTERN = "EEEE dd/MM/YYYY"
     private const val DATE_TICKETS_TIME_PATTERN = "HH:mm"
     private const val DATE_TICKETS_MONTH_PATTERN = "MMMM yyyy"
+    private const val DATE_MIN_DELIVERY_PATTERN = "EEEE d MMMM"
 
     val formatter: DateTimeFormatter = DateTimeFormatter.ofPattern(DATE_PATTERN)
     private val formatterDayName = DateTimeFormatter.ofPattern(DATE_DAY_PATTERN)
     private val slotTagFormatter = DateTimeFormatter.ofPattern(DATE_SLOT_TAG_PATTERN)
     private val dateParcel = DateTimeFormatter.ofPattern(DATE_PARCEL_PATTERN)
-    private val dateItemPatternFr = DateTimeFormatter.ofPattern(DATE_ITEM_PATTERN_FR)
     private val formatStingToDate = DateTimeFormatter.ofPattern(YEAR_MONTH_DAY_PATTERN)
+    private val standardDeliveryDate: DateTimeFormatter =
+        DateTimeFormatter.ofPattern(DATE_MIN_DELIVERY_PATTERN, countryLocale)
     val mkpSellerDateFomatter: DateTimeFormatter =
         DateTimeFormatter.ofPattern(DATE_MKP_SELLER_PATTERN)
     val helenaDateFormatter: DateTimeFormatter = DateTimeFormatter.ofPattern(DATE_HELENA_PATTERN)
@@ -66,10 +68,6 @@ object DateFormatter {
         return dateTime.withZoneSameInstant(ZoneId.systemDefault()).format(dateParcel)
     }
 
-    fun formatItemPatternFrTag(dateTime: ZonedDateTime): String {
-        return dateTime.withZoneSameInstant(ZoneId.systemDefault()).format(dateItemPatternFr)
-    }
-
     fun parse(date: String, dateTimeFormatter: DateTimeFormatter = formatter): LocalDate {
         return LocalDate.parse(date, dateTimeFormatter)
     }
@@ -77,4 +75,13 @@ object DateFormatter {
     fun formatStringToDateOrNull(date: String): LocalDate? {
         return kotlin.runCatching { date.toLocalDate(formatStingToDate) }.getOrNull()
     }
+
+    /**
+     * Format standard delivery date
+     *
+     * @param date
+     * @return farmatted date as "mercredi 1 février"
+     */
+    fun formatStandardDeliveryDate(date: LocalDateTime): String =
+        date.format(standardDeliveryDate)
 }

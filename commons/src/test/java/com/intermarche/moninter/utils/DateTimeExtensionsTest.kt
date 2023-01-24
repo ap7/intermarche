@@ -1,9 +1,12 @@
 package com.intermarche.moninter.utils
 
 import com.google.common.truth.Truth
+import com.intermarche.moninter.utils.DateFormatter.formatStandardDeliveryDate
 import com.intermarche.moninter.utils.DateFormatter.formatStringToDateOrNull
 import org.junit.Test
+import org.threeten.bp.DateTimeException
 import org.threeten.bp.LocalDate
+import org.threeten.bp.LocalDateTime
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
@@ -68,5 +71,18 @@ class DateTimeExtensionsTest {
         Truth.assertThat(
             formatStringToDateOrNull("20171225")
         ).isEqualTo(LocalDate.of(2017, 12, 25))
+    }
+
+    @Test
+    fun testShouldFormatStandardDeliveryDateAsExpected() {
+        val date = LocalDateTime.of(2077, 5, 13, 0, 0)
+        val result = formatStandardDeliveryDate(date)
+        Truth.assertThat(result).isEqualTo("jeudi 13 mai")
+    }
+
+    @Test(expected = DateTimeException::class)
+    fun testShouldThrowExceptionWhenDateIsNotValid() {
+        val date = LocalDateTime.of(2022, 2, 31, 0, 0)
+        formatStandardDeliveryDate(date)
     }
 }

@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.shared.views.product
 
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
+import com.intermarche.moninter.app.MonInterApplication.Companion.resources
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.decorateLabel
 import com.intermarche.moninter.core.decoratePrice
@@ -34,6 +35,7 @@ import com.intermarche.moninter.ui.shared.viewmodel.FiftyYearsViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.utils.DateFormatter
+import com.intermarche.moninter.utils.DateFormatter.formatStandardDeliveryDate
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.now
@@ -41,6 +43,7 @@ import io.reactivex.Observable
 import io.reactivex.rxkotlin.Observables
 import java.util.Locale
 import org.threeten.bp.Duration
+import org.threeten.bp.LocalDateTime
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
@@ -89,7 +92,8 @@ fun Benefit.toDescription(locale: Locale): String = when (this) {
         )
         BenefitType.AMOUNT -> expirationDate?.let {
             getStringI18N(
-                R.string.benefit_immediate_reduction_amount_description, DateFormatter.format(it)
+                R.string.benefit_immediate_reduction_amount_description,
+                DateFormatter.format(it)
             )
         } ?: ""
     }
@@ -152,7 +156,9 @@ fun Product.toCellModel(
         description = label,
         price = decoratePrice(resources, locale),
         priceOrigin = if (hasUnitDiscount) decoratePriceBeforeDiscount(
-            locale, currency, 1
+            locale,
+            currency,
+            1
         ) else null,
         pricePerUnit = toPricePerUnitLabel(locale),
         benefit = benefit?.toUiBenefit(resources, locale, currency),
@@ -179,7 +185,9 @@ fun Product.toHistoryCellModel(
         description = decorateLabel,
         price = decoratePrice(resources, locale),
         priceOrigin = if (hasUnitDiscount) decoratePriceBeforeDiscount(
-            locale, currency, 1
+            locale,
+            currency,
+            1
         ) else null,
         pricePerUnit = toPricePerUnitLabel(locale),
         benefit = benefit?.toUiBenefit(resources, locale, currency),
@@ -212,11 +220,15 @@ fun lotProductToCellModel(
         product,
         quantity = product.lotItemQuantity ?: 1,
         quantityLabel = quantityLabel(
-            product, locale = locale, quantityIncrementCount = product.lotItemQuantity ?: 1
+            product,
+            locale = locale,
+            quantityIncrementCount = product.lotItemQuantity ?: 1
         ),
         price = product.decoratePrice(resources, locale),
         priceOrigin = if (product.hasUnitDiscount) product.decoratePriceBeforeDiscount(
-            locale, currency, 1
+            locale,
+            currency,
+            1
         ) else null,
         pricePerUnit = product.toPricePerUnitLabel(locale),
         benefit = product.benefit?.toUiBenefit(resources, locale, currency),
@@ -238,10 +250,33 @@ fun Delivery.getLabel(): String? {
             else R.string.market_place_free_delivery_house
         )
         else getStringI18N(
-            R.string.market_place_delivery, PriceFormatter.format(countryLocale, currency, it)
+            R.string.market_place_delivery,
+            PriceFormatter.format(countryLocale, currency, it)
         )
     }
 }
+
+/**
+ * Get delivery min days
+ * @return the delivery min days according the CODE_STANDARD_DELIVERY_MODE which is 5
+ */
+fun Product.getDeliveryMinDays(): Int? = marketPlace?.delivery?.modes?.find {
+    it.isStandard
+}?.totalDeliveryMinDays
+
+/**
+ * Formatted standard delivery date
+ * @return the delivery date as "A partir du lundi 7 juillet"
+ */
+fun Product.formattedStandardDeliveryDate(): String? =
+    runCatching {
+        getDeliveryMinDays()?.let { standardDeliveryMinDays ->
+            LocalDateTime.now().plusDays(standardDeliveryMinDays.toLong())
+        }?.let { standardDeliveryDate ->
+            val date = formatStandardDeliveryDate(standardDeliveryDate)
+            resources.getString(R.string.standard_delivery_date, date)
+        }
+    }.getOrNull()
 
 fun Product.getDeliveryLabel(
     offerId: String? = marketPlace?.offerId

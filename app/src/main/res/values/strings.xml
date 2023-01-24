@@ -3272,5 +3272,7 @@ en cours</string>
     <!--MKP Seller Offer-->
     <string name="mkp_seller_offer_know_more">En savoir plus</string>
     <string name="mkp_seller_offer_see_all_review">(%2$s/5) %1$s avis</string>
+
+    <string name="standard_delivery_date">A partir du %1s</string>
 </resources>
 

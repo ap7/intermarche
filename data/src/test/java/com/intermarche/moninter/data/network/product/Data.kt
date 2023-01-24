@@ -208,6 +208,7 @@ class Data {
                             label = "Standard",
                             code = "5",
                             freeDeliveryThresholdAmount = null,
+                            totalDeliveryMinDays = 4,
                             price = null
                         ),
                         Mode(

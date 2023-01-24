@@ -31,6 +31,7 @@ import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering.
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.formatOrigin
+import com.intermarche.moninter.ui.shared.views.product.formattedStandardDeliveryDate
 import com.intermarche.moninter.ui.shared.views.product.getDeliveryLabel
 import com.intermarche.moninter.utils.ComposePackagePrivate
 import com.intermarche.moninter.utils.PriceFormatter
@@ -192,6 +193,7 @@ fun Product.toCellProductUiState(
         customOffer = customOffer,
         marketPlaceSeller = marketPlace?.seller?.name,
         marketPlaceDelivery = getDeliveryLabel(),
+        marketPlaceDeliveryMinDays = formattedStandardDeliveryDate(),
         collector = collector,
         unitsPerWeight = getUnitsPerWeight(getQuantity(quantity)),
         hasComment = hasComment,

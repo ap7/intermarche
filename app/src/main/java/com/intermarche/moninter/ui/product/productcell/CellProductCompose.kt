@@ -235,6 +235,10 @@ internal fun CellProduct(
                             marketPlaceDelivery?.let {
                                 MarketPlaceDelivery(text = it)
                             }
+
+                            marketPlaceDeliveryMinDays?.let {
+                                MarketPlaceDelivery(text = it)
+                            }
                         }
                     }
                 }

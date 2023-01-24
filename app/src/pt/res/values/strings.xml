@@ -3118,5 +3118,7 @@
   <string name="mkp_seller_date_posted">T_posté le %s</string>
   <string name="mkp_seller_infos_offer_count">T_%s produits vendus</string>
   <string name="mkp_seller_infos_see_all_products">T_Voir la boutique</string>
+
+  <string name="standard_delivery_date">T_A partir du %1s</string>
 </resources>
 

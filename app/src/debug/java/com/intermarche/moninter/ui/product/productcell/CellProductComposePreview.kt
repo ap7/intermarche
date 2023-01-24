@@ -44,6 +44,7 @@ val cellProductFixtureEmpty = CellProductUiState(
     customOffer = false,
     marketPlaceDelivery = null,
     marketPlaceSeller = null,
+    marketPlaceDeliveryMinDays = "4",
     collector = null,
     unitsPerWeight = null
 )

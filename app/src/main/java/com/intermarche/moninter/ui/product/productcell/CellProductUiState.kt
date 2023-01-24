@@ -35,6 +35,7 @@ data class CellProductUiState(
     val customOffer: Boolean,
     val marketPlaceSeller: String?,
     val marketPlaceDelivery: String?,
+    val marketPlaceDeliveryMinDays: String?,
     val collector: Product.Collector?,
     val unitsPerWeight: String?,
     val hasComment: Boolean = false,

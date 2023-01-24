@@ -136,6 +136,7 @@ data class Mode(
     val label: String?,
     val code: String?,
     val freeDeliveryThresholdAmount: Double? = null,
+    val totalDeliveryMinDays: Int? = null,
     val price: Double?
 ) : Parcelable {
     companion object {

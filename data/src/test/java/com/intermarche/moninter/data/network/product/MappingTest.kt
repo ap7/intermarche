@@ -3,14 +3,17 @@ package com.intermarche.moninter.data.network.product
 import android.content.SharedPreferences
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Discount
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.Collector
+import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.utils.buildGson
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.mock
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
 
@@ -498,5 +501,67 @@ class MappingTest {
         )
         val product = productJson.toProduct()
         Truth.assertThat(product.strikethroughPrice).isNull()
+    }
+
+    @Test
+    fun testDeliveryMinDaysShouldEquals4AccordingStandardCode() {
+        val mkpProductTotalDeliveryMinDays = data.domain.mkpProduct.marketPlace?.delivery?.modes?.find {
+            it.isStandard
+        }?.totalDeliveryMinDays
+
+        val expectedOutput = 4
+        assertEquals(expectedOutput, mkpProductTotalDeliveryMinDays)
+    }
+
+    @Test
+    fun testShouldReturnNullWhenMarketPlaceIsNull() {
+        val mkpProduct = data.domain.mkpProduct.copy(marketPlace = null)
+        val mkpProductTotalDeliveryMinDays = mkpProduct.marketPlace?.delivery?.modes?.find {
+            it.isStandard
+        }?.totalDeliveryMinDays
+        assertNull(mkpProductTotalDeliveryMinDays)
+    }
+
+    @Test
+    fun testShouldReturnNullWhenDeliveryIsNull() {
+        val mkpProduct = data.domain.mkpProduct.copy(
+            marketPlace = ProductMarketPlace(
+                delivery = null,
+                offerId = "",
+                offers = emptyList(),
+                state = "",
+                benefits = emptyList(),
+                seller = null
+            )
+        )
+        val mkpProductTotalDeliveryMinDays = mkpProduct.marketPlace?.delivery?.modes?.find {
+            it.isStandard
+        }?.totalDeliveryMinDays
+        assertNull(mkpProductTotalDeliveryMinDays)
+    }
+
+    @Test
+    fun testShouldReturnNullWhenDeliveryModeIsNull() {
+        val mkpProduct = data.domain.mkpProduct.copy(
+            marketPlace =
+            ProductMarketPlace(
+                delivery = Delivery(
+                    label = "MKP",
+                    shippingPrice = 20.2,
+                    shippingMode = "Livraison en magasin",
+                    modes = null,
+                    type = null
+                ),
+                offerId = "",
+                offers = emptyList(),
+                state = "",
+                benefits = emptyList(),
+                seller = null
+            )
+        )
+        val mkpProductTotalDeliveryMinDays = mkpProduct.marketPlace?.delivery?.modes?.find {
+            it.isStandard
+        }?.totalDeliveryMinDays
+        assertNull(mkpProductTotalDeliveryMinDays)
     }
 }

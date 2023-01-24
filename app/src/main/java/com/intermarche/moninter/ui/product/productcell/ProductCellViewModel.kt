@@ -9,6 +9,8 @@ import com.intermarche.moninter.core.pictosToQuickView
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.BundleDiscount
+import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.getQuantity
@@ -81,7 +83,10 @@ class ProductCellViewModel(
                     hasBenefit = hasBenefit,
                     price = buildPrice(),
                     strikeThroughPrice = buildStrikethroughPrice(),
-                    pricePerUnit = toPricePerUnitLabel(countryLocale)
+                    pricePerUnit = toPricePerUnitLabel(countryLocale),
+                    isPriceHighlighted = hasBenefit &&
+                        !(benefit is LoyaltyCardBenefit || benefit is BundleDiscount)
+
                 ) else null,
                 customOffer = false,
                 marketPlaceSeller = marketPlace?.seller?.name,

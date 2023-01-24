@@ -29,7 +29,7 @@ fun CellPrice(
         modifier = Modifier,
         horizontalAlignment = Alignment.End
     ) {
-        MainPriceText(isHighlighted = priceModel.hasBenefit, priceText = priceModel.price)
+        MainPriceText(isHighlighted = priceModel.isPriceHighlighted, priceText = priceModel.price)
         priceModel.strikeThroughPrice?.let {
             Text(
                 text = stringResource(R.string.old_price_prefix, it),

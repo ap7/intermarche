@@ -259,7 +259,7 @@ fun AccountAdvantageTile(tile: AccountTileData, modifier: Modifier) {
                 modifier = modifier
                     .background(white)
                     .fillMaxSize()
-                    .padding(12.dp)
+                    .padding(8.dp)
             ) {
                 Image(
                     painter = painterResource(id = tile.icon),
@@ -279,7 +279,8 @@ fun AccountAdvantageTile(tile: AccountTileData, modifier: Modifier) {
                         fontFamily = opensansFont,
                         fontWeight = FontWeight.Normal,
                         fontSize = 10.sp,
-                        textAlign = TextAlign.Center
+                        textAlign = TextAlign.Center,
+                        lineHeight = 12.sp,
                     )
                 }
             }

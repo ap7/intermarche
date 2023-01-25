@@ -51,8 +51,8 @@ import com.intermarche.moninter.domain.account.ManageAuthSuccessUseCase
 import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
 import com.intermarche.moninter.domain.account.ResetPasswordUseCase
 import com.intermarche.moninter.domain.account.SignOutUseCase
-import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.account.UpdateAccountInformationsUseCase
 import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
@@ -979,10 +979,12 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideConsoMieuxRecapPrefsViewModelFactory(
-        smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase
+        smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase,
+        updateAccountInformationsUseCase: UpdateAccountInformationsUseCase
     ): ConsoMieuxRecapViewModelFactory {
         return ConsoMieuxRecapViewModelFactory(
-            smartConsoPreferencesUseCase
+            smartConsoPreferencesUseCase,
+            updateAccountInformationsUseCase
         )
     }
 
@@ -1213,9 +1215,9 @@ class AppModule(private val application: Application) {
     @Provides
     @Singleton
     fun provideRequestCellPhoneViewModelFactory(
-        submitSmsOptinAndPhoneInteractor: SubmitSmsOptinAndPhoneInteractor
+        updateAccountInformationsUseCase: UpdateAccountInformationsUseCase
     ): RequestCellPhoneViewModelFactory {
-        return RequestCellPhoneViewModelFactory(submitSmsOptinAndPhoneInteractor)
+        return RequestCellPhoneViewModelFactory(updateAccountInformationsUseCase)
     }
 
     @Provides
@@ -1758,7 +1760,8 @@ class AppModule(private val application: Application) {
         questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
         androidResources: AndroidResources,
         syncAccountInteractor: SyncAccountInteractor,
-        tagContext: TagContext
+        tagContext: TagContext,
+        updateAccountInformationsUseCase: UpdateAccountInformationsUseCase
     ): SmartConsoOptinViewModelFactory = SmartConsoOptinViewModelFactory(
         accountService,
         userProfile,
@@ -1767,7 +1770,8 @@ class AppModule(private val application: Application) {
         questionnairePreferencesRepository,
         androidResources,
         syncAccountInteractor,
-        tagContext
+        tagContext,
+        updateAccountInformationsUseCase
     )
 
     @Provides

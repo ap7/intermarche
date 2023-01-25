@@ -3,12 +3,12 @@ package com.intermarche.moninter.data.network.loyalty
 import com.google.gson.Gson
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.ErrorJson
+import com.intermarche.moninter.data.network.executeNoBodyApiResponse
 import com.intermarche.moninter.data.network.executeSafeApiResponse
 import com.intermarche.moninter.domain.LocalPreferences
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ServiceUnavailableException
 import com.intermarche.moninter.domain.UnexpectedException
-import com.intermarche.moninter.domain.account.AccountRequestBuilder
-import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.loyalty.LoyaltyActivationOptin
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyIdentifiers
@@ -26,8 +26,8 @@ import retrofit2.Response
 
 class NetworkLoyaltyRepository(
     private val loyaltyApi: LoyaltyApi,
+    private val onlinePreferences: OnlinePreferences,
     private val gson: Gson,
-    private val accountService: AccountService,
     private val cache: Cache<LoyaltyState>,
     private val localPreferences: LocalPreferences
 ) : LoyaltyRepository {
@@ -107,21 +107,19 @@ class NetworkLoyaltyRepository(
         }
     }
 
-    override fun deleteLoyaltyCard(
+    override suspend fun deleteLoyaltyCard(
         accountId: String,
         firstName: String?,
         lastName: String?,
         oldCartNumber: String?
-    ): Completable {
-        return accountService
-            .updateAccount(
-                accountId,
-                AccountRequestBuilder.createAccountRequest { loyaltyCardNumber = "" }
-            )
-            .doOnComplete {
-                val cacheKey = buildCacheKey(firstName, lastName, oldCartNumber)
-                cache.drop(cacheKey)
-            }
+    ): Result<Unit> {
+        return executeNoBodyApiResponse {
+            loyaltyApi.detachLoyaltyCardFromProfile(accountId)
+        }.onSuccess {
+            onlinePreferences.deleteLoyaltyCardFromLocalAccount()
+            val cacheKey = buildCacheKey(firstName, lastName, oldCartNumber)
+            cache.drop(cacheKey)
+        }
     }
 
     private fun buildCacheKey(firstName: String?, lastName: String?, cardNumber: String?): String {

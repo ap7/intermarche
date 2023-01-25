@@ -21,6 +21,7 @@ import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.account.UpdateAccountInformationsUseCase
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
@@ -53,7 +54,8 @@ class SmartConsoOptinViewModelFactory(
     private val questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
     val androidResources: AndroidResources,
     private val syncAccountInteractor: SyncAccountInteractor,
-    private val tagContext: TagContext
+    private val tagContext: TagContext,
+    private val updateAccountInformationsUseCase: UpdateAccountInformationsUseCase
 ) {
     fun supplyRecapView() = SmartConsoRecapViewModel(
         accountService,
@@ -63,10 +65,13 @@ class SmartConsoOptinViewModelFactory(
         questionnairePreferencesRepository,
         androidResources,
         syncAccountInteractor,
-        tagContext
+        tagContext,
+        updateAccountInformationsUseCase
     )
 
-    fun supplyOptinView() = SmartConsoOptinViewModel(accountService, userProfile, onlinePreferences)
+    fun supplyOptinView() = SmartConsoOptinViewModel(
+        accountService, userProfile, onlinePreferences, updateAccountInformationsUseCase
+    )
 }
 
 @Suppress("LongParameterList", "TooManyFunctions")
@@ -78,11 +83,13 @@ class SmartConsoRecapViewModel(
     private val questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
     val androidResources: AndroidResources,
     private val syncAccountInteractor: SyncAccountInteractor,
-    private val tagContext: TagContext
+    private val tagContext: TagContext,
+    updateAccountInformationsUseCase: UpdateAccountInformationsUseCase
 ) : BaseSmartConsoOptinViewModel(
     accountService,
     userProfile,
-    onlinePreferences = onlinePreferences
+    onlinePreferences = onlinePreferences,
+    updateAccountInformationsUseCase = updateAccountInformationsUseCase
 ),
     DefaultLifecycleObserver {
 

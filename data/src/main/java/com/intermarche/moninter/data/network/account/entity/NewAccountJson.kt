@@ -6,23 +6,23 @@ import com.intermarche.moninter.domain.account.Account
 
 @Keep
 data class NewAccountJson(
-    @SerializedName("id") val userId: String?,
-    @SerializedName("selectedStoreId") val storeId: String?,
-    @SerializedName("type") val profileType: Account.ProfileType?,
-    @SerializedName("title") val gender: String?,
-    @SerializedName("firstName") val firstName: String?,
-    @SerializedName("lastName") val lastName: String?,
-    @SerializedName("email") val email: String?,
-    @SerializedName("phoneNumber") val phoneNumber: String?,
-    @SerializedName("mobileNumber") val mobileNumber: String?,
-    @SerializedName("address") val accountAddress: NewAddressJson?,
-    @SerializedName("birthdate") val birthdate: String?,
-    @SerializedName("loyaltyCard") val loyaltyCard: LoyaltyCardJson?,
-    @SerializedName("optins") val optins: OptinsJson?,
-    @SerializedName("optouts") val optouts: OptoutsJson?,
-    @SerializedName("nif") val nif: String?,
-    @SerializedName("siren") val siren: String?,
-    @SerializedName("companyName") val companyName: String?
+    @SerializedName("id") val userId: String? = null,
+    @SerializedName("selectedStoreId") val storeId: String? = null,
+    @SerializedName("type") val profileType: Account.ProfileType? = null,
+    @SerializedName("title") val gender: String? = null,
+    @SerializedName("firstName") val firstName: String? = null,
+    @SerializedName("lastName") val lastName: String? = null,
+    @SerializedName("email") val email: String? = null,
+    @SerializedName("phoneNumber") val phoneNumber: String? = null,
+    @SerializedName("mobileNumber") val mobileNumber: String? = null,
+    @SerializedName("address") val accountAddress: NewAddressJson? = null,
+    @SerializedName("birthdate") val birthdate: String? = null,
+    @SerializedName("loyaltyCard") val loyaltyCard: LoyaltyCardJson? = null,
+    @SerializedName("optins") val optins: OptinsJson? = null,
+    @SerializedName("optouts") val optouts: OptoutsJson? = null,
+    @SerializedName("nif") val nif: String? = null,
+    @SerializedName("siren") val siren: String? = null,
+    @SerializedName("companyName") val companyName: String? = null
 ) {
     @Keep
     data class LoyaltyCardJson(

@@ -28,6 +28,7 @@ import com.intermarche.moninter.ui.account.management.smartconso.recap.QUESTIONN
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoRecapViewModel
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import io.reactivex.Completable
 import io.reactivex.Single
 import kotlin.random.Random
@@ -91,7 +92,8 @@ class SmartConsoRecapViewModelTest {
             questionnairePreferencesRepository,
             androidResources,
             accountInteractor,
-            tagContext
+            tagContext,
+            mock()
         )
     }
 

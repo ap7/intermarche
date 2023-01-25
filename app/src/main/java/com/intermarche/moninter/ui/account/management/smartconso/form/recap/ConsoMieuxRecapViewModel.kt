@@ -5,6 +5,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.di.BackgroundDispatcher
+import com.intermarche.moninter.domain.account.AccountRequestBuilder
+import com.intermarche.moninter.domain.account.UpdateAccountInformationsUseCase
 import com.intermarche.moninter.domain.score.ConsoMieuxForm
 import com.intermarche.moninter.domain.score.isStepAnswered
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
@@ -17,15 +19,20 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class ConsoMieuxRecapViewModelFactory(
-    val useCase: SmartConsoPreferencesUseCase
+    val useCase: SmartConsoPreferencesUseCase,
+    val updateAccountInformationsUseCase: UpdateAccountInformationsUseCase
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return ConsoMieuxRecapViewModel(useCase) as T
+        return ConsoMieuxRecapViewModel(
+            useCase,
+            updateAccountInformationsUseCase
+        ) as T
     }
 }
 
 class ConsoMieuxRecapViewModel(
     private val useCase: SmartConsoPreferencesUseCase,
+    private val updateAccountInformationsUseCase: UpdateAccountInformationsUseCase,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel(), LifecycleObserver {
@@ -73,13 +80,18 @@ class ConsoMieuxRecapViewModel(
 
     fun updateOptin(newValue: Boolean) {
         viewModelScope.launch(backgroundDispatcher) {
-            val result = useCase.updateOptin(newValue)
-            if (result.isSuccess) {
-                fetchOptin()
-                if (!newValue) {
-                    deleteConsoMieuxPreferences()
+            val accountRequest = AccountRequestBuilder.createAccountRequest {
+                optins {
+                    this.smartConso = newValue
                 }
             }
+            updateAccountInformationsUseCase.execute(accountRequest)
+                .onSuccess {
+                    fetchOptin()
+                    if (!newValue) {
+                        deleteConsoMieuxPreferences()
+                    }
+                }
         }
     }
 

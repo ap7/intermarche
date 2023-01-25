@@ -20,6 +20,7 @@ interface OnlinePreferences {
     fun observeAccount(distinctUntilChange: Boolean = true): Observable<Optional<Account>>
     fun removeAccount()
     fun containsAccount(): Boolean
+    fun deleteLoyaltyCardFromLocalAccount()
 
     fun saveLoyaltyStore(store: Store)
     fun getLoyaltyStore(): Store?

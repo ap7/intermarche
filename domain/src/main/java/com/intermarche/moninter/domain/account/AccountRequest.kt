@@ -9,7 +9,7 @@ import com.intermarche.moninter.utils.DateFormatter
 import org.threeten.bp.LocalDate
 
 data class AccountRequest(
-    val isPro: Boolean,
+    val isPro: Boolean?,
     val email: String?,
     val attachCard: Boolean?,
     val password: String?,
@@ -115,7 +115,7 @@ class AccountRequestBuilder private constructor() {
     var loyaltyCardNumber: String? = null
     var loyaltyCardStatus: Int? = null
     var isCreatingLoyaltyCard: Boolean? = null
-    var isPro: Boolean = false
+    var isPro: Boolean? = null
     var firstName: String? = null
     var lastName: String? = null
     var birthDate: LocalDate? = null

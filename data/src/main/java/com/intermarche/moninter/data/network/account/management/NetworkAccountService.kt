@@ -90,6 +90,24 @@ class NetworkAccountService(
             )
     }
 
+    override suspend fun updateAccountNew(
+        accountId: String,
+        accountRequest: AccountRequest
+    ): Result<Unit> {
+        return executeSafeApiCall {
+            accountApi.updateAccountNew(
+                accountId,
+                accountRequest.toNewAccountJson()
+            )
+        }.mapCatching {
+            val account = it.toDomain(genders, countries)
+            onlinePreferences.saveAccount(account)
+        }.recoverCatching {
+            val throwable = wrapUpdateError(it)
+            throw throwable
+        }
+    }
+
     override suspend fun updateSocialAccount(
         accountId: String,
         storeId: String,
@@ -99,7 +117,6 @@ class NetworkAccountService(
             accountApi.updateSocialAccount(
                 accountId,
                 accountRequest.toNewAccountJson(
-                    accountId,
                     storeId
                 )
             )

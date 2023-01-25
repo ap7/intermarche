@@ -4,7 +4,7 @@ import android.annotation.SuppressLint
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
-import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.UpdateAccountInformationsUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
@@ -15,13 +15,14 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.rxkotlin.Observables
 import io.reactivex.subjects.BehaviorSubject
+import kotlinx.coroutines.rx2.rxCompletable
 import timber.log.Timber
 
 class UserStoresManager(
     private val userLocalStoreRepository: UserLocalStoreRepository,
     private val storeRepository: StoreRepository,
     private val onlinePreferences: OnlinePreferences,
-    private val accountService: AccountService
+    private val updateAccountInformationsUseCase: UpdateAccountInformationsUseCase
 ) {
 
     private val onNewLocalStorage = BehaviorSubject.createDefault(Unit)
@@ -183,15 +184,11 @@ class UserStoresManager(
         }
     }
 
-    fun updateAccount(storeId: String? = null): Completable {
-        return onlinePreferences.getAuthProfile()?.accountId?.let {
-            accountService.updateAccount(
-                it,
-                AccountRequestBuilder.createAccountRequest {
-                    this.storeId = storeId
-                }
-            )
-        } ?: Completable.error(IllegalStateException("Auth should be present"))
+    fun updateAccount(storeId: String? = null): Completable = rxCompletable {
+        val accountRequest = AccountRequestBuilder.createAccountRequest {
+            this.storeId = storeId
+        }
+        updateAccountInformationsUseCase.execute(accountRequest).getOrThrow()
     }
 
     fun getStore(storeId: String, forceLoad: Boolean = false): Single<Store> {
@@ -205,18 +202,21 @@ class UserStoresManager(
         val account = onlinePreferences.getAccount()
         return when {
             authProfile == null && account == null -> Completable.complete()
-            account != null && account.storeId == store.id && !store.eCommerceIsAvailable() -> Completable.complete()
-            authProfile != null && account != null ->
-                accountService.updateAccount(
-                    authProfile.accountId,
-                    AccountRequestBuilder.createAccountRequest {
-                        if (store.eCommerceIsAvailable()) {
-                            this.storeId = store.id
-                        } else
-                            this.storeId = store.id
+            account != null && account.storeId == store.id && !store.eCommerceIsAvailable() ->
+                Completable.complete()
+            authProfile != null && account != null -> {
+                rxCompletable {
+                    val accountRequest = AccountRequestBuilder.createAccountRequest {
+                        this.storeId = store.id
                     }
+                    updateAccountInformationsUseCase.execute(accountRequest).getOrThrow()
+                }
+            }
+            else -> Completable.error(
+                IllegalStateException(
+                    "AuthProfile and account should be null or non-null simultaneously."
                 )
-            else -> Completable.error(IllegalStateException("AuthProfile and account should be null or non-null simultaneously."))
+            )
         }
     }
 

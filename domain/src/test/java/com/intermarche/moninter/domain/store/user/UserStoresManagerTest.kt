@@ -2,8 +2,8 @@ package com.intermarche.moninter.domain.store.user
 
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.Data.partAccount
+import com.intermarche.moninter.domain.account.UpdateAccountInformationsUseCase
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.store.Data.store
 import com.intermarche.moninter.domain.store.StoreRepository
@@ -15,15 +15,14 @@ import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
-import com.intermarche.moninter.utils.inOrder
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.some
-import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
+import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -47,7 +46,7 @@ class UserStoresManagerTest {
     private lateinit var storeRepository: StoreRepository
 
     @Mock
-    private lateinit var accountService: AccountService
+    private lateinit var updateAccountInformationsUseCase: UpdateAccountInformationsUseCase
 
     @Before
     fun setUp() {
@@ -57,7 +56,7 @@ class UserStoresManagerTest {
             userLocalStoreRepository,
             storeRepository,
             onlinePreferences,
-            accountService
+            updateAccountInformationsUseCase
         )
     }
 
@@ -146,7 +145,7 @@ class UserStoresManagerTest {
             .assertValueAt(0) { it is StorePresent && it.store == distantStore }
 
         verify(userLocalStoreRepository).saveLocalStore(eq(distantStore))
-        verifyNoInteractions(accountService)
+        verifyNoInteractions(updateAccountInformationsUseCase)
     }
 
     @Test
@@ -241,11 +240,11 @@ class UserStoresManagerTest {
                 )
             }
         verify(userLocalStoreRepository, never()).saveLocalStore(any())
-        verifyNoInteractions(accountService)
+        verifyNoInteractions(updateAccountInformationsUseCase)
     }
 
     @Test
-    fun should_save_local_as_pdv_account_when_no_store_id_in_account() {
+    fun should_save_local_as_pdv_account_when_no_store_id_in_account() = runTest {
         // Given
         val localStore = store.copy(id = "localStoreId", eCommerceServices = listOf(mock()))
         given(onlinePreferences.observeAccount()).willReturn(
@@ -260,38 +259,36 @@ class UserStoresManagerTest {
                 )
         )
         given(userLocalStoreRepository.getLocalStore()).willReturn(localStore)
-        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
         given(
-            accountService.updateAccount(
-                eq("accountId"),
+            updateAccountInformationsUseCase.execute(
                 any()
             )
-        ).willReturn(Completable.complete())
+        ).willReturn(Result.success(Unit))
 
         // When
         val test = userStoreManager.observeStoreStatus().test()
+        test.awaitCount(1)
 
         // Then
         test.assertValueCount(1)
             .assertNoErrors()
             .assertValueAt(0) { it is StorePresent && it.store == localStore }
 
-        verify(accountService, once()).updateAccount(any(), any())
+        verify(updateAccountInformationsUseCase, once()).execute(any())
     }
 
     @Test
-    fun should_publish_a_new_event_when_localStore_was_updated() {
+    fun should_publish_a_new_event_when_localStore_was_updated() = runTest {
         // Given
         given(userLocalStoreRepository.getLocalStore()).willReturn(store.copy(id = "anotherId"))
         given(storeRepository.getStoreDetails("driveStoreId")).willReturn(Single.just(store))
         given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
         given(onlinePreferences.getAccount()).willReturn(partAccount.copy(storeId = "driveStoreId"))
         given(
-            accountService.updateAccount(
-                eq("accountId"),
+            updateAccountInformationsUseCase.execute(
                 any()
             )
-        ).willReturn(Completable.complete())
+        ).willReturn(Result.success(Unit))
 
         val accountSubject = BehaviorSubject.create<Optional<Account>>()
         accountSubject.onNext(some(partAccount.copy(storeId = "driveStoreId")))
@@ -301,8 +298,8 @@ class UserStoresManagerTest {
         val test = userStoreManager.observeStoreStatus().test()
         test.assertValueCount(1)
 
-        userStoreManager.saveStore(store).test()
-
+        val call = userStoreManager.saveStore(store).test()
+        call.awaitTerminalEvent()
         test.assertValueCount(2)
     }
 
@@ -311,59 +308,56 @@ class UserStoresManagerTest {
      * ****************************************/
 
     @Test
-    fun should_write_store_to_storage_and_save_it_to_RCU_when_saveStore() {
+    fun should_write_store_to_storage_and_save_it_to_RCU_when_saveStore() = runTest {
         // Given
         given(onlinePreferences.getAuthProfile()).willReturn(
             AuthProfile("accountId")
         )
         given(onlinePreferences.getAccount()).willReturn(partAccount)
         given(
-            accountService.updateAccount(
-                eq("accountId"),
+            updateAccountInformationsUseCase.execute(
                 any()
             )
-        ).willReturn(Completable.complete())
+        ).willReturn(Result.success(Unit))
 
         // When
         val test = userStoreManager.saveStore(store).test()
+        test.awaitTerminalEvent()
 
         // Then
         test.assertComplete()
-
-        inOrder(accountService, userLocalStoreRepository) {
-            verify(accountService).updateAccount(
-                eq("accountId"),
-                argThat { it.storeId == store.id }
-            )
-            verify(userLocalStoreRepository).saveLocalStore(eq(store))
-        }
+        verify(updateAccountInformationsUseCase).execute(
+            argThat { it.storeId == store.id }
+        )
+        verify(userLocalStoreRepository).saveLocalStore(eq(store))
     }
 
     @Test
-    fun should_not_write_store_to_local_storage_when_RCU_update_failed() {
+    fun should_not_write_store_to_local_storage_when_RCU_update_failed() = runTest {
         // Given
         given(onlinePreferences.getAuthProfile()).willReturn(
             AuthProfile("accountId")
         )
         given(onlinePreferences.getAccount()).willReturn(partAccount)
-        given(accountService.updateAccount(eq("accountId"), any())).willReturn(
-            Completable.error(
+        given(updateAccountInformationsUseCase.execute(any())).willReturn(
+            Result.failure(
                 RuntimeException("Test error")
             )
         )
 
         // When
         val test = userStoreManager.saveStore(store).test()
+        test.awaitTerminalEvent()
 
         // Then
         test.assertError(RuntimeException::class.java)
 
-        verify(accountService).updateAccount(eq("accountId"), argThat { it.storeId == store.id })
+        verify(updateAccountInformationsUseCase).execute(argThat { it.storeId == store.id })
         verify(userLocalStoreRepository, never()).saveLocalStore(any())
     }
 
     @Test
-    fun should_not_write_store_to_RCU_nor_local_storage_when_it_is_already_user_store() {
+    fun should_not_write_store_to_RCU_nor_local_storage_when_it_is_already_user_store() = runTest {
         // Given
         val myStore = store.copy(id = "myStoreId")
 
@@ -379,7 +373,7 @@ class UserStoresManagerTest {
         // Then
         test.assertComplete()
 
-        verify(accountService, never()).updateAccount(any(), any())
+        verify(updateAccountInformationsUseCase, never()).execute(any())
         verify(userLocalStoreRepository, never()).saveLocalStore(any())
     }
 
@@ -393,100 +387,98 @@ class UserStoresManagerTest {
         val test = userStoreManager.saveStore(store).test()
 
         // Then
-        verifyNoInteractions(accountService)
+        verifyNoInteractions(updateAccountInformationsUseCase)
         verify(userLocalStoreRepository).saveLocalStore(eq(store))
         test.assertComplete()
     }
 
     @Test
-    fun should_write_store_in_favStore_and_driveStore_in_account_and_driveStore_in_local_when_store_is_ecommerce() {
-        // Given
-        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
-        given(onlinePreferences.getAccount()).willReturn(partAccount.copy(storeId = "myStoreId"))
-        given(
-            accountService.updateAccount(
-                eq("accountId"),
-                any()
-            )
-        ).willReturn(Completable.complete())
-        // When
-        val driveStore = store.copy(id = "driveStore", eCommerceServices = listOf(mock()))
-        val test = userStoreManager.saveStore(driveStore).test()
+    fun should_write_store_in_favStore_and_driveStore_in_account_and_driveStore_in_local_when_store_is_ecommerce() =
+        runTest {
+            // Given
+            given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
+            given(onlinePreferences.getAccount()).willReturn(partAccount.copy(storeId = "myStoreId"))
+            given(
+                updateAccountInformationsUseCase.execute(
+                    any()
+                )
+            ).willReturn(Result.success(Unit))
+            // When
+            val driveStore = store.copy(id = "driveStore", eCommerceServices = listOf(mock()))
+            val test = userStoreManager.saveStore(driveStore).test()
 
-        // Then
-        verify(accountService).updateAccount(
-            eq("accountId"),
-            argThat { it.storeId == driveStore.id }
-        )
-        verify(userLocalStoreRepository).saveLocalStore(driveStore)
-        test.assertComplete()
-    }
+            // Then
+            verify(updateAccountInformationsUseCase).execute(
+                argThat { it.storeId == driveStore.id }
+            )
+            verify(userLocalStoreRepository).saveLocalStore(driveStore)
+            test.assertComplete()
+        }
 
     @Test
-    fun should_write_store_in_favStore_and_driveStore_in_account_and_favStore_in_local_when_store_is_ecommerce() {
-        // Given
-        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
-        given(onlinePreferences.getAccount()).willReturn(partAccount.copy(storeId = "myStoreId"))
-        given(
-            accountService.updateAccount(
-                eq("accountId"),
-                any()
-            )
-        ).willReturn(Completable.complete())
-        // When
-        val driveStore = store.copy(id = "myStoreId", eCommerceServices = listOf(mock()))
-        val test = userStoreManager.saveStore(driveStore).test()
+    fun should_write_store_in_favStore_and_driveStore_in_account_and_favStore_in_local_when_store_is_ecommerce() =
+        runTest {
+            // Given
+            given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
+            given(onlinePreferences.getAccount()).willReturn(partAccount.copy(storeId = "myStoreId"))
+            given(
+                updateAccountInformationsUseCase.execute(
+                    any()
+                )
+            ).willReturn(Result.success(Unit))
+            // When
+            val driveStore = store.copy(id = "myStoreId", eCommerceServices = listOf(mock()))
+            val test = userStoreManager.saveStore(driveStore).test()
 
-        // Then
-        verify(accountService).updateAccount(
-            eq("accountId"),
-            argThat { it.storeId == driveStore.id }
-        )
-        verify(userLocalStoreRepository).saveLocalStore(driveStore)
-        test.assertComplete()
-    }
+            // Then
+            verify(updateAccountInformationsUseCase).execute(
+                argThat { it.storeId == driveStore.id }
+            )
+            verify(userLocalStoreRepository).saveLocalStore(driveStore)
+            test.assertComplete()
+        }
 
     @Test
-    fun should_write_store_in_favStore_in_account_when_account_stores_are_absents_store_is_not_ecommerce() {
-        // Given
-        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
-        given(onlinePreferences.getAccount()).willReturn(partAccount.copy(storeId = null))
-        given(
-            accountService.updateAccount(
-                eq("accountId"),
-                any()
-            )
-        ).willReturn(Completable.complete())
+    fun should_write_store_in_favStore_in_account_when_account_stores_are_absents_store_is_not_ecommerce() =
+        runTest {
+            // Given
+            given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
+            given(onlinePreferences.getAccount()).willReturn(partAccount.copy(storeId = null))
+            given(
+                updateAccountInformationsUseCase.execute(
+                    any()
+                )
+            ).willReturn(Result.success(Unit))
 
-        // When
-        val store = store.copy(id = "storeId", eCommerceServices = emptyList())
-        val test = userStoreManager.saveStore(store).test()
+            // When
+            val store = store.copy(id = "storeId", eCommerceServices = emptyList())
+            val test = userStoreManager.saveStore(store).test()
 
-        // Then
-        verify(accountService).updateAccount(eq("accountId"), argThat { it.storeId == store.id })
-        verify(userLocalStoreRepository).saveLocalStore(store)
-        test.assertComplete()
-    }
+            // Then
+            verify(updateAccountInformationsUseCase).execute(argThat { it.storeId == store.id })
+            verify(userLocalStoreRepository).saveLocalStore(store)
+            test.assertComplete()
+        }
 
     @Test
-    fun should_write_store_in_favStore_driveStore_in_account_when_store_is_ecommerce_and_favStore_driveStore_are_absent_in_account() {
-        // Given
-        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
-        given(onlinePreferences.getAccount()).willReturn(partAccount.copy(storeId = null))
-        given(
-            accountService.updateAccount(
-                eq("accountId"),
-                any()
-            )
-        ).willReturn(Completable.complete())
+    fun should_write_store_in_favStore_driveStore_in_account_when_store_is_ecommerce_and_favStore_driveStore_are_absent_in_account() =
+        runTest {
+            // Given
+            given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
+            given(onlinePreferences.getAccount()).willReturn(partAccount.copy(storeId = null))
+            given(
+                updateAccountInformationsUseCase.execute(
+                    any()
+                )
+            ).willReturn(Result.success(Unit))
 
-        // When
-        val store = store.copy(id = "storeId", eCommerceServices = listOf(mock()))
-        val test = userStoreManager.saveStore(store).test()
+            // When
+            val store = store.copy(id = "storeId", eCommerceServices = listOf(mock()))
+            val test = userStoreManager.saveStore(store).test()
 
-        // Then
-        verify(accountService).updateAccount(eq("accountId"), argThat { it.storeId == store.id })
-        verify(userLocalStoreRepository).saveLocalStore(store)
-        test.assertComplete()
-    }
+            // Then
+            verify(updateAccountInformationsUseCase).execute(argThat { it.storeId == store.id })
+            verify(userLocalStoreRepository).saveLocalStore(store)
+            test.assertComplete()
+        }
 }

@@ -837,12 +837,14 @@ class DataModule {
     @Provides
     fun provideLoyaltyRepository(
         loyaltyApi: LoyaltyApi,
+        onlinePreferences: OnlinePreferences,
         gson: Gson,
-        accountService: AccountService,
         cache: Cache<LoyaltyState>,
         localPreferences: LocalPreferences
     ): LoyaltyRepository {
-        return NetworkLoyaltyRepository(loyaltyApi, gson, accountService, cache, localPreferences)
+        return NetworkLoyaltyRepository(
+            loyaltyApi, onlinePreferences, gson, cache, localPreferences
+        )
     }
 
     @Provides

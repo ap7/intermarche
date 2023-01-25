@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.loyalty
 
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceResponseJson
 import com.intermarche.moninter.domain.LocalPreferences
@@ -28,10 +29,18 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
 import com.intermarche.moninter.ui.account.signup.FullFormModel
 import com.intermarche.moninter.ui.tos.TosViewModel
+import com.intermarche.moninter.utils.runSuspendCatching
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.rx2.await
 
+@Suppress("LongParameterList")
 class LoyaltyFlowViewModel(
     private val accountService: AccountService,
     private val verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase,
@@ -42,7 +51,8 @@ class LoyaltyFlowViewModel(
     val storesManager: UserStoresManager,
     var shouldResetLoyaltyFlow: Boolean,
     private val loyaltyRepository: LoyaltyRepository,
-    private val localPreferences: LocalPreferences
+    private val localPreferences: LocalPreferences,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : TosViewModel(termsOfServiceApi = termsOfServiceApi, urlEnvConfig = urlEnvConfig) {
 
     sealed class FlowType(open val withAccountCreation: Boolean) {
@@ -57,6 +67,9 @@ class LoyaltyFlowViewModel(
             var isActivationOnly: Boolean = false
         ) : FlowType(withAccountCreation)
     }
+
+    private val _singleEvent = MutableSharedFlow<SingleEvent>()
+    val singleEvent: SharedFlow<SingleEvent> = _singleEvent
 
     var flowType: FlowType = FlowType.CREATION()
     var newEmail: String? = null
@@ -255,13 +268,11 @@ class LoyaltyFlowViewModel(
             }
     }
 
-    fun loyaltyActivationReceiverRegistration(activationAction: () -> Unit): LoyaltyCardActivationReceiver? {
+    fun loyaltyActivationReceiverRegistration(activationAction: () -> Unit):
+        LoyaltyCardActivationReceiver? {
         return if (localPreferences.isLSUpdateRequested()) {
             LoyaltyCardActivationReceiver(
-                localPreferences,
-                accountService,
-                userProfile,
-                activationAction
+                localPreferences, accountService, userProfile, activationAction
             )
         } else null
     }
@@ -298,21 +309,33 @@ class LoyaltyFlowViewModel(
         return userProfile.getAccount()?.email ?: newEmail ?: ""
     }
 
-    fun removeLoyaltyCard(): Completable {
-        return userProfile.getAuthProfile()?.accountId?.let { accountId ->
-            userProfile.getAccount()?.let { account ->
-                return loyaltyRepository.deleteLoyaltyCard(
-                    accountId = accountId,
-                    firstName = account.firstName,
-                    lastName = account.lastName,
-                    oldCartNumber = account.loyaltyCard?.cardNumber
-                )
+    fun removeLoyaltyCard() {
+        viewModelScope.launch(backgroundDispatcher) {
+            userProfile.getAuthProfile()?.accountId?.let { accountId ->
+                userProfile.getAccount()?.let { account ->
+                    loyaltyRepository.deleteLoyaltyCard(
+                        accountId = accountId,
+                        firstName = account.firstName,
+                        lastName = account.lastName,
+                        oldCartNumber = account.loyaltyCard?.cardNumber
+                    ).onSuccess {
+                        userProfile.removeLoyaltyStore()
+                        runSuspendCatching {
+                            activateLsCard(true).await()
+                        }
+                        _singleEvent.emit(SingleEvent.DetachCardSuccess)
+                    }.onFailure {
+                        _singleEvent.emit(SingleEvent.DetachCardFailure(it))
+                    }
+                }
             }
-        } ?: Completable.error(UserNotConnectedException())
-            .doOnComplete {
-                userProfile.removeLoyaltyStore()
-            }
+        }
     }
+}
+
+sealed class SingleEvent {
+    object DetachCardSuccess : SingleEvent()
+    data class DetachCardFailure(val throwable: Throwable) : SingleEvent()
 }
 
 /**
@@ -331,10 +354,7 @@ private infix fun <T> T?.orAccountValue(accountCurrentValue: T?): T? = when {
 }
 
 internal fun formToQuadruplet(form: FullFormModel) = LoyaltyIdentifiers(
-    form.loyaltyCardNumber!!,
-    form.firstName!!,
-    form.lastName!!,
-    form.birthDate!!
+    form.loyaltyCardNumber!!, form.firstName!!, form.lastName!!, form.birthDate!!
 )
 
 class UserNotConnectedException : Throwable("User not connected.")

@@ -96,12 +96,10 @@ private fun isAccountAddressValid(address: NewAccountJson.NewAddressJson, countr
         country != null
 
 internal fun AccountRequest.toNewAccountJson(
-    accountId: String,
-    storeId: String
+    localStoreId: String? = null
 ) = NewAccountJson(
-    userId = accountId,
-    storeId = storeId,
-    profileType = if (isPro) Account.ProfileType.LEGAL else Account.ProfileType.NATURAL,
+    storeId = localStoreId ?: storeId,
+    profileType = isPro?.let { if (it) Account.ProfileType.LEGAL else Account.ProfileType.NATURAL },
     gender = gender?.value?.toString(),
     firstName = firstName,
     lastName = lastName,
@@ -112,25 +110,61 @@ internal fun AccountRequest.toNewAccountJson(
     nif = nif,
     siren = corporation?.companyId,
     companyName = corporation?.companyName,
-    loyaltyCard = NewAccountJson.LoyaltyCardJson(
-        cardNumber = loyaltyCardNumber,
-        type = null,
-        status = loyaltyCardStatus
-    ),
-    optins = NewAccountJson.OptinsJson(
+    loyaltyCard = prepareLoyaltyCardJson(),
+    optins = prepareOptinsJson(),
+    optouts = prepareOptoutsJson(),
+    accountAddress = prepareNewAddressJson()
+)
+
+internal fun AccountRequest.prepareLoyaltyCardJson() =
+    if (loyaltyCardNumber != null || loyaltyCardStatus != null)
+        NewAccountJson.LoyaltyCardJson(
+            cardNumber = loyaltyCardNumber,
+            type = null,
+            status = loyaltyCardStatus
+        ) else null
+
+private fun AccountRequest.hasOptinChange() =
+    optins?.smsItm != null ||
+        optins?.emailItm != null ||
+        optins?.smsPartner != null ||
+        optins?.emailPartner != null ||
+        optins?.smartConso != null ||
+        optins?.mail != null
+
+internal fun AccountRequest.prepareOptinsJson() =
+    if (hasOptinChange()) NewAccountJson.OptinsJson(
         smsItm = optins?.smsItm,
         emailItm = optins?.emailItm,
         smsPartners = optins?.smsPartner,
         emailPartners = optins?.emailPartner,
         prefSES = optins?.smartConso,
         mail = optins?.mail
-    ),
-    optouts = NewAccountJson.OptoutsJson(
+    ) else null
+
+private fun AccountRequest.hasOptoutChange() =
+    optouts?.communications != null ||
+        optouts?.navigation != null ||
+        optouts?.cibling != null
+
+internal fun AccountRequest.prepareOptoutsJson() =
+    if (hasOptoutChange()) NewAccountJson.OptoutsJson(
         commercialRequest = optouts?.communications,
         webNavigation = optouts?.navigation,
         digitalCrm = optouts?.cibling
-    ),
-    accountAddress = NewAccountJson.NewAddressJson(
+    ) else null
+
+private fun AccountRequest.hasAddressChange() =
+    floor?.serverValue != null ||
+        address != null ||
+        building != null ||
+        sublocality != null ||
+        city != null ||
+        country?.code != null ||
+        postCode != null
+
+internal fun AccountRequest.prepareNewAddressJson() =
+    if (hasAddressChange()) NewAccountJson.NewAddressJson(
         isMainAddress = true,
         type = NewAccountJson.AddressType.BILLING,
         floor = floor?.serverValue,
@@ -140,8 +174,7 @@ internal fun AccountRequest.toNewAccountJson(
         city = city,
         country = country?.code,
         postalCode = postCode
-    )
-)
+    ) else null
 
 @Suppress("LongMethod", "ComplexMethod")
 internal fun AccountRequest.toJson() = AccountJson(

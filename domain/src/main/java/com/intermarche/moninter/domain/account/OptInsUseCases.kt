@@ -1,10 +1,12 @@
 package com.intermarche.moninter.domain.account
 
+import com.intermarche.moninter.domain.NoAccountFound
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.Account.OptOuts
 import com.intermarche.moninter.domain.account.Account.Optins
 import io.reactivex.Completable
 import io.reactivex.Single
+import kotlinx.coroutines.rx2.rxCompletable
 import timber.log.Timber
 
 class GetOptInsUseCase(
@@ -85,7 +87,9 @@ class UpdateOptInsUseCase(
     @Suppress("ReturnCount")
     fun updateUserOptins(status: OptinStatus): Completable {
         val account = onlinePreferences.getAccount()
-            ?: return Completable.error(IllegalStateException("An account should exist at that point !"))
+            ?: return Completable.error(NoAccountFound())
+        val accountId = onlinePreferences.getAuthProfile()?.accountId
+            ?: return Completable.error(NoAccountFound())
 
         if (hasSmsIssue(status, account)) {
             return Completable.error(NoMobilePhoneNumberException())
@@ -94,32 +98,27 @@ class UpdateOptInsUseCase(
         return if (status.accountOptins != account.optins ||
             status.accountOptOuts != account.optOuts
         ) {
-            val authProfile = onlinePreferences.getAuthProfile()
-                ?: return Completable.error(
-                    IllegalStateException("Auth Profile should exist at that point !")
-                )
-
-            accountService.updateAccount(
-                authProfile.accountId,
-                AccountRequestBuilder.createAccountRequest {
-                    optins {
-                        email = status.accountOptins.email
-                        mail = status.accountOptins.mail
-                        shareDetails = status.accountOptins.shareDetails
-                        sms = status.accountOptins.sms
-                        groupement = status.accountOptins.groupement
-                        emailPartner = status.accountOptins.emailPartner
-                        smsPartner = status.accountOptins.smsPartner
-                        emailItm = status.accountOptins.emailItm
-                        smsItm = status.accountOptins.smsItm
-                    }
-                    optouts {
-                        communication = status.accountOptOuts.communications
-                        navigation = status.accountOptOuts.navigation
-                        cibling = status.accountOptOuts.cibling
-                    }
+            val accountRequest = AccountRequestBuilder.createAccountRequest {
+                optins {
+                    email = status.accountOptins.email
+                    mail = status.accountOptins.mail
+                    shareDetails = status.accountOptins.shareDetails
+                    sms = status.accountOptins.sms
+                    groupement = status.accountOptins.groupement
+                    emailPartner = status.accountOptins.emailPartner
+                    smsPartner = status.accountOptins.smsPartner
+                    emailItm = status.accountOptins.emailItm
+                    smsItm = status.accountOptins.smsItm
                 }
-            )
+                optouts {
+                    communication = status.accountOptOuts.communications
+                    navigation = status.accountOptOuts.navigation
+                    cibling = status.accountOptOuts.cibling
+                }
+            }
+            rxCompletable {
+                accountService.updateAccountNew(accountId, accountRequest).getOrThrow()
+            }
         } else {
             Completable.complete()
         }

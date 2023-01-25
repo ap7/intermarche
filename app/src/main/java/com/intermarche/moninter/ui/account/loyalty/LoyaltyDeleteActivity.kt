@@ -22,6 +22,7 @@ import io.reactivex.Observable
 import io.reactivex.disposables.Disposable
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
+import kotlinx.coroutines.rx2.rxCompletable
 import timber.log.Timber
 
 class LoyaltyDeleteActivity : BaseActivity(R.layout.loyalty_delete_activity) {
@@ -97,14 +98,14 @@ class LoyaltyDeleteViewModel @Inject constructor(
 ) {
 
     fun deleteLoyaltyCard(): Observable<LoyaltyDeleteState> {
-        return loyaltyRepository
-            .deleteLoyaltyCard(
+        return rxCompletable {
+            loyaltyRepository.deleteLoyaltyCard(
                 userProfile.getAuthProfile()!!.accountId,
                 firstName = userProfile.getAccount()?.firstName,
                 lastName = userProfile.getAccount()?.lastName,
                 oldCartNumber = userProfile.getAccount()?.loyaltyCard?.cardNumber
-            )
-            .delay(2, SECONDS)
+            ).getOrThrow()
+        }.delay(2, SECONDS)
             .andThen(Observable.fromCallable { LoyaltyDeleteState(false, true, false) })
             .onErrorReturn { LoyaltyDeleteState(false, false, true) }
             .startWith(LoyaltyDeleteState(true, false, false))

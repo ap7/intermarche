@@ -14,12 +14,12 @@ interface LoyaltyRepository {
         withCacheFallBack: Boolean = true
     ): Single<LoyaltyState>
 
-    fun deleteLoyaltyCard(
+    suspend fun deleteLoyaltyCard(
         accountId: String,
         firstName: String?,
         lastName: String?,
         oldCartNumber: String?
-    ): Completable
+    ): Result<Unit>
 
     fun activateLoyaltyCard(
         accountNumber: String,

@@ -9,6 +9,11 @@ interface AccountService {
     fun validateFields(account: AccountRequest, recaptchaToken: String?): Completable
     fun createAccount(account: AccountRequest): Completable
     fun updateAccount(accountId: String, accountRequest: AccountRequest): Completable
+    suspend fun updateAccountNew(
+        accountId: String,
+        accountRequest: AccountRequest
+    ): Result<Unit>
+
     suspend fun updateSocialAccount(
         accountId: String,
         storeId: String,

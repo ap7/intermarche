@@ -45,6 +45,12 @@ interface AccountApi {
         @Body accountRequest: NewAccountJson
     ): NewAccountJson
 
+    @PATCH("profile/v1/profiles/{accountId}")
+    suspend fun updateAccountNew(
+        @Path("accountId") accountId: String,
+        @Body account: NewAccountJson
+    ): NewAccountJson
+
     @DELETE("profile/v1/profiles/{accountId}")
     suspend fun delete(@Path("accountId") accountId: String)
 

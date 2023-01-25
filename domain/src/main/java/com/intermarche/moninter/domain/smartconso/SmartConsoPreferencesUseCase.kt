@@ -1,7 +1,6 @@
 package com.intermarche.moninter.domain.smartconso
 
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.score.ConsoMieuxForm
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesAnsweredValue
@@ -14,7 +13,7 @@ class SmartConsoPreferencesUseCase(
     val userProfile: UserProfile,
     val accountService: AccountService,
     val repository: SmartConsoPreferencesRepository,
-    private val questionnaireRepository: SmartConsoPreferencesQuestionnaireRepository,
+    private val questionnaireRepository: SmartConsoPreferencesQuestionnaireRepository
 ) {
 
     fun getAccountId() = userProfile.getAuthProfile()?.accountId ?: ""
@@ -53,19 +52,5 @@ class SmartConsoPreferencesUseCase(
 
     suspend fun getOptin(): Boolean {
         return userProfile.getAccount()?.optins?.smartConso ?: false
-    }
-
-    suspend fun updateOptin(newOptin: Boolean): Result<Boolean> {
-        return runSuspendCatching {
-            accountService.updateAccount(
-                getAccountId(),
-                AccountRequestBuilder.createAccountRequest {
-                    optins {
-                        this.smartConso = newOptin
-                    }
-                }
-            ).await()
-            true
-        }
     }
 }

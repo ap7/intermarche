@@ -11,6 +11,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
@@ -51,6 +52,9 @@ import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
@@ -86,7 +90,7 @@ abstract class LoyaltyInfoViewModel : ViewModel() {
     abstract val numberVisitToBonus: LiveData<Int>
 }
 
-@Suppress("TooManyFunctions")
+@Suppress("TooManyFunctions", "LongParameterList")
 class LoyaltyViewModel(
     private val loyaltyRepository: LoyaltyRepository,
     private val userProfile: UserProfile,
@@ -96,7 +100,8 @@ class LoyaltyViewModel(
     private val userSession: UserSession,
     private val stickersUseCase: StickersUseCase,
     private val storesManager: UserStoresManager,
-    private val paramsUseCase: RemoteParamsUseCase
+    private val paramsUseCase: RemoteParamsUseCase,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : LoyaltyInfoViewModel(), DefaultLifecycleObserver {
     companion object {
         const val DEFAULT_VALUE_NUMBER_VISIT_TO_BONUS = 4
@@ -379,26 +384,22 @@ class LoyaltyViewModel(
         Timber.e(throwable)
         isLoading.set(false)
         if (throwable is LoyaltyException && throwable.type == CANCELED) {
-            userProfile.getAccount()?.let { account ->
-                userProfile.getAuthProfile()?.accountId?.let { accountId ->
-                    compositeDisposable.add(
+            viewModelScope.launch(backgroundDispatcher) {
+                userProfile.getAccount()?.let { account ->
+                    userProfile.getAuthProfile()?.accountId?.let { accountId ->
                         loyaltyRepository.deleteLoyaltyCard(
                             accountId = accountId,
                             oldCartNumber = account.loyaltyCard?.cardNumber,
                             lastName = account.lastName,
                             firstName = account.firstName
-                        )
-                            .subscribeOn(ItmSchedulers.io())
-                            .observeOn(ItmSchedulers.mainThread())
-                            .subscribe({
-                            }, {
-                                Timber.e(it.toString())
-                                CrashlyticsExceptionReporter.reportNotFatalException(
-                                    it,
-                                    "deleteLoyaltyCard"
-                                )
-                            })
-                    )
+                        ).onFailure {
+                            Timber.e(it)
+                            CrashlyticsExceptionReporter.reportNotFatalException(
+                                it,
+                                "deleteLoyaltyCard"
+                            )
+                        }
+                    }
                 }
             }
             _emptyState.value = EmptyStateViewModel(

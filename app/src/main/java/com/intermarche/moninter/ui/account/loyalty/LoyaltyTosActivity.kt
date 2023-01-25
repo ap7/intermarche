@@ -9,6 +9,9 @@ import android.os.Bundle
 import android.os.SystemClock
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.commit
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.domain.BadRequestException
@@ -36,6 +39,7 @@ import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 class LoyaltyTosFragment : BaseTosFragment<LoyaltyFlowViewModel>() {
@@ -94,6 +98,28 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
             add(R.id.tos_container, LoyaltyTosFragment())
         }
         initViews(isReadOnly)
+        manageSingleEvent()
+    }
+
+    private fun manageSingleEvent() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                viewModel.singleEvent.collect {
+                    when (it) {
+                        is SingleEvent.DetachCardFailure -> onErrorLinkingCard(it.throwable)
+                        SingleEvent.DetachCardSuccess -> {
+                            tagManager.tagEvent(
+                                getString(R.string.interaction_loyalty_new_card),
+                                if (isCardOperational) getString(R.string.op_card)
+                                else getString(R.string.ls_card),
+                                eventPageName = getString(R.string.screen_sscard_has_card_choice)
+                            )
+                            onActivateCard(true)
+                        }
+                    }
+                }
+            }
+        }
     }
 
     override fun onPause() {
@@ -277,32 +303,23 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
         tagManager.tagScreenView(getString(R.string.screen_sscard_has_card_choice))
         showAlertDialog {
             setTitle(R.string.card_conflit_title_alert)
-            setMessage(if (isCardOperational) R.string.card_conflit_msg_opreational_alert else R.string.card_conflit_msg_ls_alert)
+            setMessage(
+                if (isCardOperational) R.string.card_conflit_msg_opreational_alert else
+                    R.string.card_conflit_msg_ls_alert
+            )
             setPositiveButton(R.string.card_conflit_attach_card) { dialogInterface, _ ->
                 if (isCardOperational) {
                     dialogInterface.dismiss()
                     updateAccount()
                 } else {
-                    compositeDisposable += viewModel.removeLoyaltyCard()
-                        .subscribeOn(ItmSchedulers.io())
-                        .observeOn(ItmSchedulers.mainThread())
-                        .andThen(viewModel.activateLsCard(true))
-                        .subscribe({
-                            tagManager.tagEvent(
-                                getString(R.string.interaction_loyalty_new_card),
-                                if (isCardOperational) getString(R.string.op_card) else getString(R.string.ls_card),
-                                eventPageName = getString(R.string.screen_sscard_has_card_choice)
-                            )
-                            onActivateCard(true)
-                        }, {
-                            onErrorLinkingCard(it)
-                        })
+                    viewModel.removeLoyaltyCard()
                 }
             }
             setNegativeButton(R.string.card_conflit_keep_card) { dialogInterface, _ ->
                 tagManager.tagEvent(
                     getString(R.string.interaction_loyalty_new_card),
-                    if (isCardOperational) getString(R.string.op_card) else getString(R.string.ls_card)
+                    if (isCardOperational) getString(R.string.op_card)
+                    else getString(R.string.ls_card)
                 )
                 if (isCardOperational) {
                     dialogInterface.dismiss()

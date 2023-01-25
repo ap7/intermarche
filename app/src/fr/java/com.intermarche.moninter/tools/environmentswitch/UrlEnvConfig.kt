@@ -6,7 +6,6 @@ class UrlEnvConfig private constructor(
     val accountApiBaseUrl: String,
     val geolocationApiBaseUrl: String,
     val loyaltyApiBaseUrl: String,
-    val loyaltyApiBaseUrlLegacy: String,
     val storeApiBaseUrl: String,
     val productApiBaseUrl: String,
     val productCategoryApiBaseUrl: String,
@@ -55,8 +54,6 @@ class UrlEnvConfig private constructor(
             loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/" +
                 "la-carte/programme-fidelite.adaptative.html",
             termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
-            loyaltyBasePath = "/cartefidelite/v1/",
-            loyaltyBasePathLegacy = "/cartefidelite/ReferentielMetaService/card/v1/",
             catalinaUrl = "https://itm-preprod.intermarche.uat.couponnetwork.fr",
             catalinaKey = "1320686422602744",
             mkpStep1Cart = "https://uat-mkt.mousquetaires.com/op/order/delivery?connect=true",
@@ -78,8 +75,6 @@ class UrlEnvConfig private constructor(
             loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/" +
                 "la-carte/programme-fidelite.adaptative.html",
             termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
-            loyaltyBasePath = "/cartefidelite/v1/",
-            loyaltyBasePathLegacy = "/cartefidelite/ReferentielMetaService/card/env/7/v1/",
             catalinaUrl = "https://itm-preprod.intermarche.uat.couponnetwork.fr",
             catalinaKey = "1320686422602744",
             mkpStep1Cart = "https://int-mkt.mousquetaires.com/op/order/delivery?connect=true",
@@ -101,8 +96,6 @@ class UrlEnvConfig private constructor(
             loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/" +
                 "la-carte/programme-fidelite.adaptative.html",
             termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
-            loyaltyBasePath = "/cartefidelite/v1/",
-            loyaltyBasePathLegacy = "/cartefidelite/ReferentielMetaService/card/v1/",
             catalinaUrl = "https://itm-preprod.intermarche.uat.couponnetwork.fr",
             catalinaKey = "1320686422602744",
             mkpStep1Cart = "https://ppr-www.intermarche-shopping.fr/op/order/delivery?connect=true",
@@ -124,8 +117,6 @@ class UrlEnvConfig private constructor(
             loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/" +
                 "la-carte/programme-fidelite.adaptative.html",
             termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
-            loyaltyBasePath = "/cartefidelite/v1/",
-            loyaltyBasePathLegacy = "/cartefidelite/ReferentielMetaService/card/v1/",
             catalinaUrl = "https://itm-preprod.intermarche.uat.couponnetwork.fr",
             catalinaKey = "1320686422602744",
             mkpStep1Cart = "https://ppr-www.intermarche-shopping.fr/op/order/delivery?connect=true",
@@ -148,8 +139,6 @@ class UrlEnvConfig private constructor(
             loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/" +
                 "la-carte/programme-fidelite.adaptative.html",
             termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
-            loyaltyBasePath = "/cartefidelite/v1/",
-            loyaltyBasePathLegacy = "/cartefidelite/ReferentielMetaService/card/v1/",
             catalinaUrl = "https://itm-preprod.intermarche.uat.couponnetwork.fr",
             catalinaKey = "1320686422602744",
             mkpStep1Cart = "https://ppr-www.intermarche-shopping.fr/op/order/delivery?connect=true",
@@ -170,8 +159,6 @@ class UrlEnvConfig private constructor(
             loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/" +
                 "la-carte/programme-fidelite.adaptative.html",
             termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
-            loyaltyBasePath = "/cartefidelite/v1/",
-            loyaltyBasePathLegacy = "/cartefidelite/ReferentielMetaService/card/v1/",
             catalinaUrl = "https://itm-preprod.intermarche.uat.couponnetwork.fr",
             catalinaKey = "1320686422602744",
             mkpStep1Cart = "https://ppr-www.intermarche-shopping.fr/op/order/delivery?connect=true",
@@ -193,8 +180,6 @@ class UrlEnvConfig private constructor(
             loyaltyAdvantagesUrl = "https://www.intermarche.com/contents/" +
                 "la-carte/programme-fidelite.adaptative.html",
             termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
-            loyaltyBasePath = "/cartefidelite/v1/",
-            loyaltyBasePathLegacy = "/cartefidelite/ReferentielMetaService/card/v1/",
             catalinaUrl = "https://www.bons.intermarche.com",
             catalinaKey = "1320686422602744",
             mkpStep1Cart = "https://www.intermarche-shopping.fr/op/order/delivery?connect=true",
@@ -212,8 +197,6 @@ class UrlEnvConfig private constructor(
             appVersionApiBaseUrl: String,
             appProspectusApiBaseUrl: String,
             itmConnectBaseUrl: String,
-            loyaltyBasePathLegacy: String,
-            loyaltyBasePath: String,
             loyaltyAdvantagesUrl: String,
             termsOfServiceUrl: String,
             catalinaUrl: String,
@@ -229,8 +212,7 @@ class UrlEnvConfig private constructor(
         ) = UrlEnvConfig(
             accountApiBaseUrl = baseUrl,
             geolocationApiBaseUrl = baseUrl,
-            loyaltyApiBaseUrl = baseUrl + loyaltyBasePath,
-            loyaltyApiBaseUrlLegacy = baseUrl + loyaltyBasePathLegacy,
+            loyaltyApiBaseUrl = baseUrl,
             storeApiBaseUrl = baseUrl,
             productApiBaseUrl = baseUrl,
             productCategoryApiBaseUrl = baseUrl,

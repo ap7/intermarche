@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.management.smartconso.optin
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.UpdateAccountInformationsUseCase
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.ONBORDING
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.QUESTIONNAIRE
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.RECAP
@@ -10,8 +11,11 @@ import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartCons
 class SmartConsoOptinViewModel(
     accountService: AccountService,
     userProfile: UserProfile,
-    onlinePreferences: OnlinePreferences
-) : BaseSmartConsoOptinViewModel(accountService, userProfile, onlinePreferences) {
+    onlinePreferences: OnlinePreferences,
+    updateAccountInformationsUseCase: UpdateAccountInformationsUseCase
+) : BaseSmartConsoOptinViewModel(
+    accountService, userProfile, onlinePreferences, updateAccountInformationsUseCase
+) {
 
     init {
         onlinePreferences.onSmartConsoConsetShowed()

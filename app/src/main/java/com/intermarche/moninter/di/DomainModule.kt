@@ -35,9 +35,9 @@ import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
 import com.intermarche.moninter.domain.account.ResetPasswordRepository
 import com.intermarche.moninter.domain.account.ResetPasswordUseCase
 import com.intermarche.moninter.domain.account.SignOutUseCase
-import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.account.SyncAccountService
+import com.intermarche.moninter.domain.account.UpdateAccountInformationsUseCase
 import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
 import com.intermarche.moninter.domain.account.UpdateProfileInteractor
 import com.intermarche.moninter.domain.account.UpdateSocialAccountUseCase
@@ -233,9 +233,14 @@ class DomainModule {
     @Singleton
     fun provideUpdateProfileInteractor(
         accountService: AccountService,
+        loyaltyRepository: LoyaltyRepository,
         userProfile: UserProfile
     ): UpdateProfileInteractor {
-        return UpdateProfileInteractor(accountService, userProfile)
+        return UpdateProfileInteractor(
+            accountService,
+            loyaltyRepository,
+            userProfile
+        )
     }
 
     @Provides
@@ -296,15 +301,6 @@ class DomainModule {
     fun provideSyncAccountInteractor(syncAccountService: SyncAccountService):
         SyncAccountInteractor {
         return SyncAccountInteractor(syncAccountService)
-    }
-
-    @Provides
-    @Singleton
-    fun provideSubmitSmsInteractor(
-        accountService: AccountService,
-        onlinePreferences: OnlinePreferences
-    ): SubmitSmsOptinAndPhoneInteractor {
-        return SubmitSmsOptinAndPhoneInteractor(onlinePreferences, accountService)
     }
 
     @Provides
@@ -398,13 +394,13 @@ class DomainModule {
         userLocalStoreRepository: UserLocalStoreRepository,
         storeRepository: StoreRepository,
         onlinePreferences: OnlinePreferences,
-        accountService: AccountService
+        updateAccountInformationsUseCase: UpdateAccountInformationsUseCase
     ): UserStoresManager {
         return UserStoresManager(
             userLocalStoreRepository,
             storeRepository,
             onlinePreferences,
-            accountService
+            updateAccountInformationsUseCase
         )
     }
 
@@ -1134,5 +1130,14 @@ class DomainModule {
         accountService,
         onlinePreferences,
         userLocalStoreRepository
+    )
+
+    @Provides
+    fun provideUpdateAccountInformationsUseCase(
+        accountService: AccountService,
+        onlinePreferences: OnlinePreferences
+    ) = UpdateAccountInformationsUseCase(
+        accountService,
+        onlinePreferences
     )
 }

@@ -1,10 +1,12 @@
 package com.intermarche.moninter.domain.account
 
-import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.NoAccountFound
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.Gender
+import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import io.reactivex.Completable
 import java.util.concurrent.atomic.AtomicReference
+import kotlinx.coroutines.rx2.rxCompletable
 import org.threeten.bp.Duration
 import org.threeten.bp.LocalDate
 import org.threeten.bp.temporal.ChronoUnit
@@ -45,34 +47,9 @@ class SyncAccountInteractor(
     }
 }
 
-/**
- * Interactor to submit at the same time :
- * - the user's cell phone number
- * - the user's choice to activate the SMS optin
- * This atomicity is interesting to guarantee conformity with GRPD : cell number is not saved if optin activation fails
- */
-class SubmitSmsOptinAndPhoneInteractor(
-    private val onlinePreferences: OnlinePreferences,
-    private val accountService: AccountService
-) {
-    fun activateSmsOptinWithPhone(cellPhone: String): Completable {
-        val accountId = onlinePreferences.getAuthProfile()?.accountId
-            ?: return Completable.error(IllegalStateException("An account should exist at that point !"))
-
-        return accountService.updateAccount(
-            accountId,
-            AccountRequestBuilder.createAccountRequest {
-                this.cellPhone = cellPhone
-                optins {
-                    smsItm = true
-                }
-            }
-        )
-    }
-}
-
 class UpdateProfileInteractor(
     private val accountService: AccountService,
+    private val loyaltyRepository: LoyaltyRepository,
     private val userProfile: UserProfile
 ) {
     @Suppress("ReturnCount")
@@ -87,9 +64,9 @@ class UpdateProfileInteractor(
         nif: String?
     ): Completable {
 
-        val account = userProfile.getAccount()
-            ?: return Completable.error(IllegalStateException("An account should be set at that point"))
-
+        val account = userProfile.getAccount() ?: return Completable.error(NoAccountFound())
+        val accountId =
+            userProfile.getAuthProfile()?.accountId ?: return Completable.error(NoAccountFound())
         val conflictOnLoyalty = when {
             !account.isLoyaltyPending && account.loyaltyCard == null -> false
             account.birthDate != birthDate -> true
@@ -101,24 +78,29 @@ class UpdateProfileInteractor(
             return Completable.error(WarningOnLostLoyaltyException())
         }
 
-        AccountRequestBuilder.createAccountRequest {
-            this.gender = gender
-            this.phone = phone
-            this.cellPhone = cellPhone
-            this.birthDate = birthDate
-            this.nif = nif
-            if (companyName != null && companyId != null) {
-                corporation {
-                    this.companyName = companyName
-                    this.companyId = companyId
+        return rxCompletable {
+            val accountRequest = AccountRequestBuilder.createAccountRequest {
+                this.gender = gender
+                this.phone = phone
+                this.cellPhone = cellPhone
+                this.birthDate = birthDate
+                this.nif = nif
+                if (companyName != null && companyId != null) {
+                    corporation {
+                        this.companyName = companyName
+                        this.companyId = companyId
+                    }
                 }
             }
-
             if (conflictOnLoyalty) {
-                this.loyaltyCardNumber = ""
+                loyaltyRepository.deleteLoyaltyCard(
+                    accountId,
+                    account.firstName,
+                    account.lastName,
+                    account.loyaltyCard?.cardNumber
+                ).getOrThrow()
             }
-        }.let {
-            return accountService.updateAccount(userProfile.getAuthProfile()?.accountId!!, it)
+            accountService.updateAccountNew(accountId, accountRequest).getOrThrow()
         }
     }
 

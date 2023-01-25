@@ -128,6 +128,14 @@ class IntermarcheOnlinePreferences(
         }
     }
 
+    override fun deleteLoyaltyCardFromLocalAccount() {
+        synchronized(this) {
+            getAccount()?.let {
+                saveAccount(it.copy(loyaltyCard = null))
+            }
+        }
+    }
+
     override fun saveLoyaltyStore(store: Store) {
         synchronized(this) {
             preferencesStorage.save(LOYALTY_STORE_KEY, gson.toJson(store))

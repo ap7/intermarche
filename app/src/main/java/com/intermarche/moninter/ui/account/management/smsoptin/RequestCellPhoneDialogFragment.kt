@@ -9,13 +9,18 @@ import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.DialogFragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountPreferencesRequestCellphoneDialogBinding
-import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 
-class RequestCellPhoneDialogFragment : DialogFragment(), RequestCellPhoneViewModel.Listener {
+class RequestCellPhoneDialogFragment : DialogFragment() {
 
     companion object {
         fun newInstance() = RequestCellPhoneDialogFragment()
@@ -24,33 +29,24 @@ class RequestCellPhoneDialogFragment : DialogFragment(), RequestCellPhoneViewMod
     var callbacks: Callbacks? = null
 
     lateinit var bindings: AccountPreferencesRequestCellphoneDialogBinding
-    lateinit var viewModel: RequestCellPhoneViewModel
 
     @Inject
     lateinit var viewModelFactory: RequestCellPhoneViewModelFactory
+    private val viewModel by viewModels<RequestCellPhoneViewModel> { viewModelFactory }
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         bindings = DataBindingUtil.inflate(
             inflater,
             R.layout.account_preferences_request_cellphone_dialog,
             container,
             false
         )
-        return bindings.root
-    }
-
-    override fun onActivityCreated(savedInstanceState: Bundle?) {
-        super.onActivityCreated(savedInstanceState)
-        injector.appComponent().inject(this)
-
-        viewModel = getViewModel { viewModelFactory.supply() }.also {
-            it.listener = this
-        }
         bindings.model = viewModel
+        return bindings.root
     }
 
     override fun onStart() {
@@ -62,25 +58,33 @@ class RequestCellPhoneDialogFragment : DialogFragment(), RequestCellPhoneViewMod
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
+        injector.appComponent().inject(this)
         callbacks = context as Callbacks
     }
 
-    override fun onDetach() {
-        super.onDetach()
-        callbacks = null
-    }
-
-    /* ****************************************
-     * ViewModel listener
-     * ****************************************/
-    override fun onCancel() {
-        callbacks?.onSmsOptinInvalidated()
-        dismiss()
-    }
-
-    override fun onSuccess() {
-        callbacks?.onSmsOptinValidated()
-        dismiss()
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.singleEvent.collect {
+                    when (it) {
+                        RequestCellPhoneViewModel.SingleEvent.Cancel -> {
+                            callbacks?.onSmsOptinInvalidated()
+                            dismiss()
+                        }
+                        is RequestCellPhoneViewModel.SingleEvent.UpdateFailed -> {
+                            viewModel.serverError.set(
+                                it.throwable.toCommonErrorStringRes(isWriteOperation = true)
+                            )
+                        }
+                        RequestCellPhoneViewModel.SingleEvent.UpdateSuccessful -> {
+                            callbacks?.onSmsOptinValidated()
+                            dismiss()
+                        }
+                    }
+                }
+            }
+        }
     }
 
     /* ****************************************

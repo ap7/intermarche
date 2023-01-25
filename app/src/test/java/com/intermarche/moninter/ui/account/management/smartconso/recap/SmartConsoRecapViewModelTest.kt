@@ -16,6 +16,7 @@ import com.intermarche.moninter.ui.account.Data
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -66,7 +67,8 @@ class SmartConsoRecapViewModelTest {
             questionnairePreferencesRepository = questionnairePreferencesRepository,
             androidResources = androidResources,
             syncAccountInteractor = syncAccountInteractor,
-            tagContext = tagContext
+            tagContext = tagContext,
+            updateAccountInformationsUseCase = mock()
         )
     }
 

@@ -4,7 +4,9 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.TechnicalException
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.utils.runSuspendCatching
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -23,6 +25,7 @@ class CartsSyncerUseCase(
     private val appScope: CoroutineScope,
     @Deprecated("Delete with FF isAnonymousCartEnabled")
     private val syncer: ShoppingCartSyncer,
+    private val exceptionReporter: ExceptionReporter,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) {
     init {
@@ -64,6 +67,12 @@ class CartsSyncerUseCase(
                     throw TechnicalException()
                 }
                 it
+            }
+        }
+
+        res.onFailure {
+            if (it !is CancellationException) {
+                exceptionReporter.reportException(it, "Error synchronizeCart")
             }
         }
         synchronized(this) {

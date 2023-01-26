@@ -175,6 +175,7 @@ import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import dagger.Module
 import dagger.Provides
 import javax.inject.Singleton
@@ -1060,7 +1061,8 @@ class DomainModule {
         cartRepository: ShoppingCartRepository,
         serverCartsRepository: ServerCartsRepository,
         cartsSyncerJobsRepository: CartsSyncerJobsRepository,
-        syncer: ShoppingCartSyncer
+        syncer: ShoppingCartSyncer,
+        exceptionReporter: ExceptionReporter
     ) = CartsSyncerUseCase(
         userStoreManager = userStoreManager,
         onlinePreferences = onlinePreferences,
@@ -1068,7 +1070,8 @@ class DomainModule {
         serverCartsRepository = serverCartsRepository,
         cartsSyncerJobsRepository = cartsSyncerJobsRepository,
         appScope = GlobalScope,
-        syncer = syncer
+        syncer = syncer,
+        exceptionReporter = exceptionReporter
     )
 
     @Provides

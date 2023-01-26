@@ -36,6 +36,7 @@ import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.cart.advertising.TensionCartViewModel
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.delivery.CheckoutFooterUiState
@@ -676,6 +677,9 @@ class ShoppingCartViewModel(
                         stringRes(R.string.shopping_cart_no_options_warning_dialog_msg)
                     }
                     else -> {
+                        CrashlyticsExceptionReporter.reportNotFatalException(
+                            throwable, "while calling getDeliveries in shoppingCart"
+                        )
                         tagManager.sendErrorLaunchCheckout(TagError.ERROR_UNKOWN, throwable)
                         stringRes(R.string.error_operation_failed)
                     }

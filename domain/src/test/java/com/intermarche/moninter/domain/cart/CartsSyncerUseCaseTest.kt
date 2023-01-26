@@ -9,6 +9,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.utils.mock
 import io.reactivex.Single
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.launch
@@ -132,7 +133,8 @@ class CartsSyncerUseCaseTest {
             cartsSyncerJobsRepository = cartsSyncerJobsRepository,
             appScope = appScope,
             syncer = syncer,
-            backgroundDispatcher = testDispatcher
+            backgroundDispatcher = testDispatcher,
+            exceptionReporter = mock()
         )
     }
 

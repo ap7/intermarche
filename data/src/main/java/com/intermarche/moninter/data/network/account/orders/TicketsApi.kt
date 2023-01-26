@@ -14,9 +14,9 @@ interface TicketsApi {
         @Body requestJson: TicketsRequestJson
     ): Response<TicketsResponseJson>
 
-    @GET("customers/{customerId}/transactions")
+    @GET("customers/{customerId}/transactions/{transactionId}/receipts")
     suspend fun getTicketDetails(
         @Path("customerId") userId: String,
-        @Body requestJson: TicketsRequestJson
-    ): Response<TicketsResponseJson>
+        @Path("transactionId") transactionId: String
+    ): Response<TicketDetailResponseJson>
 }

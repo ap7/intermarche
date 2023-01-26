@@ -1700,6 +1700,10 @@
   <string name="account_ticket_download_title">T_Mon ticket du</string>
   <string name="account_ticket_download_receipt">T_Télécharger mon ticket de caisse</string>
   <string name="account_ticket_download_subtitle">T_À télécharger :</string>
+  <string name="account_ticket_download_entry_card">T_Mon reçu de carte bancaire</string>
+  <string name="account_ticket_download_entry_credit">T_Mon avoir</string>
+  <string name="account_ticket_download_entry_voucher">T_Mon bon d\'achat</string>
+  <string name="account_ticket_download_entry_store_subtitle">T_Valable uniquement en magasin</string>
 
     <string name="account_address_edit_autocomplete_error_message">T_Le service de vérification d\'adresse est actuellement indisponible, ré-essayez plus tard ou renseignez votre adresse manuellement.</string>
     <string name="account_addresses_no_delivery_address_title">Ainda não tem morada de entrega</string>

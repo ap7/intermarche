@@ -1797,6 +1797,10 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="account_ticket_download_title">Mon ticket du</string>
     <string name="account_ticket_download_receipt">Télécharger mon ticket de caisse</string>
     <string name="account_ticket_download_subtitle">À télécharger :</string>
+    <string name="account_ticket_download_entry_card">Mon reçu de carte bancaire</string>
+    <string name="account_ticket_download_entry_credit">Mon avoir</string>
+    <string name="account_ticket_download_entry_voucher">Mon bon d\'achat</string>
+    <string name="account_ticket_download_entry_store_subtitle">Valable uniquement en magasin</string>
 
     <string name="account_addresses_no_delivery_address_title">Vous n\'avez pas encore d\'adresse de livraison</string>
     <string name="account_addresses_no_delivery_address_desc">Allez plus vite dès votre première commande en enregistrant votre adresse.</string>

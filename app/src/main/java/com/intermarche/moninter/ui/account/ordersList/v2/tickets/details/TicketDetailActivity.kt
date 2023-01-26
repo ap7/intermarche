@@ -8,12 +8,14 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.tickets.StoreTicket
+import com.intermarche.moninter.domain.account.tickets.detail.ReceiptType
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.toast
 import javax.inject.Inject
 
 class TicketDetailActivity : BaseActivity(R.layout.generic_activity_nocart_compose) {
@@ -37,18 +39,27 @@ class TicketDetailActivity : BaseActivity(R.layout.generic_activity_nocart_compo
         findViewById<ComposeView>(R.id.generic_compose_view).setContent {
             val uiState = viewModel.ticketDetail.collectAsState()
             MonInterTheme {
-                TicketDetaiScreen(
+                TicketDetailScreen(
                     uiState.value,
                     ordersAction
                 )
             }
         }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        (intent.getParcelableExtra(TICKET_DETAIL_KEY) as? StoreTicket)?.let {
-            viewModel.getDetailTicket(it)
-        }
+        getTicket()
         viewModel.titleScreen.observe(this) {
             setTitleInToolbar("${getString(R.string.account_ticket_download_title)} $it")
+        }
+        viewModel.downloadUrl.observe(this) {
+            // toast while waiting for part 3 and third API call
+            if (it.isNotEmpty()) toast(it)
+        }
+        tagManager.tagEvent(getString(R.string.interaction_tickets_download))
+    }
+
+    private fun getTicket() {
+        (intent.getParcelableExtra(TICKET_DETAIL_KEY) as? StoreTicket)?.let {
+            viewModel.getDetailTicket(it)
         }
     }
 
@@ -66,10 +77,22 @@ class TicketDetailActivity : BaseActivity(R.layout.generic_activity_nocart_compo
 
     private val ordersAction: (action: TicketDetailActions) -> Unit = {
         when (it) {
-            TicketDetailActions.DownloadCardReceipt -> {}
-            TicketDetailActions.DownloadCredit -> {}
-            TicketDetailActions.DownloadReceipt -> {}
-            TicketDetailActions.DownloadVoucher -> {}
+            TicketDetailActions.DownloadCardReceipt -> {
+                viewModel.getUrlForTicket(
+                    ReceiptType.CREDIT_CARD_RECEIPT,
+                    ReceiptType.AMERICAN_EXPRESS_RECEIPT
+                )
+            }
+            TicketDetailActions.DownloadCredit -> {
+                viewModel.getUrlForTicket(ReceiptType.CREDIT_PURCHASE)
+            }
+            TicketDetailActions.DownloadReceipt -> {
+                viewModel.getUrlForTicket(ReceiptType.RECEIPT_TRANSACTION)
+            }
+            TicketDetailActions.DownloadVoucher -> {
+                viewModel.getUrlForTicket(ReceiptType.VOUCHER)
+            }
+            TicketDetailActions.Retry -> getTicket()
         }
     }
 }
@@ -79,4 +102,5 @@ sealed class TicketDetailActions {
     object DownloadCredit : TicketDetailActions()
     object DownloadCardReceipt : TicketDetailActions()
     object DownloadVoucher : TicketDetailActions()
+    object Retry : TicketDetailActions()
 }

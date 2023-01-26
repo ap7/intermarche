@@ -7,6 +7,10 @@ import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.tickets.StoreTicket
 import com.intermarche.moninter.domain.account.tickets.TicketsUseCase
+import com.intermarche.moninter.domain.account.tickets.detail.ReceiptType
+import com.intermarche.moninter.domain.account.tickets.detail.TicketDetail
+import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
@@ -36,6 +40,9 @@ class TicketsDetailViewModel(
     val ticketDetail: StateFlow<TicketDetailUiState> = _ticketDetail
 
     val titleScreen = MutableLiveData("")
+    val downloadUrl = MutableLiveData("")
+
+    private var listTickets: List<TicketDetail>? = null
 
     fun getDetailTicket(ticket: StoreTicket) {
         viewModelScope.launch(backgroundDispatcher) {
@@ -50,10 +57,53 @@ class TicketsDetailViewModel(
                         ticket.storeLabel,
                         ticket.storeCity,
                         ticket.storeAddress,
-                        ticket.storePostCode,
-                        PriceFormatter.format(price = ticket.priceTicket)
-                    )
+                        ticket.storePostCode
+                    ),
+                    amount = PriceFormatter.format(price = ticket.priceTicket)
                 )
+            }
+            val result = useCase.getTicketDetail(ticket.transactionId)
+            if (result.isSuccess) {
+                result.getOrNull()?.let { tickets ->
+                    listTickets = tickets
+                    val linksUiState = TicketDetailLinksUiState(
+                        cardReceipt = tickets.any {
+                            it.type == ReceiptType.CREDIT_CARD_RECEIPT ||
+                                it.type == ReceiptType.AMERICAN_EXPRESS_RECEIPT
+                        },
+                        creditReceipt = tickets.any {
+                            it.type == ReceiptType.CREDIT_PURCHASE
+                        },
+                        voucherReceipt = tickets.any {
+                            it.type == ReceiptType.VOUCHER
+                        }
+                    )
+                    _ticketDetail.update {
+                        it.copy(
+                            linkDetails = linksUiState,
+                            extraDownload = tickets.isNotEmpty(),
+                            details = State.Success(tickets)
+                        )
+                    }
+                }
+            } else {
+                result.exceptionOrNull()?.let { throwable ->
+                    _ticketDetail.update {
+                        it.copy(
+                            details = State.Error(throwable)
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    fun getReceiptByType(vararg type: ReceiptType) = listTickets?.firstOrNull { it.type in type }
+
+    fun getUrlForTicket(vararg types: ReceiptType) {
+        viewModelScope.launch(backgroundDispatcher) {
+            getReceiptByType(*types)?.let {
+                downloadUrl.postValue(it.receiptId + "/" + it.fileName)
             }
         }
     }
@@ -64,10 +114,18 @@ data class TicketDetailStoreUiState(
     val storeCity: String,
     val storeAddress: String,
     val storeZipcode: String,
-    val amount: String
+)
+
+data class TicketDetailLinksUiState(
+    val cardReceipt: Boolean = false,
+    val creditReceipt: Boolean = false,
+    val voucherReceipt: Boolean = false
 )
 
 data class TicketDetailUiState(
     val storeDetails: TicketDetailStoreUiState? = null,
-    val extraDownload: Boolean = false
+    val amount: String? = null,
+    val linkDetails: TicketDetailLinksUiState = TicketDetailLinksUiState(),
+    val extraDownload: Boolean = false,
+    val details: State<List<TicketDetail>> = loading()
 )

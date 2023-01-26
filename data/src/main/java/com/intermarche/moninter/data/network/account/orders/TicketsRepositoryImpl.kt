@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.account.orders
 import com.intermarche.moninter.data.network.executeSafeApiResponse
 import com.intermarche.moninter.domain.account.tickets.StoreTicketResponse
 import com.intermarche.moninter.domain.account.tickets.TicketsRepository
+import com.intermarche.moninter.domain.account.tickets.detail.TicketDetailResponse
 
 class TicketsRepositoryImpl(val api: TicketsApi) : TicketsRepository {
 
@@ -13,6 +14,17 @@ class TicketsRepositoryImpl(val api: TicketsApi) : TicketsRepository {
     ): Result<StoreTicketResponse> {
         return executeSafeApiResponse {
             api.getTickets(userId, TicketsRequestJson(page, size))
+        }.mapCatching {
+            it.toDomain().getOrNull()!!
+        }
+    }
+
+    override suspend fun getTicketDetail(
+        userId: String,
+        transactionId: String
+    ): Result<TicketDetailResponse> {
+        return executeSafeApiResponse {
+            api.getTicketDetails(userId, transactionId)
         }.mapCatching {
             it.toDomain().getOrNull()!!
         }

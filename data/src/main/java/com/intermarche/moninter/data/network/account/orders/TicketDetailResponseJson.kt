@@ -1,0 +1,35 @@
+package com.intermarche.moninter.data.network.account.orders
+
+import androidx.annotation.Keep
+import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.domain.account.tickets.detail.ReceiptType
+import com.intermarche.moninter.domain.account.tickets.detail.TicketDetail
+import com.intermarche.moninter.domain.account.tickets.detail.TicketDetailResponse
+
+@Keep
+data class TicketDetailResponseJson(
+    @SerializedName("receipt") val receipts: List<ReceiptDetailJson>?
+)
+
+@Keep
+data class ReceiptDetailJson(
+    @SerializedName("receiptId") val receiptId: String?,
+    @SerializedName("type") val type: String?,
+    @SerializedName("content") val content: String?,
+    @SerializedName("fileName") val fileName: String?,
+)
+
+fun TicketDetailResponseJson.toDomain() = kotlin.runCatching {
+    TicketDetailResponse(
+        receipts?.mapNotNull { it.toDomain() } ?: emptyList(),
+    )
+}
+
+fun ReceiptDetailJson.toDomain() = kotlin.runCatching {
+    TicketDetail(
+        receiptId!!,
+        ReceiptType.valueOf(type!!),
+        content,
+        fileName!!,
+    )
+}.getOrNull()

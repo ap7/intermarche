@@ -33,8 +33,11 @@ fun TicketsResponseJson.toDomain() = kotlin.runCatching {
 fun StoreTicketJson.toDomain() = kotlin.runCatching {
     StoreTicket(
         transactionId!!,
+        storeCode ?: "",
         storeCity!!,
         storeLabel!!,
+        storeAddress ?: "",
+        storePostCode ?: "",
         endDate?.toLocalDateTime(mkpSellerDateFomatter)!!,
         priceTicket!!
     )

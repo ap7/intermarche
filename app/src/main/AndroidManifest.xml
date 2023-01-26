@@ -65,6 +65,11 @@
             android:parentActivityName=".ui.account.management.AccountActivity"
             android:screenOrientation="sensorPortrait" />
         <activity
+            android:name=".ui.account.ordersList.v2.tickets.details.TicketDetailActivity"
+            android:label="@string/account_orders_v2"
+            android:parentActivityName=".ui.account.ordersList.v2.OrdersHistoryActivity"
+            android:screenOrientation="sensorPortrait" />
+        <activity
             android:name=".ui.account.sav.SendMessageSavActivity"
             android:label="@string/message_sav_label"
             android:screenOrientation="sensorPortrait"

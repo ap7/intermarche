@@ -203,6 +203,7 @@ import com.intermarche.moninter.ui.account.ordersList.MarketPlaceOrdersListFragm
 import com.intermarche.moninter.ui.account.ordersList.v2.itm.OrdersHistoryViewModelFactory
 import com.intermarche.moninter.ui.account.ordersList.v2.mkp.MkpHistoryViewModelFactory
 import com.intermarche.moninter.ui.account.ordersList.v2.tickets.TicketsHistoryViewModelFactory
+import com.intermarche.moninter.ui.account.ordersList.v2.tickets.details.TicketsDetailViewModelFactory
 import com.intermarche.moninter.ui.account.resetPassword.PasswordResetRequestViewModelFactoryBuilder
 import com.intermarche.moninter.ui.account.sav.AccountContactFormDetailsViewModelFactory
 import com.intermarche.moninter.ui.account.sav.AccountSavContactFormThemesViewModelFactory
@@ -1476,6 +1477,13 @@ class AppModule(private val application: Application) {
         locale: Locale = countryLocale
     ): TicketsHistoryViewModelFactory {
         return TicketsHistoryViewModelFactory(useCase, advantagesUseCase, locale)
+    }
+
+    @Provides
+    fun provideTicketDetailViewModelFactory(
+        useCase: TicketsUseCase
+    ): TicketsDetailViewModelFactory {
+        return TicketsDetailViewModelFactory(useCase)
     }
 
     @Provides

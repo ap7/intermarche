@@ -175,7 +175,7 @@ fun TicketsHistoryList(
             }
             items(items = listTickets) { ticket ->
                 CellOrderHistory(ticket.uiData) {
-                    listener.invoke(OrdersHistoryActions.TicketClicked(""))
+                    listener.invoke(OrdersHistoryActions.TicketClicked(ticket.ticket))
                 }
             }
         }

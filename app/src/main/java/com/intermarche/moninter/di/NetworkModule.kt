@@ -330,7 +330,7 @@ class NetworkModule {
     ): TicketsApi {
         return buildRetrofit(
             okHttpClient = okHttpClient,
-            baseUrl = urlEnvConfig.accountApiBaseUrl,
+            baseUrl = urlEnvConfig.consommateurBaseUrl,
             gsonConverterFactory = gsonConverterFactory
         ).create(TicketsApi::class.java)
     }
@@ -670,7 +670,7 @@ class NetworkModule {
     ): BilanConsoApi {
         return buildRetrofit(
             okHttpClient,
-            urlEnvConfig.bilanConsoBaseUrl,
+            urlEnvConfig.consommateurBaseUrl,
             gsonConverterFactory
         ).create(BilanConsoApi::class.java)
     }

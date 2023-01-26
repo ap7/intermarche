@@ -7,6 +7,7 @@ import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TICKETS_LIST
+import com.intermarche.moninter.domain.account.tickets.StoreTicket
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -21,6 +22,7 @@ import com.intermarche.moninter.ui.account.ordersList.v2.mkp.MkpHistoryViewModel
 import com.intermarche.moninter.ui.account.ordersList.v2.mkp.MkpHistoryViewModelFactory
 import com.intermarche.moninter.ui.account.ordersList.v2.tickets.TicketsHistoryViewModel
 import com.intermarche.moninter.ui.account.ordersList.v2.tickets.TicketsHistoryViewModelFactory
+import com.intermarche.moninter.ui.account.ordersList.v2.tickets.details.TicketDetailActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.order.itm.OrderDetailActivity
@@ -121,6 +123,7 @@ class OrdersHistoryActivity :
             }
             is OrdersHistoryActions.TicketClicked -> {
                 tagManager.tagEvent(getString(R.string.interaction_tickets_detail))
+                goTo(TicketDetailActivity.createIntent(this, it.ticket))
             }
             OrdersHistoryActions.RetryTicketsOrders -> {
                 viewModelTickets.getTickets()
@@ -151,7 +154,7 @@ sealed class OrdersHistoryActions {
     object SeePromos : OrdersHistoryActions()
     object SeeMoreMkpOrders : OrdersHistoryActions()
     object SeeMoreTicketsOrders : OrdersHistoryActions()
-    class TicketClicked(val id: String) : OrdersHistoryActions()
+    class TicketClicked(val ticket: StoreTicket) : OrdersHistoryActions()
     object CardCreate : OrdersHistoryActions()
     object CardLink : OrdersHistoryActions()
     object CardAdvantages : OrdersHistoryActions()

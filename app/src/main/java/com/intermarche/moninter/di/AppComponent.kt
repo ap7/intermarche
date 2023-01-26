@@ -74,6 +74,7 @@ import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarke
 import com.intermarche.moninter.ui.account.ordersList.InterMarcheOrderListFragment
 import com.intermarche.moninter.ui.account.ordersList.MarketPlaceOrdersListFragment
 import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActivity
+import com.intermarche.moninter.ui.account.ordersList.v2.tickets.details.TicketDetailActivity
 import com.intermarche.moninter.ui.account.resetPassword.EmailConfirmationResetPasswordActivity
 import com.intermarche.moninter.ui.account.resetPassword.NewPasswordActivity
 import com.intermarche.moninter.ui.account.resetPassword.NewPasswordConfirmationActivity
@@ -314,6 +315,7 @@ interface AppComponent {
     fun inject(notificationCenterActivity: NotificationCenterActivity)
     fun inject(navigableActivity: NavigableActivity)
     fun inject(activity: OrdersHistoryActivity)
+    fun inject(activity: TicketDetailActivity)
     fun inject(activity: AccountAdvantagesActivity)
     fun inject(activity: CommunitiesActivity)
     fun inject(activity: CommunityFamilyActivity)

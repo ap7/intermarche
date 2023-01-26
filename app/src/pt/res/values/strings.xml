@@ -1697,6 +1697,10 @@
   <string name="account_tickets_no_tickets_no_card_desc"><![CDATA[T_Commencez par <b>associer votre carte de fidélité</b> à votre compte Intermarché. Et n’oubliez pas de la présenter lors de vos passages en caisse.]]></string>
   <string name="account_tickets_no_tickets_no_card">T_Vous ne voyez pas vos tickets de caisse ?</string>
 
+  <string name="account_ticket_download_title">T_Mon ticket du</string>
+  <string name="account_ticket_download_receipt">T_Télécharger mon ticket de caisse</string>
+  <string name="account_ticket_download_subtitle">T_À télécharger :</string>
+
     <string name="account_address_edit_autocomplete_error_message">T_Le service de vérification d\'adresse est actuellement indisponible, ré-essayez plus tard ou renseignez votre adresse manuellement.</string>
     <string name="account_addresses_no_delivery_address_title">Ainda não tem morada de entrega</string>
     <string name="account_addresses_no_delivery_address_desc">Guarde a sua morada para avançar mais rapidamente após a sua primeira encomenda.</string>

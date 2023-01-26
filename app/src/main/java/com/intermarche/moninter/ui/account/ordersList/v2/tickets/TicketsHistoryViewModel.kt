@@ -106,16 +106,17 @@ class TicketsHistoryViewModel(
             TicketDetailHistoryUIData(
                 CellOrderDataUi(
                     null,
-                    ticket.pdvName,
+                    ticket.storeCity,
                     ticket.endDate.format(ticketsDateFormatter.withLocale(locale)).capitalize(),
                     ticket.endDate.format(ticketsTimeFormatter.withLocale(locale)),
                     null,
                     0,
                     PriceFormatter.format(price = ticket.priceTicket),
                     false,
-                    ticket.pdvModel
+                    ticket.storeLabel
                 ),
                 ticket.endDate.format(ticketsMonthFormatter.withLocale(locale)).capitalize(),
+                ticket
             )
         }
     }
@@ -123,7 +124,8 @@ class TicketsHistoryViewModel(
 
 data class TicketDetailHistoryUIData(
     val uiData: CellOrderDataUi,
-    val monthSegment: String
+    val monthSegment: String,
+    val ticket: StoreTicket
 )
 
 data class TicketsHistoryUIData(

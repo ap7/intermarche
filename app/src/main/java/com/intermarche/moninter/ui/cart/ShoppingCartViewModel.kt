@@ -592,7 +592,10 @@ class ShoppingCartViewModel(
         } else {
             shoppingCartsUseCase.synchronizeCartBeforeCheckout()
             deliveriesUseCase.getDeliveries()
-                .onFailure { handleDeliveriesErrors(it) }
+                .onFailure {
+                    handleDeliveriesErrors(it)
+                    setLoading(false)
+                }
                 .onSuccess {
                     deliveries = it
                     if (!proposeRecommendations()) {

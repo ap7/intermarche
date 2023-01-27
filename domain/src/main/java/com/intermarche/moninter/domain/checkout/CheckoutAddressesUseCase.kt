@@ -101,7 +101,7 @@ class CheckoutAddressesUseCase(
                 shippingAddresses.any { isInCities(it, cities) } ->
                     buildOtherShippingAddress(shippingAddresses, cities)
 
-                isInCities(billingAddress, cities) ->
+                shippingAddresses.isEmpty() && isInCities(billingAddress, cities) ->
                     CandidateShippingAddress.BillingAddress(billingAddress)
                 else -> CandidateShippingAddress.None
             }

@@ -276,7 +276,7 @@ class CheckoutAddressesUseCaseTest {
             Single.just(
                 UserAddresses(
                     billingAddresses = emptyList(),
-                    shippingAddresses = listOf(AccountData.address)
+                    shippingAddresses = emptyList()
                 )
             )
         )
@@ -284,7 +284,7 @@ class CheckoutAddressesUseCaseTest {
         given(
             userAddressesRepository.getShippedCities(
                 eq(storeId),
-                eq(listOf(AccountData.address, billingAddress))
+                eq(listOf(billingAddress))
             )
         )
             .willReturn(Result.success(cities))

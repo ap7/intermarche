@@ -15,6 +15,7 @@ import com.intermarche.moninter.ui.checkout.shipping.Data.address
 import com.intermarche.moninter.ui.shared.viewmodel.ActionListHeaderViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ListHeaderViewModel
+import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import io.reactivex.Single
 import org.junit.Before
@@ -37,7 +38,7 @@ class AccountAddressesViewModelTest {
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
-        given(addressesRepository.getUserAddresses()).willReturn(
+        given(addressesRepository.getUserAddresses(eq(false))).willReturn(
             Single.just(
                 UserAddresses(
                     emptyList(),
@@ -52,7 +53,7 @@ class AccountAddressesViewModelTest {
     fun should_show_headers_billing_address_and_shipping_empty_view_when_billing_address_exists_and_delivery_does_not() {
         // Given
         val userAddresses = UserAddresses(listOf(address), emptyList())
-        given(addressesRepository.getUserAddresses()).willReturn(Single.just(userAddresses))
+        given(addressesRepository.getUserAddresses(eq(false))).willReturn(Single.just(userAddresses))
         given(onlinePreferences.getAccount()).willReturn(Data.onlineAccount)
 
         // When
@@ -82,7 +83,7 @@ class AccountAddressesViewModelTest {
         val address2 = address.copy(id = 98765)
         val address3 = address.copy(id = 88888)
         val userAddresses = UserAddresses(listOf(address1), listOf(address2, address3))
-        given(addressesRepository.getUserAddresses()).willReturn(Single.just(userAddresses))
+        given(addressesRepository.getUserAddresses(eq(false))).willReturn(Single.just(userAddresses))
         given(onlinePreferences.getAccount()).willReturn(Data.onlineAccount)
 
         // When
@@ -116,7 +117,8 @@ class AccountAddressesViewModelTest {
     @Test
     fun should_be_loading_when_result_not_yield_already() {
         // Given
-        given(addressesRepository.getUserAddresses()).willReturn(Single.create { _ -> /* Never yield result */ })
+        given(addressesRepository.getUserAddresses(eq(false)))
+            .willReturn(Single.create { _ -> /* Never yield result */ })
 
         // When
         viewModel.fetchData()
@@ -128,7 +130,8 @@ class AccountAddressesViewModelTest {
     @Test
     fun should_not_be_loading_when_result_yields_error() {
         // Given
-        given(addressesRepository.getUserAddresses()).willReturn(Single.error(RuntimeException("Test emptyState")))
+        given(addressesRepository.getUserAddresses(eq(false)))
+            .willReturn(Single.error(RuntimeException("Test emptyState")))
 
         // When
         viewModel.fetchData()
@@ -140,7 +143,7 @@ class AccountAddressesViewModelTest {
     @Test
     fun should_show_local_address_and_error_state_when_ws_call_failed() {
         // Given
-        given(addressesRepository.getUserAddresses()).willReturn(Single.error(RuntimeException("Test error")))
+        given(addressesRepository.getUserAddresses(eq(false))).willReturn(Single.error(RuntimeException("Test error")))
         given(onlinePreferences.getAccount()).willReturn(Data.onlineAccount)
 
         // When
@@ -173,7 +176,7 @@ class AccountAddressesViewModelTest {
         val address2 = address.copy(id = 98765)
         val address3 = address.copy(id = 88888)
         val userAddresses = UserAddresses(listOf(address1), listOf(address2, address3))
-        given(addressesRepository.getUserAddresses()).willReturn(Single.just(userAddresses))
+        given(addressesRepository.getUserAddresses(eq(false))).willReturn(Single.just(userAddresses))
         given(onlinePreferences.getAccount()).willReturn(Data.onlineAccount)
 
         // When

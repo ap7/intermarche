@@ -59,7 +59,10 @@ interface AccountApi {
      * *********************************************/
 
     @GET("gestiondecompte/v1/moncompte/{accountId}/adresses")
-    fun getUserAddresses(@Path("accountId") accountId: String): Single<UserAddressesJson>
+    fun getUserAddresses(
+        @Path("accountId") accountId: String,
+        @Query("cart") fromCheckout: Boolean?
+    ): Single<UserAddressesJson>
 
     @POST("gestiondecompte/v1/moncompte/{accountId}/adresses")
     fun createUserAddress(

@@ -33,9 +33,9 @@ class NetworkUserAddressesRepository(
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : UserAddressesRepository {
 
-    override fun getUserAddresses(): Single<UserAddresses> = onlinePreferences.getAuthProfile()
+    override fun getUserAddresses(fromCheckout: Boolean): Single<UserAddresses> = onlinePreferences.getAuthProfile()
         ?.let {
-            accountApi.getUserAddresses(it.accountId).map { it.toUserAddresses(countries) }
+            accountApi.getUserAddresses(it.accountId, fromCheckout).map { it.toUserAddresses(countries) }
         }
         ?: Single.error(IllegalStateException("An auth profile should be defined to fetch user addresses."))
 

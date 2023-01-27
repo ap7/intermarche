@@ -75,7 +75,7 @@ class CheckoutAddressesUseCase(
         )
 
         val shippingAddresses: List<UserAddress> = kotlin.runCatching {
-            userAddressesRepository.getUserAddresses().await().shippingAddresses
+            userAddressesRepository.getUserAddresses(fromCheckout = true).await().shippingAddresses
         }.getOrElse { return Result.failure(it) }
 
         if (data.getMethod(Store.AccessMode.SHIPPING)
@@ -139,7 +139,7 @@ class CheckoutAddressesUseCase(
         )
 
         val shippingAddresses: List<UserAddress> = kotlin.runCatching {
-            userAddressesRepository.getUserAddresses().await().shippingAddresses
+            userAddressesRepository.getUserAddresses(fromCheckout = true).await().shippingAddresses
         }.getOrElse { return Result.failure(it) }
 
         val cities = userAddressesRepository.getShippedCities(storeId, shippingAddresses)
@@ -152,7 +152,7 @@ class CheckoutAddressesUseCase(
         return if (pickedShippingAddress != null) {
             Single.just(pickedShippingAddress)
         } else {
-            userAddressesRepository.getUserAddresses().map {
+            userAddressesRepository.getUserAddresses(fromCheckout = true).map {
                 if (it.shippingAddresses.isEmpty()) {
                     throw EmptyAddressesException()
                 } else {

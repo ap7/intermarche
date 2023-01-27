@@ -234,7 +234,7 @@ class CheckoutAddressesUseCaseTest {
         val cities = listOf(City(city = "Paris", postalCode = "75001"))
         given(userLocalStoreRepository.getLocalStore()).willReturn(StoreData.store)
 
-        given(userAddressesRepository.getUserAddresses()).willReturn(
+        given(userAddressesRepository.getUserAddresses(eq(true))).willReturn(
             Single.just(
                 UserAddresses(
                     billingAddresses = emptyList(),
@@ -272,7 +272,7 @@ class CheckoutAddressesUseCaseTest {
 
         given(userLocalStoreRepository.getLocalStore()).willReturn(StoreData.store)
 
-        given(userAddressesRepository.getUserAddresses()).willReturn(
+        given(userAddressesRepository.getUserAddresses(eq(true))).willReturn(
             Single.just(
                 UserAddresses(
                     billingAddresses = emptyList(),
@@ -322,7 +322,7 @@ class CheckoutAddressesUseCaseTest {
 
         given(userLocalStoreRepository.getLocalStore()).willReturn(StoreData.store)
 
-        given(userAddressesRepository.getUserAddresses()).willReturn(
+        given(userAddressesRepository.getUserAddresses(eq(true))).willReturn(
             Single.just(
                 UserAddresses(
                     billingAddresses = emptyList(),
@@ -373,7 +373,7 @@ class CheckoutAddressesUseCaseTest {
 
         given(userLocalStoreRepository.getLocalStore()).willReturn(StoreData.store)
 
-        given(userAddressesRepository.getUserAddresses()).willReturn(
+        given(userAddressesRepository.getUserAddresses(eq(true))).willReturn(
             Single.just(
                 UserAddresses(
                     billingAddresses = emptyList(),

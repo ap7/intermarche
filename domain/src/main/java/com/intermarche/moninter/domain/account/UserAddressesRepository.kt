@@ -11,7 +11,7 @@ interface UserAddressesRepository {
     /**
      * Get all user configured addresses.
      */
-    fun getUserAddresses(): Single<UserAddresses>
+    fun getUserAddresses(fromCheckout: Boolean = false): Single<UserAddresses>
 
     /**
      * Insert or update a user address

@@ -38,6 +38,7 @@ import com.intermarche.moninter.ui.account.management.discount.DiscountLegacyFra
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity
+import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActivity
 import com.intermarche.moninter.ui.account.resetPassword.NewPasswordActivity
 import com.intermarche.moninter.ui.account.resetPassword.PasswordResetRequestActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
@@ -103,7 +104,7 @@ class UriToIntentMapperFactory(
         )
     }
 }
-@Suppress("LongParameterList")
+@Suppress("LongParameterList", "LargeClass")
 class UriToIntentMapper(
     private val activity: BaseActivity,
     private val userStoresManager: UserStoresManager,
@@ -221,6 +222,8 @@ class UriToIntentMapper(
                         ignoreCase = true
                     ) -> storeDetailIntent(emitter)
                     it.startsWith(ORDER_HISTORY_PATH, ignoreCase = true) -> ordersIntent(emitter)
+                    it.startsWith(TICKETS_HISTORY_PATH, ignoreCase = true) ->
+                        receiptsIntent(emitter)
                     it.matches(FAVOURITE_PATH.toRegex()) -> manageFavouritePath(emitter)
                     it.matches(FAQ_PATH.toRegex()) -> emitter.onSuccess(
                         AccountFAQActivity.createIntent(
@@ -590,6 +593,15 @@ class UriToIntentMapper(
     private fun ordersIntent(emitter: SingleEmitter<Intent>) {
         if (userSession.isSignedIn()) {
             emitter.onSuccess(AccountOrdersListWithMarketPlaceActivity.createIntent(activity))
+        } else {
+            emitter.onSuccess(AccountActivity.createIntent(activity, true))
+        }
+    }
+
+    @SuppressLint("CheckResult")
+    private fun receiptsIntent(emitter: SingleEmitter<Intent>) {
+        if (userSession.isSignedIn()) {
+            emitter.onSuccess(OrdersHistoryActivity.createIntent(activity, 1))
         } else {
             emitter.onSuccess(AccountActivity.createIntent(activity, true))
         }

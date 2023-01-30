@@ -177,6 +177,14 @@ class OrdersHistoryViewModel(
             }
         }
     }
+
+    fun updateStartingPage(pos: Int) {
+        if (pos > -1) {
+            _ordersHistory.value = _ordersHistory.value.copy(
+                currentPagerIndex = pos
+            )
+        }
+    }
 }
 
 data class OrderItmUIData(
@@ -190,6 +198,7 @@ data class OrderItmSegmentUIData(
 )
 
 data class OrdersHistoryUIData(
+    val currentPagerIndex: Int = -1,
     val mkpEnabled: Boolean = true,
     val ticketEnabled: Boolean = true,
     val listOrders: State<List<OrderItmSegmentUIData>> = loading(),

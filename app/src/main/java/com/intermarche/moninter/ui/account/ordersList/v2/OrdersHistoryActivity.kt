@@ -37,7 +37,12 @@ class OrdersHistoryActivity :
     NavigableActivity(R.layout.generic_activity_nocart_compose, Type.ACCOUNT) {
 
     companion object {
-        fun createIntent(source: Context) = source.intentFor<OrdersHistoryActivity>()
+        const val STARTING_PAGER_INDEX_ORDERS = "starting_pager_index"
+
+        fun createIntent(source: Context, startPage: Int = -1) =
+            source.intentFor<OrdersHistoryActivity>().apply {
+                putExtra(STARTING_PAGER_INDEX_ORDERS, startPage)
+            }
     }
 
     @Inject
@@ -80,6 +85,7 @@ class OrdersHistoryActivity :
             }
         }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        viewModelItm.updateStartingPage(intent.getIntExtra(STARTING_PAGER_INDEX_ORDERS, -1))
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

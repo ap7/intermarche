@@ -33,6 +33,7 @@ internal const val MOBILE_LANDING_PATH = "/landing/.*"
 internal const val FAQ_PATH = "/faq/.*"
 
 internal const val ORDER_HISTORY_PATH = "/commandes"
+internal const val TICKETS_HISTORY_PATH = "/receipts"
 internal const val DETAILS_PRODUCT_PATH = "/produits/.*"
 internal const val RAYONS_PATH = "/rayons/.*"
 internal const val MAT_PATH = "mat"

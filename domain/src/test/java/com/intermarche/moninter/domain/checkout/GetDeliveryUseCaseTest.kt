@@ -192,10 +192,10 @@ class GetDeliveryUseCaseTest {
 
         // then
         assertTrue(res.isFailure)
-        assertTrue(res.exceptionOrNull() is GetDeliveriesUseCase.MinimumOrderAmountNotReachedException)
+        assertTrue(res.exceptionOrNull() is MinimumOrderAmountNotReachedException)
         assertEquals(
             minDeliveryAmount,
-            (res.exceptionOrNull() as GetDeliveriesUseCase.MinimumOrderAmountNotReachedException).minDeliveryAmount,
+            (res.exceptionOrNull() as MinimumOrderAmountNotReachedException).minDeliveryAmount,
             0.001
         )
     }
@@ -214,7 +214,7 @@ class GetDeliveryUseCaseTest {
 
         // Then
         assertTrue(res.isFailure)
-        assertTrue(res.exceptionOrNull() is GetDeliveriesUseCase.NoDeliveryOptionsException)
+        assertTrue(res.exceptionOrNull() is NoDeliveryOptionsException)
     }
 
     @Test

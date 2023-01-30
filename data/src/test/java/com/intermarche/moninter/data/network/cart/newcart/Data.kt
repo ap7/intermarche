@@ -48,7 +48,8 @@ class Data {
                         amount = 349.55,
                         numberItems = 2,
                         seller = CartSellerJson(ITM_SELLER_ID, ITM_SELLER_NAME),
-                        metaData = null
+                        metaData = null,
+                        volume = 0.0
                     )
                 )
 

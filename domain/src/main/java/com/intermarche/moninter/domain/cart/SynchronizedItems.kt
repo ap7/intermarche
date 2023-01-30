@@ -101,7 +101,8 @@ sealed class SynchronizedItems {
         val numberItems: Int,
         val seller: CartSeller,
         val conflict: CheckoutConflicts? = null,
-        val delivery: Delivery? = null
+        val delivery: Delivery? = null,
+        val volume: Double
     ) : Parcelable {
         val mkpStandardFreeDeliveryThresholdAmount: Double?
             get() = items.firstOrNull()?.product?.marketPlace?.delivery?.modes?.find {

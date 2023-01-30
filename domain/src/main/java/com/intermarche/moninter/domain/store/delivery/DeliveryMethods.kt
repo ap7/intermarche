@@ -55,7 +55,7 @@ data class DeliveryMethod(
     val hasMobileParking: Boolean,
     val isMovingForThePlanet: Boolean,
     val serviceProvidersMetaData: List<ServiceProviderMetaData>? = null,
-    val errors: Set<Error> = emptySet()
+    val error: Error? = null
 ) : Parcelable {
     fun availableTimeslots(): List<TimeSlot> {
         return daysList.flatMap { it.timeSlots }
@@ -156,7 +156,19 @@ data class DeliveryMethod(
     ) : Parcelable
 
     @Keep
-    sealed class Error() : Parcelable {
+    sealed class Error : Parcelable {
+        @Keep
+        @Parcelize
+        data class MinimumOrderAmount(val minimumOrderAmount: Double, val amount: Double) : Error()
+
+        @Keep
+        @Parcelize
+        object Unavailable : Error()
+
+        @Keep
+        @Parcelize
+        object Full : Error()
+
         @Keep
         @Parcelize
         data class VolumeConflict(val authorizedVolume: Int) : Error()

@@ -10,7 +10,10 @@ import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.utils.isNullOrEmpty
 import com.intermarche.moninter.utils.runSuspendCatching
 import kotlinx.coroutines.rx2.await
 
@@ -42,8 +45,10 @@ class GetDeliveriesUseCase(
                 customerId = rcId,
                 storeId = store.id,
                 cartSnapshot = cartSnapshot
-            ).map { validateCart(it) }
-                .getOrThrow()
+            ).map {
+                validateDeliveries(it)
+                enrichDeliveries(it)
+            }.getOrThrow()
         }
     }
 
@@ -57,7 +62,7 @@ class GetDeliveriesUseCase(
         }
     }
 
-    private fun validateCart(deliveries: Deliveries): Deliveries {
+    private fun validateDeliveries(deliveries: Deliveries): Deliveries {
         val deliveryMethods = deliveries.itmDeliveryMethods
         deliveryMethods?.let { itmDeliveryMethods ->
             val minAmount =
@@ -70,10 +75,43 @@ class GetDeliveriesUseCase(
         return deliveries
     }
 
-    class MinimumOrderAmountNotReachedException(val minDeliveryAmount: Double) : BusinessException()
-    class NoDeliveryOptionsException : BusinessException()
+    private fun enrichDeliveries(deliveries: Deliveries): Deliveries {
+        return if (!FeatureFlippingConfig.isNewTimeslotsEnabled()) deliveries
+        else deliveries.itmDeliveryMethods?.deliveryMethods?.entries
+            ?.map { (accessMode, deliveryMethod) ->
+                accessMode to enrichDeliveryMethod(deliveryMethod)
+            }?.toMap()
+            ?.let { deliveryMethods ->
+                deliveries.copy(
+                    itmDeliveryMethods = deliveries.itmDeliveryMethods.copy(
+                        deliveryMethods = deliveryMethods
+                    )
+                )
+            } ?: deliveries
+    }
+
+    private fun enrichDeliveryMethod(deliveryMethod: DeliveryMethod): DeliveryMethod {
+        val error = when {
+            deliveryMethod.error != null -> deliveryMethod.error
+            deliveryMethod.serviceStatus == DeliveryMethod.ServiceStatus.TEMPORARILY_UNAVAILABLE ||
+                deliveryMethod.daysList.isNullOrEmpty() -> DeliveryMethod.Error.Unavailable
+            !deliveryMethod.daysList.any { day ->
+                day.timeSlots.any { timeSlot ->
+                    timeSlot.status == DeliveryMethod.TimeSlot.Status.AVAILABLE
+                }
+            } -> DeliveryMethod.Error.Full
+            else -> null
+        }
+
+        return when {
+            error != null -> deliveryMethod.copy(error = error)
+            else -> deliveryMethod
+        }
+    }
 }
 
+class MinimumOrderAmountNotReachedException(val minDeliveryAmount: Double) : BusinessException()
+class NoDeliveryOptionsException : BusinessException()
 class MaximumItmProductsCountException(val exceed: Int) : BusinessException()
 class UserNotConnectedException : BusinessException()
 class AccountIncompleteException : BusinessException()

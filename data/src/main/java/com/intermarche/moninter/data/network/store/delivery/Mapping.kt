@@ -99,35 +99,32 @@ internal fun DeliveryMethodJson.toDeliveryMethod(
                 partnerType = it.partnerType
             )
         },
-        errors = metadata.toDeliveryMethodError(accessMode)
+        error = metadata.toDeliveryMethodError(accessMode)
     )
 }
 
 internal fun SynchronizeCartResponseJson.ShoppingCartJson.MetaDataJson?.toDeliveryMethodError(
     accessMode: AccessMode
-): Set<DeliveryMethod.Error> {
-    val errors = mutableSetOf<DeliveryMethod.Error>()
-    this?.invalid?.volumeConflict?.firstOrNull()?.deliveryTypeAuthorizedVolume
+): DeliveryMethod.Error? {
+    return this?.invalid?.volumeConflict?.firstOrNull()?.deliveryTypeAuthorizedVolume
         ?.find { it.deliveryType?.toAccessMode() == accessMode }
         ?.authorizedVolume?.let {
-            errors.add(DeliveryMethod.Error.VolumeConflict(it))
+            DeliveryMethod.Error.VolumeConflict(it)
         }
 
-    this?.invalid?.deliveryMethods
-        ?.firstOrNull {
-            when (it.deliveryMethod) {
-                "DRIVE" -> DRIVE == accessMode
-                "DRIVE_24" -> DRIVE24 == accessMode
-                "STORE_PICK_UP" -> PICKUP == accessMode
-                "HOME_DELIVERY",
-                "MKP_DELIVERY" -> SHIPPING == accessMode
-                else -> false
+        ?: this?.invalid?.deliveryMethods
+            ?.firstOrNull {
+                when (it.deliveryMethod) {
+                    "DRIVE" -> DRIVE == accessMode
+                    "DRIVE_24" -> DRIVE24 == accessMode
+                    "STORE_PICK_UP" -> PICKUP == accessMode
+                    "HOME_DELIVERY",
+                    "MKP_DELIVERY" -> SHIPPING == accessMode
+                    else -> false
+                }
+            }?.authorizedPaymentTypes?.let {
+                DeliveryMethod.Error.AuthorizedPaymentTypes(it.map { it.toPaymentType() })
             }
-        }?.authorizedPaymentTypes?.let {
-            errors.add(DeliveryMethod.Error.AuthorizedPaymentTypes(it.map { it.toPaymentType() }))
-        }
-
-    return errors
 }
 
 internal fun DeliveryMethodJson.DayJson.toDay(): DeliveryMethod.Day {

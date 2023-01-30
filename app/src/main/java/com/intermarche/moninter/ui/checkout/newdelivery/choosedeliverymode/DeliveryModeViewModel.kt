@@ -2,30 +2,39 @@ package com.intermarche.moninter.ui.checkout.newdelivery.choosedeliverymode
 
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
+import com.intermarche.moninter.domain.UnexpectedException
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.ui.checkout.newdelivery.DeliveryActivity
 import com.intermarche.moninter.ui.checkout.newdelivery.choosedeliverymode.infoscard.DeliveryModeInfosCardBuilder
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringRes
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
+import com.intermarche.moninter.utils.PriceFormatter
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
+import timber.log.Timber
 
 open class DeliveryModeViewModel(
     protected val deliveryMethod: DeliveryMethod,
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
-    viewModelScope: CoroutineScope,
+    protected val viewModelScope: CoroutineScope,
     backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) {
+    protected val singleEventMutable = MutableSharedFlow<ChooseDeliveryModeViewModel.SingleEvent>()
+    val singleEvent: SharedFlow<ChooseDeliveryModeViewModel.SingleEvent> = singleEventMutable
+
     protected val stateMutable = MutableStateFlow(
         DeliveryModeUiState(
             accessMode = deliveryMethod.accessMode,
@@ -55,7 +64,8 @@ open class DeliveryModeViewModel(
                 deliveryMethod.availableTimeslots().lastOrNull()?.start,
                 R.string.delivery_card_timeslots_end
             ),
-            infos = DeliveryModeInfosUiState.empty
+            infos = DeliveryModeInfosUiState.empty,
+            error = buildError()
         )
     )
     val state = stateMutable.asStateFlow()
@@ -72,8 +82,22 @@ open class DeliveryModeViewModel(
         }
     }
 
-    fun onClickSelect() {
-        // TODO
+    fun onClickSelect() = viewModelScope.launch {
+        val error = deliveryMethod.error
+        when (error) {
+            null -> {} // TO DO: next US continue to  timeslots
+            is DeliveryMethod.Error.MinimumOrderAmount,
+            is DeliveryMethod.Error.VolumeConflict ->
+                singleEventMutable.emit(
+                    ChooseDeliveryModeViewModel.SingleEvent.BackToCart(
+                        DeliveryActivity.DeliveryError(error = error, accessMode = deliveryMethod.accessMode)
+                    )
+                )
+            else ->
+                Timber.w(
+                    UnexpectedException("onClickSelect for ${error::class.java.canonicalName}")
+                )
+        }
     }
 
     private fun buildTimeslotsDateTimeLabel(
@@ -105,5 +129,66 @@ open class DeliveryModeViewModel(
 
     private fun ZonedDateTime.formatTimeForTimeSlotCard(): String {
         return format(DateTimeFormatter.ofPattern(getStringI18N(R.string.delivery_card_timeslots_time_formatter)))
+    }
+
+    private fun buildError(): DeliveryModeErrorUiState? {
+        val error = deliveryMethod.error
+        return when (error) {
+            null -> null
+            is DeliveryMethod.Error.MinimumOrderAmount -> buildMinimumErrorOrderAmount(error)
+            DeliveryMethod.Error.Full -> DeliveryModeErrorUiState(
+                title = stringRes(R.string.delivery_card_error_full_title),
+                message = stringRes(R.string.delivery_card_error_full_message)
+            )
+            is DeliveryMethod.Error.AuthorizedPaymentTypes -> DeliveryModeErrorUiState(
+                title = stringRes(R.string.delivery_card_error_invalid_title),
+                message = stringRes(R.string.delivery_card_error_invalid_message)
+            )
+            is DeliveryMethod.Error.VolumeConflict -> buildMaxVolumeError(error)
+
+            else -> // DeliveryMethod.Error.Unavailable or unhandled errors
+                DeliveryModeErrorUiState(
+                    title = stringRes(R.string.delivery_card_error_unavailable_title),
+                    message = stringRes(R.string.delivery_card_error_unavailable_message)
+                )
+        }
+    }
+
+    private fun buildMinimumErrorOrderAmount(error: DeliveryMethod.Error.MinimumOrderAmount): DeliveryModeErrorUiState {
+        val remainingAmount = error.minimumOrderAmount - error.amount
+        return DeliveryModeErrorUiState(
+            title = stringRes(
+                R.string.delivery_card_error_minimum_amount_title,
+                PriceFormatter.format(price = error.minimumOrderAmount, round = true)
+            ),
+            message = stringRes(
+                when (deliveryMethod.accessMode) {
+                    Store.AccessMode.DRIVE -> R.string.delivery_card_drive_error_minimum_amount_message
+                    Store.AccessMode.PICKUP -> R.string.delivery_card_pickup_error_minimum_amount_message
+                    Store.AccessMode.SHIPPING -> R.string.delivery_card_shipping_error_minimum_amount_message
+                    Store.AccessMode.DRIVE24 -> R.string.delivery_card_drive24_error_minimum_amount_message
+                },
+                PriceFormatter.format(price = remainingAmount)
+            ),
+            cta = R.string.delivery_card_error_cta_continue_shopping,
+            isBlocking = false,
+        )
+    }
+
+    private fun buildMaxVolumeError(
+        error: DeliveryMethod.Error.VolumeConflict
+    ): DeliveryModeErrorUiState {
+        val authorizedVolume = error.authorizedVolume.toString()
+        return DeliveryModeErrorUiState(
+            title = stringRes(R.string.delivery_card_error_max_volume_title, authorizedVolume),
+            message = stringRes(
+                if (deliveryMethod.accessMode == Store.AccessMode.DRIVE24)
+                    R.string.delivery_card_drive24_error_max_volume_message
+                else R.string.delivery_card_shipping_error_max_volume_message,
+                authorizedVolume
+            ),
+            cta = R.string.payment_max_volume_cta,
+            isBlocking = false,
+        )
     }
 }

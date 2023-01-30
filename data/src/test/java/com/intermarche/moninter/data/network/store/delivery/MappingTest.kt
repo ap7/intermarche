@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
 import org.threeten.bp.LocalDate
@@ -436,7 +437,7 @@ class MappingTest {
         val obtained = json.toDeliveryMethodError(DRIVE)
 
         // Then
-        assertEquals(obtained, emptySet<DeliveryMethod.Error>())
+        assertNull(obtained)
     }
 
     @Test
@@ -462,7 +463,7 @@ class MappingTest {
         val obtained = json.toDeliveryMethodError(DRIVE)
 
         // Then
-        assertEquals(setOf(DeliveryMethod.Error.VolumeConflict(60)), obtained)
+        assertEquals(DeliveryMethod.Error.VolumeConflict(60), obtained)
     }
 
     @Test
@@ -503,10 +504,8 @@ class MappingTest {
         val obtainedShipping = json.toDeliveryMethodError(SHIPPING)
 
         // Then
-        val expected = setOf(
-            DeliveryMethod.Error.AuthorizedPaymentTypes(
-                listOf(DeliveryMethod.PaymentOption.Type.ONLINE)
-            )
+        val expected = DeliveryMethod.Error.AuthorizedPaymentTypes(
+            listOf(DeliveryMethod.PaymentOption.Type.ONLINE)
         )
 
         assertEquals(expected, obtainedDrive)

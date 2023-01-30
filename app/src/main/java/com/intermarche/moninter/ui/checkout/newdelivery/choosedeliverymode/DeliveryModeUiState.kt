@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.checkout.newdelivery.choosedeliverymode
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ui.designsystem.PricingDetailRowUiState
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
@@ -15,7 +16,8 @@ data class DeliveryModeUiState(
     val timeslotsCountLabel: LabelHolder,
     val timeslotsStartLabel: LabelHolder,
     val timeslotsEndLabel: LabelHolder,
-    val infos: DeliveryModeInfosUiState
+    val infos: DeliveryModeInfosUiState,
+    val error: DeliveryModeErrorUiState?
 )
 
 data class DeliveryModeInfosUiState(
@@ -37,3 +39,10 @@ data class DeliveryModeInfosUiState(
         )
     }
 }
+
+data class DeliveryModeErrorUiState(
+    val title: LabelHolder,
+    val message: LabelHolder,
+    @StringRes val cta: Int = R.string.empty,
+    val isBlocking: Boolean = true,
+)

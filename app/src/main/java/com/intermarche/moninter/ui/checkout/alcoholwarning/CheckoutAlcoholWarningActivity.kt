@@ -96,7 +96,12 @@ class CheckoutAlcoholWarningActivity : BaseActivity(R.layout.checkout_warning_ac
             return
         }
         goTo(nextStep, requestCode = requestCode)
-        finish() // Remove this activity from the back stack.
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        setResult(resultCode, data)
+        finish()
     }
 }
 

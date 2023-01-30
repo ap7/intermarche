@@ -352,6 +352,7 @@
     </plurals>
     <string name="delivery_card_cta">Choisir</string>
     <string name="delivery_card_more_info_cta">Infos et tarifs</string>
+    <string name="delivery_card_more_info_cta_narrow">Infos</string>
     <string name="delivery_card_timeslots_start">entre %1$s à %2$s</string>
     <string name="delivery_card_timeslots_end">et %1$s à %2$s</string>
     <string name="delivery_card_timeslots_date_today">aujourd\'hui</string>
@@ -371,10 +372,29 @@
 
     <string name="delivery_card_infos_pricing_title">Tarifs</string>
 
+    <string name="delivery_card_error_unavailable_title">Temporairement indisponible</string>
+    <string name="delivery_card_error_unavailable_message">Veuillez utiliser un autre mode de livraison.</string>
+
+    <string name="delivery_card_error_full_title">Ce mode de livraison est complet</string>
+    <string name="delivery_card_error_full_message">Nous vous invitons à choisir un autre mode de retrait.</string>
+
+    <string name="delivery_card_error_invalid_title">@string/delivery_card_error_unavailable_title</string>
+    <string name="delivery_card_error_invalid_message">Le mode de livraison choisi ne permet pas de vous livrer l’intégralité de votre panier. Les produits de nos partenaires bénéficient d’un paiement en ligne uniquement. Nous vous invitons à choisir un autre mode de retrait.</string>
+
+    <string name="delivery_card_error_minimum_amount_title">Minimum de commande : %s</string>
+
+    <string name="delivery_card_error_max_volume_title">%s L maximum</string>
+
+    <string name="delivery_card_error_cta_continue_shopping">Continuer mes courses</string>
+
+    <string name="delivery_card_error_max_volume_cta">Modifiez les quantités</string>
+
     <string name="delivery_card_drives_timetable_title">Horaires magasin</string>
 
     <string name="delivery_card_drives_pricing">Frais de préparation</string>
 
+    <string name="delivery_card_drive_error_minimum_amount_message">Plus que %s d’achats de produits Intermarché pour profiter du Drive.</string>
+    <string name="delivery_card_pickup_error_minimum_amount_message">Plus que %s d’achats de produits Intermarché pour profiter du Drive Piéton.</string>
 
     <string name="delivery_card_shipping_conditions_max_volume">• Limitée à %s L de liquides lourds (lait, eau, lessive...) maximum par commande</string>
 
@@ -384,12 +404,20 @@
     <string name="delivery_card_shipping_pricing_threshold_segment">de %1$s à %2$s</string>
     <string name="delivery_card_shipping_pricing_threshold_above">dès %s</string>
 
+    <string name="delivery_card_shipping_error_minimum_amount_message">Plus que %s d’achats de produits Intermarché pour profiter de la livraison.</string>
+
+    <string name="delivery_card_shipping_error_max_volume_message">Votre panier contient plus de %s L. Réduisez les quantités pour bénéficier de la livraison.</string>
+
+
     <string name="delivery_card_drive24_schedule_title">Horaires</string>
     <string name="delivery_card_drive24_schedule">Accessible 24H/24 7J/7</string>
 
     <string name="delivery_card_drive24_pricing_subtitle">Frais de Drive 24</string>
     <string name="delivery_card_drive24_pricing">Frais de Drive 24</string>
 
+    <string name="delivery_card_drive24_error_minimum_amount_message">Plus que %s d’achats de produits Intermarché pour profiter du Drive 24.</string>
+
+    <string name="delivery_card_drive24_error_max_volume_message">Votre panier contient plus de %s L. Réduisez les quantités pour bénéficier du Drive 24.</string>
 
     <string name="error_service_unavailable">@string/error_ws</string>
     <string name="error_unexpected">Nous sommes désolés, nous n\'avons pas pu afficher l\'information.</string>
@@ -1152,7 +1180,7 @@
 
     <string name="payment_max_volume_error_empty_state">Votre panier dépasse le volume maximum autorisé de %s L. Pour bénéficier de ce mode de livraison, vous devez retirer certains produits de votre panier ou choisir un autre mode de livraison (suivant possibilité du point de vente).</string>
 
-    <string name="payment_max_volume_cta">Voir mon panier</string>
+    <string name="payment_max_volume_cta">Modifiez les quantités</string>
 
     <string name="payment_online_error_fallback_title">Le paiement a échoué</string>
     <string name="payment_online_error_fallback_msg">Pour vous simplifier les choses, nous vous recommandons de régler directement en magasin en choisissant le paiement à la réception.</string>
@@ -1621,6 +1649,9 @@
     <string name="shopping_cart_mkp_free_shopping_dialog_title">Livraison offerte vendeur partenaire</string>
     <string name="shopping_cart_mkp_free_shopping_dialog_message">La livraison offerte s’appliquera exclusivement
 aux frais d’expédition de ce vendeur partenaire.</string>
+    <string name="shopping_cart_fixerror_max_volume_drive24">Le Drive 24 est maintenant disponible.</string>
+    <string name="shopping_cart_fixerror_max_volume_shipping">La livraison est maintenant disponible.</string>
+
 
     <string name="substitution_all_title">Produits remplaçables (%d)</string>
     <string name="substitution_cancel_action">@string/cancel</string>

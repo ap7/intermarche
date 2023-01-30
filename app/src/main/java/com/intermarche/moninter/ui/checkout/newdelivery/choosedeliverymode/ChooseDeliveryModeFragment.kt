@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -11,6 +12,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseFragment
+import com.intermarche.moninter.ui.checkout.newdelivery.DeliveryActivity.Companion.DELIVERY_ERROR
+import com.intermarche.moninter.ui.checkout.newdelivery.DeliveryActivity.Companion.DELIVERY_ERROR_PARAM
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
@@ -44,7 +47,17 @@ class ChooseDeliveryModeFragment : BaseFragment() {
     private suspend fun listenSingleEvents() {
         viewModel.singleEvent.collect {
             when (it) {
-                is ChooseDeliveryModeViewModel.SingleEvent.BackToCart -> activity?.onBackPressed()
+                is ChooseDeliveryModeViewModel.SingleEvent.BackToCart -> {
+                    it.error?.let { error ->
+                        activity?.setResult(
+                            DELIVERY_ERROR,
+                            activity?.intent?.apply { putExtra(DELIVERY_ERROR_PARAM, error) }
+                        )
+                    } ?: run {
+                        activity?.setResult(AppCompatActivity.RESULT_CANCELED)
+                    }
+                    activity?.finish()
+                }
             }
         }
     }

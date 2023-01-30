@@ -29,6 +29,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.ui.checkout.shipping.OwnBagsDialogViewModel
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.store.delivery.toTitle
 import com.intermarche.moninter.ui.widget.CartHeaderViewModel
@@ -264,7 +265,7 @@ class DeliveryMethodsMainViewModel(
                     imageRef = imageRef,
                     descRes = R.string.delivery_error_min_command_msg
                 )
-            } else deliveryMethod.errors.firstOrNull()?.let {
+            } else deliveryMethod.error?.let {
                 EmptyStateModel(
                     titleRes = R.string.information,
                     descResData = when (it) {
@@ -275,6 +276,7 @@ class DeliveryMethodsMainViewModel(
                             )
                         is DeliveryMethod.Error.AuthorizedPaymentTypes ->
                             stringRes(R.string.delivery_method_error_authorized_payment)
+                        else -> LabelHolder.StringData("")
                     },
                     imageRef = imageRef,
                     primaryActionLabelRes = R.string.payment_max_volume_cta,

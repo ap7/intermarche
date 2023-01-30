@@ -46,7 +46,8 @@ class SynchronizeCartResponseJson {
             @SerializedName("itemsNumber") val numberItems: Int,
             @SerializedName("seller") val seller: CartSellerJson,
             @SerializedName("metaData") val metaData: MetaDataJson? = null,
-            @SerializedName("delivery") val delivery: DeliveryJson? = null
+            @SerializedName("delivery") val delivery: DeliveryJson? = null,
+            @SerializedName("volume") val volume: Double
         )
 
         @Keep

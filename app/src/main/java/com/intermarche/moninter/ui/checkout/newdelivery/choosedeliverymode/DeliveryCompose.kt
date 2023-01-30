@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.checkout.newdelivery.choosedeliverymode
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.spacedBy
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -26,8 +25,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment.Companion.CenterEnd
-import androidx.compose.ui.Alignment.Companion.CenterStart
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -44,11 +41,13 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ui.designsystem.TextButtonS
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.atoms.ItmTextButtonBlack
+import com.intermarche.moninter.ui.designsystem.atoms.SecondaryOutlinedButtonBlack
 import com.intermarche.moninter.ui.designsystem.atoms.TagPositive
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle1
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
@@ -127,7 +126,9 @@ private fun DeliveryModeCard(
     BoxWithConstraints(
         modifier = modifier
             .clip(shape = RoundedCornerShape(8.dp))
-            .background(color = ItmColors.white)
+            .background(
+                color = if (state.error?.isBlocking == true) ItmColors.grey100 else ItmColors.white
+            )
             .padding(16.dp)
     ) {
         val showIcon = maxWidth >= DELIVERY_MODE_CART_INNER_WIDTH_BREAKPOINT.dp
@@ -142,26 +143,75 @@ private fun DeliveryModeCard(
                     )
                 }
                 Column {
-                    DeliveryModeMainContent(
-                        state = state,
-                        onClickChangeUserAddress = onClickChangeUserAddress
+                    ResponsiveLeftRightContentLayout(
+                        minHorizontalSpacing = 8.dp,
+                        verticalSpacing = 4.dp,
+                        leftContent = { TextTitle2(labelRes = state.titleRes) },
+                        rightContent = state.freeLabel?.let {
+                            {
+                                TagPositive(
+                                    com.intermarche.moninter.ui.designsystem.utils.toString(
+                                        labelResData = it
+                                    )
+                                )
+                            }
+                        }
                     )
-                    Spacer(Modifier.height(16.dp))
-                    Box(modifier = Modifier.fillMaxWidth()) {
-                        ItmTextButtonBlack(
-                            modifier = Modifier.align(CenterStart),
-                            onClick = { expanded = !expanded },
-                            labelRes = R.string.delivery_card_more_info_cta,
-                            noMargins = true,
-                            drawableEndRes = if (expanded)
-                                DSR.drawable.ic_chevron_up
-                            else
-                                DSR.drawable.ic_chevron_down
+
+                    state.error?.let {
+                        DeliveryModeErrorContent(state = it)
+                    } ?: run {
+                        DeliveryModeMainContent(
+                            state = state,
+                            onClickChangeUserAddress = onClickChangeUserAddress
                         )
-                        ItmFilledButton(
-                            labelRes = R.string.delivery_card_cta,
-                            onClick = onClickSelect,
-                            modifier = Modifier.align(CenterEnd)
+                    }
+                    Spacer(Modifier.height(16.dp))
+
+                    if (state.error?.isBlocking != true) {
+                        ResponsiveLeftRightContentLayout(
+                            minHorizontalSpacing = 8.dp,
+                            verticalSpacing = 8.dp,
+                            leftContent = {
+                                ItmTextButtonBlack(
+                                    onClick = { expanded = !expanded },
+                                    labelRes = R.string.delivery_card_more_info_cta,
+                                    noMargins = true,
+                                    drawableEndRes = if (expanded)
+                                        DSR.drawable.ic_chevron_up
+                                    else
+                                        DSR.drawable.ic_chevron_down
+                                )
+                            },
+                            alternateLeftContents = listOf(
+                                {
+                                    ItmTextButtonBlack(
+                                        onClick = { expanded = !expanded },
+                                        labelRes = R.string.delivery_card_more_info_cta_narrow,
+                                        noMargins = true,
+                                        drawableEndRes = if (expanded)
+                                            DSR.drawable.ic_chevron_up
+                                        else
+                                            DSR.drawable.ic_chevron_down
+                                    )
+                                },
+                                { Spacer(Modifier) }
+                            ),
+                            rightContent = {
+                                state.error?.let {
+                                    SecondaryOutlinedButtonBlack(
+                                        label = com.intermarche.moninter.ui.designsystem.utils.toString(
+                                            labelRes = it.cta
+                                        ),
+                                        onClick = onClickSelect,
+                                    )
+                                } ?: run {
+                                    ItmFilledButton(
+                                        labelRes = R.string.delivery_card_cta,
+                                        onClick = onClickSelect,
+                                    )
+                                }
+                            }
                         )
                     }
                 }
@@ -181,20 +231,6 @@ private fun DeliveryModeMainContent(
     onClickChangeUserAddress: (() -> Unit)?,
 ) {
     with(state) {
-        TagOnRightOrBelowLayout(
-            minHorizontalSpacing = 8.dp,
-            verticalSpacing = 4.dp,
-            leftContent = { TextTitle2(labelRes = titleRes) },
-            rightContent = freeLabel?.let {
-                {
-                    TagPositive(
-                        com.intermarche.moninter.ui.designsystem.utils.toString(
-                            labelResData = it
-                        )
-                    )
-                }
-            }
-        )
         Row(verticalAlignment = CenterVertically) {
             TextContentSR(
                 labelString = deliveryAddress,
@@ -216,16 +252,40 @@ private fun DeliveryModeMainContent(
     }
 }
 
+@Composable
+private fun DeliveryModeErrorContent(
+    state: DeliveryModeErrorUiState
+) {
+    Column(modifier = Modifier.padding(top = 8.dp)) {
+        Row(horizontalArrangement = spacedBy(4.dp)) {
+            Icon(
+                painterResource(id = DSR.drawable.ic_information_system),
+                contentDescription = null,
+                tint = ItmColors.warningColor,
+                modifier = Modifier.size(16.dp)
+            )
+            TextContentMSB(
+                labelResData = state.title,
+                color = ItmColors.warningColor
+            )
+        }
+        TextContentMR(
+            labelResData = state.message
+        )
+    }
+}
+
 /*
  * Row layout, with right item aligned Right, when space is enough,
  * and Column, when horizontal space is missing.
  */
 @Composable
-private fun TagOnRightOrBelowLayout(
+private fun ResponsiveLeftRightContentLayout(
     modifier: Modifier = Modifier,
     minHorizontalSpacing: Dp = 0.dp,
     verticalSpacing: Dp = 0.dp,
     leftContent: @Composable () -> Unit,
+    alternateLeftContents: List<(@Composable () -> Unit)> = emptyList(),
     rightContent: (@Composable () -> Unit)?
 ) {
     if (rightContent == null) {
@@ -235,15 +295,23 @@ private fun TagOnRightOrBelowLayout(
         content = {
             leftContent()
             rightContent()
+            alternateLeftContents.forEach { it() }
         }
     ) { measurables, constraints ->
         val placeableLeft = measurables.first().measure(constraints)
-        val placeableRight = measurables.last().measure(constraints)
+        val placeableRight = measurables[1].measure(constraints)
 
-        if (
-            (placeableLeft.width + placeableRight.width + minHorizontalSpacing.roundToPx())
-            < constraints.maxWidth
-        ) {
+        val placeableLefts = mutableListOf(placeableLeft)
+        placeableLefts.addAll(
+            measurables.subList(fromIndex = 2, toIndex = measurables.size)
+                .map { it.measure(constraints) }
+        )
+
+        placeableLefts.firstOrNull { placeableLeft ->
+            (
+                placeableLeft.width + placeableRight.width + minHorizontalSpacing.roundToPx()
+                ) < constraints.maxWidth
+        }?.let { placeableLeft ->
             val containerHeight = kotlin.math.max(placeableLeft.height, placeableRight.height)
             layout(constraints.maxWidth, containerHeight) {
                 placeableLeft.place(0, (containerHeight - placeableLeft.height) / 2)
@@ -252,7 +320,7 @@ private fun TagOnRightOrBelowLayout(
                     y = (containerHeight - placeableRight.height) / 2
                 )
             }
-        } else {
+        } ?: run {
             val containerHeight = (
                 placeableLeft.height + placeableRight.height +
                     verticalSpacing.roundToPx()
@@ -274,7 +342,8 @@ val driveDeliveryModeFixture = DeliveryModeUiState(
     timeslotsStartLabel = stringRes(R.string.delivery_card_timeslots_start, "aujourd'hui", "12h00"),
     timeslotsEndLabel = stringRes(R.string.delivery_card_timeslots_end, "vendredi 28 décembre", "20h00"),
     freeLabel = LabelHolder.StringData("Offerte dès 150 € d'achats"),
-    infos = mockDeliveryInfoShipping
+    infos = mockDeliveryInfoShipping,
+    error = null
 )
 
 @Composable
@@ -282,7 +351,6 @@ val driveDeliveryModeFixture = DeliveryModeUiState(
 fun DeliveryModeCardPreview() {
     MonInterTheme {
         Column(verticalArrangement = spacedBy(16.dp)) {
-
             DeliveryModeCard(
                 state = driveDeliveryModeFixture,
                 onClickSelect = { /*TODO*/ },
@@ -300,6 +368,61 @@ fun DeliveryModeCardPreview() {
                 onClickSelect = { /*TODO*/ },
                 onClickChangeUserAddress = { },
                 modifier = Modifier.width(300.dp)
+            )
+        }
+    }
+}
+
+@Composable
+@Preview
+fun DeliveryModeCardErrorPreview() {
+    MonInterTheme {
+        Column(verticalArrangement = spacedBy(16.dp)) {
+            DeliveryModeCard(
+                state = driveDeliveryModeFixture.copy(
+                    error = DeliveryModeErrorUiState(
+                        title = LabelHolder.StringData("Minimum de commande 40 €"),
+                        message = LabelHolder.StringData(
+                            "Plus que X,XX € d’achats de produits Intermarché pour" +
+                                " profiter du Drive Piéton."
+                        ),
+                        cta = R.string.delivery_card_error_cta_continue_shopping,
+                        isBlocking = false,
+                    )
+                ),
+                onClickSelect = { /*TODO*/ },
+                onClickChangeUserAddress = { },
+                modifier = Modifier.width(360.dp)
+            )
+
+            DeliveryModeCard(
+                state = driveDeliveryModeFixture.copy(
+                    error = DeliveryModeErrorUiState(
+                        title = LabelHolder.StringData("Minimum de commande 40 €"),
+                        message = LabelHolder.StringData(
+                            "Plus que X,XX € d’achats de produits Intermarché pour " +
+                                "profiter du Drive Piéton."
+                        ),
+                        cta = R.string.delivery_card_error_cta_continue_shopping,
+                        isBlocking = false,
+                    )
+                ),
+                onClickSelect = { /*TODO*/ },
+                onClickChangeUserAddress = { },
+                modifier = Modifier.width(328.dp)
+            )
+            DeliveryModeCard(
+                state = driveDeliveryModeFixture.copy(
+                    error = DeliveryModeErrorUiState(
+                        title = LabelHolder.StringData("Temporairement indisponible"),
+                        message = LabelHolder.StringData("Veuillez utiliser un autre mode de livraison."),
+                        cta = R.string.delivery_card_cta,
+                        isBlocking = true,
+                    )
+                ),
+                onClickSelect = { /*TODO*/ },
+                onClickChangeUserAddress = { },
+                modifier = Modifier.width(328.dp)
             )
         }
     }

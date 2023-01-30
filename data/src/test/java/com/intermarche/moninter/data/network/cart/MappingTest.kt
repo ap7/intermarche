@@ -71,7 +71,8 @@ class MappingTest {
                     amount = 349.55,
                     cartType = CartType.PDV,
                     numberItems = 1,
-                    seller = CartSellerJson(ITM_SELLER_ID, ITM_SELLER_NAME)
+                    seller = CartSellerJson(ITM_SELLER_ID, ITM_SELLER_NAME),
+                    volume = 0.0
                 )
             )
         )
@@ -242,7 +243,8 @@ class MappingTest {
                         name = ITM_SELLER_NAME,
                         amount = 349.55
                     ),
-                    conflict = null
+                    conflict = null,
+                    volume = 0.0
                 )
             )
         )

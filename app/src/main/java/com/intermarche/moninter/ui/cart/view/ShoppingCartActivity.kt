@@ -186,6 +186,13 @@ class ShoppingCartActivity :
                 ) { _ ->
                     viewModel.addListOfProductToCart(singleEvent.deletedItems)
                 }
+            is ShoppingCartViewModel.SingleEvent.ToastPositive ->
+                displaySnackbar(
+                    view = getSnackBarContainer(),
+                    messageRes = singleEvent.message,
+                    duration = Snackbar.LENGTH_LONG,
+                    snackbarType = SnackbarType.POSITIVE
+                )
             is ShoppingCartViewModel.SingleEvent.ShowProductsCountExceededDialog ->
                 showAddProductLimitationDialog(
                     context = this@ShoppingCartActivity,
@@ -313,6 +320,9 @@ class ShoppingCartActivity :
             resultCode = result.resultCode,
             deliveries = result.data?.getParcelableExtra<Deliveries>(
                 DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_PARAM
+            ),
+            deliveryError = result.data?.getParcelableExtra<DeliveryActivity.DeliveryError>(
+                DeliveryActivity.DELIVERY_ERROR_PARAM
             )
         )
     }

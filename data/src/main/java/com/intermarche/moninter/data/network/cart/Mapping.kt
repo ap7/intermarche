@@ -78,9 +78,11 @@ private fun CartJson.toDomain(metadata: ShoppingCartJson.MetaDataJson?): Cart = 
     cartType = cartType,
     amount = amount,
     numberItems = numberItems,
+
     seller = seller.toDomain(cartType == PDV, cartAmount = amount),
     conflict = metaData?.toCheckoutConflicts(),
-    delivery = delivery?.toDomain(metadata)
+    delivery = delivery?.toDomain(metadata),
+    volume = volume
 )
 
 private fun DeliveryJson.toDomain(metadata: ShoppingCartJson.MetaDataJson?) = Delivery(

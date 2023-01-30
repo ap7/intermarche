@@ -364,6 +364,8 @@
   <string name="delivery_card_drives_timetable_title">T_Horaires magasin</string>
 
   <string name="delivery_card_drives_pricing">T_Frais de préparation</string>
+  <string name="delivery_card_drive_error_minimum_amount_message">T_Plus que %s d’achats de produits Intermarché pour profiter du Drive.</string>
+  <string name="delivery_card_pickup_error_minimum_amount_message">T_Plus que %s d’achats de produits Intermarché pour profiter du Drive Piéton.</string>
 
 
   <string name="delivery_card_shipping_conditions_max_volume">T_• Limitée à %s L de liquides lourds (lait, eau, lessive...) maximum par commande</string>
@@ -374,14 +376,22 @@
   <string name="delivery_card_shipping_pricing_threshold_segment">T_de %1$s à %2$s</string>
   <string name="delivery_card_shipping_pricing_threshold_above">T_dès %s</string>
 
+  <string name="delivery_card_shipping_error_minimum_amount_message">T_Plus que %s d’achats de produits Intermarché pour profiter de la livraison.</string>
+
+  <string name="delivery_card_shipping_error_max_volume_message">T_Votre panier contient plus de %s L. Réduisez les quantités pour bénéficier de la livraison.</string>
+
   <string name="delivery_card_drive24_schedule_title">T_Horaires</string>
   <string name="delivery_card_drive24_schedule">T_Accessible 24H/24 7J/7</string>
 
   <string name="delivery_card_drive24_pricing_subtitle">T_Frais de Drive 24</string>
   <string name="delivery_card_drive24_pricing">T_Frais de Drive 24</string>
 
+  <string name="delivery_card_shipping_error_minimum_amount_message">Plus que %s d’achats de produits Intermarché pour profiter de la livraison.</string>
 
-    <string name="error_service_unavailable">@string/error_ws</string>
+  <string name="delivery_card_shipping_error_max_volume_message">Votre panier contient plus de %s L. Réduisez les quantités pour bénéficier de la livraison.</string>
+
+
+  <string name="error_service_unavailable">@string/error_ws</string>
     <string name="error_unexpected">Lamentamos, mas não nos foi possível apresentar a informação.</string>
     <string name="error_operation_failed">Lamentamos, mas não nos foi possível efetuar a operação</string>
     <string name="error_no_network">Ligação perdida!\n Tente novamente mais tarde.</string>
@@ -1530,8 +1540,11 @@
     </plurals>
     <string name="shopping_cart_unavailable_service_promo_cancel">T_Modifier mon panier</string>
 
+  <string name="shopping_cart_fixerror_max_volume_drive24">Le Drive 24 est maintenant disponible.</string>
+  <string name="shopping_cart_fixerror_max_volume_shipping">La livraison est maintenant disponible.</string>
 
-    <string name="substitution_all_title">Produtos substituíveis (%d)</string>
+
+  <string name="substitution_all_title">Produtos substituíveis (%d)</string>
     <string name="substitution_cancel_action">@string/cancel</string>
     <string name="substitution_not_substitutable">Não é possível substituir o produto</string>
     <string name="substitution_header_action_label">Tudo</string>

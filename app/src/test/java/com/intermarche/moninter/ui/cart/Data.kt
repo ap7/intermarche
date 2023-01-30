@@ -60,7 +60,8 @@ object Data {
             id = ITM_SELLER_ID, name = ITM_SELLER_NAME, amount = null
         ),
         conflict = null,
-        delivery = null
+        delivery = null,
+        volume = 0.0
     )
     val mkpCart = itmCart.copy(
         cartId = "5678",

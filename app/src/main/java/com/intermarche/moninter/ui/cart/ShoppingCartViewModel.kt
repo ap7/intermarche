@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.cart
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -23,6 +24,8 @@ import com.intermarche.moninter.domain.checkout.AccountIncompleteException
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.MaximumItmProductsCountException
+import com.intermarche.moninter.domain.checkout.MinimumOrderAmountNotReachedException
+import com.intermarche.moninter.domain.checkout.NoDeliveryOptionsException
 import com.intermarche.moninter.domain.checkout.UserNotConnectedException
 import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 import com.intermarche.moninter.domain.checkout.deliveries.DeliveriesConflictFoundException
@@ -32,6 +35,8 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
@@ -41,6 +46,7 @@ import com.intermarche.moninter.ui.cart.advertising.TensionCartViewModel
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.delivery.CheckoutFooterUiState
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
+import com.intermarche.moninter.ui.checkout.newdelivery.DeliveryActivity
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
 import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
@@ -86,6 +92,8 @@ class ShoppingCartViewModel(
     val state: StateFlow<ShoppingCartUiState> = _state
 
     private var filledCart: FilledSynchronizedItems? = null
+    var deliveries: Deliveries? = null
+    private var deliveryConflictToFix: DeliveryActivity.DeliveryError? = null
 
     sealed class SingleEvent {
         object ToastOnlinePaymentOnly : SingleEvent()
@@ -94,6 +102,7 @@ class ShoppingCartViewModel(
         data class ToastCommonError(val throwable: Throwable) : SingleEvent()
         data class ToastMessage(val resId: Int) : SingleEvent()
         data class ToastCancelDeletion(val deletedItems: List<Pair<Product, Int>>) : SingleEvent()
+        data class ToastPositive(@StringRes val message: Int) : SingleEvent()
         data class ShowProductsCountExceededDialog(val exceeded: Int) : SingleEvent()
         data class ShowBusinessErrorDialog(val titleRes: Int, val message: LabelHolder) : SingleEvent()
         data class ShowUnsynchronizedCartDialog(val onDismiss: (() -> Unit)) : SingleEvent()
@@ -125,8 +134,6 @@ class ShoppingCartViewModel(
         tensionCartUseCase = advertisingUseCase,
         viewModelScope = viewModelScope
     )
-
-    var deliveries: Deliveries? = null
 
     private val commercialGameIds = mutableSetOf<Int>()
 
@@ -184,6 +191,7 @@ class ShoppingCartViewModel(
                 filledCart = carts,
             )
             updateStateOnSyncCart(carts)
+            checkDeliveryErrorFixed(carts)
         }.onFailure {
             if (state.value.emptyState == null && state.value.carts.isEmpty()) {
                 _state.update { it.copy(emptyState = buildErrorState()) }
@@ -587,6 +595,7 @@ class ShoppingCartViewModel(
     }
 
     private suspend fun getDeliveries() {
+        deliveryConflictToFix = null
         if (!FeatureFlippingConfig.isAnonymousCartEnabled() && !userSession.isSignedIn()) {
             _singleEvent.emit(SingleEvent.GoToAuthentication)
         } else {
@@ -635,7 +644,32 @@ class ShoppingCartViewModel(
         )
     }
 
-    fun onCheckoutResult(resultCode: Int, deliveries: Deliveries?) = viewModelScope.launch(backgroundDispatcher) {
+    private suspend fun checkDeliveryErrorFixed(carts: FilledSynchronizedItems) {
+        deliveryConflictToFix?.let { deliveryError ->
+            val error = deliveryError.error
+            when (error) {
+                is DeliveryMethod.Error.VolumeConflict -> {
+                    if ((carts.getITMCart()?.volume ?: Double.MAX_VALUE) <= error.authorizedVolume.toDouble()) {
+                        deliveryConflictToFix = null
+                        _singleEvent.emit(
+                            SingleEvent.ToastPositive(
+                                if (deliveryError.accessMode == Store.AccessMode.DRIVE24)
+                                    R.string.shopping_cart_fixerror_max_volume_drive24
+                                else R.string.shopping_cart_fixerror_max_volume_shipping
+                            )
+                        )
+                    }
+                }
+                else -> {}
+            }
+        }
+    }
+
+    fun onCheckoutResult(
+        resultCode: Int,
+        deliveries: Deliveries?,
+        deliveryError: DeliveryActivity.DeliveryError?
+    ) = viewModelScope.launch(backgroundDispatcher) {
         if (resultCode == DeliveryMethodsActivity.CUMBERSOME_DELETION_RESULT_CODE) {
             _singleEvent.emit(
                 SingleEvent.ToastMessage(
@@ -653,6 +687,8 @@ class ShoppingCartViewModel(
                     Throwable("cart conflict")
                 )
             )
+        } else if (resultCode == DeliveryActivity.DELIVERY_ERROR) {
+            deliveryConflictToFix = deliveryError
         }
     }
 
@@ -667,7 +703,7 @@ class ShoppingCartViewModel(
 
             is BusinessException -> {
                 val message: LabelHolder = when (throwable) {
-                    is GetDeliveriesUseCase.MinimumOrderAmountNotReachedException -> {
+                    is MinimumOrderAmountNotReachedException -> {
                         tagManager.sendErrorLaunchCheckout(TagError.ERROR_CHECKOUT_MIN_CART, throwable)
                         tagManager.tagScreenView(ShoppingCartActivity.MINIMUM_CART_DIALOG_SCREEN_TAG)
                         stringRes(
@@ -675,7 +711,7 @@ class ShoppingCartViewModel(
                             PriceFormatter.format(price = throwable.minDeliveryAmount)
                         )
                     }
-                    is GetDeliveriesUseCase.NoDeliveryOptionsException -> {
+                    is NoDeliveryOptionsException -> {
                         tagManager.sendErrorLaunchCheckout(TagError.ERROR_TIME_SLOTS_REQUEST, throwable)
                         stringRes(R.string.shopping_cart_no_options_warning_dialog_msg)
                     }

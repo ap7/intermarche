@@ -81,7 +81,8 @@ object Data {
             catalog = SynchronizedItems.CartType.PDV,
             timeSlots = deliveryMethods,
             packages = null
-        )
+        ),
+        volume = 0.0
     )
 
     val seller = SynchronizedItems.CartSeller(id = "1", name = "Boutique de test", amount = 1000.0)

@@ -637,7 +637,8 @@ class LocalShoppingCartRepositoryTest {
                     conflict = null,
                     valorization = null,
                     animations = null,
-                    lotProductsList = null
+                    lotProductsList = null,
+                    volume = 0.0
                 )
             ),
             isPresentAlcoholProduct = isPresentAlcoholProduct

@@ -21,7 +21,8 @@ import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
 fun CartDeliveryResponseJson.CartResponseJson.toItmDelivery(
-    metaData: CartDeliveryResponseJson.MetaDataJson? = null
+    metaData: CartDeliveryResponseJson.MetaDataJson? = null,
+    amount: Double
 ): DeliveryMethods? {
     return kotlin.runCatching {
         with(delivery!!.deliveryMethods!!) {
@@ -32,25 +33,25 @@ fun CartDeliveryResponseJson.CartResponseJson.toItmDelivery(
                     homeDelivery?.let {
                         put(
                             Store.AccessMode.SHIPPING,
-                            it.toDeliveryMethod(Store.AccessMode.SHIPPING, metaData)
+                            it.toDeliveryMethod(Store.AccessMode.SHIPPING, metaData, amount)
                         )
                     }
                     drive?.let {
                         put(
                             Store.AccessMode.DRIVE,
-                            it.toDeliveryMethod(Store.AccessMode.DRIVE, metaData)
+                            it.toDeliveryMethod(Store.AccessMode.DRIVE, metaData, amount)
                         )
                     }
                     drive24?.let {
                         put(
                             Store.AccessMode.DRIVE24,
-                            it.toDeliveryMethod(Store.AccessMode.DRIVE24, metaData)
+                            it.toDeliveryMethod(Store.AccessMode.DRIVE24, metaData, amount)
                         )
                     }
                     storePickup?.let {
                         put(
                             Store.AccessMode.PICKUP,
-                            it.toDeliveryMethod(Store.AccessMode.PICKUP, metaData)
+                            it.toDeliveryMethod(Store.AccessMode.PICKUP, metaData, amount)
                         )
                     }
                 }.toMap(),
@@ -71,6 +72,7 @@ fun CartDeliveryResponseJson.CartResponseJson.toItmDelivery(
                     ),
                     conflict = null,
                     delivery = null,
+                    volume = 0.0
                 )
             )
         }
@@ -81,7 +83,8 @@ fun CartDeliveryResponseJson.CartResponseJson.toItmDelivery(
 internal fun CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2Json
 .toDeliveryMethod(
     accessMode: Store.AccessMode,
-    metaData: CartDeliveryResponseJson.MetaDataJson?
+    metaData: CartDeliveryResponseJson.MetaDataJson?,
+    amount: Double
 ): DeliveryMethod {
     val locationExtraCostAmount = housingExtraCostAmount ?: 0.0
     val hasPositiveLocationExtraCost =
@@ -123,7 +126,7 @@ internal fun CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2
         hasMobileParking = parkingMobileEnabled ?: false,
         isMovingForThePlanet = isMovingForThePlanet ?: false,
         serviceProvidersMetaData = providerMetaData?.map { it.toDomain() },
-        errors = metaData.toDeliveryMethodError(accessMode)
+        error = metaData?.toDeliveryMethodError(this, amount)
     )
 }
 

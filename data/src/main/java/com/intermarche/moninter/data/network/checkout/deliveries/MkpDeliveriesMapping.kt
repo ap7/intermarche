@@ -56,4 +56,5 @@ private fun CartDeliveryResponseJson.CartResponseJson.toMkpCart() = Synchronized
         name = seller.name,
         amount = amount
     ),
+    volume = 0.0
 )

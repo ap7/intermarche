@@ -7,8 +7,12 @@ import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.ui.checkout.newdelivery.DeliveryActivity
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.merge
+import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.launch
 
 class ChooseDeliveryModeViewModel(
@@ -18,11 +22,12 @@ class ChooseDeliveryModeViewModel(
 ) : ViewModel() {
 
     sealed class SingleEvent {
-        object BackToCart : SingleEvent()
+        data class BackToCart(
+            val error: DeliveryActivity.DeliveryError? = null
+        ) : SingleEvent()
     }
 
     private val _singleEvent = MutableSharedFlow<SingleEvent>()
-    val singleEvent: SharedFlow<SingleEvent> = _singleEvent
 
     // Move to "State" if retryStepOne
     val deliveryModes = chooseDeliveryUseCase.sortedDeliveryMethods.map {
@@ -39,8 +44,12 @@ class ChooseDeliveryModeViewModel(
         }
     }
 
+    val singleEvent: SharedFlow<SingleEvent> = (
+        deliveryModes.map { it.singleEvent } + _singleEvent
+        ).merge().shareIn(scope = viewModelScope, started = SharingStarted.Lazily)
+
     fun onClickBack() = viewModelScope.launch {
-        _singleEvent.emit(SingleEvent.BackToCart)
+        _singleEvent.emit(SingleEvent.BackToCart())
     }
 }
 

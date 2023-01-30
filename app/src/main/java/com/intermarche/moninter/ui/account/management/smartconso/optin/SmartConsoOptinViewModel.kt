@@ -32,12 +32,13 @@ class SmartConsoOptinViewModel(
 
     override fun onOptinUpdateComplete(optin: Boolean) {
         super.onOptinUpdateComplete(optin)
-        if (optin) {
-            redirectionLiveData.value =
-                if (!onlinePreferences.isSmartConsoQuestionnaireOnBoardingShowed()) ONBORDING else QUESTIONNAIRE
+        val redirection = if (optin) {
+            if (!onlinePreferences.isSmartConsoQuestionnaireOnBoardingShowed()) ONBORDING
+            else QUESTIONNAIRE
         } else {
-            redirectionLiveData.value = RECAP
+            RECAP
         }
+        redirectionLiveData.postValue(redirection)
     }
 
     override fun onOptinUpdateFailed(optin: Boolean, throwable: Throwable) {

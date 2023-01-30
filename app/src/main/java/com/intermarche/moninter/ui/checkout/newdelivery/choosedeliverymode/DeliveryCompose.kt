@@ -40,6 +40,7 @@ import com.intermarche.moninter.design_system.R as DSR
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ui.designsystem.TextButtonS
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.atoms.ItmTextButtonBlack
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryOutlinedButtonBlack
 import com.intermarche.moninter.ui.designsystem.atoms.TagPositive
@@ -51,6 +52,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentMSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle1
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
+import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringRes
@@ -68,33 +70,50 @@ fun ChooseDeliveryModeScreen(
                 titleRes = R.string.delivery_mode_screen_title
             )
         },
-        modifier = Modifier
-            .fillMaxSize()
-
+        modifier = Modifier.fillMaxSize(),
     ) { paddingValues ->
-        val paddingModifier = Modifier.padding(paddingValues = paddingValues)
-        Column(
-            modifier = paddingModifier
-                .fillMaxSize()
-                .background(color = ItmColors.grey50)
-                .verticalScroll(rememberScrollState())
-                .padding(16.dp),
-            verticalArrangement = spacedBy(16.dp)
-        ) {
-            TextTitle1(
-                labelRes = R.string.delivery_mode_title,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 16.dp)
-            )
-            viewModel.deliveryModes.forEach { viewModel ->
-                DeliveryModeCard(
-                    viewModel = viewModel,
-                    modifier = Modifier.fillMaxWidth()
+        ChooseDeliveryModeContent(
+            viewModel = viewModel,
+            modifier = Modifier.padding(paddingValues = paddingValues)
+        )
+    }
+}
+
+@Composable
+fun ChooseDeliveryModeContent(
+    viewModel: ChooseDeliveryModeViewModel,
+    modifier: Modifier
+) {
+    val uiState = viewModel.state.collectAsState().value
+    when {
+        uiState.isLoading ->
+            ItmLoaderLarge(modifier = modifier, withContaner = true)
+        uiState.emptyState != null ->
+            EmptyStateFromModel(modifier = modifier, emptyStateModel = uiState.emptyState)
+        else ->
+            Column(
+                modifier = modifier
+                    .fillMaxSize()
+                    .background(color = ItmColors.grey50)
+                    .verticalScroll(rememberScrollState())
+                    .padding(16.dp),
+                verticalArrangement = spacedBy(16.dp)
+            ) {
+                TextTitle1(
+                    labelRes = R.string.delivery_mode_title,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 16.dp)
                 )
+
+                viewModel.deliveryModes.forEach { viewModel ->
+                    DeliveryModeCard(
+                        viewModel = viewModel,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
             }
-        }
     }
 }
 

@@ -77,10 +77,9 @@ class ChooseDeliveryModeFragment : BaseFragment() {
         }
     }
 
-    private val refreshDeliveriesOnResultLauncher = registerForActivityResult(
+    val refreshDeliveriesOnResultLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) {
-        activity?.setResult(DeliveryActivity.RESULT_RELOAD_DELIVERIES)
-        activity?.finish()
+        viewModel.refreshDeliveries()
     }
 }

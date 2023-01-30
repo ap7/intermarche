@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.UnexpectedException
 import com.intermarche.moninter.domain.UnexpectedHttpException
 import com.intermarche.moninter.domain.utils.buildGson
 import java.net.ConnectException
+import java.net.HttpURLConnection.HTTP_BAD_GATEWAY
 import java.net.HttpURLConnection.HTTP_BAD_REQUEST
 import java.net.HttpURLConnection.HTTP_CONFLICT
 import java.net.HttpURLConnection.HTTP_FORBIDDEN
@@ -66,7 +67,7 @@ object GlobalNetworkErrorMapper {
                 formatErrorCode(t.code(), errorCode, traceId)
             )
             HTTP_CONFLICT -> handleConflictError(errorBody, t, errorCode, traceId)
-            HTTP_UNAVAILABLE, HTTP_GATEWAY_TIMEOUT -> UnavailableServiceException(
+            HTTP_UNAVAILABLE, HTTP_GATEWAY_TIMEOUT, HTTP_BAD_GATEWAY -> UnavailableServiceException(
                 errorBody,
                 t,
                 formatErrorCode(t.code(), errorCode, traceId)

@@ -5,7 +5,13 @@ import androidx.annotation.StringRes
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ui.designsystem.PricingDetailRowUiState
+import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
+
+data class ChooseDeliveryModeUiState(
+    val isLoading: Boolean,
+    val emptyState: EmptyStateModel? = null
+)
 
 data class DeliveryModeUiState(
     val accessMode: Store.AccessMode,

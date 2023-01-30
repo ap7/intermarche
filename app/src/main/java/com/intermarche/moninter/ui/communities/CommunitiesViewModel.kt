@@ -96,6 +96,11 @@ class CommunitiesViewModel(
         matchingResponse: CommunityStatusResponse,
         community: MutableStateFlow<CommunitiesUIState>
     ) {
+        val pregnancyOngoing = if (matchingResponse.communityType == CommunityType.BABY) {
+            matchingResponse.communityDetails
+                ?.children?.firstOrNull()?.birthDate?.let { false } ?: true
+        } else false
+
         community.update {
             it.copy(
                 type = matchingResponse.communityType,
@@ -107,8 +112,7 @@ class CommunitiesViewModel(
                 remainingDays = matchingResponse.expirationDate?.let {
                     ChronoUnit.DAYS.between(now.localDate(), it).toInt()
                 },
-                pregnancyOngoing = matchingResponse.communityDetails
-                    ?.children?.firstOrNull()?.birthDate?.let { false } ?: true,
+                pregnancyOngoing = pregnancyOngoing,
                 validSubscription = matchingResponse.expirationDate?.let {
                     it.isAfter(now.localDate())
                 }

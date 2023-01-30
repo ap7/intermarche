@@ -18413,6 +18413,198 @@
       }
     },
     {
+      "technicalName": "interaction_communities_subscription",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "communautes"
+          },
+          {
+            "key": "event_action",
+            "value": "inscription communautes"
+          },
+          {
+            "key": "event_label",
+            "value": "%community_choice% = familles_nombreuses, bebes, petits_budgets"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_communities_products",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "communautes"
+          },
+          {
+            "key": "event_action",
+            "value": "voir produits communautes"
+          },
+          {
+            "key": "event_label",
+            "value": "%community_choice% = familles_nombreuses, bebes, petits_budgets"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_communities_renew",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "communautes"
+          },
+          {
+            "key": "event_action",
+            "value": "renouveler mes justificatifs"
+          },
+          {
+            "key": "event_label",
+            "value": "%community_choice% = familles_nombreuses, bebes, petits_budgets"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_communities_subscription_final",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "communautes"
+          },
+          {
+            "key": "event_action",
+            "value": "validation inscription communautes"
+          },
+          {
+            "key": "event_label",
+            "value": "%community_choice% = familles_nombreuses, bebes, petits_budgets"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_communities_unsubscribe_ok",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "communautes"
+          },
+          {
+            "key": "event_action",
+            "value": "validation desinscription communautes"
+          },
+          {
+            "key": "event_label",
+            "value": "%community_choice% = familles_nombreuses, bebes, petits_budgets"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_communities_unsubscribe_cancel",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "communautes"
+          },
+          {
+            "key": "event_action",
+            "value": "annulation desinscription communautes"
+          },
+          {
+            "key": "event_label",
+            "value": "%community_choice% = familles_nombreuses, bebes, petits_budgets"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_communities_file",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "communautes"
+          },
+          {
+            "key": "event_action",
+            "value": "choisir fichier"
+          },
+          {
+            "key": "event_label",
+            "value": "%community_choice% = familles_nombreuses, bebes, petits_budgets"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_communities_restart",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "communautes"
+          },
+          {
+            "key": "event_action",
+            "value": "refaire demande"
+          },
+          {
+            "key": "event_label",
+            "value": "%community_choice% = familles_nombreuses, bebes, petits_budgets"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
       "technicalName": "interaction_merge_carts",
       "value": {
         "type": "generic",

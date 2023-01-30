@@ -82,6 +82,10 @@ class CommunityFamilyAttachmentActivity : CommunityBaseActivity() {
                 openFileFromUri(viewModel.getAttachment(it.pos))
             }
             CommunityFamilyAttachmentAction.ValidateAttachments -> {
+                tagManager.tagEvent(
+                    getString(R.string.interaction_communities_subscription_final),
+                    getTrackingCommunityType()
+                )
                 viewModel.validateSubscription(
                     (
                         intent.getSerializableExtra(KEY_TYPE_SUBSCRIPTION) as CommunityStatusType?

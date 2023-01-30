@@ -9,7 +9,6 @@ import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_COMMUNITIES_CGU
-import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase.Companion.COMMUNITY_TYPE_BABY
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase.Companion.COMMUNITY_TYPE_BUDGET
 import com.intermarche.moninter.domain.community.CommunityStatus
@@ -22,6 +21,9 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.communities.CommunityBaseActivity.Companion.COMMUNITIES_CANCELLATION_SUCCESS_CODE
+import com.intermarche.moninter.ui.communities.CommunityBaseActivity.Companion.COMMUNITIES_INTERACTION_BABY
+import com.intermarche.moninter.ui.communities.CommunityBaseActivity.Companion.COMMUNITIES_INTERACTION_BUDGET
+import com.intermarche.moninter.ui.communities.CommunityBaseActivity.Companion.COMMUNITIES_INTERACTION_FAMILY
 import com.intermarche.moninter.ui.communities.CommunityBaseActivity.Companion.KEY_TYPE_SUBSCRIPTION
 import com.intermarche.moninter.ui.communities.babies.CommunityBabyActivity
 import com.intermarche.moninter.ui.communities.budget.CommunityBudgetActivity
@@ -105,12 +107,12 @@ class CommunitiesActivity :
                 goTo(LoyaltyTosActivity.createIntent(this, true))
             }
             is CommunitiesAction.Update,
-            is CommunitiesAction.Extend,
-            is CommunitiesAction.ExtendAttachment -> {
+            is CommunitiesAction.Extend -> {
                 val intent = when (it.type) {
                     CommunityType.BIG_FAMILY -> {
                         val status = viewModel.getCommunityStatus(CommunityType.BIG_FAMILY)
                         if (status == CommunityStatus.REFUSE) {
+                            trackUpdateAttachment(it)
                             CommunityFamilyAttachmentActivity.createIntent(
                                 this,
                                 viewModel.getFamilyChildren(),
@@ -135,12 +137,17 @@ class CommunitiesActivity :
                             babyInfos
                         )
                     }
-                    CommunityType.LIMITED_BUDGET -> CommunityBudgetActivity.createIntent(
-                        this,
-                        viewModel.getCommunityStatus(CommunityType.LIMITED_BUDGET),
-                        viewModel.getApiTypeFromCommunityType(CommunityType.LIMITED_BUDGET),
-                    )
+                    CommunityType.LIMITED_BUDGET -> {
+                        if (it is CommunitiesAction.Update) trackUpdateAttachment(it)
+                        CommunityBudgetActivity.createIntent(
+                            this,
+                            viewModel.getCommunityStatus(CommunityType.LIMITED_BUDGET),
+                            viewModel.getApiTypeFromCommunityType(CommunityType.LIMITED_BUDGET),
+                        )
+                    }
                 }
+                if (it is CommunitiesAction.Extend && it.startOver) trackStartOver(it)
+                if (it is CommunitiesAction.Update && it.startOver) trackStartOver(it)
                 startForResult.launch(intent)
             }
             is CommunitiesAction.Products -> {
@@ -149,6 +156,15 @@ class CommunitiesActivity :
                     CommunityType.BABY -> COMMUNITY_BABY_SHOP_ID
                     CommunityType.LIMITED_BUDGET -> PROMOTION_SHOP_ID
                 }
+                val trackingInteraction = when (it.type) {
+                    CommunityType.BIG_FAMILY -> COMMUNITIES_INTERACTION_FAMILY
+                    CommunityType.BABY -> COMMUNITIES_INTERACTION_BABY
+                    CommunityType.LIMITED_BUDGET -> COMMUNITIES_INTERACTION_BUDGET
+                }
+                tagManager.tagEvent(
+                    getString(R.string.interaction_communities_products),
+                    trackingInteraction
+                )
                 goTo(
                     ShopActivity.createIntent(
                         this,
@@ -158,11 +174,12 @@ class CommunitiesActivity :
                 )
             }
             is CommunitiesAction.Subscribe -> {
+                if (it.startOver) trackStartOver(it)
                 val intent = when (it.type) {
                     CommunityType.BIG_FAMILY -> {
                         tagManager.tagEvent(
-                            getString(R.string.interaction_community_subscribe),
-                            getString(R.string.community_family_signup_title_screen).toSlugify()
+                            getString(R.string.interaction_communities_subscribe),
+                            COMMUNITIES_INTERACTION_FAMILY
                         )
                         CommunityFamilyActivity.createIntent(
                             this,
@@ -172,8 +189,8 @@ class CommunitiesActivity :
                     }
                     CommunityType.BABY -> {
                         tagManager.tagEvent(
-                            getString(R.string.interaction_community_subscribe),
-                            getString(R.string.community_baby_activity_title).toSlugify()
+                            getString(R.string.interaction_communities_subscribe),
+                            COMMUNITIES_INTERACTION_BABY
                         )
                         CommunityBabyActivity.createIntent(
                             this,
@@ -182,6 +199,10 @@ class CommunitiesActivity :
                         )
                     }
                     CommunityType.LIMITED_BUDGET -> {
+                        tagManager.tagEvent(
+                            getString(R.string.interaction_communities_subscribe),
+                            COMMUNITIES_INTERACTION_BUDGET
+                        )
                         CommunityBudgetActivity.createIntent(
                             this,
                             CommunityStatus.INCONNU,
@@ -194,14 +215,35 @@ class CommunitiesActivity :
             CommunitiesAction.Retry -> viewModel.getStatus()
         }
     }
+
+    private fun getTrackingValueFromType(action: CommunitiesAction): String {
+        return when (action.type) {
+            CommunityType.BIG_FAMILY -> COMMUNITIES_INTERACTION_FAMILY
+            CommunityType.BABY -> COMMUNITIES_INTERACTION_BABY
+            CommunityType.LIMITED_BUDGET -> COMMUNITIES_INTERACTION_BUDGET
+        }
+    }
+
+    private fun trackStartOver(action: CommunitiesAction) {
+        tagManager.tagEvent(
+            getString(R.string.interaction_communities_restart),
+            getTrackingValueFromType(action)
+        )
+    }
+
+    private fun trackUpdateAttachment(action: CommunitiesAction) {
+        tagManager.tagEvent(
+            getString(R.string.interaction_communities_renew),
+            getTrackingValueFromType(action)
+        )
+    }
 }
 
 sealed class CommunitiesAction(val type: CommunityType = CommunityType.BIG_FAMILY) {
     object SeeConditions : CommunitiesAction()
     object Retry : CommunitiesAction()
-    class Subscribe(type: CommunityType) : CommunitiesAction(type)
+    class Subscribe(type: CommunityType, val startOver: Boolean = false) : CommunitiesAction(type)
     class Products(type: CommunityType) : CommunitiesAction(type)
-    class Extend(type: CommunityType) : CommunitiesAction(type)
-    class ExtendAttachment(type: CommunityType) : CommunitiesAction(type)
-    class Update(type: CommunityType) : CommunitiesAction(type)
+    class Extend(type: CommunityType, val startOver: Boolean = false) : CommunitiesAction(type)
+    class Update(type: CommunityType, val startOver: Boolean = false) : CommunitiesAction(type)
 }

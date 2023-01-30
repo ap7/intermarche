@@ -80,14 +80,15 @@ class CommunityBudgetActivity : CommunityBaseActivity() {
     private val listenerAction: (action: CommunityBudgetAction) -> Unit = {
 
         when (it) {
-            CommunityBudgetAction.SubscribeBudget,
+            CommunityBudgetAction.SubscribeBudget -> {
+                tagManager.tagEvent(
+                    getString(R.string.interaction_communities_subscription_final),
+                    getTrackingCommunityType()
+                )
+                goToNextStep()
+            }
             CommunityBudgetAction.ValidConditions -> {
-                val type = (
-                    intent.getSerializableExtra(KEY_TYPE_SUBSCRIPTION)
-                        as CommunityStatusType?
-                    )
-                    ?: CommunityStatusType.REGISTRATION
-                viewModel.goToNextStep(type)
+                goToNextStep()
             }
             CommunityBudgetAction.UpdateConditionCheckbox -> viewModel.updateConditions()
             CommunityBudgetAction.CGU -> {
@@ -104,9 +105,16 @@ class CommunityBudgetActivity : CommunityBaseActivity() {
         }
     }
 
+    private fun goToNextStep() {
+        val type = (intent.getSerializableExtra(KEY_TYPE_SUBSCRIPTION) as CommunityStatusType?)
+            ?: CommunityStatusType.REGISTRATION
+        viewModel.goToNextStep(type)
+    }
+
     override fun getBaseCommunityViewModel() = viewModel
 
     override fun getCancelCommunityType() = CommunityFamilyUseCase.COMMUNITY_TYPE_BUDGET
+    override fun getTrackingCommunityType() = COMMUNITIES_INTERACTION_BUDGET
 }
 
 sealed class CommunityBudgetAction {

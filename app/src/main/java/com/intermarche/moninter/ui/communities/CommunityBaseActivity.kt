@@ -33,11 +33,15 @@ abstract class CommunityBaseActivity :
         const val KEY_STATUS_SUBSCRIPTION = "KEY_STATUS_SUBSCRIPTION"
         const val COMMUNITIES_CANCELLATION_SUCCESS_CODE = 10
         const val COMMUNITIES_SUBSCRIPTION_SUCCESS_CODE = 20
+        const val COMMUNITIES_INTERACTION_FAMILY = "familles_nombreuses"
+        const val COMMUNITIES_INTERACTION_BABY = "bebes"
+        const val COMMUNITIES_INTERACTION_BUDGET = "petits_budgets"
     }
 
     abstract fun getBaseCommunityViewModel(): CommunityBaseViewModel
 
     open fun getCancelCommunityType() = COMMUNITY_TYPE_FAMILY
+    open fun getTrackingCommunityType() = COMMUNITIES_INTERACTION_FAMILY
 
     private val getFilesResult =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -97,9 +101,19 @@ abstract class CommunityBaseActivity :
                     else -> SCREEN_COMMUNITIES_FAM_UNSUB
                 }
                 tagManager.tagScreenView(trackingView)
+                tagManager.tagEvent(
+                    getString(R.string.interaction_communities_unsubscribe_ok),
+                    getTrackingCommunityType()
+                )
                 dialog.dismiss()
             }
-            setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
+            setNegativeButton(R.string.cancel) { dialog, _ ->
+                tagManager.tagEvent(
+                    getString(R.string.interaction_communities_unsubscribe_cancel),
+                    getTrackingCommunityType()
+                )
+                dialog.dismiss()
+            }
         }
     }
 
@@ -120,6 +134,10 @@ abstract class CommunityBaseActivity :
     }
 
     protected fun addAttachment() {
+        tagManager.tagEvent(
+            getString(R.string.interaction_communities_file),
+            getTrackingCommunityType()
+        )
         chooseAndOpenDocument(
             getFilesResult,
             TYPE_ACCEPTED_ALL,

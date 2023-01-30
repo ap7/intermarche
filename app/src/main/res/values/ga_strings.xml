@@ -26,7 +26,6 @@
     <string name="interaction_loyalty_link_validate">interaction_loyalty_link_validate</string>
     <string name="interaction_advantages_expired">interaction_advantages_expired</string>
     <string name="interaction_loyalty_show_card">interaction_loyalty_show_card</string>
-    <string name="interaction_community_subscribe">interaction_community_subscribe</string>
     <string name="interaction_shelfs_closed">interaction_shelfs_closed</string>
     <string name="interaction_loyalty_show_card_paysage">paysage</string>
     <string name="interaction_loyalty_show_card_click">clic</string>
@@ -155,5 +154,15 @@
     <string name="interaction_tickets_detail">interaction_ticket_see</string>
     <string name="interaction_tickets_download">interaction_ticket_download</string>
     <string name="interaction_tickets_optin">interaction_ticket_optin</string>
+
+    <!-- communities -->
+    <string name="interaction_communities_subscribe">interaction_communities_subscription</string>
+    <string name="interaction_communities_products">interaction_communities_products</string>
+    <string name="interaction_communities_renew">interaction_communities_renew</string>
+    <string name="interaction_communities_subscription_final">interaction_communities_subscription_final</string>
+    <string name="interaction_communities_unsubscribe_ok">interaction_communities_unsubscribe_ok</string>
+    <string name="interaction_communities_unsubscribe_cancel">interaction_communities_unsubscribe_cancel</string>
+    <string name="interaction_communities_file">interaction_communities_file</string>
+    <string name="interaction_communities_restart">interaction_communities_restart</string>
 
 </resources>

@@ -81,6 +81,7 @@ class CommunityBabyActivity : CommunityBaseActivity() {
     override fun getBaseCommunityViewModel() = viewModel
 
     override fun getCancelCommunityType() = CommunityFamilyUseCase.COMMUNITY_TYPE_BABY
+    override fun getTrackingCommunityType() = COMMUNITIES_INTERACTION_BABY
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return if (item.itemId == android.R.id.home) {
@@ -107,6 +108,10 @@ class CommunityBabyActivity : CommunityBaseActivity() {
             }
             CommunityBabyAction.ValidBaby -> {
                 if (!viewModel.hasErrors()) {
+                    tagManager.tagEvent(
+                        getString(R.string.interaction_communities_subscription_final),
+                        getTrackingCommunityType()
+                    )
                     val type = (
                         intent.getSerializableExtra(KEY_TYPE_SUBSCRIPTION)
                             as CommunityStatusType?

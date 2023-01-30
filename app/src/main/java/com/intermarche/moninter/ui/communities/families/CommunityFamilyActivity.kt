@@ -144,6 +144,7 @@ class CommunityFamilyActivity : CommunityBaseActivity() {
     override fun getBaseCommunityViewModel() = viewModel
 
     override fun getCancelCommunityType() = CommunityFamilyUseCase.COMMUNITY_TYPE_FAMILY
+    override fun getTrackingCommunityType() = COMMUNITIES_INTERACTION_FAMILY
 }
 
 sealed class CommunityFamilyAction {

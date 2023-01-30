@@ -267,7 +267,7 @@ fun CommunityExpiredContent(
             }
         }
         CommunityStatusCTA(R.string.community_status_expired_extend) {
-            listener.invoke(CommunitiesAction.Extend(uiInfos.type))
+            listener.invoke(CommunitiesAction.Extend(uiInfos.type, true))
         }
     }
 }
@@ -323,7 +323,7 @@ fun CommunityClosedContent(
             )
         }
         CommunityStatusCTA(R.string.community_status_terminated_extend) {
-            listener.invoke(CommunitiesAction.Subscribe(uiInfos.type))
+            listener.invoke(CommunitiesAction.Subscribe(uiInfos.type, true))
         }
     }
     if (uiInfos.expirationDate == null && uiInfos.status != CommunityStatus.DESINSCRIT) {
@@ -399,8 +399,9 @@ fun CommunityInvalidContent(
         } else {
             R.string.community_status_refusal_attachment_text
         }
+        val startOver = uiInfos.status == CommunityStatus.CLOTURE
         CommunityStatusCTA(wording) {
-            listener.invoke(CommunitiesAction.Update(uiInfos.type))
+            listener.invoke(CommunitiesAction.Update(uiInfos.type, startOver))
         }
     }
     CommunityStatusInfosFooter(R.string.community_status_refusal_explanation_text)

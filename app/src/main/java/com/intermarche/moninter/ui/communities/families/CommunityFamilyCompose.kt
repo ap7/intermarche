@@ -28,9 +28,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.communities.families.CommunityFamilyViewModel.Companion.MAX_CHILDREN_ALLOWED
+import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.blueGrey
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.errorColor
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
@@ -130,9 +132,10 @@ fun CommunityChildrenDetail(
     listenerAction: (action: CommunityFamilyAction) -> Unit,
     index: Int
 ) {
-    Card(
-        shape = RoundedCornerShape(8.dp),
-        modifier = Modifier.clickable {
+    ItmCard(
+        modifier = Modifier,
+        withElevation = true,
+        onClick = {
             listenerAction.invoke(CommunityFamilyAction.EditChild(index))
         }
     ) {
@@ -202,25 +205,27 @@ fun CommunityChildrenDetail(
 @Preview
 @Composable
 fun PreviewFamily() {
-    CommunityFamily(
-        CommunityFamilyUIState(
-            arrayListOf(
-                CommunityFamilyChildren.CommunityFamilyChildrenUIState(
-                    "Fabien",
-                    "Lamure",
-                    null,
-                    "18/07/1990"
+    MonInterTheme {
+        CommunityFamily(
+            CommunityFamilyUIState(
+                arrayListOf(
+                    CommunityFamilyChildren.CommunityFamilyChildrenUIState(
+                        "Fabien",
+                        "Lamure",
+                        null,
+                        "18/07/1990"
+                    ),
+                    CommunityFamilyChildren.UnknownChildrenUiState(R.string.community_family_child_second),
+                    CommunityFamilyChildren.UnknownChildrenUiState(R.string.community_family_child_third),
+                    CommunityFamilyChildren.UnknownChildrenUiState(
+                        R.string.community_family_child_other,
+                        true
+                    ),
                 ),
-                CommunityFamilyChildren.UnknownChildrenUiState(R.string.community_family_child_second),
-                CommunityFamilyChildren.UnknownChildrenUiState(R.string.community_family_child_third),
-                CommunityFamilyChildren.UnknownChildrenUiState(
-                    R.string.community_family_child_other,
-                    true
-                ),
-            ),
-            R.string.error_length_comment
-        )
-    ) {
-        // Later
+                R.string.error_length_comment
+            )
+        ) {
+            // Later
+        }
     }
 }

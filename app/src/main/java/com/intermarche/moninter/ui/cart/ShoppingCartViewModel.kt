@@ -67,7 +67,7 @@ import kotlinx.coroutines.rx2.await
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 
-@Suppress("LongParameterList", "TooManyFunctions")
+@Suppress("LongParameterList", "TooManyFunctions", "LargeClass")
 class ShoppingCartViewModel(
     private val userProfile: UserProfile,
     private val userSession: UserSession,
@@ -171,6 +171,7 @@ class ShoppingCartViewModel(
             _singleEvent.emit(SingleEvent.ToastCommonError(it))
         }
         _state.update { it.copy(isRefreshing = false) }
+        setLoading(false)
     }
 
     private fun buildErrorState(): EmptyStateModel {
@@ -586,6 +587,7 @@ class ShoppingCartViewModel(
     }
 
     fun validate(forceSync: Boolean = false) = viewModelScope.launch(backgroundDispatcher) {
+        _state.update { it.copy(isLoadingMain = true) }
         setLoading(true)
         if (forceSync) {
             deliveries = null
@@ -603,6 +605,7 @@ class ShoppingCartViewModel(
             deliveriesUseCase.getDeliveries()
                 .onFailure {
                     handleDeliveriesErrors(it)
+                    _state.update { it.copy(isLoadingMain = false) }
                     setLoading(false)
                 }
                 .onSuccess {
@@ -622,6 +625,7 @@ class ShoppingCartViewModel(
             )
             if (recommendedProducts.isNotEmpty()) {
                 setLoading(false)
+                _state.update { it.copy(isLoadingMain = false) }
                 _singleEvent.emit(SingleEvent.GoToRecommendations(recommendedProducts))
                 true
             } else false
@@ -670,6 +674,8 @@ class ShoppingCartViewModel(
         deliveries: Deliveries?,
         deliveryError: DeliveryActivity.DeliveryError?
     ) = viewModelScope.launch(backgroundDispatcher) {
+        _state.update { it.copy(isLoadingMain = false) }
+
         if (resultCode == DeliveryMethodsActivity.CUMBERSOME_DELETION_RESULT_CODE) {
             _singleEvent.emit(
                 SingleEvent.ToastMessage(
@@ -689,6 +695,8 @@ class ShoppingCartViewModel(
             )
         } else if (resultCode == DeliveryActivity.DELIVERY_ERROR) {
             deliveryConflictToFix = deliveryError
+        } else if (resultCode == DeliveryActivity.RESULT_RELOAD_DELIVERIES) {
+            validate(forceSync = true)
         }
     }
 

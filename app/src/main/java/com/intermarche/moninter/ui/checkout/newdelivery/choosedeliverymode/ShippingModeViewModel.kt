@@ -39,7 +39,11 @@ class ShippingModeViewModel(
     }
 
     fun onClickChangeUserAddress() {
-        // TODO
+        viewModelScope.launch {
+            singleEventMutable.emit(
+                ChooseDeliveryModeViewModel.SingleEvent.SelectShippingAddress()
+            )
+        }
     }
 
     private suspend fun shippingOfferedLabel(): LabelHolder? {

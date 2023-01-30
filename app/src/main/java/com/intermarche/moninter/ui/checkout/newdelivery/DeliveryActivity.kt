@@ -14,6 +14,7 @@ class DeliveryActivity : BaseActivity(R.layout.delivery_activity) {
 
     companion object {
         const val DELIVERY_ERROR = 5
+        const val RESULT_RELOAD_DELIVERIES = 6
         const val DELIVERY_ERROR_PARAM = "DELIVERY_ERROR_PARAM"
     }
 

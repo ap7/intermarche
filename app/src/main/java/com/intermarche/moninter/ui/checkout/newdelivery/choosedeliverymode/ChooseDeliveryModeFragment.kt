@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.viewModels
@@ -12,8 +13,10 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseFragment
+import com.intermarche.moninter.ui.checkout.newdelivery.DeliveryActivity
 import com.intermarche.moninter.ui.checkout.newdelivery.DeliveryActivity.Companion.DELIVERY_ERROR
 import com.intermarche.moninter.ui.checkout.newdelivery.DeliveryActivity.Companion.DELIVERY_ERROR_PARAM
+import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
@@ -54,11 +57,30 @@ class ChooseDeliveryModeFragment : BaseFragment() {
                             activity?.intent?.apply { putExtra(DELIVERY_ERROR_PARAM, error) }
                         )
                     } ?: run {
-                        activity?.setResult(AppCompatActivity.RESULT_CANCELED)
+                        activity?.setResult(
+                            if (it.reloadDeliveries)
+                                DeliveryActivity.RESULT_RELOAD_DELIVERIES
+                            else AppCompatActivity.RESULT_CANCELED
+                        )
                     }
                     activity?.finish()
                 }
+                is ChooseDeliveryModeViewModel.SingleEvent.SelectShippingAddress -> {
+                    refreshDeliveriesOnResultLauncher.launch(
+                        SelectShippingAddressActivity.createIntent(
+                            requireContext(),
+                            it.shippingAddress
+                        )
+                    )
+                }
             }
         }
+    }
+
+    private val refreshDeliveriesOnResultLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) {
+        activity?.setResult(DeliveryActivity.RESULT_RELOAD_DELIVERIES)
+        activity?.finish()
     }
 }

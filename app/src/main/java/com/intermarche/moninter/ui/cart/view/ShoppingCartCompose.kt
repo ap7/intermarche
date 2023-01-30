@@ -167,13 +167,12 @@ fun ShoppingCartScreen(
             modifier = Modifier.fillMaxSize()
         ) {
             val paddedModifier = Modifier.padding(paddingValues = it)
-            when {
-                state.emptyState != null -> EmptyStateFromModel(
-                    state.emptyState,
-                    modifier = paddedModifier
-                )
-
-                state.carts.isNotEmpty() -> {
+            state.emptyState?.let {
+                EmptyStateFromModel(it, modifier = paddedModifier)
+            } ?: run {
+                if (state.isLoadingMain || state.carts.isEmpty()) {
+                    ItmLoaderLarge(modifier = paddedModifier.background(color = ItmColors.shadeWhite75))
+                } else {
                     FilledCartView(
                         viewModel = viewModel,
                         modifier = paddedModifier.fillMaxWidth(),
@@ -189,7 +188,6 @@ fun ShoppingCartScreen(
                         listener = listener
                     )
                 }
-                else -> ItmLoaderLarge(modifier = paddedModifier)
             }
         }
 

@@ -11,16 +11,16 @@ import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isAddressRectificationEnabled
-import com.intermarche.moninter.ui.account.management.address.EditShippingAddressViewModel.Companion.buildSuggestionsList
-import com.intermarche.moninter.ui.account.management.address.EditShippingAddressViewModel.Companion.dummyAddressNotFound
+import com.intermarche.moninter.ui.checkout.delivery.rectifyaddress.RectifyAddressViewModel
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
-import com.intermarche.moninter.utils.isLessThan
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -32,6 +32,11 @@ class DeliverySlotsShippingViewModel(
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
+    val rectifyAddressViewModel = RectifyAddressViewModel(
+        editShippingAddressesUseCase = editShippingAddressesUseCase,
+        viewModelScope = viewModelScope
+    )
+
     private val _state: MutableStateFlow<DeliverySlotsShippingUiState> = MutableStateFlow(
         DeliverySlotsShippingUiState()
     )
@@ -48,6 +53,22 @@ class DeliverySlotsShippingViewModel(
     val singleEvent: SharedFlow<SingleEvent> = _singleEvent
     private var candidateAddress: CheckoutAddressesUseCase.CandidateShippingAddress? = null
     private var verifyAddressSuggestions: List<AddressAutoComplete>? = null
+
+    init {
+        rectifyAddressViewModel.singleEvent.map { event ->
+            when (event) {
+                is RectifyAddressViewModel.SingleEvent.EditAddress ->
+                    _singleEvent.emit(SingleEvent.CreateAddress(event.address))
+                is RectifyAddressViewModel.SingleEvent.Done ->
+                    _singleEvent.emit(SingleEvent.ReloadSlots)
+                is RectifyAddressViewModel.SingleEvent.Cancel -> _state.update {
+                    it.copy(type = DeliverySlotsShippingUiState.Type.SHOULD_VERIFY)
+                }
+                is RectifyAddressViewModel.SingleEvent.ShowError ->
+                    _singleEvent.emit(SingleEvent.ShowError(event.throwable))
+            }
+        }.launchIn(viewModelScope)
+    }
 
     fun getCandidateShippingAddresses() {
         viewModelScope.launch(backgroundDispatcher) {
@@ -104,6 +125,7 @@ class DeliverySlotsShippingViewModel(
             )
         }
     }
+
     private fun showConvertBillingAddress(
         candidate: CheckoutAddressesUseCase.CandidateShippingAddress.BillingAddress
     ) {
@@ -160,11 +182,8 @@ class DeliverySlotsShippingViewModel(
                     _state.update {
                         it.copy(
                             type = DeliverySlotsShippingUiState.Type.SHOULD_VERIFY,
-                            isLoading = false,
-                            invalidAddress = address,
                             address = address.asOneLine(),
-                            supplement = address.addressInfo.postBox,
-                            suggestions = buildSuggestionsList(suggestions)
+                            isLoading = false,
                         )
                     }
                 }
@@ -184,109 +203,18 @@ class DeliverySlotsShippingViewModel(
         }
     }
 
-    fun onClickVerifyAddress() = viewModelScope.launch(backgroundDispatcher) {
-        if (_state.value.suggestions?.size.isLessThan(2)) {
-            emitSingleEvent(
-                SingleEvent.CreateAddress(
-                    address = (
-                        candidateAddress as? CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress
-                        )?.userAddress
+    fun onClickVerifyAddress() {
+        val invalidAddress = (
+            candidateAddress as? CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress
+            )?.userAddress
+        val suggestions = verifyAddressSuggestions
+        if (invalidAddress != null && suggestions != null) {
+            rectifyAddressViewModel.startRectifyAddress(invalidAddress, suggestions)
+            _state.update {
+                it.copy(
+                    type = DeliverySlotsShippingUiState.Type.VERIFY,
+                    isLoading = false,
                 )
-            )
-        } else {
-            _state.update { it.copy(type = DeliverySlotsShippingUiState.Type.VERIFY) }
-        }
-    }
-
-    fun onClickExpandSuggestions() {
-        _state.update { it.copy(isSuggestionsExpanded = !it.isSuggestionsExpanded) }
-    }
-
-    fun onSelectSuggestion(suggestion: AddressAutoComplete?) = viewModelScope.launch(backgroundDispatcher) {
-        when (suggestion) {
-            dummyAddressNotFound -> {
-                _state.update {
-                    it.copy(
-                        selectedAddress = null,
-                        isSuggestionsExpanded = false
-                    )
-                }
-
-                emitSingleEvent(
-                    SingleEvent.CreateAddress(
-                        address = (
-                            candidateAddress as?
-                                CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress
-                            )?.userAddress
-                    )
-                )
-            }
-
-            null -> _state.update { it.copy(selectedAddress = null) }
-
-            else -> if (suggestion.hasManyStreetNumbers()) {
-                _state.update {
-                    it.copy(
-                        suggestions = buildSuggestionsList(
-                            editShippingAddressesUseCase.expandStreetNumbers(suggestion)
-                        )
-                    )
-                }
-            } else {
-                _state.update {
-                    it.copy(
-                        selectedAddress = suggestion,
-                        addressError = false,
-                        isSuggestionsExpanded = false
-                    )
-                }
-
-                _state.update {
-                    it.copy(
-                        supplements = editShippingAddressesUseCase.addressSupplements(suggestion),
-                        supplement = null,
-                        isLoading = false,
-                        isValid = true,
-                    )
-                }
-            }
-        }
-    }
-
-    fun onSelectSupplement(supplement: String?) {
-        _state.update { it.copy(supplement = supplement) }
-    }
-
-    fun onClickCancelRectifyAddress() {
-        _state.update {
-            it.copy(
-                type = DeliverySlotsShippingUiState.Type.SHOULD_VERIFY,
-                selectedAddress = null,
-                suggestions = verifyAddressSuggestions?.let { buildSuggestionsList(it) },
-                supplement = it.invalidAddress?.addressInfo?.postBox,
-                addressError = false,
-            )
-        }
-    }
-
-    fun onClickValidateAddress() = viewModelScope.launch(backgroundDispatcher) {
-        if (state.value.selectedAddress == null) {
-            _state.update { it.copy(addressError = true) }
-        } else {
-            _state.update { it.copy(isLoading = true) }
-            val baseAddress = _state.value.invalidAddress
-            val suggestion = _state.value.selectedAddress
-            if (baseAddress != null && suggestion != null) {
-                editShippingAddressesUseCase.rectifyAddress(
-                    invalidAddress = baseAddress,
-                    validAddress = suggestion,
-                    supplement = _state.value.supplement
-                ).onSuccess {
-                    _singleEvent.emit(SingleEvent.ReloadSlots)
-                }.onFailure {
-                    _state.update { it.copy(isLoading = false) }
-                    _singleEvent.emit(SingleEvent.ShowError(it))
-                }
             }
         }
     }

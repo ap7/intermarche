@@ -8,6 +8,9 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AddressAutoComplete
 import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.account.Floor
+import com.intermarche.moninter.domain.account.addressAutoCompleteFixture
+import com.intermarche.moninter.domain.account.noStreetNumberFixture
+import com.intermarche.moninter.domain.account.streetNumberFixture
 import com.intermarche.moninter.ui.account.Data
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
@@ -169,7 +172,7 @@ class EditShippingAddressViewModelTest {
         // Given
         initViewModel()
 
-        val suggestion = Data.addressAutoComplete
+        val suggestion = addressAutoCompleteFixture
         given(editShippingAddressUseCase.addressSupplements(eq(suggestion)))
             .willReturn(listOf("Bat A"))
 
@@ -192,16 +195,13 @@ class EditShippingAddressViewModelTest {
         // Given
         initViewModel()
 
-        val suggestion = Data.addressAutoComplete.copy(
-            streetNumber = "",
-            streetNumberList = listOf("1", "2", "3")
-        )
+        val suggestion = addressAutoCompleteFixture.noStreetNumberFixture()
 
         given(editShippingAddressUseCase.expandStreetNumbers(eq(suggestion))).willReturn(
             listOf(
-                Data.addressAutoComplete.copy(streetNumber = "1", streetNumberList = listOf("1")),
-                Data.addressAutoComplete.copy(streetNumber = "2", streetNumberList = listOf("2")),
-                Data.addressAutoComplete.copy(streetNumber = "3", streetNumberList = listOf("3")),
+                addressAutoCompleteFixture.streetNumberFixture("1"),
+                addressAutoCompleteFixture.streetNumberFixture("2"),
+                addressAutoCompleteFixture.streetNumberFixture("3"),
             )
         )
 
@@ -257,7 +257,7 @@ class EditShippingAddressViewModelTest {
 
         // When
         viewModel.onChangeLabel("Test")
-        viewModel.onSelectSuggestion(Data.addressAutoComplete)
+        viewModel.onSelectSuggestion(addressAutoCompleteFixture)
         viewModel.onSelectIsFlat(false)
 
         // Then
@@ -266,7 +266,7 @@ class EditShippingAddressViewModelTest {
             editShippingAddressUseCase.saveAddress(
                 eq(0),
                 eq("Test"),
-                eq(Data.addressAutoComplete),
+                eq(addressAutoCompleteFixture),
                 any(),
                 eq(false),
                 eq(false),

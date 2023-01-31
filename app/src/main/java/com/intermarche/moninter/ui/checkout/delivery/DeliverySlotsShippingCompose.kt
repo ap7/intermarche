@@ -1,42 +1,32 @@
 package com.intermarche.moninter.ui.checkout.delivery
 
-import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.account.AddressAutoComplete
-import com.intermarche.moninter.ui.designsystem.AutoCompleteOutlinedTextField
-import com.intermarche.moninter.ui.designsystem.ItmDropdownOutlinedField
+import com.intermarche.moninter.ui.checkout.delivery.rectifyaddress.OneLineInfoCard
+import com.intermarche.moninter.ui.checkout.delivery.rectifyaddress.RectifyAddress
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
-import com.intermarche.moninter.ui.designsystem.atoms.ItmTextButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
-import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
-import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 
 @Composable
 fun DeliverySlotsShippingView(
-    state: DeliverySlotsShippingUiState,
-    onClickVerifyAddress: () -> Unit,
-    onSelectSuggestion: (AddressAutoComplete?) -> Unit,
-    onClickExpandSuggestions: () -> Unit,
-    onSelectSupplement: (String?) -> Unit,
-    onClickCancelRectifyAddress: () -> Unit,
-    onClickValidateAddress: () -> Unit,
+    viewModel: DeliverySlotsShippingViewModel
 ) {
+    val state = viewModel.state.collectAsState().value
+
     when (state.type) {
         DeliverySlotsShippingUiState.Type.LOADING ->
             ItmLoaderLarge()
@@ -46,16 +36,12 @@ fun DeliverySlotsShippingView(
                 modifier = Modifier.padding(bottom = 48.dp)
             )
         DeliverySlotsShippingUiState.Type.SHOULD_VERIFY ->
-            ShouldRectifyAddress(state = state, onClickVerifyAddress = onClickVerifyAddress)
-        DeliverySlotsShippingUiState.Type.VERIFY ->
-            RectifyAddress(
+            ShouldRectifyAddress(
                 state = state,
-                onSelectSuggestion = onSelectSuggestion,
-                onClickExpandSuggestions = onClickExpandSuggestions,
-                onSelectSupplement = onSelectSupplement,
-                onClickCancelRectifyAddress = onClickCancelRectifyAddress,
-                onClickValidateAddress = onClickValidateAddress,
+                onClickVerifyAddress = viewModel::onClickVerifyAddress
             )
+        DeliverySlotsShippingUiState.Type.VERIFY ->
+            RectifyAddress(viewModel = viewModel.rectifyAddressViewModel)
         DeliverySlotsShippingUiState.Type.OK -> Unit
     }
 }
@@ -97,92 +83,15 @@ private fun ShouldRectifyAddress(
 }
 
 @Composable
-internal fun RectifyAddress(
-    state: DeliverySlotsShippingUiState,
-    onSelectSuggestion: (AddressAutoComplete?) -> Unit,
-    onClickExpandSuggestions: () -> Unit,
-    onSelectSupplement: (String?) -> Unit,
-    onClickCancelRectifyAddress: () -> Unit,
-    onClickValidateAddress: () -> Unit
-) {
-    state.apply {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.padding(horizontal = 24.dp)
-        ) {
-            TextTitle2(
-                labelRes = R.string.delivery_shipping_address_rectification_title,
-                color = ItmColors.defaultTextColor,
-                modifier = Modifier.padding(top = 32.dp)
-            )
-
-            OneLineInfoCard(
-                labelString = address,
-                modifier = Modifier.padding(top = 24.dp),
-            )
-
-            suggestions?.let {
-                ItmDropdownOutlinedField(
-                    labelRes = R.string.delivery_shipping_address_rectification_full_address,
-                    options = suggestions,
-                    selectedOption = selectedAddress,
-                    onSelectOption = onSelectSuggestion,
-                    isError = addressError,
-                    errorMessageRes = R.string.signup_error_field_required,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 16.dp),
-                    isExpanded = isSuggestionsExpanded,
-                    onExpandedChange = onClickExpandSuggestions
-
-                )
-            }
-
-            AutoCompleteOutlinedTextField(
-                labelRes = R.string.delivery_shipping_address_rectification_supplement,
-                suggestions = supplements,
-                value = supplement ?: "",
-                onValueChange = onSelectSupplement,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 16.dp)
-            )
-
-            ItmFilledButton(
-                labelRes = R.string.delivery_shipping_address_rectification_cta,
-                onClick = onClickValidateAddress,
-                modifier = Modifier.padding(top = 24.dp),
-                isLoading = isLoading
-            )
-
-            ItmTextButton(
-                labelRes = R.string.cancel,
-                onClick = onClickCancelRectifyAddress
-            )
-        }
-    }
-}
-
-@Composable
-private fun OneLineInfoCard(
-    labelString: String? = null,
-    @StringRes labelRes: Int? = null,
-    labelAnnotatedString: AnnotatedString? = null,
-    labelResData: LabelHolder? = null,
-    modifier: Modifier = Modifier
-) {
-    Surface(
-        modifier = modifier,
-        shape = RoundedCornerShape(8.dp),
-        color = ItmColors.blueGrey
-    ) {
-        TextContentMR(
-            labelString = labelString,
-            labelRes = labelRes,
-            labelAnnotatedString = labelAnnotatedString,
-            labelResData = labelResData,
-            color = ItmColors.defaultTextColor,
-            modifier = Modifier.padding(vertical = 8.dp, horizontal = 16.dp)
+@Preview
+fun ShouldRectifyAddressPreview() {
+    MonInterTheme {
+        ShouldRectifyAddress(
+            state = DeliverySlotsShippingUiState(
+                isLoading = false,
+                address = "123 avenue de la Républiquue\n92320 Châtillon",
+            ),
+            onClickVerifyAddress = {},
         )
     }
 }

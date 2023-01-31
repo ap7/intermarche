@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.account
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
-import com.intermarche.moninter.domain.account.AddressAutoComplete
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.Floor
 import com.intermarche.moninter.domain.account.UserAddress
@@ -141,17 +140,5 @@ object Data {
             mobilePhoneNumber = "0600000000",
             homePhoneNumber = "0100000000"
         )
-    )
-
-    val addressAutoComplete = AddressAutoComplete(
-        postalCode = "92230",
-        city = "Châtillon",
-        streetNumber = "123",
-        streetName = "Avenue de la République",
-        country = "FRA",
-        streetId = "1234",
-        longitude = null,
-        latitude = null,
-        checksum = "AZERTY="
     )
 }

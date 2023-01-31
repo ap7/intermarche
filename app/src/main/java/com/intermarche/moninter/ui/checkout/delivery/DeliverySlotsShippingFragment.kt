@@ -6,7 +6,6 @@ import android.os.Bundle
 import android.text.SpannableStringBuilder
 import android.text.style.ImageSpan
 import android.view.View
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -90,18 +89,7 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment() {
 
         view.findViewById<ComposeView>(R.id.delivery_empty_view).setContent {
             MonInterTheme {
-                viewModel.apply {
-                    val state = state.collectAsState()
-                    DeliverySlotsShippingView(
-                        state = state.value,
-                        onClickVerifyAddress = ::onClickVerifyAddress,
-                        onSelectSuggestion = ::onSelectSuggestion,
-                        onClickExpandSuggestions = ::onClickExpandSuggestions,
-                        onSelectSupplement = ::onSelectSupplement,
-                        onClickCancelRectifyAddress = ::onClickCancelRectifyAddress,
-                        onClickValidateAddress = ::onClickValidateAddress,
-                    )
-                }
+                DeliverySlotsShippingView(viewModel = viewModel)
             }
         }
         viewModel.getCandidateShippingAddresses()

@@ -189,7 +189,6 @@ class EditShippingAddressUseCaseTest {
                 mainAddress = "33 rue du chemin vert",
                 postBox = "BP 467",
                 checksum = "#1234",
-                isValid = true
             ),
             userInfo = UserInfo(
                 firstName = "Marcèle",
@@ -221,6 +220,72 @@ class EditShippingAddressUseCaseTest {
                 postalCode = "75001",
                 city = "Paris",
                 checksum = "#1234",
+            ),
+            supplement = "BP 467",
+            isFlat = true,
+            hasElevator = true,
+            floor = Floor.FLOOR_2,
+            digiCode = "DigiCode",
+            adviceForDeliveryMan = "Caution !",
+            isMainAddress = true,
+        )
+
+        // Then
+        assertTrue(res.isSuccess)
+    }
+
+    @Test
+    fun should_map_fields_and_save_free_entry_address() = runTest {
+        // Given
+        val userAddress = UserAddress(
+            id = 2,
+            label = "Principal",
+            isMainAddress = true,
+            addressInfo = UserAddressInfo(
+                floor = Floor.FLOOR_2,
+                zipCode = "75001",
+                digiCode = "DigiCode",
+                hasElevator = true,
+                cityName = "Paris",
+                adviceForDeliveryMan = "Caution !",
+                isFlat = true,
+                country = useCase.country,
+                mainAddress = "33 rue du chemin vert",
+                postBox = "BP 467",
+                checksum = null,
+                ignoreValidation = true
+            ),
+            userInfo = UserInfo(
+                firstName = "Marcèle",
+                lastName = "Michu",
+                mobilePhoneNumber = "0600000000",
+                homePhoneNumber = "0100000000"
+            )
+        )
+
+        given(userAddressesRepository.upsertAddress(eq(userAddress)))
+            .willReturn(Completable.complete())
+
+        given(onlinePreferences.getAccount()).willReturn(
+            Data.partAccount.copy(
+                firstName = "Marcèle",
+                lastName = "Michu",
+                cellPhone = "0600000000",
+                phone = "0100000000"
+            )
+        )
+
+        // When
+        val res = useCase.saveAddress(
+            id = 2,
+            label = "Principal",
+            address = Data.addressAutoComplete.copy(
+                streetNumber = "33",
+                streetName = "rue du chemin vert",
+                postalCode = "75001",
+                city = "Paris",
+                checksum = "",
+                isFreeEntry = true
             ),
             supplement = "BP 467",
             isFlat = true,
@@ -273,7 +338,6 @@ class EditShippingAddressUseCaseTest {
             addressInfo = invalidAddress.addressInfo.copy(
                 checksum = "#1234",
                 postBox = "Complement",
-                isValid = true
             )
         )
 
@@ -290,7 +354,6 @@ class EditShippingAddressUseCaseTest {
                 addressInfo = invalidAddress.addressInfo.copy(
                     checksum = "#1234",
                     postBox = "Complement",
-                    isValid = true
                 )
             ),
             res.getOrNull()

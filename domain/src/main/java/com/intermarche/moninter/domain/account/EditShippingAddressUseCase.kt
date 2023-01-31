@@ -100,7 +100,7 @@ class EditShippingAddressUseCase(
                 digiCode = digiCode,
                 adviceForDeliveryMan = adviceForDeliveryMan,
                 checksum = if (address.checksum.isNotBlank()) address.checksum else null,
-                isValid = !address.isFreeEntry
+                ignoreValidation = address.isFreeEntry.takeIf { it }
             ),
             userInfo = userInfo,
             isMainAddress = isMainAddress
@@ -121,8 +121,7 @@ class EditShippingAddressUseCase(
                 postBox = supplement,
                 cityName = validAddress.city,
                 zipCode = validAddress.postalCode,
-                checksum = validAddress.checksum,
-                isValid = true
+                checksum = validAddress.checksum
             )
         )
 

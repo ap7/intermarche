@@ -11,7 +11,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UnauthorizedException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
+import com.intermarche.moninter.ui.account.signup.credentials.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator

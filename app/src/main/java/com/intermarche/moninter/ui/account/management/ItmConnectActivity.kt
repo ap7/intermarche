@@ -29,9 +29,15 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
     companion object {
         private const val AUTH_REQUEST_CODE = 150
         private const val AUTO_CLOSE_MODE = "AutoClose"
+        const val CONNECT_WITH_GOOGLE_KEY = "CONNECT_WITH_GOOGLE_KEY"
         private fun createAutoCloseIntent(source: Activity) =
             source.intentFor<ItmConnectActivity>().apply {
                 putExtra(AUTO_CLOSE_MODE, AUTO_CLOSE_MODE)
+            }
+
+        fun createIntent(source: Activity, withGoogle: Boolean = false) =
+            source.intentFor<ItmConnectActivity>().apply {
+                putExtra(CONNECT_WITH_GOOGLE_KEY, withGoogle)
             }
     }
 
@@ -59,7 +65,6 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-
         findViewById<ComposeView>(R.id.compose_view).setContent {
             MonInterTheme {
                 val state = viewModel.state.collectAsState()

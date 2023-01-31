@@ -38,7 +38,6 @@ import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.signup.hintSubscriptionBirthDate
 import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
 import com.intermarche.moninter.ui.splash.view.SignInDialog
@@ -276,21 +275,17 @@ fun Context.showDatePicker(
     }
 }
 
-fun Fragment.launchSignInFragment() {
-    return SignInDialog.newInstance().show(childFragmentManager, "SignInDialog")
+fun Fragment.launchSignInFragment(withGoogle: Boolean = false) {
+    return SignInDialog.newInstance(withGoogle).show(childFragmentManager, "SignInDialog")
 }
 
-fun AppCompatActivity.launchSignInFragment() {
-    return SignInDialog.newInstance()
+fun AppCompatActivity.launchSignInFragment(withGoogle: Boolean = false) {
+    return SignInDialog.newInstance(withGoogle)
         .show(this@launchSignInFragment.supportFragmentManager, "SignInDialog")
 }
 
 val AppCompatActivity.retrieveSignInFragment: SignInDialog?
     get() = (supportFragmentManager.findFragmentByTag("SignInDialog") as? SignInDialog).let { it }
-
-fun Fragment.launchSignInActivity(authRequestCode: Int) {
-    goTo(requireContext().intentFor<ItmConnectActivity>(), authRequestCode)
-}
 
 val Context.isLandscape
     get() = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE

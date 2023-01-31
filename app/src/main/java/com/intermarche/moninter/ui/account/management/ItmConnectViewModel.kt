@@ -2,9 +2,11 @@ package com.intermarche.moninter.ui.account.management
 
 import android.content.Intent
 import android.net.Uri
+import androidx.lifecycle.DEFAULT_ARGS_KEY
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.CreationExtras
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.network.account.management.AccountNotFoundException
@@ -22,6 +24,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.tools.log.ExceptionReporter
+import com.intermarche.moninter.ui.account.management.ItmConnectActivity.Companion.CONNECT_WITH_GOOGLE_KEY
 import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringRes
@@ -53,9 +56,9 @@ class ItmConnectViewModel(
     private val crashlyticsExceptionReporter: ExceptionReporter,
     private val mergeCartsOnAuthUseCase: MergeCartsOnAuthUseCase,
     private val manageAuthSuccessUseCase: ManageAuthSuccessUseCase,
+    private val isConnectWithGoogleFlow: Boolean,
     private val tagManager: TagManager,
-    @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    @BackgroundDispatcher private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
     private val _state: MutableStateFlow<ItmConnectUiState> = MutableStateFlow(
         ItmConnectUiState()
@@ -85,8 +88,7 @@ class ItmConnectViewModel(
 
     @Deprecated("Replace with startDance when FF isAnonymousCartEnable")
     fun checkLocalCart() = viewModelScope.launch {
-        if (
-            FeatureFlippingConfig.isAnonymousCartEnabled() ||
+        if (FeatureFlippingConfig.isAnonymousCartEnabled() ||
             mergeCartsOnAuthUseCase.isLocalCartEmpty()
         ) {
             startDance()
@@ -98,8 +100,7 @@ class ItmConnectViewModel(
                     checkLocalCart = true,
                     options = listOf(
                         ItmConnectUiState.MergeCartOption(
-                            type = FUSION,
-                            label = R.string.delete_local_cart_before_auth_cta_fusion
+                            type = FUSION, label = R.string.delete_local_cart_before_auth_cta_fusion
                         ),
                         ItmConnectUiState.MergeCartOption(
                             type = KEEP_LOCAL,
@@ -125,28 +126,22 @@ class ItmConnectViewModel(
         if (FeatureFlippingConfig.isAnonymousCartEnabled()) {
             _state.update {
                 it.copy(
-                    checkLocalCart = false,
-                    isLoading = true
+                    checkLocalCart = false, isLoading = true
                 )
             }
             when (_state.value.selectedLocalCartOption) {
-                FUSION ->
-                    mergeCartsOnAuthUseCase.keepAllCarts()
-                KEEP_LOCAL ->
-                    mergeCartsOnAuthUseCase.continueWithAnonymousCart()
-                KEEP_REMOTE ->
-                    mergeCartsOnAuthUseCase.continueWithConnectedCart()
+                FUSION -> mergeCartsOnAuthUseCase.keepAllCarts()
+                KEEP_LOCAL -> mergeCartsOnAuthUseCase.continueWithAnonymousCart()
+                KEEP_REMOTE -> mergeCartsOnAuthUseCase.continueWithConnectedCart()
             }
             manageAuthSuccess()
         } else {
             _state.update { it.copy(checkLocalCart = false) }
             when (_state.value.selectedLocalCartOption) {
                 FUSION -> {}
-                KEEP_LOCAL ->
-                    mergeCartsOnAuthUseCase.deleteRemoteCartAfterLogin()
-                KEEP_REMOTE ->
-                    mergeCartsOnAuthUseCase.deleteLocalCartAndEvents().onErrorComplete()
-                        .await()
+                KEEP_LOCAL -> mergeCartsOnAuthUseCase.deleteRemoteCartAfterLogin()
+                KEEP_REMOTE -> mergeCartsOnAuthUseCase.deleteLocalCartAndEvents().onErrorComplete()
+                    .await()
             }
             startDance()
         }
@@ -160,8 +155,7 @@ class ItmConnectViewModel(
             val intent = getItmConnectIntent(authConfig)
             _state.update { state ->
                 state.copy(
-                    isLoading = false,
-                    error = null
+                    isLoading = false, error = null
                 )
             }
             _singleEvent.emit(SingleEvent.LaunchChromeCustomTabFromIntent(intent))
@@ -200,8 +194,8 @@ class ItmConnectViewModel(
                 it.copy(
                     error = prepareErrorDialogUiState(
                         message = (
-                            authorizationException
-                                ?.toItmError() ?: TechnicalException()
+                            authorizationException?.toItmError()
+                                ?: TechnicalException()
                             ).toCommonErrorStringRes()
                     )
                 )
@@ -212,22 +206,19 @@ class ItmConnectViewModel(
     private fun fetchFirstTokenAfterLogin(authorizationResponse: AuthorizationResponse) {
         _state.update {
             it.copy(
-                isLoading = true,
-                error = null
+                isLoading = true, error = null
             )
         }
         authorizationService.performTokenRequest(
             authorizationResponse.createTokenExchangeRequest()
         ) { tokenResponse, tokenAuthorizationException ->
             authStateManager.updateAfterTokenResponse(
-                tokenResponse,
-                tokenAuthorizationException
+                tokenResponse, tokenAuthorizationException
             )
             if (tokenResponse != null) {
                 _state.update {
                     it.copy(
-                        isLoading = false,
-                        error = null
+                        isLoading = false, error = null
                     )
                 }
                 fetchAccount()
@@ -244,8 +235,8 @@ class ItmConnectViewModel(
                         isLoading = false,
                         error = prepareErrorDialogUiState(
                             message = (
-                                tokenAuthorizationException
-                                    ?.toItmError() ?: TechnicalException()
+                                tokenAuthorizationException?.toItmError()
+                                    ?: TechnicalException()
                                 ).toCommonErrorStringRes(),
                             onRetry = {
                                 fetchFirstTokenAfterLogin(authorizationResponse)
@@ -261,8 +252,7 @@ class ItmConnectViewModel(
         viewModelScope.launch(backgroundDispatcher) {
             _state.update {
                 it.copy(
-                    isLoading = true,
-                    error = null
+                    isLoading = true, error = null
                 )
             }
 
@@ -279,8 +269,7 @@ class ItmConnectViewModel(
             }.onSuccess {
                 _state.update {
                     it.copy(
-                        isLoading = false,
-                        error = null
+                        isLoading = false, error = null
                     )
                 }
             }.onFailure { throwable ->
@@ -289,9 +278,7 @@ class ItmConnectViewModel(
                 if (throwable is AccountNotFoundException) {
                     _state.update { state ->
                         state.copy(
-                            isLoading = false,
-                            error = null,
-                            showAccountBlockedDialog = true
+                            isLoading = false, error = null, showAccountBlockedDialog = true
                         )
                     }
                 } else {
@@ -316,20 +303,19 @@ class ItmConnectViewModel(
         withContext(backgroundDispatcher) {
             fetchedAccount?.let {
                 when (val action = manageAuthSuccessUseCase.execute(it)) {
-                    ManageAuthSuccessUseCase.Action.FinishWithSuccess ->
-                        _singleEvent.emit(SingleEvent.FinishWithSuccess)
-                    is ManageAuthSuccessUseCase.Action.ShouldChooseStore ->
-                        _singleEvent.emit(
-                            SingleEvent.FinishAndGoToStoreLoc(
-                                action.minimalAccountInfo
-                            )
+                    ManageAuthSuccessUseCase.Action.FinishWithSuccess -> _singleEvent.emit(
+                        SingleEvent.FinishWithSuccess
+                    )
+                    is ManageAuthSuccessUseCase.Action.ShouldChooseStore -> _singleEvent.emit(
+                        SingleEvent.FinishAndGoToStoreLoc(
+                            action.minimalAccountInfo
                         )
-                    is ManageAuthSuccessUseCase.Action.ShouldCompleteAccount ->
-                        _singleEvent.emit(
-                            SingleEvent.FinishAndGoToAccountCompletion(
-                                action.minimalAccountInfo
-                            )
+                    )
+                    is ManageAuthSuccessUseCase.Action.ShouldCompleteAccount -> _singleEvent.emit(
+                        SingleEvent.FinishAndGoToAccountCompletion(
+                            action.minimalAccountInfo
                         )
+                    )
                 }
             }
         }
@@ -396,13 +382,22 @@ class ItmConnectViewModel(
                 ManageAuthUseCase.AUTH_CLIENT_ID,
                 ResponseTypeValues.CODE,
                 Uri.parse(ManageAuthUseCase.AUTH_REDIRECT_URI)
-            ).setScope("offline_access")
+            ).apply {
+                setScope("offline_access")
+                if (isConnectWithGoogleFlow) {
+                    setAdditionalParameters(
+                        mapOf(
+                            ManageAuthUseCase.CONNECT_WITH_GOOGLE_PARAM_KEY
+                                to ManageAuthUseCase.CONNECT_WITH_GOOGLE_PARAM
+                        )
+                    )
+                }
+            }
             val builder = authorizationService.createCustomTabsIntentBuilder()
             builder.setShowTitle(true)
 
             authorizationService.getAuthorizationRequestIntent(
-                authRequestBuilder.build(),
-                builder.build()
+                authRequestBuilder.build(), builder.build()
             )
         }
     }
@@ -411,8 +406,10 @@ class ItmConnectViewModel(
         _singleEvent.emit(SingleEvent.FinishWithFailure)
     }
 
-    private fun prepareErrorDialogUiState(message: Int, onRetry: (() -> Unit)? = null):
-        DialogUIState {
+    private fun prepareErrorDialogUiState(
+        message: Int,
+        onRetry: (() -> Unit)? = null
+    ): DialogUIState {
         return onRetry?.let {
             DialogUIState(
                 titleRes = R.string.error_title,
@@ -445,8 +442,7 @@ data class ItmConnectUiState(
     val options: List<MergeCartOption> = emptyList(),
     val selectedLocalCartOption: MergeCartsOnAuthUseCase.MergeOptions = FUSION,
     val showAccountBlockedDialog: Boolean = false,
-    @Deprecated("Delete with FF isAnonymousCartEnabled")
-    val isLegacyMergeCarts: Boolean = true
+    @Deprecated("Delete with FF isAnonymousCartEnabled") val isLegacyMergeCarts: Boolean = true
 ) {
     data class MergeCartOption(
         val type: MergeCartsOnAuthUseCase.MergeOptions,
@@ -465,7 +461,8 @@ class ItmConnectViewModelFactory(
     private val manageAuthSuccessUseCase: ManageAuthSuccessUseCase,
     private val tagManager: TagManager
 ) : Factory {
-    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+
+    override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
         return ItmConnectViewModel(
             manageAuthUseCase,
             authStateManager,
@@ -473,7 +470,9 @@ class ItmConnectViewModelFactory(
             crashlyticsExceptionReporter,
             mergeCartsOnAuthUseCase,
             manageAuthSuccessUseCase,
-            tagManager
+            isConnectWithGoogleFlow = extras[DEFAULT_ARGS_KEY]
+                ?.getBoolean(CONNECT_WITH_GOOGLE_KEY, false) ?: false,
+            tagManager = tagManager
         ) as T
     }
 }

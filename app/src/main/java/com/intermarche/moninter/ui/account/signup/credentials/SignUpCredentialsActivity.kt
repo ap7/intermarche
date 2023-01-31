@@ -1,8 +1,10 @@
-package com.intermarche.moninter.ui.account.signup
+package com.intermarche.moninter.ui.account.signup.credentials
 
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import com.intermarche.moninter.ui.account.signup.SignUpCredentialsBaseActivity
+import com.intermarche.moninter.ui.account.signup.SignUpTypeActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.intentFor
 

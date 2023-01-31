@@ -7,7 +7,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FavouriteActivityBinding
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
-import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
+import com.intermarche.moninter.ui.account.signup.credentials.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.favourite.FavouriteCallback.HandleStoreState
 import com.intermarche.moninter.ui.favourite.FavouriteCallback.LaunchFavouriteListsActivity
 import com.intermarche.moninter.ui.favourite.FavouriteCallback.LaunchFavouriteProductsActivity

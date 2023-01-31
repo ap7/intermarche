@@ -16,6 +16,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -278,6 +279,7 @@ fun SecondaryOutlinedButtonBlack(
     isLarge: Boolean = false,
     enabled: Boolean = true,
     @DrawableRes iconRes: Int? = null,
+    ignoreDrawableTint: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     OutlinedButton(
@@ -298,7 +300,12 @@ fun SecondaryOutlinedButtonBlack(
             ItmLoaderBlackSmall(withContaner = false)
         } else {
             iconRes?.let {
-                Icon(painterResource(iconRes), null, Modifier.padding(end = 8.dp))
+                Icon(
+                    painterResource(iconRes),
+                    contentDescription = null,
+                    modifier = Modifier.padding(end = 8.dp),
+                    tint = if (ignoreDrawableTint) Color.Unspecified else LocalContentColor.current
+                )
             }
             Text(
                 label,

@@ -1207,6 +1207,7 @@
     <string name="signup_create_account_cta">Criar uma conta</string>
     <string name="signup_terms_of_service">Ao criar a minha conta, confirmo ter mais de 18 anos e aceito <a href="https://www.intermarche.com/informations-legales/mentions-legales">as condições gerais de utilização</a> do serviço.</string>
 
+    <string name="signup_account_creation_with_google">T_avec Google</string>
     <string name="signup_account_creation_header">Crie a sua conta em menos de 2 minutos\u00a0! Em primeiro lugar, escolha as suas informações de acesso.</string>
     <string name="signup_action_later">Mais tarde</string>
     <string name="signup_rgpd_see_more">Ver mais detalhes</string>
@@ -1221,7 +1222,7 @@
     <string name="signup_email_error_dialog_inactive_account_message">Introduza outro endereço ou ative a conta clicando na ligação recebida no e-mail de confirmação.</string>
     <string name="signup_email_error_dialog_inactive_account_title">T_Cette adresse email est déjà associée à un compte.</string>
     <string name="signup_email_error_dialog_unkown_title">@string/error_ws</string>
-    <string name="signup_email_title">A minha conta</string>
+    <string name="signup_email_title">T_Créer mon compte</string>
     <string name="signup_error_address">38 carateres no máximo (letras e algarismos)</string>
     <string name="signup_error_building">38 carateres no máximo (letras e algarismos)</string>
     <string name="signup_error_company_name">32 carateres no máximo (letras e algarismos)</string>

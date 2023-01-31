@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.signup
 import android.os.Bundle
 import com.intermarche.moninter.di.DaggerInjectionException
 import com.intermarche.moninter.ui.PagerViewBaseActivity
+import com.intermarche.moninter.ui.account.signup.credentials.SignUpCredentialsActivity
 import com.intermarche.moninter.utils.goTo
 
 abstract class SignUpFlowActivity(layoutId: Int) : PagerViewBaseActivity(layoutId) {

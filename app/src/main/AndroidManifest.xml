@@ -258,7 +258,7 @@
             android:name=".ui.account.signin.LegacySignInActivity"
             android:screenOrientation="sensorPortrait" />
         <activity
-            android:name=".ui.account.signup.SignUpCredentialsActivity"
+            android:name=".ui.account.signup.credentials.SignUpCredentialsActivity"
             android:label="@string/signup_email_title"
             android:launchMode="singleTop"
             android:screenOrientation="sensorPortrait" />

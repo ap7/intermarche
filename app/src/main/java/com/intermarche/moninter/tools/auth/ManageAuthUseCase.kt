@@ -25,6 +25,8 @@ class ManageAuthUseCase(
         const val TOKEN_ENDPOINT = "/protocol/openid-connect/token"
         const val END_SESSION_ENDPOINT = "/protocol/openid-connect/logout"
         const val REGISTRATION_ENDPOINT = "/clients-registrations/openid-connect"
+        const val CONNECT_WITH_GOOGLE_PARAM = "google"
+        const val CONNECT_WITH_GOOGLE_PARAM_KEY = "kc_idp_hint"
     }
 
     fun updateServiceConfiguration(): AuthorizationServiceConfiguration {

@@ -2,18 +2,20 @@ package com.intermarche.moninter.ui.splash.view
 
 import android.app.Activity
 import android.content.Context
-import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.DialogFragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.CommonsLoaderBinding
+import com.intermarche.moninter.ui.account.management.ItmConnectActivity
+import com.intermarche.moninter.ui.account.management.ItmConnectActivity.Companion.CONNECT_WITH_GOOGLE_KEY
 import com.intermarche.moninter.ui.shared.viewmodel.LoaderAutobindedViewModel
+import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.launchSignInActivity
 import javax.inject.Inject
 
 class SignInDialog : DialogFragment() {
@@ -22,9 +24,24 @@ class SignInDialog : DialogFragment() {
     lateinit var tagManager: TagManager
 
     companion object {
-        private const val AUTH_REQUEST_CODE = 150
+        fun newInstance(withGoogle: Boolean = false) = SignInDialog().apply {
+            arguments = Bundle().apply {
+                putBoolean(CONNECT_WITH_GOOGLE_KEY, withGoogle)
+            }
+        }
+    }
 
-        fun newInstance() = SignInDialog()
+    private val itmConnectLauncherContract = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) {
+        when (it.resultCode) {
+            Activity.RESULT_CANCELED -> dismiss()
+            Activity.RESULT_OK -> {
+                callbacks?.onSignInSuccess()
+                dismiss()
+            }
+            else -> dismiss()
+        }
     }
 
     private val callbacks: Callbacks?
@@ -37,7 +54,12 @@ class SignInDialog : DialogFragment() {
     override fun onAttach(context: Context) {
         super.onAttach(context)
         injector.appComponent().inject(this)
-        launchSignInActivity(AUTH_REQUEST_CODE)
+        requiredArguments {
+            val connectWithGoogle = getBoolean(CONNECT_WITH_GOOGLE_KEY, false)
+            itmConnectLauncherContract.launch(
+                ItmConnectActivity.createIntent(requireActivity(), connectWithGoogle)
+            )
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -61,24 +83,6 @@ class SignInDialog : DialogFragment() {
         super.onViewCreated(view, savedInstanceState)
         val binding = CommonsLoaderBinding.bind(view)
         binding.model = LoaderAutobindedViewModel()
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        if (resultCode == Activity.RESULT_CANCELED) {
-            dismiss()
-            return
-        }
-        when (requestCode) {
-            AUTH_REQUEST_CODE ->
-                if (resultCode == Activity.RESULT_OK) {
-                    callbacks?.onSignInSuccess()
-                    dismiss()
-                }
-            else -> {
-                super.onActivityResult(requestCode, resultCode, data)
-                dismiss()
-            }
-        }
     }
 
     interface Callbacks {

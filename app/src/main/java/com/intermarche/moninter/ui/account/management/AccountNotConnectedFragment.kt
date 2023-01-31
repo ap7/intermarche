@@ -12,7 +12,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.system.USABILLA_FORM_ID_SES_SURVEY
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
-import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
+import com.intermarche.moninter.ui.account.signup.credentials.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.usabilla.UsabillaViewWrapper
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo

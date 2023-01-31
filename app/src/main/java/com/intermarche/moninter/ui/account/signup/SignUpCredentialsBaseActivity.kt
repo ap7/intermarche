@@ -1,8 +1,8 @@
 package com.intermarche.moninter.ui.account.signup
 
-import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
+import android.os.Looper
 import android.text.method.LinkMovementMethod
 import android.view.View
 import android.view.ViewGroup
@@ -10,7 +10,9 @@ import android.view.inputmethod.EditorInfo
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AlertDialog
+import androidx.compose.ui.platform.ComposeView
 import androidx.core.widget.doOnTextChanged
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -23,10 +25,11 @@ import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreNotSelectedException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.account.activation.EmailActivationManager
+import com.intermarche.moninter.ui.account.signup.credentials.SignUpCredentialsScreenCompose
 import com.intermarche.moninter.ui.home.v2.HomeActivity
-import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.ui.shared.views.form.Field.EmailField
 import com.intermarche.moninter.ui.shared.views.form.Field.StrongPasswordField
 import com.intermarche.moninter.ui.shared.views.form.FormPasswordLayout
@@ -34,21 +37,17 @@ import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.splash.view.SignInDialog
-import com.intermarche.moninter.ui.store.data.StoreType
-import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
-import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.launchSignInFragment
 import com.intermarche.moninter.utils.setImeOption
-import com.intermarche.moninter.utils.tint
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
@@ -63,29 +62,35 @@ abstract class SignUpCredentialsBaseActivity :
         listOf(SignUpCredentialsBaseActivity::class.java.simpleName)
 
     companion object {
-        private const val SIGN_IN_REQUEST_CODE = 1001
-        const val REQUEST_SIGN_IN_TYPE = 1111
         const val ARG_FROM_LOYALTY = "arg_from_loyalty"
+        const val ARG_IS_FIRST_STARTUP = "arg-is-first-startup"
+    }
 
-        @JvmField
-        val ARG_IS_FIRST_STARTUP = "arg-is-first-startup"
+    private val backPressedCallback = object : OnBackPressedCallback(true) {
+        override fun handleOnBackPressed() {
+            injector.releaseSignUpComponent()
+            if (isTaskRoot && isFirstStartup) {
+                goTo(HomeActivity.createIntent(this@SignUpCredentialsBaseActivity))
+            }
+            finish()
+        }
     }
 
     abstract val onValidationCallback: () -> Unit
-
-    private val storeChange by bindView<TextView>(R.id.signup_email_selectedstore_change)
-
-    internal val emailInputLayout by bindView<FormTextInputLayout>(R.id.signup_email_textinput_email)
-    internal val passwordInputParentLayout by bindView<FormPasswordLayout>(R.id.signup_email_textinput_password_parent)
-    internal val passwordInputLayout by bindView<TextInputLayout>(R.id.password_input_layout)
+    private val emailInputLayout by bindView<FormTextInputLayout>(R.id.signup_email_textinput_email)
+    private val passwordInputParentLayout by bindView<FormPasswordLayout>(
+        R.id.signup_email_textinput_password_parent
+    )
+    private val passwordInputLayout by bindView<TextInputLayout>(R.id.password_input_layout)
     private val tosTextView by bindView<TextView>(R.id.signup_terms_of_service)
     private val tosTextViewForeground by bindView<View>(R.id.signup_terms_of_service_foreground)
     private val seeMore by bindView<LinearLayout>(R.id.see_more)
-    internal val progressButton by bindView<LoadingButton>(R.id.signup_email_next_button)
+    private val progressButton by bindView<LoadingButton>(R.id.signup_email_next_button)
     private val scrollView by bindView<ScrollView>(R.id.scrollview)
-    private val newPasswordConditionSpecialChar by bindView<TextView>(R.id.password_condition_special_char)
+    private val newPasswordConditionSpecialChar by bindView<TextView>(
+        R.id.password_condition_special_char
+    )
     private lateinit var disposable: CompositeDisposable
-    private lateinit var storeViewManager: StoreInfoViewManager
 
     private var alertDialog: AlertDialog? = null
 
@@ -94,7 +99,7 @@ abstract class SignUpCredentialsBaseActivity :
     @Inject
     override lateinit var viewModel: SignUpViewModel
     private val bindings by bind<SignupEmailActivityBinding>(R.id.signup_email_layout)
-    protected var isFirstStartup = false
+    private var isFirstStartup = false
     protected var isFromLoyalty = false
 
     // ================================================
@@ -105,17 +110,36 @@ abstract class SignUpCredentialsBaseActivity :
         injector.signUpComponent().inject(this)
         viewModel.shouldResetSignUpFlow = false
         super.onCreate(savedInstanceState)
-
         bindings.model = viewModel
-
-        isFirstStartup = intent.getBooleanExtra(ARG_IS_FIRST_STARTUP, isFirstStartup)
-        isFromLoyalty = intent.getBooleanExtra(ARG_FROM_LOYALTY, false)
-
         // Check if this is root activity to display or not back in toolbar
         supportActionBar?.setDisplayHomeAsUpEnabled(!isTaskRoot)
         toolbar?.setNavigationOnClickListener { finish() }
 
-        storeViewManager = StoreInfoViewManager(rootView)
+        isFirstStartup = intent.getBooleanExtra(ARG_IS_FIRST_STARTUP, isFirstStartup)
+        isFromLoyalty = intent.getBooleanExtra(ARG_FROM_LOYALTY, false)
+        initConnectWithGoogleSection()
+        initForm()
+        onBackPressedDispatcher.addCallback(this, backPressedCallback)
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                collectEvents()
+            }
+        }
+    }
+
+    private fun initConnectWithGoogleSection() {
+        findViewById<ComposeView>(R.id.signup_create_account_with_google_compose_section).apply {
+            if (FeatureFlippingConfig.isSocialLoginGoogleEnabled()) {
+                setContent {
+                    SignUpCredentialsScreenCompose {
+                        launchSignInFragment(withGoogle = true)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun initForm() {
         val formContainer = findViewById<ViewGroup>(R.id.signup_form_container)
         formContainer.setOnFocusChangeListener { v, hasFocus -> if (hasFocus) hideKeyboard(v) }
 
@@ -152,7 +176,7 @@ abstract class SignUpCredentialsBaseActivity :
             )
             setOnFocusChangeListener { _, hasFocus ->
                 if (hasFocus) {
-                    Handler().postDelayed({
+                    Handler(Looper.getMainLooper()).postDelayed({
                         scrollView.smoothScrollTo(
                             0,
                             newPasswordConditionSpecialChar.bottom
@@ -172,29 +196,9 @@ abstract class SignUpCredentialsBaseActivity :
             tosTextView.maxLines = Int.MAX_VALUE
             seeMore.go(true)
         }
-
-        progressButton.setOnClickListener {
-            attemptSubmit()
-        }
-
+        progressButton.setOnClickListener { attemptSubmit() }
         findViewById<View>(R.id.signup_email_later_button).setOnClickListener {
-            goHomeAndFinish()
-        }
-
-        storeChange.apply {
-            compoundDrawables[1].tint(getColorCompat(R.color.red500))
-            setOnClickListener {
-                goTo(
-                    StoreLocatorActivityResultContract().createIntent(
-                        this@SignUpCredentialsBaseActivity, StoreType.DRIVE
-                    )
-                )
-            }
-        }
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
-                collectEvents()
-            }
+            manageNextStep()
         }
     }
 
@@ -214,21 +218,6 @@ abstract class SignUpCredentialsBaseActivity :
         }
     }
 
-    override fun onBackPressed() {
-        injector.releaseSignUpComponent()
-        if (isTaskRoot && isFirstStartup) {
-            goTo(HomeActivity.createIntent(this))
-        }
-        finish()
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == REQUEST_SIGN_IN_TYPE) {
-            finish()
-        }
-    }
-
     override fun onSupportNavigateUp() = finish().let { true }
 
     override fun onPause() {
@@ -240,7 +229,7 @@ abstract class SignUpCredentialsBaseActivity :
         super.onResume()
         if (EmailActivationManager.isUserHasValidateFormActivation) {
             EmailActivationManager.isUserHasValidateFormActivation = false
-            onBackPressed()
+            backPressedCallback.handleOnBackPressed()
         }
     }
 
@@ -260,7 +249,6 @@ abstract class SignUpCredentialsBaseActivity :
 
     private fun storeObtained(store: Store) {
         viewModel.form.storeId = store.id
-        storeViewManager.bindStore(store)
     }
 
     private fun attemptSubmit() {
@@ -293,7 +281,7 @@ abstract class SignUpCredentialsBaseActivity :
         }
     }
 
-    private fun goHomeAndFinish() {
+    private fun manageNextStep() {
         injector.releaseSignUpComponent()
         if (isTaskRoot || isFirstStartup) {
             goTo(HomeActivity.createIntent(this))
@@ -384,7 +372,7 @@ abstract class SignUpCredentialsBaseActivity :
 
     override fun onSignInSuccess() {
         reloadDataLayer()
-        goHomeAndFinish()
+        manageNextStep()
     }
 
     override fun onSignInFailure() {

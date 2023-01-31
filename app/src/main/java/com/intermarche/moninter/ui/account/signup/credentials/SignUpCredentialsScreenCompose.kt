@@ -1,0 +1,98 @@
+package com.intermarche.moninter.ui.account.signup.credentials
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment.Companion.CenterVertically
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.designsystem.atoms.SecondaryOutlinedButtonBlack
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.SubtitleB
+
+@Composable
+fun SignUpCredentialsScreenCompose(
+    onLoginWithGoogleClick: () -> Unit
+) {
+    MonInterTheme {
+        Column(
+            Modifier.fillMaxWidth()
+                .wrapContentHeight()
+        ) {
+            LoginWithGoogleButton {
+                onLoginWithGoogleClick.invoke()
+            }
+            DividerWithWordingCompose(
+                R.string.or,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+    }
+}
+
+@Composable
+fun LoginWithGoogleButton(onClick: () -> Unit) {
+    SecondaryOutlinedButtonBlack(
+        label = stringResource(id = R.string.signup_account_creation_with_google),
+        iconRes = R.drawable.ic_google_logo,
+        ignoreDrawableTint = true,
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 24.dp)
+    )
+}
+
+@Composable
+fun DividerWithWordingCompose(
+    labelRes: Int,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        verticalAlignment = CenterVertically,
+        horizontalArrangement = Arrangement.Center
+    ) {
+        Box(
+            modifier
+                .weight(1f)
+                .height(1.dp)
+                .background(color = ItmColors.outline)
+        )
+        SubtitleB(
+            labelRes = labelRes,
+            modifier = Modifier.padding(horizontal = 16.dp),
+            textAlign = TextAlign.Center
+        )
+        Box(
+            modifier
+                .weight(1f)
+                .height(1.dp)
+                .background(color = ItmColors.outline)
+        )
+    }
+}
+
+@Preview
+@Composable
+fun DividerWithWordingPreview() {
+    MonInterTheme {
+        Column(Modifier.fillMaxWidth()) {
+            LoginWithGoogleButton {}
+            DividerWithWordingCompose(
+                R.string.or
+            )
+        }
+    }
+}

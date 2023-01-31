@@ -231,6 +231,7 @@ class SmartConsoPreferencesQuestionnaireViewModel(
         }, {
             Timber.e("Error while storing current answer")
         })
+        sendAnswers()
     }
 
     fun sendAnswers() {

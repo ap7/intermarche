@@ -113,6 +113,7 @@ import com.intermarche.moninter.ui.shared.views.product.lotProductToCellModel
 import com.intermarche.moninter.ui.shared.views.product.mapHighlightBenefit
 import com.intermarche.moninter.ui.shared.views.product.toDescription
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.ui.widget.ItemDeliveryModeViewModel
 import com.intermarche.moninter.ui.widget.ItemSeparatorViewModel
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.PriceFormatter
@@ -1258,13 +1259,18 @@ open class ProductDetailsViewModel(
         )
         deliveryModesMarketPlaceViewModel.clear()
         deliveryModesMarketPlaceViewModel.add(ItemSeparatorViewModel(colorRes = R.color.grey100))
-        delivery?.modes?.map {
-            deliveryModesMarketPlaceViewModel.add(
-                DeliveryModeItemViewModel(
-                    it,
-                    androidResources = resources
-                )
-            )
+        delivery?.modes?.let { modes ->
+            if (modes.isNotEmpty()) {
+                deliveryModesMarketPlaceViewModel.add(ItemDeliveryModeViewModel())
+                modes.map {
+                    deliveryModesMarketPlaceViewModel.add(
+                        DeliveryModeItemViewModel(
+                            it,
+                            androidResources = resources
+                        )
+                    )
+                }
+            }
         }
     }
 

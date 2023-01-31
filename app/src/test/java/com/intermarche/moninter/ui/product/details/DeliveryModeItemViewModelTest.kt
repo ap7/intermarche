@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.product.details
 
 import com.google.common.truth.Truth
+import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Mode
 import com.intermarche.moninter.utils.mock
@@ -17,6 +18,7 @@ class DeliveryModeItemViewModelTest {
             label = "fakeString",
             code = "777",
             freeDeliveryThresholdAmount = 0.0,
+            totalDeliveryMinDays = 4,
             price = 77777.77777
         )
 
@@ -75,5 +77,15 @@ class DeliveryModeItemViewModelTest {
             androidResources = mock()
         )
         Truth.assertThat(viemModel.picto).isEqualTo(R.drawable.ic_mode_de_livraison)
+    }
+
+    @Test
+    fun testShouldShowTotalDeliveryMinDays() {
+        val viemModel = DeliveryModeItemViewModel(
+            mode = fakeMode.copy(totalDeliveryMinDays = 4),
+            androidResources = mock()
+        )
+
+        assertThat(viemModel.shouldShowTotalDeliveryMinDays).isNotNull()
     }
 }

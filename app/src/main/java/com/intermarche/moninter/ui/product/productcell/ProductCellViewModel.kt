@@ -19,8 +19,8 @@ import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.ui.product.getScoreColor
 import com.intermarche.moninter.ui.shared.views.product.formatOrigin
-import com.intermarche.moninter.ui.shared.views.product.formattedStandardDeliveryDate
 import com.intermarche.moninter.ui.shared.views.product.getDeliveryLabel
+import com.intermarche.moninter.ui.shared.views.product.getDeliveryMinDays
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
 
@@ -91,7 +91,7 @@ class ProductCellViewModel(
                 customOffer = false,
                 marketPlaceSeller = marketPlace?.seller?.name,
                 marketPlaceDelivery = getDeliveryLabel(),
-                marketPlaceDeliveryMinDays = formattedStandardDeliveryDate(),
+                marketPlaceDeliveryMinDays = getDeliveryMinDays(),
                 collector = collector,
                 unitsPerWeight = getUnitsPerWeight(getQuantity(quantity)),
                 hasComment = false,

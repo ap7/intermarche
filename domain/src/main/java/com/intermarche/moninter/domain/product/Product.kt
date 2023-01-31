@@ -140,10 +140,10 @@ data class Mode(
     val price: Double?
 ) : Parcelable {
     companion object {
-        private const val STANDART_DELIVERY_CODE = "5"
+        private const val STANDARD_DELIVERY_CODE = "5"
     }
 
-    val isStandard: Boolean get() = code == STANDART_DELIVERY_CODE
+    val isStandard: Boolean get() = code == STANDARD_DELIVERY_CODE
     fun isValid(): Boolean = label != null && code != null
 }
 

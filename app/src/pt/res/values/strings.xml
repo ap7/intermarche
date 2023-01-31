@@ -3141,5 +3141,6 @@
   <string name="mkp_seller_infos_see_all_products">T_Voir la boutique</string>
 
   <string name="standard_delivery_date">T_A partir du %1s</string>
+  <string name="delivery_mode">T_Modes de livraisons</string>
 </resources>
 

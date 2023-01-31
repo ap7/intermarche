@@ -5,6 +5,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Mode
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.views.product.STORE_MKP_CODE_PDV_DELIVERY_MODE
+import com.intermarche.moninter.ui.shared.views.product.formattedStandardDeliveryDate
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
@@ -31,6 +32,12 @@ class DeliveryModeItemViewModel(
             price = it
         ).toHtmlSpanned()
     } ?: ""
+
+    var shouldShowTotalDeliveryMinDays = mode.totalDeliveryMinDays != null
+
+    val allDeliveryMode = mode.totalDeliveryMinDays?.let {
+        mode.formattedStandardDeliveryDate(it)
+    }
 }
 
 fun Mode.isFree(): Boolean {

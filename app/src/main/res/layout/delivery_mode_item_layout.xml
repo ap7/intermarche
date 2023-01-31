@@ -12,31 +12,36 @@
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/delivery_mode_info"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingVertical="@dimen/value_8dp">
 
-        <ImageView
-            android:id="@+id/deliveryModeImageView"
-            drawableRes="@{model.picto}"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@id/labelDeliveryText"
-            app:layout_constraintBottom_toBottomOf="@id/labelDeliveryText"
-            tools:src="@drawable/ic_drive" />
-
         <TextView
             android:id="@+id/labelDeliveryText"
-            style="@style/AppTheme.TextAppearance.ContentMR"
+            style="@style/contentLB"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/value_8dp"
             android:text="@{model.mode.label}"
-            app:layout_constraintStart_toEndOf="@+id/deliveryModeImageView"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="Retrait en magasin"
+            tools:text="Livraison à domicile - Standard"
             app:layout_constraintEnd_toStartOf="@+id/tagStatusText" />
+
+        <TextView
+            android:id="@+id/totalDeliveryMinDays"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            style="@style/contentLR"
+            visible="@{model.shouldShowTotalDeliveryMinDays}"
+            android:text="@{model.allDeliveryMode}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/labelDeliveryText"
+            app:layout_constraintTop_toBottomOf="@+id/labelDeliveryText"
+            tools:text="A partir du vendredi 23 septembre"
+            app:layout_constraintHorizontal_bias="0.0"
+            />
 
         <TextView
             android:id="@+id/freeDeliveryThresholdAmountText"
@@ -46,8 +51,8 @@
             android:text="@{@string/product_details_delivery_free_text(model.freeDeliveryThresholdAmountFormatted)}"
             android:textColor="@color/green500"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@+id/labelDeliveryText"
-            app:layout_constraintTop_toBottomOf="@+id/deliveryModeImageView"
+            app:layout_constraintStart_toStartOf="@+id/totalDeliveryMinDays"
+            app:layout_constraintTop_toBottomOf="@+id/totalDeliveryMinDays"
             tools:text="Gratuit à partir de 40 euros d’achat avec \nce partenaire"
             app:layout_constraintHorizontal_bias="0.0" />
 
@@ -71,7 +76,22 @@
             tools:text="Gratuit" />
 
 
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/barrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingBottom="@dimen/value_16dp"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="labelDeliveryText,totalDeliveryMinDays,freeDeliveryThresholdAmountText,tagStatusText" />
+
+
+        <View
+            android:layout_width="match_parent"
+            style="@style/separatorHorizontal"
+            android:layout_marginEnd="@dimen/value_4dp"
+            android:layout_marginStart="@dimen/value_4dp"
+            android:layout_marginTop="@dimen/value_16dp"
+            backgroundColorRes="@color/grey100"
+            app:layout_constraintTop_toBottomOf="@id/barrier"/>
     </androidx.constraintlayout.widget.ConstraintLayout>
-
-
 </layout>

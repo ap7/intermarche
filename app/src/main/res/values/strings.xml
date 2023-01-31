@@ -2409,7 +2409,7 @@ en cours</string>
     <string name="market_place_free_delivery_house">Livraison gratuite à domicile</string>
     <string name="market_place_free_mode"><![CDATA[<font face="Open Sans Bold">Gratuit</font>]]></string>
     <string name="market_place_from_price_mode"><![CDATA[<font face="Open Sans">À partir de<br/><b>%s</b></font>]]></string>
-    <string name="market_place_delivery">Livraison à partir %s</string>
+    <string name="market_place_delivery">Livraison à partir de %s</string>
     <string name="market_place_delivery_projection">Livraison à partir du %s</string>
     <string name="marketplace_state"><![CDATA[État du produit : <b>%s</b>]]></string>
     <string name="marketplace_state_new_title">NEUF</string>
@@ -3314,5 +3314,6 @@ en cours</string>
     <string name="mkp_seller_offer_see_all_review">(%2$s/5) %1$s avis</string>
 
     <string name="standard_delivery_date">A partir du %1s</string>
+    <string name="delivery_mode">Modes de livraisons</string>
 </resources>
 

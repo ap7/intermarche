@@ -23,6 +23,7 @@ import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.GoodDealBenefit
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
+import com.intermarche.moninter.domain.product.Mode
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.Pictogram.CategoryType.FIFTY_YEARS
 import com.intermarche.moninter.domain.product.benefit
@@ -260,23 +261,26 @@ fun Delivery.getLabel(): String? {
  * Get delivery min days
  * @return the delivery min days according the CODE_STANDARD_DELIVERY_MODE which is 5
  */
-fun Product.getDeliveryMinDays(): Int? = marketPlace?.delivery?.modes?.find {
-    it.isStandard
-}?.totalDeliveryMinDays
+fun Product.getDeliveryMinDays(): String? {
+    return marketPlace?.delivery?.modes?.find {
+        it.isStandard
+    }?.let {
+        it.totalDeliveryMinDays?.let { deliveryDays ->
+            it.formattedStandardDeliveryDate(deliveryDays)
+        }
+    }
+}
 
 /**
  * Formatted standard delivery date
  * @return the delivery date as "A partir du lundi 7 juillet"
  */
-fun Product.formattedStandardDeliveryDate(): String? =
-    runCatching {
-        getDeliveryMinDays()?.let { standardDeliveryMinDays ->
-            LocalDateTime.now().plusDays(standardDeliveryMinDays.toLong())
-        }?.let { standardDeliveryDate ->
-            val date = formatStandardDeliveryDate(standardDeliveryDate)
-            resources.getString(R.string.standard_delivery_date, date)
-        }
+fun Mode.formattedStandardDeliveryDate(deliveryDays: Int): String? {
+    return runCatching {
+        val date = formatStandardDeliveryDate(LocalDateTime.now().plusDays(deliveryDays.toLong()))
+        resources.getString(R.string.standard_delivery_date, date)
     }.getOrNull()
+}
 
 fun Product.getDeliveryLabel(
     offerId: String? = marketPlace?.offerId

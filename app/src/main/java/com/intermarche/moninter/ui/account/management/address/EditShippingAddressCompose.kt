@@ -15,7 +15,6 @@ import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Divider
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -38,6 +37,7 @@ import com.intermarche.moninter.domain.account.AddressAutoComplete
 import com.intermarche.moninter.domain.account.Floor
 import com.intermarche.moninter.ui.designsystem.AutoCompleteOutlinedTextField
 import com.intermarche.moninter.ui.designsystem.ItmDropdownOutlinedField
+import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.atoms.ItmRadioButton
@@ -105,10 +105,7 @@ fun EditShippingAddressCompose(
             )
         } else Scaffold(
             topBar = {
-                TopAppBarBack(
-                    titleRes = R.string.productsfilters_title,
-                    onBack = onClickBack
-                )
+                TopAppBarBack(titleRes = R.string.shipping_addresses_title, onBack = onClickBack)
             },
             snackbarHost = { SnackbarHost(snackbarHostState) },
             modifier = Modifier.fillMaxSize()
@@ -263,59 +260,61 @@ fun SearchScreen(
 
     addressNotFoundError?.let { ItmDialog(error = it) }
 
-    val focusRequester = remember { FocusRequester() }
-
-    Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBarSearch(
-            onBack = onClickBack,
-            value = input,
-            onValueChange = onChangeInput,
-            hint = R.string.account_address_edit_full_address,
-            focusRequester = focusRequester,
-            isLoading = isLoading && suggestions.isNotEmpty()
+    if (addressFreeEntryState != null) {
+        AutocompleteErrorScreen(
+            state = addressFreeEntryState,
+            onChangeMainAddress = addressFreeEntryViewModel::onChangeMainAddress,
+            onChangeZipcode = addressFreeEntryViewModel::onChangeZipcode,
+            onSelectCity = addressFreeEntryViewModel::onSelectCity,
+            onClickValidate = addressFreeEntryViewModel::onClickValidate,
+            onToggleCityOptions = addressFreeEntryViewModel::onToggleCityOptions,
+            onClickBack = onClickBack
         )
-        LaunchedEffect(Unit) {
-            if (input.isEmpty()) {
-                focusRequester.requestFocus()
-            }
-        }
-        when {
-            input.isEmpty() -> {}
-            suggestions.isEmpty() && isLoading -> ItmLoaderLarge()
-            addressFreeEntryState != null -> AutocompleteErrorScreen(
-                state = addressFreeEntryState,
-                onChangeMainAddress = addressFreeEntryViewModel::onChangeMainAddress,
-                onChangeZipcode = addressFreeEntryViewModel::onChangeZipcode,
-                onSelectCity = addressFreeEntryViewModel::onSelectCity,
-                onClickValidate = addressFreeEntryViewModel::onClickValidate,
-                onToggleCityOptions = addressFreeEntryViewModel::onToggleCityOptions,
+    } else {
+        val focusRequester = remember { FocusRequester() }
+
+        Column(modifier = Modifier.fillMaxSize()) {
+            TopAppBarSearch(
+                onBack = onClickBack,
+                value = input,
+                onValueChange = onChangeInput,
+                hint = R.string.account_address_edit_full_address,
+                focusRequester = focusRequester,
+                isLoading = isLoading && suggestions.isNotEmpty()
             )
-            else -> LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-            ) {
-                itemsIndexed(suggestions) { index, (suggestion, label) ->
-                    if (index == suggestions.size - 1) {
-                        Divider(
-                            color = ItmColors.outline,
+            LaunchedEffect(Unit) {
+                if (input.isEmpty()) {
+                    focusRequester.requestFocus()
+                }
+            }
+            when {
+                input.isEmpty() -> {}
+                suggestions.isEmpty() && isLoading -> ItmLoaderLarge()
+                else -> LazyColumn(
+                    modifier = Modifier
+                        .fillMaxSize()
+                ) {
+                    itemsIndexed(suggestions) { index, (suggestion, label) ->
+                        if (index == suggestions.size - 1) {
+                            ItmDivider(
+                                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
+                            )
+                        }
+                        TextContentSR(
+                            labelResData = label,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 16.dp)
+                                .clickable { onSelectSuggestion(suggestion) }
+                                .padding(16.dp)
                         )
                     }
-                    TextContentSR(
-                        labelResData = label,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onSelectSuggestion(suggestion) }
-                            .padding(16.dp)
-                    )
                 }
             }
         }
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AutocompleteErrorScreen(
     state: AddressFreeEntryUiState,
@@ -323,53 +322,62 @@ fun AutocompleteErrorScreen(
     onChangeZipcode: (String) -> Unit,
     onToggleCityOptions: () -> Unit,
     onSelectCity: (String) -> Unit,
-    onClickValidate: () -> Unit
+    onClickValidate: () -> Unit,
+    onClickBack: () -> Unit
 ) {
-    Column(
-        verticalArrangement = spacedBy(16.dp),
-        modifier = Modifier
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp)
+    Scaffold(
+        topBar = {
+            TopAppBarBack(onBack = onClickBack, titleRes = R.string.shipping_addresses_title)
+        },
+        modifier = Modifier.fillMaxSize()
     ) {
-        ItmOutlinedTextField(
-            value = state.addressLine,
-            onValueChange = onChangeMainAddress,
-            labelRes = R.string.account_address_edit_main,
-            imeAction = ImeAction.Next,
-            singleLine = true,
-            isError = state.errorAddressLine,
-            errorMessageRes = R.string.signup_error_field_required,
-            modifier = Modifier.fillMaxWidth()
-        )
+        Column(
+            verticalArrangement = spacedBy(16.dp),
+            modifier = Modifier
+                .verticalScroll(rememberScrollState())
+                .padding(it)
+                .padding(16.dp)
+        ) {
+            ItmOutlinedTextField(
+                value = state.addressLine,
+                onValueChange = onChangeMainAddress,
+                labelRes = R.string.account_address_edit_main,
+                imeAction = ImeAction.Next,
+                singleLine = true,
+                isError = state.errorAddressLine,
+                errorMessageRes = R.string.signup_error_field_required,
+                modifier = Modifier.fillMaxWidth()
+            )
 
-        ItmOutlinedTextField(
-            value = state.postalCode,
-            onValueChange = onChangeZipcode,
-            labelRes = R.string.account_address_edit_zipcode,
-            imeAction = ImeAction.Next,
-            singleLine = true,
-            isError = state.errorPostalCode,
-            errorMessageRes = R.string.signup_error_field_required,
-            modifier = Modifier.fillMaxWidth()
-        )
+            ItmOutlinedTextField(
+                value = state.postalCode,
+                onValueChange = onChangeZipcode,
+                labelRes = R.string.account_address_edit_zipcode,
+                imeAction = ImeAction.Next,
+                singleLine = true,
+                isError = state.errorPostalCode,
+                errorMessageRes = R.string.signup_error_field_required,
+                modifier = Modifier.fillMaxWidth()
+            )
 
-        ItmDropdownOutlinedField(
-            options = state.cityOptions,
-            selectedOption = state.city,
-            onSelectOption = onSelectCity,
-            modifier = Modifier.fillMaxWidth(),
-            isError = state.errorCity,
-            labelRes = R.string.account_address_edit_city,
-            errorMessageRes = R.string.signup_error_field_required,
-            onExpandedChange = onToggleCityOptions,
-            isExpanded = state.cityOptionsExpanded
-        )
+            ItmDropdownOutlinedField(
+                options = state.cityOptions,
+                selectedOption = state.city,
+                onSelectOption = onSelectCity,
+                modifier = Modifier.fillMaxWidth(),
+                isError = state.errorCity,
+                labelRes = R.string.account_address_edit_city,
+                errorMessageRes = R.string.signup_error_field_required,
+                onExpandedChange = onToggleCityOptions,
+                isExpanded = state.cityOptionsExpanded
+            )
 
-        ItmFilledButton(
-            labelRes = R.string.validate,
-            onClick = onClickValidate,
-            modifier = Modifier.fillMaxWidth()
-        )
+            ItmFilledButton(
+                labelRes = R.string.validate,
+                onClick = onClickValidate,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
     }
 }
 

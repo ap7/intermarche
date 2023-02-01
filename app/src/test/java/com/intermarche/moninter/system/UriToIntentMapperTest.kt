@@ -449,7 +449,7 @@ internal class UriToIntentMapperTest {
     }
 
     @Test
-    fun `ensure uri contain mkp`() {
+    fun ensureUriContainMkp() {
         // Given
         val mkpProductLink = "${BuildConfig.APP_SCHEME}://intermarche.com/produits/mkp/" +
             "debd5db9-4233-48de-b3dd-22720a572648"
@@ -459,7 +459,7 @@ internal class UriToIntentMapperTest {
     }
 
     @Test
-    fun `ensure uri is not contain mkp`() {
+    fun ensureUriIsNotContainMkp() {
         // Given
         val pdvProductLink = "${BuildConfig.APP_SCHEME}://intermarche.com/produits/pdv/" +
             "debd5db9-4233-48de-b3dd-22720a572648"

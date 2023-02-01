@@ -108,13 +108,13 @@ class ProductTest {
     }
 
     @Test
-    fun `should get true for a local product`() {
+    fun shouldGetTrueForLocalProduct() {
         val localProduct = data.localProduct.isLocalProducerProduct()
         assertThat(localProduct).isTrue()
     }
 
     @Test
-    fun `should get  false for normal product`() {
+    fun shouldGetFalseForNormalProduct() {
         val localProduct = data.localProduct.copy(pictograms = emptyList()).isLocalProducerProduct()
         assertThat(localProduct).isFalse()
     }

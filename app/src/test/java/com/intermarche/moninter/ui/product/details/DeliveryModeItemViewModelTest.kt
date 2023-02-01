@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.product.details
 
-import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Mode
@@ -32,51 +31,51 @@ class DeliveryModeItemViewModelTest {
     }
 
     @Test
-    fun `ensure is free when delivery threshold amount is equals to zero`() {
+    fun ensureIsFreeWhenDeliveryThresholdAmountIsEqualsToZero() {
         val viemModel = DeliveryModeItemViewModel(
             mode = fakeMode.copy(freeDeliveryThresholdAmount = 0.0),
             androidResources = mock()
         )
-        Truth.assertThat(viemModel.isFree).isTrue()
-        Truth.assertThat(viemModel.shouldShowFreeDeliveryThresholdAmount).isFalse()
+        assertThat(viemModel.isFree).isTrue()
+        assertThat(viemModel.shouldShowFreeDeliveryThresholdAmount).isFalse()
     }
 
     @Test
-    fun `ensure is free when delivery threshold amount is null`() {
+    fun ensureIsFreeWhenDeliveryThresholdAmountIsNull() {
         val viemModel = DeliveryModeItemViewModel(
             mode = fakeMode.copy(freeDeliveryThresholdAmount = null),
             androidResources = mock()
         )
-        Truth.assertThat(viemModel.shouldShowFreeDeliveryThresholdAmount).isFalse()
-        Truth.assertThat(viemModel.isFree).isFalse()
+        assertThat(viemModel.shouldShowFreeDeliveryThresholdAmount).isFalse()
+        assertThat(viemModel.isFree).isFalse()
     }
 
     @Test
-    fun `ensure is free when delivery threshold amount is not null & not equal to zero`() {
+    fun ensureIsFreeWhenDeliveryThresholdAmountIsNotnullAndNotEqualToZero() {
         val viemModel = DeliveryModeItemViewModel(
             mode = fakeMode.copy(freeDeliveryThresholdAmount = 7.7),
             androidResources = mock()
         )
-        Truth.assertThat(viemModel.isFree).isFalse()
-        Truth.assertThat(viemModel.shouldShowFreeDeliveryThresholdAmount).isTrue()
+        assertThat(viemModel.isFree).isFalse()
+        assertThat(viemModel.shouldShowFreeDeliveryThresholdAmount).isTrue()
     }
 
     @Test
-    fun `picto should be ic_drive when mode code is RTPDV`() {
+    fun pictoShouldBeIcdriveWhenModeCodeIsRTPDV() {
         val viemModel = DeliveryModeItemViewModel(
             mode = fakeModePdv,
             androidResources = mock()
         )
-        Truth.assertThat(viemModel.picto).isEqualTo(R.drawable.ic_drive)
+        assertThat(viemModel.picto).isEqualTo(R.drawable.ic_drive)
     }
 
     @Test
-    fun `picto should be ic_mode_de_livraison when mode code is not RTPDV`() {
+    fun pictoShouldBeIcModeDeLivraisonWhenModeCodeIsNotRTPDV() {
         val viemModel = DeliveryModeItemViewModel(
             mode = fakeMode,
             androidResources = mock()
         )
-        Truth.assertThat(viemModel.picto).isEqualTo(R.drawable.ic_mode_de_livraison)
+        assertThat(viemModel.picto).isEqualTo(R.drawable.ic_mode_de_livraison)
     }
 
     @Test

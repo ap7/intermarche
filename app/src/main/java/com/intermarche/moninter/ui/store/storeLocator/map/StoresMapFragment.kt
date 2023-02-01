@@ -11,6 +11,7 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.intermarche.moninter.ui.BaseFragment
+import com.intermarche.moninter.ui.account.signup.SignUpTypeActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.utils.ChipsState
 import com.intermarche.moninter.ui.store.details.StoreDetailsActivityResultContract
@@ -18,12 +19,13 @@ import com.intermarche.moninter.ui.store.details.StoreDetailsLauncherParams
 import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegate
 import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegateImpl
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityV2
-import com.intermarche.moninter.ui.store.storeLocator.StoreSearchDelegateFactory
+import com.intermarche.moninter.ui.store.storeLocator.StoreSearchDelegateFactoryProvider
 import com.intermarche.moninter.ui.store.storeLocator.map.StoresMapFragmentDirections.Companion.goToAddressSearch
 import com.intermarche.moninter.ui.store.storeLocator.map.StoresMapFragmentDirections.Companion.goToSearchResult
 import com.intermarche.moninter.ui.store.storeLocator.storesList.ErrorType
 import com.intermarche.moninter.ui.store.storeLocator.storesList.StoresResultUiActions
 import com.intermarche.moninter.ui.utils.navigateBackWithNavControllerOrCloseHostActivity
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
@@ -32,9 +34,9 @@ class StoresMapFragment : BaseFragment() {
     private val args by navArgs<StoresMapFragmentArgs>()
 
     @Inject
-    lateinit var searchDelegateFactory: StoreSearchDelegateFactory
+    lateinit var searchDelegateFactory: StoreSearchDelegateFactoryProvider
     private val searchDelegate: SearchStoreDelegate by activityViewModels<SearchStoreDelegateImpl> {
-        searchDelegateFactory
+        searchDelegateFactory.create(args.isIncompleteAccountFlow)
     }
 
     @Inject
@@ -46,9 +48,18 @@ class StoresMapFragment : BaseFragment() {
     private val storeLocatorDetailActivityLauncher = registerForActivityResult(
         StoreDetailsActivityResultContract()
     ) {
-        it?.let {
-            requireActivity().setResult(Activity.RESULT_OK, it)
-            requireActivity().finish()
+        if (searchDelegate.isSocialAccountCompletionFlow()) {
+            goTo(
+                SignUpTypeActivity.createIntent(
+                    requireActivity(),
+                    isAccountIncompleteFlow = true
+                )
+            )
+        } else {
+            it?.let {
+                requireActivity().setResult(Activity.RESULT_OK, it)
+                requireActivity().finish()
+            }
         }
     }
 
@@ -106,6 +117,7 @@ class StoresMapFragment : BaseFragment() {
                         currentSearchState = viewModel.currentUserSearch(),
                         currentFiltersState = viewModel.currentFilters(),
                         userHasLocalStore = viewModel.userHasLocalStore(),
+                        isAccountIncompleteFlow = searchDelegate.isSocialAccountCompletionFlow(),
                         actions = storesListActionListener,
                         onBackPressed = { navigateBackWithNavControllerOrCloseHostActivity() },
                         onSearchPressed = {
@@ -113,6 +125,7 @@ class StoresMapFragment : BaseFragment() {
                                 .navigate(
                                     goToAddressSearch(
                                         storeType = args.storeType,
+                                        isIncompleteAccountFlow = args.isIncompleteAccountFlow,
                                         goToMap = true
                                     )
                                 )
@@ -127,7 +140,10 @@ class StoresMapFragment : BaseFragment() {
                         onFabClicked = {
                             tagManager.tagInteractionStoreSearchDisplayMode(true)
                             findNavController().navigate(
-                                goToSearchResult(storeType = args.storeType)
+                                goToSearchResult(
+                                    storeType = args.storeType,
+                                    isIncompleteAccountFlow = args.isIncompleteAccountFlow
+                                )
                             )
                         },
                         onStorePinSelected = {

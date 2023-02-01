@@ -128,7 +128,6 @@ import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesUseCase
 import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
-import com.intermarche.moninter.domain.store.SearchStoresUseCase
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProductsUseCase
@@ -137,7 +136,6 @@ import com.intermarche.moninter.domain.store.shop.GetGalleryInteractor
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.shop.ShopRepository
-import com.intermarche.moninter.domain.store.storeLocator.GeoLocationUsesCase
 import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -280,7 +278,6 @@ import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordViewMode
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelShopFactory
 import com.intermarche.moninter.ui.store.shop.ShopViewModelFactory
 import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogViewModelFactory
-import com.intermarche.moninter.ui.store.storeLocator.StoreSearchDelegateFactory
 import com.intermarche.moninter.ui.store.storeLocator.storesList.StoreUiMapper
 import com.intermarche.moninter.ui.store.storeLocator.storesList.StoreUiMapperImp
 import com.intermarche.moninter.ui.substitution.SubstitutionViewModelFactory
@@ -2014,15 +2011,6 @@ class AppModule(private val application: Application) {
         storeManager: UserStoresManager
     ) = ProspectusListViewModelFactory(
         prospectusUseCase, storeManager
-    )
-
-    @Provides
-    fun provideStoreSearchDelegateFactory(
-        geoLocationUsesCase: GeoLocationUsesCase,
-        searchStoresUseCase: SearchStoresUseCase,
-        changeStoreManager: ChangeStoreManager
-    ) = StoreSearchDelegateFactory(
-        geoLocationUsesCase, searchStoresUseCase, changeStoreManager
     )
 
     @Provides

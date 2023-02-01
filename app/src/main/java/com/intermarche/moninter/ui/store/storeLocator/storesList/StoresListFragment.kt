@@ -11,6 +11,7 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.intermarche.moninter.ui.BaseFragment
+import com.intermarche.moninter.ui.account.signup.SignUpTypeActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.utils.ChipsState
 import com.intermarche.moninter.ui.store.details.StoreDetailsActivityResultContract
@@ -18,8 +19,9 @@ import com.intermarche.moninter.ui.store.details.StoreDetailsLauncherParams
 import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegate
 import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegateImpl
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityV2
-import com.intermarche.moninter.ui.store.storeLocator.StoreSearchDelegateFactory
+import com.intermarche.moninter.ui.store.storeLocator.StoreSearchDelegateFactoryProvider
 import com.intermarche.moninter.ui.utils.navigateBackWithNavControllerOrCloseHostActivity
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
@@ -28,9 +30,9 @@ class StoresListFragment : BaseFragment() {
     private val args by navArgs<StoresListFragmentArgs>()
 
     @Inject
-    lateinit var searchDelegateFactory: StoreSearchDelegateFactory
+    lateinit var searchDelegateFactory: StoreSearchDelegateFactoryProvider
     private val searchDelegate: SearchStoreDelegate by activityViewModels<SearchStoreDelegateImpl> {
-        searchDelegateFactory
+        searchDelegateFactory.create(args.isIncompleteAccountFlow)
     }
 
     @Inject
@@ -42,9 +44,18 @@ class StoresListFragment : BaseFragment() {
     private val storeLocatorDetailActivityLauncher = registerForActivityResult(
         StoreDetailsActivityResultContract()
     ) {
-        it?.let {
-            requireActivity().setResult(RESULT_OK, it)
-            requireActivity().finish()
+        if (searchDelegate.isSocialAccountCompletionFlow()) {
+            goTo(
+                SignUpTypeActivity.createIntent(
+                    requireActivity(),
+                    isAccountIncompleteFlow = true
+                )
+            )
+        } else {
+            it?.let {
+                requireActivity().setResult(RESULT_OK, it)
+                requireActivity().finish()
+            }
         }
     }
 
@@ -100,13 +111,15 @@ class StoresListFragment : BaseFragment() {
                         currentSearchState = searchDelegate.currentUserSearch(),
                         currentFiltersState = searchDelegate.currentFilters(),
                         userHasLocalStore = searchDelegate.userHasLocalStore(),
+                        isAccountIncompleteFlow = searchDelegate.isSocialAccountCompletionFlow(),
                         storesListActions = storesListActionListener,
                         onBackPressed = { navigateBackWithNavControllerOrCloseHostActivity() },
                         onSearchPressed = {
                             findNavController()
                                 .navigate(
                                     StoresListFragmentDirections.goToAddressSearch(
-                                        args.storeType
+                                        args.storeType,
+                                        isIncompleteAccountFlow = args.isIncompleteAccountFlow
                                     )
                                 )
                         },
@@ -121,7 +134,8 @@ class StoresListFragment : BaseFragment() {
                             tagManager.tagInteractionStoreSearchDisplayMode(false)
                             findNavController().navigate(
                                 StoresListFragmentDirections.goToSearchMapResult(
-                                    args.storeType
+                                    args.storeType,
+                                    isIncompleteAccountFlow = args.isIncompleteAccountFlow
                                 )
                             )
                         }

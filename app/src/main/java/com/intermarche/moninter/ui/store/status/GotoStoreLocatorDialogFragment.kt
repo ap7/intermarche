@@ -8,6 +8,7 @@ import androidx.fragment.app.DialogFragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorLauncherParams
 import com.intermarche.moninter.utils.goTo
 import kotlinx.android.synthetic.main.store_status_goto_locator_dialog.*
 
@@ -39,7 +40,11 @@ class GotoStoreLocatorDialogFragment : DialogFragment() {
     private fun gotoStoreLocator() {
         val context = context
         if (isAdded && context != null) {
-            goTo(StoreLocatorActivityResultContract().createIntent(context, StoreType.DRIVE))
+            goTo(
+                StoreLocatorActivityResultContract().createIntent(
+                    context, StoreLocatorLauncherParams(StoreType.DRIVE)
+                )
+            )
         }
         dismiss()
     }

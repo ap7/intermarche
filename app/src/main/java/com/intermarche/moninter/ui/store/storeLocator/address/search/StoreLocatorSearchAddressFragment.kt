@@ -6,11 +6,16 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
@@ -21,11 +26,12 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.store.storeLocator.LocationPermissionDelegate
 import com.intermarche.moninter.ui.store.storeLocator.LocationSettingDelegate
 import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegate
 import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegateImpl
-import com.intermarche.moninter.ui.store.storeLocator.StoreSearchDelegateFactory
+import com.intermarche.moninter.ui.store.storeLocator.StoreSearchDelegateFactoryProvider
 import com.intermarche.moninter.ui.store.storeLocator.address.search.model.StoreLocatorQuery
 import com.intermarche.moninter.ui.utils.navigateBackWithNavControllerOrCloseHostActivity
 import com.intermarche.moninter.utils.injector
@@ -42,10 +48,10 @@ class StoreLocatorSearchAddressFragment : BaseFragment() {
     private val args by navArgs<StoreLocatorSearchAddressFragmentArgs>()
 
     @Inject
-    lateinit var searchDelegateFactory: StoreSearchDelegateFactory
+    lateinit var searchDelegateFactory: StoreSearchDelegateFactoryProvider
 
     private val searchDelegate: SearchStoreDelegate by activityViewModels<SearchStoreDelegateImpl> {
-        searchDelegateFactory
+        searchDelegateFactory.create(args.isIncompleteAccountFlow)
     }
 
     @Inject
@@ -89,6 +95,22 @@ class StoreLocatorSearchAddressFragment : BaseFragment() {
                             .background(ItmColors.blueGrey)
                             .fillMaxSize()
                     ) {
+                        if (searchDelegate.isSocialAccountCompletionFlow()) {
+                            Box(
+                                modifier = Modifier.fillMaxWidth()
+                                    .background(ItmColors.white)
+                            ) {
+                                TextContentMR(
+                                    labelString = stringResource(
+                                        R.string.store_locator_search_account_incomplete_information
+                                    ),
+                                    modifier = Modifier.padding(
+                                        top = 16.dp, bottom = 0.dp,
+                                        start = 16.dp, end = 16.dp
+                                    )
+                                )
+                            }
+                        }
                         val uiState = viewModel.addressSearchState.collectAsState()
                         StoreLocatorSearchAddressScreenCompose(
                             uiState = uiState.value,
@@ -147,10 +169,16 @@ class StoreLocatorSearchAddressFragment : BaseFragment() {
         viewModel.enqueueUserSearchQuery(query)
         val directions = if (args.goToMap) {
             StoreLocatorSearchAddressFragmentDirections
-                .goToSearchMapResult(args.storeType)
+                .goToSearchMapResult(
+                    storeType = args.storeType,
+                    isIncompleteAccountFlow = args.isIncompleteAccountFlow
+                )
         } else {
             StoreLocatorSearchAddressFragmentDirections
-                .goToSearchResult(args.storeType)
+                .goToSearchResult(
+                    storeType = args.storeType,
+                    isIncompleteAccountFlow = args.isIncompleteAccountFlow
+                )
         }
         findNavController().navigate(directions)
     }

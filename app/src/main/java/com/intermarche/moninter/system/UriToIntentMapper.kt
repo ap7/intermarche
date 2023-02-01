@@ -65,6 +65,7 @@ import com.intermarche.moninter.ui.store.details.StoreDetailsActivityResultContr
 import com.intermarche.moninter.ui.store.details.StoreDetailsLauncherParams
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorLauncherParams
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -72,6 +73,7 @@ import io.reactivex.SingleEmitter
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 import timber.log.Timber
+
 @Suppress("LongParameterList")
 class UriToIntentMapperFactory(
     private val userStoresManager: UserStoresManager,
@@ -192,7 +194,10 @@ class UriToIntentMapper(
                         SearchBarCodeScannerActivity.createIntent(activity)
                     )
                     it.startsWith(STORE_LOCATOR_PATH, ignoreCase = true) -> emitter.onSuccess(
-                        StoreLocatorActivityResultContract().createIntent(activity, StoreType.DRIVE)
+                        StoreLocatorActivityResultContract().createIntent(
+                            activity,
+                            StoreLocatorLauncherParams(StoreType.DRIVE)
+                        )
                     )
                     it.startsWith(FEEDBACK_PATH, ignoreCase = true) -> emitter.onSuccess(
                         FeedbackActivity.createIntent(activity, uri.lastPathSegment)

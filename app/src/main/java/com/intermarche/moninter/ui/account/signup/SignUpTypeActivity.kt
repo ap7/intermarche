@@ -8,8 +8,6 @@ import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_PARTICULAR_STEP
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_PROFESSIONAL_STEP
-import com.intermarche.moninter.domain.account.ManageAuthSuccessUseCase
-import com.intermarche.moninter.ui.shared.entities.parcelable
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -23,16 +21,15 @@ class SignUpTypeActivity :
         listOf(SCREEN_EVENT_PARTICULAR_STEP, SCREEN_EVENT_PROFESSIONAL_STEP)
 
     companion object {
-        private const val MINIMAL_INFO_KEY = "MINIMAL_INFO_KEY"
+        private const val IS_ACCOUNT_INCOMPLETE_FLOW_KEY = "IS_ACCOUNT_INCOMPLETE_FLOW_KEY"
         fun createIntent(source: Context) = source.intentFor<SignUpTypeActivity>()
 
         fun createIntent(
             source: Context,
-            minimalAccountInfo: ManageAuthSuccessUseCase.MinimalAccountInfo
-        ) =
-            source.intentFor<SignUpTypeActivity>().apply {
-                putExtra(MINIMAL_INFO_KEY, minimalAccountInfo)
-            }
+            isAccountIncompleteFlow: Boolean = false
+        ) = source.intentFor<SignUpTypeActivity>().apply {
+            putExtra(IS_ACCOUNT_INCOMPLETE_FLOW_KEY, isAccountIncompleteFlow)
+        }
     }
 
     private val tabLayout by bindView<TabLayout>(R.id.signup_identity_tablayout)
@@ -42,18 +39,21 @@ class SignUpTypeActivity :
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
-        intent.parcelable<ManageAuthSuccessUseCase.MinimalAccountInfo>(MINIMAL_INFO_KEY)?.let {
-            viewModel.shouldResetSignUpFlow = false
-            viewModel.isSocialAccountCompletion = true
-            viewModel.form.email = it.email
-            viewModel.form.firstName = it.firstName
-            viewModel.form.lastName = it.lastName
-        }
+        checkAccountIncompleteFlow()
         super.onCreate(savedInstanceState)
         pagerView?.adapter =
             SignUpTypeFragmentPagerAdapter(this@SignUpTypeActivity, supportFragmentManager)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         tabLayout.setupWithViewPager(pagerView)
+    }
+
+    private fun checkAccountIncompleteFlow() {
+        if (intent.getBooleanExtra(IS_ACCOUNT_INCOMPLETE_FLOW_KEY, false)) {
+            viewModel.shouldResetSignUpFlow = false
+            viewModel.isSocialAccountCompletion = true
+            viewModel.fillFormWithAccountInfo()
+            setTitle(R.string.account_incomplete_title)
+        } else setTitle(R.string.signup_type_title)
     }
 
     override fun onResume() {

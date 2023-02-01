@@ -20,6 +20,9 @@ import com.intermarche.moninter.ui.store.storeLocator.storesList.ErrorType
 import com.intermarche.moninter.ui.store.storeLocator.storesList.SaveStoreState
 import com.intermarche.moninter.ui.store.storeLocator.storesList.StoresResultListState
 import com.intermarche.moninter.ui.store.storeLocator.storesList.UiStoreQuickFilter
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -41,6 +44,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
 import kotlinx.coroutines.withContext
 
+@Suppress("TooManyFunctions")
 interface SearchStoreDelegate {
 
     fun currentFilters(): StateFlow<List<UiStoreQuickFilter>>
@@ -56,6 +60,7 @@ interface SearchStoreDelegate {
     fun resetFilters()
 
     fun userHasLocalStore(): StateFlow<Boolean>
+    fun isSocialAccountCompletionFlow(): Boolean
 }
 
 class SearchStoreDelegateImpl(
@@ -63,6 +68,7 @@ class SearchStoreDelegateImpl(
     private val searchStoresUseCase: SearchStoresUseCase,
     private val changeStoreManager: ChangeStoreManager,
     private val savedStateHandle: SavedStateHandle,
+    private val isIncompleteAccountFlow: Boolean,
     @BackgroundDispatcher val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel(), SearchStoreDelegate {
 
@@ -118,6 +124,8 @@ class SearchStoreDelegateImpl(
     }
 
     override fun userHasLocalStore(): StateFlow<Boolean> = _userHasLocalStore
+
+    override fun isSocialAccountCompletionFlow(): Boolean = isIncompleteAccountFlow
 
     override fun searchStores(position: LatLon, zipCode: String, city: String) {
         executeStoreSearch(
@@ -373,11 +381,18 @@ class SearchStoreDelegateImpl(
     private class NoLocationForAddressException : Exception()
 }
 
+@AssistedFactory
+interface StoreSearchDelegateFactoryProvider {
+    fun create(isIncompleteAccountFlow: Boolean = false):
+        StoreSearchDelegateFactory
+}
+
 @Suppress("UNCHECKED_CAST")
-class StoreSearchDelegateFactory(
+class StoreSearchDelegateFactory @AssistedInject constructor(
     private val geoLocationUsesCase: GeoLocationUsesCase,
     private val searchStoresUseCase: SearchStoresUseCase,
     private val changeStoreManager: ChangeStoreManager,
+    @Assisted private val isIncompleteAccountFlow: Boolean
 ) : AbstractSavedStateViewModelFactory() {
     override fun <T : ViewModel?> create(
         key: String,
@@ -388,7 +403,8 @@ class StoreSearchDelegateFactory(
             geoLocationUsesCase,
             searchStoresUseCase,
             changeStoreManager,
-            handle
+            handle,
+            isIncompleteAccountFlow
         ) as T
     }
 }

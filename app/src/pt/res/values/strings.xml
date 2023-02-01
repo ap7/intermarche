@@ -1398,6 +1398,8 @@
     <string name="store_locator_play_service_error_title">T_Le service de localisation n’est pas accessible sur votre téléphone.</string>
     <string name="store_locator_play_service_error_content">T_Merci de saisir directement votre ville ou code postal.</string>
     <string name="store_locator_play_service_error_action">@string/understood</string>
+    <string name="store_locator_search_account_incomplete_information">T_Pour créer votre compte vous devez d’abord choisir un magasin.</string>
+    <string name="store_locator_account_incomplete_title">T_Créer mon compte</string>
 
     <!--change store dialog-->
     <string name="change_store_dialog_title">Alteração de loja</string>

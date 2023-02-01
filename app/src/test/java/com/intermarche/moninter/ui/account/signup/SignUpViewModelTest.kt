@@ -44,7 +44,8 @@ class SignUpViewModelTest {
             FullFormModel(null, listOf(), listOf()),
             mock(),
             mock(),
-            shouldResetSignUpFlow = true
+            shouldResetSignUpFlow = true,
+            onlinePreferences = mock()
         )
     }
 

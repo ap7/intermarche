@@ -40,6 +40,7 @@ class SignUpModule {
         storesManager: UserStoresManager,
         emailActivationService: EmailActivationService,
         updateSocialAccountUseCase: UpdateSocialAccountUseCase,
+        onlinePreferences: OnlinePreferences,
         countries: List<Country>,
         genders: List<Gender>
     ): SignUpViewModel {
@@ -48,6 +49,7 @@ class SignUpModule {
         return SignUpViewModel(
             accountService, storesManager, form, emailActivationService,
             updateSocialAccountUseCase,
+            onlinePreferences,
             shouldResetSignUpFlow = true
         )
     }

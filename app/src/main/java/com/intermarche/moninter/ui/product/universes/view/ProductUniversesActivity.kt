@@ -17,6 +17,7 @@ import com.intermarche.moninter.ui.shared.views.onUniversesClicked
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorLauncherParams
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -66,7 +67,11 @@ class ProductUniversesActivity :
                     },
                     onReload = { viewModel.observeCategories(true) },
                     onChangeStore = {
-                        storeLocatorActivityResultLauncher.launch(StoreType.DRIVE)
+                        storeLocatorActivityResultLauncher.launch(
+                            StoreLocatorLauncherParams(
+                                StoreType.DRIVE
+                            )
+                        )
                     }
                 )
             }

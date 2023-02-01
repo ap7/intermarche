@@ -16,4 +16,5 @@ enum class StoreType(val value: Int) {
 object StoreLocatorNavConstant {
     const val EXTRA_STORE = "EXTRA_STORE"
     const val EXTRA_STORE_TYPE = "storeType"
+    const val EXTRA_INCOMPLETE_ACCOUNT_FLOW = "isIncompleteAccountFlow"
 }

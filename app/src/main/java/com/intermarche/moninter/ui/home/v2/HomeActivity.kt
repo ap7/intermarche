@@ -69,6 +69,7 @@ import com.intermarche.moninter.ui.store.details.StoreDetailsLauncherParams
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorLauncherParams
 import com.intermarche.moninter.ui.utils.clickhandler.handleLuckyCartClick
 import com.intermarche.moninter.ui.utils.clickhandler.onGallerieSelected
 import com.intermarche.moninter.ui.utils.databinding.wording
@@ -309,7 +310,11 @@ class HomeActivity :
                 },
 
                 onClickChangeStore = {
-                    storeLocatorActivityResultLauncher.launch(StoreType.DRIVE)
+                    storeLocatorActivityResultLauncher.launch(
+                        StoreLocatorLauncherParams(
+                            StoreType.DRIVE
+                        )
+                    )
                 },
                 onClickTimeSlots = { goTo(TimeSlotsActivity.createIntent(this)) },
                 onClickNoLoyalty = {

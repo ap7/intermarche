@@ -10,6 +10,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.PrivateStoreException
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.signup.SignUpTypeActivity
 import com.intermarche.moninter.ui.loadingDialog
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.SaveStoreITMCartNotEmptyException
@@ -19,6 +20,7 @@ import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordDialogFragment
 import com.intermarche.moninter.ui.store.storeLocator.storesList.SaveStoreState
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 import kotlinx.coroutines.launch
@@ -30,9 +32,14 @@ class StoreLocatorActivityV2 :
     lateinit var storeType: StoreType
 
     @Inject
-    lateinit var searchDelegateFactory: StoreSearchDelegateFactory
+    lateinit var searchDelegateFactory: StoreSearchDelegateFactoryProvider
     private val searchDelegate: SearchStoreDelegate by viewModels<SearchStoreDelegateImpl> {
-        searchDelegateFactory
+        searchDelegateFactory.create(
+            intent.getBooleanExtra(
+                StoreLocatorNavConstant.EXTRA_INCOMPLETE_ACCOUNT_FLOW,
+                false
+            )
+        )
     }
 
     private val navHostFragment: NavHostFragment by lazy {
@@ -118,10 +125,19 @@ class StoreLocatorActivityV2 :
 
     private fun onStoreSavedSuccess(store: Store) {
         reloadDataLayer()
-        setResult(
-            Activity.RESULT_OK,
-            Intent().apply { putExtra(StoreLocatorNavConstant.EXTRA_STORE, store) }
-        )
-        finish()
+        if (searchDelegate.isSocialAccountCompletionFlow()) {
+            goTo(
+                SignUpTypeActivity.createIntent(
+                    this,
+                    isAccountIncompleteFlow = true
+                )
+            )
+        } else {
+            setResult(
+                Activity.RESULT_OK,
+                Intent().apply { putExtra(StoreLocatorNavConstant.EXTRA_STORE, store) }
+            )
+            finish()
+        }
     }
 }

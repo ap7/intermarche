@@ -62,6 +62,7 @@ import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorLauncherParams
 import com.intermarche.moninter.ui.substitution.SubstitutionActivity
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.ui.utils.toCharSequence
@@ -208,7 +209,10 @@ class ShoppingCartActivity :
                 displayUnsynchronizedCartDialog(singleEvent.onDismiss)
             ShoppingCartViewModel.SingleEvent.GoToStoreLocator -> goTo(
                 StoreLocatorActivityResultContract()
-                    .createIntent(this@ShoppingCartActivity, StoreType.DRIVE)
+                    .createIntent(
+                        this@ShoppingCartActivity,
+                        StoreLocatorLauncherParams(StoreType.DRIVE)
+                    )
             )
             ShoppingCartViewModel.SingleEvent.GoToProductUniverses ->
                 goTo(ProductUniversesActivity.createIntent(this@ShoppingCartActivity))

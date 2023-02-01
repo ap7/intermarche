@@ -11,6 +11,7 @@ import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorLauncherParams
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -47,7 +48,11 @@ class WelcomeActivity :
             WelcomeScreenCompose(
                 onSearchClick = {
                     tagManager.tagInteractionLoginOrPdvSelection(false)
-                    storeLocatorActivityResultLauncher.launch(StoreType.DRIVE)
+                    storeLocatorActivityResultLauncher.launch(
+                        StoreLocatorLauncherParams(
+                            StoreType.DRIVE
+                        )
+                    )
                 },
                 onLoginClick = {
                     tagManager.tagInteractionLoginOrPdvSelection(true)

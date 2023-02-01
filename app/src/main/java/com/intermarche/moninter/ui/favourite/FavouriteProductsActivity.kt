@@ -35,6 +35,7 @@ import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorLauncherParams
 import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
@@ -231,7 +232,7 @@ class FavouriteProductsActivity :
             goTo(
                 StoreLocatorActivityResultContract().createIntent(
                     this@FavouriteProductsActivity,
-                    StoreType.DRIVE
+                    StoreLocatorLauncherParams(StoreType.DRIVE)
                 )
             )
         }

@@ -33,6 +33,7 @@ fun StoresResultScreenCompose(
     currentSearchState: StateFlow<StoreLocatorSearch>,
     currentFiltersState: StateFlow<List<UiStoreQuickFilter>>,
     userHasLocalStore: StateFlow<Boolean>,
+    isAccountIncompleteFlow: Boolean = false,
     onBackPressed: () -> Unit,
     onSearchPressed: () -> Unit,
     onFilterSelected: (UiStoreQuickFilter) -> Unit,
@@ -43,7 +44,9 @@ fun StoresResultScreenCompose(
     Scaffold(
         topBar = {
             TopAppBarBack(
-                titleRes = if (hasLocalStore) {
+                titleRes = if (isAccountIncompleteFlow)
+                    R.string.account_incomplete_title
+                else if (hasLocalStore) {
                     R.string.store_locator_flow_title_when_store_present
                 } else R.string.store_locator_flow_title,
                 onBack = { onBackPressed() }
@@ -52,7 +55,11 @@ fun StoresResultScreenCompose(
         modifier = Modifier.fillMaxSize()
     ) {
         Box {
-            Column(modifier = Modifier.fillMaxSize().padding(it)) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(it)
+            ) {
                 SearchBarCompose(currentSearchState) {
                     onSearchPressed()
                 }

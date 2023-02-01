@@ -4,6 +4,7 @@ import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.given
+import junit.framework.Assert.assertTrue
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -46,18 +47,10 @@ class ManageAuthSuccessUseCaseTest {
 
         // then
         assertThat(res).isInstanceOf(ManageAuthSuccessUseCase.Action.ShouldChooseStore::class.java)
-        assertThat(
+        assertTrue(
             (res as ManageAuthSuccessUseCase.Action.ShouldChooseStore)
-                .minimalAccountInfo.email
-        ).isEqualTo(Data.partAccount.email)
-        assertThat(
-            res
-                .minimalAccountInfo.firstName
-        ).isEqualTo(Data.partAccount.firstName)
-        assertThat(
-            res
-                .minimalAccountInfo.lastName
-        ).isEqualTo(Data.partAccount.lastName)
+                .isAccountIncomplete
+        )
     }
 
     @Test
@@ -72,23 +65,12 @@ class ManageAuthSuccessUseCaseTest {
         assertThat(res).isInstanceOf(
             ManageAuthSuccessUseCase.Action.ShouldCompleteAccount::class.java
         )
-        assertThat(
-            (res as ManageAuthSuccessUseCase.Action.ShouldCompleteAccount)
-                .minimalAccountInfo.email
-        ).isEqualTo(Data.partAccount.email)
-        assertThat(
-            res
-                .minimalAccountInfo.firstName
-        ).isEqualTo(Data.partAccount.firstName)
-        assertThat(
-            res
-                .minimalAccountInfo.lastName
-        ).isEqualTo(Data.partAccount.lastName)
     }
 
     @Test
     fun should_finish_with_success_when_complete_account() = runTest(testDispatcher) {
         // when
+        given(userLocalStoreRepository.hasLocalStore()).willReturn(true)
         val res = useCase.execute(Data.partAccount.copy(type = Account.ProfileType.NATURAL))
 
         // then
@@ -96,4 +78,17 @@ class ManageAuthSuccessUseCaseTest {
             ManageAuthSuccessUseCase.Action.FinishWithSuccess::class.java
         )
     }
+
+    @Test
+    fun should_go_to_storeLocator_when_no_local_store_and_account_complete() =
+        runTest(testDispatcher) {
+            // when
+            given(userLocalStoreRepository.hasLocalStore()).willReturn(false)
+            val res = useCase.execute(Data.partAccount.copy(type = Account.ProfileType.NATURAL))
+
+            // then
+            assertThat(res).isInstanceOf(
+                ManageAuthSuccessUseCase.Action.ShouldChooseStore::class.java
+            )
+        }
 }

@@ -19,6 +19,7 @@ import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorLauncherParams
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.android.toHtmlSpanned
@@ -113,7 +114,11 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
                 getString(if (viewModel.flowType is LS_CARD_FLOW) R.string.ls_card else R.string.op_card)
             )
             setOnClickListener {
-                storeLocatorActivityResultLauncher.launch(StoreType.LOYALTY)
+                storeLocatorActivityResultLauncher.launch(
+                    StoreLocatorLauncherParams(
+                        StoreType.LOYALTY
+                    )
+                )
             }
         }
 
@@ -170,7 +175,11 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
             }
             findViewById<Button>(R.id.change_ls_loyalty_pdv_Button).setOnClickListener {
                 this.dismiss()
-                storeLocatorActivityResultLauncher.launch(StoreType.LOYALTY)
+                storeLocatorActivityResultLauncher.launch(
+                    StoreLocatorLauncherParams(
+                        StoreType.LOYALTY
+                    )
+                )
             }
         }
     }

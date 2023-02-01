@@ -3,6 +3,8 @@ package com.intermarche.moninter.ui.account.signup
 import androidx.annotation.Keep
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
@@ -19,13 +21,16 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.rxCompletable
+import kotlinx.coroutines.withContext
 
+@Suppress("LongParameterList")
 class SignUpViewModel(
     accountService: AccountService,
     private val storesManager: UserStoresManager,
     form: FullFormModel,
     private val emailActivationService: EmailActivationService,
     private val updateSocialAccountUseCase: UpdateSocialAccountUseCase,
+    private val onlinePreferences: OnlinePreferences,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
     var shouldResetSignUpFlow: Boolean
 ) : FullFormViewModel(accountService, form) {
@@ -49,6 +54,27 @@ class SignUpViewModel(
         }
         return accountService.validateFields(account, captchaToken)
             .onErrorResumeNext(this::handleError)
+    }
+
+    fun fillFormWithAccountInfo() {
+        viewModelScope.launch(backgroundDispatcher) {
+            onlinePreferences.getAccount()?.let {
+                if (it.type == Account.ProfileType.INCOMPLETE) {
+                    withContext(Dispatchers.Main) {
+                        form.gender = it.gender
+                        form.email = it.email
+                        form.firstName = it.firstName
+                        form.lastName = it.lastName
+                        form.birthDate = it.birthDate
+                        form.address = it.address?.address
+                        form.city = it.address?.city
+                        form.country = it.address?.country
+                        form.postCode = it.address?.zipCode
+                        form.phone = it.phone
+                    }
+                }
+            }
+        }
     }
 
     fun requestNewActivationLink() {

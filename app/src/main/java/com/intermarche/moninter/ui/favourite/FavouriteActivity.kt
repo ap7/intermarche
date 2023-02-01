@@ -20,6 +20,7 @@ import com.intermarche.moninter.ui.scan.ScanHistoryActivity
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorLauncherParams
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -69,7 +70,7 @@ class FavouriteActivity :
                     OnChangePdv -> goTo(
                         StoreLocatorActivityResultContract().createIntent(
                             this,
-                            StoreType.DRIVE
+                            StoreLocatorLauncherParams(StoreType.DRIVE)
                         )
                     )
                     OnSignInClick -> {

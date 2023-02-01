@@ -3296,6 +3296,8 @@ en cours</string>
     <string name="store_locator_flow_title">Choisir un magasin</string>
     <string name="store_locator_list_item_gas_station">Station-service</string>
     <string name="store_locator_list_item_gas_station_type">Ouvert 24h/24</string>
+    <string name="store_locator_search_account_incomplete_information">Pour créer votre compte vous devez d’abord choisir un magasin.</string>
+    <string name="account_incomplete_title">Créer mon compte</string>
 
     <!--mdd-->
     <string name="see_all_mdd_products">Voir la boutique </string>

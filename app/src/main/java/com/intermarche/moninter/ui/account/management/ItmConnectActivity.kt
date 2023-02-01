@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.management
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
@@ -14,6 +15,9 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectViewModel.SingleEvent.LaunchChromeCustomTabFromIntent
 import com.intermarche.moninter.ui.account.signup.SignUpTypeActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.store.data.StoreType
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorLauncherParams
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -27,7 +31,6 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
     // ===============================================
 
     companion object {
-        private const val AUTH_REQUEST_CODE = 150
         private const val AUTO_CLOSE_MODE = "AutoClose"
         const val CONNECT_WITH_GOOGLE_KEY = "CONNECT_WITH_GOOGLE_KEY"
         private fun createAutoCloseIntent(source: Activity) =
@@ -49,6 +52,22 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
     lateinit var factory: ItmConnectViewModelFactory
     private val viewModel by viewModels<ItmConnectViewModel> { factory }
 
+    private val storeLocatorActivityResultLauncher =
+        registerForActivityResult(StoreLocatorActivityResultContract()) {
+            onRedirection(ItmConnectViewModel.SingleEvent.FinishWithSuccess)
+        }
+
+    private val customTabResultLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) {
+        if (it.resultCode == Activity.RESULT_OK) {
+            it.data?.let {
+                viewModel.handleItmConnectResponse(it)
+            } ?: viewModel.showGlobalTechnicalError()
+        } else {
+            onRedirection(ItmConnectViewModel.SingleEvent.FinishWithCanceled)
+        }
+    }
     // ===============================================
     // Lifecycle
     // ===============================================
@@ -89,17 +108,6 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
         viewModel.checkLocalCart()
     }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        if (requestCode == AUTH_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
-            data?.let {
-                viewModel.handleItmConnectResponse(it)
-            } ?: viewModel.showGlobalTechnicalError()
-        } else {
-            onRedirection(ItmConnectViewModel.SingleEvent.FinishWithCanceled)
-        }
-        super.onActivityResult(requestCode, resultCode, data)
-    }
-
     override fun shouldLockOrientation(): Boolean {
         return false
     }
@@ -114,7 +122,7 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
 
     private fun onRedirection(redirection: ItmConnectViewModel.SingleEvent) {
         when (redirection) {
-            is LaunchChromeCustomTabFromIntent -> goTo(redirection.intent, AUTH_REQUEST_CODE)
+            is LaunchChromeCustomTabFromIntent -> customTabResultLauncher.launch(redirection.intent)
             is ItmConnectViewModel.SingleEvent.FinishWithSuccess -> {
                 tagManager.tagEvent(
                     appellant = getString(R.string.interaction_signin_sign_in),
@@ -138,13 +146,24 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
                 goTo(
                     SignUpTypeActivity.createIntent(
                         this,
-                        minimalAccountInfo = redirection.minimalAccountInfo
+                        isAccountIncompleteFlow = true
                     )
                 )
                 finish()
             }
             is ItmConnectViewModel.SingleEvent.FinishAndGoToStoreLoc -> {
-                // つづく
+                if (redirection.isAccountIncomplete) {
+                    goTo(
+                        StoreLocatorActivityResultContract().createIntent(
+                            this,
+                            StoreLocatorLauncherParams(StoreType.DRIVE, true)
+                        )
+                    )
+                } else {
+                    storeLocatorActivityResultLauncher.launch(
+                        StoreLocatorLauncherParams(StoreType.DRIVE)
+                    )
+                }
             }
         }
     }

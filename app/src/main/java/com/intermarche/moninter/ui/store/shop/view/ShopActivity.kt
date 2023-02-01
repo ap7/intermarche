@@ -39,6 +39,7 @@ import com.intermarche.moninter.ui.store.shop.ShopViewModel
 import com.intermarche.moninter.ui.store.shop.ShopViewModelFactory
 import com.intermarche.moninter.ui.store.shop.defaultList.ShopProductDefaultListFragment
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorLauncherParams
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hide
@@ -100,7 +101,12 @@ class ShopActivity :
         )
     }
     private val noEcommerceViewHolder = NoEcommerceViewHolder {
-        goTo(StoreLocatorActivityResultContract().createIntent(this@ShopActivity, StoreType.DRIVE))
+        goTo(
+            StoreLocatorActivityResultContract().createIntent(
+                this@ShopActivity,
+                StoreLocatorLauncherParams(StoreType.DRIVE)
+            )
+        )
     }
 
     private var isEcomAvailable: Boolean = true

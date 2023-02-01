@@ -41,8 +41,8 @@
                     style="@style/AppTheme.TextAppearance.Title.H4"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/form_horizontal_margin"
-                    android:layout_marginStart="@dimen/form_horizontal_margin"
+                    android:layout_marginEnd="@dimen/value_16dp"
+                    android:layout_marginStart="@dimen/value_16dp"
                     android:layout_marginTop="@dimen/value_16dp"
                     android:text="@string/signup_account_creation_header" />
 
@@ -50,8 +50,8 @@
                     android:id="@+id/signup_email_textinput_email"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/form_horizontal_margin"
-                    android:layout_marginStart="@dimen/form_horizontal_margin"
+                    android:layout_marginEnd="@dimen/value_16dp"
+                    android:layout_marginStart="@dimen/value_16dp"
                     android:layout_marginTop="@dimen/value_16dp"
                     app:hasStarSuffix="true"
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -78,8 +78,8 @@
                     android:orientation="vertical"
                     app:isRequiredPwd="true"
                     app:hasStarSuffixPwd="true"
-                    android:layout_marginEnd="@dimen/form_horizontal_margin"
-                    android:layout_marginStart="@dimen/form_horizontal_margin"
+                    android:layout_marginEnd="@dimen/value_16dp"
+                    android:layout_marginStart="@dimen/value_16dp"
                     android:layout_marginTop="@dimen/value_16dp"
                     android:layout_marginBottom="@dimen/value_2dp"
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend">
@@ -115,8 +115,8 @@
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/value_40dp"
-                    android:layout_marginStart="@dimen/value_40dp"
+                    android:layout_marginEnd="@dimen/value_16dp"
+                    android:layout_marginStart="@dimen/value_16dp"
                     android:layout_marginTop="@dimen/value_32dp">
 
                     <TextView
@@ -165,8 +165,8 @@
                     <FrameLayout
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:layout_marginEnd="@dimen/value_40dp"
-                        android:layout_marginStart="@dimen/value_40dp"
+                        android:layout_marginEnd="@dimen/value_16dp"
+                        android:layout_marginStart="@dimen/value_16dp"
                         android:background="@color/grey200" />
                 </LinearLayout>
 
@@ -175,8 +175,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
-                    android:layout_marginEnd="@dimen/form_horizontal_margin"
-                    android:layout_marginStart="@dimen/form_horizontal_margin"
+                    android:layout_marginEnd="@dimen/value_16dp"
+                    android:layout_marginStart="@dimen/value_16dp"
                     android:layout_marginTop="@dimen/value_48dp"
                     enabledWithStyle="@{model.isProgressButtonEnabledWithStyle}"
                     android:text="@string/signup_action_next" />
@@ -186,8 +186,8 @@
                     style="@style/AppTheme.Button.Borderless"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/form_horizontal_margin"
-                    android:layout_marginStart="@dimen/form_horizontal_margin"
+                    android:layout_marginEnd="@dimen/value_16dp"
+                    android:layout_marginStart="@dimen/value_16dp"
                     android:layout_marginTop="@dimen/value_16dp"
                     android:text="@string/signup_action_later" />
 

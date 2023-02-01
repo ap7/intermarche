@@ -31,26 +31,32 @@ fun SignUpCredentialsScreenCompose(
             Modifier.fillMaxWidth()
                 .wrapContentHeight()
         ) {
-            LoginWithGoogleButton {
+            LoginWithGoogleButton(
+                modifier = Modifier
+                    .padding(horizontal = 16.dp, vertical = 24.dp)
+            ) {
                 onLoginWithGoogleClick.invoke()
             }
             DividerWithWordingCompose(
                 R.string.or,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .padding(horizontal = 16.dp, vertical = 0.dp)
             )
         }
     }
 }
 
 @Composable
-fun LoginWithGoogleButton(onClick: () -> Unit) {
+fun LoginWithGoogleButton(
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
     SecondaryOutlinedButtonBlack(
         label = stringResource(id = R.string.signup_account_creation_with_google),
         iconRes = R.drawable.ic_google_logo,
         ignoreDrawableTint = true,
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 24.dp)
+        modifier = modifier.fillMaxWidth()
     )
 }
 
@@ -65,7 +71,7 @@ fun DividerWithWordingCompose(
         horizontalArrangement = Arrangement.Center
     ) {
         Box(
-            modifier
+            Modifier
                 .weight(1f)
                 .height(1.dp)
                 .background(color = ItmColors.outline)
@@ -76,7 +82,7 @@ fun DividerWithWordingCompose(
             textAlign = TextAlign.Center
         )
         Box(
-            modifier
+            Modifier
                 .weight(1f)
                 .height(1.dp)
                 .background(color = ItmColors.outline)

@@ -48,7 +48,11 @@ class PaymentDeliveryFeesViewModel : AutobindedViewModel {
             if (fee != null) {
                 when (type) {
                     PREPARATION,
-                    DELIVERY -> models.add(PaymentDeliveryFeesLineViewModel(type, fee.amount.value))
+                    DELIVERY -> models.add(
+                        PaymentDeliveryFeesLineViewModel(
+                            type, fee.amount.value, fee.amount.isFree
+                        )
+                    )
                     VOLUME,
                     LOCATION -> if (fee.amount.value > 0)
                         models.add(PaymentDeliveryFeesLineViewModel(type, fee.amount.value))
@@ -96,7 +100,11 @@ class PaymentDeliveryPartnerDetailModel(
     }
 }
 
-class PaymentDeliveryFeesLineViewModel(val type: Fee.Type?, price: Double?) : AutobindedViewModel {
+class PaymentDeliveryFeesLineViewModel(
+    val type: Fee.Type?,
+    price: Double?,
+    offered: Boolean = false
+) : AutobindedViewModel {
     override val layout: Int = R.layout.payment_delivery_fees_line
     override val variable: Int = BR.model
 
@@ -108,8 +116,8 @@ class PaymentDeliveryFeesLineViewModel(val type: Fee.Type?, price: Double?) : Au
         else -> R.string.payment_fees_shipping_mkp
     }
 
-    val isFree = (price ?: 0.0) == 0.0
-    val freeRes = if (type == PREPARATION) R.string.given_fee else R.string.free_fee
+    val isFree = offered || (price ?: 0.0) == 0.0
+    val freeRes = if (offered || type == PREPARATION) R.string.given_fee else R.string.free_fee
 
     val priceFormatted = PriceFormatter.format(price = price ?: 0.0)
 }

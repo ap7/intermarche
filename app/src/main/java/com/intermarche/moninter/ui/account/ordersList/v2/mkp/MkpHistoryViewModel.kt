@@ -127,21 +127,21 @@ class MkpHistoryViewModel(
                 )
             }
             is OrderPlacedV2MinimInfo -> {
+                val wording = if (order.status == ORDER_STATUS.CREATION_IN_PROGRESS) {
+                    LabelHolder.HtmlStringResData(
+                        R.string.order_cretion_in_progress_info,
+                        emptyList()
+                    )
+                } else {
+                    LabelHolder.StringResData(R.string.order_aborted_info, emptyList())
+                }
                 MkpHistoryOrderUIData(
                     CellOrderDataUi(
                         Pair(
                             getOrderStatusType(order.status),
                             LabelHolder.StringResData(order.status.toStatusLabel(), emptyList())
                         ),
-                        null,
-                        null,
-                        null,
-                        order.id,
-                        0,
-                        null,
-                        true,
-                        null,
-                        LabelHolder.StringResData(R.string.order_aborted_info, emptyList())
+                        null, null, null, order.id, 0, null, true, null, wording
                     ),
                     order,
                     false to ""

@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -131,52 +132,53 @@ private fun EmptyStateView(
     onClickSecondaryAction: (() -> Unit)?,
     modifier: Modifier = Modifier
 ) {
-    Column(
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = modifier
-            .fillMaxSize()
-            .padding(24.dp)
-    ) {
-        Image(
-            painter = painterResource(id = imageRef),
-            contentDescription = ""
-        )
-        Spacer(modifier = Modifier.height(40.dp))
-        Text(
-            text = title,
-            style = MaterialTheme.typography.displaySmall,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 16.dp)
-        )
-        desc?.let {
+    BoxWithConstraints(modifier = modifier.fillMaxSize()) {
+        Column(
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = modifier
+                .fillMaxSize()
+                .padding(24.dp)
+        ) {
+            if (this@BoxWithConstraints.minHeight > 350.dp) {
+                Image(painter = painterResource(id = imageRef), contentDescription = "")
+                Spacer(modifier = Modifier.height(40.dp))
+            }
             Text(
-                text = it,
-                style = MaterialTheme.typography.bodyLarge,
+                text = title,
+                style = MaterialTheme.typography.displaySmall,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 16.dp)
             )
-        }
-        primaryActionLabel?.let { label ->
-            onClickPrimaryAction?.let {
-                ItmFilledButton(
-                    labelAnnotatedString = label,
-                    onClick = onClickPrimaryAction,
+            desc?.let {
+                Text(
+                    text = it,
+                    style = MaterialTheme.typography.bodyLarge,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(top = 16.dp)
+                )
+            }
+            primaryActionLabel?.let { label ->
+                onClickPrimaryAction?.let {
+                    ItmFilledButton(
+                        labelAnnotatedString = label,
+                        onClick = onClickPrimaryAction,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .defaultMinSize(48.dp)
+                            .padding(top = 24.dp)
+                    )
+                }
+            }
+            secondaryActionLabel?.let {
+                ItmTextButton(
+                    labelAnnotatedString = it,
+                    onClick = onClickSecondaryAction ?: {},
                     modifier = Modifier
                         .fillMaxWidth()
-                        .defaultMinSize(48.dp)
                         .padding(top = 24.dp)
                 )
             }
-        }
-        secondaryActionLabel?.let {
-            ItmTextButton(
-                labelAnnotatedString = it,
-                onClick = onClickSecondaryAction ?: {},
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 24.dp)
-            )
         }
     }
 }
@@ -263,6 +265,19 @@ private fun displayError() {
         Column {
             ErrorState(
                 descRef = null,
+                onClickPrimaryAction = {},
+                throwable = NetworkUnavailableException("")
+            )
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun displaySmallError() {
+    MonInterTheme {
+        Column(modifier = Modifier.height(340.dp)) {
+            ErrorState(
                 onClickPrimaryAction = {},
                 throwable = NetworkUnavailableException("")
             )

@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -39,9 +37,6 @@ fun OrdersMkpHistory(
                     imageRef = R.drawable.img_order,
                     primaryActionLabelRes = R.string.account_orders_no_history_button,
                     primaryAction = { listener.invoke(OrdersHistoryActions.SeePromos) },
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .verticalScroll(rememberScrollState())
                 )
             } else {
                 MkpHistoryItmList(ordersReceived, listener)

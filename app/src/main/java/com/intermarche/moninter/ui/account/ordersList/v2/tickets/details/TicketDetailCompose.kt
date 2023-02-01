@@ -162,7 +162,7 @@ fun TicketDetailDownloadEntry(title: Int, subtitle: Int?, listener: () -> Unit) 
             .clickable { listener.invoke() }
     ) {
         Image(
-            painter = painterResource(id = R.drawable.ic_download),
+            painter = painterResource(id = R.drawable.ic_download_receipts),
             contentDescription = null,
             colorFilter = ColorFilter.tint(ItmColors.grey900)
         )

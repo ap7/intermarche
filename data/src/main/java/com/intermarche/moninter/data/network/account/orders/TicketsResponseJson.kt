@@ -4,7 +4,7 @@ import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.account.tickets.StoreTicket
 import com.intermarche.moninter.domain.account.tickets.StoreTicketResponse
-import com.intermarche.moninter.utils.DateFormatter.mkpSellerDateFomatter
+import com.intermarche.moninter.utils.DateFormatter.ticketsFullDateFormatter
 import com.intermarche.moninter.utils.toLocalDateTime
 
 @Keep
@@ -34,11 +34,11 @@ fun StoreTicketJson.toDomain() = kotlin.runCatching {
     StoreTicket(
         transactionId!!,
         storeCode ?: "",
-        storeCity!!,
-        storeLabel!!,
+        storeCity ?: "",
+        storeLabel ?: "",
         storeAddress ?: "",
         storePostCode ?: "",
-        endDate?.toLocalDateTime(mkpSellerDateFomatter)!!,
+        endDate?.toLocalDateTime(ticketsFullDateFormatter)!!,
         priceTicket!!
     )
 }.getOrNull()

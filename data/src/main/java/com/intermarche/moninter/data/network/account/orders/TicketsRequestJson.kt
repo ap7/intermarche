@@ -5,6 +5,6 @@ import com.google.gson.annotations.SerializedName
 
 @Keep
 data class TicketsRequestJson(
-    @SerializedName("page") val page: Int,
+    @SerializedName("offset") val page: Int,
     @SerializedName("size") val size: Int
 )

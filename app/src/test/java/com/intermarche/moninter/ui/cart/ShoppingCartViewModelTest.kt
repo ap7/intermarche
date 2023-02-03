@@ -126,7 +126,7 @@ class ShoppingCartViewModelTest {
         FeatureFlippingLocal.init(sharedPreferences)
         userProfile = IntermarcheUserProfile(
             IntermarcheLocalPreferences(sharedPreferencesStorage),
-            IntermarcheOnlinePreferences(sharedPreferencesStorage, Gson())
+            IntermarcheOnlinePreferences(sharedPreferencesStorage, Gson(), mock())
         )
         resources = AndroidResources(RuntimeEnvironment.application)
         //  given(shoppingCart.syncForCheckout()).willReturn(Single.just(PreOrderStatus(any(),any(),any())))

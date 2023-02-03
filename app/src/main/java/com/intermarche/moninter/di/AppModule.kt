@@ -415,9 +415,10 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideOnlinePreferences(
         preferencesStorage: PreferencesStorage,
-        gson: Gson
+        gson: Gson,
+        exceptionReporter: ExceptionReporter
     ): OnlinePreferences {
-        return IntermarcheOnlinePreferences(preferencesStorage, gson)
+        return IntermarcheOnlinePreferences(preferencesStorage, gson, exceptionReporter)
     }
 
     @Provides

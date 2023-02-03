@@ -99,7 +99,6 @@ class LoyaltyAuthenticationActivity :
     // ================================================
 
     override fun onSignInSuccess() {
-        reloadDataLayer()
         tagManager.sendSignInSuccess()
         returnToLoyaltyActivity(code = USER_SINGIN_SUCCESS_CODE)
     }

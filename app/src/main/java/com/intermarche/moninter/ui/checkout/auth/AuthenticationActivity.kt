@@ -139,7 +139,6 @@ class AuthenticationActivity :
     // ================================================
 
     override fun onSignInSuccess() {
-        reloadDataLayer()
         checkForStoreAndCartUpdates()
     }
 

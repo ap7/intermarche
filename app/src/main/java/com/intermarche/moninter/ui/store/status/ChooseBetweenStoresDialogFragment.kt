@@ -101,7 +101,6 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
                     Toast.LENGTH_LONG
                 ).show()
             }
-            baseActivity.reloadDataLayer()
             if (shouldShowLoyaltyCanceled) {
                 baseActivity.showLoyaltyCardCanceled()
             }

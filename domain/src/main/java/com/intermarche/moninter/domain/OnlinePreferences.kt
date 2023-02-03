@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Observable
+import kotlinx.coroutines.flow.Flow
 
 interface OnlinePreferences {
 
@@ -13,7 +14,7 @@ interface OnlinePreferences {
     fun getAuthProfile(): AuthProfile?
     fun removeAuthProfile()
     fun containsAuthProfile(): Boolean
-    fun observeAccountId(): Observable<Optional<String>>
+    fun observeAccountId(): Flow<String?>
 
     fun saveAccount(account: Account)
     fun getAccount(): Account?

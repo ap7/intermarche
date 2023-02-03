@@ -1,23 +1,52 @@
 package com.intermarche.moninter.analytics
 
+import android.os.Build
 import com.google.common.truth.Truth
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.datalayer.FetchDataLayerUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.StoreStatus
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.some
 import io.reactivex.Observable
+import io.reactivex.subjects.BehaviorSubject
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.Mock
+import org.mockito.MockitoAnnotations
+import org.mockito.kotlin.eq
+import org.mockito.kotlin.verify
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import org.threeten.bp.LocalDate
 
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class TagContextTest {
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val testDispatcher = UnconfinedTestDispatcher()
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @get:Rule
+    var coroutinesTestRule = CoroutinesTestRule(testDispatcher)
 
     val store = Store(
         id = "storeId",
@@ -59,17 +88,38 @@ class TagContextTest {
 
     lateinit var tagContext: TagContext
 
+    @Mock
+    lateinit var onlinePreferences: OnlinePreferences
+
+    @Mock
+    lateinit var userStoresManager: UserStoresManager
+
+    @Mock
+    lateinit var fetchDataLayerUseCase: FetchDataLayerUseCase
+
+    val storeStatus: BehaviorSubject<StoreStatus> = BehaviorSubject.create()
+    val accountId = MutableStateFlow<String?>(null)
+
     @Before
     fun setup() {
+        MockitoAnnotations.openMocks(this)
         ItmSchedulers.initForTests()
         val productCategoryRepository: ProductCategoryRepository = mock()
-        val onlinePreferences: OnlinePreferences = mock()
         given(productCategoryRepository.observeCategories()).willReturn(Observable.just(emptyList()))
         given(onlinePreferences.observeLoyaltyStore()).willReturn(Observable.just(StorePresent(store)))
         given(onlinePreferences.observeAccount()).willReturn(Observable.just(some(partAccount)))
-
+        given(userStoresManager.observeStoreStatus()).willReturn(storeStatus)
+        given(onlinePreferences.observeAccountId()).willReturn(accountId)
         tagContext =
-            TagContext(productCategoryRepository, mock(), mock(), onlinePreferences, mock(), mock())
+            TagContext(
+                productCategoryRepository,
+                mock(),
+                onlinePreferences,
+                mock(),
+                userStoresManager,
+                fetchDataLayerUseCase,
+                testDispatcher
+            )
     }
 
     @Test
@@ -85,5 +135,27 @@ class TagContextTest {
         // then
         Truth.assertThat(tagContext.screensVariables[TagContext.PAGE_NAME_KEY])
             .isEqualTo("questions_frequentes_mon_score_init")
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun should_fetch_datalyer_when_changing_store() {
+        runTest {
+            storeStatus.onNext(StorePresent(store))
+            verify(fetchDataLayerUseCase, once()).execute(eq(store), eq(null), eq(null))
+        }
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun should_fetch_datalyer_when_changing_account() {
+        runTest {
+            given(onlinePreferences.getAccount()).willReturn(partAccount)
+            accountId.update {
+                "test"
+            }
+            storeStatus.onNext(StorePresent(store))
+            verify(fetchDataLayerUseCase, once()).execute(eq(store), eq("test"), eq(partAccount))
+        }
     }
 }

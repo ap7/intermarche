@@ -649,7 +649,6 @@ class StoreLocatorActivity :
 
     fun onSuccess(store: Store) {
         Timber.i("Store updated")
-        reloadDataLayer()
         setResult(
             Activity.RESULT_OK,
             Intent().apply { putExtra(EXTRA_STORE, store) }

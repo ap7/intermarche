@@ -196,7 +196,6 @@ class AccountActivity :
 
     override fun onSignInSuccess() {
         tagManager.sendSignInSuccess()
-        tagContext.getDataLayer()
     }
 
     override fun onSignInFailure() {

@@ -130,7 +130,6 @@ class FavouriteProductsActivity :
     // ================================================
 
     override fun onSignInSuccess() {
-        reloadDataLayer()
         retrieveSignInFragment?.dismiss()
         viewModel.observeProducts()
         tagManager.sendSignInSuccess()

@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.StoreStatusUnknown
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.some
@@ -16,11 +17,19 @@ import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.onStart
 
+@OptIn(DelicateCoroutinesApi::class)
 class IntermarcheOnlinePreferences(
     private val preferencesStorage: PreferencesStorage,
     private val gson: Gson,
+    private val exceptionReporter: ExceptionReporter,
     val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : OnlinePreferences {
 
@@ -38,32 +47,31 @@ class IntermarcheOnlinePreferences(
     }
 
     private var loyaltyStoreSaveObservable = PublishSubject.create<StoreStatus>()
-    private val accountIdObservable = PublishSubject.create<Optional<String>>()
+    private val _accountIdFlow: MutableSharedFlow<String?> =
+        MutableSharedFlow(extraBufferCapacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
 
     override fun getAuthProfile(): AuthProfile? {
-        synchronized(this) {
-            return try {
-                val authProfile = preferencesStorage.get(AUTH_PROFILE_KEY)
-                authProfile?.let { gson.fromJson(it, AuthProfile::class.java) }
-            } catch (e: Exception) {
-                signOut()
-                null
-            }
-        }
+        return kotlin.runCatching {
+            val authProfile = preferencesStorage.get(AUTH_PROFILE_KEY)
+            authProfile?.let { gson.fromJson(it, AuthProfile::class.java) }
+        }.onFailure {
+            exceptionReporter.reportException(FailedGettingAuthProfile(it))
+            signOut()
+        }.getOrNull()
     }
 
     override fun saveAuthProfile(authProfile: AuthProfile) {
         synchronized(this) {
             preferencesStorage.save(AUTH_PROFILE_KEY, gson.toJson(authProfile))
         }
-        accountIdObservable.onNext(Optional(authProfile.accountId))
+        _accountIdFlow.tryEmit(authProfile.accountId)
     }
 
     override fun removeAuthProfile() {
         synchronized(this) {
             preferencesStorage.remove(AUTH_PROFILE_KEY)
         }
-        accountIdObservable.onNext(empty())
+        _accountIdFlow.tryEmit(null)
     }
 
     override fun containsAuthProfile(): Boolean {
@@ -72,9 +80,11 @@ class IntermarcheOnlinePreferences(
         }
     }
 
-    override fun observeAccountId(): Observable<Optional<String>> {
-        val startValue = getAuthProfile()?.accountId?.let { Optional(it) } ?: empty()
-        return accountIdObservable.startWith(Observable.just(startValue))
+    override fun observeAccountId(): Flow<String?> {
+        return _accountIdFlow.onStart {
+            val authProfile = getAuthProfile()
+            emit(authProfile?.accountId)
+        }.distinctUntilChanged()
     }
 
     private val accountObservable = BehaviorSubject.create<Optional<Account>>()
@@ -299,3 +309,5 @@ class IntermarcheOnlinePreferences(
         loyaltyStoreSaveObservable = PublishSubject.create<StoreStatus>()
     }
 }
+
+class FailedGettingAuthProfile(throwable: Throwable) : Exception(throwable)

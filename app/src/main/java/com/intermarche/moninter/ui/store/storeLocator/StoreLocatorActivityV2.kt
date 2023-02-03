@@ -124,7 +124,6 @@ class StoreLocatorActivityV2 :
     }
 
     private fun onStoreSavedSuccess(store: Store) {
-        reloadDataLayer()
         if (searchDelegate.isSocialAccountCompletionFlow()) {
             goTo(
                 SignUpTypeActivity.createIntent(

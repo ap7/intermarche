@@ -16,16 +16,16 @@ import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.price
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.statup.RxStartAppWorker
-import com.intermarche.moninter.utils.safeGet
 import com.xandr.pixie.Pixie
 import com.xandr.pixie.PixieParams
-import io.reactivex.Observable
-import io.reactivex.rxkotlin.plusAssign
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
 import timber.log.Timber
@@ -62,28 +62,23 @@ class PixieTagManager(
             BuildConfig.PIXIE_ID,
             context
         )
-        compositeDisposable += onlinePreferences.observeAccountId()
-            .distinctUntilChanged()
-            .subscribeOn(ItmSchedulers.io())
-            .flatMap {
-                val accountId = it.safeGet()
-                return@flatMap if (accountId == null) {
-                    uniqueIdGenerator.getAdvertisingId().toObservable()
-                        .map {
-                            Pair(ANONYMOUS_USER_ID_PARAM_KEY, it)
-                        }
-                } else {
-                    Observable.just(Pair(USER_ID_PARAM_KEY, accountId))
+        ProcessLifecycleOwner.get().lifecycleScope.launch {
+
+            onlinePreferences.observeAccountId()
+                .map { accountId ->
+                    if (accountId == null) {
+                        val uniqueId = uniqueIdGenerator.getAdvertisingId().await()
+                        Pair(ANONYMOUS_USER_ID_PARAM_KEY, uniqueId)
+                    } else {
+                        Pair(USER_ID_PARAM_KEY, accountId)
+                    }
+                }.flowOn(Dispatchers.IO).distinctUntilChanged().collectLatest {
+                    val pixieParams = PixieParams()
+                    pixieParams.put(it.first, it.second)
+                    val eventSent = Pixie.fireEvent(IDENTIFY_EVENT, pixieParams, context)
+                    Timber.i("event $IDENTIFY_EVENT $eventSent")
                 }
-            }
-            .subscribe({
-                val pixieParams = PixieParams()
-                pixieParams.put(it.first, it.second)
-                val eventSent = Pixie.fireEvent(IDENTIFY_EVENT, pixieParams, context)
-                Timber.i("event $IDENTIFY_EVENT $eventSent")
-            }, {
-                Timber.e(it.toString())
-            })
+        }
     }
 
     @DelicateCoroutinesApi

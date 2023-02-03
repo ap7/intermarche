@@ -900,10 +900,6 @@ abstract class BaseActivity(
         goTo(SignOutActivity.createIntent(this, isRestData))
     }
 
-    fun reloadDataLayer() {
-        tagContext.getDataLayer()
-    }
-
     fun buildAppSettingsNotification() = showAlertDialog {
         setTitle(R.string.preferences_notifications_enable_dialog_title)
         setMessage(R.string.preferences_notifications_enable_dialog_text)

@@ -61,12 +61,13 @@ class NetworkSyncAccountService(
         }
         userCacheService.dropUserCache(accountId)
         return accountService.fetchAccount(accountId)
-            .doOnSuccess { account ->
+            .map { account ->
                 // Save local data
                 onlinePreferences.saveAccount(account)
                 onlinePreferences.saveAuthProfile(
                     AuthProfile(accountId = accountId)
                 )
+                account
             }
     }
 

@@ -187,6 +187,7 @@ import com.intermarche.moninter.domain.checkout.DeliveriesRepository
 import com.intermarche.moninter.domain.checkout.ErrorMapper
 import com.intermarche.moninter.domain.community.CommunityRepository
 import com.intermarche.moninter.domain.datalayer.DataLayerRepository
+import com.intermarche.moninter.domain.datalayer.FetchDataLayerUseCase
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.dmp.DmpTagUseCase
 import com.intermarche.moninter.domain.dynamicui.DynamicUiRepository
@@ -1000,15 +1001,15 @@ class DataModule {
     fun provideTagContext(
         productCategoryRepository: ProductCategoryRepository,
         shoppingCartRepository: ShoppingCartRepository,
-        dataLayerRepository: DataLayerRepository,
         onlinePreferences: OnlinePreferences,
         batchTagSender: BatchTagSender,
-        userStoresManager: UserStoresManager
+        userStoresManager: UserStoresManager,
+        fetchDataLayerUseCase: FetchDataLayerUseCase
     ) =
         TagContext(
             productCategoryRepository = productCategoryRepository,
             shoppingCartRepository = shoppingCartRepository,
-            dataLayerRepository = dataLayerRepository,
+            fetchDataLayerUseCase = fetchDataLayerUseCase,
             onlinePreferences = onlinePreferences,
             batchTagSender = batchTagSender,
             userStoresManager = userStoresManager

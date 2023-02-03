@@ -74,7 +74,6 @@ class WelcomeActivity :
     // SignInFragment Callbacks
     // ================================================
     override fun onSignInSuccess() {
-        reloadDataLayer()
         tagManager.sendSignInSuccess()
         goHomeAndFinish()
     }

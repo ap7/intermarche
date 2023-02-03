@@ -154,7 +154,6 @@ class StoreDetailActivity :
     }
 
     override fun onStoreChosen(store: Store) {
-        reloadDataLayer()
         setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_STORE, store) })
         finish()
     }

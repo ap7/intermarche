@@ -39,7 +39,7 @@ class SignOutUseCase(
     }
 
     fun shouldSignOut(): Observable<Unit> {
-        return authStateManager.isAuthorized()
+        return authStateManager.observesAuthorized()
             .distinctUntilChanged()
             .filter { !it && onlinePreferences.containsAccount() }.map { Unit }
     }

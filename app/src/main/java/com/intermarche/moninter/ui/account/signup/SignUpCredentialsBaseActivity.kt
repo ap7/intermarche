@@ -371,7 +371,6 @@ abstract class SignUpCredentialsBaseActivity :
     // ================================================
 
     override fun onSignInSuccess() {
-        reloadDataLayer()
         manageNextStep()
     }
 

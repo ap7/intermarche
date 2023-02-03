@@ -4,7 +4,10 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Bundle
 import androidx.core.os.bundleOf
+import androidx.lifecycle.ProcessLifecycleOwner
+import androidx.lifecycle.lifecycleScope
 import com.google.firebase.analytics.FirebaseAnalytics
+import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.intermarche.moninter.analytics.TagContext.Companion.GALLERY_FROM_HOME
 import com.intermarche.moninter.analytics.TagContext.Companion.GALLERY_FROM_RAYON
 import com.intermarche.moninter.analytics.TagContext.Companion.GA_SEPARTOR
@@ -49,7 +52,7 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.datalayer.DataLayer
-import com.intermarche.moninter.domain.datalayer.DataLayerRepository
+import com.intermarche.moninter.domain.datalayer.FetchDataLayerUseCase
 import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.CurrentlyBenefit
 import com.intermarche.moninter.domain.product.ImmediateReduction
@@ -74,8 +77,6 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProv
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
-import com.intermarche.moninter.domain.store.eCommerceIsAvailable
-import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.StorePresent
@@ -85,30 +86,77 @@ import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.ZONE_ID_UTC
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.nullIfEmpty
-import com.intermarche.moninter.utils.runSuspendCatching
 import com.intermarche.moninter.utils.toDate
 import java.security.MessageDigest
 import java.util.Collections
 import kotlin.math.roundToInt
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.rx2.await
+import kotlinx.coroutines.rx2.asFlow
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
 
 class TagContext(
     private val productCategoryRepository: ProductCategoryRepository,
     private val shoppingCartRepository: ShoppingCartRepository,
-    private val dataLayerRepository: DataLayerRepository,
     private val onlinePreferences: OnlinePreferences,
     private val batchTagSender: BatchTagSender,
-    private val userStoresManager: UserStoresManager
+    private val userStoresManager: UserStoresManager,
+    private val fetchDataLayerUseCase: FetchDataLayerUseCase,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) {
+
+    private var isDataLayerFetchingOngoing = false
+
+    fun isFetchingDataLayer(): Boolean = isDataLayerFetchingOngoing
+
+    private val _fetchDataLayerFinished: MutableSharedFlow<Boolean> = MutableSharedFlow()
+    val fetchDataLayerFinished: SharedFlow<Boolean> = _fetchDataLayerFinished
 
     init {
         observeCategories()
         observeLoyaltyStore()
+        ProcessLifecycleOwner.get().lifecycleScope.launch {
+            onlinePreferences.observeAccountId()
+                .combine(
+                    userStoresManager.observeStoreStatus().asFlow()
+                        .map { if (it is StorePresent) it.store else null }
+                        .filterNotNull().distinctUntilChanged()
+                ) { accountId, store ->
+                    dataLayer = null
+                    isDataLayerFetchingOngoing = true
+                    val account = onlinePreferences.getAccount()
+                    fetchDataLayerUseCase.execute(
+                        store,
+                        accountId,
+                        account
+                    )
+                }.flowOn(backgroundDispatcher)
+                .collectLatest {
+                    isDataLayerFetchingOngoing = false
+                    dataLayer = it
+                    updateProperties(it)
+                    updateBatchUserProperties(it)
+                    _fetchDataLayerFinished.emit(true)
+                }
+        }
+
+        onlinePreferences.observeAccountId()
+            .filterNotNull()
+            .map {
+                FirebaseCrashlytics.getInstance().setUserId(it)
+            }.flowOn(backgroundDispatcher)
+            .launchIn(ProcessLifecycleOwner.get().lifecycleScope)
     }
 
     @SuppressLint("CheckResult")
@@ -127,13 +175,12 @@ class TagContext(
     var updateUserPropertiesListener: UpdateUserPropertiesListener? = null
 
     // ================================================
-    // Exposed data
-    // ================================================
+// Exposed data
+// ================================================
     val screensVariables: MutableMap<String, Any?> = Collections.synchronizedMap(mutableMapOf())
     val userProperties: MutableMap<String, Any?> = Collections.synchronizedMap(mutableMapOf())
     val nonNullKeys = listOf(SEARCH_RESULTS_NUMBER_KEY)
     var dataLayer: DataLayer? = null
-    private var isDataLayerFetched = false
 
     var pdvId: String? = null
         private set
@@ -147,51 +194,6 @@ class TagContext(
     fun updateProductQuantity(quantity: Int) {
         screensVariables[PRODUCT_QUANTITY_KEY] = quantity.toString()
     }
-
-    private suspend fun fetchDataLayer() = runSuspendCatching {
-        runSuspendCatching {
-            userStoresManager.getStoreOrError().await()
-        }.getOrNull()?.let { store ->
-            val account = onlinePreferences.getAccount()
-            dataLayerRepository.getDataLayer(
-                store,
-                account,
-                onlinePreferences.getAuthProfile()?.accountId
-            ).onSuccess {
-                isDataLayerFetched = true
-            }.getOrDefault(
-                DataLayer(
-                    storeName = store.fullStoreName,
-                    storeIdITM = store.id,
-                    storeItmRegion = store.geoIdentity?.region,
-                    storePostalcode = store.address.postCode,
-                    storeVocation = store.modelLabel,
-                    storeOrderServices = store.eCommerceServices
-                        .joinToString(GA_SEPARTOR) { services -> services.accessMode.value },
-                    storeEcommerceStatus = if (store.eCommerceIsAvailable()) 1 else 0,
-                    storeCity = store.address.townLabel,
-                    userLogin = if (account != null) "1" else "0",
-                    userId = onlinePreferences.getAuthProfile()?.accountId,
-                    userCardHolder = if (account?.loyaltyCard != null) 1 else 0,
-                    userEmail = account?.email,
-                    userBirthdate = account?.birthDate,
-                    userFirstname = account?.firstName
-                )
-            ).let {
-                dataLayer = it
-                updateProperties(it)
-                updateBatchUserProperties(it)
-            }
-        }
-    }
-
-    suspend fun initDataLayer(): Boolean {
-        if (!isDataLayerFetched) fetchDataLayer()
-
-        return isDataLayerFetched
-    }
-
-    fun getDataLayer() = GlobalScope.launch(Dispatchers.IO) { fetchDataLayer() }
 
     private fun updateBatchUserProperties(dataLayer: DataLayer) {
         dataLayer.rcuId?.let {
@@ -289,8 +291,7 @@ class TagContext(
 
     fun updateNextSlot(nextTimeSlot: NextTimeSlot?) {
         screensVariables[STORE_NEXT_SLOTS_KEY] =
-            nextTimeSlot?.let { "${it.accessMode.value}:${it.timeSlot.formatSlotDateTAG()}" }
-                ?: ""
+            nextTimeSlot?.let { "${it.accessMode.value}:${it.timeSlot.formatSlotDateTAG()}" } ?: ""
     }
 
     fun updatePageCategory(category: ProductCategory) {
@@ -447,8 +448,9 @@ class TagContext(
     }
 
     fun updateBoutiquePageId(id: String?) {
-        if (id != null) screensVariables[PAGE_BOUTIQUE_ID_KEY] =
-            id else screensVariables.remove(PAGE_BOUTIQUE_ID_KEY)
+        if (id != null) screensVariables[PAGE_BOUTIQUE_ID_KEY] = id else screensVariables.remove(
+            PAGE_BOUTIQUE_ID_KEY
+        )
     }
 
     fun getUniversName() = screensVariables[PAGE_CATEGORY_KEY]
@@ -529,10 +531,8 @@ class TagContext(
         start.format(DateTimeFormatter.ofPattern("yyyymmdd_hh:mm:ss", countryLocale))
 
     private fun observeCategories() {
-        productCategoryRepository.observeCategories()
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.io())
-            .subscribe({ categories ->
+        productCategoryRepository.observeCategories().subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.io()).subscribe({ categories ->
                 categoriesById = categories.associateBy { it.id }
             }, {
                 Timber.e(it)
@@ -736,15 +736,13 @@ fun Product.toBundle(
                 bundle.putString(PRODUCT_QUALIFICATION_INNIT, "1${GA_SEPARTOR}0")
             }
         } else {
-            val qualificationsCount = (
-                scoreInnit.productInnitQualifications
-                    ?: emptyList()
-                ).distinct().map { it.key }.count()
+            val qualificationsCount =
+                (scoreInnit.productInnitQualifications ?: emptyList()).distinct().map { it.key }
+                    .count()
             val avoidablesCount = (scoreInnit.avoidables ?: emptyList()).distinct().count()
             if (qualificationsCount > 0) {
                 bundle.putString(
-                    PRODUCT_QUALIFICATION_INNIT,
-                    "$qualificationsCount$GA_SEPARTOR$avoidablesCount"
+                    PRODUCT_QUALIFICATION_INNIT, "$qualificationsCount$GA_SEPARTOR$avoidablesCount"
                 )
             }
         }
@@ -818,15 +816,11 @@ fun OrderTag.toBundle(pageName: String): Bundle {
     bundle.putString(EVENT_CATEGORY_KEY, "ecommerce")
     bundle.putString(PAGE_NAME_KEY, pageName)
     bundle.putString(
-        FirebaseAnalytics.Param.TRANSACTION_ID,
-        orderId
-            ?: TagManager.UNDEFINED
+        FirebaseAnalytics.Param.TRANSACTION_ID, orderId ?: TagManager.UNDEFINED
     )
     bundle.putString(FirebaseAnalytics.Param.CURRENCY, "EUR")
     bundle.putDouble(
-        FirebaseAnalytics.Param.VALUE,
-        orderTotal?.round()
-            ?: 0.0
+        FirebaseAnalytics.Param.VALUE, orderTotal?.round() ?: 0.0
     )
     bundle.putDouble(FirebaseAnalytics.Param.SHIPPING, orderShipping.round())
     if (orderCoupon != null) {

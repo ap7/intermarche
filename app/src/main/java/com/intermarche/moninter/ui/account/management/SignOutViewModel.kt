@@ -75,7 +75,6 @@ open class SignOutViewModel(
         tagManager.resetUsabillaCustomVariables()
         tagManager.removeStickersBalances(signOutInfos.stickersBalances)
         tagContext.resetBatchAttributesOnSignOut()
-        tagContext.getDataLayer()
     }
 }
 

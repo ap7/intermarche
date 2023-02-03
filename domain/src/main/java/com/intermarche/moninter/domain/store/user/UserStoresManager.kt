@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.empty
+import com.intermarche.moninter.utils.safeGet
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -26,7 +27,6 @@ class UserStoresManager(
 ) {
 
     private val onNewLocalStorage = BehaviorSubject.createDefault(Unit)
-
     fun observeStoreStatus(
         forceLoad: Boolean = false,
         updateStoreInfo: Boolean = false
@@ -47,7 +47,7 @@ class UserStoresManager(
     ): Observable<Optional<StorePresent>> {
         return Observables.combineLatest(onlinePreferences.observeAccount(), onNewLocalStorage)
             .flatMapSingle { (optAccount, _) ->
-                getStoreStatus(optAccount.value, forceLoad, updateStoreInfo)
+                getStoreStatus(optAccount.safeGet(), forceLoad, updateStoreInfo)
                     .map {
                         if (it is StorePresent) Optional(it) else empty()
                     }

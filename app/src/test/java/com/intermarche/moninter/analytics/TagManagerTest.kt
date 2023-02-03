@@ -21,6 +21,7 @@ import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.some
 import com.intermarche.moninter.utils.twice
 import io.reactivex.Observable
+import kotlinx.coroutines.flow.flow
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -67,7 +68,11 @@ class TagManagerTest {
             nif = null
         )
         given(onlinePreferences.observeAccount()).willReturn(Observable.just(some(partAccount)))
-        given(onlinePreferences.observeAccountId()).willReturn(Observable.just(some("test_account_id")))
+        given(onlinePreferences.observeAccountId()).willAnswer {
+            flow<String?> {
+                emit("test_account_id")
+            }
+        }
         tagManager = TagManager(
             tagLooper,
             mock(),

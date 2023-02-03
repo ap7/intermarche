@@ -4,8 +4,9 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.os.Bundle
+import androidx.lifecycle.ProcessLifecycleOwner
+import androidx.lifecycle.lifecycleScope
 import com.google.firebase.analytics.FirebaseAnalytics
-import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext.Companion.GA_SEPARTOR
@@ -80,6 +81,9 @@ import io.reactivex.rxkotlin.plusAssign
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.awaitFirst
 import kotlinx.coroutines.withContext
@@ -116,10 +120,6 @@ class TagManager(
             startTimeChatBot = null
             return duration
         } ?: 0
-    }
-
-    fun initDataLayer() {
-        tagContext.getDataLayer()
     }
 
     fun getDataLayerDebugger(): TagDebug<out Any> {
@@ -159,6 +159,18 @@ class TagManager(
             add(fireBaseTagManager.getEcomDebug())
             add(fireBaseTagManager.getUserDebug())
         }
+    }
+
+    val screenQueue: MutableList<Triple<String, String?, String?>> = mutableListOf()
+
+    init {
+        tagContext.fetchDataLayerFinished.onEach {
+            Timber.e("datalayer ${screenQueue.size}")
+            screenQueue.forEach {
+                tagScreenView(it.first, it.second, it.third)
+            }
+            screenQueue.clear()
+        }.flowOn(Dispatchers.IO).launchIn(ProcessLifecycleOwner.get().lifecycleScope)
     }
 
     fun getDynatraceDebugger(): TagDebug<out Any> {
@@ -863,40 +875,43 @@ class TagManager(
     private suspend fun sendScreenNameTag(
         appellant: String,
         contentSquareScreenName: String?,
-        overrideTagName: String? = null
+        overrideTagName: String? = null,
     ) {
         Timber.e("appellant $appellant")
-        tagContext.initDataLayer()
-        val screenTAG = getScreenTAG(appellant)
-        if (screenTAG != null) {
-            val pageName = getPageNameValue(screenTAG, appellant)
-            tagContext.updatePageName(pageName = pageName)
-        }
-
-        val computedScreenTag = if (overrideTagName.isNullOrBlank()) {
-            tagContext.screensVariables[PAGE_NAME_KEY]
+        if (tagContext.isFetchingDataLayer()) {
+            screenQueue.add(Triple(appellant, contentSquareScreenName, overrideTagName))
         } else {
-            overrideTagName
-        }
-        computedScreenTag.toString().apply {
-            tagContext.updateEventScreen(screenName = this)
-            screenTAG?.name = this
-            screenTAG?.value?.params?.firstOrNull { it.key == PAGE_NAME_KEY }?.value = this
-        }
-        screenTAG?.let { tag ->
-            tag.value.params.firstOrNull { fieldJson ->
-                fieldJson.key == PAGE_TYPE_KEY
-            }?.value.toString().let {
-                tagContext.updatePageType(it)
+            val screenTAG = getScreenTAG(appellant)
+            if (screenTAG != null) {
+                val pageName = getPageNameValue(screenTAG, appellant)
+                tagContext.updatePageName(pageName = pageName)
             }
-            withContentSquare {
-                contentSquareTagManager.sendScreenView(
-                    screenName = contentSquareScreenName ?: tag.name,
-                    technicalName = appellant
-                )
+
+            val computedScreenTag = if (overrideTagName.isNullOrBlank()) {
+                tagContext.screensVariables[PAGE_NAME_KEY]
+            } else {
+                overrideTagName
             }
-            withFireBaseAnalytics {
-                fireBaseTagManager.sendScreenTag(tag)
+            computedScreenTag.toString().apply {
+                tagContext.updateEventScreen(screenName = this)
+                screenTAG?.name = this
+                screenTAG?.value?.params?.firstOrNull { it.key == PAGE_NAME_KEY }?.value = this
+            }
+            screenTAG?.let { tag ->
+                tag.value.params.firstOrNull { fieldJson ->
+                    fieldJson.key == PAGE_TYPE_KEY
+                }?.value.toString().let {
+                    tagContext.updatePageType(it)
+                }
+                withContentSquare {
+                    contentSquareTagManager.sendScreenView(
+                        screenName = contentSquareScreenName ?: tag.name,
+                        technicalName = appellant
+                    )
+                }
+                withFireBaseAnalytics {
+                    fireBaseTagManager.sendScreenTag(tag)
+                }
             }
         }
     }
@@ -1378,6 +1393,7 @@ class TagManager(
             extraBundle = arrayListOf(bundle)
         )
     }
+
     fun sendAddToSHoppingListInteractionEvent(productId: String) {
         tagEvent(
             appellant = context.getString(R.string.produt_add_to_list),
@@ -2275,16 +2291,6 @@ class TagManager(
             }, {
                 Timber.e(it.toString())
             })
-        compositeDisposable += onlinePreferences.observeAccountId()
-            .distinctUntilChanged()
-            .subscribe({
-                it.value?.let {
-                    FirebaseCrashlytics.getInstance().setUserId(it)
-                }
-            }, {
-                Timber.e("observeAccountId failed $it")
-            })
-        initDataLayer()
     }
 }
 

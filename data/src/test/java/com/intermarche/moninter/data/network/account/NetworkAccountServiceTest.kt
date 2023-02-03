@@ -54,7 +54,7 @@ class NetworkAccountServiceTest {
     fun before() {
         mockServer = MockServer().apply { start() }
         httpApiFactory = HttpApiFactory(mockServer.baseUrl)
-        onLinePreferences = IntermarcheOnlinePreferences(prefsStorage, Gson())
+        onLinePreferences = IntermarcheOnlinePreferences(prefsStorage, Gson(), mock())
         accountApi = httpApiFactory.createHttpAPi()
         accountService = NetworkAccountService(
             accountApi, onLinePreferences, saveLoyaltyStoreInteractor, listOf(), listOf(), Gson()

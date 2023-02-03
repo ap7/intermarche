@@ -76,6 +76,8 @@ import com.intermarche.moninter.domain.community.CommunityRepository
 import com.intermarche.moninter.domain.coupon.ComputeAvailableCouponsAmountInteractor
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
+import com.intermarche.moninter.domain.datalayer.DataLayerRepository
+import com.intermarche.moninter.domain.datalayer.FetchDataLayerUseCase
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
 import com.intermarche.moninter.domain.dmp.DmpRepository
@@ -1143,4 +1145,13 @@ class DomainModule {
         accountService,
         onlinePreferences
     )
+
+    @Provides
+    fun provideFetchDataLayerUseCase(
+        dataLayerRepository: DataLayerRepository,
+        authStateRepository: AuthStateRepository,
+        exceptionReporter: ExceptionReporter
+    ): FetchDataLayerUseCase {
+        return FetchDataLayerUseCase(dataLayerRepository, exceptionReporter, authStateRepository)
+    }
 }

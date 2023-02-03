@@ -38,7 +38,7 @@ class AuthStateManager(
 
     private var stateObservable = BehaviorSubject.create<AuthState>()
 
-    override fun isAuthorized(): Observable<Boolean> = lock.withLock {
+    override fun observesAuthorized(): Observable<Boolean> = lock.withLock {
         stateObservable.map { it.isAuthorized }
     }
 
@@ -67,6 +67,9 @@ class AuthStateManager(
         }
     }
 
+    override fun isAuthorized(): Boolean {
+        return currentState.isAuthorized
+    }
     override fun getEndSessionUrl(): String = itmConnectBaseUrl + END_SESSION_ENDPOINT
 
     fun updateAfterAuthorization(

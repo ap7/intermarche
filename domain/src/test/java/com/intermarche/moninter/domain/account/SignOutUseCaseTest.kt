@@ -74,7 +74,7 @@ class SignOutUseCaseTest {
     @Test
     fun should_ask_for_signout_when_not_authorized_and_have_account() {
         // Given
-        BDDMockito.given(authStateManager.isAuthorized()).willReturn(Observable.just(false))
+        BDDMockito.given(authStateManager.observesAuthorized()).willReturn(Observable.just(false))
         BDDMockito.given(onlinePreferences.containsAccount()).willReturn(true)
 
         // When
@@ -89,7 +89,7 @@ class SignOutUseCaseTest {
     fun should_dispatch_once_ask_for_signout() {
         // Given
         val isAuthorizedObservable = BehaviorSubject.createDefault(true)
-        BDDMockito.given(authStateManager.isAuthorized()).willReturn(isAuthorizedObservable)
+        BDDMockito.given(authStateManager.observesAuthorized()).willReturn(isAuthorizedObservable)
         BDDMockito.given(onlinePreferences.containsAccount()).willReturn(true)
 
         // When

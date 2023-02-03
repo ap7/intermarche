@@ -145,7 +145,6 @@ class EmailActivationActivity :
     }
 
     override fun onSignInSuccess() {
-        reloadDataLayer()
         setResult(Activity.RESULT_OK)
         handleBack()
     }

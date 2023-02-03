@@ -66,7 +66,6 @@ class CheckoutSignUpSuccessActivity :
     // ================================================
 
     override fun onSignInSuccess() {
-        reloadDataLayer()
         finishAfterSuccessfulSignIn()
     }
 

@@ -54,7 +54,7 @@ class IntermarcheOnlinePreferencesTest {
         val alwaysFailStorage = failingStorage()
 
         // given
-        val onlinePreferences = IntermarcheOnlinePreferences(alwaysFailStorage, Gson())
+        val onlinePreferences = IntermarcheOnlinePreferences(alwaysFailStorage, Gson(), mock())
 
         // when
         val account = onlinePreferences.getAccount()
@@ -70,7 +70,7 @@ class IntermarcheOnlinePreferencesTest {
     fun should_remove_account_profile_and_loyalty_store_when_parsing_profile_failed() {
         // given
         val alwaysFailStorage = failingStorage()
-        val onlinePreferences = IntermarcheOnlinePreferences(alwaysFailStorage, Gson())
+        val onlinePreferences = IntermarcheOnlinePreferences(alwaysFailStorage, Gson(), mock())
 
         // when
         val account = onlinePreferences.getAuthProfile()
@@ -86,7 +86,7 @@ class IntermarcheOnlinePreferencesTest {
     fun should_remove_loyalty_store_when_parsing_store_failed() {
         // given
         val alwaysFailStorage = failingStorage()
-        val onlinePreferences = IntermarcheOnlinePreferences(alwaysFailStorage, Gson())
+        val onlinePreferences = IntermarcheOnlinePreferences(alwaysFailStorage, Gson(), mock())
 
         // when
         val account = onlinePreferences.getLoyaltyStore()
@@ -99,21 +99,21 @@ class IntermarcheOnlinePreferencesTest {
     @Test
     fun should_get_null_auth_profile_when_storage_fails() {
         val alwaysFailStorage = failingStorage()
-        val onlinePreferences = IntermarcheOnlinePreferences(alwaysFailStorage, Gson())
+        val onlinePreferences = IntermarcheOnlinePreferences(alwaysFailStorage, Gson(), mock())
         Truth.assertThat(onlinePreferences.getAuthProfile()).isNull()
     }
 
     @Test
     fun should_get_null_account_when_storage_fails() {
         val alwaysFailStorage = failingStorage()
-        val onlinePreferences = IntermarcheOnlinePreferences(alwaysFailStorage, Gson())
+        val onlinePreferences = IntermarcheOnlinePreferences(alwaysFailStorage, Gson(), mock())
         Truth.assertThat(onlinePreferences.getAccount()).isNull()
     }
 
     @Test
     fun should_get_null_loyalty_store_when_storage_fails() {
         val alwaysFailStorage = failingStorage()
-        val onlinePreferences = IntermarcheOnlinePreferences(alwaysFailStorage, Gson())
+        val onlinePreferences = IntermarcheOnlinePreferences(alwaysFailStorage, Gson(), mock())
         Truth.assertThat(onlinePreferences.getLoyaltyStore()).isNull()
     }
 
@@ -173,7 +173,7 @@ class IntermarcheOnlinePreferencesTest {
     fun should_observe_account_when_it_was_changed() {
         // Given
         val preferenceStorage = MemoryPreferenceStorage()
-        val onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, Gson())
+        val onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, Gson(), mock())
         val test = onlinePreferences.observeAccount().test()
 
         // When
@@ -189,7 +189,7 @@ class IntermarcheOnlinePreferencesTest {
     fun should_observe_empty_when_nothing_was_saved_ever() {
         // Given
         val preferenceStorage = MemoryPreferenceStorage()
-        val onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, Gson())
+        val onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, Gson(), mock())
 
         // When
         val test = onlinePreferences.observeAccount().test()
@@ -203,7 +203,7 @@ class IntermarcheOnlinePreferencesTest {
     fun should_observe_latest_account_when_it_was_already_present() {
         // Given
         val preferenceStorage = MemoryPreferenceStorage()
-        val onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, Gson())
+        val onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, Gson(), mock())
         onlinePreferences.saveAccount(account)
 
         // When
@@ -218,7 +218,7 @@ class IntermarcheOnlinePreferencesTest {
     fun should_observe_account_when_it_was_deleted() {
         // Given
         val preferenceStorage = MemoryPreferenceStorage()
-        val onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, Gson())
+        val onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, Gson(), mock())
 
         onlinePreferences.saveAccount(account)
         val beforeRemove = onlinePreferences.observeAccount().test()
@@ -243,7 +243,7 @@ class IntermarcheOnlinePreferencesTest {
         // Given
         val preferenceStorage = mock<PreferencesStorage>()
         val gson = Gson()
-        val onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, gson)
+        val onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, gson, mock())
         given(preferenceStorage.get(any())).willReturn(gson.toJson(account))
 
         // When
@@ -259,7 +259,7 @@ class IntermarcheOnlinePreferencesTest {
     fun should_not_use_deserialization_when_result_is_recently_saved_in_memory() {
         // Given
         val preferenceStorage = mock<MemoryPreferenceStorage>()
-        val onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, Gson())
+        val onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, Gson(), mock())
 
         // When
         onlinePreferences.saveAccount(account)
@@ -275,7 +275,7 @@ class IntermarcheOnlinePreferencesTest {
     fun should_have_two_animations_when_two_activited() {
         val preferenceStorage = MemoryPreferenceStorage()
         preferenceStorage.save("animation_consent_key", "1309")
-        val onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, Gson())
+        val onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, Gson(), mock())
         // when
         onlinePreferences.saveConsentAnimation(animationId = 1203, accepted = true)
         // Then
@@ -287,7 +287,7 @@ class IntermarcheOnlinePreferencesTest {
     fun should_have_one_animations_when_remove_one_from_two() {
         val preferenceStorage = MemoryPreferenceStorage()
         preferenceStorage.save("animation_consent_key", "1309")
-        val onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, Gson())
+        val onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, Gson(), mock())
         // when
         onlinePreferences.saveConsentAnimation(animationId = 1203, accepted = true)
         onlinePreferences.saveConsentAnimation(animationId = 1309, accepted = false)
@@ -300,7 +300,7 @@ class IntermarcheOnlinePreferencesTest {
     fun should_have_one_occurence_of_product_id_when_add_to_stock_changed() {
         val preferencesStorage = MemoryPreferenceStorage()
         preferencesStorage.save("stock_changed", "123123")
-        val onlinePreferences = IntermarcheOnlinePreferences(preferencesStorage, Gson())
+        val onlinePreferences = IntermarcheOnlinePreferences(preferencesStorage, Gson(), mock())
         // when
         onlinePreferences.saveStockChanged(listOf("123123"))
         // Then
@@ -311,7 +311,7 @@ class IntermarcheOnlinePreferencesTest {
     fun should_remove_stock_change_when_read_from_local() {
         val preferencesStorage = MemoryPreferenceStorage()
         preferencesStorage.save("stock_changed", "123123")
-        val onlinePreferences = IntermarcheOnlinePreferences(preferencesStorage, Gson())
+        val onlinePreferences = IntermarcheOnlinePreferences(preferencesStorage, Gson(), mock())
 
         // when
 
@@ -324,7 +324,7 @@ class IntermarcheOnlinePreferencesTest {
     @Test
     fun should_save_list_of_stock_changed_when_add_to_stock_cahnged() {
         val preferencesStorage = MemoryPreferenceStorage()
-        val onlinePreferences = IntermarcheOnlinePreferences(preferencesStorage, Gson())
+        val onlinePreferences = IntermarcheOnlinePreferences(preferencesStorage, Gson(), mock())
         // when
         onlinePreferences.saveStockChanged(listOf("123123", "123123", "124124", "125125"))
         // Then
@@ -336,7 +336,7 @@ class IntermarcheOnlinePreferencesTest {
     @Test
     fun should_hide_home_remote_item() {
         val preferencesStorage = MemoryPreferenceStorage()
-        val onlinePreferences = IntermarcheOnlinePreferences(preferencesStorage, Gson())
+        val onlinePreferences = IntermarcheOnlinePreferences(preferencesStorage, Gson(), mock())
         // when
         onlinePreferences.hideHomeRemoteRow(1)
         onlinePreferences.hideHomeRemoteRow(2)

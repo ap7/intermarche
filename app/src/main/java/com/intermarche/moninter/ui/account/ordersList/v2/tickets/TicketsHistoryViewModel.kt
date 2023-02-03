@@ -86,8 +86,10 @@ class TicketsHistoryViewModel(
                     }
                 }
             } else {
-                request.exceptionOrNull()?.let { error ->
-                    _ticketsHistory.update { it.copy(listTickets = State.Error(error)) }
+                if (currentPage == -1) {
+                    request.exceptionOrNull()?.let { error ->
+                        _ticketsHistory.update { it.copy(listTickets = State.Error(error)) }
+                    }
                 }
             }
         }

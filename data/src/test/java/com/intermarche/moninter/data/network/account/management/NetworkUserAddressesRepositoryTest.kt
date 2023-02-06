@@ -60,7 +60,7 @@ class NetworkUserAddressesRepositoryTest {
     fun should_get_user_addresses_when_user_profile_is_defined_and_server_answers_clean_response() {
         // Given
         given(userProfile.getAuthProfile()).willReturn(authProfile)
-        given(accountApi.getUserAddresses(eq(authProfile.accountId), eq(false))).willReturn(
+        given(accountApi.getUserAddresses(eq(authProfile.accountId), any())).willReturn(
             Single.just(
                 UserAddressesJson(
                     listOf(address1Json), listOf(address2Json)

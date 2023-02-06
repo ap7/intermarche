@@ -275,6 +275,7 @@ import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.store.storeLocator.address.search.repository.GooglePlaceSearchAddressSuggestionRepository
+import com.intermarche.moninter.ui.wine.WinePartnerProvider
 import com.jakewharton.disklrucache.DiskLruCache
 import dagger.Module
 import dagger.Provides
@@ -1095,7 +1096,8 @@ class DataModule {
         userProfile: UserProfile,
         retailMediaUseCase: RetailMediaUseCase,
         pixieTagManager: PixieTagManager,
-        context: Context
+        context: Context,
+        winePartnerProvider: WinePartnerProvider
     ): TagManager {
         return TagManager(
             tagLooper = tagLooper,
@@ -1110,7 +1112,8 @@ class DataModule {
             tagContext = tagContext,
             retailMediaUseCase = retailMediaUseCase,
             pixieTagManager = pixieTagManager,
-            context = context
+            context = context,
+            winePartnerProvider = winePartnerProvider
         )
     }
 

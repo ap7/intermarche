@@ -1,6 +1,8 @@
 package com.intermarche.moninter.ui.product.families.view
 
 import android.os.Bundle
+import android.view.View
+import androidx.core.view.isVisible
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
@@ -34,6 +36,7 @@ import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.utils.clickhandler.handleShopRedirection
 import com.intermarche.moninter.ui.utils.requiredArguments
+import com.intermarche.moninter.ui.wine.WinePartnerProvider
 import com.intermarche.moninter.utils.getXanderUserAgent
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -84,6 +87,9 @@ class ProductFamilyFragment :
 
     val compositeDisposable = CompositeDisposable()
 
+    @Inject
+    lateinit var wineProvider: WinePartnerProvider
+
     /* ***************** */
     /*     Life cycle    */
     /* ***************** */
@@ -95,6 +101,16 @@ class ProductFamilyFragment :
             shelf = getParcelable(ARG_SHELF_CATEGORY)!!
             universeName = getString(ARG_UNIVERSE_CATEGORY)!!
             universeId = getInt(ARG_UNIVERSE_ID_CATEGORY)
+        }
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        view.findViewById<View>(R.id.choose_wine_view)?.let {
+            it.isVisible = wineProvider.showWineProposal(
+                idFamille = family.id.toString(),
+                idCategory = shelf.id.toString()
+            )
         }
     }
 

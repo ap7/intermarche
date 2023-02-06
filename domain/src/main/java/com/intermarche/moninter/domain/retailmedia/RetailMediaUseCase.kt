@@ -141,7 +141,7 @@ class RetailMediaUseCase(
                         productSearchRepository.getProductsByEans(
                             store.id,
                             retailMediaAd.productsRetailMedia.map { it.productIds }
-                                .flatten()
+                                .flatten().distinct()
                         )
                             .map { list ->
                                 list.first { it.isAvailable }

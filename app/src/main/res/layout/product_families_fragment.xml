@@ -25,14 +25,14 @@
 
     <!-- List -->
     <com.intermarche.moninter.ui.widget.EmptyRecyclerView
-        android:nestedScrollingEnabled="false"
         android:id="@+id/product_list_recyclerview"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:clipChildren="false"
         android:clipToPadding="false"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior"
-        android:paddingBottom="@dimen/extra_padding_product_list" />
+        android:nestedScrollingEnabled="false"
+        android:paddingBottom="@dimen/extra_padding_product_list"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
     <!-- Empty View -->
     <LinearLayout
@@ -70,6 +70,16 @@
         android:indeterminate="true"
         android:visibility="invisible"
         tools:visibility="visible" />
+
+    <com.matcha.advisor.MatchaAdvisorView
+        android:id="@+id/choose_wine_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="@dimen/value_64dp"
+        android:minHeight="@dimen/value_64dp"
+        android:visibility="gone" />
+
 
     <androidx.compose.ui.platform.ComposeView
         android:id="@+id/fab_filter"

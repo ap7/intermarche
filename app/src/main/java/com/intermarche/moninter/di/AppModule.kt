@@ -284,6 +284,9 @@ import com.intermarche.moninter.ui.substitution.SubstitutionViewModelFactory
 import com.intermarche.moninter.ui.tagdebug.TagDebugDetailViewModelFactory
 import com.intermarche.moninter.ui.tagdebug.TagDebugViewModelFactory
 import com.intermarche.moninter.ui.tos.TosViewModelFactory
+import com.intermarche.moninter.ui.wine.WinePartnerProvider
+import com.intermarche.moninter.ui.wine.WineProviderMatcha
+import com.intermarche.moninter.ui.wine.matcha.configuration.MatchaRemoteConfigRepository
 import com.intermarche.moninter.utils.HighlightUtils
 import com.intermarche.moninter.utils.connectivityManager
 import com.intermarche.moninter.utils.countryLocale
@@ -2096,4 +2099,23 @@ class AppModule(private val application: Application) {
         shoppingCartsUseCase = shoppingCartsUseCase,
         tagManager = tagManager
     )
+
+    @Provides
+    @Singleton
+    fun provideWinePartnerProvider(
+        remoteConfigContract: RemoteConfigContract,
+        context: Context,
+        userStoresManager: UserStoresManager,
+        productSearchRepository: ProductSearchRepository,
+        quantityUpdateUseCase: QuantityUpdateUseCase
+    ): WinePartnerProvider {
+        val repository = MatchaRemoteConfigRepository(remoteConfigContract = remoteConfigContract)
+        return WineProviderMatcha(
+            context = context,
+            userStoresManager = userStoresManager,
+            configRepository = repository,
+            productSearchRepository = productSearchRepository,
+            quantityUpdateUseCase = quantityUpdateUseCase
+        )
+    }
 }

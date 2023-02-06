@@ -74,6 +74,7 @@ import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTempl
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate.INTERACTION
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate.SCREEN
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity.Companion.ITM_PRODUCT_DETAILS_SCREEN_NAME
+import com.intermarche.moninter.ui.wine.WinePartnerProvider
 import com.intermarche.moninter.utils.toJavaArrayList
 import com.usabilla.sdk.ubform.Usabilla
 import io.reactivex.Observable
@@ -104,7 +105,8 @@ class TagManager(
     val tagContext: TagContext,
     private val retailMediaUseCase: RetailMediaUseCase,
     private val pixieTagManager: PixieTagManager,
-    private val context: Context
+    private val context: Context,
+    private val winePartnerProvider: WinePartnerProvider
 ) : UpdateUserPropertiesListener, RxStartAppWorker() {
 
     private var startTimeChatBot: Long? = null
@@ -1458,6 +1460,10 @@ class TagManager(
         }
 
     fun sendOrderPurchaseTag(orderPurchaseTag: OrderPurchaseTag, isMkpOrder: Boolean = false) {
+        if (!isMkpOrder) {
+            winePartnerProvider.trackPurchaseEnds(orderPurchaseTag)
+        }
+
         val orderBundle = orderPurchaseTag.toBundlePurchase()
         val purchaseTagName = "purchase"
         val mkpPurchaseTagName = "ecommerce_mkp_confirmation_commande"

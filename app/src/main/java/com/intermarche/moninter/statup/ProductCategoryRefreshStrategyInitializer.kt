@@ -9,6 +9,7 @@ import javax.inject.Inject
 class ProductCategoryRefreshStrategyInitializer : Initializer<ProductCategoryRefreshStrategy> {
     @Inject
     lateinit var productCategoryRefreshStrategy: ProductCategoryRefreshStrategy
+
     override fun create(context: Context): ProductCategoryRefreshStrategy {
         DaggerComponentInjector.appComponent().inject(this)
         return productCategoryRefreshStrategy

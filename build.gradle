@@ -1,5 +1,3 @@
-import java.text.DecimalFormat
-
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 
 
@@ -190,6 +188,7 @@ ext {
     datadome_version = "1.6.11"
     mlkit_barcode_version = "16.1.3"
     camerax_version = "1.1.0"
+    matcha_wine_version="0.1.6"
 
     // Test
     androidx_arch_test_version = "2.1.0"
@@ -220,6 +219,10 @@ ext {
     isCiBuild = nexusUsernameEnv != null
     nexusUsername = isCiBuild ? nexusUsernameEnv : nexusUsernameLocal
     nexusPassword = isCiBuild ? nexusPasswordEnv : nexusPasswordLocal
+
+    def matchaSecureRepositoryTokenEnv = getEnvVariable('MATCHA_JITPACK_AUTH_TOKEN')
+    def matchaSecureRepositoryTokenLocal = getLocalVariable('MATCHA_JITPACK_AUTH_TOKEN')
+    matchaSecureRepositoryToken = isCiBuild ? matchaSecureRepositoryTokenEnv : matchaSecureRepositoryTokenLocal
 
 }
 
@@ -262,6 +265,14 @@ allprojects {
                     username = nexusUsername
                     password = nexusPassword
                 }
+            }
+        }
+
+        maven {
+            name = 'matchaSecureRepository'
+            url "https://jitpack.io"
+            credentials {
+                username = matchaSecureRepositoryToken
             }
         }
 

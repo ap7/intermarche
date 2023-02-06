@@ -461,6 +461,12 @@
       "name": "creation de compte via google",
       "description": "Affichage du bouton création de compte avec google",
       "isEnabled": false
+    },
+    {
+      "id": "tech_matcha",
+      "name": "Matcha wine",
+      "description": "Affichage de propositon matcha",
+      "isEnabled": false
     }
   ]
 }

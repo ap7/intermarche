@@ -14,6 +14,7 @@
 2.  Edit your local.properties file (in your project root dir) to disable dynatrace
     ```
     itm.dynatrace.enabled=false
+    MATCHA_JITPACK_AUTH_TOKEN=XXX
     ```
 
 ### Code Style

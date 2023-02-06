@@ -74,10 +74,10 @@ class TagManagerTest {
             }
         }
         tagManager = TagManager(
-            tagLooper,
-            mock(),
-            mock(),
-            mock(),
+            tagLooper = tagLooper,
+            batchTagManager = mock(),
+            dynatraceTagManager = mock(),
+            adjustTagManager = mock(),
             isDynatraceEnabled = false,
             fireBaseTagManager = mock(),
             tagContext = mock(),
@@ -86,7 +86,8 @@ class TagManagerTest {
             userProfile = userProfile,
             retailMediaUseCase = mock(),
             pixieTagManager = mock(),
-            context = mock()
+            context = mock(),
+            winePartnerProvider = mock()
         )
     }
 

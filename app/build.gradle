@@ -383,8 +383,10 @@ dependencies {
     implementation "androidx.camera:camera-view:$camerax_version"
     implementation "com.google.android.gms:play-services-mlkit-barcode-scanning:$mlkit_barcode_version"
 
+    implementation("com.github.matchawine:advisor-android:$matcha_wine_version")
     testImplementation project(':commons-test')
     testImplementation project(':domain-fixtures')
+
     testImplementation "androidx.test:core-ktx:$androidx_test_version"
     testImplementation "androidx.arch.core:core-testing:$androidx_arch_test_version"
     testImplementation "com.google.truth:truth:$truth_version"

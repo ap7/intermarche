@@ -16,6 +16,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
+import com.intermarche.moninter.ui.cart.ShoppingCartViewModelFactory
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
@@ -44,7 +45,11 @@ class CartRecommendationFragment : BaseFragment() {
         cartRecommendationViewModelFactory
     }
 
-    private val activityViewModel: ShoppingCartViewModel by activityViewModels()
+    @Inject
+    lateinit var activityViewModelFactory: ShoppingCartViewModelFactory
+    private val activityViewModel: ShoppingCartViewModel by activityViewModels {
+        activityViewModelFactory
+    }
 
     override fun setupScreenName(): String {
         return RecommendationScreenTag.STEP1.screenName

@@ -2,15 +2,10 @@ package com.intermarche.moninter.domain.store.delivery
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.store.Data
-import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
-import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
-import com.intermarche.moninter.domain.store.delivery.Fee.Type.LOCATION
-import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
-import com.intermarche.moninter.domain.store.delivery.Fee.Type.VOLUME
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import java.util.Locale
@@ -157,86 +152,6 @@ class DeliveryMethodRulesTest {
     }
 
     @Test
-    fun should_only_have_delivery_fee() {
-        // Given
-        val deliveryMethod = createDeliveryMethod(DeliveryType.DOMICILE)
-        val expected = listOf(Fee(DELIVERY, Amount(0.0, isFree = true)))
-        // Then
-        Truth.assertThat(deliveryMethod.getFees(data.fullSlot1)).isEqualTo(expected)
-    }
-
-    @Test
-    fun should_only_have_preparation_fee() {
-        // Given
-        val deliveryMethod = createDeliveryMethod(DeliveryType.DRIVELIGHT)
-        val expected = listOf(Fee(PREPARATION, Amount(0.0, isFree = true)))
-        // Then
-        Truth.assertThat(deliveryMethod.getFees(data.fullSlot1)).isEqualTo(expected)
-    }
-
-    @Test
-    fun should_have_free_delivery() {
-        // Given
-        val deliveryMethod = createDeliveryMethod(DeliveryType.DOMICILE)
-        val expected = listOf(Fee(DELIVERY, Amount(3.0, isFree = true)))
-        // Then
-        Truth.assertThat(deliveryMethod.getFees(data.availableSlot1)).isEqualTo(expected)
-    }
-
-    @Test
-    fun should_have_not_free_delivery() {
-        // Given
-        val deliveryMethod = createDeliveryMethod(DeliveryType.DOMICILE)
-        val expected = listOf(Fee(DELIVERY, Amount(5.0, isFree = false)))
-        // Then
-        Truth.assertThat(deliveryMethod.getFees(data.fullSlot6)).isEqualTo(expected)
-    }
-
-    @Test
-    fun should_have_volume_fee() {
-        // Given
-        val deliveryMethod = createDeliveryMethod(DeliveryType.DOMICILE, volumeFees = 2.0)
-        val expected = listOf(
-            Fee(DELIVERY, Amount(5.0, isFree = false)),
-            Fee(VOLUME, Amount(2.0))
-        )
-        // Then
-        Truth.assertThat(deliveryMethod.getFees(data.fullSlot6)).isEqualTo(expected)
-    }
-
-    @Test
-    fun should_have_location_fee() {
-        // Given
-        val deliveryMethod = createDeliveryMethod(DeliveryType.DOMICILE, locationFees = 2.0)
-        val expected = listOf(
-            Fee(DELIVERY, Amount(5.0, isFree = false)),
-            Fee(LOCATION, Amount(2.0))
-        )
-        // Then
-        Truth.assertThat(deliveryMethod.getFees(data.fullSlot6)).isEqualTo(expected)
-    }
-
-    @Test
-    fun should_shipping_be_delivery_type() {
-        Truth.assertThat(Store.AccessMode.SHIPPING.toFeeType()).isEqualTo(Fee.Type.DELIVERY)
-    }
-
-    @Test
-    fun should_drive_be_preparation_type() {
-        Truth.assertThat(Store.AccessMode.DRIVE.toFeeType()).isEqualTo(Fee.Type.PREPARATION)
-    }
-
-    @Test
-    fun should_drive24_be_preparation_type() {
-        Truth.assertThat(Store.AccessMode.DRIVE24.toFeeType()).isEqualTo(Fee.Type.PREPARATION)
-    }
-
-    @Test
-    fun should_pickup_be_preparation_type() {
-        Truth.assertThat(Store.AccessMode.PICKUP.toFeeType()).isEqualTo(Fee.Type.PREPARATION)
-    }
-
-    @Test
     fun should_sort_delivery_methods() {
         // given
         val deliveryMethods = data.deliveryMethods
@@ -300,43 +215,4 @@ class DeliveryMethodRulesTest {
         // then
         Truth.assertThat(result).isEqualTo(expected)
     }
-}
-
-private fun createDeliveryMethod(
-    deliveryType: DeliveryType = DeliveryType.DOMICILE,
-    volumeFees: Double = 0.0,
-    locationFees: Double = 0.0
-): DeliveryMethod {
-
-    return DeliveryMethod(
-        accessMode = deliveryType.toAccessMode(),
-        deliveryType = deliveryType,
-        serviceStatus = null,
-        volumeFees = volumeFees,
-        locationFees = locationFees,
-        minAmount = 0.0,
-        maxVolume = null,
-        firstDeliveryMsg = null,
-        smallCartThreshold = 0,
-        bigCartThreshold = 0,
-        smallCartNormalPricing = 0.0,
-        normalCartNormalPricing = 0.0,
-        bigCartNormalPricing = 0.0,
-        smallCartIncreasedPricing = 0.0,
-        normalCartIncreasedPricing = 0.0,
-        bigCartIncreasedPricing = 0.0,
-        smallCartPromoPricing = 0.0,
-        normalCartPromoPricing = 0.0,
-        bigCartPromoPricing = 0.0,
-        hasLocationExtraCost = false,
-        locationExtraCostAmount = 0.0,
-        floorType = 0,
-        hasVolumeExtraCost = false,
-        volumeExtraCostAmount = 0.0,
-        volumeExtraCost = 0,
-        daysList = listOf(),
-        paymentsList = listOf(),
-        hasMobileParking = false,
-        isMovingForThePlanet = false
-    )
 }

@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.databinding.library.baseAdapters.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.SynchronizedItems
+import com.intermarche.moninter.domain.checkout.TotalCommand
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
 import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
@@ -35,7 +36,7 @@ class PaymentDeliveryFeesViewModel : AutobindedViewModel {
     constructor(
         pickedPartner: ServiceProviderMetaData?,
         shippingExtraCostViewModel: ShippingExtraCostViewModel?,
-        fees: List<Fee>
+        totalCommand: TotalCommand
     ) {
         val models = ArrayList<AutobindedViewModel>()
 
@@ -43,22 +44,10 @@ class PaymentDeliveryFeesViewModel : AutobindedViewModel {
             models.add(PaymentDeliveryPartnerDetailModel(pickedPartner, shippingExtraCostViewModel))
         }
 
-        listOf(PREPARATION, DELIVERY, VOLUME, LOCATION).forEach { type ->
-            val fee = fees.find { it.type == type }
-            if (fee != null) {
-                when (type) {
-                    PREPARATION,
-                    DELIVERY -> models.add(
-                        PaymentDeliveryFeesLineViewModel(
-                            type, fee.amount.value, fee.amount.isFree
-                        )
-                    )
-                    VOLUME,
-                    LOCATION -> if (fee.amount.value > 0)
-                        models.add(PaymentDeliveryFeesLineViewModel(type, fee.amount.value))
-                }
-            }
-        }
+        totalCommand.preparationCost?.let { models.add(PaymentDeliveryFeesLineViewModel(PREPARATION, it)) }
+        totalCommand.shippingCost?.let { models.add(PaymentDeliveryFeesLineViewModel(DELIVERY, it)) }
+        totalCommand.volumeCost?.let { models.add(PaymentDeliveryFeesLineViewModel(VOLUME, it)) }
+        totalCommand.housingCost?.let { models.add(PaymentDeliveryFeesLineViewModel(LOCATION, it)) }
 
         this.lines = models
     }
@@ -103,7 +92,6 @@ class PaymentDeliveryPartnerDetailModel(
 class PaymentDeliveryFeesLineViewModel(
     val type: Fee.Type?,
     price: Double?,
-    offered: Boolean = false
 ) : AutobindedViewModel {
     override val layout: Int = R.layout.payment_delivery_fees_line
     override val variable: Int = BR.model
@@ -116,8 +104,8 @@ class PaymentDeliveryFeesLineViewModel(
         else -> R.string.payment_fees_shipping_mkp
     }
 
-    val isFree = offered || (price ?: 0.0) == 0.0
-    val freeRes = if (offered || type == PREPARATION) R.string.given_fee else R.string.free_fee
+    val isFree = (price ?: 0.0) == 0.0
+    val freeRes = R.string.given_fee
 
     val priceFormatted = PriceFormatter.format(price = price ?: 0.0)
 }

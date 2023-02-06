@@ -8,7 +8,6 @@ import com.intermarche.moninter.domain.discount.PaymentBenefit
 import com.intermarche.moninter.domain.discount.Type
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.domain.store.delivery.getFees
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.rx2.asFlow
 
@@ -77,11 +76,13 @@ class TotalCommandUseCase(
         } ?: run {
             checkoutData.getMethod()?.apply {
                 if (accessMode == Store.AccessMode.SHIPPING) {
-                    shippingCostItm = checkoutData.getSlot()?.let {
-                        if (it.freeShipping) 0.0 else it.fees
-                    } ?: 0.0
-                    housingCost = locationFees
-                    volumeCost = volumeFees
+                    checkoutData.getSlot()?.let {
+                        if (!it.freeShipping) {
+                            shippingCostItm = it.fees
+                            housingCost = locationFees
+                            volumeCost = volumeFees
+                        }
+                    }
                 } else {
                     preparationCostItm = checkoutData.getSlot()?.fees ?: 0.0
                 }
@@ -139,18 +140,6 @@ class TotalCommandUseCase(
                     userProfile.getAccount()?.isPro == true
                 )
         ) null else cashback
-    }
-
-    private fun getFees(data: CheckoutData): Double {
-        val method = data.getMethod()
-        val selectedSlot = data.getSlot()
-        if (method != null && selectedSlot != null) {
-            return method.getFees(
-                selectedSlot,
-                selectedSlot.serviceProviders.find { it.id == data.chosenDeliveryProviderId }
-            )
-                .sumOf { if (it.amount.isFree) .0 else it.amount.value }
-        } else return 0.0
     }
 }
 

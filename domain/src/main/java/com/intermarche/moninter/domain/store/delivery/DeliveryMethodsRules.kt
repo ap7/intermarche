@@ -1,18 +1,12 @@
 package com.intermarche.moninter.domain.store.delivery
 
 import android.annotation.SuppressLint
-import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.Day
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot.Status.AVAILABLE
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot.Status.HOLIDAY
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot.Status.UNAVAILABLE
-import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
-import com.intermarche.moninter.domain.store.delivery.Fee.Type.LOCATION
-import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
-import com.intermarche.moninter.domain.store.delivery.Fee.Type.VOLUME
 import com.intermarche.moninter.utils.countryLocale
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -83,33 +77,6 @@ fun LocalDate.formatDay(locale: Locale = countryLocale): String =
 
 fun LocalDate.formatToSimpleDate(locale: Locale = countryLocale): String =
     format(simpleDateFormatter.withLocale(locale))
-
-fun DeliveryMethod.getFees(
-    timeSlot: TimeSlot,
-    serviceProvider: ServiceProvider? = null
-): List<Fee> {
-    var feesList = mutableListOf<Fee>()
-    feesList = serviceProvider?.let {
-        feesList.add(Fee(accessMode.toFeeType(), Amount(it.deliveryCost.cost)))
-
-        if (it.deliveryCost.volumeFees > 0) {
-            feesList.add(Fee(VOLUME, Amount(it.deliveryCost.volumeFees)))
-        }
-        if (it.deliveryCost.locationFees > 0) {
-            feesList.add(Fee(LOCATION, Amount(it.deliveryCost.locationFees)))
-        }
-        feesList
-    } ?: getFees(timeSlot)
-    return feesList.toList()
-}
-
-private fun DeliveryMethod.getFees(timeSlot: TimeSlot) = mutableListOf<Fee>().apply {
-    this += Fee(accessMode.toFeeType(), Amount(timeSlot.fees, timeSlot.freeShipping))
-    volumeFees.let { if (it > 0.0) this += Fee(VOLUME, Amount(it)) }
-    locationFees.let { if (it > 0.0) this += Fee(LOCATION, Amount(it)) }
-}
-
-fun Store.AccessMode.toFeeType() = if (this == Store.AccessMode.SHIPPING) DELIVERY else PREPARATION
 
 fun formatDeliveryDatePackages(
     leadTimeToShip: Int?,

@@ -186,13 +186,7 @@ class PaymentViewModel(
         )
     } else null
 
-    val itmPaymentDeliveryFeesViewModel = if (hasItmDeliveries) {
-        PaymentDeliveryFeesViewModel(
-            chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas(),
-            chooseDeliveryUseCase.getSelectedMethod()?.let { ShippingExtraCostViewModel(it) },
-            paymentMethodUseCase.itmFees
-        )
-    } else null
+    var itmPaymentDeliveryFeesViewModel: PaymentDeliveryFeesViewModel? = null
 
     val scrollToChild = ObservableInt(-1)
 
@@ -591,6 +585,17 @@ class PaymentViewModel(
      * Lifecycle
      * *********************************************/
     init {
+        if (hasItmDeliveries) {
+            viewModelScope.launch {
+                itmPaymentDeliveryFeesViewModel = PaymentDeliveryFeesViewModel(
+                    chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas(),
+                    chooseDeliveryUseCase.getSelectedMethod()
+                        ?.let { ShippingExtraCostViewModel(it) },
+                    totalCommandUseCase.totalCommand.first()
+                )
+            }
+        }
+
         _state.update { s ->
             s.copy(
                 footerUiState = s.footerUiState.copy(

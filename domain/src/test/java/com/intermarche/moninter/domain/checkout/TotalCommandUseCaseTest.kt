@@ -125,10 +125,138 @@ class TotalCommandUseCaseTest {
         )
 
         useCase = TotalCommandUseCase(checkoutInfosRepository, shoppingCart, userProfile)
+
         // When
         val res = useCase.totalCommand.first()
 
         // Then
+        assertEquals(-2.0, res.savings)
         assertEquals(143.0, res.balance)
+    }
+
+    @Test
+    fun should_add_itm_no_providers_shipping_cost() = runTest {
+        // Given
+        val amount = 128.0
+
+        val locationFees = 1.0
+        val volumeFees = 2.0
+        val cost = 4.0
+
+        val costOffered = false
+
+        // Itm delivery
+        given(checkoutInfosRepository.checkoutDataObservable).willReturn(
+            Observable.just(
+                Data.checkoutData.copy(
+                    chosenSlotId = 1,
+                    chosenAccessMode = Store.AccessMode.SHIPPING,
+                    chosenDeliveryProviderId = null,
+                    deliveries = Data.deliveries.copy(
+                        amount = amount,
+                        valuations = SynchronizedItems.Valorization(
+                            totalDiscount = 0.0,
+                            totalLoyaltyCardBenefit = 0.0,
+                            collectors = emptyList()
+                        ),
+                        itmDeliveryMethods =
+                        Data.deliveryMethods.copy(
+                            deliveryMethods = mapOf(
+                                Store.AccessMode.SHIPPING to
+                                    Data.deliveryMethod.copy(
+                                        accessMode = Store.AccessMode.SHIPPING,
+                                        volumeFees = volumeFees,
+                                        locationFees = locationFees,
+                                        daysList = listOf(
+                                            DeliveryMethod.Day(
+                                                date = LocalDate.now(),
+                                                timeSlots = listOf(
+                                                    com.intermarche.moninter.domain.store.Data.availableSlot1.copy(
+                                                        id = 1,
+                                                        fees = cost,
+                                                        freeShipping = costOffered
+                                                    )
+                                                )
+                                            )
+                                        )
+                                    )
+                            )
+                        )
+                    )
+                )
+            )
+        )
+
+        useCase = TotalCommandUseCase(checkoutInfosRepository, shoppingCart, userProfile)
+        // When
+        val res = useCase.totalCommand.first()
+
+        // Then
+        assertEquals(4.0, res.shippingCost)
+        assertEquals(2.0, res.volumeCost)
+        assertEquals(1.0, res.housingCost)
+        assertEquals(135.0, res.balance)
+    }
+
+    @Test
+    fun should_handle_offered_delivery() = runTest {
+        // Given
+        val amount = 128.0
+
+        val locationFees = 1.0
+        val volumeFees = 2.0
+        val cost = 4.0
+
+        val costOffered = true
+
+        // Itm delivery
+        given(checkoutInfosRepository.checkoutDataObservable).willReturn(
+            Observable.just(
+                Data.checkoutData.copy(
+                    chosenSlotId = 1,
+                    chosenAccessMode = Store.AccessMode.SHIPPING,
+                    chosenDeliveryProviderId = null,
+                    deliveries = Data.deliveries.copy(
+                        amount = amount,
+                        valuations = SynchronizedItems.Valorization(
+                            totalDiscount = 0.0,
+                            totalLoyaltyCardBenefit = 0.0,
+                            collectors = emptyList()
+                        ),
+                        itmDeliveryMethods =
+                        Data.deliveryMethods.copy(
+                            deliveryMethods = mapOf(
+                                Store.AccessMode.SHIPPING to
+                                    Data.deliveryMethod.copy(
+                                        accessMode = Store.AccessMode.SHIPPING,
+                                        volumeFees = volumeFees,
+                                        locationFees = locationFees,
+                                        daysList = listOf(
+                                            DeliveryMethod.Day(
+                                                date = LocalDate.now(),
+                                                timeSlots = listOf(
+                                                    com.intermarche.moninter.domain.store.Data.availableSlot1.copy(
+                                                        id = 1,
+                                                        fees = cost,
+                                                        freeShipping = costOffered
+                                                    )
+                                                )
+                                            )
+                                        )
+                                    )
+                            )
+                        )
+                    )
+                )
+            )
+        )
+
+        useCase = TotalCommandUseCase(checkoutInfosRepository, shoppingCart, userProfile)
+        // When
+        val res = useCase.totalCommand.first()
+
+        // Then
+        assertEquals(0.0, res.shippingCost)
+        assertEquals(128.0, res.balance)
     }
 }

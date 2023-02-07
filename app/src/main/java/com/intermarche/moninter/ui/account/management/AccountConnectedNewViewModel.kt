@@ -78,14 +78,21 @@ class AccountConnectedNewViewModel(
             .doOnSubscribe {
                 _ordersState.postValue(
                     DashBoardEntryState.LOADING(
-                        accountDashboardEntry = AccountDashboardEntry.ORDERS
+                        accountDashboardEntry = AccountDashboardEntry.ORDERS_NO_TICKETS
                     )
                 )
             }
             .subscribe({
+                val entryType = if (!itmOrdersUseCase.isUserProfessional() &&
+                    FeatureFlippingConfig.isOrdersTicketsEnabled()
+                ) {
+                    AccountDashboardEntry.ORDERS_TICKETS
+                } else {
+                    AccountDashboardEntry.ORDERS_NO_TICKETS
+                }
                 _ordersState.postValue(
                     DashBoardEntryState.SUCCESS(
-                        accountDashboardEntry = AccountDashboardEntry.ORDERS,
+                        accountDashboardEntry = entryType,
                         value = it.count().toString(),
                         lastUpdate = now().toLabel(defaultZone)
                     )
@@ -93,7 +100,7 @@ class AccountConnectedNewViewModel(
             }, {
                 _ordersState.postValue(
                     DashBoardEntryState.ERROR(
-                        accountDashboardEntry = AccountDashboardEntry.ORDERS
+                        accountDashboardEntry = AccountDashboardEntry.ORDERS_NO_TICKETS
                     )
                 )
             })
@@ -242,16 +249,28 @@ class AccountConnectedNewViewModel(
         val defaultValueRes: Int,
         val color: Color,
         val action: AccountDashboardActions,
-        val defaultDescResStyle: FontWeight = FontWeight.Bold
+        val defaultDescResStyle: FontWeight = FontWeight.Bold,
+        val isOrderRelated: Boolean = false
     ) {
-        ORDERS(
+        ORDERS_TICKETS(
             iconRes = R.drawable.ic_account_orders_entry,
             titleRes = R.string.account_dashboard_entry_order_title,
-            defaultDescRes = R.string.account_dashboard_entry_order_default_desc,
+            defaultDescRes = R.string.account_dashboard_entry_order_desc_none,
             descRes = R.plurals.account_dashboard_entry_order_desc,
             defaultValueRes = R.string.upper_dash,
             color = ItmColors.defaultTextColor,
-            action = AccountDashboardActions.GoToOrders
+            action = AccountDashboardActions.GoToOrders,
+            isOrderRelated = true
+        ),
+        ORDERS_NO_TICKETS(
+            iconRes = R.drawable.ic_account_orders_entry,
+            titleRes = R.string.account_dashboard_entry_order_title,
+            defaultDescRes = R.string.account_dashboard_entry_order_desc_none_no_tickets,
+            descRes = R.plurals.account_dashboard_entry_order_desc,
+            defaultValueRes = R.string.upper_dash,
+            color = ItmColors.defaultTextColor,
+            action = AccountDashboardActions.GoToOrders,
+            isOrderRelated = true
         ),
         LOYALTY(
             iconRes = R.drawable.ic_account_loyalty_entry,
@@ -280,7 +299,7 @@ class AccountConnectedNewViewModel(
             defaultValueRes = R.string.account_dashboard_default_value_euros,
             color = InnitColors.extInnit,
             action = AccountDashboardActions.GoToConso
-        )
+        );
     }
 
     sealed class AccountDashboardActions {

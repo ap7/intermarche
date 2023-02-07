@@ -47,7 +47,6 @@ import androidx.constraintlayout.compose.Dimension
 import androidx.lifecycle.LiveData
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.LoyaltyStatus
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.AccountDashboardActions
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.AccountDashboardEntry
@@ -88,7 +87,7 @@ fun AccountDashboardCompose(
         val ordersStateObserver =
             ordersState.observeAsState(
                 DashBoardEntryState.INIT(
-                    AccountDashboardEntry.ORDERS
+                    AccountDashboardEntry.ORDERS_NO_TICKETS
                 )
             )
         val loyaltyStateObserver =
@@ -467,17 +466,13 @@ fun DashboardEntryCompose(
                     is DashBoardEntryState.SUCCESS -> {
                         TextContentSB(
                             labelAnnotatedString = buildAnnotatedString {
-                                val desc = if (
-                                    entryState.accountDashboardEntry == AccountDashboardEntry.ORDERS
-                                ) {
+                                val desc = if (entryState.accountDashboardEntry.isOrderRelated) {
                                     val intValue = kotlin.runCatching { entryState.value.toInt() }
                                         .getOrDefault(0)
                                     if (intValue == 0) {
-                                        if (FeatureFlippingConfig.isOrdersTicketsEnabled()) {
-                                            stringResource(R.string.account_dashboard_entry_order_desc_none)
-                                        } else {
-                                            stringResource(R.string.account_dashboard_entry_order_desc_none_no_tickets)
-                                        }
+                                        stringResource(
+                                            entryState.accountDashboardEntry.defaultDescRes
+                                        )
                                     } else {
                                         quantityStringResource(
                                             id = entryState.accountDashboardEntry.descRes,
@@ -492,9 +487,7 @@ fun DashboardEntryCompose(
                                     )
                                 }
                                 append(desc)
-                                if (
-                                    entryState.accountDashboardEntry != AccountDashboardEntry.ORDERS
-                                ) {
+                                if (!entryState.accountDashboardEntry.isOrderRelated) {
                                     val styledDesc = stringResource(
                                         id = R.string.account_dashboard_entry_time,
                                         entryState.lastUpdate
@@ -535,7 +528,7 @@ fun DashboardEntryCompose(
                         modifier = Modifier.align(Alignment.Center)
                     )
                     is DashBoardEntryState.SUCCESS -> {
-                        if (entryState.accountDashboardEntry != AccountDashboardEntry.ORDERS) {
+                        if (!entryState.accountDashboardEntry.isOrderRelated) {
                             TextDisplay(
                                 labelString = entryState.value,
                                 color = entryState.accountDashboardEntry.color,
@@ -604,7 +597,7 @@ fun PreviewDashboardEntryCompose() {
         Spacer(modifier = Modifier.height(16.dp))
         DashboardEntryCompose(
             entryState = DashBoardEntryState.SUCCESS(
-                accountDashboardEntry = AccountDashboardEntry.ORDERS,
+                accountDashboardEntry = AccountDashboardEntry.ORDERS_TICKETS,
                 value = "5",
                 lastUpdate = "10/02"
             )

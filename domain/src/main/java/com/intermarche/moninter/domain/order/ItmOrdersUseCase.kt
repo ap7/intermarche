@@ -119,4 +119,6 @@ class ItmOrdersUseCase(
             storeId
         }
     }
+
+    fun isUserProfessional() = userProfile.getAccount()?.isPro ?: false
 }

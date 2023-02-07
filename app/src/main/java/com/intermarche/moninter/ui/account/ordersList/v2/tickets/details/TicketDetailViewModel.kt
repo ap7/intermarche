@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.ordersList.v2.tickets.details
 
+import android.net.Uri
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -11,11 +12,14 @@ import com.intermarche.moninter.domain.account.tickets.detail.ReceiptType
 import com.intermarche.moninter.domain.account.tickets.detail.TicketDetail
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.loading
+import com.intermarche.moninter.ui.order.local.LocalStorageDelegate
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -23,15 +27,17 @@ import kotlinx.coroutines.launch
 
 class TicketsDetailViewModelFactory(
     val useCase: TicketsUseCase,
+    val localStorageDelegate: LocalStorageDelegate,
 ) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return TicketsDetailViewModel(useCase) as T
+        return TicketsDetailViewModel(useCase, localStorageDelegate) as T
     }
 }
 
 class TicketsDetailViewModel(
     val useCase: TicketsUseCase,
+    val localStorageDelegate: LocalStorageDelegate,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
@@ -40,7 +46,8 @@ class TicketsDetailViewModel(
     val ticketDetail: StateFlow<TicketDetailUiState> = _ticketDetail
 
     val titleScreen = MutableLiveData("")
-    val downloadUrl = MutableLiveData("")
+    val downloadUri: MutableLiveData<Uri?> = MutableLiveData(null)
+    private var lastInvoiceUri: Uri? = null
 
     private var listTickets: List<TicketDetail>? = null
 
@@ -98,12 +105,32 @@ class TicketsDetailViewModel(
         }
     }
 
-    fun getReceiptByType(vararg type: ReceiptType) = listTickets?.firstOrNull { it.type in type }
+    private fun getReceiptByType(vararg type: ReceiptType) =
+        listTickets?.firstOrNull { it.type in type }
 
     fun getUrlForTicket(vararg types: ReceiptType) {
         viewModelScope.launch(backgroundDispatcher) {
-            getReceiptByType(*types)?.let {
-                downloadUrl.postValue(it.receiptId + "/" + it.fileName)
+            getReceiptByType(*types)?.let { ticketDetail ->
+                useCase.getReceiptUrl(ticketDetail).onSuccess {
+                    lastInvoiceUri?.let { uri ->
+                        localStorageDelegate.deleteFile(uri)
+                    }
+                    val uri = localStorageDelegate.saveInvoiceFile(
+                        "receipt_${ticketDetail.receiptId}.pdf", it
+                    )
+                    lastInvoiceUri = uri
+                    downloadUri.postValue(uri)
+                }
+            }
+        }
+    }
+
+    @OptIn(DelicateCoroutinesApi::class)
+    override fun onCleared() {
+        super.onCleared()
+        GlobalScope.launch(backgroundDispatcher) {
+            lastInvoiceUri?.let {
+                localStorageDelegate.deleteFile(it)
             }
         }
     }

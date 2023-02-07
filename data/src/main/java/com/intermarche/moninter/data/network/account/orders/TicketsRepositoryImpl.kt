@@ -4,6 +4,7 @@ import com.intermarche.moninter.data.network.executeSafeApiResponse
 import com.intermarche.moninter.domain.account.tickets.StoreTicketResponse
 import com.intermarche.moninter.domain.account.tickets.TicketsRepository
 import com.intermarche.moninter.domain.account.tickets.detail.TicketDetailResponse
+import java.io.InputStream
 
 class TicketsRepositoryImpl(val api: TicketsApi) : TicketsRepository {
 
@@ -27,6 +28,17 @@ class TicketsRepositoryImpl(val api: TicketsApi) : TicketsRepository {
             api.getTicketDetails(userId, transactionId)
         }.mapCatching {
             it.toDomain().getOrNull()!!
+        }
+    }
+
+    override suspend fun getReceiptUrl(
+        userId: String,
+        transactionId: String
+    ): Result<InputStream> {
+        return executeSafeApiResponse {
+            api.getReceiptUrl(userId, transactionId)
+        }.mapCatching {
+            it.byteStream()
         }
     }
 }

@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.account.tickets
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.tickets.detail.TicketDetail
 import com.intermarche.moninter.domain.checkout.UserNotConnectedException
+import java.io.InputStream
 
 class
 TicketsUseCase(
@@ -31,6 +32,15 @@ TicketsUseCase(
             repo.getTicketDetail(accountId, transactionId).map {
                 it.receipts
             }
+        }
+    }
+
+    suspend fun getReceiptUrl(ticketDetail: TicketDetail): Result<InputStream> {
+        val accountId = userProfile.getAuthProfile()?.accountId
+        return if (accountId?.isEmpty() != false) {
+            Result.failure(UserNotConnectedException())
+        } else {
+            repo.getReceiptUrl(accountId, ticketDetail.receiptId)
         }
     }
 }

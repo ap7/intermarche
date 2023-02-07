@@ -1482,9 +1482,10 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideTicketDetailViewModelFactory(
-        useCase: TicketsUseCase
+        useCase: TicketsUseCase,
+        localStorageDelegate: LocalStorageDelegate,
     ): TicketsDetailViewModelFactory {
-        return TicketsDetailViewModelFactory(useCase)
+        return TicketsDetailViewModelFactory(useCase, localStorageDelegate)
     }
 
     @Provides

@@ -12,10 +12,10 @@ import com.intermarche.moninter.domain.account.tickets.detail.ReceiptType
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.utils.displayPdfFileOrShowError
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.toast
 import javax.inject.Inject
 
 class TicketDetailActivity : BaseActivity(R.layout.generic_activity_nocart_compose) {
@@ -50,10 +50,7 @@ class TicketDetailActivity : BaseActivity(R.layout.generic_activity_nocart_compo
         viewModel.titleScreen.observe(this) {
             setTitleInToolbar("${getString(R.string.account_ticket_download_title)} $it")
         }
-        viewModel.downloadUrl.observe(this) {
-            // toast while waiting for part 3 and third API call
-            if (it.isNotEmpty()) toast(it)
-        }
+        viewModel.downloadUri.observe(this) { it?.let { displayPdfFileOrShowError(it) } }
         tagManager.tagEvent(getString(R.string.interaction_tickets_download))
     }
 

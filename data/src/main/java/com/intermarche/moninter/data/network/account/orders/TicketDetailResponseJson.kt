@@ -7,6 +7,11 @@ import com.intermarche.moninter.domain.account.tickets.detail.TicketDetail
 import com.intermarche.moninter.domain.account.tickets.detail.TicketDetailResponse
 
 @Keep
+data class TicketDownloadResponseJson(
+    @SerializedName("url") val url: String?
+)
+
+@Keep
 data class TicketDetailResponseJson(
     @SerializedName("receipt") val receipts: List<ReceiptDetailJson>?
 )
